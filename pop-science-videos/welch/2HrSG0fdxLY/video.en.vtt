@@ -1,0 +1,172 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:06.180
+Last time, we left off wondering how imaginary numbers could help us find the roots of our equation, x²+1.
+
+00:00:06.180 --> 00:00:13.680
+And further how imaginary and negative numbers even became part of modern mathematics after being avoided and ignored for a couple thousand years.
+
+00:00:13.680 --> 00:00:18.020
+Because - let's be honest here - they don't really make that much sense.
+
+00:00:18.020 --> 00:00:24.620
+But something happened in Europe around 5 centuries ago that would no longer allow mathematicians to ignore these numbers.
+
+00:00:24.620 --> 00:00:30.220
+An Italian mathematician, Scipione del Ferro, was trying to solve a problem not that different from ours.
+
+00:00:30.220 --> 00:00:33.160
+At some point, you've probably seen the quadratic formula.
+
+00:00:33.160 --> 00:00:39.000
+This formula is super useful because it gives us the roots of any equation with the highest power of 2.
+
+00:00:39.000 --> 00:00:42.680
+All you have to do is plug in a, b and c and out pops the answer.
+
+00:00:42.680 --> 00:00:48.900
+Del Ferro was trying to find a formula like this for equations with the highest power of 3; cubics.
+
+00:00:48.900 --> 00:00:56.160
+The general case is pretty tough, so Del Ferro first considered the case where the x² term is missing and the last term is negative.
+
+00:00:56.160 --> 00:01:06.440
+In the 16th century, negative terms were way too sketchy to write, so Del Ferro wrote his cubic as x³+cx=d, and required c and d to be positive.
+
+00:01:06.440 --> 00:01:13.600
+Now that we have our equation set up, the game here is to get x by itself on one side and all the constants on the other side.
+
+00:01:13.600 --> 00:01:19.700
+This is a pretty easy in linear equations, we can just add, multiply, divide or subtract until we get x alone.
+
+00:01:19.700 --> 00:01:21.860
+Quadratics make this a bit harder.
+
+00:01:21.860 --> 00:01:27.380
+You may have learned how to solve these in school. It requires some cleverness and factoring by completing the square.
+
+00:01:27.380 --> 00:01:34.080
+Del Ferro was trying to do the same thing for his cubic equation. And through some clever substitution, he eventually found a solution.
+
+00:01:34.080 --> 00:01:42.400
+Just like the quadratic formula, Del Ferro's new formula allowed him to find the solution to cubic equations by simply plugging in values.
+
+00:01:42.400 --> 00:01:50.760
+Now, for some reason, the way mathematicians earned money in the 16th century was through challenging other mathematicians to what were basically math duels.
+
+00:01:50.760 --> 00:01:54.740
+So Del Ferro kept his new formula a secret to use in his next duel.
+
+00:01:54.740 --> 00:01:58.260
+What happens next is a bit of a long story, here's the quick version:
+
+00:01:58.260 --> 00:02:03.980
+Del Ferro kept his formula secret until he was on his deathbed, when he finally told his student Antonio Fior.
+
+00:02:03.980 --> 00:02:07.680
+Fior immediately thought he was invincible or at least invincible in a math duel
+
+00:02:07.680 --> 00:02:12.280
+and challenged a way more skilled mathematician, Fontana Tartaglia to a duel.
+
+00:02:12.280 --> 00:02:17.940
+Tartaglia had already claimed he could solve cubic equations like this, but actually he had been totally faking it.
+
+00:02:17.940 --> 00:02:23.020
+Tartaglia freaked out before the "math-off" and actually figure out how to solve these equations at the last minute
+
+00:02:23.020 --> 00:02:25.340
+and procedeed to completely dominate Fior.
+
+00:02:25.340 --> 00:02:28.800
+Tartaglia then went on to share his formula with the world!
+
+00:02:28.800 --> 00:02:32.960
+Not really, he kept it super secret so he could keep kicking butt in math duels.
+
+00:02:32.960 --> 00:02:39.320
+That is until a very talented mathematician named Cardan heard about the formula and pressured Tartaglia to share.
+
+00:02:39.320 --> 00:02:43.860
+He eventually went along but only after Cardan swore to an oath of secrecy.
+
+00:02:43.860 --> 00:02:49.480
+Fortunately for us, after Cardan came across the surviving work of the original discoverer, Del Ferro,
+
+00:02:49.480 --> 00:02:54.060
+he figured that wasn't such a big secret and published the formula in his book "Ars Magna."
+
+00:02:54.060 --> 00:02:59.820
+Cardan went on to improve his borrowed formula, even making it work for cubics that included an x² term.
+
+00:02:59.820 --> 00:03:02.400
+However, along the way, Cardan came across a problem:
+
+00:03:02.400 --> 00:03:07.560
+in a slightly different version of the equation, written as x³=cx+d,
+
+00:03:07.560 --> 00:03:10.860
+under certain values of c and d, the formula would break.
+
+00:03:10.860 --> 00:03:15.260
+Let's take the innocent-looking equation x³=15x+4.
+
+00:03:15.260 --> 00:03:20.580
+When we plug into Cardan's formula, we get a result that involves the square root of negative numbers.
+
+00:03:20.580 --> 00:03:25.660
+The square root of a negative number created enough of a problem to stop Cardan in his tracks.
+
+00:03:25.660 --> 00:03:31.960
+Square roots ask us to find a number, that when multiplied by itself, yield the number inside the root sign.
+
+00:03:31.960 --> 00:03:35.140
+The square root of 9 is 3 because 3 times 3 is 9.
+
+00:03:35.140 --> 00:03:41.920
+Importantly, the square root of 9 is also negative 3 because negative 3 times negative 3 is also positive 9.
+
+00:03:41.920 --> 00:03:46.180
+But what about the roots of negative numbers? What is the square root of negative 9?
+
+00:03:46.180 --> 00:03:50.260
+Positive 3 won't work, and neither will negative 3, so we're stuck.
+
+00:03:50.260 --> 00:03:56.620
+Cardan was stuck too, he didn't know of any numbers that when multiplied by themselves resulted in a negative.
+
+00:03:56.620 --> 00:04:00.820
+Now, this certainly wasn't the first time the square root of a negative had shown up.
+
+00:04:00.820 --> 00:04:07.620
+Usually, mathematicians would interpret this as the problem's way of saying there are no solutions, and in many cases, this is true.
+
+00:04:07.620 --> 00:04:15.300
+However, in this case, we know there's at least one solution because of the way cubics are shaped.
+
+00:04:15.300 --> 00:04:20.900
+Regardless of their coefficients, cubic functions will always cross the x-axis at least once,
+
+00:04:20.900 --> 00:04:27.100
+meaning that our equation x³=15x+4 will have at least one real solution.
+
+00:04:27.100 --> 00:04:32.800
+So what we have here is a problem that must have an answer, and the formula that has been proven to work.
+
+00:04:32.800 --> 00:04:36.300
+But when we put these together and try to solve the problem with our formula,
+
+00:04:36.300 --> 00:04:41.600
+we quickly arrive at what appears to be the impossible; the square roots of negative numbers.
+
+00:04:41.600 --> 00:04:45.800
+Sometimes when things break in math and science, it means just that; they're broken.
+
+00:04:45.800 --> 00:04:52.700
+But there are other more interesting situations in which broken mathematics gives us the keys to unlock new insights.
+
+00:04:52.700 --> 00:05:00.900
+The way in which Cardan's formula was broken turned out to be incredibly important to mathematics and science, and that's what we'll discuss next time.
+

@@ -1,0 +1,871 @@
+{
+  "id": "BaM7OCEm3G0",
+  "title": "Cross products in the light of linear transformations | Chapter 11, Essence of linear algebra",
+  "webpage_url": "https://www.youtube.com/watch?v=BaM7OCEm3G0",
+  "thumbnail": "https://i.ytimg.com/vi_webp/BaM7OCEm3G0/maxresdefault.webp",
+  "description": "Why the formula for cross products matches the geometric intuition.\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nHome page: https://www.3blue1brown.com/\n\nFor anyone who wants to understand the cross-product more deeply, this video shows how it relates to a certain linear transformation via duality.  This perspective gives a very elegant explanation of why the traditional computation of a dot product corresponds to its geometric interpretation.\n\nMinor error at 1:44, the third line of the matrix should read \"v1 * w2 - w1 * v2\"\n\n*Note, in all the computations here, I list the coordinates of the vectors as columns of a matrix, but many textbooks put them in the rows of a matrix instead.  It makes no difference for the result since the determinant is unchanged after a transpose, but given how I've framed most of this series I think it is more intuitive to go with a column-centric approach.\n\nFull series: http://3b1b.co/eola\n\nFuture series like this are funded by the community, through Patreon, where supporters get early access as the series is being produced.\nhttp://3b1b.co/support\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\nVietnamese: @ngvutuan2811\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted about new videos, subscribe, and click the bell to receive notifications (if you're into that).\n\nIf you are new to this channel and want to see more, a good place to start is this playlist: https://goo.gl/WmnCQZ\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3Blue1Brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nReddit: https://www.reddit.com/r/3Blue1Brown",
+  "duration": 790,
+  "upload_date": "20160901",
+  "view_count": 1619328,
+  "like_count": 29149,
+  "comment_count": 1500,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Computing cross product",
+      "end_time": 103
+    },
+    {
+      "start_time": 103,
+      "title": "Understanding duality",
+      "end_time": 185
+    },
+    {
+      "start_time": 185,
+      "title": "Defining the transformation",
+      "end_time": 356
+    },
+    {
+      "start_time": 356,
+      "title": "Computational perspective",
+      "end_time": 560
+    },
+    {
+      "start_time": 560,
+      "title": "Geometric perspective",
+      "end_time": 766
+    },
+    {
+      "start_time": 766,
+      "title": "Conclusion",
+      "end_time": 790
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (China)"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en-orig",
+      "name": "English (Original)"
+    },
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "zh-CN",
+      "name": "zh-CN"
+    },
+    {
+      "code": "cs",
+      "name": "cs"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pl",
+      "name": "pl"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "pt-BR",
+      "name": "pt-BR"
+    },
+    {
+      "code": "ro",
+      "name": "ro"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    },
+    {
+      "code": "ab",
+      "name": "Abkhazian"
+    },
+    {
+      "code": "aa",
+      "name": "Afar"
+    },
+    {
+      "code": "af",
+      "name": "Afrikaans"
+    },
+    {
+      "code": "ak",
+      "name": "Akan"
+    },
+    {
+      "code": "sq",
+      "name": "Albanian"
+    },
+    {
+      "code": "am",
+      "name": "Amharic"
+    },
+    {
+      "code": "hy",
+      "name": "Armenian"
+    },
+    {
+      "code": "as",
+      "name": "Assamese"
+    },
+    {
+      "code": "ay",
+      "name": "Aymara"
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "ba",
+      "name": "Bashkir"
+    },
+    {
+      "code": "eu",
+      "name": "Basque"
+    },
+    {
+      "code": "be",
+      "name": "Belarusian"
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri"
+    },
+    {
+      "code": "bs",
+      "name": "Bosnian"
+    },
+    {
+      "code": "br",
+      "name": "Breton"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "my",
+      "name": "Burmese"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan"
+    },
+    {
+      "code": "ceb",
+      "name": "Cebuano"
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)"
+    },
+    {
+      "code": "co",
+      "name": "Corsican"
+    },
+    {
+      "code": "hr",
+      "name": "Croatian"
+    },
+    {
+      "code": "da",
+      "name": "Danish"
+    },
+    {
+      "code": "dv",
+      "name": "Divehi"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "dz",
+      "name": "Dzongkha"
+    },
+    {
+      "code": "eo",
+      "name": "Esperanto"
+    },
+    {
+      "code": "et",
+      "name": "Estonian"
+    },
+    {
+      "code": "ee",
+      "name": "Ewe"
+    },
+    {
+      "code": "fo",
+      "name": "Faroese"
+    },
+    {
+      "code": "fj",
+      "name": "Fijian"
+    },
+    {
+      "code": "fil",
+      "name": "Filipino"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish"
+    },
+    {
+      "code": "gaa",
+      "name": "Ga"
+    },
+    {
+      "code": "gl",
+      "name": "Galician"
+    },
+    {
+      "code": "lg",
+      "name": "Ganda"
+    },
+    {
+      "code": "ka",
+      "name": "Georgian"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "gn",
+      "name": "Guarani"
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati"
+    },
+    {
+      "code": "ht",
+      "name": "Haitian Creole"
+    },
+    {
+      "code": "ha",
+      "name": "Hausa"
+    },
+    {
+      "code": "haw",
+      "name": "Hawaiian"
+    },
+    {
+      "code": "hmn",
+      "name": "Hmong"
+    },
+    {
+      "code": "is",
+      "name": "Icelandic"
+    },
+    {
+      "code": "ig",
+      "name": "Igbo"
+    },
+    {
+      "code": "iu",
+      "name": "Inuktitut"
+    },
+    {
+      "code": "ga",
+      "name": "Irish"
+    },
+    {
+      "code": "jv",
+      "name": "Javanese"
+    },
+    {
+      "code": "kl",
+      "name": "Kalaallisut"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada"
+    },
+    {
+      "code": "kk",
+      "name": "Kazakh"
+    },
+    {
+      "code": "kha",
+      "name": "Khasi"
+    },
+    {
+      "code": "km",
+      "name": "Khmer"
+    },
+    {
+      "code": "rw",
+      "name": "Kinyarwanda"
+    },
+    {
+      "code": "kri",
+      "name": "Krio"
+    },
+    {
+      "code": "ku",
+      "name": "Kurdish"
+    },
+    {
+      "code": "ky",
+      "name": "Kyrgyz"
+    },
+    {
+      "code": "lo",
+      "name": "Lao"
+    },
+    {
+      "code": "la",
+      "name": "Latin"
+    },
+    {
+      "code": "lv",
+      "name": "Latvian"
+    },
+    {
+      "code": "ln",
+      "name": "Lingala"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian"
+    },
+    {
+      "code": "lua",
+      "name": "Luba-Lulua"
+    },
+    {
+      "code": "luo",
+      "name": "Luo"
+    },
+    {
+      "code": "lb",
+      "name": "Luxembourgish"
+    },
+    {
+      "code": "mk",
+      "name": "Macedonian"
+    },
+    {
+      "code": "mg",
+      "name": "Malagasy"
+    },
+    {
+      "code": "ms",
+      "name": "Malay"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam"
+    },
+    {
+      "code": "mt",
+      "name": "Maltese"
+    },
+    {
+      "code": "gv",
+      "name": "Manx"
+    },
+    {
+      "code": "mi",
+      "name": "Māori"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "mn",
+      "name": "Mongolian"
+    },
+    {
+      "code": "mfe",
+      "name": "Morisyen"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali"
+    },
+    {
+      "code": "new",
+      "name": "Newari"
+    },
+    {
+      "code": "nso",
+      "name": "Northern Sotho"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian"
+    },
+    {
+      "code": "ny",
+      "name": "Nyanja"
+    },
+    {
+      "code": "oc",
+      "name": "Occitan"
+    },
+    {
+      "code": "or",
+      "name": "Odia"
+    },
+    {
+      "code": "om",
+      "name": "Oromo"
+    },
+    {
+      "code": "os",
+      "name": "Ossetic"
+    },
+    {
+      "code": "pam",
+      "name": "Pampanga"
+    },
+    {
+      "code": "ps",
+      "name": "Pashto"
+    },
+    {
+      "code": "pt-PT",
+      "name": "Portuguese (Portugal)"
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi"
+    },
+    {
+      "code": "qu",
+      "name": "Quechua"
+    },
+    {
+      "code": "rn",
+      "name": "Rundi"
+    },
+    {
+      "code": "sm",
+      "name": "Samoan"
+    },
+    {
+      "code": "sg",
+      "name": "Sango"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit"
+    },
+    {
+      "code": "gd",
+      "name": "Scottish Gaelic"
+    },
+    {
+      "code": "sr",
+      "name": "Serbian"
+    },
+    {
+      "code": "crs",
+      "name": "Seselwa Creole French"
+    },
+    {
+      "code": "sn",
+      "name": "Shona"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi"
+    },
+    {
+      "code": "si",
+      "name": "Sinhala"
+    },
+    {
+      "code": "sk",
+      "name": "Slovak"
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian"
+    },
+    {
+      "code": "so",
+      "name": "Somali"
+    },
+    {
+      "code": "st",
+      "name": "Southern Sotho"
+    },
+    {
+      "code": "su",
+      "name": "Sundanese"
+    },
+    {
+      "code": "sw",
+      "name": "Swahili"
+    },
+    {
+      "code": "ss",
+      "name": "Swati"
+    },
+    {
+      "code": "sv",
+      "name": "Swedish"
+    },
+    {
+      "code": "tg",
+      "name": "Tajik"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "tt",
+      "name": "Tatar"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "bo",
+      "name": "Tibetan"
+    },
+    {
+      "code": "ti",
+      "name": "Tigrinya"
+    },
+    {
+      "code": "to",
+      "name": "Tongan"
+    },
+    {
+      "code": "ts",
+      "name": "Tsonga"
+    },
+    {
+      "code": "tn",
+      "name": "Tswana"
+    },
+    {
+      "code": "tum",
+      "name": "Tumbuka"
+    },
+    {
+      "code": "tk",
+      "name": "Turkmen"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "ug",
+      "name": "Uyghur"
+    },
+    {
+      "code": "uz",
+      "name": "Uzbek"
+    },
+    {
+      "code": "ve",
+      "name": "Venda"
+    },
+    {
+      "code": "war",
+      "name": "Waray"
+    },
+    {
+      "code": "cy",
+      "name": "Welsh"
+    },
+    {
+      "code": "fy",
+      "name": "Western Frisian"
+    },
+    {
+      "code": "wo",
+      "name": "Wolof"
+    },
+    {
+      "code": "xh",
+      "name": "Xhosa"
+    },
+    {
+      "code": "yi",
+      "name": "Yiddish"
+    },
+    {
+      "code": "yo",
+      "name": "Yoruba"
+    },
+    {
+      "code": "zu",
+      "name": "Zulu"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=BaM7OCEm3G0",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:59:01.072Z",
+  "downloadedComments": 0
+}

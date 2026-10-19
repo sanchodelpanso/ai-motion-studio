@@ -1,0 +1,223 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:08.300 --> 00:00:10.240
+So what is this?
+
+00:00:10.240 --> 00:00:16.240
+We solve this shape back in part one and proceeded to not talk about it for like ten episodes
+
+00:00:16.980 --> 00:00:23.980
+And at this point i really wouldn't blame you if you thought this was some science-fiction designed to get you excited about doing boring algebra problems,
+
+00:00:23.980 --> 00:00:30.020
+But before we chalk this up to unnecessary special effects, let's remember where the shape came from.
+
+00:00:31.400 --> 00:00:37.960
+We began our conversation in part one with an equation that appeared to have no solution: x^2+1=0.
+
+00:00:37.960 --> 00:00:43.020
+And after all the work we've done so far you can probably see how to find the answer algebraically:
+
+00:00:43.020 --> 00:00:49.500
+subtract 1 from both sides of the equation and take the square root resulting in x equals plus or minus i, done.
+
+00:00:50.260 --> 00:00:57.640
+So that's cool, but to really make sense of out shape from part one we need to dig a little deeper and talk about functions of complex variables.
+
+00:00:58.460 --> 00:01:06.160
+The kinds of functions most of us are used to the functions of real numbers have inputs and outputs that can be visualized using a single dimension.
+
+00:01:06.160 --> 00:01:11.040
+This means all our x values that are in a single number line and so do our y values
+
+00:01:11.040 --> 00:01:15.480
+it seems pretty reasonable then that if we want to figure out how x and y are related
+
+00:01:15.980 --> 00:01:23.480
+we should put our x number line facing one way on a piece of paper and put our y number line on the same piece of paper just facing the other way.
+
+00:01:23.480 --> 00:01:28.200
+This form a two-dimensional grid known as the Cartesian Coordinate System
+
+00:01:28.200 --> 00:01:33.740
+apparently invented by Rene Descarte in the 16th century after watching flies crawl around.
+
+00:01:33.740 --> 00:01:39.660
+The Cartesian Coordinate System is a super powerful tool for understanding the relationship between two variables.
+
+00:01:40.540 --> 00:01:50.260
+The Cartesian Coordinate System is powerful because it allows us to take abstract ideas like functions and turn them into something our brains can grasp much more intuitively - shapes
+
+00:01:50.780 --> 00:01:58.080
+By giving each point on the plots very own coordinates Descarte was able to bring together the two largest areas of mathematics at the time - algebra and geometry.
+
+00:01:59.460 --> 00:02:04.820
+This greatly aided early efforts at classifying functions by Newton and others
+
+00:02:04.820 --> 00:02:10.960
+and today the Cartesian Coordinate System shows up everywhere helping us do all kinds of things like spot trends in data.
+
+00:02:11.440 --> 00:02:18.440
+So that's all fun and wonderful but the Cartesian Coordinate System does come with a disclaimer: it only works in two dimensions.
+
+00:02:18.560 --> 00:02:24.200
+This limitation becomes a real problem when we start to think about functions of complex variables.
+
+00:02:24.700 --> 00:02:30.760
+These functions taken complex numbers for their inputs and for the most part also output complex numbers.
+
+00:02:30.760 --> 00:02:34.980
+This means the numbers we put in and get out of our function and no longer fit on number lines
+
+00:02:35.500 --> 00:02:41.300
+we need two complex planes to keep track of our numbers: one for our input and one for our output.
+
+00:02:42.060 --> 00:02:49.940
+This raises an important question if when visualizing these function but we're really interested in is the connection between the input and output.
+
+00:02:49.940 --> 00:02:53.540
+How do we visualize what's happening on both planes simultaneously?
+
+00:02:54.200 --> 00:03:00.620
+We could try to fit our input and output planes together somehow as we did with our number lines for real valued functions.
+
+00:03:00.620 --> 00:03:03.280
+But we quickly run into a pretty serious issue.
+
+00:03:04.440 --> 00:03:16.740
+As you likely know the universe we live in has three spatial dimensions, so there's no way to fit the four spatial dimensions we needed to a single structure that our brains can comprehend, we simply run out of dimensions.
+
+00:03:16.740 --> 00:03:22.500
+Fortunately there are some very clever ways to see the relationship between two complex variables,
+
+00:03:22.500 --> 00:03:26.540
+but before we can get to these we need to think about the mathematics of complex functions.
+
+00:03:26.540 --> 00:03:30.960
+Even though using separate planes for our input and output is not a perfect solution,
+
+00:03:30.960 --> 00:03:33.140
+this approach can still help get us started.
+
+00:03:33.700 --> 00:03:37.840
+Let's try it out with our original function f(x)=x^2+1.
+
+00:03:37.840 --> 00:03:42.400
+Before we begin let's make a quick variable change to make things easier down the road
+
+00:03:42.400 --> 00:03:47.740
+we'll change the name of our input variable from x to z and call our output variable w.
+
+00:03:48.460 --> 00:03:51.660
+Since z and w each have a real and imaginary part,
+
+00:03:51.660 --> 00:03:54.540
+let's go one step further and give these parts names.
+
+00:03:55.080 --> 00:04:01.380
+We'll let z=x+iy, so x represents the real part of z and y represents the imaginary part.
+
+00:04:02.040 --> 00:04:04.820
+We'll also let w=u+iv.
+
+00:04:05.720 --> 00:04:14.040
+Just as we can use tables to keep track of our inputs and outputs for real valued functions we can also use tables to keep track of our inputs and outputs for complex functions.
+
+00:04:14.880 --> 00:04:20.240
+However we now need four columns to keep track of our four variables: x, y, u and v.
+
+00:04:21.420 --> 00:04:25.280
+We can now experiment with our function f(x)=z^2+1.
+
+00:04:26.200 --> 00:04:35.400
+If we plug in a complex number to our function for example z=1+i, we can do a little algebra and obtain our result: w=1+2i.
+
+00:04:36.000 --> 00:04:44.760
+Planning our inputs and outputs we see that the point 1+i on our input plane was pushed or mapped by our function to 1+2i in our output plane.
+
+00:04:45.380 --> 00:04:49.220
+Let's plug in a fet more points here and see if we can find a pattern.
+
+00:04:49.420 --> 00:04:53.180
+If we test points along a straight line in our input space
+
+00:04:53.180 --> 00:04:58.460
+we see that in our output space are straight line is transformed into a curved line, interesting.
+
+00:04:58.460 --> 00:05:02.200
+As you can imagine plug in points like this can get pretty tedious.
+
+00:05:02.800 --> 00:05:10.260
+To speed things up let's let the computer do it for us and instead of having our computer just map certain points, let's have it map all the points.
+
+00:05:10.260 --> 00:05:16.980
+We'll take advantage of the fact that the image you're seeing is just a collection of pixels that happen to be arranged on a grid.
+
+00:05:18.360 --> 00:05:26.080
+We'll use some code written in the programming language Python to move every single pixel in our input space to its proper location in the output space.
+
+00:05:26.960 --> 00:05:34.280
+To make this work we'll assign each pixel in our input video a complex number that correspongs to its location on the complex plane.
+
+00:05:35.340 --> 00:05:43.000
+We can then let our code take care of the tedious work of moving each pixel to its new location ad dictated by our function z^2+1.
+
+00:05:43.340 --> 00:05:47.180
+Our code will move points exactly as we did by hand before.
+
+00:05:47.560 --> 00:05:51.480
+If we have a blue pixel at the 1+i location on our input graph
+
+00:05:52.120 --> 00:05:59.640
+then this blue pixel will be moved to the 1+2i location on our output graph, because (1+x)=(1+2i).
+
+00:05:59.640 --> 00:06:05.060
+We saw before that our function warped a straight horizontal line into a curvy one,
+
+00:06:05.060 --> 00:06:08.560
+so it should have some interesting effects on our video.
+
+00:06:08.560 --> 00:06:12.980
+We'll include some reference markers on top of our input and output planes to keep track of our numbers,
+
+00:06:12.980 --> 00:06:15.060
+but we won't transform these pixels.
+
+00:06:15.820 --> 00:06:17.020
+All right, ready?
+
+00:06:17.020 --> 00:06:19.500
+Let's start by drawing some simple lines.
+
+00:06:19.500 --> 00:06:25.460
+A horizontal line along the positive x-axis turns out to be somethins pretty similar in our output space.
+
+00:06:25.460 --> 00:06:28.720
+But what about a line along the positive imaginary axis?
+
+00:06:29.860 --> 00:06:35.020
+This line appears to have been rotated. As we add more lines we begin to see a pattern.
+
+00:06:35.020 --> 00:06:40.360
+Our family of straight lines is turned into a family of curved lines. Cool! Right?
+
+00:06:40.940 --> 00:06:46.700
+So we found one pattern but how is this pattern explained by our function z^2+1?
+
+00:06:46.700 --> 00:06:51.260
+And more importantly, how does this fir with everything else we've learned about complex numbers?
+
+00:06:52.140 --> 00:06:56.200
+What else would be interesting to draw in our input space to test our mapping?
+
+00:06:56.900 --> 00:07:00.620
+What shape would you draw to learn more about what our function is doing?
+
+00:07:01.160 --> 00:07:03.120
+Next time more shapes.
+
+00:07:03.660 --> 00:07:26.580
+Thanks for watching!
+

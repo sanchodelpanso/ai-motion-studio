@@ -1,0 +1,307 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:00.500
+Imaginary Numbers Are Real [Part 1: Introduction]
+
+00:00:00.500 --> 00:00:04.000
+Let's say we're given the function f(x) = x^2 + 1.
+
+00:00:04.000 --> 00:00:07.500
+We can graph our function and get a nice parabola.
+
+00:00:07.500 --> 00:00:11.000
+Now let's say we want to figure out where the equation equals zero
+
+00:00:11.000 --> 00:00:13.000
+we want to find the roots.
+
+00:00:13.000 --> 00:00:17.000
+On our plot this should be where the function crosses the x-axis.
+
+00:00:17.000 --> 00:00:20.500
+As we can see, our parabola actually never crosses the x-axis,
+
+00:00:20.500 --> 00:00:26.500
+so according to our plot, there are no solutions to the equation x^2+1=0.
+
+00:00:26.500 --> 00:00:28.500
+But there's a small problem.
+
+00:00:28.500 --> 00:00:31.500
+A little over 200 years ago a smart guy named Gauss
+
+00:00:31.500 --> 00:00:35.500
+proved  that every polynomial equation of degree n
+
+00:00:35.500 --> 00:00:36.900
+has exactly n roots.
+
+00:00:36.900 --> 00:00:41.000
+Our polynomial has a highest power, or degree, of two,
+
+00:00:41.000 --> 00:00:43.000
+so we should have two roots.
+
+00:00:43.000 --> 00:00:46.000
+And Gauss' discovery is not just some random rule,
+
+00:00:46.000 --> 00:00:49.220
+today we call it the FUNDAMENTAL THEOREM OF ALGEBRA.
+
+00:00:49.220 --> 00:00:55.000
+So our plot seems to disagree with something so important it's called the FUNDAMENTAL THEOREM OF ALGEBRA,
+
+00:00:55.000 --> 00:00:57.440
+which might be a problem.
+
+00:00:57.440 --> 00:01:02.840
+What Guass is telling us here, is that there are two perfectly good values of x
+
+00:01:02.840 --> 00:01:04.840
+that we could plug into our function, and get zero out.
+
+00:01:04.840 --> 00:01:06.840
+Where could these 2 missing roots be?
+
+00:01:06.840 --> 00:01:10.400
+The short answer here is that we don't have enough numbers.
+
+00:01:10.400 --> 00:01:15.060
+We typically think of numbers existing on a 1 dimensional continuum - the number line.
+
+00:01:15.060 --> 00:01:17.060
+All our friends are here: 0, 1,
+
+00:01:17.060 --> 00:01:22.200
+negative numbers, fractions, even irrational numbers like root 2 show up.
+
+00:01:22.200 --> 00:01:24.200
+But this system is incomplete.
+
+00:01:24.200 --> 00:01:28.200
+And our missing numbers are not just further left or right,
+
+00:01:28.200 --> 00:01:30.200
+they live in a whole new dimension.
+
+00:01:30.200 --> 00:01:32.540
+Algebraically, this new dimension
+
+00:01:32.540 --> 00:01:37.600
+has everything to do with a problem that was mathematically considered impossible for over two thousand years:
+
+00:01:37.600 --> 00:01:39.600
+the square root of negative one.
+
+00:01:39.600 --> 00:01:42.600
+When we include this missing dimension in our analysis,
+
+00:01:42.600 --> 00:01:45.600
+our parabola gets way more interesting.
+
+00:01:45.600 --> 00:01:48.840
+Now that our input numbers are in their full two dimensional form,
+
+00:01:48.840 --> 00:01:52.580
+we see how our function x^2+1 really behaves.
+
+00:01:52.580 --> 00:01:55.680
+And we can now see that our function does have exactly two roots!
+
+00:01:55.680 --> 00:01:58.340
+We were just looking in the wrong dimension.
+
+00:01:58.340 --> 00:02:02.840
+So, why is this extra dimension that numbers possess not common knowledge?
+
+00:02:02.840 --> 00:02:06.200
+Part of this reason is that it has been given a terrible, terrible name.
+
+00:02:06.200 --> 00:02:09.380
+A name that suggest that these numbers aren't ever real!
+
+00:02:09.380 --> 00:02:13.660
+In fact, Gauss himself had something to say about this naming convention.
+
+00:02:13.660 --> 00:02:17.940
+ 
+
+00:02:17.940 --> 00:02:22.460
+ 
+
+00:02:22.460 --> 00:02:26.500
+ 
+
+00:02:26.500 --> 00:02:31.440
+ 
+
+00:02:31.440 --> 00:02:37.600
+So yes, this missing dimension is comprised of numbers that have been given ridiculous name imaginary.
+
+00:02:37.600 --> 00:02:41.560
+Gauss proposed these numbers should instead be given the name lateral
+
+00:02:41.560 --> 00:02:44.120
+so from here on, let's let lateral mean imaginary.
+
+00:02:44.120 --> 00:02:46.220
+To get a better handle on imaginary,
+
+00:02:46.220 --> 00:02:48.660
+I mean, lateral numbers,
+
+00:02:48.660 --> 00:02:51.600
+and really understand what's going on here,
+
+00:02:51.600 --> 00:02:54.340
+let's spend a little time thinking about numbers.
+
+00:02:54.340 --> 00:02:59.900
+Early humans really only had use for the natural numbers, that is 1, 2, 3, and so on.
+
+00:02:59.900 --> 00:03:02.920
+This makes sense because of how numbers were used.
+
+00:03:02.920 --> 00:03:06.720
+So to early humans, the number line would have just been a series of dots.
+
+00:03:06.720 --> 00:03:08.720
+As civilizations advanced,
+
+00:03:08.720 --> 00:03:11.980
+people needed answers to more sophisticated math questions –
+
+00:03:11.980 --> 00:03:13.900
+like when to plant seeds,
+
+00:03:13.900 --> 00:03:17.400
+how to divide land, and how to keep track of financial transactions.
+
+00:03:17.400 --> 00:03:19.920
+The natural numbers just weren’t cutting it anymore,
+
+00:03:19.920 --> 00:03:21.320
+so the Egyptians innovated
+
+00:03:21.320 --> 00:03:24.640
+and developed a new, high tech solution: fractions.
+
+00:03:24.640 --> 00:03:27.100
+Fractions filled in the gaps in our number line,
+
+00:03:27.100 --> 00:03:30.660
+and were basically cutting edge technology for a couple thousand years.
+
+00:03:30.660 --> 00:03:35.260
+The next big innovations to hit the number line were the number zero and negative numbers,
+
+00:03:35.260 --> 00:03:38.100
+but it took some time to get everyone on board.
+
+00:03:38.100 --> 00:03:40.920
+Since it’s not obvious what these numbers mean
+
+00:03:40.920 --> 00:03:42.780
+or how they fit into the real world,
+
+00:03:42.780 --> 00:03:44.960
+zero and negative numbers were met with skepticism,
+
+00:03:44.960 --> 00:03:47.140
+and largely avoided or ignored.
+
+00:03:47.140 --> 00:03:49.580
+Some cultures were more suspicious than others,
+
+00:03:49.580 --> 00:03:53.780
+depending largely on how people viewed the connection between mathematics and reality.
+
+00:03:53.780 --> 00:03:56.140
+And this is not all ancient history -
+
+00:03:56.140 --> 00:03:57.520
+just a few centuries ago,
+
+00:03:57.620 --> 00:04:02.600
+mathematicians would intentionally move terms around to avoid having negatives show up in equations.
+
+00:04:02.600 --> 00:04:06.460
+Suspicion of zero and negative numbers did eventually fade -
+
+00:04:06.460 --> 00:04:10.300
+partially because negatives are useful for expressing concepts like debt,
+
+00:04:10.300 --> 00:04:14.040
+but mostly because negatives just kept sneaking into mathematics.
+
+00:04:14.040 --> 00:04:17.340
+It turns out there’s just a whole lot of math you just can’t do
+
+00:04:17.420 --> 00:04:19.920
+if you don’t allow negative numbers to play.
+
+00:04:19.920 --> 00:04:24.860
+Without negatives, simple algebra problems like x + 3 = 2 have no answer.
+
+00:04:24.860 --> 00:04:26.860
+Before negatives were accepted,
+
+00:04:26.860 --> 00:04:29.120
+this problem would have no solution,
+
+00:04:29.120 --> 00:04:31.900
+just like we thought our original problem had no solution.
+
+00:04:31.900 --> 00:04:35.880
+The thing is, it’s not crazy or weird to think problems like this have no solutions –
+
+00:04:35.880 --> 00:04:38.740
+in words, this algebra problem basically says:
+
+00:04:38.740 --> 00:04:43.220
+“if I have 2 things and I take away 3, how many things do I have left?”
+
+00:04:43.220 --> 00:04:48.860
+It’s not surprising that most of the people who have lived on our planet would be suspicious of questions like this.
+
+00:04:48.860 --> 00:04:51.300
+These problems don’t make much sense.
+
+00:04:51.300 --> 00:04:55.460
+Even brilliant mathematicians of the 18th century, such as Leonard Euler,
+
+00:04:55.460 --> 00:04:57.500
+didn’t really know what to do with negatives
+
+00:04:57.500 --> 00:05:00.960
+he at one point wrote that negatives were greater than infinity.
+
+00:05:00.960 --> 00:05:02.360
+So it’s fair to say that
+
+00:05:02.360 --> 00:05:06.960
+negative and imaginary numbers raise a lot of very good, very valid questions.
+
+00:05:06.960 --> 00:05:10.460
+Like why do we require students to understand and work with numbers
+
+00:05:10.460 --> 00:05:13.880
+that eluded the greatest mathmatical minds for thousands of years?
+
+00:05:14.560 --> 00:05:18.040
+Why did we even come accept negative and imaginary numbers in the first place,
+
+00:05:18.040 --> 00:05:21.560
+when they don’t really seem connected to anything in the real world?
+
+00:05:21.560 --> 00:05:25.720
+And how do these extra numbers help explain the missing solutions to our problem?
+
+00:05:25.720 --> 00:05:28.020
+Next time, we’ll begin to address these questions
+
+00:05:28.020 --> 00:05:31.040
+by going way back to the discovery of imaginary numbers.
+

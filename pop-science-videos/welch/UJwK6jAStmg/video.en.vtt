@@ -1,0 +1,285 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.310 --> 00:00:04.370
+Last time we set up our neural network
+on paper. This time we'll implement it
+
+00:00:04.370 --> 00:00:05.930
+the programming language Python.
+
+00:00:05.930 --> 00:00:10.560
+We'll build our network as a Python class. In our init method we'll take care of
+
+00:00:10.560 --> 00:00:12.780
+instantiating important constants and variables.
+
+00:00:12.780 --> 00:00:17.500
+We'll make these values accessible
+to the whole class by placing a "self."
+
+00:00:17.510 --> 00:00:21.160
+in front each variable name. Our network has two inputs,
+
+00:00:21.160 --> 00:00:25.519
+three hidden units, and one output. These are
+examples of hyperparameters.
+
+00:00:25.519 --> 00:00:29.789
+Hyperparameters are constants that
+establish the structure and behaviour
+
+00:00:29.789 --> 00:00:31.300
+of our network. But are not
+
+00:00:31.300 --> 00:00:35.329
+updated as we train the network. Our
+learning algorithm is not capable of
+
+00:00:35.329 --> 00:00:36.170
+for example
+
+00:00:36.170 --> 00:00:38.590
+deciding that it needs another hidden unit.
+
+00:00:38.590 --> 00:00:41.940
+This is something that we must decide on
+before training.
+
+00:00:41.940 --> 00:00:45.750
+What neural networks do learn on the
+parameters, specifically in the weight
+
+00:00:45.750 --> 00:00:51.300
+on the synapses. We'll take care of moving
+our data through our network and the method called
+
+00:00:51.300 --> 00:00:54.710
+forward. Rather than pass inputs through the network one at a time
+
+00:00:54.710 --> 00:00:58.600
+we're going to use matrices to pass
+through multiple inputs at once.
+
+00:00:58.600 --> 00:01:02.760
+Doing this allows for big computational
+speed ups, especially when using tools
+
+00:01:02.760 --> 00:01:04.670
+like MATLAB or NumPy.
+
+00:01:04.670 --> 00:01:08.300
+Our input data matrix X is a dimension
+3 by 2
+
+00:01:08.300 --> 00:01:12.940
+because we have three two-dimensional
+examples. Our corresponding output data
+
+00:01:12.940 --> 00:01:17.100
+Y is a dimension 3 by 1.
+
+00:01:17.100 --> 00:01:20.950
+Each input value or element in matrix X
+needs to be multiplied by a
+
+00:01:20.950 --> 00:01:22.140
+corresponding weight
+
+00:01:22.140 --> 00:01:26.270
+and then added together with all the
+other results for each neuron.
+
+00:01:26.270 --> 00:01:30.140
+This is a complicated operation, but if
+we take the three outputs we're looking for
+
+00:01:30.579 --> 00:01:32.680
+as a single row of the matrix
+
+00:01:32.680 --> 00:01:35.610
+and place all our individual weights into a
+matrix of weights
+
+00:01:35.610 --> 00:01:39.130
+we can create the exact behavior we need
+by multiplying our
+
+00:01:39.130 --> 00:01:44.730
+input data matrix by our weight matrix. Using matrix
+multiplication allows us to pass
+
+00:01:44.730 --> 00:01:46.870
+multiple inputs through at once
+
+00:01:46.870 --> 00:01:52.090
+by simply adding rows to the matrix X. From here
+on out will refer to these matrices
+
+00:01:52.090 --> 00:01:54.840
+X, W1, and Z2
+
+00:01:54.840 --> 00:01:58.330
+where Z2 is the activity of our second layer.
+
+00:01:58.330 --> 00:02:02.920
+Notice that each entry in Z is a sum of weighted inputs to each neuron.
+
+00:02:02.920 --> 00:02:06.740
+Z is a size of three by three: one row for each example
+
+00:02:06.740 --> 00:02:10.610
+and one column for each hidden unit. We now have our first official
+
+00:02:10.610 --> 00:02:14.480
+formula: Z2 = X * W1.
+
+00:02:14.480 --> 00:02:17.940
+Matrix notation is really nice here
+because it allows us to express the
+
+00:02:17.940 --> 00:02:19.840
+complex underlying process
+
+00:02:19.840 --> 00:02:24.140
+in a single line. Now that we have the
+activities of our second layer, Z2,
+
+00:02:24.140 --> 00:02:29.050
+we need to apply the activation
+function. We'll independently apply the
+
+00:02:29.050 --> 00:02:29.959
+function to each
+
+00:02:29.959 --> 00:02:33.620
+entry in matrix Z using a Python method
+for this called sigmoid
+
+00:02:33.620 --> 00:02:37.519
+because we using a sigmoid as our
+activation function. Using NumPy is
+
+00:02:37.519 --> 00:02:38.489
+really nice here
+
+00:02:38.489 --> 00:02:42.720
+because we can pass in a scalar, vector
+or matrix. NumPy will apply the
+
+00:02:42.720 --> 00:02:43.750
+activation function
+
+00:02:43.750 --> 00:02:48.100
+element-wise and returns a result and the
+same dimensions as it was given.
+
+00:02:48.720 --> 00:02:52.160
+We now have our second formula for forward propagation
+
+00:02:52.160 --> 00:02:54.540
+Using f to denote our activation function,
+
+00:02:54.540 --> 00:02:57.840
+We can write that a2 (our second layer activity)
+
+00:02:57.960 --> 00:02:59.880
+is equal to f(Z2).
+
+00:02:59.880 --> 00:03:03.220
+a2 will be a matrix the same size as Z2.
+
+00:03:03.220 --> 00:03:04.860
+in this case 3x3
+
+00:03:06.200 --> 00:03:07.600
+To finish forward propagation
+
+00:03:07.600 --> 00:03:11.380
+we need to propagate a2 all the way to our output y-hat.
+
+00:03:11.380 --> 00:03:13.820
+We've already done the heavy lifting in our previous layer
+
+00:03:13.820 --> 00:03:15.820
+So all we have to do now is to multiply a2
+
+00:03:15.820 --> 00:03:18.600
+by our second layer weights W2
+
+00:03:18.600 --> 00:03:20.340
+and apply one more activation function.
+
+00:03:21.480 --> 00:03:23.420
+W2 is of size 3x1
+
+00:03:23.420 --> 00:03:25.420
+one weight for each synapse
+
+00:03:25.420 --> 00:03:27.420
+multiplying a2 (a 3x3)
+
+00:03:27.420 --> 00:03:29.420
+by W2, a 3x1
+
+00:03:29.420 --> 00:03:32.280
+results in a 3x1 matrix Z3
+
+00:03:32.280 --> 00:03:34.280
+(the activity of our third layer).
+
+00:03:34.280 --> 00:03:36.560
+Z3 has 3 activity values,
+
+00:03:36.560 --> 00:03:38.520
+one for each example.
+
+00:03:38.520 --> 00:03:42.200
+Last but not least we'll apply our activation function to Z3
+
+00:03:42.200 --> 00:03:44.040
+yeilding our official estimate of test scores:
+
+00:03:44.040 --> 00:03:45.000
+ŷ
+
+00:03:46.260 --> 00:03:49.640
+We need to implement our forward propagation formulas in Python.
+
+00:03:49.640 --> 00:03:53.020
+First we'll initialize our weight matrices within our __init__ method.
+
+00:03:53.300 --> 00:03:55.320
+For starting values, we'll use random numbers.
+
+00:03:56.140 --> 00:03:58.980
+We'll implement forward propagation in our Forward method
+
+00:03:58.980 --> 00:04:03.780
+using numpy built-in dot method for matrix multiplication and our own sigmoid method.
+
+00:04:04.540 --> 00:04:05.520
+And there you have it.
+
+00:04:05.520 --> 00:04:08.320
+A Python class
+capable of estimating your test score
+
+00:04:08.320 --> 00:04:11.540
+given how many hours you sleep and how
+many hours you study.
+
+00:04:11.540 --> 00:04:14.600
+We can pass in our own input data and get real output,
+
+00:04:14.600 --> 00:04:17.840
+now you may be noticing that our estimates are quite terrible.
+
+00:04:18.020 --> 00:04:20.980
+That's because we
+have not yet trained our network
+
+00:04:20.980 --> 00:04:23.320
+and that's what we're going to work on next time.
+

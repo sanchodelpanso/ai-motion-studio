@@ -1,0 +1,721 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.560
+[Submit subtitle corrections at criblate.com]
+
+00:00:02.560 --> 00:00:06.818
+Every year, more than 100 countries send six of their brightest teenagers,
+
+00:00:06.818 --> 00:00:10.558
+or the occasional prepubescent prodigy, to represent them at the
+
+00:00:10.558 --> 00:00:13.780
+International Math Olympiad, commonly known as the IMO.
+
+00:00:14.360 --> 00:00:18.307
+Considering that each country has its own elaborate system of contests leading
+
+00:00:18.307 --> 00:00:22.052
+to their choice of six representatives, the IMO stands as the culminating
+
+00:00:22.052 --> 00:00:26.100
+symbol for the surprisingly expansive and wonderful world that is contest math.
+
+00:00:26.720 --> 00:00:30.243
+The contest itself is essentially a test, split over two days,
+
+00:00:30.243 --> 00:00:33.880
+with three questions given over four and a half hours each day.
+
+00:00:34.520 --> 00:00:38.866
+The questions are all proofs, meaning you don't simply find some numerical answer,
+
+00:00:38.866 --> 00:00:43.105
+you have to discover and articulate a rigorous line of reasoning to answer each
+
+00:00:43.105 --> 00:00:47.080
+difficult question, and then each one is scored on a scale from 0 up to 7.
+
+00:00:47.900 --> 00:00:51.537
+Of interest to you and me today is the one from 2011,
+
+00:00:51.537 --> 00:00:55.380
+with 563 total participants representing 101 countries.
+
+00:00:56.260 --> 00:00:59.065
+I know what you're thinking, and the answer is yes,
+
+00:00:59.065 --> 00:01:01.320
+those do all happen to be prime numbers.
+
+00:01:01.780 --> 00:01:03.380
+But that's not why this test was interesting.
+
+00:01:03.880 --> 00:01:06.714
+Out of all these prime problem solvers, only one of them,
+
+00:01:06.714 --> 00:01:09.200
+Lisa Sauermann from Germany, got a perfect score.
+
+00:01:09.660 --> 00:01:12.445
+And the only thing standing between the next two runners
+
+00:01:12.445 --> 00:01:15.280
+up that year and a perfect score was problem number two.
+
+00:01:15.940 --> 00:01:19.901
+And this problem is beautiful, and despite evading many of the world's best
+
+00:01:19.901 --> 00:01:24.495
+mathematicians of their age, the solution is something that anyone watching this video
+
+00:01:24.495 --> 00:01:25.340
+can understand.
+
+00:01:26.360 --> 00:01:28.640
+So let's begin by reading through it carefully.
+
+00:01:29.380 --> 00:01:32.460
+Let S be a finite set of at least two points on the plane.
+
+00:01:33.480 --> 00:01:35.803
+Okay, so as you read the question it's often helpful
+
+00:01:35.803 --> 00:01:37.680
+to start drawing an example for yourself.
+
+00:01:38.360 --> 00:01:40.782
+Assume that no three points of S are collinear,
+
+00:01:40.782 --> 00:01:43.564
+in other words you never have three points lining up,
+
+00:01:43.564 --> 00:01:47.737
+so you can probably predict that the problem's going to involve drawing lines in
+
+00:01:47.737 --> 00:01:50.880
+some way that three points on one line would mess things up.
+
+00:01:51.500 --> 00:01:57.020
+A windmill is a process that starts with the line L going through a single point P in S.
+
+00:01:57.580 --> 00:02:01.159
+The line rotates clockwise around the pivot P until the first
+
+00:02:01.159 --> 00:02:04.620
+time that that line meets some other point belonging to S.
+
+00:02:05.520 --> 00:02:08.891
+And again, while reading it's helpful to draw out an example so we've
+
+00:02:08.891 --> 00:02:12.360
+got this line that's pivoting around some point until it hits another.
+
+00:02:12.880 --> 00:02:16.870
+This point, Q, takes over as the new pivot, and the line now
+
+00:02:16.870 --> 00:02:20.860
+rotates clockwise about Q until it next meets a point of S.
+
+00:02:21.180 --> 00:02:23.120
+This process continues indefinitely.
+
+00:02:24.260 --> 00:02:25.420
+Alright, that's kind of fun.
+
+00:02:25.800 --> 00:02:29.995
+We keep rotating and changing the pivot, and you can see why they call it a windmill
+
+00:02:29.995 --> 00:02:34.340
+process, and you can also see why they specified that no three points lie on one line.
+
+00:02:34.760 --> 00:02:38.740
+You wouldn't want to run into the ambiguity where you don't know which pivot to switch to.
+
+00:02:39.240 --> 00:02:41.960
+Okay, so with all this setup, what's the question?
+
+00:02:42.920 --> 00:02:48.067
+Show that we can choose a point P in S and a line L going through P such that
+
+00:02:48.067 --> 00:02:53.280
+the resulting windmill uses each point of S as a pivot infinitely many times.
+
+00:02:54.440 --> 00:02:57.926
+Alright, depending on your tolerance of puzzles for puzzle's sake,
+
+00:02:57.926 --> 00:03:01.200
+you might wonder why would anyone care about such a question?
+
+00:03:01.740 --> 00:03:03.340
+There's a very good reason, in fact.
+
+00:03:03.680 --> 00:03:06.887
+I would argue that the act of solving this will make you better at math
+
+00:03:06.887 --> 00:03:10.140
+and related fields, and I'll explain why once you've seen the solution.
+
+00:03:10.680 --> 00:03:14.540
+But certainly on the surface, it feels disconnected from other parts of math.
+
+00:03:15.120 --> 00:03:18.296
+I mean, you look at other Olympiad problems, and they often involve
+
+00:03:18.296 --> 00:03:21.140
+some function to analyze, or a numerical pattern to deduce,
+
+00:03:21.140 --> 00:03:24.600
+maybe a difficult counting setup or an elaborate geometric construction.
+
+00:03:25.160 --> 00:03:30.600
+But problem two, it's an unusually pure puzzle, and in some ways that's its charm.
+
+00:03:31.080 --> 00:03:35.113
+Proving that some initial condition will result in this windmill hitting all the points
+
+00:03:35.113 --> 00:03:39.100
+infinitely many times, well that doesn't test your knowledge of a particular theorem.
+
+00:03:39.620 --> 00:03:42.080
+It tests if you can find a clever perspective.
+
+00:03:42.900 --> 00:03:44.480
+But that blade cuts both ways.
+
+00:03:44.820 --> 00:03:47.236
+Without resting on an existing result from math,
+
+00:03:47.236 --> 00:03:50.760
+what could possibly prepare someone to study for something like this?
+
+00:03:51.320 --> 00:03:54.780
+And in fact, that brings us to the second unusual thing about this problem.
+
+00:03:55.480 --> 00:03:57.863
+Based on the results, I'm guessing that it turned out
+
+00:03:57.863 --> 00:04:00.380
+to be much harder than the contest organizers expected.
+
+00:04:00.380 --> 00:04:05.420
+You see, typically the three problems each day are supposed to get progressively harder.
+
+00:04:06.020 --> 00:04:10.420
+They're all hard, of course, it's the IMO, but problems one and four should be doable.
+
+00:04:10.880 --> 00:04:12.840
+Problems two and five, they're challenging.
+
+00:04:13.460 --> 00:04:15.840
+And problems three and six, well they can be brutal.
+
+00:04:16.680 --> 00:04:19.750
+But take a look at how many of our 563 participants
+
+00:04:19.750 --> 00:04:23.000
+that year got perfect scores on each of the problems.
+
+00:04:24.920 --> 00:04:28.080
+Only 22 of them got full marks for question number two.
+
+00:04:28.600 --> 00:04:31.529
+By contrast, 170 got a perfect score on problem five,
+
+00:04:31.529 --> 00:04:34.348
+which is supposed to be about the same difficulty,
+
+00:04:34.348 --> 00:04:38.051
+and more than twice as many got a perfect score for problem three,
+
+00:04:38.051 --> 00:04:39.820
+which is supposed to be harder.
+
+00:04:40.900 --> 00:04:44.258
+Some of you might notice that only six students got full points for problem
+
+00:04:44.258 --> 00:04:47.660
+six that year, so by some measure that was the hardest problem on the test.
+
+00:04:48.320 --> 00:04:51.661
+In fact, the way I introduced things earlier was a little disingenuous,
+
+00:04:51.661 --> 00:04:54.860
+the full data would suggest that problem six was the real clincher.
+
+00:04:55.300 --> 00:04:59.627
+But what's strange is that if you look at the results of those six students
+
+00:04:59.627 --> 00:05:04.242
+who solved this hardest problem, all of whom are clearly phenomenal world-class
+
+00:05:04.242 --> 00:05:08.280
+problem solvers, this windmill puzzle evaded five out of six of them.
+
+00:05:09.720 --> 00:05:14.045
+But again, this problem is not hard because of the background knowledge it demands,
+
+00:05:14.045 --> 00:05:15.400
+it asks only for insight.
+
+00:05:16.260 --> 00:05:18.240
+So how do you approach something like this?
+
+00:05:18.880 --> 00:05:23.062
+The first step with any puzzle is to simply play around with it and get a feel for it,
+
+00:05:23.062 --> 00:05:27.000
+and it's always good to start simple and slowly get more complicated from there.
+
+00:05:27.580 --> 00:05:31.920
+The simplest case would be two points, where the line trades off between each point.
+
+00:05:33.160 --> 00:05:34.300
+That works well enough.
+
+00:05:34.960 --> 00:05:38.580
+Adding a third point, it's pretty clear that the line will just rotate around them.
+
+00:05:40.240 --> 00:05:43.931
+It might not be entirely clear how you would phrase this as a rigorous proof yet,
+
+00:05:43.931 --> 00:05:46.300
+but right now we're just getting a feel for things.
+
+00:05:47.000 --> 00:05:48.660
+The fourth point is where it gets interesting.
+
+00:05:48.660 --> 00:05:53.509
+In some places, your windmill will go around the four points just like it did with the
+
+00:05:53.509 --> 00:05:56.272
+triangle, but if we put it inside that triangle,
+
+00:05:56.272 --> 00:05:58.640
+it looks like our windmill never hits it.
+
+00:05:59.340 --> 00:06:03.730
+Looking back at the problem, it's asking you to show that for some starting position of
+
+00:06:03.730 --> 00:06:08.120
+the line, not any position, the process will hit all the points infinitely many times.
+
+00:06:09.980 --> 00:06:12.518
+So for an example like this, if you start with the line
+
+00:06:12.518 --> 00:06:15.240
+going through that troublesome middle point, what happens?
+
+00:06:16.080 --> 00:06:17.970
+And again, at this point we're just playing around,
+
+00:06:17.970 --> 00:06:21.120
+perhaps moving your pencil among dots that you've drawn on a piece of scratch paper.
+
+00:06:21.520 --> 00:06:24.980
+You want to believe a result before you try too hard to prove it.
+
+00:06:25.720 --> 00:06:28.917
+Here you'd see that your windmill does indeed bounce off of all the
+
+00:06:28.917 --> 00:06:32.400
+points as it goes through a cycle, and it ends up back where it started.
+
+00:06:33.100 --> 00:06:36.354
+The worry you might have is that in some large sets of points,
+
+00:06:36.354 --> 00:06:40.974
+where some are kind of inside the others, you might be able to start off on the inside,
+
+00:06:40.974 --> 00:06:45.121
+but maybe something about this windmill process takes the line to the outside,
+
+00:06:45.121 --> 00:06:49.320
+where as time goes on to infinity it'll be blocked off from those inner points.
+
+00:06:51.320 --> 00:06:54.775
+If you play around, and mind you it can take some time to draw out many
+
+00:06:54.775 --> 00:06:58.133
+examples and think this through, you would notice that when the line
+
+00:06:58.133 --> 00:07:01.880
+starts off passing through the middle of the points, it tends to stay there.
+
+00:07:04.260 --> 00:07:06.620
+It never seems to venture off to the outside.
+
+00:07:09.840 --> 00:07:12.160
+But can you guarantee that this will always happen?
+
+00:07:12.860 --> 00:07:17.596
+Or rather, can you first make this idea of starting in the middle a little more rigorous,
+
+00:07:17.596 --> 00:07:21.640
+and from there prove that all the points will be hit infinitely many times?
+
+00:07:39.560 --> 00:07:44.016
+As a general problem-solving tip, whenever you have a vague idea that feels productive,
+
+00:07:44.016 --> 00:07:47.857
+you should of course find a way to be more exact about what you're saying,
+
+00:07:47.857 --> 00:07:52.159
+but preferably put numbers to it, and then see if you can ask questions about those
+
+00:07:52.159 --> 00:07:52.620
+numbers.
+
+00:07:53.260 --> 00:07:56.386
+In our example, one way to formalize this idea of a middle
+
+00:07:56.386 --> 00:07:59.620
+is to count how many points are on either side of the line.
+
+00:08:00.300 --> 00:08:04.438
+If you give the line some orientation, you can reasonably talk about a left half,
+
+00:08:04.438 --> 00:08:07.708
+say coloring all the points on the left blue, and a right half,
+
+00:08:07.708 --> 00:08:10.160
+say coloring all the points on the right brown.
+
+00:08:10.760 --> 00:08:13.456
+And what it means for a line to be in the middle is that
+
+00:08:13.456 --> 00:08:16.200
+there are as many blue points as there are brown points.
+
+00:08:17.980 --> 00:08:21.409
+For the moment, let's say that the total number of points is an odd number,
+
+00:08:21.409 --> 00:08:25.340
+and the point that the line passes through is colored white, sort of a neutral color.
+
+00:08:26.000 --> 00:08:30.378
+So for example, if there were 11 points, you would have 5 blue ones on the left,
+
+00:08:30.378 --> 00:08:34.100
+5 brown ones on the right, and the single white point as the pivot.
+
+00:08:34.680 --> 00:08:38.300
+The case with an even number of points will be similar, just slightly less symmetric.
+
+00:08:39.260 --> 00:08:41.380
+What this gives us is a new question to ask.
+
+00:08:41.840 --> 00:08:46.300
+What happens to the number of blue points and brown points as the process plays out?
+
+00:08:48.700 --> 00:08:53.900
+In the example on screen now, you might notice it's always 5 and 5, never changing.
+
+00:08:54.680 --> 00:08:58.340
+Playing around with other examples, you would find that the same is true.
+
+00:08:59.160 --> 00:09:01.476
+Take a moment to pause right now, and see if you
+
+00:09:01.476 --> 00:09:03.840
+can think through why exactly that would happen.
+
+00:09:04.140 --> 00:09:05.800
+Why would these numbers not change?
+
+00:09:19.460 --> 00:09:23.840
+Well, the key is to think through what happens as the line changes its pivot.
+
+00:09:24.560 --> 00:09:27.535
+Having given the line an orientation, we can talk reasonably
+
+00:09:27.535 --> 00:09:30.560
+about which half is above the pivot, and which one is below.
+
+00:09:31.230 --> 00:09:35.540
+If the line hits a blue point on its left, it must happen below the pivot.
+
+00:09:36.220 --> 00:09:41.032
+So then when it changes the pivot and continues rotating clockwise a bit, that old pivot,
+
+00:09:41.032 --> 00:09:45.520
+now above the new one, ends up to the left, meaning it ends up in the blue region.
+
+00:09:46.120 --> 00:09:49.008
+And entirely symmetrically, when it hits a brown point,
+
+00:09:49.008 --> 00:09:53.420
+it happens above the pivot, meaning that the old pivot ends up in the brown region.
+
+00:09:54.020 --> 00:09:58.217
+So no matter what, the number of points on a given side of the line cannot change,
+
+00:09:58.217 --> 00:10:02.260
+except for the instances where the line is passing through two points at once.
+
+00:10:02.860 --> 00:10:04.680
+When you lose a blue point, you gain a new one.
+
+00:10:04.940 --> 00:10:07.020
+When you lose a brown point, you gain a new one.
+
+00:10:07.580 --> 00:10:09.760
+And that is our key insight number one.
+
+00:10:10.640 --> 00:10:14.988
+So why would this imply that the line must hit every point infinitely many times,
+
+00:10:14.988 --> 00:10:17.940
+no matter what weird set of points you could dream up?
+
+00:10:18.940 --> 00:10:22.234
+The second key is to think about letting this process
+
+00:10:22.234 --> 00:10:25.280
+go until the line has turned 180 degrees around.
+
+00:10:25.280 --> 00:10:28.411
+What that means is that it's parallel to the starting position,
+
+00:10:28.411 --> 00:10:32.139
+and because it has to remain the case that half the points are on one side
+
+00:10:32.139 --> 00:10:35.816
+and half the points are on the other, it must be passing through the same
+
+00:10:35.816 --> 00:10:36.860
+point it started on.
+
+00:10:37.840 --> 00:10:40.864
+I mean, think about it, if it ended up on some other point,
+
+00:10:40.864 --> 00:10:43.120
+it would change the number on a given side.
+
+00:10:48.440 --> 00:10:51.685
+Additionally, since the line has rotated halfway around,
+
+00:10:51.685 --> 00:10:55.626
+everything that was blue has become brown, and everything which was
+
+00:10:55.626 --> 00:10:59.683
+brown has become blue, and the only way to change the color is if you
+
+00:10:59.683 --> 00:11:00.900
+get hit by the line.
+
+00:11:07.560 --> 00:11:11.389
+So for our odd-numbered case, that means that after a half rotation,
+
+00:11:11.389 --> 00:11:15.500
+the line is back where it started, and it's hit all of the other points.
+
+00:11:16.060 --> 00:11:20.656
+So as time goes forward, it repeats this exact set of motions over and over,
+
+00:11:20.656 --> 00:11:23.740
+hitting all of those points infinitely many times.
+
+00:11:28.320 --> 00:11:32.402
+For the case with an even number of points, we need to alter the scheme slightly,
+
+00:11:32.402 --> 00:11:33.360
+but only slightly.
+
+00:11:33.920 --> 00:11:36.923
+To make it so that the number of blues can equal the number of browns,
+
+00:11:36.923 --> 00:11:39.240
+let's say that the pivot counts now as a brown point.
+
+00:11:39.900 --> 00:11:43.975
+So to define our initial condition, we still say for a given angle of the line,
+
+00:11:43.975 --> 00:11:47.999
+select an initial point so that half of the points are blue, all on the left,
+
+00:11:47.999 --> 00:11:52.280
+and half of them are brown, now either meaning they're on the right, or the pivot.
+
+00:11:53.000 --> 00:11:56.857
+The same argument from before implies that after a 180° turn,
+
+00:11:56.857 --> 00:12:01.788
+everything has swapped colors, but this time the line will be passing through
+
+00:12:01.788 --> 00:12:07.162
+a different point after that first half turn, specifically one that used to be blue,
+
+00:12:07.162 --> 00:12:12.220
+but after another 180° it has to be passing through the one that it started on.
+
+00:12:13.400 --> 00:12:16.571
+Again, the logic is that it's parallel to its starting position,
+
+00:12:16.571 --> 00:12:18.900
+and if it was passing through any other point,
+
+00:12:18.900 --> 00:12:22.120
+the number of points on a given side would have to be different.
+
+00:12:23.080 --> 00:12:25.962
+So once more, we have a cycle which hits all of the points,
+
+00:12:25.962 --> 00:12:28.600
+and which ends in the same position where it started.
+
+00:12:29.180 --> 00:12:32.046
+This time it takes 360°, but that doesn't matter,
+
+00:12:32.046 --> 00:12:36.200
+as the cycle continues it'll hit all the points infinitely many times.
+
+00:12:40.140 --> 00:12:43.761
+Stepping back, there are two important lessons to take away from this puzzle,
+
+00:12:43.761 --> 00:12:46.300
+the first one social and the second one mathematical.
+
+00:12:47.160 --> 00:12:50.483
+Once you know this solution, and if you ponder it a bit and turn
+
+00:12:50.483 --> 00:12:53.701
+it around in your head a couple times, it's very easy to fool
+
+00:12:53.701 --> 00:12:56.920
+yourself into thinking that the problem is easier than it is.
+
+00:12:57.440 --> 00:13:01.100
+After all, of course the number of points on a given side stays constant, right?
+
+00:13:01.480 --> 00:13:02.900
+Of course that's a question you would ask.
+
+00:13:03.400 --> 00:13:05.464
+And of course when you start in the middle, every
+
+00:13:05.464 --> 00:13:07.360
+point will switch sides after a half a turn.
+
+00:13:08.460 --> 00:13:13.047
+But the advantage of this problem coming from the IMO is that we don't have to rest on
+
+00:13:13.047 --> 00:13:17.260
+subjective statements, we have the data to show it's a genuinely hard problem,
+
+00:13:17.260 --> 00:13:21.900
+in that it evaded many of the world's best students who are demonstrably able to solve
+
+00:13:21.900 --> 00:13:22.700
+hard problems.
+
+00:13:23.560 --> 00:13:25.968
+In math, it's extremely hard to empathize with
+
+00:13:25.968 --> 00:13:28.480
+what it feels like to not understand something.
+
+00:13:28.960 --> 00:13:32.803
+I was discussing this video with a former coworker of mine from Khan Academy,
+
+00:13:32.803 --> 00:13:35.498
+who worked a lot with people creating math exercises,
+
+00:13:35.498 --> 00:13:39.740
+and he pointed out that across a wide variety of contributors, there's one constant.
+
+00:13:40.370 --> 00:13:43.540
+Nobody is able to tell how difficult their exercises are.
+
+00:13:44.080 --> 00:13:47.400
+Knowing when math is hard is way harder than the math itself.
+
+00:13:48.040 --> 00:13:50.265
+This is important to keep in mind when teaching,
+
+00:13:50.265 --> 00:13:53.140
+but it's equally important to keep in mind when being taught.
+
+00:13:54.800 --> 00:13:59.486
+On our windmill puzzle, even if counting the number of points on one side seems
+
+00:13:59.486 --> 00:14:04.171
+obvious in hindsight, you have to ask, given the vast space of possible things
+
+00:14:04.171 --> 00:14:08.560
+you might consider, Why would anyone's mind turn to that particular idea?
+
+00:14:09.980 --> 00:14:11.800
+This brings us to the mathematical takeaway.
+
+00:14:12.440 --> 00:14:16.150
+What ultimately led to the solution was finding something about the
+
+00:14:16.150 --> 00:14:19.860
+complex system which stays constant during this chaotic unfolding.
+
+00:14:20.840 --> 00:14:24.080
+This is a ubiquitous theme through math, and especially through physics.
+
+00:14:24.340 --> 00:14:26.580
+We're finding what's called an invariant.
+
+00:14:27.240 --> 00:14:30.220
+Topologists do this when they count the number of holes in a surface.
+
+00:14:30.780 --> 00:14:34.198
+Physicists do this when they define the ideas of energy and momentum,
+
+00:14:34.198 --> 00:14:38.160
+or in special relativity when they define more abstract ideas like proper time.
+
+00:14:38.940 --> 00:14:42.887
+As a student, it's easy to take for granted the definitions handed down to you,
+
+00:14:42.887 --> 00:14:46.484
+but the more puzzles you solve where the insight involves an invariant,
+
+00:14:46.484 --> 00:14:50.730
+the more you come to appreciate that each one of these definitions was once a clever
+
+00:14:50.730 --> 00:14:51.280
+discovery.
+
+00:14:53.880 --> 00:14:57.471
+Terence Tao, one of the greatest modern mathematicians and the world's
+
+00:14:57.471 --> 00:15:01.114
+youngest IMO medalist, wrote that mathematical problems or puzzles are
+
+00:15:01.114 --> 00:15:05.218
+important to real mathematics, like solving real-life problems, just as fables,
+
+00:15:05.218 --> 00:15:09.220
+stories, and anecdotes are important to the young in understanding real life.
+
+00:15:09.940 --> 00:15:13.250
+Sure, these kinds of puzzles are contrived, but they carry lessons
+
+00:15:13.250 --> 00:15:16.660
+relevant to useful problems you may actually need to solve one day.
+
+00:15:17.380 --> 00:15:20.750
+Maybe it seems silly to liken this windmill puzzle to a fairy tale,
+
+00:15:20.750 --> 00:15:24.924
+a mathematical Aesop summarizing that the moral of the story is to seek quantities
+
+00:15:24.924 --> 00:15:25.980
+which stay constant.
+
+00:15:26.460 --> 00:15:30.870
+But some of you watching this will one day face a problem where finding an invariant
+
+00:15:30.870 --> 00:15:34.965
+reveals a slick solution, and you might even look like a genius for doing so.
+
+00:15:34.965 --> 00:15:39.480
+If a made-up windmill prepares you for a real problem, who cares that it's a fiction?
+

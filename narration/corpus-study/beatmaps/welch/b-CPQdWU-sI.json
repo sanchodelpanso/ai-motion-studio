@@ -1,0 +1,141 @@
+{
+ "id": "b-CPQdWU-sI",
+ "channel": "welch",
+ "title": "How to Science [Part 3: Experiments]",
+ "premise": "Scientific laws are discovered by first observing data to form a specific mathematical guess, then testing the exact numerical predictions of that guess against new experimental conditions.",
+ "central_question": "How could anyone in the 1600s measure a string vibrating too fast to see, and what is the mathematical rule connecting a string's length to its frequency?",
+ "hook": {
+  "type": "historical_moment",
+  "description": "The narrator picks up a cliffhanger from the previous episode, asking how seventeenth-century scientist Marin Mersenne accomplished what Galileo declared impossible: measuring the vibration speed of a string.",
+  "seconds_to_central_question": 10,
+  "why_it_works": "Pitting two historical thinkers against each other over an 'impossible' physical limitation creates an immediate engineering puzzle that begs for a clever workaround."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Reintroduces the historical puzzle of how Marin Mersenne measured string frequency despite Galileo believing it was impossible.",
+   "technique": "Frames a scientific milestone as an impossible feat overcome by an underdog contemporary."
+  },
+  {
+   "start": "00:13",
+   "role": "mechanism",
+   "summary": "Explains seventeenth-century timekeeping by showing how a two-person team could compare string vibrations against the steady one-second swings of a meter-long pendulum.",
+   "technique": "Uses a concrete, relatable thought experiment ('you and a friend') with simple toy numbers (8 swings to 16 vibrations) before introducing the fatal flaw."
+  },
+  {
+   "start": "01:12",
+   "role": "complication",
+   "summary": "Points out that while the pendulum ratio method works on paper, a real musical string blurs past the human eye far too rapidly to count.",
+   "technique": "Concedes the theoretical validity of the naive solution only to crash it into a practical physical constraint."
+  },
+  {
+   "start": "01:22",
+   "role": "reveal",
+   "summary": "Reveals that Mersenne bypassed the speed limit of human vision by scaling up the apparatus—stretching strings over a hundred feet long until they oscillated slowly enough to count by eye.",
+   "technique": "Delivers a satisfyingly extreme physical workaround that resolves the opening historical puzzle."
+  },
+  {
+   "start": "02:02",
+   "role": "setup",
+   "summary": "Transitions from historical recreation to a modern lab setup, substituting Mersenne's hundred-foot strings with a high-speed camera to slow down time instead of space.",
+   "technique": "Draws a direct functional equivalence between a clever historical hack and modern technology to pivot from history into live experimentation."
+  },
+  {
+   "start": "02:27",
+   "role": "question",
+   "summary": "Pivots to the main scientific inquiry: finding the exact mathematical relationship between a string's length and its vibration frequency.",
+   "technique": "Uses the resolved historical apparatus as the launchpad for a deeper theoretical question."
+  },
+  {
+   "start": "02:39",
+   "role": "misconception",
+   "summary": "Addresses the suspicion that Galileo's habit of 'guessing the answer first' sounds unscientific, then cuts to archival footage of Richard Feynman lecturing on how laws are found.",
+   "technique": "Validates a counterintuitive truth about the scientific method by deploying a beloved authority figure who speaks with blunt, disarming candor."
+  },
+  {
+   "start": "03:35",
+   "role": "demonstration",
+   "summary": "Runs three trials at fixed tension using the high-speed camera, measuring frequencies at 40 cm (~122 Hz), doubled to 80 cm (~65 Hz), and halved to 20 cm (~245 Hz).",
+   "technique": "Chooses clean, doubling-and-halving input values so the inverse mathematical pattern jumps out to the viewer without needing to be stated."
+  },
+  {
+   "start": "04:39",
+   "role": "complication",
+   "summary": "Challenges the viewer to formulate the rule, then raises the stakes by changing the string tension to 3,200 grams and giving a single baseline reading (174 Hz at 40 cm) for next episode's test.",
+   "technique": "Withholds the final equation and sets up a new experimental boundary condition so the viewer must actively apply their hypothesis."
+  },
+  {
+   "start": "05:45",
+   "role": "outro",
+   "summary": "Hands the investigation over to the audience, asking them to predict the frequencies at 80, 50, and 20 centimeters using the downloadable dataset.",
+   "technique": "Replaces a standard passive conclusion with an interactive homework cliffhanger that turns viewers into participants."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did Marin Mersenne count vibrations that were too fast for the human eye to see? (Planted at 00:00, intensified at 01:12, paid off at 01:22)",
+  "Why is 'guessing the answer first' actually considered rigorous science? (Planted at 02:39, paid off via the Feynman clip at 02:51)",
+  "What is the exact mathematical rule linking string length to frequency, and what frequencies will it predict at 3,200g tension for 80, 50, and 20 cm? (Planted at 02:27 and 04:39, intentionally left open for the next episode)"
+ ],
+ "analogies": [
+  {
+   "concept": "Using a high-speed camera to measure rapid oscillations",
+   "analogy": "Mersenne's 100-foot scale-model strings",
+   "how_it_is_used": "Used as a functional bridge: slows down motion in time (camera) just as Mersenne slowed down motion in space (giant strings), linking seventeenth-century ingenuity to the narrator's tabletop rig."
+  }
+ ],
+ "misconceptions": [
+  "Scientists discover laws strictly by inductive derivation rather than guessing first — confronted by introducing Galileo's guessing approach as seemingly unscientific, then playing Richard Feynman's famous lecture explaining that science always starts with a guess followed by computing consequences."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The 'In Theory vs. In Practice' Pivot",
+   "how": "Builds a completely logical, easy-to-follow procedure (counting pendulum swings against string vibrations with a friend) and only after the viewer buys into the math points out the glaring physical obstacle (the string is a blur)."
+  },
+  {
+   "move": "Authority Cutaway for Methodological Permission",
+   "how": "Instead of lecturing on epistemology himself, the narrator hands the microphone to archival footage of Richard Feynman, using the audience's laughter in the clip to normalize the idea that scientists 'just guess.'"
+  },
+  {
+   "move": "Noisy Real-World Data Reveal",
+   "how": "Gives actual experimental readings (122 Hz, 65 Hz, 245 Hz) rather than sanitized textbook numbers (120, 60, 240), forcing the viewer to see the ideal inverse proportion hidden inside slightly messy empirical measurements."
+  },
+  {
+   "move": "Participatory Cliffhanger",
+   "how": "Ends the episode mid-experiment by providing one calibration data point at a new tension and asking the viewer to calculate three specific test values before watching Part 4."
+  }
+ ],
+ "voice": {
+  "person": "Collaborative first-person plural ('we', 'let's', 'our') during investigation, shifting to direct second-person ('you', 'your friend', 'your guess') when walking through thought experiments or assigning the final challenge.",
+  "tone": "Curious, methodical, inviting, and encouragingly pedagogical.",
+  "sentence_style": "Moderate-length, conversational sentences built around conditional 'if/then' reasoning and transition phrases ('Now...', 'So if...', 'Let's see...'), punctuated by direct questions at structural turns.",
+  "humor": "Light and dry; remarks understatedly on Mersenne's 'ridiculously long strings' and lets the comedic timing in Feynman's archival clip ('don't laugh, that's what's really true') carry the levity.",
+  "signature_habits": [
+   "Framing transitions with collaborative invitations ('Let's see if we can...', 'Now let's do some science')",
+   "Stepping through arithmetic out loud with simple round ratios before showing real experimental measurements",
+   "Repeatedly anchoring modern lab steps back to historical predecessors ('Mersenne-inspired experimental setup', 'start where Galileo did')"
+  ]
+ },
+ "visual_dependence": "Medium; the narration states all measurements and physical setups explicitly in words, though it relies on visuals for the archival Feynman lecture and presumably shows slow-motion string oscillations and a tabletop tension-and-length rig during the data collection segments.",
+ "numbers_and_evidence": "Introduces a toy ratio first (1-meter pendulum, 1-second swing, 8 swings to 16 vibrations = 2 Hz) to teach the math, cites a historical extreme ('over a hundred feet'), quotes Nobel laureate Richard Feynman via primary video footage, and presents real, slightly imperfect lab measurements (40 cm -> 122 Hz, 80 cm -> 65 Hz, 20 cm -> 245 Hz; then 3,200 g tension at 40 cm -> 174 Hz) with a downloadable PDF for full data.",
+ "ending": {
+  "type": "open_question",
+  "description": "The narrator refuses to state the law connecting length and frequency, instead giving the viewer a new baseline measurement at higher tension, asking them to predict the outcomes for three new lengths, and pointing them to a downloadable PDF dataset."
+ },
+ "transferable_lessons": [
+  "Explain measurement techniques with a 'toy number' thought experiment first (e.g., 8 pendulum swings to 16 vibrations) so the audience masters the logic before seeing messy real-world figures.",
+  "Build a naive solution that works on paper, let the viewer agree with it, and then crash it into a single physical constraint to make the historical workaround feel ingenious.",
+  "When a core concept sounds counterintuitive or 'wrong' (like guessing in science), cut to an undeniable primary-source authority who states it bluntly rather than defending it yourself.",
+  "Present real, slightly noisy experimental numbers (like 65 Hz and 122 Hz instead of 60 and 120) while varying inputs by clean factors of two so the viewer experiences the thrill of spotting the ideal law inside real data.",
+  "Turn a multi-part series into an active lab by ending an episode after collecting the baseline data and challenging the audience to compute the predictions for the next video's test."
+ ],
+ "weaknesses": [
+  "The closing call-to-action repeats the prompt ('what's your guess, what do you think the connection is') almost verbatim from a minute earlier, making the final 45 seconds feel slightly repetitive.",
+  "Viewers who just want the physics explanation within a single self-contained video may feel frustrated that the simple inverse relationship (frequency is inversely proportional to length) is withheld until the next episode."
+ ],
+ "key_lines": [
+  "the vibrating string moves back and forth way too quickly",
+  "so how did Merson solve this problem he built a scale model",
+  "first we guess it"
+ ]
+}

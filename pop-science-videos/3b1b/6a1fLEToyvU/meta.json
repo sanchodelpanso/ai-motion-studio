@@ -1,0 +1,243 @@
+{
+  "id": "6a1fLEToyvU",
+  "title": "25 Math explainers you may enjoy | SoME3 results",
+  "webpage_url": "https://www.youtube.com/watch?v=6a1fLEToyvU",
+  "thumbnail": "https://i.ytimg.com/vi/6a1fLEToyvU/maxresdefault.jpg",
+  "description": "Playlist of all entries: https://www.youtube.com/playlist?list=PLnQX-jgAF5pQS2GUFCsatSyZkSH7e8UM8\nAll non-video entries: https://some.3b1b.co/non-videos\nThank you to Jane Street, both for funding the event, and providing eager and able guest judges to the final stages of the process.\n\nOrganization and logistics were handled by James Schloss, aka @LeiosLabs \n\nWeb development by Frédéric Crozatier\n\n0:00 - The event\n1:34 - Pixel Art Anti-aliasing\n2:26 - The Enola Gay\n3:40 - Pitch shifter\n4:14 - Cayley Graphs\n4:51 - Longest Increasing Subsequence\n5:49 - Matrix Arcade\n6:37 - Watching Neural Networks Learn\n7:18 - Functions are vectors\n7:38 - The art of linear programming\n8:13 - Backburner problems\n9:24 - Affording a planet\n9:56 - When can’t math be generalized\n10:49 - Rotation + Translation = Rotation\n11:33 - Rethinking the real line\n12:16 - Egyptian volumes\n13:05 - A circular motion quirk\n13:40 - Minimal surfaces\n14:47 - Computing logs\n15:19 - Mediants\n16:17 - The shadow game\n16:43 - Chasing Fixed Points\n17:24 - Representing numbers\n18:11 - Mirror ball\n18:34 - String art\n19:36 - Infinity\n20:52 - Thanks\n\n------------------\n\nThese animations on this channel largely made using a custom Python library, manim.  See the FAQ comments here:\nhttps://3b1b.co/faq#manim\nhttps://github.com/3b1b/manim\nhttps://github.com/ManimCommunity/manim/\n\nAll code for specific videos is visible here:\nhttps://github.com/3b1b/videos/\n\nThe music is by Vincent Rubinetti.\nhttps://www.vincentrubinetti.com\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate. If you're reading the bottom of a video description, I'm guessing you're more interested than the average viewer in lessons here. It would mean a lot to me if you chose to stay up to date on new ones, either by subscribing here on YouTube or otherwise following on whichever platform below you check most regularly.\n\nMailing list: https://3blue1brown.substack.com\nTwitter: https://twitter.com/3blue1brown\nInstagram: https://www.instagram.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nPatreon: https://patreon.com/3blue1brown\nWebsite: https://www.3blue1brown.com",
+  "duration": 1332,
+  "upload_date": "20231007",
+  "view_count": 647477,
+  "like_count": 25593,
+  "comment_count": 468,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "The event",
+      "end_time": 94
+    },
+    {
+      "start_time": 94,
+      "title": "Pixel Art Anti-aliasing",
+      "end_time": 146
+    },
+    {
+      "start_time": 146,
+      "title": "The Enola Gay",
+      "end_time": 220
+    },
+    {
+      "start_time": 220,
+      "title": "Pitch shifter",
+      "end_time": 254
+    },
+    {
+      "start_time": 254,
+      "title": "Cayley Graphs",
+      "end_time": 291
+    },
+    {
+      "start_time": 291,
+      "title": "Longest Increasing Subsequence",
+      "end_time": 349
+    },
+    {
+      "start_time": 349,
+      "title": "Matrix Arcade",
+      "end_time": 397
+    },
+    {
+      "start_time": 397,
+      "title": "Watching Neural Networks Learn",
+      "end_time": 438
+    },
+    {
+      "start_time": 438,
+      "title": "Functions are vectors",
+      "end_time": 458
+    },
+    {
+      "start_time": 458,
+      "title": "The art of linear programming",
+      "end_time": 493
+    },
+    {
+      "start_time": 493,
+      "title": "Backburner problems",
+      "end_time": 564
+    },
+    {
+      "start_time": 564,
+      "title": "Affording a planet",
+      "end_time": 596
+    },
+    {
+      "start_time": 596,
+      "title": "When can’t math be generalized",
+      "end_time": 649
+    },
+    {
+      "start_time": 649,
+      "title": "Rotation + Translation = Rotation",
+      "end_time": 693
+    },
+    {
+      "start_time": 693,
+      "title": "Rethinking the real line",
+      "end_time": 736
+    },
+    {
+      "start_time": 736,
+      "title": "Egyptian volumes",
+      "end_time": 785
+    },
+    {
+      "start_time": 785,
+      "title": "A circular motion quirk",
+      "end_time": 820
+    },
+    {
+      "start_time": 820,
+      "title": "Minimal surfaces",
+      "end_time": 887
+    },
+    {
+      "start_time": 887,
+      "title": "Computing logs",
+      "end_time": 919
+    },
+    {
+      "start_time": 919,
+      "title": "Mediants",
+      "end_time": 977
+    },
+    {
+      "start_time": 977,
+      "title": "The shadow game",
+      "end_time": 1003
+    },
+    {
+      "start_time": 1003,
+      "title": "Chasing Fixed Points",
+      "end_time": 1044
+    },
+    {
+      "start_time": 1044,
+      "title": "Representing numbers",
+      "end_time": 1091
+    },
+    {
+      "start_time": 1091,
+      "title": "Mirror ball",
+      "end_time": 1114
+    },
+    {
+      "start_time": 1114,
+      "title": "String art",
+      "end_time": 1176
+    },
+    {
+      "start_time": 1176,
+      "title": "Infinity",
+      "end_time": 1252
+    },
+    {
+      "start_time": 1252,
+      "title": "Thanks",
+      "end_time": 1332
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "en",
+      "name": "English"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en",
+      "name": "en"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=6a1fLEToyvU",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:39:14.173Z",
+  "downloadedComments": 0
+}

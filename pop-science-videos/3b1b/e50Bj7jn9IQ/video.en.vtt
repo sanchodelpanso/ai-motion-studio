@@ -1,0 +1,619 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.922
+This is a video for anyone who already knows what eigenvalues and eigenvectors are,
+
+00:00:03.922 --> 00:00:07.560
+and who might enjoy a quick way to compute them in the case of 2x2 matrices.
+
+00:00:08.580 --> 00:00:11.953
+If you're unfamiliar with eigenvalues, go ahead and take a look at this video here,
+
+00:00:11.953 --> 00:00:13.700
+which is actually meant to introduce them.
+
+00:00:14.680 --> 00:00:17.344
+You can skip ahead if all you want to do is see the trick,
+
+00:00:17.344 --> 00:00:20.100
+but if possible I'd like you to rediscover it for yourself.
+
+00:00:20.580 --> 00:00:22.380
+So for that, let's lay out a little background.
+
+00:00:23.260 --> 00:00:26.902
+As a quick reminder, if the effect of a linear transformation on a
+
+00:00:26.902 --> 00:00:29.937
+given vector is to scale that vector by some constant,
+
+00:00:29.937 --> 00:00:32.641
+we call it an eigenvector of the transformation,
+
+00:00:32.641 --> 00:00:36.503
+and we call the relevant scaling factor the corresponding eigenvalue,
+
+00:00:36.503 --> 00:00:38.600
+often denoted with the letter lambda.
+
+00:00:39.840 --> 00:00:44.444
+When you write this as an equation, and you rearrange a little bit,
+
+00:00:44.444 --> 00:00:49.530
+what you see is that if the number lambda is an eigenvalue of a matrix A,
+
+00:00:49.530 --> 00:00:55.165
+then the matrix A minus lambda times the identity must send some non-zero vector,
+
+00:00:55.165 --> 00:00:59.151
+namely the corresponding eigenvector, to the zero vector,
+
+00:00:59.151 --> 00:01:04.580
+which in turn means that the determinant of this modified matrix must be zero.
+
+00:01:06.120 --> 00:01:08.766
+Okay, that's all a little bit of a mouthful to say, but again,
+
+00:01:08.766 --> 00:01:11.540
+I'm assuming that all of this is review for any of you watching.
+
+00:01:12.820 --> 00:01:17.241
+So, the usual way to compute eigenvalues, how I used to do it and how I believe
+
+00:01:17.241 --> 00:01:21.439
+most students are taught to carry it out, is to subtract the unknown value
+
+00:01:21.439 --> 00:01:25.860
+lambda off the diagonals, and then solve for the determinant is equal to zero.
+
+00:01:27.760 --> 00:01:32.187
+Doing this always involves a few extra steps to expand out and simplify to get a clean
+
+00:01:32.187 --> 00:01:36.460
+quadratic polynomial, what's known as the characteristic polynomial of the matrix.
+
+00:01:37.360 --> 00:01:39.873
+The eigenvalues are the roots of this polynomial,
+
+00:01:39.873 --> 00:01:42.796
+so to find them you have to apply the quadratic formula,
+
+00:01:42.796 --> 00:01:46.540
+which itself typically requires one or two more steps of simplification.
+
+00:01:47.760 --> 00:01:51.633
+Honestly, the process isn't terrible, but at least for two by two matrices,
+
+00:01:51.633 --> 00:01:54.680
+there is a much more direct way you can get at the answer.
+
+00:01:55.400 --> 00:01:57.819
+And if you want to rediscover this trick, there's only three
+
+00:01:57.819 --> 00:02:00.400
+relevant facts you need to know, each of which is worth knowing
+
+00:02:00.400 --> 00:02:02.900
+in its own right and can help you with other problem solving.
+
+00:02:03.820 --> 00:02:08.592
+Number one, the trace of a matrix, which is the sum of these two diagonal entries,
+
+00:02:08.592 --> 00:02:10.920
+is equal to the sum of the eigenvalues.
+
+00:02:11.700 --> 00:02:14.673
+Or, another way to phrase it, more useful for our purposes,
+
+00:02:14.673 --> 00:02:18.553
+is that the mean of the two eigenvalues is the same as the mean of these two
+
+00:02:18.553 --> 00:02:19.460
+diagonal entries.
+
+00:02:21.000 --> 00:02:25.579
+Number two, the determinant of a matrix, our usual ad-bc formula,
+
+00:02:25.579 --> 00:02:28.960
+is equal to the product of the two eigenvalues.
+
+00:02:30.060 --> 00:02:33.927
+And this should kind of make sense if you understand that eigenvalues describe
+
+00:02:33.927 --> 00:02:37.100
+how much an operator stretches space in a particular direction,
+
+00:02:37.100 --> 00:02:41.165
+and that the determinant describes how much an operator scales areas, or volumes,
+
+00:02:41.165 --> 00:02:41.760
+as a whole.
+
+00:02:42.800 --> 00:02:45.937
+Now before getting to the third fact, notice how you can essentially read
+
+00:02:45.937 --> 00:02:49.160
+these first two values out of the matrix without really writing much down.
+
+00:02:49.760 --> 00:02:51.320
+Take this matrix here as an example.
+
+00:02:51.820 --> 00:02:54.487
+Straight away, you can know that the mean of the
+
+00:02:54.487 --> 00:02:57.820
+eigenvalues is the same as the mean of 8 and 6, which is 7.
+
+00:02:59.580 --> 00:03:03.195
+Likewise, most linear algebra students are pretty well practiced at
+
+00:03:03.195 --> 00:03:07.080
+finding the determinant, which in this case works out to be 48 minus 8.
+
+00:03:08.240 --> 00:03:11.700
+So right away, you know that the product of the two eigenvalues is 40.
+
+00:03:12.780 --> 00:03:16.639
+Now take a moment to see if you can derive what will be our third relevant fact,
+
+00:03:16.639 --> 00:03:19.437
+which is how you can quickly recover two numbers when you
+
+00:03:19.437 --> 00:03:21.560
+know their mean and you know their product.
+
+00:03:22.460 --> 00:03:23.720
+Here, let's focus on this example.
+
+00:03:24.200 --> 00:03:27.933
+You know that the two values are evenly spaced around the number 7,
+
+00:03:27.933 --> 00:03:32.780
+so they look like 7 plus or minus something, let's call that something d for distance.
+
+00:03:33.560 --> 00:03:36.380
+You also know that the product of these two numbers is 40.
+
+00:03:38.600 --> 00:03:41.670
+Now to find d, notice that this product expands really nicely,
+
+00:03:41.670 --> 00:03:43.700
+it works out as a difference of squares.
+
+00:03:44.560 --> 00:03:46.860
+So from there, you can find d.
+
+00:03:48.200 --> 00:03:53.400
+d squared is 7 squared minus 40, or 9, which means that d itself is 3.
+
+00:03:56.380 --> 00:04:01.100
+In other words, the two values for this very specific example work out to be 4 and 10.
+
+00:04:01.680 --> 00:04:05.562
+But our goal is a quick trick, and you wouldn't want to think through this each time,
+
+00:04:05.562 --> 00:04:08.120
+so let's wrap up what we just did in a general formula.
+
+00:04:08.640 --> 00:04:12.508
+For any mean m and product p, the distance squared
+
+00:04:12.508 --> 00:04:15.680
+is always going to be m squared minus p.
+
+00:04:17.560 --> 00:04:21.233
+This gives the third key fact, which is that when two numbers
+
+00:04:21.233 --> 00:04:25.027
+have a mean m and a product p, you can write those two numbers
+
+00:04:25.027 --> 00:04:28.460
+as m plus or minus the square root of m squared minus p.
+
+00:04:30.100 --> 00:04:33.373
+This is decently fast to re-derive on the fly if you ever forget it,
+
+00:04:33.373 --> 00:04:37.080
+and it's essentially just a rephrasing of the difference of squares formula.
+
+00:04:37.860 --> 00:04:41.220
+But even still, it's a fact that's worth memorizing so it's at the tip of your fingers.
+
+00:04:41.220 --> 00:04:44.173
+In fact, my friend Tim from the channel A Capella Science wrote us a nice quick jingle to
+
+00:04:44.173 --> 00:04:47.160
+make it a little bit more memorable: "m plus or minus squared root of m squared minus p".
+
+00:04:51.900 --> 00:04:57.620
+Let me show you how this works, say for the matrix ((3, 1), (4, 1)).
+
+00:04:58.100 --> 00:04:59.974
+You start by bringing to mind the formula, maybe stating it all in
+
+00:04:59.974 --> 00:05:01.820
+your head ("m plus or minus squared root of m squared minus p").
+
+00:05:06.200 --> 00:05:11.620
+But when you write it down, you fill in the appropriate values for m and p as you go.
+
+00:05:12.340 --> 00:05:17.091
+So in this example, the mean of the eigenvalues is the same as the mean of 3 and 1,
+
+00:05:17.091 --> 00:05:20.639
+which is 2, so the thing you start writing is 2 plus or minus
+
+00:05:20.639 --> 00:05:22.700
+the square root of 2 squared minus.
+
+00:05:23.540 --> 00:05:27.164
+Then the product of the eigenvalues is the determinant,
+
+00:05:27.164 --> 00:05:31.578
+which in this example is 3 times 1 minus 1 times 4, or negative 1,
+
+00:05:31.578 --> 00:05:36.717
+so that's the final thing you fill in, which means the eigenvalues are 2 plus
+
+00:05:36.717 --> 00:05:38.760
+or minus the square root of 5.
+
+00:05:40.300 --> 00:05:43.804
+You might recognize that this is the same matrix I was using at the beginning,
+
+00:05:43.804 --> 00:05:46.500
+but notice how much more directly we can get at the answer.
+
+00:05:48.140 --> 00:05:49.180
+Here, try another one.
+
+00:05:49.440 --> 00:05:54.480
+This time, the mean of the eigenvalues is the same as the mean of 2 and 8, which is 5.
+
+00:05:55.100 --> 00:05:57.116
+So again, you start writing out the formula, but this time writing 5
+
+00:05:57.116 --> 00:05:59.220
+in place of m ("m plus or minus squared root of m squared minus ...").
+
+00:06:02.980 --> 00:06:08.300
+And then the determinant is 2 times 8 minus 7 times 1, or 9 ("... p").
+
+00:06:09.520 --> 00:06:15.333
+So in this example, the eigenvalues look like 5 plus or minus the square root of 16,
+
+00:06:15.333 --> 00:06:18.240
+which simplifies even further as 9 and 1.
+
+00:06:19.420 --> 00:06:21.872
+You see what I mean about how you can basically just start
+
+00:06:21.872 --> 00:06:24.620
+writing down the eigenvalues while you're staring at the matrix?
+
+00:06:25.280 --> 00:06:28.160
+It's typically just the tiniest bit of simplification at the end.
+
+00:06:29.060 --> 00:06:32.368
+Honestly, I've found myself using this trick a lot when I'm sketching quick
+
+00:06:32.368 --> 00:06:35.720
+notes related to linear algebra and want to use small matrices as examples.
+
+00:06:36.180 --> 00:06:38.567
+I've been working on a video about matrix exponents,
+
+00:06:38.567 --> 00:06:41.643
+where eigenvalues pop up a lot, and I realize it's just very handy
+
+00:06:41.643 --> 00:06:44.810
+if students can read out the eigenvalues from small examples without
+
+00:06:44.810 --> 00:06:48.620
+losing the main line of thought by getting bogged down in a different calculation.
+
+00:06:49.740 --> 00:06:53.393
+As another fun example, take a look at this set of three different matrices,
+
+00:06:53.393 --> 00:06:55.460
+which comes up a lot in quantum mechanics.
+
+00:06:55.760 --> 00:06:57.520
+They're known as the Pauli spin matrices.
+
+00:06:58.600 --> 00:07:01.555
+If you know quantum mechanics, you'll know that the eigenvalues of
+
+00:07:01.555 --> 00:07:04.420
+matrices are highly relevant to the physics that they describe.
+
+00:07:05.220 --> 00:07:08.200
+And if you don't know quantum mechanics, let this just be a little glimpse
+
+00:07:08.200 --> 00:07:11.220
+of how these computations are actually very relevant to real applications.
+
+00:07:12.540 --> 00:07:15.880
+The mean of the diagonal entries in all three cases is zero.
+
+00:07:17.560 --> 00:07:20.638
+So the mean of the eigenvalues in all of these cases is zero,
+
+00:07:20.638 --> 00:07:23.060
+which makes our formula look especially simple.
+
+00:07:25.380 --> 00:07:28.800
+What about the products of the eigenvalues, the determinants of these matrices?
+
+00:07:29.700 --> 00:07:32.560
+For the first one, it's 0 minus 1, or negative 1.
+
+00:07:33.200 --> 00:07:35.723
+The second one also looks like 0 minus 1, but it takes
+
+00:07:35.723 --> 00:07:38.200
+a moment more to see because of the complex numbers.
+
+00:07:38.840 --> 00:07:41.360
+And the final one looks like -1 minus 0.
+
+00:07:42.060 --> 00:07:45.920
+So in all cases, the eigenvalues simplify to be plus and minus 1.
+
+00:07:46.720 --> 00:07:49.957
+Although in this case, you really don't need a formula to find two values if
+
+00:07:49.957 --> 00:07:53.280
+you know that they're evenly spaced around 0 and their product is negative 1.
+
+00:07:54.640 --> 00:07:57.555
+If you're curious, in the context of quantum mechanics,
+
+00:07:57.555 --> 00:08:02.113
+these matrices describe observations you might make about a particle's spin in the x,
+
+00:08:02.113 --> 00:08:03.120
+y, or z direction.
+
+00:08:03.560 --> 00:08:08.116
+And the fact that their eigenvalues are plus and minus 1 corresponds with the idea that
+
+00:08:08.116 --> 00:08:12.778
+the values for the spin that you would observe would be either entirely in one direction
+
+00:08:12.778 --> 00:08:17.020
+or entirely in another, as opposed to something continuously ranging in between.
+
+00:08:18.320 --> 00:08:21.766
+Maybe you'd wonder how exactly this works, or why you would use 2x2
+
+00:08:21.766 --> 00:08:25.520
+matrices that have complex numbers to describe spin in three dimensions.
+
+00:08:26.100 --> 00:08:29.760
+Those would be fair questions, just outside the scope of what I want to talk about here.
+
+00:08:30.480 --> 00:08:34.236
+You know, it's funny, I wrote this section because I wanted some case where you
+
+00:08:34.236 --> 00:08:37.564
+have 2x2 matrices that aren't just toy examples or homework problems,
+
+00:08:37.564 --> 00:08:41.700
+ones where they actually come up in practice, and quantum mechanics is great for that.
+
+00:08:41.700 --> 00:08:44.830
+The thing is, after I made it, I realized that the whole
+
+00:08:44.830 --> 00:08:48.240
+example kind of undercuts the point that I'm trying to make.
+
+00:08:48.740 --> 00:08:52.232
+For these specific matrices, when you use the traditional method,
+
+00:08:52.232 --> 00:08:56.100
+the one with characteristic polynomials, it's essentially just as fast.
+
+00:08:56.220 --> 00:08:57.640
+It might actually be faster.
+
+00:08:58.240 --> 00:08:59.400
+I mean, take a look at the first one.
+
+00:08:59.680 --> 00:09:03.998
+The relevant determinant directly gives you a characteristic polynomial of
+
+00:09:03.998 --> 00:09:08.200
+lambda squared minus 1, and clearly that has roots of plus and minus 1.
+
+00:09:08.840 --> 00:09:11.760
+Same answer when you do the second matrix, lambda squared minus 1.
+
+00:09:13.880 --> 00:09:17.235
+And as for the last matrix, forget about doing any computations,
+
+00:09:17.235 --> 00:09:20.276
+traditional or otherwise, it's already a diagonal matrix,
+
+00:09:20.276 --> 00:09:22.740
+so those diagonal entries are the eigenvalues.
+
+00:09:24.300 --> 00:09:26.920
+However, the example is not totally lost to our cause.
+
+00:09:27.380 --> 00:09:30.903
+Where you will actually feel the speedup is in the more general case,
+
+00:09:30.903 --> 00:09:35.192
+where you take a linear combination of these three matrices and then try to compute
+
+00:09:35.192 --> 00:09:36.060
+the eigenvalues.
+
+00:09:36.820 --> 00:09:39.532
+You might write this as a times the first one,
+
+00:09:39.532 --> 00:09:42.420
+plus b times the second, plus c times the third.
+
+00:09:43.020 --> 00:09:46.201
+In quantum mechanics, this would describe spin observations in
+
+00:09:46.201 --> 00:09:49.280
+a general direction of a vector with coordinates (a, b, c).
+
+00:09:50.900 --> 00:09:54.430
+More specifically, you should assume that this vector is normalized,
+
+00:09:54.430 --> 00:09:57.700
+meaning a squared plus b squared plus c squared is equal to 1.
+
+00:09:58.600 --> 00:10:01.405
+When you look at this new matrix, it's immediate to
+
+00:10:01.405 --> 00:10:04.100
+see that the mean of the eigenvalues is still 0.
+
+00:10:04.600 --> 00:10:07.611
+And you might also enjoy pausing for a brief moment to
+
+00:10:07.611 --> 00:10:10.900
+confirm that the product of those eigenvalues is still -1.
+
+00:10:13.260 --> 00:10:15.920
+And then from there, concluding what the eigenvalues must be.
+
+00:10:17.220 --> 00:10:20.238
+And this time, the characteristic polynomial approach would be by
+
+00:10:20.238 --> 00:10:23.580
+comparison a lot more cumbersome, definitely harder to do in your head.
+
+00:10:25.080 --> 00:10:28.043
+To be clear, using the mean product formula is not fundamentally
+
+00:10:28.043 --> 00:10:30.960
+different from finding roots of the characteristic polynomial.
+
+00:10:31.340 --> 00:10:33.440
+I mean, it can't be, they're solving the same problem.
+
+00:10:34.160 --> 00:10:36.400
+One way to think about this actually is that the mean
+
+00:10:36.400 --> 00:10:39.020
+product formula is a nice way to solve quadratics in general.
+
+00:10:39.600 --> 00:10:41.660
+And some viewers of the channel may recognize this.
+
+00:10:42.540 --> 00:10:45.788
+Think about it, when you're trying to find the roots of a quadratic,
+
+00:10:45.788 --> 00:10:49.944
+given the coefficients, that's another situation where you know the sum of two values,
+
+00:10:49.944 --> 00:10:54.100
+and you also know their product, but you're trying to recover the original two values.
+
+00:10:55.560 --> 00:11:00.420
+Specifically, if the polynomial is normalized, so that this leading coefficient is 1,
+
+00:11:00.420 --> 00:11:04.479
+then the mean of the roots will be -1/2 times this linear coefficient,
+
+00:11:04.479 --> 00:11:06.880
+which is -1 times the sum of those roots.
+
+00:11:08.020 --> 00:11:10.180
+With the example on the screen, that makes the mean 5.
+
+00:11:11.980 --> 00:11:15.432
+And the product of the roots is even easier, it's just the constant term,
+
+00:11:15.432 --> 00:11:16.520
+no adjustments needed.
+
+00:11:17.340 --> 00:11:18.764
+So from there, you would apply the mean product formula,
+
+00:11:18.764 --> 00:11:20.900
+and that gives you the roots ("m plus or minus squared root of m squared minus p").
+
+00:11:25.140 --> 00:11:27.772
+And on the one hand, you could think of this as a lighter
+
+00:11:27.772 --> 00:11:30.220
+weight version of the traditional quadratic formula.
+
+00:11:30.960 --> 00:11:34.000
+But the real advantage is not just that it's fewer symbols to memorize,
+
+00:11:34.000 --> 00:11:36.440
+it's that each one of them carries more meaning with it.
+
+00:11:36.940 --> 00:11:40.564
+I mean, the whole point of this eigenvalue trick is that because you can read
+
+00:11:40.564 --> 00:11:43.482
+out the mean and product directly from looking at the matrix,
+
+00:11:43.482 --> 00:11:47.435
+you don't need to go through the intermediate step of setting up the characteristic
+
+00:11:47.435 --> 00:11:48.000
+polynomial.
+
+00:11:48.420 --> 00:11:51.074
+You can jump straight to writing down the roots without ever
+
+00:11:51.074 --> 00:11:53.640
+explicitly thinking about what the polynomial looks like.
+
+00:11:53.840 --> 00:11:56.281
+But to do that, we need a version of the quadratic
+
+00:11:56.281 --> 00:11:58.820
+formula where the terms carry some kind of meaning.
+
+00:12:00.380 --> 00:12:03.413
+I realize this is a very specific trick for a very specific audience,
+
+00:12:03.413 --> 00:12:06.491
+but it's something I wish I knew in college, so if you happen to know
+
+00:12:06.491 --> 00:12:09.700
+any students who might benefit from this, consider sharing it with them.
+
+00:12:10.280 --> 00:12:13.201
+The hope is that it's not just one more thing that you memorize,
+
+00:12:13.201 --> 00:12:16.762
+but that the framing reinforces some other nice facts that are worth knowing,
+
+00:12:16.762 --> 00:12:19.820
+like how the trace and the determinant are related to eigenvalues.
+
+00:12:20.560 --> 00:12:23.455
+If you want to prove those facts, by the way, take a moment to
+
+00:12:23.455 --> 00:12:26.398
+expand out the characteristic polynomial for a general matrix,
+
+00:12:26.398 --> 00:12:29.620
+and then think hard about the meaning of each of these coefficients.
+
+00:12:32.400 --> 00:12:35.139
+Many thanks to Tim for ensuring that this mean product formula will stay stuck in all of
+
+00:12:35.139 --> 00:12:37.940
+our heads for at least a few months: "m plus or minus squared root of m squared minus p".
+
+00:12:41.700 --> 00:12:46.000
+If you don't know about A Cappella Science, please do check it out.
+
+00:12:46.280 --> 00:12:49.580
+The molecular shape of you in particular is one of the greatest things on the internet.
+

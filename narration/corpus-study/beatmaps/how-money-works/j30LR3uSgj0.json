@@ -1,0 +1,149 @@
+{
+ "id": "j30LR3uSgj0",
+ "channel": "how-money-works",
+ "title": "Business \"Ethics\"",
+ "premise": "Corporate social responsibility and ESG frameworks fail society, investors, and businesses alike because they replace genuine government regulation with performative self-policing, high-fee financial products that underperform, and subjective moralizing that entrenches large monopolies.",
+ "central_question": "Why is corporate ethics actually one of the worst ideas in business history, and what is the number one worst idea that beats it?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator notes how corporate ethics has grown from a niche concept into a ubiquitous corporate and academic staple, listed off via popular acronyms, before abruptly asking with profanity why this seemingly noble trend is actually the second worst idea in business history.",
+  "seconds_to_central_question": 28,
+  "why_it_works": "It attacks a universally praised concept (companies acting ethically) with an aggressive, specific superlative ('second worst idea'), simultaneously creating a primary curiosity gap about why ethics is bad and a secondary gap about what the first worst idea could possibly be."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes the massive mainstream adoption of corporate ethics across business schools and earnings reports, then sharply pivots to declare it the second worst business idea in history.",
+   "technique": "Juxtaposes conventional wisdom with a profane, hyper-specific contrarian thesis."
+  },
+  {
+   "start": "00:31",
+   "role": "setup",
+   "summary": "Acknowledges the intuitive appeal of stakeholder capitalism and the 'double bottom line' after a brief montage of earnest corporate clips, noting that ethical funds now hold over $7 trillion.",
+   "technique": "Steelmans the opposing view to validate the viewer's initial assumptions before dismantling them."
+  },
+  {
+   "start": "02:02",
+   "role": "question",
+   "summary": "Outlines the three-part roadmap for why corporate social responsibility fails: it hurts employees, shareholders, and the general public.",
+   "technique": "Uses a classic rule-of-three signposting structure to organize the argument."
+  },
+  {
+   "start": "02:13",
+   "role": "analogy",
+   "summary": "Argues that letting corporations define and police their own morals is like putting a tiger in a toddler's petting zoo and trusting the tiger's promise to go vegetarian instead of building an electric fence.",
+   "technique": "Introduces a vivid, absurd analogy before explaining the regulatory capture mechanism."
+  },
+  {
+   "start": "03:02",
+   "role": "mechanism",
+   "summary": "Shows how notorious corporations use ESG and CSR initiatives as a lobbying shield to prevent actual government regulation and secure lighter fines when caught breaking the law, while turning the effort into a $40 trillion investment marketing boom.",
+   "technique": "Backs up the analogy with academic studies, legal outcomes, and comedic listing of controversial companies."
+  },
+  {
+   "start": "04:45",
+   "role": "sponsor",
+   "summary": "Uses the channel's signature catchphrase as a false climax before pivoting into an advertisement for Odoo business management software.",
+   "technique": "Deploys the title drop transition to seamlessly bridge editorial content and the sponsor read."
+  },
+  {
+   "start": "06:16",
+   "role": "misconception",
+   "summary": "Dismantles the belief that ESG funds funnel capital to green startups, revealing that major funds like BlackRock's carbon transition ETF actually overweight fossil fuel giants positioned to profit from energy transitions while charging higher management fees.",
+   "technique": "Uses a conversational 'Right? Wrong.' bait-and-switch to expose the gap between fund branding and portfolio reality."
+  },
+  {
+   "start": "07:45",
+   "role": "mechanism",
+   "summary": "Breaks down the three ways ethical funds are constructed (active, inclusion, and exclusion) and explains why portfolio diversification forces fund managers to include the 'least bad' polluters while consistently underperforming the broader market.",
+   "technique": "Taxonomizes financial mechanics into three digestible categories to show systemic flaw regardless of method."
+  },
+  {
+   "start": "09:42",
+   "role": "complication",
+   "summary": "Introduces the philosophical and competitive flaw of corporate ethics: morality is subjective, and expensive compliance frameworks act as a barrier to entry that protects large corporate incumbents from smaller competitors.",
+   "technique": "Escalates from practical financial failure to a deeper structural critique, preemptively acknowledging a cited source's bias to maintain credibility."
+  },
+  {
+   "start": "10:56",
+   "role": "generalization",
+   "summary": "Cites Milton Friedman to frame corporate ethics as an undemocratic, invisible tax on customers and shareholders that reflects the out-of-touch priorities of wealthy executives rather than workers.",
+   "technique": "Synthesizes economic theory with class critique to show how self-regulation harms every stakeholder group."
+  },
+  {
+   "start": "11:46",
+   "role": "outro",
+   "summary": "Concludes that governments should regulate and businesses should pursue profit, pitches the channel's newsletter, and finally pays off the opening hook by directing viewers to another video about the number one worst idea: maximizing shareholder value.",
+   "technique": "Withholds the resolution of the hook's secondary mystery until the final seconds to turn a curiosity gap into a cross-promotional call to action."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is a benign-sounding concept like corporate ethics considered a terrible business idea? (Planted at 00:28, paid off progressively at 02:13, 06:16, and 09:42)",
+  "How do investments meant to help ethical companies actually make the underlying problems worse? (Planted at 04:35, paid off after the sponsor break at 06:16 and 10:15)",
+  "If corporate ethics is the 'second worst' idea in business history, what is the first worst idea? (Planted at 00:28, repeated at 02:02 and 04:40, finally paid off at 12:08 as a teaser for another video)"
+ ],
+ "analogies": [
+  {
+   "concept": "Corporate self-regulation replacing government oversight",
+   "analogy": "Putting a tiger in a petting zoo for a child's third birthday party and removing the electric fences because the tiger pinky-promised it went vegetarian.",
+   "how_it_is_used": "Introduced before the formal explanation of regulatory lobbying, then extended mid-explanation to mock the absurdity of trusting profit-driven entities to police themselves."
+  }
+ ],
+ "misconceptions": [
+  "Ethical investing starves bad actors of capital and funds green innovators — confronted by citing Harvard Business Review data and examining a specific BlackRock ETF that heavily holds oil companies.",
+  "ESG funds at least generate superior long-term investment returns — confronted by explaining how active management fees and compromised diversification drag performance below standard market indexes.",
+  "Everyone agrees on what constitutes 'ethical' corporate behavior — confronted by contrasting environmental protection with affordable energy for working families, and contrasting executive green initiatives with worker pay."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The arsonist, arsonist, jaywalker list",
+   "how": "Lists notorious oil Giants, defense contractors, and chemical companies (Shell, Lockheed Martin, Monsanto) and caps the list with 'and worst of all, EA' for deadpan comedic relief."
+  },
+  {
+   "move": "Preemptive bias disclosure",
+   "how": "Quotes venture capitalist Bill Gurley on how regulation hurts startups, immediately admits Gurley has a financial motive to say this, and insists the point remains valid anyway."
+  },
+  {
+   "move": "Bait-and-switch rhetorical question",
+   "how": "Describes an ethical fund's name and asks if it invests in batteries and renewables ('Right? Wrong.'), then reveals it actually buys oil stocks."
+  },
+  {
+   "move": "Weaponized superlative",
+   "how": "Labels the topic the 'second worst' rather than 'worst' idea, making the claim sound more calculated while planting a permanent question in the viewer's mind."
+  }
+ ],
+ "voice": {
+  "person": "Directly addresses the viewer as 'you' to appeal to common sense and investment habits, occasionally using 'our' when referencing the channel's broader work.",
+  "tone": "Cynical, dry, pragmatic, and deadpan.",
+  "sentence_style": "Medium-to-long analytical sentences punctuated by blunt, conversational reversals and sharp one-liners.",
+  "humor": "Light and deadpan; relies on darkly ironic analogies, sarcastic phrasing ('pinky promise'), and mocking gamers' hatred of Electronic Arts.",
+  "signature_habits": [
+   "Dismissing corporate buzzwords by lumping acronyms together and adding 'or whatever you want to call it'",
+   "Working the channel name ('learn how money works') into the script at structural transitions and the final sign-off",
+   "Using 'Right? Wrong.' to shatter a naive assumption"
+  ]
+ },
+ "visual_dependence": "low; the narration is completely self-contained and essayistic, only briefly handing off to a 25-second montage of archival corporate promotional clips right after the opening hook.",
+ "numbers_and_evidence": "Weaves institutional statistics and academic studies directly into the narrative flow by naming the prestigious source first (Bloomberg, Columbia University, London School of Economics, The Economist, PWC, Harvard Business Review) followed by a plain-English takeaway rather than dense methodology.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Delivers a one-sentence philosophical takeaway separating state regulation from corporate profit-seeking, pitches a free email newsletter, and reveals that the 'number one worst idea' is covered in their video on maximizing shareholder value."
+ },
+ "transferable_lessons": [
+  "Rank your subject as the 'second worst' or 'second most important' example of a phenomenon to create an unresolvable background mystery that you can cash in at the outro to drive viewers to another video.",
+  "When citing an expert with an obvious conflict of interest, explicitly name their financial motivation in the script before agreeing with their conclusion to build instant credibility with skeptical viewers.",
+  "Translate abstract institutional capture into a concrete, slightly dark analogy involving everyday negligence, then return to the analogy's imagery after presenting the dry policy mechanics.",
+  "Disarm buzzword fatigue by grouping industry acronyms together and dismissing the terminology ('whatever you want to call it') so the viewer focuses on the underlying incentive structure.",
+  "Punctuate lists of genuinely harmful real-world entities with a mundane pop-culture villain at the very end to inject levity without derailing a serious economic argument."
+ ],
+ "weaknesses": [
+  "The abrupt insertion of three uncontextualized corporate interview clips at 00:31 reads as jarring without visual framing.",
+  "Using the channel's signature title drop at 04:39 to promise the core explanation, only to immediately pivot into a 90-second software sponsor read, stalls the momentum built during the first act."
+ ],
+ "key_lines": [
+  "why the [ __ ] is this the second worst idea",
+  "The Tiger has promised that it's gone vegetarian",
+  "let Regulators regulate businesses seek profit"
+ ]
+}

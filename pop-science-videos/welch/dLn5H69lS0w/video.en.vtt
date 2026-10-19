@@ -1,0 +1,231 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.419
+Before we finish up our series and solve
+our problem from part 1,
+
+00:00:03.419 --> 00:00:08.139
+let's talk about how complex numbers are the missing puzzle piece that make algebra complete.
+
+00:00:08.140 --> 00:00:14.660
+Back in part 1, we saw how the definition of what a number is has evolved over time, beginning with the natural numbers.
+
+00:00:14.670 --> 00:00:20.699
+The Egyptians figured out that these numbers are missing something, and it's pretty obvious today that the natural numbers are incomplete.
+
+00:00:20.699 --> 00:00:25.919
+However, as we saw with complex numbers, it's not always obvious when your numbers are missing something.
+
+00:00:25.920 --> 00:00:33.820
+Fortunately, there is a more sophisticated way to determine if we have all the types of numbers we need: the mathematical idea of closure.
+
+00:00:33.820 --> 00:00:34.740
+Let's play a game.
+
+00:00:34.740 --> 00:00:38.680
+I'll give you a set of numbers and an algebraic operation.
+
+00:00:38.680 --> 00:00:43.500
+I want you to tell me if any two numbers in the set when combined with the operation
+
+00:00:43.500 --> 00:00:45.740
+give a number that is not in the set.
+
+00:00:45.740 --> 00:00:50.180
+Our first set is the natural numbers, and our operation is addition.
+
+00:00:50.190 --> 00:00:58.560
+So the question is, "Are there any two natural numbers that when added together produce something that is not a natural number?"
+
+00:00:58.560 --> 00:01:05.980
+After a little noodling, it should seem pretty reasonable that any two natural numbers added together results in another natural number.
+
+00:01:06.180 --> 00:01:11.980
+Mathematically, we can say that the set of natural numbers is closed under addition.
+
+00:01:11.980 --> 00:01:17.260
+Next, let's try the set of natural numbers and the operation of subtraction.
+
+00:01:17.260 --> 00:01:21.600
+For some pairs of natural numbers like 6 and 4, things work out just fine.
+
+00:01:21.600 --> 00:01:24.580
+6-4 is 2, which is a natural number.
+
+00:01:24.580 --> 00:01:27.140
+But what about 4-6?
+
+00:01:27.140 --> 00:01:31.120
+This results in an answer that is nowhere to be found in our set of natural numbers,
+
+00:01:31.120 --> 00:01:34.400
+so our set is not closed under subtraction.
+
+00:01:34.400 --> 00:01:39.300
+We need to expand our set to include 0 and negative numbers for this to be the case.
+
+00:01:39.329 --> 00:01:45.300
+So the set of natural numbers is not closed under subtraction, but the set of integers is.
+
+00:01:45.300 --> 00:01:51.920
+By expanding our number system, we can guarantee that any subtraction question we can ask will have an answer.
+
+00:01:51.920 --> 00:01:56.680
+As we include more algebraic operations, we must continue to expand our number system.
+
+00:01:56.680 --> 00:02:03.000
+Division requires us to expand our number system to include fractions, also known as a rational numbers.
+
+00:02:03.000 --> 00:02:05.100
+'Rational' comes from the word 'ratio.'
+
+00:02:05.100 --> 00:02:09.990
+Rational numbers are numbers that can be expressed as the ratio of two integers.
+
+00:02:09.990 --> 00:02:15.980
+Venn diagrams are pretty useful here because they help us visually express the idea that one set includes another.
+
+00:02:15.980 --> 00:02:20.860
+All integers are rational numbers because we can always express them as a ratio of two integers,
+
+00:02:20.860 --> 00:02:23.940
+but not all rational numbers or integers.
+
+00:02:23.940 --> 00:02:25.000
+Let's recap.
+
+00:02:25.000 --> 00:02:31.500
+So far, we've made it to the set of rational numbers which includes numbers like 1, 0, -5, and -⅔.
+
+00:02:31.500 --> 00:02:35.580
+What operations are the rational numbers closed under?
+
+00:02:35.590 --> 00:02:39.400
+Well, any two rational numbers added together yield another rational number,
+
+00:02:39.400 --> 00:02:43.900
+so we can say that the rational numbers
+are closed under addition.
+
+00:02:43.900 --> 00:02:48.160
+We can say the same for subtraction, multiplication, and division.
+
+00:02:48.160 --> 00:02:51.020
+Now, what about powers and roots?
+
+00:02:51.020 --> 00:02:56.160
+Does a rational number raised to a rational power always yield a rational result?
+
+00:02:56.160 --> 00:03:02.280
+It turns out that for problems like (2/9)², this is no problem; our result is rational.
+
+00:03:02.280 --> 00:03:06.420
+Where we get into trouble our problems like 2^(½).
+
+00:03:06.420 --> 00:03:10.340
+Raising something to the power of ½ is the same thing as taking the square root,
+
+00:03:10.340 --> 00:03:12.820
+so this is equivalent to the square root of 2.
+
+00:03:12.820 --> 00:03:14.580
+We'll save the full argument for another day,
+
+00:03:14.580 --> 00:03:17.800
+but it turns out that √2 is not rational.
+
+00:03:17.800 --> 00:03:22.320
+There are no two integers that when divided equally exactly the square root of 2.
+
+00:03:22.320 --> 00:03:26.640
+Since numbers like this are not rational, we give them the name 'irrational.'
+
+00:03:26.640 --> 00:03:29.860
+There's one more class of numbers that are even cooler than irrationals:
+
+00:03:29.860 --> 00:03:32.380
+the transcendental numbers like π and e.
+
+00:03:32.380 --> 00:03:35.040
+We'll also save these for another day.
+
+00:03:35.050 --> 00:03:44.180
+So we've expanded our number system again to include irrationals and all these numbers taken together form what we call the real numbers.
+
+00:03:44.180 --> 00:03:46.480
+Let's play our game one more time.
+
+00:03:46.480 --> 00:03:50.380
+Our set is now the real numbers and our operation is taking roots.
+
+00:03:50.390 --> 00:03:51.880
+Do we have closure?
+
+00:03:51.880 --> 00:03:57.700
+Are there any real numbers that when we take some root yield a result that is not a real number?
+
+00:03:57.700 --> 00:04:01.700
+The answer is that despite all the types of numbers we've included along the way,
+
+00:04:01.700 --> 00:04:03.680
+we're still missing something.
+
+00:04:03.680 --> 00:04:11.900
+We can write an expression only using real numbers and roots - for example, the square root of -9 that has no solution in the real numbers.
+
+00:04:11.900 --> 00:04:13.500
+For this problem to have an answer,
+
+00:04:13.500 --> 00:04:18.360
+we must expand our number system once
+more to include imaginary numbers,
+
+00:04:18.360 --> 00:04:22.280
+and taking all our real numbers from before together with imaginary numbers,
+
+00:04:22.280 --> 00:04:26.960
+we arrive at our broadest class of numbers: the complex numbers.
+
+00:04:26.960 --> 00:04:31.660
+Initially, mathematicians were concerned that even complex numbers were not sufficient,
+
+00:04:31.660 --> 00:04:36.120
+that problems like the square root of -i would result in an even more complex number,
+
+00:04:36.120 --> 00:04:40.400
+perhaps even a 3-dimensional number instead of our 2-dimensional complex numbers.
+
+00:04:40.400 --> 00:04:42.800
+Fortunately, this turned out not to be the case.
+
+00:04:42.800 --> 00:04:48.360
+In fact we can evaluate the square root of -i, again using our good friend the complex plane.
+
+00:04:48.480 --> 00:04:52.880
+Since -i has a magnitude of 1 at an
+angle of -90°,
+
+00:04:52.880 --> 00:04:56.690
+We just need a number with a magnitude
+of 1 at an angle of -45°.
+
+00:04:56.690 --> 00:05:01.490
+According to our unit circle, (√2/2)-(√2/2)i.
+
+00:05:01.490 --> 00:05:05.180
+So the square root of -i is just another
+complex number!
+
+00:05:05.180 --> 00:05:08.360
+There's no need for some wild new
+3-dimensional number.
+
+00:05:08.360 --> 00:05:16.680
+In fact, there's no operation in the world using addition, subtraction, multiplication, division, powers and roots that the complex numbers can't handle.
+
+00:05:16.680 --> 00:05:21.540
+Imaginary numbers are the exact missing
+piece that makes algebra complete.
+

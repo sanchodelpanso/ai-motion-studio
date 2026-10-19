@@ -30,8 +30,8 @@ export interface RefOption {
   kind: 'look' | 'version' | 'example';
 }
 
-/** The partial reference just before the caret (after an @), or null when the caret is not in one. */
+/** The partial reference just before the caret (after an @), or null when the caret is not in one; the chat's own (@board:…, @t:…) included. */
 export function refAtCaret(text: string, caret: number): { start: number; query: string } | null {
-  const m = /(?:^|[^\w.@/-])@([a-z0-9/-]{0,100})$/i.exec(text.slice(0, caret));
+  const m = /(?:^|[^\w.@/-])@([a-z0-9/:._-]{0,100})$/i.exec(text.slice(0, caret));
   return m ? { start: caret - m[1].length - 1, query: m[1].toLowerCase() } : null;
 }

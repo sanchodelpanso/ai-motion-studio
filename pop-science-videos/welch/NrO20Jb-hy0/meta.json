@@ -1,0 +1,802 @@
+{
+  "id": "NrO20Jb-hy0",
+  "title": "The Misconception that Almost Stopped AI [How Models Learn Part 1]",
+  "webpage_url": "https://www.youtube.com/watch?v=NrO20Jb-hy0",
+  "thumbnail": "https://i.ytimg.com/vi/NrO20Jb-hy0/maxresdefault.jpg",
+  "description": "Take your personal data back with Incogni! Use code WELCHLABS and get 60% off an annual plan: http://incogni.com/welchlabs\n\nLoss Landscape Posters! 21:23\nhttps://www.welchlabs.com/resources/loss-landscape-poster-17x19\nhttps://www.welchlabs.com/resources/loss-landscape-poster-digital-download\n\nPoster and Book Bundle\nhttps://www.welchlabs.com/resources/loss-landscape-bundle-w-imaginary-numbers-book\n\nSpecial Matte Black Edition Poster\nhttps://www.welchlabs.com/resources/loss-landscape-poster-17x22-matte-black-special-edition\n\nWelch Labs Book\nhttps://www.welchlabs.com/resources/imaginary-numbers-book\n\nSections\n0:00 - Intro\n1:18 - How Incogni gets me more focus time\n3:01 - What are we measuring again? \n6:18 - How to make our loss go down? \n7:32 - Tuning one parameter\n9:11 - Tuning two parameters together\n11:01 - Gradient descent\n13:18 - Visualizing high dimensional surfaces\n15:10 - Loss Landscapes\n16:55 - Wormholes!\n17:55 - Wikitext\n18:55 - But where do the wormholes come from?\n20:00 - Why local minima are not a problem\n21:23 - Posters\n\nSpecial Thanks to Patrons https://www.patreon.com/welchlabs\n\nJuan Benet, Ross Hanson, Yan Babitski, AJ Englehardt, Alvin Khaled, Eduardo Barraza, Hitoshi Yamauchi, Jaewon Jung, Mrgoodlight, Shinichi Hayashi, Sid Sarasvati, Dominic Beaumont, Shannon Prater, Ubiquity Ventures, Matias Forti, Brian Henry, Tim Palade, Petar Vecutin, Nicolas baumann, Jason Singh, Robert Riley, vornska, Barry Silverman, Jake Ehrlich, Mitch Jacobs\n\nReferences\nLi et al: Visualizing the Loss Landscape of Neural Nets. https://arxiv.org/abs/1712.09913\nTalking Nets: An Oral History of Neural Networks. (2000). United Kingdom: MIT Press. Hinton quote is on p376. \nGoodfellow, I., Bengio, Y., Courville, A. (2016). Deep Learning. United Kingdom: MIT Press.\nPrince, S. J. (2023). Understanding Deep Learning. United Kingdom: MIT Press.\nManim Animations: https://github.com/stephencwelch/manim_videos\n\nPremium Beat IDs\nMWROXNAY0SPXCMBS\nCFAQJOTYQHT7JYIT",
+  "duration": 1376,
+  "upload_date": "20250509",
+  "view_count": 679405,
+  "like_count": 22306,
+  "comment_count": 790,
+  "channel": "Welch Labs",
+  "channel_id": "UConVfxXodg78Tzh5nNu85Ew",
+  "channel_url": "https://www.youtube.com/channel/UConVfxXodg78Tzh5nNu85Ew",
+  "uploader_id": "@WelchLabs",
+  "channel_follower_count": 911000,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Science & Technology"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 78
+    },
+    {
+      "start_time": 78,
+      "title": "How Incogni gets me more focus time",
+      "end_time": 181
+    },
+    {
+      "start_time": 181,
+      "title": "What are we measuring again?",
+      "end_time": 378
+    },
+    {
+      "start_time": 378,
+      "title": "How to make our loss go down?",
+      "end_time": 452
+    },
+    {
+      "start_time": 452,
+      "title": "Tuning one parameter",
+      "end_time": 551
+    },
+    {
+      "start_time": 551,
+      "title": "Tuning two parameters together",
+      "end_time": 661
+    },
+    {
+      "start_time": 661,
+      "title": "Gradient descent",
+      "end_time": 798
+    },
+    {
+      "start_time": 798,
+      "title": "Visualizing high dimensional surfaces",
+      "end_time": 910
+    },
+    {
+      "start_time": 910,
+      "title": "Loss Landscapes",
+      "end_time": 1015
+    },
+    {
+      "start_time": 1015,
+      "title": "Wormholes!",
+      "end_time": 1075
+    },
+    {
+      "start_time": 1075,
+      "title": "Wikitext",
+      "end_time": 1135
+    },
+    {
+      "start_time": 1135,
+      "title": "But where do the wormholes come from?",
+      "end_time": 1200
+    },
+    {
+      "start_time": 1200,
+      "title": "Why local minima are not a problem",
+      "end_time": 1283
+    },
+    {
+      "start_time": 1283,
+      "title": "Posters",
+      "end_time": 1376
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "tr",
+      "name": "Turkish"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en-orig",
+      "name": "English (Original)"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "ab",
+      "name": "Abkhazian"
+    },
+    {
+      "code": "aa",
+      "name": "Afar"
+    },
+    {
+      "code": "af",
+      "name": "Afrikaans"
+    },
+    {
+      "code": "ak",
+      "name": "Akan"
+    },
+    {
+      "code": "sq",
+      "name": "Albanian"
+    },
+    {
+      "code": "am",
+      "name": "Amharic"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "hy",
+      "name": "Armenian"
+    },
+    {
+      "code": "as",
+      "name": "Assamese"
+    },
+    {
+      "code": "ay",
+      "name": "Aymara"
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "ba",
+      "name": "Bashkir"
+    },
+    {
+      "code": "eu",
+      "name": "Basque"
+    },
+    {
+      "code": "be",
+      "name": "Belarusian"
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri"
+    },
+    {
+      "code": "bs",
+      "name": "Bosnian"
+    },
+    {
+      "code": "br",
+      "name": "Breton"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "my",
+      "name": "Burmese"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan"
+    },
+    {
+      "code": "ceb",
+      "name": "Cebuano"
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)"
+    },
+    {
+      "code": "co",
+      "name": "Corsican"
+    },
+    {
+      "code": "hr",
+      "name": "Croatian"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "da",
+      "name": "Danish"
+    },
+    {
+      "code": "dv",
+      "name": "Divehi"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "dz",
+      "name": "Dzongkha"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "eo",
+      "name": "Esperanto"
+    },
+    {
+      "code": "et",
+      "name": "Estonian"
+    },
+    {
+      "code": "ee",
+      "name": "Ewe"
+    },
+    {
+      "code": "fo",
+      "name": "Faroese"
+    },
+    {
+      "code": "fj",
+      "name": "Fijian"
+    },
+    {
+      "code": "fil",
+      "name": "Filipino"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "gaa",
+      "name": "Ga"
+    },
+    {
+      "code": "gl",
+      "name": "Galician"
+    },
+    {
+      "code": "lg",
+      "name": "Ganda"
+    },
+    {
+      "code": "ka",
+      "name": "Georgian"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "gn",
+      "name": "Guarani"
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati"
+    },
+    {
+      "code": "ht",
+      "name": "Haitian Creole"
+    },
+    {
+      "code": "ha",
+      "name": "Hausa"
+    },
+    {
+      "code": "haw",
+      "name": "Hawaiian"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hmn",
+      "name": "Hmong"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "is",
+      "name": "Icelandic"
+    },
+    {
+      "code": "ig",
+      "name": "Igbo"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "iu",
+      "name": "Inuktitut"
+    },
+    {
+      "code": "ga",
+      "name": "Irish"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "jv",
+      "name": "Javanese"
+    },
+    {
+      "code": "kl",
+      "name": "Kalaallisut"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada"
+    },
+    {
+      "code": "kk",
+      "name": "Kazakh"
+    },
+    {
+      "code": "kha",
+      "name": "Khasi"
+    },
+    {
+      "code": "km",
+      "name": "Khmer"
+    },
+    {
+      "code": "rw",
+      "name": "Kinyarwanda"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "kri",
+      "name": "Krio"
+    },
+    {
+      "code": "ku",
+      "name": "Kurdish"
+    },
+    {
+      "code": "ky",
+      "name": "Kyrgyz"
+    },
+    {
+      "code": "lo",
+      "name": "Lao"
+    },
+    {
+      "code": "la",
+      "name": "Latin"
+    },
+    {
+      "code": "lv",
+      "name": "Latvian"
+    },
+    {
+      "code": "ln",
+      "name": "Lingala"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian"
+    },
+    {
+      "code": "lua",
+      "name": "Luba-Lulua"
+    },
+    {
+      "code": "luo",
+      "name": "Luo"
+    },
+    {
+      "code": "lb",
+      "name": "Luxembourgish"
+    },
+    {
+      "code": "mk",
+      "name": "Macedonian"
+    },
+    {
+      "code": "mg",
+      "name": "Malagasy"
+    },
+    {
+      "code": "ms",
+      "name": "Malay"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam"
+    },
+    {
+      "code": "mt",
+      "name": "Maltese"
+    },
+    {
+      "code": "gv",
+      "name": "Manx"
+    },
+    {
+      "code": "mi",
+      "name": "Māori"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "mn",
+      "name": "Mongolian"
+    },
+    {
+      "code": "mfe",
+      "name": "Morisyen"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali"
+    },
+    {
+      "code": "new",
+      "name": "Newari"
+    },
+    {
+      "code": "nso",
+      "name": "Northern Sotho"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian"
+    },
+    {
+      "code": "ny",
+      "name": "Nyanja"
+    },
+    {
+      "code": "oc",
+      "name": "Occitan"
+    },
+    {
+      "code": "or",
+      "name": "Odia"
+    },
+    {
+      "code": "om",
+      "name": "Oromo"
+    },
+    {
+      "code": "os",
+      "name": "Ossetic"
+    },
+    {
+      "code": "pam",
+      "name": "Pampanga"
+    },
+    {
+      "code": "ps",
+      "name": "Pashto"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-PT",
+      "name": "Portuguese (Portugal)"
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi"
+    },
+    {
+      "code": "qu",
+      "name": "Quechua"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "rn",
+      "name": "Rundi"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "sm",
+      "name": "Samoan"
+    },
+    {
+      "code": "sg",
+      "name": "Sango"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit"
+    },
+    {
+      "code": "gd",
+      "name": "Scottish Gaelic"
+    },
+    {
+      "code": "sr",
+      "name": "Serbian"
+    },
+    {
+      "code": "crs",
+      "name": "Seselwa Creole French"
+    },
+    {
+      "code": "sn",
+      "name": "Shona"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi"
+    },
+    {
+      "code": "si",
+      "name": "Sinhala"
+    },
+    {
+      "code": "sk",
+      "name": "Slovak"
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian"
+    },
+    {
+      "code": "so",
+      "name": "Somali"
+    },
+    {
+      "code": "st",
+      "name": "Southern Sotho"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "su",
+      "name": "Sundanese"
+    },
+    {
+      "code": "sw",
+      "name": "Swahili"
+    },
+    {
+      "code": "ss",
+      "name": "Swati"
+    },
+    {
+      "code": "sv",
+      "name": "Swedish"
+    },
+    {
+      "code": "tg",
+      "name": "Tajik"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "tt",
+      "name": "Tatar"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "bo",
+      "name": "Tibetan"
+    },
+    {
+      "code": "ti",
+      "name": "Tigrinya"
+    },
+    {
+      "code": "to",
+      "name": "Tongan"
+    },
+    {
+      "code": "ts",
+      "name": "Tsonga"
+    },
+    {
+      "code": "tn",
+      "name": "Tswana"
+    },
+    {
+      "code": "tum",
+      "name": "Tumbuka"
+    },
+    {
+      "code": "tk",
+      "name": "Turkmen"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "ug",
+      "name": "Uyghur"
+    },
+    {
+      "code": "uz",
+      "name": "Uzbek"
+    },
+    {
+      "code": "ve",
+      "name": "Venda"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    },
+    {
+      "code": "war",
+      "name": "Waray"
+    },
+    {
+      "code": "cy",
+      "name": "Welsh"
+    },
+    {
+      "code": "fy",
+      "name": "Western Frisian"
+    },
+    {
+      "code": "wo",
+      "name": "Wolof"
+    },
+    {
+      "code": "xh",
+      "name": "Xhosa"
+    },
+    {
+      "code": "yi",
+      "name": "Yiddish"
+    },
+    {
+      "code": "yo",
+      "name": "Yoruba"
+    },
+    {
+      "code": "zu",
+      "name": "Zulu"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=NrO20Jb-hy0",
+  "options": {
+    "folder": "welch",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "welch",
+  "downloadedAt": "2026-10-17T20:23:21.051Z",
+  "downloadedComments": 0
+}

@@ -1,0 +1,1424 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.160 --> 00:00:01.870 align:start position:0%
+ 
+last<00:00:00.440><c> time</c><00:00:00.719><c> we</c><00:00:00.840><c> found</c><00:00:01.079><c> an</c><00:00:01.280><c> equation</c><00:00:01.680><c> to</c>
+
+00:00:01.870 --> 00:00:01.880 align:start position:0%
+last time we found an equation to
+ 
+
+00:00:01.880 --> 00:00:03.550 align:start position:0%
+last time we found an equation to
+describe<00:00:02.240><c> the</c><00:00:02.399><c> motion</c><00:00:02.760><c> of</c><00:00:02.879><c> a</c><00:00:03.040><c> mass</c><00:00:03.280><c> on</c><00:00:03.399><c> a</c>
+
+00:00:03.550 --> 00:00:03.560 align:start position:0%
+describe the motion of a mass on a
+ 
+
+00:00:03.560 --> 00:00:05.829 align:start position:0%
+describe the motion of a mass on a
+spring<00:00:04.400><c> and</c><00:00:04.560><c> used</c><00:00:04.839><c> it</c><00:00:05.000><c> to</c><00:00:05.160><c> figure</c><00:00:05.440><c> out</c><00:00:05.680><c> where</c>
+
+00:00:05.829 --> 00:00:05.839 align:start position:0%
+spring and used it to figure out where
+ 
+
+00:00:05.839 --> 00:00:07.990 align:start position:0%
+spring and used it to figure out where
+our<00:00:06.040><c> Mass</c><00:00:06.279><c> would</c><00:00:06.480><c> go</c><00:00:07.000><c> based</c><00:00:07.279><c> on</c><00:00:07.600><c> where</c><00:00:07.759><c> it</c>
+
+00:00:07.990 --> 00:00:08.000 align:start position:0%
+our Mass would go based on where it
+ 
+
+00:00:08.000 --> 00:00:10.709 align:start position:0%
+our Mass would go based on where it
+started<00:00:08.960><c> this</c><00:00:09.200><c> analysis</c><00:00:09.800><c> resulted</c><00:00:10.200><c> in</c><00:00:10.320><c> a</c><00:00:10.440><c> nice</c>
+
+00:00:10.709 --> 00:00:10.719 align:start position:0%
+started this analysis resulted in a nice
+ 
+
+00:00:10.719 --> 00:00:12.230 align:start position:0%
+started this analysis resulted in a nice
+waveform<00:00:11.320><c> that</c><00:00:11.440><c> agreed</c><00:00:11.840><c> well</c><00:00:12.000><c> with</c>
+
+00:00:12.230 --> 00:00:12.240 align:start position:0%
+waveform that agreed well with
+ 
+
+00:00:12.240 --> 00:00:14.310 align:start position:0%
+waveform that agreed well with
+experiment<00:00:13.160><c> and</c><00:00:13.320><c> we</c><00:00:13.480><c> even</c><00:00:13.920><c> discovered</c><00:00:14.200><c> that</c>
+
+00:00:14.310 --> 00:00:14.320 align:start position:0%
+experiment and we even discovered that
+ 
+
+00:00:14.320 --> 00:00:16.430 align:start position:0%
+experiment and we even discovered that
+if<00:00:14.440><c> we</c><00:00:14.599><c> plotted</c><00:00:15.080><c> position</c><00:00:15.400><c> verse</c><00:00:15.719><c> velocity</c>
+
+00:00:16.430 --> 00:00:16.440 align:start position:0%
+if we plotted position verse velocity
+ 
+
+00:00:16.440 --> 00:00:18.830 align:start position:0%
+if we plotted position verse velocity
+our<00:00:16.640><c> motion</c><00:00:17.039><c> traced</c><00:00:17.439><c> a</c><00:00:17.600><c> circle</c><00:00:18.199><c> we</c><00:00:18.359><c> left</c><00:00:18.640><c> off</c>
+
+00:00:18.830 --> 00:00:18.840 align:start position:0%
+our motion traced a circle we left off
+ 
+
+00:00:18.840 --> 00:00:20.189 align:start position:0%
+our motion traced a circle we left off
+wondering<00:00:19.199><c> what</c><00:00:19.359><c> the</c><00:00:19.439><c> connection</c><00:00:19.840><c> could</c><00:00:20.000><c> be</c>
+
+00:00:20.189 --> 00:00:20.199 align:start position:0%
+wondering what the connection could be
+ 
+
+00:00:20.199 --> 00:00:23.070 align:start position:0%
+wondering what the connection could be
+between<00:00:20.519><c> circles</c><00:00:21.000><c> and</c><00:00:21.160><c> a</c><00:00:21.320><c> mass</c><00:00:21.600><c> on</c><00:00:21.720><c> a</c><00:00:22.080><c> spring</c>
+
+00:00:23.070 --> 00:00:23.080 align:start position:0%
+between circles and a mass on a spring
+ 
+
+00:00:23.080 --> 00:00:25.310 align:start position:0%
+between circles and a mass on a spring
+for<00:00:23.279><c> each</c><00:00:23.519><c> data</c><00:00:23.800><c> point</c><00:00:24.160><c> we</c><00:00:24.320><c> have</c><00:00:24.439><c> a</c><00:00:24.720><c> time</c>
+
+00:00:25.310 --> 00:00:25.320 align:start position:0%
+for each data point we have a time
+ 
+
+00:00:25.320 --> 00:00:28.509 align:start position:0%
+for each data point we have a time
+position<00:00:26.039><c> velocity</c><00:00:26.760><c> and</c><00:00:27.400><c> acceleration</c><00:00:28.400><c> it</c>
+
+00:00:28.509 --> 00:00:28.519 align:start position:0%
+position velocity and acceleration it
+ 
+
+00:00:28.519 --> 00:00:30.189 align:start position:0%
+position velocity and acceleration it
+would<00:00:28.640><c> be</c><00:00:28.800><c> nice</c><00:00:29.000><c> to</c><00:00:29.160><c> make</c><00:00:29.320><c> sense</c><00:00:29.519><c> of</c><00:00:29.640><c> all</c><00:00:30.039><c> this</c>
+
+00:00:30.189 --> 00:00:30.199 align:start position:0%
+would be nice to make sense of all this
+ 
+
+00:00:30.199 --> 00:00:32.549 align:start position:0%
+would be nice to make sense of all this
+data<00:00:30.439><c> in</c><00:00:30.560><c> a</c><00:00:30.720><c> single</c><00:00:31.239><c> plot</c><00:00:32.239><c> plotting</c>
+
+00:00:32.549 --> 00:00:32.559 align:start position:0%
+data in a single plot plotting
+ 
+
+00:00:32.559 --> 00:00:34.670 align:start position:0%
+data in a single plot plotting
+four-dimensional<00:00:33.280><c> data</c><00:00:33.520><c> is</c><00:00:33.640><c> a</c><00:00:33.840><c> bit</c><00:00:34.040><c> goofy</c><00:00:34.559><c> but</c>
+
+00:00:34.670 --> 00:00:34.680 align:start position:0%
+four-dimensional data is a bit goofy but
+ 
+
+00:00:34.680 --> 00:00:37.069 align:start position:0%
+four-dimensional data is a bit goofy but
+let's<00:00:34.879><c> give</c><00:00:35.000><c> it</c><00:00:35.120><c> a</c><00:00:35.280><c> try</c><00:00:36.000><c> we'll</c><00:00:36.239><c> give</c><00:00:36.480><c> position</c>
+
+00:00:37.069 --> 00:00:37.079 align:start position:0%
+let's give it a try we'll give position
+ 
+
+00:00:37.079 --> 00:00:39.510 align:start position:0%
+let's give it a try we'll give position
+velocity<00:00:37.640><c> and</c><00:00:37.840><c> acceleration</c><00:00:38.640><c> each</c><00:00:38.920><c> their</c><00:00:39.079><c> own</c>
+
+00:00:39.510 --> 00:00:39.520 align:start position:0%
+velocity and acceleration each their own
+ 
+
+00:00:39.520 --> 00:00:41.670 align:start position:0%
+velocity and acceleration each their own
+spatial<00:00:40.000><c> Dimension</c><00:00:40.879><c> and</c><00:00:41.000><c> make</c><00:00:41.160><c> our</c><00:00:41.399><c> time</c>
+
+00:00:41.670 --> 00:00:41.680 align:start position:0%
+spatial Dimension and make our time
+ 
+
+00:00:41.680 --> 00:00:43.270 align:start position:0%
+spatial Dimension and make our time
+Dimension<00:00:42.120><c> control</c><00:00:42.440><c> the</c><00:00:42.600><c> color</c><00:00:42.920><c> of</c><00:00:43.079><c> our</c>
+
+00:00:43.270 --> 00:00:43.280 align:start position:0%
+Dimension control the color of our
+ 
+
+00:00:43.280 --> 00:00:45.990 align:start position:0%
+Dimension control the color of our
+points<00:00:44.079><c> we</c><00:00:44.200><c> see</c><00:00:44.440><c> a</c><00:00:44.600><c> three-dimensional</c><00:00:45.360><c> ring</c>
+
+00:00:45.990 --> 00:00:46.000 align:start position:0%
+points we see a three-dimensional ring
+ 
+
+00:00:46.000 --> 00:00:47.670 align:start position:0%
+points we see a three-dimensional ring
+and<00:00:46.160><c> if</c><00:00:46.239><c> we</c><00:00:46.360><c> look</c><00:00:46.520><c> at</c><00:00:46.680><c> two</c><00:00:46.920><c> Dimensions</c><00:00:47.360><c> at</c><00:00:47.480><c> a</c>
+
+00:00:47.670 --> 00:00:47.680 align:start position:0%
+and if we look at two Dimensions at a
+ 
+
+00:00:47.680 --> 00:00:50.069 align:start position:0%
+and if we look at two Dimensions at a
+time<00:00:48.079><c> we</c><00:00:48.199><c> see</c><00:00:48.399><c> that</c><00:00:48.520><c> our</c><00:00:48.760><c> position</c><00:00:49.239><c> velocity</c>
+
+00:00:50.069 --> 00:00:50.079 align:start position:0%
+time we see that our position velocity
+ 
+
+00:00:50.079 --> 00:00:52.349 align:start position:0%
+time we see that our position velocity
+and<00:00:50.320><c> velocity</c><00:00:50.879><c> acceleration</c><00:00:51.559><c> plots</c><00:00:52.000><c> form</c>
+
+00:00:52.349 --> 00:00:52.359 align:start position:0%
+and velocity acceleration plots form
+ 
+
+00:00:52.359 --> 00:00:54.670 align:start position:0%
+and velocity acceleration plots form
+circles<00:00:53.160><c> while</c><00:00:53.320><c> our</c><00:00:53.559><c> position</c><00:00:54.039><c> acceleration</c>
+
+00:00:54.670 --> 00:00:54.680 align:start position:0%
+circles while our position acceleration
+ 
+
+00:00:54.680 --> 00:00:57.510 align:start position:0%
+circles while our position acceleration
+plot<00:00:55.000><c> forms</c><00:00:55.320><c> a</c><00:00:55.480><c> line</c><00:00:55.760><c> with</c><00:00:55.879><c> a</c><00:00:56.079><c> negative</c><00:00:56.520><c> slope</c>
+
+00:00:57.510 --> 00:00:57.520 align:start position:0%
+plot forms a line with a negative slope
+ 
+
+00:00:57.520 --> 00:00:59.470 align:start position:0%
+plot forms a line with a negative slope
+this<00:00:57.600><c> is</c><00:00:57.840><c> because</c><00:00:58.320><c> as</c><00:00:58.399><c> we</c><00:00:58.519><c> showed</c><00:00:58.800><c> in</c><00:00:59.000><c> part</c><00:00:59.239><c> one</c>
+
+00:00:59.470 --> 00:00:59.480 align:start position:0%
+this is because as we showed in part one
+ 
+
+00:00:59.480 --> 00:01:01.869 align:start position:0%
+this is because as we showed in part one
+spring<00:01:00.160><c> push</c><00:01:00.440><c> back</c><00:01:00.680><c> linearly</c><00:01:01.359><c> against</c><00:01:01.640><c> their</c>
+
+00:01:01.869 --> 00:01:01.879 align:start position:0%
+spring push back linearly against their
+ 
+
+00:01:01.879 --> 00:01:05.109 align:start position:0%
+spring push back linearly against their
+displacement<00:01:02.800><c> as</c><00:01:02.960><c> Quantified</c><00:01:03.519><c> by</c><00:01:03.640><c> Hooks</c><00:01:04.119><c> law</c>
+
+00:01:05.109 --> 00:01:05.119 align:start position:0%
+displacement as Quantified by Hooks law
+ 
+
+00:01:05.119 --> 00:01:07.109 align:start position:0%
+displacement as Quantified by Hooks law
+but<00:01:05.320><c> why</c><00:01:05.439><c> do</c><00:01:05.600><c> our</c><00:01:05.840><c> position</c><00:01:06.280><c> velocity</c><00:01:06.880><c> and</c>
+
+00:01:07.109 --> 00:01:07.119 align:start position:0%
+but why do our position velocity and
+ 
+
+00:01:07.119 --> 00:01:08.910 align:start position:0%
+but why do our position velocity and
+velocity<00:01:07.640><c> acceleration</c><00:01:08.320><c> graphs</c><00:01:08.640><c> form</c>
+
+00:01:08.910 --> 00:01:08.920 align:start position:0%
+velocity acceleration graphs form
+ 
+
+00:01:08.920 --> 00:01:11.190 align:start position:0%
+velocity acceleration graphs form
+circles<00:01:09.880><c> what</c><00:01:10.040><c> could</c><00:01:10.159><c> a</c><00:01:10.320><c> circle</c><00:01:10.799><c> possibly</c>
+
+00:01:11.190 --> 00:01:11.200 align:start position:0%
+circles what could a circle possibly
+ 
+
+00:01:11.200 --> 00:01:12.789 align:start position:0%
+circles what could a circle possibly
+have<00:01:11.360><c> to</c><00:01:11.479><c> do</c><00:01:11.680><c> with</c><00:01:11.799><c> a</c><00:01:11.960><c> mass</c><00:01:12.200><c> on</c><00:01:12.320><c> a</c><00:01:12.479><c> spring</c>
+
+00:01:12.789 --> 00:01:12.799 align:start position:0%
+have to do with a mass on a spring
+ 
+
+00:01:12.799 --> 00:01:14.990 align:start position:0%
+have to do with a mass on a spring
+moving<00:01:13.159><c> back</c><00:01:13.280><c> and</c><00:01:13.439><c> forth</c><00:01:14.280><c> and</c><00:01:14.479><c> why</c><00:01:14.640><c> is</c><00:01:14.799><c> this</c>
+
+00:01:14.990 --> 00:01:15.000 align:start position:0%
+moving back and forth and why is this
+ 
+
+00:01:15.000 --> 00:01:18.030 align:start position:0%
+moving back and forth and why is this
+video<00:01:15.320><c> called</c><00:01:15.640><c> waffles</c><00:01:16.080><c> in</c><00:01:16.280><c> harmonic</c><00:01:17.040><c> motion</c>
+
+00:01:18.030 --> 00:01:18.040 align:start position:0%
+video called waffles in harmonic motion
+ 
+
+00:01:18.040 --> 00:01:20.550 align:start position:0%
+video called waffles in harmonic motion
+well<00:01:18.479><c> first</c><00:01:18.720><c> of</c><00:01:18.880><c> all</c><00:01:19.159><c> waffles</c><00:01:19.520><c> are</c><00:01:19.720><c> delicious</c>
+
+00:01:20.550 --> 00:01:20.560 align:start position:0%
+well first of all waffles are delicious
+ 
+
+00:01:20.560 --> 00:01:23.429 align:start position:0%
+well first of all waffles are delicious
+and<00:01:20.759><c> secondly</c><00:01:21.360><c> circularly</c><00:01:22.079><c> shaped</c><00:01:23.079><c> when</c><00:01:23.200><c> an</c>
+
+00:01:23.429 --> 00:01:23.439 align:start position:0%
+and secondly circularly shaped when an
+ 
+
+00:01:23.439 --> 00:01:25.550 align:start position:0%
+and secondly circularly shaped when an
+object<00:01:23.720><c> moves</c><00:01:24.040><c> in</c><00:01:24.159><c> a</c><00:01:24.320><c> circle</c><00:01:24.720><c> its</c><00:01:24.960><c> motion</c><00:01:25.320><c> is</c>
+
+00:01:25.550 --> 00:01:25.560 align:start position:0%
+object moves in a circle its motion is
+ 
+
+00:01:25.560 --> 00:01:28.230 align:start position:0%
+object moves in a circle its motion is
+constrained<00:01:26.159><c> in</c><00:01:26.400><c> space</c><00:01:26.759><c> in</c><00:01:26.880><c> a</c><00:01:27.159><c> very</c><00:01:27.560><c> specific</c>
+
+00:01:28.230 --> 00:01:28.240 align:start position:0%
+constrained in space in a very specific
+ 
+
+00:01:28.240 --> 00:01:30.749 align:start position:0%
+constrained in space in a very specific
+way<00:01:29.240><c> circles</c><00:01:29.600><c> seem</c><00:01:29.960><c> like</c><00:01:30.159><c> very</c><00:01:30.400><c> natural</c>
+
+00:01:30.749 --> 00:01:30.759 align:start position:0%
+way circles seem like very natural
+ 
+
+00:01:30.759 --> 00:01:33.109 align:start position:0%
+way circles seem like very natural
+shapes<00:01:31.079><c> to</c><00:01:31.280><c> us</c><00:01:31.920><c> but</c><00:01:32.040><c> if</c><00:01:32.159><c> we</c><00:01:32.320><c> consider</c><00:01:32.640><c> Newton's</c>
+
+00:01:33.109 --> 00:01:33.119 align:start position:0%
+shapes to us but if we consider Newton's
+ 
+
+00:01:33.119 --> 00:01:35.310 align:start position:0%
+shapes to us but if we consider Newton's
+first<00:01:33.399><c> law</c><00:01:33.960><c> which</c><00:01:34.119><c> says</c><00:01:34.399><c> that</c><00:01:34.680><c> objects</c><00:01:35.040><c> really</c>
+
+00:01:35.310 --> 00:01:35.320 align:start position:0%
+first law which says that objects really
+ 
+
+00:01:35.320 --> 00:01:37.469 align:start position:0%
+first law which says that objects really
+prefer<00:01:35.600><c> to</c><00:01:35.759><c> move</c><00:01:36.040><c> in</c><00:01:36.240><c> straight</c><00:01:36.600><c> lines</c><00:01:37.360><c> then</c>
+
+00:01:37.469 --> 00:01:37.479 align:start position:0%
+prefer to move in straight lines then
+ 
+
+00:01:37.479 --> 00:01:39.950 align:start position:0%
+prefer to move in straight lines then
+circles<00:01:37.880><c> are</c><00:01:38.040><c> kind</c><00:01:38.159><c> of</c><00:01:38.280><c> a</c><00:01:38.399><c> weird</c><00:01:38.720><c> way</c><00:01:38.840><c> to</c><00:01:39.000><c> move</c>
+
+00:01:39.950 --> 00:01:39.960 align:start position:0%
+circles are kind of a weird way to move
+ 
+
+00:01:39.960 --> 00:01:41.950 align:start position:0%
+circles are kind of a weird way to move
+in<00:01:40.159><c> fact</c><00:01:40.520><c> keeping</c><00:01:40.799><c> an</c><00:01:41.040><c> object</c><00:01:41.360><c> moving</c><00:01:41.720><c> in</c><00:01:41.840><c> a</c>
+
+00:01:41.950 --> 00:01:41.960 align:start position:0%
+in fact keeping an object moving in a
+ 
+
+00:01:41.960 --> 00:01:44.190 align:start position:0%
+in fact keeping an object moving in a
+circular<00:01:42.479><c> path</c><00:01:42.759><c> requires</c><00:01:43.240><c> the</c><00:01:43.479><c> object</c><00:01:43.759><c> to</c><00:01:43.920><c> be</c>
+
+00:01:44.190 --> 00:01:44.200 align:start position:0%
+circular path requires the object to be
+ 
+
+00:01:44.200 --> 00:01:46.109 align:start position:0%
+circular path requires the object to be
+constantly<00:01:44.759><c> accelerated</c><00:01:45.560><c> towards</c><00:01:45.960><c> the</c>
+
+00:01:46.109 --> 00:01:46.119 align:start position:0%
+constantly accelerated towards the
+ 
+
+00:01:46.119 --> 00:01:47.950 align:start position:0%
+constantly accelerated towards the
+center<00:01:46.439><c> of</c><00:01:46.560><c> the</c><00:01:46.680><c> circle</c><00:01:47.439><c> we</c><00:01:47.600><c> give</c><00:01:47.799><c> this</c>
+
+00:01:47.950 --> 00:01:47.960 align:start position:0%
+center of the circle we give this
+ 
+
+00:01:47.960 --> 00:01:50.630 align:start position:0%
+center of the circle we give this
+acceleration<00:01:48.560><c> a</c><00:01:48.799><c> special</c><00:01:49.159><c> name</c>
+
+00:01:50.630 --> 00:01:50.640 align:start position:0%
+acceleration a special name
+ 
+
+00:01:50.640 --> 00:01:52.630 align:start position:0%
+acceleration a special name
+centripedal<00:01:51.640><c> now</c><00:01:51.799><c> that</c><00:01:51.960><c> we</c><00:01:52.079><c> know</c><00:01:52.280><c> something</c>
+
+00:01:52.630 --> 00:01:52.640 align:start position:0%
+centripedal now that we know something
+ 
+
+00:01:52.640 --> 00:01:54.709 align:start position:0%
+centripedal now that we know something
+about<00:01:52.880><c> the</c><00:01:53.079><c> position</c><00:01:53.439><c> and</c><00:01:53.640><c> acceleration</c><00:01:54.479><c> of</c>
+
+00:01:54.709 --> 00:01:54.719 align:start position:0%
+about the position and acceleration of
+ 
+
+00:01:54.719 --> 00:01:57.069 align:start position:0%
+about the position and acceleration of
+objects<00:01:55.040><c> moving</c><00:01:55.320><c> in</c><00:01:55.479><c> circular</c><00:01:56.000><c> paths</c><00:01:56.840><c> let's</c>
+
+00:01:57.069 --> 00:01:57.079 align:start position:0%
+objects moving in circular paths let's
+ 
+
+00:01:57.079 --> 00:01:59.190 align:start position:0%
+objects moving in circular paths let's
+compare<00:01:57.560><c> this</c><00:01:57.759><c> motion</c><00:01:58.360><c> to</c><00:01:58.520><c> the</c><00:01:58.640><c> motion</c><00:01:58.920><c> of</c><00:01:59.039><c> our</c>
+
+00:01:59.190 --> 00:01:59.200 align:start position:0%
+compare this motion to the motion of our
+ 
+
+00:01:59.200 --> 00:02:01.910 align:start position:0%
+compare this motion to the motion of our
+spring<00:02:00.280><c> since</c><00:02:00.479><c> our</c><00:02:00.680><c> spring</c><00:02:01.079><c> only</c><00:02:01.360><c> moves</c><00:02:01.719><c> in</c>
+
+00:02:01.910 --> 00:02:01.920 align:start position:0%
+spring since our spring only moves in
+ 
+
+00:02:01.920 --> 00:02:03.990 align:start position:0%
+spring since our spring only moves in
+one<00:02:02.200><c> spatial</c><00:02:02.640><c> Dimension</c><00:02:03.479><c> we</c><00:02:03.600><c> would</c><00:02:03.759><c> like</c><00:02:03.880><c> to</c>
+
+00:02:03.990 --> 00:02:04.000 align:start position:0%
+one spatial Dimension we would like to
+ 
+
+00:02:04.000 --> 00:02:05.590 align:start position:0%
+one spatial Dimension we would like to
+know<00:02:04.240><c> how</c><00:02:04.399><c> our</c><00:02:04.680><c> object</c><00:02:04.960><c> moving</c><00:02:05.240><c> around</c><00:02:05.439><c> a</c>
+
+00:02:05.590 --> 00:02:05.600 align:start position:0%
+know how our object moving around a
+ 
+
+00:02:05.600 --> 00:02:08.669 align:start position:0%
+know how our object moving around a
+circle<00:02:05.920><c> moves</c><00:02:06.479><c> in</c><00:02:06.640><c> one</c><00:02:06.880><c> spatial</c><00:02:07.679><c> Dimension</c>
+
+00:02:08.669 --> 00:02:08.679 align:start position:0%
+circle moves in one spatial Dimension
+ 
+
+00:02:08.679 --> 00:02:10.190 align:start position:0%
+circle moves in one spatial Dimension
+circles<00:02:09.080><c> are</c><00:02:09.399><c> by</c><00:02:09.599><c> definition</c>
+
+00:02:10.190 --> 00:02:10.200 align:start position:0%
+circles are by definition
+ 
+
+00:02:10.200 --> 00:02:12.309 align:start position:0%
+circles are by definition
+two-dimensional<00:02:11.200><c> so</c><00:02:11.360><c> we</c><00:02:11.480><c> need</c><00:02:11.599><c> to</c><00:02:11.879><c> project</c>
+
+00:02:12.309 --> 00:02:12.319 align:start position:0%
+two-dimensional so we need to project
+ 
+
+00:02:12.319 --> 00:02:15.430 align:start position:0%
+two-dimensional so we need to project
+our<00:02:12.520><c> motion</c><00:02:13.000><c> down</c><00:02:13.239><c> to</c><00:02:13.480><c> one</c><00:02:14.080><c> dimension</c><00:02:15.080><c> one</c><00:02:15.280><c> way</c>
+
+00:02:15.430 --> 00:02:15.440 align:start position:0%
+our motion down to one dimension one way
+ 
+
+00:02:15.440 --> 00:02:17.350 align:start position:0%
+our motion down to one dimension one way
+to<00:02:15.560><c> do</c><00:02:15.800><c> this</c><00:02:16.000><c> physically</c><00:02:16.519><c> is</c><00:02:16.640><c> to</c><00:02:16.879><c> cast</c><00:02:17.120><c> a</c>
+
+00:02:17.350 --> 00:02:17.360 align:start position:0%
+to do this physically is to cast a
+ 
+
+00:02:17.360 --> 00:02:19.630 align:start position:0%
+to do this physically is to cast a
+shadow<00:02:17.800><c> of</c><00:02:17.920><c> the</c><00:02:18.120><c> object</c><00:02:18.400><c> in</c><00:02:18.599><c> motion</c><00:02:19.519><c> the</c>
+
+00:02:19.630 --> 00:02:19.640 align:start position:0%
+shadow of the object in motion the
+ 
+
+00:02:19.640 --> 00:02:21.910 align:start position:0%
+shadow of the object in motion the
+shadow<00:02:20.000><c> moves</c><00:02:20.280><c> in</c><00:02:20.560><c> one</c><00:02:20.840><c> less</c><00:02:21.160><c> Dimension</c><00:02:21.720><c> than</c>
+
+00:02:21.910 --> 00:02:21.920 align:start position:0%
+shadow moves in one less Dimension than
+ 
+
+00:02:21.920 --> 00:02:24.470 align:start position:0%
+shadow moves in one less Dimension than
+the<00:02:22.120><c> object</c><00:02:22.480><c> does</c><00:02:23.480><c> mathematically</c><00:02:24.200><c> we</c><00:02:24.319><c> can</c>
+
+00:02:24.470 --> 00:02:24.480 align:start position:0%
+the object does mathematically we can
+ 
+
+00:02:24.480 --> 00:02:26.710 align:start position:0%
+the object does mathematically we can
+compute<00:02:24.879><c> projected</c><00:02:25.360><c> motions</c><00:02:25.800><c> using</c><00:02:26.200><c> right</c>
+
+00:02:26.710 --> 00:02:26.720 align:start position:0%
+compute projected motions using right
+ 
+
+00:02:26.720 --> 00:02:29.110 align:start position:0%
+compute projected motions using right
+triangles<00:02:27.720><c> as</c><00:02:27.840><c> our</c><00:02:28.080><c> object</c><00:02:28.360><c> moves</c><00:02:28.720><c> around</c><00:02:28.959><c> the</c>
+
+00:02:29.110 --> 00:02:29.120 align:start position:0%
+triangles as our object moves around the
+ 
+
+00:02:29.120 --> 00:02:31.150 align:start position:0%
+triangles as our object moves around the
+circle<00:02:29.840><c> for</c><00:02:29.959><c> each</c><00:02:30.160><c> point</c><00:02:30.400><c> on</c><00:02:30.599><c> the</c><00:02:30.720><c> circle</c><00:02:31.080><c> we</c>
+
+00:02:31.150 --> 00:02:31.160 align:start position:0%
+circle for each point on the circle we
+ 
+
+00:02:31.160 --> 00:02:33.350 align:start position:0%
+circle for each point on the circle we
+can<00:02:31.319><c> make</c><00:02:31.440><c> a</c><00:02:31.640><c> large</c><00:02:32.000><c> right</c><00:02:32.239><c> triangle</c><00:02:33.120><c> whose</c>
+
+00:02:33.350 --> 00:02:33.360 align:start position:0%
+can make a large right triangle whose
+ 
+
+00:02:33.360 --> 00:02:35.790 align:start position:0%
+can make a large right triangle whose
+bottom<00:02:33.680><c> leg</c><00:02:33.879><c> is</c><00:02:34.040><c> X</c><00:02:34.360><c> long</c><00:02:34.760><c> and</c><00:02:34.879><c> whose</c><00:02:35.200><c> radius</c><00:02:35.599><c> is</c>
+
+00:02:35.790 --> 00:02:35.800 align:start position:0%
+bottom leg is X long and whose radius is
+ 
+
+00:02:35.800 --> 00:02:37.910 align:start position:0%
+bottom leg is X long and whose radius is
+R<00:02:36.160><c> long</c><00:02:36.920><c> since</c><00:02:37.120><c> our</c><00:02:37.280><c> centripetal</c>
+
+00:02:37.910 --> 00:02:37.920 align:start position:0%
+R long since our centripetal
+ 
+
+00:02:37.920 --> 00:02:39.869 align:start position:0%
+R long since our centripetal
+acceleration<00:02:38.560><c> points</c><00:02:38.959><c> straight</c><00:02:39.280><c> towards</c><00:02:39.640><c> our</c>
+
+00:02:39.869 --> 00:02:39.879 align:start position:0%
+acceleration points straight towards our
+ 
+
+00:02:39.879 --> 00:02:41.750 align:start position:0%
+acceleration points straight towards our
+Center<00:02:40.599><c> we</c><00:02:40.720><c> can</c><00:02:40.840><c> draw</c><00:02:41.080><c> a</c><00:02:41.239><c> second</c><00:02:41.560><c> right</c>
+
+00:02:41.750 --> 00:02:41.760 align:start position:0%
+Center we can draw a second right
+ 
+
+00:02:41.760 --> 00:02:44.630 align:start position:0%
+Center we can draw a second right
+triangle<00:02:42.200><c> whose</c><00:02:42.440><c> hypotenuse</c><00:02:43.080><c> is</c><00:02:43.319><c> AC</c><00:02:43.879><c> long</c><00:02:44.480><c> and</c>
+
+00:02:44.630 --> 00:02:44.640 align:start position:0%
+triangle whose hypotenuse is AC long and
+ 
+
+00:02:44.640 --> 00:02:46.790 align:start position:0%
+triangle whose hypotenuse is AC long and
+whose<00:02:44.879><c> bottom</c><00:02:45.200><c> leg</c><00:02:45.519><c> corresponds</c><00:02:46.159><c> to</c><00:02:46.319><c> the</c><00:02:46.480><c> X</c>
+
+00:02:46.790 --> 00:02:46.800 align:start position:0%
+whose bottom leg corresponds to the X
+ 
+
+00:02:46.800 --> 00:02:48.710 align:start position:0%
+whose bottom leg corresponds to the X
+component<00:02:47.440><c> of</c><00:02:47.560><c> our</c><00:02:47.720><c> centripetal</c>
+
+00:02:48.710 --> 00:02:48.720 align:start position:0%
+component of our centripetal
+ 
+
+00:02:48.720 --> 00:02:50.750 align:start position:0%
+component of our centripetal
+acceleration<00:02:49.720><c> since</c><00:02:49.879><c> our</c><00:02:50.080><c> triangles</c><00:02:50.560><c> are</c>
+
+00:02:50.750 --> 00:02:50.760 align:start position:0%
+acceleration since our triangles are
+ 
+
+00:02:50.760 --> 00:02:53.110 align:start position:0%
+acceleration since our triangles are
+similar<00:02:51.239><c> we</c><00:02:51.360><c> can</c><00:02:51.480><c> see</c><00:02:51.680><c> that</c><00:02:51.800><c> the</c><00:02:51.920><c> base</c><00:02:52.200><c> legs</c><00:02:52.640><c> X</c>
+
+00:02:53.110 --> 00:02:53.120 align:start position:0%
+similar we can see that the base legs X
+ 
+
+00:02:53.120 --> 00:02:55.790 align:start position:0%
+similar we can see that the base legs X
+and<00:02:53.360><c> ax</c><00:02:54.000><c> must</c><00:02:54.239><c> be</c><00:02:54.480><c> proportional</c><00:02:55.480><c> we</c><00:02:55.599><c> can</c>
+
+00:02:55.790 --> 00:02:55.800 align:start position:0%
+and ax must be proportional we can
+ 
+
+00:02:55.800 --> 00:02:57.869 align:start position:0%
+and ax must be proportional we can
+express<00:02:56.239><c> this</c><00:02:56.400><c> in</c><00:02:56.519><c> a</c><00:02:56.720><c> ratio</c><00:02:57.440><c> and</c><00:02:57.599><c> if</c><00:02:57.720><c> we</c>
+
+00:02:57.869 --> 00:02:57.879 align:start position:0%
+express this in a ratio and if we
+ 
+
+00:02:57.879 --> 00:02:59.750 align:start position:0%
+express this in a ratio and if we
+rearrange<00:02:58.440><c> our</c><00:02:58.680><c> equation</c><00:02:59.239><c> we</c><00:02:59.319><c> see</c><00:02:59.480><c> that</c><00:02:59.599><c> our</c>
+
+00:02:59.750 --> 00:02:59.760 align:start position:0%
+rearrange our equation we see that our
+ 
+
+00:02:59.760 --> 00:03:02.030 align:start position:0%
+rearrange our equation we see that our
+our<00:02:59.920><c> position</c><00:03:00.319><c> x</c><00:03:00.680><c> is</c><00:03:00.959><c> proportional</c><00:03:01.599><c> to</c><00:03:01.760><c> some</c>
+
+00:03:02.030 --> 00:03:02.040 align:start position:0%
+our position x is proportional to some
+ 
+
+00:03:02.040 --> 00:03:04.869 align:start position:0%
+our position x is proportional to some
+constants<00:03:02.560><c> times</c><00:03:03.000><c> minus</c><00:03:03.879><c> acceleration</c>
+
+00:03:04.869 --> 00:03:04.879 align:start position:0%
+constants times minus acceleration
+ 
+
+00:03:04.879 --> 00:03:06.670 align:start position:0%
+constants times minus acceleration
+remember<00:03:05.280><c> that</c><00:03:05.400><c> our</c><00:03:05.599><c> spring</c><00:03:05.959><c> yielded</c><00:03:06.440><c> almost</c>
+
+00:03:06.670 --> 00:03:06.680 align:start position:0%
+remember that our spring yielded almost
+ 
+
+00:03:06.680 --> 00:03:08.869 align:start position:0%
+remember that our spring yielded almost
+an<00:03:06.920><c> identical</c><00:03:07.360><c> formula</c><00:03:08.000><c> the</c><00:03:08.120><c> only</c><00:03:08.440><c> difference</c>
+
+00:03:08.869 --> 00:03:08.879 align:start position:0%
+an identical formula the only difference
+ 
+
+00:03:08.879 --> 00:03:11.589 align:start position:0%
+an identical formula the only difference
+is<00:03:09.000><c> our</c><00:03:09.519><c> constants</c><00:03:10.519><c> since</c><00:03:10.879><c> constants</c><00:03:11.400><c> only</c>
+
+00:03:11.589 --> 00:03:11.599 align:start position:0%
+is our constants since constants only
+ 
+
+00:03:11.599 --> 00:03:13.990 align:start position:0%
+is our constants since constants only
+change<00:03:12.040><c> the</c><00:03:12.239><c> rate</c><00:03:12.560><c> and</c><00:03:12.840><c> scale</c><00:03:13.200><c> of</c><00:03:13.319><c> our</c><00:03:13.480><c> motion</c>
+
+00:03:13.990 --> 00:03:14.000 align:start position:0%
+change the rate and scale of our motion
+ 
+
+00:03:14.000 --> 00:03:16.270 align:start position:0%
+change the rate and scale of our motion
+and<00:03:14.159><c> not</c><00:03:14.319><c> the</c><00:03:14.480><c> motion</c><00:03:14.840><c> itself</c><00:03:15.560><c> we</c><00:03:15.760><c> found</c><00:03:16.040><c> our</c>
+
+00:03:16.270 --> 00:03:16.280 align:start position:0%
+and not the motion itself we found our
+ 
+
+00:03:16.280 --> 00:03:18.949 align:start position:0%
+and not the motion itself we found our
+connection<00:03:17.280><c> moving</c><00:03:17.640><c> in</c><00:03:17.760><c> a</c><00:03:17.920><c> circle</c><00:03:18.319><c> requires</c><00:03:18.720><c> a</c>
+
+00:03:18.949 --> 00:03:18.959 align:start position:0%
+connection moving in a circle requires a
+ 
+
+00:03:18.959 --> 00:03:20.910 align:start position:0%
+connection moving in a circle requires a
+special<00:03:19.360><c> relationship</c><00:03:20.000><c> between</c><00:03:20.400><c> position</c>
+
+00:03:20.910 --> 00:03:20.920 align:start position:0%
+special relationship between position
+ 
+
+00:03:20.920 --> 00:03:23.309 align:start position:0%
+special relationship between position
+and<00:03:21.159><c> acceleration</c><00:03:22.159><c> which</c><00:03:22.280><c> is</c><00:03:22.440><c> the</c><00:03:22.640><c> same</c><00:03:23.000><c> exact</c>
+
+00:03:23.309 --> 00:03:23.319 align:start position:0%
+and acceleration which is the same exact
+ 
+
+00:03:23.319 --> 00:03:26.309 align:start position:0%
+and acceleration which is the same exact
+relationship<00:03:24.239><c> that</c><00:03:24.360><c> a</c><00:03:24.519><c> spring</c><00:03:25.080><c> imposes</c><00:03:26.080><c> these</c>
+
+00:03:26.309 --> 00:03:26.319 align:start position:0%
+relationship that a spring imposes these
+ 
+
+00:03:26.319 --> 00:03:28.350 align:start position:0%
+relationship that a spring imposes these
+relationships<00:03:27.000><c> govern</c><00:03:27.280><c> the</c><00:03:27.480><c> motion</c><00:03:27.840><c> of</c><00:03:28.040><c> each</c>
+
+00:03:28.350 --> 00:03:28.360 align:start position:0%
+relationships govern the motion of each
+ 
+
+00:03:28.360 --> 00:03:30.589 align:start position:0%
+relationships govern the motion of each
+object<00:03:28.920><c> and</c><00:03:29.080><c> since</c><00:03:29.319><c> they're</c><00:03:29.439><c> the</c><00:03:29.840><c> same</c><00:03:30.360><c> the</c>
+
+00:03:30.589 --> 00:03:30.599 align:start position:0%
+object and since they're the same the
+ 
+
+00:03:30.599 --> 00:03:33.270 align:start position:0%
+object and since they're the same the
+objects<00:03:30.920><c> will</c><00:03:31.080><c> follow</c><00:03:31.400><c> the</c><00:03:31.560><c> same</c><00:03:32.159><c> paths</c><00:03:33.159><c> in</c>
+
+00:03:33.270 --> 00:03:33.280 align:start position:0%
+objects will follow the same paths in
+ 
+
+00:03:33.280 --> 00:03:35.270 align:start position:0%
+objects will follow the same paths in
+the<00:03:33.439><c> circle</c><00:03:33.879><c> case</c><00:03:34.120><c> we</c><00:03:34.239><c> started</c><00:03:34.560><c> by</c><00:03:34.720><c> assuming</c><00:03:35.120><c> a</c>
+
+00:03:35.270 --> 00:03:35.280 align:start position:0%
+the circle case we started by assuming a
+ 
+
+00:03:35.280 --> 00:03:37.229 align:start position:0%
+the circle case we started by assuming a
+motion<00:03:35.720><c> and</c><00:03:35.840><c> figured</c><00:03:36.120><c> out</c><00:03:36.319><c> the</c><00:03:36.439><c> acceleration</c>
+
+00:03:37.229 --> 00:03:37.239 align:start position:0%
+motion and figured out the acceleration
+ 
+
+00:03:37.239 --> 00:03:39.869 align:start position:0%
+motion and figured out the acceleration
+created<00:03:37.599><c> by</c><00:03:37.840><c> the</c><00:03:38.000><c> motion</c><00:03:39.000><c> in</c><00:03:39.120><c> the</c><00:03:39.239><c> spring</c><00:03:39.640><c> case</c>
+
+00:03:39.869 --> 00:03:39.879 align:start position:0%
+created by the motion in the spring case
+ 
+
+00:03:39.879 --> 00:03:41.589 align:start position:0%
+created by the motion in the spring case
+we<00:03:40.040><c> assumed</c><00:03:40.360><c> an</c><00:03:40.560><c> acceleration</c><00:03:41.280><c> and</c><00:03:41.439><c> then</c>
+
+00:03:41.589 --> 00:03:41.599 align:start position:0%
+we assumed an acceleration and then
+ 
+
+00:03:41.599 --> 00:03:44.070 align:start position:0%
+we assumed an acceleration and then
+figured<00:03:41.879><c> out</c><00:03:42.040><c> the</c><00:03:42.159><c> motion</c><00:03:43.040><c> in</c><00:03:43.280><c> both</c><00:03:43.599><c> cases</c><00:03:43.959><c> we</c>
+
+00:03:44.070 --> 00:03:44.080 align:start position:0%
+figured out the motion in both cases we
+ 
+
+00:03:44.080 --> 00:03:46.149 align:start position:0%
+figured out the motion in both cases we
+found<00:03:44.360><c> the</c><00:03:44.519><c> same</c><00:03:44.799><c> exact</c><00:03:45.159><c> relationship</c>
+
+00:03:46.149 --> 00:03:46.159 align:start position:0%
+found the same exact relationship
+ 
+
+00:03:46.159 --> 00:03:48.350 align:start position:0%
+found the same exact relationship
+position<00:03:46.519><c> is</c><00:03:46.799><c> proportional</c><00:03:47.319><c> to</c><00:03:47.519><c> negative</c>
+
+00:03:48.350 --> 00:03:48.360 align:start position:0%
+position is proportional to negative
+ 
+
+00:03:48.360 --> 00:03:50.869 align:start position:0%
+position is proportional to negative
+acceleration<00:03:49.360><c> this</c><00:03:49.599><c> is</c><00:03:49.760><c> the</c><00:03:49.920><c> connection</c>
+
+00:03:50.869 --> 00:03:50.879 align:start position:0%
+acceleration this is the connection
+ 
+
+00:03:50.879 --> 00:03:52.990 align:start position:0%
+acceleration this is the connection
+Springs<00:03:51.280><c> move</c><00:03:51.599><c> like</c><00:03:51.760><c> circles</c><00:03:52.239><c> and</c><00:03:52.400><c> circles</c>
+
+00:03:52.990 --> 00:03:53.000 align:start position:0%
+Springs move like circles and circles
+ 
+
+00:03:53.000 --> 00:03:55.509 align:start position:0%
+Springs move like circles and circles
+accelerate<00:03:53.599><c> like</c><00:03:53.879><c> Springs</c><00:03:54.879><c> now</c><00:03:55.040><c> that</c><00:03:55.159><c> we</c><00:03:55.280><c> see</c>
+
+00:03:55.509 --> 00:03:55.519 align:start position:0%
+accelerate like Springs now that we see
+ 
+
+00:03:55.519 --> 00:03:57.270 align:start position:0%
+accelerate like Springs now that we see
+these<00:03:55.760><c> Concepts</c><00:03:56.239><c> clearly</c><00:03:56.799><c> there</c><00:03:56.920><c> is</c><00:03:57.079><c> some</c>
+
+00:03:57.270 --> 00:03:57.280 align:start position:0%
+these Concepts clearly there is some
+ 
+
+00:03:57.280 --> 00:03:58.869 align:start position:0%
+these Concepts clearly there is some
+more<00:03:57.560><c> math</c><00:03:57.840><c> we</c><00:03:57.920><c> should</c><00:03:58.120><c> really</c><00:03:58.640><c> understand</c>
+
+00:03:58.869 --> 00:03:58.879 align:start position:0%
+more math we should really understand
+ 
+
+00:03:58.879 --> 00:04:00.789 align:start position:0%
+more math we should really understand
+here<00:03:59.040><c> to</c><00:03:59.200><c> tie</c><00:03:59.400><c> things</c><00:03:59.560><c> up</c><00:03:59.720><c> up</c><00:03:59.959><c> nicely</c>
+
+00:04:00.789 --> 00:04:00.799 align:start position:0%
+here to tie things up up nicely
+ 
+
+00:04:00.799 --> 00:04:02.390 align:start position:0%
+here to tie things up up nicely
+depending<00:04:01.159><c> on</c><00:04:01.319><c> how</c><00:04:01.519><c> thoroughly</c><00:04:01.959><c> you</c><00:04:02.079><c> learn</c>
+
+00:04:02.390 --> 00:04:02.400 align:start position:0%
+depending on how thoroughly you learn
+ 
+
+00:04:02.400 --> 00:04:04.309 align:start position:0%
+depending on how thoroughly you learn
+trigonometry<00:04:03.239><c> you</c><00:04:03.400><c> may</c><00:04:03.599><c> already</c><00:04:03.920><c> know</c><00:04:04.200><c> that</c>
+
+00:04:04.309 --> 00:04:04.319 align:start position:0%
+trigonometry you may already know that
+ 
+
+00:04:04.319 --> 00:04:06.149 align:start position:0%
+trigonometry you may already know that
+we<00:04:04.439><c> have</c><00:04:04.680><c> special</c><00:04:05.000><c> names</c><00:04:05.319><c> for</c><00:04:05.480><c> the</c><00:04:05.680><c> functions</c>
+
+00:04:06.149 --> 00:04:06.159 align:start position:0%
+we have special names for the functions
+ 
+
+00:04:06.159 --> 00:04:07.990 align:start position:0%
+we have special names for the functions
+that<00:04:06.319><c> result</c><00:04:06.599><c> from</c><00:04:06.760><c> projecting</c><00:04:07.200><c> circles</c><00:04:07.760><c> into</c>
+
+00:04:07.990 --> 00:04:08.000 align:start position:0%
+that result from projecting circles into
+ 
+
+00:04:08.000 --> 00:04:10.149 align:start position:0%
+that result from projecting circles into
+a<00:04:08.159><c> single</c><00:04:08.480><c> Dimension</c><00:04:09.439><c> the</c><00:04:09.599><c> official</c><00:04:09.920><c> names</c>
+
+00:04:10.149 --> 00:04:10.159 align:start position:0%
+a single Dimension the official names
+ 
+
+00:04:10.159 --> 00:04:12.910 align:start position:0%
+a single Dimension the official names
+for<00:04:10.360><c> these</c><00:04:10.519><c> functions</c><00:04:10.879><c> are</c><00:04:11.159><c> s</c><00:04:11.480><c> and</c><00:04:11.920><c> cosine</c>
+
+00:04:12.910 --> 00:04:12.920 align:start position:0%
+for these functions are s and cosine
+ 
+
+00:04:12.920 --> 00:04:14.750 align:start position:0%
+for these functions are s and cosine
+cosine<00:04:13.360><c> gives</c><00:04:13.560><c> the</c><00:04:13.720><c> x</c><00:04:14.040><c> value</c><00:04:14.360><c> as</c><00:04:14.439><c> we</c><00:04:14.560><c> move</c>
+
+00:04:14.750 --> 00:04:14.760 align:start position:0%
+cosine gives the x value as we move
+ 
+
+00:04:14.760 --> 00:04:18.110 align:start position:0%
+cosine gives the x value as we move
+around<00:04:14.959><c> the</c><00:04:15.040><c> unit</c><00:04:15.280><c> circle</c><00:04:15.840><c> and</c><00:04:16.040><c> S</c><00:04:16.359><c> gives</c><00:04:16.600><c> the</c><00:04:17.120><c> Y</c>
+
+00:04:18.110 --> 00:04:18.120 align:start position:0%
+around the unit circle and S gives the Y
+ 
+
+00:04:18.120 --> 00:04:20.550 align:start position:0%
+around the unit circle and S gives the Y
+in<00:04:18.359><c> calculus</c><00:04:18.840><c> we</c><00:04:18.959><c> learn</c><00:04:19.239><c> that</c><00:04:19.479><c> s</c><00:04:19.799><c> and</c><00:04:20.079><c> cosine</c>
+
+00:04:20.550 --> 00:04:20.560 align:start position:0%
+in calculus we learn that s and cosine
+ 
+
+00:04:20.560 --> 00:04:22.189 align:start position:0%
+in calculus we learn that s and cosine
+have<00:04:20.720><c> some</c><00:04:20.959><c> special</c><00:04:21.359><c> properties</c><00:04:21.759><c> when</c>
+
+00:04:22.189 --> 00:04:22.199 align:start position:0%
+have some special properties when
+ 
+
+00:04:22.199 --> 00:04:24.790 align:start position:0%
+have some special properties when
+differentiated<00:04:23.199><c> the</c><00:04:23.320><c> derivative</c><00:04:23.960><c> or</c><00:04:24.280><c> slope</c>
+
+00:04:24.790 --> 00:04:24.800 align:start position:0%
+differentiated the derivative or slope
+ 
+
+00:04:24.800 --> 00:04:26.749 align:start position:0%
+differentiated the derivative or slope
+of<00:04:24.919><c> a</c><00:04:25.080><c> sine</c><00:04:25.360><c> wave</c><00:04:25.639><c> is</c><00:04:25.759><c> a</c><00:04:25.919><c> cosine</c><00:04:26.520><c> and</c><00:04:26.639><c> the</c>
+
+00:04:26.749 --> 00:04:26.759 align:start position:0%
+of a sine wave is a cosine and the
+ 
+
+00:04:26.759 --> 00:04:29.830 align:start position:0%
+of a sine wave is a cosine and the
+derivative<00:04:27.160><c> of</c><00:04:27.240><c> a</c><00:04:27.440><c> cosine</c><00:04:27.960><c> is</c><00:04:28.240><c> negative</c><00:04:28.680><c> s</c><00:04:29.680><c> so</c>
+
+00:04:29.830 --> 00:04:29.840 align:start position:0%
+derivative of a cosine is negative s so
+ 
+
+00:04:29.840 --> 00:04:32.950 align:start position:0%
+derivative of a cosine is negative s so
+if<00:04:29.960><c> we</c><00:04:30.199><c> differentiate</c><00:04:31.000><c> s</c><00:04:31.360><c> or</c><00:04:31.639><c> cosine</c><00:04:32.120><c> twice</c><00:04:32.800><c> we</c>
+
+00:04:32.950 --> 00:04:32.960 align:start position:0%
+if we differentiate s or cosine twice we
+ 
+
+00:04:32.960 --> 00:04:35.070 align:start position:0%
+if we differentiate s or cosine twice we
+get<00:04:33.080><c> the</c><00:04:33.320><c> minus</c><00:04:33.800><c> version</c><00:04:34.240><c> of</c><00:04:34.400><c> what</c><00:04:34.560><c> we</c><00:04:34.680><c> started</c>
+
+00:04:35.070 --> 00:04:35.080 align:start position:0%
+get the minus version of what we started
+ 
+
+00:04:35.080 --> 00:04:37.430 align:start position:0%
+get the minus version of what we started
+with<00:04:35.880><c> if</c><00:04:36.000><c> we</c><00:04:36.160><c> look</c><00:04:36.440><c> back</c><00:04:36.600><c> at</c><00:04:36.720><c> our</c><00:04:36.919><c> equation</c><00:04:37.280><c> of</c>
+
+00:04:37.430 --> 00:04:37.440 align:start position:0%
+with if we look back at our equation of
+ 
+
+00:04:37.440 --> 00:04:39.430 align:start position:0%
+with if we look back at our equation of
+motion<00:04:37.759><c> for</c><00:04:37.919><c> a</c><00:04:38.080><c> spring</c><00:04:38.680><c> we</c><00:04:38.800><c> can</c><00:04:39.000><c> rewrite</c>
+
+00:04:39.430 --> 00:04:39.440 align:start position:0%
+motion for a spring we can rewrite
+ 
+
+00:04:39.440 --> 00:04:41.430 align:start position:0%
+motion for a spring we can rewrite
+acceleration<00:04:40.080><c> as</c><00:04:40.240><c> the</c><00:04:40.440><c> second</c><00:04:40.759><c> derivative</c><00:04:41.240><c> of</c>
+
+00:04:41.430 --> 00:04:41.440 align:start position:0%
+acceleration as the second derivative of
+ 
+
+00:04:41.440 --> 00:04:43.469 align:start position:0%
+acceleration as the second derivative of
+position<00:04:42.199><c> yielding</c><00:04:42.680><c> a</c><00:04:42.840><c> differential</c>
+
+00:04:43.469 --> 00:04:43.479 align:start position:0%
+position yielding a differential
+ 
+
+00:04:43.479 --> 00:04:45.909 align:start position:0%
+position yielding a differential
+equation<00:04:44.479><c> the</c><00:04:44.639><c> solution</c><00:04:45.039><c> to</c><00:04:45.240><c> this</c><00:04:45.400><c> equation</c>
+
+00:04:45.909 --> 00:04:45.919 align:start position:0%
+equation the solution to this equation
+ 
+
+00:04:45.919 --> 00:04:47.990 align:start position:0%
+equation the solution to this equation
+must<00:04:46.160><c> give</c><00:04:46.360><c> the</c><00:04:46.600><c> minus</c><00:04:47.000><c> version</c><00:04:47.320><c> of</c><00:04:47.479><c> itself</c>
+
+00:04:47.990 --> 00:04:48.000 align:start position:0%
+must give the minus version of itself
+ 
+
+00:04:48.000 --> 00:04:50.270 align:start position:0%
+must give the minus version of itself
+when<00:04:48.240><c> differentiated</c><00:04:49.000><c> twice</c><00:04:49.800><c> which</c><00:04:49.960><c> is</c><00:04:50.120><c> of</c>
+
+00:04:50.270 --> 00:04:50.280 align:start position:0%
+when differentiated twice which is of
+ 
+
+00:04:50.280 --> 00:04:53.150 align:start position:0%
+when differentiated twice which is of
+course<00:04:50.759><c> exactly</c><00:04:51.240><c> what</c><00:04:51.440><c> s</c><00:04:51.639><c> and</c><00:04:51.840><c> cosine</c><00:04:52.280><c> do</c><00:04:53.039><c> if</c>
+
+00:04:53.150 --> 00:04:53.160 align:start position:0%
+course exactly what s and cosine do if
+ 
+
+00:04:53.160 --> 00:04:54.990 align:start position:0%
+course exactly what s and cosine do if
+we<00:04:53.280><c> go</c><00:04:53.479><c> back</c><00:04:53.680><c> to</c><00:04:53.840><c> our</c><00:04:53.960><c> numerical</c><00:04:54.520><c> analysis</c>
+
+00:04:54.990 --> 00:04:55.000 align:start position:0%
+we go back to our numerical analysis
+ 
+
+00:04:55.000 --> 00:04:56.990 align:start position:0%
+we go back to our numerical analysis
+from<00:04:55.199><c> part</c><00:04:55.400><c> one</c><00:04:56.120><c> where</c><00:04:56.280><c> we</c><00:04:56.440><c> computed</c><00:04:56.840><c> the</c>
+
+00:04:56.990 --> 00:04:57.000 align:start position:0%
+from part one where we computed the
+ 
+
+00:04:57.000 --> 00:04:59.670 align:start position:0%
+from part one where we computed the
+motion<00:04:57.320><c> of</c><00:04:57.440><c> our</c><00:04:57.600><c> spring</c><00:04:58.080><c> step</c><00:04:58.360><c> by</c><00:04:58.600><c> step</c><00:04:59.240><c> we</c><00:04:59.520><c> We</c>
+
+00:04:59.670 --> 00:04:59.680 align:start position:0%
+motion of our spring step by step we We
+ 
+
+00:04:59.680 --> 00:05:01.310 align:start position:0%
+motion of our spring step by step we We
+compare<00:05:00.000><c> our</c><00:05:00.160><c> resulting</c><00:05:00.600><c> positions</c><00:05:01.000><c> to</c><00:05:01.160><c> a</c>
+
+00:05:01.310 --> 00:05:01.320 align:start position:0%
+compare our resulting positions to a
+ 
+
+00:05:01.320 --> 00:05:03.510 align:start position:0%
+compare our resulting positions to a
+cosine<00:05:01.800><c> function</c><00:05:02.440><c> and</c><00:05:02.560><c> see</c><00:05:02.759><c> that</c><00:05:02.919><c> they</c><00:05:03.039><c> match</c>
+
+00:05:03.510 --> 00:05:03.520 align:start position:0%
+cosine function and see that they match
+ 
+
+00:05:03.520 --> 00:05:05.870 align:start position:0%
+cosine function and see that they match
+the<00:05:03.680><c> third</c><00:05:04.080><c> decimal</c><00:05:04.520><c> place</c><00:05:05.280><c> in</c><00:05:05.400><c> our</c><00:05:05.520><c> spring</c>
+
+00:05:05.870 --> 00:05:05.880 align:start position:0%
+the third decimal place in our spring
+ 
+
+00:05:05.880 --> 00:05:07.629 align:start position:0%
+the third decimal place in our spring
+analysis<00:05:06.400><c> we</c><00:05:06.560><c> assumed</c><00:05:07.000><c> that</c><00:05:07.120><c> our</c><00:05:07.240><c> spring</c>
+
+00:05:07.629 --> 00:05:07.639 align:start position:0%
+analysis we assumed that our spring
+ 
+
+00:05:07.639 --> 00:05:09.670 align:start position:0%
+analysis we assumed that our spring
+constant<00:05:08.039><c> K</c><00:05:08.280><c> and</c><00:05:08.479><c> mass</c><00:05:08.720><c> m</c><00:05:08.919><c> were</c><00:05:09.160><c> one</c>
+
+00:05:09.670 --> 00:05:09.680 align:start position:0%
+constant K and mass m were one
+ 
+
+00:05:09.680 --> 00:05:11.310 align:start position:0%
+constant K and mass m were one
+effectively<00:05:10.280><c> eliminating</c><00:05:10.800><c> them</c><00:05:10.960><c> from</c><00:05:11.120><c> the</c>
+
+00:05:11.310 --> 00:05:11.320 align:start position:0%
+effectively eliminating them from the
+ 
+
+00:05:11.320 --> 00:05:13.550 align:start position:0%
+effectively eliminating them from the
+equation<00:05:12.080><c> so</c><00:05:12.280><c> let's</c><00:05:12.479><c> go</c><00:05:12.720><c> back</c><00:05:12.919><c> and</c><00:05:13.120><c> add</c><00:05:13.360><c> these</c>
+
+00:05:13.550 --> 00:05:13.560 align:start position:0%
+equation so let's go back and add these
+ 
+
+00:05:13.560 --> 00:05:16.189 align:start position:0%
+equation so let's go back and add these
+in<00:05:14.560><c> since</c><00:05:14.840><c> different</c><00:05:15.160><c> Springs</c><00:05:15.639><c> oscillate</c><00:05:16.039><c> at</c>
+
+00:05:16.189 --> 00:05:16.199 align:start position:0%
+in since different Springs oscillate at
+ 
+
+00:05:16.199 --> 00:05:17.870 align:start position:0%
+in since different Springs oscillate at
+different<00:05:16.479><c> rates</c><00:05:16.960><c> We'll</c><00:05:17.160><c> add</c><00:05:17.280><c> a</c><00:05:17.440><c> frequency</c>
+
+00:05:17.870 --> 00:05:17.880 align:start position:0%
+different rates We'll add a frequency
+ 
+
+00:05:17.880 --> 00:05:20.590 align:start position:0%
+different rates We'll add a frequency
+term<00:05:18.319><c> Omega</c><00:05:18.759><c> 0</c><00:05:19.160><c> to</c><00:05:19.319><c> our</c><00:05:19.560><c> cosine</c><00:05:20.000><c> solution</c><00:05:20.360><c> to</c>
+
+00:05:20.590 --> 00:05:20.600 align:start position:0%
+term Omega 0 to our cosine solution to
+ 
+
+00:05:20.600 --> 00:05:23.230 align:start position:0%
+term Omega 0 to our cosine solution to
+capture<00:05:21.000><c> this</c><00:05:21.960><c> we'll</c><00:05:22.120><c> call</c><00:05:22.360><c> Omega</c><00:05:22.720><c> 0</c><00:05:23.080><c> the</c>
+
+00:05:23.230 --> 00:05:23.240 align:start position:0%
+capture this we'll call Omega 0 the
+ 
+
+00:05:23.240 --> 00:05:25.629 align:start position:0%
+capture this we'll call Omega 0 the
+natural<00:05:23.720><c> frequency</c><00:05:24.160><c> of</c><00:05:24.280><c> the</c><00:05:24.520><c> oscillator</c><00:05:25.520><c> when</c>
+
+00:05:25.629 --> 00:05:25.639 align:start position:0%
+natural frequency of the oscillator when
+ 
+
+00:05:25.639 --> 00:05:27.430 align:start position:0%
+natural frequency of the oscillator when
+we<00:05:25.800><c> include</c><00:05:26.120><c> our</c><00:05:26.360><c> constants</c><00:05:26.759><c> and</c><00:05:26.919><c> work</c><00:05:27.199><c> things</c>
+
+00:05:27.430 --> 00:05:27.440 align:start position:0%
+we include our constants and work things
+ 
+
+00:05:27.440 --> 00:05:29.350 align:start position:0%
+we include our constants and work things
+out<00:05:27.880><c> we</c><00:05:28.000><c> see</c><00:05:28.199><c> that</c><00:05:28.319><c> the</c><00:05:28.520><c> natural</c><00:05:28.880><c> frequency</c><00:05:29.280><c> of</c>
+
+00:05:29.350 --> 00:05:29.360 align:start position:0%
+out we see that the natural frequency of
+ 
+
+00:05:29.360 --> 00:05:31.309 align:start position:0%
+out we see that the natural frequency of
+our<00:05:29.680><c> oscillator</c><00:05:30.199><c> will</c><00:05:30.319><c> be</c><00:05:30.479><c> equal</c><00:05:30.759><c> to</c><00:05:30.919><c> the</c><00:05:31.080><c> root</c>
+
+00:05:31.309 --> 00:05:31.319 align:start position:0%
+our oscillator will be equal to the root
+ 
+
+00:05:31.319 --> 00:05:34.550 align:start position:0%
+our oscillator will be equal to the root
+of<00:05:31.560><c> k/</c><00:05:32.160><c> M</c><00:05:33.160><c> so</c><00:05:33.400><c> given</c><00:05:33.680><c> the</c><00:05:33.840><c> stiffness</c><00:05:34.280><c> of</c><00:05:34.400><c> our</c>
+
+00:05:34.550 --> 00:05:34.560 align:start position:0%
+of k/ M so given the stiffness of our
+ 
+
+00:05:34.560 --> 00:05:36.830 align:start position:0%
+of k/ M so given the stiffness of our
+spring<00:05:34.960><c> and</c><00:05:35.120><c> our</c><00:05:35.360><c> Mass</c><00:05:36.000><c> we</c><00:05:36.120><c> can</c><00:05:36.319><c> compute</c><00:05:36.680><c> our</c>
+
+00:05:36.830 --> 00:05:36.840 align:start position:0%
+spring and our Mass we can compute our
+ 
+
+00:05:36.840 --> 00:05:37.950 align:start position:0%
+spring and our Mass we can compute our
+frequency<00:05:37.280><c> of</c>
+
+00:05:37.950 --> 00:05:37.960 align:start position:0%
+frequency of
+ 
+
+00:05:37.960 --> 00:05:40.309 align:start position:0%
+frequency of
+oscillation<00:05:38.960><c> finally</c><00:05:39.360><c> our</c><00:05:39.520><c> spring</c><00:05:39.800><c> and</c><00:05:40.000><c> mass</c>
+
+00:05:40.309 --> 00:05:40.319 align:start position:0%
+oscillation finally our spring and mass
+ 
+
+00:05:40.319 --> 00:05:42.189 align:start position:0%
+oscillation finally our spring and mass
+could<00:05:40.479><c> start</c><00:05:40.720><c> moving</c><00:05:41.039><c> at</c><00:05:41.280><c> various</c><00:05:41.639><c> speeds</c><00:05:41.960><c> and</c>
+
+00:05:42.189 --> 00:05:42.199 align:start position:0%
+could start moving at various speeds and
+ 
+
+00:05:42.199 --> 00:05:44.070 align:start position:0%
+could start moving at various speeds and
+positions<00:05:42.840><c> so</c><00:05:43.000><c> our</c><00:05:43.199><c> solution</c><00:05:43.639><c> should</c><00:05:43.880><c> take</c>
+
+00:05:44.070 --> 00:05:44.080 align:start position:0%
+positions so our solution should take
+ 
+
+00:05:44.080 --> 00:05:46.150 align:start position:0%
+positions so our solution should take
+this<00:05:44.240><c> into</c><00:05:44.560><c> account</c><00:05:45.160><c> we</c><00:05:45.280><c> could</c><00:05:45.560><c> add</c><00:05:45.720><c> a</c><00:05:45.840><c> phase</c>
+
+00:05:46.150 --> 00:05:46.160 align:start position:0%
+this into account we could add a phase
+ 
+
+00:05:46.160 --> 00:05:48.070 align:start position:0%
+this into account we could add a phase
+term<00:05:46.560><c> inside</c><00:05:46.840><c> our</c><00:05:47.080><c> cosine</c><00:05:47.520><c> to</c><00:05:47.680><c> allow</c><00:05:47.919><c> our</c>
+
+00:05:48.070 --> 00:05:48.080 align:start position:0%
+term inside our cosine to allow our
+ 
+
+00:05:48.080 --> 00:05:50.029 align:start position:0%
+term inside our cosine to allow our
+graph<00:05:48.280><c> to</c><00:05:48.360><c> start</c><00:05:48.560><c> at</c><00:05:48.759><c> various</c><00:05:49.160><c> points</c><00:05:49.759><c> but</c><00:05:49.880><c> a</c>
+
+00:05:50.029 --> 00:05:50.039 align:start position:0%
+graph to start at various points but a
+ 
+
+00:05:50.039 --> 00:05:51.909 align:start position:0%
+graph to start at various points but a
+simpler<00:05:50.560><c> approach</c><00:05:50.880><c> is</c><00:05:51.000><c> to</c><00:05:51.199><c> take</c><00:05:51.400><c> advantage</c><00:05:51.800><c> of</c>
+
+00:05:51.909 --> 00:05:51.919 align:start position:0%
+simpler approach is to take advantage of
+ 
+
+00:05:51.919 --> 00:05:53.629 align:start position:0%
+simpler approach is to take advantage of
+the<00:05:52.120><c> fact</c><00:05:52.600><c> that</c><00:05:52.720><c> we</c><00:05:52.800><c> can</c><00:05:53.000><c> express</c><00:05:53.319><c> an</c>
+
+00:05:53.629 --> 00:05:53.639 align:start position:0%
+the fact that we can express an
+ 
+
+00:05:53.639 --> 00:05:56.230 align:start position:0%
+the fact that we can express an
+arbitrary<00:05:54.280><c> phase</c><00:05:54.759><c> as</c><00:05:54.919><c> the</c><00:05:55.120><c> sum</c><00:05:55.440><c> of</c><00:05:55.680><c> ss</c><00:05:56.000><c> and</c>
+
+00:05:56.230 --> 00:05:56.240 align:start position:0%
+arbitrary phase as the sum of ss and
+ 
+
+00:05:56.240 --> 00:05:59.029 align:start position:0%
+arbitrary phase as the sum of ss and
+cosiness<00:05:57.080><c> and</c><00:05:57.240><c> write</c><00:05:57.440><c> our</c><00:05:57.600><c> solution</c><00:05:58.120><c> as</c><00:05:58.680><c> a</c>
+
+00:05:59.029 --> 00:05:59.039 align:start position:0%
+cosiness and write our solution as a
+ 
+
+00:05:59.039 --> 00:06:03.189 align:start position:0%
+cosiness and write our solution as a
+cosine<00:05:59.600><c> Omega</c><00:05:59.919><c> 0</c><00:06:00.199><c> t</c><00:06:00.720><c> plus</c><00:06:01.000><c> b</c><00:06:01.280><c> sin</c><00:06:01.560><c> Omega</c><00:06:01.960><c> 0</c><00:06:02.240><c> t</c>
+
+00:06:03.189 --> 00:06:03.199 align:start position:0%
+cosine Omega 0 t plus b sin Omega 0 t
+ 
+
+00:06:03.199 --> 00:06:05.029 align:start position:0%
+cosine Omega 0 t plus b sin Omega 0 t
+this<00:06:03.319><c> is</c><00:06:03.479><c> our</c><00:06:03.759><c> general</c><00:06:04.240><c> solution</c><00:06:04.680><c> to</c><00:06:04.840><c> our</c>
+
+00:06:05.029 --> 00:06:05.039 align:start position:0%
+this is our general solution to our
+ 
+
+00:06:05.039 --> 00:06:07.469 align:start position:0%
+this is our general solution to our
+spring<00:06:05.360><c> and</c><00:06:05.560><c> mass</c><00:06:05.960><c> problem</c><00:06:06.759><c> using</c><00:06:07.080><c> techniques</c>
+
+00:06:07.469 --> 00:06:07.479 align:start position:0%
+spring and mass problem using techniques
+ 
+
+00:06:07.479 --> 00:06:09.270 align:start position:0%
+spring and mass problem using techniques
+from<00:06:07.639><c> differential</c><00:06:08.199><c> equations</c><00:06:08.840><c> we</c><00:06:08.919><c> can</c><00:06:09.039><c> show</c>
+
+00:06:09.270 --> 00:06:09.280 align:start position:0%
+from differential equations we can show
+ 
+
+00:06:09.280 --> 00:06:11.469 align:start position:0%
+from differential equations we can show
+that<00:06:09.440><c> this</c><00:06:09.520><c> is</c><00:06:09.720><c> the</c><00:06:09.919><c> unique</c><00:06:10.400><c> or</c><00:06:10.680><c> only</c><00:06:11.080><c> solution</c>
+
+00:06:11.469 --> 00:06:11.479 align:start position:0%
+that this is the unique or only solution
+ 
+
+00:06:11.479 --> 00:06:13.749 align:start position:0%
+that this is the unique or only solution
+to<00:06:11.639><c> our</c><00:06:11.880><c> system</c><00:06:12.599><c> given</c><00:06:12.880><c> an</c><00:06:13.080><c> initial</c><00:06:13.440><c> position</c>
+
+00:06:13.749 --> 00:06:13.759 align:start position:0%
+to our system given an initial position
+ 
+
+00:06:13.759 --> 00:06:16.350 align:start position:0%
+to our system given an initial position
+and<00:06:13.960><c> velocity</c><00:06:14.759><c> we</c><00:06:14.880><c> can</c><00:06:15.039><c> solve</c><00:06:15.440><c> for</c><00:06:15.599><c> A</c><00:06:15.759><c> and</c><00:06:15.919><c> B</c><00:06:16.199><c> to</c>
+
+00:06:16.350 --> 00:06:16.360 align:start position:0%
+and velocity we can solve for A and B to
+ 
+
+00:06:16.360 --> 00:06:18.350 align:start position:0%
+and velocity we can solve for A and B to
+determine<00:06:16.880><c> how</c><00:06:17.039><c> our</c><00:06:17.280><c> oscillator</c><00:06:17.840><c> will</c><00:06:18.039><c> move</c>
+
+00:06:18.350 --> 00:06:18.360 align:start position:0%
+determine how our oscillator will move
+ 
+
+00:06:18.360 --> 00:06:20.589 align:start position:0%
+determine how our oscillator will move
+in<00:06:18.599><c> specific</c><00:06:19.120><c> problems</c><00:06:19.840><c> and</c><00:06:20.000><c> that's</c><00:06:20.240><c> it</c><00:06:20.479><c> we</c>
+
+00:06:20.589 --> 00:06:20.599 align:start position:0%
+in specific problems and that's it we
+ 
+
+00:06:20.599 --> 00:06:22.430 align:start position:0%
+in specific problems and that's it we
+have<00:06:20.759><c> found</c><00:06:21.000><c> an</c><00:06:21.199><c> equation</c><00:06:21.680><c> that</c><00:06:22.000><c> accurately</c>
+
+00:06:22.430 --> 00:06:22.440 align:start position:0%
+have found an equation that accurately
+ 
+
+00:06:22.440 --> 00:06:24.230 align:start position:0%
+have found an equation that accurately
+describes<00:06:22.880><c> the</c><00:06:23.039><c> motion</c><00:06:23.440><c> of</c><00:06:23.560><c> a</c><00:06:23.720><c> mass</c><00:06:23.960><c> on</c><00:06:24.080><c> a</c>
+
+00:06:24.230 --> 00:06:24.240 align:start position:0%
+describes the motion of a mass on a
+ 
+
+00:06:24.240 --> 00:06:26.309 align:start position:0%
+describes the motion of a mass on a
+spring<00:06:24.919><c> and</c><00:06:25.199><c> discovered</c><00:06:25.520><c> along</c><00:06:25.759><c> the</c><00:06:25.919><c> way</c><00:06:26.120><c> that</c>
+
+00:06:26.309 --> 00:06:26.319 align:start position:0%
+spring and discovered along the way that
+ 
+
+00:06:26.319 --> 00:06:28.029 align:start position:0%
+spring and discovered along the way that
+this<00:06:26.520><c> motion</c><00:06:26.800><c> is</c><00:06:27.080><c> deeply</c><00:06:27.479><c> connected</c><00:06:27.880><c> to</c>
+
+00:06:28.029 --> 00:06:28.039 align:start position:0%
+this motion is deeply connected to
+ 
+
+00:06:28.039 --> 00:06:30.230 align:start position:0%
+this motion is deeply connected to
+circular<00:06:28.520><c> motion</c><00:06:29.080><c> you</c><00:06:29.520><c> now</c><00:06:29.720><c> know</c><00:06:30.039><c> how</c>
+
+00:06:30.230 --> 00:06:30.240 align:start position:0%
+circular motion you now know how
+ 
+
+00:06:30.240 --> 00:06:32.270 align:start position:0%
+circular motion you now know how
+harmonic<00:06:30.680><c> motion</c><00:06:31.080><c> is</c><00:06:31.280><c> connected</c><00:06:31.680><c> to</c><00:06:31.880><c> the</c><00:06:32.080><c> best</c>
+
+00:06:32.270 --> 00:06:32.280 align:start position:0%
+harmonic motion is connected to the best
+ 
+
+00:06:32.280 --> 00:06:39.430 align:start position:0%
+harmonic motion is connected to the best
+circular<00:06:32.720><c> breakfast</c><00:06:33.120><c> food</c><00:06:33.560><c> there</c>
+
+00:06:39.430 --> 00:06:39.440 align:start position:0%
+ 
+ 
+
+00:06:39.440 --> 00:06:42.440 align:start position:0%
+ 
+is
+

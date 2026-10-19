@@ -12,21 +12,22 @@ import { removeStoryboard } from './storyboard-delete.ts';
 import { webglBusyUnder } from './webgl-job.ts';
 import { voiceJobStatus } from './voice.ts';
 import { readSceneEdit } from '../src/storyboard/edit.ts';
-import { ASSET_ID, LOOK_ID, MAX_BOARD_TITLE, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
+import { ASSET_ID, LOOK_ID, MAX_BOARD_TITLE, MAX_LOOK_MOMENTS, MAX_LOOK_PICKS, MAX_NOTE_CHARS, NOTE_ID, briefErrors, checkStoryboard, durationOf, mergeStoryboard, openNotes, sameMoments, scenesIn, type LookRender, type LookVariant, type LookPick, type SceneStills, type StoryboardDoc, type StoryboardPatch } from '../src/storyboard/types.ts';
 import { listBriefs, listProfiles, saveProfile } from './learning.ts';
 import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from './brief-suggest.ts';
 import { listLibraryLooks } from './look-library-store.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from './mock-job.ts';
-import { cancelStillsJob, pickStill, saveGuide, startStillsJob, stillFile, stillsJobStatus } from './stills-job.ts';
+import { shownVersion, stillsCount } from '../src/storyboard/stills-versions.ts';
+import { cancelStillsJob, pickStill, removeStillsVersion, renameStillsVersion, saveGuide, saveStillsVersion, setSceneStills, startStillsJob, stillFile, stillsJobStatus, useStillsVersion } from './stills-job.ts';
 import { activityOf, during } from './activity.ts';
 import { sgActivity, sgEnded } from './vite-sg.ts';
 import { cancelThumbnailJob, deleteThumbnail, startThumbnailJob, thumbnailJobStatus } from './thumbnail-job.ts';
 import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT } from '../src/storyboard/thumbnail.ts';
 import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../src/storyboard/assets.ts';
-import { assetJobStatus, cancelAssetJob, changeAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
+import { assetJobStatus, cancelAssetJob, changeAssets, copyAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
 import { cancelExplore, exploreStatus, pickExploreOption, startExplore } from './explore-job.ts';
 import { cancelChapterDraft, chapterDraftStatus, deleteChapterDraft, startChapterDraft } from './chapter-draft-job.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
@@ -139,6 +140,11 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
  *   POST  /api/storyboards/<name>/stills     StillsRequest: draw the sketch as stills in its look with a local image model
  *   GET   /api/storyboards/<name>/stills/status, POST …/stills/cancel, GET …/stills/file/<file>.png
+ *   POST  …/stills/versions/save {name?}: save the stills shown now as a version, with copies of their pictures
+ *   POST  …/stills/versions/use {version}: show a version's stills again (those shown before are saved first unless saved)
+ *   POST  …/stills/versions/rename {version, name} · …/stills/versions/remove {version}: rename or delete a version
+ *   POST  …/stills/place  {scene, stills: SceneStills | null}: show pictures already in the board's stills folder as a scene's
+ *                         stills (null: none); answers {doc, was}, what the scene had, to put back
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
  *   POST  /api/storyboards/<name>/look2d/pause    the calls in hand finish, nothing new starts; …/look2d/resume
@@ -148,6 +154,7 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   GET   …/thumbnails/status, POST …/thumbnails/cancel, POST …/thumbnails/delete {id}
  *   POST  /api/storyboards/<name>/assets/propose  {engine, model, effort?, ask?}: propose the real-world pictures the script needs
  *   POST  …/assets/change  AssetChange {add?, change?, remove?}: add, accept, reject, edit or remove assets
+ *   POST  …/assets/copy    {from, assets: [{id, scenes?}]}: copy assets of another storyboard, files and credits, onto these scenes
  *   POST  …/assets/find    AssetFindRequest {assets?, engine, model, effort?, vision, web?}: find pictures for accepted assets (202)
  *   POST  …/assets/vector  {asset, engine, model, effort?}: redraw an asset's picture as an SVG (202)
  *   GET   …/assets/status, POST …/assets/cancel: the find or redraw running, and how the last one ended
@@ -306,7 +313,7 @@ export function storyboardApi(): Plugin {
           }
 
           // Assets: real-world pictures proposed from the script, found among free sources and kept with the project.
-          const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|find|cancel|pick|use|file|vector))?$/.exec(url);
+          const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|copy|find|cancel|pick|use|file|vector))?$/.exec(url);
           if (assets) {
             const name = decodeURIComponent(assets[1]), what = assets[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, assetJobStatus(name));
@@ -320,6 +327,10 @@ export function storyboardApi(): Plugin {
             }
             const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
             if (what === 'change') return reply(res, 200, await changeAssets(name, body as AssetChange));
+            if (what === 'copy') {
+              if (typeof body.from !== 'string' || !Array.isArray(body.assets) || !body.assets.every(a => a && typeof (a as { id?: unknown }).id === 'string' && ((a as { scenes?: unknown }).scenes === undefined || (Array.isArray((a as { scenes?: unknown }).scenes) && ((a as { scenes: unknown[] }).scenes).every(x => typeof x === 'string'))))) return reply(res, 400, { error: 'A copy is {from, assets: [{id, scenes?}]}.' });
+              return reply(res, 200, await copyAssets(name, body.from, body.assets as { id: string; scenes?: string[] }[]));
+            }
             if (typeof body.asset !== 'string' && (what === 'pick' || what === 'use' || what === 'vector')) return reply(res, 400, { error: 'Say which asset.' });
             if (what === 'pick') {
               if (typeof body.candidate !== 'string') return reply(res, 400, { error: 'Say which picture.' });
@@ -430,7 +441,7 @@ export function storyboardApi(): Plugin {
             return reply(res, 202, await startChapterDraft(name, body));
           }
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
@@ -472,6 +483,7 @@ export function storyboardApi(): Plugin {
               if (!Array.isArray(ids) || !ids.length || !ids.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
               return reply(res, 200, await clearLook2DScenes(name, body.look!, ids as string[]));
             }
+            if (what === 'from-stills') return reply(res, 200, await setLook2DFromStills(name, body.look!, (body as { on?: unknown }).on === true));
             if (what === 'put-back-cleared') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
               return reply(res, 200, await putBackClearedScene(name, body.look!, body.scene));
@@ -542,13 +554,14 @@ export function storyboardApi(): Plugin {
           }
 
           // The sketch as stills, drawn by a local image model.
-          const stills = /^\/api\/storyboards\/([^/]+)\/stills(?:\/(status|cancel|guide|pick|file\/([^/]+)))?$/.exec(url);
+          const stills = /^\/api\/storyboards\/([^/]+)\/stills(?:\/(status|cancel|guide|pick|place|versions\/save|versions\/use|versions\/rename|versions\/remove|file\/([^/]+)))?$/.exec(url);
           if (stills) {
             const name = decodeURIComponent(stills[1]), what = stills[2] ?? '';
             if (stills[3] && (req.method === 'GET' || req.method === 'HEAD')) {
               const full = await stillFile(name, decodeURIComponent(stills[3]));
               if (!existsSync(full)) return reply(res, 404, { error: 'No such still.' });
-              return await serveFile(req, res, full, 'image/png');
+              // An image model's stills are PNGs; the chat's are JPEGs, or the asset it showed.
+              return await serveFile(req, res, full, /\.jpe?g$/.test(full) ? 'image/jpeg' : full.endsWith('.webp') ? 'image/webp' : 'image/png');
             }
             if (what === 'status' && req.method === 'GET') return reply(res, 200, stillsJobStatus(name));
             if (what === 'guide' && req.method === 'POST') {
@@ -559,6 +572,21 @@ export function storyboardApi(): Plugin {
             if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
             if (what === 'cancel') return reply(res, 200, { ok: cancelStillsJob(name) });
             const body = JSON.parse(await readBody(req)) as Record<string, unknown>, doc = await readStoryboard(name), scenes = body.scenes ?? [];
+            if (what.startsWith('versions/')) {
+              const id = typeof body.version === 'string' ? body.version : '';
+              if (what === 'versions/save') return reply(res, 200, await saveStillsVersion(name, typeof body.name === 'string' ? body.name : undefined));
+              if (!id) return reply(res, 400, { error: 'Say which version.' });
+              if (what === 'versions/use') return reply(res, 200, await useStillsVersion(name, id));
+              if (what === 'versions/rename') return reply(res, 200, await renameStillsVersion(name, id, typeof body.name === 'string' ? body.name : ''));
+              return reply(res, 200, await removeStillsVersion(name, id));
+            }
+            if (what === 'place') {
+              const st = body.stills as SceneStills | null | undefined;
+              const ok = st === null || (!!st && typeof st.hash === 'string' && typeof st.at === 'number' && typeof st.model === 'string' && Array.isArray(st.frames) && st.frames.length > 0
+                && st.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string' && typeof f.prompt === 'string'));
+              if (typeof body.scene !== 'string' || !ok) return reply(res, 400, { error: 'A place is {scene, stills: {frames: [{t, file, prompt}], hash, at, model} | null}.' });
+              return reply(res, 200, await setSceneStills(name, body.scene, st ?? null));
+            }
             if (what === 'pick') {
               if (typeof body.scene !== 'string' || !Number.isInteger(body.k) || typeof body.file !== 'string') return reply(res, 400, { error: 'A pick is {scene, k, file}.' });
               return reply(res, 200, await pickStill(name, body.scene, body.k as number, body.file));
@@ -569,7 +597,11 @@ export function storyboardApi(): Plugin {
             if (f !== undefined && (!Number.isInteger(f?.k) || typeof f.brief !== 'string' || f.brief.length > 4000)) return reply(res, 400, { error: 'One beat again is {k, brief}.' });
             if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to explore in at most 4000 characters.' });
             if (!Array.isArray(scenes) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
-            return reply(res, 202, startStillsJob({ doc, model: body.model as never, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(body.match === false && { match: false }),
+            // A run over the sequence replaces the stills shown now: they are saved as a version first, unless they are one.
+            if (!(scenes as string[]).length && !f && doc.stills && stillsCount(doc.stills).frames && !shownVersion(doc.stills, doc.stillsVersions)) {
+              await saveStillsVersion(name, `Before the run of ${new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`);
+            }
+            return reply(res, 202, startStillsJob({ doc: await readStoryboard(name), model: body.model as never, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(body.match === false && { match: false }),
               ...(w && { writer: { engine: w.engine as ShotEngine, model: w.model as string, ...(typeof w.effort === 'string' && w.effort && { effort: w.effort }) } }),
               ...(typeof body.variants === 'number' && { variants: body.variants }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
               ...(f && { frame: { k: f.k as number, brief: f.brief as string } }) }));

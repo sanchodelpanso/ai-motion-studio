@@ -6,7 +6,7 @@ import { cp, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
-import type { StoryboardDoc } from '../src/storyboard/types.ts';
+import { mergeStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 
 const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n';
 let data: string, job: typeof import('../tools/look2d-job.ts'), store: typeof import('../tools/storyboard-store.ts');
@@ -519,4 +519,39 @@ test('re-staging connects the cuts its new direction carries something across, i
   await ended();
   assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
   assert.equal(connects, 1, 'the cut into the second scene is connected');
+});
+
+test('a comment asking a thing to look otherwise adds a state to its helper, which only the scene asking for it shows', async () => {
+  const OLD = 'function widget(c, x, y, sc = 1, o = {}) {\n  c.fillRect(x, y, 10 * sc, 10 * sc);\n}';
+  await store.updateStoryboard(BOARD, d => {
+    const withNote = mergeStoryboard(d!, { notes: { add: [{ id: 'widgetnote', start: 2, end: 3, text: 'Draw the widget as a round dial, like the picture.', at: 1 }] } });
+    return {
+      ...withNote, entities: [...(d!.entities ?? []), { id: 'widget', name: 'Widget', means: 'a test thing' }],
+      looks2d: d!.looks2d!.map(l => l.id !== lookId ? l : {
+        ...l, style: `${l.style}\n\n// Depicts: Widget as a square\n${OLD}\n`,
+        direction: { vocabulary: [...(l.direction?.vocabulary ?? []), { entity: 'widget', depiction: 'a square', states: {} }], continuity: [], scenes: {}, engine: 'ollama', model: 'fake', at: 0, ...l.direction && { scenes: l.direction.scenes } },
+      }),
+    };
+  });
+  const fresh = await store.readStoryboard(BOARD), was = fresh.looks2d!.find(l => l.id === lookId)!;
+  const note = fresh.sequence!.notes!.find(n => n.id === 'widgetnote')!;
+  const own = was.scenes['two-lookups'].code;
+  const prompts: string[] = [];
+  const replies = [
+    `\`\`\`js\n// New state for note ${note.n}: widget, "dial": A round dial with a needle, in ink.\n${own.replace('function draw(c, s, d) {', 'function draw(c, s, d) {\n  widget(c, 60, 60, 1, { state: \'dial\' });')}\n\`\`\``,
+    '```js\nfunction widget(c, x, y, sc = 1, o = {}) {\n  if (o.state === \'dial\') { c.beginPath(); c.arc(x, y, 5 * sc, 0, Math.PI * 2); c.stroke(); return; }\n  c.fillRect(x, y, 10 * sc, 10 * sc);\n}\n```',
+  ];
+  const fake: ChatClient = { chat: async (req: ChatRequest) => { prompts.push(String(req.messages.at(-1)!.content)); return reply(replies.shift()!); } };
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [], notes: ['widgetnote'], engine: 'ollama', model: 'fake', client: fake });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true);
+  assert.match(prompts[0], /New state for note <n>/, 'the scene is told to ask for a state, not to decline');
+  assert.match(prompts[1], /Add a state: "dial"\nA round dial with a needle, in ink\./);
+  const after = await store.readStoryboard(BOARD), look = after.looks2d!.find(l => l.id === lookId)!;
+  assert.ok(look.style.includes("if (o.state === 'dial')") && !look.style.includes(OLD), 'the helper has the state');
+  assert.equal(look.direction!.vocabulary.find(v => v.entity === 'widget')!.states!.dial, 'A round dial with a needle, in ink.');
+  assert.match(look.scenes['two-lookups'].code, /widget\(c, 60, 60, 1, \{ state: 'dial' \}\)/);
+  const done = after.sequence!.notes!.find(n => n.id === 'widgetnote')!;
+  assert.ok(done.done && !done.declined, 'the note is done');
+  assert.match(done.done!.reply!, /added the state "dial" to Widget/);
 });

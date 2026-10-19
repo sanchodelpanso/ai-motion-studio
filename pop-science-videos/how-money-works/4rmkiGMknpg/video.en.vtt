@@ -1,0 +1,932 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.160 --> 00:00:05.360
+Facebook's parent company, Meta, has, to put&nbsp;
+it mildly, not been having a very good year.&nbsp;&nbsp;
+
+00:00:05.360 --> 00:00:10.400
+It has splat effectively all of its free cash flow&nbsp;
+and then some into competing in the AI race only&nbsp;&nbsp;
+
+00:00:10.400 --> 00:00:16.080
+to end up coming a convincing fifth place. It has&nbsp;
+now accumulated more than half a trillion dollars&nbsp;&nbsp;
+
+00:00:16.080 --> 00:00:20.640
+in offbalance sheet debt. Its other side projects&nbsp;
+have been all but abandoned, and it's been hit by&nbsp;&nbsp;
+
+00:00:20.640 --> 00:00:24.880
+several lawsuits that could all potentially set up&nbsp;
+a precedent that would simply make their business&nbsp;&nbsp;
+
+00:00:24.880 --> 00:00:30.640
+nonviable. Earlier this year, they were forced to&nbsp;
+pay $2.1 million in damages to a single victim for&nbsp;&nbsp;
+
+00:00:30.640 --> 00:00:35.520
+the mental health damage they had caused her.&nbsp;
+Now, $2.1 million alone is barely a drop in&nbsp;&nbsp;
+
+00:00:35.520 --> 00:00:40.080
+the bucket for a company like Meta, but it did&nbsp;
+set the standard for thousands of similar cases&nbsp;&nbsp;
+
+00:00:40.080 --> 00:00:45.200
+that people are bringing against the platform,&nbsp;
+and that many drops can quickly add up. Also,&nbsp;&nbsp;
+
+00:00:45.200 --> 00:00:49.680
+given how much attention that case got, there are&nbsp;
+now naturally even more people lining up to sue&nbsp;&nbsp;
+
+00:00:49.680 --> 00:00:54.080
+these companies. In addition to this, Meta has&nbsp;
+also been forced to pay over a billion dollars&nbsp;&nbsp;
+
+00:00:54.080 --> 00:00:59.200
+in two separate state cases. And just last&nbsp;
+week, it went to court again for a potential&nbsp;&nbsp;
+
+00:00:59.200 --> 00:01:04.480
+$1.4 trillion case brought against them by dozens&nbsp;
+of states for platform features alleged to have&nbsp;&nbsp;
+
+00:01:04.480 --> 00:01:09.920
+been specifically and unlawfully targeting users&nbsp;
+under 13 without proper parental consent. That is,&nbsp;&nbsp;
+
+00:01:09.920 --> 00:01:14.960
+as of the time of making this video, more than&nbsp;
+the entire company is worth and many times more&nbsp;&nbsp;
+
+00:01:14.960 --> 00:01:20.080
+than the business has in actual assets. So even&nbsp;
+in the much more likely outcome of a fractional&nbsp;&nbsp;
+
+00:01:20.080 --> 00:01:24.960
+settlement in this case, that alone could still&nbsp;
+render them insolvent when considering all of&nbsp;&nbsp;
+
+00:01:24.960 --> 00:01:28.960
+the other financial commitments they have tied&nbsp;
+themselves to, which of course raises the question&nbsp;&nbsp;
+
+00:01:28.960 --> 00:01:34.960
+of would the government actually let that happen.&nbsp;
+Well, yeah. So about 2 hours before we posted&nbsp;&nbsp;
+
+00:01:34.960 --> 00:01:40.240
+this video yesterday, we got an answer to this&nbsp;
+question. No, the government did not let this&nbsp;&nbsp;
+
+00:01:40.240 --> 00:01:45.600
+happen. The company was allowed to settle for just&nbsp;
+under $17 billion. But we will get back to this&nbsp;&nbsp;
+
+00:01:45.600 --> 00:01:50.880
+later on. Even if you are rightfully skeptical&nbsp;
+about this company actually being held responsible&nbsp;&nbsp;
+
+00:01:50.880 --> 00:01:55.520
+here, these are still risks that are compounding&nbsp;
+on one another. Risks that the market has clearly&nbsp;&nbsp;
+
+00:01:55.520 --> 00:02:00.640
+already priced in. Meta stock is down almost&nbsp;
+25% over the last 12 months. At the same time,&nbsp;&nbsp;
+
+00:02:00.640 --> 00:02:06.080
+the Magnificent 7 as a whole is up by over 30%.&nbsp;
+Now, this is normally the part of the intro where&nbsp;&nbsp;
+
+00:02:06.080 --> 00:02:10.720
+I say that, well, at least they still have a very&nbsp;
+stable core business of harvesting our attention&nbsp;&nbsp;
+
+00:02:10.720 --> 00:02:15.600
+and selling it to advertisers, right? But even&nbsp;
+in this most basic part of their operation,&nbsp;&nbsp;
+
+00:02:15.600 --> 00:02:20.000
+there are a number of problems just under the&nbsp;
+surface that are each seriously worth addressing&nbsp;&nbsp;
+
+00:02:20.000 --> 00:02:25.280
+if they are going to survive. And I guess just&nbsp;
+for a bit of fun, it's also worth asking what&nbsp;&nbsp;
+
+00:02:25.280 --> 00:02:31.120
+happens if they don't. The US government and&nbsp;
+more than 40 states are suing Facebook. They're&nbsp;&nbsp;
+
+00:02:31.120 --> 00:02:35.680
+accusing the social media company of using&nbsp;
+illegal tactics to squash competition and&nbsp;&nbsp;
+
+00:02:35.680 --> 00:02:40.400
+eliminate rivals. Meta's AI system, Llama,&nbsp;
+has been approved for US government use.&nbsp;&nbsp;
+
+00:02:40.400 --> 00:02:44.880
+agencies can experiment with the free language&nbsp;
+model as the administration pushes to integrate&nbsp;&nbsp;
+
+00:02:44.880 --> 00:02:50.080
+AI. And we're also kind of like on on the side of&nbsp;
+that, we're also missing the go to market for for&nbsp;&nbsp;
+
+00:02:50.080 --> 00:02:54.560
+Llama. While the current spending levels and here&nbsp;
+it gets really interesting both looking at at the&nbsp;&nbsp;
+
+00:02:54.560 --> 00:02:59.760
+OPEX and and capex trajectory. Meta actually runs&nbsp;
+out of cash tapping into net debt territory by&nbsp;&nbsp;
+
+00:02:59.760 --> 00:03:07.680
+2027. 70% of new advertisers on Meta's platforms&nbsp;
+promote scams or poor quality products. Okay,&nbsp;&nbsp;
+
+00:03:07.680 --> 00:03:12.320
+so perhaps one of the biggest overall risks to the&nbsp;
+company itself, is that unlike a lot of other big&nbsp;&nbsp;
+
+00:03:12.320 --> 00:03:16.880
+tech businesses that have a clear vision of the&nbsp;
+future, however flawed it may be, Meta has kind&nbsp;&nbsp;
+
+00:03:16.880 --> 00:03:21.200
+of been flip-flopping for more than a decade now,&nbsp;
+chasing whatever the hottest new trend in tech is,&nbsp;&nbsp;
+
+00:03:21.200 --> 00:03:25.920
+and that's caused a few problems. The first&nbsp;
+is that it's just made a lot of questionable&nbsp;&nbsp;
+
+00:03:25.920 --> 00:03:31.200
+investments. I think we have somehow all forgotten&nbsp;
+about it. But in 2019, during the third major&nbsp;&nbsp;
+
+00:03:31.200 --> 00:03:36.160
+crypto boom, Facebook tried to launch the Libra&nbsp;
+token, a stable coin that was apparently going&nbsp;&nbsp;
+
+00:03:36.160 --> 00:03:41.360
+to redefine digital economics. It even signed up&nbsp;
+backers like Visa and PayPal before regulators,&nbsp;&nbsp;
+
+00:03:41.360 --> 00:03:45.440
+who apparently cared about this stuff back&nbsp;
+then, made it very clear the project was dead on&nbsp;&nbsp;
+
+00:03:45.440 --> 00:03:51.440
+arrival. Its remains were eventually sold off to&nbsp;
+a bank for about $182 million. And that bank then&nbsp;&nbsp;
+
+00:03:51.440 --> 00:03:56.400
+also collapsed. After that, it plowed billions of&nbsp;
+dollars into the metaverse and Reality Labs, which&nbsp;&nbsp;
+
+00:03:56.400 --> 00:04:00.320
+are now all but deceased. Because it turned out&nbsp;
+that not many people wanted to spend their days&nbsp;&nbsp;
+
+00:04:00.320 --> 00:04:05.760
+sipping virtual coffees with an amputated Zuck.&nbsp;
+Reality Labs has lost around $88 billion since&nbsp;&nbsp;
+
+00:04:05.760 --> 00:04:11.840
+2020, and it is still losing more than $4 billion&nbsp;
+a quarter on less than half a billion in sales.&nbsp;&nbsp;
+
+00:04:11.840 --> 00:04:17.040
+But in a weird way, it potentially could have&nbsp;
+been a lot worse. There's a good argument that&nbsp;&nbsp;
+
+00:04:17.040 --> 00:04:21.680
+the only reason the company didn't keep piling&nbsp;
+money into that particular furnace is because it&nbsp;&nbsp;
+
+00:04:21.680 --> 00:04:28.080
+once again pivoted its focus this time to AI. Now,&nbsp;
+I know you guys are sick of hearing me say it, but&nbsp;&nbsp;
+
+00:04:28.080 --> 00:04:32.960
+this AI bet has been kind of expensive for all of&nbsp;
+these companies putting themselves in this race.&nbsp;&nbsp;
+
+00:04:32.960 --> 00:04:38.240
+And even if they win, there is still no guarantee&nbsp;
+the rewards will justify the cost. Again, there is&nbsp;&nbsp;
+
+00:04:38.240 --> 00:04:43.280
+only so many times I can say the same thing. But&nbsp;
+Meta in particular has been making some pretty&nbsp;&nbsp;
+
+00:04:43.280 --> 00:04:49.120
+questionable riskreward trade-offs to get here.&nbsp;
+On one hand, it's taken on a lot of obligations in&nbsp;&nbsp;
+
+00:04:49.120 --> 00:04:53.440
+so-called offbalance sheet debt. Some reporters&nbsp;
+have found hundreds of billions of dollars in&nbsp;&nbsp;
+
+00:04:53.440 --> 00:04:58.320
+commitments on top of the massive spending it has&nbsp;
+actually properly reported. Meta's own filings&nbsp;&nbsp;
+
+00:04:58.320 --> 00:05:03.520
+now casually disclose around $350 billion worth of&nbsp;
+data center leases that it has signed but haven't&nbsp;&nbsp;
+
+00:05:03.520 --> 00:05:08.240
+even started yet. and then almost exactly that&nbsp;
+much again in purchase commitments for things&nbsp;&nbsp;
+
+00:05:08.240 --> 00:05:13.200
+like servers and rented cloud capacity. Some of&nbsp;
+the biggest headline data center projects are also&nbsp;&nbsp;
+
+00:05:13.200 --> 00:05:18.000
+technically owned by joint ventures that Meta&nbsp;
+only holds a minority stake in. So the tens of&nbsp;&nbsp;
+
+00:05:18.000 --> 00:05:22.000
+billions of dollars in bonds that pay for them&nbsp;
+get issued by special purpose vehicle entities&nbsp;&nbsp;
+
+00:05:22.000 --> 00:05:27.440
+with names like Bignette Investors and Soapia&nbsp;
+Investor. Yes, they are naming their shadow debt&nbsp;&nbsp;
+
+00:05:27.440 --> 00:05:33.120
+vehicles after Fried Dough. And no, that debt&nbsp;
+does not show up on Meta's books. Now again,&nbsp;&nbsp;
+
+00:05:33.120 --> 00:05:38.080
+Meta is not alone in doing the debt obligation&nbsp;
+disappearing dance. But in return for all of this,&nbsp;&nbsp;
+
+00:05:38.080 --> 00:05:42.880
+it has a model that isn't really that competitive&nbsp;
+with other Frontier companies. When their flagship&nbsp;&nbsp;
+
+00:05:42.880 --> 00:05:47.200
+Llama 4 launched last year, the version sent to&nbsp;
+the benchmark leaderboards turned out to be a&nbsp;&nbsp;
+
+00:05:47.200 --> 00:05:51.600
+specially tuned model that wasn't what the company&nbsp;
+actually released. And when the real one was&nbsp;&nbsp;
+
+00:05:51.600 --> 00:05:58.880
+tested, it came uh 32nd. Their new closed Frontier&nbsp;
+model has reportedly been delayed multiple times&nbsp;&nbsp;
+
+00:05:58.880 --> 00:06:03.200
+after internal testing put it behind Google's&nbsp;
+latest releases. Apparently to the point where&nbsp;&nbsp;
+
+00:06:03.200 --> 00:06:08.080
+the company discussed licensing Gemini to power&nbsp;
+its own products in the meantime. So even if the&nbsp;&nbsp;
+
+00:06:08.080 --> 00:06:12.720
+AI race does pay off, it's unlikely that Meta will&nbsp;
+be the winner. Another major difference between&nbsp;&nbsp;
+
+00:06:12.720 --> 00:06:17.840
+Meta and the other hyperscalers is that up until&nbsp;
+recently, Meta did not have a data center leasing&nbsp;&nbsp;
+
+00:06:17.840 --> 00:06:22.720
+business like Microsoft, Google, and Amazon did.&nbsp;
+Renting excess capacity out to other companies&nbsp;&nbsp;
+
+00:06:22.720 --> 00:06:28.400
+has led those firms partially derisk their massive&nbsp;
+bets. That was up until the last few months when&nbsp;&nbsp;
+
+00:06:28.400 --> 00:06:32.080
+reports emerged that they were exploring&nbsp;
+selling off some of their excess compute,&nbsp;&nbsp;
+
+00:06:32.080 --> 00:06:36.800
+which is both a perfectly sensible idea, but also&nbsp;
+kind of an admission that they might be building&nbsp;&nbsp;
+
+00:06:36.800 --> 00:06:41.680
+more than they can use. And beyond that, even if&nbsp;
+it did have an amazing model that could outperform&nbsp;&nbsp;
+
+00:06:41.680 --> 00:06:46.960
+existing competitors, there is the question of&nbsp;
+what is Meta actually going to use that for?&nbsp;&nbsp;
+
+00:06:46.960 --> 00:06:50.880
+At least the other companies can talk about the&nbsp;
+possibility of existing commercial partnerships&nbsp;&nbsp;
+
+00:06:50.880 --> 00:06:54.960
+paying huge subscriptions to use their software&nbsp;
+or something like Amazon potentially replacing&nbsp;&nbsp;
+
+00:06:54.960 --> 00:06:59.920
+millions of warehouse workers with advanced AI&nbsp;
+enabled robots. But Meta doesn't really have the&nbsp;&nbsp;
+
+00:06:59.920 --> 00:07:06.080
+same infrastructure here. Advertising still makes&nbsp;
+up about 98% of the revenue. Maybe to play devil's&nbsp;&nbsp;
+
+00:07:06.080 --> 00:07:10.320
+advocate, it could help them a little bit with&nbsp;
+content moderation and algorithm enhancement,&nbsp;&nbsp;
+
+00:07:10.320 --> 00:07:15.520
+but they don't really need a super intelligence&nbsp;
+to do that. And I mean honestly any kind of&nbsp;&nbsp;
+
+00:07:15.520 --> 00:07:19.920
+intelligence could probably improve Facebook's&nbsp;
+algorithm, but we will get to that. The point&nbsp;&nbsp;
+
+00:07:19.920 --> 00:07:24.000
+is that this constant trend of chasing might&nbsp;
+give you the impression that Meta is kind of&nbsp;&nbsp;
+
+00:07:24.000 --> 00:07:28.640
+ashamed of what their core business actually is.&nbsp;
+Perhaps that they are desperately trying to find&nbsp;&nbsp;
+
+00:07:28.640 --> 00:07:33.200
+the next thing to center their company around. I&nbsp;
+mean the whole reason they are now called Meta and&nbsp;&nbsp;
+
+00:07:33.200 --> 00:07:38.320
+not Facebook is because they thought this would&nbsp;
+come to define them as a company. So yeah, the&nbsp;&nbsp;
+
+00:07:38.320 --> 00:07:44.080
+reason it feels like that is because it do be like&nbsp;
+that. Facebook and Instagram, by far the company's&nbsp;&nbsp;
+
+00:07:44.080 --> 00:07:48.560
+largest revenue sources, and the platforms that&nbsp;
+actually pay for all of this trend chasing, are&nbsp;&nbsp;
+
+00:07:48.560 --> 00:07:53.120
+reaching fundamental limits. While there is still&nbsp;
+modest user growth year-over-year, almost all of&nbsp;&nbsp;
+
+00:07:53.120 --> 00:07:57.760
+it is coming from lower income regions where users&nbsp;
+are simply not as commercially valuable. On the&nbsp;&nbsp;
+
+00:07:57.760 --> 00:08:02.000
+other hand, growth in the markets that actually&nbsp;
+make the vast majority of the company's revenue,&nbsp;&nbsp;
+
+00:08:02.000 --> 00:08:07.280
+North America and Europe, has stalled or actually&nbsp;
+reversed. In Facebook's case, audience trackers&nbsp;&nbsp;
+
+00:08:07.280 --> 00:08:11.520
+at Earketer reckoned the American audience&nbsp;
+has actually started shrinking, especially&nbsp;&nbsp;
+
+00:08:11.520 --> 00:08:16.080
+among anybody under 25. The last time Meadow&nbsp;
+was brave enough to publish regional numbers,&nbsp;&nbsp;
+
+00:08:16.080 --> 00:08:20.400
+an American user was worth about five times the&nbsp;
+global average, which is why the vast majority of&nbsp;&nbsp;
+
+00:08:20.400 --> 00:08:24.960
+the company's revenue still comes out of the US,&nbsp;
+Canada, and Europe despite actually having far&nbsp;&nbsp;
+
+00:08:24.960 --> 00:08:29.280
+more users everywhere else. People also aren't&nbsp;
+spending as much time on their platform as they&nbsp;&nbsp;
+
+00:08:29.280 --> 00:08:33.840
+used to, as attention gets split a lot more over&nbsp;
+competitors like Tik Tok, which actually passed&nbsp;&nbsp;
+
+00:08:33.840 --> 00:08:38.080
+Facebook last year in the total minutes Americans&nbsp;
+spend on it every day, even though they still&nbsp;&nbsp;
+
+00:08:38.080 --> 00:08:43.440
+only had roughly half as many users. Again, not a&nbsp;
+great sign for a company whose product is people's&nbsp;&nbsp;
+
+00:08:43.440 --> 00:08:47.680
+attention. Now, there are workarounds to keep&nbsp;
+making more money even with a stagnant pool of&nbsp;&nbsp;
+
+00:08:47.680 --> 00:08:53.360
+users, like leaning more heavily on monetization.&nbsp;
+But Facebook is arguably already overdoing that.&nbsp;&nbsp;
+
+00:08:53.360 --> 00:08:57.920
+Their platform has been squeezed so far away from&nbsp;
+its original purpose that not many young people&nbsp;&nbsp;
+
+00:08:57.920 --> 00:09:02.480
+willingly scroll their Facebook feed anymore.&nbsp;
+According to Pew, the share of American teenagers&nbsp;&nbsp;
+
+00:09:02.480 --> 00:09:09.120
+that use Facebook at all has fallen from over 70%&nbsp;
+a decade ago to just 31% today. Beyond alienating&nbsp;&nbsp;
+
+00:09:09.120 --> 00:09:13.920
+their audience, this overmonetization has&nbsp;
+ironically even scared away a lot of advertisers,&nbsp;&nbsp;
+
+00:09:13.920 --> 00:09:18.560
+but we will get to that soon. The point is that&nbsp;
+Meta could continue to collect rents on those two&nbsp;&nbsp;
+
+00:09:18.560 --> 00:09:23.040
+platforms and probably return a lot more money to&nbsp;
+their shareholders. But there will eventually be&nbsp;&nbsp;
+
+00:09:23.040 --> 00:09:27.680
+something that comes along and does to them what&nbsp;
+they did to MySpace, even if for no other reason&nbsp;&nbsp;
+
+00:09:27.680 --> 00:09:31.680
+than young people just don't want to share their&nbsp;
+social media with their parents. And that can&nbsp;&nbsp;
+
+00:09:31.680 --> 00:09:37.760
+happen fast. Not to get too optimistic here, but&nbsp;
+MySpace went from a $580 million acquisition to a&nbsp;&nbsp;
+
+00:09:37.760 --> 00:09:43.760
+$35 million clearance sale in 6 years. At worst,&nbsp;
+it was losing 10 million users in a single month.&nbsp;&nbsp;
+
+00:09:43.760 --> 00:09:47.920
+Meta knows this and it's the reason why it's&nbsp;
+trying so hard to rebrand into whatever the&nbsp;&nbsp;
+
+00:09:47.920 --> 00:09:52.560
+next big thing is because if they admit that this&nbsp;
+is it, then their long-term value as a company&nbsp;&nbsp;
+
+00:09:52.560 --> 00:09:57.280
+is considerably different. Now, the one saving&nbsp;
+grace for these constant fumbles has always been&nbsp;&nbsp;
+
+00:09:57.280 --> 00:10:02.720
+that yeah, these two core businesses probably&nbsp;
+won't be around forever, but at least for now,&nbsp;&nbsp;
+
+00:10:02.720 --> 00:10:07.200
+they have been cash flow monsters that could&nbsp;
+finance a lot of blunders with the eventual hope&nbsp;&nbsp;
+
+00:10:07.200 --> 00:10:12.000
+that something would work out. But well, it's time&nbsp;
+to learn how many works to find out why even this&nbsp;&nbsp;
+
+00:10:12.000 --> 00:10:17.040
+safety net might be starting to fail. This video&nbsp;
+is sponsored by Hrefs. Every business you have&nbsp;&nbsp;
+
+00:10:17.040 --> 00:10:21.520
+ever heard of is fighting an invisible war for&nbsp;
+the top of your Google results. Because winning&nbsp;&nbsp;
+
+00:10:21.520 --> 00:10:25.600
+search is one of the most durable competitive&nbsp;
+advantages on the internet. The companies that&nbsp;&nbsp;
+
+00:10:25.600 --> 00:10:31.520
+get traffic get customers for free forever. HF's&nbsp;
+free is a set of tools that lets you see exactly&nbsp;&nbsp;
+
+00:10:31.520 --> 00:10:36.880
+how that game is played. Type in any website, a&nbsp;
+competitor, a giant retailer, even your own site,&nbsp;&nbsp;
+
+00:10:36.880 --> 00:10:41.040
+and you could see roughly how much traffic&nbsp;
+it gets from Google, which pages are winning,&nbsp;&nbsp;
+
+00:10:41.040 --> 00:10:45.360
+and what people actually search to find&nbsp;
+it. You can also see who links to any site,&nbsp;&nbsp;
+
+00:10:45.360 --> 00:10:49.840
+which is basically how Google measures trust, and&nbsp;
+what millions of people are typing into Google,&nbsp;&nbsp;
+
+00:10:49.840 --> 00:10:54.640
+YouTube, and Amazon, so you know what demand&nbsp;
+for almost anything actually looks like. What&nbsp;&nbsp;
+
+00:10:54.640 --> 00:10:58.720
+I like about it is that it turns the invisible&nbsp;
+machinery of the internet into something you can&nbsp;&nbsp;
+
+00:10:58.720 --> 00:11:03.520
+actually look at. If you run a website or you are&nbsp;
+thinking about starting one, this is the business&nbsp;&nbsp;
+
+00:11:03.520 --> 00:11:08.160
+intelligence layer for the internet's biggest&nbsp;
+distribution channel. And it's completely free.&nbsp;&nbsp;
+
+00:11:08.160 --> 00:11:13.920
+No credit card, no trial, no hidden charges. Hrefs&nbsp;
+has been building this data for over 14 years. And&nbsp;&nbsp;
+
+00:11:13.920 --> 00:11:19.920
+now anyone can use it. Head over to hrefs.com/free&nbsp;
+or use the link in my description and see how any&nbsp;&nbsp;
+
+00:11:19.920 --> 00:11:25.120
+website wins on Google. Okay, so while it's fun to&nbsp;
+point and laugh at Meta's blenders over the years,&nbsp;&nbsp;
+
+00:11:25.120 --> 00:11:29.200
+the annoying thing is that with the cash flow from&nbsp;
+their ads business on Facebook and Instagram, they&nbsp;&nbsp;
+
+00:11:29.200 --> 00:11:33.520
+were never really at any risk of running out of&nbsp;
+money. And maybe eventually if they kept throwing&nbsp;&nbsp;
+
+00:11:33.520 --> 00:11:37.840
+money at new trends, they could potentially get&nbsp;
+it right and fall ass backwards into another core&nbsp;&nbsp;
+
+00:11:37.840 --> 00:11:43.280
+pillar to hold up their company. But even that old&nbsp;
+safe assumption might be starting to change for a&nbsp;&nbsp;
+
+00:11:43.280 --> 00:11:49.040
+few reasons. The first is all of these lawsuits.&nbsp;
+Meta is currently being buried in legal challenges&nbsp;&nbsp;
+
+00:11:49.040 --> 00:11:53.520
+from every direction, primarily revolving around&nbsp;
+the argument that their platform was designed to&nbsp;&nbsp;
+
+00:11:53.520 --> 00:11:58.480
+be unreasonably addictive, especially to a young&nbsp;
+audience. And at the same time as grabbing and&nbsp;&nbsp;
+
+00:11:58.480 --> 00:12:03.040
+holding people's attention, they had a meaningful&nbsp;
+negative impact on their mental health. Again,&nbsp;&nbsp;
+
+00:12:03.040 --> 00:12:07.760
+as a bit of foreshadowing, these mental health&nbsp;
+problems were also allegedly exploited maliciously&nbsp;&nbsp;
+
+00:12:07.760 --> 00:12:12.880
+or unwittingly by advertising algorithms that&nbsp;
+targeted products towards distressed users. Now, I&nbsp;&nbsp;
+
+00:12:12.880 --> 00:12:17.200
+am not a lawyer, and while I did consult one while&nbsp;
+putting this video together, you are going to get&nbsp;&nbsp;
+
+00:12:17.200 --> 00:12:21.760
+a much better legal insight on these issues from&nbsp;
+other sources. So, I will leave a link to those&nbsp;&nbsp;
+
+00:12:21.760 --> 00:12:26.640
+below if you are interested in some light reading.&nbsp;
+Even if they win legally, though, from a business&nbsp;&nbsp;
+
+00:12:26.640 --> 00:12:31.280
+perspective, this is still a major threat. The&nbsp;
+company already has major financial commitments&nbsp;&nbsp;
+
+00:12:31.280 --> 00:12:35.760
+related to its AI buildout, so it's already&nbsp;
+milking its two reliable cash cows particularly&nbsp;&nbsp;
+
+00:12:35.760 --> 00:12:43.360
+hard. Last quarter, its free cash flow came in at&nbsp;
+just $784 million, down 91% from the year before.&nbsp;&nbsp;
+
+00:12:43.360 --> 00:12:48.080
+Now, again, that $2.1 million precedent from&nbsp;
+the Los Angeles case is almost certainly going&nbsp;&nbsp;
+
+00:12:48.080 --> 00:12:52.960
+to motivate a lot more people to come forward. And&nbsp;
+with an existing president, it's going to be much&nbsp;&nbsp;
+
+00:12:52.960 --> 00:12:58.160
+harder to defend against. There are already more&nbsp;
+than 3,000 similar cases consolidated in federal&nbsp;&nbsp;
+
+00:12:58.160 --> 00:13:02.960
+court, thousands more coordinated in California,&nbsp;
+and the next round of trials is scheduled for&nbsp;&nbsp;
+
+00:13:02.960 --> 00:13:07.280
+October. I mean, honestly, if you're a young&nbsp;
+person that has used Facebook growing up, you'd&nbsp;&nbsp;
+
+00:13:07.280 --> 00:13:12.480
+almost be dumb not to try and get something out&nbsp;
+of them, right? Even Meta seems to agree. Their&nbsp;&nbsp;
+
+00:13:12.480 --> 00:13:17.200
+latest quarterly report warns investors about the&nbsp;
+number of youth related trials scheduled for this&nbsp;&nbsp;
+
+00:13:17.200 --> 00:13:22.320
+year, which may ultimately result in a material&nbsp;
+loss. This warning was also right next to the&nbsp;&nbsp;
+
+00:13:22.320 --> 00:13:28.000
+existing $2.4 billion in legal charges they booked&nbsp;
+in a single quarter. And yeah, on top of this,&nbsp;&nbsp;
+
+00:13:28.000 --> 00:13:34.000
+that multi-state lawsuit for $1.4 4 trillion might&nbsp;
+sound almost comically ownorous. And to be fair,&nbsp;&nbsp;
+
+00:13:34.000 --> 00:13:38.320
+even the judge overseeing the case has called&nbsp;
+that number unreasonable, with the state's own&nbsp;&nbsp;
+
+00:13:38.320 --> 00:13:43.920
+lawyers conceding that something closer to $200&nbsp;
+billion is more realistic. But uh I know it might&nbsp;&nbsp;
+
+00:13:43.920 --> 00:13:49.360
+not seem like it these days, but $200 billion&nbsp;
+is still actually a lot of money. Okay, so you&nbsp;&nbsp;
+
+00:13:49.360 --> 00:13:55.200
+know what isn't a lot of money for this company?&nbsp;
+$17 billion. Despite just paying out one of the&nbsp;&nbsp;
+
+00:13:55.200 --> 00:13:59.440
+largest legal settlements in history, the company&nbsp;
+and its shareholders obviously still considered&nbsp;&nbsp;
+
+00:13:59.440 --> 00:14:04.880
+this a win because their stock price shot up after&nbsp;
+the announcement. If this was actually enforced,&nbsp;&nbsp;
+
+00:14:04.880 --> 00:14:08.880
+this would be a massive hit for a company that&nbsp;
+has already promised effectively all of its spare&nbsp;&nbsp;
+
+00:14:08.880 --> 00:14:13.600
+money for the next decade to data centers. Even&nbsp;
+beyond just the money, the much more damaging&nbsp;&nbsp;
+
+00:14:13.600 --> 00:14:18.320
+outcome is the potential for significant reform&nbsp;
+in how the company is allowed to operate. And we&nbsp;&nbsp;
+
+00:14:18.320 --> 00:14:22.720
+don't really need to speculate too hard because&nbsp;
+it's kind of already happening over in Europe.&nbsp;&nbsp;
+
+00:14:22.720 --> 00:14:27.200
+The EU is kind of doing God's work, cracking&nbsp;
+down on algorithmically targeted advertising,&nbsp;&nbsp;
+
+00:14:27.200 --> 00:14:32.480
+user tracking, and rules around young users. There&nbsp;
+is a logical historical parallel here with tobacco&nbsp;&nbsp;
+
+00:14:32.480 --> 00:14:36.880
+companies, who also built a different type of&nbsp;
+addictive and damaging product that got a lot of&nbsp;&nbsp;
+
+00:14:36.880 --> 00:14:41.280
+people hooked before science in the law eventually&nbsp;
+caught up with them. While obviously they are&nbsp;&nbsp;
+
+00:14:41.280 --> 00:14:45.440
+still around today, and they are also kind of&nbsp;
+reinvesting into new technologies in their field,&nbsp;&nbsp;
+
+00:14:45.440 --> 00:14:50.160
+they aren't nearly as dominant as they would be&nbsp;
+if they had been left to their own devices. Now,&nbsp;&nbsp;
+
+00:14:50.160 --> 00:14:54.320
+that's partially because of the fines, but&nbsp;
+primarily because of new regulations about&nbsp;&nbsp;
+
+00:14:54.320 --> 00:14:59.200
+promoting their products and the broad societal&nbsp;
+understanding that, oh yeah, this stuff ain't&nbsp;&nbsp;
+
+00:14:59.200 --> 00:15:04.480
+great for you. And hey, devil's advocate again.&nbsp;
+Maybe you might be thinking this is all going&nbsp;&nbsp;
+
+00:15:04.480 --> 00:15:09.600
+too far. But even for the people who are firmly&nbsp;
+in the camp of individuals should be responsible&nbsp;&nbsp;
+
+00:15:09.600 --> 00:15:13.840
+for their own choices, it's worth acknowledging&nbsp;
+that beyond the legal challenges, Meta is doing&nbsp;&nbsp;
+
+00:15:13.840 --> 00:15:18.800
+a pretty damn good job of undermining their&nbsp;
+platforms all by themselves. The second big&nbsp;&nbsp;
+
+00:15:18.800 --> 00:15:23.920
+problem is that Facebook has been well and truly&nbsp;
+and shouldified to the point where it is genuinely&nbsp;&nbsp;
+
+00:15:23.920 --> 00:15:28.880
+hard to use it to actually just keep up with your&nbsp;
+friends. According to court records from a lot of&nbsp;&nbsp;
+
+00:15:28.880 --> 00:15:34.320
+these same trials, by last year, just 17% of time&nbsp;
+spent on Facebook involved content from people's&nbsp;&nbsp;
+
+00:15:34.320 --> 00:15:39.920
+actual personal relationships. On Instagram,&nbsp;
+it was 7%. Zuckerberg himself testified that&nbsp;&nbsp;
+
+00:15:39.920 --> 00:15:45.840
+the friend part of Facebook has gone down quite&nbsp;
+a bit. Instead, it's an endless feed of ads,&nbsp;&nbsp;
+
+00:15:45.840 --> 00:15:51.040
+boomer memes, Jason Derillo, for some reason, and&nbsp;
+mostly engagementbased slop that doesn't exist&nbsp;&nbsp;
+
+00:15:51.040 --> 00:15:55.920
+on any other platform with a decent algorithm.&nbsp;
+Ironically, the AI that the company is chasing&nbsp;&nbsp;
+
+00:15:55.920 --> 00:16:01.680
+so wholeheartedly is making this problem worse by&nbsp;
+further sloppy their already initified platform.&nbsp;&nbsp;
+
+00:16:01.680 --> 00:16:08.000
+They literally launched an entire feed called uh&nbsp;
+Vibes that is nothing but AI generated video. You&nbsp;&nbsp;
+
+00:16:08.000 --> 00:16:12.720
+really just can't make this [&nbsp;__&nbsp;] up. Now,&nbsp;
+this is a problem everywhere, but in theory,&nbsp;&nbsp;
+
+00:16:12.720 --> 00:16:16.880
+competitors like Tik Tok and YouTube maintain&nbsp;
+quality metrics that rank videos on things&nbsp;&nbsp;
+
+00:16:16.880 --> 00:16:21.920
+beyond pure clickbait. At least for now, I&nbsp;
+guess advertisers have seen this, and a lot of&nbsp;&nbsp;
+
+00:16:21.920 --> 00:16:26.400
+brands are now hesitant to appear on the platform,&nbsp;
+especially given the bad press it's getting around&nbsp;&nbsp;
+
+00:16:26.400 --> 00:16:31.440
+all of this mental health stuff. To make matters&nbsp;
+worse, the advertisers who are thriving are mostly&nbsp;&nbsp;
+
+00:16:31.440 --> 00:16:37.440
+promoting complete scams. Last November, Reuters&nbsp;
+got hold of internal documents showing that Meta&nbsp;&nbsp;
+
+00:16:37.440 --> 00:16:43.920
+itself projected about 10% of its 2024 revenue,&nbsp;
+roughly $16 billion, had come from ads for scams&nbsp;&nbsp;
+
+00:16:43.920 --> 00:16:49.280
+and banned goods. Its own systems were estimated&nbsp;
+to be showing users 15 billion higher risk scam&nbsp;&nbsp;
+
+00:16:49.280 --> 00:16:54.480
+ads every single day. And internal policy was&nbsp;
+to only ban an advertiser once its systems were&nbsp;&nbsp;
+
+00:16:54.480 --> 00:16:59.360
+95% sure they were running a scam. Anybody&nbsp;
+below that threshold just got charged higher&nbsp;&nbsp;
+
+00:16:59.360 --> 00:17:04.560
+ad rates as a penalty, which was really just a&nbsp;
+reward for the company itself. The good news is&nbsp;&nbsp;
+
+00:17:04.560 --> 00:17:09.360
+that reporting won a Pulitzer Prize this year.&nbsp;
+So, that's kind of cool. The point is though,&nbsp;&nbsp;
+
+00:17:09.360 --> 00:17:13.920
+this has further scared away real advertisers who&nbsp;
+don't want to be positioned between Wish.com Iron&nbsp;&nbsp;
+
+00:17:13.920 --> 00:17:19.760
+Man suits and Tai Lopez's new 5-day seminar. For&nbsp;
+now, revenue is still good because Facebook has&nbsp;&nbsp;
+
+00:17:19.760 --> 00:17:24.160
+the unique benefit of highly identifying personal&nbsp;
+information willingly handed over by most of its&nbsp;&nbsp;
+
+00:17:24.160 --> 00:17:29.680
+users. But if there are restrictions put on&nbsp;
+that and if companies stop seeing that ROI,&nbsp;&nbsp;
+
+00:17:29.680 --> 00:17:34.960
+it could easily lose this easy safety net of money&nbsp;
+right as it needs it the most. As a small-cale&nbsp;&nbsp;
+
+00:17:34.960 --> 00:17:39.680
+little test case, when Apple simply let iPhone&nbsp;
+users opt out of tracking, Meta itself estimated&nbsp;&nbsp;
+
+00:17:39.680 --> 00:17:44.880
+the change would cost it about $10 billion in&nbsp;
+a single year. So, is it likely to collapse&nbsp;&nbsp;
+
+00:17:44.880 --> 00:17:51.280
+completely? Well, unfortunately not. But it is in&nbsp;
+an infamously turbulent corner of the tech space.&nbsp;&nbsp;
+
+00:17:51.280 --> 00:17:56.240
+The network effect of social media has worked in&nbsp;
+their favor for a long time, but it can also work&nbsp;&nbsp;
+
+00:17:56.240 --> 00:18:01.280
+against them. People go where their friends go.&nbsp;
+And I mean, how many of you actually have friends&nbsp;&nbsp;
+
+00:18:01.280 --> 00:18:06.240
+that still seriously use Facebook? It's also worth&nbsp;
+noting the important little commercial detail&nbsp;&nbsp;
+
+00:18:06.240 --> 00:18:11.200
+that people just [&nbsp;__&nbsp;] hate Facebook. Polling&nbsp;
+from Pew last year found that around twothirds&nbsp;&nbsp;
+
+00:18:11.200 --> 00:18:15.360
+of Americans view Zuckerberg unfavorably&nbsp;
+with majorities of both parties agreeing&nbsp;&nbsp;
+
+00:18:15.360 --> 00:18:20.480
+on it. So despite its rebrand, it has somehow&nbsp;
+managed to piss off both sides of politics,&nbsp;&nbsp;
+
+00:18:20.480 --> 00:18:24.960
+which might be the closest thing to bipartisan&nbsp;
+consensus this country has produced in a decade.&nbsp;&nbsp;
+
+00:18:24.960 --> 00:18:29.760
+Leniency for the sake of maintaining a brand isn't&nbsp;
+as likely as it might be for companies that still&nbsp;&nbsp;
+
+00:18:29.760 --> 00:18:34.960
+have some supporters. There is also really nothing&nbsp;
+stopping Facebook or Instagram or WhatsApp being&nbsp;&nbsp;
+
+00:18:34.960 --> 00:18:39.760
+sold off to someone else or spun out into their&nbsp;
+own companies to cover these financial shortfalls.&nbsp;&nbsp;
+
+00:18:39.760 --> 00:18:43.760
+In a 2018 email that surfaced during the&nbsp;
+antitrust trial, he wrote that there was&nbsp;&nbsp;
+
+00:18:43.760 --> 00:18:48.960
+a non-trivial chance the company would be forced&nbsp;
+to spin out Instagram within a decade anyway. So,&nbsp;&nbsp;
+
+00:18:48.960 --> 00:18:54.240
+I guess the point is Meta can probably pay its way&nbsp;
+out of most of these problems individually. The&nbsp;&nbsp;
+
+00:18:54.240 --> 00:19:00.080
+real question is whether it can afford all of them&nbsp;
+from everywhere all at once. Now, I don't want to&nbsp;&nbsp;
+
+00:19:00.080 --> 00:19:04.080
+get too caught up in wishful thinking, but go and&nbsp;
+watch this video next to try and figure out how&nbsp;&nbsp;
+
+00:19:04.080 --> 00:19:08.880
+this possibly ends well. And don't forget to like&nbsp;
+and subscribe to keep on learning how money works.
+

@@ -1,0 +1,185 @@
+{
+ "id": "YG15m2VwSjA",
+ "channel": "3b1b",
+ "title": "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+ "premise": "The sum, product, and chain rules of calculus are not arbitrary formulas to memorize, but natural consequences of tracking how tiny input nudges propagate through stacked heights, expanding areas, and chained number lines.",
+ "central_question": "If I know the derivatives of two simple functions, how can I visually see what happens when I take the derivative of their sum, product, or composition?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator bridges previous lessons on basic derivatives to the reality of modeling the real world, where simple functions get combined into monstrous expressions, and promises visual intuition rather than rote memorization for breaking them down.",
+  "seconds_to_central_question": 73,
+  "why_it_works": "It reduces a seemingly infinite, intimidating problem ('monstrous expressions' in real-world math) into just three manageable building blocks, promising the viewer complete mastery if they understand those three."
+ },
+ "beats": [
+  {
+   "start": "00:14",
+   "role": "hook",
+   "summary": "Connects prior knowledge of simple derivatives to complex real-world functions and promises intuitive visual explanations rather than rote memorization.",
+   "technique": "Frames the lesson as an antidote to traditional classroom memorization."
+  },
+  {
+   "start": "00:49",
+   "role": "setup",
+   "summary": "Reduces all complex function combinations to three fundamental operations: addition, multiplication, and composition, dismissing subtraction and division as variations of these three.",
+   "technique": "Scope reduction—shrinking an overwhelming topic into a finite triad of rules."
+  },
+  {
+   "start": "01:27",
+   "role": "question",
+   "summary": "Poses the central question of how derivatives behave across sums, products, and compositions, starting with the straightforward sum rule.",
+   "technique": "States the overarching inquiry clearly, then uses the easiest case as a warm-up."
+  },
+  {
+   "start": "01:59",
+   "role": "demonstration",
+   "summary": "Visualizes the sum of sine(x) and x-squared at a specific input (x = 0.5) by stacking two vertical bars on a graph and nudging the input by dx.",
+   "technique": "Anchors an abstract function in a concrete numerical input and a physical action ('stacking' and 'nudging')."
+  },
+  {
+   "start": "03:04",
+   "role": "mechanism",
+   "summary": "Translates the visual changes of the stacked bars into algebra, showing how the tiny changes add together and divide by dx to yield the sum of derivatives.",
+   "technique": "Moves from visual geometry to symbolic notation only after the visual intuition is locked in."
+  },
+  {
+   "start": "04:20",
+   "role": "analogy",
+   "summary": "Abandons standard graphs for the product rule, instead modeling the product of sine(x) and x-squared as the area of an adjustable rectangle whose side lengths respond to a slider for x.",
+   "technique": "Deliberately switches visual paradigms to match the mathematical operation (multiplication as area)."
+  },
+  {
+   "start": "05:27",
+   "role": "mechanism",
+   "summary": "Nudges x by dx to expand the rectangle, breaking the new area into a bottom strip, a right strip, and a tiny corner box that becomes negligible as dx shrinks.",
+   "technique": "Visual decomposition—isolating each algebraic term as a distinct geometric piece and visually justifying why the higher-order term vanishes."
+  },
+  {
+   "start": "06:36",
+   "role": "payoff",
+   "summary": "Substitutes the known derivatives for the strip thicknesses, divides by dx, and connects the resulting formula to the classic classroom mnemonic 'left d-right, right d-left'.",
+   "technique": "Re-contextualizes a familiar rote mnemonic by mapping its words directly onto the geometric strips just shown."
+  },
+  {
+   "start": "08:27",
+   "role": "aside",
+   "summary": "Briefly notes that multiplying by a constant simply scales the derivative, leaving the geometric verification to the viewer before introducing function composition.",
+   "technique": "Interactive pause prompt ('pause and ponder') to keep the viewer actively engaged without bogging down pacing."
+  },
+  {
+   "start": "09:01",
+   "role": "analogy",
+   "summary": "Introduces a third visual paradigm for the chain rule: three stacked number lines where a marker on the first controls the second via x-squared, which controls the third via sine.",
+   "technique": "Explicitly celebrates changing representations ('in creative math, we've got lots of options') to prevent cognitive fatigue."
+  },
+  {
+   "start": "10:08",
+   "role": "mechanism",
+   "summary": "Tracks a nudge dx starting from x = 1.5 cascading down the three number lines, temporarily renaming the middle value 'h' to simplify the relationship between the second and third lines.",
+   "technique": "Introduces a temporary variable mid-walkthrough to reduce visual and cognitive clutter before unfolding the math."
+  },
+  {
+   "start": "11:15",
+   "role": "payoff",
+   "summary": "Unfolds the intermediate substitution back into x-squared and 2x, revealing the formal chain rule as the product of the outer derivative (evaluated at the inner function) and the inner derivative.",
+   "technique": "Step-by-step algebraic unfolding that mirrors the physical cascade across the three number lines."
+  },
+  {
+   "start": "12:47",
+   "role": "generalization",
+   "summary": "Explains why Leibniz notation (dg/dh times dh/dx) isn't just a symbolic cancellation trick, but a literal representation of cascading tiny nudges.",
+   "technique": "Vindicates a common student shortcut ('canceling dh') by grounding it in physical reality."
+  },
+  {
+   "start": "14:36",
+   "role": "outro",
+   "summary": "Summarizes the three rules and candidly tells the viewer that watching videos cannot replace personal practice, while affirming that these formulas are natural patterns anyone could discover.",
+   "technique": "Honest meta-commentary on the limits of video learning paired with an empowering philosophical close."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do we handle 'monstrous expressions' made of many combined functions? (Planted at 00:49, framed as reducible to three rules at 01:27, fully paid off by 14:36)",
+  "Why don't products and compositions behave as simply as sums when nudged? (Planted at 01:59, paid off for products at 05:27 and compositions at 10:08)",
+  "How do you visualize the product of two functions if standard graphs aren't the best bet? (Planted at 04:20, paid off immediately with the adjustable area box at 04:53)",
+  "Why does the 'left d-right, right d-left' formula look so strange out of context, and what do its pieces actually mean? (Planted at 05:27, explicitly connected to the mnemonic at 07:17-07:54)"
+ ],
+ "analogies": [
+  {
+   "concept": "Sum of two functions and its derivative",
+   "analogy": "Stacking two vertical bars end-to-end on a graph and observing how their combined height grows when nudged.",
+   "how_it_is_used": "Introduced before the formal sum rule derivation as a warm-up to establish the 'nudge' (dx) mechanic."
+  },
+  {
+   "concept": "Product of two functions and the product rule",
+   "analogy": "An adjustable rectangle whose width and height expand or contract dynamically as an input slider x is moved, with the derivative represented as thin strips of added area on the bottom and right edges.",
+   "how_it_is_used": "Introduced before the formal product rule to replace 2D function graphs; extended to explain why the corner piece (dx * dy) is negligible and mapped directly onto the 'left d-right' mnemonic."
+  },
+  {
+   "concept": "Function composition and the chain rule",
+   "analogy": "Three parallel number lines where a sliding marker on the top line mechanically drives a pegged marker on the middle line, which in turn drives a marker on the bottom line.",
+   "how_it_is_used": "Introduced before the chain rule formula to turn nested parentheses into a sequential chain of physical nudges."
+  }
+ ],
+ "misconceptions": [
+  "Subtraction and division require separate derivative rules (dismissed early on by reframing subtraction as adding a negative and division as composing with 1/x and multiplying).",
+  "Calculus rules like 'left d-right, right d-left' are arbitrary symbolic patterns to memorize (confronted by showing the exact geometric rectangles each term measures).",
+  "Canceling 'dh' in dg/dh * dh/dx is merely a convenient notational hack or abuse of fractions (corrected by showing that dh represents an actual intermediate nudge on a middle number line).",
+  "Watching an intuitive math video is enough to master calculus (confronted in the outro by explicitly telling viewers that intuition cannot substitute for manual problem-solving practice)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Combinatorial Collapse",
+   "how": "Takes the infinite variety of complex mathematical functions and collapses them into just three operations (sum, product, composition), making the problem feel completely conquerable."
+  },
+  {
+   "move": "Concrete Input Pinning",
+   "how": "Before analyzing how a function changes in general, the narrator pins x to a specific, arbitrary-feeling number (like x = 0.5 or x = 1.5) so the viewer pictures a single static measurement being nudged rather than a whole shifting curve."
+  },
+  {
+   "move": "Representation Switching",
+   "how": "Deliberately changes the visual model for each rule (stacked graph bars -> 2D area box -> 3 stacked number lines) to match the structure of the operation and demonstrate mathematical creativity."
+  },
+  {
+   "move": "Honest Visual Caveat",
+   "how": "Acknowledges mid-demonstration that the drawn 'nudges' (dx) are artificially thick so the viewer can see them on screen, reminding them that in principle dx is tiny enough to make the corner square vanish."
+  },
+  {
+   "move": "Mnemonic Grounding",
+   "how": "Quotes a sing-song classroom phrase the viewer likely memorized without understanding ('left d-right, right d-left') and maps each syllable onto the geometric diagram."
+  }
+ ],
+ "voice": {
+  "person": "Conversational first-person ('I') guiding a second-person viewer ('you'), frequently merging into collaborative inclusive plural ('we' / 'let's') during derivations.",
+  "tone": "Patient, encouraging, demystifying, and intellectually honest.",
+  "sentence_style": "Moderate-to-long flowing sentences that mirror the step-by-step unfolding of logic, punctuated by short rhetorical questions and conversational asides.",
+  "humor": "Light and understated—gentle self-awareness about 'monstrous' functions, 'beefy changes' in drawings, and 'tongue-twisting' rules.",
+  "signature_habits": [
+   "Referring to differentials (dx, df) affectionately as 'tiny nudges' or 'little snippets'",
+   " reminding the viewer what a derivative 'actually means' (a proportionality constant multiplying dx) every time a derivative is substituted",
+   "Using physical, tactile verbs for abstract math ('throw one inside', 'shove it inside', 'peel through the layers', 'pegged to')",
+   "Pausing a derivation to check in with the viewer's intuition ('I think you'll agree', 'don't you?')"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly uses deictic phrases ('this vertical bar', 'that top side', 'this little bit in the corner', 'moving to the left while the dh bump is going to the right') that rely entirely on synchronized animations of bars, expanding rectangles, and sliding number-line markers.",
+ "numbers_and_evidence": "Uses concrete, non-trivial test numbers (x = 0.5, x = 3, x = 1.5) to anchor abstract variables on screen, and relies on previously established visual proofs (that the derivative of sin(x) is cos(x) and x^2 is 2x) as building blocks rather than citing external authorities.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Steps back from the math to deliver a candid pep talk: video explanations cannot build computational fluency, so the viewer must practice on their own, armed with the empowering realization that calculus rules are natural patterns they could have discovered themselves."
+ },
+ "transferable_lessons": [
+  "Collapse a vast, intimidating subject into two or three fundamental building blocks in the first two minutes so the audience feels the scope is finite and masterable.",
+  "Pin abstract variables to a concrete, slightly messy number (like 0.5 or 1.5 instead of 1 or 0) before demonstrating how a system responds to a small change.",
+  "Change your visual metaphor when the underlying relationship changes—do not force a product or a chain of events into a standard coordinate graph if an area box or parallel sliders show the mechanism more clearly.",
+  "Acknowledge the visual exaggerations required by your medium (such as drawing microscopic changes large enough to see) so perceptive viewers don't get tripped up by literalism.",
+  "Introduce schoolroom mnemonics or formal notation only after building the physical intuition, treating the formula as a label for something the viewer already understands.",
+  "End instructional explanations by honestly stating what passive viewing cannot do for the learner, handing responsibility back to them to practice."
+ ],
+ "weaknesses": [
+  "Between 10:08 and 12:02, the verbal tracking of nested substitutions ('cosine of 1.5 squared times 2 times 1.5 times whatever the size of dx was') becomes dense and tongue-twisting to follow by audio alone without staring closely at the color-coded text on screen.",
+  "The constant-multiple rule aside at 08:27 feels slightly tacked onto the end of the product rule section rather than integrated into the visual box analogy."
+ ],
+ "key_lines": [
+  "I don't want these to be something to memorize.",
+  "Left d right, right d left.",
+  "And that cancellation of dh is not just a notational trick."
+ ]
+}

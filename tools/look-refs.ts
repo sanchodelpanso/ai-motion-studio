@@ -17,7 +17,7 @@ export const REFS_HEADING = '## Looks referenced with @';
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** What one reference points to, for a model; null when it points to nothing in the library. */
-function describe(ref: LookRef, looks: LibraryLook[]): string | null {
+export function describeLookRef(ref: LookRef, looks: LibraryLook[]): string | null {
   const look = looks.find(l => l.id === ref.look);
   if (!look) return null;
   const v: LookVersion | undefined = ref.version ? look.versions.find(x => x.id === ref.version) : currentVersion(look);
@@ -51,7 +51,7 @@ function describe(ref: LookRef, looks: LibraryLook[]): string | null {
 /** A message's text with the section for its references added, or as it is when it has none that resolve. */
 export function expandText(text: string, looks: LibraryLook[]): string {
   if (text.includes(REFS_HEADING)) return text;
-  const parts = findRefs(text).slice(0, MAX_REFS).flatMap(r => describe(r, looks) ?? []);
+  const parts = findRefs(text).slice(0, MAX_REFS).flatMap(r => describeLookRef(r, looks) ?? []);
   if (!parts.length) return text;
   return [
     text,

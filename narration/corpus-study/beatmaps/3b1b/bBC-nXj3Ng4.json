@@ -1,0 +1,201 @@
+{
+ "id": "bBC-nXj3Ng4",
+ "channel": "3b1b",
+ "title": "But how does bitcoin actually work?",
+ "premise": "Bitcoin is best understood not as a magical digital coin but as a public ledger whose trustworthiness is manufactured entirely through signatures and computational proof-of-work rather than any institution.",
+ "central_question": "What is actually happening, technically, when money is sent, received, or created in Bitcoin?",
+ "hook": {
+  "type": "question",
+  "description": "Opens by naming the common facts everyone repeats about Bitcoin (no government, no banks, anonymous inventor) and then points out most people can't actually answer the basic question of what it even is.",
+  "seconds_to_central_question": 3,
+  "why_it_works": "It exploits a gap between familiarity and understanding — viewers recognize the buzzwords but feel exposed by the direct question, creating a mild status threat that motivates them to stay for the answer."
+ },
+ "beats": [
+  {
+   "start": "00:03",
+   "role": "hook",
+   "summary": "Asks what it means to 'have' a Bitcoin and notes most people who've heard the term can't really answer.",
+   "technique": "poses a deceptively simple question that the audience assumes they already know"
+  },
+  {
+   "start": "00:36",
+   "role": "setup",
+   "summary": "Frames the whole video as a build-your-own-cryptocurrency thought experiment starting from a shared ledger among friends.",
+   "technique": "reframes a complex system as something the viewer could have invented themselves"
+  },
+  {
+   "start": "02:25",
+   "role": "setup",
+   "summary": "Introduces the communal ledger for splitting bills among friends as the starting primitive.",
+   "technique": "grounds an abstract system in a mundane, relatable scenario before adding any cryptography"
+  },
+  {
+   "start": "03:26",
+   "role": "complication",
+   "summary": "Points out anyone can write a fraudulent line on the public ledger, like Bob inventing a payment from Alice.",
+   "technique": "breaks the naive system to motivate the next technical tool"
+  },
+  {
+   "start": "03:26",
+   "role": "mechanism",
+   "summary": "Introduces digital signatures via public/private key pairs as the fix for forgeable ledger entries.",
+   "technique": "introduces each cryptographic concept only at the exact moment the prior design flaw demands it"
+  },
+  {
+   "start": "06:20",
+   "role": "complication",
+   "summary": "Notes a loophole: Bob could copy-paste a valid signed transaction to duplicate a payment, fixed by requiring unique transaction IDs.",
+   "technique": "iteratively patches the toy protocol, modeling engineering reasoning in real time"
+  },
+  {
+   "start": "06:54",
+   "role": "complication",
+   "summary": "Raises the problem of people refusing to settle up in cash, i.e., trust that participants won't overspend.",
+   "technique": "escalates stakes with a named 'villain' (Charlie) to make an abstract risk concrete and a little funny"
+  },
+  {
+   "start": "07:27",
+   "role": "mechanism",
+   "summary": "Solves overspending by having everyone pre-fund an account and rejecting transactions beyond one's ledger balance, severing the ledger from real dollars.",
+   "technique": "shows a design choice (no more settling in cash) having a surprising conceptual consequence—the ledger becomes its own currency"
+  },
+  {
+   "start": "10:13",
+   "role": "complication",
+   "summary": "Removes the idea of one central website hosting the ledger, forcing everyone to keep a private copy and broadcast transactions instead.",
+   "technique": "systematically strips away every remaining centralized trust assumption one at a time"
+  },
+  {
+   "start": "10:44",
+   "role": "question",
+   "summary": "States the core unsolved puzzle directly: how can distributed copies of the ledger ever agree on one true order of transactions.",
+   "technique": "explicitly names the central puzzle after walking the viewer through why it's hard, so the payoff feels earned"
+  },
+  {
+   "start": "12:28",
+   "role": "mechanism",
+   "summary": "Explains cryptographic hash functions (SHA256) as unpredictable, one-way, and irreversible.",
+   "technique": "defines a prerequisite tool in isolation before showing its application"
+  },
+  {
+   "start": "14:38",
+   "role": "mechanism",
+   "summary": "Demonstrates proof of work: finding a number that makes a hash start with many zeros is costly to find but trivial to verify.",
+   "technique": "uses a concrete probability calculation (1 in a billion) to make an abstract asymmetry viscerally believable"
+  },
+  {
+   "start": "16:12",
+   "role": "reveal",
+   "summary": "Combines blocks, proof of work, and chained hashes into the blockchain, and states the rule that everyone trusts the longest chain.",
+   "technique": "assembles previously separate building blocks into the single mechanism that answers the earlier puzzle"
+  },
+  {
+   "start": "17:22",
+   "role": "mechanism",
+   "summary": "Explains mining, the block reward, and why creating valid blocks is incentivized with new currency.",
+   "technique": "reframes a buzzword ('mining') by replacing its folk meaning with the literal mechanical description"
+  },
+  {
+   "start": "19:22",
+   "role": "demonstration",
+   "summary": "Walks through a concrete fraud attempt (Alice trying to fool Bob with a hidden fork) to test the system's trust guarantee.",
+   "technique": "stress-tests the mechanism with an adversarial scenario instead of just asserting security"
+  },
+  {
+   "start": "21:58",
+   "role": "generalization",
+   "summary": "Fills in real Bitcoin parameters: 10-minute block time, halving block rewards, 21 million coin cap, transaction fees, throughput limits versus Visa.",
+   "technique": "swaps the toy numbers used for teaching (60 zeros, 10 LD) for real protocol constants once the concept is understood"
+  },
+  {
+   "start": "24:16",
+   "role": "outro",
+   "summary": "Frames the explanation as a 'tree-trunk' foundation for further reading and restates the motivation of informed investing.",
+   "technique": "explicitly hands the viewer a next step rather than claiming full closure"
+  }
+ ],
+ "curiosity_gaps": [
+  "What does it actually mean to 'have' a Bitcoin — opened at 00:03, paid off gradually by the end via the full ledger/blockchain explanation",
+  "How can a digital signature not be copyable if it's just data — opened 04:04, resolved 04:37-06:20 with the message-dependent signature explanation",
+  "How can distributed copies of a ledger ever agree without a central authority — opened 10:44, resolved at 16:12 with the longest-chain rule",
+  "How hard would it actually be to fake a block and fool someone — opened 19:55, resolved through the Alice/Bob fraud walkthrough ending at 21:29"
+ ],
+ "analogies": [
+  {
+   "concept": "shared ledger among friends",
+   "analogy": "splitting restaurant bills with a running tab that gets settled monthly",
+   "how_it_is_used": "introduced before any cryptography so the viewer already has an intuitive mental model to attach new rules to"
+  },
+  {
+   "concept": "proof of work",
+   "analogy": "a miniature lottery where miners guess numbers until one gets lucky",
+   "how_it_is_used": "introduced after the formal hash explanation to make the probabilistic difficulty emotionally graspable"
+  },
+  {
+   "concept": "handwritten signature",
+   "analogy": "contrasted with digital signatures to show the latter is stronger because it changes per message",
+   "how_it_is_used": "introduced first as the familiar baseline, then deliberately broken to highlight what's different about the digital version"
+  }
+ ],
+ "misconceptions": [
+  "That understanding Bitcoin means understanding vague 'gold mining' analogies rather than what the computers are literally doing — confronted directly in the intro",
+  "That a digital signature should be forgeable since it's just copyable data — raised as a doubt at 04:04 and resolved by explaining message-dependence",
+  "That 'mining' is some physical resource-extraction metaphor — corrected by redefining it plainly as block creation for a reward"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "invent-it-yourself framing",
+   "how": "repeatedly says 'you' are designing the system, phrasing each cryptographic addition as a choice the viewer would plausibly make"
+  },
+  {
+   "move": "break-then-fix cycle",
+   "how": "presents a naive version of the protocol, finds its exploit, then introduces exactly the tool that patches it, repeated roughly five times"
+  },
+  {
+   "move": "named characters as running bit",
+   "how": "reuses Alice, Bob, and especially Charlie ('I'm looking at you, Charlie') to keep abstract transactions personable and occasionally comic"
+  },
+  {
+   "move": "explicit scope-setting",
+   "how": "repeatedly tells the viewer which details are optional for everyday use versus essential for deep understanding, lowering anxiety about complexity"
+  },
+  {
+   "move": "adversarial stress test",
+   "how": "proves the security claim by walking through a specific attempted fraud rather than just asserting the system is secure"
+  }
+ ],
+ "voice": {
+  "person": "we/you, with occasional I for personal asides (e.g., why he chose the topic)",
+  "tone": "measured, patient, quietly enthusiastic about elegant mechanisms",
+  "sentence_style": "long explanatory sentences broken up by short rhetorical questions and occasional one-line punches",
+  "humor": "light, mostly through the recurring Charlie-owes-money bit and self-deprecating asides about enjoying a tangential topic too much",
+  "signature_habits": [
+   "flags which details can be skipped if you just want to use the technology",
+   "explicitly names the pedagogical structure he's using ('let's begin the story with...')",
+   "refers viewers to a dedicated supplementary video for a side-tangent instead of digressing"
+  ]
+ },
+ "visual_dependence": "medium, narration describes ledger entries, hash outputs, and block diagrams that are presumably shown on screen as text/diagrams, but the spoken explanation is largely self-contained and could be followed by audio alone",
+ "numbers_and_evidence": "Uses illustrative toy numbers (60 zeros, 10 ledger dollars) during teaching, then swaps in real Bitcoin constants (10-minute blocks, 21 million cap, 2400 tx/block) only after the concept lands, and cites a concrete probability calculation (1 in a billion) to make proof-of-work difficulty tangible; also contrasts Bitcoin's throughput with Visa's for real-world stakes.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Positions the explanation as a foundational 'tree trunk' for further learning, reiterates the motive of informed investing rather than hype, then closes with a standard channel-support note."
+ },
+ "transferable_lessons": [
+  "Build the explanation as a sequence of naive-system-then-exploit-then-fix steps so each new technical concept answers a problem the viewer just discovered themselves.",
+  "Let the viewer 'invent' the system by always phrasing design choices in second person before revealing what the real-world system actually does.",
+  "Introduce toy/simplified numbers to teach a mechanism, then reveal the real-world parameters afterward so complexity doesn't interfere with first understanding.",
+  "Explicitly tell the audience which parts are essential versus optional detail, so depth doesn't feel like a burden.",
+  "Validate a security or trust claim with a concrete adversarial walkthrough rather than an assertion.",
+  "Use a small recurring cast of named characters to keep abstract transactions emotionally legible and inject light humor."
+ ],
+ "weaknesses": [
+  "The 25-minute runtime with many sequential patches to the toy protocol could lose viewers who want the headline mechanism sooner; the core blockchain reveal doesn't land until past the 16-minute mark.",
+  "Real Bitcoin specifics (halving, fees, block size limits) are compressed quickly at the end after a long buildup, creating a pacing imbalance between setup and payoff."
+ ],
+ "key_lines": [
+  "What does it mean to have a Bitcoin?",
+  "The history of transactions is the currency.",
+  "If you understand it, you understand the heart of Bitcoin."
+ ]
+}

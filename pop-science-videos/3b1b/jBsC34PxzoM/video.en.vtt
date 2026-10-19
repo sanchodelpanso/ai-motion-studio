@@ -1,0 +1,562 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:11.200
+[Submit subtitle corrections at criblate.com]
+
+00:00:11.200 --> 00:00:14.496
+In a previous video I've talked about linear systems of equations,
+
+00:00:14.496 --> 00:00:18.391
+and I sort of brushed aside the discussion of actually computing solutions to
+
+00:00:18.391 --> 00:00:19.140
+these systems.
+
+00:00:19.700 --> 00:00:22.580
+And while it's true that number crunching is typically something we
+
+00:00:22.580 --> 00:00:25.374
+leave to the computers, digging into some of these computational
+
+00:00:25.374 --> 00:00:28.511
+methods is a good litmus test for whether or not you actually understand
+
+00:00:28.511 --> 00:00:31.520
+what's going on, since that's really where the rubber meets the road.
+
+00:00:32.120 --> 00:00:35.554
+Here I want to describe the geometry behind a certain method for
+
+00:00:35.554 --> 00:00:38.880
+computing solutions to these systems, known as Cramer's rule.
+
+00:00:39.680 --> 00:00:42.573
+The relevant background here is understanding determinants,
+
+00:00:42.573 --> 00:00:46.153
+a little bit of dot products, and of course linear systems of equations,
+
+00:00:46.153 --> 00:00:50.420
+so be sure to watch the relevant videos on those topics if you're unfamiliar or rusty.
+
+00:00:51.020 --> 00:00:54.259
+But first I should say up front that this Cramer's rule is not
+
+00:00:54.259 --> 00:00:58.334
+actually the best way for computing solutions to linear systems of equations,
+
+00:00:58.334 --> 00:01:01.260
+Gaussian elimination for example will always be faster.
+
+00:01:01.980 --> 00:01:03.520
+So why learn it?
+
+00:01:03.780 --> 00:01:05.840
+Well think of it as a sort of cultural excursion.
+
+00:01:06.420 --> 00:01:10.460
+It's a helpful exercise in deepening your knowledge of the theory behind these systems.
+
+00:01:11.040 --> 00:01:15.184
+Wrapping your mind around this concept is going to help consolidate ideas from linear
+
+00:01:15.184 --> 00:01:17.621
+algebra, like the determinant and linear systems,
+
+00:01:17.621 --> 00:01:19.620
+by seeing how they relate to each other.
+
+00:01:20.100 --> 00:01:23.538
+Also from a purely artistic standpoint the ultimate result here is just
+
+00:01:23.538 --> 00:01:26.880
+really pretty to think about, way more so than Gaussian elimination.
+
+00:01:28.680 --> 00:01:32.663
+Alright so the setup here will be some linear system of equations,
+
+00:01:32.663 --> 00:01:35.620
+say with two unknowns x and y and two equations.
+
+00:01:36.300 --> 00:01:39.423
+In principle everything we're talking about will also work for systems
+
+00:01:39.423 --> 00:01:42.323
+with larger number of unknowns and the same number of equations,
+
+00:01:42.323 --> 00:01:45.580
+but for simplicity a smaller example is just nicer to hold in our heads.
+
+00:01:46.320 --> 00:01:50.639
+So as I talked about in a previous video you can think of this setup
+
+00:01:50.639 --> 00:01:55.403
+geometrically as a certain known matrix transforming an unknown vector (x,
+
+00:01:55.403 --> 00:02:00.040
+y) where you know what the output is going to be, in this case (-4, -2).
+
+00:02:00.800 --> 00:02:05.969
+Remember the columns of this matrix are telling you how that matrix acts as a transform,
+
+00:02:05.969 --> 00:02:10.080
+each one telling you where the basis vectors of the input space land.
+
+00:02:10.860 --> 00:02:15.251
+So what we have is a sort of puzzle, which input vector (x,
+
+00:02:15.251 --> 00:02:18.600
+y) is going to land on this output (-4, -2).
+
+00:02:19.700 --> 00:02:23.953
+One way to think about our little puzzle here is that we know the given output
+
+00:02:23.953 --> 00:02:28.042
+vector is some linear combination of the columns of the matrix x times the
+
+00:02:28.042 --> 00:02:31.749
+vector where i-hat lands plus y times the vector where j-hat lands,
+
+00:02:31.749 --> 00:02:36.220
+but what we want is to figure out what exactly that linear combination should be.
+
+00:02:37.240 --> 00:02:41.773
+Remember the type of answer you get here can depend on whether or not the transformation
+
+00:02:41.773 --> 00:02:46.100
+squishes all of space into a lower dimension, that is if it has a zero determinant.
+
+00:02:46.100 --> 00:02:50.159
+In that case either none of the inputs land on our given output,
+
+00:02:50.159 --> 00:02:53.900
+or there's a whole bunch of inputs landing on that output.
+
+00:02:57.060 --> 00:03:01.404
+But for this video we'll limit our view to the case of a non-zero determinant,
+
+00:03:01.404 --> 00:03:04.634
+meaning the outputs of this transformation still span the
+
+00:03:04.634 --> 00:03:07.140
+full n-dimensional space that it started in.
+
+00:03:07.500 --> 00:03:12.700
+Every input lands on one and only one output, and every output has one and only one input.
+
+00:03:14.180 --> 00:03:18.160
+As a first pass let me show you an idea that's wrong but in the right direction.
+
+00:03:18.800 --> 00:03:22.093
+The x coordinate of this mystery input vector is what you get
+
+00:03:22.093 --> 00:03:25.440
+by taking its dot product with the first basis vector (1, 0).
+
+00:03:26.160 --> 00:03:30.949
+Likewise the y coordinate is what you get by dotting it with the second basis vector,
+
+00:03:30.949 --> 00:03:31.400
+(0, 1).
+
+00:03:31.900 --> 00:03:35.717
+So maybe you hope that after the transformation the dot products with
+
+00:03:35.717 --> 00:03:39.423
+the transformed version of the mystery vector with the transformed
+
+00:03:39.423 --> 00:03:43.240
+version of the basis vectors will also be these coordinates x and y.
+
+00:03:43.940 --> 00:03:46.800
+That'd be fantastic because we know what the transformed
+
+00:03:46.800 --> 00:03:48.740
+version of each of those vectors are.
+
+00:03:51.180 --> 00:03:54.200
+There's just one problem with it, it's not at all true.
+
+00:03:54.640 --> 00:03:57.414
+For most linear transformations the dot product before
+
+00:03:57.414 --> 00:04:00.240
+and after the transformation will look very different.
+
+00:04:00.800 --> 00:04:04.434
+For example, you could have two vectors generally pointing in the same direction
+
+00:04:04.434 --> 00:04:08.022
+with a positive dot product, which get pulled apart from each other during the
+
+00:04:08.022 --> 00:04:11.520
+transformation in such a way that they end up having a negative dot product.
+
+00:04:12.220 --> 00:04:15.541
+Likewise things that start off perpendicular with dot product 0,
+
+00:04:15.541 --> 00:04:19.329
+like the two basis vectors, quite often don't stay perpendicular to each
+
+00:04:19.329 --> 00:04:23.480
+other after the transformation, that is they don't preserve that 0 dot product.
+
+00:04:24.100 --> 00:04:27.426
+And looking at the example I just showed dot products certainly aren't preserved,
+
+00:04:27.426 --> 00:04:30.300
+they tend to get bigger since most vectors are getting stretched out.
+
+00:04:31.040 --> 00:04:34.861
+In fact, worthwhile side note here, transformations which do preserve dot
+
+00:04:34.861 --> 00:04:39.100
+products are special enough to have their own name, orthonormal transformations.
+
+00:04:39.720 --> 00:04:42.123
+These are the ones that leave all of the basis vectors
+
+00:04:42.123 --> 00:04:44.660
+perpendicular to each other and still with unit lengths.
+
+00:04:45.740 --> 00:04:48.283
+You often think of these as the rotation matrices,
+
+00:04:48.283 --> 00:04:52.200
+they correspond to rigid motion with no stretching or squishing or morphing.
+
+00:04:53.000 --> 00:04:56.780
+Solving a linear system with an orthonormal matrix is actually super easy.
+
+00:04:57.260 --> 00:05:01.322
+Because dot products are preserved, taking the dot product between the output
+
+00:05:01.322 --> 00:05:05.173
+vector and all the columns of your matrix will be the same as taking the
+
+00:05:05.173 --> 00:05:09.129
+dot product between the mystery input vector and all of the basis vectors,
+
+00:05:09.129 --> 00:05:12.980
+which is the same as just finding the coordinates of that mystery input.
+
+00:05:13.680 --> 00:05:18.548
+So in that very special case, x would be the dot product of the first column with the
+
+00:05:18.548 --> 00:05:23.302
+output vector, and y would be the dot product of the second column with the output
+
+00:05:23.302 --> 00:05:23.760
+vector.
+
+00:05:26.820 --> 00:05:30.860
+Why am I bringing this up when this idea breaks down for almost all linear systems?
+
+00:05:31.420 --> 00:05:34.080
+Well, it points us in a direction of something to look for.
+
+00:05:34.320 --> 00:05:38.045
+Is there an alternate geometric understanding for the coordinates of
+
+00:05:38.045 --> 00:05:41.660
+our input vector that remains unchanged after the transformation?
+
+00:05:42.360 --> 00:05:44.627
+If your mind has been mulling over determinants,
+
+00:05:44.627 --> 00:05:46.800
+you might think of the following clever idea.
+
+00:05:47.360 --> 00:05:50.661
+Take the parallelogram defined by the first basis
+
+00:05:50.661 --> 00:05:53.760
+vector i-hat and the mystery input vector xy.
+
+00:05:54.440 --> 00:05:57.260
+The area of this parallelogram is the base, 1,
+
+00:05:57.260 --> 00:06:01.612
+times the height perpendicular to that base, which is the y-coordinate
+
+00:06:01.612 --> 00:06:02.960
+of that input vector.
+
+00:06:03.680 --> 00:06:06.791
+So the area of that parallelogram is a sort of screwy
+
+00:06:06.791 --> 00:06:09.960
+roundabout way to describe the vector's y-coordinate.
+
+00:06:10.420 --> 00:06:13.140
+It's a wacky way to talk about coordinates, but run with me.
+
+00:06:13.700 --> 00:06:17.795
+And actually, to be a little more accurate, you should think of this as the signed
+
+00:06:17.795 --> 00:06:21.640
+area of that parallelogram, in the sense described in the determinant video.
+
+00:06:22.200 --> 00:06:26.483
+That way, a vector with a negative y-coordinate would correspond to a negative
+
+00:06:26.483 --> 00:06:30.382
+area for this parallelogram, at least if you think of i-hat as in some
+
+00:06:30.382 --> 00:06:34.500
+sense being the first out of these two vectors defining the parallelogram.
+
+00:06:35.160 --> 00:06:38.433
+And symmetrically, if you look at the parallelogram spanned
+
+00:06:38.433 --> 00:06:41.594
+by our mystery input vector and the second basis, j-hat,
+
+00:06:41.594 --> 00:06:45.200
+its area is going to be the x-coordinate of that mystery vector.
+
+00:06:45.780 --> 00:06:48.369
+Again, it's a strange way to represent the x-coordinate,
+
+00:06:48.369 --> 00:06:50.080
+but see what it buys us in a moment.
+
+00:06:50.680 --> 00:06:52.677
+And just to make sure it's clear how this might generalize,
+
+00:06:52.677 --> 00:06:53.760
+let's look in three dimensions.
+
+00:06:54.300 --> 00:06:57.904
+Ordinarily, the way you might think about one of a vector's coordinates,
+
+00:06:57.904 --> 00:07:00.907
+say its z-coordinate, would be to take its dot product with
+
+00:07:00.907 --> 00:07:03.560
+the third standard basis vector, often called k-hat.
+
+00:07:04.280 --> 00:07:08.987
+But an alternate geometric interpretation would be to consider the parallelepiped
+
+00:07:08.987 --> 00:07:12.880
+that it creates with the other two basis vectors, i-hat and j-hat.
+
+00:07:13.420 --> 00:07:16.643
+If you think of the square with area 1 spanned by i-hat and
+
+00:07:16.643 --> 00:07:21.122
+j-hat as the base of this whole shape, then its volume is the same as its height,
+
+00:07:21.122 --> 00:07:23.580
+which is the third coordinate of our vector.
+
+00:07:24.340 --> 00:07:28.056
+And likewise, the wacky way to think about the other coordinates of the vector
+
+00:07:28.056 --> 00:07:31.724
+would be to form a parallelepiped using the vector and then all of the basis
+
+00:07:31.724 --> 00:07:35.440
+vectors other than the one corresponding to the direction you're looking for.
+
+00:07:35.900 --> 00:07:37.900
+Then the volume of this gives you the coordinate.
+
+00:07:38.440 --> 00:07:41.676
+Or rather, we should be talking about the signed volume of parallelepiped
+
+00:07:41.676 --> 00:07:45.000
+in the sense described in the determinant video using the right-hand rule.
+
+00:07:45.560 --> 00:07:48.140
+So the order in which you list these three vectors matters.
+
+00:07:48.800 --> 00:07:51.100
+That way, negative coordinates still make sense.
+
+00:07:52.040 --> 00:07:55.240
+Okay, so why think of coordinates as areas and volumes like this?
+
+00:07:55.720 --> 00:08:00.348
+Well, as you apply some sort of matrix transformation, the areas of these parallelograms,
+
+00:08:00.348 --> 00:08:03.780
+well, they don't stay the same, they might get scaled up or down.
+
+00:08:04.160 --> 00:08:06.814
+But, and this is the key idea of determinants,
+
+00:08:06.814 --> 00:08:09.583
+all of the areas get scaled by the same amount,
+
+00:08:09.583 --> 00:08:12.640
+namely the determinant of our transformation matrix.
+
+00:08:13.520 --> 00:08:17.188
+For example, if you look at the parallelogram spanned by the vector
+
+00:08:17.188 --> 00:08:21.459
+where your first basis vector lands, which is the first column of the matrix,
+
+00:08:21.459 --> 00:08:24.580
+and the transformed version of (x, y), what is its area?
+
+00:08:25.580 --> 00:08:29.908
+Well, this is the transformed version of the parallelogram we were looking at earlier,
+
+00:08:29.908 --> 00:08:33.380
+the one whose area was the y-coordinate of the mystery input vector.
+
+00:08:33.700 --> 00:08:36.435
+So its area is just going to be the determinant of
+
+00:08:36.435 --> 00:08:39.280
+the transformation multiplied by that y-coordinate.
+
+00:08:40.180 --> 00:08:45.094
+So that means we can solve for y by taking the area of this new parallelogram
+
+00:08:45.094 --> 00:08:49.880
+in the output space divided by the determinant of the full transformation.
+
+00:08:50.900 --> 00:08:52.420
+And how do you get that area?
+
+00:08:53.240 --> 00:08:56.550
+Well, we know the coordinates for where the mystery input vector lands,
+
+00:08:56.550 --> 00:08:59.160
+that's the whole point of a linear system of equations.
+
+00:08:59.720 --> 00:09:05.020
+So what you might do is create a new matrix whose first column is the same as that of our
+
+00:09:05.020 --> 00:09:10.320
+matrix, but whose second column is the output vector, and then you take its determinant.
+
+00:09:11.260 --> 00:09:15.037
+So look at that, just using data from the output of the transformation,
+
+00:09:15.037 --> 00:09:19.027
+namely the columns of the matrix and the coordinates of our output vector,
+
+00:09:19.027 --> 00:09:22.272
+we can recover the y-coordinate of the mystery input vector,
+
+00:09:22.272 --> 00:09:24.400
+which is halfway to solving the system.
+
+00:09:25.120 --> 00:09:27.540
+Likewise, the same idea can give us the x-coordinate.
+
+00:09:28.000 --> 00:09:31.533
+Look at the parallelogram we defined earlier, which encodes the
+
+00:09:31.533 --> 00:09:35.740
+x-coordinate of the mystery input vector spanned by that vector and j-hat.
+
+00:09:36.400 --> 00:09:41.660
+The transformed version of this guy is spanned by the output vector and the second column
+
+00:09:41.660 --> 00:09:46.920
+of the matrix, and its area will have been multiplied by the determinant of that matrix.
+
+00:09:47.700 --> 00:09:50.477
+So to solve for x, you can take this new area divided
+
+00:09:50.477 --> 00:09:52.940
+by the determinant of the full transformation.
+
+00:09:53.860 --> 00:09:57.960
+And similar to what we did before, you can compute the area of that output
+
+00:09:57.960 --> 00:10:01.948
+parallelogram by creating a new matrix whose first column is the output
+
+00:10:01.948 --> 00:10:05.660
+vector and whose second column is the same as the original matrix.
+
+00:10:06.240 --> 00:10:08.666
+So again, just using data from the output space,
+
+00:10:08.666 --> 00:10:12.860
+the numbers we see in our original linear system, we can solve for what x must be.
+
+00:10:13.420 --> 00:10:15.997
+This formula for finding the solutions to a linear
+
+00:10:15.997 --> 00:10:18.420
+system of equations is known as Cramer's rule.
+
+00:10:19.120 --> 00:10:21.900
+Here, just to sanity check ourselves, plug in some numbers here.
+
+00:10:22.260 --> 00:10:26.572
+The determinant of that top altered matrix is 4 plus 2, which is 6,
+
+00:10:26.572 --> 00:10:30.820
+and the bottom determinant is 2, so the x-coordinate should be 3.
+
+00:10:31.440 --> 00:10:35.460
+And indeed, looking back at the input vector we started with, the x-coordinate is 3.
+
+00:10:36.320 --> 00:10:41.226
+Likewise, Cramer's rule suggests that the y-coordinate should be 4 divided by 2,
+
+00:10:41.226 --> 00:10:46.500
+or 2, and that is in fact the y-coordinate of the input vector we were starting with.
+
+00:10:47.380 --> 00:10:49.708
+The case with three dimensions or more is similar,
+
+00:10:49.708 --> 00:10:53.480
+and I highly recommend you take a moment to pause and think through it yourself.
+
+00:10:54.180 --> 00:10:55.900
+Here, I'll give you a little bit of momentum.
+
+00:10:56.340 --> 00:11:00.328
+What we have is a known transformation given by some 3x3 matrix
+
+00:11:00.328 --> 00:11:04.885
+and a known output vector given by the right side of our linear system,
+
+00:11:04.885 --> 00:11:08.240
+and we want to know what input lands on that output.
+
+00:11:09.100 --> 00:11:13.893
+And if you think of, say, the z-coordinate of that input vector as the volume of
+
+00:11:13.893 --> 00:11:18.747
+that special parallelepiped we were looking at earlier, spanned by i-hat, j-hat,
+
+00:11:18.747 --> 00:11:23.780
+and the mystery input vector, what happens to that volume after the transformation?
+
+00:11:24.800 --> 00:11:27.480
+And what are the various ways you can compute that volume?
+
+00:11:28.340 --> 00:11:31.383
+Really, pause and take a moment to think through the details of
+
+00:11:31.383 --> 00:11:34.377
+generalizing this to higher dimensions, finding an expression
+
+00:11:34.377 --> 00:11:37.420
+for each coordinate of the solution to a larger linear system.
+
+00:11:38.060 --> 00:11:41.452
+Thinking through more general cases like this and convincing yourself that it
+
+00:11:41.452 --> 00:11:44.315
+works and why it works is where all the learning really happens,
+
+00:11:44.315 --> 00:11:47.751
+much more so than listening to some dude on YouTube walk you through the same
+
+00:11:47.751 --> 00:11:48.500
+reasoning again.
+

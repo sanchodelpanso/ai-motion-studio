@@ -1,0 +1,163 @@
+{
+ "id": "5RTbcwKl_RM",
+ "channel": "how-money-works",
+ "title": "If You Want To Be a CEO Become An Engineer First",
+ "premise": "Becoming a non-founding Fortune 500 CEO follows a surprisingly predictable career formula built on an undergraduate engineering degree, fast-track corporate roles or high-growth startups, an elite MBA, and aggressive personal branding.",
+ "central_question": "What exact career path do you need to follow to actually become a Fortune 500 CEO if you don't found the company yourself?",
+ "hook": {
+  "type": "stakes",
+  "description": "After a brief clip about executive research, the narrator rattles off the staggering compensation packages of top CEOs compared to normal workers, then pivots from outrage to offering a tongue-in-cheek how-to guide for joining their ranks.",
+  "seconds_to_central_question": 74,
+  "why_it_works": "It taps into a familiar source of public outrage (massive CEO pay gap) and immediately subverts expectations: instead of another complaint video, it weaponizes the viewer's envy into actionable curiosity ('if you can't beat them, join them')."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Contrasts the massive multi-million and billion-dollar paydays of top executives with average worker salaries, then reframes the topic from an outrage piece into a step-by-step career guide.",
+   "technique": "Pivots from a tired, familiar complaint to a contrarian, actionable premise ('if you can't beat them, join them')."
+  },
+  {
+   "start": "01:21",
+   "role": "sponsor",
+   "summary": "Promotes a mattress sponsor by tying sleep quality to the narrator's past stress as an investment banker and the demands of climbing the corporate ladder.",
+   "technique": "Uses personal career backstory to bridge the video's corporate theme into the ad read."
+  },
+  {
+   "start": "03:07",
+   "role": "setup",
+   "summary": "Eliminates the 'founder route' by showing that only 21 of the Fortune 500 CEOs founded their companies, focusing the guide on the remaining 479 hired executives.",
+   "technique": "Dismisses the obvious shortcut with sarcastic humor ('Step 1: start a multi-billion dollar company') to narrow the scope to the real analytical question."
+  },
+  {
+   "start": "03:46",
+   "role": "misconception",
+   "summary": "Debunks the popular 'college dropout billionaire' myth by showing that 100% of non-founding Fortune 500 CEOs hold a college degree, and nearly all founders attended elite universities too.",
+   "technique": "Confronts a cultural cliché with hard demographic data and a brief pop-culture clip to establish baseline rules."
+  },
+  {
+   "start": "04:33",
+   "role": "mechanism",
+   "summary": "Explains why over 40% of Fortune 500 CEOs hold an MBA and why nearly 10% attended Harvard specifically, highlighting the self-fulfilling prophecy of elite alumni networks.",
+   "technique": "Uses a fake-out joke ('DeVry University') before explaining the institutional mechanics of elite credentialing."
+  },
+  {
+   "start": "05:44",
+   "role": "reveal",
+   "summary": "Reveals that the single most common undergraduate major among Fortune 500 CEOs is not business or finance, but engineering, and explains why teenage pragmatists and tech startups favor it.",
+   "technique": "Baits the intuitive wrong answer (business/finance) before dropping the title's core counterintuitive statistic (97 out of 500 studied engineering)."
+  },
+  {
+   "start": "07:09",
+   "role": "setup",
+   "summary": "Reassures the viewer that undergrad prestige matters far less than MBA prestige and that with an average CEO age of 57, there is plenty of time to execute the career phase.",
+   "technique": "Lowers the perceived barrier to entry so the blueprint continues to feel attainable to a normal viewer."
+  },
+  {
+   "start": "07:37",
+   "role": "mechanism",
+   "summary": "Outlines Career Option 1: joining a mid-sized, private-equity-backed growth company (~1,000 employees) early enough to ride the wave and succeed the founder.",
+   "technique": "Balances the lottery-ticket upside (Microsoft's early millionaires) with risk mitigation criteria."
+  },
+  {
+   "start": "08:37",
+   "role": "mechanism",
+   "summary": "Outlines Career Option 2: starting at an elite investment bank or consulting firm, building a personal brand on social media, and switching jobs every two years to leapfrog internal promotion tracks.",
+   "technique": "Plants a mini curiosity gap ('I'll explain why later'), cites a fellow creator as a real-world example, and backs the job-hopping advice with salary data."
+  },
+  {
+   "start": "09:57",
+   "role": "aside",
+   "summary": "Explains why two years in banking or consulting equals a decade of normal corporate experience, and advises exiting into 'boring' legacy industries rather than tech companies.",
+   "technique": "Injects unvarnished personal industry bias ('based on my own experience and no further research at all') and cultural stereotyping for comedic flavor."
+  },
+  {
+   "start": "11:08",
+   "role": "mechanism",
+   "summary": "Describes how to leverage leadership of 200+ employees and a cultivated personal brand to get accepted into Harvard Business School.",
+   "technique": "Pulls back the curtain on the admissions incentives of elite institutions—showing they pick winners to protect their own bragging rights."
+  },
+  {
+   "start": "12:14",
+   "role": "payoff",
+   "summary": "Shows how post-MBA executives use PR firms and media appearances to reach the C-suite, explaining why a recognizable personal brand literally moves a company's stock price and justifies massive CEO pay to shareholders.",
+   "technique": "Connects the career guide's recurring theme (personal branding) back to the opening hook (why boards pay CEOs 324x the median worker)."
+  },
+  {
+   "start": "13:34",
+   "role": "outro",
+   "summary": "Acknowledges the 1% odds and grueling personal sacrifices required—including having your salary become public record—and bridges that privacy loss into a pitch for another video on billionaire net worth lists.",
+   "technique": "Zooms out for a reality check, then uses a lateral thematic connection (publicly disclosed income vs. private wealth) to seamlessly pitch the next video."
+  }
+ ],
+ "curiosity_gaps": [
+  "How does an ordinary person actually land a nine-figure Fortune 500 CEO job without founding a company? (Planted at 01:14, paid off progressively across the whole video)",
+  "What is the #1 undergraduate degree held by Fortune 500 CEOs if it isn't business, finance, or economics? (Planted in the title and at 05:53, paid off immediately at 06:02)",
+  "Why are bulge-bracket investment banks like Goldman Sachs and consulting firms like McKinsey the best career starting points? (Explicitly deferred at 08:50 with 'I'll explain why later', paid off at 09:57)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Most mega-rich CEOs are visionary risk-taking founders (Confronted at 00:55 and 03:07 by showing only 21 of 500 founded their companies; the rest are hired careerists).",
+  "You can skip college and become a billionaire CEO like Mark Zuckerberg (Confronted at 04:01 by showing 100% of non-founding CEOs graduated college, and even the 5 dropouts left elite universities only because their businesses were already exploding).",
+  "Future CEOs major in business, finance, or economics as undergraduates (Confronted at 05:57 by revealing that engineering is the most common undergraduate degree).",
+  "Loyal hard work and internal promotions are the way to climb the corporate ladder (Confronted at 09:19 by showing that external job-hoppers every two years earn 50% more and skip slow internal tracks).",
+  "CEOs are paid 324 times more because they work 324 times harder (Confronted at 12:55 by explaining that boards pay for a marketable figurehead whose reputation alone can move the stock price more than 320 workers ever could)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical Reframe ('If you can't beat 'em, join 'em')",
+   "how": "Acknowledges the viewer's exhaustion with standard wealth-inequality outrage videos, then flips the script into a faux-mercenary instructional guide."
+  },
+  {
+   "move": "Bait-and-Switch Joke",
+   "how": "Builds up suspense around the single university that produced nearly 10% of non-founding CEOs, deadpans 'DeVry University,' and immediately corrects to Harvard."
+  },
+  {
+   "move": "Institutional Cynicism Reveal",
+   "how": "Explains elite institutions not by their stated ideals, but by their self-serving incentives—e.g., Harvard admits people already likely to become CEOs so Harvard can keep bragging about producing CEOs."
+  },
+  {
+   "move": "Self-Aware Anecdotal Disclaimer",
+   "how": "Signals when he is stepping away from hard data into personal industry bias by explicitly joking that a tip is 'based on my own experience and no further research at all.'"
+  },
+  {
+   "move": "Callback Payoff",
+   "how": "Brings back the '324 times the median worker' statistic from the opening hook near the end to explain the financial logic behind why boards willingly pay a famous executive that much."
+  }
+ ],
+ "voice": {
+  "person": "Second person ('you') to frame the entire video as a direct career manual for the viewer, interspersed with first person ('I') when sharing his background as a former investment banker.",
+  "tone": "Dry, pragmatic, slightly cynical, insider-savvy",
+  "sentence_style": "Medium-to-long analytical sentences driving a brisk 207 WPM pace, punctuated by deadpan one-liners and blunt conditional statements ('if you want X, you need to do Y').",
+  "humor": "Light and dry; relies on corporate satire, sarcasm ('Congratulations, you're now a Fortune 500 CEO. That was easy.'), cultural stereotypes (tech bros with soy lattes and hacky sacks), and self-deprecation.",
+  "signature_habits": [
+   "Weaving the channel name ('how money works') into the transition out of the hook and into the final sign-off",
+   "Referring to his past life as an investment banker to lend insider credibility",
+   "Making quick, cynical jabs at corporate and political tropes (' corporate fat cat CEO', 'regular schmuck with less than 500 connections on LinkedIn')"
+  ]
+ },
+ "visual_dependence": "low; the narration is completely self-contained and radio-friendly, relying on brief cutaways to news broadcasts, interviews, and movie clips for pacing and tonal texture rather than visual demonstrations.",
+ "numbers_and_evidence": "Front-loads specific, memorable statistics (350 CEOs, $24M average, 324x median pay, 21 out of 500 founders, 41% MBA, 97 engineers, 57 average age, $207,000 starting salary) mostly without heavy academic citation, occasionally naming outlets like Fortune or The New York Times while letting the specificity of the numbers carry authority.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Tempers the guide with a reality check about the 1% odds and the downside of having your salary become public record, then uses that privacy angle to seamlessly pitch another video on the channel about how journalists calculate billionaire net worths."
+ },
+ "transferable_lessons": [
+  "Subvert a tired outrage topic by turning a systemic complaint into a pragmatic 'how-to' manual for the viewer to exploit that exact system.",
+  "Eliminate the outlier path early (like the 21 founding CEOs) with a quick joke so you can dedicate the video to the reproducible rules that govern the majority.",
+  "Before dropping a counterintuitive statistic, explicitly voice the viewer's intuitive guess ('You might think this would be business or finance, but you would be wrong') to sharpen the reveal.",
+  "Explain prestigious institutions through their selfish incentives (e.g., universities admitting future winners to protect their own marketing stats, boards hiring famous CEOs to bump stock prices).",
+  "When offering subjective opinion alongside hard data, lampoon your own lack of citation ('based on my own experience and no further research at all') to build trust and get a laugh.",
+  "Bridge into your end-screen pitch by finding a hidden question inside your final point (e.g., pivoting from public CEO pay disclosures to how journalists guess private billionaire wealth)."
+ ],
+ "weaknesses": [
+  "The title's centerpiece promise ('Become An Engineer First') only occupies about 90 seconds in the middle of the video (05:44–07:09), while the bulk of the runtime is actually about MBAs, banking/consulting tracks, and personal branding.",
+  "Placing a nearly two-minute sponsor read at 01:21—immediately after the hook—stalls the narrative momentum before the actual analysis even begins.",
+  "The audio clips dropped into the first four minutes (particularly at 00:46 and 04:19) have jarring transitions and garbled captions that briefly obscure who is speaking."
+ ],
+ "key_lines": [
+  "if you can't beat them join them",
+  "97 of the 500 CEOs on this list studied engineering",
+  "no they don't work 320 times harder than the average worker"
+ ]
+}

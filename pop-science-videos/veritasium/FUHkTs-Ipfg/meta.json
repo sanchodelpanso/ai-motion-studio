@@ -1,0 +1,802 @@
+{
+  "id": "FUHkTs-Ipfg",
+  "title": "The SAT Question Everyone Got Wrong",
+  "webpage_url": "https://www.youtube.com/watch?v=FUHkTs-Ipfg",
+  "thumbnail": "https://i.ytimg.com/vi/FUHkTs-Ipfg/maxresdefault.jpg",
+  "description": "How an SAT question became a mathematical paradox. Head to https://brilliant.org/veritasium to start your free 30-day trial, and the first 200 people get 20% off an annual premium subscription.\n\nSpecial thanks to our Patreon supporters! Join this list to help us keep our videos free, forever: \nhttps://ve42.co/PatreonDEB\n\nI invented Snatoms, a molecule modeling kit where the atoms snap together magnetically. Try it at https://ve42.co/SnatomsV\n\nHuge thanks to Dr. Doug Jungreis for taking the time to speak with us about this SAT question.\nThanks to Stellarium, a wonderful free astronomy simulator – https://ve42.co/Stellarium \nThanks to Newspapers.com, a database of historical newspapers – https://ve42.co/Newspapers \n\n▀▀▀\nReferences:\nSummary of this problem by MindYourDecisions – https://www.youtube.com/watch?v=kN3AOMrnEUs\nMore cool math about this problem by Kyle Hill – https://www.youtube.com/watch?v=_zCDbB9wvrc\nDiscussion of a solar day by MinutePhysics – https://www.youtube.com/watch?v=nZMMuv0Ltyo\nMurtagh, J. (2023). The SAT Problem That Everybody Got Wrong. Scientific American – https://ve42.co/SATSciAm \nUnited Press International (1982). Error Found in S.A.T. Question. New York Times – https://ve42.co/SAT-NYT \nYang (2020). What's the hardest SAT math problem that you've seen? Quora – https://ve42.co/SATQuora \nCoin rotation paradox via Wikipedia – https://ve42.co/CoinParadox \nSimmons, B. (2015). Circle revolutions rolling around another circle. MathStackExchange. – https://ve42.co/CircleRoll \nSidereal time via Wikipedia – https://ve42.co/SiderealWiki \nSolar Time vs. Sidereal Time via Las Cumbres Observatory – https://ve42.co/SiderealLCO \n\nImages & Video:\nZotti, G., et al. (2021). The Simulated Sky: Stellarium for Cultural Astronomy Research - https://ve42.co/Stellarium \nNewspapers from 1980s - 1990s via Newspapers.com  – https://ve42.co/Newspapers \nSAT Practice Test via the College Board – https://ve42.co/PracticeSAT \nRevolution Definition via NASA – https://ve42.co/RevolutionNASA \nRevolution Definition via Merriam-Webster – https://ve42.co/RevolutionWebster \nEarth motion animation via NASA – https://ve42.co/OrbitNASA\nSatellite animation via NASA – https://ve42.co/SatNASA \n\n▀▀▀\nSpecial thanks to our Patreon supporters:\nAdam Foreman, Anton Ragin, Balkrishna Heroor, Bernard McGee, Bill Linder, Burt Humburg, Chris Harper, Dave Kircher, Diffbot, Evgeny Skvortsov, Gnare, John H. Austin, Jr., john kiehl, Josh Hibschman, Juan Benet, KeyWestr, Lee Redden, Marinus Kuivenhoven, Max Paladino, Meekay, meg noah, Michael Krugman, Orlando Bassotto, Paul Peijzel, Richard Sundvall, Sam Lutfi, Stephen Wilcox, Tj Steyn, TTST, Ubiquity Ventures\n\n▀▀▀\nDirected by Emily Zhang\nWritten by Emily Zhang and Gregor Čavlović \nEdited by Peter Nelson\nAnimated by Ivy Tello and Fabio Albertelli\nFilmed by Derek Muller\nProduced by Emily Zhang, Han Evans, Gregor Čavlović, and Derek Muller\n\nThumbnail by Ren Hurley\nAdditional video/photos supplied by Getty Images and Pond5\nMusic from Epidemic Sound",
+  "duration": 1105,
+  "upload_date": "20231130",
+  "view_count": 18620203,
+  "like_count": 419042,
+  "comment_count": 24000,
+  "channel": "Veritasium",
+  "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+  "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+  "uploader_id": "@veritasium",
+  "channel_follower_count": 21400000,
+  "channel_is_verified": true,
+  "language": "en",
+  "tags": [
+    "veritasium",
+    "science",
+    "physics"
+  ],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "The SAT question",
+      "end_time": 35
+    },
+    {
+      "start_time": 35,
+      "title": "The flawed question",
+      "end_time": 109
+    },
+    {
+      "start_time": 109,
+      "title": "Challenging the College Board",
+      "end_time": 194
+    },
+    {
+      "start_time": 194,
+      "title": "The coin rotation paradox",
+      "end_time": 286
+    },
+    {
+      "start_time": 286,
+      "title": "Explaining the extra rotation",
+      "end_time": 352
+    },
+    {
+      "start_time": 352,
+      "title": "Alternative perspectives",
+      "end_time": 415
+    },
+    {
+      "start_time": 415,
+      "title": "Ambiguity in definition",
+      "end_time": 464
+    },
+    {
+      "start_time": 464,
+      "title": "Scrapping the question",
+      "end_time": 517
+    },
+    {
+      "start_time": 517,
+      "title": "Mathematical proof",
+      "end_time": 690
+    },
+    {
+      "start_time": 690,
+      "title": "Astronomy and timekeeping",
+      "end_time": 882
+    },
+    {
+      "start_time": 882,
+      "title": "Impact of the mistake",
+      "end_time": 929
+    },
+    {
+      "start_time": 929,
+      "title": "The future of the SAT",
+      "end_time": 981
+    },
+    {
+      "start_time": 981,
+      "title": "Conclusion",
+      "end_time": 1105
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "en",
+      "name": "English"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en-orig",
+      "name": "English (Original)"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "ab",
+      "name": "Abkhazian"
+    },
+    {
+      "code": "aa",
+      "name": "Afar"
+    },
+    {
+      "code": "af",
+      "name": "Afrikaans"
+    },
+    {
+      "code": "ak",
+      "name": "Akan"
+    },
+    {
+      "code": "sq",
+      "name": "Albanian"
+    },
+    {
+      "code": "am",
+      "name": "Amharic"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "hy",
+      "name": "Armenian"
+    },
+    {
+      "code": "as",
+      "name": "Assamese"
+    },
+    {
+      "code": "ay",
+      "name": "Aymara"
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "ba",
+      "name": "Bashkir"
+    },
+    {
+      "code": "eu",
+      "name": "Basque"
+    },
+    {
+      "code": "be",
+      "name": "Belarusian"
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri"
+    },
+    {
+      "code": "bs",
+      "name": "Bosnian"
+    },
+    {
+      "code": "br",
+      "name": "Breton"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "my",
+      "name": "Burmese"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan"
+    },
+    {
+      "code": "ceb",
+      "name": "Cebuano"
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)"
+    },
+    {
+      "code": "co",
+      "name": "Corsican"
+    },
+    {
+      "code": "hr",
+      "name": "Croatian"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "da",
+      "name": "Danish"
+    },
+    {
+      "code": "dv",
+      "name": "Divehi"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "dz",
+      "name": "Dzongkha"
+    },
+    {
+      "code": "eo",
+      "name": "Esperanto"
+    },
+    {
+      "code": "et",
+      "name": "Estonian"
+    },
+    {
+      "code": "ee",
+      "name": "Ewe"
+    },
+    {
+      "code": "fo",
+      "name": "Faroese"
+    },
+    {
+      "code": "fj",
+      "name": "Fijian"
+    },
+    {
+      "code": "fil",
+      "name": "Filipino"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "gaa",
+      "name": "Ga"
+    },
+    {
+      "code": "gl",
+      "name": "Galician"
+    },
+    {
+      "code": "lg",
+      "name": "Ganda"
+    },
+    {
+      "code": "ka",
+      "name": "Georgian"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "gn",
+      "name": "Guarani"
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati"
+    },
+    {
+      "code": "ht",
+      "name": "Haitian Creole"
+    },
+    {
+      "code": "ha",
+      "name": "Hausa"
+    },
+    {
+      "code": "haw",
+      "name": "Hawaiian"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hmn",
+      "name": "Hmong"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "is",
+      "name": "Icelandic"
+    },
+    {
+      "code": "ig",
+      "name": "Igbo"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "iu",
+      "name": "Inuktitut"
+    },
+    {
+      "code": "ga",
+      "name": "Irish"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "jv",
+      "name": "Javanese"
+    },
+    {
+      "code": "kl",
+      "name": "Kalaallisut"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada"
+    },
+    {
+      "code": "kk",
+      "name": "Kazakh"
+    },
+    {
+      "code": "kha",
+      "name": "Khasi"
+    },
+    {
+      "code": "km",
+      "name": "Khmer"
+    },
+    {
+      "code": "rw",
+      "name": "Kinyarwanda"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "kri",
+      "name": "Krio"
+    },
+    {
+      "code": "ku",
+      "name": "Kurdish"
+    },
+    {
+      "code": "ky",
+      "name": "Kyrgyz"
+    },
+    {
+      "code": "lo",
+      "name": "Lao"
+    },
+    {
+      "code": "la",
+      "name": "Latin"
+    },
+    {
+      "code": "lv",
+      "name": "Latvian"
+    },
+    {
+      "code": "ln",
+      "name": "Lingala"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian"
+    },
+    {
+      "code": "lua",
+      "name": "Luba-Lulua"
+    },
+    {
+      "code": "luo",
+      "name": "Luo"
+    },
+    {
+      "code": "lb",
+      "name": "Luxembourgish"
+    },
+    {
+      "code": "mk",
+      "name": "Macedonian"
+    },
+    {
+      "code": "mg",
+      "name": "Malagasy"
+    },
+    {
+      "code": "ms",
+      "name": "Malay"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam"
+    },
+    {
+      "code": "mt",
+      "name": "Maltese"
+    },
+    {
+      "code": "gv",
+      "name": "Manx"
+    },
+    {
+      "code": "mi",
+      "name": "Māori"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "mn",
+      "name": "Mongolian"
+    },
+    {
+      "code": "mfe",
+      "name": "Morisyen"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali"
+    },
+    {
+      "code": "new",
+      "name": "Newari"
+    },
+    {
+      "code": "nso",
+      "name": "Northern Sotho"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian"
+    },
+    {
+      "code": "ny",
+      "name": "Nyanja"
+    },
+    {
+      "code": "oc",
+      "name": "Occitan"
+    },
+    {
+      "code": "or",
+      "name": "Odia"
+    },
+    {
+      "code": "om",
+      "name": "Oromo"
+    },
+    {
+      "code": "os",
+      "name": "Ossetic"
+    },
+    {
+      "code": "pam",
+      "name": "Pampanga"
+    },
+    {
+      "code": "ps",
+      "name": "Pashto"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-PT",
+      "name": "Portuguese (Portugal)"
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi"
+    },
+    {
+      "code": "qu",
+      "name": "Quechua"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "rn",
+      "name": "Rundi"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "sm",
+      "name": "Samoan"
+    },
+    {
+      "code": "sg",
+      "name": "Sango"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit"
+    },
+    {
+      "code": "gd",
+      "name": "Scottish Gaelic"
+    },
+    {
+      "code": "sr",
+      "name": "Serbian"
+    },
+    {
+      "code": "crs",
+      "name": "Seselwa Creole French"
+    },
+    {
+      "code": "sn",
+      "name": "Shona"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi"
+    },
+    {
+      "code": "si",
+      "name": "Sinhala"
+    },
+    {
+      "code": "sk",
+      "name": "Slovak"
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian"
+    },
+    {
+      "code": "so",
+      "name": "Somali"
+    },
+    {
+      "code": "st",
+      "name": "Southern Sotho"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "su",
+      "name": "Sundanese"
+    },
+    {
+      "code": "sw",
+      "name": "Swahili"
+    },
+    {
+      "code": "ss",
+      "name": "Swati"
+    },
+    {
+      "code": "sv",
+      "name": "Swedish"
+    },
+    {
+      "code": "tg",
+      "name": "Tajik"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "tt",
+      "name": "Tatar"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "bo",
+      "name": "Tibetan"
+    },
+    {
+      "code": "ti",
+      "name": "Tigrinya"
+    },
+    {
+      "code": "to",
+      "name": "Tongan"
+    },
+    {
+      "code": "ts",
+      "name": "Tsonga"
+    },
+    {
+      "code": "tn",
+      "name": "Tswana"
+    },
+    {
+      "code": "tum",
+      "name": "Tumbuka"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "tk",
+      "name": "Turkmen"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "ug",
+      "name": "Uyghur"
+    },
+    {
+      "code": "uz",
+      "name": "Uzbek"
+    },
+    {
+      "code": "ve",
+      "name": "Venda"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    },
+    {
+      "code": "war",
+      "name": "Waray"
+    },
+    {
+      "code": "cy",
+      "name": "Welsh"
+    },
+    {
+      "code": "fy",
+      "name": "Western Frisian"
+    },
+    {
+      "code": "wo",
+      "name": "Wolof"
+    },
+    {
+      "code": "xh",
+      "name": "Xhosa"
+    },
+    {
+      "code": "yi",
+      "name": "Yiddish"
+    },
+    {
+      "code": "yo",
+      "name": "Yoruba"
+    },
+    {
+      "code": "zu",
+      "name": "Zulu"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=FUHkTs-Ipfg",
+  "options": {
+    "folder": "veritasium",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "veritasium",
+  "downloadedAt": "2026-10-17T20:07:00.549Z",
+  "downloadedComments": 0
+}

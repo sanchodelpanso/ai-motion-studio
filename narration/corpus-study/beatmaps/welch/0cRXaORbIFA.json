@@ -1,0 +1,143 @@
+{
+ "id": "0cRXaORbIFA",
+ "channel": "welch",
+ "title": "Learning To See [Part 3: Now I R1]",
+ "premise": "Hand-coding explicit rules for AI fails at perception tasks like computer vision because human visual processing is unconscious and cannot be introspected into rules, a limitation captured by Moravec's paradox.",
+ "central_question": "Should we keep writing manual rules to make a computer recognize fingers, or is that approach doomed to fail?",
+ "hook": {
+  "type": "question",
+  "description": "The narrator recalls a practical dilemma from the previous episode—whether to keep writing manual rules to detect fingers—and pivots into the history of the First AI Winter to find the answer.",
+  "seconds_to_central_question": 5,
+  "why_it_works": "It anchors a broad historical retrospective in an immediate, concrete engineering decision that the viewer is already invested in solving."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Poses the core engineering dilemma of whether to keep hand-coding finger-detection rules, then shifts to the 1970s First AI Winter to see how history answers this question.",
+   "technique": "Frames a historical retrospective as a practical decision-making tool for an ongoing project."
+  },
+  {
+   "start": "00:32",
+   "role": "history",
+   "summary": "Explains how AI rebounded in the 1980s by abandoning grand, general promises in favor of narrow, lucrative corporate problems, exemplified by DEC's complex VAX computer orders.",
+   "technique": "Uses a concrete corporate case study to ground an abstract shift in research funding."
+  },
+  {
+   "start": "01:35",
+   "role": "mechanism",
+   "summary": "Introduces John McDermott's solution for DEC: interviewing human specialists and translating their domain knowledge into explicit code, a method called knowledge engineering that birthed the R1 expert system.",
+   "technique": "Poses a 'how did he do it?' question and answers it with a deceptively simple mechanism before hinting at its hidden tedium."
+  },
+  {
+   "start": "02:09",
+   "role": "history",
+   "summary": "Describes the massive 1980s financial boom around expert systems as corporations poured over a billion dollars into internal AI groups and professors spun off startups.",
+   "technique": "Builds up the height of the hype cycle with rapid statistics to set up the inevitable crash."
+  },
+  {
+   "start": "02:43",
+   "role": "complication",
+   "summary": "Sarcasically claims the 1980s AI boom grew forever without issue before revealing that the expert systems market completely collapsed by the late 1980s.",
+   "technique": "Uses deadpan irony and an abrupt reversal ('...just kidding') to puncture the hype and raise a new question about why it failed."
+  },
+  {
+   "start": "03:17",
+   "role": "mechanism",
+   "summary": "Explains the first major flaw of expert systems: massive rule sets are brittle and impossible to maintain, connecting DEC's 10,000 rules back to the narrator's own 30-rule finger detector.",
+   "technique": "Bridges the historical case study back to the ongoing project example to make the scaling problem visceral."
+  },
+  {
+   "start": "03:55",
+   "role": "misconception",
+   "summary": "Introduces a deeper flaw by highlighting early AI researchers' assumption that tasks difficult for humans (like logic and chess) would be hard for machines, while easy human tasks (like seeing a face) would be easy for machines.",
+   "technique": "Validates an intuitive human assumption before revealing it to be completely backwards."
+  },
+  {
+   "start": "04:25",
+   "role": "reveal",
+   "summary": "Names Moravec's paradox and quotes Steven Pinker to explain that abstract reasoning is actually easy to program, whereas perception is extraordinarily difficult.",
+   "technique": "Crystallizes the counterintuitive realization with a named scientific principle and a punchy expert quote."
+  },
+  {
+   "start": "05:06",
+   "role": "payoff",
+   "summary": "Applies Moravec's paradox back to the finger-recognition problem, explaining that because visual processing happens unconsciously, we cannot introspect how we see and therefore cannot write rules for it.",
+   "technique": "Answers the opening question definitively by connecting cognitive science directly to the futility of hand-coding vision rules."
+  },
+  {
+   "start": "05:39",
+   "role": "outro",
+   "summary": "Raises the next logical dilemma—how to program computers to do things we don't consciously understand—and teases an alternative approach for the next episode that sparked our current AI boom.",
+   "technique": "Resolves the episode's central question while immediately planting a forward-looking cliffhanger."
+  }
+ ],
+ "curiosity_gaps": [
+  "Should we keep manually coding rules to identify fingers, or try something else? (Planted at 00:02, paid off at 05:25)",
+  "How did Professor John McDermott solve DEC's impossible VAX configuration problem and save them $40M a year? (Planted at 01:35, paid off at 01:45)",
+  "What caused the billion-dollar 1980s expert systems market to suddenly evaporate? (Planted at 02:58, paid off across 03:17–05:06)",
+  "How can we program computers to solve perception tasks if we don't even understand how our own brains do them? (Planted at 05:50, left open as a cliffhanger for Part 4)"
+ ],
+ "analogies": [
+  {
+   "concept": "The brittleness and scaling limits of the narrator's 30-rule finger-detection code",
+   "analogy": "DEC's R1 expert system for configuring VAX computer hardware and cables",
+   "how_it_is_used": "Used as a historical parallel throughout the video; introduced early as a standalone story, then explicitly mapped onto the finger-recognition problem at 03:17 to show where manual rule-writing inevitably leads."
+  }
+ ],
+ "misconceptions": [
+  "Tasks that are cognitively difficult for humans (chess, logic, configuring computers) should be hard for AI, while effortless human tasks (recognizing a face or a finger) should be easy for AI — confronted by contrasting the success of 1980s expert systems on logic tasks with their total failure on perception, and formalizing the reversal via Moravec's paradox.",
+  "We can program a machine to see by thinking carefully about what objects look like and writing down rules — confronted by pointing out that human vision operates far below conscious awareness, making introspection impossible."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Historical detour as decision engine",
+   "how": "Instead of presenting AI history for its own sake, the narrator frames the 1980s expert systems era as a test case to decide how to proceed with their own code."
+  },
+  {
+   "move": "Sarcastic hype-puncturing",
+   "how": "Pretends that the 1980s tech bubble grew forever without issues before dropping a deadpan '...just kidding' to emphasize the suddenness of the crash."
+  },
+  {
+   "move": "Scale bridging",
+   "how": "Juxtaposes the viewer's small 30-rule toy problem with DEC's massive 10,000-rule, person-century system to prove that simply working harder on the current approach won't work."
+  },
+  {
+   "move": "Cyclical history callback",
+   "how": "Connects the 1980s AI bubble to the modern deep learning boom at the very end, giving the historical lesson contemporary weight."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we', 'us', 'our example') treating the viewer as a collaborator working alongside the narrator on a coding project.",
+  "tone": "Conversational, wry, analytical, and lucid.",
+  "sentence_style": "Measured medium-length declarative sentences punctuated by direct rhetorical transitions ('So, how did McDermott do it?', 'So, what went wrong here?') and occasional punchy fragments.",
+  "humor": "Light, dry, and ironic—mostly aimed at financial hype cycles and tech industry overconfidence ('make piles of money instead of losing them', '...just kidding', 'responsible for its very own economic bubble').",
+  "signature_habits": [
+   "Pivoting between major sections with conversational 'So, what...' or 'So, how...' questions",
+   "Repeatedly tying grand historical lessons back to 'our example' or 'our problem'",
+   "Cynical, deadpan asides about venture capital, business hype, and economic bubbles"
+  ]
+ },
+ "visual_dependence": "Low; the narration is nearly self-contained audio storytelling, relying on visuals mainly for illustrative archival context, diagrams of rules at [03:20], and likely a visual gag or chart drop during the '...just kidding' pause at [02:51].",
+ "numbers_and_evidence": "Uses concrete, memorable order-of-magnitude figures to illustrate scale and hype ($40 million saved annually, 150 companies spending over $1 billion by 1985, 30 rules vs. 10,000 rules and a 'person-century' of labor), alongside a named historical case study (John McDermott's R1 at DEC) and a direct quote from cognitive scientist Steven Pinker.",
+ "ending": {
+  "type": "open_question",
+  "description": "Concludes that manual knowledge engineering is a dead end for vision, asks how we can program machines to do tasks we don't consciously understand, and teases the next episode's exploration of the alternative approach driving today's AI boom."
+ },
+ "transferable_lessons": [
+  "Frame a historical retrospective as the way to answer an active, practical design decision in your ongoing project.",
+  "Ground an abstract technological movement in a single company's concrete operational headache before quoting industry-wide statistics.",
+  "Use a brief deadpan false claim followed by an immediate retraction to dramatize the burst of a hype bubble.",
+  "Compare the viewer's small toy project directly against an industrial-scale version of the exact same method to expose scaling limits.",
+  "State the audience's natural intuition explicitly as a reasonable assumption before introducing the named paradox that flips it upside down."
+ ],
+ "weaknesses": [
+  "Because this is Part 3 of a series, the central problem of 'identifying fingers' and 'our 30 rules' is referenced as an existing project without any recap of what the project actually looks like for a standalone viewer.",
+  "The episode diagnoses why the old method fails but withholds the actual working solution entirely for the next installment, making it feel like a bridge episode."
+ ],
+ "key_lines": [
+  "the hard problems are easy and the easy problems are hard.",
+  "One weakness was very practical: huge systems of rules are brittle.",
+  "knowledge engineering, assumes that we know what’s going on between our ears."
+ ]
+}

@@ -1,0 +1,435 @@
+{
+  "id": "ZxYOEwM6Wbk",
+  "title": "What is Euler's formula actually saying? | Ep. 4 Lockdown live math",
+  "webpage_url": "https://www.youtube.com/watch?v=ZxYOEwM6Wbk",
+  "thumbnail": "https://i.ytimg.com/vi/ZxYOEwM6Wbk/maxresdefault.jpg",
+  "description": "What does it mean to compute e^{pi i}?\nFull playlist: https://www.youtube.com/playlist?list=PLZHQObOWTQDP5CVelJJ1bNDouqrAhVPev\nHome page: https://www.3blue1brown.com\nBrought to you by you: https://3b1b.co/ldm-thanks\n\nBeautiful pictorial summary by @ThuyNganVu:\nhttps://twitter.com/ThuyNganVu/status/1258220129327800320\nhttps://twitter.com/ThuyNganVu/status/1258220541686628353\n\nNot on the \"homework\" to show that exp(x + y) = exp(x) * exp(y). This gets a little more intricate if you start asking seriously about whether the series really converge, what they converge to, and how exactly you define a product with infinitely many terms. For anyone curious about the technical details, what you would want to show is that the Cauchy Product of the series for exp(x) and exp(y) converges to the product of the values exp(x) and exp(y) for any particular x and y. That requires the Merten's Theorem.\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\nVideo Timeline (Thanks to user \"Just TIEriffic\")\n0:00:00 Welcome\n0:00:20 Ending Animation Preview\n0:01:15 Reminders from previous lecture\n0:03:30 Q1: Prompt (Relationship with e^iθ=…)\n0:05:40 Q1: Results\n0:07:15 WTF, Whats The Function\n0:10:00 Exploring exp(x)\n0:11:45 Exploring exp(x) in Python\n0:14:45 Important exp(x) property\n0:15:55 Q2: Prompt (Given f(a+b) = f(a)f(b)…)\n0:17:30 Ask: Which is more interesting, special cases or the general case\n0:20:00 Q2: Results\n0:23:50 Will a zero break Q2?\n0:25:40 The e^x convention\n0:27:10 Q3: Prompt (i^2 = -1, i^n = -1)\n0:27:45 Ask: Zero does not break Q2\n0:30:20 Q3: Results\n0:31:05 Comparison to Rotation\n0:33:00 Visualizing this relationship\n0:36:50 The special case of π\n0:39:20 Periodic nature of this relationship\n0:39:40 Q4: Prompt (e^3i)\n0:41:35 Q4: Results\n0:43:55 Explaining the celebrity equation\n0:45:55 Homework / Things to think about\n0:49:15 Ask: Zero does break Q2.\n0:50:30 Closing Remarks\n------------------\n\nThe live question setup with stats on-screen is powered by Itempool.\nhttps://itempool.com/\n\nCurious about other animations?\nhttps://www.3blue1brown.com/faq#manim\n\nMusic by Vincent Rubinetti.\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nInstagram: https://www.instagram.com/3blue1brown_animations/\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 3076,
+  "upload_date": "20200428",
+  "view_count": 1696541,
+  "like_count": 34036,
+  "comment_count": 2100,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Welcome",
+      "end_time": 20
+    },
+    {
+      "start_time": 20,
+      "title": "Ending Animation Preview",
+      "end_time": 75
+    },
+    {
+      "start_time": 75,
+      "title": "Reminders from previous lecture",
+      "end_time": 210
+    },
+    {
+      "start_time": 210,
+      "title": "Q1: Prompt (Relationship with e^iθ=…)",
+      "end_time": 340
+    },
+    {
+      "start_time": 340,
+      "title": "Q1: Results",
+      "end_time": 435
+    },
+    {
+      "start_time": 435,
+      "title": "WTF, Whats The Function",
+      "end_time": 600
+    },
+    {
+      "start_time": 600,
+      "title": "Exploring exp(x)",
+      "end_time": 705
+    },
+    {
+      "start_time": 705,
+      "title": "Exploring exp(x) in Python",
+      "end_time": 885
+    },
+    {
+      "start_time": 885,
+      "title": "Important exp(x) property",
+      "end_time": 955
+    },
+    {
+      "start_time": 955,
+      "title": "Q2: Prompt (Given f(a+b) = f(a)f(b)…)",
+      "end_time": 1050
+    },
+    {
+      "start_time": 1050,
+      "title": "Ask: Which is more interesting, special cases or the general case",
+      "end_time": 1200
+    },
+    {
+      "start_time": 1200,
+      "title": "Q2: Results",
+      "end_time": 1430
+    },
+    {
+      "start_time": 1430,
+      "title": "Will a zero break Q2?",
+      "end_time": 1540
+    },
+    {
+      "start_time": 1540,
+      "title": "The e^x convention",
+      "end_time": 1630
+    },
+    {
+      "start_time": 1630,
+      "title": "Q3: Prompt (i^2 = -1, i^n = -1)",
+      "end_time": 1665
+    },
+    {
+      "start_time": 1665,
+      "title": "Ask: Zero does not break Q2",
+      "end_time": 1820
+    },
+    {
+      "start_time": 1820,
+      "title": "Q3: Results",
+      "end_time": 1865
+    },
+    {
+      "start_time": 1865,
+      "title": "Comparison to Rotation",
+      "end_time": 1980
+    },
+    {
+      "start_time": 1980,
+      "title": "Visualizing this relationship",
+      "end_time": 2210
+    },
+    {
+      "start_time": 2210,
+      "title": "The special case of π",
+      "end_time": 2360
+    },
+    {
+      "start_time": 2360,
+      "title": "Periodic nature of this relationship",
+      "end_time": 2380
+    },
+    {
+      "start_time": 2380,
+      "title": "Q4: Prompt (e^3i)",
+      "end_time": 2495
+    },
+    {
+      "start_time": 2495,
+      "title": "Q4: Results",
+      "end_time": 2635
+    },
+    {
+      "start_time": 2635,
+      "title": "Explaining the celebrity equation",
+      "end_time": 2755
+    },
+    {
+      "start_time": 2755,
+      "title": "Homework / Things to think about",
+      "end_time": 2955
+    },
+    {
+      "start_time": 2955,
+      "title": "Ask: Zero does break Q2.",
+      "end_time": 3030
+    },
+    {
+      "start_time": 3030,
+      "title": "Closing Remarks",
+      "end_time": 3076
+    }
+  ],
+  "is_live": false,
+  "was_live": true,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=ZxYOEwM6Wbk",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T19:03:16.164Z",
+  "downloadedComments": 0
+}

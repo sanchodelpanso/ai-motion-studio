@@ -1,0 +1,203 @@
+{
+ "id": "4NlrfOl0l8U",
+ "channel": "3b1b",
+ "title": "The AI that solved IMO Geometry Problems | Guest video by @Aleph0",
+ "premise": "AlphaGeometry's headline result is actually two systems stacked together: a decades-old rule-based logic engine that nearly reaches bronze-medal performance on its own, and an AI model bolted on only to supply the one thing pure logic can't invent — clever auxiliary constructions.",
+ "central_question": "If a plain logic program with no AI already nearly medals at the world's hardest math contest, what is the AI actually adding, and how do the two work together?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The video opens with the expected headline (DeepMind's AI solved 25/30 IMO geometry problems, beating a silver medalist), then immediately undercuts it by revealing that a 25-year-old non-AI technique already solved 18 of those problems alone, before any AI was involved.",
+  "seconds_to_central_question": 66,
+  "why_it_works": "It takes the story everyone already believes (AI did this) and flags that the real credit is misallocated, which creates an itch to find out what the 'secret' non-AI method actually is and why AI was needed at all."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "States the famous result: AlphaGeometry solved 25 of 30 IMO geometry problems, beating silver-medalist level.",
+   "technique": "Opens with the already-famous, expected fact so the twist that follows lands harder."
+  },
+  {
+   "start": "00:33",
+   "role": "reveal",
+   "summary": "Reveals that a non-AI, 25-year-old logical method already solved 18/25 problems (bronze-level) before AI was added.",
+   "technique": "Contrarian reframe: 'here's what nobody talks about' flips the story's hero from AI to logic."
+  },
+  {
+   "start": "01:06",
+   "role": "setup",
+   "summary": "Reframes the video's task as a challenge: build a bot that solves IMO geometry with no AI.",
+   "technique": "Turns the explanation into a collaborative build-along, addressing the viewer as co-engineer ('our task today')."
+  },
+  {
+   "start": "01:39",
+   "role": "intuition",
+   "summary": "Shows that just two basic geometric facts (vertical angles, alternate angles) can already prove a non-trivial theorem.",
+   "technique": "Minimal worked example before naming any formal system, so the viewer grasps the mechanism intuitively first."
+  },
+  {
+   "start": "02:43",
+   "role": "history",
+   "summary": "Credits a 2000 paper (Tu, Gao, Zhang) that built a database of 75 geometry rules usable in combination.",
+   "technique": "Grounds the 'secret technique' in a real citation to build credibility before formalizing it."
+  },
+  {
+   "start": "03:17",
+   "role": "mechanism",
+   "summary": "Explains how geometry problems get encoded for a computer, rejecting a clunky Desmos approach for a specialized formal language.",
+   "technique": "Presents and discards an obvious-but-bad solution before the real one, to justify why the real design is needed."
+  },
+  {
+   "start": "03:50",
+   "role": "mechanism",
+   "summary": "Walks through a concrete encoded example and names the method 'deductive database' (DD).",
+   "technique": "Introduces jargon only after showing the concrete example it labels, so the acronym sticks."
+  },
+  {
+   "start": "04:22",
+   "role": "complication",
+   "summary": "Reports DD alone solves only 7/30 problems, then immediately reframes that as surprisingly strong for brute force.",
+   "technique": "Gives a deliberately unimpressive-looking number, then reframes it positively to keep tension between 'not enough' and 'impressive'."
+  },
+  {
+   "start": "04:56",
+   "role": "complication",
+   "summary": "Identifies DD's core weakness — it can't solve equations — illustrated via Thales' theorem, which needs algebra to close the proof.",
+   "technique": "Uses a fully worked geometric proof to make an abstract limitation (no equation solving) concrete."
+  },
+  {
+   "start": "05:33",
+   "role": "mechanism",
+   "summary": "Introduces 'algebraic reasoning' (AR), the module that solves the linear equations DD can't, then explains DD+AR alternating together.",
+   "technique": "Builds vocabulary incrementally (DD, then AR, then DD+AR) so each new acronym slots into an already-understood gap."
+  },
+  {
+   "start": "06:39",
+   "role": "payoff",
+   "summary": "Updates the running scoreboard: DD+AR solves 14/30, and with added heuristics, 18/30 — nearly bronze medal.",
+   "technique": "Recurring numeric scoreboard across the video functions as a visible progress bar toward the opening's teased number."
+  },
+  {
+   "start": "07:10",
+   "role": "complication",
+   "summary": "Asks why AI is needed at all, then reveals the real bottleneck: the logic system can't invent auxiliary constructions (extra lines/points not in the original diagram).",
+   "technique": "Poses the question the viewer is already asking, then answers it with a named, specific weakness."
+  },
+  {
+   "start": "07:42",
+   "role": "demonstration",
+   "summary": "Shows the classic 'triangle angles sum to 180°' proof, where drawing two extra parallel lines is the key creative leap.",
+   "technique": "Uses an elegant, almost magical-feeling proof to make 'creative leap' tangible before calling it an auxiliary construction."
+  },
+  {
+   "start": "08:45",
+   "role": "mechanism",
+   "summary": "Explains how AlphaGeometry actually works: a language model proposes auxiliary constructions, DD+AR deduces from them, and the two alternate until the proof completes.",
+   "technique": "Introduces the 'creative brain' vs 'logical brain' analogy to make the alternating-loop architecture memorable."
+  },
+  {
+   "start": "09:51",
+   "role": "question",
+   "summary": "Raises a new problem: there isn't enough real IMO data to train the language model.",
+   "technique": "Plants a fresh curiosity gap right after the main mechanism is explained, instead of letting momentum drop."
+  },
+  {
+   "start": "10:23",
+   "role": "reveal",
+   "summary": "Pays off the training-data gap: generate random diagrams, deduce everything with DD+AR, then erase parts so the erased parts become the 'auxiliary constructions' to predict — producing hundreds of millions of synthetic examples.",
+   "technique": "Reveals a clever reverse-engineering trick (work forward, then erase backward) as the answer to the planted question."
+  },
+  {
+   "start": "11:26",
+   "role": "payoff",
+   "summary": "Final scoreboard update: full AlphaGeometry (DD+AR+LM) solves 25/30, completing the arc from 7 to 14 to 18 to 25.",
+   "technique": "Closes the running numeric motif that was opened at the very start of the video."
+  },
+  {
+   "start": "12:03",
+   "role": "generalization",
+   "summary": "Zooms out: the real significance isn't geometry but a general creativity+logic strategy applicable to any reasoning domain.",
+   "technique": "Ends the explanatory arc by generalizing the specific mechanism into a broader claim about machine reasoning."
+  }
+ ],
+ "curiosity_gaps": [
+  "Teased at 00:33 that a non-AI method already solved 18/25 problems — mechanism revealed progressively through 01:39–06:39.",
+  "Flagged at 04:56 that DD can't solve equations — resolved at 05:33–06:06 with the AR module.",
+  "Asked at 07:10 why AI is needed if logic alone gets to 18/30 — resolved at 08:45–09:18 with the auxiliary-construction language model.",
+  "Raised at 09:51: where does training data come from if few IMO solutions exist online — resolved at 10:23 with the synthetic data generation trick."
+ ],
+ "analogies": [
+  {
+   "concept": "The alternating language-model + DD+AR loop",
+   "analogy": "a 'creative brain' proposing ideas and a 'logical brain' deducing consequences from them",
+   "how_it_is_used": "Introduced after the formal mechanism is already explained, then extended across a few sentences to describe the back-and-forth loop, giving the architecture an intuitive human framing."
+  },
+  {
+   "concept": "The rule-based geometry solver",
+   "analogy": "a 'deductive database' — a database of facts plus a deduction engine",
+   "how_it_is_used": "Baked directly into the name/acronym (DD) rather than elaborated separately, so the metaphor does double duty as terminology."
+  }
+ ],
+ "misconceptions": [
+  "The assumption that AlphaGeometry's result is purely an AI triumph — confronted immediately by showing the non-AI logic method nearly reaches bronze medal on its own.",
+  "The implicit assumption that feeding a geometric diagram to a computer means plotting explicit coordinates (e.g., in Desmos) — corrected by showing a specialized symbolic encoding is used instead."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "tease-then-delay the explanation",
+   "how": "States the impressive final number up front, then withholds the 'how' for most of the video while building up each component."
+  },
+  {
+   "move": "running scoreboard",
+   "how": "Repeats the x/30-solved count at each stage (7, 14, 18, 25) as a recurring checkpoint that marks progress toward the opening's claim."
+  },
+  {
+   "move": "incremental acronym building",
+   "how": "Introduces DD, then AR, then DD+AR, then +heuristics, then +language model, each layered only after the previous gap is established, so jargon never outpaces understanding."
+  },
+  {
+   "move": "propose-and-reject the obvious wrong solution",
+   "how": "Floats a naive approach (Desmos coordinates, 'just use AI') before explaining the actual one, to justify the real design choice."
+  },
+  {
+   "move": "humanizing metaphor for architecture",
+   "how": "Labels the two cooperating subsystems 'creative brain' and 'logical brain' to make an abstract alternating algorithm easy to hold in mind."
+  }
+ ],
+ "voice": {
+  "person": "Mostly 'we' for collaborative building ('our task today', 'let's begin'), switching to direct 'you' during worked examples, with occasional personal 'I' for opinion ('to me, it's really surprising').",
+  "tone": "enthusiastic, clear, earnestly pedagogical",
+  "sentence_style": "short-to-medium declarative sentences interspersed with rhetorical questions used as section transitions ('So how did it perform?', 'So why is this so exciting?')",
+  "humor": "light — occasional dry asides (e.g., dismissing the Desmos idea as 'too clunky') rather than jokes",
+  "signature_habits": [
+   "starting transition sentences with 'So'",
+   "periodic numeric recap of scores before moving to the next complication",
+   "naming every new technique with a memorable acronym immediately after demonstrating it",
+   "posing a question out loud and then answering it in the next breath"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly references on-screen colored angles, diagrams, and encoded text ('the orange angles alpha', 'the Z over here in blue', 'here's what it looks like'), and several proofs are only fully legible with the diagram visible.",
+ "numbers_and_evidence": "Evidence is anchored in real benchmark citations (the 2000 Tu-Gao-Zhang paper, DeepMind's 2024 AlphaGeometry paper) and a repeated, escalating scoreboard (7/30 → 14/30 → 18/30 → 25/30) that doubles as both evidence and narrative pacing device; competition tiers (bronze/silver medal) are used to translate raw numbers into stakes a general audience understands.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes the main explanation by arguing AlphaGeometry's real significance is a general template of combining creative and logical reasoning, applicable beyond geometry to any problem-solving domain — followed by separate channel housekeeping (series credit, a future AI-in-math-research video, and a call for viewer-submitted stories) that is tonally distinct from the essay itself."
+ },
+ "transferable_lessons": [
+  "Open by stating the famous/expected result, then immediately undercut it with an overlooked fact that reassigns credit — this creates instant tension without needing a cliffhanger stunt.",
+  "Build technical vocabulary incrementally, introducing each acronym only once its companion gap has already been demonstrated with a concrete example.",
+  "Use a repeating, escalating number (a scoreboard) as a structural spine so the audience can track progress toward the opening's teased claim.",
+  "When explaining a multi-component system, give each component a human-relatable role (e.g., 'creative brain' vs 'logical brain') so the division of labor is memorable without a diagram.",
+  "Plant a new, specific question right as the previous one resolves (e.g., 'where does the training data come from?') to avoid a mid-video momentum drop.",
+  "Show a wrong-but-tempting approach and explicitly reject it before revealing the real one, so the real design choice feels earned rather than arbitrary."
+ ],
+ "weaknesses": [
+  "The sheer number of acronyms (DD, AR, DD+AR, heuristics, LM) stacked in sequence risks losing viewers who don't retain each one before the next is added.",
+  "The synthetic-data-generation section (10:23–11:26) compresses a fairly intricate idea (forward-generate-then-erase) quickly, which may require a rewatch to fully track.",
+  "The big-picture close is immediately followed by unrelated channel/series housekeeping and a call for viewer-submitted stories, which deflates the momentum of the generalization ending."
+ ],
+ "key_lines": [
+  "But here's what nobody talks about.",
+  "DD can't solve equations.",
+  "This is nearly a bronze medal at the IMO."
+ ]
+}

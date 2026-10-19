@@ -1,0 +1,376 @@
+{
+  "id": "AmgkSdhK4K8",
+  "title": "Who cares about topology?   (Old version)",
+  "webpage_url": "https://www.youtube.com/watch?v=AmgkSdhK4K8",
+  "thumbnail": "https://i.ytimg.com/vi_webp/AmgkSdhK4K8/maxresdefault.webp",
+  "description": "There’s now an updated version: https://youtu.be/IQqtsm-bBRU",
+  "duration": 989,
+  "upload_date": "20161104",
+  "view_count": 3291174,
+  "like_count": 87148,
+  "comment_count": 3400,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to topology",
+      "end_time": 80
+    },
+    {
+      "start_time": 80,
+      "title": "The inscribed square problem",
+      "end_time": 133
+    },
+    {
+      "start_time": 133,
+      "title": "Solving for rectangles",
+      "end_time": 217
+    },
+    {
+      "start_time": 217,
+      "title": "Modeling pairs of points",
+      "end_time": 351
+    },
+    {
+      "start_time": 351,
+      "title": "The torus of ordered pairs",
+      "end_time": 554
+    },
+    {
+      "start_time": 554,
+      "title": "The Mobius strip model",
+      "end_time": 788
+    },
+    {
+      "start_time": 788,
+      "title": "Completing the proof",
+      "end_time": 989
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (China)"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "es-419",
+      "name": "Spanish (Latin America)"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "zh-CN",
+      "name": "zh-CN"
+    },
+    {
+      "code": "cs",
+      "name": "cs"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pl",
+      "name": "pl"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "pt-BR",
+      "name": "pt-BR"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "es-419",
+      "name": "es-419"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=AmgkSdhK4K8",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:58:00.455Z",
+  "downloadedComments": 0
+}

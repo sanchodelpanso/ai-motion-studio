@@ -1,0 +1,1282 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.038
+You may have heard the phrase, the unreasonable
+
+00:00:02.038 --> 00:00:04.380
+effectiveness of mathematics in the natural sciences.
+
+00:00:05.080 --> 00:00:08.025
+This was the title of a paper by the physicist Eugene Wigner,
+
+00:00:08.025 --> 00:00:11.500
+but even more fun than the title is the way that he chooses to open it.
+
+00:00:11.640 --> 00:00:14.770
+The paper begins, quote, There is a story about two friends
+
+00:00:14.770 --> 00:00:18.060
+who were classmates in high school, talking about their jobs.
+
+00:00:18.620 --> 00:00:21.660
+One of them became a statistician and was working on population trends.
+
+00:00:22.060 --> 00:00:24.114
+They showed a reprint to their former classmate,
+
+00:00:24.114 --> 00:00:26.980
+and the reprint started, as usual, with the Gaussian distribution.
+
+00:00:26.980 --> 00:00:30.705
+And the statistician explained to the former classmate the meaning of
+
+00:00:30.705 --> 00:00:34.700
+the symbols for the actual population, the average population, and so on.
+
+00:00:35.140 --> 00:00:37.490
+The classmate was a bit incredulous and was not quite
+
+00:00:37.490 --> 00:00:39.840
+sure whether the statistician was pulling their leg.
+
+00:00:40.220 --> 00:00:41.120
+How can you know that?
+
+00:00:41.260 --> 00:00:41.760
+was the query.
+
+00:00:42.280 --> 00:00:43.760
+And what is this symbol over here?
+
+00:00:44.380 --> 00:00:46.820
+Oh, said the statistician, this is pi.
+
+00:00:47.340 --> 00:00:47.900
+What is that?
+
+00:00:48.600 --> 00:00:51.080
+The ratio of the circumference of a circle to its diameter.
+
+00:00:52.000 --> 00:00:54.420
+Well, now you're pushing the joke too far, said the classmate.
+
+00:00:54.420 --> 00:00:57.960
+Surely the population has nothing to do with the circumference of a circle.
+
+00:00:59.280 --> 00:01:02.284
+In the paper, Wigner then goes on to talk about the more general
+
+00:01:02.284 --> 00:01:05.335
+phenomenon of concepts in pure math seeming to find applications
+
+00:01:05.335 --> 00:01:08.480
+that extend strangely beyond what their definitions would suggest.
+
+00:01:08.940 --> 00:01:11.779
+But I would like to stay focused on this particular anecdote
+
+00:01:11.779 --> 00:01:14.760
+and the question that the statistician's friend is getting at.
+
+00:01:15.240 --> 00:01:17.922
+You see, there is a very beautiful and classic proof that
+
+00:01:17.922 --> 00:01:20.840
+explains the pi inside the formula for a normal distribution.
+
+00:01:20.840 --> 00:01:24.624
+And despite there being a number of other really great explanations online,
+
+00:01:24.624 --> 00:01:28.660
+see some links in the description, I cannot help but indulge in the pleasure of
+
+00:01:28.660 --> 00:01:29.720
+reanimating it here.
+
+00:01:30.420 --> 00:01:33.890
+For one thing, there is a fun side note that I didn't learn until recently about
+
+00:01:33.890 --> 00:01:37.360
+how you can use this proof to derive the volumes of higher dimensional spheres.
+
+00:01:38.280 --> 00:01:40.640
+But much more importantly than that, what I really
+
+00:01:40.640 --> 00:01:43.000
+want to do is try to go beyond the classic proof.
+
+00:01:43.560 --> 00:01:46.060
+Consider this hypothetical statistician's friend.
+
+00:01:46.380 --> 00:01:50.700
+What I want to ask is, can we find an explanation that would satisfy their disbelief?
+
+00:01:50.840 --> 00:01:53.456
+You see, they're not just asking for some pure math proof
+
+00:01:53.456 --> 00:01:55.980
+about a function that was handed down to them on high.
+
+00:01:56.540 --> 00:01:59.060
+The friend's incredulity was that circles should
+
+00:01:59.060 --> 00:02:01.580
+have anything to do with population statistics.
+
+00:02:02.060 --> 00:02:06.180
+Until we fully draw that connecting line, we should consider the task incomplete.
+
+00:02:07.000 --> 00:02:10.241
+Those of you who watched the last video on the central limit theorem will
+
+00:02:10.241 --> 00:02:13.439
+have some of the backdrop here, because there we broke down the formula
+
+00:02:13.439 --> 00:02:16.680
+for a normal distribution, which is also called a Gaussian distribution.
+
+00:02:17.260 --> 00:02:20.946
+And when you strip away all of the different parameters and the constants,
+
+00:02:20.946 --> 00:02:25.280
+the basic function that describes the bell curve shape is e to the negative x squared.
+
+00:02:25.920 --> 00:02:30.741
+And the reason that pi showed up in the final formula was that the area underneath this
+
+00:02:30.741 --> 00:02:35.340
+curve works out, as you will see in a couple minutes, to be the square root of pi.
+
+00:02:36.340 --> 00:02:39.691
+So what that meant for us was that at some point we needed to divide out by
+
+00:02:39.691 --> 00:02:42.997
+that square root of pi to make sure that the area under the curve is one,
+
+00:02:42.997 --> 00:02:46.660
+which is a requirement before you can interpret it as a probability distribution.
+
+00:02:47.240 --> 00:02:50.569
+In the full formula that you would see, say, in a stats book,
+
+00:02:50.569 --> 00:02:53.789
+this gets mixed together with some of the other constants,
+
+00:02:53.789 --> 00:02:58.100
+but in its purest form that pi originates from the area underneath this curve.
+
+00:02:59.120 --> 00:03:02.370
+So step number one for you and me is to explain that area,
+
+00:03:02.370 --> 00:03:05.060
+but I want to emphasize it's not the last step.
+
+00:03:05.380 --> 00:03:09.164
+To satisfy the question raised by that hypothetical statistician's friend,
+
+00:03:09.164 --> 00:03:10.340
+we need to go further.
+
+00:03:10.440 --> 00:03:13.126
+We need to also answer why is it that this function e to
+
+00:03:13.126 --> 00:03:15.860
+the negative x squared is so special in the first place?
+
+00:03:15.860 --> 00:03:19.905
+I mean, there are lots of different formulas you could write down that would give
+
+00:03:19.905 --> 00:03:24.100
+a shape that, you know, vaguely bulges in the middle and tapers out on either side.
+
+00:03:24.640 --> 00:03:28.860
+So why is it that this specific function holds such a special place in statistics?
+
+00:03:29.740 --> 00:03:34.525
+To phrase our goal another way, can we find a connection between the proof that shows why
+
+00:03:34.525 --> 00:03:39.255
+pi shows up and the central limit theorem, which, as we talked about in the last video,
+
+00:03:39.255 --> 00:03:44.040
+is the thing that explains when you can expect a normal distribution to arise in nature.
+
+00:03:44.700 --> 00:03:46.968
+So with all of that as the goal, first things first,
+
+00:03:46.968 --> 00:03:49.280
+let's dig into the classic and very beautiful proof.
+
+00:03:51.760 --> 00:03:54.780
+All right, when you want to find the area underneath a curve,
+
+00:03:54.780 --> 00:03:56.760
+the tool for doing that is an integral.
+
+00:03:57.260 --> 00:03:59.893
+As a quick reminder for how you might read this notation,
+
+00:03:59.893 --> 00:04:03.728
+you might imagine approximating that area with many different rectangles under the
+
+00:04:03.728 --> 00:04:07.748
+curve, where the height of each such rectangle is the value of the function above that
+
+00:04:07.748 --> 00:04:11.074
+point, in this case, e to the negative x squared for a certain input x,
+
+00:04:11.074 --> 00:04:13.800
+and the width is some little number that we're calling dx.
+
+00:04:14.420 --> 00:04:17.001
+We need to add up the areas of all these rectangles,
+
+00:04:17.001 --> 00:04:20.127
+for values of x ranging from negative infinity up to infinity,
+
+00:04:20.127 --> 00:04:24.346
+and the use of that notation dx is kind of meant to imply you shouldn't think of any
+
+00:04:24.346 --> 00:04:28.416
+specific width, but instead you ask, as the chosen width for your rectangles gets
+
+00:04:28.416 --> 00:04:31.840
+thinner and thinner, what does this sum of all those areas approach?
+
+00:04:32.380 --> 00:04:36.721
+Of course, all of that is just notation unless you provide a way to answer that question,
+
+00:04:36.721 --> 00:04:40.380
+and the magic of calculus is that it provides just that, at least usually.
+
+00:04:40.860 --> 00:04:44.931
+You see, usually the procedure here would be to find some function whose derivative
+
+00:04:44.931 --> 00:04:48.560
+is equal to the stuff we have on the inside, e to the negative x squared.
+
+00:04:49.100 --> 00:04:51.880
+In other words, we want to find an antiderivative of that function.
+
+00:04:52.560 --> 00:04:55.241
+The problem is, for this particular function, it is
+
+00:04:55.241 --> 00:04:58.080
+provably not possible to find such an antiderivative.
+
+00:04:58.740 --> 00:05:02.347
+It's a little weird and beyond the scope of what I want to talk about here,
+
+00:05:02.347 --> 00:05:05.185
+but basically, even though there exists an antiderivative,
+
+00:05:05.185 --> 00:05:09.225
+it is a well-defined function, you cannot express what that antiderivative is using
+
+00:05:09.225 --> 00:05:13.073
+all our usual tools, like polynomial expressions, trig functions, exponentials,
+
+00:05:13.073 --> 00:05:14.660
+or any way to mix them together.
+
+00:05:15.260 --> 00:05:17.520
+So finding this area requires a bit of cleverness.
+
+00:05:17.600 --> 00:05:19.460
+There needs to be a new trick that we bring to bear.
+
+00:05:19.940 --> 00:05:22.380
+And the first step to this trick is easily the most absurd.
+
+00:05:22.600 --> 00:05:27.061
+We start by bumping things up one dimension, so that instead of asking for the area
+
+00:05:27.061 --> 00:05:31.360
+under a bell curve, we ask for the volume underneath this kind of bell surface.
+
+00:05:32.360 --> 00:05:34.340
+You could rightly ask, why would you do that?
+
+00:05:34.420 --> 00:05:35.580
+Who ordered another dimension?
+
+00:05:36.320 --> 00:05:38.853
+And I'll admit, it's not terribly motivated right now,
+
+00:05:38.853 --> 00:05:41.620
+other than to say, watch what happens when we just try it.
+
+00:05:41.700 --> 00:05:45.170
+In general, with hard problems, it's never a bad idea to try solving cousins of
+
+00:05:45.170 --> 00:05:48.640
+the problem, since that can help you get a little bit of momentum and insight.
+
+00:05:49.560 --> 00:05:52.574
+To be clear on how this higher dimensional function is defined,
+
+00:05:52.574 --> 00:05:56.307
+it takes in two different inputs, x and y, which we might think of as a point
+
+00:05:56.307 --> 00:05:57.120
+on the xy-plane.
+
+00:05:57.460 --> 00:06:01.690
+And the way to think about it is to consider the distance from that point to the origin,
+
+00:06:01.690 --> 00:06:05.440
+which I'll label as r, and then to plug in that distance to our original bell
+
+00:06:05.440 --> 00:06:08.420
+curve function, that is, we take e to the negative r squared.
+
+00:06:08.420 --> 00:06:12.180
+You might notice the lines I've drawn on this diagram make a right triangle.
+
+00:06:12.820 --> 00:06:16.140
+So, by the Pythagorean theorem, x squared plus y squared equals r squared.
+
+00:06:16.800 --> 00:06:19.864
+So in the function I have written, where you see x squared plus y squared,
+
+00:06:19.864 --> 00:06:22.266
+you can think in the back of your mind, that's really the
+
+00:06:22.266 --> 00:06:24.460
+square of the distance from the point to the origin.
+
+00:06:25.020 --> 00:06:29.091
+The main thing to notice here is how this gives our function a kind of circular symmetry,
+
+00:06:29.091 --> 00:06:32.980
+in the sense that all of the inputs that sit on a given circle have the same output.
+
+00:06:33.720 --> 00:06:36.525
+And so when we graph this function in three dimensions,
+
+00:06:36.525 --> 00:06:39.380
+it means it has a rotational symmetry about the z-axis.
+
+00:06:40.480 --> 00:06:43.276
+Math tends to reward you when you respect its symmetries,
+
+00:06:43.276 --> 00:06:46.612
+so for our question of computing the volume underneath the surface,
+
+00:06:46.612 --> 00:06:49.016
+what we're going to do is respect that symmetry,
+
+00:06:49.016 --> 00:06:53.038
+and imagine integrating together a bunch of thin little cylinders underneath that
+
+00:06:53.038 --> 00:06:53.480
+surface.
+
+00:06:54.380 --> 00:06:58.201
+Here, making this a little more quantitative, let's focus on just one of those
+
+00:06:58.201 --> 00:07:02.512
+cylindrical shells, where its area is going to be the circumference of that shell times
+
+00:07:02.512 --> 00:07:03.100
+the height.
+
+00:07:03.500 --> 00:07:05.730
+You might imagine it as something like the label
+
+00:07:05.730 --> 00:07:08.100
+on a soup can that we can unwrap into a rectangle.
+
+00:07:08.820 --> 00:07:12.431
+The circumference of the cylinder, which is the top side of that rectangle,
+
+00:07:12.431 --> 00:07:14.260
+is going to be 2 pi times the radius.
+
+00:07:15.160 --> 00:07:18.584
+And then the height of our cylinder, the other side of our rectangle,
+
+00:07:18.584 --> 00:07:22.752
+is the height of the surface at this point, which by definition is the value of our
+
+00:07:22.752 --> 00:07:27.169
+function associated with that radius, which like I said earlier you can think of as e to
+
+00:07:27.169 --> 00:07:28.360
+the negative r squared.
+
+00:07:29.380 --> 00:07:33.163
+The real way you want to think about this is to give that cylinder a little
+
+00:07:33.163 --> 00:07:37.046
+bit of thickness, which we'll call dr, so that the volume that it represents
+
+00:07:37.046 --> 00:07:40.980
+is approximately that area we just looked at multiplied by this thickness dr.
+
+00:07:41.600 --> 00:07:44.802
+Our task now is to integrate together, or add together,
+
+00:07:44.802 --> 00:07:48.820
+all of these different cylinders as r ranges between 0 and infinity.
+
+00:07:49.340 --> 00:07:53.335
+Or more precisely, we consider what happens as that thickness gets thinner and thinner,
+
+00:07:53.335 --> 00:07:56.503
+approaching 0, and we add together the volumes of the many many many
+
+00:07:56.503 --> 00:07:59.120
+different thin cylinders that sit underneath that curve.
+
+00:08:01.560 --> 00:08:05.340
+You might think this is just a harder version of what we were looking at earlier,
+
+00:08:05.340 --> 00:08:07.860
+three dimensions should be more complicated than two.
+
+00:08:08.560 --> 00:08:10.480
+But actually something very helpful has happened.
+
+00:08:11.140 --> 00:08:14.000
+First let me clean up a little by factoring the pi outside that integral.
+
+00:08:14.560 --> 00:08:18.715
+Now the stuff inside that integral, having picked up this term 2r,
+
+00:08:18.715 --> 00:08:20.540
+does have an antiderivative.
+
+00:08:20.740 --> 00:08:22.980
+We can now apply the usual tactics of calculus.
+
+00:08:23.640 --> 00:08:26.405
+Specifically, that whole inside expression is the
+
+00:08:26.405 --> 00:08:29.340
+derivative of negative e to the negative r squared.
+
+00:08:30.160 --> 00:08:33.140
+And so, those of you comfortable with calculus know what to do from here.
+
+00:08:33.380 --> 00:08:36.290
+We take that antiderivative and plug in the upper bound,
+
+00:08:36.290 --> 00:08:39.251
+which is negative infinity squared, and that gives us 0,
+
+00:08:39.251 --> 00:08:43.148
+or speaking a little bit more precisely, if you consider the limit of this
+
+00:08:43.148 --> 00:08:46.785
+expression as the input approaches infinity, the limiting value is 0,
+
+00:08:46.785 --> 00:08:50.578
+and we subtract off the value of that antiderivative at the lower bound,
+
+00:08:50.578 --> 00:08:52.500
+0, which in this case is negative 1.
+
+00:08:52.980 --> 00:08:55.793
+So all in all, the whole integral just works out to be 1,
+
+00:08:55.793 --> 00:08:59.000
+which means all we're left with is that factor out in front, pi.
+
+00:08:59.720 --> 00:09:02.940
+Evidently, the volume underneath this bell surface is pi.
+
+00:09:04.240 --> 00:09:07.262
+And I'll point out in this case, it's not wild that pi shows up,
+
+00:09:07.262 --> 00:09:10.000
+because the surface has this intrinsic circular symmetry.
+
+00:09:10.900 --> 00:09:13.060
+Still, you might wonder, how does that help us?
+
+00:09:13.560 --> 00:09:16.254
+As I said, throughout math, if you face a hard problem,
+
+00:09:16.254 --> 00:09:19.780
+solving an adjacent problem can be unexpectedly helpful as a next step.
+
+00:09:19.780 --> 00:09:22.990
+And in this case, it's helpful not just for building intuition,
+
+00:09:22.990 --> 00:09:26.149
+but we can directly relate the three-dimensional graph to our
+
+00:09:26.149 --> 00:09:29.920
+two-dimensional graph by analyzing the volume in a second, different way.
+
+00:09:31.400 --> 00:09:35.067
+You see, the more general way to approach volumes underneath surfaces is to
+
+00:09:35.067 --> 00:09:38.880
+think of chopping it up into slices that are all parallel to one of the axes.
+
+00:09:39.300 --> 00:09:42.220
+For example, all these slices that are parallel to the x-axis.
+
+00:09:44.060 --> 00:09:48.340
+For example, this right here is a slice that corresponds to the plane y equals 0.
+
+00:09:48.340 --> 00:09:50.465
+You might notice it looks just like a bell curve,
+
+00:09:50.465 --> 00:09:53.760
+and if we write out the function, this should actually make a lot of sense.
+
+00:09:53.980 --> 00:09:57.903
+You could just plug in y equals 0, but to help see what happens with other slices,
+
+00:09:57.903 --> 00:10:00.343
+notice how, thanks to the rules of exponentiation,
+
+00:10:00.343 --> 00:10:03.932
+we could also write our function as e to the negative x squared times e to
+
+00:10:03.932 --> 00:10:05.080
+the negative y squared.
+
+00:10:05.160 --> 00:10:06.480
+It factors out nicely.
+
+00:10:07.280 --> 00:10:10.813
+On this slice, that e to the negative y squared is just a number,
+
+00:10:10.813 --> 00:10:12.280
+specifically the number 1.
+
+00:10:12.840 --> 00:10:16.272
+So this is the same graph we've seen before, e to the negative x squared,
+
+00:10:16.272 --> 00:10:20.080
+meaning that the area of this slice is exactly the thing that we're looking for.
+
+00:10:20.500 --> 00:10:23.220
+It's the mystery constant, which I'm going to give the name c.
+
+00:10:23.980 --> 00:10:27.100
+What's nice is there's nothing really special about this particular slice.
+
+00:10:27.640 --> 00:10:30.934
+If we chose a different slice corresponding to a different y value,
+
+00:10:30.934 --> 00:10:34.080
+it corresponds to multiplying this curve by a different number.
+
+00:10:34.520 --> 00:10:37.857
+So it's the same basic shape, just scaled down by that number,
+
+00:10:37.857 --> 00:10:42.540
+meaning its area is the same as our mystery constant, just scaled down by some number.
+
+00:10:42.540 --> 00:10:43.720
+That's pretty cool.
+
+00:10:43.980 --> 00:10:46.536
+Each one of these slices has the same basic shape,
+
+00:10:46.536 --> 00:10:49.602
+just rescaled in the vertical direction, which, by the way,
+
+00:10:49.602 --> 00:10:52.260
+is not at all true for most two-variable functions.
+
+00:10:52.720 --> 00:10:56.863
+This is very much dependent on the fact that we were able to factor our function into
+
+00:10:56.863 --> 00:11:01.200
+one part that's just dependent on the y and another part that's just dependent on the x.
+
+00:11:02.040 --> 00:11:04.919
+Now, to think about the volume underneath this whole surface,
+
+00:11:04.919 --> 00:11:06.760
+here's another way we could phrase it.
+
+00:11:06.960 --> 00:11:09.885
+We're going to compute another integral that ranges from y
+
+00:11:09.885 --> 00:11:13.063
+equals negative infinity up to infinity, where the term inside
+
+00:11:13.063 --> 00:11:16.140
+that integral tells us the area of each one of those slices.
+
+00:11:16.780 --> 00:11:19.011
+And when we multiply it by a little thickness dy,
+
+00:11:19.011 --> 00:11:22.700
+you might think of it as giving each one of those slices a little bit of volume.
+
+00:11:23.180 --> 00:11:27.799
+And remember, that term c sitting in front represents the thing we want to know,
+
+00:11:27.799 --> 00:11:31.840
+which itself is an integral, a suspiciously similar-looking integral.
+
+00:11:32.580 --> 00:11:36.368
+See, if we take the expression on the top and we factor out that constant c,
+
+00:11:36.368 --> 00:11:40.305
+because it's just a number, it doesn't depend on y, the thing we're left with,
+
+00:11:40.305 --> 00:11:43.594
+the integral we need to compute, is exactly the mystery constant,
+
+00:11:43.594 --> 00:11:44.840
+the thing we don't know.
+
+00:11:45.420 --> 00:11:48.522
+So overall, the volume underneath this bell surface
+
+00:11:48.522 --> 00:11:51.380
+works out to be this mystery constant squared.
+
+00:11:52.460 --> 00:11:54.621
+Out of context, this might seem very unhelpful,
+
+00:11:54.621 --> 00:11:58.070
+it's just relating one thing we don't know to another thing we don't know,
+
+00:11:58.070 --> 00:12:00.875
+except we've already computed the volume under this surface,
+
+00:12:00.875 --> 00:12:02.300
+we know that it's equal to pi.
+
+00:12:03.060 --> 00:12:05.443
+Therefore, the mystery constant we want to know,
+
+00:12:05.443 --> 00:12:08.820
+the area underneath this bell curve, must be the square root of pi.
+
+00:12:10.120 --> 00:12:14.160
+It's a very pretty argument, but a few things are not entirely satisfying.
+
+00:12:14.860 --> 00:12:17.209
+For one thing, it feels a little bit like a trick,
+
+00:12:17.209 --> 00:12:21.062
+something that just happened to work without offering much of a sense for how you
+
+00:12:21.062 --> 00:12:22.800
+could have rediscovered it yourself.
+
+00:12:23.420 --> 00:12:26.481
+Also, if we think back to our imagined statistician's friend,
+
+00:12:26.481 --> 00:12:30.646
+it doesn't really answer their question, which was what do circles have to do with
+
+00:12:30.646 --> 00:12:31.800
+population statistics?
+
+00:12:32.540 --> 00:12:35.817
+Like I said, it's the first step, not the last, and as our next step,
+
+00:12:35.817 --> 00:12:39.475
+let's see if we can unpack why this proof is not quite as wild and arbitrary
+
+00:12:39.475 --> 00:12:42.943
+as you might first think, and how it relates to an explanation for where
+
+00:12:42.943 --> 00:12:46.600
+this function e to the negative x squared is coming from in the first place.
+
+00:12:51.660 --> 00:12:55.445
+John Herschel was this mathematician slash scientist slash inventor
+
+00:12:55.445 --> 00:12:59.060
+who really did all sorts of things throughout the 19th century.
+
+00:12:59.400 --> 00:13:03.033
+He made contributions in chemistry, astronomy, photography, botany,
+
+00:13:03.033 --> 00:13:07.099
+he invented the blueprint and named many of the moons in our solar system,
+
+00:13:07.099 --> 00:13:11.762
+and in the midst of all of this, he also offered a very elegant little derivation for
+
+00:13:11.762 --> 00:13:13.660
+the Gaussian distribution in 1850.
+
+00:13:15.000 --> 00:13:17.428
+The setup is to imagine that you want to describe some
+
+00:13:17.428 --> 00:13:20.080
+kind of probability distribution in two-dimensional space.
+
+00:13:20.360 --> 00:13:24.500
+For instance, maybe you want to model the probability density for hits on a dartboard.
+
+00:13:25.060 --> 00:13:29.034
+What Herschel showed is that if you want this distribution to satisfy two pretty
+
+00:13:29.034 --> 00:13:32.264
+reasonable seeming properties, your hand is unexpectedly forced,
+
+00:13:32.264 --> 00:13:35.244
+and even if you had never heard of a Gaussian in your life,
+
+00:13:35.244 --> 00:13:39.268
+you would be inexorably drawn to use a function with the shape e to the negative
+
+00:13:39.268 --> 00:13:40.560
+x squared plus y squared.
+
+00:13:41.140 --> 00:13:44.580
+You do have one degree of freedom to control the spread of that distribution,
+
+00:13:44.580 --> 00:13:48.287
+and of course there's going to be some constant sitting in front to make sure it's
+
+00:13:48.287 --> 00:13:52.039
+normalized, but the point is that we're forced into this very specific kind of bell
+
+00:13:52.039 --> 00:13:52.620
+curve shape.
+
+00:13:53.480 --> 00:13:57.896
+The first of these two properties is that the probability density around each
+
+00:13:57.896 --> 00:14:02.140
+point depends only on its distance from the origin, not on its direction.
+
+00:14:02.800 --> 00:14:05.188
+So on a dartboard with everybody aiming for the bullseye,
+
+00:14:05.188 --> 00:14:08.538
+this would mean that you could rotate the board and it would make no difference
+
+00:14:08.538 --> 00:14:09.460
+for the distribution.
+
+00:14:12.720 --> 00:14:17.414
+Mathematically, this means that the function describing your probability distribution,
+
+00:14:17.414 --> 00:14:20.526
+which I'll call f2 since it takes in two inputs x and y,
+
+00:14:20.526 --> 00:14:24.620
+well it can be expressed as some single variable function of the radius r.
+
+00:14:25.280 --> 00:14:29.466
+And just to spell it out, r is the distance between the point xy and the origin,
+
+00:14:29.466 --> 00:14:31.820
+the square root of x squared plus y squared.
+
+00:14:33.100 --> 00:14:36.508
+Property number two is that the x and y coordinates of each point are
+
+00:14:36.508 --> 00:14:40.805
+independent from each other, which is to say if you learn the x coordinate of a point,
+
+00:14:40.805 --> 00:14:43.620
+it would give you no information about the y coordinate.
+
+00:14:45.100 --> 00:14:47.811
+The way this looks as an equation is that our function,
+
+00:14:47.811 --> 00:14:51.508
+which describes the probability density around each point on the xy plane,
+
+00:14:51.508 --> 00:14:55.747
+can be factored into two different parts, one of which can be purely written in terms
+
+00:14:55.747 --> 00:14:59.592
+of x, this is the distribution of the x coordinate, I'm giving it the name g,
+
+00:14:59.592 --> 00:15:03.683
+and the other part is purely in terms of y, this would be the distribution for the
+
+00:15:03.683 --> 00:15:06.000
+y coordinate, which I'm temporarily calling h.
+
+00:15:06.440 --> 00:15:09.954
+But if you combine this with the assumption that things are radially symmetric,
+
+00:15:09.954 --> 00:15:12.045
+both of these should be the same distribution,
+
+00:15:12.045 --> 00:15:14.180
+the behavior on each axis should look the same.
+
+00:15:14.480 --> 00:15:18.360
+So we could also write this as g of x times g of y, it's the same function.
+
+00:15:18.840 --> 00:15:21.950
+And more than that, this function is actually going to be proportional
+
+00:15:21.950 --> 00:15:25.061
+to the one we were looking at, the one that describes our probability
+
+00:15:25.061 --> 00:15:28.260
+density as a function of the radius, the distance away from the origin.
+
+00:15:28.740 --> 00:15:32.131
+To see this, imagine you were to analyze a point that was on the x-axis,
+
+00:15:32.131 --> 00:15:33.780
+a distance r away from the origin.
+
+00:15:34.300 --> 00:15:38.530
+Then the two distinct ways to express our function based on the two different
+
+00:15:38.530 --> 00:15:42.980
+properties tells us that f of r has to equal some constant multiplied by g of r.
+
+00:15:43.120 --> 00:15:45.815
+So these functions f and g are basically the same thing,
+
+00:15:45.815 --> 00:15:47.500
+just up to some constant multiple.
+
+00:15:48.900 --> 00:15:49.840
+And you know what?
+
+00:15:49.840 --> 00:15:53.584
+It would be really nice if we could just assume that that constant was one,
+
+00:15:53.584 --> 00:15:56.080
+so that f and g were literally the same function.
+
+00:15:56.700 --> 00:15:59.756
+And what I'm going to do, which might feel a little bit cheeky,
+
+00:15:59.756 --> 00:16:01.600
+is just assume that that is the case.
+
+00:16:02.200 --> 00:16:04.660
+What this means is that our answer is going to be a little bit wrong.
+
+00:16:04.880 --> 00:16:07.084
+The function that we will deduce describing this
+
+00:16:07.084 --> 00:16:09.380
+distribution will be off by some constant factor.
+
+00:16:09.840 --> 00:16:13.400
+But that's no big deal, because in the end we can just rescale to make sure the
+
+00:16:13.400 --> 00:16:16.960
+area under the curve is one, like we always do with probability distributions.
+
+00:16:17.520 --> 00:16:20.680
+Now, if f and g are the same thing, this gives us a very
+
+00:16:20.680 --> 00:16:23.840
+nice little equation purely in terms of the function f.
+
+00:16:24.580 --> 00:16:26.200
+Remember what this function f is.
+
+00:16:26.500 --> 00:16:30.208
+If you have some point in the xy-plane, a distance r from the origin,
+
+00:16:30.208 --> 00:16:34.400
+then f of r tells you the relative likelihood of that point showing up in the
+
+00:16:34.400 --> 00:16:35.260
+random process.
+
+00:16:35.680 --> 00:16:38.680
+More specifically, it gives the probability density of that point.
+
+00:16:39.160 --> 00:16:41.886
+At the outset, this function could have been anything,
+
+00:16:41.886 --> 00:16:45.925
+but Herschel's two different properties evidently imply something kind of funny
+
+00:16:45.925 --> 00:16:49.964
+about it, which is that if we take the x and y coordinates of that point on the
+
+00:16:49.964 --> 00:16:54.053
+plane and evaluate this function on them separately, taking f of x times f of y,
+
+00:16:54.053 --> 00:16:55.820
+it should give us the same result.
+
+00:16:56.260 --> 00:17:00.269
+Or if you prefer, we could expand out the meaning of that distance r as the square
+
+00:17:00.269 --> 00:17:04.180
+root of x squared plus y squared, and this is what our key equation looks like.
+
+00:17:05.000 --> 00:17:08.880
+This kind of equation is what's known in the business as a functional equation.
+
+00:17:08.980 --> 00:17:11.040
+We're not solving for an unknown number.
+
+00:17:11.040 --> 00:17:15.217
+Instead, we're saying that the equation is true for all possible numbers x and y,
+
+00:17:15.217 --> 00:17:18.260
+and the thing we're trying to find is an unknown function.
+
+00:17:20.480 --> 00:17:23.732
+In the back of your mind, you can think we already know one function
+
+00:17:23.732 --> 00:17:26.554
+that satisfies this property, e to the negative x squared,
+
+00:17:26.554 --> 00:17:30.380
+and as a sanity check, you might verify for yourself that it does satisfy that.
+
+00:17:31.000 --> 00:17:33.894
+Of course, the point is to pretend that you don't know that,
+
+00:17:33.894 --> 00:17:37.800
+and to instead deduce what all of the functions are which satisfy this property.
+
+00:17:38.420 --> 00:17:41.044
+In general, functional equations can be quite tricky,
+
+00:17:41.044 --> 00:17:43.420
+but let me show you how you can solve this one.
+
+00:17:44.080 --> 00:17:47.920
+First, it's nice to introduce a little helper function that I'll call h of x,
+
+00:17:47.920 --> 00:17:51.960
+which will be defined as our mystery function evaluated at the square root of x.
+
+00:17:52.400 --> 00:17:56.020
+Said another way, h of x squared is the same thing as f of x.
+
+00:17:56.700 --> 00:17:59.634
+For example, in the back of your mind where you know that e to
+
+00:17:59.634 --> 00:18:02.521
+the negative x squared will happen to be one of the answers,
+
+00:18:02.521 --> 00:18:05.360
+this little helper function h would be e to the negative x.
+
+00:18:05.360 --> 00:18:07.760
+But again, we're pretending like we don't know that.
+
+00:18:08.140 --> 00:18:12.282
+The reason for doing this is that the key property for f looks a little bit nicer if
+
+00:18:12.282 --> 00:18:14.698
+we phrase it in terms of this helper function h,
+
+00:18:14.698 --> 00:18:18.791
+because now what it's saying is if you take two arbitrary positive numbers and you
+
+00:18:18.791 --> 00:18:22.883
+add them up and evaluate h, it's the same thing as evaluating h on them separately
+
+00:18:22.883 --> 00:18:24.560
+and then multiplying the results.
+
+00:18:25.040 --> 00:18:27.380
+In a sense, it turns addition into multiplication.
+
+00:18:28.060 --> 00:18:30.410
+Some of you might see where this is going, but let's
+
+00:18:30.410 --> 00:18:32.940
+take a moment to walk through why this forces our hand.
+
+00:18:32.940 --> 00:18:36.643
+As a next step, you might want to pause and convince yourself that
+
+00:18:36.643 --> 00:18:39.616
+if this property is true for the sum of two numbers,
+
+00:18:39.616 --> 00:18:43.880
+this property also must be true if we add up an arbitrary number of inputs.
+
+00:18:45.300 --> 00:18:47.503
+To get a feel for why this is so constraining,
+
+00:18:47.503 --> 00:18:50.520
+think about plugging in a whole number, something like h of 5.
+
+00:18:51.300 --> 00:18:54.915
+Because you can write 5 as 1 plus 1 plus 1 plus 1 plus 1,
+
+00:18:54.915 --> 00:19:00.180
+this key property means that it must equal h of 1 multiplied by itself five times.
+
+00:19:00.760 --> 00:19:02.760
+Of course, there's nothing special about 5.
+
+00:19:02.880 --> 00:19:06.401
+I could have chosen any whole number n, and we'd be forced to conclude
+
+00:19:06.401 --> 00:19:09.620
+that the function looks like some number raised to the power n.
+
+00:19:10.760 --> 00:19:14.840
+And let's go ahead and give that number a name, like b for the base of our exponential.
+
+00:19:16.080 --> 00:19:20.478
+As a little mini exercise here, see if you can pause and take a moment to convince
+
+00:19:20.478 --> 00:19:23.321
+yourself that the same is true for a rational input,
+
+00:19:23.321 --> 00:19:25.842
+that if you plug in p over q to this function,
+
+00:19:25.842 --> 00:19:29.060
+it must look like this base b raised to the power p over q.
+
+00:19:30.480 --> 00:19:33.125
+And as a hint, you might want to think about adding
+
+00:19:33.125 --> 00:19:35.200
+that input to itself q different times.
+
+00:19:38.620 --> 00:19:42.167
+And then because rational numbers are dense in the real number line,
+
+00:19:42.167 --> 00:19:45.974
+if we make one more pretty reasonable assumption that we only care about
+
+00:19:45.974 --> 00:19:49.886
+continuous functions, this is enough to force your hand completely and say
+
+00:19:49.886 --> 00:19:54.580
+that h has to be an exponential function, b to the power x, for all real number inputs x.
+
+00:19:55.300 --> 00:19:58.300
+I guess to be more precise I should say for all positive real inputs.
+
+00:19:58.300 --> 00:20:01.520
+The way we defined h, it's only taking in positive numbers.
+
+00:20:02.500 --> 00:20:05.961
+Now, as we've gone over before, instead of writing down exponential
+
+00:20:05.961 --> 00:20:08.337
+functions as some base raised to the power x,
+
+00:20:08.337 --> 00:20:12.780
+mathematicians often like to write them as e to the power of some constant c times x.
+
+00:20:13.260 --> 00:20:16.907
+Making the choice to always use e as a base while letting that constant c
+
+00:20:16.907 --> 00:20:20.504
+determine which specific exponential function you're talking about just
+
+00:20:20.504 --> 00:20:24.500
+makes everything much easier any time calculus comes wandering along your path.
+
+00:20:25.640 --> 00:20:29.122
+And so this means that our target function f has to look
+
+00:20:29.122 --> 00:20:32.480
+like e to the power of some constant times x squared.
+
+00:20:33.600 --> 00:20:36.014
+The beauty is that that function is no longer something
+
+00:20:36.014 --> 00:20:38.120
+that was merely handed down to us from on high.
+
+00:20:38.760 --> 00:20:42.984
+Instead we started with these two different premises for how we wanted a distribution
+
+00:20:42.984 --> 00:20:47.109
+in two dimensions to behave, and we were drawn to the conclusion that the shape of
+
+00:20:47.109 --> 00:20:51.184
+the expression describing that distribution as a function of the radius away from
+
+00:20:51.184 --> 00:20:55.160
+the origin has to be e to the power of some constant times that radius squared.
+
+00:20:56.320 --> 00:20:59.680
+You'll remember I said earlier this answer will be off by a factor of a constant.
+
+00:21:00.100 --> 00:21:03.010
+We need to rescale it to make it a valid probability distribution,
+
+00:21:03.010 --> 00:21:06.758
+and geometrically you might think of that as scaling it so that the volume under the
+
+00:21:06.758 --> 00:21:07.860
+surface is equal to one.
+
+00:21:08.940 --> 00:21:13.125
+Now you might notice that for positive values of this constant in the exponent c,
+
+00:21:13.125 --> 00:21:15.863
+our function blows up to infinity in all directions,
+
+00:21:15.863 --> 00:21:18.550
+so the volume under that surface would be infinite,
+
+00:21:18.550 --> 00:21:20.720
+meaning it's not possible to renormalize.
+
+00:21:20.920 --> 00:21:23.040
+You can't turn it into a probability distribution.
+
+00:21:23.620 --> 00:21:26.465
+And that leaves us with the last constraint, which is that this
+
+00:21:26.465 --> 00:21:28.903
+constant in the exponent has to be a negative number,
+
+00:21:28.903 --> 00:21:32.560
+and the specific value of that number determines the spread of the distribution.
+
+00:21:34.000 --> 00:21:36.680
+Ten years after Herschel wrote this, James Clerk Maxwell,
+
+00:21:36.680 --> 00:21:40.065
+who's most well known for having written down the fundamental equations
+
+00:21:40.065 --> 00:21:43.920
+for electricity and magnetism, independently stumbled across the same derivation.
+
+00:21:44.220 --> 00:21:47.560
+In his case he was doing it in three dimensions since he was doing
+
+00:21:47.560 --> 00:21:51.254
+statistical mechanics and he was deriving a formula for the distribution
+
+00:21:51.254 --> 00:21:55.100
+for velocities of molecules in a gas, but the logic all works out the same.
+
+00:21:55.880 --> 00:21:59.588
+For you and me, if we view this as the defining property of a Gaussian,
+
+00:21:59.588 --> 00:22:03.400
+then it's a little bit less surprising that pi might make an appearance.
+
+00:22:03.940 --> 00:22:07.480
+After all, circular symmetry was part of this defining property.
+
+00:22:08.200 --> 00:22:10.403
+More than that, it makes the clever proof that we
+
+00:22:10.403 --> 00:22:12.740
+saw earlier feel a little bit less out of the blue.
+
+00:22:13.200 --> 00:22:17.708
+I mean, a key problem-solving principle in math is to use the defining features of
+
+00:22:17.708 --> 00:22:21.885
+your setup, and if you had been primed by this Herschel-Maxwell derivation,
+
+00:22:21.885 --> 00:22:26.723
+where the defining property for a Gaussian is this coincidence of having a distribution
+
+00:22:26.723 --> 00:22:30.516
+that's both radially symmetric and also independent along each axis,
+
+00:22:30.516 --> 00:22:35.078
+then the very first step of our proof, which seemed so strange bumping the problem
+
+00:22:35.078 --> 00:22:39.531
+up one dimension, was really just a way of opening the door to let that defining
+
+00:22:39.531 --> 00:22:41.180
+property make itself visible.
+
+00:22:42.040 --> 00:22:46.365
+And if you think back, the essence of the proof came down to using that radial symmetry
+
+00:22:46.365 --> 00:22:50.640
+on the one hand, and then also using the ability to factor the function on the other.
+
+00:22:51.320 --> 00:22:54.620
+From this standpoint, using both those facts feels less like a
+
+00:22:54.620 --> 00:22:58.240
+trick that happened to work, and more like an inevitable necessity.
+
+00:23:00.320 --> 00:23:03.804
+Nevertheless, thinking once again of our statistician's friend,
+
+00:23:03.804 --> 00:23:05.960
+this is still not entirely satisfying.
+
+00:23:06.380 --> 00:23:10.484
+Using the Herschel-Maxwell derivation, saying this property of a multi-dimensional
+
+00:23:10.484 --> 00:23:14.037
+distribution is what defines a Gaussian, well that presumes that we're
+
+00:23:14.037 --> 00:23:17.640
+already in some kind of multi-dimensional situation in the first place.
+
+00:23:18.120 --> 00:23:21.182
+Much more commonly, the way that a normal distribution
+
+00:23:21.182 --> 00:23:24.640
+arises in practice doesn't feel spatial or geometric at all.
+
+00:23:24.880 --> 00:23:27.422
+It stems from the central limit theorem, which is all
+
+00:23:27.422 --> 00:23:30.300
+about adding together many different independent variables.
+
+00:23:30.820 --> 00:23:34.489
+So to bring it all home here, what we need to do is explain why the function
+
+00:23:34.489 --> 00:23:38.159
+that's characterized by this Herschel-Maxwell derivation should be the same
+
+00:23:38.159 --> 00:23:41.780
+thing as the function that sits at the heart of the central limit theorem.
+
+00:23:42.520 --> 00:23:46.498
+And at this point, those of you following along are probably going to make fun of me,
+
+00:23:46.498 --> 00:23:49.680
+I think it makes sense to pull this last step out as its own video.
+
+00:23:50.260 --> 00:23:52.180
+Oh, and one final footnote here.
+
+00:23:52.380 --> 00:23:55.912
+After making a Patreon post about this particular project, one patron,
+
+00:23:55.912 --> 00:24:00.101
+who's a mathematician named Kevin Ega, shared something completely delightful that
+
+00:24:00.101 --> 00:24:04.037
+I had never seen before, which is that if you apply this integration trick in
+
+00:24:04.037 --> 00:24:08.326
+higher dimensions, it lets you derive the formulas for volumes of higher dimensional
+
+00:24:08.326 --> 00:24:08.780
+spheres.
+
+00:24:09.260 --> 00:24:12.084
+It's a very fun exercise, I'm leaving the details up on the screen
+
+00:24:12.084 --> 00:24:14.780
+for any viewers who are comfortable with integration by parts.
+
+00:24:15.260 --> 00:24:18.442
+Thank you very much to Kevin for sharing that one, and thanks to all patrons,
+
+00:24:18.442 --> 00:24:20.466
+by the way, both for the support of the channel,
+
+00:24:20.466 --> 00:24:23.400
+and also for all the feedback you offer on the early drafts of videos.
+
+00:24:34.740 --> 00:24:45.100
+Thank you.
+

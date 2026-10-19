@@ -1,0 +1,172 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:04.320
+One way to think about the function e to the t is to ask what properties does it have?
+
+00:00:04.900 --> 00:00:08.972
+Probably the most important one, and from some points of view the defining property,
+
+00:00:08.972 --> 00:00:10.620
+is that it is its own derivative.
+
+00:00:11.480 --> 00:00:14.319
+Together with the added condition that inputting 0 returns 1,
+
+00:00:14.319 --> 00:00:16.740
+it's actually the only function with this property.
+
+00:00:17.360 --> 00:00:19.620
+And you can illustrate what this means with a physical model.
+
+00:00:20.060 --> 00:00:24.486
+If e to the t describes your position on a number line as a function of time,
+
+00:00:24.486 --> 00:00:29.256
+then you start at the number 1, and what this equation is saying is your velocity,
+
+00:00:29.256 --> 00:00:32.820
+the derivative of position, is always equal to that position.
+
+00:00:33.380 --> 00:00:36.000
+The farther away from 0 you are, the faster you move.
+
+00:00:36.600 --> 00:00:39.596
+So even before knowing how to compute e to the t exactly,
+
+00:00:39.596 --> 00:00:42.277
+going from a specific time to a specific position,
+
+00:00:42.277 --> 00:00:46.324
+this ability to associate each position with a velocity paints a very strong
+
+00:00:46.324 --> 00:00:48.900
+intuitive picture of how the function must grow.
+
+00:00:49.360 --> 00:00:52.330
+You know that you'll be accelerating, and at an accelerating rate,
+
+00:00:52.330 --> 00:00:55.300
+with an all-around feeling of things getting out of hand quickly.
+
+00:00:59.100 --> 00:01:03.170
+And if you add a constant to that exponent, like e to the 2 times t,
+
+00:01:03.170 --> 00:01:07.180
+the chain rule tells us that the derivative is now 2 times itself.
+
+00:01:07.800 --> 00:01:12.170
+So at every point on the number line, rather than attaching a vector corresponding
+
+00:01:12.170 --> 00:01:16.540
+to the number itself, first double the magnitude of the position, then attach it.
+
+00:01:17.100 --> 00:01:20.895
+Moving so that your position is always e to the 2t is the same as
+
+00:01:20.895 --> 00:01:25.040
+moving in such a way that your velocity is always twice your position.
+
+00:01:25.680 --> 00:01:29.860
+The implication of that too is that our runaway growth feels all the more out of control.
+
+00:01:31.920 --> 00:01:35.001
+If that constant was negative, say negative 0.5,
+
+00:01:35.001 --> 00:01:39.943
+then your velocity vector is always negative 0.5 times your position vector,
+
+00:01:39.943 --> 00:01:44.500
+meaning you flip it around 180 degrees and scale its length by a half.
+
+00:01:45.360 --> 00:01:48.253
+Moving in such a way that your velocity always matches this
+
+00:01:48.253 --> 00:01:50.754
+flipped and squished copy of your position vector,
+
+00:01:50.754 --> 00:01:54.480
+you go the other direction, slowing down in an exponential decay towards 0.
+
+00:01:57.320 --> 00:02:00.800
+But what about if that constant was i, the square root of negative 1?
+
+00:02:01.440 --> 00:02:06.420
+If your position was always e to the i t, how would you move as the time t ticks forward?
+
+00:02:07.240 --> 00:02:11.091
+Well now the derivative of your position will always be i times itself,
+
+00:02:11.091 --> 00:02:14.780
+and multiplying by i has the effect of rotating numbers 90 degrees.
+
+00:02:15.340 --> 00:02:17.893
+So as you might expect, things only make sense here if we
+
+00:02:17.893 --> 00:02:20.760
+start thinking beyond the number line and in the complex plane.
+
+00:02:21.720 --> 00:02:25.039
+So even before you know how to compute e to the i times t,
+
+00:02:25.039 --> 00:02:29.102
+you know that for any position this might give for some value of time,
+
+00:02:29.102 --> 00:02:33.280
+the velocity at that time will be a 90 degree rotation of that position.
+
+00:02:34.060 --> 00:02:38.323
+Drawing this for all possible positions you might come across, you get a vector field,
+
+00:02:38.323 --> 00:02:42.040
+where as usual with vector fields you shrink things down to avoid clutter.
+
+00:02:42.900 --> 00:02:46.556
+At time t equals 0, e to the i t will be 1, that's our initial condition,
+
+00:02:46.556 --> 00:02:50.713
+and there's only one trajectory starting from that position where your velocity is
+
+00:02:50.713 --> 00:02:53.417
+always matching the vector that it's passing through,
+
+00:02:53.417 --> 00:02:55.320
+a 90 degree rotation of the position.
+
+00:02:55.900 --> 00:03:00.300
+It's when you go around a circle of radius 1 at a speed of 1 unit per second.
+
+00:03:01.240 --> 00:03:05.013
+So after pi seconds you've traced a distance of pi around,
+
+00:03:05.013 --> 00:03:07.940
+so e to the i times pi should be negative 1.
+
+00:03:08.620 --> 00:03:13.645
+After tau seconds you've gone full circle, e to the i times tau equals 1,
+
+00:03:13.645 --> 00:03:17.983
+and more generally e to the i times t equals a number that's t
+
+00:03:17.983 --> 00:03:21.700
+radians around this unit circle in the complex plane.
+
+00:03:28.480 --> 00:03:32.292
+Nevertheless, something might still feel immoral about putting an imaginary
+
+00:03:32.292 --> 00:03:35.800
+number up in that exponent, and you would be right to question that.
+
+00:03:35.980 --> 00:03:39.152
+What we write as e to the t is a bit of notational disaster,
+
+00:03:39.152 --> 00:03:43.276
+giving the number e and the idea of repeated multiplication way more emphasis
+
+00:03:43.276 --> 00:03:44.280
+than they deserve.
+
+00:03:45.040 --> 00:03:48.020
+But my time is up, so I'll spare you the full rant until the next video.
+

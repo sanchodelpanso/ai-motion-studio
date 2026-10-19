@@ -1,0 +1,169 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.480
+Last time, we left off trying to figure out
+
+00:00:02.480 --> 00:00:05.640
+how many possible rules our first machine learning approach allowed
+
+00:00:06.360 --> 00:00:10.800
+That is, how many possible nine-by-nine grids of ones and zeros exist?
+
+00:00:11.920 --> 00:00:18.740
+Since every possible example could be a rule, and since there are two options for each value in our nine-by-nine grids,
+
+00:00:19.120 --> 00:00:26.080
+that means we have a staggering two times two times two times two... eighty-one times, or 2^81 rules.
+
+00:00:26.520 --> 00:00:29.940
+Thats 2.4 septillion possible rules.
+
+00:00:30.200 --> 00:00:33.540
+This many grains of sand is closest to answer choice D,
+
+00:00:34.000 --> 00:00:35.600
+which is, like, a lot.
+
+00:00:36.780 --> 00:00:42.260
+Despite the relatively simple mathematics, grasping concepts like these intuitively is tough.
+
+00:00:43.420 --> 00:00:47.420
+The inherent variability in our tiny binary slice of the universe,
+
+00:00:47.420 --> 00:00:50.840
+a nine-by-nine grid of zeros and ones, is staggering.
+
+00:00:52.160 --> 00:00:57.560
+If we stored every possible example on a computer, this would require 25 yottabytes,
+
+00:00:57.560 --> 00:01:02.560
+more storage than is available on all the computers humans have ever built combined.
+
+00:01:03.120 --> 00:01:07.080
+Even if you could capture all possible examples, you couldn't store them.
+
+00:01:07.920 --> 00:01:14.180
+The vastness of our landscape of examples can help us understand why our memorization strategy performed so poorly.
+
+00:01:14.860 --> 00:01:20.160
+We've seen about 76,000 total examples so far, and after removing redundancies,
+
+00:01:20.160 --> 00:01:23.740
+we're left with 19,584 unique examples.
+
+00:01:24.740 --> 00:01:29.820
+This sounds like a lot, but compared to the landscape of all possible examples, it's nothing.
+
+00:01:30.360 --> 00:01:41.340
+Well, not nothing exactly. It's actually .000000000000000000801%.
+
+00:01:42.540 --> 00:01:48.460
+From this perspective it becomes much more clear why our memorization strategy performed so poorly.
+
+00:01:48.460 --> 00:01:54.660
+It's ridiculous to assume that all fingers should look like the ones we've seen in our tiny, tiny, tiny sample.
+
+00:01:57.360 --> 00:02:01.920
+Now that we've gained some deeper persepctive into our problem, we can now ask some better questions
+
+00:02:01.920 --> 00:02:04.560
+and hopefully find some better approaches to machine learning.
+
+00:02:05.640 --> 00:02:10.720
+If we're going to program computers to actually learn from data, we must address some tough questions.
+
+00:02:12.340 --> 00:02:15.320
+How can we learn rules that will actually generalize?
+
+00:02:16.680 --> 00:02:21.880
+How can we learn when we've only seen a vanishingly small portion of all possible examples?
+
+00:02:23.820 --> 00:02:27.480
+To answer these questions, let's simplify our problem one last time.
+
+00:02:28.280 --> 00:02:34.080
+Instead of trying to learn rules from nine-by-nine examples, let's first consider two-by-two toy data.
+
+00:02:35.700 --> 00:02:41.760
+This toy data is arbitrary. It doesn't represent fingers or anything. But it's going to help us think about our problem.
+
+00:02:43.260 --> 00:02:50.880
+Let's start with three positive and two negative examples. We'll call these training examples because we're going to use them to learn a rule,
+
+00:02:50.880 --> 00:02:54.220
+and we'll later use this rule to classify examples we haven't seen yet.
+
+00:02:54.960 --> 00:02:59.280
+This is the central architecture of machine learning problems.
+
+00:02:59.280 --> 00:03:03.240
+We have some data, in our case examples of finger and not-fingers,
+
+00:03:03.240 --> 00:03:10.640
+and based on these training examples, we want our algorithm to decide if unlabeled testing examples show fingers or something else.
+
+00:03:11.720 --> 00:03:17.800
+Just as in our finger data, colored-in squares correspond to ones, and empty squares correspond to zeros.
+
+00:03:18.300 --> 00:03:21.900
+However, we now just have four variables to consider.
+
+00:03:22.340 --> 00:03:26.360
+We'll call them x1, x2, x3, and x4, or collectively, x.
+
+00:03:27.740 --> 00:03:33.520
+Can we find a rule that, based on x, will correctly separate our positive example from our negative examples?
+
+00:03:34.960 --> 00:03:40.720
+Put differently, what do our positive examples have in common? What do our negative examples have in common?
+
+00:03:41.680 --> 00:03:44.920
+This part is important, so I'll wait while you think of a rule.
+
+00:04:10.120 --> 00:04:15.460
+Got it? Now, using your rule, which class does this new example belong to?
+
+00:04:16.540 --> 00:04:20.380
+If you said our new example is positive, you're right. Great job!
+
+00:04:20.380 --> 00:04:24.560
+Your rule might have been that examples with an x1 value of 1 are positive.
+
+00:04:25.860 --> 00:04:29.540
+Now, if you said our new example is negative, you're... also right.
+
+00:04:30.760 --> 00:04:38.480
+Your rule might have been something like "count up the total number of colored-in squares, and if the result is bigger than one, the example is positive."
+
+00:04:39.880 --> 00:04:46.880
+So we have two rules that perfectly fit our training examples but predict exactly opposite results for our test example.
+
+00:04:47.700 --> 00:04:49.520
+If this seems troubling, it should.
+
+00:04:50.040 --> 00:04:52.220
+How the heck do we decide which rule is correct?
+
+00:04:53.360 --> 00:04:55.260
+And it gets worse before it gets better.
+
+00:04:55.920 --> 00:04:58.120
+Programming machines to learn is hard.
+
+00:04:58.240 --> 00:05:05.240
+But before we try to figure out if one rule is better than another, let's try to figure out if we at least understand the big picture here.
+
+00:05:06.840 --> 00:05:09.860
+We found two rules that perfectly fit our training examples.
+
+00:05:10.660 --> 00:05:11.880
+Now, are there any more?
+
+00:05:12.580 --> 00:05:14.260
+If so, how many are there?
+
+00:05:15.480 --> 00:05:20.500
+This problem is really worth thinking about, so let's make it multiple choice, and we'll sort out the answer next time.
+

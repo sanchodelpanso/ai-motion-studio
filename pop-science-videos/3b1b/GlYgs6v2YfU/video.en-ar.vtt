@@ -1,0 +1,1332 @@
+WEBVTT
+Kind: captions
+Language: en-AR
+
+00:00:00.000 --> 00:00:04.674
+[Translation by Yaso Xtreme.]  [Send corrections to criblate.com]
+There is a slightly crazy research paper from 2002 called Family Trees and Data Compression,
+
+00:00:04.674 --> 00:00:09.760
+which shows how you can discover the structure between languages ​​using very general file compression.
+
+00:00:10.460 --> 00:00:14.112
+For example, let's say I gave you a large collection of text documents in
+
+00:00:14.112 --> 00:00:17.460
+many different languages, and your goal is for you to automatically sort them by language.
+
+00:00:18.040 --> 00:00:19.860
+And frankly, you can aspire to even higher than that.
+
+00:00:20.100 --> 00:00:26.245
+Suppose you also want to retrieve which languages ​​are closest to each other, in a way that allows you to rediscover
+
+00:00:26.245 --> 00:00:32.100
+their common parent tree, and all you can do is write a function that processes the text in each of them.
+
+00:00:32.340 --> 00:00:34.260
+There is no pre-existing linguistic knowledge.  And
+
+00:00:34.920 --> 00:00:40.140
+I think, that was about a quarter of a century ago, meaning there was nothing resembling modern language models.
+
+00:00:40.640 --> 00:00:44.660
+What's really strange is how the authors showed that you can do all this just by using gzip,
+
+00:00:44.660 --> 00:00:48.840
+which is almost the same process you can use on your computer to shrink files a little.
+
+00:00:49.440 --> 00:00:50.340
+This is the basic idea.
+
+00:00:50.760 --> 00:00:56.960
+If you have two documents, A and B, add a small section from B to the end of A, and press the result.
+
+00:00:56.960 --> 00:01:02.200
+Now compare the size of this file with the size you would get if you pressed A alone.  One
+
+00:01:03.060 --> 00:01:07.041
+way to understand this difference is that it tells you to what degree the
+
+00:01:07.041 --> 00:01:10.860
+small segment of B is compressed when the compressor is adapted to A. The
+
+00:01:11.260 --> 00:01:14.863
+expected result is small when the linguistic patterns
+
+00:01:14.863 --> 00:01:18.600
+in B are similar to those in A, and larger when B is more different from A.
+
+00:01:19.300 --> 00:01:23.382
+The authors used this general idea to define a specific scale that shows
+
+00:01:23.382 --> 00:01:27.720
+how far apart two documents are from each other, based only on how well they are compressed together.
+
+00:01:28.220 --> 00:01:34.040
+Clearly, the distance built on shared pressure was sufficient to retrieve the linguistic family tree.  And
+
+00:01:34.520 --> 00:01:35.380
+the matter doesn't end there.  The
+
+00:01:35.520 --> 00:01:40.980
+same trick can be used in other tasks in natural language, such as determining who wrote a particular document.
+
+00:01:42.560 --> 00:01:48.337
+What I like about this paper is how pure an example it is of how the theory and engineering behind
+
+00:01:48.337 --> 00:01:54.620
+pressure can be surprisingly useful for tasks that appear to be in the field of machine learning and artificial intelligence.  The
+
+00:01:54.620 --> 00:01:58.700
+specific concept behind this example is something known as cross-entropy.
+
+00:01:59.220 --> 00:02:04.160
+Interestingly, cross-entropy is also a very fundamental part of the way
+
+00:02:04.160 --> 00:02:09.160
+modern language models are trained, and this gives a brief glimpse into an unexpected link between this training and stress.
+
+00:02:09.800 --> 00:02:13.900
+Most of what I want to do in this video is to provide a lesson on the basics.
+
+00:02:14.180 --> 00:02:18.022
+We will spend the first half of the text with the basics of what cross-entropy is, how it
+
+00:02:18.022 --> 00:02:21.740
+naturally appears in the study of pressure, and how you can visualize it.
+
+00:02:21.740 --> 00:02:26.560
+After that, we will go over the basics of pre-training and distilling language models.
+
+00:02:26.940 --> 00:02:29.472
+What's interesting is that in this second text, the way
+
+00:02:29.472 --> 00:02:32.460
+cross-entropy appears at the beginning seems completely different.
+
+00:02:32.600 --> 00:02:34.220
+It seems as though it has nothing to do with pressure.
+
+00:02:34.660 --> 00:02:38.077
+But when you see the same formula appear in two separate contexts, it's
+
+00:02:38.077 --> 00:02:41.560
+as if mathematics is winking at you and hinting at the existence of a link.
+
+00:02:42.180 --> 00:02:46.695
+Finally, after you have a real understanding of where cross-entropy comes from, and
+
+00:02:46.695 --> 00:02:51.272
+with an understanding of pre-training, I want to show you how you can reframe your thinking about
+
+00:02:51.272 --> 00:02:56.100
+training large language models so that it is not about predicting the next token, but about pressure.  The
+
+00:03:02.240 --> 00:03:07.740
+easiest way to introduce cross-entropy is in the context of encoding messages for strings of bits.
+
+00:03:08.080 --> 00:03:13.509
+This is a topic we started talking about in the first part. The idea was that we deal with
+
+00:03:13.509 --> 00:03:19.086
+messages as chains of symbols, like letters for texts, for example. If you consider each new symbol as a
+
+00:03:19.086 --> 00:03:24.440
+sample of a certain probability distribution, these probabilities show you the basic limit of pressure.
+
+00:03:25.060 --> 00:03:29.458
+Of course, natural language is very complex, and these distributions would be very difficult
+
+00:03:29.458 --> 00:03:33.920
+to describe, so we focused a large part of our discussion on a very simplified example for clarification.
+
+00:03:34.260 --> 00:03:38.280
+I want to continue from this thread here, because this example also helps to clarify cross-entropy.  The
+
+00:03:38.660 --> 00:03:43.620
+idea was that we generated chains of four possible commands for a remote robot.
+
+00:03:43.620 --> 00:03:50.365
+It moves up, down, left, or right, and each symbol we send is taken from a distribution that gives a
+
+00:03:50.365 --> 00:03:57.440
+50% probability for an up order, a 1 in 4 probability for a down order, and a 1 in 8 probability for both left and right.  It's as if we
+
+00:03:57.840 --> 00:04:01.100
+want the robot to perform a random, biased walking motion.
+
+00:04:01.820 --> 00:04:08.106
+One of the conclusions we reached in the first part is that the best possible encoding here converts an
+
+00:04:08.106 --> 00:04:14.247
+up symbol to only one bit, converts a down symbol to two bits, and converts the left and right to three bits each
+
+00:04:14.247 --> 00:04:14.680
+.  The
+
+00:04:15.080 --> 00:04:19.765
+whole point of this simplified example is that it concretely illustrates a much broader
+
+00:04:19.765 --> 00:04:24.742
+truth, which is that in optimal encoding, the number of bits you allocate to a
+
+00:04:24.742 --> 00:04:29.720
+particular symbol is equal to the negative logarithm of the probability of that symbol appearing, which is essentially 2.  The negative
+
+00:04:30.120 --> 00:04:32.820
+logarithm of d needs a little practice.  I
+
+00:04:33.080 --> 00:04:38.556
+said that I kind of wish that history would repeat itself in a way that would make us call the logarithm of probability
+
+00:04:38.556 --> 00:04:43.960
+essentially half, because it actually asks: how many times will you divide by half until you reach a certain amount.
+
+00:04:44.740 --> 00:04:49.160
+Claude Shannon defined this expression as the informational content of an event.
+
+00:04:49.680 --> 00:04:53.094
+Of course, numbers are not usually arranged in this orderly fashion, so the value of
+
+00:04:53.094 --> 00:04:56.622
+this information is often not an integer, which means that
+
+00:04:56.622 --> 00:05:00.320
+optimal encodings are not simply a matter of associating a specific symbol with a specific sequence of bits.  The most
+
+00:05:00.660 --> 00:05:05.897
+general way to think about the subject is that when we encode a complete message, the
+
+00:05:05.897 --> 00:05:11.134
+informational content of the complete message is the sum of the informational contents of all the individual symbols, and
+
+00:05:11.134 --> 00:05:16.860
+the number of bits in the optimal encoding of the message is approximately that complete informational content.
+
+00:05:17.160 --> 00:05:20.320
+That's why fractional information really does have a very real meaning here.
+
+00:05:20.980 --> 00:05:26.725
+Now in the second part, imagine that your space agency decided to change the plan and encourage a
+
+00:05:26.725 --> 00:05:32.207
+more right-leaning overall journey, so that from now on the up and down symbols will each have a probability of 1 in 8, the
+
+00:05:32.207 --> 00:05:37.820
+left symbol has a probability of 1 in 4, and the right is chosen half the time.
+
+00:05:38.300 --> 00:05:43.892
+If we assume that all your encoding and decoding systems are fixedly programmed to use the old encoding scheme
+
+00:05:43.892 --> 00:05:49.420
+, optimized for the old distribution, then it is clear that this is no longer effective, but to what extent exactly?  And
+
+00:05:50.260 --> 00:05:51.960
+this is actually not difficult to calculate.
+
+00:05:52.560 --> 00:05:57.440
+Now, the one-bit instruction for the one above appears only for one-eighth of the time, and the two bits for the one
+
+00:05:57.440 --> 00:06:02.251
+below also appear only for one-eighth of the time, while the other two instructions
+
+00:06:02.251 --> 00:06:06.860
+each require 3 bits, and this happens together 75% of the time.
+
+00:06:07.640 --> 00:06:13.180
+If you add this up as a weighted sum, you get an average of 2.625 bits per message.  You
+
+00:06:13.780 --> 00:06:19.720
+could say that this number represents the cross-entropy of the original distribution with respect to the new distribution.
+
+00:06:20.080 --> 00:06:25.880
+If you improved a compression scheme around a specific context, how would it perform in another context?
+
+00:06:26.760 --> 00:06:30.133
+Even just the way I've presented it so far, it might actually
+
+00:06:30.133 --> 00:06:33.920
+remind you of some things as you go back in your memory to the example of pressure and the language tree.
+
+00:06:34.400 --> 00:06:37.282
+Before we explain this explicitly, it's worth taking a few
+
+00:06:37.282 --> 00:06:39.980
+minutes to generalize the idea and formulate it into a few equations.
+
+00:06:40.580 --> 00:06:44.498
+Let's denote all the possibilities of the new distribution with the letter
+
+00:06:44.498 --> 00:06:48.180
+P, and then all the possibilities of the original distribution with the letter Q.
+
+00:06:48.620 --> 00:06:52.081
+Instead of limiting ourselves to four commands for the robot, let's think about the
+
+00:06:52.081 --> 00:06:55.920
+general case of messages that take the form of any sequence of symbols.
+
+00:06:55.920 --> 00:06:59.116
+These symbols could be the robot's four instructions,
+
+00:06:59.116 --> 00:07:02.380
+letters of English text, or anything else you can imagine.  The
+
+00:07:02.940 --> 00:07:06.829
+improved encoding for this first distribution, Q, allocates the negative
+
+00:07:06.829 --> 00:07:10.400
+logarithm of Q to i, essentially 2 bits per symbol.  That's why the
+
+00:07:11.080 --> 00:07:15.220
+average number of bits we use for each command appears as this weighted sum.
+
+00:07:15.740 --> 00:07:20.571
+Basically, you go through each symbol, and for each one you take the percentage of times it appears:
+
+00:07:20.571 --> 00:07:26.500
+its probability, multiplied by the informational content, i.e., the negative logarithm, which is essentially 2, for its probability.
+
+00:07:27.360 --> 00:07:30.968
+This sum was the second main term we learned in the
+
+00:07:30.968 --> 00:07:34.700
+previous lesson, which is entropy Q, and we visualized it as the area of ​​this diagram.
+
+00:07:35.220 --> 00:07:37.760
+Each column represents one part of the weighted total.
+
+00:07:38.040 --> 00:07:41.920
+Its width is Q, and its height is the negative logarithm of Q to base 2.
+
+00:07:43.320 --> 00:07:48.514
+But if the distribution that appears in practice is something different, i.e., P, and we preferred to use an
+
+00:07:48.514 --> 00:07:53.563
+improved notation for Q, then the average number of bits used per command would still look like a
+
+00:07:53.563 --> 00:07:58.540
+weighted sum, but now the weights would be these new probabilities, P.
+
+00:07:59.800 --> 00:08:07.880
+This general expression is, by definition, the cross-entropy of the Q distribution with respect to the P distribution. The
+
+00:08:08.700 --> 00:08:13.660
+specific notation you will see in practice is a bit confusing, and it has many different terms.
+
+00:08:14.020 --> 00:08:19.730
+You and I, let's just think about the sum itself, and visualize it like this, such that the
+
+00:08:19.730 --> 00:08:25.440
+width of each column is P for i, and the height is the negative logarithm Q for i to the base 2.
+
+00:08:26.320 --> 00:08:29.740
+With any new formula, it's helpful to build some intuition with very simple examples.
+
+00:08:30.440 --> 00:08:33.688
+In this case, instead of having distributions with
+
+00:08:33.688 --> 00:08:37.000
+many possible events, let's think about a distribution with only two events.
+
+00:08:37.380 --> 00:08:42.245
+Let's assume that Q has an even distribution, giving a 50% probability to each event,
+
+00:08:42.245 --> 00:08:47.500
+while P is more biased, giving 90% to one of them and 10% to the other.
+
+00:08:47.820 --> 00:08:52.176
+This means that, from the perspective of Q, each event has one bit of information, and the
+
+00:08:52.176 --> 00:08:56.532
+ideal code for symbols that follow this distribution will use
+
+00:08:56.532 --> 00:09:00.960
+only one bit per symbol, and that is why the total entropy of Q is one bit.
+
+00:09:01.500 --> 00:09:02.520
+Medicine and cross-entropy?
+
+00:09:02.940 --> 00:09:06.108
+If this code were used to implement a new distribution of symbols,
+
+00:09:06.108 --> 00:09:09.340
+what would be the average number of bits per symbol in this case?
+
+00:09:09.340 --> 00:09:14.562
+Okay, in this example, actually, because each symbol has the same amount of information, which is one bit,
+
+00:09:14.562 --> 00:09:20.300
+the weights in the weighted sum don't matter, so the cross-entropy will also equal one bit.
+
+00:09:20.740 --> 00:09:22.220
+But now think the opposite.
+
+00:09:22.460 --> 00:09:26.013
+Assume that Q was the highly skewed distribution with a
+
+00:09:26.013 --> 00:09:29.420
+90-10 split, while P was an even distribution with a 50-50 split.
+
+00:09:29.940 --> 00:09:33.387
+Now, from Q's perspective, the much more likely event carries
+
+00:09:33.387 --> 00:09:37.160
+very little information, while the second event carries a lot of information.
+
+00:09:37.160 --> 00:09:41.917
+Therefore, according to Q, the ideal code for symbols that follow this distribution
+
+00:09:41.917 --> 00:09:46.903
+should use much less than one bit, on average across all messages,
+
+00:09:46.903 --> 00:09:52.120
+for this common symbol, compared to spending several bits on average for the other symbol.
+
+00:09:52.680 --> 00:09:56.480
+When you calculate it, the total entropy of Q is now less than one bit.
+
+00:09:57.180 --> 00:09:58.740
+But what is the status of cross-entropy now?
+
+00:09:59.100 --> 00:10:04.802
+If an optimized code for this biased distribution encounters a new reality where both cases are equally
+
+00:10:04.802 --> 00:10:10.360
+probable, then the flaw really appears, and this weighted sum becomes about 1.74 bits.
+
+00:10:10.780 --> 00:10:13.120
+If we take a step back, notice how important the order is here.
+
+00:10:13.420 --> 00:10:18.880
+When we swapped the roles of P and Q, the value of this cross-entropy changed, and that makes sense.
+
+00:10:19.000 --> 00:10:21.500
+In the formula, the roles of P and Q are very different.  And
+
+00:10:22.500 --> 00:10:25.116
+by the way, since we are only showing simple distributions for two
+
+00:10:25.116 --> 00:10:27.840
+possible outcomes, we can enjoy it a little more.
+
+00:10:28.100 --> 00:10:32.701
+Note that this distribution Q depends on only one free variable, which is the minuscule q of
+
+00:10:32.701 --> 00:10:37.160
+1, while the complementary value must be constant at 1 minus the minuscule q of 1.
+
+00:10:37.780 --> 00:10:38.900
+The same applies to P.
+
+00:10:39.220 --> 00:10:42.160
+It actually depends on only one factor, which is the minuscule p of 1. The
+
+00:10:42.620 --> 00:10:46.272
+reason we can enjoy this a little is that with this small number of
+
+00:10:46.272 --> 00:10:50.380
+factors, we can build a deeper understanding through a graph that will illustrate an important property here.
+
+00:10:50.840 --> 00:10:57.080
+Imagine that we fixed P in place and then plotted this cross-entropy expression as a function of Q.
+
+00:10:57.560 --> 00:11:02.295
+What you will notice is that this plot reaches a very clear minimum value, and more precisely,
+
+00:11:02.295 --> 00:11:06.960
+the value at which it achieves this minimum is when P and Q are identical.
+
+00:11:07.860 --> 00:11:11.420
+Based on the way we came up with the idea, this should make perfect sense.
+
+00:11:11.800 --> 00:11:14.060
+I always remember the question that cross-entropy asks.
+
+00:11:14.500 --> 00:11:19.420
+How will the encryption performance be when used in a different distribution, P?  And
+
+00:11:20.180 --> 00:11:24.160
+the efficiency of this pressure is of course at its best when the two settings are compatible.
+
+00:11:24.800 --> 00:11:28.240
+There is something very fun we can do with this drawing that helps us highlight a key point.
+
+00:11:28.240 --> 00:11:33.171
+What I will do is move the value of P, and this changes the shape of the entire drawing, and
+
+00:11:33.171 --> 00:11:37.940
+you will notice that I draw the path that the minimum value of the drawing goes to.
+
+00:11:38.420 --> 00:11:42.661
+This drawn shape: a new curve that I'm drawing in green, and let me pause for a moment and ask you:
+
+00:11:42.661 --> 00:11:44.380
+what does this new curve represent?
+
+00:11:45.720 --> 00:11:50.697
+Okay, the minimum value of this cross-entropy is the most efficient compression possible when
+
+00:11:50.697 --> 00:11:56.040
+reality is following the P distribution, and that is exactly what the P entropy is supposed to represent.
+
+00:11:56.040 --> 00:12:01.420
+Indeed, in this very simplified scenario where we're dealing with a distribution over just two possible outcomes
+
+00:12:01.420 --> 00:12:06.800
+, this green curve represents the shape of the entropy of P as a function of the minuscule p&lt;sub&gt;1&lt;/sub&gt;.
+
+00:12:08.720 --> 00:12:14.125
+This diagram highlights the single key point about cross-entropy that I want you to
+
+00:12:14.125 --> 00:12:19.605
+remember from this video: if you consider P to be a constant and Q to be the variable, then it's at its
+
+00:12:19.605 --> 00:12:25.380
+smallest possible value when Q equals P. More precisely, this smallest value is the entropy of P.
+
+00:12:25.380 --> 00:12:30.310
+Visualizing it is a bit more difficult overall, since these distributions often involve a much larger number of
+
+00:12:30.310 --> 00:12:35.240
+possible outcomes, but there's a way you can keep this fact in mind.
+
+00:12:35.940 --> 00:12:39.803
+We will take the basic drawing that we built, and we will fix P, which
+
+00:12:39.803 --> 00:12:43.420
+is the width of all the columns, and we will make the distribution Q variable.
+
+00:12:43.860 --> 00:12:48.400
+Remember that Q determines the height of all these columns, meaning the values ​​of the negative logarithm to the base 2.
+
+00:12:48.780 --> 00:12:53.812
+Again, the key point here is that this value has a minimum value, and it
+
+00:12:53.812 --> 00:12:58.980
+achieves this minimum when Q equals P, and the minimum value is the entropy of P.
+
+00:12:59.760 --> 00:13:04.143
+Before I explain why this fundamental property makes cross-entropy
+
+00:13:04.143 --> 00:13:08.589
+so suitable for training large language models, I want you to pause for a moment and consider how the
+
+00:13:08.589 --> 00:13:13.160
+opening example about compression and language trees is essentially an application of cross-entropy.
+
+00:13:13.860 --> 00:13:19.015
+Remember what the basic idea was there: if you wanted to measure how much two
+
+00:13:19.015 --> 00:13:24.720
+text documents, let's call them A and B, would take a small section from B, put it with A, and then press the result.
+
+00:13:25.320 --> 00:13:30.680
+Then compare the size of this compressed file with the size of the file you would get if you compressed A alone.
+
+00:13:31.220 --> 00:13:35.788
+And again, since the compression in the first context was often optimized for Document
+
+00:13:35.788 --> 00:13:40.480
+A patterns, calculating this difference is essentially the same question that cross-entropy asks.
+
+00:13:40.820 --> 00:13:46.400
+What will the performance of an optimized compression scheme be for a specific context when faced with another context?
+
+00:13:46.400 --> 00:13:51.471
+I'm skipping over some details here, because the specific distance scale used by the authors
+
+00:13:51.471 --> 00:13:56.200
+was more complex than that, but its essence is really this difference that I was explaining to you.
+
+00:13:56.700 --> 00:13:59.760
+But, this isn't exactly cross-entropy for many reasons.
+
+00:14:00.060 --> 00:14:03.100
+Firstly, it does not compare two different probability distributions.  It is
+
+00:14:03.540 --> 00:14:08.285
+as if he is treating a text document from a particular language as a sample of a particular distribution, and
+
+00:14:08.285 --> 00:14:13.100
+therefore this difference is somewhat similar to an empirical estimate of cross-entropy.  And
+
+00:14:13.660 --> 00:14:19.480
+even then, he couldn't give a very good estimate because gzip isn't the ideal compression that Shannon achieves.  That's
+
+00:14:19.860 --> 00:14:20.580
+very far from the truth.
+
+00:14:20.760 --> 00:14:25.137
+The algorithm behind it is a much simpler way of finding duplicates in a
+
+00:14:25.137 --> 00:14:29.720
+given text sequence and replacing later versions with pointers that refer back to earlier versions.
+
+00:14:30.240 --> 00:14:35.432
+But the author's idea was that, to the extent that this approximates cross-entropy, you can also derive a
+
+00:14:35.432 --> 00:14:40.560
+useful distance measure from it, and it allows you to do some really interesting natural language processing.
+
+00:14:41.000 --> 00:14:44.520
+This is a recurring theme in the way cross-entropy is used in practice.
+
+00:14:44.520 --> 00:14:47.908
+It appears whenever you have a feeling that you want to measure how
+
+00:14:47.908 --> 00:14:51.720
+different the patterns are in one context from the patterns in another context.
+
+00:14:52.180 --> 00:14:56.380
+Here, this means comparing language patterns to other language patterns, but this nicely brings us to
+
+00:14:56.380 --> 00:15:00.380
+our main application today, which is language model training.
+
+00:15:00.780 --> 00:15:04.936
+Here, what you want to measure is how different the model's understanding of the language is from the
+
+00:15:04.936 --> 00:15:09.580
+actual patterns of the language, at least as represented by a large set of training data.  The
+
+00:15:10.040 --> 00:15:12.817
+animation I was showing, by the way, illustrates the
+
+00:15:12.817 --> 00:15:15.860
+basic structure of the Transformer, and this is something a friend of mine made.
+
+00:15:16.260 --> 00:15:20.057
+But as we continue, I will switch to a more detailed diagram, so that I represent it simply as a
+
+00:15:20.057 --> 00:15:23.920
+black box controlled by a huge number of configurable transactions.
+
+00:15:25.040 --> 00:15:29.320
+I assume that most viewers have some prior knowledge of language models and neural networks.
+
+00:15:29.600 --> 00:15:31.720
+These are topics we have discussed before on the channel.
+
+00:15:32.200 --> 00:15:35.440
+But let me give you a very quick review of the basics you need to know.
+
+00:15:36.060 --> 00:15:40.740
+Modern language models divide the text into tokens, which are often words or parts of words.
+
+00:15:41.160 --> 00:15:47.996
+It thinks of the language model as a function, a function that takes as input any possible piece of text, considering
+
+00:15:47.996 --> 00:15:54.320
+it as a sequence of tokens, and outputs as a probability distribution over all possible tokens.
+
+00:15:54.720 --> 00:15:57.840
+This director is considered to be his prediction of what might come next.
+
+00:15:58.560 --> 00:16:02.702
+To train one of these models, you need a loss function, which is a way
+
+00:16:02.702 --> 00:16:07.120
+to measure whether the predictions it makes are generally good or bad.  A
+
+00:16:07.540 --> 00:16:11.105
+rough intuition might make you imagine the graph of the loss function as
+
+00:16:11.105 --> 00:16:14.960
+something like this, a surface where you are looking for the minimum value.
+
+00:16:15.380 --> 00:16:19.798
+But you must deal with any image like this very carefully, because this is a graph of a function that has two
+
+00:16:19.798 --> 00:16:24.521
+inputs, the variables x and y, while the real loss function
+
+00:16:24.521 --> 00:16:29.320
+takes as input billions of parameters that describe the language model.  The
+
+00:16:29.800 --> 00:16:33.480
+real picture we're supposed to look at here must exist in billions of dimensions.
+
+00:16:34.140 --> 00:16:39.767
+However, this is enough to point out the basic idea, which is that training is about modifying and adjusting
+
+00:16:39.767 --> 00:16:45.460
+these models almost automatically in order to take steps down this hill and reduce the value of this loss.  The
+
+00:16:46.060 --> 00:16:50.940
+automatic process of adjustment and modification is mainly due to gradual regression and backpropagation.
+
+00:16:51.320 --> 00:16:53.480
+I made videos about these things if you'd like more details.
+
+00:16:53.820 --> 00:16:57.589
+But the point I want to emphasize is that for you as an engineer trying
+
+00:16:57.589 --> 00:17:01.300
+to train a model, once you define a good loss function, it's almost as if you're done.
+
+00:17:01.560 --> 00:17:04.099
+The system for deep learning completes the rest from here.
+
+00:17:04.460 --> 00:17:09.477
+The loss you are referring to is for a large pile of training data, which in the context of
+
+00:17:09.477 --> 00:17:14.319
+language models consists of a very large number of text samples, often taken from the internet.  So the
+
+00:17:14.920 --> 00:17:20.861
+basic design question for you is: What mathematical function can you write to describe how well the
+
+00:17:20.861 --> 00:17:26.871
+model performs on all this data, such that reducing this function is the same as improving the
+
+00:17:26.871 --> 00:17:27.500
+model's performance?  A very nice
+
+00:17:28.440 --> 00:17:32.397
+way to think about the loss function we are using
+
+00:17:32.397 --> 00:17:36.160
+here is that it measures the average information per token from the perspective of the model.
+
+00:17:37.000 --> 00:17:37.980
+That's what I mean.
+
+00:17:37.980 --> 00:17:41.472
+For a given text segment of this data, it calculates
+
+00:17:41.472 --> 00:17:45.120
+the probability that the model gives for each new token in it.
+
+00:17:45.640 --> 00:17:50.694
+That is, for each initial subsequence of tokens, like this one, you make the model predict what
+
+00:17:50.694 --> 00:17:55.893
+will come next, and then you look at the next real token, which actually appeared in
+
+00:17:55.893 --> 00:18:01.380
+this training example, and see: what probability did the model give for the next real token?
+
+00:18:01.920 --> 00:18:06.380
+This possibility is what I will represent with the small circle diagrams located under each of these tokens.
+
+00:18:06.380 --> 00:18:12.220
+The models are specifically designed to give you all these possibilities at once.
+
+00:18:12.920 --> 00:18:16.594
+When I say that the loss is the average of the information from the model's perspective, I
+
+00:18:16.594 --> 00:18:20.400
+mean that we take the negative logarithm for all these possibilities.
+
+00:18:21.040 --> 00:18:26.320
+As we have discussed more than once so far, you can think of it as a measure of how surprising the event is.
+
+00:18:26.720 --> 00:18:31.687
+You expect that the smarter model, which is actually keeping track of what is happening, will not usually be shocked by what
+
+00:18:31.687 --> 00:18:36.461
+it sees, meaning it will give higher probabilities for the next real token, and therefore all
+
+00:18:36.461 --> 00:18:41.880
+these information values ​​will be lower, while the random or poorly trained model will be very lost.
+
+00:18:42.080 --> 00:18:45.260
+This is for everything, there's a small probability, and he'll be surprised all the time.
+
+00:18:45.920 --> 00:18:49.132
+If we go back to the negative logarithm graph that we played with
+
+00:18:49.132 --> 00:18:52.440
+last time, then choosing this loss function should be very obvious.
+
+00:18:52.860 --> 00:18:56.865
+He is essentially telling you that the model will be punished, very severely, if it gives a
+
+00:18:56.865 --> 00:19:00.870
+very low probability of the next real token, whereas if the probability is
+
+00:19:00.870 --> 00:19:04.940
+high, this prediction adds only a very small amount to the total loss.
+
+00:19:05.340 --> 00:19:10.683
+But the problem is that many functions have this same general qualitative form, so the question I
+
+00:19:10.683 --> 00:19:16.300
+want you to keep in mind now is: What makes information in particular the best choice here?
+
+00:19:16.640 --> 00:19:20.000
+What distinguishes logarithms from all other functions that have this form?
+
+00:19:21.300 --> 00:19:23.850
+There's a small detail: in machine learning, we almost always
+
+00:19:23.850 --> 00:19:26.400
+use the natural logarithm instead of the logarithm to base 2.
+
+00:19:26.840 --> 00:19:30.073
+This doesn't actually make much of a difference, because the two expressions differ only by a
+
+00:19:30.073 --> 00:19:33.420
+constant factor, so in any case, this is incorporated into something called the learning rate.
+
+00:19:33.420 --> 00:19:38.697
+The reason is simply that natural logarithms are much easier to work with when taking derivatives, and derivatives are the
+
+00:19:38.697 --> 00:19:44.220
+essential part of the step-down algorithm that is actually used to reduce the value of this loss function.
+
+00:19:45.820 --> 00:19:47.400
+In a sense, that's everything.  That's
+
+00:19:47.520 --> 00:19:49.180
+really all that's in the pre-training phase.
+
+00:19:49.520 --> 00:19:53.095
+All you do is go through each token, take the negative logarithm of
+
+00:19:53.095 --> 00:19:57.180
+the probability that the model gives it, and then take the average for each token you see.
+
+00:19:57.580 --> 00:20:02.427
+Of course, it's not just about each token in one example, but about each token in this very large training set
+
+00:20:02.427 --> 00:20:07.040
+, which you hope represents a substantial sample of the language you are trying to model.
+
+00:20:08.340 --> 00:20:09.940
+And of course, there are more details than that.
+
+00:20:10.040 --> 00:20:13.987
+I cut things out like batch assembly or specific optimizers, and running
+
+00:20:13.987 --> 00:20:18.160
+all of this on the very impressive scales used in practice is a complete engineering achievement in itself.
+
+00:20:18.520 --> 00:20:22.860
+But on an abstract level, if we were just thinking about loss functions, the subject is actually remarkably simple.
+
+00:20:23.020 --> 00:20:27.467
+It is really just the average information per token, and assuming that all deep learning mechanisms
+
+00:20:27.467 --> 00:20:32.047
+can play their part in reducing this loss, and if this loss gets close
+
+00:20:32.047 --> 00:20:36.560
+to something resembling the entropy of language, then what remains will be a very strong general predictor.  You
+
+00:20:38.020 --> 00:20:42.478
+might think that this loss function should be called something like information loss or
+
+00:20:42.478 --> 00:20:47.377
+logarithmic loss, but in reality, people call it cross-entropy loss, and this name
+
+00:20:47.377 --> 00:20:52.220
+might seem very strange at first, especially since we did not use the cross-entropy formula in the explanation at all.
+
+00:20:52.960 --> 00:20:57.869
+There is a very common way to describe this topic, but frankly it is not satisfactory. It says:
+
+00:20:57.869 --> 00:21:03.309
+We calculate the cross-entropy, but it is between the model output at a certain token, and a
+
+00:21:03.309 --> 00:21:09.080
+completely biased distribution in which all the probability mass is concentrated only on the one real token coming up.
+
+00:21:09.660 --> 00:21:13.688
+If you go back to the formula we had before, in which we take a weighted sum, using all
+
+00:21:13.688 --> 00:21:17.914
+the values ​​on the right as weights, then all the zeros will cancel out most of the things, and
+
+00:21:17.914 --> 00:21:22.240
+in the end you will only have the negative logarithm of the probability that the model gives to the next real token.
+
+00:21:22.560 --> 00:21:26.080
+But if that's all there is to it, then it would be very weak, at least from my point of view.
+
+00:21:26.380 --> 00:21:30.050
+This doesn't explain at all why we use cross-entropy in the first place.
+
+00:21:30.050 --> 00:21:33.720
+If everything just evaporates in the end like that, why don't we just be direct?
+
+00:21:34.100 --> 00:21:36.860
+Why don't we simply call it logarithmic loss, or information loss?
+
+00:21:37.860 --> 00:21:41.170
+Let me show you the explanation that I find more satisfactory, which is that we start by
+
+00:21:41.170 --> 00:21:44.480
+explaining why choosing logarithms here is not really a choice at all.
+
+00:21:44.800 --> 00:21:48.037
+Your hands are almost forced to do it, and when you see how, the formula for
+
+00:21:48.037 --> 00:21:51.480
+cross-entropy will come out in front of you very naturally.
+
+00:21:52.360 --> 00:21:57.788
+Up until now we have been focusing only on one example at a time, predicting one specific token from one text passage, and within the
+
+00:21:57.788 --> 00:22:03.154
+framework we are working with we want to convert the probability that the model gives to that token into a kind of
+
+00:22:03.154 --> 00:22:08.520
+loss, a value that tells the model how much it should feel it is wrong and how much it needs to correct itself violently.
+
+00:22:09.060 --> 00:22:13.360
+Initially, it appears that the only real constraint is that D must be a decreasing function.
+
+00:22:13.700 --> 00:22:19.720
+You want to give a high loss for small probabilities, and a low loss for probabilities closer to one.
+
+00:22:20.140 --> 00:22:22.422
+With an infinite number of functions that have
+
+00:22:22.422 --> 00:22:25.060
+this general form, what makes one of them better than the rest?
+
+00:22:25.500 --> 00:22:29.542
+Let's say that we still don't know, so whatever choice you make, we'll call it F,
+
+00:22:29.542 --> 00:22:33.740
+and see if we can find another property that we want F to have, something that might impose itself on us.
+
+00:22:34.600 --> 00:22:37.700
+Therefore, imagine an example like: My name is Dot.
+
+00:22:38.200 --> 00:22:41.363
+This is a small and common enough pattern that you will probably see
+
+00:22:41.363 --> 00:22:44.340
+many different examples of it in pre-training data.
+
+00:22:44.760 --> 00:22:47.566
+What you can imagine is that very common names appear
+
+00:22:47.566 --> 00:22:50.580
+multiple times in the data, while rare names appear less frequently.
+
+00:22:50.580 --> 00:22:56.580
+When you enter these tokens: My name is, for the model, it produces a distribution of all possible tokens
+
+00:22:56.580 --> 00:23:02.280
+that come next, so let's denote the probabilities in the distribution of the model's outputs with the letter Q.
+
+00:23:03.000 --> 00:23:06.940
+Now let me ask you: What is the total loss associated with this prediction?
+
+00:23:07.420 --> 00:23:12.379
+If you were only focusing on one case where this pattern appeared in the training data, then this loss
+
+00:23:12.379 --> 00:23:17.720
+would look like F for Q, depending on your choice of function F, whether it is a negative logarithm or something else.
+
+00:23:17.720 --> 00:23:22.140
+But the key point is that this is just one part of the total loss associated with the example.
+
+00:23:22.540 --> 00:23:28.142
+Each subsequent appearance of this name contributes the same amount, and each appearance of any other name also contributes a
+
+00:23:28.142 --> 00:23:34.260
+similar amount, except that here you are entering the probabilities that the model gives for these other names.
+
+00:23:34.620 --> 00:23:40.280
+Here I will use the letter P to represent the percentage of times a particular name appears in the training data.
+
+00:23:40.820 --> 00:23:44.831
+The average value of the loss of the model's outputs across all the examples in which
+
+00:23:44.831 --> 00:23:49.140
+this pattern appears as a weighted average, with weights of these P values.
+
+00:23:49.860 --> 00:23:52.680
+From here, you can start to predict the role of cross-entropy.
+
+00:23:53.340 --> 00:23:58.897
+If you choose for this function F to be the negative logarithm of Q, then this complete expression for the total average loss
+
+00:23:58.897 --> 00:24:04.180
+associated with the input text will indeed be exactly the definition of cross-entropy.
+
+00:24:04.780 --> 00:24:11.860
+Specifically, it is the cross-entropy of our model's outputs with respect to the statistics representing the core of the data.
+
+00:24:12.220 --> 00:24:15.580
+And remember the one essential feature in this formula that I want you to keep remembering.
+
+00:24:15.580 --> 00:24:21.140
+It reaches its lowest value precisely when all the values ​​of P and Q are equal to each other.
+
+00:24:21.620 --> 00:24:25.525
+In this context, this means that it gets smaller exactly when the distribution that the
+
+00:24:25.525 --> 00:24:29.760
+model produces is the same as the statistical distribution represented in your data.
+
+00:24:30.300 --> 00:24:33.720
+But the crucial point is that this conclusion also works in reverse.
+
+00:24:33.860 --> 00:24:40.065
+If we go back and write the value of the loss for each example using a general function F, and you say that you want the
+
+00:24:40.065 --> 00:24:46.725
+overall average loss across all examples to achieve the lowest value when the model outputs match the statistics
+
+00:24:46.725 --> 00:24:53.460
+shown in the data, then in fact there is a very nice mathematical argument that explains why F must be a logarithm.
+
+00:24:54.040 --> 00:24:57.931
+I am hesitant to take us further off course by going into details, which include something
+
+00:24:57.931 --> 00:25:01.980
+called the Lagrange multiplier, because there is a risk that we will lose sight of the big picture amid these details.
+
+00:25:02.420 --> 00:25:05.899
+I know that many of you are curious, so I will display the details on the screen for anyone who
+
+00:25:05.899 --> 00:25:09.320
+loves multivariable calculus and would like to stop and reflect.  The
+
+00:25:09.760 --> 00:25:11.780
+overall idea is really very beautiful.
+
+00:25:11.780 --> 00:25:17.476
+It is that in order to reduce our basic expression, with the condition that the sum of all q values ​​equals one,
+
+00:25:17.476 --> 00:25:23.460
+you will arrive at a problem that looks like you are looking for values ​​in which two different curves are tangent to each other.
+
+00:25:23.760 --> 00:25:28.850
+You calculate where this is by equating a pair of gradient values, and this, for
+
+00:25:28.850 --> 00:25:33.940
+our specific expressions, will end up with the condition that the derivative of our function F with respect to q
+
+00:25:33.940 --> 00:25:39.460
+must be in the form of a constant divided by q, and only logarithms have this property.
+
+00:25:39.460 --> 00:25:42.020
+Also, I'm only showing this to those who are curious.
+
+00:25:42.440 --> 00:25:44.080
+The details aren't that important.  The
+
+00:25:44.420 --> 00:25:48.824
+most important thing I want you to know is that if you want a loss function with the property that it
+
+00:25:48.824 --> 00:25:53.360
+only reaches the lowest value when the model matches the data statistics, then you have no choice.
+
+00:25:53.560 --> 00:25:55.440
+You really need to use the negative logarithm.
+
+00:25:55.700 --> 00:25:58.707
+In this case, the average loss associated with any given input text
+
+00:25:58.707 --> 00:26:01.960
+is exactly the same as the cross-entropy formula.
+
+00:26:02.960 --> 00:26:07.360
+This is another one about over-allocating to curious people and how amazing it is that this actually works when you
+
+00:26:07.360 --> 00:26:11.820
+stop and think
+about how scattered your data is.  The translation of this is below in the description... The
+
+00:26:13.320 --> 00:26:16.906
+last topic I want to touch on in this section is a different and interesting type of language model training
+
+00:26:16.906 --> 00:26:20.300
+, in which this cross-entropy formula is used much more clearly.
+
+00:26:21.100 --> 00:26:25.383
+This is a case where every training example I give a much more moderate push for the
+
+00:26:25.383 --> 00:26:29.440
+model distributions, a push that is not overly biased towards a specific real token.
+
+00:26:30.200 --> 00:26:31.160
+This is something called distillation.
+
+00:26:32.320 --> 00:26:36.889
+The idea here is that you might want to train a relatively small model, with the
+
+00:26:36.889 --> 00:26:41.240
+goal of bringing it closer to the performance of a larger model, which is supposed to be much smarter.
+
+00:26:41.900 --> 00:26:45.920
+This happens all the time, because many times after you achieve the performance
+
+00:26:45.920 --> 00:26:49.940
+you want by amplifying all your transactions, what you really want is to be
+
+00:26:49.940 --> 00:26:54.260
+able to achieve the same performance with something much smaller and much more efficient in terms of inference.
+
+00:26:54.940 --> 00:26:58.460
+The idea is that when you have the larger model, you have the ability to do
+
+00:26:58.460 --> 00:27:01.980
+something much more efficient than the normal pre-training of that smaller model.
+
+00:27:02.340 --> 00:27:06.424
+What you do is look at a large amount of data, and as before, with each
+
+00:27:06.424 --> 00:27:10.340
+new token, you think about predicting the micro-model of the one that will come next, i.e., the complete distribution.
+
+00:27:11.040 --> 00:27:15.600
+But now, instead of just comparing it to the real token that comes next in the data,
+
+00:27:15.600 --> 00:27:20.660
+you compare it to the prediction of the larger model, that is, its complete distribution across all tokens at the same point.
+
+00:27:21.120 --> 00:27:24.768
+The loss at this token is defined as the cross-entropy of the
+
+00:27:24.768 --> 00:27:28.160
+micro-model distribution relative to the macro-model distribution.  And
+
+00:27:28.740 --> 00:27:33.601
+when you think about it, this gives you something much, much richer than regular pre-training, because
+
+00:27:33.601 --> 00:27:38.580
+pre-training gives the full weight to only one real token next, which is simply right there.
+
+00:27:39.040 --> 00:27:42.686
+As an analogy, this is like the difference between trying to learn chess just by
+
+00:27:42.686 --> 00:27:46.331
+watching a game, and having someone better than you explain to you all the
+
+00:27:46.331 --> 00:27:50.220
+good moves possible and how much weight they would give to each one in each new round.
+
+00:27:51.840 --> 00:27:57.625
+If we go back to the example of my name being a dot, instead of needing to look at thousands or millions of examples
+
+00:27:57.625 --> 00:28:03.411
+in the data before your loss represents cross-entropy against a reasonable distribution of
+
+00:28:03.411 --> 00:28:08.860
+possible names, you can get the same effect from just one example, when you compare it to the prediction of a good model.
+
+00:28:10.720 --> 00:28:14.440
+I think this is a good time for us to broaden our perspective and review everything we have built.
+
+00:28:14.840 --> 00:28:19.274
+In the first text, and in the context of pressure, cross-entropy appeared very naturally
+
+00:28:19.274 --> 00:28:23.900
+once we asked how well a pressure scheme adjusted for a particular situation performs in another situation.  The
+
+00:28:24.760 --> 00:28:28.833
+simple surprise is that this idea turned out to be much more useful, as a way
+
+00:28:28.833 --> 00:28:33.020
+to measure how different the patterns in one situation are from the patterns in another situation.
+
+00:28:33.420 --> 00:28:36.900
+This is what makes it a very common tool as a loss function in modern machine learning.
+
+00:28:37.520 --> 00:28:41.310
+Despite all this, in the way we have presented the topic so far, the way the formula appears in the
+
+00:28:41.310 --> 00:28:45.100
+second text, for us, feels very different from the way it appears in the first text.
+
+00:28:45.400 --> 00:28:47.360
+It was basically unrelated to the pressure.
+
+00:28:47.660 --> 00:28:51.700
+Logic actually comes from a completely different part of mathematics, namely constrained optimization.
+
+00:28:52.200 --> 00:28:56.680
+But I wouldn't have put these two topics in the same video if there wasn't a closer connection between them.
+
+00:28:56.680 --> 00:29:01.087
+In the same way that every time you see pi, even when it appears to have no relation to the circles, there is
+
+00:29:01.087 --> 00:29:05.155
+always a connection to the circles hidden there, I think that every time you see
+
+00:29:05.155 --> 00:29:09.280
+cross-entropy appear, there is a way you can relate it to pressure.
+
+00:29:10.300 --> 00:29:15.361
+In the case of language models, we actually paved the way for this method a bit when we described the
+
+00:29:15.361 --> 00:29:20.580
+loss function as the average information per token, from the model's perspective.  The
+
+00:29:21.640 --> 00:29:27.240
+next step from here is for us to explain how we can turn a general predictor into a compressor.
+
+00:29:27.660 --> 00:29:32.280
+For example, we convert a language model, like this prediction machine, into a language compressor.
+
+00:29:32.640 --> 00:29:37.476
+More precisely, a compressor in which the number of bits used to represent a piece of text is
+
+00:29:37.476 --> 00:29:42.160
+approximately close to the informational content of that text, from the perspective of the model.
+
+00:29:42.600 --> 00:29:44.620
+Honestly, it's quite surprising that this is even possible.
+
+00:29:44.980 --> 00:29:48.252
+It contains a very beautiful and visual compression algorithm that explains
+
+00:29:48.252 --> 00:29:51.720
+exactly how we do this, and you and I will delve into it in the next part.
+
+00:29:51.940 --> 00:29:56.500
+Once you understand this, it will be clear that using cross-entropy loss is
+
+00:29:56.500 --> 00:30:00.720
+essentially equivalent to training the model to be the best possible text compressor.
+
+00:30:01.320 --> 00:30:05.635
+This in turn gives us an excellent point to pause at, look at the whole picture, and
+
+00:30:05.635 --> 00:30:10.020
+confront this thought-provoking statement directly: Pressure is intelligence.
+
+00:30:12.100 --> 00:30:17.648
+I really want to add one last note about this video, because it would be a shame if we didn't at least quickly explain a
+
+00:30:17.648 --> 00:30:23.260
+related concept called KL divergence, which you'll also see scattered all the time in machine learning papers.
+
+00:30:23.520 --> 00:30:27.540
+Before I get into this, I want to make a very quick note about 3b1b Talent,
+
+00:30:27.540 --> 00:30:31.560
+because there is indeed a puzzle on this page that has a direct relation to KL spacing.
+
+00:30:32.160 --> 00:30:37.694
+To clarify, this is more like a virtual job fair that I put together this year. The idea is to have a group
+
+00:30:37.694 --> 00:30:43.023
+of partner organizations that are exciting places to work, and are also excited to hire people like you
+
+00:30:43.023 --> 00:30:48.420
+, people who watch videos about things like the relationship between stress and intelligence.
+
+00:30:48.800 --> 00:30:52.207
+One of the most important features of this page is a collection of interviews I conducted with
+
+00:30:52.207 --> 00:30:55.561
+different teams, which I honestly think is a much better way to get to know the
+
+00:30:55.561 --> 00:30:58.860
+company culture than just trying to read a general job page.
+
+00:30:59.160 --> 00:31:03.536
+But you will also find that many companies there have set challenges specifically for
+
+00:31:03.536 --> 00:31:08.480
+this audience, and you will often be required to mention your solution in the application.
+
+00:31:08.880 --> 00:31:12.914
+This was never planned, but by chance, the challenge that one
+
+00:31:12.914 --> 00:31:16.880
+of these companies, Dopple, put there uses the KL spacing formula.
+
+00:31:17.380 --> 00:31:20.966
+They didn't know I was planning this video, so you can consider this a nice proof
+
+00:31:20.966 --> 00:31:24.780
+that the math I'm teaching you here really does show up in the real world.
+
+00:31:25.140 --> 00:31:29.660
+This is just one example, but you can find a number of other exciting places
+
+00:31:29.660 --> 00:31:34.180
+to work, along with fun puzzles and challenges to try, at 3b1b.co/talent.
+
+00:31:35.300 --> 00:31:37.080
+Okay, so what is KL spacing?  Do
+
+00:31:37.680 --> 00:31:41.440
+you remember the basic property of cross-entropy that I want you to leave here remembering?  It
+
+00:31:41.740 --> 00:31:45.706
+takes its lowest value when p and q are equal,
+
+00:31:45.706 --> 00:31:48.680
+and this minimum value is equal to the entropy of p.
+
+00:31:49.140 --> 00:31:54.260
+This makes it perfectly natural for us to want to give a name that describes the difference between these two values.
+
+00:31:54.740 --> 00:32:01.460
+In fact, this difference has its own name: the Kaulbach-Leibler divergence, which is usually abbreviated to the KL divergence.  In
+
+00:32:02.040 --> 00:32:05.747
+compression terms, you can think of it as describing how many bits per
+
+00:32:05.747 --> 00:32:09.380
+symbol you waste when you use poorly configured encoding.
+
+00:32:10.020 --> 00:32:13.660
+For example, in the case of our robot, if you take the average number of bits per
+
+00:32:13.660 --> 00:32:17.238
+symbol in the unoptimized state and subtract from it the average number of bits per
+
+00:32:17.238 --> 00:32:21.060
+symbol in the optimized state, this difference will give you the KL spacing between the two distributions.
+
+00:32:22.000 --> 00:32:24.260
+He is specifically telling you how wasteful you are.
+
+00:32:24.860 --> 00:32:29.620
+In the context of machine learning, KL spacing functions as a kind of distance measure between distributions.  It is
+
+00:32:30.060 --> 00:32:33.580
+zero when the two are the same, but it increases as they differ from each other.
+
+00:32:33.940 --> 00:32:36.940
+But it's not exactly a difference, because it's not symmetrical.  The
+
+00:32:37.200 --> 00:32:42.260
+KL spacing of q with respect to p is not the same as the p spacing with respect to q.
+
+00:32:42.620 --> 00:32:46.780
+To conclude today, I want to leave you with three things to reflect on related to this expression.  The
+
+00:32:47.160 --> 00:32:51.318
+first one is easy, which is that when you see it in practical application, it often comes out in
+
+00:32:51.318 --> 00:32:55.420
+this more concise form, and I just want you to make sure for yourself that these two expressions are really the same thing.  The
+
+00:32:55.760 --> 00:32:58.536
+abbreviated formula hides the fact that it is essentially just a difference between
+
+00:32:58.536 --> 00:33:01.260
+cross-entropy and entropy, but it is more abbreviated.
+
+00:33:01.880 --> 00:33:05.540
+Secondly, I was showing this diagram, which is a version of our cross-entropy diagram.  I
+
+00:33:05.820 --> 00:33:10.600
+want to see if you can take a moment and convince yourself in what sense this diagram represents our expression.
+
+00:33:11.240 --> 00:33:14.793
+Thirdly, I said that when you distill a large model to a smaller model,
+
+00:33:14.793 --> 00:33:18.620
+you use the cross-entropy between their distributions as a loss function.
+
+00:33:19.040 --> 00:33:22.660
+I want you to ask yourself: What would happen if you used KL spacing instead?
+
+00:33:23.200 --> 00:33:27.800
+Ultimately, if KL spacing were similar to a distance scale, would that be a more natural choice?
+

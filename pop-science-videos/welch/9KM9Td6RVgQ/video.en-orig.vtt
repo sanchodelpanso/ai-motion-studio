@@ -1,0 +1,1016 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.040 --> 00:00:02.669 align:start position:0%
+ 
+so<00:00:01.280><c> far</c><00:00:01.480><c> we've</c><00:00:01.640><c> built</c><00:00:01.800><c> a</c><00:00:01.880><c> neural</c><00:00:02.159><c> network</c><00:00:02.480><c> in</c>
+
+00:00:02.669 --> 00:00:02.679 align:start position:0%
+so far we've built a neural network in
+ 
+
+00:00:02.679 --> 00:00:05.110 align:start position:0%
+so far we've built a neural network in
+Python<00:00:03.679><c> computed</c><00:00:04.120><c> a</c><00:00:04.279><c> cost</c><00:00:04.560><c> function</c><00:00:04.839><c> to</c><00:00:05.000><c> let</c>
+
+00:00:05.110 --> 00:00:05.120 align:start position:0%
+Python computed a cost function to let
+ 
+
+00:00:05.120 --> 00:00:06.630 align:start position:0%
+Python computed a cost function to let
+us<00:00:05.240><c> know</c><00:00:05.520><c> how</c><00:00:05.720><c> well</c><00:00:05.879><c> our</c><00:00:06.040><c> network</c><00:00:06.359><c> is</c>
+
+00:00:06.630 --> 00:00:06.640 align:start position:0%
+us know how well our network is
+ 
+
+00:00:06.640 --> 00:00:09.030 align:start position:0%
+us know how well our network is
+performing<00:00:07.640><c> computed</c><00:00:08.080><c> the</c><00:00:08.280><c> gradient</c><00:00:08.719><c> of</c><00:00:08.840><c> our</c>
+
+00:00:09.030 --> 00:00:09.040 align:start position:0%
+performing computed the gradient of our
+ 
+
+00:00:09.040 --> 00:00:10.470 align:start position:0%
+performing computed the gradient of our
+cost<00:00:09.320><c> function</c><00:00:09.679><c> so</c><00:00:09.840><c> we</c><00:00:09.920><c> can</c><00:00:10.040><c> train</c><00:00:10.280><c> our</c>
+
+00:00:10.470 --> 00:00:10.480 align:start position:0%
+cost function so we can train our
+ 
+
+00:00:10.480 --> 00:00:12.870 align:start position:0%
+cost function so we can train our
+Network<00:00:11.440><c> and</c><00:00:11.679><c> last</c><00:00:11.920><c> time</c><00:00:12.080><c> we</c><00:00:12.240><c> numerically</c>
+
+00:00:12.870 --> 00:00:12.880 align:start position:0%
+Network and last time we numerically
+ 
+
+00:00:12.880 --> 00:00:14.470 align:start position:0%
+Network and last time we numerically
+validated<00:00:13.320><c> our</c><00:00:13.480><c> gradient</c>
+
+00:00:14.470 --> 00:00:14.480 align:start position:0%
+validated our gradient
+ 
+
+00:00:14.480 --> 00:00:16.790 align:start position:0%
+validated our gradient
+computations<00:00:15.480><c> after</c><00:00:15.719><c> all</c><00:00:16.000><c> that</c><00:00:16.199><c> work</c><00:00:16.520><c> it's</c>
+
+00:00:16.790 --> 00:00:16.800 align:start position:0%
+computations after all that work it's
+ 
+
+00:00:16.800 --> 00:00:19.550 align:start position:0%
+computations after all that work it's
+finally<00:00:17.199><c> time</c><00:00:17.400><c> to</c><00:00:17.640><c> train</c><00:00:18.000><c> our</c><00:00:18.160><c> neural</c>
+
+00:00:19.550 --> 00:00:19.560 align:start position:0%
+finally time to train our neural
+ 
+
+00:00:19.560 --> 00:00:21.990 align:start position:0%
+finally time to train our neural
+network<00:00:20.560><c> back</c><00:00:20.720><c> in</c><00:00:20.920><c> part</c><00:00:21.119><c> three</c><00:00:21.400><c> we</c><00:00:21.560><c> decided</c><00:00:21.880><c> to</c>
+
+00:00:21.990 --> 00:00:22.000 align:start position:0%
+network back in part three we decided to
+ 
+
+00:00:22.000 --> 00:00:24.750 align:start position:0%
+network back in part three we decided to
+train<00:00:22.240><c> our</c><00:00:22.359><c> network</c><00:00:22.680><c> using</c><00:00:23.039><c> gradient</c><00:00:23.760><c> descent</c>
+
+00:00:24.750 --> 00:00:24.760 align:start position:0%
+train our network using gradient descent
+ 
+
+00:00:24.760 --> 00:00:26.589 align:start position:0%
+train our network using gradient descent
+while<00:00:24.960><c> gradient</c><00:00:25.359><c> descent</c><00:00:25.720><c> is</c><00:00:25.960><c> conceptually</c>
+
+00:00:26.589 --> 00:00:26.599 align:start position:0%
+while gradient descent is conceptually
+ 
+
+00:00:26.599 --> 00:00:27.950 align:start position:0%
+while gradient descent is conceptually
+pretty<00:00:26.840><c> straightforward</c><00:00:27.800><c> its</c>
+
+00:00:27.950 --> 00:00:27.960 align:start position:0%
+pretty straightforward its
+ 
+
+00:00:27.960 --> 00:00:29.630 align:start position:0%
+pretty straightforward its
+implementation<00:00:28.720><c> can</c><00:00:28.960><c> actually</c><00:00:29.240><c> be</c><00:00:29.439><c> quite</c>
+
+00:00:29.630 --> 00:00:29.640 align:start position:0%
+implementation can actually be quite
+ 
+
+00:00:29.640 --> 00:00:31.109 align:start position:0%
+implementation can actually be quite
+complete
+
+00:00:31.109 --> 00:00:31.119 align:start position:0%
+complete
+ 
+
+00:00:31.119 --> 00:00:33.190 align:start position:0%
+complete
+especially<00:00:31.679><c> as</c><00:00:31.800><c> we</c><00:00:32.000><c> increase</c><00:00:32.439><c> the</c><00:00:32.680><c> size</c><00:00:33.040><c> and</c>
+
+00:00:33.190 --> 00:00:33.200 align:start position:0%
+especially as we increase the size and
+ 
+
+00:00:33.200 --> 00:00:34.950 align:start position:0%
+especially as we increase the size and
+number<00:00:33.399><c> of</c><00:00:33.600><c> layers</c><00:00:33.920><c> in</c><00:00:34.040><c> our</c>
+
+00:00:34.950 --> 00:00:34.960 align:start position:0%
+number of layers in our
+ 
+
+00:00:34.960 --> 00:00:37.670 align:start position:0%
+number of layers in our
+network<00:00:35.960><c> if</c><00:00:36.079><c> we</c><00:00:36.320><c> just</c><00:00:36.559><c> March</c><00:00:36.920><c> downhill</c><00:00:37.480><c> with</c>
+
+00:00:37.670 --> 00:00:37.680 align:start position:0%
+network if we just March downhill with
+ 
+
+00:00:37.680 --> 00:00:40.350 align:start position:0%
+network if we just March downhill with
+consistent<00:00:38.239><c> step</c><00:00:38.559><c> sizes</c><00:00:39.440><c> we</c><00:00:39.559><c> may</c><00:00:39.760><c> get</c><00:00:40.000><c> stuck</c>
+
+00:00:40.350 --> 00:00:40.360 align:start position:0%
+consistent step sizes we may get stuck
+ 
+
+00:00:40.360 --> 00:00:42.910 align:start position:0%
+consistent step sizes we may get stuck
+in<00:00:40.480><c> a</c><00:00:40.640><c> local</c><00:00:40.960><c> minimum</c><00:00:41.320><c> or</c><00:00:41.480><c> flat</c><00:00:41.840><c> spot</c><00:00:42.640><c> we</c><00:00:42.760><c> may</c>
+
+00:00:42.910 --> 00:00:42.920 align:start position:0%
+in a local minimum or flat spot we may
+ 
+
+00:00:42.920 --> 00:00:44.670 align:start position:0%
+in a local minimum or flat spot we may
+move<00:00:43.200><c> too</c><00:00:43.440><c> slowly</c><00:00:43.840><c> and</c><00:00:44.000><c> never</c><00:00:44.239><c> reach</c><00:00:44.480><c> our</c>
+
+00:00:44.670 --> 00:00:44.680 align:start position:0%
+move too slowly and never reach our
+ 
+
+00:00:44.680 --> 00:00:47.029 align:start position:0%
+move too slowly and never reach our
+minimum<00:00:45.360><c> or</c><00:00:45.760><c> we</c><00:00:45.879><c> may</c><00:00:46.079><c> move</c><00:00:46.280><c> too</c><00:00:46.520><c> quickly</c><00:00:46.840><c> and</c>
+
+00:00:47.029 --> 00:00:47.039 align:start position:0%
+minimum or we may move too quickly and
+ 
+
+00:00:47.039 --> 00:00:49.869 align:start position:0%
+minimum or we may move too quickly and
+bounce<00:00:47.480><c> out</c><00:00:47.640><c> of</c><00:00:47.800><c> our</c><00:00:48.199><c> minimum</c><00:00:49.199><c> and</c><00:00:49.399><c> remember</c>
+
+00:00:49.869 --> 00:00:49.879 align:start position:0%
+bounce out of our minimum and remember
+ 
+
+00:00:49.879 --> 00:00:51.910 align:start position:0%
+bounce out of our minimum and remember
+all<00:00:50.079><c> this</c><00:00:50.280><c> must</c><00:00:50.559><c> happen</c><00:00:50.800><c> in</c><00:00:51.039><c> high</c><00:00:51.320><c> dimensional</c>
+
+00:00:51.910 --> 00:00:51.920 align:start position:0%
+all this must happen in high dimensional
+ 
+
+00:00:51.920 --> 00:00:55.270 align:start position:0%
+all this must happen in high dimensional
+space<00:00:52.840><c> making</c><00:00:53.199><c> things</c><00:00:53.480><c> significant</c><00:00:54.199><c> more</c>
+
+00:00:55.270 --> 00:00:55.280 align:start position:0%
+space making things significant more
+ 
+
+00:00:55.280 --> 00:00:57.270 align:start position:0%
+space making things significant more
+complex<00:00:56.280><c> gradient</c><00:00:56.680><c> descent</c><00:00:57.039><c> is</c><00:00:57.120><c> a</c>
+
+00:00:57.270 --> 00:00:57.280 align:start position:0%
+complex gradient descent is a
+ 
+
+00:00:57.280 --> 00:00:59.150 align:start position:0%
+complex gradient descent is a
+wonderfully<00:00:57.760><c> clever</c><00:00:58.079><c> method</c><00:00:58.519><c> but</c><00:00:58.719><c> provides</c>
+
+00:00:59.150 --> 00:00:59.160 align:start position:0%
+wonderfully clever method but provides
+ 
+
+00:00:59.160 --> 00:01:01.229 align:start position:0%
+wonderfully clever method but provides
+no<00:00:59.440><c> guarantee</c><00:01:00.199><c> that</c><00:01:00.320><c> we</c><00:01:00.399><c> will</c><00:01:00.519><c> converge</c><00:01:00.920><c> to</c><00:01:01.039><c> a</c>
+
+00:01:01.229 --> 00:01:01.239 align:start position:0%
+no guarantee that we will converge to a
+ 
+
+00:01:01.239 --> 00:01:03.389 align:start position:0%
+no guarantee that we will converge to a
+good<00:01:01.480><c> solution</c><00:01:02.399><c> that</c><00:01:02.519><c> we</c><00:01:02.600><c> will</c><00:01:02.760><c> converge</c><00:01:03.120><c> to</c><00:01:03.280><c> a</c>
+
+00:01:03.389 --> 00:01:03.399 align:start position:0%
+good solution that we will converge to a
+ 
+
+00:01:03.399 --> 00:01:05.750 align:start position:0%
+good solution that we will converge to a
+solution<00:01:03.719><c> in</c><00:01:03.840><c> a</c><00:01:03.960><c> certain</c><00:01:04.239><c> amount</c><00:01:04.400><c> of</c><00:01:04.640><c> time</c><00:01:05.479><c> or</c>
+
+00:01:05.750 --> 00:01:05.760 align:start position:0%
+solution in a certain amount of time or
+ 
+
+00:01:05.760 --> 00:01:08.270 align:start position:0%
+solution in a certain amount of time or
+that<00:01:05.880><c> we</c><00:01:05.960><c> will</c><00:01:06.119><c> converge</c><00:01:06.479><c> to</c><00:01:06.600><c> a</c><00:01:06.720><c> solution</c><00:01:07.080><c> at</c>
+
+00:01:08.270 --> 00:01:08.280 align:start position:0%
+that we will converge to a solution at
+ 
+
+00:01:08.280 --> 00:01:11.429 align:start position:0%
+that we will converge to a solution at
+all<00:01:09.280><c> the</c><00:01:09.479><c> good</c><00:01:09.799><c> and</c><00:01:10.119><c> bad</c><00:01:10.360><c> news</c><00:01:10.720><c> here</c><00:01:11.119><c> is</c><00:01:11.240><c> that</c>
+
+00:01:11.429 --> 00:01:11.439 align:start position:0%
+all the good and bad news here is that
+ 
+
+00:01:11.439 --> 00:01:13.230 align:start position:0%
+all the good and bad news here is that
+this<00:01:11.680><c> problem</c><00:01:11.920><c> is</c><00:01:12.159><c> not</c><00:01:12.400><c> unique</c><00:01:12.759><c> to</c><00:01:12.920><c> neural</c>
+
+00:01:13.230 --> 00:01:13.240 align:start position:0%
+this problem is not unique to neural
+ 
+
+00:01:13.240 --> 00:01:15.429 align:start position:0%
+this problem is not unique to neural
+networks<00:01:14.119><c> there's</c><00:01:14.320><c> an</c><00:01:14.520><c> entire</c><00:01:14.960><c> field</c>
+
+00:01:15.429 --> 00:01:15.439 align:start position:0%
+networks there's an entire field
+ 
+
+00:01:15.439 --> 00:01:16.830 align:start position:0%
+networks there's an entire field
+dedicated<00:01:15.960><c> to</c><00:01:16.080><c> finding</c><00:01:16.400><c> the</c><00:01:16.560><c> best</c>
+
+00:01:16.830 --> 00:01:16.840 align:start position:0%
+dedicated to finding the best
+ 
+
+00:01:16.840 --> 00:01:19.230 align:start position:0%
+dedicated to finding the best
+combination<00:01:17.320><c> of</c><00:01:17.520><c> inputs</c><00:01:18.320><c> to</c><00:01:18.520><c> minimize</c><00:01:19.040><c> the</c>
+
+00:01:19.230 --> 00:01:19.240 align:start position:0%
+combination of inputs to minimize the
+ 
+
+00:01:19.240 --> 00:01:21.510 align:start position:0%
+combination of inputs to minimize the
+output<00:01:19.720><c> of</c><00:01:19.840><c> an</c><00:01:20.000><c> objective</c><00:01:20.439><c> function</c><00:01:21.400><c> the</c>
+
+00:01:21.510 --> 00:01:21.520 align:start position:0%
+output of an objective function the
+ 
+
+00:01:21.520 --> 00:01:23.550 align:start position:0%
+output of an objective function the
+field<00:01:21.799><c> of</c><00:01:22.040><c> mathematical</c>
+
+00:01:23.550 --> 00:01:23.560 align:start position:0%
+field of mathematical
+ 
+
+00:01:23.560 --> 00:01:25.670 align:start position:0%
+field of mathematical
+optimization<00:01:24.560><c> the</c><00:01:24.759><c> bad</c><00:01:25.000><c> news</c><00:01:25.320><c> is</c><00:01:25.479><c> that</c>
+
+00:01:25.670 --> 00:01:25.680 align:start position:0%
+optimization the bad news is that
+ 
+
+00:01:25.680 --> 00:01:27.830 align:start position:0%
+optimization the bad news is that
+optimization<00:01:26.320><c> can</c><00:01:26.439><c> be</c><00:01:26.600><c> a</c><00:01:26.720><c> bit</c><00:01:26.920><c> overwhelming</c>
+
+00:01:27.830 --> 00:01:27.840 align:start position:0%
+optimization can be a bit overwhelming
+ 
+
+00:01:27.840 --> 00:01:29.310 align:start position:0%
+optimization can be a bit overwhelming
+there<00:01:27.960><c> are</c><00:01:28.159><c> many</c><00:01:28.400><c> different</c><00:01:28.720><c> techniques</c><00:01:29.159><c> that</c>
+
+00:01:29.310 --> 00:01:29.320 align:start position:0%
+there are many different techniques that
+ 
+
+00:01:29.320 --> 00:01:31.710 align:start position:0%
+there are many different techniques that
+could<00:01:29.479><c> apply</c><00:01:29.759><c> to</c><00:01:29.880><c> to</c><00:01:30.040><c> our</c><00:01:30.439><c> problem</c><00:01:31.439><c> part</c><00:01:31.600><c> of</c>
+
+00:01:31.710 --> 00:01:31.720 align:start position:0%
+could apply to to our problem part of
+ 
+
+00:01:31.720 --> 00:01:33.630 align:start position:0%
+could apply to to our problem part of
+what<00:01:31.880><c> makes</c><00:01:32.159><c> optimization</c><00:01:32.840><c> challenging</c><00:01:33.479><c> is</c>
+
+00:01:33.630 --> 00:01:33.640 align:start position:0%
+what makes optimization challenging is
+ 
+
+00:01:33.640 --> 00:01:35.950 align:start position:0%
+what makes optimization challenging is
+the<00:01:33.799><c> broad</c><00:01:34.200><c> range</c><00:01:34.520><c> of</c><00:01:34.720><c> approaches</c><00:01:35.200><c> covered</c>
+
+00:01:35.950 --> 00:01:35.960 align:start position:0%
+the broad range of approaches covered
+ 
+
+00:01:35.960 --> 00:01:38.190 align:start position:0%
+the broad range of approaches covered
+from<00:01:36.159><c> very</c><00:01:36.479><c> rigorous</c><00:01:37.079><c> theoretical</c><00:01:37.640><c> methods</c>
+
+00:01:38.190 --> 00:01:38.200 align:start position:0%
+from very rigorous theoretical methods
+ 
+
+00:01:38.200 --> 00:01:40.670 align:start position:0%
+from very rigorous theoretical methods
+to<00:01:38.439><c> Hands-On</c><00:01:39.079><c> more</c><00:01:39.360><c> heuristics</c><00:01:39.960><c> driven</c>
+
+00:01:40.670 --> 00:01:40.680 align:start position:0%
+to Hands-On more heuristics driven
+ 
+
+00:01:40.680 --> 00:01:43.950 align:start position:0%
+to Hands-On more heuristics driven
+methods<00:01:41.680><c> Yan</c><00:01:42.000><c> laon's</c><00:01:42.520><c> 1998</c><00:01:43.360><c> publication</c>
+
+00:01:43.950 --> 00:01:43.960 align:start position:0%
+methods Yan laon's 1998 publication
+ 
+
+00:01:43.960 --> 00:01:45.510 align:start position:0%
+methods Yan laon's 1998 publication
+efficient<00:01:44.399><c> back</c><00:01:44.719><c> propop</c><00:01:45.040><c> presents</c><00:01:45.320><c> an</c>
+
+00:01:45.510 --> 00:01:45.520 align:start position:0%
+efficient back propop presents an
+ 
+
+00:01:45.520 --> 00:01:47.469 align:start position:0%
+efficient back propop presents an
+excellent<00:01:45.960><c> review</c><00:01:46.280><c> of</c><00:01:46.520><c> various</c><00:01:46.840><c> optimization</c>
+
+00:01:47.469 --> 00:01:47.479 align:start position:0%
+excellent review of various optimization
+ 
+
+00:01:47.479 --> 00:01:49.670 align:start position:0%
+excellent review of various optimization
+techniques<00:01:48.040><c> as</c><00:01:48.240><c> applied</c><00:01:48.560><c> to</c><00:01:48.680><c> neural</c>
+
+00:01:49.670 --> 00:01:49.680 align:start position:0%
+techniques as applied to neural
+ 
+
+00:01:49.680 --> 00:01:52.069 align:start position:0%
+techniques as applied to neural
+networks<00:01:50.680><c> here</c><00:01:50.799><c> we're</c><00:01:51.000><c> going</c><00:01:51.159><c> to</c><00:01:51.320><c> use</c><00:01:51.560><c> a</c><00:01:51.719><c> more</c>
+
+00:01:52.069 --> 00:01:52.079 align:start position:0%
+networks here we're going to use a more
+ 
+
+00:01:52.079 --> 00:01:53.709 align:start position:0%
+networks here we're going to use a more
+sophisticated<00:01:52.880><c> variant</c><00:01:53.200><c> on</c><00:01:53.360><c> gradient</c>
+
+00:01:53.709 --> 00:01:53.719 align:start position:0%
+sophisticated variant on gradient
+ 
+
+00:01:53.719 --> 00:01:56.270 align:start position:0%
+sophisticated variant on gradient
+descent<00:01:54.399><c> the</c><00:01:54.600><c> popular</c><00:01:55.040><c> Bren</c><00:01:55.479><c> Fletcher</c><00:01:56.000><c> gold</c>
+
+00:01:56.270 --> 00:01:56.280 align:start position:0%
+descent the popular Bren Fletcher gold
+ 
+
+00:01:56.280 --> 00:01:58.830 align:start position:0%
+descent the popular Bren Fletcher gold
+farb<00:01:56.560><c> shano</c><00:01:57.039><c> numerical</c><00:01:57.600><c> optimization</c>
+
+00:01:58.830 --> 00:01:58.840 align:start position:0%
+farb shano numerical optimization
+ 
+
+00:01:58.840 --> 00:02:01.990 align:start position:0%
+farb shano numerical optimization
+algorithm<00:02:00.000><c> the</c><00:02:00.159><c> bfgs</c><00:02:00.880><c> algorithm</c><00:02:01.439><c> overcomes</c>
+
+00:02:01.990 --> 00:02:02.000 align:start position:0%
+algorithm the bfgs algorithm overcomes
+ 
+
+00:02:02.000 --> 00:02:03.510 align:start position:0%
+algorithm the bfgs algorithm overcomes
+some<00:02:02.119><c> of</c><00:02:02.240><c> the</c><00:02:02.360><c> limitations</c><00:02:03.039><c> of</c><00:02:03.200><c> plain</c>
+
+00:02:03.510 --> 00:02:03.520 align:start position:0%
+some of the limitations of plain
+ 
+
+00:02:03.520 --> 00:02:05.270 align:start position:0%
+some of the limitations of plain
+gradient<00:02:03.920><c> descent</c><00:02:04.439><c> by</c><00:02:04.600><c> estimating</c><00:02:05.119><c> the</c>
+
+00:02:05.270 --> 00:02:05.280 align:start position:0%
+gradient descent by estimating the
+ 
+
+00:02:05.280 --> 00:02:07.469 align:start position:0%
+gradient descent by estimating the
+second<00:02:05.600><c> derivative</c><00:02:06.079><c> or</c><00:02:06.439><c> curvature</c><00:02:07.200><c> of</c><00:02:07.320><c> the</c>
+
+00:02:07.469 --> 00:02:07.479 align:start position:0%
+second derivative or curvature of the
+ 
+
+00:02:07.479 --> 00:02:09.949 align:start position:0%
+second derivative or curvature of the
+cost<00:02:07.759><c> function</c><00:02:08.160><c> surface</c><00:02:09.160><c> and</c><00:02:09.319><c> using</c><00:02:09.759><c> this</c>
+
+00:02:09.949 --> 00:02:09.959 align:start position:0%
+cost function surface and using this
+ 
+
+00:02:09.959 --> 00:02:11.550 align:start position:0%
+cost function surface and using this
+information<00:02:10.440><c> to</c><00:02:10.599><c> make</c><00:02:10.800><c> more</c><00:02:11.080><c> informed</c>
+
+00:02:11.550 --> 00:02:11.560 align:start position:0%
+information to make more informed
+ 
+
+00:02:11.560 --> 00:02:12.750 align:start position:0%
+information to make more informed
+movements
+
+00:02:12.750 --> 00:02:12.760 align:start position:0%
+movements
+ 
+
+00:02:12.760 --> 00:02:15.430 align:start position:0%
+movements
+downhill<00:02:13.760><c> bfgs</c><00:02:14.519><c> will</c><00:02:14.720><c> allow</c><00:02:14.959><c> us</c><00:02:15.040><c> to</c><00:02:15.200><c> find</c>
+
+00:02:15.430 --> 00:02:15.440 align:start position:0%
+downhill bfgs will allow us to find
+ 
+
+00:02:15.440 --> 00:02:18.710 align:start position:0%
+downhill bfgs will allow us to find
+Solutions<00:02:16.000><c> more</c><00:02:16.280><c> often</c><00:02:16.879><c> and</c><00:02:17.080><c> more</c><00:02:17.720><c> quickly</c>
+
+00:02:18.710 --> 00:02:18.720 align:start position:0%
+Solutions more often and more quickly
+ 
+
+00:02:18.720 --> 00:02:21.150 align:start position:0%
+Solutions more often and more quickly
+we'll<00:02:18.959><c> use</c><00:02:19.280><c> the</c><00:02:19.440><c> bfgs</c><00:02:20.120><c> implementation</c><00:02:20.879><c> built</c>
+
+00:02:21.150 --> 00:02:21.160 align:start position:0%
+we'll use the bfgs implementation built
+ 
+
+00:02:21.160 --> 00:02:23.949 align:start position:0%
+we'll use the bfgs implementation built
+into<00:02:21.440><c> the</c><00:02:21.599><c> scipi</c><00:02:22.360><c> optimized</c><00:02:23.000><c> package</c>
+
+00:02:23.949 --> 00:02:23.959 align:start position:0%
+into the scipi optimized package
+ 
+
+00:02:23.959 --> 00:02:25.830 align:start position:0%
+into the scipi optimized package
+specifically<00:02:24.480><c> within</c><00:02:24.760><c> the</c><00:02:24.920><c> minimize</c>
+
+00:02:25.830 --> 00:02:25.840 align:start position:0%
+specifically within the minimize
+ 
+
+00:02:25.840 --> 00:02:29.070 align:start position:0%
+specifically within the minimize
+function<00:02:26.840><c> to</c><00:02:27.000><c> use</c><00:02:27.400><c> bfgs</c><00:02:28.400><c> the</c><00:02:28.519><c> minimize</c>
+
+00:02:29.070 --> 00:02:29.080 align:start position:0%
+function to use bfgs the minimize
+ 
+
+00:02:29.080 --> 00:02:30.830 align:start position:0%
+function to use bfgs the minimize
+function<00:02:29.400><c> requires</c><00:02:30.000><c> us</c><00:02:30.120><c> to</c><00:02:30.319><c> pass</c><00:02:30.480><c> in</c><00:02:30.640><c> an</c>
+
+00:02:30.830 --> 00:02:30.840 align:start position:0%
+function requires us to pass in an
+ 
+
+00:02:30.840 --> 00:02:32.790 align:start position:0%
+function requires us to pass in an
+objective<00:02:31.319><c> function</c><00:02:31.760><c> that</c><00:02:31.920><c> accepts</c><00:02:32.280><c> a</c><00:02:32.480><c> vector</c>
+
+00:02:32.790 --> 00:02:32.800 align:start position:0%
+objective function that accepts a vector
+ 
+
+00:02:32.800 --> 00:02:36.229 align:start position:0%
+objective function that accepts a vector
+of<00:02:33.040><c> parameters</c><00:02:34.000><c> input</c><00:02:34.480><c> and</c><00:02:34.680><c> output</c><00:02:35.120><c> data</c><00:02:35.879><c> and</c>
+
+00:02:36.229 --> 00:02:36.239 align:start position:0%
+of parameters input and output data and
+ 
+
+00:02:36.239 --> 00:02:39.430 align:start position:0%
+of parameters input and output data and
+returns<00:02:36.720><c> both</c><00:02:36.920><c> the</c><00:02:37.160><c> cost</c><00:02:37.599><c> and</c><00:02:38.200><c> gradients</c><00:02:39.200><c> our</c>
+
+00:02:39.430 --> 00:02:39.440 align:start position:0%
+returns both the cost and gradients our
+ 
+
+00:02:39.440 --> 00:02:41.070 align:start position:0%
+returns both the cost and gradients our
+neural<00:02:39.760><c> network</c><00:02:40.080><c> implementation</c><00:02:40.760><c> doesn't</c>
+
+00:02:41.070 --> 00:02:41.080 align:start position:0%
+neural network implementation doesn't
+ 
+
+00:02:41.080 --> 00:02:42.949 align:start position:0%
+neural network implementation doesn't
+quite<00:02:41.280><c> follow</c><00:02:41.640><c> these</c><00:02:41.879><c> semantics</c><00:02:42.560><c> so</c><00:02:42.760><c> we'll</c>
+
+00:02:42.949 --> 00:02:42.959 align:start position:0%
+quite follow these semantics so we'll
+ 
+
+00:02:42.959 --> 00:02:45.270 align:start position:0%
+quite follow these semantics so we'll
+use<00:02:43.159><c> a</c><00:02:43.319><c> wrapper</c><00:02:43.760><c> function</c><00:02:44.080><c> to</c><00:02:44.239><c> give</c><00:02:44.360><c> it</c><00:02:44.599><c> this</c>
+
+00:02:45.270 --> 00:02:45.280 align:start position:0%
+use a wrapper function to give it this
+ 
+
+00:02:45.280 --> 00:02:47.750 align:start position:0%
+use a wrapper function to give it this
+Behavior<00:02:46.280><c> we'll</c><00:02:46.560><c> also</c><00:02:46.920><c> pass</c><00:02:47.120><c> in</c><00:02:47.360><c> initial</c>
+
+00:02:47.750 --> 00:02:47.760 align:start position:0%
+Behavior we'll also pass in initial
+ 
+
+00:02:47.760 --> 00:02:50.229 align:start position:0%
+Behavior we'll also pass in initial
+parameters<00:02:48.680><c> set</c><00:02:48.879><c> the</c><00:02:49.040><c> Jacobian</c><00:02:49.640><c> parameter</c><00:02:50.080><c> to</c>
+
+00:02:50.229 --> 00:02:50.239 align:start position:0%
+parameters set the Jacobian parameter to
+ 
+
+00:02:50.239 --> 00:02:51.910 align:start position:0%
+parameters set the Jacobian parameter to
+True<00:02:50.640><c> since</c><00:02:50.840><c> we're</c><00:02:51.040><c> Computing</c><00:02:51.440><c> the</c><00:02:51.560><c> gradient</c>
+
+00:02:51.910 --> 00:02:51.920 align:start position:0%
+True since we're Computing the gradient
+ 
+
+00:02:51.920 --> 00:02:54.270 align:start position:0%
+True since we're Computing the gradient
+within<00:02:52.159><c> our</c><00:02:52.280><c> neural</c><00:02:52.599><c> network</c><00:02:53.040><c> class</c><00:02:53.920><c> set</c><00:02:54.159><c> the</c>
+
+00:02:54.270 --> 00:02:54.280 align:start position:0%
+within our neural network class set the
+ 
+
+00:02:54.280 --> 00:02:56.910 align:start position:0%
+within our neural network class set the
+method<00:02:54.560><c> to</c><00:02:55.000><c> bfgs</c><00:02:56.000><c> pass</c><00:02:56.200><c> in</c><00:02:56.360><c> our</c><00:02:56.480><c> input</c><00:02:56.800><c> and</c>
+
+00:02:56.910 --> 00:02:56.920 align:start position:0%
+method to bfgs pass in our input and
+ 
+
+00:02:56.920 --> 00:02:59.990 align:start position:0%
+method to bfgs pass in our input and
+output<00:02:57.360><c> data</c><00:02:57.959><c> and</c><00:02:58.159><c> some</c><00:02:58.440><c> options</c><00:02:59.440><c> finally</c>
+
+00:02:59.990 --> 00:03:00.000 align:start position:0%
+output data and some options finally
+ 
+
+00:03:00.000 --> 00:03:01.790 align:start position:0%
+output data and some options finally
+we'll<00:03:00.120><c> Implement</c><00:03:00.480><c> a</c><00:03:00.680><c> call</c><00:03:01.000><c> back</c><00:03:01.239><c> function</c>
+
+00:03:01.790 --> 00:03:01.800 align:start position:0%
+we'll Implement a call back function
+ 
+
+00:03:01.800 --> 00:03:03.149 align:start position:0%
+we'll Implement a call back function
+that<00:03:01.920><c> allows</c><00:03:02.200><c> us</c><00:03:02.319><c> to</c><00:03:02.440><c> track</c><00:03:02.720><c> the</c><00:03:02.879><c> cost</c>
+
+00:03:03.149 --> 00:03:03.159 align:start position:0%
+that allows us to track the cost
+ 
+
+00:03:03.159 --> 00:03:06.390 align:start position:0%
+that allows us to track the cost
+function<00:03:03.599><c> value</c><00:03:04.159><c> as</c><00:03:04.319><c> we</c><00:03:04.480><c> train</c><00:03:04.799><c> the</c><00:03:05.400><c> network</c>
+
+00:03:06.390 --> 00:03:06.400 align:start position:0%
+function value as we train the network
+ 
+
+00:03:06.400 --> 00:03:08.110 align:start position:0%
+function value as we train the network
+once<00:03:06.599><c> the</c><00:03:06.720><c> network</c><00:03:07.040><c> is</c><00:03:07.200><c> trained</c><00:03:07.879><c> we'll</c>
+
+00:03:08.110 --> 00:03:08.120 align:start position:0%
+once the network is trained we'll
+ 
+
+00:03:08.120 --> 00:03:10.550 align:start position:0%
+once the network is trained we'll
+replace<00:03:08.480><c> the</c><00:03:08.680><c> original</c><00:03:09.319><c> random</c><00:03:09.840><c> parameters</c>
+
+00:03:10.550 --> 00:03:10.560 align:start position:0%
+replace the original random parameters
+ 
+
+00:03:10.560 --> 00:03:12.949 align:start position:0%
+replace the original random parameters
+with<00:03:10.680><c> the</c><00:03:10.840><c> trained</c><00:03:11.360><c> parameters</c><00:03:12.360><c> if</c><00:03:12.480><c> we</c><00:03:12.680><c> plot</c>
+
+00:03:12.949 --> 00:03:12.959 align:start position:0%
+with the trained parameters if we plot
+ 
+
+00:03:12.959 --> 00:03:14.309 align:start position:0%
+with the trained parameters if we plot
+the<00:03:13.159><c> cost</c><00:03:13.519><c> against</c><00:03:13.799><c> the</c><00:03:13.920><c> number</c><00:03:14.159><c> of</c>
+
+00:03:14.309 --> 00:03:14.319 align:start position:0%
+the cost against the number of
+ 
+
+00:03:14.319 --> 00:03:16.309 align:start position:0%
+the cost against the number of
+iterations<00:03:14.879><c> through</c><00:03:15.080><c> training</c><00:03:15.840><c> we</c><00:03:15.959><c> see</c><00:03:16.120><c> a</c>
+
+00:03:16.309 --> 00:03:16.319 align:start position:0%
+iterations through training we see a
+ 
+
+00:03:16.319 --> 00:03:19.190 align:start position:0%
+iterations through training we see a
+nice<00:03:16.680><c> monotonically</c><00:03:17.440><c> decreasing</c><00:03:18.200><c> function</c>
+
+00:03:19.190 --> 00:03:19.200 align:start position:0%
+nice monotonically decreasing function
+ 
+
+00:03:19.200 --> 00:03:20.910 align:start position:0%
+nice monotonically decreasing function
+further<00:03:19.879><c> we</c><00:03:20.000><c> see</c><00:03:20.200><c> that</c><00:03:20.360><c> the</c><00:03:20.480><c> number</c><00:03:20.720><c> of</c>
+
+00:03:20.910 --> 00:03:20.920 align:start position:0%
+further we see that the number of
+ 
+
+00:03:20.920 --> 00:03:22.990 align:start position:0%
+further we see that the number of
+function<00:03:21.319><c> evaluations</c><00:03:22.080><c> required</c><00:03:22.519><c> to</c><00:03:22.680><c> find</c><00:03:22.840><c> a</c>
+
+00:03:22.990 --> 00:03:23.000 align:start position:0%
+function evaluations required to find a
+ 
+
+00:03:23.000 --> 00:03:25.750 align:start position:0%
+function evaluations required to find a
+solution<00:03:23.360><c> is</c><00:03:23.560><c> less</c><00:03:23.879><c> than</c><00:03:24.200><c> 100</c><00:03:24.959><c> and</c><00:03:25.239><c> far</c><00:03:25.519><c> less</c>
+
+00:03:25.750 --> 00:03:25.760 align:start position:0%
+solution is less than 100 and far less
+ 
+
+00:03:25.760 --> 00:03:27.470 align:start position:0%
+solution is less than 100 and far less
+than<00:03:25.879><c> the</c><00:03:25.959><c> 10</c><00:03:26.159><c> to</c><00:03:26.280><c> the</c><00:03:26.360><c> 27th</c><00:03:26.959><c> function</c>
+
+00:03:27.470 --> 00:03:27.480 align:start position:0%
+than the 10 to the 27th function
+ 
+
+00:03:27.480 --> 00:03:29.070 align:start position:0%
+than the 10 to the 27th function
+evaluations<00:03:28.480><c> that</c><00:03:28.599><c> would</c><00:03:28.760><c> have</c><00:03:28.879><c> been</c>
+
+00:03:29.070 --> 00:03:29.080 align:start position:0%
+evaluations that would have been
+ 
+
+00:03:29.080 --> 00:03:30.750 align:start position:0%
+evaluations that would have been
+required<00:03:29.400><c> to</c><00:03:29.519><c> find</c><00:03:29.840><c> a</c><00:03:29.959><c> solution</c><00:03:30.319><c> by</c><00:03:30.439><c> Brute</c>
+
+00:03:30.750 --> 00:03:30.760 align:start position:0%
+required to find a solution by Brute
+ 
+
+00:03:30.760 --> 00:03:32.990 align:start position:0%
+required to find a solution by Brute
+Force<00:03:31.319><c> as</c><00:03:31.439><c> shown</c><00:03:31.760><c> in</c><00:03:31.959><c> part</c>
+
+00:03:32.990 --> 00:03:33.000 align:start position:0%
+Force as shown in part
+ 
+
+00:03:33.000 --> 00:03:35.470 align:start position:0%
+Force as shown in part
+three<00:03:34.000><c> finally</c><00:03:34.439><c> we</c><00:03:34.560><c> can</c><00:03:34.799><c> evaluate</c><00:03:35.280><c> our</c>
+
+00:03:35.470 --> 00:03:35.480 align:start position:0%
+three finally we can evaluate our
+ 
+
+00:03:35.480 --> 00:03:38.070 align:start position:0%
+three finally we can evaluate our
+gradient<00:03:36.040><c> at</c><00:03:36.239><c> our</c><00:03:36.480><c> solution</c><00:03:37.200><c> and</c><00:03:37.319><c> see</c><00:03:37.760><c> very</c>
+
+00:03:38.070 --> 00:03:38.080 align:start position:0%
+gradient at our solution and see very
+ 
+
+00:03:38.080 --> 00:03:40.390 align:start position:0%
+gradient at our solution and see very
+small<00:03:38.439><c> values</c><00:03:39.319><c> this</c><00:03:39.480><c> makes</c><00:03:39.720><c> sense</c><00:03:40.040><c> as</c><00:03:40.200><c> our</c>
+
+00:03:40.390 --> 00:03:40.400 align:start position:0%
+small values this makes sense as our
+ 
+
+00:03:40.400 --> 00:03:42.550 align:start position:0%
+small values this makes sense as our
+minimum<00:03:40.840><c> should</c><00:03:41.040><c> be</c><00:03:41.280><c> quite</c>
+
+00:03:42.550 --> 00:03:42.560 align:start position:0%
+minimum should be quite
+ 
+
+00:03:42.560 --> 00:03:45.110 align:start position:0%
+minimum should be quite
+flat<00:03:43.560><c> the</c><00:03:43.680><c> more</c><00:03:44.000><c> exciting</c><00:03:44.439><c> thing</c><00:03:44.720><c> here</c><00:03:44.959><c> is</c>
+
+00:03:45.110 --> 00:03:45.120 align:start position:0%
+flat the more exciting thing here is
+ 
+
+00:03:45.120 --> 00:03:46.949 align:start position:0%
+flat the more exciting thing here is
+that<00:03:45.239><c> we</c><00:03:45.360><c> have</c><00:03:45.519><c> finally</c><00:03:46.000><c> trained</c><00:03:46.400><c> a</c><00:03:46.560><c> network</c>
+
+00:03:46.949 --> 00:03:46.959 align:start position:0%
+that we have finally trained a network
+ 
+
+00:03:46.959 --> 00:03:48.670 align:start position:0%
+that we have finally trained a network
+that<00:03:47.040><c> can</c><00:03:47.200><c> predict</c><00:03:47.480><c> your</c><00:03:47.599><c> score</c><00:03:47.879><c> on</c><00:03:48.040><c> a</c><00:03:48.200><c> test</c>
+
+00:03:48.670 --> 00:03:48.680 align:start position:0%
+that can predict your score on a test
+ 
+
+00:03:48.680 --> 00:03:50.550 align:start position:0%
+that can predict your score on a test
+based<00:03:48.920><c> on</c><00:03:49.080><c> how</c><00:03:49.200><c> many</c><00:03:49.400><c> hours</c><00:03:49.680><c> you</c><00:03:49.799><c> sleep</c><00:03:50.439><c> and</c>
+
+00:03:50.550 --> 00:03:50.560 align:start position:0%
+based on how many hours you sleep and
+ 
+
+00:03:50.560 --> 00:03:52.309 align:start position:0%
+based on how many hours you sleep and
+how<00:03:50.680><c> many</c><00:03:50.879><c> hours</c><00:03:51.080><c> you</c><00:03:51.200><c> study</c><00:03:51.560><c> the</c><00:03:51.680><c> night</c>
+
+00:03:52.309 --> 00:03:52.319 align:start position:0%
+how many hours you study the night
+ 
+
+00:03:52.319 --> 00:03:54.630 align:start position:0%
+how many hours you study the night
+before<00:03:53.319><c> if</c><00:03:53.439><c> we</c><00:03:53.599><c> run</c><00:03:53.840><c> our</c><00:03:54.000><c> training</c><00:03:54.360><c> data</c>
+
+00:03:54.630 --> 00:03:54.640 align:start position:0%
+before if we run our training data
+ 
+
+00:03:54.640 --> 00:03:56.789 align:start position:0%
+before if we run our training data
+through<00:03:54.840><c> our</c><00:03:54.959><c> forward</c><00:03:55.400><c> method</c><00:03:55.760><c> now</c><00:03:56.400><c> we</c><00:03:56.560><c> see</c>
+
+00:03:56.789 --> 00:03:56.799 align:start position:0%
+through our forward method now we see
+ 
+
+00:03:56.799 --> 00:03:59.270 align:start position:0%
+through our forward method now we see
+that<00:03:56.959><c> our</c><00:03:57.120><c> predictions</c><00:03:57.519><c> are</c><00:03:58.159><c> excellent</c><00:03:59.159><c> we</c>
+
+00:03:59.270 --> 00:03:59.280 align:start position:0%
+that our predictions are excellent we
+ 
+
+00:03:59.280 --> 00:04:01.309 align:start position:0%
+that our predictions are excellent we
+can<00:03:59.400><c> go</c><00:03:59.799><c> one</c><00:04:00.000><c> step</c><00:04:00.239><c> further</c><00:04:00.519><c> and</c><00:04:00.720><c> explore</c><00:04:01.120><c> the</c>
+
+00:04:01.309 --> 00:04:01.319 align:start position:0%
+can go one step further and explore the
+ 
+
+00:04:01.319 --> 00:04:03.509 align:start position:0%
+can go one step further and explore the
+input<00:04:01.720><c> space</c><00:04:02.120><c> for</c><00:04:02.360><c> various</c><00:04:02.799><c> combinations</c><00:04:03.360><c> of</c>
+
+00:04:03.509 --> 00:04:03.519 align:start position:0%
+input space for various combinations of
+ 
+
+00:04:03.519 --> 00:04:05.789 align:start position:0%
+input space for various combinations of
+hour<00:04:03.799><c> sleeping</c><00:04:04.280><c> and</c><00:04:04.439><c> hour</c><00:04:04.720><c> studying</c><00:04:05.560><c> and</c>
+
+00:04:05.789 --> 00:04:05.799 align:start position:0%
+hour sleeping and hour studying and
+ 
+
+00:04:05.799 --> 00:04:07.309 align:start position:0%
+hour sleeping and hour studying and
+maybe<00:04:06.120><c> we</c><00:04:06.239><c> can</c><00:04:06.360><c> figure</c><00:04:06.599><c> out</c><00:04:06.760><c> an</c><00:04:06.920><c> optimal</c>
+
+00:04:07.309 --> 00:04:07.319 align:start position:0%
+maybe we can figure out an optimal
+ 
+
+00:04:07.319 --> 00:04:09.670 align:start position:0%
+maybe we can figure out an optimal
+combination<00:04:07.879><c> of</c><00:04:08.040><c> the</c><00:04:08.159><c> two</c><00:04:08.640><c> for</c><00:04:08.799><c> your</c><00:04:09.000><c> next</c>
+
+00:04:09.670 --> 00:04:09.680 align:start position:0%
+combination of the two for your next
+ 
+
+00:04:09.680 --> 00:04:12.589 align:start position:0%
+combination of the two for your next
+test<00:04:10.680><c> our</c><00:04:10.879><c> results</c><00:04:11.239><c> look</c><00:04:11.519><c> pretty</c><00:04:11.760><c> reasonable</c>
+
+00:04:12.589 --> 00:04:12.599 align:start position:0%
+test our results look pretty reasonable
+ 
+
+00:04:12.599 --> 00:04:14.470 align:start position:0%
+test our results look pretty reasonable
+and<00:04:12.720><c> we</c><00:04:12.840><c> see</c><00:04:13.040><c> that</c><00:04:13.159><c> for</c><00:04:13.319><c> our</c><00:04:13.519><c> model</c><00:04:13.959><c> sleep</c>
+
+00:04:14.470 --> 00:04:14.480 align:start position:0%
+and we see that for our model sleep
+ 
+
+00:04:14.480 --> 00:04:16.229 align:start position:0%
+and we see that for our model sleep
+actually<00:04:14.799><c> has</c><00:04:14.920><c> a</c><00:04:15.120><c> bigger</c><00:04:15.519><c> impact</c><00:04:16.000><c> on</c><00:04:16.120><c> your</c>
+
+00:04:16.229 --> 00:04:16.239 align:start position:0%
+actually has a bigger impact on your
+ 
+
+00:04:16.239 --> 00:04:18.710 align:start position:0%
+actually has a bigger impact on your
+grade<00:04:16.639><c> than</c><00:04:16.799><c> study</c><00:04:17.799><c> something</c><00:04:18.160><c> I</c><00:04:18.280><c> wish</c><00:04:18.479><c> I</c><00:04:18.560><c> had</c>
+
+00:04:18.710 --> 00:04:18.720 align:start position:0%
+grade than study something I wish I had
+ 
+
+00:04:18.720 --> 00:04:20.909 align:start position:0%
+grade than study something I wish I had
+realized<00:04:19.079><c> when</c><00:04:19.239><c> I</c><00:04:19.359><c> was</c><00:04:19.479><c> in</c><00:04:19.639><c> school</c><00:04:20.519><c> so</c><00:04:20.680><c> we're</c>
+
+00:04:20.909 --> 00:04:20.919 align:start position:0%
+realized when I was in school so we're
+ 
+
+00:04:20.919 --> 00:04:24.230 align:start position:0%
+realized when I was in school so we're
+done<00:04:21.359><c> right</c><00:04:22.240><c> nope</c><00:04:22.960><c> we've</c><00:04:23.199><c> made</c><00:04:23.560><c> possibly</c><00:04:24.080><c> the</c>
+
+00:04:24.230 --> 00:04:24.240 align:start position:0%
+done right nope we've made possibly the
+ 
+
+00:04:24.240 --> 00:04:26.350 align:start position:0%
+done right nope we've made possibly the
+most<00:04:24.560><c> dangerous</c><00:04:25.199><c> and</c><00:04:25.440><c> tempting</c><00:04:25.880><c> error</c><00:04:26.199><c> in</c>
+
+00:04:26.350 --> 00:04:26.360 align:start position:0%
+most dangerous and tempting error in
+ 
+
+00:04:26.360 --> 00:04:28.909 align:start position:0%
+most dangerous and tempting error in
+machine<00:04:26.680><c> learning</c><00:04:27.639><c> overfitting</c><00:04:28.639><c> Although</c>
+
+00:04:28.909 --> 00:04:28.919 align:start position:0%
+machine learning overfitting Although
+ 
+
+00:04:28.919 --> 00:04:30.629 align:start position:0%
+machine learning overfitting Although
+our<00:04:29.080><c> network</c><00:04:29.360><c> is</c><00:04:29.680><c> performing</c><00:04:30.080><c> incredibly</c>
+
+00:04:30.629 --> 00:04:30.639 align:start position:0%
+our network is performing incredibly
+ 
+
+00:04:30.639 --> 00:04:32.830 align:start position:0%
+our network is performing incredibly
+well<00:04:30.840><c> in</c><00:04:30.960><c> our</c><00:04:31.120><c> training</c><00:04:31.479><c> data</c><00:04:32.240><c> that</c><00:04:32.479><c> doesn't</c>
+
+00:04:32.830 --> 00:04:32.840 align:start position:0%
+well in our training data that doesn't
+ 
+
+00:04:32.840 --> 00:04:34.670 align:start position:0%
+well in our training data that doesn't
+mean<00:04:33.199><c> that</c><00:04:33.320><c> our</c><00:04:33.479><c> model</c><00:04:33.800><c> is</c><00:04:33.919><c> a</c><00:04:34.080><c> good</c><00:04:34.280><c> fit</c><00:04:34.479><c> for</c>
+
+00:04:34.670 --> 00:04:34.680 align:start position:0%
+mean that our model is a good fit for
+ 
+
+00:04:34.680 --> 00:04:36.550 align:start position:0%
+mean that our model is a good fit for
+the<00:04:34.840><c> real</c><00:04:35.080><c> world</c><00:04:35.880><c> and</c><00:04:36.080><c> that's</c><00:04:36.240><c> what</c><00:04:36.360><c> we'll</c>
+
+00:04:36.550 --> 00:04:36.560 align:start position:0%
+the real world and that's what we'll
+ 
+
+00:04:36.560 --> 00:04:39.710 align:start position:0%
+the real world and that's what we'll
+work<00:04:36.720><c> on</c><00:04:36.960><c> next</c>
+
+00:04:39.710 --> 00:04:39.720 align:start position:0%
+ 
+ 
+
+00:04:39.720 --> 00:04:42.720 align:start position:0%
+ 
+time
+

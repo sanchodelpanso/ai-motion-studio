@@ -1,0 +1,2615 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:04.313
+[Submit subtitle corrections at criblate.com]
+In 2025, over 600 teenagers from all around the world gathered in the
+
+00:00:04.313 --> 00:00:09.000
+Sunshine Coast of Australia to compete in the International Math Olympiad.
+
+00:00:09.500 --> 00:00:12.679
+This contest consists of six highly challenging problems,
+
+00:00:12.679 --> 00:00:15.300
+and problem number six was the hardest by far.
+
+00:00:15.650 --> 00:00:19.825
+Despite every participant there clearly being a world class problem solver among the
+
+00:00:19.825 --> 00:00:24.050
+best of their country, less than 1% of the students managed to get full marks on it.
+
+00:00:24.450 --> 00:00:26.950
+It also seems likely to be the last IMO problem to be solved.
+
+00:00:26.950 --> 00:00:28.708
+No problem that AI could not solve.
+
+00:00:29.258 --> 00:00:32.613
+And that sentence would have sounded ridiculous to most people familiar
+
+00:00:32.613 --> 00:00:36.158
+with contest math even as few as five years ago, I think it's fair to say.
+
+00:00:36.358 --> 00:00:40.056
+If you're outside this world, the thing you have to understand is that these
+
+00:00:40.056 --> 00:00:43.608
+problems are designed to require elements of imagination and creativity.
+
+00:00:44.007 --> 00:00:46.858
+It's not at all just rote memorization or computation.
+
+00:00:47.257 --> 00:00:49.784
+To solve one of these problems does not simply mean
+
+00:00:49.784 --> 00:00:52.608
+giving a correct numerical answer or anything like that.
+
+00:00:52.608 --> 00:00:52.740
+like that.
+
+00:00:52.840 --> 00:00:56.412
+It means writing up a full rigorous proof, and the spirit of the
+
+00:00:56.412 --> 00:01:00.097
+contest is that the act of finding a proof should require gaining
+
+00:01:00.097 --> 00:01:03.390
+a nuanced and deep understanding of some particular setup.
+
+00:01:03.840 --> 00:01:07.419
+So if we step back in time, say to 2021, even though by then there
+
+00:01:07.419 --> 00:01:10.456
+had been plenty of impressive results with AI in games,
+
+00:01:10.456 --> 00:01:14.577
+and even though by then scaling laws for natural language had become clear,
+
+00:01:14.577 --> 00:01:18.590
+a lot of people would have seen the IMO as a different ballgame entirely.
+
+00:01:18.996 --> 00:01:21.263
+It requires this mixture of rigor and creativity,
+
+00:01:21.263 --> 00:01:24.919
+and the search space of logical moves that you can make when you're writing up
+
+00:01:24.919 --> 00:01:26.446
+a proof is effectively infinite.
+
+00:01:27.146 --> 00:01:32.196
+In fact, when I was on Dwarkesh Patel's podcast in 2023, this was one of his questions.
+
+00:01:32.884 --> 00:01:37.666
+By the time that an AI model can get gold in the International Math Olympiad,
+
+00:01:37.666 --> 00:01:38.784
+is that just AGI?
+
+00:01:39.434 --> 00:01:43.852
+But just the very next year, in 2024, Google DeepMind's AlphaProof team produced
+
+00:01:43.852 --> 00:01:47.884
+a model that answered four out of the six questions on that year's exam.
+
+00:01:48.384 --> 00:01:52.121
+There is a slight asterisk here because that system required that humans
+
+00:01:52.121 --> 00:01:55.027
+manually translate the problems from English into Lean,
+
+00:01:55.027 --> 00:01:59.283
+which is basically a programming language where mathematical proofs are programs.
+
+00:01:59.604 --> 00:02:03.000
+But the AlphaProof system was handling the substance of finding the proof,
+
+00:02:03.000 --> 00:02:06.854
+even if it was just in a different language, and that alone was a surprise to many.
+
+00:02:07.354 --> 00:02:11.315
+And then in 2025 multiple different organizations had their models try the test,
+
+00:02:11.315 --> 00:02:14.682
+and this time there was a mixture of those taking the Lean approach
+
+00:02:14.682 --> 00:02:17.603
+and some doing it purely with natural language end to end.
+
+00:02:18.004 --> 00:02:21.494
+And now models answered every single question on the contest,
+
+00:02:21.494 --> 00:02:23.554
+except for this problem number six.
+
+00:02:23.704 --> 00:02:25.353
+And then by 2026...
+
+00:02:25.396 --> 00:02:28.539
+Simply prompting reasoning models that are available to the public
+
+00:02:28.539 --> 00:02:31.396
+would be enough to get correct answers on all six problems.
+
+00:02:31.845 --> 00:02:35.023
+And that really undersells exactly how far these models have
+
+00:02:35.023 --> 00:02:38.095
+come over the last few years when it comes to doing math.
+
+00:02:38.196 --> 00:02:41.046
+The IMO almost feels like ancient history as a benchmark,
+
+00:02:41.046 --> 00:02:45.495
+as everything has speed run its way into the domain of research math over the last year.
+
+00:02:45.695 --> 00:02:48.521
+I will talk more about that at the end, and in due time,
+
+00:02:48.521 --> 00:02:51.146
+trust me, I have lots to say about the AI and math.
+
+00:02:51.146 --> 00:02:51.496
+math matter.
+
+00:02:51.696 --> 00:02:54.946
+But for right now, this video is mostly not about AI.
+
+00:02:55.246 --> 00:02:58.546
+More than anything, it's just a deep dive into a very beautiful problem.
+
+00:02:58.696 --> 00:03:02.664
+But as we see the path to solving it, and the insights required to get there,
+
+00:03:02.664 --> 00:03:06.631
+I do think it's interesting to reflect on what it is about this problem that
+
+00:03:06.631 --> 00:03:10.496
+allowed a few brilliant students to find the answer when no machine could.
+
+00:03:10.746 --> 00:03:12.998
+And I actually asked this question to Thang Luong,
+
+00:03:12.998 --> 00:03:16.107
+a director of research on the Google DeepMind team that made It made
+
+00:03:16.107 --> 00:03:18.359
+their reasoning model attacking that year's test,
+
+00:03:18.359 --> 00:03:20.206
+and he gave a really interesting answer.
+
+00:03:20.606 --> 00:03:24.055
+He said, we didn't really have a way to teach the model to be patient.
+
+00:03:24.506 --> 00:03:27.247
+It didn't take the time to understand the problem,
+
+00:03:27.247 --> 00:03:30.756
+to get a feel for the problem, to not try to solve the problem.
+
+00:03:31.405 --> 00:03:34.970
+As we step through today, I think you will agree that patience is definitely one
+
+00:03:34.970 --> 00:03:38.401
+thing that's required, and you'll also see what he means about understanding
+
+00:03:38.401 --> 00:03:42.055
+before you try to solve, but I want to submit at least one additional ingredient.
+
+00:03:42.324 --> 00:03:44.835
+Models, at least as I've interacted with them,
+
+00:03:44.835 --> 00:03:48.656
+don't really seem to have a great sense for what makes a problem or a
+
+00:03:48.656 --> 00:03:52.477
+strategy beautiful, and finding the solution here absolutely benefits
+
+00:03:52.477 --> 00:03:54.224
+from an appreciation of beauty.
+
+00:03:55.524 --> 00:03:57.061
+And with that, let's get into it.
+
+00:03:57.105 --> 00:03:59.540
+What is this problem, and what would it feel like
+
+00:03:59.540 --> 00:04:02.224
+for you to be a student figuring out how to solve it?
+
+00:04:09.339 --> 00:04:15.290
+Pulling up the problem, it begins, consider a 2025 by 2025 grid of unit squares.
+
+00:04:15.890 --> 00:04:18.414
+Okay, that's obviously a little unwieldy to illustrate,
+
+00:04:18.414 --> 00:04:22.039
+so for animations on screen let's start with something smaller, like 10 by 10.
+
+00:04:22.644 --> 00:04:26.066
+Matilda wishes to place on the grid some rectangular tiles,
+
+00:04:26.066 --> 00:04:31.112
+possibly of different sizes, such that each side of every tile lies on the grid lines,
+
+00:04:31.112 --> 00:04:34.244
+and every unit square is covered by at most one tile.
+
+00:04:34.694 --> 00:04:36.994
+Reasonable enough, the tiles don't overlap with each other.
+
+00:04:37.494 --> 00:04:40.899
+Now the problem statement asks us to find the minimum number
+
+00:04:40.899 --> 00:04:44.305
+of tiles that follow a certain key rule, which is that each
+
+00:04:44.305 --> 00:04:47.994
+row has to have exactly one unit square not covered by any tile.
+
+00:04:48.244 --> 00:04:51.073
+I'll go ahead and mark each of those gaps with an X,
+
+00:04:51.073 --> 00:04:55.644
+and then likewise each column has exactly one unit square not covered by any tiles.
+
+00:04:55.944 --> 00:04:57.144
+So one X in each column.
+
+00:04:57.844 --> 00:05:01.344
+This means in our small 10x10 case, we have 10 different gaps in the tiling.
+
+00:05:01.718 --> 00:05:05.120
+But up in the full grid from the actual problem statement,
+
+00:05:05.120 --> 00:05:07.818
+there would be 2025 total gaps in the tiling.
+
+00:05:08.318 --> 00:05:10.354
+We might as well start by building a little intuition
+
+00:05:10.354 --> 00:05:11.968
+for what these kind of tilings look like.
+
+00:05:12.268 --> 00:05:16.729
+For example, back in our 10x10 case, here's an example that uses 21 total tiles,
+
+00:05:16.729 --> 00:05:21.468
+and you'll notice it follows the key rule: no two X's lie in the same row or column.
+
+00:05:22.186 --> 00:05:25.486
+But if we want the smallest number of tiles, this is certainly not the best.
+
+00:05:25.736 --> 00:05:28.902
+By choosing a different set, leaving gaps in different spots,
+
+00:05:28.902 --> 00:05:31.186
+this example here gives us seventeen tiles.
+
+00:05:31.586 --> 00:05:34.332
+Even this leaves room for improvement; here is yet another
+
+00:05:34.332 --> 00:05:36.936
+attempt that manages to do it with only sixteen tiles.
+
+00:05:37.642 --> 00:05:41.613
+This being the International Math Olympiad, your task is not merely to give
+
+00:05:41.613 --> 00:05:44.471
+a numerical answer for this smallest number of tiles,
+
+00:05:44.471 --> 00:05:48.230
+and it's also more than to just show a construction for how to achieve
+
+00:05:48.230 --> 00:05:49.342
+that minimum tiling.
+
+00:05:49.692 --> 00:05:52.994
+That construction will be part of it, but the real challenge here is
+
+00:05:52.994 --> 00:05:56.442
+to rigorously prove that whatever minimum you find really is the best.
+
+00:05:56.492 --> 00:05:59.667
+As you play around with this in your head, you can get a feel for
+
+00:05:59.667 --> 00:06:02.842
+why this is a hard problem because it's hard to even think of...
+
+00:06:02.842 --> 00:06:05.834
+Think of generalizable descriptions for where the tiles go.
+
+00:06:06.484 --> 00:06:11.019
+Maybe the easiest case would be to place all of the X's on a diagonal like this,
+
+00:06:11.019 --> 00:06:14.534
+and then to use horizontal tiles to cover the remaining area.
+
+00:06:14.934 --> 00:06:20.975
+If you add a grid with side length n, you'll notice that the number of tiles on the right
+
+00:06:20.975 --> 00:06:27.084
+side here is n-1, and likewise for the left side, which gives us a total of 2(n-1) tiles.
+
+00:06:28.362 --> 00:06:30.959
+This construction is kind of obvious, though, and
+
+00:06:30.959 --> 00:06:33.662
+it's unlikely to be what the IMO is asking us for.
+
+00:06:33.812 --> 00:06:38.917
+So what you would love is some other general way to place the Xs and a general way to
+
+00:06:38.917 --> 00:06:43.962
+place tiles around them that gives us a count smaller than this as a function of n.
+
+00:06:51.412 --> 00:06:53.448
+So how do you even approach a problem like this?
+
+00:06:53.448 --> 00:06:54.612
+Where on earth do you begin?
+
+00:06:55.210 --> 00:06:59.299
+Now if you step back, I think a very important general lesson about problem
+
+00:06:59.299 --> 00:07:03.660
+solving is that what can look like genius is usually the residue of experience.
+
+00:07:04.460 --> 00:07:07.117
+Insights don't come from nowhere, and in this case,
+
+00:07:07.117 --> 00:07:10.607
+before we jump headfirst into that challenging problem number six,
+
+00:07:10.607 --> 00:07:11.962
+I want you to be patient.
+
+00:07:12.014 --> 00:07:14.387
+I want to tell you about a seemingly completely
+
+00:07:14.387 --> 00:07:16.810
+different brain teaser about slicing up a cube.
+
+00:07:17.226 --> 00:07:19.944
+It's simpler than an IMO problem, and it's very fun,
+
+00:07:19.944 --> 00:07:24.386
+and even though it might not seem like it has anything to do with the tiling puzzle,
+
+00:07:24.386 --> 00:07:28.149
+my point is to highlight this as the kind of past experience that might
+
+00:07:28.149 --> 00:07:32.226
+inform the first steps for making headway into the main problem that we have.
+
+00:07:33.176 --> 00:07:34.126
+So here's the brain teaser.
+
+00:07:34.426 --> 00:07:40.426
+Imagine you have a 3x3x3 cube, and you want to cut it into 27 different 1x1x1 cubes.
+
+00:07:40.976 --> 00:07:43.876
+How do you do this using as few cuts as possible?
+
+00:07:44.426 --> 00:07:48.442
+The rule is that each slice you're making with your knife cuts along a single plane;
+
+00:07:48.442 --> 00:07:50.976
+there's no zigging or zagging or anything like that.
+
+00:07:51.626 --> 00:07:56.056
+And right off the bat there's a pretty obvious way that you can do this with six slices:
+
+00:07:56.056 --> 00:07:59.077
+you take two parallel cuts along each coordinate direction,
+
+00:07:59.077 --> 00:08:02.601
+dividing up the edges into thirds, dividing up each face into ninths,
+
+00:08:02.601 --> 00:08:06.176
+and dividing up the whole cube into these 27 one by one by one pieces.
+
+00:08:07.114 --> 00:08:10.247
+But here's the main variation that'll make the problem interesting:
+
+00:08:10.247 --> 00:08:14.268
+let's say that after each slice you're allowed to rearrange whatever pieces you have,
+
+00:08:14.268 --> 00:08:18.196
+maybe stacking the existing chunks so that the next slice can go through more total
+
+00:08:18.196 --> 00:08:18.664
+material.
+
+00:08:19.214 --> 00:08:23.237
+Again the question is: how can you cut down to these 27 different
+
+00:08:23.237 --> 00:08:26.764
+one by one by one cubes using as few slices as possible?
+
+00:08:27.562 --> 00:08:32.161
+Generalizing away from the cube for a second, if you were just cutting up any shape,
+
+00:08:32.161 --> 00:08:36.212
+each new slice will at most double the current number of pieces you have.
+
+00:08:36.586 --> 00:08:39.311
+This happens assuming you can rearrange all the pieces
+
+00:08:39.311 --> 00:08:41.986
+to fall into the plane of whatever that next cut is.
+
+00:08:42.486 --> 00:08:46.740
+What this means is that four slices will give you at most sixteen different pieces,
+
+00:08:46.740 --> 00:08:50.071
+so we could rule out that possibility for the specific case of a
+
+00:08:50.071 --> 00:08:52.736
+cube that we're trying to get into these 27 pieces.
+
+00:08:53.486 --> 00:08:55.186
+Now five is a bit more interesting.
+
+00:08:55.636 --> 00:09:00.323
+In principle, five slices with rearrangement could get you as many as 32 little pieces,
+
+00:09:00.323 --> 00:09:03.986
+but here we specifically need those little pieces to be in a plane.
+
+00:09:03.986 --> 00:09:05.156
+This is to be 1x1x1 cubes.
+
+00:09:05.556 --> 00:09:08.709
+And it's not immediately obvious what clever rearranging we
+
+00:09:08.709 --> 00:09:11.756
+can do while cutting things up that makes this possible.
+
+00:09:12.806 --> 00:09:15.906
+If you've never seen this before, please do pause, give it a try.
+
+00:09:16.106 --> 00:09:19.084
+I kind of hate spoiling such a good question too soon,
+
+00:09:19.084 --> 00:09:21.456
+but for the video today I kind of have to.
+
+00:09:21.756 --> 00:09:25.443
+My only reason for bringing this up is that the answer is going to help highlight
+
+00:09:25.443 --> 00:09:28.856
+the insight for how we might approach that challenging problem number six.
+
+00:09:29.706 --> 00:09:30.756
+Alright, are you ready?
+
+00:09:31.156 --> 00:09:34.606
+The trick is to focus on that inner 1x1x1 cube.
+
+00:09:35.056 --> 00:09:40.406
+In order for it to be fully cut out, every one of its six faces requires one unique slice.
+
+00:09:40.856 --> 00:09:43.656
+A single slice could never free more than one face at a time.
+
+00:09:44.206 --> 00:09:48.289
+Therefore, even if you're allowed to rearrange and stack them however you want,
+
+00:09:48.289 --> 00:09:52.786
+however creatively you can imagine, there's simply no possible way to use fewer than 6
+
+00:09:52.786 --> 00:09:53.406
+total cuts.
+
+00:09:53.898 --> 00:09:58.305
+My point in bringing this up is that the insight is not about some clever strategy
+
+00:09:58.305 --> 00:10:02.498
+for finding fewer cuts, it's about how to prove that 6 is the optimal number.
+
+00:10:02.817 --> 00:10:06.717
+And that that proof involves focusing on the faces of that inner cube.
+
+00:10:07.417 --> 00:10:09.967
+And you can maybe see how this would relate to our tiling puzzle.
+
+00:10:10.567 --> 00:10:14.234
+The ultimate goal is not merely to find the smallest number of tiles that
+
+00:10:14.234 --> 00:10:17.850
+we can use (although on its own that's already a meaningful challenge);
+
+00:10:17.850 --> 00:10:21.517
+the ultimate goal is going to be to prove that what we find is the best!
+
+00:10:21.941 --> 00:10:26.069
+I want to posit that if you had seen this cube puzzle sometime in your past,
+
+00:10:26.069 --> 00:10:29.491
+or something like it, it might direct your mind to think about
+
+00:10:29.491 --> 00:10:32.641
+the edges of all of those Xed out squares on our diagram.
+
+00:10:32.991 --> 00:10:37.141
+And you might notice how each one of those edges has to be associated with one tile.
+
+00:10:37.749 --> 00:10:40.651
+And we have something nice in the other direction too.
+
+00:10:40.705 --> 00:10:43.821
+Since no two X's are in the same column, the left or right
+
+00:10:43.821 --> 00:10:47.044
+edge of a given tile can only touch at most one of the X's.
+
+00:10:47.044 --> 00:10:50.390
+And then likewise for the top and the bottom, each of
+
+00:10:50.390 --> 00:10:53.799
+the four sides of a given tile touches at most one X.
+
+00:10:55.285 --> 00:10:57.984
+To get some intuition for how you might actually use this,
+
+00:10:57.984 --> 00:11:01.055
+I want you to take a look at these two different tiling patterns,
+
+00:11:01.055 --> 00:11:04.685
+where the one on the right uses notably fewer tiles than the one on the left.
+
+00:11:05.135 --> 00:11:07.835
+What is it about that pattern on the right that's more efficient?
+
+00:11:08.485 --> 00:11:10.903
+It's helpful to imagine first placing down the X's,
+
+00:11:10.903 --> 00:11:15.028
+where in my mind this key rule that no two can share a row or column makes me think of
+
+00:11:15.028 --> 00:11:16.735
+rooks that can't attack each other.
+
+00:11:17.235 --> 00:11:20.185
+Let's imagine highlighting the four different edges of each X.
+
+00:11:20.185 --> 00:11:23.810
+Xed out square and then every time you add a tile to the board we're
+
+00:11:23.810 --> 00:11:27.221
+going to turn off the highlighted edges that that tile touches.
+
+00:11:27.671 --> 00:11:32.404
+As you keep dropping down new tiles, turning off whatever highlighted edges they touch,
+
+00:11:32.404 --> 00:11:36.701
+some of these tiles manage to turn off multiple edges, sometimes as many as 4,
+
+00:11:36.701 --> 00:11:41.271
+whereas other tiles that you drop down only turn off 1 or even 0 highlighted edges.
+
+00:11:42.261 --> 00:11:45.136
+But no matter what the arrangement of tiles, you know that
+
+00:11:45.136 --> 00:11:47.961
+eventually every highlighted edge has to get turned off.
+
+00:11:48.611 --> 00:11:49.661
+Well, almost all.
+
+00:11:50.011 --> 00:11:52.143
+There are four exceptions based on those four
+
+00:11:52.143 --> 00:11:54.511
+edges touching the outer boundary of the diagram.
+
+00:11:55.061 --> 00:11:57.810
+And this actually gives us a really nice way to describe
+
+00:11:57.810 --> 00:12:00.461
+what exactly about that left image is less efficient.
+
+00:12:01.061 --> 00:12:06.061
+Notice how all of these tiles are touching only 1 or even 0 X's.
+
+00:12:07.061 --> 00:12:09.779
+But by contrast, looking on the right, notice
+
+00:12:09.779 --> 00:12:12.738
+how each of these tiles is touching 4 total X's.
+
+00:12:12.801 --> 00:12:17.812
+Each of those is kind of as efficient as it possibly can be from this perspective
+
+00:12:17.812 --> 00:12:22.761
+where tiles have a primary duty to cover one of the edges of one of those gaps.
+
+00:12:23.253 --> 00:12:26.916
+This intuition is actually fundamental enough to everything that follows
+
+00:12:26.916 --> 00:12:29.256
+that it's worth writing down as a conjecture:
+
+00:12:29.256 --> 00:12:33.072
+The most efficient tiling should be one that has as many tiles as possible
+
+00:12:33.072 --> 00:12:34.395
+touching 4 different X's.
+
+00:12:34.395 --> 00:12:38.903
+If any tile ever touches fewer than that, it kind of feels like a waste of its potential.
+
+00:12:39.653 --> 00:12:43.358
+So with that in mind, we can abstract away from the grid for a second,
+
+00:12:43.358 --> 00:12:45.792
+and just imagine these tiles freely floating,
+
+00:12:45.792 --> 00:12:48.703
+each one touching 4 X's somewhere around its boundary.
+
+00:12:49.301 --> 00:12:53.151
+The goal will be to somehow fit all of these together kind of like a puzzle.
+
+00:12:54.601 --> 00:12:59.009
+To understand the constraints here, I want you to focus on just one of them and
+
+00:12:59.009 --> 00:13:03.751
+imagine fitting two other tiles above and below the X that it has on its right side.
+
+00:13:04.245 --> 00:13:07.471
+As I do that, do you notice anything that's kind of inefficient,
+
+00:13:07.471 --> 00:13:10.495
+or at least is about to be inefficient, about this diagram?
+
+00:13:11.194 --> 00:13:14.383
+What you want is for every tile in the diagram to touch four X's,
+
+00:13:14.383 --> 00:13:18.162
+but these two new ones that we've introduced are going to have a conflict on
+
+00:13:18.162 --> 00:13:19.045
+their left edges.
+
+00:13:19.545 --> 00:13:24.402
+Because those left sides align, and because no two X's can show up in the same column,
+
+00:13:24.402 --> 00:13:27.395
+they can't both be touching an X on their left side.
+
+00:13:27.545 --> 00:13:28.995
+One of them would have to give it up.
+
+00:13:29.525 --> 00:13:32.423
+And the same basic issue is going to come up whenever an
+
+00:13:32.423 --> 00:13:35.425
+X is touching a tile somewhere in the middle of its edge.
+
+00:13:35.875 --> 00:13:38.864
+On the other hand, if we slide up that X to the corner,
+
+00:13:38.864 --> 00:13:42.288
+notice how we can comfortably fit four tiles around it in this
+
+00:13:42.288 --> 00:13:45.875
+kind of windmill pattern without causing any necessary conflicts.
+
+00:13:46.613 --> 00:13:50.697
+And this gives us the next bit of intuition, which is that not only do we want our
+
+00:13:50.697 --> 00:13:53.336
+tiles to touch four X's each, but more specifically,
+
+00:13:53.336 --> 00:13:55.976
+if they're going to work in harmony with each other,
+
+00:13:55.976 --> 00:13:59.113
+those X's have to specifically be at the corners of the tiles.
+
+00:14:00.245 --> 00:14:03.752
+As stated so far, we still have freedom to choose tiles of any shape,
+
+00:14:03.752 --> 00:14:06.293
+but we might as well start out by trying squares,
+
+00:14:06.293 --> 00:14:10.613
+since for one thing squares are very symmetric and math tends to reward you when you
+
+00:14:10.613 --> 00:14:14.781
+respect its symmetries, and for another squares cover more total area for a given
+
+00:14:14.781 --> 00:14:19.304
+perimeter, so it just kind of feels like the efficient choice when we want to ultimately
+
+00:14:19.304 --> 00:14:21.845
+cover a full grid using as few tiles as possible.
+
+00:14:22.869 --> 00:14:26.834
+As soon as you hypothesize that the optimal tiling uses square tiles where the
+
+00:14:26.834 --> 00:14:30.493
+X's are going to show up in this windmill pattern around their corners,
+
+00:14:30.493 --> 00:14:32.882
+fitting them together really is like a puzzle,
+
+00:14:32.882 --> 00:14:35.119
+and a very satisfying physical one at that.
+
+00:14:35.719 --> 00:14:39.269
+Notice how these pieces stack together really nicely like this.
+
+00:14:39.719 --> 00:14:43.769
+And here we've made the arbitrary choice to try square tiles that measure 5 by 5.
+
+00:14:44.219 --> 00:14:49.769
+So after we stack four of them on top of each other, if we were to add just one more...
+
+00:14:50.357 --> 00:14:56.303
+It would cause this X up here to fall in the same column as this one down here.
+
+00:14:56.378 --> 00:14:59.658
+So instead, trying to fit as many together as we can,
+
+00:14:59.658 --> 00:15:02.257
+let's attach the next one down over here.
+
+00:15:02.631 --> 00:15:04.281
+And then keep building up the diagram.
+
+00:15:06.081 --> 00:15:11.856
+If you continue like this, what you end up with is a very pleasing slightly tilted 4 by
+
+00:15:11.856 --> 00:15:17.831
+4 pattern of square tiles, each one with a windmill of Xs around it using 25 Xs in total.
+
+00:15:18.531 --> 00:15:22.548
+And you'll notice these Xs really do sit in distinct rows and columns,
+
+00:15:22.548 --> 00:15:27.081
+so if we draw a big grid around this, it fits the initial problem description.
+
+00:15:27.931 --> 00:15:31.533
+We do need to add a couple tiles around the edges to fill them in,
+
+00:15:31.533 --> 00:15:34.479
+so it's not true that every tile is touching four Xs,
+
+00:15:34.479 --> 00:15:38.681
+but all of them on the interior do, so this really does feel very efficient.
+
+00:15:39.739 --> 00:15:42.581
+Starting with 5 by 5 tiles is an arbitrary choice;
+
+00:15:42.581 --> 00:15:45.536
+if we had instead started with 4 by 4 square tiles,
+
+00:15:45.536 --> 00:15:48.889
+we would get this smaller arrangement with 16 total holes.
+
+00:15:49.489 --> 00:15:53.639
+If we'd started with 3 by 3 tiles, that would give us something with 9 total gaps.
+
+00:15:54.189 --> 00:15:58.260
+And in general, if we let the variable k represent the side lengths of
+
+00:15:58.260 --> 00:16:02.623
+those square tiles that we started with, this pattern that we formed gives
+
+00:16:02.623 --> 00:16:07.043
+us a very satisfying way to tile a big Big grid whose side lengths are k^2.
+
+00:16:07.993 --> 00:16:12.256
+Now if you're a problem solver, at this point you should be smiling,
+
+00:16:12.256 --> 00:16:15.141
+because if you're going into the IMO in 2025,
+
+00:16:15.141 --> 00:16:19.843
+you would absolutely know that 2025 is a square number, specifically 45^2.
+
+00:16:20.543 --> 00:16:23.978
+So if we set k equal to 45, that gives us a very pretty tiling
+
+00:16:23.978 --> 00:16:27.413
+for the original problem statement, something that we can now
+
+00:16:27.413 --> 00:16:30.793
+conjecture represents the smallest possible number of tiles.
+
+00:16:31.739 --> 00:16:36.727
+The fact that we're using the squareness of the number 2025 makes this feel extremely
+
+00:16:36.727 --> 00:16:41.539
+promising as the kind of optimal construction that the IMO might want us to find.
+
+00:16:42.189 --> 00:16:45.626
+And again, on the theme that genius is the residue of experience,
+
+00:16:45.626 --> 00:16:49.909
+there's also one other way that you might be drawn to this pattern if you were a
+
+00:16:49.909 --> 00:16:51.389
+contestant at the 2025 IMO.
+
+00:16:51.835 --> 00:16:54.295
+Which is that in Australia's Sunshine Coast Airport,
+
+00:16:54.295 --> 00:16:56.803
+where you would have landed for that year's contest,
+
+00:16:56.803 --> 00:17:00.635
+this is actually the pattern of tiles that you would see on the airport's floor.
+
+00:17:02.335 --> 00:17:06.541
+This is great, we now have at least a conjecture for what the best tiling looks like,
+
+00:17:06.541 --> 00:17:09.065
+and let's go ahead and write it down as a formula,
+
+00:17:09.065 --> 00:17:11.935
+namely a formula describing how many total tiles we used.
+
+00:17:12.635 --> 00:17:16.711
+Throughout the rest of the video I want to keep letting k represent the side lengths
+
+00:17:16.711 --> 00:17:20.885
+of those square tiles and k^2 is going to represent the side lengths of the big grid.
+
+00:17:21.885 --> 00:17:26.593
+In the original case we drew with k equals 5 you'll notice that the total number
+
+00:17:26.593 --> 00:17:31.124
+of square tiles is 16, and more generally we can write that down as (k-1)^2.
+
+00:17:31.184 --> 00:17:35.735
+But how about those tiles around the boundary, how many of those are we using?
+
+00:17:36.251 --> 00:17:40.972
+In this case you'll notice each side of the boundary uses 4 such tiles.
+
+00:17:40.972 --> 00:17:44.250
+And it's not hard to see that generalizes to k-1.
+
+00:17:44.250 --> 00:17:47.398
+So we can add another 4 times k-1 to our total.
+
+00:17:47.398 --> 00:17:50.676
+If you prefer to expand it out, this would suggest
+
+00:17:50.676 --> 00:17:54.151
+that the final count looks like k^2 plus 2k minus 3.
+
+00:17:55.061 --> 00:17:57.411
+Circling this on our page, this gives us a real
+
+00:17:57.411 --> 00:17:59.811
+tangible conjecture we can sink our teeth into.
+
+00:18:00.361 --> 00:18:04.281
+It feels good, but we are very far from done with the original question,
+
+00:18:04.281 --> 00:18:08.690
+because our aim now is to prove that this expression gives the minimum number of
+
+00:18:08.690 --> 00:18:09.561
+tiles required.
+
+00:18:10.061 --> 00:18:14.079
+That every other possible arrangement, no matter where the X's are and
+
+00:18:14.079 --> 00:18:18.211
+no matter how the tiles sit around them, must use more tiles than this.
+
+00:18:18.779 --> 00:18:21.058
+Or at least we need to prove that in the special case
+
+00:18:21.058 --> 00:18:23.379
+where the side length of the grid is a square number.
+
+00:18:23.929 --> 00:18:24.961
+But how do you do that?
+
+00:18:25.006 --> 00:18:26.579
+How do you prove something like this?
+
+00:18:26.979 --> 00:18:30.196
+The collection of every possible arrangement of X's and every
+
+00:18:30.196 --> 00:18:33.729
+possible pattern of tilings around them is incredibly complicated.
+
+00:18:34.279 --> 00:18:36.629
+So how do you even get a foothold into making a
+
+00:18:36.629 --> 00:18:39.379
+rigorous claim that encompasses all of those patterns?
+
+00:18:39.995 --> 00:18:41.529
+See, this is the real challenge.
+
+00:18:41.529 --> 00:18:43.595
+And of course there's going to be a real challenge.
+
+00:18:43.845 --> 00:18:46.421
+This is the hardest problem on an IMO; there is no
+
+00:18:46.421 --> 00:18:48.945
+world in which this was going to be easy for us.
+
+00:18:56.595 --> 00:18:58.797
+But we actually do have an advantage, because
+
+00:18:58.797 --> 00:19:01.195
+remember how I motivated the whole construction.
+
+00:19:02.107 --> 00:19:06.907
+We were focusing on the fact that the tiles need to cover every edge of one of those X's.
+
+00:19:07.407 --> 00:19:11.357
+The appeal of that intuition is not just that it guides us to the construction,
+
+00:19:11.357 --> 00:19:14.457
+although that on its own is very pleasing; it also gives us a
+
+00:19:14.457 --> 00:19:16.707
+toehold into finding the proof that we want.
+
+00:19:17.083 --> 00:19:20.362
+You see, the total number of Xs in this diagram is k^2,
+
+00:19:20.362 --> 00:19:23.283
+which for the small example on screen is just 9.
+
+00:19:23.583 --> 00:19:27.610
+If you highlight all of the edges of those Xed out squares,
+
+00:19:27.610 --> 00:19:33.207
+that gives you 4k^2 highlighted edges, and you know that every tile you drop down
+
+00:19:33.207 --> 00:19:35.733
+touches at most 4 highlighted edges.
+
+00:19:36.183 --> 00:19:38.553
+So right away this actually gives you a bound,
+
+00:19:38.553 --> 00:19:41.233
+telling you that you need at least k^2 total tiles.
+
+00:19:41.755 --> 00:19:45.330
+Actually, that's not quite right, because the four highlighted edges at
+
+00:19:45.330 --> 00:19:48.805
+the boundary of our whole diagram don't need to be hit by any tiles.
+
+00:19:49.255 --> 00:19:53.281
+So really there are 4k^2 minus four relevant highlighted edges,
+
+00:19:53.281 --> 00:19:56.859
+in the sense that they need to eventually touch a tile.
+
+00:19:56.916 --> 00:20:00.155
+Again, each tile touches at most four of those edges.
+
+00:20:00.645 --> 00:20:04.945
+So the real implication is that you need at least k^2 minus one tiles.
+
+00:20:05.795 --> 00:20:07.145
+Now on the one hand, great!
+
+00:20:07.445 --> 00:20:10.845
+We have managed to prove some kind of lower bound and write an expression for it.
+
+00:20:11.395 --> 00:20:14.262
+But on the other hand, it's a weaker bound than what we need.
+
+00:20:14.309 --> 00:20:17.672
+If you look at our actual conjecture, the one that comes from the
+
+00:20:17.672 --> 00:20:21.087
+hopefully optimal construction, we have this other term in there,
+
+00:20:21.087 --> 00:20:24.295
+proportional to k, which is the square root of the grid size.
+
+00:20:25.145 --> 00:20:27.537
+And it makes sense that we should have another term,
+
+00:20:27.537 --> 00:20:30.344
+because if you look at the optimal arrangement that we made,
+
+00:20:30.344 --> 00:20:33.656
+or at least the one we hope is optimal, not every tile touches four Xs.
+
+00:20:33.656 --> 00:20:37.345
+You have all of these ones around the boundary that only touch two.
+
+00:20:38.425 --> 00:20:42.660
+And I'll level with you, when I was noodling through this problem on a notebook,
+
+00:20:42.660 --> 00:20:47.213
+I spent a very long time trying to work out some elegant argument that would be based
+
+00:20:47.213 --> 00:20:51.925
+on bounding the total number of tiles that must be on the edge of the diagram like this.
+
+00:20:52.525 --> 00:20:56.327
+If I was going to give you an honest portrayal of the problem solving journey that would
+347
+00:20:56,327 --&gt; 00:20:60,000
+have me showing you all of those dead ends, it would also make this something like a
+348
+00:20:60,000 --&gt; 00:21:02,981
+nine hour video, so I'll spare you all of the detail and simply say,
+
+00:21:02.981 --> 00:21:03.975
+nothing really worked.
+
+00:21:03.975 --> 00:21:05.979
+And actually there's a fundamental reason why.
+
+00:21:06.379 --> 00:21:09.028
+But that's not to say that we can't still productively
+
+00:21:09.028 --> 00:21:11.579
+run with the idea of focusing on highlighted edges.
+
+00:21:11.979 --> 00:21:14.722
+And let's think back to that cube slicing puzzle that
+
+00:21:14.722 --> 00:21:17.310
+I used to motivate everything in the first place.
+
+00:21:17.363 --> 00:21:21.292
+The key to that puzzle was how you could prove that you needed at least
+
+00:21:21.292 --> 00:21:24.336
+6 slices by using a one-to-one correspondence, namely,
+
+00:21:24.336 --> 00:21:28.929
+a correspondence between the faces of that inner cube and the slices of the knife.
+
+00:21:29.401 --> 00:21:33.545
+And our tiling question, so far what I've described is not quite that clean;
+
+00:21:33.545 --> 00:21:37.471
+it's something more like a four to one correspondence between the edges
+
+00:21:37.471 --> 00:21:40.851
+of the x'd out squares and the tiles that have to touch them.
+
+00:21:41.401 --> 00:21:45.430
+But there's actually a much simpler way to argue that you need at least k^2
+
+00:21:45.430 --> 00:21:49.351
+minus one tiles by instead trying to make this a one-to-one association.
+
+00:21:49.951 --> 00:21:53.167
+Rather than highlighting every edge of the x'd out squares,
+
+00:21:53.167 --> 00:21:55.401
+just highlight all of their right edges.
+
+00:21:56.051 --> 00:22:01.052
+Each of those right edges must touch a tile and importantly any given tile can
+
+00:22:01.052 --> 00:22:06.501
+touch at most one such edge, the reason being no two x's show up in the same column.
+
+00:22:06.501 --> 00:22:06.597
+Column.
+
+00:22:07.247 --> 00:22:09.971
+And again we have this exception at the boundary where
+
+00:22:09.971 --> 00:22:12.947
+that rightmost edge actually doesn't need to touch a tile.
+
+00:22:13.547 --> 00:22:19.297
+So once more this gives us a way to prove that you need at least k^2 minus 1 total tiles.
+
+00:22:19.997 --> 00:22:22.654
+But this framing feels a little bit more productive because
+
+00:22:22.654 --> 00:22:25.447
+you can see a little bit more clearly where it's inefficient.
+
+00:22:26.393 --> 00:22:30.718
+You'll notice we miss a lot of tiles specifically on the left side of the diagram,
+
+00:22:30.718 --> 00:22:34.252
+and similarly if you chose to just highlight the top edges and you
+
+00:22:34.252 --> 00:22:36.784
+associate those with their corresponding tiles,
+
+00:22:36.784 --> 00:22:41.003
+you would miss out on many tiles specifically around the bottom of the diagram,
+
+00:22:41.003 --> 00:22:45.592
+and it's the same for any one direction; the tiles you miss are clustered to one side.
+
+00:22:46.072 --> 00:22:49.346
+I often say that math rewards you when your respected symmetries,
+
+00:22:49.346 --> 00:22:52.822
+and what we're seeing right now is how it punishes you if you don't.
+
+00:22:52.822 --> 00:22:56.633
+Choosing an arbitrary direction shows a clear weakness in the association,
+
+00:22:56.633 --> 00:23:01.061
+and that weakness is reflected in the weakness of the inequality that we have written
+
+00:23:01.061 --> 00:23:01.473
+up top.
+
+00:23:01.822 --> 00:23:05.628
+This association proves that you need at least k^2 minus one tiles,
+
+00:23:05.628 --> 00:23:07.673
+but remember what we actually want.
+
+00:23:08.023 --> 00:23:11.022
+What we're trying to prove is that there are at
+
+00:23:11.022 --> 00:23:13.893
+least k^2 plus 2k minus 3 Three total tiles.
+
+00:23:14.393 --> 00:23:17.543
+That was the number that came from what we hope is the optimal arrangement.
+
+00:23:18.243 --> 00:23:21.998
+So for you, the savvy problem solver sitting down competing at
+
+00:23:21.998 --> 00:23:25.693
+the IMO aiming to prove this sharper bound, what can you do?
+
+00:23:26.360 --> 00:23:28.261
+Now is a good time to pause and ponder.
+
+00:23:28.411 --> 00:23:32.011
+I want to emphasize again just what a hard problem it is that we're working on.
+
+00:23:32.411 --> 00:23:36.875
+Remember, this is P6 on an IMO, only six students there got a perfect score
+
+00:23:36.875 --> 00:23:41.161
+on this problem, and it is the only one that all of the AI stumbled on.
+
+00:23:41.311 --> 00:23:45.561
+So it's fair to say any proof that we write is going to be something difficult to find.
+
+00:23:46.553 --> 00:23:49.154
+In fact, before plowing forward, I think now is as good
+
+00:23:49.154 --> 00:23:51.803
+a time as any to stretch out and take a quick breather.
+
+00:23:51.953 --> 00:23:56.009
+And for any of you watching who might be interested in technical career opportunities,
+
+00:23:56.009 --> 00:24:00.253
+whether internships or full-time, at some point here I wanted to make a very brief pitch.
+
+00:24:00.753 --> 00:24:04.034
+Basically, the deal here is that instead of ordinary video sponsorships,
+
+00:24:04.034 --> 00:24:07.269
+where I would pop in and try to sell you some product or subscription,
+
+00:24:07.269 --> 00:24:10.915
+it felt more aligned to me to have 3Blue1Brown operate with a set of recruiting
+
+00:24:10.915 --> 00:24:11.553
+partnerships.
+
+00:24:11.553 --> 00:24:12.236
+memberships.
+
+00:24:12.292 --> 00:24:14.642
+So if you go to 3b1b.co slash talent, you'll find
+
+00:24:14.642 --> 00:24:16.849
+a set of companies that share two properties.
+
+00:24:17.299 --> 00:24:20.771
+One is that they want to hire curious technically minded people like you,
+
+00:24:20.771 --> 00:24:24.244
+the people watching videos about the hardest problem on an IMO, and two,
+
+00:24:24.244 --> 00:24:28.049
+I've met the teams there and see clear evidence that people love working there.
+
+00:24:28.199 --> 00:24:31.905
+On the page you'll find technical puzzlers, interviews between me and the teams,
+
+00:24:31.905 --> 00:24:35.749
+and other material helping you get a feel for what makes each team culture unique.
+
+00:24:35.949 --> 00:24:37.049
+That's all I wanted to say.
+
+00:24:37.081 --> 00:24:41.130
+They take a look if it seems relevant, but for now on to the hardest step of our proof.
+
+00:24:42.130 --> 00:24:44.831
+Let's step back and take stock of where we are right now.
+
+00:24:45.281 --> 00:24:49.015
+We have this strategy of highlighting a specific subset of edges and then
+
+00:24:49.015 --> 00:24:51.420
+arguing that every edge touches a unique tile,
+
+00:24:51.420 --> 00:24:55.206
+therefore deducing the number of tiles is at least as large as the number
+
+00:24:55.206 --> 00:24:56.331
+of highlighted edges.
+
+00:24:56.830 --> 00:24:59.652
+Although it doesn't give the bound we want, we do have this
+
+00:24:59.652 --> 00:25:02.330
+intuition for where specifically this strategy is weak.
+
+00:25:02.580 --> 00:25:06.097
+Highlighting edges in just one direction gives what looks like a
+
+00:25:06.097 --> 00:25:09.559
+tighter correspondence for tiles near one side of the diagram,
+
+00:25:09.559 --> 00:25:13.131
+but many of the tiles it misses are clustered on the other side.
+
+00:25:13.192 --> 00:25:17.744
+What we want, the goal at this point, is to improve that bound of k^2 minus 1 to a
+
+00:25:17.744 --> 00:25:22.685
+larger number, k^2 plus 2k minus 3, and a natural question that you, the problem solver,
+
+00:25:22.685 --> 00:25:27.237
+might ask You might ask, is how to modify that same strategy to fix the weakness.
+
+00:25:27.838 --> 00:25:32.624
+Can you highlight a few more edges, preferably k^2 plus 2k minus 3 specifically,
+
+00:25:32.624 --> 00:25:37.529
+in a way that somehow avoids the inefficiency that comes from focusing on any one
+
+00:25:37.529 --> 00:25:38.187
+direction.
+
+00:25:38.687 --> 00:25:40.737
+Now, as you do this you have to be very careful.
+
+00:25:41.088 --> 00:25:44.621
+In order for any strategy like this to work, you have to be sure
+
+00:25:44.621 --> 00:25:47.987
+that if you go through all of the tiles and you ask how many
+
+00:25:47.987 --> 00:25:52.072
+highlighted edges is one tile touching, the answer is always at most one.
+
+00:25:52.572 --> 00:25:56.293
+The whole premise of the strategy is to argue that there is at least one tile per
+
+00:25:56.293 --> 00:25:59.922
+highlighted edge, so we have to make sure we're not doing any double counting.
+
+00:26:00.689 --> 00:26:03.840
+Now there is something a little bit weird about the goal that I'm describing.
+
+00:26:04.240 --> 00:26:07.209
+Think about this expression, k^2 plus 2k minus 3,
+
+00:26:07.209 --> 00:26:11.389
+and how each of those terms looks as we let k get bigger and bigger.
+
+00:26:11.889 --> 00:26:15.790
+If this is supposed to describe the final number of highlighted edges,
+
+00:26:15.790 --> 00:26:18.911
+what it suggests is that somehow in those larger cases,
+
+00:26:18.911 --> 00:26:22.646
+somehow most but not all of our x's get a single highlighted edge,
+
+00:26:22.646 --> 00:26:26.659
+and then some of them, on the order of 2 times the square root of them,
+
+00:26:26.659 --> 00:26:28.442
+get multiple highlighted edges.
+
+00:26:28.641 --> 00:26:31.704
+And that might feel strange, that might feel almost antithetical
+
+00:26:31.704 --> 00:26:34.192
+to our goals of a beautiful symmetric construction.
+
+00:26:34.391 --> 00:26:38.190
+And I will be honest, the next step is probably the hardest in this whole argument
+
+00:26:38.190 --> 00:26:41.942
+to motivate, but I think it helps to start with a high-level sketch of the idea.
+
+00:26:42.994 --> 00:26:46.169
+As I said, we know that just highlighting the rightward edges of
+
+00:26:46.169 --> 00:26:49.593
+all the x's feels more efficient near the right side of the diagram.
+
+00:26:50.144 --> 00:26:54.110
+So what if you say, "just highlight the right edge for an x only if it falls in
+
+00:26:54.110 --> 00:26:58.227
+some specific rightward region of that full grid." Where for the moment I'm going
+
+00:26:58.227 --> 00:27:02.293
+to be a little vague about what specifically I mean about that rightward region.
+
+00:27:02.793 --> 00:27:05.720
+Similarly, maybe you want to highlight the top edges of an x
+
+00:27:05.720 --> 00:27:08.744
+only if it sits somewhere in an upward region of the diagram.
+
+00:27:08.914 --> 00:27:12.950
+giving what you hope will be a tighter association with the tiles up in that region,
+
+00:27:12.950 --> 00:27:17.033
+and then likewise highlight the left edges only if they sit in some leftward region,
+
+00:27:17.033 --> 00:27:19.964
+and the bottom edges only if they sit in some bottom region.
+
+00:27:20.414 --> 00:27:23.948
+Again, I am being vague about what exactly these four regions are and
+
+00:27:23.948 --> 00:27:27.482
+what defines the boundaries between them, but all I want to do right
+
+00:27:27.482 --> 00:27:31.119
+now is sketch a strategy motivated by this idea of avoiding the source
+
+00:27:31.119 --> 00:27:35.063
+of the weakness that we saw when we focused on just one direction at a time.
+
+00:27:35.346 --> 00:27:38.303
+This vague intuition also has the benefit of suggesting
+
+00:27:38.303 --> 00:27:41.045
+where the extra highlighted edges might come from.
+
+00:27:41.245 --> 00:27:44.201
+We know that we need more tiles than there are X's,
+
+00:27:44.201 --> 00:27:47.737
+so perhaps however we do end up defining these four regions,
+
+00:27:47.737 --> 00:27:52.664
+any X that sits on the boundaries between them could get multiple highlighted edges,
+
+00:27:52.664 --> 00:27:55.446
+since it's kind of part of two regions at once.
+
+00:27:55.846 --> 00:27:59.419
+To make this all concrete, let's scale down to a smaller example,
+
+00:27:59.419 --> 00:28:03.817
+motivated by this loose idea of dividing the diagram diagram into four regions,
+
+00:28:03.817 --> 00:28:08.050
+each of which favors one direction, I'm going to draw a path going up and to
+
+00:28:08.050 --> 00:28:12.393
+the right connecting a sequence of X's, and likewise I'm going to draw another
+
+00:28:12.393 --> 00:28:16.791
+one going down and to the right, leaving us with this big wobbly cross over the
+
+00:28:16.791 --> 00:28:17.616
+whole diagram.
+
+00:28:18.116 --> 00:28:20.832
+The reason I want to go through X's is that we kind of want them
+
+00:28:20.832 --> 00:28:23.421
+to fall on the boundary so that we get that higher number if
+
+00:28:23.421 --> 00:28:26.265
+we're going to highlight multiple edges for those on the boundary.
+
+00:28:26.833 --> 00:28:29.565
+Now having chosen two paths like this, we can be
+
+00:28:29.565 --> 00:28:32.184
+more exact about how the regions are defined.
+
+00:28:32.634 --> 00:28:36.327
+If an X lies on the right of both paths, you highlight its right edge;
+
+00:28:36.327 --> 00:28:39.335
+if it sits above both paths, you highlight its top edge,
+
+00:28:39.335 --> 00:28:42.184
+and likewise for those on the left and on the bottom.
+
+00:28:42.994 --> 00:28:45.597
+For any x on the boundary, highlight two of its
+
+00:28:45.597 --> 00:28:48.144
+edges depending on which quadrant it sits in.
+
+00:28:48.593 --> 00:28:51.194
+And again, this feels like a desirable thing to do.
+
+00:28:51.543 --> 00:28:56.293
+We know that we ultimately need a few more highlighted edges than the total number of x's.
+
+00:28:56.944 --> 00:28:59.994
+Remember the goal: why is it that we're highlighting edges in the first place?
+
+00:29:00.394 --> 00:29:04.542
+We want to be able to argue that no matter what the arrangement of x's on this grid,
+
+00:29:04.542 --> 00:29:07.800
+and no matter what pattern of tiles covers the remaining squares,
+
+00:29:07.800 --> 00:29:11.059
+We want to prove that the number of tiles used has to be at least
+
+00:29:11.059 --> 00:29:13.775
+as big as the number of edges that we're highlighting.
+
+00:29:14.275 --> 00:29:18.565
+This is going to be true as long as every edge touches one tile and,
+
+00:29:18.565 --> 00:29:22.476
+importantly, every tile touches at most one highlighted edge.
+
+00:29:22.876 --> 00:29:27.224
+You'll notice for the example on screen if we put a number on each tile indicating
+
+00:29:27.224 --> 00:29:31.626
+how many highlighted edges it's touching, you do indeed only ever get zero or one.
+
+00:29:31.826 --> 00:29:34.525
+There's never a single tile touching multiple highlighted edges.
+
+00:29:35.025 --> 00:29:37.926
+And it's worth thinking through why exactly that's the case here.
+
+00:29:38.126 --> 00:29:42.476
+Why can't a tile touch two highlighted edges with the setup that we've defined so far?
+
+00:29:42.826 --> 00:29:45.170
+That's a very important question to answer because
+
+00:29:45.170 --> 00:29:47.326
+the entire argument rests on this assumption.
+
+00:29:47.876 --> 00:29:50.224
+It helps to focus on one specific tile, maybe
+
+00:29:50.224 --> 00:29:52.676
+this specific tile sitting in the left region.
+
+00:29:53.226 --> 00:29:56.031
+You'll notice this tile is actually touching four total X's,
+
+00:29:56.031 --> 00:29:58.976
+but only one of them has a highlighted edge touching the tile.
+
+00:29:59.455 --> 00:30:02.819
+And so you might ask, why can't any of those other X's that
+
+00:30:02.819 --> 00:30:06.355
+it's touching have a highlighted edge that touches this tile?
+
+00:30:06.931 --> 00:30:09.565
+Well this tile is sitting in the leftward region,
+
+00:30:09.565 --> 00:30:13.973
+so any X above it could only ever have its left edge or its top edge highlighted.
+
+00:30:13.973 --> 00:30:16.479
+We know from how we even defined these regions,
+
+00:30:16.479 --> 00:30:18.931
+the bottom edge simply cannot be highlighted.
+
+00:30:19.281 --> 00:30:23.308
+Likewise for any X below the tile, that can't possibly have its top edge highlighted,
+
+00:30:23.308 --> 00:30:26.861
+and then the X to the left certainly can't have its right edge highlighted
+
+00:30:26.861 --> 00:30:30.130
+that would require that it's in the rightward region of the diagram.
+
+00:30:30.481 --> 00:30:34.226
+So in other words, this intuition we had to divide up the grid into four
+
+00:30:34.226 --> 00:30:37.919
+for total regions not only makes for a tighter association between the
+
+00:30:37.919 --> 00:30:41.768
+highlighted edges and the tiles, it also maintains that critical property
+
+00:30:41.768 --> 00:30:45.201
+that no two highlighted edges could possibly touch the same tile.
+
+00:30:45.601 --> 00:30:49.501
+And this right here, this diagram, is the core of the proof for this video.
+
+00:30:50.001 --> 00:30:54.383
+But we do have some work ahead of us to show why exactly this setup gives us
+
+00:30:54.383 --> 00:30:58.650
+that specific tight bound that we're going for, that k^2 + 2k - 3 number.
+
+00:30:58.867 --> 00:31:03.067
+And really this just comes down to counting how many total edges have we highlighted
+
+00:31:03.067 --> 00:31:07.067
+with this new scheme, and that in turn comes down to understanding how many x's
+
+00:31:07.067 --> 00:31:11.067
+lie on these two boundary lines, the ones that criss-cross through the diagram.
+
+00:31:12.051 --> 00:31:15.867
+And it's at this point that it finally helps to put some labels down to describe
+
+00:31:15.867 --> 00:31:19.301
+the positions of all of our Xs rather than thinking purely pictorially.
+
+00:31:19.650 --> 00:31:24.001
+Maybe above each X you write down a number describing what row it sits in.
+
+00:31:24.301 --> 00:31:28.520
+And the fact that every row has exactly one X means that all of these labels
+
+00:31:28.520 --> 00:31:32.851
+represent every possible number from 1 up to k^2, but in some shuffled order.
+
+00:31:33.351 --> 00:31:35.001
+In other words, it is a permutation.
+
+00:31:35.551 --> 00:31:39.133
+When you draw a path going up and to the right connecting some of these Xs,
+
+00:31:39.133 --> 00:31:42.620
+you'll notice how the labels they correspond to are strictly increasing.
+
+00:31:43.221 --> 00:31:47.721
+In the nomenclature, people would call this an increasing subsequence of the permutation.
+
+00:31:48.821 --> 00:31:52.192
+And likewise, for a path that you draw going down and to the right,
+
+00:31:52.192 --> 00:31:54.757
+if you circle the numbers corresponding to each x,
+
+00:31:54.757 --> 00:31:56.870
+what you get is a decreasing subsequence.
+
+00:31:57.715 --> 00:32:02.399
+Let's call the length of that increasing subsequence A_ and the length of that decreasing
+
+00:32:02.399 --> 00:32:06.030
+subsequence B_ If you want to count the number of highlighted edges,
+
+00:32:06.030 --> 00:32:09.240
+notice that each of the X_s in the diagram, all k^2 of them,
+
+00:32:09.240 --> 00:32:11.082
+get at least one highlighted edge.
+
+00:32:11.136 --> 00:32:12.851
+Or rather, almost all of them do.
+
+00:32:12.905 --> 00:32:16.335
+There actually should be four exceptions, which are the four touching
+
+00:32:16.335 --> 00:32:19.615
+the boundary of the grid, since those don't need to touch a tile.
+
+00:32:19.715 --> 00:32:21.065
+So we'll subtract that off.
+
+00:32:21.362 --> 00:32:25.990
+But then there's some extras, because each X on the increasing subsequence gets
+
+00:32:25.990 --> 00:32:28.860
+a second edge, so that adds a to our expression,
+
+00:32:28.860 --> 00:32:33.546
+and likewise each X on the decreasing subsequence also gets a highlighted edge,
+
+00:32:33.546 --> 00:32:35.362
+adding another b to our total.
+
+00:32:36.213 --> 00:32:39.602
+And if we really want to be detail-oriented, which we have to be,
+
+00:32:39.602 --> 00:32:43.512
+there's also one other possibility, which is that an X sits on both paths,
+
+00:32:43.512 --> 00:32:45.963
+the increasing and the decreasing subsequence.
+
+00:32:46.418 --> 00:32:50.258
+And in that case it would actually have all four of its edges highlighted,
+
+00:32:50.258 --> 00:32:53.734
+but as we've counted things so far it would have only been counted
+
+00:32:53.734 --> 00:32:57.159
+three total times-once merely for existing, once for being on the
+
+00:32:57.159 --> 00:33:00.999
+increasing subsequence, and once for being on the decreasing subsequence.
+
+00:33:00.999 --> 00:33:04.619
+So in this special case we would need to add another one to our total.
+
+00:33:05.395 --> 00:33:10.294
+And this right here is a concrete expression now tantalizingly close to what we want.
+
+00:33:10.695 --> 00:33:13.892
+What we're saying, what we have effectively proven by this point,
+
+00:33:13.892 --> 00:33:16.990
+is that for any possible arrangement of x's that you dream up,
+
+00:33:16.990 --> 00:33:20.187
+described by some permutation of the numbers from one up to k^2,
+
+00:33:20.187 --> 00:33:22.892
+if you choose an increasing subsequence with length a,
+
+00:33:22.892 --> 00:33:25.597
+and you choose a decreasing subsequence with length b,
+
+00:33:25.597 --> 00:33:29.728
+you can guarantee that no matter what, the number of tiles you need to use is equal
+
+00:33:29.728 --> 00:33:31.695
+to the number of tiles you need to use.
+
+00:33:31.695 --> 00:33:33.420
+must be at least this big.
+
+00:33:34.420 --> 00:33:38.377
+If you contrast this with the conjecture that we're trying to prove,
+
+00:33:38.377 --> 00:33:42.741
+the natural hope is to be able to argue that A plus B must be greater than
+
+00:33:42.741 --> 00:33:47.571
+or equal to 2k, which is two times the square root of the side length of the grid.
+
+00:33:48.499 --> 00:33:51.034
+So this is obviously close and very tantalizing,
+
+00:33:51.034 --> 00:33:55.577
+but it also might sound a little bit weird, like how can you guarantee that no matter
+
+00:33:55.577 --> 00:34:00.278
+what the arrangement of X's look like, it's possible to choose an increasing subsequence
+
+00:34:00.278 --> 00:34:04.714
+and a decreasing subsequence so that the sum of their lengths is at least twice the
+
+00:34:04.714 --> 00:34:06.299
+square root of the grid size?
+
+00:34:13.491 --> 00:34:18.291
+First we might as well specify that A represents not just any increasing subsequence,
+
+00:34:18.291 --> 00:34:21.341
+but that it's the length of the longest possible one.
+
+00:34:21.690 --> 00:34:26.141
+In fact, to be more descriptive, let's change its name and call this quantity LIS.
+
+00:34:26.791 --> 00:34:30.969
+Likewise we have the freedom to specify which specific downward path we're choosing,
+
+00:34:30.969 --> 00:34:34.351
+so it might as well be the longest possible decreasing subsequence,
+
+00:34:34.351 --> 00:34:36.291
+and let's call the length of that LDS.
+
+00:34:36.991 --> 00:34:41.256
+Rearranging slightly, the final step of our proof is going to be is going to
+
+00:34:41.256 --> 00:34:45.690
+be to show that the average of these two lengths always has to be greater than
+
+00:34:45.690 --> 00:34:50.011
+or equal to k, and k here is the square root of the size of the permutation.
+
+00:34:50.610 --> 00:34:54.063
+This final fact no longer really has anything to do with the grid;
+
+00:34:54.063 --> 00:34:58.458
+it is a pure fact about permutations, and we can let our visuals abstract away from
+
+00:34:58.458 --> 00:34:59.661
+the grid for a moment.
+
+00:34:59.960 --> 00:35:02.533
+Maybe instead representing each one of these numbers
+
+00:35:02.533 --> 00:35:04.710
+with a bar whose height equals that number.
+
+00:35:05.410 --> 00:35:09.175
+You might notice that permutations where all of the decreasing
+
+00:35:09.175 --> 00:35:13.851
+subsequences are very short tend to have a very long increasing subsequence,
+
+00:35:13.851 --> 00:35:17.859
+and on the flip side, any permutation where all of the increasing
+
+00:35:17.859 --> 00:35:22.110
+subsequences are short would have a very long decreasing subsequence.
+
+00:35:22.636 --> 00:35:25.836
+To finish out our proof, we need to make this trade-off quantitative.
+
+00:35:26.386 --> 00:35:29.854
+We need to show that no matter what permutation we're dealing with,
+
+00:35:29.854 --> 00:35:34.306
+the average of these two quantities has to be at least the square root of the size of
+
+00:35:34.306 --> 00:35:35.186
+the permutation.
+
+00:35:35.786 --> 00:35:38.787
+That is a little bit of a mouthful, so no sweat if it takes
+
+00:35:38.787 --> 00:35:41.636
+a moment to pause and digest what exactly this goal is.
+
+00:35:42.086 --> 00:35:45.002
+I also want to acknowledge that we have been through a lot so far,
+
+00:35:45.002 --> 00:35:48.846
+and throwing down one more proof within a proof might be straining the amount of focus
+
+00:35:48.846 --> 00:35:49.686
+that I can reason.
+
+00:35:49.686 --> 00:35:52.156
+can reasonably ask from you, but hang with me here.
+
+00:35:52.306 --> 00:35:54.906
+The final step that we're going to do is a real gem.
+
+00:35:55.456 --> 00:35:59.152
+I also want to say an honest depiction of what would happen for an actual Olympiad
+
+00:35:59.152 --> 00:36:02.848
+student at this point who made it this far would be that they reference something
+
+00:36:02.848 --> 00:36:06.139
+that they might have seen in their training, the Erdős-Szekeres theorem,
+
+00:36:06.139 --> 00:36:09.654
+which we'll talk about in a second, but what I want to do for the purposes of
+
+00:36:09.654 --> 00:36:12.494
+this video is not just pull in some fact from out of the blue,
+
+00:36:12.494 --> 00:36:15.829
+I really like everything to feel like something you could have discovered
+
+00:36:15.829 --> 00:36:16.776
+Discovered yourself.
+
+00:36:17.276 --> 00:36:19.998
+It adds a couple minutes to what's already a long journey,
+
+00:36:19.998 --> 00:36:21.876
+but I think you'll agree it's worth it.
+
+00:36:22.626 --> 00:36:26.877
+Alright, so we're thinking about longest increasing and longest decreasing subsequences,
+
+00:36:26.877 --> 00:36:30.693
+and to build up some intuition let's just look at the extreme case the trivial
+
+00:36:30.693 --> 00:36:34.026
+permutation that lists all of the numbers in order from one up to N.
+
+00:36:34.476 --> 00:36:37.382
+This has a longest increasing subsequence of length N,
+
+00:36:37.382 --> 00:36:40.826
+and then every decreasing subsequence only has a length of one.
+
+00:36:41.292 --> 00:36:45.037
+Something else you could do would be to list all of the even numbers in order,
+
+00:36:45.037 --> 00:36:47.342
+first, and then all the odd numbers after that.
+
+00:36:47.742 --> 00:36:52.566
+In this case, the length of the longest increasing subsequence would be at least n/2,
+
+00:36:52.566 --> 00:36:56.142
+and now the length of the longest decreasing subsequence is 2.
+
+00:36:56.742 --> 00:36:59.694
+The reason I'm saying at least n/2 instead of n/2 exactly
+
+00:36:59.694 --> 00:37:02.542
+is because of the case where n might be an odd number.
+
+00:37:03.948 --> 00:37:08.051
+Continuing with this trend, if you were to count up by three instead,
+
+00:37:08.051 --> 00:37:12.510
+you end up with a permutation where the longest increasing subsequence has
+
+00:37:12.510 --> 00:37:17.148
+a size at least n/3, and then a longest decreasing subsequence of size three.
+
+00:37:17.676 --> 00:37:22.414
+Now if you mull over this family of examples, you might be led to conjecture that
+
+00:37:22.414 --> 00:37:26.976
+the product of these two numbers always has to be greater than or equal to n.
+
+00:37:27.176 --> 00:37:30.726
+There's actually one example in this family that might look very familiar.
+
+00:37:31.126 --> 00:37:33.823
+If n happens to be a square number, let's say k^2,
+
+00:37:33.823 --> 00:37:37.923
+what you end up with is exactly the pattern corresponding to the x's in our
+
+00:37:37.923 --> 00:37:39.326
+optimal grid arrangement.
+
+00:37:39.926 --> 00:37:44.076
+And in that case there are lots of choices for the longest increasing subsequence.
+
+00:37:44.076 --> 00:37:46.396
+But all of them have a length of k, and the visual
+
+00:37:46.396 --> 00:37:48.344
+on screen gives you a little hint of why.
+
+00:37:49.444 --> 00:37:53.994
+And similarly, all of the longest decreasing subsequences have lengths of k.
+
+00:37:54.794 --> 00:37:57.371
+In the special case the product of the two is k^2,
+
+00:37:57.371 --> 00:37:59.844
+which is precisely the size of the permutation.
+
+00:38:00.344 --> 00:38:04.795
+Our conjecture, based on all of these motivating examples, is that more generally,
+
+00:38:04.795 --> 00:38:08.594
+for any permutation, this product will be greater than or equal to n.
+
+00:38:09.036 --> 00:38:12.508
+Now if you compare this to the goal that we're actually trying to prove,
+
+00:38:12.508 --> 00:38:16.317
+which is to show that the average of the two is at least the square root of n,
+
+00:38:16.317 --> 00:38:19.596
+these might initially look different, but to an Olympiad student it
+
+00:38:19.596 --> 00:38:22.586
+would immediately be clear that this would give what we need.
+
+00:38:23.086 --> 00:38:27.323
+You see, a very common inequality that any of these students would know like
+
+00:38:27.323 --> 00:38:30.333
+the back of their hand is that a plus b divided by 2,
+
+00:38:30.333 --> 00:38:34.515
+the arithmetic mean of any two numbers, is always greater than or equal to
+
+00:38:34.515 --> 00:38:38.529
+The square root of a times b, a quantity known as the geometric mean of
+
+00:38:38.529 --> 00:38:39.588
+those two numbers.
+
+00:38:39.988 --> 00:38:44.717
+So applying this to our example, the arithmetic mean of the l_i_s and l_d_s must be
+
+00:38:44.717 --> 00:38:48.078
+greater than or equal to the square root of their product,
+
+00:38:48.078 --> 00:38:52.864
+and if our conjecture is true, that whole expression would be greater than or equal
+
+00:38:52.864 --> 00:38:54.288
+to the square root of n.
+
+00:38:54.838 --> 00:38:58.988
+And remember, the reason we care here is we had this argument with the highlighted edges.
+
+00:38:59.180 --> 00:39:02.419
+The one with two paths that divided the grid into four regions:
+
+00:39:02.419 --> 00:39:06.430
+that gave us a certain expression in terms of the lengths of those two paths.
+
+00:39:06.780 --> 00:39:10.595
+What we want is to show that that is at least as big as the target expression,
+
+00:39:10.595 --> 00:39:13.480
+the number of tiles used in the optimal grid construction.
+
+00:39:13.830 --> 00:39:17.930
+That boiled down to claiming that the sum of the lengths of these two paths is
+
+00:39:17.930 --> 00:39:22.083
+at least equal to 2k, and from everything I just said with the arithmetic mean
+
+00:39:22.083 --> 00:39:26.130
+geometric mean inequality, that will be true conditioned on this conjecture.
+
+00:39:26.130 --> 00:39:30.429
+Conjecture that the product of the length of those two paths is always at least n,
+
+00:39:30.429 --> 00:39:31.950
+the size of the permutation.
+
+00:39:32.600 --> 00:39:34.895
+If that seems like kind of a lot to hold in your head,
+
+00:39:34.895 --> 00:39:37.700
+may I remind you what a hard problem it is that we're working on.
+
+00:39:38.150 --> 00:39:42.000
+The point is that everything has now boiled down to this one conjecture.
+
+00:39:42.828 --> 00:39:47.348
+Before you and I can lean back to reflect on the broader significance of this problem,
+
+00:39:47.348 --> 00:39:52.078
+we have one last mile to run, where we need to explain why this inequality would be true.
+
+00:39:52.578 --> 00:39:55.028
+And you and I are not the first to conjecture this fact.
+
+00:39:55.378 --> 00:39:59.328
+It's well known in the study of permutations, it's called the Erdős-Szekeres theorem.
+
+00:39:59.815 --> 00:40:02.656
+And in the actual Olympiad what a student could do is
+
+00:40:02.656 --> 00:40:05.765
+simply reference that theorem and be done with the proof.
+
+00:40:06.115 --> 00:40:09.701
+And frankly, I could spare you the cognitive effort and do the same here,
+
+00:40:09.701 --> 00:40:13.139
+simply declaring this as a fact, maybe linking to the Wikipedia page,
+
+00:40:13.139 --> 00:40:14.465
+and wrapping up the video.
+
+00:40:14.939 --> 00:40:17.986
+But the proof of this fact is actually really pretty in its own right,
+
+00:40:17.986 --> 00:40:20.684
+and I think it would be a shame to rob you of the pleasure of
+
+00:40:20.684 --> 00:40:23.339
+seeing it just to shave off another two minutes of run time.
+
+00:40:23.739 --> 00:40:27.689
+So trust me here, it's a very pleasing finishing touch before we step back to reflect.
+
+00:40:28.507 --> 00:40:31.300
+The idea is to look just partway through the list,
+
+00:40:31.300 --> 00:40:35.378
+and ask about the longest increasing and longest decreasing subsequences
+
+00:40:35.378 --> 00:40:36.607
+ending at that point.
+
+00:40:37.057 --> 00:40:40.387
+So for the one highlighted on screen, the longest increasing
+
+00:40:40.387 --> 00:40:43.273
+subsequence ending at that point has a length of 2,
+
+00:40:43.273 --> 00:40:47.657
+and the longest decreasing subsequence ending at that point has a length of 3.
+
+00:40:48.057 --> 00:40:51.607
+What I'll have you do is write that down as a pair of numbers and put it below the bar.
+
+00:40:52.057 --> 00:40:55.507
+And in fact, I want you to do the same for every other point along the list.
+
+00:40:55.507 --> 00:40:59.327
+The list giving you a pair of numbers labeling each term in the permutation.
+
+00:40:59.777 --> 00:41:02.246
+Now it might not be clear why you would do that,
+
+00:41:02.246 --> 00:41:06.103
+but just to be clear about the meaning of it, pulling up one more example,
+
+00:41:06.103 --> 00:41:10.320
+this bar here would have a longest increasing subsequence of length 3 since there
+
+00:41:10.320 --> 00:41:12.429
+are 2 increasing bars to the left of it.
+
+00:41:12.429 --> 00:41:16.877
+But the longest decreasing subsequence ending in that bar only has a length of 2.
+
+00:41:17.691 --> 00:41:21.678
+The clever idea here is that all of these pairs of numbers must be unique,
+
+00:41:21.678 --> 00:41:23.941
+and there's a really nice way to see why.
+
+00:41:24.635 --> 00:41:29.135
+Focus on just two of the bars, and let's say that that left one is labeled with x and y.
+
+00:41:29.535 --> 00:41:31.775
+Remember, this is a permutation we're dealing with,
+
+00:41:31.775 --> 00:41:34.060
+so all of the numbers in the sequence are distinct,
+
+00:41:34.060 --> 00:41:37.135
+and that means one of these bars has to be taller than the other one.
+
+00:41:37.535 --> 00:41:42.062
+If that second bar is taller, you'll always be able to take whatever longest increasing
+
+00:41:42.062 --> 00:41:45.132
+subsequence ends at that first bar, the one with length x,
+
+00:41:45.132 --> 00:41:47.838
+and then extend it by one to get to the second bar,
+
+00:41:47.838 --> 00:41:51.585
+meaning the longest increasing subsequence ending with that second bar.
+
+00:41:51.585 --> 00:41:53.905
+The end bar must be at least x plus 1.
+
+00:41:54.331 --> 00:41:57.260
+And then analogously, if that second bar was shorter,
+
+00:41:57.260 --> 00:42:01.627
+you could take whatever longest decreasing subsequence ends at that first bar,
+
+00:42:01.627 --> 00:42:06.049
+the one with length y, and extend it by at least one to get to that second bar,
+
+00:42:06.049 --> 00:42:10.581
+meaning the second label on that second bar should always be at least y plus one.
+
+00:42:10.931 --> 00:42:14.881
+So no matter what, one of the two numbers in the second pair must be bigger than
+
+00:42:14.881 --> 00:42:18.781
+the corresponding number in the first pair, so the labels really are distinct.
+
+00:42:19.131 --> 00:42:23.185
+And from here, having written down a bunch of pairs pairs of numbers like this,
+
+00:42:23.185 --> 00:42:27.548
+it's hard not to try visualizing it by plotting them as points on a coordinate grid,
+
+00:42:27.548 --> 00:42:31.705
+and if you think about it, the longest overall increasing subsequence would look
+
+00:42:31.705 --> 00:42:35.862
+like the biggest possible x-coordinate here, the width of this bounding box I've
+
+00:42:35.862 --> 00:42:39.916
+put around them, and then similarly the longest overall decreasing subsequence
+
+00:42:39.916 --> 00:42:43.765
+would look like the biggest y-coordinate, the height of this bounding box.
+
+00:42:43.818 --> 00:42:47.125
+Moreover, notice how the area of this box, its width times its
+
+00:42:47.125 --> 00:42:50.379
+height is the same as counting up these lattice points here.
+
+00:42:51.029 --> 00:42:54.842
+Since every element of the permutation corresponds to a unique lattice point,
+
+00:42:54.842 --> 00:42:58.358
+you can conclude that the product of these two numbers must be greater
+
+00:42:58.358 --> 00:43:01.379
+than or equal to that number of elements in the permutation.
+
+00:43:02.075 --> 00:43:02.705
+And that's it.
+
+00:43:02.750 --> 00:43:03.831
+That was our conjecture.
+
+00:43:03.831 --> 00:43:06.675
+I just think that's really lovely, too beautiful not to share.
+
+00:43:07.125 --> 00:43:11.189
+And with that as a final piece, let's step back and summarize everything we just did,
+
+00:43:11.189 --> 00:43:12.575
+because it's actually a lot.
+
+00:43:13.025 --> 00:43:15.832
+The problem itself asked for the smallest number of
+
+00:43:15.832 --> 00:43:19.025
+tiles that leaves one gap per column and one gap per row.
+
+00:43:19.325 --> 00:43:23.659
+Our claim is that that smallest number of tiles comes from this special grid pattern,
+
+00:43:23.659 --> 00:43:27.025
+the very pleasing one filled with square tiles of side lengths k.
+
+00:43:27.227 --> 00:43:31.918
+Where we counted the total number of tiles used is k^2 plus 2k minus 3.
+
+00:43:31.985 --> 00:43:35.366
+To prove it, we spent most of the first half of this
+
+00:43:35.366 --> 00:43:38.877
+video leading up to and motivating this diagram here.
+
+00:43:39.277 --> 00:43:41.927
+And that's where the actual proof that you would write down begins.
+
+00:43:42.277 --> 00:43:46.288
+You would say, for any possible tiling, consider the gaps that they leave,
+
+00:43:46.288 --> 00:43:50.461
+these grid squares that we're marking with x's, and draw two distinct paths,
+
+00:43:50.461 --> 00:43:53.279
+one that connects a longest increasing subsequence,
+
+00:43:53.279 --> 00:43:56.314
+And one that connects a longest decreasing subsequence.
+
+00:43:56.369 --> 00:44:00.016
+Those two paths divide the diagram into four separate regions,
+
+00:44:00.016 --> 00:44:05.251
+which we then used to define a special subset of all of the edges of the X'd out squares
+
+00:44:05.251 --> 00:44:06.839
+that we want to highlight.
+
+00:44:07.239 --> 00:44:09.635
+Highlight the right edges when they're in the right region,
+
+00:44:09.635 --> 00:44:12.071
+top edges when they're in the top region, perhaps two edges
+
+00:44:12.071 --> 00:44:14.589
+when they're on the boundaries, you remember all those rules.
+
+00:44:14.939 --> 00:44:18.499
+The reason we did all that was that we could argue that each such
+
+00:44:18.499 --> 00:44:21.073
+highlighted edge corresponds to a unique tile,
+
+00:44:21.073 --> 00:44:25.618
+meaning the number of tiles is at least as big as the number of highlighted edges.
+
+00:44:25.618 --> 00:44:28.972
+From there, we worked out the number of highlighted edges to be
+
+00:44:28.972 --> 00:44:32.379
+k^2 plus the length of that longest increasing subsequence plus
+
+00:44:32.379 --> 00:44:35.893
+the length of the longest decreasing subsequence, all minus four.
+
+00:44:36.393 --> 00:44:38.842
+Moreover, if those paths intersect, you actually
+
+00:44:38.842 --> 00:44:41.343
+get to add one on and this becomes a negative 3.
+
+00:44:41.743 --> 00:44:44.843
+And right there actually there's a little nuance that I have so far glossed over.
+
+00:44:45.083 --> 00:44:47.607
+Even if the paths don't intersect with each other,
+
+00:44:47.607 --> 00:44:50.483
+you're still safe to add on one to the total tile count,
+
+00:44:50.483 --> 00:44:53.209
+because if they don't intersect in an X'd out square,
+
+00:44:53.209 --> 00:44:56.792
+it would mean that they intersect in a tile, and in that special case,
+
+00:44:56.792 --> 00:45:01.183
+that particular tile in the middle would not be touching any of the highlighted edges.
+
+00:45:01.575 --> 00:45:03.524
+So you're safe to add the one to your count.
+
+00:45:03.975 --> 00:45:06.678
+The point is, this expression right here really does
+
+00:45:06.678 --> 00:45:09.174
+give you a lower bound for the number of tiles.
+
+00:45:09.725 --> 00:45:12.926
+This in turn was enough to prove the actual bound we want,
+
+00:45:12.926 --> 00:45:17.120
+that expression k^2 plus 2k minus 3 that came from the optimal grid tiling,
+
+00:45:17.120 --> 00:45:21.756
+just as long as this part here, the sum of the lengths of those two paths really is
+
+00:45:21.756 --> 00:45:26.668
+greater than or equal to 2 times k, and this is what we just proved in the last section,
+
+00:45:26.668 --> 00:45:31.138
+using a combination of the of the arithmetic mean geometric mean inequality with
+
+00:45:31.138 --> 00:45:32.683
+the Erdős-Szekeres theorem.
+
+00:45:33.732 --> 00:45:36.475
+Taking this expression and plugging in k equals 45,
+
+00:45:36.475 --> 00:45:39.433
+you get the numerical answer to the original question.
+
+00:45:39.883 --> 00:45:43.283
+But again, that numerical answer is just a very small part of the point.
+
+00:45:43.633 --> 00:45:46.013
+The real point is about the construction and then
+
+00:45:46.013 --> 00:45:48.732
+finding some kind of rigorous proof that it is optimal.
+
+00:45:49.433 --> 00:45:52.856
+And it might have taken a while, it might have even taken a fair bit of patience,
+
+00:45:52.856 --> 00:45:54.082
+but we've done exactly that.
+
+00:45:58.971 --> 00:45:59.995
+So what's the point?
+
+00:46:00.046 --> 00:46:03.020
+What do we learn by seeing how to solve a problem like this?
+
+00:46:03.171 --> 00:46:06.471
+And actually I think it might be nicer to do this outro face to face.
+
+00:46:06.721 --> 00:46:11.671
+You know I introduced this whole problem as the last IMO problem AI could not solve.
+
+00:46:11.971 --> 00:46:15.421
+This might mean a natural way we could conclude would be to frame it as
+
+00:46:15.421 --> 00:46:18.385
+something like that game four between Lisa Dahl and AlphaGo,
+
+00:46:18.385 --> 00:46:22.370
+you know humanity's last stand before the machines just got categorically better.
+
+00:46:22.971 --> 00:46:26.365
+I imagine another thing a lot of you have probably been thinking is what
+
+00:46:26.365 --> 00:46:29.571
+is it about this problem that made it so hard for the AIs to solve.
+
+00:46:30.107 --> 00:46:31.817
+There's some natural speculation there.
+
+00:46:31.861 --> 00:46:34.406
+You know, we spent a lot of time with very visual intuition.
+
+00:46:34.656 --> 00:46:37.656
+I imagine that's harder to train for than purely symbolic reasoning.
+
+00:46:37.906 --> 00:46:40.579
+A more subtle point is the one that Dang Luong made,
+
+00:46:40.579 --> 00:46:44.022
+where this is the kind of problem you can't just immediately start
+
+00:46:44.022 --> 00:46:45.256
+writing a solution for.
+
+00:46:45.506 --> 00:46:49.357
+You have to understand it and get a feel for it before you write that solution.
+
+00:46:49.557 --> 00:46:53.557
+That kind of structure is intrinsically harder for a reinforcement learning environment.
+
+00:46:53.756 --> 00:46:57.107
+But if I think about my own personal relationship with this problem...
+
+00:46:57.107 --> 00:47:00.621
+problem there's a completely different and arguably much more important way
+
+00:47:00.621 --> 00:47:04.135
+that it relates to the broader story unfolding about AI and math right now
+
+00:47:04.135 --> 00:47:07.977
+that has nothing to do with when AI could and could not solve problems like this.
+
+00:47:08.027 --> 00:47:12.455
+I wrote this video in collaboration with Nishad Dulkhar and when both of us set out
+
+00:47:12.455 --> 00:47:16.777
+to do it, it's not like the goal was to find a new proof to an unsolved problem.
+
+00:47:17.027 --> 00:47:20.977
+The proof obviously already existed, the proof also existed on YouTube.
+
+00:47:21.176 --> 00:47:23.636
+For instance, there's a channel called Dedican Cuts that
+
+00:47:23.636 --> 00:47:26.096
+covers covers a lot of IMO problems including this one.
+
+00:47:26.247 --> 00:47:27.747
+So why make this video?
+
+00:47:27.797 --> 00:47:29.497
+What do we think is the new thing to contribute?
+
+00:47:29.696 --> 00:47:33.042
+To me knowing a proof is actually only one very small part of
+
+00:47:33.042 --> 00:47:36.497
+what it feels like to deeply understand a given piece of math.
+
+00:47:36.596 --> 00:47:40.096
+This proof in particular was one where Nashad and I looked at it and said
+
+00:47:40.096 --> 00:47:43.596
+okay I see that this works but how on earth would you come up with that?
+
+00:47:43.696 --> 00:47:46.331
+You know you define this longest increasing subsequence,
+
+00:47:46.331 --> 00:47:50.331
+longest decreasing subsequence, certain association between between edges and tiles,
+
+00:47:50.331 --> 00:47:53.531
+but without any leading in context you can follow the steps of that
+
+00:47:53.531 --> 00:47:56.778
+and be left feeling like it is a complete bolt from out of the blue.
+
+00:47:56.778 --> 00:48:00.531
+In the video itself I talked about how there's this qualitative difference between
+
+00:48:00.531 --> 00:48:04.009
+finding the construction and then what it feels like to articulate a proof.
+
+00:48:04.308 --> 00:48:08.009
+What I didn't mention is that there is yet another level of engagement
+
+00:48:08.009 --> 00:48:11.763
+that also feels qualitatively different which is to create a narrative
+
+00:48:11.763 --> 00:48:15.305
+by which a viewer can feel like that That proof is almost obvious.
+
+00:48:15.504 --> 00:48:17.404
+And we know the proof is not obvious.
+
+00:48:17.605 --> 00:48:19.355
+Only six of the students solved this.
+
+00:48:19.404 --> 00:48:21.205
+It is a demonstrably hard question.
+
+00:48:21.455 --> 00:48:25.624
+But if we've done our job right, my hope is that by the time we were landing on
+
+00:48:25.624 --> 00:48:30.004
+the proof articulation itself, it didn't feel like that bolt from out of the blue.
+
+00:48:30.055 --> 00:48:33.055
+Now finding that kind of narrative to me is deeply rewarding.
+
+00:48:33.205 --> 00:48:34.004
+It's very creative.
+
+00:48:34.055 --> 00:48:36.602
+I always feel like I come out understanding a piece of math
+
+00:48:36.602 --> 00:48:39.105
+much better than I did simply by understanding the proof.
+
+00:48:39.163 --> 00:48:43.462
+I think it even helps to give a name to what this other thing is that's not just a proof.
+
+00:48:43.562 --> 00:48:46.913
+And for lack of a better one, I'm just gonna call it a motivated explanation.
+
+00:48:47.312 --> 00:48:51.238
+So stepping outside of this toy problem to the broader world of what's happening
+
+00:48:51.238 --> 00:48:54.870
+in math right now, where machines are capable of producing proofs to very
+
+00:48:54.870 --> 00:48:58.551
+famous unsolved problems, what you see is a lot of mathematicians stepping
+
+00:48:58.551 --> 00:49:01.545
+back and reflecting on how the purpose of doing mathematics,
+
+00:49:01.545 --> 00:49:05.962
+the practice as they understand it, has always been about furthering human understanding.
+
+00:49:05.962 --> 00:49:06.800
+understanding.
+
+00:49:06.860 --> 00:49:11.232
+And the role of proofs and open problems has always been one of a guiding
+
+00:49:11.232 --> 00:49:15.783
+light to help people know where and how to push forward that understanding.
+
+00:49:16.183 --> 00:49:19.738
+It's not so much that the solution to the problem is ever going to be something
+
+00:49:19.738 --> 00:49:22.933
+that you plug into an application in the world and get utility out of.
+
+00:49:23.082 --> 00:49:24.383
+It's a lot more subtle than that.
+
+00:49:24.533 --> 00:49:27.647
+It's more like in order for a human to find these proofs,
+
+00:49:27.647 --> 00:49:31.581
+they have to figure out the patterns of thinking and constructs and new
+
+00:49:31.581 --> 00:49:32.783
+mathematical objects.
+
+00:49:32.783 --> 00:49:36.403
+objects that elevates their understanding enough to make that proof available.
+
+00:49:36.703 --> 00:49:39.307
+But what's useful is not the proof or even the result,
+
+00:49:39.307 --> 00:49:43.453
+it's all of that surrounding understanding and the spillover effects that it can have
+
+00:49:43.453 --> 00:49:44.803
+into the engineering world.
+
+00:49:45.203 --> 00:49:48.138
+So if you're able to generate proofs that don't necessarily come
+
+00:49:48.138 --> 00:49:51.303
+with human understanding, that kind of completely defeats the point.
+
+00:49:51.453 --> 00:49:56.125
+But this raises a very serious question about how we measure academic progress,
+
+00:49:56.125 --> 00:50:01.094
+because the idea of using proof as a proxy is so deeply ingrained into what we give
+
+00:50:01.094 --> 00:50:05.825
+academic credit for that it exposes a very stark need for a new distinct way to
+
+00:50:05.825 --> 00:50:11.089
+measure whether someone's published output really does push forward human understanding.
+
+00:50:11.770 --> 00:50:14.795
+For my part, I actually think this idea of a motivated
+
+00:50:14.795 --> 00:50:17.371
+explanation could do a lot to fill that void.
+
+00:50:17.770 --> 00:50:21.403
+I think that we as a community should try to formalize what we mean by a
+
+00:50:21.403 --> 00:50:24.935
+motivated explanation, and then we should elevate it to have the same
+
+00:50:24.935 --> 00:50:28.871
+status and give the same kind of academic credit that proof historically has.
+
+00:50:29.321 --> 00:50:31.457
+I have many more thoughts on this topic.
+
+00:50:31.457 --> 00:50:34.167
+I wrote a guest post for Terry Tao's blog about this
+
+00:50:34.167 --> 00:50:36.721
+that I also recorded as a video on this channel.
+
+00:50:36.763 --> 00:50:36.875
+No?
+
+00:50:36.913 --> 00:50:38.263
+So take a look if you're interested.
+
+00:50:38.562 --> 00:50:40.791
+I am guessing this will be the first of many thoughts
+
+00:50:40.791 --> 00:50:43.062
+I want to express about the whole AI and math matter.
+
+00:50:43.212 --> 00:50:47.309
+For today, though, focusing back on this very fun IMO problem from 2025,
+
+00:50:47.309 --> 00:50:51.462
+I want to close with a very nice sentiment from the comments on Patreon.
+
+00:50:51.812 --> 00:50:56.015
+So many of you know I always post videos early for supporters, and in this case,
+
+00:50:56.015 --> 00:51:00.113
+one of them left a quote from a friend of theirs who had solved this problem.
+
+00:51:00.412 --> 00:51:03.613
+This question doesn't contribute to a deep understanding of mathematics.
+
+00:51:03.613 --> 00:51:07.683
+mathematics nor is it particularly difficult when compared with mathematical research.
+
+00:51:08.183 --> 00:51:11.981
+Rather the value of this question lies in the fact that it warmed my
+
+00:51:11.981 --> 00:51:16.226
+heart when I solved it, and it still warms my heart more than a year later;
+
+00:51:16.226 --> 00:51:19.633
+like a good book or a touching song the value here is human.
+
+00:51:20.332 --> 00:51:24.211
+Call me humanist, but I truly believe that the value of this question
+
+00:51:24.211 --> 00:51:28.033
+as a mathematical discovery exceeds that of the average PhD thesis.
+

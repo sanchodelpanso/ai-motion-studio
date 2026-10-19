@@ -1,0 +1,2443 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.720 --> 00:00:03.570
+- There is a rule in
+mathematics that is so simple,
+
+00:00:03.570 --> 00:00:06.390
+you would think it obviously must be true,
+
+00:00:06.390 --> 00:00:07.620
+but if you accept it,
+
+00:00:07.620 --> 00:00:09.900
+you find there are now some line segments
+
+00:00:09.900 --> 00:00:11.250
+that have no length.
+
+00:00:11.250 --> 00:00:13.260
+A sphere without adding anything
+
+00:00:13.260 --> 00:00:17.220
+to it can be turned into
+two identical spheres.
+
+00:00:17.220 --> 00:00:18.150
+A hundred plus years
+
+00:00:18.150 --> 00:00:21.210
+of mathematics has been
+built on this axiom.
+
+00:00:21.210 --> 00:00:23.400
+It seems intuitive and it works,
+
+00:00:23.400 --> 00:00:26.670
+but it also creates ridiculous paradoxes.
+
+00:00:26.670 --> 00:00:29.700
+So, is it right?
+
+00:00:29.700 --> 00:00:33.030
+Well, it all starts with
+the issue of choice.
+
+00:00:33.030 --> 00:00:35.610
+Try this, choose a number.
+
+00:00:35.610 --> 00:00:37.830
+I can just pluck a random
+number from my head,
+
+00:00:37.830 --> 00:00:40.200
+like 37 or 42,
+
+00:00:40.200 --> 00:00:42.570
+but that is the human brain at work,
+
+00:00:42.570 --> 00:00:44.760
+not a mathematical process.
+
+00:00:44.760 --> 00:00:48.150
+In math, you can't truly
+pick things at random
+
+00:00:48.150 --> 00:00:51.120
+because formulas always
+give the same result,
+
+00:00:51.120 --> 00:00:52.680
+which is why computers don't have
+
+00:00:52.680 --> 00:00:54.660
+true random number generators.
+
+00:00:54.660 --> 00:00:56.880
+Instead, they usually run an algorithm
+
+00:00:56.880 --> 00:00:59.310
+on your current local
+time to generate numbers
+
+00:00:59.310 --> 00:01:00.843
+that appear random.
+
+00:01:02.490 --> 00:01:04.800
+So if we can't pick randomly,
+
+00:01:04.800 --> 00:01:07.140
+how do we select anything in math?
+
+00:01:07.140 --> 00:01:10.860
+Well, the only way is to
+follow a rule of some sort.
+
+00:01:10.860 --> 00:01:14.400
+So a rule could be always
+choose the smallest thing.
+
+00:01:14.400 --> 00:01:17.370
+For example, if we're looking
+at whole positive integers,
+
+00:01:17.370 --> 00:01:18.960
+the smallest is one.
+
+00:01:18.960 --> 00:01:22.110
+For prime numbers it would be two, easy,
+
+00:01:22.110 --> 00:01:24.180
+but what about the real numbers?
+
+00:01:24.180 --> 00:01:27.240
+That's any number, positive,
+negative, whole, fraction,
+
+00:01:27.240 --> 00:01:30.540
+even irrational like pi
+or the square root of two.
+
+00:01:30.540 --> 00:01:33.270
+Now try to choose the smallest one.
+
+00:01:33.270 --> 00:01:34.830
+It's impossible.
+
+00:01:34.830 --> 00:01:38.340
+The real numbers stretch
+off to negative infinity.
+
+00:01:38.340 --> 00:01:41.670
+Even if we try to fix our rule
+by making it super specific,
+
+00:01:41.670 --> 00:01:43.170
+like choose the smallest number
+
+00:01:43.170 --> 00:01:46.410
+after one, we still get stuck.
+
+00:01:46.410 --> 00:01:47.997
+There's 1.01
+
+00:01:47.997 --> 00:01:50.473
+and then 1.0001,
+
+00:01:50.520 --> 00:01:55.200
+then 1.00000000001 and so on.
+
+00:01:55.200 --> 00:01:58.323
+So really what number comes after one?
+
+00:02:01.020 --> 00:02:03.900
+If we can't begin to specify
+the order of the real numbers,
+
+00:02:03.900 --> 00:02:07.290
+next and previous, first
+and last, we're stuck.
+
+00:02:07.290 --> 00:02:10.860
+The ridiculous part is we
+know we have infinite options,
+
+00:02:10.860 --> 00:02:14.613
+but despite that, we can't
+figure out how to just pick one.
+
+00:02:16.020 --> 00:02:20.250
+The mission to resolve this
+began with one man in 1870.
+
+00:02:20.250 --> 00:02:21.330
+He took on the task
+
+00:02:21.330 --> 00:02:24.240
+of putting the real numbers
+in a definitive order,
+
+00:02:24.240 --> 00:02:27.963
+even if it killed him and it nearly did.
+
+00:02:31.320 --> 00:02:34.350
+Georg Cantor was a talented
+German mathematician
+
+00:02:34.350 --> 00:02:37.020
+who found himself at the
+center of a firestorm
+
+00:02:37.020 --> 00:02:39.150
+after publishing one of
+his very first papers
+
+00:02:39.150 --> 00:02:40.593
+at the age of 29.
+
+00:02:42.030 --> 00:02:43.860
+For centuries, our understanding
+
+00:02:43.860 --> 00:02:48.860
+of infinity was heavily
+influenced by Galileo's 1638 book.
+
+00:02:48.930 --> 00:02:52.770
+It raised a key question, are
+there more natural numbers
+
+00:02:52.770 --> 00:02:55.080
+or are there more square numbers?
+
+00:02:55.080 --> 00:02:58.560
+Just looking at them, the square
+numbers are more spaced out
+
+00:02:58.560 --> 00:03:01.860
+and they only become more
+sparse the higher you go.
+
+00:03:01.860 --> 00:03:04.290
+So it would appear there are fewer squares
+
+00:03:04.290 --> 00:03:05.910
+than natural numbers,
+
+00:03:05.910 --> 00:03:09.300
+but Galileo realized he
+could draw a line matching
+
+00:03:09.300 --> 00:03:12.180
+every natural number with its own square.
+
+00:03:12.180 --> 00:03:14.970
+And since he could make
+this one-to-one mapping,
+
+00:03:14.970 --> 00:03:16.590
+that he knew that the two sets
+
+00:03:16.590 --> 00:03:19.500
+must be exactly the same size.
+
+00:03:19.500 --> 00:03:22.200
+So there are actually just
+as many square numbers
+
+00:03:22.200 --> 00:03:24.093
+as there are natural numbers.
+
+00:03:25.980 --> 00:03:28.050
+From this counterintuitive result,
+
+00:03:28.050 --> 00:03:30.700
+Galileo concluded that terms 
+like more than or less than
+
+00:03:31.590 --> 00:03:33.390
+don't apply to infinity,
+
+00:03:33.390 --> 00:03:35.220
+how we normally use them.
+
+00:03:35.220 --> 00:03:38.790
+It's all just one big
+concept of foreverness
+
+00:03:38.790 --> 00:03:41.160
+and this view prevailed for centuries.
+
+00:03:41.160 --> 00:03:42.510
+In fact, it's how many people
+
+00:03:42.510 --> 00:03:45.390
+still understand infinity today,
+
+00:03:45.390 --> 00:03:49.113
+but 200 years on, Cantor wasn't satisfied.
+
+00:03:50.070 --> 00:03:52.230
+In 1874, he wondered
+
+00:03:52.230 --> 00:03:55.110
+what if there were two
+infinite sets out there
+
+00:03:55.110 --> 00:03:57.930
+that didn't map perfectly to each other?
+
+00:03:57.930 --> 00:04:00.840
+Would they be different infinities?
+
+00:04:00.840 --> 00:04:03.270
+So he set out to compare
+the natural numbers
+
+00:04:03.270 --> 00:04:05.853
+and the real numbers between zero and one.
+
+00:04:06.810 --> 00:04:10.200
+Cantor started by assuming he
+could perfectly map these sets
+
+00:04:10.200 --> 00:04:11.940
+to each other, one-to-one.
+
+00:04:11.940 --> 00:04:15.090
+So he imagined writing
+down an infinite list
+
+00:04:15.090 --> 00:04:16.650
+with a natural number on one side
+
+00:04:16.650 --> 00:04:19.920
+and a real number between
+zero and one on the other.
+
+00:04:19.920 --> 00:04:22.650
+Since there is no smallest real number,
+
+00:04:22.650 --> 00:04:25.860
+he would just write
+them down in any order.
+
+00:04:25.860 --> 00:04:29.220
+Assuming he now has a
+complete infinite list,
+
+00:04:29.220 --> 00:04:31.980
+Cantor writes down another real number
+
+00:04:31.980 --> 00:04:35.040
+and to do it, he takes the
+first digit of the first number
+
+00:04:35.040 --> 00:04:38.880
+and adds one, then the second
+digit of the second number,
+
+00:04:38.880 --> 00:04:40.740
+and again, he adds one.
+
+00:04:40.740 --> 00:04:43.680
+He keeps doing this all
+the way down the list.
+
+00:04:43.680 --> 00:04:44.790
+If the digit is an eight
+
+00:04:44.790 --> 00:04:47.880
+or a nine, he subtracts
+one instead of adding
+
+00:04:47.880 --> 00:04:49.590
+to avoid duplicates,
+
+00:04:49.590 --> 00:04:52.200
+and by the end of this
+process, he has written down
+
+00:04:52.200 --> 00:04:55.080
+a real number between zero and one,
+
+00:04:55.080 --> 00:04:58.773
+but that number doesn't
+appear anywhere in his list.
+
+00:05:00.120 --> 00:05:01.590
+It's different from the first number
+
+00:05:01.590 --> 00:05:02.880
+in the first decimal place,
+
+00:05:02.880 --> 00:05:03.870
+different from the second number
+
+00:05:03.870 --> 00:05:07.380
+in the second decimal place
+and so on down the line.
+
+00:05:07.380 --> 00:05:10.260
+It has to be different from
+every number on the list
+
+00:05:10.260 --> 00:05:14.010
+by at least one digit,
+the digit on the diagonal.
+
+00:05:14.010 --> 00:05:17.670
+That's why this is called
+Cantor's Diagonalization Proof
+
+00:05:17.670 --> 00:05:21.030
+and it shows there must be
+more real numbers between zero
+
+00:05:21.030 --> 00:05:24.240
+and one than there are
+natural numbers extending out
+
+00:05:24.240 --> 00:05:25.533
+to infinity.
+
+00:05:26.850 --> 00:05:29.580
+Cantor had revealed something remarkable.
+
+00:05:29.580 --> 00:05:32.760
+Infinity doesn't come in just one size.
+
+00:05:32.760 --> 00:05:35.940
+Some infinities like the set
+of square numbers, integers
+
+00:05:35.940 --> 00:05:38.610
+or rational numbers
+can be paired perfectly
+
+00:05:38.610 --> 00:05:40.050
+with the natural numbers.
+
+00:05:40.050 --> 00:05:43.590
+You can literally count them,
+one, two, three and so on.
+
+00:05:43.590 --> 00:05:47.610
+So Cantor called these
+countable infinities,
+
+00:05:47.610 --> 00:05:49.950
+but then there are bigger infinities,
+
+00:05:49.950 --> 00:05:52.170
+Cantor called them uncountable.
+
+00:05:52.170 --> 00:05:54.840
+These infinities like the
+set of all real numbers,
+
+00:05:54.840 --> 00:05:58.050
+the complex numbers, they
+can't be matched one-to-one
+
+00:05:58.050 --> 00:05:59.403
+with the natural numbers.
+
+00:06:00.840 --> 00:06:04.440
+Cantor's results rocked
+the mathematical community.
+
+00:06:04.440 --> 00:06:06.060
+After all, how can something
+
+00:06:06.060 --> 00:06:09.420
+that continues forever be
+bigger than something else
+
+00:06:09.420 --> 00:06:11.400
+that continues forever?
+
+00:06:11.400 --> 00:06:15.270
+His work was labeled a
+horror and a grave disease,
+
+00:06:15.270 --> 00:06:17.490
+but Cantor wasn't discouraged.
+
+00:06:17.490 --> 00:06:21.000
+His success only spurred him
+to pursue his even grander goal
+
+00:06:21.000 --> 00:06:24.210
+to show that even uncountably
+infinite sets could be placed
+
+00:06:24.210 --> 00:06:25.770
+in a definitive order.
+
+00:06:25.770 --> 00:06:28.053
+What Cantor called a well-order.
+
+00:06:29.370 --> 00:06:33.480
+For a set to be well ordered,
+he required two conditions.
+
+00:06:33.480 --> 00:06:36.900
+First, the set must have
+a clear starting point.
+
+00:06:36.900 --> 00:06:39.960
+And second, every subset,
+a collection of items
+
+00:06:39.960 --> 00:06:44.310
+from that set, must also
+have a clear starting point.
+
+00:06:44.310 --> 00:06:47.520
+So for example, the natural
+numbers are well ordered,
+
+00:06:47.520 --> 00:06:49.200
+there's a starting point, one,
+
+00:06:49.200 --> 00:06:51.870
+and any subset, say six, seven, eight,
+
+00:06:51.870 --> 00:06:53.880
+also has a clear starting point.
+
+00:06:53.880 --> 00:06:57.690
+In this case, six, you always
+know which number comes before
+
+00:06:57.690 --> 00:06:59.103
+and which comes next.
+
+00:07:01.050 --> 00:07:02.850
+But what about the integers?
+
+00:07:02.850 --> 00:07:05.700
+Integers stretch off to
+infinity in both the positive
+
+00:07:05.700 --> 00:07:07.560
+and negative directions.
+
+00:07:07.560 --> 00:07:10.650
+Well Cantor realized
+he could just pick zero
+
+00:07:10.650 --> 00:07:12.060
+as the starting point
+
+00:07:12.060 --> 00:07:16.200
+and from there his ordering
+went one, negative one, two,
+
+00:07:16.200 --> 00:07:19.920
+negative two, ranking the
+integers by their absolute value,
+
+00:07:19.920 --> 00:07:21.870
+their distance from zero.
+
+00:07:21.870 --> 00:07:23.970
+It doesn't matter if you
+put the positives first
+
+00:07:23.970 --> 00:07:27.090
+or the negatives first, as
+long as you are consistent.
+
+00:07:27.090 --> 00:07:29.310
+Ordering them this way is
+actually what allows us
+
+00:07:29.310 --> 00:07:31.830
+to map the integers to the natural numbers
+
+00:07:31.830 --> 00:07:34.830
+and see that both sets are the same size,
+
+00:07:34.830 --> 00:07:37.920
+but there are other ways we
+could well order the integers.
+
+00:07:37.920 --> 00:07:39.180
+We could start with zero
+
+00:07:39.180 --> 00:07:40.800
+and then have one, two, three,
+
+00:07:40.800 --> 00:07:42.750
+all the way to positive infinity
+
+00:07:42.750 --> 00:07:45.420
+and then negative one,
+negative two, negative three,
+
+00:07:45.420 --> 00:07:48.240
+all the way to negative infinity.
+
+00:07:48.240 --> 00:07:50.640
+This is not how we're used to counting,
+
+00:07:50.640 --> 00:07:53.010
+but both of these options
+fit the definition
+
+00:07:53.010 --> 00:07:54.420
+of a well ordering.
+
+00:07:54.420 --> 00:07:56.580
+There's a clear starting point, zero,
+
+00:07:56.580 --> 00:08:00.273
+and all their subsets also have
+a definitive starting point.
+
+00:08:01.800 --> 00:08:04.650
+Cantor had successfully well ordered a set
+
+00:08:04.650 --> 00:08:07.170
+that was infinite in both directions,
+
+00:08:07.170 --> 00:08:09.600
+but it was only countably infinite.
+
+00:08:09.600 --> 00:08:13.530
+In his next book, he published
+his well ordering theorem.
+
+00:08:13.530 --> 00:08:15.330
+It claimed that every set,
+
+00:08:15.330 --> 00:08:18.600
+even the uncountably infinite
+ones like the real numbers
+
+00:08:18.600 --> 00:08:20.133
+could be well ordered.
+
+00:08:21.450 --> 00:08:24.900
+The problem was he hadn't
+actually proven this
+
+00:08:24.900 --> 00:08:29.073
+because he couldn't, every
+method he tried had failed,
+
+00:08:30.450 --> 00:08:32.400
+but there was one big reason that Cantor
+
+00:08:32.400 --> 00:08:34.560
+was so confident in his theorem.
+
+00:08:34.560 --> 00:08:36.630
+Cantor was a devout Lutheran
+
+00:08:36.630 --> 00:08:40.440
+and he believed God was
+speaking through him.
+
+00:08:40.440 --> 00:08:43.980
+He said, my theory
+stands as firm as a rock.
+
+00:08:43.980 --> 00:08:46.560
+Every arrow directed
+against it will return
+
+00:08:46.560 --> 00:08:48.450
+quickly to its archer.
+
+00:08:48.450 --> 00:08:49.620
+How do I know this?
+
+00:08:49.620 --> 00:08:53.220
+Because I have studied it
+from all sides for many years
+
+00:08:53.220 --> 00:08:56.700
+and above all because I have
+followed its roots so to speak,
+
+00:08:56.700 --> 00:09:00.693
+to the first infallible
+cause of all created things.
+
+00:09:01.530 --> 00:09:04.890
+Belief notwithstanding,
+the well ordering theorem
+
+00:09:04.890 --> 00:09:06.120
+was a lofty claim
+
+00:09:06.120 --> 00:09:08.820
+to make without any mathematical proof.
+
+00:09:08.820 --> 00:09:11.070
+And so for the second time,
+
+00:09:11.070 --> 00:09:13.200
+the mathematical community attacked
+
+00:09:13.200 --> 00:09:15.003
+and ostracized Cantor.
+
+00:09:15.990 --> 00:09:18.390
+Leading the charge was Leopold Kronecker,
+
+00:09:18.390 --> 00:09:21.270
+the head of mathematics at
+the University of Berlin.
+
+00:09:21.270 --> 00:09:24.660
+Kronecker completely dismissed
+Cantor's work, labeling him
+
+00:09:24.660 --> 00:09:27.903
+a scientific charlatan and
+a corrupter of the youth.
+
+00:09:28.890 --> 00:09:31.860
+And Kronecker used to be Cantor's teacher.
+
+00:09:31.860 --> 00:09:35.310
+Cantor dreamed of joining him
+at the University of Berlin,
+
+00:09:35.310 --> 00:09:39.240
+but all his applications
+were mysteriously denied.
+
+00:09:39.240 --> 00:09:42.060
+So Cantor took the rejection personally.
+
+00:09:42.060 --> 00:09:45.660
+In 1884, he wrote 52 letters to a friend
+
+00:09:45.660 --> 00:09:49.410
+and every one of them bemoaned Kronecker.
+
+00:09:49.410 --> 00:09:51.600
+Soon Cantor suffered
+what would be the first
+
+00:09:51.600 --> 00:09:53.490
+of many nervous breakdowns.
+
+00:09:53.490 --> 00:09:56.313
+He was confined to a
+sanitarium for recovery.
+
+00:09:57.690 --> 00:10:00.450
+The only way he could prove everyone wrong
+
+00:10:00.450 --> 00:10:03.060
+was by well ordering the real numbers,
+
+00:10:03.060 --> 00:10:06.273
+but he couldn't find a
+starting point, literally.
+
+00:10:07.290 --> 00:10:09.480
+Once Cantor was released
+from the sanatorium,
+
+00:10:09.480 --> 00:10:12.330
+he stepped away from math, a broken man.
+
+00:10:12.330 --> 00:10:15.180
+And over the next 15
+years he taught philosophy
+
+00:10:15.180 --> 00:10:17.853
+and rarely dabbled in his old pursuits.
+
+00:10:18.720 --> 00:10:20.430
+Perhaps his greatest challenge came
+
+00:10:20.430 --> 00:10:23.730
+at the 1904 International
+Congress of mathematicians.
+
+00:10:23.730 --> 00:10:27.120
+There, Julius König, a respected
+professor from Budapest,
+
+00:10:27.120 --> 00:10:28.830
+announced he had proof
+
+00:10:28.830 --> 00:10:32.430
+that Cantor's well
+ordering theorem was wrong.
+
+00:10:32.430 --> 00:10:34.710
+In the audience was not only Cantor
+
+00:10:34.710 --> 00:10:39.450
+but also his wife, two of his
+daughters and his colleagues.
+
+00:10:39.450 --> 00:10:41.763
+He felt utterly humiliated,
+
+00:10:42.600 --> 00:10:45.720
+but there was also another in attendance.
+
+00:10:45.720 --> 00:10:47.333
+Ernst Zermelo.
+
+00:10:47.333 --> 00:10:49.260
+Zermelo was a German mathematician
+
+00:10:49.260 --> 00:10:52.710
+who had recently developed a
+keen interest in Cantor's work
+
+00:10:52.710 --> 00:10:55.080
+and as he listened to
+König's presentation,
+
+00:10:55.080 --> 00:10:57.120
+something felt off.
+
+00:10:57.120 --> 00:11:01.050
+Within 24 hours, Zermelo
+had pinpointed the problem.
+
+00:11:01.050 --> 00:11:03.843
+König's proof contained
+a damning contradiction,
+
+00:11:05.010 --> 00:11:08.010
+and within a month, Zermello
+published a three-page article
+
+00:11:08.010 --> 00:11:12.120
+titled "Proof That Every
+Set Can Be Well-Ordered"
+
+00:11:12.120 --> 00:11:13.893
+and it was flawless.
+
+00:11:15.390 --> 00:11:17.640
+Zermelo's breakthrough came
+when he discovered something
+
+00:11:17.640 --> 00:11:19.860
+profound in Cantor's work,
+
+00:11:19.860 --> 00:11:22.830
+a mechanism which Cantor
+uses unconsciously
+
+00:11:22.830 --> 00:11:24.720
+and instinctively everywhere,
+
+00:11:24.720 --> 00:11:28.200
+but formulates explicitly nowhere.
+
+00:11:28.200 --> 00:11:30.480
+See, all along, Cantor had been assuming
+
+00:11:30.480 --> 00:11:32.340
+that he could make an infinite number
+
+00:11:32.340 --> 00:11:34.800
+of choices at once from any set,
+
+00:11:34.800 --> 00:11:37.980
+including uncountable infinite
+sets like the real numbers,
+
+00:11:37.980 --> 00:11:40.440
+but this was just an assumption.
+
+00:11:40.440 --> 00:11:42.780
+Nowhere in the mathematical rule book
+
+00:11:42.780 --> 00:11:44.940
+was this explicitly permitted
+
+00:11:44.940 --> 00:11:48.390
+and math is built on
+rules, specifically axioms.
+
+00:11:48.390 --> 00:11:50.760
+Axioms are simple statements we accept
+
+00:11:50.760 --> 00:11:52.620
+as true without proof.
+
+00:11:52.620 --> 00:11:54.930
+Zermelo realized Cantor's
+assumption needed
+
+00:11:54.930 --> 00:11:56.400
+to be formalized into something
+
+00:11:56.400 --> 00:11:59.250
+that holds up in a system of proof.
+
+00:11:59.250 --> 00:12:01.740
+A new axiom that said, making all
+
+00:12:01.740 --> 00:12:04.050
+of those choices was possible.
+
+00:12:04.050 --> 00:12:07.770
+He needed the axiom of choice.
+
+00:12:07.770 --> 00:12:09.600
+- The axiom of choice
+can be said in the sense
+
+00:12:09.600 --> 00:12:11.190
+that if you have infinitely many sets
+
+00:12:11.190 --> 00:12:13.290
+and each set is not
+empty, then there is a way
+
+00:12:13.290 --> 00:12:16.140
+to choose one element
+from each of the sets.
+
+00:12:16.140 --> 00:12:19.290
+- For finite sets, this seems obvious,
+
+00:12:19.290 --> 00:12:22.170
+just go set by set and pick something.
+
+00:12:22.170 --> 00:12:25.980
+Even for infinite sets, it's
+easy if there's a clear rule,
+
+00:12:25.980 --> 00:12:29.070
+like always choose the smallest thing,
+
+00:12:29.070 --> 00:12:31.830
+but sometimes there is no natural rule.
+
+00:12:31.830 --> 00:12:33.750
+In those cases when you're choosing
+
+00:12:33.750 --> 00:12:35.550
+from infinitely many sets,
+
+00:12:35.550 --> 00:12:37.140
+including the uncountable ones,
+
+00:12:37.140 --> 00:12:39.240
+you need the axiom of choice.
+
+00:12:39.240 --> 00:12:41.040
+We can't say how we're choosing,
+
+00:12:41.040 --> 00:12:45.360
+but the axiom makes all of
+these choices all at once.
+
+00:12:45.360 --> 00:12:46.740
+The axiom doesn't allow you
+
+00:12:46.740 --> 00:12:49.050
+to say which element you've chosen,
+
+00:12:49.050 --> 00:12:52.860
+only that infinitely many
+choices are possible.
+
+00:12:52.860 --> 00:12:55.230
+So how does this new axiom enable us
+
+00:12:55.230 --> 00:12:57.423
+to well order the real numbers.
+
+00:12:58.650 --> 00:13:00.660
+Zermelo uses the axiom of choice
+
+00:13:00.660 --> 00:13:03.420
+to choose a number from the
+set of all real numbers.
+
+00:13:03.420 --> 00:13:07.500
+He places this number, let's
+call it X1 into a new set, R.
+
+00:13:07.500 --> 00:13:09.300
+The axiom then allows him
+
+00:13:09.300 --> 00:13:11.250
+to choose another number from the subset
+
+00:13:11.250 --> 00:13:13.650
+of all reals minus the one taken out.
+
+00:13:13.650 --> 00:13:15.120
+He calls this number X2
+
+00:13:15.120 --> 00:13:18.180
+and places it as the
+next number in his set
+
+00:13:18.180 --> 00:13:20.610
+and he keeps doing this,
+taking the chosen number
+
+00:13:20.610 --> 00:13:24.210
+and placing it next, X3, X4, X5.
+
+00:13:24.210 --> 00:13:26.940
+Now it feels like he's choosing
+these numbers one at a time,
+
+00:13:26.940 --> 00:13:29.280
+but in reality the choices are made
+
+00:13:29.280 --> 00:13:32.880
+from all possible
+subsets at the same time.
+
+00:13:32.880 --> 00:13:36.060
+As Zermelo indexes each number
+with the natural numbers,
+
+00:13:36.060 --> 00:13:38.970
+at first it might seem like
+he'd run into a problem
+
+00:13:38.970 --> 00:13:42.210
+because the natural numbers
+are only accountably infinite,
+
+00:13:42.210 --> 00:13:44.250
+whereas there are way more reals.
+
+00:13:44.250 --> 00:13:47.040
+So he should eventually run out of labels,
+
+00:13:47.040 --> 00:13:49.830
+but we can count beyond infinity.
+
+00:13:49.830 --> 00:13:52.590
+We did it earlier when we
+counted past positive infinity
+
+00:13:52.590 --> 00:13:55.023
+to get to negative one,
+negative two and so on.
+
+00:13:56.220 --> 00:13:58.170
+So we just need a new set of numbers
+
+00:13:58.170 --> 00:14:02.580
+that extends past the naturals,
+call the next number omega,
+
+00:14:02.580 --> 00:14:06.090
+then omega plus one,
+omega plus two, and so on.
+
+00:14:06.090 --> 00:14:09.480
+These omega numbers are
+not bigger than infinity.
+
+00:14:09.480 --> 00:14:12.000
+They just come after infinity.
+
+00:14:12.000 --> 00:14:14.040
+They don't tell us how
+many things are there,
+
+00:14:14.040 --> 00:14:16.380
+but they do tell us their order.
+
+00:14:16.380 --> 00:14:19.650
+So the next number we pull
+out, we'll label it X omega,
+
+00:14:19.650 --> 00:14:23.910
+then X omega plus one, X
+omega plus two, and so on.
+
+00:14:23.910 --> 00:14:26.220
+This will continue until we match the size
+
+00:14:26.220 --> 00:14:29.730
+of the real numbers and
+our original set is empty.
+
+00:14:29.730 --> 00:14:32.880
+Now every real number is in our new set.
+
+00:14:32.880 --> 00:14:35.070
+There is a first number, X1,
+
+00:14:35.070 --> 00:14:37.863
+and every subset also has a first number.
+
+00:14:38.785 --> 00:14:41.670
+And just like that, we have
+successfully well ordered
+
+00:14:41.670 --> 00:14:43.470
+the real numbers.
+
+00:14:43.470 --> 00:14:46.560
+This order looks nothing
+like our familiar ordering.
+
+00:14:46.560 --> 00:14:48.160
+A billion could come before 0.2,
+
+00:14:49.050 --> 00:14:51.150
+but with this process, we can prove
+
+00:14:51.150 --> 00:14:54.030
+that a well ordering exists.
+
+00:14:54.030 --> 00:14:57.360
+And more than that, we now
+have a way to resolve our issue
+
+00:14:57.360 --> 00:14:59.340
+of how to choose mathematically.
+
+00:14:59.340 --> 00:15:01.860
+We can't pick a smallest real number,
+
+00:15:01.860 --> 00:15:05.610
+but now we can pick a first
+real number, our starting point,
+
+00:15:05.610 --> 00:15:07.560
+and we can do this for any set,
+
+00:15:07.560 --> 00:15:11.730
+meaning all sets can be well
+ordered no matter the infinity.
+
+00:15:11.730 --> 00:15:13.950
+So Cantor's well-ordering theorem
+
+00:15:13.950 --> 00:15:17.523
+and Zermelo's axiom of
+choice are equivalent.
+
+00:15:19.320 --> 00:15:21.990
+Cantor was so relieved.
+
+00:15:21.990 --> 00:15:24.120
+Zermelo had proved the
+well-ordering theorem
+
+00:15:24.120 --> 00:15:27.933
+and well ordered the real
+numbers all in under a month.
+
+00:15:30.540 --> 00:15:32.280
+Zermelo took something mathematicians
+
+00:15:32.280 --> 00:15:34.410
+had unknowingly relied on for decades
+
+00:15:34.410 --> 00:15:36.960
+and turned it into a formal axiom.
+
+00:15:36.960 --> 00:15:40.110
+He showed that understanding
+math isn't just about numbers,
+
+00:15:40.110 --> 00:15:42.210
+it's about the logic behind them.
+
+00:15:42.210 --> 00:15:44.820
+And lately I've been trying
+to do a similar thing,
+
+00:15:44.820 --> 00:15:48.600
+but with AI where I'm trying
+to understand the logic behind
+
+00:15:48.600 --> 00:15:50.940
+how models like ChatGPT work,
+
+00:15:50.940 --> 00:15:52.440
+and if you've also wanted to learn
+
+00:15:52.440 --> 00:15:54.900
+how generative AI actually works,
+
+00:15:54.900 --> 00:15:57.540
+well then you can do that with
+today's sponsor, Brilliant.
+
+00:15:57.540 --> 00:15:59.610
+Brilliant has just launched a great course
+
+00:15:59.610 --> 00:16:02.490
+that breaks all of this down
+with interactive visuals,
+
+00:16:02.490 --> 00:16:05.130
+which is exactly what
+I love about Brilliant.
+
+00:16:05.130 --> 00:16:07.680
+The course builds your
+intuition for the math
+
+00:16:07.680 --> 00:16:11.220
+and logic behind AI, exploring
+how models are trained
+
+00:16:11.220 --> 00:16:15.610
+to spot patterns, generate
+images, and even whip up a song.
+
+00:16:15.610 --> 00:16:19.200
+♪ Strandbeest striding
+through the sand ♪
+
+00:16:19.200 --> 00:16:22.080
+Brilliant has thousands of
+interactive lessons in math,
+
+00:16:22.080 --> 00:16:23.850
+science, programming, technology
+
+00:16:23.850 --> 00:16:27.300
+and beyond, all designed
+to sharpen your thinking
+
+00:16:27.300 --> 00:16:29.220
+and problem solving skills.
+
+00:16:29.220 --> 00:16:31.350
+And since each lesson is bite-sized,
+
+00:16:31.350 --> 00:16:34.620
+you can jump in anywhere,
+anytime on your laptop
+
+00:16:34.620 --> 00:16:36.240
+or even on your phone.
+
+00:16:36.240 --> 00:16:39.090
+So to try everything Brilliant
+has to offer for free
+
+00:16:39.090 --> 00:16:42.600
+for a full 30 days visit
+brilliant.org/veritasium,
+
+00:16:42.600 --> 00:16:44.250
+click that link in the description
+
+00:16:44.250 --> 00:16:46.620
+or scan this handy QR code.
+
+00:16:46.620 --> 00:16:49.530
+And if you sign up,
+you'll also get 20% off
+
+00:16:49.530 --> 00:16:51.420
+their annual premium subscription.
+
+00:16:51.420 --> 00:16:54.000
+So I want to thank Brilliant
+for sponsoring this video.
+
+00:16:54.000 --> 00:16:57.420
+And now back to the axiom of choice.
+
+00:16:57.420 --> 00:17:00.180
+The axiom of choice may
+have been a new idea,
+
+00:17:00.180 --> 00:17:02.610
+but its use was anything but.
+
+00:17:02.610 --> 00:17:05.520
+Zermelo scanned dozens of
+papers from other mathematicians
+
+00:17:05.520 --> 00:17:09.600
+and realized they had also
+been using the axiom all along,
+
+00:17:09.600 --> 00:17:12.210
+even those who had
+criticized Cantor's work.
+
+00:17:12.210 --> 00:17:14.880
+- It just goes to show
+how unintuitive it is
+
+00:17:14.880 --> 00:17:16.740
+that it's even an axiom.
+
+00:17:16.740 --> 00:17:21.740
+People had been using it for
+like a decade, unknowingly.
+
+00:17:21.870 --> 00:17:24.600
+- But this almost seems too obvious.
+
+00:17:24.600 --> 00:17:27.810
+Zermelo's proof didn't actually
+construct a well order.
+
+00:17:27.810 --> 00:17:30.210
+It just said one must exist,
+
+00:17:30.210 --> 00:17:33.810
+but can something exist if
+we can't actually build it?
+
+00:17:33.810 --> 00:17:37.410
+His proof also used an
+uncountable number of steps,
+
+00:17:37.410 --> 00:17:39.300
+was that even allowed?
+
+00:17:39.300 --> 00:17:42.390
+Some mathematicians argued
+proofs should be finite,
+
+00:17:42.390 --> 00:17:46.200
+others accepted infinity,
+but only the countable kind
+
+00:17:46.200 --> 00:17:48.843
+and then things got worse.
+
+00:17:49.830 --> 00:17:52.710
+When mathematicians played
+around with the axiom of choice,
+
+00:17:52.710 --> 00:17:55.650
+it created disturbing results.
+
+00:17:55.650 --> 00:17:59.400
+One of the first came from
+Giuseppe Vitali in 1905.
+
+00:17:59.400 --> 00:18:02.430
+Vitali used the axiom of choice
+to build a set of numbers
+
+00:18:02.430 --> 00:18:04.890
+that shattered our idea of what it means
+
+00:18:04.890 --> 00:18:06.363
+for something to have length.
+
+00:18:07.230 --> 00:18:10.860
+So what Vitali does is he
+takes every real number
+
+00:18:10.860 --> 00:18:12.810
+between zero and one
+
+00:18:12.810 --> 00:18:17.400
+and assigns it to one of
+an infinite number of bins.
+
+00:18:17.400 --> 00:18:19.770
+Let's call these bins groups.
+
+00:18:19.770 --> 00:18:24.360
+So we want each real number
+to end up in exactly one
+
+00:18:24.360 --> 00:18:25.980
+of our infinite bins.
+
+00:18:25.980 --> 00:18:27.660
+So how does he do it?
+
+00:18:27.660 --> 00:18:32.370
+Well, let's say we have
+two numbers, X and Y.
+
+00:18:32.370 --> 00:18:36.240
+If their difference, X minus Y is equal
+
+00:18:36.240 --> 00:18:39.570
+to a rational, that is one integer
+
+00:18:39.570 --> 00:18:43.200
+divided by another
+integer, well then both X
+
+00:18:43.200 --> 00:18:47.490
+and Y will go into the same bin.
+
+00:18:47.490 --> 00:18:51.660
+But if we have two other
+numbers, let's say P
+
+00:18:51.660 --> 00:18:56.520
+and Q and their difference
+is not a rational,
+
+00:18:56.520 --> 00:18:58.680
+so it's an irrational difference,
+
+00:18:58.680 --> 00:19:00.420
+well then those two numbers
+
+00:19:00.420 --> 00:19:04.470
+will go into separate bins.
+
+00:19:04.470 --> 00:19:06.240
+So let's do some examples.
+
+00:19:06.240 --> 00:19:10.020
+If this is 3/4 minus a half,
+
+00:19:10.020 --> 00:19:14.070
+then we get a quarter and
+so both 3/4 and a half
+
+00:19:14.070 --> 00:19:17.100
+will go into the same bin.
+
+00:19:17.100 --> 00:19:18.390
+In fact, you can see
+
+00:19:18.390 --> 00:19:22.200
+that all rational numbers
+from this span, zero to one,
+
+00:19:22.200 --> 00:19:25.140
+they'll all end up in the same group.
+
+00:19:25.140 --> 00:19:27.540
+Now if you have irrational numbers,
+
+00:19:27.540 --> 00:19:30.720
+well it's not clear whether
+they will go into the same bin
+
+00:19:30.720 --> 00:19:32.280
+or not because for example,
+
+00:19:32.280 --> 00:19:36.120
+if we have the number
+root two over two minus
+
+00:19:36.120 --> 00:19:39.990
+say root two over two
+minus a quarter, well then
+
+00:19:39.990 --> 00:19:42.360
+that does have a rational
+difference even though
+
+00:19:42.360 --> 00:19:44.640
+each of these numbers is irrational.
+
+00:19:44.640 --> 00:19:49.640
+So these two numbers will
+go into the same group,
+
+00:19:49.710 --> 00:19:53.220
+but if we have irrational
+numbers root two over two
+
+00:19:53.220 --> 00:19:55.860
+minus root two over three,
+
+00:19:55.860 --> 00:19:57.690
+well that gives an irrational difference.
+
+00:19:57.690 --> 00:20:02.690
+So root two over three will
+have to go into a different bin
+
+00:20:02.730 --> 00:20:05.340
+and it will be joined
+by all of the numbers
+
+00:20:05.340 --> 00:20:07.110
+it has a rational difference from.
+
+00:20:07.110 --> 00:20:10.560
+And in this way, you can
+assign each real number
+
+00:20:10.560 --> 00:20:13.890
+to exactly one of these bins.
+
+00:20:13.890 --> 00:20:16.680
+Next, Vitali used the axiom of choice
+
+00:20:16.680 --> 00:20:18.930
+to reach into each group
+
+00:20:18.930 --> 00:20:21.450
+and select exactly one number,
+
+00:20:21.450 --> 00:20:24.120
+which would be a
+representative of the group.
+
+00:20:24.120 --> 00:20:27.210
+So we could pull out 3/4
+from the rational group,
+
+00:20:27.210 --> 00:20:28.680
+root two over two from this group,
+
+00:20:28.680 --> 00:20:31.020
+root two over three from
+that group and so on.
+
+00:20:31.020 --> 00:20:33.780
+Though of course because we're
+using the axiom of choice,
+
+00:20:33.780 --> 00:20:37.350
+you don't actually know what
+that representative number is,
+
+00:20:37.350 --> 00:20:39.420
+just that you have one.
+
+00:20:39.420 --> 00:20:43.200
+So we could write it down like this.
+
+00:20:43.200 --> 00:20:45.870
+We have these representatives
+from each group
+
+00:20:45.870 --> 00:20:49.080
+and together they form the Vitali set.
+
+00:20:49.080 --> 00:20:51.630
+You can visualize this set
+as a collection of points
+
+00:20:51.630 --> 00:20:53.550
+between zero and one.
+
+00:20:53.550 --> 00:20:57.840
+Next, Vitali makes
+infinite copies of his set
+
+00:20:57.840 --> 00:21:02.010
+and each one he shifts by
+a different rational number
+
+00:21:02.010 --> 00:21:05.250
+between negative one and positive one.
+
+00:21:05.250 --> 00:21:07.050
+So if you think about what that does,
+
+00:21:07.050 --> 00:21:09.690
+it's gonna move each representative number
+
+00:21:09.690 --> 00:21:13.680
+to be at the position of every
+other number in its group.
+
+00:21:13.680 --> 00:21:16.650
+If we just had the one rational
+number that we plucked out
+
+00:21:16.650 --> 00:21:18.660
+as a representative
+from the rational group,
+
+00:21:18.660 --> 00:21:21.930
+now we're gonna shift it by
+every possible rational number
+
+00:21:21.930 --> 00:21:23.670
+between negative one and positive one.
+
+00:21:23.670 --> 00:21:27.090
+So it's going to end up at
+every other position occupied
+
+00:21:27.090 --> 00:21:29.910
+by the other members of its
+group, at least on the span
+
+00:21:29.910 --> 00:21:31.770
+between zero and one.
+
+00:21:31.770 --> 00:21:34.680
+So if you imagine now merging
+
+00:21:34.680 --> 00:21:37.080
+all of these infinite sets together,
+
+00:21:37.080 --> 00:21:39.540
+there's gonna be no
+overlap between the points.
+
+00:21:39.540 --> 00:21:42.900
+And second, we are going
+to have every real number
+
+00:21:42.900 --> 00:21:44.640
+between zero and one
+
+00:21:44.640 --> 00:21:49.560
+because on that span we have
+every member of every group.
+
+00:21:49.560 --> 00:21:53.310
+So now the question is what is the size
+
+00:21:53.310 --> 00:21:54.780
+of the Vitali set?
+
+00:21:54.780 --> 00:21:56.340
+Now we know that the union
+
+00:21:56.340 --> 00:22:01.340
+of those sets must be
+greater than or equal to one
+
+00:22:01.470 --> 00:22:04.980
+because we have every real
+number between zero and one,
+
+00:22:04.980 --> 00:22:08.970
+but also these points only
+extend out as far as negative one
+
+00:22:08.970 --> 00:22:10.710
+or positive two.
+
+00:22:10.710 --> 00:22:15.330
+So it must be less than or equal to three,
+
+00:22:15.330 --> 00:22:17.400
+but this is where the problem arises
+
+00:22:17.400 --> 00:22:20.490
+because what number for the size
+
+00:22:20.490 --> 00:22:22.200
+of the Vitali set could you add
+
+00:22:22.200 --> 00:22:24.630
+to itself infinitely many times
+
+00:22:24.630 --> 00:22:27.660
+and end up with a value
+between one and three?
+
+00:22:27.660 --> 00:22:29.880
+There is no number like that.
+
+00:22:29.880 --> 00:22:32.850
+I mean if the size of
+the Vitali set was zero,
+
+00:22:32.850 --> 00:22:36.270
+you add it up infinitely,
+many times you still get zero.
+
+00:22:36.270 --> 00:22:39.330
+If the size of the Vitali set
+is a small positive value,
+
+00:22:39.330 --> 00:22:41.490
+then you add it up infinitely many times,
+
+00:22:41.490 --> 00:22:44.100
+you're gonna get infinity, not three.
+
+00:22:44.100 --> 00:22:45.480
+So we have a contradiction
+
+00:22:45.480 --> 00:22:49.170
+and the only way out is
+if the Vitali set itself
+
+00:22:49.170 --> 00:22:52.233
+is unmeasurable, which seems crazy.
+
+00:22:54.210 --> 00:22:57.660
+Non-measurable sets like the
+Vitali set have no consistent
+
+00:22:57.660 --> 00:23:02.070
+definition of size or length
+or area or even probability.
+
+00:23:02.070 --> 00:23:03.810
+But math is built on the idea
+
+00:23:03.810 --> 00:23:06.870
+that everything can be
+quantified, whether it's distance,
+
+00:23:06.870 --> 00:23:11.490
+time, or weight, except now
+there are non-measurable sets
+
+00:23:11.490 --> 00:23:14.583
+and it seems like the axiom
+of choice is to blame.
+
+00:23:15.480 --> 00:23:19.440
+This was just the start of the
+uproar caused by the axiom.
+
+00:23:19.440 --> 00:23:22.320
+In 1924, two mathematicians, Stefan Banach
+
+00:23:22.320 --> 00:23:24.960
+and Alfred Tarski used
+it to show something
+
+00:23:24.960 --> 00:23:27.240
+that looks like a magic trick.
+
+00:23:27.240 --> 00:23:29.880
+They proved you could
+take a single solid ball
+
+00:23:29.880 --> 00:23:32.280
+and split it into just five pieces,
+
+00:23:32.280 --> 00:23:34.440
+and then by carefully rotating
+
+00:23:34.440 --> 00:23:35.910
+and moving those pieces,
+
+00:23:35.910 --> 00:23:39.510
+you could reassemble them
+into two balls each identical
+
+00:23:39.510 --> 00:23:41.250
+to the one we started with,
+
+00:23:41.250 --> 00:23:42.660
+and you could keep going
+
+00:23:42.660 --> 00:23:46.110
+until eventually you have
+an infinite number of balls,
+
+00:23:46.110 --> 00:23:48.453
+infinity all from one.
+
+00:23:49.590 --> 00:23:51.060
+This sounds absurd,
+
+00:23:51.060 --> 00:23:54.813
+but we can actually see how
+it works by building a graph.
+
+00:23:56.100 --> 00:23:58.770
+Imagine you can move in four directions,
+
+00:23:58.770 --> 00:24:00.930
+up, down, left and right.
+
+00:24:00.930 --> 00:24:03.600
+After taking a step, say to the left,
+
+00:24:03.600 --> 00:24:07.380
+you get the same four choices,
+up, down, left and right,
+
+00:24:07.380 --> 00:24:09.030
+but if you go to the right, you'll end up
+
+00:24:09.030 --> 00:24:10.290
+back where you started.
+
+00:24:10.290 --> 00:24:12.300
+So the only rule we're gonna have is
+
+00:24:12.300 --> 00:24:15.450
+that you can't immediately reverse a move,
+
+00:24:15.450 --> 00:24:17.970
+and we'll keep repeating
+this at every step,
+
+00:24:17.970 --> 00:24:21.180
+drawing each new line, half
+the size of the previous one
+
+00:24:21.180 --> 00:24:23.640
+so it all fits on the screen.
+
+00:24:23.640 --> 00:24:25.230
+If we keep going, we'll end up
+
+00:24:25.230 --> 00:24:27.693
+with this infinitely branching graph.
+
+00:24:28.590 --> 00:24:32.310
+Looking at our graph, we can
+break it into five sections.
+
+00:24:32.310 --> 00:24:34.650
+There's the middle
+section where we started,
+
+00:24:34.650 --> 00:24:36.600
+and then there are four other sections
+
+00:24:36.600 --> 00:24:39.750
+that are all identical, just rotated.
+
+00:24:39.750 --> 00:24:41.700
+So if we take this section to the left
+
+00:24:41.700 --> 00:24:44.400
+and we move everything
+one step to the right,
+
+00:24:44.400 --> 00:24:47.340
+the top part ends up here,
+the bottom part here,
+
+00:24:47.340 --> 00:24:49.380
+and the leftmost part here,
+
+00:24:49.380 --> 00:24:52.830
+then we've almost
+recreated the entire graph.
+
+00:24:52.830 --> 00:24:55.200
+The only thing we're
+missing is this section,
+
+00:24:55.200 --> 00:24:57.270
+so let's add it back in,
+
+00:24:57.270 --> 00:24:58.860
+but we could have done the same thing
+
+00:24:58.860 --> 00:25:02.040
+in a completely different way
+by taking the bottom section
+
+00:25:02.040 --> 00:25:04.350
+and moving it one step up.
+
+00:25:04.350 --> 00:25:08.250
+Now the leftmost part ends up
+here, the rightmost part here
+
+00:25:08.250 --> 00:25:09.630
+and the bottom here.
+
+00:25:09.630 --> 00:25:11.400
+Again, we're just missing one section,
+
+00:25:11.400 --> 00:25:13.200
+so let's add it back in.
+
+00:25:13.200 --> 00:25:16.590
+But this means I can recreate
+the entire original graph
+
+00:25:16.590 --> 00:25:18.990
+in two completely different ways.
+
+00:25:18.990 --> 00:25:21.750
+We took one graph, split it into sections,
+
+00:25:21.750 --> 00:25:24.360
+shifted the sections, so the
+left section went to the right
+
+00:25:24.360 --> 00:25:26.010
+and the down section up
+
+00:25:26.010 --> 00:25:29.583
+and somehow ended up with
+two identical copies.
+
+00:25:30.810 --> 00:25:33.270
+This is exactly what
+Banach and Tarski did,
+
+00:25:33.270 --> 00:25:37.620
+but with a ball, like our
+graph, we again have four moves.
+
+00:25:37.620 --> 00:25:41.340
+We can rotate the ball
+up, down, left or right,
+
+00:25:41.340 --> 00:25:42.810
+and again, our only rule is
+
+00:25:42.810 --> 00:25:45.660
+that we can't immediately reverse a move.
+
+00:25:45.660 --> 00:25:47.970
+And to make sure we never
+come back to the same point,
+
+00:25:47.970 --> 00:25:49.230
+every rotation will be
+
+00:25:49.230 --> 00:25:52.950
+by the same irrational
+portion of a circle.
+
+00:25:52.950 --> 00:25:55.830
+We can pick a random
+starting point, mark it
+
+00:25:55.830 --> 00:25:58.620
+and then start rotating the ball.
+
+00:25:58.620 --> 00:26:01.380
+Each point is colored
+based on the direction
+
+00:26:01.380 --> 00:26:04.110
+of rotation used to get there.
+
+00:26:04.110 --> 00:26:07.410
+If we do this an infinite
+number of times, we end up
+
+00:26:07.410 --> 00:26:09.930
+with this collection of points.
+
+00:26:09.930 --> 00:26:12.270
+This is a countably infinite collection
+
+00:26:12.270 --> 00:26:14.190
+because we could list each rotation
+
+00:26:14.190 --> 00:26:16.620
+and assign it a natural number,
+
+00:26:16.620 --> 00:26:20.130
+but the surface of a ball has
+uncountably infinite points
+
+00:26:20.130 --> 00:26:21.990
+just like the real number line.
+
+00:26:21.990 --> 00:26:25.230
+So if we want to cover the
+entire surface, we would need
+
+00:26:25.230 --> 00:26:29.430
+to repeat this process,
+but where do we start next?
+
+00:26:29.430 --> 00:26:31.650
+Since there are uncountably
+infinite possible
+
+00:26:31.650 --> 00:26:34.530
+starting points, we can't list them all
+
+00:26:34.530 --> 00:26:36.720
+and we wanna be sure to avoid any points
+
+00:26:36.720 --> 00:26:38.340
+we've already colored.
+
+00:26:38.340 --> 00:26:41.970
+So the solution is to
+use the axiom of choice.
+
+00:26:41.970 --> 00:26:45.090
+With it, we can choosing
+unique starting points,
+
+00:26:45.090 --> 00:26:48.573
+even though we can't say exactly
+how we are choosing them.
+
+00:26:49.650 --> 00:26:51.840
+Once we've colored
+every point on the ball,
+
+00:26:51.840 --> 00:26:54.210
+we can split the points into five groups,
+
+00:26:54.210 --> 00:26:55.860
+one for the starting points
+
+00:26:55.860 --> 00:26:58.800
+and four others based on
+the final rotation used
+
+00:26:58.800 --> 00:27:00.900
+to arrive at those points.
+
+00:27:00.900 --> 00:27:02.520
+These groups can now be treated
+
+00:27:02.520 --> 00:27:04.620
+just like the sections of our graph.
+
+00:27:04.620 --> 00:27:06.150
+We can take the group of points that end
+
+00:27:06.150 --> 00:27:09.120
+with a left rotation and
+rotate it to the right.
+
+00:27:09.120 --> 00:27:12.540
+Then we add in the group that
+ends with a right rotation,
+
+00:27:12.540 --> 00:27:16.950
+and just like that, we've
+recreated our original ball
+
+00:27:16.950 --> 00:27:19.770
+and we can do it again making
+an extra move to account
+
+00:27:19.770 --> 00:27:20.940
+for the starting points.
+
+00:27:20.940 --> 00:27:24.180
+We can equally take the group
+that ends with a down rotation
+
+00:27:24.180 --> 00:27:25.740
+and rotate it upwards.
+
+00:27:25.740 --> 00:27:28.860
+Then we add in the group
+that ends with an up rotation
+
+00:27:28.860 --> 00:27:30.510
+and our starting points,
+
+00:27:30.510 --> 00:27:35.460
+and now we've recreated our
+original ball a second time.
+
+00:27:35.460 --> 00:27:37.530
+Now, this is a bit of
+an oversimplification,
+
+00:27:37.530 --> 00:27:40.620
+but it gives you the
+essence of how this is done.
+
+00:27:40.620 --> 00:27:43.460
+From one ball, we have
+created two identical balls
+
+00:27:43.460 --> 00:27:45.090
+of the same volume,
+
+00:27:45.090 --> 00:27:47.250
+and nothing stops us
+from doing this again.
+
+00:27:47.250 --> 00:27:49.650
+Two balls can become
+four, four become eight,
+
+00:27:49.650 --> 00:27:52.623
+and before you know it,
+you've got infinite balls.
+
+00:27:53.490 --> 00:27:56.910
+- The axiom of choice is
+something that's so obviously true
+
+00:27:56.910 --> 00:28:00.330
+and it's consequences
+are so obviously false
+
+00:28:00.330 --> 00:28:02.910
+that you're like, what
+the hell is going on?
+
+00:28:02.910 --> 00:28:06.420
+- This infinite duplication
+is theoretically possible,
+
+00:28:06.420 --> 00:28:09.330
+but the catch is the groups
+we split the ball into
+
+00:28:09.330 --> 00:28:10.920
+aren't simple shapes.
+
+00:28:10.920 --> 00:28:14.100
+They're actually non-measurable,
+just like the Vitali set,
+
+00:28:14.100 --> 00:28:15.990
+although the original ball has a volume
+
+00:28:15.990 --> 00:28:18.300
+and the duplicated balls have a volume,
+
+00:28:18.300 --> 00:28:22.230
+the step in between violates
+our understanding of size.
+
+00:28:22.230 --> 00:28:25.383
+This is what allows the paradox to happen.
+
+00:28:26.340 --> 00:28:29.550
+- Of course, those are not
+physically plausible cuts,
+
+00:28:29.550 --> 00:28:33.480
+but like there's a more
+meta physical question like,
+
+00:28:33.480 --> 00:28:34.980
+should this even remotely be possible
+
+00:28:34.980 --> 00:28:36.810
+if we could make such cuts?
+
+00:28:36.810 --> 00:28:38.670
+And the answer to almost
+every human I know
+
+00:28:38.670 --> 00:28:40.440
+is absolutely not.
+
+00:28:40.440 --> 00:28:43.710
+- The truth is no one
+knew what was going on.
+
+00:28:43.710 --> 00:28:46.410
+That same year, Tarski
+tried to push the axiom
+
+00:28:46.410 --> 00:28:49.650
+of choice further proving it
+is equivalent to the statement
+
+00:28:49.650 --> 00:28:54.600
+that squaring any infinite set
+would not increase its size.
+
+00:28:54.600 --> 00:28:57.810
+When Tarski first submitted
+this work to a journal in Paris,
+
+00:28:57.810 --> 00:29:00.720
+the editor Lebesgue
+responded dismissively,
+
+00:29:00.720 --> 00:29:02.610
+nobody's interested in the equivalence
+
+00:29:02.610 --> 00:29:05.190
+between two false statements.
+
+00:29:05.190 --> 00:29:08.220
+Not to be deterred, Tarski
+sent it to a different editor
+
+00:29:08.220 --> 00:29:12.000
+at the same journal, Freche, his response,
+
+00:29:12.000 --> 00:29:13.740
+nobody's interested in the equivalence
+
+00:29:13.740 --> 00:29:17.010
+of two obviously true statements.
+
+00:29:17.010 --> 00:29:19.773
+Tarski never submitted
+a paper there again.
+
+00:29:20.760 --> 00:29:24.210
+So math was in crisis for over 30 years
+
+00:29:24.210 --> 00:29:27.180
+with people not knowing what to believe.
+
+00:29:27.180 --> 00:29:30.150
+- The question is, wait a
+second, is this really an axiom
+
+00:29:30.150 --> 00:29:32.850
+or is this something that you can prove?
+
+00:29:32.850 --> 00:29:37.380
+- In 1938, we finally
+started getting some answers.
+
+00:29:37.380 --> 00:29:39.510
+The Austrian mathematician, Kurt Godel,
+
+00:29:39.510 --> 00:29:42.900
+proved there is a world all
+the other already accepted
+
+00:29:42.900 --> 00:29:45.090
+axioms of set theory hold true,
+
+00:29:45.090 --> 00:29:47.940
+and so does the axiom of choice.
+
+00:29:47.940 --> 00:29:52.200
+Then in 1963, Paul Cohen
+proved there's also a world
+
+00:29:52.200 --> 00:29:54.750
+where all the axioms
+of set theory hold true
+
+00:29:54.750 --> 00:29:57.840
+except for the axiom of choice.
+
+00:29:57.840 --> 00:30:01.500
+This is kind of like the
+parallel postulate in geometry.
+
+00:30:01.500 --> 00:30:03.780
+You can think of geometry as a game.
+
+00:30:03.780 --> 00:30:05.220
+The first four postulates
+
+00:30:05.220 --> 00:30:08.520
+or axioms are like the
+minimum rules required to play
+
+00:30:08.520 --> 00:30:10.950
+that game, and then the fifth axiom
+
+00:30:10.950 --> 00:30:13.800
+selects the universe
+that you wanna play in.
+
+00:30:13.800 --> 00:30:16.260
+If you choose that the
+fifth axiom doesn't hold,
+
+00:30:16.260 --> 00:30:18.270
+so there are no parallel lines,
+
+00:30:18.270 --> 00:30:21.000
+then you're playing in spherical geometry.
+
+00:30:21.000 --> 00:30:22.860
+If you choose one parallel line,
+
+00:30:22.860 --> 00:30:24.900
+you're playing in flat geometry,
+
+00:30:24.900 --> 00:30:27.060
+and if you choose more
+than one parallel line,
+
+00:30:27.060 --> 00:30:29.970
+then you're playing in
+hyperbolic geometry.
+
+00:30:29.970 --> 00:30:32.130
+All of these geometries are valid.
+
+00:30:32.130 --> 00:30:34.743
+It just depends on the
+math you want to do,
+
+00:30:36.060 --> 00:30:38.910
+and it's the same for the axiom of choice.
+
+00:30:38.910 --> 00:30:41.070
+The axiom of choice can neither be proven
+
+00:30:41.070 --> 00:30:43.710
+nor disproven from the other axioms.
+
+00:30:43.710 --> 00:30:46.530
+So as long as the other
+axioms are consistent,
+
+00:30:46.530 --> 00:30:49.740
+adding choice won't lead
+to any contradictions.
+
+00:30:49.740 --> 00:30:52.650
+Paul Cohen was awarded the
+Fields Medal three years later
+
+00:30:52.650 --> 00:30:54.300
+for his groundbreaking result,
+
+00:30:54.300 --> 00:30:58.320
+as well as his other work in
+set theory, and after Godel
+
+00:30:58.320 --> 00:31:00.150
+and Cohen's work, most of the debates
+
+00:31:00.150 --> 00:31:02.970
+about the axiom of choice died down.
+
+00:31:02.970 --> 00:31:05.070
+- In the end, what the hell
+is going on is that it's up
+
+00:31:05.070 --> 00:31:08.430
+to you whether you want to
+choose for the axiom of choice
+
+00:31:08.430 --> 00:31:11.760
+to be a part of your system or not,
+
+00:31:11.760 --> 00:31:13.230
+and face the consequences
+
+00:31:13.230 --> 00:31:15.600
+of either having it or not having it.
+
+00:31:15.600 --> 00:31:17.790
+- Despite the counterintuitive
+results created
+
+00:31:17.790 --> 00:31:20.340
+by the axiom of choice,
+like non-measurable sets
+
+00:31:20.340 --> 00:31:22.170
+and infinite duplication,
+
+00:31:22.170 --> 00:31:25.890
+it is incredibly useful,
+choice allows mathematicians
+
+00:31:25.890 --> 00:31:28.110
+to replace lengthy explicit proofs
+
+00:31:28.110 --> 00:31:30.630
+with more concise arguments.
+
+00:31:30.630 --> 00:31:32.700
+By proving statements in the finite case,
+
+00:31:32.700 --> 00:31:34.080
+many proofs can be extended
+
+00:31:34.080 --> 00:31:37.620
+to any infinite case in just one line.
+
+00:31:37.620 --> 00:31:40.050
+This reduces proofs that
+could have been 20 pages
+
+00:31:40.050 --> 00:31:42.450
+to just half a page.
+
+00:31:42.450 --> 00:31:45.270
+And the axiom of choice
+doesn't just make math easier.
+
+00:31:45.270 --> 00:31:47.430
+It is essential to some proofs.
+
+00:31:47.430 --> 00:31:49.500
+There are many theorems
+where the general case
+
+00:31:49.500 --> 00:31:53.160
+can't be proven without
+using choice somewhere.
+
+00:31:53.160 --> 00:31:56.700
+Now, some mathematicians still
+prefer proofs without choice,
+
+00:31:56.700 --> 00:31:57.900
+even if it's harder,
+
+00:31:57.900 --> 00:32:01.410
+the proof has to be spelled
+out step by step to generalize
+
+00:32:01.410 --> 00:32:05.010
+to infinite cases, and this
+provides additional information.
+
+00:32:05.010 --> 00:32:07.860
+Some mathematicians spend
+their time studying universes
+
+00:32:07.860 --> 00:32:10.500
+without the axiom of choice to understand
+
+00:32:10.500 --> 00:32:12.630
+what happens when we remove it.
+
+00:32:12.630 --> 00:32:14.490
+But today, the axiom of choice
+
+00:32:14.490 --> 00:32:16.503
+is almost universally accepted.
+
+00:32:17.580 --> 00:32:20.850
+For the past 80 plus years,
+generations of mathematicians
+
+00:32:20.850 --> 00:32:23.400
+have been taught with choice as a given
+
+00:32:23.400 --> 00:32:26.130
+to the point where many
+who use the axiom of choice
+
+00:32:26.130 --> 00:32:28.860
+might not even realize
+when they're doing it.
+
+00:32:28.860 --> 00:32:30.330
+- If you don't include
+the axiom of choice,
+
+00:32:30.330 --> 00:32:31.163
+then you're kind of working
+
+00:32:31.163 --> 00:32:32.700
+with both hands tied behind your back.
+
+00:32:32.700 --> 00:32:36.390
+It's very hard to make any
+progress on modern math.
+
+00:32:36.390 --> 00:32:38.910
+- So the question was never really
+
+00:32:38.910 --> 00:32:40.950
+is the axiom of choice right?
+
+00:32:40.950 --> 00:32:43.830
+But rather is the axiom of choice right
+
+00:32:43.830 --> 00:32:45.922
+for what you want to do?
+
+00:32:45.922 --> 00:32:48.493
+(frequencies buzzing)
+
+00:32:48.493 --> 00:32:51.076
+(bright music)
+

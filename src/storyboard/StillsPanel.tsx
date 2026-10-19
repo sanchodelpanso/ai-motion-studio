@@ -10,7 +10,8 @@ import { DEFAULT_IMAGE_MODEL, IMAGE_MODELS, type ImageModelId } from './image-mo
 import { FRAME_H, FRAME_W, SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { contentHash } from './mock-plan.ts';
 import { took } from './run-state.tsx';
-import { pad2, type StillFrame, type StoryboardDoc, type StoryScene } from './types.ts';
+import { pad2, type StillFrame, type StillsVersion, type StoryboardDoc, type StoryScene } from './types.ts';
+import { shownVersion, stillsCount } from './stills-versions.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -188,8 +189,49 @@ export default function StillsPanel({ scope, doc, index, run, shown, inLook }: P
       {preparing && <span className="hint" role="status">{preparing}</span>}
       {error && <p className="error">{error}</p>}
       {scope === 'scene' && <SceneStills doc={doc} scene={scene} busy={busy} onRedraw={(k, brief) => draw({ scenes: [scene.id], frame: { k, brief } })} onError={setError} />}
+      {scope === 'sequence' && <StillsVersions doc={doc} busy={busy} />}
     </div>
   );
+}
+
+/**
+ * Versions of the stills: the set shown now saved before trying another, to go back to. Each keeps copies of its
+ * pictures; showing one again saves what was shown first, unless it is saved already.
+ */
+function StillsVersions({ doc, busy }: { doc: StoryboardDoc; busy: boolean }) {
+  const versions = doc.stillsVersions ?? [], now = stillsCount(doc.stills), shown = shownVersion(doc.stills, versions);
+  const [name, setName] = useState(''), [working, setWorking] = useState(''), [error, setError] = useState(''), [said, setSaid] = useState('');
+  const act = async (key: string, work: () => Promise<string | void>) => {
+    setWorking(key); setError(''); setSaid('');
+    try { const done = await work(); if (done) setSaid(done); } catch (e) { setError((e as Error).message); } finally { setWorking(''); }
+  };
+  const first = (v: StillsVersion) => { const s = doc.scenes.map(x => v.stills.scenes[x.id]).find(x => x?.frames.length); return s?.frames[0]?.file; };
+  const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const locked = busy || !!working;
+  return <div className="stills-versions">
+    <div className="field-label"><span>{tr('Versions')}</span><span>{shown ? `${tr('Showing')} “${shown.name}”` : now.frames ? tr('The stills shown now are not saved as a version') : tr('Save the stills as a version before trying another set')}</span></div>
+    {!!now.frames && !shown && <form className="stills-version-save" onSubmit={e => { e.preventDefault(); void act('save', async () => { await stillsApi.saveVersion(doc.id, name.trim() || undefined); setName(''); return tr('Saved. Draw another set; this one stays here to go back to.'); }); }}>
+      <input value={name} maxLength={80} onChange={e => setName(e.target.value)} placeholder={`${tr('Version')} ${versions.length + 1}`} aria-label={tr('Name of the version')} disabled={locked} />
+      <button type="submit" className="go" disabled={locked}>{working === 'save' ? tr('Saving…') : `${tr('Save the')} ${now.scenes} ${now.scenes === 1 ? tr('scene') : tr('scenes')}`}</button>
+    </form>}
+    {!!versions.length && <ul className="stills-version-list">{versions.map(v => {
+      const count = stillsCount(v.stills), thumb = first(v), on = shown?.id === v.id;
+      return <li key={v.id} className={on ? 'on' : ''}>
+        <span className="stills-version-thumb">{thumb ? <img src={stillsApi.url(doc.id, thumb)} alt="" loading="lazy" /> : null}</span>
+        <span className="stills-version-text"><b>{v.name}</b><small>{when(v.at)} · {count.scenes} {count.scenes === 1 ? tr('scene') : tr('scenes')} · {count.frames} {count.frames === 1 ? tr('picture') : tr('pictures')}</small></span>
+        <span className="stills-version-actions">
+          {on ? <span className="badge">{tr('Shown')}</span>
+            : <button type="button" className="quiet" disabled={locked} title={tr('Show these stills again: the ones shown now are saved as a version first, unless they are one')}
+              onClick={() => void act(`use:${v.id}`, async () => { const r = await stillsApi.useVersion(doc.id, v.id); return r.kept ? `${tr('Showing')} “${v.name}”. ${tr('The stills shown before are saved as')} “${r.kept.name}”.` : `${tr('Showing')} “${v.name}”.`; })}>
+              {working === `use:${v.id}` ? tr('Putting back…') : tr('Show')}</button>}
+          <button type="button" className="quiet" disabled={locked} onClick={() => { const next = prompt(tr('Name of the version'), v.name); if (next?.trim() && next.trim() !== v.name) void act(`rename:${v.id}`, async () => { await stillsApi.renameVersion(doc.id, v.id, next); }); }}>{tr('Rename')}</button>
+          <button type="button" className="quiet danger" disabled={locked} onClick={() => { if (confirm(tr('Delete the version “{name}” and its copies of the pictures? The stills shown now are not touched.', { name: v.name }))) void act(`remove:${v.id}`, async () => { await stillsApi.removeVersion(doc.id, v.id); }); }}>{tr('Delete')}</button>
+        </span>
+      </li>;
+    })}</ul>}
+    {said && <p className="hint" role="status">{said}</p>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
 }
 
 /** The selected scene's beats: each one's variations to pick from, and its brief to read, rewrite and draw again. */

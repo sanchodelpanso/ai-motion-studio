@@ -1,0 +1,161 @@
+{
+ "id": "fwD9EnCzujM",
+ "channel": "how-money-works",
+ "title": "How Much Has The World Spent on AI?... So Far",
+ "premise": "Beyond volatile stock market valuations, the AI boom has consumed trillions of dollars in real physical resources—rapidly obsolescing hardware, scarce energy capacity, and public utility spikes—while delivering almost zero measurable financial return for the vast majority of businesses using it.",
+ "central_question": "How much has the world actually spent on AI in real resources so far, and what are we getting back for it?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator highlights OpenAI's CEO admitting AI might be in a bubble and points out that just ten AI-driven companies have doubled the stock market's value in five years, before dismissing future speculation to audit the concrete bill of the last three years.",
+  "seconds_to_central_question": 53,
+  "why_it_works": "It validates the viewer's exhaustion with repetitive 'will AI take over' predictions and promises a concrete, backward-looking forensic investigation into the hidden financial damage already done."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Notes Sam Altman's admission of an AI bubble and the stock market's reliance on ten companies, then pivots from futile future speculation to auditing the past three years of costs.",
+   "technique": "Rejects the standard punditry angle ('nobody has a damn clue' about the future) to frame a retrospective financial audit as the only grounded approach."
+  },
+  {
+   "start": "01:17",
+   "role": "misconception",
+   "summary": "Explains why headline market cap swings—like Nvidia losing trillions in a day—are just paper repricing by the last speculator in line rather than actual destroyed wealth.",
+   "technique": "Separates paper valuation from physical reality using a mundane retail markdown analogy to reset how the viewer measures cost."
+  },
+  {
+   "start": "02:10",
+   "role": "setup",
+   "summary": "Reframes money as merely a receipt for tangible resources and lays out a roadmap from direct corporate capital expenditures down to broader opportunity costs.",
+   "technique": "Uses a strategy-game metaphor to turn abstract financial figures into tangible resource allocation."
+  },
+  {
+   "start": "02:56",
+   "role": "mechanism",
+   "summary": "Tallies the massive capital expenditures on chips and data centers by the top four tech giants (projected at $344 billion for the year, over 1% of US GDP) plus private fundraising by OpenAI.",
+   "technique": "Updates a statistic from the channel's own recent coverage to dramatize the runaway speed of corporate spending."
+  },
+  {
+   "start": "04:29",
+   "role": "mechanism",
+   "summary": "Explains how corporate accounting depreciation schedules spread server costs over five years on paper, even though AI chips become obsolete and too inefficient to run within two to three years.",
+   "technique": "Exposes an accounting technicality to show that official corporate financial statements understate the true rate of physical waste."
+  },
+  {
+   "start": "05:56",
+   "role": "payoff",
+   "summary": "Sums up the global hardware bill at roughly $2 trillion across Big Tech, Chinese state enterprises, and the rest of the world, before warning that hardware is actually the cheap part.",
+   "technique": "Closes the first major cost bucket with a massive round total, then immediately uses it as a stepping stone to a larger hidden expense."
+  },
+  {
+   "start": "06:48",
+   "role": "sponsor",
+   "summary": "Pitches the interactive learning platform Brilliant, focusing on its Python programming course.",
+   "technique": "Transitions from the channel's catchphrase ('learn how money works') into a personal anecdote about learning to code."
+  },
+  {
+   "start": "08:06",
+   "role": "complication",
+   "summary": "Examines the benefit side of the ledger, citing an MIT study of 300 companies showing that 95% of organizations saw zero financial return from their generative AI investments.",
+   "technique": "Juxtaposes trillions in infrastructure spending against a near-total lack of enterprise returns."
+  },
+  {
+   "start": "08:42",
+   "role": "aside",
+   "summary": "Concedes that AI tools are genuinely useful for small workflow tasks like cutting out image backgrounds for their own video editors, but argues that trillions in investment demand workforce replacement or superintelligence, not minor conveniences.",
+   "technique": "Builds credibility through a personal concession before showing why modest utility is a catastrophic failure at a multi-trillion-dollar scale."
+  },
+  {
+   "start": "09:50",
+   "role": "complication",
+   "summary": "Introduces the larger cost of energy, comparing America's decaying 1960s electrical grid (15% reserve margin) with China's overbuilt modern grid (100% reserve margin).",
+   "technique": "Uses a geopolitical comparison to turn an abstract utility constraint into a concrete strategic bottleneck."
+  },
+  {
+   "start": "11:44",
+   "role": "reveal",
+   "summary": "Shows that while AI operators only paid around $18 billion for electricity directly, their demand spike doubled retail US electricity prices over three years, costing the broader US economy roughly $400 billion a year.",
+   "technique": "Separates direct corporate expenses from negative externalities, using an interactive chart-reading moment to let the viewer spot the price inflection point."
+  },
+  {
+   "start": "13:26",
+   "role": "outro",
+   "summary": "Notes that tech giants are lobbying the government to spend trillions upgrading the grid under threat of offshoring, questioning whether the public gets any say in those priorities before bridging to another video.",
+   "technique": "Ends on a cynical observation about corporate lobbying and pivots directly into a call-to-action for a related video on private equity."
+  }
+ ],
+ "curiosity_gaps": [
+  "How much has the past three years of the AI boom actually cost us in real terms? (Planted at 00:53, partially paid off with the $2T hardware tally at 06:06, and completed with the $400B+ energy externality at 13:13)",
+  "Why is the $344 billion corporate spending figure actually much worse than it looks on paper? (Planted at 03:37, paid off via private fundraising at 03:54 and 5-year vs 2-year chip depreciation mismatch at 04:29)",
+  "If $2 trillion in hardware is just the 'cheap part,' what is the much larger hidden expense? (Planted at 06:32, delayed across the sponsor and benefits section, paid off at 09:50 with energy and grid infrastructure)"
+ ],
+ "analogies": [
+  {
+   "concept": "Stock market capitalization drops",
+   "analogy": "Walmart marking down a banana from $10 to $5",
+   "how_it_is_used": "Introduced right after the formal definition of market cap to show that repricing an asset doesn't mean physical wealth or resources were destroyed."
+  },
+  {
+   "concept": "Real economic inputs vs. cash valuations",
+   "analogy": "Age of Empires tangible resources used to fuel a specific tech tree",
+   "how_it_is_used": "Introduced to reframe dollars as mere 'receipts' and focus the viewer on physical chips, electricity, and human labor."
+  }
+ ],
+ "misconceptions": [
+  "Market cap fluctuations represent real money being created or destroyed — refuted by explaining that market cap is just the last speculator's trade price multiplied by total shares.",
+  "Official corporate income statements accurately reflect the ongoing cost of AI hardware — refuted by showing that companies depreciate GPUs over a standard 5-year tax schedule even though AI chips become obsolete in under 3 years.",
+  "The energy cost of AI is simply the electricity bill paid by data center operators — refuted by showing how surging demand on a low-margin grid doubles marginal electricity prices for households and manufacturers across the entire economy."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Self-updating benchmark",
+   "how": "References a figure from the channel's own video just one month prior ($200B CapEx) and reveals it has already jumped to $344B, proving the pace of escalation."
+  },
+  {
+   "move": "Steelman via personal workflow",
+   "how": "Admits his own media company uses AI every week to cut out JPEGs and save editors' time, preempting accusations of blind anti-AI bias before showing why minor productivity tools cannot justify trillion-dollar investments."
+  },
+  {
+   "move": "Clip-assisted punchline",
+   "how": "Sets up a dark joke about what billionaire Peter Thiel wants from AI, then cuts directly to a real interview clip of Thiel stammering when asked if he wants the human race to endure."
+  },
+  {
+   "move": "Direct vs. externalized cost split",
+   "how": "Calculates the modest $18B wholesale power bill paid by AI firms first, making it sound reasonable, before revealing the $400B shadow bill paid by everyone else through doubled utility rates."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we', 'our retirement savings') to align with the viewer as ordinary citizens paying the bill, mixed with first-person singular ('I') for commentary and direct second-person ('you') to challenge assumptions.",
+  "tone": "Dry, sardonic, skeptical, and conversational",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by blunt, deadpan short sentences that undercut corporate hype.",
+  "humor": "Frequent dry sarcasm and deadpan roasting of tech executives, corporate accounting, and economic absurdity.",
+  "signature_habits": [
+   "Giving mocking epithets to tech leaders (calling Sam Altman 'everybody's least favorite tech priest, T-Rex')",
+   "Using variations of 'if that sounds dumb, don't worry, it's actually worse than you think' to transition into deeper structural problems",
+   "Working the channel title ('learn how money works') into the mid-video pivot and final sign-off",
+   "Ending a serious policy analysis with a deadpan cynical jab at an unrelated financial villain like private equity"
+  ]
+ },
+ "visual_dependence": "medium — the argument is mostly self-contained in the audio, but explicitly hands off to visuals for satirical B-roll jokes ('producing whatever the hell this is' at 02:51), spliced news/interview clips (00:58 and Peter Thiel at 09:38), and a Bureau of Labor Statistics chart ('Major AI development really kicked off right here' at 12:30).",
+ "numbers_and_evidence": "Numbers are constantly contextualized against macro baselines (comparing $344B in CapEx to 'more than 1% of America's entire GDP', or contrasting 100% vs. 15% grid reserve margins) and backed by named institutional sources (Bloomberg, Stanford, MIT, Department of Energy, IEA, BLS, EIA, University of Texas).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Questions why the public gets no say in spending trillions on grid upgrades Requested by Big Tech lobbying, then cracks a joke about spending it to bail out private equity instead to seamlessly pitch the channel's next video."
+ },
+ "transferable_lessons": [
+  "Strip away paper valuations early: when covering financial hype, explicitly separate stock price swings from physical resource consumption so the audience has a grounded metric.",
+  "Use an accounting rule as a plot twist: explain a mundane bookkeeping standard (like 5-year server depreciation) and contrast it with physical reality (2-year chip obsolescence) to reveal hidden financial strain.",
+  "Concede small practical benefits from personal experience before attacking the macro economics, demonstrating that a technology can be genuinely useful at the micro level while still being a catastrophic waste of trillions.",
+  "Calculate the direct bill first, then reveal the externality: show what the industry actually pays for a resource ($18B in power) before calculating how their demand raises prices for the rest of the economy ($400B).",
+  "Use a previous video's statistic as a baseline if numbers are moving fast, turning a routine data update into visceral proof of runaway escalation."
+ ],
+ "weaknesses": [
+  "The cold open compilation clip (00:55–01:17) runs together three uncontextualized soundbites (investors, Zuckerberg, Three Mile Island) that feel disjointed in audio without clear transition framing.",
+  "The promised breakdown of the opportunity cost of sanctioning China over AI chips (planted at 02:46) is never actually explored, as the China section focuses entirely on electrical grid capacity instead."
+ ],
+ "key_lines": [
+  "Cash is really just the receipt for resources.",
+  "And these companies are finding out the hardware is the cheap part.",
+  "95% of the organizations generated zero returns from AI."
+ ]
+}

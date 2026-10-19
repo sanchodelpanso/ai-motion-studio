@@ -1,0 +1,179 @@
+// The studio's chat (docs/chat-plan.md): a conversation with a model that can read everything the creator has made
+// (storyboards, their scenes, assets and timeline, the look library and its showcases, machines) and change it the
+// way the creator would. Small changes it makes at once, each with how to take it back; anything that spends money
+// or deletes waits for the creator's OK. Kept in src/ so the page and the server read the same shapes.
+import type { EngineId } from '../agents/engines.ts';
+import type { EditNote, SceneStills, StoryScene } from '../storyboard/types.ts';
+
+/** Chats belong to a storyboard (its id), or to the library when no storyboard is open. */
+export const LIBRARY_SCOPE = '_library';
+export const CHAT_ID = /^[a-z0-9][a-z0-9-]{3,40}$/;
+export const SCOPE = /^(?:_library|[a-z0-9][a-z0-9_-]{0,47})$/;
+/** The longest message the creator can send, in characters. */
+export const MAX_MESSAGE = 8000;
+
+/** Pictures one message can carry, and how big each may be once decoded. */
+export const MAX_IMAGES = 4;
+export const MAX_IMAGE_BYTES = 6_000_000;
+/** A picture's file in the chat's images folder: "img-<id>.<ext>". */
+export const IMAGE_FILE = /^img-[a-z0-9-]{4,40}\.(png|jpg|webp|gif)$/;
+
+/** A picture the creator pasted or dropped into a message, kept in the chat's folder (images/<file>). */
+export interface ChatImage { id: string; file: string; mime: string; name?: string }
+
+/** Who answers a chat: remembered per chat, so switching chats switches the model with it. */
+export interface ChatEngine { engine: EngineId; model: string; effort?: string }
+
+/** Where the creator was when they wrote a message: what "this scene" and "here" mean. */
+export interface PageContext {
+  page: 'storyboard' | 'looks' | 'storyboards' | 'other';
+  board?: string;
+  /** The selected scene, by id. */
+  scene?: string;
+  /** The playhead, in seconds of the video. */
+  time?: number;
+  /** The storyboard tab open (plan, animatic, voice…). */
+  workspace?: string;
+}
+
+/** What an answer did on the way, in order: the tools it called, and the pictures it drew. */
+export type ChatPart =
+  | { type: 'tool'; at: number; name: string; label: string; ok?: boolean; summary?: string }
+  | { type: 'image'; at: number; src: string; caption: string; board?: string; asset?: string };
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant' | 'note';
+  at: number;
+  text: string;
+  parts?: ChatPart[];
+  /** A message of the creator's: the page it was written on, and the pictures it carries. */
+  context?: PageContext;
+  images?: ChatImage[];
+  /** An answer: the turn that wrote it, who wrote it, what it cost and how long it took. */
+  turn?: string;
+  engine?: ChatEngine;
+  cost?: number;
+  seconds?: number;
+  error?: string;
+}
+
+/** A request the chat may not make by itself: it runs when the creator approves it. */
+export interface ChatApproval {
+  id: string;
+  turn: string;
+  at: number;
+  /** What it does, in the creator's words: "Redraw scene 12 in Two-Ink Riso". */
+  title: string;
+  why?: string;
+  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  path: string;
+  body?: unknown;
+  status: 'waiting' | 'running' | 'done' | 'failed' | 'declined';
+  /** What the app answered, in short. */
+  result?: string;
+  decided?: number;
+}
+
+/** How a small change is taken back. */
+export type ChatUndo =
+  /**
+   * A scene's edit: the whole scene before it and after it, put back whole while the scene is still as the edit left
+   * it; otherwise its fields as they were, as an edit (which works anchored cue times out again).
+   */
+  | { kind: 'scene'; scene: string; edit: Record<string, unknown>; was?: StoryScene; after?: StoryScene }
+  | { kind: 'assets'; remove: string[] }
+  /** A scene's stills as they were (null: it had none). */
+  | { kind: 'stills'; scene: string; was: SceneStills | null }
+  | { kind: 'finding'; remove: string }
+  /** A comment left on the video's timeline (an edit note), by id. */
+  | { kind: 'note'; remove: string }
+  /** A timeline comment changed: its words, picture and done as they were. */
+  | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; done: EditNote['done'] | null } };
+
+/** A small change the chat made at once. */
+export interface ChatChange {
+  id: string;
+  turn: string;
+  at: number;
+  board: string;
+  /** "Scene 12, narration: tightened to two sentences". */
+  what: string;
+  undo: ChatUndo;
+  undone?: number;
+  /** Why taking it back failed, when it did. */
+  error?: string;
+}
+
+export interface Chat {
+  id: string;
+  scope: string;
+  title: string;
+  at: number;
+  updated: number;
+  engine: ChatEngine;
+  messages: ChatMessage[];
+  approvals: ChatApproval[];
+  changes: ChatChange[];
+  /** What its answers cost together, in US dollars (an estimate on a subscription). */
+  cost: number;
+}
+
+export interface ChatSummary {
+  id: string;
+  scope: string;
+  title: string;
+  at: number;
+  updated: number;
+  messages: number;
+  engine: ChatEngine;
+  running: boolean;
+  /** Approvals waiting for the creator. */
+  waiting: number;
+}
+
+/** The answer being written now, as the page follows it. */
+export interface ChatTurn {
+  chat: string;
+  turn: string;
+  phase: 'starting' | 'working' | 'done' | 'failed' | 'stopped';
+  pid?: number;
+  started: number;
+  finished?: number;
+  /** The answer so far. */
+  text: string;
+  parts: ChatPart[];
+  /** What the model is doing this moment: "thinking", "read @board:…". */
+  doing?: string;
+  error?: string;
+}
+
+/** What one effect line of a turn says (written by the chat's tool server as it works, read by the turn and the page). */
+export type ChatEffect =
+  | { type: 'part'; part: ChatPart }
+  | { type: 'approval'; approval: ChatApproval }
+  | { type: 'change'; change: ChatChange };
+
+export interface ChatSend { text: string; context?: PageContext; engine?: ChatEngine }
+
+/** A chat's title from its first message: its first line, cut at a word. */
+export function titleOf(text: string): string {
+  const line = text.replace(/@[^\s]+/g, m => m.replace(/^@(board:|machine:|t:|asset:)?/, '').split('/').pop() ?? m).split('\n').find(l => l.trim())?.trim() ?? 'New chat';
+  if (line.length <= 60) return line;
+  const cut = line.slice(0, 60), space = cut.lastIndexOf(' ');
+  return `${(space > 30 ? cut.slice(0, space) : cut).trim()}…`;
+}
+
+/** "2:14", "2:14.5", "1:02:03": a time in the video. */
+export function timeText(seconds: number): string {
+  const s = Math.max(0, seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s - h * 3600 - m * 60;
+  const sec = Number.isInteger(Math.round(r * 10) / 10) ? String(Math.round(r)).padStart(2, '0') : (Math.round(r * 10) / 10).toFixed(1).padStart(4, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+/** "2:14", "134", "134.5" or "1:02:03" as seconds, or NaN. */
+export function parseTime(text: string): number {
+  const parts = text.trim().split(':');
+  if (!parts.length || parts.length > 3 || parts.some(p => !/^\d+(?:\.\d+)?$/.test(p))) return NaN;
+  return parts.reduce((n, p) => n * 60 + Number(p), 0);
+}

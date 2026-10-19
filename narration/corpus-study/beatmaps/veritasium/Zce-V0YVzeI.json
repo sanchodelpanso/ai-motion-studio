@@ -1,0 +1,217 @@
+{
+ "id": "Zce-V0YVzeI",
+ "channel": "veritasium",
+ "title": "Why Avalanches Are So Dangerous",
+ "premise": "Avalanches are deadly not because of random forces of nature, but because the exact weather, terrain, and snowpack conditions that create ideal powder skiing also build fragile underground crystal layers waiting to be collapsed by the weight of a single skier.",
+ "central_question": "How can the weight of just a single person trigger a massive, deadly landslide of snow, and how do we prevent or survive it?",
+ "hook": {
+  "type": "stakes",
+  "description": "The video opens with a direct statement of its four-part scope, paired with a visceral survivor quote about the physical trauma of being swept away, a preview of ski patrollers blowing up slopes, and a reminder that ordinary winter travelers owe their lives to avalanche science.",
+  "seconds_to_central_question": 152,
+  "why_it_works": "It combines immediate visceral dread (being crushed by snow) with personal relevance for anyone who has driven through winter mountains, then pivots through extreme historical scale (WWI artillery) before dropping the shocking statistic that 93% of victims trigger their own demise."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "The narrator outlines the video's scope while weaving in a survivor soundbite and footage of ski patrollers triggering slides at Whistler-Blackcomb. He connects the topic to the viewer's own safety on winter roads and ski resorts.",
+   "technique": "Opens with an explicit roadmap immediately energized by a visceral testimonial and high-stakes field footage."
+  },
+  {
+   "start": "00:44",
+   "role": "history",
+   "summary": "The narrator dismisses the 1970 Peru disaster as an earthquake-induced landslide, then recounts the December 1916 World War I campaign in the Dolomites where armies intentionally fired artillery into mountain peaks to bury thousands of enemy troops under snow.",
+   "technique": "Uses a 'Google search correction' to pivot into a lesser-known historical narrative that demonstrates the weaponized scale of the phenomenon."
+  },
+  {
+   "start": "02:17",
+   "role": "question",
+   "summary": "Shifting from artillery and earthquakes, the narrator reveals that 93% of fatal US avalanches are actually triggered by the victim or their party, posing the central mystery of how a single human's weight can unleash such massive destruction.",
+   "technique": "Juxtaposes massive military explosives with the tiny weight of a lone recreational skier to create a sharp physical paradox."
+  },
+  {
+   "start": "02:41",
+   "role": "personal_story",
+   "summary": "Avalanche expert Bruce Tremper recounts how, as a cocky young ski lift worker, he ignored warnings, tried to ski-cut across a steep slope to save effort, and was violently dragged through trees and buried up to his chest.",
+   "technique": "Grounds the abstract statistic in a vivid, self-deprecating survival story from the literal author of the textbook on the subject."
+  },
+  {
+   "start": "05:12",
+   "role": "setup",
+   "summary": "The narrator defines an avalanche physically—crystalline bonds breaking until friction fails against gravity— outlines the 1-to-5 destructive scale, and explains that snowpacks are layered historical records of past weather.",
+   "technique": "Zooms from macro destruction down to microscopic crystal bonds, framing the snowpack as a readable archive."
+  },
+  {
+   "start": "06:35",
+   "role": "mechanism",
+   "summary": "The video contrasts loose snow avalanches ('sluff' and wet loose), which fan out from a point and can even be surfed by skiers, with deadly cohesive slab avalanches that break off in massive plates.",
+   "technique": "Classifies the phenomenon by contrasting the benign version with the lethal version, using a skier's casual field interview to show why loose slides are underestimated."
+  },
+  {
+   "start": "08:13",
+   "role": "complication",
+   "summary": "The narrator explains that dangerous slabs mostly form on slopes between 34 and 45 degrees—the exact angle of black and double-black diamond runs—and that cracks can propagate remotely from flat ground below.",
+   "technique": "Distills numerical slope data into a tragic irony: the exact terrain skiers seek out for fun is the prime kill zone."
+  },
+  {
+   "start": "09:31",
+   "role": "mechanism",
+   "summary": "Breaking a slab avalanche into three layers (bed surface, weak layer, and overlying slab), the narrator explains how round crystals pack tightly while angular, faceted crystals—specifically buried 'surface hoar' and temperature-gradient facets—act like ball bearings.",
+   "technique": "Payoffs an earlier planted term ('temperature gradient') by walking step-by-step through sublimation and vapor refreezing inside a real snow pit."
+  },
+  {
+   "start": "12:14",
+   "role": "complication",
+   "summary": "The narrator shows how slab stiffness, heavy storms, wind loading, and overhanging cornices add weight and tension over weak layers, repeating the refrain that prime powder days are prime avalanche days.",
+   "technique": "Repeats a verbatim thesis statement as a structural chorus to hammer home the behavioural trap facing skiers."
+  },
+  {
+   "start": "14:09",
+   "role": "demonstration",
+   "summary": "A Veritasium producer embeds with Whistler-Blackcomb ski patrol to throw explosive charges onto slopes and send bombs via tramlines, culminating in a massive, camera-shaking artificial slide after a morning of small duds.",
+   "technique": "Builds documentary suspense by admitting the shoot initially failed to capture a big slide before revealing the spectacular money shot."
+  },
+  {
+   "start": "16:40",
+   "role": "generalization",
+   "summary": "The video expands from ski resorts to highways, showing how the Canadian Army fires artillery shells at 270 preset targets along Rogers Pass to protect the Trans-Canada Highway.",
+   "technique": "Echoes the WWI artillery story from the intro, now repurposed from a weapon of war into public civil defense."
+  },
+  {
+   "start": "17:42",
+   "role": "demonstration",
+   "summary": "A backcountry skier narrates raw helmet-cam footage of the terrifying moment he triggered a size-two slab avalanche on his childhood home mountain, clawing at the ground to stay above the burial zone.",
+   "technique": "Drops narration entirely to let chaotic first-person POV audio and post-incident reflection illustrate how familiarity breeds complacency."
+  },
+  {
+   "start": "19:45",
+   "role": "mechanism",
+   "summary": "The narrator explains why buried victims cannot dig themselves out—friction-melted snow sets like concrete as soon as it stops—and demonstrates how 457 kHz transceiver beacons, probes, and shovels allow companions to locate them.",
+   "technique": "Explains the physics of the trap (frictional melting and refreezing) to justify the engineering of the rescue tools."
+  },
+  {
+   "start": "21:18",
+   "role": "payoff",
+   "summary": "Detailing the grim physiology of burial—where breath melts and refreezes snow into an airtight ice mask causing CO2 asphyxiation as survival odds plummet after 10 minutes—the narrator shows how inflatable airbags keep skiers near the surface and create air pockets.",
+   "technique": "Uses a ticking-clock survival curve (10, 15, 30 minutes) to heighten urgency before introducing the final technological countermeasure."
+  },
+  {
+   "start": "22:52",
+   "role": "outro",
+   "summary": "Summarizing annual death tolls and the irony that victims trigger their own slides, the narrator urges viewers to carry gear, read forecasts, and remember that avoidance is the only reliable survival strategy.",
+   "technique": "Ends the main narrative on an aphorism that reframes survival as prevention rather than rescue."
+  },
+  {
+   "start": "23:38",
+   "role": "sponsor",
+   "summary": "The narrator pivots from Bruce Tremper learning through dangerous field curiosity to safe interactive learning on Brilliant.",
+   "technique": "Bridges to the ad read by contrasting life-threatening real-world trial-and-error with risk-free digital simulation."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can the weight of a single human trigger a massive mountain slide on par with artillery shells? (Planted at 02:27, answered incrementally between 05:12 and 12:40)",
+  "Did Bruce Tremper survive being swept through snapping trees in his first avalanche, and how? (Planted at 03:50, paid off at 04:30)",
+  "Why is the 'temperature gradient' the single most important condition in the snowpack? (Explicitly deferred at 06:16 with 'we'll come to that', paid off at 11:06)",
+  "Will the film crew actually capture a massive explosive avalanche after a morning of disappointing small slides? (Planted at 15:50, paid off visually at 16:25)"
+ ],
+ "analogies": [
+  {
+   "concept": "Losing balance when a slab breaks underneath you",
+   "analogy": "Someone pulling the rug out from underneath you, causing you to fall uphill",
+   "how_it_is_used": "Used by interviewee Bruce Tremper during his survival story to help viewers physically feel the counterintuitive mechanics of slab release."
+  },
+  {
+   "concept": "Layered snowpack structure",
+   "analogy": "A historical archive or book that preserves a record of every weather event",
+   "how_it_is_used": "Introduced before the snow-pit demonstration to explain why snow scientists dig trenches and examine layers."
+  },
+  {
+   "concept": "Skiing ahead of a dry loose avalanche (sluff)",
+   "analogy": "Surfing a dynamic, moving wave",
+   "how_it_is_used": "Used by a field interviewee to contrast the manageable, almost playful push of loose snow with deadly slab slides."
+  },
+  {
+   "concept": "Slope angle risk (34 to 45 degrees)",
+   "analogy": "Black diamond (30°) and double black diamond (40°) ski resort runs",
+   "how_it_is_used": "Maps abstract geometric angles onto familiar ski-resort ratings so viewers can visualize the steepness and recognize the overlap with prime recreational terrain."
+  },
+  {
+   "concept": "Strong rounded snow layers vs. weak faceted layers",
+   "analogy": "Wet snowball snow that sticks together vs. angular crystals that refuse to cohere",
+   "how_it_is_used": "Gives an everyday tactile reference point before diving into crystallography."
+  },
+  {
+   "concept": "Surface hoar",
+   "analogy": "The winter snow equivalent of morning dew",
+   "how_it_is_used": "Used right after explaining nighttime radiative cooling to make condensation on snow immediately intuitive."
+  },
+  {
+   "concept": "Debris at the bottom of a slab avalanche",
+   "analogy": "Setting like concrete",
+   "how_it_is_used": "Explains why self-rescue is physically impossible after friction-warmed snow stops moving and refreezes."
+  }
+ ],
+ "misconceptions": [
+  "The deadliest avalanches are caused by natural disasters like earthquakes or loud noises/artillery: Confronted at 00:44 and 02:11 by clarifying that the 1970 Peru disaster was mostly a rock landslide and that 93% of fatal snow avalanches are triggered by the victims themselves.",
+  "Steeper slopes are always more dangerous for avalanches: Confronted at 08:26 by showing that slopes over 50 degrees constantly shed snow in harmless small sluffs, whereas the real danger sits in the intermediate 34–45 degree sweet spot.",
+  "Snow on a mountain is a uniform white blanket: Confronted at 05:43 by digging a snow pit to reveal distinct strata of ice crusts, rounded grains, and fragile faceted layers.",
+  "You have to be standing on a steep slope to trigger an avalanche: Confronted at 09:05 by explaining remote triggering, where walking on flat terrain below a slope sends a fracture propagating uphill.",
+  "If you are buried in soft powder snow, you can dig yourself out or breathe through the porous snow: Confronted at 20:05 and 21:25 by explaining how friction turns stopping snow into concrete and body heat turns breath into an suffocating ice mask."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Google Search Fake-Out",
+   "how": "Brings up the top search result for 'deadliest avalanche' (1970 Peru) only to disqualify it on a technicality, establishing rigorous definitions while hooking the viewer with massive death tolls."
+  },
+  {
+   "move": "The Ironic Refrain",
+   "how": "Repeats the exact sentence 'The best conditions for skiing are also the best conditions for avalanches' after both the slope-angle analysis and the fresh-storm analysis to turn physics into human tragedy."
+  },
+  {
+   "move": "Expert Vulnerability",
+   "how": "Introduces the foremost authority on avalanches (Bruce Tremper) not by listing his credentials, but by having him narrate a time he acted 'like an idiot' and nearly died from overconfidence."
+  },
+  {
+   "move": "Behind-the-Scenes Failure to Payoff",
+   "how": "Openly admits that the production crew spent all morning after a major storm getting disappointing, tiny slides—lowering viewer expectations right before dropping a massive, awe-inspiring detonation clip."
+  },
+  {
+   "move": "Callback Reframing",
+   "how": "Introduces artillery shells in Act I as a horrific WWI weapon that killed 10,000 soldiers, then brings artillery back in Act III as a routine peacekeeping tool used by the Canadian Army to keep highways safe."
+  }
+ ],
+ "voice": {
+  "person": "Alternates between authoritative third-person explanation, plural first-person ('we followed', 'inspired us') for the production team's journey, second-person ('if you're ever caught', 'your friends') to place the viewer inside the hazard, and first-person field interviews.",
+  "tone": "Measured, inquisitive, respectful of danger, grounded, and quietly urgent.",
+  "sentence_style": "Clean, medium-length declarative sentences that build logical cause-and-effect chains ('Since X, Y happens, which leads to Z'), punctuated by short punchy summaries and conversational interview interjections.",
+  "humor": "Light and dry; comes mostly from candid human moments—such as the host's incredulity that Bruce went right back to tightening chairlift bolts after nearly dying, or the producer's nervous banter around explosives.",
+  "signature_habits": [
+   "Explicitly signposting deferred explanations ('but we'll come to that') to keep the current explanation uncluttered",
+   "Translating technical measurements immediately into everyday equivalents (degrees to black diamond runs, size 2 avalanche to burying a car vs. a house)",
+   "Distilling complex physical sections into a single 'In other words...' takeaway sentence",
+   "Weaving expert and survivor soundbites seamlessly mid-explanation so the guest finishes the narrator's thought"
+  ]
+ },
+ "visual_dependence": "high; the script frequently relies on on-screen action—pointing out snow pit thermometer readings ('down 10 centimeters, it was minus 5.5'), showing physical props ('a beacon, which is this thing'), letting raw foreign-language helmet-cam footage play out with minimal narration (17:42–19:15), and pausing for a 45-second spectacle of a triggered avalanche ('and then we were able to get this shot').",
+ "numbers_and_evidence": "Numbers are deployed strategically to shock or define boundaries rather than overwhelm: 93% victim-triggered rate to frame the central mystery; 1-to-5 scale and 100,000 cubic meters for magnitude; 25°/34–45°/50° for slope thresholds; 1°C per 10cm for crystal faceting; 457 kHz for beacons; and the 80% -> 40% -> 22% survival drop-off at 10, 15, and 30 minutes to create visceral urgency. Authority comes from Bruce Tremper's textbook and active Whistler ski patrollers.",
+ "ending": {
+  "type": "summary",
+  "description": "Before transitioning into the sponsor read, the narrator recaps the annual fatality count, contrasts the beauty and terror of snow, lists the three essential safety tools, and delivers a final maxim that the best way to survive an avalanche is never to get caught in one."
+ },
+ "transferable_lessons": [
+  "Introduce your primary expert through a story of their own past failure or near-miss rather than a resume of their achievements to build instant relatability and humility.",
+  "Turn dry physical thresholds (like slope angles or weather timing) into a recurring verbal refrain that highlights a human behavioral trap ('The best conditions for X are the worst conditions for Y').",
+  "When a field shoot goes poorly at first, include the underwhelming attempts in the edit to build genuine documentary tension before revealing the successful shot.",
+  "Plant a key technical term early ('temperature gradient'), explicitly promise to explain it later, and pay it off only after the viewer understands the physical structure it acts upon.",
+  "Pair every fatal mechanism with the specific counter-invention it inspired (concrete-like snow -> 457 kHz beacon; ice-mask asphyxiation -> deflating airbag pocket) so rescue gear feels like applied physics rather than a shopping list."
+ ],
+ "weaknesses": [
+  "The opening sentence ('This is a video about avalanches, what they are, what causes them...') is an unusually flat, textbook-style table of contents before the survivor clip kicks in.",
+  "The middle section cataloging weather factors (surface hoar, temperature gradient facets, slab stiffness, storms, wind slabs, cornices from 09:31 to 14:05) reads somewhat like a sequential textbook chapter and temporarily loses narrative momentum."
+ ],
+ "key_lines": [
+  "To actually feel the force of the avalanche on your body.",
+  "The best conditions for skiing are also the best conditions for avalanches.",
+  "The best way to survive an avalanche is not to be caught"
+ ]
+}

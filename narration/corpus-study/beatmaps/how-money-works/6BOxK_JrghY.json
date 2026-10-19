@@ -1,0 +1,174 @@
+{
+ "id": "6BOxK_JrghY",
+ "channel": "how-money-works",
+ "title": "\"Dude I'm Broke\" Why Is My Data Worth Harvesting?",
+ "premise": "Your personal data is worth more than your disposable income because corporations use it not just to sell you ads, but to suppress your wages, maximize your bills, build speculative asset hoards, and automate human jobs.",
+ "central_question": "If I'm broke and barely click on ads, how can my personal data possibly be worth thousands of dollars a year to corporations?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator sarcastically acknowledges the cliché that tech companies track us for ads, escalates to a rapid-fire list of absurd modern surveillance (fridges, cars, DNA, AI CEOs), and then calculates from corporate valuations that each user's data must generate $2,000 a year—meaning a broke viewer's data is financially worth more than they are.",
+  "seconds_to_central_question": 84,
+  "why_it_works": "It pivots from a boring, familiar complaint (privacy invasion) to an ego-bruising financial math puzzle, challenging the viewer's assumption that being broke makes them unprofitable to track."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Acknowledges that basic ad-tracking is old news, then escalates to pervasive modern surveillance before pointing out the financial impossibility of valuations that require $2,000 per user per year.",
+   "technique": "Preempts viewer boredom by mocking the obvious premise, then introduces a hard financial math puzzle and directly addresses a fictional viewer ('John')."
+  },
+  {
+   "start": "01:26",
+   "role": "misconception",
+   "summary": "Dismantles the popular adage that 'if you're not the customer, you're the product' by arguing that ad clicks and insurance premiums hit diminishing returns long ago; instead, users are now just raw materials.",
+   "technique": "Takes a cliché the viewer feels smart for knowing and reveals it to be outdated and naive, followed by a montage of real-world news clips to prove the stakes."
+  },
+  {
+   "start": "02:40",
+   "role": "history",
+   "summary": "Traces Equifax back to 1899, when it compiled expensive, rumor-filled paper 'fact cards' about wealthy borrowers' personal lives that required highly paid bank managers to interpret.",
+   "technique": "Uses an absurd historical contrast (gossip as credit metrics) to establish the economic baseline of high collection costs and high-paid human discretion, while explicitly planting a 'foreshadowing' marker."
+  },
+  {
+   "start": "04:22",
+   "role": "mechanism",
+   "summary": "Explains how 1970s computerization and the 1989 FICO score standardized credit risk into a single number, making copying data free and automating away the prestige and salary of bank managers.",
+   "technique": "Shows a dual outcome—cheaper, fairer loans for consumers alongside the deskilling of a lucrative profession—and drops a second explicit 'foreshadowing alert' about job automation."
+  },
+  {
+   "start": "05:56",
+   "role": "mechanism",
+   "summary": "Compares 1981 hard drive costs ($200,000 per gigabyte) to today (less than a dime), explaining why tracking mundane habits or terabytes of connected-car data only recently became economically viable.",
+   "technique": "Anchors an abstract technological shift in a stark, memorable price comparison to explain why surveillance suddenly scaled to everything."
+  },
+  {
+   "start": "07:38",
+   "role": "reveal",
+   "summary": "Introduces 'The Work Number,' an Equifax employment database of 839 million records that tracks salaries, tenure, unemployment claims, and rehire eligibility with far fewer legal protections than credit scores.",
+   "technique": "Reveals a hidden, high-stakes system directly affecting the viewer's livelihood, building dread through escalating details ('It sounds bad, but it gets worse')."
+  },
+  {
+   "start": "09:10",
+   "role": "payoff",
+   "summary": "Answers the opening question: employers use automated screening on this employment data to identify desperate applicants and suppress wages, extracting value from your entire income rather than just your leftover spending money.",
+   "technique": "Resolves the central financial paradox halfway through the video, then immediately promises that this is actually the 'least creepy' use of data to retain viewers through the mid-roll."
+  },
+  {
+   "start": "10:46",
+   "role": "sponsor",
+   "summary": "Pitches Printify as a low-barrier way to start a print-on-demand side business without upfront inventory.",
+   "technique": "Bridges from the grim topic of employment powerlessness to entrepreneurship tools."
+  },
+  {
+   "start": "11:52",
+   "role": "generalization",
+   "summary": "Surveys how non-purchase data is monetized across the economy: dynamic grocery pricing for tired overtime workers, $30B in hedge fund 'alternative data,' tenant scoring, connected cars snitching to insurers for 26 cents, and household-level political targeting.",
+   "technique": "Rapid-fire escalation of concrete case studies that shift the frame from 'selling you things' to 'extracting rent, votes, and higher premiums without your consent.'"
+  },
+  {
+   "start": "14:19",
+   "role": "mechanism",
+   "summary": "Explains the 'data flywheel' where data hoarding itself becomes the primary corporate asset, illustrated by 23andMe's bankruptcy sale and Niantic selling off the Pokémon Go game while keeping the 3D geospatial scans for delivery robots.",
+   "technique": "Reframes familiar consumer apps as Trojan horses designed to trick users into doing unpaid data-collection labor."
+  },
+  {
+   "start": "15:59",
+   "role": "payoff",
+   "summary": "Calls back to the 1970s bank managers installed 9 minutes earlier, revealing that AI companies are scraping books, YouTube, Twitch, and Reddit not to know who you are, but to replicate how you think and automate every job.",
+   "technique": "Closes the long-term structural loop planted in the history section, elevating the stakes from wage suppression to total replacement."
+  },
+  {
+   "start": "17:12",
+   "role": "payoff",
+   "summary": "Delivers an ironic twist: by selling user data to train AI, platforms like Stack Overflow, Reddit, and news outlets have cannibalized their own search traffic because AI summaries prevent users from clicking through.",
+   "technique": "Provides cathartic schadenfreude at the end of a bleak video by showing the data harvesters getting 'squozed' by their own greed, leading directly into a related-video recommendation."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can a broke viewer's data be worth $2,000 a year when they barely click on ads or buy anything? (Planted at 01:02, first paid off at 09:57 via wage suppression, expanded at 14:19 via asset hoarding).",
+  "What does it mean that we are no longer the customer or the product, but 'lucky to be the raw materials'? (Planted at 01:47, paid off at 15:59 when human thought is used to train AI replacements).",
+  "Why did the narrator twice tell us to remember that 1970s bank managers were automated away by standardized credit data? (Planted at 04:15 and 05:44, paid off at 16:06 with AI automating all cognitive labor).",
+  "What is the 'single most damaging set of data about you today' that you've never heard of? (Planted at 07:45, revealed immediately at 08:03 as Equifax's 'The Work Number')."
+ ],
+ "analogies": [
+  {
+   "concept": "Personal data in modern AI and surveillance markets",
+   "analogy": "Raw materials / data mines rather than the 'product'",
+   "how_it_is_used": "Used in the intro (01:47) and late transition (15:51) to break and upgrade the famous 'you are the product' cliché, showing that humans are being strip-mined for behavioral patterns rather than just packaged for advertisers."
+  },
+  {
+   "concept": "Equifax's 'The Work Number' employment database",
+   "analogy": "A FICO credit score, but for your job history and bosses' grudges",
+   "how_it_is_used": "Introduced before the formal product name (07:55) so the viewer immediately grasps how a secret centralized ledger can follow them around for years like a loan default."
+  },
+  {
+   "concept": "19th-century credit underwriting and modern AI training",
+   "analogy": "The rise and fall of the prestigious local bank manager",
+   "how_it_is_used": "Used as an extended historical parable across the whole script (03:49, 05:44, 16:06) to make the abstract threat of AI job replacement concrete through a profession that already went from doctor-level prestige to 'glorified credit card salesman.'"
+  }
+ ],
+ "misconceptions": [
+  "The belief that data harvesting is just about serving slightly more effective ads or optimizing insurance rates—confronted in the opening by showing that ad revenue and premiums hit diminishing returns and can't explain current corporate valuations.",
+  "The cliché 'If you're not the customer, you're the product'—dismantled by showing that you don't even need to buy anything or see an ad for companies to profit off your wage suppression, rent, or AI training value.",
+  "The assumption that if you never personally use a service like 23andMe, your data is safe—confronted by citing research that 60% of Americans of European descent can be reverse-engineered through third cousins.",
+  "The idea that Pokémon Go was primarily a mobile game business—exposed by showing Niantic sold the games and kept the crowd-sourced 3D city maps to train delivery robots."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Sarcastic Strawman Preemption",
+   "how": "Opens by mocking the obviousness of the topic ('Did you know that big companies collect your data... Crazy, I know, right?') to assure the viewer the video won't waste their time with basic complaints."
+  },
+  {
+   "move": "Explicit Foreshadowing Tags",
+   "how": "Directly breaks the fourth wall during the historical segment ('try to keep it in mind,' 'Again, foreshadowing alert') to turn a history lesson about 1970s banking into an active suspense thread."
+  },
+  {
+   "move": "Mid-Video False Summit",
+   "how": "Fully answers the title question at the 10-minute mark (employers suppressing your income rather than taking your spending money), then hooks the viewer into the second half by claiming this was 'one of the least creepy uses.'"
+  },
+  {
+   "move": "Jargon Deflation",
+   "how": "Introduces impressive-sounding industry terms ('alternative data,' 'data flywheel,' 'geospatial models for robotics') and immediately translates them into cynical plain English ('finance bro for satellite photos of parking lots,' 'so delivery robots that replace your Uber Eats guy get lost slightly less often')."
+  },
+  {
+   "move": "The 'Pathetic Bag' Contrast",
+   "how": "Pairs massive personal betrayals with comically tiny corporate payouts—such as Honda selling out loyal drivers' trip histories for just 26 cents per car—to provoke disgust."
+  }
+ ],
+ "voice": {
+  "person": "Conversational first-person ('I') addressing the viewer directly as 'you' (and jokingly as a specific viewer named 'John'), occasionally using 'we' for shared societal resignation.",
+  "tone": "Cynical, dryly sardonic, world-weary, and matter-of-fact.",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by deadpan, understated three-word reactions and casual conversational fillers ('So, uh yeah, it's not great').",
+  "humor": "Frequent dry, deadpan irony and corporate roasts—mocking Neopets alongside Google, euphemizing 1950s gay partners as 'special male roommates,' joking about being '103% Irish,' and calling Twitch 'the bottom of the human intelligence barrel.'",
+  "signature_habits": [
+   "Ending a horrifying revelation with extreme understatement ('So, you know, not great' or 'all a bit gross').",
+   "Using the recurring escalation transition 'It sounds bad, but it gets worse.'",
+   "Addressing a hypothetical viewer by a mundane first name ('John') to personalize statistical insults.",
+   "Self-aware meta-commentary on the script's own structure ('Again, foreshadowing alert', 'remember those bank managers I told you to keep in mind 9 minutes ago?').",
+   "Working the channel name ('how money works') into the mid-video transition and outro."
+  ]
+ },
+ "visual_dependence": "low — Aside from a 65-second montage of news broadcasts and viral clips early on (01:55–02:58), the narration is completely self-contained and relies on verbal storytelling rather than pointing at on-screen charts or animations.",
+ "numbers_and_evidence": "Weaves concrete, high-contrast numbers into the narrative without slowing down for technical math: contrasts $200,000/GB in 1981 with under 10 cents today; cites specific database sizes (839 million employee records, 640 logged Chevy Bolt trips); highlights absurd unit economics (26 cents per car for Honda); and credits named sources (New York Times, Senate investigators, Wall Street Journal, Grand View Research—while dryly noting when a source has a conflict of interest).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Wraps up with the ironic twist that AI scraping is destroying the web traffic of the very companies selling the data, summarizes that the harvesters are getting 'squozed just as hard,' and pitches a follow-up video on Reddit's business mistakes."
+ },
+ "transferable_lessons": [
+  "Preempt cliché topics in your first two sentences by sarcastically stating the obvious takeaway, then pivot to a specific financial math contradiction that the viewer cannot easily explain.",
+  "Upgrade a famous adage ('if you're not the customer, you're the product') by showing why it is no longer cynical enough ('you are lucky to be the raw materials').",
+  "When teaching a historical parallel, explicitly tell the viewer 'keep this in mind for later' so they actively look for the pattern rather than tuning out the history lesson.",
+  "Answer your title question halfway through the script, then immediately frame that answer as 'the least creepy part' to re-hook the audience for a deeper second act.",
+  "Translate every piece of sanitized corporate or VC jargon into a blunt, everyday reality in the very next sentence.",
+  "End bleak systemic critiques with a moment of ironic schadenfreude where the villains' own strategy backfires on them, leaving the viewer amused rather than just depressed."
+ ],
+ "weaknesses": [
+  "The opening $2,000-per-user valuation math (01:02) is asserted very vaguely ('according to public financials and user metrics') without showing which companies or multiples are being calculated.",
+  "The 65-second compilation of news clips (01:55–02:58) interrupts the narrator's momentum right after the thesis statement and repeats examples (23andMe, Flock, smart fridges) that were already listed in the hook."
+ ],
+ "key_lines": [
+  "At your age, your data is worth more than you are.",
+  "If anything, you are lucky to be the raw materials.",
+  "It sounds bad, but it gets worse."
+ ]
+}

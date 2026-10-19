@@ -7,7 +7,7 @@ import { draw as drawMotion } from './sketches/arrays-motion.ts';
 import { boardVoiceScript, narrationClipId, narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
-import { callsHelper, helperOf, spliceHelper, topFunctions } from './look-helpers.ts';
+import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
 import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, parseGaps, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
@@ -430,10 +430,44 @@ test('the look\'s helper for a thing is found by its name, and a rewrite of it i
   assert.equal(helperOf(style, { id: 'model-card', name: 'Model card' }), 'modelCard');
   assert.equal(helperOf(style, { id: 'training-run', name: 'Training cost' }), 'trainingCost');
   assert.equal(helperOf(style, { id: 'router', name: 'The router' }), undefined);
+  assert.equal(helperOf('function aiChip(c) {}\nfunction chipRow(c) {}\nfunction chip(c) {}', { id: 'chips', name: 'AI chips' }), 'aiChip');
+  // A name holding the word as letters (appear, mapPlate) is passed over for the one holding it as a part.
+  const look = [
+    '// Depicts: Model as The engine: a near-black card with a grid of dots',
+    '// Depicts: Weights as A solid sage rounded block with a dot grid, kept as a small stack',
+    '// Depicts: Sources as small browser windows — webPage(), citeBadge()',
+    'function appear(c, t) {}', 'function mapPlate(c, x, y, sc = 1) {}', 'function appWindow(c, x, y, sc = 1, o = {}) {}',
+    'function engineCard(c, x, y, sc = 1, o = {}) {}', 'function weightsBlock(c, x, y, sc = 1) {}', 'function weightsStack(c, x, y, sc = 1) {}',
+    'function expertGrid(c, x, y, sc = 1) {}', 'function webPage(c, x, y, sc = 1) {}', 'function citeBadge(c, x, y, n) {}',
+    'function ownHardware(c, x, y, sc = 1) {}',
+  ].join('\n');
+  assert.equal(helperOf(look, { id: 'app', name: 'App' }), 'appWindow');
+  assert.equal(helperOf(look, { id: 'model', name: 'Model' }), 'engineCard');
+  assert.equal(helperOf(look, { id: 'weights', name: 'Weights' }), 'weightsBlock');
+  assert.equal(helperOf(look, { id: 'sources', name: 'Sources' }), 'webPage');
+  assert.equal(helperOf(look, { id: 'owned-machine', name: 'Your own hardware' }), 'ownHardware');
+  assert.equal(helperOf(look, { id: 'router', name: 'The router' }), undefined);
   const next = spliceHelper(style, 'modelCard', 'Model card', '// Depicts: Model card as a tall card\nfunction modelCard(c, x, y) { modelCardEdge(c); }\nfunction modelCardEdge(c) {}');
   assert.deepEqual(next.errors, []);
   assert.ok(next.style!.startsWith('// Depicts: Model card as a tall card\n// Depicts: Training cost as a bar'));
   assert.deepEqual(topFunctions(next.style!).map(f => f.name), ['modelCard', 'modelCardEdge', 'trainingCost', 'letter']);
   assert.match(spliceHelper(style, 'modelCard', 'Model card', 'function modelCard() {}\nfunction letter() {}').errors[0], /redeclares letter\(\)/);
   assert.ok(callsHelper('x(); modelCard(c, 1, 2)', 'modelCard') && !callsHelper('function modelCard(c) {}', 'modelCard') && !callsHelper('o.modelCard(c)', 'modelCard'));
+});
+
+test('a scene revised for a note is shown in full only the helpers it reaches', () => {
+  const pad = `  c.fillRect(0, 0, 1, 1); // ${'x'.repeat(420)}\n`;
+  const style = [
+    'const P = { ink: "#111" };',
+    `// rr(c, x, y, w, h, r): a rounded rect\nfunction rr(c, x, y, w, h, r) {\n${pad}}`,
+    `// card(c, x, y, o = {}): a card\nfunction card(c, x, y, o = {}) {\n  rr(c, x, y, 10, 10, 2);\n${pad}}`,
+    `// chart(c, x, y, o): a bar chart; o.values\nfunction chart(c, x, y, o = { values: [] }) {\n${pad}}`,
+    `// map(c, x, y): the world map\nfunction map(c, x, y) {\n${pad}}`,
+    'function seg(s, a, b) { return 0; }',
+  ].join('\n\n');
+  const shown = styleForScene(style, 'function draw(c, s, d) { card(c, 0, 0, {}); }', 'Note 2: make the map closer to the real one');
+  for (const kept of ['function card(c, x, y, o = {}) {\n  rr(', 'function rr(c, x, y, w, h, r) {\n  c.fillRect', 'function map(c, x, y) {\n  c.fillRect', 'function seg(s, a, b) { return 0; }', 'const P']) assert.ok(shown.includes(kept), kept);
+  assert.ok(shown.includes('// chart(c, x, y, o): a bar chart; o.values\nfunction chart(c, x, y, o = { values: [] }) { /* body left out'));
+  assert.ok(shown.length < style.length);
+  assert.doesNotThrow(() => new Function(shown));
 });

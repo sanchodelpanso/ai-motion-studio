@@ -351,12 +351,13 @@ Reply with JSON only:
   ]
 }`;
 
-export function boardPrompt(r: { doc: StoryboardDoc; prefs?: string }): string {
+export function boardPrompt(r: { doc: StoryboardDoc; prefs?: string; pictures?: number }): string {
   const prefs = r.prefs?.trim();
   return [
     `# A look for the video "${r.doc.title}"`,
     boardPlan(r.doc),
+    r.pictures ? `## The look's pictures\n${r.pictures === 1 ? 'The picture' : `The ${r.pictures} pictures`} with this message ${r.pictures === 1 ? 'is' : 'are'} the look, as the creator wants it: frames drawn for this video. Copy ${r.pictures === 1 ? 'it' : 'them'} exactly, not a look like ${r.pictures === 1 ? 'it' : 'them'}: the ground, every colour (as hex, read from the pictures), the line and its weight, the corners, the shadows, the type and its sizes, the textures (or their absence), how things are composed and spaced. The notes and the spec describe what the pictures show, precisely enough to draw it again from the words alone; where the creator's words and the pictures differ, the pictures win.` : '',
     prefs ? `## The creator's preferences\nWhat the creator wants of its colours and style, in their words:\n${prefs}` : '## The creator\'s preferences\nNone given: the colours and the style are yours to choose for this video.',
     `## Asked for\nThe look's name, the notes, the spec, and ${BOARD_APPLICATIONS} applications taken from the video's scenes.`,
-  ].join('\n\n');
+  ].filter(Boolean).join('\n\n');
 }

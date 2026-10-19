@@ -1,0 +1,151 @@
+{
+ "id": "i8D90DkCLhI",
+ "channel": "welch",
+ "title": "Learning To See [Part 1: Introduction]",
+ "premise": "Computer vision looks effortlessly simple to humans because our brains hide the work, but to a computer an image is just an array of raw numbers—a deceptively hard problem that defeated early AI researchers and requires machine learning algorithms like decision trees to solve.",
+ "central_question": "How can we get a computer to recognize something like fingers in an image when all it receives is a grid of numbers?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator shows a decision tree training in real time while withholding what it is learning to do, describing the mystery skill through a series of riddles—easy for every human, impossible to explain, and notoriously deceptive to scientists—before finally revealing that it is learning to see.",
+  "seconds_to_central_question": 62,
+  "why_it_works": "By naming the algorithm immediately ('a decision tree') but withholding the everyday human task it is mastering, the opening creates a riddle that builds tension across four parallel 'Something that...' clues before dropping a two-word reveal."
+ },
+ "beats": [
+  {
+   "start": "00:05",
+   "role": "hook",
+   "summary": "Introduces a decision tree currently training on screen and builds suspense around what human skill it is acquiring before revealing that it is learning to see.",
+   "technique": "Riddle-like delayed reveal using anaphora ('Something that...') to contrast human ease with scientific difficulty."
+  },
+  {
+   "start": "00:35",
+   "role": "demonstration",
+   "summary": "Shows the trained model using a camera to count how many fingers are held up, then validates whatever reaction the viewer has—whether amazed or underwhelmed.",
+   "technique": "Preempts viewer skepticism by acknowledging the demo looks simple, then reframes that simplicity as the exact trap that makes the problem interesting."
+  },
+  {
+   "start": "01:07",
+   "role": "history",
+   "summary": "Poses the broader question of how brains turn images into ideas and traces early overconfidence back to Descartes and Leibniz, who believed animal behavior and rational thought could be reduced to mechanics and number-crunching.",
+   "technique": "Zooms out from the concrete finger demo to centuries of philosophical history to establish a recurring pattern of human hubris."
+  },
+  {
+   "start": "01:44",
+   "role": "history",
+   "summary": "Connects 17th-century philosophical dreams to 20th-century transistors and Alan Turing's proof that any logical system can be computed, culminating in the birth of Artificial Intelligence in the 1950s.",
+   "technique": "Builds a syllogism ('if thought is logic, and computers run logic, then computers can think') that makes early AI optimism feel inevitable."
+  },
+  {
+   "start": "02:16",
+   "role": "misconception",
+   "summary": "Deadpans that AI was completely solved in the 1970s, immediately cuts to a modern voice assistant failing or stumbling on a basic tax question, and pivots to Marvin Minsky assigning all of computer vision to an undergrad for a single summer in 1966.",
+   "technique": "Uses ironic deadpan followed by a comedic modern cut and a famous historical anecdote to dramatize just how badly experts underestimated the problem."
+  },
+  {
+   "start": "03:26",
+   "role": "setup",
+   "summary": "Transitions from historical failure to hands-on experimentation by capturing infrared hand photos with a Leap Motion sensor and loading them into a Jupyter notebook.",
+   "technique": "Pivots from 'why did they fail?' to 'let's try it ourselves' so the viewer experiences the obstacle firsthand rather than being lectured about it."
+  },
+  {
+   "start": "03:57",
+   "role": "mechanism",
+   "summary": "Breaks the captured hand image down into a 100×100 grid of grayscale pixels valued 0 to 255, and narrows the task of counting fingers to classifying whether individual pixels belong to a finger.",
+   "technique": "Problem decomposition: shrinks a vague high-level goal ('count fingers') into a concrete binary classification task ('is this pixel part of a finger?')."
+  },
+  {
+   "start": "04:27",
+   "role": "complication",
+   "summary": "Zooms into a 9×9 patch around each target pixel and strips away the visual image to reveal the raw 81 numbers that the computer actually receives.",
+   "technique": "Perspective shift (the 'empathy for the machine' reveal): replaces a recognizable picture with an inscrutable matrix of numbers to force the viewer to feel the algorithm's blindness."
+  },
+  {
+   "start": "04:58",
+   "role": "question",
+   "summary": "Fires a rapid sequence of open questions about how to write rules for those 81 numbers across changing hand shapes, sizes, and angles, promising that the series will build a decision tree to solve them.",
+   "technique": "Question cascade that overwhelms the naive rule-writing approach and creates necessity for the machine learning tool introduced in the hook."
+  },
+  {
+   "start": "05:31",
+   "role": "generalization",
+   "summary": "Explains that the exact difficulties behind finger-finding are shared by many complex tasks, meaning the same decision tree algorithm can diagnose disease, detect fraud, and play chess, before teasing part two.",
+   "technique": "Stakes expansion plus cliffhanger: elevates a toy project into a universal tool right before ending the episode."
+  }
+ ],
+ "curiosity_gaps": [
+  "What 'very human' skill is the decision tree learning in the opening animation? (planted at 00:05, paid off at 00:30)",
+  "Why did brilliant philosophers and early AI pioneers fail so badly at something humans do effortlessly? (planted at 00:15 and 01:15, paid off visually and conceptually between 04:27 and 05:25)",
+  "How do you actually find a mathematical rule or pattern in 81 raw pixel numbers that accounts for different hand sizes, shapes, and orientations? (planted at 04:58, left open as the cliffhanger for the rest of the series)"
+ ],
+ "analogies": [
+  {
+   "concept": "Transistors in 20th-century computers",
+   "analogy": "The modern-day equivalent of Descartes's cogs, pistons, and cams",
+   "how_it_is_used": "Used briefly during the historical bridge to show how 17th-century mechanical philosophy directly evolved into 20th-century digital computation."
+  },
+  {
+   "concept": "Camera sensors capturing discrete pixels",
+   "analogy": "Human eyes capturing light",
+   "how_it_is_used": "Introduced lightly ('to some extent') when defining pixels, then deliberately contrasted later when pointing out that humans have a visual cortex while computers only see raw numbers."
+  }
+ ],
+ "misconceptions": [
+  "Because seeing is effortless for humans, programming a computer to see should be a straightforward, summer-sized project (confronted via the 1966 Minsky/Sussman summer vision anecdote and by stripping a 9×9 image patch down to 81 raw integers).",
+  "All rational thought and perception can be hand-coded into explicit mathematical logic rules (set up via Descartes, Leibniz, and 1950s AI optimism, then punctured with a satirical claim that AI was solved in the 1970s and a cascade of unanswerable rule-design questions)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Anaphoric riddle build",
+   "how": "Repeats 'Something that...' four times in the opening 30 seconds to describe vision by its paradoxical traits before naming it."
+  },
+  {
+   "move": "Audience reaction pre-emption",
+   "how": "Explicitly lists the three ways a viewer might react to the finger-counting demo (mind-blown, unfazed, or unimpressed) and tells all three camps they are in good historical company."
+  },
+  {
+   "move": "Ironic deadpan + audio cut",
+   "how": "States with mock certainty that AI was completely solved in the late 1970s, then lets a clip of asking Siri a tax question expose the joke before saying 'Well... Maybe not exactly.'"
+  },
+  {
+   "move": "Visual-to-numerical stripping",
+   "how": "Shrinks a recognizable picture of a hand down to a 9×9 pixel patch and then swaps the shades of gray for 81 raw integers to make the viewer experience why handwritten rules fail."
+  },
+  {
+   "move": "Overwhelming question cascade",
+   "how": "Stacks six consecutive 'How do we...' and 'What patterns...' questions at 04:58 to make manual programming feel hopeless and machine learning feel necessary."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'our decision tree', 'our problem') paired with conversational second-person ('you, me and other animals', 'depending on who you are').",
+  "tone": "Warm, curious, lightly wry, and lucidly methodical.",
+  "sentence_style": "Clean, medium-length declarative sentences punctuated by short punchy fragments ('All with a single algorithm.'), deliberate ellipses for dramatic pauses ('It's learning... to see.'), and clusters of direct questions.",
+  "humor": "light — dry historical irony and understatement (claiming AI was solved in the 1970s, testing Siri on W-2 vs. W-4 forms, calling vision 'hard. Like... really hard.').",
+  "signature_habits": [
+   "Using dramatic pauses marked by ellipses right before a reveal or understatement ('It's learning... to see', 'is... hard. Like... really hard.')",
+   "Taking ownership of the technical problem alongside the viewer as a shared possession ('our problem', 'our 81 numbers', 'our decision tree')",
+   "Bridging grand intellectual history directly into scrappy DIY code experiments ('We'll start with a photoshoot!')"
+  ]
+ },
+ "visual_dependence": "high — the narration relies heavily on synchronized visuals without over-describing them: the opening points to a live training animation ('This is a decision tree. Right now, it's learning'), the demo relies on seeing fingers counted on screen, the Siri joke plays out via audio/visual cut, and the core conceptual reveal depends on watching a 9×9 visual patch turn into a grid of 81 numbers.",
+ "numbers_and_evidence": "Historical claims are anchored with specific dates, thinkers, and famous anecdotes (Descartes, Leibniz, Turing in the 1930s, AI in the 1950s, Minsky and freshman Gerald Sussman in 1966), while technical concepts use clean, concrete dimensions (100×100 pixel grid, 0–255 intensity values, 9×9 patch yielding 81 numbers) rather than abstract mathematical notation.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Zooms out from counting fingers to show that the exact same decision tree algorithm solves high-stakes problems across medicine, finance, and safety, then ends with a one-line cliffhanger for Part 2."
+ },
+ "transferable_lessons": [
+  "Open with a working demonstration of your final algorithm in action, but describe what it is doing as a riddle for the first 25 seconds before naming the task.",
+  "Preempt audience underwhelm when using a toy example by explicitly validating viewers who find the demo unimpressive, then showing how top scientists fell into the exact same trap of thinking the task was easy.",
+  "Use historical anecdotes of famous experts wildly underestimating a problem (like assigning all of computer vision as a single summer undergrad project) to make the difficulty feel concrete rather than academic.",
+  "Make the viewer feel the machine's limitation by taking an intuitive human input (like a picture) and stripping away its visual representation until only raw numbers remain on screen.",
+  "Motivate a new algorithm by firing a rapid cascade of five or six practical edge-case questions that expose why writing manual rules by hand is impossible.",
+  "Justify a toy project at the end of an introduction by listing the high-stakes real-world problems that share the exact same mathematical structure."
+ ],
+ "weaknesses": [
+  "As a standalone video, it stops right after defining the problem and asks the viewer to wait for the next episode without giving even a preview of how a decision tree actually works.",
+  "The historical survey from Descartes and Leibniz to Turing takes nearly two full minutes of a six-minute video before returning to the visual problem on screen."
+ ],
+ "key_lines": [
+  "It’s learning... to see.",
+  "All with a single algorithm."
+ ]
+}

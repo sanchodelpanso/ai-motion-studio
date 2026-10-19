@@ -1,0 +1,347 @@
+{
+  "id": "YtkIWDE36qU",
+  "title": "This pattern breaks, but for a good reason | Moser's circle problem",
+  "webpage_url": "https://www.youtube.com/watch?v=YtkIWDE36qU",
+  "thumbnail": "https://i.ytimg.com/vi/YtkIWDE36qU/maxresdefault.jpg",
+  "description": "An apparent pattern that breaks, and the reason behind it.\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share the videos.\n\nThis is a remake of one of the earliest videos on the channel. It's such a wonderful problem, and the audio/pacing in earlier videos was really suboptimal, so I wanted to freshen it up a little here.\n\nTimestamps\n0:00 - The pattern\n2:20 - Counting chords\n4:03 - Counting intersection points\n6:20 - Euler's characteristic formula\n11:30 - Connection with Pascal's triangle\n15:10 - Reflections\n\nCorrection at 8:56 - The number of the regions should of course be (1, 2, 3, 4, 5), instead of (0,1,2,3,5)\n\nThanks to these viewers for their contributions to translations\nArabic: mouhsiiin\nFrench: Jonhfing\nHebrew: Omer Tuchfeld\nHungarian: Fabó Bence\nRussian: fedor\nSpanish: Paweł Cesar Sanjuan Szklarz\nThai: @korakot\n\n------------------\n\nThese animations are largely made using a custom python library, manim.  See the FAQ comments here:\nhttps://www.3blue1brown.com/faq#manim\nhttps://github.com/3b1b/manim\nhttps://github.com/ManimCommunity/manim/\n\nYou can find code for specific videos and projects here:\nhttps://github.com/3b1b/videos/\n\nMusic by Vincent Rubinetti.\nhttps://www.vincentrubinetti.com/\n\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nInstagram: https://www.instagram.com/3blue1brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 973,
+  "upload_date": "20230702",
+  "view_count": 2862205,
+  "like_count": 102648,
+  "comment_count": 2500,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "The pattern",
+      "end_time": 140
+    },
+    {
+      "start_time": 140,
+      "title": "Counting chords",
+      "end_time": 243
+    },
+    {
+      "start_time": 243,
+      "title": "Counting intersection points",
+      "end_time": 380
+    },
+    {
+      "start_time": 380,
+      "title": "Euler's characteristic formula",
+      "end_time": 690
+    },
+    {
+      "start_time": 690,
+      "title": "Connection with Pascal's triangle",
+      "end_time": 910
+    },
+    {
+      "start_time": 910,
+      "title": "Reflections",
+      "end_time": 973
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "nl",
+      "name": "nl"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "pt-BR",
+      "name": "pt-BR"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=YtkIWDE36qU",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:39:49.659Z",
+  "downloadedComments": 0
+}

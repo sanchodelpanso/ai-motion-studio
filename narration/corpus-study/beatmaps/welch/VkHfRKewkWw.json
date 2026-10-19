@@ -1,0 +1,216 @@
+{
+ "id": "VkHfRKewkWw",
+ "channel": "welch",
+ "title": "The F=ma of Artificial Intelligence [Backpropagation, How Models Learn Part 2]",
+ "premise": "Backpropagation works by applying the calculus chain rule layer-by-layer to compute exact gradients, and this same simple mechanism scales from a toy 3-city classifier all the way up to billion-parameter language models like Llama.",
+ "central_question": "How does a neural network actually figure out which of its billions of numbers to nudge, and by how much, so it gets better at predicting the right answer?",
+ "hook": {
+  "type": "historical_moment",
+  "description": "Opens with Paul Werbos discovering backprop in the 1970s and comparing it to Newton's laws, then Marvin Minsky dismissing it as unable to learn anything hard — followed immediately by a live, glowing visualization of backprop updating 1.2 billion real parameters inside Llama 3.2 as it predicts 'Paris.'",
+  "seconds_to_central_question": 50,
+  "why_it_works": "It stacks an underdog-vs-authority conflict (obscure grad student proven right, AI legend proven wrong) with an immediate flex of real-world payoff (a live model lighting up), so the viewer wants to know both 'who was right' and 'how does this actually work under the hood.'"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Werbos's discovery, Minsky's rejection, and backprop's decades-long track record are laid out, then shown live inside Llama 3.2.",
+   "technique": "underdog-vindicated-by-history framing paired with a flashy real-model demo"
+  },
+  {
+   "start": "01:52",
+   "role": "setup",
+   "summary": "States the video will show precisely how backprop works, contrasting the prior video's visual loss-landscape approach with this video's math-first approach.",
+   "technique": "explicit roadmap / genre shift announcement"
+  },
+  {
+   "start": "02:27",
+   "role": "sponsor",
+   "summary": "Sponsor segment for a data-removal service.",
+   "technique": "personal anecdote used as sponsor transition"
+  },
+  {
+   "start": "04:18",
+   "role": "setup",
+   "summary": "Swaps Llama for a toy problem: a 3-neuron model predicting which of three cities a GPS coordinate is in.",
+   "technique": "scale-down substitution — same math, dramatically smaller system"
+  },
+  {
+   "start": "05:36",
+   "role": "mechanism",
+   "summary": "Shows each neuron is just a high-school y=mx+b line, reframing 'neural network' as many simple linear equations.",
+   "technique": "deflating jargon into familiar algebra"
+  },
+  {
+   "start": "06:18",
+   "role": "mechanism",
+   "summary": "Introduces softmax to turn raw neuron outputs into probabilities that sum to one.",
+   "technique": "named the hardest piece of math upfront and flags it as such"
+  },
+  {
+   "start": "07:39",
+   "role": "demonstration",
+   "summary": "Plugs in real numbers with randomly initialized weights and shows the untrained model wrongly guessing Madrid for a Paris coordinate.",
+   "technique": "concrete numeric walkthrough to make abstraction tangible"
+  },
+  {
+   "start": "08:29",
+   "role": "mechanism",
+   "summary": "Defines cross-entropy loss and computes its actual value for the wrong prediction.",
+   "technique": "worked numeric example instead of abstract formula alone"
+  },
+  {
+   "start": "09:31",
+   "role": "misconception",
+   "summary": "Shows the 'obvious' way to estimate a slope — numerically nudging a parameter and re-measuring loss — then flags it as slow and imprecise.",
+   "technique": "sets up a strawman method so the real method lands as a clear improvement"
+  },
+  {
+   "start": "10:53",
+   "role": "history",
+   "summary": "Recounts Widrow and Hoff stumbling onto an early backprop-like idea in 1959 but failing to extend it beyond one layer.",
+   "technique": "second historical near-miss to build anticipation for the actual solution"
+  },
+  {
+   "start": "11:56",
+   "role": "analogy",
+   "summary": "Introduces a trivial two-block chain (y=2x, z=4y) to show the chain rule mechanically, before applying it to the real network.",
+   "technique": "strip the concept to its simplest form before adding complexity"
+  },
+  {
+   "start": "13:39",
+   "role": "mechanism",
+   "summary": "Applies the chain rule to the actual network, breaking dL/dm into dh/dm times dL/dh.",
+   "technique": "direct transfer of the toy analogy's structure onto the real problem"
+  },
+  {
+   "start": "14:09",
+   "role": "reveal",
+   "summary": "The seemingly complex softmax/log derivative collapses into the simple expression (predicted probability minus true label).",
+   "technique": "pays off the earlier 'hardest math' warning with an elegant simplification"
+  },
+  {
+   "start": "16:11",
+   "role": "intuition",
+   "summary": "Explains that a parameter's effect on the output equals the input value itself, so small inputs need smaller updates.",
+   "technique": "translates a derivative into a plain-language rule of thumb"
+  },
+  {
+   "start": "17:08",
+   "role": "payoff",
+   "summary": "Computes the actual gradient value for one parameter on the Paris example and interprets what it means for the next update.",
+   "technique": "closes the loop on the numeric example started at 07:39"
+  },
+  {
+   "start": "20:35",
+   "role": "demonstration",
+   "summary": "Animates training over many steps: gradient bars, a city-probability heatmap, and tilting neuron lines all converging on correct predictions.",
+   "technique": "multiple synchronized visualizations of the same underlying math to build intuition from different angles"
+  },
+  {
+   "start": "24:06",
+   "role": "complication",
+   "summary": "Adds a fourth city and a second input dimension, scaling neurons into planes, then shows that simple planes can't cleanly separate the tangled Belgium–Netherlands border.",
+   "technique": "escalate the toy problem until it breaks, exposing a real limitation"
+  },
+  {
+   "start": "26:19",
+   "role": "generalization",
+   "summary": "Connects the border problem to Llama's actual embedding space, showing scattered sentence clusters that all must map to the same next token.",
+   "technique": "late reveal that the toy problem's flaw mirrors a real, massive-scale phenomenon"
+  },
+  {
+   "start": "27:24",
+   "role": "recap",
+   "summary": "Returns to Minsky's rejection, conceding he was right that gradient descent is slow but wrong that it couldn't scale — then teases the next video.",
+   "technique": "callback to the hook that both resolves and reopens the central conflict"
+  }
+ ],
+ "curiosity_gaps": [
+  "How does backprop decide which of 1.2 billion parameters to change — raised at 00:00, progressively answered through the toy model math from 13:39 to 18:52",
+  "Why did Minsky reject something that now runs all of AI — raised at 00:00, resolved at 27:24 ('he was right about speed, wrong about scaling')",
+  "Is there a better way than slow numeric slope-guessing — raised at 09:31, resolved via the chain rule derivation at 11:56–14:09",
+  "How can simple flat planes possibly solve a jagged real border — raised at 25:46, linked (but not fully resolved) to Llama's embedding geometry at 26:19, explicitly deferred to 'next time'"
+ ],
+ "analogies": [
+  {
+   "concept": "backpropagation as a scientific law",
+   "analogy": "Werbos's comparison to Newton's laws of motion",
+   "how_it_is_used": "introduced before any math, used as a framing device bookending the video rather than a teaching tool for mechanism"
+  },
+  {
+   "concept": "the chain rule in calculus",
+   "analogy": "a trivial two-step system (y=2x, z=4y) where multiplying slopes gives the overall slope",
+   "how_it_is_used": "introduced before the real derivation and then directly mapped onto the neural network's layers"
+  },
+  {
+   "concept": "disconnected regions in Llama's embedding space mapping to one token",
+   "analogy": "the Baarle-Hertog border where scattered Belgian enclaves sit inside Dutch territory but all belong to Belgium",
+   "how_it_is_used": "introduced after the toy model's planes fail on this real border, then extended to explain why language embeddings need curved, non-planar boundaries"
+  }
+ ],
+ "misconceptions": [
+  "That gradient descent as 'rolling downhill on a loss landscape' is the complete picture — flagged as incomplete, prompting the math-first approach this video takes",
+  "That estimating slopes by numerically nudging each parameter is a viable training method — shown as the naive default, then discarded for being slow and inaccurate",
+  "Minsky's belief that backprop could not learn difficult tasks — confronted directly, shown to be wrong about scaling though partly right about convergence speed"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "underdog-vs-expert framing",
+   "how": "casts Werbos as the correct outsider and Minsky as the dismissive authority figure, replayed at both the open and close"
+  },
+  {
+   "move": "scale down, then scale back up",
+   "how": "abandons the impressive full Llama demo to build every equation on a tiny 3-neuron, 3-city model, then explicitly reconnects it to Llama's real embedding space near the end"
+  },
+  {
+   "move": "worked numeric examples at every step",
+   "how": "plugs in actual coordinates, probabilities, and loss values rather than leaving equations symbolic, so each abstract formula has a concrete number attached"
+  },
+  {
+   "move": "strawman method before the real one",
+   "how": "shows the clunky numeric slope-estimation approach first so the chain-rule solution feels like an earned improvement rather than an arbitrary technique"
+  },
+  {
+   "move": "cliffhanger sequencing",
+   "how": "ends by naming what the next video will cover ('what Minsky missed'), converting a single video into an ongoing series hook"
+  }
+ ],
+ "voice": {
+  "person": "we for the collaborative math build-up ('we'll see,' 'we need'), I for personal/historical asides and the end-of-video creator story",
+  "tone": "calm, methodical, teacherly with quiet enthusiasm for elegant math",
+  "sentence_style": "medium-length declarative sentences with frequent 'now' and 'so' transitions; builds argument in short logical steps rather than long flowing prose",
+  "humor": "light, mostly confined to the sponsor segment (the telemarketer joke) and personal story, essentially absent from the technical core",
+  "signature_habits": [
+   "explicit callbacks to 'part one' and earlier moments in this same video",
+   "flags difficulty level before teaching a concept ('this is the most complicated piece of math we'll encounter')",
+   "narrates visualizations directly ('note that,' 'we can see')",
+   "pairs every new equation with a concrete plugged-in numeric example"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly directs attention to synchronized animations (gradient-thickness bars, city heatmaps, tilting neuron lines/planes, the Llama attention graph) and frequently says 'note' or 'we can see' in place of describing the result in words",
+ "numbers_and_evidence": "Evidence is almost entirely self-generated worked examples: specific GPS coordinates, probability percentages, and loss values computed live rather than cited external data; historical 'evidence' comes from named figures and dates (Werbos 1970s, Widrow/Hoff 1959, Minsky's objections) used to narrate the idea's lineage rather than to support a statistical claim.",
+ "ending": {
+  "type": "callback",
+  "description": "Closes by returning to Minsky's original dismissal, conceding the one point he got right (slow convergence) while declaring he badly underestimated backprop's ability to scale, then explicitly teases the next video before pivoting to a personal/Patreon segment."
+ },
+ "transferable_lessons": [
+  "Open with a real conflict between a correct outsider and a dismissive authority to make a dry technical topic feel like a story with stakes.",
+  "Before teaching the real system, strip the core idea down to the smallest possible toy version (fewer neurons, fewer cities) and build every equation there first.",
+  "Always attach a concrete plugged-in number to a new formula the moment it's introduced, rather than leaving it symbolic.",
+  "Show the naive/inefficient method first so the real technique's elegance is felt as a contrast, not just asserted.",
+  "Deliberately break your own toy example (give it a case it can't handle) to motivate the next level of complexity instead of just asserting it's needed.",
+  "Close a multi-part series by resolving part of the opening conflict while explicitly naming what's still unresolved, so the viewer carries the gap into the next video."
+ ],
+ "weaknesses": [
+  "The softmax/cross-entropy derivative derivation is explicitly hand-waved ('I'll put the process on screen, pause if interested'), breaking the otherwise step-by-step rigor right before the video's key reveal.",
+  "The sponsor break lands immediately after the strongest hook material, cutting momentum at the exact moment curiosity is highest.",
+  "The Baarle-Hertog/embedding-space connection is raised as a major complication but only loosely resolved before being punted to 'next time,' which can feel like an unfinished thought within this video.",
+  "The closing personal career/Patreon segment is a sharp tonal departure from the math content with no narrative bridge back to the technical material."
+ ],
+ "key_lines": [
+  "back propagation would not be able to learn anything difficult",
+  "we'll see precisely how back propagation works",
+  "Next time, we'll see what Minsky missed."
+ ]
+}

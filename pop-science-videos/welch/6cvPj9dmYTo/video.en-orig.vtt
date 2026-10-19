@@ -1,0 +1,1320 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.240 --> 00:00:02.389 align:start position:0%
+ 
+last<00:00:00.480><c> time</c><00:00:00.760><c> we</c><00:00:00.919><c> left</c><00:00:01.160><c> off</c><00:00:01.360><c> testing</c><00:00:01.839><c> relatively</c>
+
+00:00:02.389 --> 00:00:02.399 align:start position:0%
+last time we left off testing relatively
+ 
+
+00:00:02.399 --> 00:00:04.749 align:start position:0%
+last time we left off testing relatively
+simple<00:00:03.000><c> High</c><00:00:03.240><c> bias</c><00:00:03.600><c> low</c><00:00:03.919><c> variant</c><00:00:04.319><c> solutions</c>
+
+00:00:04.749 --> 00:00:04.759 align:start position:0%
+simple High bias low variant solutions
+ 
+
+00:00:04.759 --> 00:00:06.470 align:start position:0%
+simple High bias low variant solutions
+to<00:00:04.920><c> our</c><00:00:05.040><c> finger</c><00:00:05.400><c> finding</c>
+
+00:00:06.470 --> 00:00:06.480 align:start position:0%
+to our finger finding
+ 
+
+00:00:06.480 --> 00:00:08.790 align:start position:0%
+to our finger finding
+problem<00:00:07.480><c> specifically</c><00:00:08.120><c> we</c><00:00:08.280><c> searched</c><00:00:08.599><c> for</c>
+
+00:00:08.790 --> 00:00:08.800 align:start position:0%
+problem specifically we searched for
+ 
+
+00:00:08.800 --> 00:00:10.749 align:start position:0%
+problem specifically we searched for
+rules<00:00:09.200><c> that</c><00:00:09.400><c> classified</c><00:00:09.920><c> fingers</c><00:00:10.280><c> using</c><00:00:10.559><c> a</c>
+
+00:00:10.749 --> 00:00:10.759 align:start position:0%
+rules that classified fingers using a
+ 
+
+00:00:10.759 --> 00:00:13.110 align:start position:0%
+rules that classified fingers using a
+single<00:00:11.160><c> Pixel</c><00:00:12.160><c> resulting</c><00:00:12.519><c> in</c><00:00:12.639><c> a</c><00:00:12.759><c> rule</c><00:00:13.000><c> that</c>
+
+00:00:13.110 --> 00:00:13.120 align:start position:0%
+single Pixel resulting in a rule that
+ 
+
+00:00:13.120 --> 00:00:14.589 align:start position:0%
+single Pixel resulting in a rule that
+offered<00:00:13.400><c> slightly</c><00:00:13.759><c> better</c><00:00:14.000><c> performance</c><00:00:14.480><c> than</c>
+
+00:00:14.589 --> 00:00:14.599 align:start position:0%
+offered slightly better performance than
+ 
+
+00:00:14.599 --> 00:00:16.390 align:start position:0%
+offered slightly better performance than
+our<00:00:14.799><c> Baseline</c>
+
+00:00:16.390 --> 00:00:16.400 align:start position:0%
+our Baseline
+ 
+
+00:00:16.400 --> 00:00:18.830 align:start position:0%
+our Baseline
+approach<00:00:17.400><c> we</c><00:00:17.520><c> can</c><00:00:17.720><c> now</c><00:00:18.000><c> gradually</c><00:00:18.439><c> increase</c>
+
+00:00:18.830 --> 00:00:18.840 align:start position:0%
+approach we can now gradually increase
+ 
+
+00:00:18.840 --> 00:00:20.870 align:start position:0%
+approach we can now gradually increase
+the<00:00:19.000><c> variance</c><00:00:19.400><c> of</c><00:00:19.560><c> our</c><00:00:19.720><c> rules</c><00:00:20.279><c> and</c><00:00:20.400><c> see</c><00:00:20.600><c> if</c><00:00:20.680><c> our</c>
+
+00:00:20.870 --> 00:00:20.880 align:start position:0%
+the variance of our rules and see if our
+ 
+
+00:00:20.880 --> 00:00:22.310 align:start position:0%
+the variance of our rules and see if our
+performance
+
+00:00:22.310 --> 00:00:22.320 align:start position:0%
+performance
+ 
+
+00:00:22.320 --> 00:00:24.630 align:start position:0%
+performance
+improves<00:00:23.320><c> let's</c><00:00:23.480><c> search</c><00:00:23.720><c> for</c><00:00:24.000><c> rules</c><00:00:24.240><c> that</c><00:00:24.359><c> use</c>
+
+00:00:24.630 --> 00:00:24.640 align:start position:0%
+improves let's search for rules that use
+ 
+
+00:00:24.640 --> 00:00:27.470 align:start position:0%
+improves let's search for rules that use
+two<00:00:24.920><c> of</c><00:00:25.039><c> our</c><00:00:25.160><c> 81</c><00:00:25.640><c> pixels</c><00:00:25.960><c> to</c><00:00:26.160><c> classify</c>
+
+00:00:27.470 --> 00:00:27.480 align:start position:0%
+two of our 81 pixels to classify
+ 
+
+00:00:27.480 --> 00:00:31.429 align:start position:0%
+two of our 81 pixels to classify
+fingers<00:00:28.480><c> there</c><00:00:28.599><c> are</c><00:00:28.760><c> 81</c><00:00:29.199><c> choose</c><00:00:29.599><c> two</c><00:00:30.000><c> or</c><00:00:30.439><c> 3,240</c>
+
+00:00:31.429 --> 00:00:31.439 align:start position:0%
+fingers there are 81 choose two or 3,240
+ 
+
+00:00:31.439 --> 00:00:34.310 align:start position:0%
+fingers there are 81 choose two or 3,240
+ways<00:00:31.759><c> to</c><00:00:31.960><c> choose</c><00:00:32.239><c> our</c><00:00:32.439><c> two</c><00:00:33.079><c> pixels</c><00:00:34.079><c> and</c><00:00:34.239><c> we</c>
+
+00:00:34.310 --> 00:00:34.320 align:start position:0%
+ways to choose our two pixels and we
+ 
+
+00:00:34.320 --> 00:00:35.869 align:start position:0%
+ways to choose our two pixels and we
+would<00:00:34.559><c> like</c><00:00:34.719><c> to</c><00:00:34.920><c> allow</c><00:00:35.200><c> for</c><00:00:35.440><c> various</c>
+
+00:00:35.869 --> 00:00:35.879 align:start position:0%
+would like to allow for various
+ 
+
+00:00:35.879 --> 00:00:37.990 align:start position:0%
+would like to allow for various
+combinations<00:00:36.440><c> of</c><00:00:36.680><c> ones</c><00:00:36.960><c> and</c><00:00:37.200><c> zeros</c><00:00:37.600><c> for</c><00:00:37.760><c> our</c>
+
+00:00:37.990 --> 00:00:38.000 align:start position:0%
+combinations of ones and zeros for our
+ 
+
+00:00:38.000 --> 00:00:39.750 align:start position:0%
+combinations of ones and zeros for our
+two<00:00:38.239><c> winning</c>
+
+00:00:39.750 --> 00:00:39.760 align:start position:0%
+two winning
+ 
+
+00:00:39.760 --> 00:00:42.310 align:start position:0%
+two winning
+pixels<00:00:40.760><c> more</c><00:00:41.079><c> specifically</c><00:00:41.640><c> our</c><00:00:41.800><c> rule</c><00:00:42.120><c> should</c>
+
+00:00:42.310 --> 00:00:42.320 align:start position:0%
+pixels more specifically our rule should
+ 
+
+00:00:42.320 --> 00:00:44.110 align:start position:0%
+pixels more specifically our rule should
+be<00:00:42.440><c> able</c><00:00:42.640><c> to</c><00:00:42.840><c> classify</c><00:00:43.320><c> an</c><00:00:43.480><c> example</c><00:00:43.879><c> as</c><00:00:43.960><c> a</c>
+
+00:00:44.110 --> 00:00:44.120 align:start position:0%
+be able to classify an example as a
+ 
+
+00:00:44.120 --> 00:00:46.670 align:start position:0%
+be able to classify an example as a
+finger<00:00:44.680><c> when</c><00:00:44.920><c> both</c><00:00:45.160><c> pixels</c><00:00:45.480><c> are</c><00:00:45.640><c> one</c><00:00:46.440><c> one</c>
+
+00:00:46.670 --> 00:00:46.680 align:start position:0%
+finger when both pixels are one one
+ 
+
+00:00:46.680 --> 00:00:48.869 align:start position:0%
+finger when both pixels are one one
+pixel<00:00:46.960><c> is</c><00:00:47.120><c> one</c><00:00:47.320><c> and</c><00:00:47.440><c> the</c><00:00:47.559><c> other</c><00:00:47.719><c> one</c><00:00:47.879><c> is</c><00:00:48.079><c> zero</c>
+
+00:00:48.869 --> 00:00:48.879 align:start position:0%
+pixel is one and the other one is zero
+ 
+
+00:00:48.879 --> 00:00:51.430 align:start position:0%
+pixel is one and the other one is zero
+or<00:00:49.120><c> when</c><00:00:49.320><c> both</c><00:00:49.559><c> pixels</c><00:00:49.879><c> are</c>
+
+00:00:51.430 --> 00:00:51.440 align:start position:0%
+or when both pixels are
+ 
+
+00:00:51.440 --> 00:00:53.910 align:start position:0%
+or when both pixels are
+zero<00:00:52.440><c> this</c><00:00:52.559><c> means</c><00:00:52.879><c> there</c><00:00:53.000><c> are</c><00:00:53.199><c> four</c><00:00:53.520><c> ways</c><00:00:53.719><c> to</c>
+
+00:00:53.910 --> 00:00:53.920 align:start position:0%
+zero this means there are four ways to
+ 
+
+00:00:53.920 --> 00:00:56.229 align:start position:0%
+zero this means there are four ways to
+make<00:00:54.079><c> a</c><00:00:54.199><c> rule</c><00:00:54.480><c> from</c><00:00:54.719><c> each</c><00:00:54.960><c> pair</c><00:00:55.160><c> of</c><00:00:55.280><c> our</c><00:00:55.399><c> 81</c>
+
+00:00:56.229 --> 00:00:56.239 align:start position:0%
+make a rule from each pair of our 81
+ 
+
+00:00:56.239 --> 00:00:59.270 align:start position:0%
+make a rule from each pair of our 81
+pixels<00:00:57.239><c> making</c><00:00:57.480><c> for</c><00:00:57.680><c> a</c><00:00:57.800><c> total</c><00:00:58.079><c> of</c><00:00:58.239><c> 4</c><00:00:58.480><c> *</c><00:00:58.840><c> 81</c>
+
+00:00:59.270 --> 00:00:59.280 align:start position:0%
+pixels making for a total of 4 * 81
+ 
+
+00:00:59.280 --> 00:01:01.189 align:start position:0%
+pixels making for a total of 4 * 81
+choose<00:00:59.640><c> two</c><00:01:00.239><c> or</c>
+
+00:01:01.189 --> 00:01:01.199 align:start position:0%
+choose two or
+ 
+
+00:01:01.199 --> 00:01:03.710 align:start position:0%
+choose two or
+12,960<00:01:02.199><c> possible</c>
+
+00:01:03.710 --> 00:01:03.720 align:start position:0%
+12,960 possible
+ 
+
+00:01:03.720 --> 00:01:06.510 align:start position:0%
+12,960 possible
+rules<00:01:04.720><c> we</c><00:01:04.839><c> can</c><00:01:05.000><c> test</c><00:01:05.239><c> our</c><00:01:05.400><c> rules</c><00:01:05.720><c> using</c><00:01:06.000><c> nested</c>
+
+00:01:06.510 --> 00:01:06.520 align:start position:0%
+rules we can test our rules using nested
+ 
+
+00:01:06.520 --> 00:01:08.910 align:start position:0%
+rules we can test our rules using nested
+python<00:01:06.960><c> loops</c><00:01:07.960><c> and</c><00:01:08.159><c> again</c><00:01:08.400><c> we'll</c><00:01:08.600><c> pick</c><00:01:08.799><c> the</c>
+
+00:01:08.910 --> 00:01:08.920 align:start position:0%
+python loops and again we'll pick the
+ 
+
+00:01:08.920 --> 00:01:10.350 align:start position:0%
+python loops and again we'll pick the
+rule<00:01:09.159><c> that</c><00:01:09.280><c> makes</c><00:01:09.479><c> the</c><00:01:09.560><c> fewest</c><00:01:09.960><c> number</c><00:01:10.159><c> of</c>
+
+00:01:10.350 --> 00:01:10.360 align:start position:0%
+rule that makes the fewest number of
+ 
+
+00:01:10.360 --> 00:01:13.149 align:start position:0%
+rule that makes the fewest number of
+classification<00:01:11.000><c> errors</c><00:01:11.360><c> on</c><00:01:11.479><c> our</c><00:01:11.640><c> training</c>
+
+00:01:13.149 --> 00:01:13.159 align:start position:0%
+classification errors on our training
+ 
+
+00:01:13.159 --> 00:01:16.429 align:start position:0%
+classification errors on our training
+set<00:01:14.159><c> and</c><00:01:14.280><c> the</c><00:01:14.360><c> winner</c><00:01:14.720><c> is</c><00:01:14.840><c> rule</c><00:01:15.119><c> number</c>
+
+00:01:16.429 --> 00:01:16.439 align:start position:0%
+set and the winner is rule number
+ 
+
+00:01:16.439 --> 00:01:19.109 align:start position:0%
+set and the winner is rule number
+478<00:01:17.439><c> this</c><00:01:17.560><c> rule</c><00:01:17.880><c> classifies</c><00:01:18.439><c> examples</c><00:01:18.840><c> with</c><00:01:18.960><c> a</c>
+
+00:01:19.109 --> 00:01:19.119 align:start position:0%
+478 this rule classifies examples with a
+ 
+
+00:01:19.119 --> 00:01:21.429 align:start position:0%
+478 this rule classifies examples with a
+zero<00:01:19.439><c> in</c><00:01:19.560><c> the</c><00:01:19.680><c> X1</c><00:01:20.240><c> position</c><00:01:20.720><c> and</c><00:01:20.840><c> a</c><00:01:21.000><c> 1</c><00:01:21.200><c> in</c><00:01:21.320><c> the</c>
+
+00:01:21.429 --> 00:01:21.439 align:start position:0%
+zero in the X1 position and a 1 in the
+ 
+
+00:01:21.439 --> 00:01:23.630 align:start position:0%
+zero in the X1 position and a 1 in the
+x40<00:01:22.000><c> position</c><00:01:22.400><c> as</c>
+
+00:01:23.630 --> 00:01:23.640 align:start position:0%
+x40 position as
+ 
+
+00:01:23.640 --> 00:01:26.429 align:start position:0%
+x40 position as
+fingers<00:01:24.640><c> now</c><00:01:24.920><c> before</c><00:01:25.159><c> we</c><00:01:25.320><c> test</c><00:01:25.560><c> our</c><00:01:25.799><c> rule</c><00:01:26.320><c> does</c>
+
+00:01:26.429 --> 00:01:26.439 align:start position:0%
+fingers now before we test our rule does
+ 
+
+00:01:26.439 --> 00:01:28.950 align:start position:0%
+fingers now before we test our rule does
+it<00:01:26.600><c> make</c><00:01:26.799><c> any</c><00:01:27.240><c> sense</c><00:01:28.240><c> we're</c><00:01:28.439><c> finally</c><00:01:28.720><c> getting</c>
+
+00:01:28.950 --> 00:01:28.960 align:start position:0%
+it make any sense we're finally getting
+ 
+
+00:01:28.960 --> 00:01:30.469 align:start position:0%
+it make any sense we're finally getting
+to<00:01:29.159><c> the</c><00:01:29.320><c> point</c><00:01:29.600><c> where</c><00:01:29.920><c> we</c><00:01:30.079><c> hope</c><00:01:30.240><c> that</c><00:01:30.360><c> our</c>
+
+00:01:30.469 --> 00:01:30.479 align:start position:0%
+to the point where we hope that our
+ 
+
+00:01:30.479 --> 00:01:32.429 align:start position:0%
+to the point where we hope that our
+learning<00:01:30.960><c> process</c><00:01:31.400><c> begins</c><00:01:31.680><c> to</c><00:01:31.840><c> learn</c><00:01:32.079><c> real</c>
+
+00:01:32.429 --> 00:01:32.439 align:start position:0%
+learning process begins to learn real
+ 
+
+00:01:32.439 --> 00:01:34.990 align:start position:0%
+learning process begins to learn real
+patterns<00:01:32.840><c> from</c><00:01:32.960><c> our</c><00:01:33.439><c> data</c><00:01:34.439><c> what</c><00:01:34.600><c> types</c><00:01:34.840><c> of</c>
+
+00:01:34.990 --> 00:01:35.000 align:start position:0%
+patterns from our data what types of
+ 
+
+00:01:35.000 --> 00:01:37.670 align:start position:0%
+patterns from our data what types of
+patterns<00:01:35.360><c> does</c><00:01:35.520><c> our</c><00:01:35.640><c> rule</c><00:01:36.439><c> detect</c><00:01:37.439><c> let's</c>
+
+00:01:37.670 --> 00:01:37.680 align:start position:0%
+patterns does our rule detect let's
+ 
+
+00:01:37.680 --> 00:01:39.510 align:start position:0%
+patterns does our rule detect let's
+visualize<00:01:38.240><c> our</c><00:01:38.360><c> rules</c><00:01:38.720><c> predictions</c><00:01:39.240><c> on</c><00:01:39.360><c> our</c>
+
+00:01:39.510 --> 00:01:39.520 align:start position:0%
+visualize our rules predictions on our
+ 
+
+00:01:39.520 --> 00:01:40.789 align:start position:0%
+visualize our rules predictions on our
+training
+
+00:01:40.789 --> 00:01:40.799 align:start position:0%
+training
+ 
+
+00:01:40.799 --> 00:01:43.310 align:start position:0%
+training
+data<00:01:41.799><c> just</c><00:01:42.000><c> as</c><00:01:42.200><c> before</c><00:01:42.560><c> we'll</c><00:01:42.759><c> do</c><00:01:42.960><c> this</c><00:01:43.159><c> by</c>
+
+00:01:43.310 --> 00:01:43.320 align:start position:0%
+data just as before we'll do this by
+ 
+
+00:01:43.320 --> 00:01:45.670 align:start position:0%
+data just as before we'll do this by
+coloring<00:01:43.680><c> the</c><00:01:43.840><c> pixels</c><00:01:44.200><c> on</c><00:01:44.360><c> our</c><00:01:44.560><c> original</c>
+
+00:01:45.670 --> 00:01:45.680 align:start position:0%
+coloring the pixels on our original
+ 
+
+00:01:45.680 --> 00:01:47.870 align:start position:0%
+coloring the pixels on our original
+images<00:01:46.680><c> however</c><00:01:46.960><c> to</c><00:01:47.159><c> really</c><00:01:47.360><c> see</c><00:01:47.600><c> how</c><00:01:47.719><c> our</c>
+
+00:01:47.870 --> 00:01:47.880 align:start position:0%
+images however to really see how our
+ 
+
+00:01:47.880 --> 00:01:49.709 align:start position:0%
+images however to really see how our
+rule<00:01:48.119><c> is</c><00:01:48.320><c> working</c><00:01:48.799><c> let's</c><00:01:49.000><c> be</c><00:01:49.159><c> a</c><00:01:49.320><c> bit</c><00:01:49.479><c> more</c>
+
+00:01:49.709 --> 00:01:49.719 align:start position:0%
+rule is working let's be a bit more
+ 
+
+00:01:49.719 --> 00:01:51.749 align:start position:0%
+rule is working let's be a bit more
+particular<00:01:50.280><c> about</c><00:01:50.479><c> how</c><00:01:50.600><c> we</c><00:01:50.759><c> color</c><00:01:51.040><c> our</c>
+
+00:01:51.749 --> 00:01:51.759 align:start position:0%
+particular about how we color our
+ 
+
+00:01:51.759 --> 00:01:54.190 align:start position:0%
+particular about how we color our
+images<00:01:52.759><c> weigh</c><00:01:53.000><c> the</c><00:01:53.119><c> heck</c><00:01:53.320><c> back</c><00:01:53.479><c> in</c><00:01:53.640><c> part</c><00:01:53.880><c> two</c>
+
+00:01:54.190 --> 00:01:54.200 align:start position:0%
+images weigh the heck back in part two
+ 
+
+00:01:54.200 --> 00:01:55.789 align:start position:0%
+images weigh the heck back in part two
+we<00:01:54.320><c> saw</c><00:01:54.640><c> that</c><00:01:54.759><c> when</c><00:01:54.880><c> we</c><00:01:55.040><c> test</c><00:01:55.360><c> rules</c><00:01:55.640><c> on</c>
+
+00:01:55.789 --> 00:01:55.799 align:start position:0%
+we saw that when we test rules on
+ 
+
+00:01:55.799 --> 00:01:58.190 align:start position:0%
+we saw that when we test rules on
+labeled<00:01:56.159><c> data</c><00:01:56.439><c> there</c><00:01:56.560><c> are</c><00:01:56.799><c> four</c><00:01:57.240><c> possible</c>
+
+00:01:58.190 --> 00:01:58.200 align:start position:0%
+labeled data there are four possible
+ 
+
+00:01:58.200 --> 00:02:00.630 align:start position:0%
+labeled data there are four possible
+outcomes<00:01:59.200><c> we</c><00:01:59.320><c> can</c><00:01:59.439><c> detect</c><00:01:59.840><c> to</c><00:01:59.960><c> finger</c><00:02:00.280><c> pixel</c>
+
+00:02:00.630 --> 00:02:00.640 align:start position:0%
+outcomes we can detect to finger pixel
+ 
+
+00:02:00.640 --> 00:02:02.910 align:start position:0%
+outcomes we can detect to finger pixel
+correctly<00:02:01.520><c> mistake</c><00:02:01.840><c> a</c><00:02:02.000><c> not</c><00:02:02.320><c> finger</c><00:02:02.560><c> for</c><00:02:02.759><c> a</c>
+
+00:02:02.910 --> 00:02:02.920 align:start position:0%
+correctly mistake a not finger for a
+ 
+
+00:02:02.920 --> 00:02:05.789 align:start position:0%
+correctly mistake a not finger for a
+finger<00:02:03.799><c> fail</c><00:02:04.079><c> to</c><00:02:04.320><c> identify</c><00:02:04.799><c> a</c><00:02:04.960><c> finger</c><00:02:05.560><c> or</c>
+
+00:02:05.789 --> 00:02:05.799 align:start position:0%
+finger fail to identify a finger or
+ 
+
+00:02:05.799 --> 00:02:07.789 align:start position:0%
+finger fail to identify a finger or
+correctly<00:02:06.280><c> identify</c><00:02:06.719><c> a</c><00:02:06.840><c> non-</c><00:02:07.200><c> finger</c><00:02:07.520><c> as</c><00:02:07.600><c> a</c>
+
+00:02:07.789 --> 00:02:07.799 align:start position:0%
+correctly identify a non- finger as a
+ 
+
+00:02:07.799 --> 00:02:09.510 align:start position:0%
+correctly identify a non- finger as a
+non
+
+00:02:09.510 --> 00:02:09.520 align:start position:0%
+non
+ 
+
+00:02:09.520 --> 00:02:11.710 align:start position:0%
+non
+finger<00:02:10.520><c> let's</c><00:02:10.720><c> use</c><00:02:10.959><c> different</c><00:02:11.239><c> colors</c><00:02:11.560><c> for</c>
+
+00:02:11.710 --> 00:02:11.720 align:start position:0%
+finger let's use different colors for
+ 
+
+00:02:11.720 --> 00:02:13.270 align:start position:0%
+finger let's use different colors for
+these<00:02:11.920><c> different</c><00:02:12.200><c> outcomes</c><00:02:12.760><c> to</c><00:02:12.879><c> get</c><00:02:13.000><c> a</c><00:02:13.120><c> more</c>
+
+00:02:13.270 --> 00:02:13.280 align:start position:0%
+these different outcomes to get a more
+ 
+
+00:02:13.280 --> 00:02:15.309 align:start position:0%
+these different outcomes to get a more
+nuanced<00:02:13.760><c> feel</c><00:02:14.040><c> for</c><00:02:14.200><c> our</c><00:02:14.400><c> algorithm</c><00:02:14.959><c> strengths</c>
+
+00:02:15.309 --> 00:02:15.319 align:start position:0%
+nuanced feel for our algorithm strengths
+ 
+
+00:02:15.319 --> 00:02:17.229 align:start position:0%
+nuanced feel for our algorithm strengths
+and
+
+00:02:17.229 --> 00:02:17.239 align:start position:0%
+and
+ 
+
+00:02:17.239 --> 00:02:20.509 align:start position:0%
+and
+weaknesses<00:02:18.239><c> let's</c><00:02:18.519><c> first</c><00:02:18.760><c> color</c><00:02:19.040><c> in</c><00:02:19.200><c> our</c><00:02:19.519><c> 362</c>
+
+00:02:20.509 --> 00:02:20.519 align:start position:0%
+weaknesses let's first color in our 362
+ 
+
+00:02:20.519 --> 00:02:22.390 align:start position:0%
+weaknesses let's first color in our 362
+correct<00:02:20.920><c> finger</c>
+
+00:02:22.390 --> 00:02:22.400 align:start position:0%
+correct finger
+ 
+
+00:02:22.400 --> 00:02:24.430 align:start position:0%
+correct finger
+detections<00:02:23.400><c> notice</c><00:02:23.800><c> where</c><00:02:23.920><c> our</c><00:02:24.080><c> correct</c>
+
+00:02:24.430 --> 00:02:24.440 align:start position:0%
+detections notice where our correct
+ 
+
+00:02:24.440 --> 00:02:27.430 align:start position:0%
+detections notice where our correct
+detections<00:02:25.239><c> are</c><00:02:26.239><c> our</c><00:02:26.440><c> simple</c><00:02:26.800><c> algorithm</c><00:02:27.319><c> is</c>
+
+00:02:27.430 --> 00:02:27.440 align:start position:0%
+detections are our simple algorithm is
+ 
+
+00:02:27.440 --> 00:02:29.350 align:start position:0%
+detections are our simple algorithm is
+doing<00:02:27.680><c> an</c><00:02:27.879><c> excellent</c><00:02:28.400><c> job</c><00:02:28.599><c> at</c><00:02:28.800><c> detecting</c><00:02:29.200><c> the</c>
+
+00:02:29.350 --> 00:02:29.360 align:start position:0%
+doing an excellent job at detecting the
+ 
+
+00:02:29.360 --> 00:02:31.309 align:start position:0%
+doing an excellent job at detecting the
+left<00:02:29.840><c> edges</c><00:02:30.080><c> of</c>
+
+00:02:31.309 --> 00:02:31.319 align:start position:0%
+left edges of
+ 
+
+00:02:31.319 --> 00:02:33.470 align:start position:0%
+left edges of
+fingers<00:02:32.319><c> this</c><00:02:32.480><c> makes</c><00:02:32.760><c> sense</c><00:02:33.080><c> because</c><00:02:33.280><c> our</c>
+
+00:02:33.470 --> 00:02:33.480 align:start position:0%
+fingers this makes sense because our
+ 
+
+00:02:33.480 --> 00:02:35.390 align:start position:0%
+fingers this makes sense because our
+algorithm<00:02:34.000><c> is</c><00:02:34.160><c> only</c><00:02:34.480><c> looking</c><00:02:34.720><c> for</c><00:02:35.000><c> patterns</c>
+
+00:02:35.390 --> 00:02:35.400 align:start position:0%
+algorithm is only looking for patterns
+ 
+
+00:02:35.400 --> 00:02:37.390 align:start position:0%
+algorithm is only looking for patterns
+where<00:02:35.519><c> we</c><00:02:35.640><c> have</c><00:02:35.760><c> an</c><00:02:35.959><c> empty</c><00:02:36.400><c> space</c><00:02:36.760><c> in</c><00:02:36.879><c> the</c><00:02:37.080><c> one</c>
+
+00:02:37.390 --> 00:02:37.400 align:start position:0%
+where we have an empty space in the one
+ 
+
+00:02:37.400 --> 00:02:39.550 align:start position:0%
+where we have an empty space in the one
+position<00:02:37.800><c> on</c><00:02:37.920><c> the</c><00:02:38.040><c> upper</c><00:02:38.440><c> left</c><00:02:38.680><c> of</c><00:02:38.800><c> our</c><00:02:38.920><c> 9x9</c>
+
+00:02:39.550 --> 00:02:39.560 align:start position:0%
+position on the upper left of our 9x9
+ 
+
+00:02:39.560 --> 00:02:41.630 align:start position:0%
+position on the upper left of our 9x9
+grids<00:02:40.159><c> and</c><00:02:40.280><c> a</c><00:02:40.400><c> filled</c><00:02:40.800><c> space</c><00:02:41.080><c> in</c><00:02:41.200><c> the</c><00:02:41.319><c> central</c>
+
+00:02:41.630 --> 00:02:41.640 align:start position:0%
+grids and a filled space in the central
+ 
+
+00:02:41.640 --> 00:02:43.830 align:start position:0%
+grids and a filled space in the central
+40
+
+00:02:43.830 --> 00:02:43.840 align:start position:0%
+40
+ 
+
+00:02:43.840 --> 00:02:46.070 align:start position:0%
+40
+position<00:02:44.840><c> what</c><00:02:44.959><c> our</c><00:02:45.120><c> algorithm</c><00:02:45.599><c> has</c><00:02:45.800><c> learned</c>
+
+00:02:46.070 --> 00:02:46.080 align:start position:0%
+position what our algorithm has learned
+ 
+
+00:02:46.080 --> 00:02:47.830 align:start position:0%
+position what our algorithm has learned
+is<00:02:46.239><c> one</c><00:02:46.319><c> of</c><00:02:46.440><c> the</c><00:02:46.599><c> simplest</c><00:02:47.120><c> but</c><00:02:47.280><c> most</c><00:02:47.480><c> useful</c>
+
+00:02:47.830 --> 00:02:47.840 align:start position:0%
+is one of the simplest but most useful
+ 
+
+00:02:47.840 --> 00:02:50.949 align:start position:0%
+is one of the simplest but most useful
+tools<00:02:48.159><c> in</c><00:02:48.280><c> computer</c><00:02:48.840><c> vision</c><00:02:49.840><c> an</c><00:02:50.040><c> edge</c>
+
+00:02:50.949 --> 00:02:50.959 align:start position:0%
+tools in computer vision an edge
+ 
+
+00:02:50.959 --> 00:02:53.470 align:start position:0%
+tools in computer vision an edge
+detector<00:02:51.959><c> in</c><00:02:52.120><c> this</c><00:02:52.280><c> case</c><00:02:52.440><c> a</c><00:02:52.599><c> very</c><00:02:52.879><c> simple</c><00:02:53.280><c> but</c>
+
+00:02:53.470 --> 00:02:53.480 align:start position:0%
+detector in this case a very simple but
+ 
+
+00:02:53.480 --> 00:02:55.390 align:start position:0%
+detector in this case a very simple but
+effective<00:02:54.120><c> left</c><00:02:54.360><c> Edge</c>
+
+00:02:55.390 --> 00:02:55.400 align:start position:0%
+effective left Edge
+ 
+
+00:02:55.400 --> 00:02:57.869 align:start position:0%
+effective left Edge
+detector<00:02:56.400><c> so</c><00:02:56.640><c> that's</c><00:02:56.840><c> wonderful</c><00:02:57.599><c> but</c><00:02:57.720><c> we</c>
+
+00:02:57.869 --> 00:02:57.879 align:start position:0%
+detector so that's wonderful but we
+ 
+
+00:02:57.879 --> 00:02:59.030 align:start position:0%
+detector so that's wonderful but we
+haven't<00:02:58.159><c> yet</c><00:02:58.400><c> considered</c><00:02:58.800><c> where</c><00:02:58.920><c> our</c>
+
+00:02:59.030 --> 00:02:59.040 align:start position:0%
+haven't yet considered where our
+ 
+
+00:02:59.040 --> 00:03:00.470 align:start position:0%
+haven't yet considered where our
+algorithm<00:02:59.480><c> goes</c>
+
+00:03:00.470 --> 00:03:00.480 align:start position:0%
+algorithm goes
+ 
+
+00:03:00.480 --> 00:03:03.430 align:start position:0%
+algorithm goes
+wrong<00:03:01.480><c> let's</c><00:03:01.760><c> first</c><00:03:02.040><c> consider</c><00:03:02.400><c> false</c>
+
+00:03:03.430 --> 00:03:03.440 align:start position:0%
+wrong let's first consider false
+ 
+
+00:03:03.440 --> 00:03:05.430 align:start position:0%
+wrong let's first consider false
+positives<00:03:04.440><c> where</c><00:03:04.640><c> will</c><00:03:04.799><c> our</c><00:03:04.959><c> algorithm</c>
+
+00:03:05.430 --> 00:03:05.440 align:start position:0%
+positives where will our algorithm
+ 
+
+00:03:05.440 --> 00:03:07.869 align:start position:0%
+positives where will our algorithm
+predict<00:03:05.760><c> fingers</c><00:03:06.239><c> but</c><00:03:06.440><c> not</c><00:03:06.720><c> find</c>
+
+00:03:07.869 --> 00:03:07.879 align:start position:0%
+predict fingers but not find
+ 
+
+00:03:07.879 --> 00:03:10.390 align:start position:0%
+predict fingers but not find
+them<00:03:08.879><c> since</c><00:03:09.080><c> our</c><00:03:09.280><c> algorithm</c><00:03:09.760><c> is</c><00:03:09.959><c> essentially</c>
+
+00:03:10.390 --> 00:03:10.400 align:start position:0%
+them since our algorithm is essentially
+ 
+
+00:03:10.400 --> 00:03:12.470 align:start position:0%
+them since our algorithm is essentially
+a<00:03:10.599><c> left</c><00:03:10.879><c> Edge</c><00:03:11.239><c> detector</c><00:03:12.080><c> it</c><00:03:12.200><c> should</c>
+
+00:03:12.470 --> 00:03:12.480 align:start position:0%
+a left Edge detector it should
+ 
+
+00:03:12.480 --> 00:03:15.270 align:start position:0%
+a left Edge detector it should
+indiscriminately<00:03:13.319><c> fire</c><00:03:13.640><c> on</c><00:03:13.799><c> all</c><00:03:14.080><c> left</c>
+
+00:03:15.270 --> 00:03:15.280 align:start position:0%
+indiscriminately fire on all left
+ 
+
+00:03:15.280 --> 00:03:18.430 align:start position:0%
+indiscriminately fire on all left
+edges<00:03:16.280><c> and</c><00:03:16.440><c> if</c><00:03:16.560><c> we</c><00:03:16.720><c> add</c><00:03:16.879><c> our</c><00:03:17.080><c> 345</c><00:03:18.080><c> false</c>
+
+00:03:18.430 --> 00:03:18.440 align:start position:0%
+edges and if we add our 345 false
+ 
+
+00:03:18.440 --> 00:03:20.270 align:start position:0%
+edges and if we add our 345 false
+positives<00:03:18.840><c> to</c><00:03:18.959><c> our</c><00:03:19.159><c> plot</c><00:03:19.560><c> we</c><00:03:19.680><c> see</c><00:03:19.879><c> that</c><00:03:20.040><c> this</c>
+
+00:03:20.270 --> 00:03:20.280 align:start position:0%
+positives to our plot we see that this
+ 
+
+00:03:20.280 --> 00:03:23.430 align:start position:0%
+positives to our plot we see that this
+is<00:03:20.480><c> the</c><00:03:21.120><c> case</c><00:03:22.120><c> our</c><00:03:22.319><c> simple</c><00:03:22.599><c> rule</c><00:03:22.920><c> has</c><00:03:23.080><c> no</c><00:03:23.239><c> means</c>
+
+00:03:23.430 --> 00:03:23.440 align:start position:0%
+is the case our simple rule has no means
+ 
+
+00:03:23.440 --> 00:03:25.470 align:start position:0%
+is the case our simple rule has no means
+of<00:03:23.640><c> differentiating</c><00:03:24.440><c> fingers</c><00:03:24.959><c> from</c><00:03:25.120><c> the</c><00:03:25.280><c> left</c>
+
+00:03:25.470 --> 00:03:25.480 align:start position:0%
+of differentiating fingers from the left
+ 
+
+00:03:25.480 --> 00:03:27.390 align:start position:0%
+of differentiating fingers from the left
+edges<00:03:25.760><c> of</c>
+
+00:03:27.390 --> 00:03:27.400 align:start position:0%
+edges of
+ 
+
+00:03:27.400 --> 00:03:30.229 align:start position:0%
+edges of
+hands<00:03:28.400><c> finally</c><00:03:28.799><c> our</c><00:03:29.040><c> 13</c><00:03:29.799><c> three</c><00:03:29.959><c> false</c>
+
+00:03:30.229 --> 00:03:30.239 align:start position:0%
+hands finally our 13 three false
+ 
+
+00:03:30.239 --> 00:03:31.990 align:start position:0%
+hands finally our 13 three false
+negatives<00:03:30.640><c> show</c><00:03:30.920><c> us</c><00:03:31.400><c> perhaps</c><00:03:31.760><c> not</c>
+
+00:03:31.990 --> 00:03:32.000 align:start position:0%
+negatives show us perhaps not
+ 
+
+00:03:32.000 --> 00:03:34.350 align:start position:0%
+negatives show us perhaps not
+surprisingly<00:03:33.000><c> that</c><00:03:33.120><c> our</c><00:03:33.360><c> left</c><00:03:33.640><c> Edge</c><00:03:33.959><c> detector</c>
+
+00:03:34.350 --> 00:03:34.360 align:start position:0%
+surprisingly that our left Edge detector
+ 
+
+00:03:34.360 --> 00:03:37.390 align:start position:0%
+surprisingly that our left Edge detector
+is<00:03:34.560><c> completely</c><00:03:35.040><c> oblivious</c><00:03:35.560><c> to</c><00:03:35.840><c> right</c>
+
+00:03:37.390 --> 00:03:37.400 align:start position:0%
+is completely oblivious to right
+ 
+
+00:03:37.400 --> 00:03:39.670 align:start position:0%
+is completely oblivious to right
+edges<00:03:38.400><c> and</c><00:03:38.560><c> now</c><00:03:38.799><c> the</c><00:03:38.959><c> most</c><00:03:39.200><c> important</c>
+
+00:03:39.670 --> 00:03:39.680 align:start position:0%
+edges and now the most important
+ 
+
+00:03:39.680 --> 00:03:43.630 align:start position:0%
+edges and now the most important
+question<00:03:40.000><c> about</c><00:03:40.200><c> our</c><00:03:40.360><c> new</c><00:03:40.640><c> rule</c><00:03:41.640><c> will</c><00:03:42.400><c> it</c>
+
+00:03:43.630 --> 00:03:43.640 align:start position:0%
+question about our new rule will it
+ 
+
+00:03:43.640 --> 00:03:45.990 align:start position:0%
+question about our new rule will it
+generalize<00:03:44.640><c> when</c><00:03:44.760><c> we</c><00:03:44.879><c> test</c><00:03:45.120><c> our</c><00:03:45.280><c> rule</c><00:03:45.519><c> on</c><00:03:45.720><c> data</c>
+
+00:03:45.990 --> 00:03:46.000 align:start position:0%
+generalize when we test our rule on data
+ 
+
+00:03:46.000 --> 00:03:48.270 align:start position:0%
+generalize when we test our rule on data
+it<00:03:46.200><c> hasn't</c><00:03:46.439><c> seen</c><00:03:46.799><c> yet</c><00:03:47.040><c> we</c><00:03:47.200><c> see</c><00:03:47.480><c> no</c><00:03:47.720><c> drop</c><00:03:48.000><c> in</c><00:03:48.120><c> our</c>
+
+00:03:48.270 --> 00:03:48.280 align:start position:0%
+it hasn't seen yet we see no drop in our
+ 
+
+00:03:48.280 --> 00:03:51.869 align:start position:0%
+it hasn't seen yet we see no drop in our
+performance<00:03:48.720><c> numbers</c><00:03:49.439><c> our</c><00:03:49.599><c> rule</c>
+
+00:03:51.869 --> 00:03:51.879 align:start position:0%
+performance numbers our rule
+ 
+
+00:03:51.879 --> 00:03:54.030 align:start position:0%
+performance numbers our rule
+generalizes<00:03:52.879><c> we</c><00:03:53.000><c> found</c><00:03:53.280><c> the</c><00:03:53.439><c> first</c><00:03:53.760><c> truly</c>
+
+00:03:54.030 --> 00:03:54.040 align:start position:0%
+generalizes we found the first truly
+ 
+
+00:03:54.040 --> 00:03:56.350 align:start position:0%
+generalizes we found the first truly
+meaningful<00:03:54.599><c> pattern</c><00:03:54.959><c> in</c><00:03:55.079><c> our</c><00:03:55.200><c> finger</c><00:03:55.640><c> data</c>
+
+00:03:56.350 --> 00:03:56.360 align:start position:0%
+meaningful pattern in our finger data
+ 
+
+00:03:56.360 --> 00:03:59.149 align:start position:0%
+meaningful pattern in our finger data
+set<00:03:57.360><c> but</c><00:03:57.519><c> more</c><00:03:57.720><c> importantly</c><00:03:58.400><c> we</c><00:03:58.519><c> have</c><00:03:58.760><c> finally</c>
+
+00:03:59.149 --> 00:03:59.159 align:start position:0%
+set but more importantly we have finally
+ 
+
+00:03:59.159 --> 00:04:01.229 align:start position:0%
+set but more importantly we have finally
+found<00:03:59.400><c> a</c><00:03:59.720><c> repeatable</c><00:04:00.239><c> strategy</c><00:04:00.640><c> for</c><00:04:00.879><c> learning</c>
+
+00:04:01.229 --> 00:04:01.239 align:start position:0%
+found a repeatable strategy for learning
+ 
+
+00:04:01.239 --> 00:04:02.030 align:start position:0%
+found a repeatable strategy for learning
+from
+
+00:04:02.030 --> 00:04:02.040 align:start position:0%
+from
+ 
+
+00:04:02.040 --> 00:04:04.990 align:start position:0%
+from
+data<00:04:03.040><c> by</c><00:04:03.239><c> balancing</c><00:04:03.760><c> the</c><00:04:03.959><c> bias</c><00:04:04.319><c> and</c><00:04:04.560><c> variance</c>
+
+00:04:04.990 --> 00:04:05.000 align:start position:0%
+data by balancing the bias and variance
+ 
+
+00:04:05.000 --> 00:04:07.030 align:start position:0%
+data by balancing the bias and variance
+of<00:04:05.120><c> our</c><00:04:05.239><c> learning</c><00:04:05.680><c> strategy</c><00:04:06.319><c> we</c><00:04:06.400><c> were</c><00:04:06.599><c> able</c><00:04:06.840><c> to</c>
+
+00:04:07.030 --> 00:04:07.040 align:start position:0%
+of our learning strategy we were able to
+ 
+
+00:04:07.040 --> 00:04:08.710 align:start position:0%
+of our learning strategy we were able to
+achieve<00:04:07.400><c> reasonable</c><00:04:08.000><c> performance</c><00:04:08.439><c> on</c><00:04:08.560><c> our</c>
+
+00:04:08.710 --> 00:04:08.720 align:start position:0%
+achieve reasonable performance on our
+ 
+
+00:04:08.720 --> 00:04:11.949 align:start position:0%
+achieve reasonable performance on our
+training<00:04:09.079><c> data</c><00:04:09.560><c> that</c><00:04:09.879><c> actually</c>
+
+00:04:11.949 --> 00:04:11.959 align:start position:0%
+training data that actually
+ 
+
+00:04:11.959 --> 00:04:13.710 align:start position:0%
+training data that actually
+generalizes<00:04:12.959><c> so</c><00:04:13.120><c> now</c><00:04:13.280><c> that</c><00:04:13.400><c> we</c><00:04:13.480><c> have</c><00:04:13.599><c> a</c>
+
+00:04:13.710 --> 00:04:13.720 align:start position:0%
+generalizes so now that we have a
+ 
+
+00:04:13.720 --> 00:04:15.590 align:start position:0%
+generalizes so now that we have a
+repeatable<00:04:14.280><c> strategy</c><00:04:14.840><c> let's</c>
+
+00:04:15.590 --> 00:04:15.600 align:start position:0%
+repeatable strategy let's
+ 
+
+00:04:15.600 --> 00:04:17.629 align:start position:0%
+repeatable strategy let's
+repeat<00:04:16.600><c> we</c><00:04:16.759><c> haven't</c><00:04:17.000><c> run</c><00:04:17.239><c> into</c><00:04:17.479><c> any</c>
+
+00:04:17.629 --> 00:04:17.639 align:start position:0%
+repeat we haven't run into any
+ 
+
+00:04:17.639 --> 00:04:19.830 align:start position:0%
+repeat we haven't run into any
+generalization<00:04:18.440><c> problems</c><00:04:18.880><c> just</c><00:04:19.120><c> yet</c><00:04:19.680><c> so</c>
+
+00:04:19.830 --> 00:04:19.840 align:start position:0%
+generalization problems just yet so
+ 
+
+00:04:19.840 --> 00:04:21.590 align:start position:0%
+generalization problems just yet so
+let's<00:04:20.040><c> crank</c><00:04:20.320><c> up</c><00:04:20.479><c> our</c><00:04:20.639><c> variance</c><00:04:21.160><c> and</c><00:04:21.280><c> see</c><00:04:21.479><c> if</c>
+
+00:04:21.590 --> 00:04:21.600 align:start position:0%
+let's crank up our variance and see if
+ 
+
+00:04:21.600 --> 00:04:23.510 align:start position:0%
+let's crank up our variance and see if
+we<00:04:21.680><c> can</c><00:04:21.840><c> improve</c><00:04:22.199><c> our</c><00:04:22.400><c> performance</c>
+
+00:04:23.510 --> 00:04:23.520 align:start position:0%
+we can improve our performance
+ 
+
+00:04:23.520 --> 00:04:25.749 align:start position:0%
+we can improve our performance
+numbers<00:04:24.520><c> let's</c><00:04:24.759><c> now</c><00:04:24.880><c> search</c><00:04:25.160><c> for</c><00:04:25.320><c> rules</c><00:04:25.639><c> that</c>
+
+00:04:25.749 --> 00:04:25.759 align:start position:0%
+numbers let's now search for rules that
+ 
+
+00:04:25.759 --> 00:04:28.070 align:start position:0%
+numbers let's now search for rules that
+use<00:04:26.000><c> three</c><00:04:26.320><c> pixels</c><00:04:26.680><c> to</c><00:04:26.880><c> classify</c>
+
+00:04:28.070 --> 00:04:28.080 align:start position:0%
+use three pixels to classify
+ 
+
+00:04:28.080 --> 00:04:30.469 align:start position:0%
+use three pixels to classify
+fingers<00:04:29.080><c> this</c><00:04:29.240><c> may</c><00:04:29.360><c> not</c><00:04:29.680><c> sound</c><00:04:29.880><c> like</c><00:04:30.000><c> a</c><00:04:30.160><c> lot</c>
+
+00:04:30.469 --> 00:04:30.479 align:start position:0%
+fingers this may not sound like a lot
+ 
+
+00:04:30.479 --> 00:04:31.909 align:start position:0%
+fingers this may not sound like a lot
+but<00:04:30.600><c> there</c><00:04:30.680><c> are</c><00:04:30.919><c> quite</c><00:04:31.080><c> a</c><00:04:31.199><c> few</c><00:04:31.400><c> of</c><00:04:31.520><c> these</c><00:04:31.639><c> rules</c>
+
+00:04:31.909 --> 00:04:31.919 align:start position:0%
+but there are quite a few of these rules
+ 
+
+00:04:31.919 --> 00:04:35.510 align:start position:0%
+but there are quite a few of these rules
+to<00:04:32.039><c> search</c><00:04:32.400><c> through</c><00:04:32.960><c> around</c><00:04:33.360><c> 682,000</c>
+
+00:04:35.510 --> 00:04:35.520 align:start position:0%
+to search through around 682,000
+ 
+
+00:04:35.520 --> 00:04:37.830 align:start position:0%
+to search through around 682,000
+after<00:04:36.520><c> a</c><00:04:36.639><c> quick</c><00:04:36.880><c> search</c><00:04:37.240><c> we</c><00:04:37.360><c> see</c><00:04:37.600><c> that</c><00:04:37.720><c> our</c>
+
+00:04:37.830 --> 00:04:37.840 align:start position:0%
+after a quick search we see that our
+ 
+
+00:04:37.840 --> 00:04:39.510 align:start position:0%
+after a quick search we see that our
+winning<00:04:38.120><c> rule</c><00:04:38.400><c> is</c><00:04:38.560><c> number</c>
+
+00:04:39.510 --> 00:04:39.520 align:start position:0%
+winning rule is number
+ 
+
+00:04:39.520 --> 00:04:41.110 align:start position:0%
+winning rule is number
+28,8
+
+00:04:41.110 --> 00:04:41.120 align:start position:0%
+28,8
+ 
+
+00:04:41.120 --> 00:04:43.830 align:start position:0%
+28,8
+58<00:04:42.120><c> this</c><00:04:42.280><c> rule</c><00:04:42.560><c> classifies</c><00:04:43.080><c> an</c><00:04:43.280><c> example</c><00:04:43.600><c> as</c><00:04:43.720><c> a</c>
+
+00:04:43.830 --> 00:04:43.840 align:start position:0%
+58 this rule classifies an example as a
+ 
+
+00:04:43.840 --> 00:04:45.670 align:start position:0%
+58 this rule classifies an example as a
+finger<00:04:44.240><c> if</c><00:04:44.360><c> it</c><00:04:44.520><c> has</c><00:04:44.639><c> a</c><00:04:44.800><c> one</c><00:04:45.039><c> in</c><00:04:45.199><c> the</c><00:04:45.320><c> central</c>
+
+00:04:45.670 --> 00:04:45.680 align:start position:0%
+finger if it has a one in the central
+ 
+
+00:04:45.680 --> 00:04:48.550 align:start position:0%
+finger if it has a one in the central
+x40<00:04:46.240><c> position</c><00:04:46.759><c> and</c><00:04:46.960><c> zeros</c><00:04:47.360><c> in</c><00:04:47.479><c> the</c><00:04:47.639><c> outer</c><00:04:47.960><c> X9</c>
+
+00:04:48.550 --> 00:04:48.560 align:start position:0%
+x40 position and zeros in the outer X9
+ 
+
+00:04:48.560 --> 00:04:50.510 align:start position:0%
+x40 position and zeros in the outer X9
+and<00:04:48.720><c> x53</c>
+
+00:04:50.510 --> 00:04:50.520 align:start position:0%
+and x53
+ 
+
+00:04:50.520 --> 00:04:52.749 align:start position:0%
+and x53
+positions<00:04:51.520><c> if</c><00:04:51.639><c> we</c><00:04:51.800><c> give</c><00:04:52.000><c> this</c><00:04:52.160><c> pattern</c><00:04:52.520><c> some</c>
+
+00:04:52.749 --> 00:04:52.759 align:start position:0%
+positions if we give this pattern some
+ 
+
+00:04:52.759 --> 00:04:55.029 align:start position:0%
+positions if we give this pattern some
+thought<00:04:53.080><c> it</c><00:04:53.240><c> really</c><00:04:53.440><c> makes</c><00:04:53.759><c> a</c><00:04:53.919><c> good</c><00:04:54.080><c> deal</c><00:04:54.280><c> of</c>
+
+00:04:55.029 --> 00:04:55.039 align:start position:0%
+thought it really makes a good deal of
+ 
+
+00:04:55.039 --> 00:04:57.710 align:start position:0%
+thought it really makes a good deal of
+sense<00:04:56.039><c> our</c><00:04:56.240><c> algorithm</c><00:04:56.720><c> has</c><00:04:56.880><c> put</c><00:04:57.160><c> together</c><00:04:57.440><c> two</c>
+
+00:04:57.710 --> 00:04:57.720 align:start position:0%
+sense our algorithm has put together two
+ 
+
+00:04:57.720 --> 00:04:59.909 align:start position:0%
+sense our algorithm has put together two
+vertical<00:04:58.120><c> Edge</c><00:04:58.560><c> detectors</c><00:04:59.560><c> a</c><00:04:59.680><c> pretty</c>
+
+00:04:59.909 --> 00:04:59.919 align:start position:0%
+vertical Edge detectors a pretty
+ 
+
+00:04:59.919 --> 00:05:02.070 align:start position:0%
+vertical Edge detectors a pretty
+sensible<00:05:00.400><c> way</c><00:05:00.560><c> to</c><00:05:00.759><c> detect</c>
+
+00:05:02.070 --> 00:05:02.080 align:start position:0%
+sensible way to detect
+ 
+
+00:05:02.080 --> 00:05:04.590 align:start position:0%
+sensible way to detect
+fingers<00:05:03.080><c> and</c><00:05:03.240><c> when</c><00:05:03.360><c> we</c><00:05:03.520><c> test</c><00:05:03.759><c> our</c><00:05:03.919><c> new</c><00:05:04.120><c> rule</c><00:05:04.479><c> we</c>
+
+00:05:04.590 --> 00:05:04.600 align:start position:0%
+fingers and when we test our new rule we
+ 
+
+00:05:04.600 --> 00:05:07.189 align:start position:0%
+fingers and when we test our new rule we
+see<00:05:04.919><c> excellent</c><00:05:05.759><c> generalization</c><00:05:06.759><c> in</c><00:05:06.960><c> fact</c>
+
+00:05:07.189 --> 00:05:07.199 align:start position:0%
+see excellent generalization in fact
+ 
+
+00:05:07.199 --> 00:05:09.270 align:start position:0%
+see excellent generalization in fact
+using<00:05:07.639><c> just</c><00:05:07.840><c> three</c><00:05:08.199><c> pixels</c><00:05:08.639><c> and</c><00:05:08.800><c> ignoring</c><00:05:09.199><c> the</c>
+
+00:05:09.270 --> 00:05:09.280 align:start position:0%
+using just three pixels and ignoring the
+ 
+
+00:05:09.280 --> 00:05:12.230 align:start position:0%
+using just three pixels and ignoring the
+other<00:05:09.560><c> 78</c><00:05:10.520><c> we've</c><00:05:10.759><c> exceeded</c><00:05:11.160><c> the</c><00:05:11.320><c> 65%</c>
+
+00:05:12.230 --> 00:05:12.240 align:start position:0%
+other 78 we've exceeded the 65%
+ 
+
+00:05:12.240 --> 00:05:13.710 align:start position:0%
+other 78 we've exceeded the 65%
+Precision<00:05:12.560><c> in</c><00:05:12.720><c> recall</c><00:05:13.120><c> numbers</c><00:05:13.440><c> we</c><00:05:13.560><c> were</c>
+
+00:05:13.710 --> 00:05:13.720 align:start position:0%
+Precision in recall numbers we were
+ 
+
+00:05:13.720 --> 00:05:15.270 align:start position:0%
+Precision in recall numbers we were
+looking<00:05:13.960><c> for</c><00:05:14.320><c> last</c>
+
+00:05:15.270 --> 00:05:15.280 align:start position:0%
+looking for last
+ 
+
+00:05:15.280 --> 00:05:18.670 align:start position:0%
+looking for last
+time<00:05:16.280><c> but</c><00:05:16.520><c> why</c><00:05:16.720><c> stop</c><00:05:17.120><c> there</c><00:05:17.759><c> our</c><00:05:18.000><c> algorithm</c><00:05:18.520><c> is</c>
+
+00:05:18.670 --> 00:05:18.680 align:start position:0%
+time but why stop there our algorithm is
+ 
+
+00:05:18.680 --> 00:05:20.749 align:start position:0%
+time but why stop there our algorithm is
+still<00:05:18.960><c> generalizing</c><00:05:19.720><c> well</c><00:05:20.120><c> so</c><00:05:20.280><c> let's</c><00:05:20.479><c> crank</c>
+
+00:05:20.749 --> 00:05:20.759 align:start position:0%
+still generalizing well so let's crank
+ 
+
+00:05:20.759 --> 00:05:22.150 align:start position:0%
+still generalizing well so let's crank
+up<00:05:20.880><c> our</c><00:05:21.080><c> performance</c><00:05:21.560><c> by</c><00:05:21.680><c> searching</c><00:05:21.960><c> for</c>
+
+00:05:22.150 --> 00:05:22.160 align:start position:0%
+up our performance by searching for
+ 
+
+00:05:22.160 --> 00:05:23.790 align:start position:0%
+up our performance by searching for
+rules<00:05:22.520><c> that</c><00:05:22.639><c> use</c><00:05:22.880><c> four</c>
+
+00:05:23.790 --> 00:05:23.800 align:start position:0%
+rules that use four
+ 
+
+00:05:23.800 --> 00:05:26.150 align:start position:0%
+rules that use four
+pixels<00:05:24.800><c> this</c><00:05:24.960><c> results</c><00:05:25.319><c> in</c><00:05:25.440><c> some</c><00:05:25.639><c> pretty</c><00:05:25.840><c> ugly</c>
+
+00:05:26.150 --> 00:05:26.160 align:start position:0%
+pixels this results in some pretty ugly
+ 
+
+00:05:26.160 --> 00:05:28.270 align:start position:0%
+pixels this results in some pretty ugly
+code<00:05:26.880><c> but</c><00:05:27.000><c> we</c><00:05:27.080><c> can</c><00:05:27.199><c> clean</c><00:05:27.440><c> it</c><00:05:27.560><c> up</c><00:05:27.759><c> later</c><00:05:28.120><c> after</c>
+
+00:05:28.270 --> 00:05:28.280 align:start position:0%
+code but we can clean it up later after
+ 
+
+00:05:28.280 --> 00:05:30.790 align:start position:0%
+code but we can clean it up later after
+we<00:05:28.440><c> conquered</c><00:05:28.759><c> the</c><00:05:28.840><c> world</c><00:05:29.080><c> with</c><00:05:29.199><c> machine</c><00:05:29.520><c> ma</c>
+
+00:05:30.790 --> 00:05:30.800 align:start position:0%
+we conquered the world with machine ma
+ 
+
+00:05:30.800 --> 00:05:34.710 align:start position:0%
+we conquered the world with machine ma
+learning<00:05:31.800><c> and</c><00:05:31.919><c> we'll</c><00:05:32.120><c> just</c><00:05:32.280><c> run</c><00:05:32.479><c> this</c>
+
+00:05:34.710 --> 00:05:34.720 align:start position:0%
+learning and we'll just run this
+ 
+
+00:05:34.720 --> 00:05:38.950 align:start position:0%
+learning and we'll just run this
+code<00:05:35.720><c> and</c><00:05:36.080><c> still</c>
+
+00:05:38.950 --> 00:05:38.960 align:start position:0%
+ 
+ 
+
+00:05:38.960 --> 00:05:43.670 align:start position:0%
+ 
+running<00:05:39.960><c> should</c><00:05:40.240><c> be</c><00:05:40.440><c> done</c><00:05:40.720><c> any</c>
+
+00:05:43.670 --> 00:05:43.680 align:start position:0%
+ 
+ 
+
+00:05:43.680 --> 00:05:47.270 align:start position:0%
+ 
+minute<00:05:44.680><c> wait</c><00:05:45.080><c> what</c><00:05:45.199><c> the</c><00:05:45.360><c> heck</c><00:05:46.120><c> 1%</c><00:05:46.800><c> done</c><00:05:47.120><c> after</c>
+
+00:05:47.270 --> 00:05:47.280 align:start position:0%
+minute wait what the heck 1% done after
+ 
+
+00:05:47.280 --> 00:05:50.710 align:start position:0%
+minute wait what the heck 1% done after
+running<00:05:47.600><c> for</c><00:05:47.840><c> 37</c><00:05:48.960><c> seconds</c><00:05:49.960><c> what's</c><00:05:50.199><c> going</c><00:05:50.400><c> on</c>
+
+00:05:50.710 --> 00:05:50.720 align:start position:0%
+running for 37 seconds what's going on
+ 
+
+00:05:50.720 --> 00:05:53.590 align:start position:0%
+running for 37 seconds what's going on
+here<00:05:51.479><c> finding</c><00:05:51.840><c> the</c><00:05:52.000><c> best</c><00:05:52.280><c> 1</c><00:05:52.600><c> 2</c><00:05:52.840><c> and</c><00:05:53.000><c> 3</c><00:05:53.280><c> pixel</c>
+
+00:05:53.590 --> 00:05:53.600 align:start position:0%
+here finding the best 1 2 and 3 pixel
+ 
+
+00:05:53.600 --> 00:05:56.110 align:start position:0%
+here finding the best 1 2 and 3 pixel
+rules<00:05:53.960><c> didn't</c><00:05:54.240><c> take</c><00:05:54.520><c> anywhere</c><00:05:54.960><c> near</c><00:05:55.319><c> this</c>
+
+00:05:56.110 --> 00:05:56.120 align:start position:0%
+rules didn't take anywhere near this
+ 
+
+00:05:56.120 --> 00:05:58.510 align:start position:0%
+rules didn't take anywhere near this
+long<00:05:57.120><c> next</c><00:05:57.360><c> time</c><00:05:57.680><c> hopefully</c><00:05:58.000><c> our</c><00:05:58.199><c> code</c><00:05:58.400><c> will</c>
+
+00:05:58.510 --> 00:05:58.520 align:start position:0%
+long next time hopefully our code will
+ 
+
+00:05:58.520 --> 00:06:00.309 align:start position:0%
+long next time hopefully our code will
+be<00:05:58.639><c> done</c><00:05:58.840><c> running</c><00:05:59.479><c> and</c><00:05:59.560><c> we</c><00:05:59.680><c> can</c><00:05:59.800><c> figure</c><00:06:00.039><c> out</c>
+
+00:06:00.309 --> 00:06:00.319 align:start position:0%
+be done running and we can figure out
+ 
+
+00:06:00.319 --> 00:06:01.780 align:start position:0%
+be done running and we can figure out
+why<00:06:00.479><c> it's</c><00:06:00.680><c> so</c><00:06:01.000><c> freaking</c>
+
+00:06:01.780 --> 00:06:01.790 align:start position:0%
+why it's so freaking
+ 
+
+00:06:01.790 --> 00:06:28.390 align:start position:0%
+why it's so freaking
+[Music]
+
+00:06:28.390 --> 00:06:28.400 align:start position:0%
+ 
+ 
+
+00:06:28.400 --> 00:06:30.850 align:start position:0%
+ 
+slow
+
+00:06:30.850 --> 00:06:30.860 align:start position:0%
+slow
+ 
+
+00:06:30.860 --> 00:06:58.390 align:start position:0%
+slow
+[Music]
+
+00:06:58.390 --> 00:06:58.400 align:start position:0%
+ 
+ 
+
+00:06:58.400 --> 00:07:08.830 align:start position:0%
+ 
+a
+
+00:07:08.830 --> 00:07:08.840 align:start position:0%
+ 
+ 
+
+00:07:08.840 --> 00:07:19.850 align:start position:0%
+ 
+[Music]
+
+00:07:19.850 --> 00:07:19.860 align:start position:0%
+[Music]
+ 
+
+00:07:19.860 --> 00:07:20.770 align:start position:0%
+[Music]
+[Applause]
+
+00:07:20.770 --> 00:07:20.780 align:start position:0%
+[Applause]
+ 
+
+00:07:20.780 --> 00:07:28.309 align:start position:0%
+[Applause]
+[Music]
+
+00:07:28.309 --> 00:07:28.319 align:start position:0%
+ 
+ 
+
+00:07:28.319 --> 00:07:35.950 align:start position:0%
+ 
+oh
+
+00:07:35.950 --> 00:07:35.960 align:start position:0%
+ 
+ 
+
+00:07:35.960 --> 00:07:38.960 align:start position:0%
+ 
+a
+

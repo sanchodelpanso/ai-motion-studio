@@ -1,0 +1,264 @@
+{
+  "id": "lG4VkPoG3ko",
+  "title": "The medical test paradox, and redesigning Bayes' rule",
+  "webpage_url": "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+  "thumbnail": "https://i.ytimg.com/vi/lG4VkPoG3ko/maxresdefault.jpg",
+  "description": "About Likelihood Ratios, also sometimes called Bayes Factors*.\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: https://3b1b.co/bayes-factor-thanks\nHome page: https://www.3blue1brown.com\n\nThe book by my friend Matt Cook about paradoxes mentioned at the end:\nhttps://amzn.to/3aBrEzg\n\nOn the topic, I can't help also mentioning another paradox book I'm rather fond of by Bunch:\nhttps://amzn.to/3mBDSKE\n\nAnother video on Bayes' theorem:\nhttps://youtu.be/HZGCoVF3YvM\n\n*As mentioned in the on-screen note at the end, while the terms \"Bayes Factor\" and \"Likelihood Ratio\" refer to the same ratio in this setting, where Bayes rule is used on the probability of an event with only two possible outcomes (you either have the disease or you don't), they do take on divergent meanings in more general contexts.  Namely, if you have a continuous parameter you are trying to estimate, the two terms reflect two alternate approaches you can use in comparing hypotheses.  In fact, some people take the phrase \"Bayes factor\" to _specifically_ refer to its use in this more continuous context.\n\nIf you want more details, Wikipedia actually has a really nice example discussing the difference:\nhttps://en.wikipedia.org/wiki/Bayes_factor#Example\n\nThis post has some nice discussion of the distinction:\nhttps://stats.stackexchange.com/questions/27345/likelihood-ratio-vs-bayes-factor\n\nTimetable:\n0:00 - What is the paradox?\n5:53 - The Bayes factor\n11:00 - The snazzy Bayes rule\n14:42 - Contrast with the usual formula\n\nThanks to these viewers for their contributions to translations\nFrench: Raphaël Ventura\nRussian: Ilia Konnov\nVietnamese: duyhub\n\n------------------\r\n\r\nThese animations are largely made using manim, a scrappy open source python library:  https://github.com/3b1b/manim\r\n\r\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and it has many other quirks you might expect in a library someone wrote with only their own use in mind.\r\n\r\nMusic by Vincent Rubinetti.\r\nDownload the music on Bandcamp:\r\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\r\n\r\nStream the music on Spotify:\r\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\r\n\r\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\r\n\r\n------------------\r\n\r\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\r\n\r\nVarious social media stuffs:\r\nWebsite: https://www.3blue1brown.com\r\nTwitter: https://twitter.com/3blue1brown\r\nReddit: https://www.reddit.com/r/3blue1brown\r\nInstagram: https://www.instagram.com/3blue1brown_animations/\r\nPatreon: https://patreon.com/3blue1brown\r\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 1273,
+  "upload_date": "20201222",
+  "view_count": 1425702,
+  "like_count": 53945,
+  "comment_count": 2400,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "What is the paradox?",
+      "end_time": 353
+    },
+    {
+      "start_time": 353,
+      "title": "The Bayes factor",
+      "end_time": 660
+    },
+    {
+      "start_time": 660,
+      "title": "The snazzy Bayes rule",
+      "end_time": 882
+    },
+    {
+      "start_time": 882,
+      "title": "Contrast with the usual formula",
+      "end_time": 1273
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:43:13.385Z",
+  "downloadedComments": 0
+}

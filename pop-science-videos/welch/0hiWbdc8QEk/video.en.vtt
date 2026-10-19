@@ -1,0 +1,253 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.040 --> 00:00:08.280
+Last time we left off trying to think of shapes to draw on our input plane that would help us better understand our function f(z)=z^2+1.
+
+00:00:08.860 --> 00:00:13.740
+Since the z squared means to multiply z by itself and z is a complex number,
+
+00:00:13.740 --> 00:00:17.680
+our functions behavior should have some connection to complex multiplication.
+
+00:00:18.160 --> 00:00:25.160
+Back in part 7 we saw that one way to interpret complex multiplication is a rotation and scaling of our input values.
+
+00:00:25.160 --> 00:00:31.320
+When we multiply two complex numbers together, their magnitudes multiplied and their angles added.
+
+00:00:32.400 --> 00:00:39.400
+So the z squared part of our function should take our complex number z square its distance to the origin and double its angle.
+
+00:00:39.400 --> 00:00:43.320
+The plus one portion of our equation is a little less exciting,
+
+00:00:43.320 --> 00:00:48.100
+adding a positive real number will move all of our points in the positive real direction,
+
+00:00:48.460 --> 00:00:50.700
+so to the right in this case by one.
+
+00:00:50.700 --> 00:00:57.280
+Since this shift to the right doesn't affect the behavior we're interested and we'll leave it out of the equation for now.
+
+00:00:57.680 --> 00:01:02.960
+Let's test the idea that our function will double the angle of its input values.
+
+00:01:03.060 --> 00:01:06.420
+What kind of shape should we draw to test this idea?
+
+00:01:06.420 --> 00:01:11.080
+Ideally we want to draw the shape that is made up of points that are all at the same angle,
+
+00:01:11.080 --> 00:01:14.760
+to see if our function changes all points of the same angle in the same way.
+
+00:01:14.860 --> 00:01:18.940
+So what kind of shape is made up of points all of the same angle?
+
+00:01:19.320 --> 00:01:23.000
+This turns out to be a straight line through the origin.
+
+00:01:23.260 --> 00:01:26.220
+If we draw a line like this in our input space,
+
+00:01:26.220 --> 00:01:30.760
+we see that the output is also a straight line and what looks like double the angle.
+
+00:01:30.760 --> 00:01:33.720
+We can add a few more lines to confirm this trend.
+
+00:01:34.420 --> 00:01:39.620
+So we've shown that our transformation doubles the angle of our input values.
+
+00:01:39.620 --> 00:01:42.920
+Now what about the magnitude of our inputs?
+
+00:01:42.920 --> 00:01:49.740
+We said earlier that when squaring a complex number, the magnitude of the complex number should also be squared.
+
+00:01:49.740 --> 00:01:54.760
+So the distance to the origin from our input points should be squared in our mapping.
+
+00:01:54.760 --> 00:01:57.860
+What kind of shape should we draw to test this idea?
+
+00:01:57.860 --> 00:02:03.960
+We want to test magnitude alone, so it would be nice to have a shape with a constant magnitude.
+
+00:02:03.960 --> 00:02:09.080
+What kind of shape has the same magnitude or distance to the origin everywhere?
+
+00:02:10.800 --> 00:02:13.780
+The shape we need is exactly a circle.
+
+00:02:14.460 --> 00:02:22.380
+If we add sections of a few circles to our picture, we see that these results in new circle sections, but now at different distances to the origin.
+
+00:02:23.180 --> 00:02:27.900
+So as we expected, our circles are preserved by their radii are changed.
+
+00:02:29.020 --> 00:02:37.080
+Now we're really getting somewhere, by carefully choosing our input shape, we were able to better understand exactly what our function does two complex numbers.
+
+00:02:37.720 --> 00:02:38.780
+Wonderful!
+
+00:02:38.780 --> 00:02:42.540
+But before we celebrate here, let's keep a couple things in mind.
+
+00:02:43.320 --> 00:02:52.260
+For one, we're dealing with a really simple function, and secondly, even for this simple function we can still run into trouble with our two complex plane set up.
+
+00:02:52.260 --> 00:02:56.840
+For example, we know that our mapping doubles the angle of the input points.
+
+00:02:56.840 --> 00:03:00.380
+This is fine until we use up too much of our input space.
+
+00:03:00.380 --> 00:03:06.780
+If we continue the circles we started earlier, once we arrive at a hundred and eighty degrees, we begin to see a problem.
+
+00:03:06.780 --> 00:03:13.720
+Our shapes have been expanded to fill the entire output space, but we've only used half of the input space.
+
+00:03:13.720 --> 00:03:20.400
+As we continue our circles are new points have nowhere to go, except directly on top of our old points.
+
+00:03:21.360 --> 00:03:31.780
+This does make sense algebraically because of the way squaring works. Points like (1+i) and (-1-i) will map the same exact output value namely 2i.
+
+00:03:32.980 --> 00:03:43.040
+So it's not that our function is broken or anything, it's just that the technique we're using to visualize it can't really handle multiple values being mapped to the same location on the output plane.
+
+00:03:43.040 --> 00:03:47.900
+After all, which pixels should we display, the one from here or the one from there?
+
+00:03:47.900 --> 00:03:54.420
+Mappings like this create problems in mathematics, although typically in the reverse direction.
+
+00:03:54.420 --> 00:04:00.740
+The reverse of a function where the inputs become outputs and the outputs become inputs is called the inverse.
+
+00:04:00.740 --> 00:04:04.780
+The inverse of our function is pretty straightforward to find.
+
+00:04:04.780 --> 00:04:07.560
+We simply need to solve our equation for z.
+
+00:04:08.400 --> 00:04:10.880
+We now run into the real math problem.
+
+00:04:10.880 --> 00:04:17.420
+Our inverse function represents the same exact connections are forward function, just in the opposite direction.
+
+00:04:17.740 --> 00:04:23.740
+So our two inputs that map to the same output are now a single input that maps to two outputs.
+
+00:04:24.860 --> 00:04:31.200
+The w value of 2i maps to both z=(1+i) and z=(-1-i).
+
+00:04:31.920 --> 00:04:40.000
+This mapping from a single input to multiple outputs is a big enough problem that our functions inverse is not technically even considered a function.
+
+00:04:40.000 --> 00:04:45.980
+The definition of a function requires that each input be mapped to one and only one output.
+
+00:04:45.980 --> 00:04:51.260
+To make things nice and confusing and non functions like this are called multifunctions.
+
+00:04:52.100 --> 00:05:01.640
+So our mapping is the same in either direction, but taken from z to w is considered a function, from wz is considered a multifunction, which isn't really a function.
+
+00:05:02.280 --> 00:05:05.240
+Let's experiment with our multi-function:
+
+00:05:05.460 --> 00:05:11.620
+when we draw shapes on rw-plane, our shapes are duplicated and shrunk down onto our z-plane.
+
+00:05:12.620 --> 00:05:23.900
+Our shapes are copied because each two points in w is mapped to points and z and shrunk, because the square root function takes the square root of the magnitude of rw values, and divide each angle by two.
+
+00:05:25.060 --> 00:05:28.580
+Let's experiment with one more type of shape, a path.
+
+00:05:28.640 --> 00:05:34.880
+We'll pick a starting point on rw-plane wander around for a while and return where we started.
+
+00:05:35.900 --> 00:05:44.580
+By following paths on both rw and z planes, we can get some idea what happens as we wander around the four-dimensional space of our complex multifunction.
+
+00:05:45.420 --> 00:05:50.300
+Our first path returns right back to where we started on both z and w plane.
+
+00:05:50.580 --> 00:05:51.860
+No surprise there.
+
+00:05:51.860 --> 00:05:55.480
+But if we change our path a little, something weird happens.
+
+00:05:56.280 --> 00:06:00.560
+RW path returns to where we started, but rz paths don't.
+
+00:06:00.900 --> 00:06:03.940
+RZ values jump to a whole new part of the plane.
+
+00:06:03.940 --> 00:06:08.460
+Somehow we've wondered our way into a completely new part of our multi-function.
+
+00:06:09.040 --> 00:06:14.400
+So it seems that some paths on w lead us back to where we started, but others don't.
+
+00:06:14.820 --> 00:06:16.660
+What could be going on here?
+
+00:06:16.660 --> 00:06:23.340
+How is the complex landscape of our multifunction taking such similar paths in such different directions?
+
+00:06:24.400 --> 00:06:32.720
+One reason i like math is that for many problems, someone much smarter than me, has already given them some serious thoughts, and quite often found an elegant solution.
+
+00:06:32.720 --> 00:06:37.440
+In this case that person was one of Gauss's students Bernhard Riemann.
+
+00:06:37.760 --> 00:06:40.320
+We'll discuss the solution next time.
+
+00:06:42.660 --> 00:06:46.420
+If you're still watching, here's a quick bonus feature.
+
+00:06:46.420 --> 00:06:51.420
+A very slick way of visualizing functions of complex variables is to do this.
+
+00:06:51.740 --> 00:06:57.020
+This technique is called domain coloring, and it's only a couple of decades old.
+
+00:06:57.520 --> 00:07:04.520
+By following where the various colors from our color wheel are mapped, we can learn a tremendous amount about how are complex function works.
+
+00:07:05.280 --> 00:07:12.280
+For example we can really get a feel here for how the square root function unfolds rw-plane, into two copies of itself.
+
+00:07:12.300 --> 00:07:17.020
+If we follow a path around the z-plane, we encounter every color twice.
+
+00:07:17.940 --> 00:07:25.180
+There's a ton of cool and way more detailed things we can learn from these domain coloring plots, and the wikipedia article is a great place to start.
+
+00:07:25.960 --> 00:07:29.560
+Ok, the video is actually on stop button.
+
+00:07:31.160 --> 00:07:33.160
+Seriously stop...
+
+00:07:34.360 --> 00:07:36.340
+... for real...
+
+00:07:38.060 --> 00:07:43.440
+... this has gone on way too long and is awkward for both of us...
+
+00:07:44.300 --> 00:07:46.120
+... stop.
+

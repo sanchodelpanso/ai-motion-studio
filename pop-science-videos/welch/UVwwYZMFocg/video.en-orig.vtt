@@ -1,0 +1,2664 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.320 --> 00:00:02.030 align:start position:0%
+ 
+last<00:00:00.599><c> time</c><00:00:01.040><c> we</c><00:00:01.160><c> realized</c><00:00:01.599><c> that</c><00:00:01.719><c> there</c><00:00:01.800><c> were</c>
+
+00:00:02.030 --> 00:00:02.040 align:start position:0%
+last time we realized that there were
+ 
+
+00:00:02.040 --> 00:00:04.749 align:start position:0%
+last time we realized that there were
+248<00:00:03.040><c> rules</c><00:00:03.399><c> that</c><00:00:03.639><c> exactly</c><00:00:04.080><c> fit</c><00:00:04.359><c> our</c><00:00:04.480><c> toy</c>
+
+00:00:04.749 --> 00:00:04.759 align:start position:0%
+248 rules that exactly fit our toy
+ 
+
+00:00:04.759 --> 00:00:06.710 align:start position:0%
+248 rules that exactly fit our toy
+training<00:00:05.160><c> data</c><00:00:05.839><c> and</c><00:00:05.960><c> that</c><00:00:06.080><c> we</c><00:00:06.200><c> had</c><00:00:06.399><c> no</c>
+
+00:00:06.710 --> 00:00:06.720 align:start position:0%
+training data and that we had no
+ 
+
+00:00:06.720 --> 00:00:09.910 align:start position:0%
+training data and that we had no
+rational<00:00:07.120><c> basis</c><00:00:07.439><c> to</c><00:00:07.600><c> choose</c><00:00:08.000><c> between</c><00:00:08.440><c> them</c>
+
+00:00:09.910 --> 00:00:09.920 align:start position:0%
+rational basis to choose between them
+ 
+
+00:00:09.920 --> 00:00:12.190 align:start position:0%
+rational basis to choose between them
+awesome<00:00:10.920><c> further</c><00:00:11.320><c> we</c><00:00:11.480><c> made</c><00:00:11.639><c> it</c><00:00:11.799><c> all</c><00:00:11.960><c> the</c><00:00:12.080><c> way</c>
+
+00:00:12.190 --> 00:00:12.200 align:start position:0%
+awesome further we made it all the way
+ 
+
+00:00:12.200 --> 00:00:14.030 align:start position:0%
+awesome further we made it all the way
+to<00:00:12.360><c> part</c><00:00:12.559><c> eight</c><00:00:12.759><c> of</c><00:00:12.880><c> this</c><00:00:13.080><c> series</c><00:00:13.839><c> and</c>
+
+00:00:14.030 --> 00:00:14.040 align:start position:0%
+to part eight of this series and
+ 
+
+00:00:14.040 --> 00:00:15.789 align:start position:0%
+to part eight of this series and
+basically<00:00:14.519><c> everything</c><00:00:14.839><c> we've</c><00:00:15.040><c> tried</c><00:00:15.320><c> so</c><00:00:15.519><c> far</c>
+
+00:00:15.789 --> 00:00:15.799 align:start position:0%
+basically everything we've tried so far
+ 
+
+00:00:15.799 --> 00:00:18.470 align:start position:0%
+basically everything we've tried so far
+has<00:00:16.439><c> failed</c><00:00:17.439><c> first</c><00:00:17.680><c> we</c><00:00:17.800><c> tried</c><00:00:18.039><c> a</c><00:00:18.160><c> knowledge</c>
+
+00:00:18.470 --> 00:00:18.480 align:start position:0%
+has failed first we tried a knowledge
+ 
+
+00:00:18.480 --> 00:00:20.790 align:start position:0%
+has failed first we tried a knowledge
+engineering<00:00:19.080><c> approach</c><00:00:19.960><c> that</c><00:00:20.119><c> is</c><00:00:20.480><c> writing</c>
+
+00:00:20.790 --> 00:00:20.800 align:start position:0%
+engineering approach that is writing
+ 
+
+00:00:20.800 --> 00:00:22.550 align:start position:0%
+engineering approach that is writing
+rules<00:00:21.199><c> that</c><00:00:21.359><c> captured</c><00:00:21.760><c> our</c><00:00:22.199><c> understanding</c><00:00:22.439><c> of</c>
+
+00:00:22.550 --> 00:00:22.560 align:start position:0%
+rules that captured our understanding of
+ 
+
+00:00:22.560 --> 00:00:25.070 align:start position:0%
+rules that captured our understanding of
+what<00:00:22.720><c> fingers</c><00:00:23.119><c> look</c><00:00:23.599><c> like</c><00:00:24.599><c> this</c><00:00:24.760><c> approach</c>
+
+00:00:25.070 --> 00:00:25.080 align:start position:0%
+what fingers look like this approach
+ 
+
+00:00:25.080 --> 00:00:26.870 align:start position:0%
+what fingers look like this approach
+proved<00:00:25.320><c> as</c><00:00:25.439><c> unwieldy</c><00:00:25.920><c> as</c><00:00:26.039><c> it</c><00:00:26.160><c> was</c><00:00:26.320><c> crappy</c><00:00:26.720><c> at</c>
+
+00:00:26.870 --> 00:00:26.880 align:start position:0%
+proved as unwieldy as it was crappy at
+ 
+
+00:00:26.880 --> 00:00:27.910 align:start position:0%
+proved as unwieldy as it was crappy at
+finding
+
+00:00:27.910 --> 00:00:27.920 align:start position:0%
+finding
+ 
+
+00:00:27.920 --> 00:00:30.189 align:start position:0%
+finding
+fingers<00:00:28.920><c> we</c><00:00:29.080><c> then</c><00:00:29.199><c> tried</c><00:00:29.480><c> memorizing</c><00:00:30.119><c> our</c>
+
+00:00:30.189 --> 00:00:30.199 align:start position:0%
+fingers we then tried memorizing our
+ 
+
+00:00:30.199 --> 00:00:31.589 align:start position:0%
+fingers we then tried memorizing our
+training<00:00:30.599><c> examples</c><00:00:31.039><c> and</c><00:00:31.160><c> looking</c><00:00:31.400><c> for</c>
+
+00:00:31.589 --> 00:00:31.599 align:start position:0%
+training examples and looking for
+ 
+
+00:00:31.599 --> 00:00:34.270 align:start position:0%
+training examples and looking for
+matches<00:00:31.920><c> in</c><00:00:32.119><c> new</c><00:00:32.760><c> data</c><00:00:33.760><c> this</c><00:00:33.960><c> approach</c>
+
+00:00:34.270 --> 00:00:34.280 align:start position:0%
+matches in new data this approach
+ 
+
+00:00:34.280 --> 00:00:36.030 align:start position:0%
+matches in new data this approach
+performed<00:00:34.719><c> amazingly</c><00:00:35.200><c> well</c><00:00:35.399><c> on</c><00:00:35.600><c> data</c><00:00:35.800><c> it</c><00:00:35.920><c> had</c>
+
+00:00:36.030 --> 00:00:36.040 align:start position:0%
+performed amazingly well on data it had
+ 
+
+00:00:36.040 --> 00:00:38.190 align:start position:0%
+performed amazingly well on data it had
+already<00:00:36.239><c> seen</c><00:00:36.960><c> and</c><00:00:37.079><c> hopelessly</c><00:00:37.559><c> poorly</c><00:00:37.960><c> on</c>
+
+00:00:38.190 --> 00:00:38.200 align:start position:0%
+already seen and hopelessly poorly on
+ 
+
+00:00:38.200 --> 00:00:40.510 align:start position:0%
+already seen and hopelessly poorly on
+data<00:00:38.399><c> it</c><00:00:38.600><c> hadn't</c><00:00:39.320><c> it</c><00:00:39.440><c> didn't</c>
+
+00:00:40.510 --> 00:00:40.520 align:start position:0%
+data it hadn't it didn't
+ 
+
+00:00:40.520 --> 00:00:42.750 align:start position:0%
+data it hadn't it didn't
+generalize<00:00:41.520><c> we</c><00:00:41.680><c> then</c><00:00:41.800><c> dug</c><00:00:42.079><c> deeper</c><00:00:42.360><c> into</c><00:00:42.600><c> the</c>
+
+00:00:42.750 --> 00:00:42.760 align:start position:0%
+generalize we then dug deeper into the
+ 
+
+00:00:42.760 --> 00:00:44.470 align:start position:0%
+generalize we then dug deeper into the
+idea<00:00:43.039><c> of</c><00:00:43.120><c> writing</c><00:00:43.399><c> an</c><00:00:43.559><c> algorithm</c><00:00:44.079><c> to</c><00:00:44.200><c> learn</c>
+
+00:00:44.470 --> 00:00:44.480 align:start position:0%
+idea of writing an algorithm to learn
+ 
+
+00:00:44.480 --> 00:00:47.069 align:start position:0%
+idea of writing an algorithm to learn
+rules<00:00:44.840><c> from</c><00:00:45.079><c> data</c><00:00:46.079><c> only</c><00:00:46.320><c> to</c><00:00:46.719><c> discover</c><00:00:46.920><c> that</c>
+
+00:00:47.069 --> 00:00:47.079 align:start position:0%
+rules from data only to discover that
+ 
+
+00:00:47.079 --> 00:00:48.910 align:start position:0%
+rules from data only to discover that
+the<00:00:47.199><c> very</c><00:00:47.399><c> thing</c><00:00:47.520><c> we</c><00:00:47.640><c> set</c><00:00:47.840><c> out</c><00:00:48.000><c> to</c><00:00:48.120><c> do</c><00:00:48.640><c> learn</c>
+
+00:00:48.910 --> 00:00:48.920 align:start position:0%
+the very thing we set out to do learn
+ 
+
+00:00:48.920 --> 00:00:51.150 align:start position:0%
+the very thing we set out to do learn
+rules<00:00:49.160><c> from</c><00:00:49.360><c> data</c><00:00:49.879><c> is</c><00:00:50.000><c> a</c><00:00:50.280><c> fundamentally</c>
+
+00:00:51.150 --> 00:00:51.160 align:start position:0%
+rules from data is a fundamentally
+ 
+
+00:00:51.160 --> 00:00:54.590 align:start position:0%
+rules from data is a fundamentally
+ill-posed<00:00:52.079><c> problem</c><00:00:53.079><c> there</c><00:00:53.280><c> is</c><00:00:53.600><c> no</c><00:00:53.960><c> unique</c>
+
+00:00:54.590 --> 00:00:54.600 align:start position:0%
+ill-posed problem there is no unique
+ 
+
+00:00:54.600 --> 00:00:57.189 align:start position:0%
+ill-posed problem there is no unique
+answer<00:00:55.600><c> clearly</c><00:00:56.079><c> things</c><00:00:56.280><c> are</c><00:00:56.520><c> not</c><00:00:56.800><c> going</c>
+
+00:00:57.189 --> 00:00:57.199 align:start position:0%
+answer clearly things are not going
+ 
+
+00:00:57.199 --> 00:00:59.990 align:start position:0%
+answer clearly things are not going
+great<00:00:58.199><c> and</c><00:00:58.320><c> to</c><00:00:58.519><c> add</c><00:00:58.719><c> insult</c><00:00:59.079><c> to</c><00:00:59.280><c> injury</c><00:00:59.680><c> we</c>
+
+00:00:59.990 --> 00:01:00.000 align:start position:0%
+great and to add insult to injury we
+ 
+
+00:01:00.000 --> 00:01:01.869 align:start position:0%
+great and to add insult to injury we
+seem<00:01:00.160><c> to</c><00:01:00.280><c> be</c><00:01:00.440><c> surrounded</c><00:01:00.960><c> by</c><00:01:01.160><c> organisms</c><00:01:01.719><c> that</c>
+
+00:01:01.869 --> 00:01:01.879 align:start position:0%
+seem to be surrounded by organisms that
+ 
+
+00:01:01.879 --> 00:01:03.950 align:start position:0%
+seem to be surrounded by organisms that
+have<00:01:02.160><c> no</c><00:01:02.559><c> problem</c><00:01:02.879><c> learning</c><00:01:03.359><c> powerful</c><00:01:03.800><c> and</c>
+
+00:01:03.950 --> 00:01:03.960 align:start position:0%
+have no problem learning powerful and
+ 
+
+00:01:03.960 --> 00:01:06.469 align:start position:0%
+have no problem learning powerful and
+useful<00:01:04.439><c> Concepts</c><00:01:05.400><c> after</c><00:01:05.600><c> only</c><00:01:05.799><c> seeing</c><00:01:06.080><c> a</c><00:01:06.240><c> few</c>
+
+00:01:06.469 --> 00:01:06.479 align:start position:0%
+useful Concepts after only seeing a few
+ 
+
+00:01:06.479 --> 00:01:09.350 align:start position:0%
+useful Concepts after only seeing a few
+examples<00:01:06.880><c> from</c><00:01:07.040><c> an</c><00:01:07.200><c> incredibly</c><00:01:07.759><c> complex</c>
+
+00:01:09.350 --> 00:01:09.360 align:start position:0%
+examples from an incredibly complex
+ 
+
+00:01:09.360 --> 00:01:12.789 align:start position:0%
+examples from an incredibly complex
+universe<00:01:10.360><c> so</c><00:01:10.560><c> what</c><00:01:10.680><c> are</c><00:01:10.799><c> we</c><00:01:11.000><c> missing</c><00:01:11.799><c> here</c>
+
+00:01:12.789 --> 00:01:12.799 align:start position:0%
+universe so what are we missing here
+ 
+
+00:01:12.799 --> 00:01:14.950 align:start position:0%
+universe so what are we missing here
+let's<00:01:13.000><c> have</c><00:01:13.119><c> a</c><00:01:13.240><c> closer</c><00:01:13.600><c> look</c><00:01:13.720><c> at</c><00:01:13.920><c> human</c>
+
+00:01:14.950 --> 00:01:14.960 align:start position:0%
+let's have a closer look at human
+ 
+
+00:01:14.960 --> 00:01:17.149 align:start position:0%
+let's have a closer look at human
+learning<00:01:15.960><c> it</c><00:01:16.040><c> turns</c><00:01:16.320><c> out</c><00:01:16.560><c> that</c><00:01:16.720><c> humans</c><00:01:17.000><c> and</c>
+
+00:01:17.149 --> 00:01:17.159 align:start position:0%
+learning it turns out that humans and
+ 
+
+00:01:17.159 --> 00:01:18.910 align:start position:0%
+learning it turns out that humans and
+other<00:01:17.400><c> animals</c><00:01:17.720><c> are</c><00:01:18.000><c> pretty</c><00:01:18.240><c> freaking</c><00:01:18.720><c> good</c>
+
+00:01:18.910 --> 00:01:18.920 align:start position:0%
+other animals are pretty freaking good
+ 
+
+00:01:18.920 --> 00:01:20.710 align:start position:0%
+other animals are pretty freaking good
+at<00:01:19.080><c> learning</c><00:01:19.439><c> against</c><00:01:19.720><c> the</c><00:01:19.920><c> backdrop</c><00:01:20.439><c> of</c><00:01:20.560><c> the</c>
+
+00:01:20.710 --> 00:01:20.720 align:start position:0%
+at learning against the backdrop of the
+ 
+
+00:01:20.720 --> 00:01:23.149 align:start position:0%
+at learning against the backdrop of the
+tremendous<00:01:21.240><c> variability</c><00:01:21.920><c> of</c><00:01:22.040><c> our</c>
+
+00:01:23.149 --> 00:01:23.159 align:start position:0%
+tremendous variability of our
+ 
+
+00:01:23.159 --> 00:01:25.870 align:start position:0%
+tremendous variability of our
+universe<00:01:24.159><c> so</c><00:01:24.479><c> how</c><00:01:24.600><c> do</c><00:01:24.720><c> we</c><00:01:24.880><c> do</c>
+
+00:01:25.870 --> 00:01:25.880 align:start position:0%
+universe so how do we do
+ 
+
+00:01:25.880 --> 00:01:28.670 align:start position:0%
+universe so how do we do
+it<00:01:26.880><c> we</c><00:01:27.000><c> of</c><00:01:27.159><c> course</c><00:01:27.360><c> don't</c><00:01:27.560><c> know</c><00:01:27.840><c> exactly</c><00:01:28.560><c> but</c>
+
+00:01:28.670 --> 00:01:28.680 align:start position:0%
+it we of course don't know exactly but
+ 
+
+00:01:28.680 --> 00:01:30.510 align:start position:0%
+it we of course don't know exactly but
+we<00:01:28.840><c> do</c><00:01:29.040><c> know</c><00:01:29.320><c> one</c><00:01:29.479><c> thing</c><00:01:29.920><c> humans</c><00:01:30.119><c> are</c><00:01:30.280><c> really</c>
+
+00:01:30.510 --> 00:01:30.520 align:start position:0%
+we do know one thing humans are really
+ 
+
+00:01:30.520 --> 00:01:32.190 align:start position:0%
+we do know one thing humans are really
+really<00:01:30.799><c> good</c><00:01:30.960><c> at</c><00:01:31.159><c> is</c>
+
+00:01:32.190 --> 00:01:32.200 align:start position:0%
+really good at is
+ 
+
+00:01:32.200 --> 00:01:34.429 align:start position:0%
+really good at is
+generalizing<00:01:33.200><c> we</c><00:01:33.360><c> only</c><00:01:33.600><c> need</c><00:01:33.720><c> to</c><00:01:33.840><c> see</c><00:01:34.079><c> a</c><00:01:34.200><c> few</c>
+
+00:01:34.429 --> 00:01:34.439 align:start position:0%
+generalizing we only need to see a few
+ 
+
+00:01:34.439 --> 00:01:36.510 align:start position:0%
+generalizing we only need to see a few
+examples<00:01:34.799><c> of</c><00:01:35.040><c> dogs</c><00:01:35.360><c> to</c><00:01:35.520><c> correctly</c><00:01:35.960><c> identify</c>
+
+00:01:36.510 --> 00:01:36.520 align:start position:0%
+examples of dogs to correctly identify
+ 
+
+00:01:36.520 --> 00:01:38.660 align:start position:0%
+examples of dogs to correctly identify
+lots<00:01:36.759><c> and</c><00:01:36.960><c> lots</c><00:01:37.240><c> more</c>
+
+00:01:38.660 --> 00:01:38.670 align:start position:0%
+lots and lots more
+ 
+
+00:01:38.670 --> 00:01:40.069 align:start position:0%
+lots and lots more
+[Music]
+
+00:01:40.069 --> 00:01:40.079 align:start position:0%
+[Music]
+ 
+
+00:01:40.079 --> 00:01:42.789 align:start position:0%
+[Music]
+dogs<00:01:41.079><c> and</c><00:01:41.200><c> we</c><00:01:41.320><c> do</c><00:01:41.560><c> this</c><00:01:41.759><c> not</c><00:01:41.960><c> by</c><00:01:42.159><c> memorizing</c>
+
+00:01:42.789 --> 00:01:42.799 align:start position:0%
+dogs and we do this not by memorizing
+ 
+
+00:01:42.799 --> 00:01:44.709 align:start position:0%
+dogs and we do this not by memorizing
+everything<00:01:43.159><c> about</c><00:01:43.399><c> the</c><00:01:43.520><c> first</c><00:01:43.759><c> few</c><00:01:43.960><c> dogs</c><00:01:44.240><c> we</c>
+
+00:01:44.709 --> 00:01:44.719 align:start position:0%
+everything about the first few dogs we
+ 
+
+00:01:44.719 --> 00:01:48.109 align:start position:0%
+everything about the first few dogs we
+see<00:01:45.719><c> instead</c><00:01:46.200><c> we</c><00:01:46.360><c> do</c><00:01:46.520><c> something</c><00:01:46.960><c> much</c><00:01:47.159><c> more</c>
+
+00:01:48.109 --> 00:01:48.119 align:start position:0%
+see instead we do something much more
+ 
+
+00:01:48.119 --> 00:01:50.230 align:start position:0%
+see instead we do something much more
+valuable<00:01:49.119><c> we</c><00:01:49.280><c> figure</c><00:01:49.560><c> out</c><00:01:49.759><c> what</c><00:01:49.840><c> we</c><00:01:49.960><c> need</c><00:01:50.079><c> to</c>
+
+00:01:50.230 --> 00:01:50.240 align:start position:0%
+valuable we figure out what we need to
+ 
+
+00:01:50.240 --> 00:01:52.990 align:start position:0%
+valuable we figure out what we need to
+pay<00:01:50.399><c> attention</c><00:01:50.759><c> to</c><00:01:51.040><c> and</c><00:01:51.240><c> ignore</c><00:01:51.840><c> everything</c>
+
+00:01:52.990 --> 00:01:53.000 align:start position:0%
+pay attention to and ignore everything
+ 
+
+00:01:53.000 --> 00:01:55.590 align:start position:0%
+pay attention to and ignore everything
+else<00:01:54.000><c> for</c><00:01:54.200><c> humans</c><00:01:54.600><c> learning</c><00:01:54.960><c> is</c><00:01:55.079><c> a</c><00:01:55.200><c> lot</c><00:01:55.399><c> more</c>
+
+00:01:55.590 --> 00:01:55.600 align:start position:0%
+else for humans learning is a lot more
+ 
+
+00:01:55.600 --> 00:01:57.510 align:start position:0%
+else for humans learning is a lot more
+about<00:01:55.840><c> making</c><00:01:56.200><c> distinctions</c><00:01:57.079><c> between</c><00:01:57.360><c> the</c>
+
+00:01:57.510 --> 00:01:57.520 align:start position:0%
+about making distinctions between the
+ 
+
+00:01:57.520 --> 00:01:58.870 align:start position:0%
+about making distinctions between the
+information<00:01:57.960><c> that</c><00:01:58.119><c> matters</c><00:01:58.600><c> and</c><00:01:58.719><c> the</c>
+
+00:01:58.870 --> 00:01:58.880 align:start position:0%
+information that matters and the
+ 
+
+00:01:58.880 --> 00:02:00.630 align:start position:0%
+information that matters and the
+information<00:01:59.320><c> that</c><00:01:59.479><c> doesn't</c><00:02:00.200><c> than</c><00:02:00.360><c> it</c><00:02:00.479><c> is</c>
+
+00:02:00.630 --> 00:02:00.640 align:start position:0%
+information that doesn't than it is
+ 
+
+00:02:00.640 --> 00:02:02.510 align:start position:0%
+information that doesn't than it is
+about<00:02:00.920><c> retaining</c>
+
+00:02:02.510 --> 00:02:02.520 align:start position:0%
+about retaining
+ 
+
+00:02:02.520 --> 00:02:04.670 align:start position:0%
+about retaining
+information<00:02:03.520><c> learning</c><00:02:03.920><c> is</c><00:02:04.079><c> about</c><00:02:04.320><c> finding</c>
+
+00:02:04.670 --> 00:02:04.680 align:start position:0%
+information learning is about finding
+ 
+
+00:02:04.680 --> 00:02:06.990 align:start position:0%
+information learning is about finding
+meaningful<00:02:05.320><c> patterns</c><00:02:06.200><c> about</c><00:02:06.479><c> remembering</c>
+
+00:02:06.990 --> 00:02:07.000 align:start position:0%
+meaningful patterns about remembering
+ 
+
+00:02:07.000 --> 00:02:09.589 align:start position:0%
+meaningful patterns about remembering
+what<00:02:07.159><c> matters</c><00:02:07.479><c> and</c><00:02:07.680><c> ignoring</c><00:02:08.239><c> what</c>
+
+00:02:09.589 --> 00:02:09.599 align:start position:0%
+what matters and ignoring what
+ 
+
+00:02:09.599 --> 00:02:11.910 align:start position:0%
+what matters and ignoring what
+doesn't<00:02:10.599><c> of</c><00:02:10.759><c> course</c><00:02:11.080><c> this</c><00:02:11.239><c> approach</c><00:02:11.560><c> isn't</c>
+
+00:02:11.910 --> 00:02:11.920 align:start position:0%
+doesn't of course this approach isn't
+ 
+
+00:02:11.920 --> 00:02:14.190 align:start position:0%
+doesn't of course this approach isn't
+perfect<00:02:12.720><c> we</c><00:02:12.840><c> don't</c><00:02:13.080><c> always</c><00:02:13.319><c> get</c><00:02:13.480><c> it</c><00:02:13.680><c> right</c><00:02:14.040><c> and</c>
+
+00:02:14.190 --> 00:02:14.200 align:start position:0%
+perfect we don't always get it right and
+ 
+
+00:02:14.200 --> 00:02:16.270 align:start position:0%
+perfect we don't always get it right and
+ignoring<00:02:14.640><c> information</c><00:02:15.280><c> requires</c><00:02:15.720><c> us</c><00:02:15.920><c> to</c><00:02:16.080><c> make</c>
+
+00:02:16.270 --> 00:02:16.280 align:start position:0%
+ignoring information requires us to make
+ 
+
+00:02:16.280 --> 00:02:17.790 align:start position:0%
+ignoring information requires us to make
+the<00:02:16.480><c> assumption</c><00:02:16.920><c> that</c><00:02:17.120><c> many</c><00:02:17.319><c> of</c><00:02:17.440><c> the</c><00:02:17.560><c> things</c>
+
+00:02:17.790 --> 00:02:17.800 align:start position:0%
+the assumption that many of the things
+ 
+
+00:02:17.800 --> 00:02:20.630 align:start position:0%
+the assumption that many of the things
+we<00:02:17.959><c> could</c><00:02:18.239><c> pay</c><00:02:18.400><c> attention</c><00:02:18.720><c> to</c><00:02:19.120><c> just</c><00:02:19.280><c> don't</c>
+
+00:02:20.630 --> 00:02:20.640 align:start position:0%
+we could pay attention to just don't
+ 
+
+00:02:20.640 --> 00:02:23.229 align:start position:0%
+we could pay attention to just don't
+matter<00:02:21.640><c> now</c><00:02:21.959><c> here's</c><00:02:22.239><c> where</c><00:02:22.360><c> it</c><00:02:22.480><c> gets</c>
+
+00:02:23.229 --> 00:02:23.239 align:start position:0%
+matter now here's where it gets
+ 
+
+00:02:23.239 --> 00:02:25.550 align:start position:0%
+matter now here's where it gets
+interesting<00:02:24.239><c> these</c><00:02:24.440><c> shortcomings</c><00:02:25.120><c> of</c><00:02:25.280><c> human</c>
+
+00:02:25.550 --> 00:02:25.560 align:start position:0%
+interesting these shortcomings of human
+ 
+
+00:02:25.560 --> 00:02:28.110 align:start position:0%
+interesting these shortcomings of human
+learning<00:02:26.519><c> not</c><00:02:26.760><c> always</c><00:02:27.000><c> getting</c><00:02:27.239><c> it</c><00:02:27.480><c> right</c>
+
+00:02:28.110 --> 00:02:28.120 align:start position:0%
+learning not always getting it right
+ 
+
+00:02:28.120 --> 00:02:30.430 align:start position:0%
+learning not always getting it right
+assuming<00:02:28.519><c> that</c><00:02:28.640><c> we</c><00:02:28.760><c> can</c><00:02:28.879><c> just</c><00:02:29.040><c> ignore</c><00:02:29.440><c> stuff</c>
+
+00:02:30.430 --> 00:02:30.440 align:start position:0%
+assuming that we can just ignore stuff
+ 
+
+00:02:30.440 --> 00:02:32.390 align:start position:0%
+assuming that we can just ignore stuff
+what<00:02:30.599><c> if</c><00:02:30.720><c> these</c><00:02:30.879><c> aren't</c><00:02:31.120><c> shortcomings</c><00:02:31.720><c> at</c><00:02:31.879><c> all</c>
+
+00:02:32.390 --> 00:02:32.400 align:start position:0%
+what if these aren't shortcomings at all
+ 
+
+00:02:32.400 --> 00:02:34.869 align:start position:0%
+what if these aren't shortcomings at all
+but<00:02:32.560><c> the</c><00:02:32.720><c> very</c><00:02:33.040><c> keys</c><00:02:33.400><c> that</c><00:02:33.560><c> make</c><00:02:33.720><c> learning</c>
+
+00:02:34.869 --> 00:02:34.879 align:start position:0%
+but the very keys that make learning
+ 
+
+00:02:34.879 --> 00:02:37.150 align:start position:0%
+but the very keys that make learning
+possible<00:02:35.879><c> what</c><00:02:36.000><c> if</c><00:02:36.160><c> the</c><00:02:36.280><c> only</c><00:02:36.519><c> way</c><00:02:36.640><c> to</c><00:02:36.800><c> program</c>
+
+00:02:37.150 --> 00:02:37.160 align:start position:0%
+possible what if the only way to program
+ 
+
+00:02:37.160 --> 00:02:39.390 align:start position:0%
+possible what if the only way to program
+computers<00:02:37.560><c> to</c><00:02:37.720><c> learn</c><00:02:38.120><c> is</c><00:02:38.239><c> to</c><00:02:38.560><c> program</c><00:02:39.040><c> in</c>
+
+00:02:39.390 --> 00:02:39.400 align:start position:0%
+computers to learn is to program in
+ 
+
+00:02:39.400 --> 00:02:42.190 align:start position:0%
+computers to learn is to program in
+these<00:02:39.599><c> human-like</c><00:02:40.120><c> assumptions</c><00:02:40.599><c> about</c><00:02:40.840><c> the</c>
+
+00:02:42.190 --> 00:02:42.200 align:start position:0%
+these human-like assumptions about the
+ 
+
+00:02:42.200 --> 00:02:44.589 align:start position:0%
+these human-like assumptions about the
+world<00:02:43.200><c> could</c><00:02:43.400><c> making</c><00:02:43.720><c> assumptions</c><00:02:44.319><c> actually</c>
+
+00:02:44.589 --> 00:02:44.599 align:start position:0%
+world could making assumptions actually
+ 
+
+00:02:44.599 --> 00:02:45.990 align:start position:0%
+world could making assumptions actually
+help<00:02:44.800><c> us</c>
+
+00:02:45.990 --> 00:02:46.000 align:start position:0%
+help us
+ 
+
+00:02:46.000 --> 00:02:48.509 align:start position:0%
+help us
+learn<00:02:47.000><c> let's</c><00:02:47.200><c> go</c><00:02:47.400><c> back</c><00:02:47.519><c> to</c><00:02:47.680><c> our</c><00:02:47.840><c> toy</c><00:02:48.120><c> data</c><00:02:48.360><c> for</c>
+
+00:02:48.509 --> 00:02:48.519 align:start position:0%
+learn let's go back to our toy data for
+ 
+
+00:02:48.519 --> 00:02:51.470 align:start position:0%
+learn let's go back to our toy data for
+a<00:02:48.680><c> moment</c><00:02:49.680><c> on</c><00:02:49.840><c> our</c><00:02:50.000><c> toy</c><00:02:50.319><c> data</c><00:02:50.640><c> set</c><00:02:51.040><c> what</c><00:02:51.159><c> if</c><00:02:51.319><c> we</c>
+
+00:02:51.470 --> 00:02:51.480 align:start position:0%
+a moment on our toy data set what if we
+ 
+
+00:02:51.480 --> 00:02:53.509 align:start position:0%
+a moment on our toy data set what if we
+only<00:02:51.760><c> searched</c><00:02:52.120><c> for</c><00:02:52.280><c> rules</c><00:02:52.680><c> that</c><00:02:52.800><c> used</c><00:02:53.159><c> one</c><00:02:53.360><c> of</c>
+
+00:02:53.509 --> 00:02:53.519 align:start position:0%
+only searched for rules that used one of
+ 
+
+00:02:53.519 --> 00:02:55.149 align:start position:0%
+only searched for rules that used one of
+our<00:02:53.680><c> four</c><00:02:54.080><c> x</c>
+
+00:02:55.149 --> 00:02:55.159 align:start position:0%
+our four x
+ 
+
+00:02:55.159 --> 00:02:57.350 align:start position:0%
+our four x
+values<00:02:56.159><c> this</c><00:02:56.319><c> of</c><00:02:56.480><c> course</c><00:02:56.720><c> is</c><00:02:56.840><c> a</c><00:02:57.040><c> big</c>
+
+00:02:57.350 --> 00:02:57.360 align:start position:0%
+values this of course is a big
+ 
+
+00:02:57.360 --> 00:02:59.350 align:start position:0%
+values this of course is a big
+assumption<00:02:58.360><c> we're</c><00:02:58.560><c> saying</c><00:02:58.879><c> that</c><00:02:59.080><c> three</c><00:02:59.239><c> of</c>
+
+00:02:59.350 --> 00:02:59.360 align:start position:0%
+assumption we're saying that three of
+ 
+
+00:02:59.360 --> 00:03:01.309 align:start position:0%
+assumption we're saying that three of
+our<00:02:59.480><c> four</c><00:02:59.879><c> X</c><00:03:00.080><c> values</c><00:03:00.480><c> don't</c>
+
+00:03:01.309 --> 00:03:01.319 align:start position:0%
+our four X values don't
+ 
+
+00:03:01.319 --> 00:03:04.350 align:start position:0%
+our four X values don't
+matter<00:03:02.319><c> we</c><00:03:02.480><c> could</c><00:03:02.640><c> certainly</c><00:03:03.040><c> be</c><00:03:03.280><c> wrong</c><00:03:04.239><c> but</c>
+
+00:03:04.350 --> 00:03:04.360 align:start position:0%
+matter we could certainly be wrong but
+ 
+
+00:03:04.360 --> 00:03:06.070 align:start position:0%
+matter we could certainly be wrong but
+in<00:03:04.480><c> the</c><00:03:04.680><c> spirit</c><00:03:04.920><c> of</c><00:03:05.080><c> human</c><00:03:05.360><c> learning</c><00:03:05.840><c> let's</c>
+
+00:03:06.070 --> 00:03:06.080 align:start position:0%
+in the spirit of human learning let's
+ 
+
+00:03:06.080 --> 00:03:07.509 align:start position:0%
+in the spirit of human learning let's
+press<00:03:06.280><c> on</c><00:03:06.519><c> and</c><00:03:06.640><c> see</c><00:03:06.799><c> if</c><00:03:06.920><c> there's</c><00:03:07.120><c> anything</c><00:03:07.400><c> to</c>
+
+00:03:07.509 --> 00:03:07.519 align:start position:0%
+press on and see if there's anything to
+ 
+
+00:03:07.519 --> 00:03:08.350 align:start position:0%
+press on and see if there's anything to
+be
+
+00:03:08.350 --> 00:03:08.360 align:start position:0%
+be
+ 
+
+00:03:08.360 --> 00:03:10.710 align:start position:0%
+be
+gained<00:03:09.360><c> let's</c><00:03:09.640><c> consider</c><00:03:10.040><c> how</c><00:03:10.200><c> many</c><00:03:10.400><c> of</c><00:03:10.560><c> these</c>
+
+00:03:10.710 --> 00:03:10.720 align:start position:0%
+gained let's consider how many of these
+ 
+
+00:03:10.720 --> 00:03:11.670 align:start position:0%
+gained let's consider how many of these
+rules
+
+00:03:11.670 --> 00:03:11.680 align:start position:0%
+rules
+ 
+
+00:03:11.680 --> 00:03:14.550 align:start position:0%
+rules
+exist<00:03:12.680><c> we</c><00:03:12.799><c> could</c><00:03:13.000><c> choose</c><00:03:13.400><c> any</c><00:03:13.599><c> of</c><00:03:13.720><c> our</c><00:03:13.920><c> four</c><00:03:14.280><c> x</c>
+
+00:03:14.550 --> 00:03:14.560 align:start position:0%
+exist we could choose any of our four x
+ 
+
+00:03:14.560 --> 00:03:16.589 align:start position:0%
+exist we could choose any of our four x
+values<00:03:14.879><c> to</c><00:03:15.000><c> be</c><00:03:15.159><c> the</c><00:03:15.280><c> one</c><00:03:15.440><c> that</c><00:03:15.560><c> matters</c><00:03:16.360><c> and</c><00:03:16.480><c> we</c>
+
+00:03:16.589 --> 00:03:16.599 align:start position:0%
+values to be the one that matters and we
+ 
+
+00:03:16.599 --> 00:03:17.949 align:start position:0%
+values to be the one that matters and we
+could<00:03:16.760><c> say</c><00:03:16.959><c> that</c><00:03:17.040><c> an</c><00:03:17.159><c> x</c><00:03:17.400><c> value</c><00:03:17.640><c> of</c><00:03:17.760><c> one</c>
+
+00:03:17.949 --> 00:03:17.959 align:start position:0%
+could say that an x value of one
+ 
+
+00:03:17.959 --> 00:03:20.550 align:start position:0%
+could say that an x value of one
+indicates<00:03:18.360><c> a</c><00:03:18.599><c> positive</c><00:03:19.000><c> or</c><00:03:19.239><c> negative</c>
+
+00:03:20.550 --> 00:03:20.560 align:start position:0%
+indicates a positive or negative
+ 
+
+00:03:20.560 --> 00:03:23.030 align:start position:0%
+indicates a positive or negative
+example<00:03:21.560><c> this</c><00:03:21.720><c> makes</c><00:03:21.959><c> for</c><00:03:22.120><c> a</c><00:03:22.239><c> total</c><00:03:22.519><c> of</c><00:03:22.720><c> eight</c>
+
+00:03:23.030 --> 00:03:23.040 align:start position:0%
+example this makes for a total of eight
+ 
+
+00:03:23.040 --> 00:03:25.710 align:start position:0%
+example this makes for a total of eight
+rules<00:03:24.040><c> and</c><00:03:24.159><c> as</c><00:03:24.280><c> we</c><00:03:24.360><c> saw</c><00:03:24.640><c> back</c><00:03:24.799><c> in</c><00:03:24.959><c> part</c><00:03:25.159><c> six</c><00:03:25.599><c> one</c>
+
+00:03:25.710 --> 00:03:25.720 align:start position:0%
+rules and as we saw back in part six one
+ 
+
+00:03:25.720 --> 00:03:27.990 align:start position:0%
+rules and as we saw back in part six one
+of<00:03:25.879><c> these</c><00:03:26.040><c> rules</c><00:03:26.360><c> we</c><00:03:26.480><c> called</c><00:03:26.680><c> it</c><00:03:26.799><c> G1</c><00:03:27.680><c> does</c>
+
+00:03:27.990 --> 00:03:28.000 align:start position:0%
+of these rules we called it G1 does
+ 
+
+00:03:28.000 --> 00:03:30.550 align:start position:0%
+of these rules we called it G1 does
+perfectly<00:03:28.400><c> match</c><00:03:28.599><c> our</c><00:03:28.799><c> data</c>
+
+00:03:30.550 --> 00:03:30.560 align:start position:0%
+perfectly match our data
+ 
+
+00:03:30.560 --> 00:03:33.670 align:start position:0%
+perfectly match our data
+now<00:03:30.959><c> have</c><00:03:31.120><c> we</c><00:03:31.319><c> gained</c><00:03:32.000><c> anything</c><00:03:33.000><c> after</c><00:03:33.239><c> all</c><00:03:33.480><c> we</c>
+
+00:03:33.670 --> 00:03:33.680 align:start position:0%
+now have we gained anything after all we
+ 
+
+00:03:33.680 --> 00:03:35.670 align:start position:0%
+now have we gained anything after all we
+already<00:03:34.000><c> knew</c><00:03:34.319><c> about</c><00:03:34.599><c> this</c><00:03:34.760><c> rule</c><00:03:35.120><c> like</c><00:03:35.360><c> three</c>
+
+00:03:35.670 --> 00:03:35.680 align:start position:0%
+already knew about this rule like three
+ 
+
+00:03:35.680 --> 00:03:38.789 align:start position:0%
+already knew about this rule like three
+episodes<00:03:36.560><c> ago</c><00:03:37.560><c> is</c><00:03:37.799><c> this</c><00:03:37.959><c> rule</c><00:03:38.200><c> of</c><00:03:38.360><c> any</c><00:03:38.519><c> more</c>
+
+00:03:38.789 --> 00:03:38.799 align:start position:0%
+episodes ago is this rule of any more
+ 
+
+00:03:38.799 --> 00:03:40.309 align:start position:0%
+episodes ago is this rule of any more
+value<00:03:39.159><c> than</c><00:03:39.280><c> a</c><00:03:39.400><c> rule</c><00:03:39.640><c> like</c>
+
+00:03:40.309 --> 00:03:40.319 align:start position:0%
+value than a rule like
+ 
+
+00:03:40.319 --> 00:03:43.110 align:start position:0%
+value than a rule like
+G4<00:03:41.319><c> after</c><00:03:41.560><c> all</c><00:03:41.840><c> they</c><00:03:42.080><c> both</c><00:03:42.400><c> perfectly</c><00:03:42.760><c> fit</c><00:03:42.959><c> our</c>
+
+00:03:43.110 --> 00:03:43.120 align:start position:0%
+G4 after all they both perfectly fit our
+ 
+
+00:03:43.120 --> 00:03:44.910 align:start position:0%
+G4 after all they both perfectly fit our
+training
+
+00:03:44.910 --> 00:03:44.920 align:start position:0%
+training
+ 
+
+00:03:44.920 --> 00:03:47.270 align:start position:0%
+training
+data<00:03:45.920><c> however</c><00:03:46.200><c> as</c><00:03:46.319><c> we</c><00:03:46.439><c> figured</c><00:03:46.760><c> out</c><00:03:46.959><c> back</c><00:03:47.080><c> in</c>
+
+00:03:47.270 --> 00:03:47.280 align:start position:0%
+data however as we figured out back in
+ 
+
+00:03:47.280 --> 00:03:49.229 align:start position:0%
+data however as we figured out back in
+part<00:03:47.599><c> five</c><00:03:48.040><c> learning</c><00:03:48.400><c> is</c><00:03:48.560><c> about</c><00:03:48.840><c> more</c><00:03:49.040><c> than</c>
+
+00:03:49.229 --> 00:03:49.239 align:start position:0%
+part five learning is about more than
+ 
+
+00:03:49.239 --> 00:03:52.229 align:start position:0%
+part five learning is about more than
+just<00:03:49.400><c> fitting</c><00:03:49.760><c> the</c><00:03:49.879><c> training</c><00:03:50.799><c> data</c><00:03:51.799><c> learning</c>
+
+00:03:52.229 --> 00:03:52.239 align:start position:0%
+just fitting the training data learning
+ 
+
+00:03:52.239 --> 00:03:54.190 align:start position:0%
+just fitting the training data learning
+is<00:03:52.439><c> really</c><00:03:52.720><c> about</c>
+
+00:03:54.190 --> 00:03:54.200 align:start position:0%
+is really about
+ 
+
+00:03:54.200 --> 00:03:56.390 align:start position:0%
+is really about
+generalizing<00:03:55.200><c> do</c><00:03:55.360><c> we</c><00:03:55.560><c> have</c><00:03:55.760><c> any</c><00:03:55.959><c> reason</c><00:03:56.200><c> to</c>
+
+00:03:56.390 --> 00:03:56.400 align:start position:0%
+generalizing do we have any reason to
+ 
+
+00:03:56.400 --> 00:03:58.630 align:start position:0%
+generalizing do we have any reason to
+believe<00:03:56.760><c> that</c><00:03:56.920><c> G1</c><00:03:57.439><c> will</c><00:03:57.680><c> better</c><00:03:58.040><c> generalize</c>
+
+00:03:58.630 --> 00:03:58.640 align:start position:0%
+believe that G1 will better generalize
+ 
+
+00:03:58.640 --> 00:04:00.830 align:start position:0%
+believe that G1 will better generalize
+than<00:03:58.799><c> G4</c>
+
+00:04:00.830 --> 00:04:00.840 align:start position:0%
+than G4
+ 
+
+00:04:00.840 --> 00:04:02.830 align:start position:0%
+than G4
+remarkably<00:04:01.480><c> it</c><00:04:01.599><c> turns</c><00:04:01.920><c> out</c><00:04:02.120><c> that</c><00:04:02.280><c> there</c><00:04:02.480><c> is</c>
+
+00:04:02.830 --> 00:04:02.840 align:start position:0%
+remarkably it turns out that there is
+ 
+
+00:04:02.840 --> 00:04:04.990 align:start position:0%
+remarkably it turns out that there is
+strong<00:04:03.079><c> evidence</c><00:04:03.519><c> that</c><00:04:03.640><c> G1</c><00:04:04.120><c> will</c><00:04:04.280><c> generalize</c>
+
+00:04:04.990 --> 00:04:05.000 align:start position:0%
+strong evidence that G1 will generalize
+ 
+
+00:04:05.000 --> 00:04:07.350 align:start position:0%
+strong evidence that G1 will generalize
+much<00:04:05.239><c> better</c><00:04:05.480><c> than</c><00:04:05.640><c> G4</c><00:04:06.640><c> but</c><00:04:06.799><c> for</c><00:04:06.959><c> this</c><00:04:07.079><c> to</c><00:04:07.200><c> be</c>
+
+00:04:07.350 --> 00:04:07.360 align:start position:0%
+much better than G4 but for this to be
+ 
+
+00:04:07.360 --> 00:04:09.869 align:start position:0%
+much better than G4 but for this to be
+the<00:04:07.480><c> case</c><00:04:07.799><c> we</c><00:04:07.959><c> must</c><00:04:08.159><c> make</c><00:04:08.439><c> one</c><00:04:08.640><c> more</c>
+
+00:04:09.869 --> 00:04:09.879 align:start position:0%
+the case we must make one more
+ 
+
+00:04:09.879 --> 00:04:12.069 align:start position:0%
+the case we must make one more
+assumption<00:04:10.879><c> the</c><00:04:11.040><c> final</c><00:04:11.400><c> assumption</c><00:04:11.799><c> we</c><00:04:11.920><c> need</c>
+
+00:04:12.069 --> 00:04:12.079 align:start position:0%
+assumption the final assumption we need
+ 
+
+00:04:12.079 --> 00:04:13.990 align:start position:0%
+assumption the final assumption we need
+to<00:04:12.280><c> make</c><00:04:12.560><c> here</c><00:04:12.879><c> is</c><00:04:13.040><c> that</c><00:04:13.159><c> our</c><00:04:13.319><c> training</c><00:04:13.720><c> data</c>
+
+00:04:13.990 --> 00:04:14.000 align:start position:0%
+to make here is that our training data
+ 
+
+00:04:14.000 --> 00:04:16.150 align:start position:0%
+to make here is that our training data
+has<00:04:14.120><c> been</c><00:04:14.360><c> randomly</c><00:04:14.920><c> sampled</c><00:04:15.920><c> that</c><00:04:16.040><c> our</c>
+
+00:04:16.150 --> 00:04:16.160 align:start position:0%
+has been randomly sampled that our
+ 
+
+00:04:16.160 --> 00:04:17.710 align:start position:0%
+has been randomly sampled that our
+training<00:04:16.560><c> data</c><00:04:16.840><c> is</c><00:04:17.040><c> statistically</c>
+
+00:04:17.710 --> 00:04:17.720 align:start position:0%
+training data is statistically
+ 
+
+00:04:17.720 --> 00:04:20.670 align:start position:0%
+training data is statistically
+representative<00:04:18.320><c> of</c><00:04:18.440><c> our</c><00:04:18.680><c> data</c><00:04:18.919><c> at</c><00:04:19.560><c> large</c><00:04:20.560><c> this</c>
+
+00:04:20.670 --> 00:04:20.680 align:start position:0%
+representative of our data at large this
+ 
+
+00:04:20.680 --> 00:04:22.310 align:start position:0%
+representative of our data at large this
+shouldn't<00:04:21.000><c> seem</c><00:04:21.280><c> like</c><00:04:21.479><c> too</c><00:04:21.680><c> onerous</c><00:04:22.160><c> a</c>
+
+00:04:22.310 --> 00:04:22.320 align:start position:0%
+shouldn't seem like too onerous a
+ 
+
+00:04:22.320 --> 00:04:24.670 align:start position:0%
+shouldn't seem like too onerous a
+constraint<00:04:22.680><c> to</c><00:04:22.840><c> put</c><00:04:22.960><c> on</c><00:04:23.160><c> learning</c><00:04:24.160><c> after</c><00:04:24.400><c> all</c>
+
+00:04:24.670 --> 00:04:24.680 align:start position:0%
+constraint to put on learning after all
+ 
+
+00:04:24.680 --> 00:04:26.350 align:start position:0%
+constraint to put on learning after all
+we<00:04:24.800><c> wouldn't</c><00:04:25.160><c> expect</c><00:04:25.440><c> a</c><00:04:25.560><c> learner</c><00:04:26.000><c> that</c><00:04:26.120><c> only</c>
+
+00:04:26.350 --> 00:04:26.360 align:start position:0%
+we wouldn't expect a learner that only
+ 
+
+00:04:26.360 --> 00:04:28.350 align:start position:0%
+we wouldn't expect a learner that only
+ever<00:04:26.560><c> saw</c><00:04:26.960><c> thumbs</c><00:04:27.400><c> to</c><00:04:27.560><c> identify</c><00:04:28.040><c> index</c>
+
+00:04:28.350 --> 00:04:28.360 align:start position:0%
+ever saw thumbs to identify index
+ 
+
+00:04:28.360 --> 00:04:31.189 align:start position:0%
+ever saw thumbs to identify index
+fingers<00:04:28.800><c> well</c>
+
+00:04:31.189 --> 00:04:31.199 align:start position:0%
+fingers well
+ 
+
+00:04:31.199 --> 00:04:32.830 align:start position:0%
+fingers well
+now<00:04:31.520><c> let's</c><00:04:31.759><c> consider</c><00:04:32.160><c> how</c><00:04:32.320><c> this</c><00:04:32.479><c> final</c>
+
+00:04:32.830 --> 00:04:32.840 align:start position:0%
+now let's consider how this final
+ 
+
+00:04:32.840 --> 00:04:35.469 align:start position:0%
+now let's consider how this final
+assumption<00:04:33.320><c> might</c><00:04:33.520><c> help</c><00:04:33.720><c> us</c><00:04:34.120><c> learn</c><00:04:35.120><c> how</c><00:04:35.280><c> will</c>
+
+00:04:35.469 --> 00:04:35.479 align:start position:0%
+assumption might help us learn how will
+ 
+
+00:04:35.479 --> 00:04:36.990 align:start position:0%
+assumption might help us learn how will
+G1
+
+00:04:36.990 --> 00:04:37.000 align:start position:0%
+G1
+ 
+
+00:04:37.000 --> 00:04:39.390 align:start position:0%
+G1
+generalize<00:04:38.000><c> we</c><00:04:38.199><c> haven't</c><00:04:38.520><c> assigned</c><00:04:38.880><c> labels</c><00:04:39.240><c> to</c>
+
+00:04:39.390 --> 00:04:39.400 align:start position:0%
+generalize we haven't assigned labels to
+ 
+
+00:04:39.400 --> 00:04:41.830 align:start position:0%
+generalize we haven't assigned labels to
+the<00:04:39.560><c> rest</c><00:04:39.680><c> of</c><00:04:39.840><c> our</c><00:04:40.000><c> toy</c><00:04:40.320><c> data</c><00:04:40.680><c> just</c><00:04:40.960><c> yet</c><00:04:41.560><c> but</c><00:04:41.680><c> we</c>
+
+00:04:41.830 --> 00:04:41.840 align:start position:0%
+the rest of our toy data just yet but we
+ 
+
+00:04:41.840 --> 00:04:43.390 align:start position:0%
+the rest of our toy data just yet but we
+do<00:04:42.039><c> know</c><00:04:42.240><c> that</c><00:04:42.400><c> the</c><00:04:42.520><c> types</c><00:04:42.759><c> of</c><00:04:42.880><c> outcomes</c><00:04:43.240><c> we're</c>
+
+00:04:43.390 --> 00:04:43.400 align:start position:0%
+do know that the types of outcomes we're
+ 
+
+00:04:43.400 --> 00:04:46.590 align:start position:0%
+do know that the types of outcomes we're
+trying<00:04:43.680><c> to</c><00:04:43.880><c> avoid</c><00:04:44.240><c> look</c><00:04:44.520><c> something</c><00:04:44.880><c> like</c><00:04:45.600><c> this</c>
+
+00:04:46.590 --> 00:04:46.600 align:start position:0%
+trying to avoid look something like this
+ 
+
+00:04:46.600 --> 00:04:48.830 align:start position:0%
+trying to avoid look something like this
+cases<00:04:46.919><c> where</c><00:04:47.080><c> we</c><00:04:47.199><c> do</c><00:04:47.440><c> very</c><00:04:47.680><c> well</c><00:04:47.919><c> in</c><00:04:48.199><c> Sample</c>
+
+00:04:48.830 --> 00:04:48.840 align:start position:0%
+cases where we do very well in Sample
+ 
+
+00:04:48.840 --> 00:04:51.990 align:start position:0%
+cases where we do very well in Sample
+and<00:04:49.080><c> terribly</c><00:04:49.560><c> out</c><00:04:49.720><c> of</c><00:04:50.320><c> sample</c><00:04:51.320><c> bad</c><00:04:51.560><c> outcomes</c>
+
+00:04:51.990 --> 00:04:52.000 align:start position:0%
+and terribly out of sample bad outcomes
+ 
+
+00:04:52.000 --> 00:04:54.029 align:start position:0%
+and terribly out of sample bad outcomes
+like<00:04:52.199><c> this</c><00:04:52.320><c> are</c><00:04:52.560><c> certainly</c><00:04:53.160><c> possible</c><00:04:53.919><c> but</c>
+
+00:04:54.029 --> 00:04:54.039 align:start position:0%
+like this are certainly possible but
+ 
+
+00:04:54.039 --> 00:04:55.950 align:start position:0%
+like this are certainly possible but
+using<00:04:54.320><c> our</c><00:04:54.520><c> random</c><00:04:54.840><c> sampling</c><00:04:55.320><c> assumption</c><00:04:55.880><c> we</c>
+
+00:04:55.950 --> 00:04:55.960 align:start position:0%
+using our random sampling assumption we
+ 
+
+00:04:55.960 --> 00:04:57.550 align:start position:0%
+using our random sampling assumption we
+can<00:04:56.120><c> show</c><00:04:56.400><c> that</c><00:04:56.560><c> these</c><00:04:56.720><c> outcomes</c><00:04:57.080><c> are</c><00:04:57.240><c> by</c><00:04:57.400><c> no</c>
+
+00:04:57.550 --> 00:04:57.560 align:start position:0%
+can show that these outcomes are by no
+ 
+
+00:04:57.560 --> 00:04:59.790 align:start position:0%
+can show that these outcomes are by no
+means<00:04:58.080><c> probable</c>
+
+00:04:59.790 --> 00:04:59.800 align:start position:0%
+means probable
+ 
+
+00:04:59.800 --> 00:05:01.189 align:start position:0%
+means probable
+a<00:04:59.960><c> nice</c><00:05:00.160><c> way</c><00:05:00.280><c> to</c><00:05:00.440><c> think</c><00:05:00.600><c> about</c><00:05:00.840><c> random</c>
+
+00:05:01.189 --> 00:05:01.199 align:start position:0%
+a nice way to think about random
+ 
+
+00:05:01.199 --> 00:05:03.270 align:start position:0%
+a nice way to think about random
+sampling<00:05:01.800><c> is</c><00:05:01.960><c> as</c><00:05:02.160><c> drawing</c><00:05:02.639><c> objects</c><00:05:03.000><c> from</c><00:05:03.160><c> a</c>
+
+00:05:03.270 --> 00:05:03.280 align:start position:0%
+sampling is as drawing objects from a
+ 
+
+00:05:03.280 --> 00:05:06.150 align:start position:0%
+sampling is as drawing objects from a
+well<00:05:03.520><c> mixed</c><00:05:04.280><c> container</c><00:05:05.280><c> we</c><00:05:05.400><c> can</c><00:05:05.639><c> simulate</c>
+
+00:05:06.150 --> 00:05:06.160 align:start position:0%
+well mixed container we can simulate
+ 
+
+00:05:06.160 --> 00:05:07.870 align:start position:0%
+well mixed container we can simulate
+selecting<00:05:06.520><c> our</c><00:05:06.680><c> training</c><00:05:07.000><c> set</c><00:05:07.280><c> by</c><00:05:07.440><c> randomly</c>
+
+00:05:07.870 --> 00:05:07.880 align:start position:0%
+selecting our training set by randomly
+ 
+
+00:05:07.880 --> 00:05:13.230 align:start position:0%
+selecting our training set by randomly
+drawing<00:05:08.240><c> examples</c><00:05:08.680><c> from</c><00:05:08.800><c> a</c>
+
+00:05:13.230 --> 00:05:13.240 align:start position:0%
+ 
+ 
+
+00:05:13.240 --> 00:05:15.830 align:start position:0%
+ 
+bag<00:05:14.240><c> after</c><00:05:14.479><c> drawing</c><00:05:14.800><c> a</c><00:05:14.919><c> few</c><00:05:15.120><c> sets</c><00:05:15.320><c> of</c><00:05:15.440><c> training</c>
+
+00:05:15.830 --> 00:05:15.840 align:start position:0%
+bag after drawing a few sets of training
+ 
+
+00:05:15.840 --> 00:05:17.830 align:start position:0%
+bag after drawing a few sets of training
+data<00:05:16.360><c> it</c><00:05:16.479><c> seems</c><00:05:16.759><c> that</c><00:05:16.960><c> the</c><00:05:17.080><c> situation</c><00:05:17.520><c> we</c><00:05:17.639><c> were</c>
+
+00:05:17.830 --> 00:05:17.840 align:start position:0%
+data it seems that the situation we were
+ 
+
+00:05:17.840 --> 00:05:19.790 align:start position:0%
+data it seems that the situation we were
+concerned<00:05:18.240><c> about</c><00:05:18.919><c> perfectly</c><00:05:19.319><c> matching</c><00:05:19.680><c> the</c>
+
+00:05:19.790 --> 00:05:19.800 align:start position:0%
+concerned about perfectly matching the
+ 
+
+00:05:19.800 --> 00:05:21.430 align:start position:0%
+concerned about perfectly matching the
+training<00:05:20.080><c> set</c><00:05:20.319><c> and</c><00:05:20.520><c> completely</c><00:05:21.000><c> missing</c>
+
+00:05:21.430 --> 00:05:21.440 align:start position:0%
+training set and completely missing
+ 
+
+00:05:21.440 --> 00:05:23.150 align:start position:0%
+training set and completely missing
+everything<00:05:21.759><c> outside</c><00:05:22.160><c> the</c><00:05:22.280><c> training</c><00:05:22.600><c> set</c><00:05:22.919><c> is</c>
+
+00:05:23.150 --> 00:05:23.160 align:start position:0%
+everything outside the training set is
+ 
+
+00:05:23.160 --> 00:05:25.110 align:start position:0%
+everything outside the training set is
+actually<00:05:23.680><c> pretty</c>
+
+00:05:25.110 --> 00:05:25.120 align:start position:0%
+actually pretty
+ 
+
+00:05:25.120 --> 00:05:27.590 align:start position:0%
+actually pretty
+unlikely<00:05:26.120><c> thanks</c><00:05:26.360><c> to</c><00:05:26.520><c> our</c><00:05:26.720><c> random</c><00:05:27.039><c> sampling</c>
+
+00:05:27.590 --> 00:05:27.600 align:start position:0%
+unlikely thanks to our random sampling
+ 
+
+00:05:27.600 --> 00:05:29.390 align:start position:0%
+unlikely thanks to our random sampling
+assumption<00:05:28.319><c> we</c><00:05:28.440><c> can</c><00:05:28.680><c> actually</c><00:05:29.000><c> determine</c>
+
+00:05:29.390 --> 00:05:29.400 align:start position:0%
+assumption we can actually determine
+ 
+
+00:05:29.400 --> 00:05:32.950 align:start position:0%
+assumption we can actually determine
+just<00:05:29.800><c> how</c><00:05:29.960><c> unlikely</c><00:05:30.440><c> this</c><00:05:30.639><c> situation</c>
+
+00:05:32.950 --> 00:05:32.960 align:start position:0%
+just how unlikely this situation
+ 
+
+00:05:32.960 --> 00:05:35.870 align:start position:0%
+just how unlikely this situation
+is<00:05:33.960><c> since</c><00:05:34.280><c> five</c><00:05:34.479><c> of</c><00:05:34.600><c> our</c><00:05:34.800><c> 16</c><00:05:35.280><c> examples</c><00:05:35.680><c> are</c>
+
+00:05:35.870 --> 00:05:35.880 align:start position:0%
+is since five of our 16 examples are
+ 
+
+00:05:35.880 --> 00:05:38.230 align:start position:0%
+is since five of our 16 examples are
+correctly<00:05:36.360><c> labeled</c><00:05:37.319><c> the</c><00:05:37.479><c> probability</c><00:05:38.120><c> that</c>
+
+00:05:38.230 --> 00:05:38.240 align:start position:0%
+correctly labeled the probability that
+ 
+
+00:05:38.240 --> 00:05:40.350 align:start position:0%
+correctly labeled the probability that
+our<00:05:38.479><c> first</c><00:05:38.800><c> random</c><00:05:39.199><c> draw</c><00:05:39.560><c> will</c><00:05:39.759><c> result</c><00:05:40.039><c> in</c><00:05:40.160><c> a</c>
+
+00:05:40.350 --> 00:05:40.360 align:start position:0%
+our first random draw will result in a
+ 
+
+00:05:40.360 --> 00:05:43.270 align:start position:0%
+our first random draw will result in a
+correctly<00:05:40.720><c> labeled</c><00:05:41.160><c> example</c><00:05:41.600><c> is</c><00:05:41.840><c> five</c><00:05:42.080><c> out</c><00:05:42.199><c> of</c>
+
+00:05:43.270 --> 00:05:43.280 align:start position:0%
+correctly labeled example is five out of
+ 
+
+00:05:43.280 --> 00:05:45.950 align:start position:0%
+correctly labeled example is five out of
+16<00:05:44.280><c> the</c><00:05:44.479><c> probability</c><00:05:45.039><c> that</c><00:05:45.160><c> our</c><00:05:45.319><c> second</c><00:05:45.680><c> draw</c>
+
+00:05:45.950 --> 00:05:45.960 align:start position:0%
+16 the probability that our second draw
+ 
+
+00:05:45.960 --> 00:05:47.430 align:start position:0%
+16 the probability that our second draw
+will<00:05:46.160><c> result</c><00:05:46.440><c> in</c><00:05:46.560><c> a</c><00:05:46.680><c> correctly</c><00:05:47.039><c> labeled</c>
+
+00:05:47.430 --> 00:05:47.440 align:start position:0%
+will result in a correctly labeled
+ 
+
+00:05:47.440 --> 00:05:51.110 align:start position:0%
+will result in a correctly labeled
+example<00:05:47.880><c> is</c><00:05:48.080><c> then</c><00:05:48.240><c> four</c><00:05:48.600><c> out</c><00:05:48.759><c> of</c><00:05:48.919><c> 15</c><00:05:49.639><c> and</c><00:05:49.800><c> so</c><00:05:50.120><c> on</c>
+
+00:05:51.110 --> 00:05:51.120 align:start position:0%
+example is then four out of 15 and so on
+ 
+
+00:05:51.120 --> 00:05:52.510 align:start position:0%
+example is then four out of 15 and so on
+this<00:05:51.280><c> means</c><00:05:51.560><c> that</c><00:05:51.720><c> the</c><00:05:51.919><c> probability</c><00:05:52.400><c> of</c>
+
+00:05:52.510 --> 00:05:52.520 align:start position:0%
+this means that the probability of
+ 
+
+00:05:52.520 --> 00:05:54.590 align:start position:0%
+this means that the probability of
+drawing<00:05:53.039><c> five</c><00:05:53.360><c> correctly</c><00:05:53.840><c> labeled</c><00:05:54.240><c> examples</c>
+
+00:05:54.590 --> 00:05:54.600 align:start position:0%
+drawing five correctly labeled examples
+ 
+
+00:05:54.600 --> 00:05:57.550 align:start position:0%
+drawing five correctly labeled examples
+in<00:05:54.720><c> a</c><00:05:54.880><c> row</c><00:05:55.199><c> is</c><00:05:55.319><c> only</c>
+
+00:05:57.550 --> 00:05:57.560 align:start position:0%
+in a row is only
+ 
+
+00:05:57.560 --> 00:06:00.070 align:start position:0%
+in a row is only
+0.2%<00:05:58.560><c> this</c><00:05:58.759><c> outcome</c><00:05:59.160><c> will</c><00:05:59.319><c> only</c><00:05:59.759><c> occur</c>
+
+00:06:00.070 --> 00:06:00.080 align:start position:0%
+0.2% this outcome will only occur
+ 
+
+00:06:00.080 --> 00:06:03.230 align:start position:0%
+0.2% this outcome will only occur
+roughly<00:06:00.400><c> two</c><00:06:00.720><c> times</c><00:06:01.080><c> in</c><00:06:01.280><c> every</c><00:06:01.520><c> 10,000</c>
+
+00:06:03.230 --> 00:06:03.240 align:start position:0%
+roughly two times in every 10,000
+ 
+
+00:06:03.240 --> 00:06:05.629 align:start position:0%
+roughly two times in every 10,000
+samples<00:06:04.240><c> this</c><00:06:04.319><c> would</c><00:06:04.479><c> be</c><00:06:04.680><c> great</c><00:06:04.919><c> news</c><00:06:05.400><c> if</c><00:06:05.520><c> it</c>
+
+00:06:05.629 --> 00:06:05.639 align:start position:0%
+samples this would be great news if it
+ 
+
+00:06:05.639 --> 00:06:09.589 align:start position:0%
+samples this would be great news if it
+were<00:06:05.880><c> true</c><00:06:06.680><c> but</c><00:06:06.840><c> it's</c><00:06:07.039><c> not</c><00:06:07.960><c> here's</c><00:06:08.400><c> why</c><00:06:09.319><c> our</c>
+
+00:06:09.589 --> 00:06:09.599 align:start position:0%
+were true but it's not here's why our
+ 
+
+00:06:09.599 --> 00:06:11.670 align:start position:0%
+were true but it's not here's why our
+random<00:06:09.960><c> sampling</c><00:06:10.560><c> experiment</c><00:06:11.160><c> assumed</c><00:06:11.560><c> that</c>
+
+00:06:11.670 --> 00:06:11.680 align:start position:0%
+random sampling experiment assumed that
+ 
+
+00:06:11.680 --> 00:06:14.990 align:start position:0%
+random sampling experiment assumed that
+our<00:06:11.840><c> rule</c><00:06:12.160><c> G1</c><00:06:12.680><c> was</c><00:06:12.880><c> fixed</c><00:06:13.639><c> when</c><00:06:13.880><c> really</c><00:06:14.160><c> it</c>
+
+00:06:14.990 --> 00:06:15.000 align:start position:0%
+our rule G1 was fixed when really it
+ 
+
+00:06:15.000 --> 00:06:17.790 align:start position:0%
+our rule G1 was fixed when really it
+wasn't<00:06:16.000><c> we</c><00:06:16.160><c> didn't</c><00:06:16.400><c> choose</c><00:06:16.639><c> our</c><00:06:16.800><c> rule</c><00:06:17.080><c> G1</c><00:06:17.639><c> and</c>
+
+00:06:17.790 --> 00:06:17.800 align:start position:0%
+wasn't we didn't choose our rule G1 and
+ 
+
+00:06:17.800 --> 00:06:19.950 align:start position:0%
+wasn't we didn't choose our rule G1 and
+then<00:06:17.960><c> sample</c><00:06:18.360><c> our</c><00:06:18.560><c> data</c><00:06:19.120><c> we</c><00:06:19.319><c> actually</c><00:06:19.599><c> did</c><00:06:19.800><c> the</c>
+
+00:06:19.950 --> 00:06:19.960 align:start position:0%
+then sample our data we actually did the
+ 
+
+00:06:19.960 --> 00:06:22.430 align:start position:0%
+then sample our data we actually did the
+reverse<00:06:20.800><c> we</c><00:06:20.919><c> sampled</c><00:06:21.360><c> our</c><00:06:21.560><c> data</c><00:06:22.199><c> and</c><00:06:22.319><c> then</c>
+
+00:06:22.430 --> 00:06:22.440 align:start position:0%
+reverse we sampled our data and then
+ 
+
+00:06:22.440 --> 00:06:24.589 align:start position:0%
+reverse we sampled our data and then
+chose<00:06:22.800><c> G1</c><00:06:23.160><c> to</c><00:06:23.240><c> be</c><00:06:23.400><c> our</c><00:06:23.599><c> rule</c><00:06:24.039><c> based</c><00:06:24.240><c> on</c><00:06:24.400><c> its</c>
+
+00:06:24.589 --> 00:06:24.599 align:start position:0%
+chose G1 to be our rule based on its
+ 
+
+00:06:24.599 --> 00:06:26.270 align:start position:0%
+chose G1 to be our rule based on its
+performance<00:06:25.199><c> on</c><00:06:25.400><c> our</c>
+
+00:06:26.270 --> 00:06:26.280 align:start position:0%
+performance on our
+ 
+
+00:06:26.280 --> 00:06:28.510 align:start position:0%
+performance on our
+data<00:06:27.280><c> this</c><00:06:27.440><c> may</c><00:06:27.639><c> seem</c><00:06:27.880><c> like</c><00:06:28.000><c> a</c><00:06:28.160><c> minor</c>
+
+00:06:28.510 --> 00:06:28.520 align:start position:0%
+data this may seem like a minor
+ 
+
+00:06:28.520 --> 00:06:31.270 align:start position:0%
+data this may seem like a minor
+difference<00:06:28.919><c> but</c><00:06:29.039><c> its</c><00:06:29.160><c> implication</c><00:06:29.840><c> are</c>
+
+00:06:31.270 --> 00:06:31.280 align:start position:0%
+difference but its implication are
+ 
+
+00:06:31.280 --> 00:06:34.589 align:start position:0%
+difference but its implication are
+not<00:06:32.280><c> our</c><00:06:32.520><c> first</c><00:06:32.840><c> step</c><00:06:33.440><c> choosing</c><00:06:33.880><c> G1</c><00:06:34.360><c> from</c>
+
+00:06:34.589 --> 00:06:34.599 align:start position:0%
+not our first step choosing G1 from
+ 
+
+00:06:34.599 --> 00:06:36.790 align:start position:0%
+not our first step choosing G1 from
+eight<00:06:34.960><c> possible</c><00:06:35.360><c> rules</c><00:06:36.199><c> means</c><00:06:36.520><c> that</c><00:06:36.639><c> we</c>
+
+00:06:36.790 --> 00:06:36.800 align:start position:0%
+eight possible rules means that we
+ 
+
+00:06:36.800 --> 00:06:38.790 align:start position:0%
+eight possible rules means that we
+didn't<00:06:37.080><c> just</c><00:06:37.240><c> take</c><00:06:37.560><c> one</c><00:06:37.800><c> random</c><00:06:38.199><c> sample</c><00:06:38.680><c> we</c>
+
+00:06:38.790 --> 00:06:38.800 align:start position:0%
+didn't just take one random sample we
+ 
+
+00:06:38.800 --> 00:06:40.070 align:start position:0%
+didn't just take one random sample we
+took
+
+00:06:40.070 --> 00:06:40.080 align:start position:0%
+took
+ 
+
+00:06:40.080 --> 00:06:42.950 align:start position:0%
+took
+eight<00:06:41.080><c> this</c><00:06:41.240><c> may</c><00:06:41.440><c> seem</c><00:06:41.720><c> ridiculous</c><00:06:42.520><c> after</c><00:06:42.759><c> all</c>
+
+00:06:42.950 --> 00:06:42.960 align:start position:0%
+eight this may seem ridiculous after all
+ 
+
+00:06:42.960 --> 00:06:44.749 align:start position:0%
+eight this may seem ridiculous after all
+there's<00:06:43.160><c> only</c><00:06:43.440><c> one</c><00:06:43.680><c> training</c><00:06:44.039><c> set</c><00:06:44.280><c> of</c><00:06:44.479><c> five</c>
+
+00:06:44.749 --> 00:06:44.759 align:start position:0%
+there's only one training set of five
+ 
+
+00:06:44.759 --> 00:06:47.150 align:start position:0%
+there's only one training set of five
+examples<00:06:45.440><c> and</c><00:06:45.599><c> we</c><00:06:45.680><c> chose</c><00:06:45.880><c> our</c><00:06:46.039><c> rule</c><00:06:46.240><c> G1</c><00:06:46.880><c> based</c>
+
+00:06:47.150 --> 00:06:47.160 align:start position:0%
+examples and we chose our rule G1 based
+ 
+
+00:06:47.160 --> 00:06:50.390 align:start position:0%
+examples and we chose our rule G1 based
+on<00:06:47.319><c> this</c><00:06:47.520><c> one</c><00:06:47.800><c> training</c><00:06:48.240><c> set</c><00:06:48.880><c> this</c><00:06:49.080><c> one</c><00:06:49.360><c> random</c>
+
+00:06:50.390 --> 00:06:50.400 align:start position:0%
+on this one training set this one random
+ 
+
+00:06:50.400 --> 00:06:53.189 align:start position:0%
+on this one training set this one random
+sample<00:06:51.400><c> this</c><00:06:51.520><c> is</c><00:06:51.759><c> true</c><00:06:52.160><c> but</c><00:06:52.360><c> since</c><00:06:52.639><c> each</c><00:06:52.880><c> rule</c>
+
+00:06:53.189 --> 00:06:53.199 align:start position:0%
+sample this is true but since each rule
+ 
+
+00:06:53.199 --> 00:06:55.189 align:start position:0%
+sample this is true but since each rule
+will<00:06:53.440><c> assign</c><00:06:53.919><c> different</c><00:06:54.240><c> labels</c><00:06:54.639><c> to</c><00:06:54.840><c> both</c><00:06:55.000><c> our</c>
+
+00:06:55.189 --> 00:06:55.199 align:start position:0%
+will assign different labels to both our
+ 
+
+00:06:55.199 --> 00:06:57.749 align:start position:0%
+will assign different labels to both our
+in<00:06:55.520><c> and</c><00:06:55.759><c> out</c><00:06:55.919><c> of</c><00:06:56.080><c> sample</c><00:06:56.520><c> examples</c><00:06:57.520><c> the</c>
+
+00:06:57.749 --> 00:06:57.759 align:start position:0%
+in and out of sample examples the
+ 
+
+00:06:57.759 --> 00:06:59.830 align:start position:0%
+in and out of sample examples the
+statistical<00:06:58.440><c> result</c><00:06:58.759><c> is</c><00:06:58.919><c> almost</c><00:06:59.199><c> identical</c>
+
+00:06:59.830 --> 00:06:59.840 align:start position:0%
+statistical result is almost identical
+ 
+
+00:06:59.840 --> 00:07:04.350 align:start position:0%
+statistical result is almost identical
+to<00:07:00.039><c> taking</c><00:07:00.360><c> eight</c><00:07:00.840><c> not</c><00:07:01.080><c> just</c><00:07:01.360><c> one</c><00:07:01.759><c> random</c>
+
+00:07:04.350 --> 00:07:04.360 align:start position:0%
+ 
+ 
+
+00:07:04.360 --> 00:07:06.790 align:start position:0%
+ 
+sample<00:07:05.360><c> so</c><00:07:05.560><c> why</c><00:07:05.680><c> do</c><00:07:05.800><c> we</c><00:07:05.960><c> care</c><00:07:06.160><c> for</c><00:07:06.280><c> we</c><00:07:06.479><c> taking</c>
+
+00:07:06.790 --> 00:07:06.800 align:start position:0%
+sample so why do we care for we taking
+ 
+
+00:07:06.800 --> 00:07:08.589 align:start position:0%
+sample so why do we care for we taking
+eight<00:07:07.039><c> random</c><00:07:07.360><c> samples</c><00:07:07.800><c> instead</c><00:07:08.039><c> of</c><00:07:08.199><c> just</c><00:07:08.360><c> one</c>
+
+00:07:08.589 --> 00:07:08.599 align:start position:0%
+eight random samples instead of just one
+ 
+
+00:07:08.599 --> 00:07:11.430 align:start position:0%
+eight random samples instead of just one
+random<00:07:09.199><c> sample</c><00:07:10.199><c> well</c><00:07:10.560><c> all</c><00:07:10.680><c> of</c><00:07:10.800><c> a</c><00:07:10.960><c> sudden</c><00:07:11.240><c> our</c>
+
+00:07:11.430 --> 00:07:11.440 align:start position:0%
+random sample well all of a sudden our
+ 
+
+00:07:11.440 --> 00:07:13.189 align:start position:0%
+random sample well all of a sudden our
+awesome<00:07:11.759><c> result</c><00:07:12.039><c> from</c><00:07:12.240><c> earlier</c><00:07:13.000><c> that</c>
+
+00:07:13.189 --> 00:07:13.199 align:start position:0%
+awesome result from earlier that
+ 
+
+00:07:13.199 --> 00:07:14.670 align:start position:0%
+awesome result from earlier that
+completely<00:07:13.599><c> missing</c><00:07:13.919><c> all</c><00:07:14.120><c> mislabeled</c>
+
+00:07:14.670 --> 00:07:14.680 align:start position:0%
+completely missing all mislabeled
+ 
+
+00:07:14.680 --> 00:07:16.510 align:start position:0%
+completely missing all mislabeled
+examples<00:07:15.120><c> will</c><00:07:15.280><c> only</c><00:07:15.639><c> happen</c><00:07:16.000><c> two</c><00:07:16.280><c> out</c><00:07:16.400><c> of</c>
+
+00:07:16.510 --> 00:07:16.520 align:start position:0%
+examples will only happen two out of
+ 
+
+00:07:16.520 --> 00:07:19.510 align:start position:0%
+examples will only happen two out of
+10,000<00:07:17.160><c> times</c><00:07:17.840><c> no</c><00:07:18.080><c> longer</c>
+
+00:07:19.510 --> 00:07:19.520 align:start position:0%
+10,000 times no longer
+ 
+
+00:07:19.520 --> 00:07:22.430 align:start position:0%
+10,000 times no longer
+holds<00:07:20.520><c> we</c><00:07:20.639><c> must</c><00:07:20.879><c> now</c><00:07:21.160><c> update</c><00:07:21.520><c> our</c><00:07:21.759><c> probability</c>
+
+00:07:22.430 --> 00:07:22.440 align:start position:0%
+holds we must now update our probability
+ 
+
+00:07:22.440 --> 00:07:23.950 align:start position:0%
+holds we must now update our probability
+to<00:07:22.680><c> account</c><00:07:22.960><c> for</c><00:07:23.160><c> the</c><00:07:23.360><c> fact</c><00:07:23.639><c> that</c><00:07:23.800><c> this</c>
+
+00:07:23.950 --> 00:07:23.960 align:start position:0%
+to account for the fact that this
+ 
+
+00:07:23.960 --> 00:07:25.589 align:start position:0%
+to account for the fact that this
+unfortunate<00:07:24.520><c> outcome</c><00:07:24.960><c> could</c><00:07:25.160><c> happen</c><00:07:25.400><c> when</c>
+
+00:07:25.589 --> 00:07:25.599 align:start position:0%
+unfortunate outcome could happen when
+ 
+
+00:07:25.599 --> 00:07:28.230 align:start position:0%
+unfortunate outcome could happen when
+testing<00:07:26.080><c> any</c><00:07:26.240><c> of</c><00:07:26.400><c> our</c><00:07:26.560><c> eight</c>
+
+00:07:28.230 --> 00:07:28.240 align:start position:0%
+testing any of our eight
+ 
+
+00:07:28.240 --> 00:07:30.309 align:start position:0%
+testing any of our eight
+rules<00:07:29.240><c> at</c><00:07:29.400><c> this</c><00:07:29.599><c> this</c><00:07:29.720><c> point</c><00:07:29.919><c> you</c><00:07:30.000><c> may</c><00:07:30.160><c> be</c>
+
+00:07:30.309 --> 00:07:30.319 align:start position:0%
+rules at this this point you may be
+ 
+
+00:07:30.319 --> 00:07:32.390 align:start position:0%
+rules at this this point you may be
+thinking<00:07:30.599><c> Stephen</c><00:07:31.160><c> you're</c><00:07:31.479><c> dumb</c><00:07:32.160><c> I</c><00:07:32.280><c> just</c>
+
+00:07:32.390 --> 00:07:32.400 align:start position:0%
+thinking Stephen you're dumb I just
+ 
+
+00:07:32.400 --> 00:07:33.670 align:start position:0%
+thinking Stephen you're dumb I just
+won't<00:07:32.680><c> pick</c><00:07:32.879><c> the</c><00:07:33.039><c> sample</c><00:07:33.360><c> where</c><00:07:33.520><c> this</c>
+
+00:07:33.670 --> 00:07:33.680 align:start position:0%
+won't pick the sample where this
+ 
+
+00:07:33.680 --> 00:07:36.390 align:start position:0%
+won't pick the sample where this
+unfortunate<00:07:34.199><c> outcome</c><00:07:34.960><c> happens</c><00:07:35.960><c> well</c><00:07:36.199><c> this</c><00:07:36.319><c> is</c>
+
+00:07:36.390 --> 00:07:36.400 align:start position:0%
+unfortunate outcome happens well this is
+ 
+
+00:07:36.400 --> 00:07:39.110 align:start position:0%
+unfortunate outcome happens well this is
+a<00:07:36.560><c> good</c><00:07:36.759><c> idea</c><00:07:37.080><c> Greg</c><00:07:37.639><c> but</c><00:07:37.759><c> in</c><00:07:37.960><c> reality</c>
+
+00:07:39.110 --> 00:07:39.120 align:start position:0%
+a good idea Greg but in reality
+ 
+
+00:07:39.120 --> 00:07:41.189 align:start position:0%
+a good idea Greg but in reality
+impossible<00:07:40.120><c> remember</c><00:07:40.520><c> that</c><00:07:40.680><c> when</c><00:07:40.800><c> choosing</c>
+
+00:07:41.189 --> 00:07:41.199 align:start position:0%
+impossible remember that when choosing
+ 
+
+00:07:41.199 --> 00:07:43.550 align:start position:0%
+impossible remember that when choosing
+our<00:07:41.400><c> best</c><00:07:41.639><c> rule</c><00:07:42.400><c> all</c><00:07:42.560><c> we</c><00:07:42.680><c> see</c><00:07:42.879><c> is</c><00:07:43.000><c> the</c><00:07:43.120><c> training</c>
+
+00:07:43.550 --> 00:07:43.560 align:start position:0%
+our best rule all we see is the training
+ 
+
+00:07:43.560 --> 00:07:45.990 align:start position:0%
+our best rule all we see is the training
+data<00:07:44.560><c> our</c><00:07:44.759><c> training</c><00:07:45.080><c> data</c><00:07:45.360><c> is</c><00:07:45.520><c> our</c><00:07:45.680><c> only</c>
+
+00:07:45.990 --> 00:07:46.000 align:start position:0%
+data our training data is our only
+ 
+
+00:07:46.000 --> 00:07:48.149 align:start position:0%
+data our training data is our only
+window<00:07:46.440><c> into</c><00:07:46.680><c> the</c><00:07:46.840><c> function</c><00:07:47.159><c> we're</c><00:07:47.319><c> searching</c>
+
+00:07:48.149 --> 00:07:48.159 align:start position:0%
+window into the function we're searching
+ 
+
+00:07:48.159 --> 00:07:50.749 align:start position:0%
+window into the function we're searching
+for<00:07:49.159><c> all</c><00:07:49.319><c> we</c><00:07:49.400><c> can</c><00:07:49.560><c> do</c><00:07:49.720><c> in</c><00:07:49.879><c> learning</c><00:07:50.319><c> is</c><00:07:50.479><c> choose</c>
+
+00:07:50.749 --> 00:07:50.759 align:start position:0%
+for all we can do in learning is choose
+ 
+
+00:07:50.759 --> 00:07:51.990 align:start position:0%
+for all we can do in learning is choose
+the<00:07:50.879><c> rule</c><00:07:51.120><c> that</c><00:07:51.240><c> offers</c><00:07:51.520><c> the</c><00:07:51.720><c> best</c>
+
+00:07:51.990 --> 00:07:52.000 align:start position:0%
+the rule that offers the best
+ 
+
+00:07:52.000 --> 00:07:54.790 align:start position:0%
+the rule that offers the best
+performance<00:07:52.479><c> on</c><00:07:52.599><c> the</c><00:07:52.720><c> training</c><00:07:53.599><c> data</c><00:07:54.599><c> when</c>
+
+00:07:54.790 --> 00:07:54.800 align:start position:0%
+performance on the training data when
+ 
+
+00:07:54.800 --> 00:07:56.629 align:start position:0%
+performance on the training data when
+choosing<00:07:55.159><c> our</c><00:07:55.360><c> rule</c><00:07:55.720><c> we</c><00:07:55.879><c> have</c><00:07:56.120><c> no</c><00:07:56.360><c> way</c><00:07:56.479><c> of</c>
+
+00:07:56.629 --> 00:07:56.639 align:start position:0%
+choosing our rule we have no way of
+ 
+
+00:07:56.639 --> 00:07:58.469 align:start position:0%
+choosing our rule we have no way of
+knowing<00:07:56.919><c> if</c><00:07:57.039><c> our</c><00:07:57.199><c> rule</c><00:07:57.440><c> is</c><00:07:57.599><c> performing</c><00:07:58.120><c> well</c>
+
+00:07:58.469 --> 00:07:58.479 align:start position:0%
+knowing if our rule is performing well
+ 
+
+00:07:58.479 --> 00:08:00.270 align:start position:0%
+knowing if our rule is performing well
+because<00:07:58.680><c> it</c><00:07:58.879><c> actually</c><00:07:59.520><c> covered</c><00:07:59.759><c> a</c><00:07:59.840><c> meaningful</c>
+
+00:08:00.270 --> 00:08:00.280 align:start position:0%
+because it actually covered a meaningful
+ 
+
+00:08:00.280 --> 00:08:02.350 align:start position:0%
+because it actually covered a meaningful
+pattern<00:08:00.560><c> in</c><00:08:00.680><c> our</c><00:08:00.919><c> data</c><00:08:01.440><c> or</c><00:08:01.639><c> because</c><00:08:01.879><c> it</c><00:08:02.039><c> simply</c>
+
+00:08:02.350 --> 00:08:02.360 align:start position:0%
+pattern in our data or because it simply
+ 
+
+00:08:02.360 --> 00:08:04.390 align:start position:0%
+pattern in our data or because it simply
+got<00:08:02.599><c> lucky</c><00:08:03.280><c> and</c><00:08:03.440><c> our</c><00:08:03.639><c> random</c><00:08:03.960><c> sample</c><00:08:04.280><c> of</c>
+
+00:08:04.390 --> 00:08:04.400 align:start position:0%
+got lucky and our random sample of
+ 
+
+00:08:04.400 --> 00:08:06.309 align:start position:0%
+got lucky and our random sample of
+training<00:08:04.840><c> data</c><00:08:05.280><c> happened</c><00:08:05.560><c> to</c><00:08:05.680><c> be</c><00:08:05.840><c> the</c><00:08:06.000><c> very</c>
+
+00:08:06.309 --> 00:08:06.319 align:start position:0%
+training data happened to be the very
+ 
+
+00:08:06.319 --> 00:08:09.589 align:start position:0%
+training data happened to be the very
+examples<00:08:06.800><c> our</c><00:08:07.000><c> rule</c><00:08:07.319><c> happen</c><00:08:07.680><c> to</c><00:08:07.840><c> perform</c><00:08:08.199><c> well</c>
+
+00:08:09.589 --> 00:08:09.599 align:start position:0%
+examples our rule happen to perform well
+ 
+
+00:08:09.599 --> 00:08:12.350 align:start position:0%
+examples our rule happen to perform well
+on<00:08:10.599><c> statistically</c><00:08:11.479><c> this</c><00:08:11.639><c> means</c><00:08:11.919><c> we</c><00:08:12.080><c> must</c>
+
+00:08:12.350 --> 00:08:12.360 align:start position:0%
+on statistically this means we must
+ 
+
+00:08:12.360 --> 00:08:14.390 align:start position:0%
+on statistically this means we must
+update<00:08:12.720><c> the</c><00:08:12.919><c> probability</c><00:08:13.479><c> of</c><00:08:13.599><c> rule</c><00:08:13.879><c> G1</c>
+
+00:08:14.390 --> 00:08:14.400 align:start position:0%
+update the probability of rule G1
+ 
+
+00:08:14.400 --> 00:08:17.110 align:start position:0%
+update the probability of rule G1
+getting<00:08:14.680><c> lucky</c><00:08:15.159><c> 2</c><00:08:15.520><c> out</c><00:08:15.639><c> of</c><00:08:15.759><c> 10,000</c><00:08:16.759><c> with</c><00:08:16.919><c> the</c>
+
+00:08:17.110 --> 00:08:17.120 align:start position:0%
+getting lucky 2 out of 10,000 with the
+ 
+
+00:08:17.120 --> 00:08:18.749 align:start position:0%
+getting lucky 2 out of 10,000 with the
+probability<00:08:17.680><c> of</c><00:08:17.800><c> our</c><00:08:17.960><c> final</c><00:08:18.199><c> rule</c><00:08:18.520><c> getting</c>
+
+00:08:18.749 --> 00:08:18.759 align:start position:0%
+probability of our final rule getting
+ 
+
+00:08:18.759 --> 00:08:21.110 align:start position:0%
+probability of our final rule getting
+lucky<00:08:19.120><c> on</c><00:08:19.280><c> any</c><00:08:19.560><c> one</c><00:08:19.840><c> of</c><00:08:20.039><c> eight</c><00:08:20.360><c> possible</c><00:08:20.759><c> cases</c>
+
+00:08:21.110 --> 00:08:21.120 align:start position:0%
+lucky on any one of eight possible cases
+ 
+
+00:08:21.120 --> 00:08:22.110 align:start position:0%
+lucky on any one of eight possible cases
+we
+
+00:08:22.110 --> 00:08:22.120 align:start position:0%
+we
+ 
+
+00:08:22.120 --> 00:08:24.430 align:start position:0%
+we
+tested<00:08:23.120><c> this</c><00:08:23.240><c> is</c><00:08:23.520><c> roughly</c><00:08:23.840><c> equal</c><00:08:24.120><c> to</c><00:08:24.280><c> the</c>
+
+00:08:24.430 --> 00:08:24.440 align:start position:0%
+tested this is roughly equal to the
+ 
+
+00:08:24.440 --> 00:08:26.230 align:start position:0%
+tested this is roughly equal to the
+probability<00:08:25.000><c> of</c><00:08:25.199><c> any</c><00:08:25.479><c> one</c><00:08:25.680><c> of</c><00:08:25.840><c> these</c><00:08:26.000><c> eight</c>
+
+00:08:26.230 --> 00:08:26.240 align:start position:0%
+probability of any one of these eight
+ 
+
+00:08:26.240 --> 00:08:28.309 align:start position:0%
+probability of any one of these eight
+events<00:08:26.599><c> happening</c><00:08:27.360><c> approximately</c><00:08:28.000><c> eight</c>
+
+00:08:28.309 --> 00:08:28.319 align:start position:0%
+events happening approximately eight
+ 
+
+00:08:28.319 --> 00:08:32.430 align:start position:0%
+events happening approximately eight
+times<00:08:28.599><c> our</c><00:08:28.800><c> original</c><00:08:29.120><c> estimate</c><00:08:29.919><c> or</c><00:08:30.199><c> 16</c><00:08:30.639><c> out</c><00:08:30.800><c> of</c>
+
+00:08:32.430 --> 00:08:32.440 align:start position:0%
+times our original estimate or 16 out of
+ 
+
+00:08:32.440 --> 00:08:35.670 align:start position:0%
+times our original estimate or 16 out of
+10,000<00:08:33.440><c> so</c><00:08:33.640><c> our</c><00:08:33.839><c> odds</c><00:08:34.159><c> of</c><00:08:34.279><c> rule</c><00:08:34.599><c> G1</c><00:08:35.200><c> performing</c>
+
+00:08:35.670 --> 00:08:35.680 align:start position:0%
+10,000 so our odds of rule G1 performing
+ 
+
+00:08:35.680 --> 00:08:37.829 align:start position:0%
+10,000 so our odds of rule G1 performing
+artificially<00:08:36.360><c> well</c><00:08:36.599><c> by</c><00:08:36.760><c> chance</c><00:08:37.120><c> are</c><00:08:37.320><c> actually</c>
+
+00:08:37.829 --> 00:08:37.839 align:start position:0%
+artificially well by chance are actually
+ 
+
+00:08:37.839 --> 00:08:40.870 align:start position:0%
+artificially well by chance are actually
+still<00:08:38.200><c> pretty</c><00:08:38.919><c> small</c><00:08:39.919><c> sure</c><00:08:40.279><c> they're</c><00:08:40.479><c> a</c><00:08:40.640><c> bit</c>
+
+00:08:40.870 --> 00:08:40.880 align:start position:0%
+still pretty small sure they're a bit
+ 
+
+00:08:40.880 --> 00:08:43.190 align:start position:0%
+still pretty small sure they're a bit
+higher<00:08:41.159><c> than</c><00:08:41.320><c> we</c><00:08:41.519><c> originally</c><00:08:42.080><c> estimated</c><00:08:43.039><c> but</c>
+
+00:08:43.190 --> 00:08:43.200 align:start position:0%
+higher than we originally estimated but
+ 
+
+00:08:43.200 --> 00:08:45.070 align:start position:0%
+higher than we originally estimated but
+our<00:08:43.360><c> odds</c><00:08:43.599><c> of</c><00:08:43.760><c> G1</c><00:08:44.200><c> actually</c><00:08:44.480><c> learning</c><00:08:44.880><c> are</c>
+
+00:08:45.070 --> 00:08:45.080 align:start position:0%
+our odds of G1 actually learning are
+ 
+
+00:08:45.080 --> 00:08:48.350 align:start position:0%
+our odds of G1 actually learning are
+still<00:08:45.480><c> pretty</c><00:08:46.040><c> good</c><00:08:47.040><c> this</c><00:08:47.160><c> is</c><00:08:47.360><c> great</c><00:08:47.600><c> news</c><00:08:48.120><c> but</c>
+
+00:08:48.350 --> 00:08:48.360 align:start position:0%
+still pretty good this is great news but
+ 
+
+00:08:48.360 --> 00:08:50.269 align:start position:0%
+still pretty good this is great news but
+before<00:08:48.600><c> we</c><00:08:48.800><c> celebrate</c><00:08:49.440><c> let's</c><00:08:49.680><c> remember</c><00:08:50.080><c> our</c>
+
+00:08:50.269 --> 00:08:50.279 align:start position:0%
+before we celebrate let's remember our
+ 
+
+00:08:50.279 --> 00:08:51.630 align:start position:0%
+before we celebrate let's remember our
+original<00:08:50.800><c> goal</c>
+
+00:08:51.630 --> 00:08:51.640 align:start position:0%
+original goal
+ 
+
+00:08:51.640 --> 00:08:53.990 align:start position:0%
+original goal
+here<00:08:52.640><c> we</c><00:08:52.800><c> want</c><00:08:52.959><c> to</c><00:08:53.120><c> determine</c><00:08:53.640><c> with</c><00:08:53.760><c> some</c>
+
+00:08:53.990 --> 00:08:54.000 align:start position:0%
+here we want to determine with some
+ 
+
+00:08:54.000 --> 00:08:55.949 align:start position:0%
+here we want to determine with some
+mathematical<00:08:54.600><c> rigor</c><00:08:55.080><c> if</c><00:08:55.200><c> we</c><00:08:55.279><c> should</c><00:08:55.519><c> put</c><00:08:55.680><c> more</c>
+
+00:08:55.949 --> 00:08:55.959 align:start position:0%
+mathematical rigor if we should put more
+ 
+
+00:08:55.959 --> 00:08:58.430 align:start position:0%
+mathematical rigor if we should put more
+faith<00:08:56.200><c> in</c><00:08:56.320><c> our</c><00:08:56.480><c> simpler</c><00:08:56.920><c> rule</c><00:08:57.240><c> G1</c><00:08:58.040><c> over</c><00:08:58.279><c> our</c>
+
+00:08:58.430 --> 00:08:58.440 align:start position:0%
+faith in our simpler rule G1 over our
+ 
+
+00:08:58.440 --> 00:09:00.870 align:start position:0%
+faith in our simpler rule G1 over our
+more<00:08:58.640><c> complex</c><00:08:59.000><c> rule</c><00:08:59.240><c> G</c><00:08:59.440><c> G4</c><00:09:00.240><c> even</c><00:09:00.480><c> though</c><00:09:00.680><c> both</c>
+
+00:09:00.870 --> 00:09:00.880 align:start position:0%
+more complex rule G G4 even though both
+ 
+
+00:09:00.880 --> 00:09:02.790 align:start position:0%
+more complex rule G G4 even though both
+rules<00:09:01.240><c> offer</c><00:09:01.560><c> identical</c><00:09:02.040><c> performance</c><00:09:02.480><c> on</c><00:09:02.640><c> our</c>
+
+00:09:02.790 --> 00:09:02.800 align:start position:0%
+rules offer identical performance on our
+ 
+
+00:09:02.800 --> 00:09:04.870 align:start position:0%
+rules offer identical performance on our
+training
+
+00:09:04.870 --> 00:09:04.880 align:start position:0%
+training
+ 
+
+00:09:04.880 --> 00:09:07.750 align:start position:0%
+training
+data<00:09:05.880><c> we</c><00:09:06.120><c> estimated</c><00:09:06.680><c> the</c><00:09:06.920><c> probability</c><00:09:07.519><c> of</c><00:09:07.600><c> our</c>
+
+00:09:07.750 --> 00:09:07.760 align:start position:0%
+data we estimated the probability of our
+ 
+
+00:09:07.760 --> 00:09:09.949 align:start position:0%
+data we estimated the probability of our
+rule<00:09:08.040><c> G1</c><00:09:08.680><c> getting</c><00:09:08.959><c> lucky</c><00:09:09.440><c> and</c><00:09:09.680><c> actually</c>
+
+00:09:09.949 --> 00:09:09.959 align:start position:0%
+rule G1 getting lucky and actually
+ 
+
+00:09:09.959 --> 00:09:12.389 align:start position:0%
+rule G1 getting lucky and actually
+missing<00:09:10.480><c> all</c><00:09:10.720><c> misclassified</c><00:09:11.560><c> examples</c><00:09:12.000><c> to</c><00:09:12.160><c> be</c>
+
+00:09:12.389 --> 00:09:12.399 align:start position:0%
+missing all misclassified examples to be
+ 
+
+00:09:12.399 --> 00:09:14.110 align:start position:0%
+missing all misclassified examples to be
+16<00:09:12.800><c> out</c><00:09:12.920><c> of</c>
+
+00:09:14.110 --> 00:09:14.120 align:start position:0%
+16 out of
+ 
+
+00:09:14.120 --> 00:09:16.750 align:start position:0%
+16 out of
+10,000<00:09:15.120><c> now</c><00:09:15.440><c> does</c><00:09:15.640><c> this</c><00:09:15.880><c> probability</c><00:09:16.399><c> change</c>
+
+00:09:16.750 --> 00:09:16.760 align:start position:0%
+10,000 now does this probability change
+ 
+
+00:09:16.760 --> 00:09:18.110 align:start position:0%
+10,000 now does this probability change
+for<00:09:16.920><c> a</c><00:09:17.040><c> rule</c><00:09:17.320><c> like</c>
+
+00:09:18.110 --> 00:09:18.120 align:start position:0%
+for a rule like
+ 
+
+00:09:18.120 --> 00:09:21.030 align:start position:0%
+for a rule like
+G4<00:09:19.120><c> we</c><00:09:19.279><c> intentionally</c><00:09:19.920><c> chose</c><00:09:20.279><c> G1</c><00:09:20.800><c> after</c>
+
+00:09:21.030 --> 00:09:21.040 align:start position:0%
+G4 we intentionally chose G1 after
+ 
+
+00:09:21.040 --> 00:09:23.350 align:start position:0%
+G4 we intentionally chose G1 after
+considering<00:09:21.519><c> only</c><00:09:21.839><c> eight</c><00:09:22.279><c> possible</c>
+
+00:09:23.350 --> 00:09:23.360 align:start position:0%
+considering only eight possible
+ 
+
+00:09:23.360 --> 00:09:25.790 align:start position:0%
+considering only eight possible
+rules<00:09:24.360><c> perhaps</c><00:09:24.720><c> not</c><00:09:24.920><c> surprisingly</c><00:09:25.560><c> the</c>
+
+00:09:25.790 --> 00:09:25.800 align:start position:0%
+rules perhaps not surprisingly the
+ 
+
+00:09:25.800 --> 00:09:28.269 align:start position:0%
+rules perhaps not surprisingly the
+process<00:09:26.160><c> for</c><00:09:26.320><c> finding</c><00:09:26.680><c> G4</c><00:09:27.240><c> is</c><00:09:27.480><c> necessarily</c><00:09:28.120><c> a</c>
+
+00:09:28.269 --> 00:09:28.279 align:start position:0%
+process for finding G4 is necessarily a
+ 
+
+00:09:28.279 --> 00:09:30.269 align:start position:0%
+process for finding G4 is necessarily a
+bit<00:09:28.480><c> more</c><00:09:28.760><c> complex</c>
+
+00:09:30.269 --> 00:09:30.279 align:start position:0%
+bit more complex
+ 
+
+00:09:30.279 --> 00:09:31.710 align:start position:0%
+bit more complex
+we<00:09:30.440><c> need</c><00:09:30.600><c> to</c><00:09:30.720><c> search</c><00:09:31.040><c> through</c><00:09:31.240><c> lots</c><00:09:31.519><c> more</c>
+
+00:09:31.710 --> 00:09:31.720 align:start position:0%
+we need to search through lots more
+ 
+
+00:09:31.720 --> 00:09:33.670 align:start position:0%
+we need to search through lots more
+rules<00:09:32.079><c> to</c><00:09:32.279><c> find</c><00:09:32.480><c> one</c><00:09:32.720><c> like</c>
+
+00:09:33.670 --> 00:09:33.680 align:start position:0%
+rules to find one like
+ 
+
+00:09:33.680 --> 00:09:36.590 align:start position:0%
+rules to find one like
+G4<00:09:34.680><c> as</c><00:09:34.800><c> we</c><00:09:34.920><c> saw</c><00:09:35.200><c> back</c><00:09:35.360><c> in</c><00:09:35.519><c> part</c><00:09:35.760><c> s</c><00:09:36.160><c> functions</c>
+
+00:09:36.590 --> 00:09:36.600 align:start position:0%
+G4 as we saw back in part s functions
+ 
+
+00:09:36.600 --> 00:09:39.150 align:start position:0%
+G4 as we saw back in part s functions
+like<00:09:36.760><c> G4</c><00:09:37.360><c> can</c><00:09:37.560><c> actually</c><00:09:37.880><c> fit</c><00:09:38.279><c> any</c><00:09:38.680><c> possible</c>
+
+00:09:39.150 --> 00:09:39.160 align:start position:0%
+like G4 can actually fit any possible
+ 
+
+00:09:39.160 --> 00:09:41.710 align:start position:0%
+like G4 can actually fit any possible
+combination<00:09:39.640><c> of</c><00:09:39.800><c> truth</c><00:09:40.120><c> table</c><00:09:40.560><c> values</c><00:09:41.560><c> which</c>
+
+00:09:41.710 --> 00:09:41.720 align:start position:0%
+combination of truth table values which
+ 
+
+00:09:41.720 --> 00:09:43.630 align:start position:0%
+combination of truth table values which
+means<00:09:42.000><c> that</c><00:09:42.160><c> to</c><00:09:42.320><c> find</c><00:09:42.560><c> G4</c><00:09:43.120><c> we</c><00:09:43.240><c> may</c><00:09:43.399><c> have</c><00:09:43.519><c> to</c>
+
+00:09:43.630 --> 00:09:43.640 align:start position:0%
+means that to find G4 we may have to
+ 
+
+00:09:43.640 --> 00:09:45.990 align:start position:0%
+means that to find G4 we may have to
+search<00:09:43.959><c> through</c><00:09:44.160><c> as</c><00:09:44.279><c> many</c><00:09:44.519><c> as</c><00:09:44.720><c> 2</c><00:09:44.959><c> to</c><00:09:45.120><c> the</c><00:09:45.279><c> 16th</c>
+
+00:09:45.990 --> 00:09:46.000 align:start position:0%
+search through as many as 2 to the 16th
+ 
+
+00:09:46.000 --> 00:09:47.670 align:start position:0%
+search through as many as 2 to the 16th
+or
+
+00:09:47.670 --> 00:09:47.680 align:start position:0%
+or
+ 
+
+00:09:47.680 --> 00:09:50.110 align:start position:0%
+or
+65,536<00:09:48.680><c> possible</c>
+
+00:09:50.110 --> 00:09:50.120 align:start position:0%
+65,536 possible
+ 
+
+00:09:50.120 --> 00:09:52.710 align:start position:0%
+65,536 possible
+rules<00:09:51.120><c> testing</c><00:09:51.480><c> out</c><00:09:51.680><c> all</c><00:09:51.920><c> these</c><00:09:52.079><c> rules</c><00:09:52.399><c> on</c><00:09:52.560><c> our</c>
+
+00:09:52.710 --> 00:09:52.720 align:start position:0%
+rules testing out all these rules on our
+ 
+
+00:09:52.720 --> 00:09:54.590 align:start position:0%
+rules testing out all these rules on our
+training<00:09:53.040><c> data</c><00:09:53.440><c> comes</c><00:09:53.640><c> at</c><00:09:53.800><c> a</c>
+
+00:09:54.590 --> 00:09:54.600 align:start position:0%
+training data comes at a
+ 
+
+00:09:54.600 --> 00:09:58.190 align:start position:0%
+training data comes at a
+cost<00:09:55.600><c> as</c><00:09:55.720><c> we</c><00:09:55.839><c> saw</c><00:09:56.120><c> with</c><00:09:56.240><c> our</c><00:09:56.440><c> first</c><00:09:56.720><c> rule</c><00:09:57.200><c> G1</c>
+
+00:09:58.190 --> 00:09:58.200 align:start position:0%
+cost as we saw with our first rule G1
+ 
+
+00:09:58.200 --> 00:09:59.750 align:start position:0%
+cost as we saw with our first rule G1
+the<00:09:58.399><c> probability</c><00:09:58.880><c> of</c><00:09:59.000><c> our</c><00:09:59.120><c> rule</c><00:09:59.480><c> getting</c>
+
+00:09:59.750 --> 00:09:59.760 align:start position:0%
+the probability of our rule getting
+ 
+
+00:09:59.760 --> 00:10:02.190 align:start position:0%
+the probability of our rule getting
+lucky<00:10:00.560><c> just</c><00:10:00.839><c> happening</c><00:10:01.200><c> to</c><00:10:01.399><c> perform</c><00:10:01.839><c> well</c><00:10:02.079><c> on</c>
+
+00:10:02.190 --> 00:10:02.200 align:start position:0%
+lucky just happening to perform well on
+ 
+
+00:10:02.200 --> 00:10:04.750 align:start position:0%
+lucky just happening to perform well on
+our<00:10:02.480><c> specific</c><00:10:02.839><c> slice</c><00:10:03.160><c> of</c><00:10:03.279><c> the</c><00:10:03.440><c> data</c><00:10:04.160><c> increases</c>
+
+00:10:04.750 --> 00:10:04.760 align:start position:0%
+our specific slice of the data increases
+ 
+
+00:10:04.760 --> 00:10:07.350 align:start position:0%
+our specific slice of the data increases
+with<00:10:04.920><c> each</c><00:10:05.160><c> new</c><00:10:05.360><c> rule</c><00:10:05.640><c> we</c><00:10:05.800><c> try</c><00:10:06.079><c> out</c><00:10:07.079><c> since</c>
+
+00:10:07.350 --> 00:10:07.360 align:start position:0%
+with each new rule we try out since
+ 
+
+00:10:07.360 --> 00:10:09.350 align:start position:0%
+with each new rule we try out since
+we're<00:10:07.480><c> trying</c><00:10:07.800><c> out</c><00:10:08.000><c> up</c><00:10:08.120><c> to</c>
+
+00:10:09.350 --> 00:10:09.360 align:start position:0%
+we're trying out up to
+ 
+
+00:10:09.360 --> 00:10:12.590 align:start position:0%
+we're trying out up to
+65,536<00:10:10.360><c> rules</c><00:10:11.360><c> this</c><00:10:11.480><c> means</c><00:10:11.800><c> the</c><00:10:12.000><c> probability</c>
+
+00:10:12.590 --> 00:10:12.600 align:start position:0%
+65,536 rules this means the probability
+ 
+
+00:10:12.600 --> 00:10:14.509 align:start position:0%
+65,536 rules this means the probability
+of<00:10:12.800><c> one</c><00:10:12.920><c> of</c><00:10:13.079><c> these</c><00:10:13.279><c> rules</c><00:10:13.760><c> just</c><00:10:14.040><c> happening</c><00:10:14.360><c> to</c>
+
+00:10:14.509 --> 00:10:14.519 align:start position:0%
+of one of these rules just happening to
+ 
+
+00:10:14.519 --> 00:10:16.350 align:start position:0%
+of one of these rules just happening to
+fit<00:10:14.680><c> our</c><00:10:14.839><c> training</c><00:10:15.160><c> data</c><00:10:15.640><c> is</c><00:10:15.800><c> equal</c><00:10:16.040><c> to</c>
+
+00:10:16.350 --> 00:10:16.360 align:start position:0%
+fit our training data is equal to
+ 
+
+00:10:16.360 --> 00:10:19.590 align:start position:0%
+fit our training data is equal to
+210,000<00:10:17.360><c> time</c>
+
+00:10:19.590 --> 00:10:19.600 align:start position:0%
+210,000 time
+ 
+
+00:10:19.600 --> 00:10:22.310 align:start position:0%
+210,000 time
+65,536<00:10:20.600><c> resulting</c><00:10:21.000><c> in</c><00:10:21.120><c> a</c><00:10:21.360><c> probability</c><00:10:22.000><c> bigger</c>
+
+00:10:22.310 --> 00:10:22.320 align:start position:0%
+65,536 resulting in a probability bigger
+ 
+
+00:10:22.320 --> 00:10:24.829 align:start position:0%
+65,536 resulting in a probability bigger
+than<00:10:22.519><c> one</c><00:10:23.399><c> guaranteeing</c><00:10:24.079><c> that</c><00:10:24.200><c> we</c><00:10:24.320><c> can</c><00:10:24.480><c> find</c><00:10:24.680><c> a</c>
+
+00:10:24.829 --> 00:10:24.839 align:start position:0%
+than one guaranteeing that we can find a
+ 
+
+00:10:24.839 --> 00:10:26.910 align:start position:0%
+than one guaranteeing that we can find a
+rule<00:10:25.160><c> that</c><00:10:25.320><c> perfectly</c><00:10:25.680><c> fits</c><00:10:25.959><c> our</c><00:10:26.160><c> data</c><00:10:26.519><c> simply</c>
+
+00:10:26.910 --> 00:10:26.920 align:start position:0%
+rule that perfectly fits our data simply
+ 
+
+00:10:26.920 --> 00:10:28.910 align:start position:0%
+rule that perfectly fits our data simply
+by<00:10:27.160><c> chance</c><00:10:27.839><c> while</c><00:10:28.120><c> actually</c><00:10:28.360><c> learning</c>
+
+00:10:28.910 --> 00:10:28.920 align:start position:0%
+by chance while actually learning
+ 
+
+00:10:28.920 --> 00:10:31.350 align:start position:0%
+by chance while actually learning
+nothing
+
+00:10:31.350 --> 00:10:31.360 align:start position:0%
+ 
+ 
+
+00:10:31.360 --> 00:10:33.829 align:start position:0%
+ 
+even<00:10:31.600><c> though</c><00:10:31.800><c> G1</c><00:10:32.200><c> and</c><00:10:32.360><c> G4</c><00:10:32.920><c> offer</c><00:10:33.279><c> identical</c>
+
+00:10:33.829 --> 00:10:33.839 align:start position:0%
+even though G1 and G4 offer identical
+ 
+
+00:10:33.839 --> 00:10:36.069 align:start position:0%
+even though G1 and G4 offer identical
+performance<00:10:34.279><c> on</c><00:10:34.440><c> our</c><00:10:34.600><c> training</c><00:10:35.000><c> data</c><00:10:35.760><c> we</c><00:10:35.880><c> now</c>
+
+00:10:36.069 --> 00:10:36.079 align:start position:0%
+performance on our training data we now
+ 
+
+00:10:36.079 --> 00:10:38.550 align:start position:0%
+performance on our training data we now
+have<00:10:36.480><c> strong</c><00:10:36.760><c> statistical</c><00:10:37.399><c> evidence</c><00:10:37.800><c> that</c><00:10:37.959><c> G1</c>
+
+00:10:38.550 --> 00:10:38.560 align:start position:0%
+have strong statistical evidence that G1
+ 
+
+00:10:38.560 --> 00:10:41.470 align:start position:0%
+have strong statistical evidence that G1
+will<00:10:38.839><c> generalize</c><00:10:39.639><c> while</c><00:10:39.800><c> G4</c><00:10:40.440><c> will</c>
+
+00:10:41.470 --> 00:10:41.480 align:start position:0%
+will generalize while G4 will
+ 
+
+00:10:41.480 --> 00:10:45.310 align:start position:0%
+will generalize while G4 will
+not<00:10:42.480><c> this</c><00:10:42.600><c> is</c><00:10:42.720><c> a</c><00:10:43.040><c> powerful</c><00:10:43.880><c> result</c><00:10:44.880><c> it</c><00:10:45.000><c> says</c>
+
+00:10:45.310 --> 00:10:45.320 align:start position:0%
+not this is a powerful result it says
+ 
+
+00:10:45.320 --> 00:10:46.790 align:start position:0%
+not this is a powerful result it says
+that<00:10:45.440><c> we</c><00:10:45.560><c> need</c><00:10:45.680><c> to</c><00:10:45.839><c> pay</c><00:10:46.040><c> attention</c><00:10:46.399><c> to</c><00:10:46.600><c> more</c>
+
+00:10:46.790 --> 00:10:46.800 align:start position:0%
+that we need to pay attention to more
+ 
+
+00:10:46.800 --> 00:10:48.350 align:start position:0%
+that we need to pay attention to more
+than<00:10:46.920><c> just</c><00:10:47.040><c> a</c><00:10:47.200><c> Rule's</c><00:10:47.560><c> performance</c><00:10:48.040><c> on</c><00:10:48.160><c> our</c>
+
+00:10:48.350 --> 00:10:48.360 align:start position:0%
+than just a Rule's performance on our
+ 
+
+00:10:48.360 --> 00:10:49.389 align:start position:0%
+than just a Rule's performance on our
+training
+
+00:10:49.389 --> 00:10:49.399 align:start position:0%
+training
+ 
+
+00:10:49.399 --> 00:10:52.110 align:start position:0%
+training
+set<00:10:50.399><c> specifically</c><00:10:51.240><c> this</c><00:10:51.440><c> result</c><00:10:51.760><c> tells</c><00:10:52.000><c> us</c>
+
+00:10:52.110 --> 00:10:52.120 align:start position:0%
+set specifically this result tells us
+ 
+
+00:10:52.120 --> 00:10:54.470 align:start position:0%
+set specifically this result tells us
+that<00:10:52.240><c> our</c><00:10:52.399><c> Rule's</c><00:10:52.800><c> ability</c><00:10:53.279><c> to</c><00:10:53.399><c> generalize</c><00:10:54.279><c> to</c>
+
+00:10:54.470 --> 00:10:54.480 align:start position:0%
+that our Rule's ability to generalize to
+ 
+
+00:10:54.480 --> 00:10:56.509 align:start position:0%
+that our Rule's ability to generalize to
+really<00:10:54.720><c> learn</c><00:10:55.560><c> depends</c><00:10:55.880><c> on</c><00:10:56.120><c> something</c><00:10:56.399><c> that</c>
+
+00:10:56.509 --> 00:10:56.519 align:start position:0%
+really learn depends on something that
+ 
+
+00:10:56.519 --> 00:10:58.230 align:start position:0%
+really learn depends on something that
+at<00:10:56.680><c> first</c><00:10:56.959><c> glance</c><00:10:57.320><c> may</c><00:10:57.480><c> seem</c><00:10:57.760><c> completely</c>
+
+00:10:58.230 --> 00:10:58.240 align:start position:0%
+at first glance may seem completely
+ 
+
+00:10:58.240 --> 00:11:00.870 align:start position:0%
+at first glance may seem completely
+irrelevant<00:10:59.639><c> the</c><00:10:59.800><c> number</c><00:11:00.040><c> of</c><00:11:00.160><c> rules</c><00:11:00.480><c> we</c><00:11:00.600><c> try</c>
+
+00:11:00.870 --> 00:11:00.880 align:start position:0%
+irrelevant the number of rules we try
+ 
+
+00:11:00.880 --> 00:11:03.509 align:start position:0%
+irrelevant the number of rules we try
+out<00:11:01.079><c> on</c><00:11:01.200><c> our</c><00:11:01.399><c> training</c><00:11:02.279><c> data</c><00:11:03.279><c> when</c>
+
+00:11:03.509 --> 00:11:03.519 align:start position:0%
+out on our training data when
+ 
+
+00:11:03.519 --> 00:11:05.790 align:start position:0%
+out on our training data when
+programming<00:11:04.040><c> computers</c><00:11:04.519><c> to</c><00:11:04.680><c> learn</c><00:11:05.200><c> we</c><00:11:05.440><c> must</c>
+
+00:11:05.790 --> 00:11:05.800 align:start position:0%
+programming computers to learn we must
+ 
+
+00:11:05.800 --> 00:11:07.069 align:start position:0%
+programming computers to learn we must
+pay<00:11:06.000><c> attention</c><00:11:06.320><c> to</c>
+
+00:11:07.069 --> 00:11:07.079 align:start position:0%
+pay attention to
+ 
+
+00:11:07.079 --> 00:11:09.629 align:start position:0%
+pay attention to
+this<00:11:08.079><c> and</c><00:11:08.240><c> what's</c><00:11:08.480><c> really</c><00:11:08.720><c> cool</c><00:11:09.079><c> here</c><00:11:09.320><c> is</c><00:11:09.480><c> that</c>
+
+00:11:09.629 --> 00:11:09.639 align:start position:0%
+this and what's really cool here is that
+ 
+
+00:11:09.639 --> 00:11:11.150 align:start position:0%
+this and what's really cool here is that
+we<00:11:09.839><c> arrived</c><00:11:10.240><c> at</c><00:11:10.399><c> this</c><00:11:10.600><c> result</c><00:11:11.000><c> by</c>
+
+00:11:11.150 --> 00:11:11.160 align:start position:0%
+we arrived at this result by
+ 
+
+00:11:11.160 --> 00:11:12.790 align:start position:0%
+we arrived at this result by
+incorporating<00:11:11.880><c> what</c><00:11:12.079><c> appeared</c><00:11:12.399><c> to</c><00:11:12.480><c> be</c><00:11:12.639><c> a</c>
+
+00:11:12.790 --> 00:11:12.800 align:start position:0%
+incorporating what appeared to be a
+ 
+
+00:11:12.800 --> 00:11:15.030 align:start position:0%
+incorporating what appeared to be a
+limitation<00:11:13.360><c> of</c><00:11:13.560><c> human</c><00:11:13.880><c> learning</c><00:11:14.880><c> the</c>
+
+00:11:15.030 --> 00:11:15.040 align:start position:0%
+limitation of human learning the
+ 
+
+00:11:15.040 --> 00:11:16.550 align:start position:0%
+limitation of human learning the
+assumption<00:11:15.480><c> that</c><00:11:15.600><c> we</c><00:11:15.680><c> can</c><00:11:15.839><c> just</c><00:11:16.040><c> ignore</c>
+
+00:11:16.550 --> 00:11:16.560 align:start position:0%
+assumption that we can just ignore
+ 
+
+00:11:16.560 --> 00:11:19.350 align:start position:0%
+assumption that we can just ignore
+things<00:11:17.240><c> that</c><00:11:17.399><c> the</c><00:11:17.560><c> right</c><00:11:17.800><c> rule</c><00:11:18.160><c> will</c><00:11:18.320><c> be</c>
+
+00:11:19.350 --> 00:11:19.360 align:start position:0%
+things that the right rule will be
+ 
+
+00:11:19.360 --> 00:11:21.750 align:start position:0%
+things that the right rule will be
+simple<00:11:20.360><c> assuming</c><00:11:20.720><c> that</c><00:11:20.880><c> our</c><00:11:21.040><c> rule</c><00:11:21.360><c> will</c><00:11:21.519><c> be</c>
+
+00:11:21.750 --> 00:11:21.760 align:start position:0%
+simple assuming that our rule will be
+ 
+
+00:11:21.760 --> 00:11:23.670 align:start position:0%
+simple assuming that our rule will be
+relatively<00:11:22.320><c> simple</c><00:11:22.680><c> allows</c><00:11:22.959><c> us</c><00:11:23.079><c> to</c><00:11:23.279><c> test</c><00:11:23.480><c> out</c>
+
+00:11:23.670 --> 00:11:23.680 align:start position:0%
+relatively simple allows us to test out
+ 
+
+00:11:23.680 --> 00:11:26.269 align:start position:0%
+relatively simple allows us to test out
+fewer<00:11:24.079><c> rules</c><00:11:24.920><c> reducing</c><00:11:25.320><c> our</c><00:11:25.600><c> probability</c><00:11:26.160><c> of</c>
+
+00:11:26.269 --> 00:11:26.279 align:start position:0%
+fewer rules reducing our probability of
+ 
+
+00:11:26.279 --> 00:11:28.350 align:start position:0%
+fewer rules reducing our probability of
+finding<00:11:26.560><c> a</c><00:11:26.720><c> rule</c><00:11:26.959><c> that</c><00:11:27.079><c> does</c><00:11:27.279><c> well</c><00:11:27.519><c> by</c><00:11:27.720><c> chance</c>
+
+00:11:28.350 --> 00:11:28.360 align:start position:0%
+finding a rule that does well by chance
+ 
+
+00:11:28.360 --> 00:11:31.910 align:start position:0%
+finding a rule that does well by chance
+and<00:11:28.519><c> increasing</c><00:11:28.880><c> our</c><00:11:29.440><c> ability</c><00:11:29.760><c> of</c><00:11:30.000><c> actually</c>
+
+00:11:31.910 --> 00:11:31.920 align:start position:0%
+and increasing our ability of actually
+ 
+
+00:11:31.920 --> 00:11:35.790 align:start position:0%
+and increasing our ability of actually
+learning<00:11:32.920><c> now</c><00:11:33.279><c> G1</c><00:11:33.720><c> and</c><00:11:33.880><c> G4</c><00:11:34.320><c> are</c><00:11:34.560><c> extreme</c><00:11:35.040><c> cases</c>
+
+00:11:35.790 --> 00:11:35.800 align:start position:0%
+learning now G1 and G4 are extreme cases
+ 
+
+00:11:35.800 --> 00:11:39.030 align:start position:0%
+learning now G1 and G4 are extreme cases
+G1<00:11:36.200><c> is</c><00:11:36.360><c> very</c><00:11:36.560><c> simple</c><00:11:36.920><c> and</c><00:11:37.079><c> G4</c><00:11:37.760><c> very</c><00:11:38.040><c> complex</c>
+
+00:11:39.030 --> 00:11:39.040 align:start position:0%
+G1 is very simple and G4 very complex
+ 
+
+00:11:39.040 --> 00:11:40.829 align:start position:0%
+G1 is very simple and G4 very complex
+and<00:11:39.160><c> the</c><00:11:39.360><c> really</c><00:11:39.639><c> interesting</c><00:11:40.200><c> cases</c><00:11:40.519><c> live</c>
+
+00:11:40.829 --> 00:11:40.839 align:start position:0%
+and the really interesting cases live
+ 
+
+00:11:40.839 --> 00:11:43.629 align:start position:0%
+and the really interesting cases live
+between<00:11:41.240><c> these</c><00:11:41.440><c> two</c><00:11:42.000><c> extremes</c><00:11:43.000><c> we'll</c><00:11:43.240><c> explore</c>
+
+00:11:43.629 --> 00:11:43.639 align:start position:0%
+between these two extremes we'll explore
+ 
+
+00:11:43.639 --> 00:11:46.430 align:start position:0%
+between these two extremes we'll explore
+these<00:11:43.839><c> next</c><00:11:44.040><c> time</c><00:11:44.240><c> on</c><00:11:44.399><c> real</c>
+
+00:11:46.430 --> 00:11:46.440 align:start position:0%
+these next time on real
+ 
+
+00:11:46.440 --> 00:11:49.269 align:start position:0%
+these next time on real
+data<00:11:47.440><c> finally</c><00:11:48.000><c> in</c><00:11:48.160><c> this</c><00:11:48.399><c> video</c><00:11:48.720><c> we've</c><00:11:49.000><c> barely</c>
+
+00:11:49.269 --> 00:11:49.279 align:start position:0%
+data finally in this video we've barely
+ 
+
+00:11:49.279 --> 00:11:51.269 align:start position:0%
+data finally in this video we've barely
+scraped<00:11:49.800><c> the</c><00:11:49.920><c> surface</c><00:11:50.399><c> of</c><00:11:50.519><c> a</c><00:11:50.720><c> rich</c><00:11:50.959><c> and</c>
+
+00:11:51.269 --> 00:11:51.279 align:start position:0%
+scraped the surface of a rich and
+ 
+
+00:11:51.279 --> 00:11:53.710 align:start position:0%
+scraped the surface of a rich and
+rapidly<00:11:51.720><c> developing</c><00:11:52.200><c> field</c><00:11:52.959><c> computational</c>
+
+00:11:53.710 --> 00:11:53.720 align:start position:0%
+rapidly developing field computational
+ 
+
+00:11:53.720 --> 00:11:56.190 align:start position:0%
+rapidly developing field computational
+learning<00:11:54.240><c> theory</c><00:11:55.240><c> this</c><00:11:55.399><c> field</c><00:11:55.800><c> provides</c>
+
+00:11:56.190 --> 00:11:56.200 align:start position:0%
+learning theory this field provides
+ 
+
+00:11:56.200 --> 00:11:58.190 align:start position:0%
+learning theory this field provides
+robust<00:11:56.720><c> mathematical</c><00:11:57.320><c> approaches</c><00:11:57.839><c> to</c><00:11:58.000><c> the</c>
+
+00:11:58.190 --> 00:11:58.200 align:start position:0%
+robust mathematical approaches to the
+ 
+
+00:11:58.200 --> 00:11:59.910 align:start position:0%
+robust mathematical approaches to the
+deep<00:11:58.480><c> and</c><00:11:58.639><c> beautiful</c><00:11:59.279><c> problem</c><00:11:59.480><c> of</c><00:11:59.600><c> learning</c>
+
+00:11:59.910 --> 00:11:59.920 align:start position:0%
+deep and beautiful problem of learning
+ 
+
+00:11:59.920 --> 00:12:01.269 align:start position:0%
+deep and beautiful problem of learning
+in<00:12:00.040><c> a</c><00:12:00.279><c> complex</c>
+
+00:12:01.269 --> 00:12:01.279 align:start position:0%
+in a complex
+ 
+
+00:12:01.279 --> 00:12:03.509 align:start position:0%
+in a complex
+Universe<00:12:02.279><c> our</c><00:12:02.519><c> discussion</c><00:12:03.000><c> here</c><00:12:03.200><c> has</c><00:12:03.320><c> been</c>
+
+00:12:03.509 --> 00:12:03.519 align:start position:0%
+Universe our discussion here has been
+ 
+
+00:12:03.519 --> 00:12:06.030 align:start position:0%
+Universe our discussion here has been
+Loosely<00:12:03.959><c> based</c><00:12:04.279><c> on</c><00:12:04.480><c> two</c><00:12:04.680><c> learning</c><00:12:05.079><c> theories</c>
+
+00:12:06.030 --> 00:12:06.040 align:start position:0%
+Loosely based on two learning theories
+ 
+
+00:12:06.040 --> 00:12:08.230 align:start position:0%
+Loosely based on two learning theories
+VC<00:12:06.519><c> Theory</c><00:12:06.920><c> and</c><00:12:07.200><c> probably</c><00:12:07.639><c> approximately</c>
+
+00:12:08.230 --> 00:12:08.240 align:start position:0%
+VC Theory and probably approximately
+ 
+
+00:12:08.240 --> 00:12:09.509 align:start position:0%
+VC Theory and probably approximately
+correct
+
+00:12:09.509 --> 00:12:09.519 align:start position:0%
+correct
+ 
+
+00:12:09.519 --> 00:12:12.190 align:start position:0%
+correct
+learning<00:12:10.519><c> for</c><00:12:10.720><c> a</c><00:12:11.000><c> fascinating</c><00:12:11.560><c> and</c><00:12:11.720><c> largely</c>
+
+00:12:12.190 --> 00:12:12.200 align:start position:0%
+learning for a fascinating and largely
+ 
+
+00:12:12.200 --> 00:12:14.110 align:start position:0%
+learning for a fascinating and largely
+qualitative<00:12:12.760><c> take</c><00:12:12.920><c> on</c><00:12:13.079><c> learning</c><00:12:13.440><c> theory</c><00:12:13.920><c> I</c>
+
+00:12:14.110 --> 00:12:14.120 align:start position:0%
+qualitative take on learning theory I
+ 
+
+00:12:14.120 --> 00:12:15.750 align:start position:0%
+qualitative take on learning theory I
+highly<00:12:14.399><c> recommend</c><00:12:14.760><c> Turing</c><00:12:15.199><c> Award</c><00:12:15.440><c> winner</c>
+
+00:12:15.750 --> 00:12:15.760 align:start position:0%
+highly recommend Turing Award winner
+ 
+
+00:12:15.760 --> 00:12:18.110 align:start position:0%
+highly recommend Turing Award winner
+lesie<00:12:16.160><c> valiance</c><00:12:16.880><c> probably</c><00:12:17.360><c> approximately</c>
+
+00:12:18.110 --> 00:12:18.120 align:start position:0%
+lesie valiance probably approximately
+ 
+
+00:12:18.120 --> 00:12:20.430 align:start position:0%
+lesie valiance probably approximately
+correct<00:12:19.120><c> and</c><00:12:19.240><c> for</c><00:12:19.399><c> a</c><00:12:19.560><c> more</c><00:12:19.760><c> quantitative</c>
+
+00:12:20.430 --> 00:12:20.440 align:start position:0%
+correct and for a more quantitative
+ 
+
+00:12:20.440 --> 00:12:22.030 align:start position:0%
+correct and for a more quantitative
+approach<00:12:20.839><c> I</c><00:12:21.040><c> highly</c><00:12:21.320><c> recommend</c><00:12:21.720><c> learning</c>
+
+00:12:22.030 --> 00:12:22.040 align:start position:0%
+approach I highly recommend learning
+ 
+
+00:12:22.040 --> 00:12:24.750 align:start position:0%
+approach I highly recommend learning
+from<00:12:22.279><c> data</c><00:12:22.680><c> by</c><00:12:22.880><c> auu</c><00:12:23.279><c> Mustafa</c><00:12:23.880><c> magdon</c><00:12:24.360><c> ismal</c>
+
+00:12:24.750 --> 00:12:24.760 align:start position:0%
+from data by auu Mustafa magdon ismal
+ 
+
+00:12:24.760 --> 00:12:25.949 align:start position:0%
+from data by auu Mustafa magdon ismal
+and
+
+00:12:25.949 --> 00:12:25.959 align:start position:0%
+and
+ 
+
+00:12:25.959 --> 00:12:29.550 align:start position:0%
+and
+Lynn<00:12:26.959><c> thanks</c><00:12:27.160><c> for</c><00:12:27.360><c> watching</c>
+
+00:12:29.550 --> 00:12:29.560 align:start position:0%
+Lynn thanks for watching
+ 
+
+00:12:29.560 --> 00:12:31.530 align:start position:0%
+Lynn thanks for watching
+a
+
+00:12:31.530 --> 00:12:31.540 align:start position:0%
+a
+ 
+
+00:12:31.540 --> 00:12:41.060 align:start position:0%
+a
+[Music]
+
+00:12:41.060 --> 00:12:41.070 align:start position:0%
+ 
+ 
+
+00:12:41.070 --> 00:12:59.550 align:start position:0%
+ 
+[Music]
+
+00:12:59.550 --> 00:12:59.560 align:start position:0%
+ 
+ 
+
+00:12:59.560 --> 00:13:01.140 align:start position:0%
+ 
+n
+
+00:13:01.140 --> 00:13:01.150 align:start position:0%
+n
+ 
+
+00:13:01.150 --> 00:13:09.139 align:start position:0%
+n
+[Music]
+

@@ -1,0 +1,1944 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.120 --> 00:00:02.110 align:start position:0%
+ 
+last<00:00:00.399><c> time</c><00:00:00.719><c> we</c><00:00:00.880><c> left</c><00:00:01.120><c> off</c><00:00:01.360><c> wondering</c><00:00:01.760><c> how</c><00:00:01.920><c> our</c>
+
+00:00:02.110 --> 00:00:02.120 align:start position:0%
+last time we left off wondering how our
+ 
+
+00:00:02.120 --> 00:00:04.269 align:start position:0%
+last time we left off wondering how our
+first<00:00:02.520><c> binary</c><00:00:03.040><c> classification</c><00:00:03.760><c> tree</c><00:00:04.080><c> would</c>
+
+00:00:04.269 --> 00:00:04.279 align:start position:0%
+first binary classification tree would
+ 
+
+00:00:04.279 --> 00:00:05.670 align:start position:0%
+first binary classification tree would
+perform<00:00:04.640><c> on</c><00:00:04.839><c> real</c>
+
+00:00:05.670 --> 00:00:05.680 align:start position:0%
+perform on real
+ 
+
+00:00:05.680 --> 00:00:08.030 align:start position:0%
+perform on real
+data<00:00:06.680><c> inspired</c><00:00:07.160><c> by</c><00:00:07.279><c> our</c><00:00:07.439><c> machine</c><00:00:07.720><c> learning</c>
+
+00:00:08.030 --> 00:00:08.040 align:start position:0%
+data inspired by our machine learning
+ 
+
+00:00:08.040 --> 00:00:10.030 align:start position:0%
+data inspired by our machine learning
+and<00:00:08.200><c> statistics</c><00:00:08.679><c> researchers</c><00:00:09.440><c> we</c><00:00:09.559><c> chose</c><00:00:09.880><c> to</c>
+
+00:00:10.030 --> 00:00:10.040 align:start position:0%
+and statistics researchers we chose to
+ 
+
+00:00:10.040 --> 00:00:12.669 align:start position:0%
+and statistics researchers we chose to
+use<00:00:10.240><c> a</c><00:00:10.440><c> greedy</c><00:00:10.840><c> approach</c><00:00:11.160><c> to</c><00:00:11.320><c> grow</c><00:00:11.559><c> our</c><00:00:11.719><c> tree</c>
+
+00:00:12.669 --> 00:00:12.679 align:start position:0%
+use a greedy approach to grow our tree
+ 
+
+00:00:12.679 --> 00:00:14.430 align:start position:0%
+use a greedy approach to grow our tree
+and<00:00:12.799><c> at</c><00:00:12.960><c> each</c><00:00:13.200><c> level</c><00:00:13.480><c> we</c><00:00:13.639><c> decided</c><00:00:14.000><c> to</c><00:00:14.160><c> choose</c>
+
+00:00:14.430 --> 00:00:14.440 align:start position:0%
+and at each level we decided to choose
+ 
+
+00:00:14.440 --> 00:00:15.710 align:start position:0%
+and at each level we decided to choose
+the<00:00:14.559><c> split</c><00:00:14.920><c> that</c><00:00:15.040><c> made</c><00:00:15.240><c> the</c><00:00:15.360><c> fewest</c>
+
+00:00:15.710 --> 00:00:15.720 align:start position:0%
+the split that made the fewest
+ 
+
+00:00:15.720 --> 00:00:18.910 align:start position:0%
+the split that made the fewest
+misclassification<00:00:16.720><c> errors</c><00:00:17.039><c> on</c><00:00:17.199><c> our</c><00:00:17.359><c> training</c>
+
+00:00:18.910 --> 00:00:18.920 align:start position:0%
+misclassification errors on our training
+ 
+
+00:00:18.920 --> 00:00:21.029 align:start position:0%
+misclassification errors on our training
+data<00:00:19.920><c> let's</c><00:00:20.119><c> split</c><00:00:20.400><c> our</c><00:00:20.560><c> data</c><00:00:20.760><c> on</c><00:00:20.880><c> the</c>
+
+00:00:21.029 --> 00:00:21.039 align:start position:0%
+data let's split our data on the
+ 
+
+00:00:21.039 --> 00:00:23.990 align:start position:0%
+data let's split our data on the
+variable<00:00:21.800><c> x0</c><00:00:22.800><c> so</c><00:00:23.039><c> all</c><00:00:23.199><c> our</c><00:00:23.439><c> examples</c><00:00:23.800><c> that</c>
+
+00:00:23.990 --> 00:00:24.000 align:start position:0%
+variable x0 so all our examples that
+ 
+
+00:00:24.000 --> 00:00:25.950 align:start position:0%
+variable x0 so all our examples that
+have<00:00:24.119><c> a</c><00:00:24.279><c> value</c><00:00:24.560><c> of</c><00:00:24.760><c> zero</c><00:00:25.039><c> in</c><00:00:25.160><c> this</c><00:00:25.359><c> upper</c><00:00:25.680><c> left</c>
+
+00:00:25.950 --> 00:00:25.960 align:start position:0%
+have a value of zero in this upper left
+ 
+
+00:00:25.960 --> 00:00:28.150 align:start position:0%
+have a value of zero in this upper left
+Position<00:00:26.320><c> will</c><00:00:26.519><c> move</c><00:00:26.800><c> into</c><00:00:27.039><c> our</c><00:00:27.279><c> left</c>
+
+00:00:28.150 --> 00:00:28.160 align:start position:0%
+Position will move into our left
+ 
+
+00:00:28.160 --> 00:00:30.830 align:start position:0%
+Position will move into our left
+node<00:00:29.160><c> and</c><00:00:29.320><c> all</c><00:00:29.560><c> examples</c><00:00:30.039><c> with</c><00:00:30.160><c> a</c><00:00:30.320><c> one</c><00:00:30.519><c> in</c><00:00:30.640><c> this</c>
+
+00:00:30.830 --> 00:00:30.840 align:start position:0%
+node and all examples with a one in this
+ 
+
+00:00:30.840 --> 00:00:32.910 align:start position:0%
+node and all examples with a one in this
+position<00:00:31.199><c> will</c><00:00:31.359><c> move</c><00:00:31.560><c> into</c><00:00:31.800><c> our</c><00:00:32.079><c> right</c>
+
+00:00:32.910 --> 00:00:32.920 align:start position:0%
+position will move into our right
+ 
+
+00:00:32.920 --> 00:00:35.389 align:start position:0%
+position will move into our right
+node<00:00:33.920><c> after</c><00:00:34.120><c> splitting</c><00:00:34.600><c> we</c><00:00:34.760><c> decided</c><00:00:35.200><c> to</c>
+
+00:00:35.389 --> 00:00:35.399 align:start position:0%
+node after splitting we decided to
+ 
+
+00:00:35.399 --> 00:00:37.389 align:start position:0%
+node after splitting we decided to
+assign<00:00:35.800><c> each</c><00:00:36.000><c> node</c><00:00:36.320><c> the</c><00:00:36.440><c> label</c><00:00:36.800><c> that</c><00:00:37.000><c> matches</c>
+
+00:00:37.389 --> 00:00:37.399 align:start position:0%
+assign each node the label that matches
+ 
+
+00:00:37.399 --> 00:00:40.470 align:start position:0%
+assign each node the label that matches
+the<00:00:37.559><c> majority</c><00:00:38.040><c> of</c><00:00:38.200><c> the</c><00:00:38.320><c> examples</c><00:00:38.760><c> it</c>
+
+00:00:40.470 --> 00:00:40.480 align:start position:0%
+the majority of the examples it
+ 
+
+00:00:40.480 --> 00:00:42.750 align:start position:0%
+the majority of the examples it
+contains<00:00:41.480><c> the</c><00:00:41.640><c> majority</c><00:00:42.039><c> of</c><00:00:42.160><c> the</c><00:00:42.280><c> examples</c><00:00:42.640><c> in</c>
+
+00:00:42.750 --> 00:00:42.760 align:start position:0%
+contains the majority of the examples in
+ 
+
+00:00:42.760 --> 00:00:44.670 align:start position:0%
+contains the majority of the examples in
+our<00:00:42.960><c> left</c><00:00:43.200><c> node</c><00:00:43.440><c> are</c><00:00:43.640><c> negative</c><00:00:44.200><c> so</c><00:00:44.360><c> we'll</c><00:00:44.559><c> give</c>
+
+00:00:44.670 --> 00:00:44.680 align:start position:0%
+our left node are negative so we'll give
+ 
+
+00:00:44.680 --> 00:00:47.029 align:start position:0%
+our left node are negative so we'll give
+it<00:00:44.840><c> a</c><00:00:45.039><c> negative</c><00:00:45.440><c> label</c><00:00:46.360><c> resulting</c><00:00:46.760><c> in</c><00:00:46.879><c> a</c>
+
+00:00:47.029 --> 00:00:47.039 align:start position:0%
+it a negative label resulting in a
+ 
+
+00:00:47.039 --> 00:00:49.830 align:start position:0%
+it a negative label resulting in a
+misclassification<00:00:48.039><c> of</c><00:00:48.199><c> the</c><00:00:48.440><c> 424</c><00:00:49.440><c> positive</c>
+
+00:00:49.830 --> 00:00:49.840 align:start position:0%
+misclassification of the 424 positive
+ 
+
+00:00:49.840 --> 00:00:51.510 align:start position:0%
+misclassification of the 424 positive
+examples<00:00:50.280><c> in</c><00:00:50.440><c> this</c>
+
+00:00:51.510 --> 00:00:51.520 align:start position:0%
+examples in this
+ 
+
+00:00:51.520 --> 00:00:54.270 align:start position:0%
+examples in this
+node<00:00:52.520><c> our</c><00:00:52.800><c> right</c><00:00:52.960><c> node</c><00:00:53.440><c> also</c><00:00:53.719><c> contains</c><00:00:54.120><c> a</c>
+
+00:00:54.270 --> 00:00:54.280 align:start position:0%
+node our right node also contains a
+ 
+
+00:00:54.280 --> 00:00:56.310 align:start position:0%
+node our right node also contains a
+majority<00:00:54.640><c> of</c><00:00:54.800><c> negative</c><00:00:55.199><c> examples</c><00:00:55.879><c> so</c><00:00:56.039><c> we'll</c>
+
+00:00:56.310 --> 00:00:56.320 align:start position:0%
+majority of negative examples so we'll
+ 
+
+00:00:56.320 --> 00:00:58.509 align:start position:0%
+majority of negative examples so we'll
+also<00:00:56.640><c> give</c><00:00:56.840><c> this</c><00:00:56.960><c> node</c><00:00:57.239><c> a</c><00:00:57.399><c> negative</c><00:00:57.800><c> label</c>
+
+00:00:58.509 --> 00:00:58.519 align:start position:0%
+also give this node a negative label
+ 
+
+00:00:58.519 --> 00:01:00.509 align:start position:0%
+also give this node a negative label
+resulting<00:00:58.960><c> in</c><00:00:59.039><c> a</c><00:00:59.199><c> misclassification</c><00:01:00.239><c> of</c><00:01:00.399><c> the</c>
+
+00:01:00.509 --> 00:01:00.519 align:start position:0%
+resulting in a misclassification of the
+ 
+
+00:01:00.519 --> 00:01:03.429 align:start position:0%
+resulting in a misclassification of the
+71<00:01:01.199><c> positive</c><00:01:01.640><c> examples</c><00:01:02.120><c> in</c><00:01:02.359><c> this</c>
+
+00:01:03.429 --> 00:01:03.439 align:start position:0%
+71 positive examples in this
+ 
+
+00:01:03.439 --> 00:01:05.870 align:start position:0%
+71 positive examples in this
+node<00:01:04.439><c> it</c><00:01:04.600><c> may</c><00:01:04.799><c> seem</c><00:01:05.119><c> strange</c><00:01:05.560><c> that</c><00:01:05.680><c> we've</c>
+
+00:01:05.870 --> 00:01:05.880 align:start position:0%
+node it may seem strange that we've
+ 
+
+00:01:05.880 --> 00:01:07.789 align:start position:0%
+node it may seem strange that we've
+assigned<00:01:06.400><c> both</c><00:01:06.640><c> nodes</c><00:01:06.960><c> of</c><00:01:07.080><c> our</c><00:01:07.240><c> tree</c><00:01:07.560><c> a</c>
+
+00:01:07.789 --> 00:01:07.799 align:start position:0%
+assigned both nodes of our tree a
+ 
+
+00:01:07.799 --> 00:01:10.789 align:start position:0%
+assigned both nodes of our tree a
+negative<00:01:08.280><c> label</c><00:01:09.200><c> it's</c><00:01:09.400><c> not</c><00:01:09.600><c> much</c><00:01:09.759><c> of</c><00:01:09.880><c> a</c>
+
+00:01:10.789 --> 00:01:10.799 align:start position:0%
+negative label it's not much of a
+ 
+
+00:01:10.799 --> 00:01:13.070 align:start position:0%
+negative label it's not much of a
+tree<00:01:11.799><c> but</c><00:01:11.960><c> remember</c><00:01:12.360><c> that</c><00:01:12.479><c> our</c><00:01:12.640><c> greedy</c>
+
+00:01:13.070 --> 00:01:13.080 align:start position:0%
+tree but remember that our greedy
+ 
+
+00:01:13.080 --> 00:01:14.950 align:start position:0%
+tree but remember that our greedy
+approach<00:01:13.560><c> demands</c><00:01:14.000><c> that</c><00:01:14.119><c> we</c><00:01:14.280><c> search</c><00:01:14.600><c> for</c><00:01:14.759><c> the</c>
+
+00:01:14.950 --> 00:01:14.960 align:start position:0%
+approach demands that we search for the
+ 
+
+00:01:14.960 --> 00:01:17.789 align:start position:0%
+approach demands that we search for the
+best<00:01:15.159><c> tree</c><00:01:15.640><c> one</c><00:01:16.000><c> level</c><00:01:16.240><c> at</c><00:01:16.360><c> a</c><00:01:16.560><c> time</c><00:01:17.520><c> and</c><00:01:17.640><c> the</c>
+
+00:01:17.789 --> 00:01:17.799 align:start position:0%
+best tree one level at a time and the
+ 
+
+00:01:17.799 --> 00:01:19.469 align:start position:0%
+best tree one level at a time and the
+metric<00:01:18.119><c> we've</c><00:01:18.280><c> chosen</c><00:01:18.560><c> to</c><00:01:18.759><c> guide</c><00:01:18.920><c> our</c><00:01:19.080><c> search</c>
+
+00:01:19.469 --> 00:01:19.479 align:start position:0%
+metric we've chosen to guide our search
+ 
+
+00:01:19.479 --> 00:01:21.469 align:start position:0%
+metric we've chosen to guide our search
+is<00:01:19.640><c> the</c><00:01:19.799><c> number</c><00:01:20.079><c> of</c><00:01:20.320><c> misclassifications</c><00:01:21.320><c> we</c>
+
+00:01:21.469 --> 00:01:21.479 align:start position:0%
+is the number of misclassifications we
+ 
+
+00:01:21.479 --> 00:01:24.310 align:start position:0%
+is the number of misclassifications we
+make<00:01:22.000><c> when</c><00:01:22.200><c> branching</c><00:01:22.680><c> each</c><00:01:22.840><c> node</c><00:01:23.159><c> of</c><00:01:23.280><c> our</c>
+
+00:01:24.310 --> 00:01:24.320 align:start position:0%
+make when branching each node of our
+ 
+
+00:01:24.320 --> 00:01:27.109 align:start position:0%
+make when branching each node of our
+tree<00:01:25.320><c> any</c><00:01:25.520><c> other</c><00:01:25.759><c> labeling</c><00:01:26.200><c> of</c><00:01:26.320><c> our</c><00:01:26.479><c> two</c><00:01:26.720><c> nodes</c>
+
+00:01:27.109 --> 00:01:27.119 align:start position:0%
+tree any other labeling of our two nodes
+ 
+
+00:01:27.119 --> 00:01:29.590 align:start position:0%
+tree any other labeling of our two nodes
+will<00:01:27.360><c> result</c><00:01:27.680><c> in</c><00:01:27.840><c> more</c><00:01:28.600><c> misclassifications</c>
+
+00:01:29.590 --> 00:01:29.600 align:start position:0%
+will result in more misclassifications
+ 
+
+00:01:29.600 --> 00:01:32.389 align:start position:0%
+will result in more misclassifications
+we<00:01:30.000><c> must</c><00:01:30.240><c> label</c><00:01:30.640><c> both</c><00:01:30.840><c> nodes</c>
+
+00:01:32.389 --> 00:01:32.399 align:start position:0%
+we must label both nodes
+ 
+
+00:01:32.399 --> 00:01:35.350 align:start position:0%
+we must label both nodes
+negative<00:01:33.399><c> now</c><00:01:33.600><c> the</c><00:01:33.759><c> big</c><00:01:34.040><c> question</c><00:01:34.960><c> did</c><00:01:35.159><c> our</c>
+
+00:01:35.350 --> 00:01:35.360 align:start position:0%
+negative now the big question did our
+ 
+
+00:01:35.360 --> 00:01:38.030 align:start position:0%
+negative now the big question did our
+total<00:01:35.640><c> number</c><00:01:35.880><c> of</c><00:01:36.000><c> Errors</c><00:01:36.439><c> go</c><00:01:36.600><c> up</c><00:01:37.119><c> go</c><00:01:37.360><c> down</c><00:01:37.640><c> or</c>
+
+00:01:38.030 --> 00:01:38.040 align:start position:0%
+total number of Errors go up go down or
+ 
+
+00:01:38.040 --> 00:01:41.510 align:start position:0%
+total number of Errors go up go down or
+remain<00:01:38.280><c> equal</c><00:01:38.600><c> to</c><00:01:38.759><c> our</c><00:01:39.000><c> Baseline</c><00:01:39.479><c> of</c>
+
+00:01:41.510 --> 00:01:41.520 align:start position:0%
+remain equal to our Baseline of
+ 
+
+00:01:41.520 --> 00:01:43.950 align:start position:0%
+remain equal to our Baseline of
+495<00:01:42.520><c> if</c><00:01:42.640><c> we</c><00:01:42.799><c> add</c><00:01:43.159><c> together</c><00:01:43.399><c> the</c><00:01:43.520><c> number</c><00:01:43.720><c> of</c>
+
+00:01:43.950 --> 00:01:43.960 align:start position:0%
+495 if we add together the number of
+ 
+
+00:01:43.960 --> 00:01:45.870 align:start position:0%
+495 if we add together the number of
+misclassifications<00:01:44.960><c> in</c><00:01:45.119><c> our</c><00:01:45.320><c> left</c><00:01:45.479><c> and</c><00:01:45.680><c> right</c>
+
+00:01:45.870 --> 00:01:45.880 align:start position:0%
+misclassifications in our left and right
+ 
+
+00:01:45.880 --> 00:01:47.350 align:start position:0%
+misclassifications in our left and right
+nodes<00:01:46.280><c> we</c><00:01:46.439><c> get</c>
+
+00:01:47.350 --> 00:01:47.360 align:start position:0%
+nodes we get
+ 
+
+00:01:47.360 --> 00:01:49.310 align:start position:0%
+nodes we get
+495<00:01:48.360><c> so</c><00:01:48.560><c> the</c><00:01:48.719><c> total</c><00:01:48.960><c> number</c><00:01:49.200><c> of</c>
+
+00:01:49.310 --> 00:01:49.320 align:start position:0%
+495 so the total number of
+ 
+
+00:01:49.320 --> 00:01:51.109 align:start position:0%
+495 so the total number of
+misclassification<00:01:50.280><c> Errors</c><00:01:50.759><c> remained</c>
+
+00:01:51.109 --> 00:01:51.119 align:start position:0%
+misclassification Errors remained
+ 
+
+00:01:51.119 --> 00:01:53.270 align:start position:0%
+misclassification Errors remained
+exactly<00:01:51.600><c> the</c><00:01:51.759><c> same</c><00:01:52.360><c> after</c><00:01:52.560><c> splitting</c><00:01:53.000><c> on</c><00:01:53.119><c> our</c>
+
+00:01:53.270 --> 00:01:53.280 align:start position:0%
+exactly the same after splitting on our
+ 
+
+00:01:53.280 --> 00:01:56.749 align:start position:0%
+exactly the same after splitting on our
+upper<00:01:53.560><c> left</c><00:01:53.880><c> variable</c><00:01:54.799><c> x0</c><00:01:55.799><c> not</c><00:01:55.960><c> a</c><00:01:56.119><c> great</c>
+
+00:01:56.749 --> 00:01:56.759 align:start position:0%
+upper left variable x0 not a great
+ 
+
+00:01:56.759 --> 00:01:59.190 align:start position:0%
+upper left variable x0 not a great
+outcome<00:01:57.759><c> but</c><00:01:57.880><c> of</c><00:01:58.079><c> course</c><00:01:58.399><c> this</c><00:01:58.640><c> could</c><00:01:58.840><c> be</c><00:01:59.000><c> a</c>
+
+00:01:59.190 --> 00:01:59.200 align:start position:0%
+outcome but of course this could be a
+ 
+
+00:01:59.200 --> 00:02:01.069 align:start position:0%
+outcome but of course this could be a
+result<00:01:59.560><c> of</c><00:01:59.680><c> our</c><00:02:00.000><c> choice</c><00:02:00.240><c> of</c>
+
+00:02:01.069 --> 00:02:01.079 align:start position:0%
+result of our choice of
+ 
+
+00:02:01.079 --> 00:02:03.990 align:start position:0%
+result of our choice of
+pixel<00:02:02.079><c> perhaps</c><00:02:02.399><c> splitting</c><00:02:02.759><c> on</c><00:02:02.880><c> x0</c><00:02:03.439><c> is</c><00:02:03.640><c> not</c><00:02:03.880><c> the</c>
+
+00:02:03.990 --> 00:02:04.000 align:start position:0%
+pixel perhaps splitting on x0 is not the
+ 
+
+00:02:04.000 --> 00:02:06.990 align:start position:0%
+pixel perhaps splitting on x0 is not the
+way<00:02:04.119><c> to</c><00:02:04.799><c> go</c><00:02:05.799><c> now</c><00:02:06.119><c> what</c><00:02:06.280><c> about</c><00:02:06.479><c> splitting</c><00:02:06.880><c> on</c>
+
+00:02:06.990 --> 00:02:07.000 align:start position:0%
+way to go now what about splitting on
+ 
+
+00:02:07.000 --> 00:02:08.790 align:start position:0%
+way to go now what about splitting on
+our<00:02:07.159><c> Central</c><00:02:07.560><c> variable</c>
+
+00:02:08.790 --> 00:02:08.800 align:start position:0%
+our Central variable
+ 
+
+00:02:08.800 --> 00:02:11.470 align:start position:0%
+our Central variable
+x40<00:02:09.800><c> once</c><00:02:10.039><c> again</c><00:02:10.399><c> both</c><00:02:10.599><c> nodes</c><00:02:10.959><c> contain</c><00:02:11.280><c> a</c>
+
+00:02:11.470 --> 00:02:11.480 align:start position:0%
+x40 once again both nodes contain a
+ 
+
+00:02:11.480 --> 00:02:13.869 align:start position:0%
+x40 once again both nodes contain a
+majority<00:02:11.920><c> of</c><00:02:12.120><c> negative</c><00:02:12.560><c> examples</c><00:02:13.400><c> meaning</c><00:02:13.760><c> we</c>
+
+00:02:13.869 --> 00:02:13.879 align:start position:0%
+majority of negative examples meaning we
+ 
+
+00:02:13.879 --> 00:02:16.589 align:start position:0%
+majority of negative examples meaning we
+misclassify<00:02:14.800><c> all</c><00:02:15.120><c> positive</c><00:02:15.599><c> examples</c>
+
+00:02:16.589 --> 00:02:16.599 align:start position:0%
+misclassify all positive examples
+ 
+
+00:02:16.599 --> 00:02:18.750 align:start position:0%
+misclassify all positive examples
+resulting<00:02:17.000><c> in</c><00:02:17.120><c> a</c><00:02:17.280><c> total</c><00:02:17.599><c> of</c><00:02:17.840><c> you</c><00:02:18.040><c> guessed</c><00:02:18.319><c> it</c>
+
+00:02:18.750 --> 00:02:18.760 align:start position:0%
+resulting in a total of you guessed it
+ 
+
+00:02:18.760 --> 00:02:21.630 align:start position:0%
+resulting in a total of you guessed it
+495<00:02:19.760><c> misclassification</c>
+
+00:02:21.630 --> 00:02:21.640 align:start position:0%
+495 misclassification
+ 
+
+00:02:21.640 --> 00:02:24.309 align:start position:0%
+495 misclassification
+errors<00:02:22.640><c> in</c><00:02:22.840><c> fact</c><00:02:23.120><c> no</c><00:02:23.280><c> matter</c><00:02:23.599><c> which</c><00:02:23.879><c> pixel</c><00:02:24.200><c> we</c>
+
+00:02:24.309 --> 00:02:24.319 align:start position:0%
+errors in fact no matter which pixel we
+ 
+
+00:02:24.319 --> 00:02:26.190 align:start position:0%
+errors in fact no matter which pixel we
+split<00:02:24.640><c> on</c><00:02:25.040><c> we</c><00:02:25.160><c> end</c><00:02:25.360><c> up</c><00:02:25.519><c> with</c><00:02:25.680><c> the</c><00:02:25.879><c> same</c>
+
+00:02:26.190 --> 00:02:26.200 align:start position:0%
+split on we end up with the same
+ 
+
+00:02:26.200 --> 00:02:30.830 align:start position:0%
+split on we end up with the same
+unremarkable<00:02:27.319><c> result</c><00:02:28.440><c> 495</c><00:02:29.440><c> errors</c>
+
+00:02:30.830 --> 00:02:30.840 align:start position:0%
+unremarkable result 495 errors
+ 
+
+00:02:30.840 --> 00:02:33.550 align:start position:0%
+unremarkable result 495 errors
+exactly<00:02:31.239><c> the</c><00:02:31.360><c> same</c><00:02:31.560><c> number</c><00:02:31.879><c> we</c><00:02:32.000><c> started</c>
+
+00:02:33.550 --> 00:02:33.560 align:start position:0%
+exactly the same number we started
+ 
+
+00:02:33.560 --> 00:02:36.070 align:start position:0%
+exactly the same number we started
+with<00:02:34.560><c> and</c><00:02:34.760><c> remember</c><00:02:35.120><c> that</c><00:02:35.280><c> the</c><00:02:35.480><c> whole</c><00:02:35.760><c> purpose</c>
+
+00:02:36.070 --> 00:02:36.080 align:start position:0%
+with and remember that the whole purpose
+ 
+
+00:02:36.080 --> 00:02:37.190 align:start position:0%
+with and remember that the whole purpose
+of<00:02:36.239><c> counting</c><00:02:36.560><c> up</c><00:02:36.720><c> the</c><00:02:36.840><c> number</c><00:02:37.040><c> of</c>
+
+00:02:37.190 --> 00:02:37.200 align:start position:0%
+of counting up the number of
+ 
+
+00:02:37.200 --> 00:02:39.030 align:start position:0%
+of counting up the number of
+misclassification<00:02:38.120><c> errors</c><00:02:38.519><c> after</c><00:02:38.680><c> splitting</c>
+
+00:02:39.030 --> 00:02:39.040 align:start position:0%
+misclassification errors after splitting
+ 
+
+00:02:39.040 --> 00:02:41.190 align:start position:0%
+misclassification errors after splitting
+on<00:02:39.200><c> each</c><00:02:39.400><c> pixel</c><00:02:40.159><c> is</c><00:02:40.280><c> to</c><00:02:40.480><c> figure</c><00:02:40.760><c> out</c><00:02:41.000><c> which</c>
+
+00:02:41.190 --> 00:02:41.200 align:start position:0%
+on each pixel is to figure out which
+ 
+
+00:02:41.200 --> 00:02:42.869 align:start position:0%
+on each pixel is to figure out which
+pixel<00:02:41.480><c> to</c><00:02:41.599><c> split</c>
+
+00:02:42.869 --> 00:02:42.879 align:start position:0%
+pixel to split
+ 
+
+00:02:42.879 --> 00:02:45.949 align:start position:0%
+pixel to split
+on<00:02:43.879><c> so</c><00:02:44.120><c> either</c><00:02:44.440><c> all</c><00:02:44.720><c> pixels</c><00:02:45.040><c> are</c><00:02:45.239><c> equally</c><00:02:45.640><c> bad</c>
+
+00:02:45.949 --> 00:02:45.959 align:start position:0%
+on so either all pixels are equally bad
+ 
+
+00:02:45.959 --> 00:02:48.670 align:start position:0%
+on so either all pixels are equally bad
+choices<00:02:46.760><c> which</c><00:02:46.920><c> seems</c><00:02:47.319><c> unlikely</c><00:02:48.319><c> or</c><00:02:48.519><c> our</c>
+
+00:02:48.670 --> 00:02:48.680 align:start position:0%
+choices which seems unlikely or our
+ 
+
+00:02:48.680 --> 00:02:50.949 align:start position:0%
+choices which seems unlikely or our
+method<00:02:48.920><c> of</c><00:02:49.040><c> choosing</c><00:02:49.400><c> pixels</c><00:02:49.800><c> is</c>
+
+00:02:50.949 --> 00:02:50.959 align:start position:0%
+method of choosing pixels is
+ 
+
+00:02:50.959 --> 00:02:53.390 align:start position:0%
+method of choosing pixels is
+flawed<00:02:51.959><c> if</c><00:02:52.080><c> we</c><00:02:52.280><c> give</c><00:02:52.440><c> some</c><00:02:52.640><c> deeper</c><00:02:53.040><c> thought</c><00:02:53.239><c> to</c>
+
+00:02:53.390 --> 00:02:53.400 align:start position:0%
+flawed if we give some deeper thought to
+ 
+
+00:02:53.400 --> 00:02:55.949 align:start position:0%
+flawed if we give some deeper thought to
+our<00:02:53.560><c> majority</c><00:02:54.239><c> class</c><00:02:54.480><c> labeling</c><00:02:55.040><c> system</c><00:02:55.840><c> we</c>
+
+00:02:55.949 --> 00:02:55.959 align:start position:0%
+our majority class labeling system we
+ 
+
+00:02:55.959 --> 00:02:57.830 align:start position:0%
+our majority class labeling system we
+can<00:02:56.120><c> see</c><00:02:56.440><c> one</c><00:02:56.680><c> reason</c><00:02:56.959><c> all</c><00:02:57.120><c> splits</c><00:02:57.480><c> came</c><00:02:57.640><c> out</c>
+
+00:02:57.830 --> 00:02:57.840 align:start position:0%
+can see one reason all splits came out
+ 
+
+00:02:57.840 --> 00:03:00.550 align:start position:0%
+can see one reason all splits came out
+the<00:02:57.959><c> same</c><00:02:58.840><c> our</c><00:02:59.080><c> data</c><00:02:59.400><c> is</c><00:02:59.519><c> in</c>
+
+00:03:00.550 --> 00:03:00.560 align:start position:0%
+the same our data is in
+ 
+
+00:03:00.560 --> 00:03:03.270 align:start position:0%
+the same our data is in
+balanced<00:03:01.560><c> we</c><00:03:01.720><c> have</c><00:03:01.959><c> way</c><00:03:02.159><c> more</c><00:03:02.440><c> negative</c><00:03:02.879><c> non-</c>
+
+00:03:03.270 --> 00:03:03.280 align:start position:0%
+balanced we have way more negative non-
+ 
+
+00:03:03.280 --> 00:03:05.190 align:start position:0%
+balanced we have way more negative non-
+finger<00:03:03.680><c> examples</c><00:03:04.200><c> than</c><00:03:04.319><c> we</c><00:03:04.480><c> have</c><00:03:04.760><c> positive</c>
+
+00:03:05.190 --> 00:03:05.200 align:start position:0%
+finger examples than we have positive
+ 
+
+00:03:05.200 --> 00:03:06.550 align:start position:0%
+finger examples than we have positive
+finger
+
+00:03:06.550 --> 00:03:06.560 align:start position:0%
+finger
+ 
+
+00:03:06.560 --> 00:03:08.949 align:start position:0%
+finger
+examples<00:03:07.560><c> unless</c><00:03:07.920><c> our</c><00:03:08.080><c> first</c><00:03:08.319><c> split</c><00:03:08.680><c> creates</c>
+
+00:03:08.949 --> 00:03:08.959 align:start position:0%
+examples unless our first split creates
+ 
+
+00:03:08.959 --> 00:03:10.750 align:start position:0%
+examples unless our first split creates
+a<00:03:09.080><c> node</c><00:03:09.360><c> with</c><00:03:09.480><c> a</c><00:03:09.680><c> majority</c><00:03:10.080><c> of</c><00:03:10.319><c> positive</c>
+
+00:03:10.750 --> 00:03:10.760 align:start position:0%
+a node with a majority of positive
+ 
+
+00:03:10.760 --> 00:03:12.789 align:start position:0%
+a node with a majority of positive
+examples<00:03:11.360><c> we</c><00:03:11.480><c> will</c><00:03:11.680><c> continue</c><00:03:12.040><c> to</c><00:03:12.280><c> classify</c>
+
+00:03:12.789 --> 00:03:12.799 align:start position:0%
+examples we will continue to classify
+ 
+
+00:03:12.799 --> 00:03:15.149 align:start position:0%
+examples we will continue to classify
+all<00:03:13.040><c> fingers</c><00:03:13.519><c> as</c><00:03:13.680><c> non-</c><00:03:14.040><c> fingers</c><00:03:14.640><c> and</c><00:03:14.760><c> make</c>
+
+00:03:15.149 --> 00:03:15.159 align:start position:0%
+all fingers as non- fingers and make
+ 
+
+00:03:15.159 --> 00:03:18.430 align:start position:0%
+all fingers as non- fingers and make
+exactly<00:03:15.720><c> 495</c><00:03:16.720><c> misclassification</c>
+
+00:03:18.430 --> 00:03:18.440 align:start position:0%
+exactly 495 misclassification
+ 
+
+00:03:18.440 --> 00:03:21.070 align:start position:0%
+exactly 495 misclassification
+errors<00:03:19.440><c> now</c><00:03:19.799><c> we</c><00:03:19.959><c> could</c><00:03:20.200><c> make</c><00:03:20.360><c> our</c><00:03:20.519><c> data</c><00:03:20.799><c> more</c>
+
+00:03:21.070 --> 00:03:21.080 align:start position:0%
+errors now we could make our data more
+ 
+
+00:03:21.080 --> 00:03:23.070 align:start position:0%
+errors now we could make our data more
+balanced<00:03:21.680><c> by</c><00:03:21.799><c> throwing</c><00:03:22.159><c> away</c><00:03:22.480><c> a</c><00:03:22.599><c> bunch</c><00:03:22.799><c> of</c><00:03:22.920><c> our</c>
+
+00:03:23.070 --> 00:03:23.080 align:start position:0%
+balanced by throwing away a bunch of our
+ 
+
+00:03:23.080 --> 00:03:25.710 align:start position:0%
+balanced by throwing away a bunch of our
+negative<00:03:23.879><c> examples</c><00:03:24.879><c> but</c><00:03:25.040><c> this</c><00:03:25.239><c> really</c><00:03:25.440><c> isn't</c>
+
+00:03:25.710 --> 00:03:25.720 align:start position:0%
+negative examples but this really isn't
+ 
+
+00:03:25.720 --> 00:03:28.030 align:start position:0%
+negative examples but this really isn't
+an<00:03:25.920><c> ideal</c><00:03:26.319><c> solution</c><00:03:27.280><c> what</c><00:03:27.400><c> we</c><00:03:27.560><c> really</c><00:03:27.799><c> need</c>
+
+00:03:28.030 --> 00:03:28.040 align:start position:0%
+an ideal solution what we really need
+ 
+
+00:03:28.040 --> 00:03:29.869 align:start position:0%
+an ideal solution what we really need
+here<00:03:28.159><c> is</c><00:03:28.280><c> a</c><00:03:28.400><c> more</c><00:03:28.599><c> robust</c><00:03:29.040><c> method</c><00:03:29.280><c> for</c><00:03:29.439><c> deter</c>
+
+00:03:29.869 --> 00:03:29.879 align:start position:0%
+here is a more robust method for deter
+ 
+
+00:03:29.879 --> 00:03:31.550 align:start position:0%
+here is a more robust method for deter
+mining<00:03:30.080><c> which</c><00:03:30.239><c> split</c><00:03:30.560><c> is</c>
+
+00:03:31.550 --> 00:03:31.560 align:start position:0%
+mining which split is
+ 
+
+00:03:31.560 --> 00:03:33.830 align:start position:0%
+mining which split is
+best<00:03:32.560><c> let's</c><00:03:32.760><c> have</c><00:03:32.879><c> a</c><00:03:33.040><c> closer</c><00:03:33.400><c> look</c><00:03:33.560><c> at</c><00:03:33.720><c> the</c>
+
+00:03:33.830 --> 00:03:33.840 align:start position:0%
+best let's have a closer look at the
+ 
+
+00:03:33.840 --> 00:03:38.830 align:start position:0%
+best let's have a closer look at the
+results<00:03:34.159><c> of</c><00:03:34.280><c> our</c><00:03:34.439><c> x40</c><00:03:35.000><c> and</c><00:03:35.159><c> x0</c>
+
+00:03:38.830 --> 00:03:38.840 align:start position:0%
+ 
+ 
+
+00:03:38.840 --> 00:03:42.110 align:start position:0%
+ 
+splits<00:03:39.840><c> we</c><00:03:40.000><c> know</c><00:03:40.200><c> that</c><00:03:40.400><c> they</c><00:03:40.560><c> each</c><00:03:40.760><c> make</c><00:03:41.120><c> 495</c>
+
+00:03:42.110 --> 00:03:42.120 align:start position:0%
+splits we know that they each make 495
+ 
+
+00:03:42.120 --> 00:03:44.309 align:start position:0%
+splits we know that they each make 495
+misclassification<00:03:43.040><c> errors</c><00:03:43.840><c> but</c><00:03:44.000><c> is</c><00:03:44.120><c> there</c>
+
+00:03:44.309 --> 00:03:44.319 align:start position:0%
+misclassification errors but is there
+ 
+
+00:03:44.319 --> 00:03:46.030 align:start position:0%
+misclassification errors but is there
+any<00:03:44.519><c> other</c><00:03:44.760><c> evidence</c><00:03:45.080><c> we</c><00:03:45.200><c> can</c><00:03:45.319><c> draw</c><00:03:45.599><c> on</c><00:03:45.879><c> to</c>
+
+00:03:46.030 --> 00:03:46.040 align:start position:0%
+any other evidence we can draw on to
+ 
+
+00:03:46.040 --> 00:03:48.710 align:start position:0%
+any other evidence we can draw on to
+pick<00:03:46.280><c> one</c><00:03:46.480><c> split</c><00:03:46.840><c> over</c>
+
+00:03:48.710 --> 00:03:48.720 align:start position:0%
+pick one split over
+ 
+
+00:03:48.720 --> 00:03:51.229 align:start position:0%
+pick one split over
+another<00:03:49.720><c> one</c><00:03:49.959><c> nice</c><00:03:50.200><c> thing</c><00:03:50.319><c> about</c><00:03:50.519><c> our</c><00:03:50.680><c> x40</c>
+
+00:03:51.229 --> 00:03:51.239 align:start position:0%
+another one nice thing about our x40
+ 
+
+00:03:51.239 --> 00:03:53.190 align:start position:0%
+another one nice thing about our x40
+split<00:03:51.720><c> is</c><00:03:51.879><c> that</c><00:03:52.079><c> although</c><00:03:52.480><c> both</c><00:03:52.680><c> nodes</c><00:03:53.000><c> are</c>
+
+00:03:53.190 --> 00:03:53.200 align:start position:0%
+split is that although both nodes are
+ 
+
+00:03:53.200 --> 00:03:55.390 align:start position:0%
+split is that although both nodes are
+majority<00:03:53.640><c> negative</c><00:03:54.200><c> it</c><00:03:54.439><c> actually</c><00:03:54.879><c> does</c><00:03:55.159><c> begin</c>
+
+00:03:55.390 --> 00:03:55.400 align:start position:0%
+majority negative it actually does begin
+ 
+
+00:03:55.400 --> 00:03:58.190 align:start position:0%
+majority negative it actually does begin
+to<00:03:55.599><c> separate</c><00:03:56.000><c> our</c><00:03:56.319><c> data</c><00:03:57.319><c> especially</c><00:03:57.840><c> our</c>
+
+00:03:58.190 --> 00:03:58.200 align:start position:0%
+to separate our data especially our
+ 
+
+00:03:58.200 --> 00:04:01.110 align:start position:0%
+to separate our data especially our
+positive<00:03:58.560><c> finger</c><00:03:59.000><c> examples</c>
+
+00:04:01.110 --> 00:04:01.120 align:start position:0%
+positive finger examples
+ 
+
+00:04:01.120 --> 00:04:03.030 align:start position:0%
+positive finger examples
+since<00:04:01.439><c> most</c><00:04:01.640><c> of</c><00:04:01.760><c> our</c><00:04:01.920><c> finger</c><00:04:02.360><c> examples</c><00:04:02.760><c> end</c><00:04:02.920><c> up</c>
+
+00:04:03.030 --> 00:04:03.040 align:start position:0%
+since most of our finger examples end up
+ 
+
+00:04:03.040 --> 00:04:05.309 align:start position:0%
+since most of our finger examples end up
+in<00:04:03.159><c> our</c><00:04:03.439><c> right</c><00:04:03.640><c> node</c><00:04:04.360><c> this</c><00:04:04.560><c> could</c><00:04:04.760><c> be</c><00:04:04.920><c> the</c><00:04:05.040><c> root</c>
+
+00:04:05.309 --> 00:04:05.319 align:start position:0%
+in our right node this could be the root
+ 
+
+00:04:05.319 --> 00:04:07.149 align:start position:0%
+in our right node this could be the root
+of<00:04:05.439><c> a</c><00:04:05.599><c> pretty</c><00:04:05.840><c> terrific</c>
+
+00:04:07.149 --> 00:04:07.159 align:start position:0%
+of a pretty terrific
+ 
+
+00:04:07.159 --> 00:04:09.350 align:start position:0%
+of a pretty terrific
+tree<00:04:08.159><c> what</c><00:04:08.319><c> we</c><00:04:08.439><c> need</c><00:04:08.760><c> now</c><00:04:08.959><c> is</c><00:04:09.079><c> some</c>
+
+00:04:09.350 --> 00:04:09.360 align:start position:0%
+tree what we need now is some
+ 
+
+00:04:09.360 --> 00:04:11.390 align:start position:0%
+tree what we need now is some
+mathematics<00:04:09.920><c> to</c><00:04:10.079><c> formalize</c><00:04:10.599><c> our</c>
+
+00:04:11.390 --> 00:04:11.400 align:start position:0%
+mathematics to formalize our
+ 
+
+00:04:11.400 --> 00:04:13.550 align:start position:0%
+mathematics to formalize our
+intuition<00:04:12.400><c> how</c><00:04:12.519><c> should</c><00:04:12.760><c> we</c><00:04:12.920><c> measure</c><00:04:13.239><c> how</c><00:04:13.400><c> well</c>
+
+00:04:13.550 --> 00:04:13.560 align:start position:0%
+intuition how should we measure how well
+ 
+
+00:04:13.560 --> 00:04:15.909 align:start position:0%
+intuition how should we measure how well
+our<00:04:13.720><c> tree</c><00:04:14.040><c> begins</c><00:04:14.400><c> to</c><00:04:14.599><c> divide</c><00:04:14.879><c> our</c>
+
+00:04:15.909 --> 00:04:15.919 align:start position:0%
+our tree begins to divide our
+ 
+
+00:04:15.919 --> 00:04:18.349 align:start position:0%
+our tree begins to divide our
+data<00:04:16.919><c> we</c><00:04:17.000><c> would</c><00:04:17.199><c> like</c><00:04:17.320><c> to</c><00:04:17.440><c> reward</c><00:04:17.840><c> nodes</c><00:04:18.280><c> that</c>
+
+00:04:18.349 --> 00:04:18.359 align:start position:0%
+data we would like to reward nodes that
+ 
+
+00:04:18.359 --> 00:04:20.749 align:start position:0%
+data we would like to reward nodes that
+are<00:04:18.519><c> like</c><00:04:18.680><c> our</c><00:04:18.880><c> left</c><00:04:19.120><c> node</c><00:04:19.400><c> on</c><00:04:19.519><c> our</c><00:04:19.680><c> x40</c><00:04:20.239><c> split</c>
+
+00:04:20.749 --> 00:04:20.759 align:start position:0%
+are like our left node on our x40 split
+ 
+
+00:04:20.759 --> 00:04:23.030 align:start position:0%
+are like our left node on our x40 split
+that<00:04:20.880><c> are</c><00:04:21.160><c> highly</c><00:04:21.560><c> concentrated</c><00:04:22.320><c> or</c><00:04:22.560><c> pure</c>
+
+00:04:23.030 --> 00:04:23.040 align:start position:0%
+that are highly concentrated or pure
+ 
+
+00:04:23.040 --> 00:04:25.350 align:start position:0%
+that are highly concentrated or pure
+with<00:04:23.199><c> respect</c><00:04:23.479><c> to</c><00:04:23.639><c> a</c><00:04:23.840><c> single</c>
+
+00:04:25.350 --> 00:04:25.360 align:start position:0%
+with respect to a single
+ 
+
+00:04:25.360 --> 00:04:27.870 align:start position:0%
+with respect to a single
+class<00:04:26.360><c> let's</c><00:04:26.600><c> borrow</c><00:04:26.960><c> another</c><00:04:27.320><c> idea</c><00:04:27.600><c> from</c><00:04:27.720><c> our</c>
+
+00:04:27.870 --> 00:04:27.880 align:start position:0%
+class let's borrow another idea from our
+ 
+
+00:04:27.880 --> 00:04:29.710 align:start position:0%
+class let's borrow another idea from our
+researcher<00:04:28.440><c> friends</c><00:04:29.000><c> and</c><00:04:29.160><c> create</c><00:04:29.360><c> a</c><00:04:29.479><c> measure</c>
+
+00:04:29.710 --> 00:04:29.720 align:start position:0%
+researcher friends and create a measure
+ 
+
+00:04:29.720 --> 00:04:32.230 align:start position:0%
+researcher friends and create a measure
+measure<00:04:29.960><c> of</c><00:04:30.120><c> the</c><00:04:30.280><c> impurity</c><00:04:30.960><c> of</c><00:04:31.080><c> each</c>
+
+00:04:32.230 --> 00:04:32.240 align:start position:0%
+measure of the impurity of each
+ 
+
+00:04:32.240 --> 00:04:34.510 align:start position:0%
+measure of the impurity of each
+node<00:04:33.240><c> we</c><00:04:33.400><c> could</c><00:04:33.680><c> of</c><00:04:33.800><c> course</c><00:04:34.039><c> measure</c><00:04:34.360><c> the</c>
+
+00:04:34.510 --> 00:04:34.520 align:start position:0%
+node we could of course measure the
+ 
+
+00:04:34.520 --> 00:04:36.950 align:start position:0%
+node we could of course measure the
+Purity<00:04:34.960><c> instead</c><00:04:35.800><c> but</c><00:04:35.960><c> measuring</c><00:04:36.400><c> impurity</c>
+
+00:04:36.950 --> 00:04:36.960 align:start position:0%
+Purity instead but measuring impurity
+ 
+
+00:04:36.960 --> 00:04:38.670 align:start position:0%
+Purity instead but measuring impurity
+will<00:04:37.080><c> make</c><00:04:37.240><c> things</c><00:04:37.400><c> a</c><00:04:37.520><c> bit</c><00:04:37.800><c> simpler</c><00:04:38.199><c> down</c><00:04:38.360><c> the</c>
+
+00:04:38.670 --> 00:04:38.680 align:start position:0%
+will make things a bit simpler down the
+ 
+
+00:04:38.680 --> 00:04:40.830 align:start position:0%
+will make things a bit simpler down the
+road<00:04:39.680><c> and</c><00:04:39.800><c> choosing</c><00:04:40.199><c> the</c><00:04:40.320><c> split</c><00:04:40.639><c> that</c>
+
+00:04:40.830 --> 00:04:40.840 align:start position:0%
+road and choosing the split that
+ 
+
+00:04:40.840 --> 00:04:43.310 align:start position:0%
+road and choosing the split that
+minimizes<00:04:41.440><c> node</c><00:04:41.840><c> impurity</c><00:04:42.759><c> should</c><00:04:43.000><c> give</c><00:04:43.199><c> the</c>
+
+00:04:43.310 --> 00:04:43.320 align:start position:0%
+minimizes node impurity should give the
+ 
+
+00:04:43.320 --> 00:04:44.909 align:start position:0%
+minimizes node impurity should give the
+same<00:04:43.560><c> results</c><00:04:43.880><c> as</c><00:04:44.039><c> choosing</c><00:04:44.320><c> the</c><00:04:44.440><c> split</c><00:04:44.720><c> that</c>
+
+00:04:44.909 --> 00:04:44.919 align:start position:0%
+same results as choosing the split that
+ 
+
+00:04:44.919 --> 00:04:48.110 align:start position:0%
+same results as choosing the split that
+maximizes<00:04:45.479><c> node</c><00:04:46.320><c> Purity</c><00:04:47.320><c> to</c><00:04:47.479><c> nail</c><00:04:47.759><c> down</c><00:04:47.960><c> the</c>
+
+00:04:48.110 --> 00:04:48.120 align:start position:0%
+maximizes node Purity to nail down the
+ 
+
+00:04:48.120 --> 00:04:50.150 align:start position:0%
+maximizes node Purity to nail down the
+details<00:04:48.600><c> here</c><00:04:48.919><c> let's</c><00:04:49.160><c> head</c><00:04:49.360><c> back</c><00:04:49.520><c> to</c><00:04:49.639><c> our</c><00:04:49.840><c> toy</c>
+
+00:04:50.150 --> 00:04:50.160 align:start position:0%
+details here let's head back to our toy
+ 
+
+00:04:50.160 --> 00:04:53.670 align:start position:0%
+details here let's head back to our toy
+data<00:04:50.479><c> one</c><00:04:50.800><c> last</c><00:04:51.560><c> time</c><00:04:52.560><c> we'll</c><00:04:52.800><c> construct</c><00:04:53.320><c> one</c>
+
+00:04:53.670 --> 00:04:53.680 align:start position:0%
+data one last time we'll construct one
+ 
+
+00:04:53.680 --> 00:04:55.510 align:start position:0%
+data one last time we'll construct one
+last<00:04:53.919><c> toy</c><00:04:54.199><c> data</c><00:04:54.520><c> set</c><00:04:54.840><c> that</c><00:04:55.000><c> mimics</c><00:04:55.360><c> the</c>
+
+00:04:55.510 --> 00:04:55.520 align:start position:0%
+last toy data set that mimics the
+ 
+
+00:04:55.520 --> 00:04:58.189 align:start position:0%
+last toy data set that mimics the
+behavior<00:04:55.919><c> we</c><00:04:56.039><c> saw</c><00:04:56.360><c> on</c><00:04:56.479><c> our</c><00:04:56.680><c> real</c><00:04:57.000><c> data</c><00:04:58.000><c> all</c>
+
+00:04:58.189 --> 00:04:58.199 align:start position:0%
+behavior we saw on our real data all
+ 
+
+00:04:58.199 --> 00:04:59.830 align:start position:0%
+behavior we saw on our real data all
+splits<00:04:58.639><c> result</c><00:04:58.960><c> in</c><00:04:59.080><c> the</c><00:04:59.199><c> same</c><00:04:59.400><c> number</c><00:04:59.680><c> number</c>
+
+00:04:59.830 --> 00:04:59.840 align:start position:0%
+splits result in the same number number
+ 
+
+00:04:59.840 --> 00:05:02.230 align:start position:0%
+splits result in the same number number
+of<00:04:59.960><c> misclassification</c>
+
+00:05:02.230 --> 00:05:02.240 align:start position:0%
+of misclassification
+ 
+
+00:05:02.240 --> 00:05:04.390 align:start position:0%
+of misclassification
+Errors<00:05:03.240><c> now</c><00:05:03.520><c> instead</c><00:05:03.840><c> of</c><00:05:04.000><c> counting</c>
+
+00:05:04.390 --> 00:05:04.400 align:start position:0%
+Errors now instead of counting
+ 
+
+00:05:04.400 --> 00:05:06.390 align:start position:0%
+Errors now instead of counting
+misclassification<00:05:05.320><c> errors</c><00:05:05.880><c> let's</c><00:05:06.120><c> try</c><00:05:06.280><c> out</c>
+
+00:05:06.390 --> 00:05:06.400 align:start position:0%
+misclassification errors let's try out
+ 
+
+00:05:06.400 --> 00:05:08.629 align:start position:0%
+misclassification errors let's try out
+our<00:05:06.600><c> new</c><00:05:06.840><c> strategy</c><00:05:07.720><c> measuring</c><00:05:08.080><c> the</c><00:05:08.199><c> resulting</c>
+
+00:05:08.629 --> 00:05:08.639 align:start position:0%
+our new strategy measuring the resulting
+ 
+
+00:05:08.639 --> 00:05:11.110 align:start position:0%
+our new strategy measuring the resulting
+impurity<00:05:09.199><c> of</c><00:05:09.280><c> our</c><00:05:09.479><c> nodes</c><00:05:09.880><c> after</c><00:05:10.120><c> each</c>
+
+00:05:11.110 --> 00:05:11.120 align:start position:0%
+impurity of our nodes after each
+ 
+
+00:05:11.120 --> 00:05:13.629 align:start position:0%
+impurity of our nodes after each
+split<00:05:12.120><c> one</c><00:05:12.320><c> way</c><00:05:12.440><c> to</c><00:05:12.600><c> measure</c><00:05:12.880><c> the</c><00:05:13.000><c> impurity</c><00:05:13.520><c> of</c>
+
+00:05:13.629 --> 00:05:13.639 align:start position:0%
+split one way to measure the impurity of
+ 
+
+00:05:13.639 --> 00:05:15.670 align:start position:0%
+split one way to measure the impurity of
+each<00:05:13.800><c> node</c><00:05:14.080><c> alone</c><00:05:14.520><c> is</c><00:05:14.639><c> as</c><00:05:14.840><c> the</c><00:05:15.039><c> fraction</c><00:05:15.440><c> of</c>
+
+00:05:15.670 --> 00:05:15.680 align:start position:0%
+each node alone is as the fraction of
+ 
+
+00:05:15.680 --> 00:05:18.070 align:start position:0%
+each node alone is as the fraction of
+minority<00:05:16.320><c> class</c>
+
+00:05:18.070 --> 00:05:18.080 align:start position:0%
+minority class
+ 
+
+00:05:18.080 --> 00:05:20.629 align:start position:0%
+minority class
+examples<00:05:19.080><c> using</c><00:05:19.440><c> this</c><00:05:19.600><c> metric</c><00:05:20.000><c> a</c><00:05:20.120><c> node</c><00:05:20.400><c> with</c>
+
+00:05:20.629 --> 00:05:20.639 align:start position:0%
+examples using this metric a node with
+ 
+
+00:05:20.639 --> 00:05:22.830 align:start position:0%
+examples using this metric a node with
+only<00:05:21.120><c> positive</c><00:05:21.520><c> or</c><00:05:21.720><c> only</c><00:05:21.960><c> negative</c><00:05:22.400><c> examples</c>
+
+00:05:22.830 --> 00:05:22.840 align:start position:0%
+only positive or only negative examples
+ 
+
+00:05:22.840 --> 00:05:25.029 align:start position:0%
+only positive or only negative examples
+would<00:05:23.000><c> have</c><00:05:23.240><c> zero</c><00:05:23.680><c> impurity</c><00:05:24.680><c> since</c><00:05:24.880><c> the</c>
+
+00:05:25.029 --> 00:05:25.039 align:start position:0%
+would have zero impurity since the
+ 
+
+00:05:25.039 --> 00:05:27.870 align:start position:0%
+would have zero impurity since the
+fraction<00:05:25.319><c> of</c><00:05:25.440><c> a</c><00:05:25.600><c> minority</c><00:05:26.080><c> class</c><00:05:26.440><c> is</c>
+
+00:05:27.870 --> 00:05:27.880 align:start position:0%
+fraction of a minority class is
+ 
+
+00:05:27.880 --> 00:05:31.150 align:start position:0%
+fraction of a minority class is
+zero<00:05:28.880><c> alternatively</c><00:05:29.800><c> the</c><00:05:29.960><c> most</c><00:05:30.280><c> impure</c><00:05:30.720><c> node</c>
+
+00:05:31.150 --> 00:05:31.160 align:start position:0%
+zero alternatively the most impure node
+ 
+
+00:05:31.160 --> 00:05:33.110 align:start position:0%
+zero alternatively the most impure node
+possible<00:05:31.720><c> a</c><00:05:31.840><c> node</c><00:05:32.080><c> with</c><00:05:32.280><c> exactly</c><00:05:32.800><c> half</c>
+
+00:05:33.110 --> 00:05:33.120 align:start position:0%
+possible a node with exactly half
+ 
+
+00:05:33.120 --> 00:05:34.950 align:start position:0%
+possible a node with exactly half
+positive<00:05:33.479><c> and</c><00:05:33.639><c> half</c><00:05:33.880><c> negative</c><00:05:34.280><c> examples</c>
+
+00:05:34.950 --> 00:05:34.960 align:start position:0%
+positive and half negative examples
+ 
+
+00:05:34.960 --> 00:05:37.070 align:start position:0%
+positive and half negative examples
+would<00:05:35.120><c> have</c><00:05:35.240><c> an</c><00:05:35.360><c> impurity</c><00:05:35.840><c> of</c>
+
+00:05:37.070 --> 00:05:37.080 align:start position:0%
+would have an impurity of
+ 
+
+00:05:37.080 --> 00:05:39.950 align:start position:0%
+would have an impurity of
+1/2<00:05:38.080><c> finally</c><00:05:38.560><c> between</c><00:05:38.919><c> these</c><00:05:39.160><c> extremes</c><00:05:39.800><c> the</c>
+
+00:05:39.950 --> 00:05:39.960 align:start position:0%
+1/2 finally between these extremes the
+ 
+
+00:05:39.960 --> 00:05:42.670 align:start position:0%
+1/2 finally between these extremes the
+fraction<00:05:40.319><c> of</c><00:05:40.440><c> our</c><00:05:40.639><c> minority</c><00:05:41.160><c> class</c><00:05:41.560><c> changes</c>
+
+00:05:42.670 --> 00:05:42.680 align:start position:0%
+fraction of our minority class changes
+ 
+
+00:05:42.680 --> 00:05:45.070 align:start position:0%
+fraction of our minority class changes
+linearly<00:05:43.680><c> a</c><00:05:43.840><c> node</c><00:05:44.120><c> with</c><00:05:44.280><c> three</c><00:05:44.600><c> positive</c><00:05:44.919><c> and</c>
+
+00:05:45.070 --> 00:05:45.080 align:start position:0%
+linearly a node with three positive and
+ 
+
+00:05:45.080 --> 00:05:48.070 align:start position:0%
+linearly a node with three positive and
+one<00:05:45.280><c> negative</c><00:05:45.680><c> examples</c><00:05:46.319><c> has</c><00:05:46.440><c> an</c><00:05:46.600><c> impurity</c><00:05:47.120><c> of</c>
+
+00:05:48.070 --> 00:05:48.080 align:start position:0%
+one negative examples has an impurity of
+ 
+
+00:05:48.080 --> 00:05:50.590 align:start position:0%
+one negative examples has an impurity of
+1/4<00:05:49.080><c> let's</c><00:05:49.360><c> express</c><00:05:49.680><c> our</c><00:05:49.840><c> impurity</c><00:05:50.280><c> measure</c>
+
+00:05:50.590 --> 00:05:50.600 align:start position:0%
+1/4 let's express our impurity measure
+ 
+
+00:05:50.600 --> 00:05:52.710 align:start position:0%
+1/4 let's express our impurity measure
+as<00:05:50.720><c> a</c><00:05:50.880><c> mathematical</c><00:05:51.560><c> function</c><00:05:52.120><c> we'll</c><00:05:52.319><c> call</c><00:05:52.479><c> it</c>
+
+00:05:52.710 --> 00:05:52.720 align:start position:0%
+as a mathematical function we'll call it
+ 
+
+00:05:52.720 --> 00:05:55.029 align:start position:0%
+as a mathematical function we'll call it
+I<00:05:52.919><c> of</c><00:05:53.120><c> P</c><00:05:53.840><c> where</c><00:05:54.039><c> p</c><00:05:54.280><c> is</c><00:05:54.360><c> the</c><00:05:54.520><c> fraction</c><00:05:54.840><c> of</c>
+
+00:05:55.029 --> 00:05:55.039 align:start position:0%
+I of P where p is the fraction of
+ 
+
+00:05:55.039 --> 00:05:57.230 align:start position:0%
+I of P where p is the fraction of
+positive<00:05:55.479><c> examples</c><00:05:55.919><c> in</c><00:05:56.039><c> our</c>
+
+00:05:57.230 --> 00:05:57.240 align:start position:0%
+positive examples in our
+ 
+
+00:05:57.240 --> 00:05:59.790 align:start position:0%
+positive examples in our
+node<00:05:58.240><c> one</c><00:05:58.440><c> way</c><00:05:58.600><c> to</c><00:05:58.840><c> express</c><00:05:59.199><c> the</c><00:05:59.319><c> metric</c><00:05:59.639><c> trick</c>
+
+00:05:59.790 --> 00:05:59.800 align:start position:0%
+node one way to express the metric trick
+ 
+
+00:05:59.800 --> 00:06:01.469 align:start position:0%
+node one way to express the metric trick
+we've<00:05:59.919><c> come</c><00:06:00.080><c> up</c><00:06:00.240><c> with</c><00:06:00.400><c> here</c><00:06:00.840><c> the</c><00:06:01.000><c> minority</c>
+
+00:06:01.469 --> 00:06:01.479 align:start position:0%
+we've come up with here the minority
+ 
+
+00:06:01.479 --> 00:06:03.870 align:start position:0%
+we've come up with here the minority
+class<00:06:01.759><c> fraction</c><00:06:02.360><c> is</c><00:06:02.520><c> as</c><00:06:02.680><c> the</c><00:06:02.840><c> minimum</c><00:06:03.240><c> of</c><00:06:03.440><c> p</c>
+
+00:06:03.870 --> 00:06:03.880 align:start position:0%
+class fraction is as the minimum of p
+ 
+
+00:06:03.880 --> 00:06:05.830 align:start position:0%
+class fraction is as the minimum of p
+and<00:06:04.080><c> 1</c><00:06:04.280><c> minus</c>
+
+00:06:05.830 --> 00:06:05.840 align:start position:0%
+and 1 minus
+ 
+
+00:06:05.840 --> 00:06:08.830 align:start position:0%
+and 1 minus
+P<00:06:06.840><c> now</c><00:06:07.120><c> before</c><00:06:07.360><c> we</c><00:06:07.599><c> begin</c><00:06:07.919><c> Computing</c><00:06:08.599><c> note</c>
+
+00:06:08.830 --> 00:06:08.840 align:start position:0%
+P now before we begin Computing note
+ 
+
+00:06:08.840 --> 00:06:10.469 align:start position:0%
+P now before we begin Computing note
+that<00:06:09.000><c> there</c><00:06:09.120><c> are</c><00:06:09.319><c> of</c><00:06:09.479><c> course</c><00:06:09.800><c> other</c><00:06:10.039><c> ways</c><00:06:10.360><c> we</c>
+
+00:06:10.469 --> 00:06:10.479 align:start position:0%
+that there are of course other ways we
+ 
+
+00:06:10.479 --> 00:06:12.589 align:start position:0%
+that there are of course other ways we
+could<00:06:10.639><c> measure</c><00:06:10.919><c> the</c><00:06:11.080><c> impurity</c><00:06:11.560><c> of</c><00:06:11.680><c> our</c>
+
+00:06:12.589 --> 00:06:12.599 align:start position:0%
+could measure the impurity of our
+ 
+
+00:06:12.599 --> 00:06:15.070 align:start position:0%
+could measure the impurity of our
+nodes<00:06:13.599><c> we</c><00:06:13.720><c> have</c><00:06:13.919><c> no</c><00:06:14.120><c> deep</c><00:06:14.360><c> reason</c><00:06:14.599><c> to</c><00:06:14.800><c> believe</c>
+
+00:06:15.070 --> 00:06:15.080 align:start position:0%
+nodes we have no deep reason to believe
+ 
+
+00:06:15.080 --> 00:06:16.990 align:start position:0%
+nodes we have no deep reason to believe
+that<00:06:15.240><c> this</c><00:06:15.319><c> is</c><00:06:15.479><c> the</c><00:06:15.680><c> one</c><00:06:16.000><c> right</c><00:06:16.240><c> strategy</c>
+
+00:06:16.990 --> 00:06:17.000 align:start position:0%
+that this is the one right strategy
+ 
+
+00:06:17.000 --> 00:06:18.670 align:start position:0%
+that this is the one right strategy
+we're<00:06:17.240><c> really</c><00:06:17.440><c> just</c><00:06:17.599><c> trying</c><00:06:17.919><c> out</c><00:06:18.160><c> ideas</c><00:06:18.560><c> that</c>
+
+00:06:18.670 --> 00:06:18.680 align:start position:0%
+we're really just trying out ideas that
+ 
+
+00:06:18.680 --> 00:06:19.790 align:start position:0%
+we're really just trying out ideas that
+seem
+
+00:06:19.790 --> 00:06:19.800 align:start position:0%
+seem
+ 
+
+00:06:19.800 --> 00:06:22.150 align:start position:0%
+seem
+reasonable<00:06:20.800><c> this</c><00:06:21.039><c> actually</c><00:06:21.400><c> happens</c><00:06:21.800><c> all</c><00:06:22.000><c> the</c>
+
+00:06:22.150 --> 00:06:22.160 align:start position:0%
+reasonable this actually happens all the
+ 
+
+00:06:22.160 --> 00:06:24.550 align:start position:0%
+reasonable this actually happens all the
+time<00:06:22.319><c> in</c><00:06:22.479><c> machine</c><00:06:22.759><c> learning</c><00:06:23.720><c> but</c><00:06:23.880><c> fortunately</c>
+
+00:06:24.550 --> 00:06:24.560 align:start position:0%
+time in machine learning but fortunately
+ 
+
+00:06:24.560 --> 00:06:26.230 align:start position:0%
+time in machine learning but fortunately
+practitioners<00:06:25.160><c> have</c><00:06:25.319><c> developed</c><00:06:25.720><c> a</c><00:06:25.840><c> name</c><00:06:26.039><c> for</c>
+
+00:06:26.230 --> 00:06:26.240 align:start position:0%
+practitioners have developed a name for
+ 
+
+00:06:26.240 --> 00:06:28.270 align:start position:0%
+practitioners have developed a name for
+this<00:06:26.360><c> sort</c><00:06:26.560><c> of</c><00:06:26.720><c> thing</c><00:06:27.240><c> so</c><00:06:27.440><c> it</c><00:06:27.639><c> actually</c><00:06:27.960><c> sounds</c>
+
+00:06:28.270 --> 00:06:28.280 align:start position:0%
+this sort of thing so it actually sounds
+ 
+
+00:06:28.280 --> 00:06:30.790 align:start position:0%
+this sort of thing so it actually sounds
+like<00:06:28.400><c> we</c><00:06:28.520><c> know</c><00:06:28.639><c> what</c><00:06:28.720><c> we're</c><00:06:28.919><c> talking</c><00:06:29.199><c> about</c>
+
+00:06:30.790 --> 00:06:30.800 align:start position:0%
+like we know what we're talking about
+ 
+
+00:06:30.800 --> 00:06:33.430 align:start position:0%
+like we know what we're talking about
+heuristics<00:06:31.800><c> our</c><00:06:32.080><c> minority</c><00:06:32.639><c> class</c><00:06:32.960><c> fraction</c>
+
+00:06:33.430 --> 00:06:33.440 align:start position:0%
+heuristics our minority class fraction
+ 
+
+00:06:33.440 --> 00:06:35.790 align:start position:0%
+heuristics our minority class fraction
+measure<00:06:33.759><c> of</c><00:06:33.919><c> impurity</c><00:06:34.720><c> if</c><00:06:34.880><c> ofp</c><00:06:35.319><c> is</c><00:06:35.440><c> a</c>
+
+00:06:35.790 --> 00:06:35.800 align:start position:0%
+measure of impurity if ofp is a
+ 
+
+00:06:35.800 --> 00:06:38.270 align:start position:0%
+measure of impurity if ofp is a
+heuristic<00:06:36.800><c> a</c><00:06:37.000><c> simple</c><00:06:37.280><c> and</c><00:06:37.560><c> practical</c><00:06:38.080><c> but</c>
+
+00:06:38.270 --> 00:06:38.280 align:start position:0%
+heuristic a simple and practical but
+ 
+
+00:06:38.280 --> 00:06:40.629 align:start position:0%
+heuristic a simple and practical but
+perhaps<00:06:38.680><c> not</c><00:06:39.039><c> optimal</c><00:06:39.560><c> approach</c><00:06:40.160><c> to</c><00:06:40.360><c> our</c>
+
+00:06:40.629 --> 00:06:40.639 align:start position:0%
+perhaps not optimal approach to our
+ 
+
+00:06:40.639 --> 00:06:42.390 align:start position:0%
+perhaps not optimal approach to our
+problem<00:06:40.880><c> of</c><00:06:41.039><c> finding</c><00:06:41.360><c> the</c><00:06:41.479><c> best</c>
+
+00:06:42.390 --> 00:06:42.400 align:start position:0%
+problem of finding the best
+ 
+
+00:06:42.400 --> 00:06:44.550 align:start position:0%
+problem of finding the best
+split<00:06:43.400><c> let's</c><00:06:43.639><c> go</c><00:06:43.759><c> ahead</c><00:06:43.919><c> and</c><00:06:44.080><c> compute</c><00:06:44.440><c> the</c>
+
+00:06:44.550 --> 00:06:44.560 align:start position:0%
+split let's go ahead and compute the
+ 
+
+00:06:44.560 --> 00:06:46.309 align:start position:0%
+split let's go ahead and compute the
+impurities<00:06:45.080><c> for</c><00:06:45.240><c> each</c><00:06:45.360><c> of</c><00:06:45.560><c> our</c><00:06:45.720><c> two</c><00:06:45.919><c> nodes</c>
+
+00:06:46.309 --> 00:06:46.319 align:start position:0%
+impurities for each of our two nodes
+ 
+
+00:06:46.319 --> 00:06:47.629 align:start position:0%
+impurities for each of our two nodes
+across<00:06:46.599><c> our</c>
+
+00:06:47.629 --> 00:06:47.639 align:start position:0%
+across our
+ 
+
+00:06:47.639 --> 00:06:50.230 align:start position:0%
+across our
+splits<00:06:48.639><c> since</c><00:06:48.919><c> each</c><00:06:49.120><c> split</c><00:06:49.440><c> results</c><00:06:49.800><c> in</c><00:06:50.000><c> two</c>
+
+00:06:50.230 --> 00:06:50.240 align:start position:0%
+splits since each split results in two
+ 
+
+00:06:50.240 --> 00:06:52.589 align:start position:0%
+splits since each split results in two
+impurity<00:06:50.800><c> numbers</c><00:06:51.400><c> one</c><00:06:51.560><c> for</c><00:06:51.759><c> each</c><00:06:51.960><c> node</c><00:06:52.440><c> we</c>
+
+00:06:52.589 --> 00:06:52.599 align:start position:0%
+impurity numbers one for each node we
+ 
+
+00:06:52.599 --> 00:06:54.350 align:start position:0%
+impurity numbers one for each node we
+need<00:06:52.880><c> some</c><00:06:53.120><c> way</c><00:06:53.280><c> of</c><00:06:53.440><c> putting</c><00:06:53.759><c> these</c><00:06:53.919><c> numbers</c>
+
+00:06:54.350 --> 00:06:54.360 align:start position:0%
+need some way of putting these numbers
+ 
+
+00:06:54.360 --> 00:06:56.029 align:start position:0%
+need some way of putting these numbers
+together<00:06:54.680><c> into</c><00:06:54.919><c> a</c><00:06:55.080><c> single</c>
+
+00:06:56.029 --> 00:06:56.039 align:start position:0%
+together into a single
+ 
+
+00:06:56.039 --> 00:06:58.950 align:start position:0%
+together into a single
+metric<00:06:57.039><c> we</c><00:06:57.199><c> could</c><00:06:57.440><c> simply</c><00:06:57.759><c> take</c><00:06:57.960><c> the</c><00:06:58.199><c> average</c>
+
+00:06:58.950 --> 00:06:58.960 align:start position:0%
+metric we could simply take the average
+ 
+
+00:06:58.960 --> 00:07:00.510 align:start position:0%
+metric we could simply take the average
+but<00:06:59.120><c> since</c><00:06:59.639><c> one</c><00:06:59.759><c> node</c><00:07:00.000><c> could</c><00:07:00.160><c> have</c><00:07:00.280><c> more</c>
+
+00:07:00.510 --> 00:07:00.520 align:start position:0%
+but since one node could have more
+ 
+
+00:07:00.520 --> 00:07:02.350 align:start position:0%
+but since one node could have more
+examples<00:07:00.919><c> than</c><00:07:01.080><c> the</c><00:07:01.240><c> other</c><00:07:01.800><c> this</c><00:07:01.960><c> could</c><00:07:02.120><c> throw</c>
+
+00:07:02.350 --> 00:07:02.360 align:start position:0%
+examples than the other this could throw
+ 
+
+00:07:02.360 --> 00:07:04.510 align:start position:0%
+examples than the other this could throw
+our<00:07:02.520><c> metric</c><00:07:02.840><c> out</c><00:07:02.960><c> of</c><00:07:03.160><c> balance</c><00:07:04.080><c> so</c><00:07:04.240><c> it's</c>
+
+00:07:04.510 --> 00:07:04.520 align:start position:0%
+our metric out of balance so it's
+ 
+
+00:07:04.520 --> 00:07:06.150 align:start position:0%
+our metric out of balance so it's
+probably<00:07:04.840><c> a</c><00:07:05.000><c> better</c><00:07:05.360><c> idea</c><00:07:05.680><c> to</c><00:07:05.840><c> take</c><00:07:05.960><c> a</c>
+
+00:07:06.150 --> 00:07:06.160 align:start position:0%
+probably a better idea to take a
+ 
+
+00:07:06.160 --> 00:07:07.990 align:start position:0%
+probably a better idea to take a
+weighted<00:07:06.639><c> average</c><00:07:07.280><c> where</c><00:07:07.440><c> the</c><00:07:07.639><c> weights</c>
+
+00:07:07.990 --> 00:07:08.000 align:start position:0%
+weighted average where the weights
+ 
+
+00:07:08.000 --> 00:07:09.390 align:start position:0%
+weighted average where the weights
+correspond<00:07:08.479><c> to</c><00:07:08.599><c> the</c><00:07:08.759><c> fraction</c><00:07:09.080><c> of</c><00:07:09.199><c> all</c>
+
+00:07:09.390 --> 00:07:09.400 align:start position:0%
+correspond to the fraction of all
+ 
+
+00:07:09.400 --> 00:07:11.830 align:start position:0%
+correspond to the fraction of all
+examples<00:07:09.840><c> that</c><00:07:09.960><c> end</c><00:07:10.160><c> up</c><00:07:10.319><c> in</c><00:07:10.440><c> each</c>
+
+00:07:11.830 --> 00:07:11.840 align:start position:0%
+examples that end up in each
+ 
+
+00:07:11.840 --> 00:07:14.189 align:start position:0%
+examples that end up in each
+node<00:07:12.840><c> let's</c><00:07:13.039><c> call</c><00:07:13.240><c> the</c><00:07:13.360><c> fraction</c><00:07:13.680><c> of</c><00:07:13.840><c> examples</c>
+
+00:07:14.189 --> 00:07:14.199 align:start position:0%
+node let's call the fraction of examples
+ 
+
+00:07:14.199 --> 00:07:16.749 align:start position:0%
+node let's call the fraction of examples
+that<00:07:14.319><c> end</c><00:07:14.479><c> up</c><00:07:14.599><c> in</c><00:07:14.680><c> our</c><00:07:14.879><c> left</c><00:07:15.080><c> node</c>
+
+00:07:16.749 --> 00:07:16.759 align:start position:0%
+that end up in our left node
+ 
+
+00:07:16.759 --> 00:07:19.430 align:start position:0%
+that end up in our left node
+Alpha<00:07:17.759><c> since</c><00:07:18.039><c> the</c><00:07:18.199><c> fraction</c><00:07:18.560><c> of</c><00:07:18.720><c> all</c><00:07:18.960><c> examples</c>
+
+00:07:19.430 --> 00:07:19.440 align:start position:0%
+Alpha since the fraction of all examples
+ 
+
+00:07:19.440 --> 00:07:21.110 align:start position:0%
+Alpha since the fraction of all examples
+that<00:07:19.560><c> end</c><00:07:19.759><c> up</c><00:07:19.879><c> in</c><00:07:20.000><c> each</c><00:07:20.160><c> of</c><00:07:20.280><c> our</c><00:07:20.440><c> two</c><00:07:20.639><c> nodes</c>
+
+00:07:21.110 --> 00:07:21.120 align:start position:0%
+that end up in each of our two nodes
+ 
+
+00:07:21.120 --> 00:07:23.270 align:start position:0%
+that end up in each of our two nodes
+must<00:07:21.400><c> add</c><00:07:21.560><c> up</c><00:07:21.720><c> to</c><00:07:21.919><c> one</c><00:07:22.639><c> the</c><00:07:22.800><c> fraction</c><00:07:23.120><c> of</c>
+
+00:07:23.270 --> 00:07:23.280 align:start position:0%
+must add up to one the fraction of
+ 
+
+00:07:23.280 --> 00:07:24.710 align:start position:0%
+must add up to one the fraction of
+examples<00:07:23.680><c> that</c><00:07:23.800><c> end</c><00:07:23.960><c> up</c><00:07:24.080><c> in</c><00:07:24.160><c> our</c><00:07:24.319><c> right</c><00:07:24.479><c> node</c>
+
+00:07:24.710 --> 00:07:24.720 align:start position:0%
+examples that end up in our right node
+ 
+
+00:07:24.720 --> 00:07:27.230 align:start position:0%
+examples that end up in our right node
+will<00:07:24.879><c> be</c><00:07:25.000><c> equal</c><00:07:25.240><c> to</c><00:07:25.440><c> 1us</c>
+
+00:07:27.230 --> 00:07:27.240 align:start position:0%
+will be equal to 1us
+ 
+
+00:07:27.240 --> 00:07:30.430 align:start position:0%
+will be equal to 1us
+Alpha<00:07:28.240><c> so</c><00:07:28.440><c> for</c><00:07:28.599><c> our</c><00:07:28.759><c> X1</c><00:07:29.199><c> split</c><00:07:29.800><c> since</c><00:07:30.080><c> two</c><00:07:30.319><c> of</c>
+
+00:07:30.430 --> 00:07:30.440 align:start position:0%
+Alpha so for our X1 split since two of
+ 
+
+00:07:30.440 --> 00:07:32.270 align:start position:0%
+Alpha so for our X1 split since two of
+our<00:07:30.680><c> five</c><00:07:30.960><c> examples</c><00:07:31.400><c> end</c><00:07:31.599><c> up</c><00:07:31.720><c> in</c><00:07:31.840><c> our</c><00:07:32.039><c> left</c>
+
+00:07:32.270 --> 00:07:32.280 align:start position:0%
+our five examples end up in our left
+ 
+
+00:07:32.280 --> 00:07:35.510 align:start position:0%
+our five examples end up in our left
+node<00:07:32.840><c> we'll</c><00:07:33.039><c> use</c><00:07:33.199><c> a</c><00:07:33.400><c> weight</c><00:07:33.720><c> or</c><00:07:33.960><c> Alpha</c><00:07:34.319><c> of</c><00:07:34.479><c> 2</c>
+
+00:07:35.510 --> 00:07:35.520 align:start position:0%
+node we'll use a weight or Alpha of 2
+ 
+
+00:07:35.520 --> 00:07:38.110 align:start position:0%
+node we'll use a weight or Alpha of 2
+fths<00:07:36.520><c> our</c><00:07:36.879><c> remaining</c><00:07:37.160><c> three</c><00:07:37.479><c> examples</c><00:07:37.840><c> end</c><00:07:38.000><c> up</c>
+
+00:07:38.110 --> 00:07:38.120 align:start position:0%
+fths our remaining three examples end up
+ 
+
+00:07:38.120 --> 00:07:39.990 align:start position:0%
+fths our remaining three examples end up
+in<00:07:38.240><c> our</c><00:07:38.440><c> right</c><00:07:38.639><c> node</c><00:07:39.160><c> making</c><00:07:39.440><c> the</c><00:07:39.599><c> weight</c><00:07:39.800><c> for</c>
+
+00:07:39.990 --> 00:07:40.000 align:start position:0%
+in our right node making the weight for
+ 
+
+00:07:40.000 --> 00:07:43.110 align:start position:0%
+in our right node making the weight for
+this<00:07:40.120><c> node</c><00:07:40.400><c> equal</c><00:07:40.639><c> to</c><00:07:40.840><c> 3</c><00:07:41.160><c> fths</c><00:07:41.639><c> or</c><00:07:41.840><c> 1</c><00:07:42.080><c> minus</c>
+
+00:07:43.110 --> 00:07:43.120 align:start position:0%
+this node equal to 3 fths or 1 minus
+ 
+
+00:07:43.120 --> 00:07:45.710 align:start position:0%
+this node equal to 3 fths or 1 minus
+Alpha<00:07:44.120><c> after</c><00:07:44.360><c> some</c><00:07:44.560><c> fun</c><00:07:44.840><c> fraction</c><00:07:45.240><c> adding</c><00:07:45.599><c> we</c>
+
+00:07:45.710 --> 00:07:45.720 align:start position:0%
+Alpha after some fun fraction adding we
+ 
+
+00:07:45.720 --> 00:07:47.990 align:start position:0%
+Alpha after some fun fraction adding we
+end<00:07:45.840><c> up</c><00:07:45.960><c> with</c><00:07:46.080><c> a</c><00:07:46.199><c> total</c><00:07:46.479><c> impurity</c><00:07:47.000><c> of</c><00:07:47.199><c> two</c><00:07:47.560><c> fths</c>
+
+00:07:47.990 --> 00:07:48.000 align:start position:0%
+end up with a total impurity of two fths
+ 
+
+00:07:48.000 --> 00:07:49.469 align:start position:0%
+end up with a total impurity of two fths
+for<00:07:48.199><c> this</c>
+
+00:07:49.469 --> 00:07:49.479 align:start position:0%
+for this
+ 
+
+00:07:49.479 --> 00:07:51.790 align:start position:0%
+for this
+split<00:07:50.479><c> we</c><00:07:50.599><c> can</c><00:07:50.759><c> now</c><00:07:50.960><c> use</c><00:07:51.159><c> our</c><00:07:51.360><c> complete</c>
+
+00:07:51.790 --> 00:07:51.800 align:start position:0%
+split we can now use our complete
+ 
+
+00:07:51.800 --> 00:07:54.189 align:start position:0%
+split we can now use our complete
+impurity<00:07:52.319><c> heris</c><00:07:53.199><c> the</c><00:07:53.400><c> weighted</c><00:07:53.800><c> average</c><00:07:54.080><c> of</c>
+
+00:07:54.189 --> 00:07:54.199 align:start position:0%
+impurity heris the weighted average of
+ 
+
+00:07:54.199 --> 00:07:55.990 align:start position:0%
+impurity heris the weighted average of
+our<00:07:54.280><c> node</c><00:07:54.560><c> impurities</c><00:07:55.159><c> to</c><00:07:55.360><c> determine</c><00:07:55.840><c> which</c>
+
+00:07:55.990 --> 00:07:56.000 align:start position:0%
+our node impurities to determine which
+ 
+
+00:07:56.000 --> 00:07:58.990 align:start position:0%
+our node impurities to determine which
+split<00:07:56.280><c> is</c><00:07:56.960><c> best</c><00:07:57.960><c> let's</c><00:07:58.199><c> compute</c><00:07:58.520><c> our</c><00:07:58.680><c> overall</c>
+
+00:07:58.990 --> 00:07:59.000 align:start position:0%
+split is best let's compute our overall
+ 
+
+00:07:59.000 --> 00:08:00.749 align:start position:0%
+split is best let's compute our overall
+impurities<00:07:59.520><c> for</c><00:07:59.720><c> each</c><00:07:59.879><c> split</c><00:08:00.440><c> and</c><00:08:00.560><c> we'll</c>
+
+00:08:00.749 --> 00:08:00.759 align:start position:0%
+impurities for each split and we'll
+ 
+
+00:08:00.759 --> 00:08:02.790 align:start position:0%
+impurities for each split and we'll
+choose<00:08:01.039><c> the</c><00:08:01.199><c> split</c><00:08:01.479><c> with</c><00:08:01.599><c> the</c><00:08:01.759><c> lowest</c>
+
+00:08:02.790 --> 00:08:02.800 align:start position:0%
+choose the split with the lowest
+ 
+
+00:08:02.800 --> 00:08:04.909 align:start position:0%
+choose the split with the lowest
+value<00:08:03.800><c> our</c><00:08:04.000><c> second</c><00:08:04.240><c> split</c><00:08:04.520><c> yields</c><00:08:04.800><c> an</c>
+
+00:08:04.909 --> 00:08:04.919 align:start position:0%
+value our second split yields an
+ 
+
+00:08:04.919 --> 00:08:07.110 align:start position:0%
+value our second split yields an
+impurity<00:08:05.360><c> of</c><00:08:05.520><c> two</c><00:08:05.840><c> fths</c><00:08:06.520><c> suspiciously</c>
+
+00:08:07.110 --> 00:08:07.120 align:start position:0%
+impurity of two fths suspiciously
+ 
+
+00:08:07.120 --> 00:08:09.550 align:start position:0%
+impurity of two fths suspiciously
+matching<00:08:07.680><c> the</c><00:08:07.800><c> impurity</c><00:08:08.240><c> of</c><00:08:08.319><c> our</c><00:08:08.479><c> first</c><00:08:08.800><c> split</c>
+
+00:08:09.550 --> 00:08:09.560 align:start position:0%
+matching the impurity of our first split
+ 
+
+00:08:09.560 --> 00:08:11.350 align:start position:0%
+matching the impurity of our first split
+which<00:08:09.680><c> is</c><00:08:09.919><c> especially</c><00:08:10.440><c> strange</c><00:08:10.960><c> considering</c>
+
+00:08:11.350 --> 00:08:11.360 align:start position:0%
+which is especially strange considering
+ 
+
+00:08:11.360 --> 00:08:14.149 align:start position:0%
+which is especially strange considering
+that<00:08:11.440><c> our</c><00:08:11.639><c> left</c><00:08:11.879><c> node</c><00:08:12.199><c> is</c><00:08:12.400><c> completely</c>
+
+00:08:14.149 --> 00:08:14.159 align:start position:0%
+that our left node is completely
+ 
+
+00:08:14.159 --> 00:08:16.629 align:start position:0%
+that our left node is completely
+pure<00:08:15.159><c> and</c><00:08:15.319><c> if</c><00:08:15.400><c> we</c><00:08:15.599><c> compute</c><00:08:15.960><c> the</c><00:08:16.080><c> impurity</c><00:08:16.520><c> of</c>
+
+00:08:16.629 --> 00:08:16.639 align:start position:0%
+pure and if we compute the impurity of
+ 
+
+00:08:16.639 --> 00:08:18.469 align:start position:0%
+pure and if we compute the impurity of
+our<00:08:16.800><c> third</c><00:08:17.039><c> and</c><00:08:17.240><c> fourth</c><00:08:17.599><c> splits</c><00:08:18.000><c> we</c><00:08:18.080><c> see</c><00:08:18.280><c> the</c>
+
+00:08:18.469 --> 00:08:18.479 align:start position:0%
+our third and fourth splits we see the
+ 
+
+00:08:18.479 --> 00:08:19.950 align:start position:0%
+our third and fourth splits we see the
+same<00:08:18.800><c> deflating</c>
+
+00:08:19.950 --> 00:08:19.960 align:start position:0%
+same deflating
+ 
+
+00:08:19.960 --> 00:08:22.629 align:start position:0%
+same deflating
+result<00:08:20.960><c> somehow</c><00:08:21.440><c> after</c><00:08:21.639><c> all</c><00:08:21.840><c> that</c><00:08:22.039><c> work</c><00:08:22.319><c> we're</c>
+
+00:08:22.629 --> 00:08:22.639 align:start position:0%
+result somehow after all that work we're
+ 
+
+00:08:22.639 --> 00:08:25.070 align:start position:0%
+result somehow after all that work we're
+right<00:08:22.840><c> back</c><00:08:23.039><c> where</c><00:08:23.199><c> we</c><00:08:23.440><c> started</c><00:08:24.440><c> all</c><00:08:24.639><c> splits</c>
+
+00:08:25.070 --> 00:08:25.080 align:start position:0%
+right back where we started all splits
+ 
+
+00:08:25.080 --> 00:08:26.390 align:start position:0%
+right back where we started all splits
+appear<00:08:25.400><c> equally</c>
+
+00:08:26.390 --> 00:08:26.400 align:start position:0%
+appear equally
+ 
+
+00:08:26.400 --> 00:08:29.230 align:start position:0%
+appear equally
+good<00:08:27.400><c> clearly</c><00:08:27.800><c> our</c><00:08:28.000><c> heuristic</c><00:08:28.560><c> is</c><00:08:28.759><c> not</c><00:08:28.960><c> doing</c>
+
+00:08:29.230 --> 00:08:29.240 align:start position:0%
+good clearly our heuristic is not doing
+ 
+
+00:08:29.240 --> 00:08:32.709 align:start position:0%
+good clearly our heuristic is not doing
+the<00:08:29.560><c> job</c><00:08:29.759><c> we</c><00:08:29.879><c> designed</c><00:08:30.199><c> it</c><00:08:30.360><c> for</c><00:08:31.199><c> but</c><00:08:31.560><c> why</c><00:08:32.560><c> why</c>
+
+00:08:32.709 --> 00:08:32.719 align:start position:0%
+the job we designed it for but why why
+ 
+
+00:08:32.719 --> 00:08:34.389 align:start position:0%
+the job we designed it for but why why
+does<00:08:32.919><c> taking</c><00:08:33.159><c> the</c><00:08:33.320><c> weighted</c><00:08:33.760><c> average</c><00:08:34.080><c> of</c><00:08:34.240><c> the</c>
+
+00:08:34.389 --> 00:08:34.399 align:start position:0%
+does taking the weighted average of the
+ 
+
+00:08:34.399 --> 00:08:36.589 align:start position:0%
+does taking the weighted average of the
+impurity<00:08:34.919><c> of</c><00:08:35.039><c> each</c><00:08:35.240><c> node</c><00:08:35.719><c> take</c><00:08:35.919><c> us</c><00:08:36.240><c> right</c><00:08:36.479><c> back</c>
+
+00:08:36.589 --> 00:08:36.599 align:start position:0%
+impurity of each node take us right back
+ 
+
+00:08:36.599 --> 00:08:38.350 align:start position:0%
+impurity of each node take us right back
+to<00:08:36.760><c> where</c><00:08:36.919><c> we</c>
+
+00:08:38.350 --> 00:08:38.360 align:start position:0%
+to where we
+ 
+
+00:08:38.360 --> 00:08:40.709 align:start position:0%
+to where we
+started<00:08:39.360><c> it</c><00:08:39.479><c> turns</c><00:08:39.800><c> out</c><00:08:40.000><c> that</c><00:08:40.080><c> we're</c><00:08:40.240><c> missing</c>
+
+00:08:40.709 --> 00:08:40.719 align:start position:0%
+started it turns out that we're missing
+ 
+
+00:08:40.719 --> 00:08:42.829 align:start position:0%
+started it turns out that we're missing
+one<00:08:41.039><c> final</c><00:08:41.360><c> key</c><00:08:41.599><c> piece</c><00:08:41.760><c> of</c><00:08:41.919><c> the</c>
+
+00:08:42.829 --> 00:08:42.839 align:start position:0%
+one final key piece of the
+ 
+
+00:08:42.839 --> 00:08:45.389 align:start position:0%
+one final key piece of the
+puzzle<00:08:43.839><c> there's</c><00:08:44.159><c> one</c><00:08:44.440><c> critical</c><00:08:44.880><c> change</c><00:08:45.240><c> we</c>
+
+00:08:45.389 --> 00:08:45.399 align:start position:0%
+puzzle there's one critical change we
+ 
+
+00:08:45.399 --> 00:08:47.630 align:start position:0%
+puzzle there's one critical change we
+need<00:08:45.560><c> to</c><00:08:45.720><c> make</c><00:08:45.880><c> to</c><00:08:46.040><c> our</c><00:08:46.200><c> node</c><00:08:46.519><c> impurity</c><00:08:47.040><c> heris</c>
+
+00:08:47.630 --> 00:08:47.640 align:start position:0%
+need to make to our node impurity heris
+ 
+
+00:08:47.640 --> 00:08:49.070 align:start position:0%
+need to make to our node impurity heris
+that<00:08:47.720><c> will</c><00:08:47.920><c> make</c><00:08:48.200><c> all</c><00:08:48.360><c> the</c>
+
+00:08:49.070 --> 00:08:49.080 align:start position:0%
+that will make all the
+ 
+
+00:08:49.080 --> 00:08:51.190 align:start position:0%
+that will make all the
+difference<00:08:50.080><c> and</c><00:08:50.200><c> of</c><00:08:50.360><c> all</c><00:08:50.519><c> the</c><00:08:50.680><c> ideas</c><00:08:51.000><c> we've</c>
+
+00:08:51.190 --> 00:08:51.200 align:start position:0%
+difference and of all the ideas we've
+ 
+
+00:08:51.200 --> 00:08:52.670 align:start position:0%
+difference and of all the ideas we've
+picked<00:08:51.440><c> up</c><00:08:51.600><c> from</c><00:08:51.720><c> our</c><00:08:51.880><c> machine</c><00:08:52.200><c> learning</c><00:08:52.519><c> and</c>
+
+00:08:52.670 --> 00:08:52.680 align:start position:0%
+picked up from our machine learning and
+ 
+
+00:08:52.680 --> 00:08:54.630 align:start position:0%
+picked up from our machine learning and
+statistics<00:08:53.120><c> researchers</c><00:08:54.080><c> this</c><00:08:54.160><c> one</c><00:08:54.360><c> is</c><00:08:54.480><c> the</c>
+
+00:08:54.630 --> 00:08:54.640 align:start position:0%
+statistics researchers this one is the
+ 
+
+00:08:54.640 --> 00:08:57.710 align:start position:0%
+statistics researchers this one is the
+most<00:08:54.839><c> subtle</c><00:08:55.320><c> but</c><00:08:55.519><c> also</c><00:08:55.839><c> the</c><00:08:56.000><c> most</c><00:08:56.720><c> powerful</c>
+
+00:08:57.710 --> 00:08:57.720 align:start position:0%
+most subtle but also the most powerful
+ 
+
+00:08:57.720 --> 00:08:59.470 align:start position:0%
+most subtle but also the most powerful
+although<00:08:58.120><c> implemented</c><00:08:58.640><c> in</c><00:08:58.839><c> different</c><00:08:59.160><c> ways</c>
+
+00:08:59.470 --> 00:08:59.480 align:start position:0%
+although implemented in different ways
+ 
+
+00:08:59.480 --> 00:09:00.870 align:start position:0%
+although implemented in different ways
+days<00:08:59.720><c> in</c><00:08:59.839><c> the</c><00:09:00.000><c> statistics</c><00:09:00.440><c> and</c><00:09:00.600><c> machine</c>
+
+00:09:00.870 --> 00:09:00.880 align:start position:0%
+days in the statistics and machine
+ 
+
+00:09:00.880 --> 00:09:03.150 align:start position:0%
+days in the statistics and machine
+learning<00:09:01.240><c> communities</c><00:09:02.240><c> this</c><00:09:02.480><c> minor</c><00:09:02.839><c> change</c>
+
+00:09:03.150 --> 00:09:03.160 align:start position:0%
+learning communities this minor change
+ 
+
+00:09:03.160 --> 00:09:05.630 align:start position:0%
+learning communities this minor change
+to<00:09:03.320><c> our</c><00:09:03.519><c> heuristic</c><00:09:04.240><c> was</c><00:09:04.399><c> the</c><00:09:04.600><c> key</c><00:09:05.079><c> discovery</c>
+
+00:09:05.630 --> 00:09:05.640 align:start position:0%
+to our heuristic was the key discovery
+ 
+
+00:09:05.640 --> 00:09:07.389 align:start position:0%
+to our heuristic was the key discovery
+that<00:09:05.760><c> allowed</c><00:09:06.120><c> decision</c><00:09:06.440><c> trees</c><00:09:06.800><c> to</c><00:09:07.000><c> quickly</c>
+
+00:09:07.389 --> 00:09:07.399 align:start position:0%
+that allowed decision trees to quickly
+ 
+
+00:09:07.399 --> 00:09:09.829 align:start position:0%
+that allowed decision trees to quickly
+and<00:09:07.560><c> effectively</c><00:09:08.000><c> learn</c><00:09:08.360><c> patterns</c><00:09:08.720><c> from</c>
+
+00:09:09.829 --> 00:09:09.839 align:start position:0%
+and effectively learn patterns from
+ 
+
+00:09:09.839 --> 00:09:12.230 align:start position:0%
+and effectively learn patterns from
+data<00:09:10.839><c> next</c><00:09:11.079><c> time</c><00:09:11.240><c> we'll</c><00:09:11.480><c> implement</c><00:09:11.880><c> this</c>
+
+00:09:12.230 --> 00:09:12.240 align:start position:0%
+data next time we'll implement this
+ 
+
+00:09:12.240 --> 00:09:30.920 align:start position:0%
+data next time we'll implement this
+discovery
+
+00:09:30.920 --> 00:09:30.930 align:start position:0%
+ 
+ 
+
+00:09:30.930 --> 00:09:38.429 align:start position:0%
+ 
+[Music]
+

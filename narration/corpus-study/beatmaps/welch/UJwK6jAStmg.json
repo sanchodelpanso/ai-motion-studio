@@ -1,0 +1,129 @@
+{
+ "id": "UJwK6jAStmg",
+ "channel": "welch",
+ "title": "Neural Networks Demystified [Part 2: Forward Propagation]",
+ "premise": "By representing inputs and synaptic weights as matrices, you can implement the entire forward pass of a neural network in just a few lines of vectorized Python code.",
+ "central_question": "How do we translate a conceptual diagram of a neural network into working Python code that processes data efficiently?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator briefly recalls the previous episode's theoretical design and immediately declares the goal of coding that architecture into a Python class.",
+  "seconds_to_central_question": 7,
+  "why_it_works": "It leverages continuity and promises a concrete, practical payoff—turning abstract math on paper into executable code—without wasting a second on fluff."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Transitions directly from the previous video's conceptual model to building a Python class and initializing network dimensions.",
+   "technique": "Episodic bridge that immediately establishes a concrete coding objective."
+  },
+  {
+   "start": "00:18",
+   "role": "setup",
+   "summary": "Defines the fixed architecture sizes (2 inputs, 3 hidden units, 1 output) as hyperparameters and contrasts them with learnable synaptic weights.",
+   "technique": "Defines technical jargon by contrasting what the algorithm cannot change with what it actually learns."
+  },
+  {
+   "start": "00:46",
+   "role": "complication",
+   "summary": "Introduces the `forward` method and chooses to process multiple examples simultaneously using matrices rather than one input at a time.",
+   "technique": "Presents an implementation choice justified by computational speedups in scientific libraries."
+  },
+  {
+   "start": "01:17",
+   "role": "mechanism",
+   "summary": "Explains how multiplying the 3x2 input matrix by the weight matrix performs all the individual neuron weighted-sum operations in one step.",
+   "technique": "Acknowledges the messiness of element-by-element math before offering matrix multiplication as an elegant shortcut."
+  },
+  {
+   "start": "01:58",
+   "role": "payoff",
+   "summary": "Inspects the dimensions of the resulting hidden layer matrix (3x3) and crystallizes the process into the first formal equation.",
+   "technique": "Earns the mathematical formula only after walking through the concrete mechanics and shapes of the data."
+  },
+  {
+   "start": "02:19",
+   "role": "mechanism",
+   "summary": "Applies the sigmoid activation function element-wise to the hidden layer matrix using NumPy's broadcasting capabilities, yielding the second equation.",
+   "technique": "Highlights tool ergonomics (NumPy handling scalars, vectors, and matrices identically) to keep the code simple."
+  },
+  {
+   "start": "03:02",
+   "role": "mechanism",
+   "summary": "Repeats the weight multiplication and sigmoid activation for the output layer to produce the final prediction vector.",
+   "technique": "Accelerates pacing by framing the final layer as a quick repetition of the heavy lifting already mastered."
+  },
+  {
+   "start": "03:43",
+   "role": "demonstration",
+   "summary": "Translates the derived matrix equations into actual Python code using random starting weights and NumPy's dot product.",
+   "technique": "Bridges symbolic math directly into syntax once all variables are understood."
+  },
+  {
+   "start": "04:01",
+   "role": "outro",
+   "summary": "Runs the finished class on test data, points out that the resulting predictions are awful because the weights are random, and teases the next episode on training.",
+   "technique": "Subverts the triumph of working code with a humorous failure that creates an immediate curiosity gap for Part 3."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do we compute weighted sums for multiple multi-dimensional examples at once without slow loops? (Planted at 00:51, paid off at 01:30 via matrix multiplication)",
+  "Why are the working network's predictions so terrible at the end? (Planted at 04:15, immediately answered as a lack of training, setting up the next episode)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "A learning algorithm can automatically adjust its own structural size, like adding an extra hidden neuron during training (confronted at 00:29 by distinguishing fixed hyperparameters from learnable weights).",
+  "You should pass training examples through a neural network one at a time in code (confronted at 00:51 by showing how batching inputs into a matrix yields major speedups)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Earn the formula",
+   "how": "Walks through what each row and column represents physically before introducing the symbolic notation Z2 = X * W1."
+  },
+  {
+   "move": "Dimensional sanity-checking",
+   "how": "Constantly states the exact row-by-column dimensions (3x2, 3x3, 3x1) at every step so the viewer can verify why the matrix multiplication works and what each axis means."
+  },
+  {
+   "move": "Complexity-to-simplicity relief",
+   "how": "Describes the tedious element-wise multiplication and summing required for each neuron, then immediately relieves the tension by showing how a single matrix dot product handles it all."
+  },
+  {
+   "move": "Anti-climax cliffhanger",
+   "how": "Celebrates finishing the working estimator, immediately points out that its outputs are garbage, and uses that flaw to motivate the next video on backpropagation."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we'll build', 'our network') with occasional direct second-person address ('notice that', 'you may be noticing').",
+  "tone": "Clear, brisk, pragmatic, and encouraging.",
+  "sentence_style": "Short to medium declarative sentences; brisk instructional pacing with zero rhetorical fluff or tangents.",
+  "humor": "Light, dry understatement at the very end when acknowledging that the newly built model produces terrible predictions.",
+  "signature_habits": [
+   "Explicitly announcing when an equation has been earned ('We now have our first official formula').",
+   "Praising mathematical notation or libraries as 'really nice here' right after showing how they compress complex work.",
+   "Grounding every matrix variable by stating its exact dimensions and what its rows and columns represent in the real world."
+  ]
+ },
+ "visual_dependence": "High; the narration relies heavily on synchronized animations showing matrix dimensions, element-wise multiplication mapping to neural connections, and final prediction graphs ('Notice that each entry in Z...', 'now you may be noticing that our estimates are quite terrible').",
+ "numbers_and_evidence": "Uses a tiny, concrete toy dataset throughout (3 examples, 2 input features for sleep/study hours, 3 hidden units, 1 output test score) so every matrix dimension (3x2, 3x3, 3x1) can be tracked visually and mentally without abstraction.",
+ "ending": {
+  "type": "open_question",
+  "description": "Demonstrates the completed code producing terrible test-score predictions due to random initialization, using the failure to hook the viewer into watching Part 3 on training."
+ },
+ "transferable_lessons": [
+  "Define what a system is by contrasting what stays fixed with what changes (e.g., hyperparameters vs. learnable weights).",
+  "State the exact dimensions and real-world meaning of rows and columns every time you introduce a new matrix or data structure.",
+  "Describe the tedious brute-force calculation first so the viewer feels genuine relief when you introduce the mathematical or programmatic shortcut.",
+  "Withhold formal equations until you have walked through the mechanism visually, then present the formula as a compact summary of what the viewer already understands.",
+  "End a tutorial step by running the unfinished system to show its flawed output, turning a technical limitation into a narrative cliffhanger for the next concept."
+ ],
+ "weaknesses": [
+  "Briefly drops in object-oriented Python syntax ('placing a self. in front of each variable name') at the start, which is too basic for experienced coders and unexplained for beginners.",
+  "Never explicitly states the dimensions of the first weight matrix W1 (2x3) in the narration, forcing the viewer to infer it from the 3x2 input and 3x3 output."
+ ],
+ "key_lines": [
+  "Last time we set up our neural network on paper.",
+  "We now have our first official formula: Z2 = X * W1.",
+  "Now you may be noticing that our estimates are quite terrible."
+ ]
+}

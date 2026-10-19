@@ -1,0 +1,792 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.400 --> 00:00:05.840
+So we're talking about possibly the most&nbsp;
+famous equation in maths. You've all heard&nbsp;&nbsp;
+
+00:00:05.840 --> 00:00:13.600
+of it - Euler's identity - the most beautiful&nbsp;
+equation in all of maths. e to the iπ plus 1&nbsp;&nbsp;
+
+00:00:13.600 --> 00:00:20.480
+equals zero. We've got the five most important&nbsp;
+or famous mathematical constants: zero, 1, i,&nbsp;&nbsp;
+
+00:00:20.480 --> 00:00:24.480
+π and the number e. There's a reason this&nbsp;
+is the most beautiful equation in maths,&nbsp;&nbsp;
+
+00:00:24.480 --> 00:00:32.240
+and the most famous probably mathematical&nbsp;
+equation; but there's so much more going on here&nbsp;&nbsp;
+
+00:00:32.240 --> 00:00:37.920
+so what I really want to talk about is Euler's&nbsp;
+formula. We need to start with complex numbers.&nbsp;&nbsp;
+
+00:00:37.920 --> 00:00:46.720
+We've got a number z which we can write as x plus&nbsp;
+i times y. Here we call x the real part of our&nbsp;&nbsp;
+
+00:00:46.720 --> 00:00:53.120
+complex number, y is the imaginary part, and the&nbsp;
+number i is the square root of minus 1. Now this&nbsp;&nbsp;
+
+00:00:53.120 --> 00:00:59.200
+kind of came about because as mathematicians we&nbsp;
+wanted to be able to solve all possible quadratic&nbsp;&nbsp;
+
+00:00:59.200 --> 00:01:04.800
+equations; so we said let's call the root of minus&nbsp;
+1 i, and now we have a solution to any possible&nbsp;&nbsp;
+
+00:01:04.800 --> 00:01:09.280
+quadratic equation by the quadratic formula. But&nbsp;
+the best way to think about these is to draw a&nbsp;&nbsp;
+
+00:01:09.280 --> 00:01:15.920
+graph. We have the x-axis is the real part of z, 
+the y-axis is the imaginary part of z, and then&nbsp;&nbsp;
+
+00:01:15.920 --> 00:01:22.320
+I can represent my complex number as actually a&nbsp;
+point in 2D space with coordinates (x,y). So I go&nbsp;&nbsp;
+
+00:01:22.320 --> 00:01:29.120
+x across, let's say that's here, and then I go y up,&nbsp;
+so that's going to be about there. So this position&nbsp;&nbsp;
+
+00:01:29.120 --> 00:01:36.720
+z is equal to position (x,y) in my 2D space. And&nbsp;
+this actually uniquely defines my complex number;&nbsp;&nbsp;
+
+00:01:36.720 --> 00:01:42.640
+because if I say to you let's go x across here&nbsp;
+and y up there's no other point that satisfies&nbsp;&nbsp;
+
+00:01:42.640 --> 00:01:47.520
+that particular property or that definition. Now&nbsp;
+that's one way of representing a complex number, &nbsp;
+
+00:01:47.520 --> 00:01:54.880
+and now there's another way which is the polar&nbsp;
+form. So for that one we have z is equal to r e&nbsp;&nbsp;
+
+00:01:55.600 --> 00:02:03.440
+to the i theta. And here r we call this the&nbsp;
+modulus of z, and theta represents the argument&nbsp;&nbsp;
+
+00:02:03.440 --> 00:02:07.840
+of z. Now these are just fancy words which&nbsp;
+basically, the modulus means the distance&nbsp;&nbsp;
+
+00:02:08.400 --> 00:02:13.200
+from the origin to our complex number. So if&nbsp;
+I draw a straight line which is the shortest&nbsp;&nbsp;
+
+00:02:13.200 --> 00:02:18.880
+distance between two points, this distance is r, and&nbsp;
+that's this modulus of z which goes here. And then&nbsp;&nbsp;
+
+00:02:18.880 --> 00:02:26.640
+theta is an angle and the angle is important&nbsp;
+because if I just told you we're at a distance r&nbsp;&nbsp;
+
+00:02:26.640 --> 00:02:32.160
+from the origin then I could be here; but maybe&nbsp;
+I'm up here, this is also a distance r from the&nbsp;&nbsp;
+
+00:02:32.160 --> 00:02:37.600
+origin. And in fact you're going to get a circle.
+All of these points will be a distance r from&nbsp;&nbsp;
+
+00:02:37.600 --> 00:02:45.040
+the origin, so we need to also give theta this&nbsp;
+angle. So we measure that from the positive x-axis&nbsp;&nbsp;
+
+00:02:46.240 --> 00:02:54.320
+like so. So if I specify the distance I am from the&nbsp;
+origin, and the angle from the x-axis, there's only&nbsp;&nbsp;
+
+00:02:54.320 --> 00:03:00.240
+one point - just like we uniquely had one point by&nbsp;
+specifying horizontal and vertical distance. So now&nbsp;&nbsp;
+
+00:03:00.240 --> 00:03:06.080
+we've got two representations for our complex&nbsp;
+number z, so we want to compare them because&nbsp;&nbsp;
+
+00:03:06.080 --> 00:03:11.920
+they're the same complex number. And the way you do&nbsp;
+this is actually going to be by drawing a triangle.&nbsp;
+
+00:03:11.920 --> 00:03:18.320
+We drop that down, create a right angle, then we now&nbsp;
+know that this distance here is x, and we know that&nbsp;&nbsp;
+
+00:03:18.320 --> 00:03:24.960
+this height here is y; and then we know that our&nbsp;
+diagonal is r. So now we can use Pythagoras; theorem&nbsp;&nbsp;
+
+00:03:24.960 --> 00:03:30.720
+which tells us that x squared plus y squared&nbsp;
+is r squared - so r has to be positive because&nbsp;&nbsp;
+
+00:03:30.720 --> 00:03:37.920
+it's a distance, is equal to the square root of x&nbsp;
+squared plus y squared. So we now if we wanted we&nbsp;&nbsp;
+
+00:03:37.920 --> 00:03:43.200
+could replace that by this, but what we really want&nbsp;
+to do is figure out what's happening with theta.&nbsp;&nbsp;
+
+00:03:43.920 --> 00:03:51.680
+Because again we know the- the height here and&nbsp;
+we know the horizontal distance and we know r, so&nbsp;&nbsp;
+
+00:03:51.680 --> 00:03:59.840
+trigonometry tells me that cos of theta is equal&nbsp;
+to adjacent over hypotenuse, so that's x over r.&nbsp;&nbsp;
+
+00:03:59.840 --> 00:04:06.800
+Sine of theta is opposite over hypotenuse, that's y&nbsp;
+over r, so now we can actually say that x is equal&nbsp;&nbsp;
+
+00:04:06.800 --> 00:04:13.920
+to r cos theta and y is equal to r sine theta. So&nbsp;
+we've got these various relationships between x, y,&nbsp;&nbsp;
+
+00:04:13.920 --> 00:04:20.240
+r and theta; and we have these two representations&nbsp;
+of z. But if we say this is the same complex number,&nbsp;&nbsp;
+
+00:04:20.240 --> 00:04:25.440
+which on my picture it is, these all have to be&nbsp;
+equal. So we have these two representations of z,&nbsp;
+
+00:04:25.440 --> 00:04:33.040
+so we know that z is equal to the distance times&nbsp;
+e to the i theta, the polar form. We also know&nbsp;&nbsp;
+
+00:04:33.040 --> 00:04:40.160
+that this is x plus iy; but we've got these two&nbsp;
+relationships for x and y. So let's plug those in&nbsp;&nbsp;
+
+00:04:41.120 --> 00:04:51.040
+and get r cos theta plus i times y which is r sine&nbsp;
+theta. So if I now cancel the r, what I'm left with&nbsp;&nbsp;
+
+00:04:51.680 --> 00:04:57.600
+is this awesome equation which is Euler's&nbsp;
+formula; which is the e to the i theta is equal to&nbsp;&nbsp;
+
+00:04:58.240 --> 00:05:08.160
+cos theta plus i sine theta. So that right there is&nbsp;
+Euler's formula and it comes from complex numbers&nbsp;&nbsp;
+
+00:05:09.040 --> 00:05:16.000
+and just drawing out some triangles and figuring&nbsp;
+out some trigonometry. Now Euler's formula is&nbsp;&nbsp;
+
+00:05:16.000 --> 00:05:21.680
+awesome, I love Euler's formula. There's loads&nbsp;
+of really cool stuff that we can do with this&nbsp;&nbsp;
+
+00:05:21.680 --> 00:05:26.080
+and I'm going to show you three, I think, of my&nbsp;
+favourite things that we can do with Euler's&nbsp;&nbsp;
+
+00:05:26.080 --> 00:05:30.240
+formula. So we've seen where it comes from, it's&nbsp;
+all to do with complex numbers, triangles, different&nbsp;&nbsp;
+
+00:05:30.240 --> 00:05:35.920
+things. Now we've got it, let's play around with&nbsp;
+it and see what we can figure out. The first thing&nbsp;&nbsp;
+
+00:05:35.920 --> 00:05:42.880
+that we're going to do is actually consider the&nbsp;
+graphs of sine and cos. So the cos curve starts at&nbsp;&nbsp;
+
+00:05:42.880 --> 00:05:50.000
+1, comes down goes up, and similarly goes down and&nbsp;
+goes up like that. And then sine same shape but&nbsp;&nbsp;
+
+00:05:50.000 --> 00:05:56.720
+goes through zero like that. Cos is what we call&nbsp;
+an even function, so this means that it's symmetric&nbsp;&nbsp;
+
+00:05:56.720 --> 00:06:01.200
+about the y-axis. So if you cover up that side, if&nbsp;
+you imagine putting a mirror here, you'd see the&nbsp;&nbsp;
+
+00:06:01.200 --> 00:06:07.840
+same thing. And this tells you that cos of positive&nbsp;
+theta here is actually equal to cos of minus theta.&nbsp;&nbsp;
+
+00:06:07.840 --> 00:06:15.680
+Now for sine this is odd, and this tells us that&nbsp;
+sine of theta is equal to minus sine of minus&nbsp;&nbsp;
+
+00:06:16.240 --> 00:06:22.720
+theta. So if I look at this point down here this is&nbsp;minus
+1, so then minus minus 1 gives you 1 which is the&nbsp;&nbsp;
+
+00:06:22.720 --> 00:06:28.160
+one you get up here. So it's minus sine of minus&nbsp;
+theta. Now we can use these two relationships&nbsp;&nbsp;
+
+00:06:28.160 --> 00:06:33.520
+to get a really neat expression for cos and&nbsp;
+sine. Because we've got this form for e to the&nbsp;&nbsp;
+
+00:06:33.520 --> 00:06:41.360
+i theta, and if we look at e to the minus i theta -&nbsp;
+so what I'm doing really is I'm taking theta and&nbsp;&nbsp;
+
+00:06:41.360 --> 00:06:48.880
+replacing it by minus theta in the top, and then I&nbsp;
+do the same in here, so this is cos of minus theta&nbsp;&nbsp;
+
+00:06:49.920 --> 00:06:57.040
+plus i sine of minus theta. So that's just taking&nbsp;
+Euler's formula, replace theta by minus theta&nbsp;&nbsp;
+
+00:06:57.040 --> 00:07:02.000
+in all three places, we have this result. But&nbsp;
+then we know that cos of minus theta, because&nbsp;&nbsp;
+
+00:07:02.000 --> 00:07:08.320
+cos is even, you get cos theta. Sine of minus theta,&nbsp;
+sine is odd, sine of minus theta would be minus&nbsp;&nbsp;
+
+00:07:08.880 --> 00:07:16.720
+sine of theta if I sort of do that. Multiply&nbsp;
+them both by minus 1. So that's minus i sine&nbsp;&nbsp;
+
+00:07:16.720 --> 00:07:22.720
+of theta. And now comparing this equation and&nbsp;
+this one we can add them together. So e to the&nbsp;&nbsp;
+
+00:07:22.720 --> 00:07:30.160
+i theta plus e to the minus i theta. So I've got a&nbsp;
+cos theta and then I've got another cos theta, so&nbsp;&nbsp;
+
+00:07:30.160 --> 00:07:33.200
+what I'm actually going to do is divide&nbsp;
+by 2, because I know what's happening,&nbsp;&nbsp;
+
+00:07:34.000 --> 00:07:39.520
+and that gives me single cos theta. And&nbsp;
+then I've got minus i sine theta plus i&nbsp;&nbsp;
+
+00:07:39.520 --> 00:07:46.320
+sine theta, so they cancel. So I just get cos&nbsp;
+theta. So we've now got another definition&nbsp;&nbsp;
+
+00:07:46.320 --> 00:07:51.520
+for the cos function, this thing that we've seen&nbsp;
+the graph of and that we use in trigonometry,&nbsp;&nbsp;
+
+00:07:51.520 --> 00:07:58.000
+purely in terms of e and i. So it's a really&nbsp;
+nice- I really like this because you're taking&nbsp;&nbsp;
+
+00:07:58.000 --> 00:08:04.400
+this thing to do with triangles and this wave-like&nbsp;
+function and you're now expressing it in terms of&nbsp;&nbsp;
+
+00:08:04.400 --> 00:08:11.840
+Euler's number naturally appearing and also this&nbsp;
+imaginary number i. And then we can do the same&nbsp;&nbsp;
+
+00:08:12.480 --> 00:08:17.200
+with- to get an expression for sine of theta;
+so we have to just subtract them to make them&nbsp;&nbsp;
+
+00:08:17.200 --> 00:08:24.880
+cancel. So you do e to the i theta minus e to the&nbsp;
+minus i theta, because now that one's positive and&nbsp;&nbsp;
+
+00:08:24.880 --> 00:08:31.040
+that's now negative because we're subtracting this&nbsp;
+one and then you've got i sine theta minus another one&nbsp;&nbsp;
+
+00:08:31.040 --> 00:08:37.600
+so that becomes plus 2i sine theta. So you&nbsp;
+have to divide by 2i to get sine theta. So&nbsp;&nbsp;
+
+00:08:37.600 --> 00:08:44.160
+we have a similar expression, so we can write&nbsp;
+cos and sine both in terms of the exponential&nbsp;&nbsp;
+
+00:08:44.160 --> 00:08:49.680
+function. So that's my first favourite thing to&nbsp;
+do with Euler's formula. Now this leads us into&nbsp;&nbsp;
+
+00:08:50.480 --> 00:08:56.720
+my second favourite thing to do with Euler's&nbsp;
+formula, which is uh to do with infinite series.&nbsp;
+
+00:08:57.520 --> 00:09:01.920
+So we're going to start with the&nbsp;
+infinite series for the exponential&nbsp;&nbsp;
+
+00:09:01.920 --> 00:09:09.280
+function. I mentioned this before actually in the&nbsp;
+video on domes. e to the x we can write as 1 plus x,&nbsp;&nbsp;
+
+00:09:09.280 --> 00:09:16.880
+plus x squared over 2 factorial, plus x cubed over&nbsp;
+3 factorial, x4 over 4 factorial; and this carries&nbsp;&nbsp;
+
+00:09:16.880 --> 00:09:21.760
+on forever. So this is just a way of writing&nbsp;
+out e to the power of some number, we can write&nbsp;&nbsp;
+
+00:09:21.760 --> 00:09:27.760
+it in this infinitely long string of pieces added&nbsp;
+together. And what this means is that the graph of&nbsp;&nbsp;
+
+00:09:27.760 --> 00:09:34.080
+e, because we keep adding things, starts really&nbsp;
+small, goes through 1, and then shoots up like&nbsp;&nbsp;
+
+00:09:34.080 --> 00:09:38.800
+exponential growth. So that's what's happening&nbsp;
+with this function. Now we want to figure out&nbsp;&nbsp;
+
+00:09:38.800 --> 00:09:44.560
+what e to the i theta and e to the minus i theta&nbsp;
+are in this form, and then if we add them together&nbsp;&nbsp;
+
+00:09:45.120 --> 00:09:51.760
+the plan is we can now get infinite series for&nbsp;
+cos and sine. Another way of representing these&nbsp;&nbsp;
+
+00:09:51.760 --> 00:09:57.120
+cool trigonometric or wave-like functions as&nbsp;
+an infinite series based on what we have for&nbsp;&nbsp;
+
+00:09:57.120 --> 00:10:05.680
+the exponential here. So we need to calculate e to&nbsp;
+the i theta. So that's just going to be 1 then we&nbsp;&nbsp;
+
+00:10:05.680 --> 00:10:13.680
+replace x with i theta - plus i theta - plus i theta&nbsp;
+squared over two factorial, plus i theta cubed&nbsp;&nbsp;
+
+00:10:14.400 --> 00:10:21.440
+etc. And what we need to know is what's happening&nbsp;
+when we square and cube i. Rhat's the key thing&nbsp;&nbsp;
+
+00:10:21.440 --> 00:10:28.720
+because we know that i is the square root of&nbsp;
+minus 1, so that means that i squared is minus 1,&nbsp;&nbsp;
+
+00:10:29.520 --> 00:10:39.360
+so that means that i cubed is i squared times i&nbsp;
+so that's minus i. And then i to the fourth, that's&nbsp;&nbsp;
+
+00:10:39.360 --> 00:10:50.080
+i cubed times i which is minus i times i which&nbsp;
+is minus i squared which is 1 - because i squared&nbsp;&nbsp;
+
+00:10:50.080 --> 00:10:55.360
+is minus 1. So we've got this little like&nbsp;
+cycle between the numbers; so you start with&nbsp;&nbsp;
+
+00:10:55.360 --> 00:11:01.760
+i, then you multiply by i to go to minus 1, then you&nbsp;
+multiply by i to go to minus i, then you multiply&nbsp;&nbsp;
+
+00:11:01.760 --> 00:11:07.040
+by i to go to 1 because that was i to the fourth,&nbsp;
+and then you multiply by i again you get back&nbsp;&nbsp;
+
+00:11:07.040 --> 00:11:14.880
+there. So it actually creates a cycle - every fourth&nbsp;
+power of i comes back on itself. So we can use this&nbsp;&nbsp;
+
+00:11:15.520 --> 00:11:21.440
+in our infinite expansion. So now we can plug this&nbsp;
+nice cycle into our formula. So what we're going to&nbsp;&nbsp;
+
+00:11:21.440 --> 00:11:30.320
+get is e to the i theta is: we've got a 1 plus i&nbsp;
+theta, plus i squared theta squared but i squared&nbsp;&nbsp;
+
+00:11:30.320 --> 00:11:36.240
+was minus 1 so that's minus theta squared 2&nbsp;
+factorial. Then the cubed was minus i so then&nbsp;&nbsp;
+
+00:11:36.240 --> 00:11:42.560
+it'll be minus i, and we've still got the theta&nbsp;
+cubed over 3 factorial. And then the last one,&nbsp;
+
+00:11:42.560 --> 00:11:47.600
+the fourth one was 1, so that's now plus theta&nbsp;
+to the fourth over 4 factorial. And then the&nbsp;&nbsp;
+
+00:11:47.600 --> 00:11:51.520
+pattern carries on. So the next one would have an&nbsp;
+i in front of it and be a theta to the 5 over&nbsp;&nbsp;
+
+00:11:51.520 --> 00:11:56.000
+5 factorial, and then a minus, and then a minus&nbsp;
+i, then a 1, and then repeating this cycle. Now&nbsp;&nbsp;
+
+00:11:56.000 --> 00:12:02.080
+we want to do the same for e to the minus i theta.
+And in order to do that we need to know powers of&nbsp;&nbsp;
+
+00:12:02.080 --> 00:12:12.000
+minus i. So we've got minus i, then we want to now&nbsp;
+do minus i squared - so that's minus i times minus i&nbsp;&nbsp;
+
+00:12:12.000 --> 00:12:18.880
+which is going to be plus i squared, which is&nbsp;
+minus 1. Then we've got minus i cubed is minus 1&nbsp;&nbsp;
+
+00:12:18.880 --> 00:12:24.080
+times another minus i so that gives me a minus&nbsp;
+1 times a minus - so I'm going to write this out.&nbsp;
+
+00:12:24.080 --> 00:12:31.200
+That's 1 times minus i, so they give you a plus so&nbsp;
+that's just i, and then we multiply again minus i&nbsp;&nbsp;
+
+00:12:31.200 --> 00:12:37.040
+to the fourth is going to now be minus i squared&nbsp;
+which is minus minus 1 which is 1. And then we're going&nbsp;&nbsp;
+
+00:12:37.040 --> 00:12:42.960
+to get back again. So just like before we start&nbsp;
+at minus i, we multiply by i to get minus 1,
+
+00:12:42.960 --> 00:12:50.880
+we multiply by i to get i and again by- sorry by&nbsp;
+minus i to get i by minus i to get 1 and then&nbsp;&nbsp;
+
+00:12:50.880 --> 00:12:58.160
+by minus i to go back. So it's the same kind&nbsp;
+of idea except two key things: this started at i,&nbsp;
+
+00:12:58.160 --> 00:13:04.400
+this starts at minus i then it's the same. Those&nbsp;
+are different, that's the same. So in our formula&nbsp;&nbsp;
+
+00:13:04.400 --> 00:13:11.200
+what we're going to get is e to the minus i theta&nbsp;
+is 1 minus i theta. Then it didn't change so it's&nbsp;&nbsp;
+
+00:13:11.200 --> 00:13:18.080
+still minus theta squared over 2 factorial. Then&nbsp;
+it was now plus i theta cubed 3 factorial; and&nbsp;&nbsp;
+
+00:13:18.080 --> 00:13:24.800
+then plus theta to the fourth over 4 factorial&nbsp;
+and the pattern repeats. So now the big result, 
+
+00:13:25.920 --> 00:13:32.480
+what we were trying to get with our infinite&nbsp;
+series, is we said that cos theta was&nbsp;&nbsp;
+
+00:13:33.040 --> 00:13:40.000
+e to the i theta plus e to the minus i&nbsp;
+theta over 2. So let's add them together.&nbsp;&nbsp;
+
+00:13:40.640 --> 00:13:50.400
+So 1 plus 1 is 2 divided by 2 - 1. i theta&nbsp;
+minus i theta disappears so we get no term there.&nbsp;&nbsp;
+
+00:13:51.600 --> 00:13:57.680
+Minus theta squared minus another theta&nbsp;
+squared is minus 2 theta squared&nbsp;&nbsp;
+
+00:13:57.680 --> 00:14:04.640
+but then we divide by 2 so I get minus theta&nbsp;
+squared 2 factorial. Theta cubed term cancel,&nbsp;&nbsp;
+
+00:14:04.640 --> 00:14:11.440
+opposite sign, and then we get uh theta to the&nbsp;
+fourth over 4 factorial and this carries on.&nbsp;&nbsp;
+
+00:14:12.320 --> 00:14:18.080
+So what we're seeing here is the cos term has all&nbsp;
+of the even powers of theta; and there was a bit&nbsp;&nbsp;
+
+00:14:18.080 --> 00:14:23.520
+of a clue earlier when we had the graph of cos&nbsp;
+when we said it was even. This doesn't prove it&nbsp;&nbsp;
+
+00:14:23.520 --> 00:14:28.160
+by any stretch but even and even it's nice, so&nbsp;
+we've got all the even powers for cos. And we do&nbsp;&nbsp;
+
+00:14:28.160 --> 00:14:37.520
+the exact same with sine of theta but this time we&nbsp;
+do e to the i theta minus minus sine theta over 2i.&nbsp;&nbsp;
+
+00:14:38.800 --> 00:14:46.000
+So the first term they subtract each other to&nbsp;
+give zero. This one minus this one gives me 2i&nbsp;&nbsp;
+
+00:14:46.000 --> 00:14:53.840
+theta divided by 2i so I just get theta. That&nbsp;
+one minus this one comes a plus so they cancel.
+
+00:14:54.800 --> 00:15:03.040
+Minus i minus another i, so that gives me minus&nbsp;
+2i theta cubed divided by 2i, so I get minus&nbsp;&nbsp;
+
+00:15:03.040 --> 00:15:09.360
+theta cubed over 3 factorial; and then that will&nbsp;
+carry on as well in the same way. So we get power&nbsp;&nbsp;
+
+00:15:09.360 --> 00:15:16.000
+1, power 3, power 5 - we get all the odd powers for&nbsp;
+our sine series. So just like the exponential term&nbsp;&nbsp;
+
+00:15:16.000 --> 00:15:23.120
+is written here as 1 plus x plus x squared&nbsp;
+cubed divided by the factorials, cos and sine,&nbsp;&nbsp;
+
+00:15:23.120 --> 00:15:29.040
+cos is all of the even powers - where you alternate, 
+it goes minus, plus, minus, plus, minus, plus.&nbsp;&nbsp;
+
+00:15:29.040 --> 00:15:36.640
+And sine is all the odd powers going plus, minus,&nbsp;
+plus, minus, plus, minus. So from the infinite series&nbsp;&nbsp;
+
+00:15:36.640 --> 00:15:42.720
+for the exponential function we now get these nice&nbsp;
+infinite series for cos and theta. And this is why&nbsp;&nbsp;
+
+00:15:42.720 --> 00:15:46.560
+sine of theta is often approximated&nbsp;
+by just theta if you're an engineer;
+
+00:15:46.560 --> 00:15:54.400
+because it's the first term in your infinite&nbsp;expansion. 
+(Brady: All right. You seem excited by that.)&nbsp;&nbsp;
+
+00:15:55.520 --> 00:16:02.000
+I love infinite series, I think infinite- the fact&nbsp;
+that you can take this function that looks like a&nbsp;&nbsp;
+
+00:16:02.000 --> 00:16:08.800
+wave or this function that's to do with triangles&nbsp;
+and write it as an infinite things added together;&nbsp;&nbsp;
+
+00:16:09.360 --> 00:16:13.360
+it still blows my mind. Like I know it's true,&nbsp;
+because I've just hopefully convinced you that&nbsp;&nbsp;
+
+00:16:13.360 --> 00:16:17.680
+it's true, but it's still- I don't know. It's
+things like this with maths that excite me like&nbsp;&nbsp;
+
+00:16:17.680 --> 00:16:22.080
+talking about infinity and it's actually making&nbsp;
+sense I think it's just really amazing we've been&nbsp;&nbsp;
+
+00:16:22.080 --> 00:16:27.440
+able to do this. So the big finale - actually&nbsp;
+um should we get one final piece of paper.&nbsp;&nbsp;
+
+00:16:28.183 --> 00:16:34.000
+So we've seen hopefully some really&nbsp;
+cool stuff involving Euler's formula; we derived it,&nbsp;&nbsp;
+
+00:16:34.000 --> 00:16:39.920
+e to the i theta using complex numbers we&nbsp;
+showed this was cos theta plus i sine theta,
+
+00:16:39.920 --> 00:16:44.000
+we then played around with some infinite series&nbsp;
+and I got very excited and now what we want to&nbsp;&nbsp;
+
+00:16:44.000 --> 00:16:49.040
+do - I did promise you we were going to do some cool&nbsp;
+stuff around Euler's identity. So this is the key:&nbsp;
+
+00:16:49.040 --> 00:16:55.200
+Euler's formula is really the foundations behind&nbsp;
+Euler's identity. Euler's identity is like the pretty&nbsp;&nbsp;
+
+00:16:55.200 --> 00:17:00.560
+façade of the building that everyone loves, but the&nbsp;
+heavy lifting is being done by Euler's formula. And&nbsp;&nbsp;
+
+00:17:00.560 --> 00:17:10.000
+to get it you just substitute in a value of theta.&nbsp;
+You just plug in theta equals π. So e to the iπ&nbsp;&nbsp;
+
+00:17:10.720 --> 00:17:18.400
+is equal to cos of π plus i times sine of π.
+And now if we look at our graphs we can read&nbsp;&nbsp;
+
+00:17:18.400 --> 00:17:25.920
+off the value of cos, cos of π is minus 1, sine&nbsp;
+of π is zero. So e to the iπ according to Euler's&nbsp;&nbsp;
+
+00:17:25.920 --> 00:17:34.800
+formula is minus 1, which we rearrange to get e&nbsp;
+to the iπ plus 1 equals zero - Euler's identity.&nbsp;&nbsp;
+
+00:17:34.800 --> 00:17:39.440
+Now that's my favourite form of it, some of you&nbsp;
+might prefer the e to the iπ equals minus 1,&nbsp;&nbsp;
+
+00:17:39.440 --> 00:17:42.984
+but I quite like getting the zero in there. 
+- (Yeah&nbsp;it needs a zero for me.)&nbsp;&nbsp;
+
+00:17:42.984 --> 00:17:50.640
+I think- I agree. This is- this is the one I got tattooed, this is this is the&nbsp;
+one. Now you can plug in other values of theta; this&nbsp;&nbsp;
+
+00:17:50.640 --> 00:17:56.000
+is why I wanted to share with you all Euler's&nbsp;
+formula, because you can plug in any value of theta&nbsp;&nbsp;
+
+00:17:56.000 --> 00:18:03.120
+and create your own identity of this kind of form.
+We can plug in π by 2, which is 90 degrees, and we&nbsp;&nbsp;
+
+00:18:03.120 --> 00:18:10.400
+get e to the iπ by 2 is cos of π by 2 - well that's&nbsp;
+zero - and then plus i sine of π by 2; sine of π by 2&nbsp;&nbsp;
+
+00:18:10.400 --> 00:18:17.280
+is 1. So e to the iπ by 2 is i. So that's a nice&nbsp;
+alternative definition of i which has come from&nbsp;&nbsp;
+
+00:18:17.280 --> 00:18:24.400
+the same formula as Euler's identity did. We can&nbsp;
+then try 45 degrees, so that's π by 4, so that's&nbsp;&nbsp;
+
+00:18:24.400 --> 00:18:31.360
+halfway up here. So e to the iπ by 4 equals cos&nbsp;
+of π by 4 which is root 2 over 2, and then sine&nbsp;&nbsp;
+
+00:18:31.360 --> 00:18:38.240
+of π by 4 is actually the same value. And this is&nbsp;
+very nice because this number is actually equal to&nbsp;&nbsp;
+
+00:18:38.960 --> 00:18:44.720
+the square root of i, i to the half. Because what&nbsp;
+you do is you take this formula, and if you take&nbsp;&nbsp;
+
+00:18:44.720 --> 00:18:49.680
+i to the power of a half, that means multiplying&nbsp;
+this by a half which gives you e to the iπ by 4.
+
+00:18:49.680 --> 00:18:53.200
+So this is another way of showing&nbsp;
+the square root of i is given by&nbsp;&nbsp;
+
+00:18:53.840 --> 00:18:58.160
+1 plus i all multiplied by root 2 over 2. And&nbsp;
+then the final two that we might want to look at&nbsp;&nbsp;
+
+00:18:58.160 --> 00:19:07.600
+are going to be 60 degrees, so that's π over 3, so&nbsp;
+e to the iπ over 3 is going to be cos of 60. So cos&nbsp;&nbsp;
+
+00:19:07.600 --> 00:19:13.760
+of 60 is quite far down, cos is quite&nbsp;
+small, so that's a half. Plus i times sine of&nbsp;&nbsp;
+
+00:19:14.400 --> 00:19:21.840
+60 so that's root 3 over 2. And then the last&nbsp;
+one which is my favourite: π by 6 or 30 degrees.&nbsp;&nbsp;
+
+00:19:22.720 --> 00:19:26.240
+So I like this one because you bring in a 6
+which is a new number we haven't seen any of our&nbsp;&nbsp;
+
+00:19:26.240 --> 00:19:34.800
+other identities; and that's going to be cos of 30&nbsp;
+is root 3 over 2, and then sine of 30 is a half. So&nbsp;&nbsp;
+
+00:19:34.800 --> 00:19:41.920
+we get all of these sort of other identities using&nbsp;
+our most popular numbers from triangles let's say.&nbsp;&nbsp;
+
+00:19:41.920 --> 00:19:47.040
+You get Euler's identity when it's π, when it's&nbsp;
+90 degrees you get a definition of i - you get the&nbsp;&nbsp;
+
+00:19:47.040 --> 00:19:51.840
+square root of i when you have 45 degrees, that's&nbsp;
+quite neat. And then we have these two which I&nbsp;&nbsp;
+
+00:19:51.840 --> 00:19:55.360
+like because you just bring in all of these other&nbsp;
+numbers, so you have this really cool relationship&nbsp;&nbsp;
+
+00:19:55.360 --> 00:20:02.556
+between 6, 2, 3, i, e - all kinds of things. 
+- (You&nbsp;know what you have to call the sixth one? The sexy&nbsp;identity.)
+
+00:20:03.680 --> 00:20:08.800
+All right so we've got Euler's identity,&nbsp;
+and then we've got the sexy identity: e to the i&nbsp;&nbsp;
+
+00:20:08.800 --> 00:20:13.600
+π by 6 is root 3 over 2 plus i over&nbsp;
+2, that is- that is screaming sex appeal to me.&nbsp;
+
+00:20:14.720 --> 00:20:19.200
+If you like this video you're probably gonna&nbsp;
+like all the courses and learning to be had at&nbsp;&nbsp;
+
+00:20:19.200 --> 00:20:24.880
+Brilliant. Brilliant's crammed with interactive&nbsp;
+content that'll expand your mind, make you&nbsp;&nbsp;
+
+00:20:24.880 --> 00:20:31.225
+smarter, and also well it's just kind&nbsp;
+of fun. Do you think you'd get this one?
+
+00:20:34.720 --> 00:20:38.240
+Now watching videos is great,&nbsp;
+I'm glad you do it! But nothing&nbsp;&nbsp;
+
+00:20:38.240 --> 00:20:43.600
+helps you learn better than actually&nbsp;
+interacting with problems - like this.
+
+00:20:47.680 --> 00:20:54.160
+See it all at brilliant.org, or to get 20% off&nbsp;
+the full premium all-inclusive subscription,
+
+00:20:54.720 --> 00:21:00.880
+use the url brilliant.org/numberphile. It's&nbsp;
+there on the screen and in the description.&nbsp;&nbsp;
+
+00:21:00.880 --> 00:21:04.080
+If you're already a subscriber,&nbsp;
+and frankly why wouldn't you be;&nbsp;&nbsp;
+
+00:21:04.080 --> 00:21:07.200
+then it's also a really great&nbsp;
+gift for the learner in your life.
+
+00:21:09.600 --> 00:21:12.960
+You couldn't use any ideas that had&nbsp;
+gone before either, so you had to really&nbsp;&nbsp;
+
+00:21:12.960 --> 00:21:17.440
+do something new. You could only write down&nbsp;
+finite numbers, so you can't be writing down&nbsp;&nbsp;
+
+00:21:17.440 --> 00:21:22.800
+infinite ordinals or anything like that&nbsp;
+it's just finite numbers we're allowed...
+

@@ -1,0 +1,1391 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:04.612
+[Submit subtitle corrections at criblate.com]
+What you're looking at right now is something called quaternion multiplication,
+
+00:00:04.612 --> 00:00:08.932
+or rather you're looking at a certain representation of a specific motion
+
+00:00:08.932 --> 00:00:14.128
+happening on a four-dimensional sphere being represented in our three-dimensional space,
+
+00:00:14.128 --> 00:00:17.280
+one which you'll understand by the end of this video.
+
+00:00:21.560 --> 00:00:24.018
+Quaternions are an absolutely fascinating and
+
+00:00:24.018 --> 00:00:26.640
+often underappreciated number system from math.
+
+00:00:27.240 --> 00:00:31.347
+Just as complex numbers are a two-dimensional extension of the real numbers,
+
+00:00:31.347 --> 00:00:34.860
+quaternions are a four-dimensional extension of complex numbers.
+
+00:00:35.300 --> 00:00:37.988
+But they're not just playful mathematical shenanigans,
+
+00:00:37.988 --> 00:00:42.367
+they have a surprisingly pragmatic utility for describing rotation in three dimensions,
+
+00:00:42.367 --> 00:00:43.960
+and even for quantum mechanics.
+
+00:00:45.020 --> 00:00:47.780
+The story of their discovery is also quite famous in math.
+
+00:00:48.200 --> 00:00:51.508
+The Irish mathematician William Rowan Hamilton spent much of his life
+
+00:00:51.508 --> 00:00:55.200
+seeking a three-dimensional number system, analogous to the complex numbers.
+
+00:00:55.780 --> 00:00:59.240
+And as the story goes, his son would ask him every morning whether or not he
+
+00:00:59.240 --> 00:01:02.700
+had figured out how to divide triples, and he would always say no, not yet.
+
+00:01:03.340 --> 00:01:07.043
+But on October 16, 1843, while crossing the Broom Bridge in Dublin,
+
+00:01:07.043 --> 00:01:09.641
+he realized, with a supposed flash of insight,
+
+00:01:09.641 --> 00:01:13.953
+that what he needed was not to add a single dimension to the complex numbers,
+
+00:01:13.953 --> 00:01:17.767
+but to add two more imaginary dimensions, three imaginary dimensions
+
+00:01:17.767 --> 00:01:21.746
+describing space and the real numbers, sitting perpendicular to that in
+
+00:01:21.746 --> 00:01:23.460
+some kind of fourth dimension.
+
+00:01:23.880 --> 00:01:28.267
+He carved the crucial equation describing these three imaginary units into the bridge,
+
+00:01:28.267 --> 00:01:31.480
+which today bears a plaque in his honor showing that equation.
+
+00:01:32.300 --> 00:01:35.653
+Now you have to understand, our modern notion of vectors with their
+
+00:01:35.653 --> 00:01:39.107
+dot product and the cross product and things like that didn't really
+
+00:01:39.107 --> 00:01:42.260
+exist in Hamilton's time, at least not in a standardized form.
+
+00:01:42.800 --> 00:01:46.638
+So after his discovery, he pushed hard for quaternions to be the primary
+
+00:01:46.638 --> 00:01:50.636
+language with which we teach students to describe three-dimensional space,
+
+00:01:50.636 --> 00:01:54.580
+even forming an official quaternion society to proselytize his discovery.
+
+00:01:55.580 --> 00:01:59.786
+Unfortunately, this was balanced with mathematicians on the other side of the fence,
+
+00:01:59.786 --> 00:02:03.391
+who believed that the confusing notion of quaternion multiplication was
+
+00:02:03.391 --> 00:02:05.744
+not necessary for describing three dimensions,
+
+00:02:05.744 --> 00:02:10.100
+resulting in some truly hilarious old-timey trash talk legitimately calling them evil.
+
+00:02:10.840 --> 00:02:14.186
+It's even believed that the Mad Hatter scene from Alice in Wonderland,
+
+00:02:14.186 --> 00:02:16.814
+whose author you may know was an Oxford mathematician,
+
+00:02:16.814 --> 00:02:20.351
+was written in reference to quaternions, that the chaotic table placement
+
+00:02:20.351 --> 00:02:23.793
+changes were mocking their multiplication, and that certain quotes were
+
+00:02:23.793 --> 00:02:25.800
+referencing their non-commutative nature.
+
+00:02:26.880 --> 00:02:29.969
+Fast forward about a century, and the computing industry gave
+
+00:02:29.969 --> 00:02:33.311
+quaternions a resurgence among programmers who work with graphics
+
+00:02:33.311 --> 00:02:36.400
+and robotics and anything involving orientation in 3D space.
+
+00:02:36.940 --> 00:02:41.158
+And this is because they give an elegant way to describe and compute 3D rotations,
+
+00:02:41.158 --> 00:02:44.245
+which is computationally more efficient than other methods,
+
+00:02:44.245 --> 00:02:48.720
+and which also avoids a lot of the numerical errors that arise in these other methods.
+
+00:02:49.280 --> 00:02:51.893
+The 20th century also brought quaternions some more love
+
+00:02:51.893 --> 00:02:54.600
+from a completely different direction, quantum mechanics.
+
+00:02:55.260 --> 00:02:58.689
+The special actions that quaternions describe in four dimensions are
+
+00:02:58.689 --> 00:03:02.269
+actually quite relevant to the way that two-state systems like spin of
+
+00:03:02.269 --> 00:03:06.000
+an electron or the polarization of a photon are described mathematically.
+
+00:03:07.420 --> 00:03:09.703
+What I'll show you here is a way to visualize
+
+00:03:09.703 --> 00:03:12.240
+quaternions in their full four-dimensional glory.
+
+00:03:12.240 --> 00:03:15.030
+It would surprise me if this approach was fully original,
+
+00:03:15.030 --> 00:03:18.800
+but I can say that it's certainly not the standard way to teach quaternions,
+
+00:03:18.800 --> 00:03:23.059
+and that the specific four-dimensional right-hand rule image that I'd like to build up
+
+00:03:23.059 --> 00:03:25.360
+to is something that I haven't seen elsewhere.
+
+00:03:25.880 --> 00:03:29.318
+Building up an understanding for this visual will take us meaningful time,
+
+00:03:29.318 --> 00:03:32.152
+but once you have it, there is a very natural and satisfying
+
+00:03:32.152 --> 00:03:34.940
+intuition for how to think about quaternion multiplication.
+
+00:03:35.580 --> 00:03:39.012
+It won't be until the next video that I show you how exactly quaternions
+
+00:03:39.012 --> 00:03:42.682
+describe orientation in three dimensions, which is for some people the whole
+
+00:03:42.682 --> 00:03:46.400
+reason we care about it, but once we're able to go at it armed with the image
+
+00:03:46.400 --> 00:03:50.022
+of what they're doing to a 4D hypersphere, there's a pleasing understanding
+
+00:03:50.022 --> 00:03:53.740
+to be had for the otherwise opaque formulas characterizing this relationship.
+
+00:03:55.300 --> 00:03:59.371
+The structure here will be to start by imagining teaching complex numbers to
+
+00:03:59.371 --> 00:04:03.442
+someone who only understands one dimension, then describing 3D rotations to
+
+00:04:03.442 --> 00:04:07.620
+someone who only understands two dimensions, and ultimately to represent what
+
+00:04:07.620 --> 00:04:12.120
+quaternions are doing up in four dimensions within the constraints of our 3D space.
+
+00:04:17.040 --> 00:04:20.873
+Our first character is Linus the Linelander, whose mind can only grasp
+
+00:04:20.873 --> 00:04:24.760
+the one-dimensional geometry of lines and the algebra of real numbers.
+
+00:04:25.320 --> 00:04:27.749
+We're going to try to describe complex numbers to Linus,
+
+00:04:27.749 --> 00:04:31.565
+and it's really important for you to empathize with him as much as you can during this,
+
+00:04:31.565 --> 00:04:34.080
+because in a few minutes you're going to be in his shoes.
+
+00:04:34.800 --> 00:04:38.180
+On the one hand, you could define complex numbers purely algebraically.
+
+00:04:38.640 --> 00:04:43.365
+You say each one is expressed as some real number plus some other real number times i,
+
+00:04:43.365 --> 00:04:46.717
+where i is a newly invented constant whose defining property
+
+00:04:46.717 --> 00:04:48.860
+is that i times i equals negative one.
+
+00:04:49.340 --> 00:04:52.794
+Then you say to Linus, to multiply two complex numbers,
+
+00:04:52.794 --> 00:04:57.943
+you just use the distributive property, what many people learn in school as FOIL,
+
+00:04:57.943 --> 00:05:02.841
+and you apply this rule that i times i equals negative one to simplify things
+
+00:05:02.841 --> 00:05:03.720
+down further.
+
+00:05:04.380 --> 00:05:07.989
+And that's fine, that totally works, and the standard textbook way to introduce
+
+00:05:07.989 --> 00:05:11.780
+quaternions is analogous to this, showing the algebraic rules and calling it done.
+
+00:05:12.320 --> 00:05:16.548
+But I think something is missing if we don't at least try to show Linus the geometry of
+
+00:05:16.548 --> 00:05:19.512
+complex numbers, and what complex multiplication looks like,
+
+00:05:19.512 --> 00:05:23.836
+since the problems in math and physics where complex numbers are shockingly useful often
+
+00:05:23.836 --> 00:05:25.440
+leverage this spatial intuition.
+
+00:05:26.200 --> 00:05:29.180
+You and I, who understand two dimensions, might think of it like this.
+
+00:05:29.180 --> 00:05:32.305
+When you multiply two complex numbers, z times w,
+
+00:05:32.305 --> 00:05:35.749
+you can think of z as a sort of function acting on w,
+
+00:05:35.749 --> 00:05:38.300
+rotating and stretching it in some way.
+
+00:05:40.040 --> 00:05:42.533
+I like to think of this by broadening the view and asking,
+
+00:05:42.533 --> 00:05:44.080
+what does z do to the entire plane?
+
+00:05:44.660 --> 00:05:48.809
+You can think of that bird's eye view action by imagining using one hand to
+
+00:05:48.809 --> 00:05:53.623
+fix the number zero in place, and using another hand to drag the point at one up to z,
+
+00:05:53.623 --> 00:05:57.440
+since anything times zero is zero, and anything times one is itself.
+
+00:05:57.980 --> 00:06:00.681
+In two dimensions, there is one and only one stretching
+
+00:06:00.681 --> 00:06:02.940
+rotating action on the plane that'll do this.
+
+00:06:03.600 --> 00:06:07.778
+This is also how I'll have you thinking about quaternion multiplication later on,
+
+00:06:07.778 --> 00:06:11.957
+where the number on the left acts as a kind of function to the one on the right,
+
+00:06:11.957 --> 00:06:16.084
+and we'll understand this function by seeing how it acts by transforming space,
+
+00:06:16.084 --> 00:06:20.520
+although instead of rotating 2d space, it does a sort of double rotation in 4d space.
+
+00:06:22.900 --> 00:06:26.803
+By the way, if you want to review thinking about complex numbers as a kind of action,
+
+00:06:26.803 --> 00:06:29.742
+a good warmup for this video might be the one I did on e to the
+
+00:06:29.742 --> 00:06:31.900
+pi i explained with introductory group theory.
+
+00:06:32.860 --> 00:06:36.051
+Now Linus the line lander is pretty comfortable with the idea of stretching,
+
+00:06:36.051 --> 00:06:38.360
+that's what multiplication by real numbers looks like.
+
+00:06:38.900 --> 00:06:42.343
+Maybe it's a little weird for him to think about stretching in multiple dimensions,
+
+00:06:42.343 --> 00:06:43.920
+but it's not fundamentally different.
+
+00:06:44.480 --> 00:06:47.500
+The difficult thing to communicate to Linus is rotation.
+
+00:06:48.160 --> 00:06:51.673
+Specifically, focus on the unit circle of the complex plane,
+
+00:06:51.673 --> 00:06:53.840
+all the numbers a distance 1 from 0.
+
+00:06:54.040 --> 00:06:57.880
+Since multiplication by these numbers corresponds to pure rotation,
+
+00:06:57.880 --> 00:07:02.580
+how would you explain to Linus the look and feel of multiplying by these numbers?
+
+00:07:04.740 --> 00:07:07.560
+At first, that might seem impossible, rotation is
+
+00:07:07.560 --> 00:07:10.380
+just such an intrinsically two-dimensional idea.
+
+00:07:11.200 --> 00:07:15.453
+But, on the other hand, rotation involves only one degree of freedom,
+
+00:07:15.453 --> 00:07:19.460
+a single number, the angle, specifies a given rotation uniquely.
+
+00:07:20.100 --> 00:07:23.890
+So in principle, it should be possible to associate the set of all
+
+00:07:23.890 --> 00:07:27.680
+rotations to the one-dimensional continuum that is Linus's world.
+
+00:07:28.580 --> 00:07:32.740
+And there are many ways you could do this, but the one I'm going to show you
+
+00:07:32.740 --> 00:07:37.447
+is called a stereographic projection, it's a special way to map a circle onto a line,
+
+00:07:37.447 --> 00:07:41.060
+or a sphere into a plane, or even a 4D hypersphere into 3D space.
+
+00:07:45.820 --> 00:07:50.452
+For every point on the unit circle, draw a line from negative 1 through that point,
+
+00:07:50.452 --> 00:07:54.582
+and wherever it intersects the vertical line through the circle's center,
+
+00:07:54.582 --> 00:07:57.540
+that's where the point of the circle gets projected.
+
+00:07:59.460 --> 00:08:04.040
+So for example, the point at 1 gets projected into the center of the line,
+
+00:08:04.040 --> 00:08:07.940
+the point i actually stays fixed in place, as does negative i.
+
+00:08:10.260 --> 00:08:14.845
+All of the points on that 90 degree arc between 1 and i will get projected
+
+00:08:14.845 --> 00:08:19.120
+somewhere in the interval between where 1 landed and where i landed.
+
+00:08:20.080 --> 00:08:24.304
+As you continue farther around the circle on the arc between i and negative 1,
+
+00:08:24.304 --> 00:08:28.420
+the projected points end up farther and farther away at an increasing rate.
+
+00:08:29.080 --> 00:08:32.020
+Similarly, if you come around the other way towards negative 1,
+
+00:08:32.020 --> 00:08:35.660
+the projected points end up farther and farther on the other end of the line.
+
+00:08:36.300 --> 00:08:39.643
+This line of projected points is what we show to Linus,
+
+00:08:39.643 --> 00:08:44.140
+labeling a few key points, like 1 and i and negative 1 all for reference.
+
+00:08:44.940 --> 00:08:48.258
+Technically, the point at negative 1 has no projection under this map,
+
+00:08:48.258 --> 00:08:52.240
+since the tangent line to the circle at that point never crosses the vertical line.
+
+00:08:52.880 --> 00:08:56.399
+But what we say is that negative 1 ends up at the point at infinity,
+
+00:08:56.399 --> 00:09:00.125
+a special point you imagine adding to the line where you would approach
+
+00:09:00.125 --> 00:09:03.540
+it if you walk infinitely far along the line in either direction.
+
+00:09:04.540 --> 00:09:08.533
+It's important to remember, and remind Linus, that what he's seeing is only
+
+00:09:08.533 --> 00:09:12.580
+the complex numbers that are a distance 1 from the origin, the unit circle.
+
+00:09:13.240 --> 00:09:17.740
+Linus doesn't see most numbers, like 0, or 1 plus i, or negative 2 minus i,
+
+00:09:17.740 --> 00:09:22.780
+but that's okay, because right now we just want to describe complex numbers z where
+
+00:09:22.780 --> 00:09:25.900
+multiplying by z has the effect of a pure rotation,
+
+00:09:25.900 --> 00:09:28.780
+so he only needs to understand the unit circle.
+
+00:09:30.800 --> 00:09:35.811
+For example, when we take the number i and multiply it by any other complex number w,
+
+00:09:35.811 --> 00:09:39.112
+the effect is to rotate by 90 degrees counterclockwise,
+
+00:09:39.112 --> 00:09:44.299
+and when we apply this action to the circle being projected down to the line for Linus,
+
+00:09:44.299 --> 00:09:45.360
+what does he see?
+
+00:09:46.220 --> 00:09:49.056
+Well, it's a bit of a strange morphing action on the line,
+
+00:09:49.056 --> 00:09:52.920
+one which I want you to become familiar with for something we'll see later on.
+
+00:09:52.920 --> 00:09:56.480
+It's easiest to understand by following a few key reference points.
+
+00:09:57.460 --> 00:10:01.780
+i times 1 is i, so that means the number 1 should move up to i.
+
+00:10:03.620 --> 00:10:09.140
+i times i is negative 1, so the point at i slides off to infinity.
+
+00:10:11.120 --> 00:10:15.348
+i times negative 1 is equal to negative i, so that point at infinity kind of
+
+00:10:15.348 --> 00:10:19.520
+comes back around from the bottom to the position 1 unit below the center.
+
+00:10:20.120 --> 00:10:25.460
+i times negative i is 1, so the point at negative i slides up to 1.
+
+00:10:26.300 --> 00:10:28.311
+Even though this is kind of a weird motion, it
+
+00:10:28.311 --> 00:10:30.540
+lets us communicate some important ideas to Linus.
+
+00:10:31.100 --> 00:10:34.802
+For example, multiplying by i four times, which corresponds to rotating
+
+00:10:34.802 --> 00:10:38.400
+by 90 degrees four times in a row, gets us back to where we started.
+
+00:10:39.220 --> 00:10:40.520
+i to the fourth equals 1.
+
+00:10:41.400 --> 00:10:43.635
+To get more of a feel for things, let me just show
+
+00:10:43.635 --> 00:10:45.780
+the circle rotated at various different angles,
+
+00:10:46.280 --> 00:10:48.864
+on both the left and right half of the screen.
+
+00:10:48.864 --> 00:10:53.413
+I'm putting a hand on the point that started at the number 1 to help us and help
+
+00:10:53.413 --> 00:10:55.660
+Linus keep track of the overall motion.
+
+00:11:06.340 --> 00:11:11.220
+Next, let's introduce Felix the Flatlander, who only understands two-dimensional geometry.
+
+00:11:11.220 --> 00:11:15.160
+Imagine trying to explain rotations of a sphere to Felix.
+
+00:11:18.220 --> 00:11:21.778
+In the spirit of transitioning from complex numbers to quaternions,
+
+00:11:21.778 --> 00:11:25.920
+let's extend the complex numbers with its horizontal axis of real numbers and
+
+00:11:25.920 --> 00:11:29.000
+its vertical axis of imaginary numbers with a third axis,
+
+00:11:29.000 --> 00:11:33.088
+defined by some newly invented constant, j, sitting one unit away from zero,
+
+00:11:33.088 --> 00:11:35.000
+perpendicular to the complex plane.
+
+00:11:35.760 --> 00:11:40.033
+Instead of having this new axis in the z-direction, like you might expect,
+
+00:11:40.033 --> 00:11:43.439
+for a better analogy with how we'll visualize quaternions,
+
+00:11:43.439 --> 00:11:48.289
+we'll want to orient things so that the i and j axes sit in the x and y directions,
+
+00:11:48.289 --> 00:11:51.580
+with the real number line aligned along the z-direction.
+
+00:11:53.500 --> 00:11:57.023
+Every point in 3D space is described as some real number
+
+00:11:57.023 --> 00:12:00.860
+plus some real number times i plus some real number times j.
+
+00:12:01.620 --> 00:12:05.059
+As it happens, it's not possible to define a notion of multiplication
+
+00:12:05.059 --> 00:12:08.150
+for a 3D number system like this that would satisfy the usual
+
+00:12:08.150 --> 00:12:11.440
+algebraic properties that make multiplication a useful construct.
+
+00:12:11.860 --> 00:12:15.198
+Perhaps I'll outline why this is the case in a follow-on video,
+
+00:12:15.198 --> 00:12:18.589
+but staying focused on our current goal, think about describing
+
+00:12:18.589 --> 00:12:21.980
+3D rotations in this coordinate system to Felix the Flatlander.
+
+00:12:22.620 --> 00:12:26.645
+The unit sphere consists of all those numbers which are a distance 1 from
+
+00:12:26.645 --> 00:12:30.780
+0 at the origin, meaning the sum of the squares of their coordinates is 1.
+
+00:12:34.780 --> 00:12:38.273
+We can't show all of 3D space to Felix, but what we can do is
+
+00:12:38.273 --> 00:12:41.709
+project this 2D surface to him and give him a feel for what
+
+00:12:41.709 --> 00:12:45.260
+reorientations of the sphere look like under that projection.
+
+00:12:46.200 --> 00:12:49.688
+Analogous to what we did before, stereographic projection will
+
+00:12:49.688 --> 00:12:53.176
+associate almost every point on the unit sphere with a unique
+
+00:12:53.176 --> 00:12:56.720
+point on the horizontal plane defined by the i and the j axes.
+
+00:12:57.380 --> 00:13:01.355
+For each point on the sphere, draw a line from negative 1 at the
+
+00:13:01.355 --> 00:13:05.640
+south pole through that point and see where it intersects the plane.
+
+00:13:12.020 --> 00:13:15.520
+So the point 1 at the north pole ends up at the center of the plane.
+
+00:13:15.780 --> 00:13:19.830
+all of the points of the northern hemisphere get mapped somewhere
+
+00:13:19.830 --> 00:13:25.187
+inside the unit circle of the i-j plane, and that unit circle which passes through i,
+
+00:13:25.187 --> 00:13:28.240
+j, negative i, negative j, stays fixed in place.
+
+00:13:28.820 --> 00:13:30.940
+And that's an important point to make note of.
+
+00:13:31.100 --> 00:13:35.448
+Even though most points and lines and patches that Felix the Flatlander sees
+
+00:13:35.448 --> 00:13:39.852
+are warped projections of the real sphere, this unit circle is the one thing
+
+00:13:39.852 --> 00:13:44.200
+he has which is an honest part of our unit sphere, unaltered by projection.
+
+00:13:46.700 --> 00:13:51.180
+All of the points in the southern hemisphere get projected outside that unit circle,
+
+00:13:51.180 --> 00:13:55.660
+each getting farther and farther away as you approach negative 1 at the south pole.
+
+00:13:56.460 --> 00:13:59.561
+And again, negative 1 has no projection under this mapping,
+
+00:13:59.561 --> 00:14:02.820
+but what we say is that it ends up at some point at infinity.
+
+00:14:03.520 --> 00:14:07.236
+That point at infinity is something such that no matter which direction you walk
+
+00:14:07.236 --> 00:14:10.860
+on the plane, as you go infinitely far out, you'll be approaching that point.
+
+00:14:11.430 --> 00:14:14.857
+It's analogous to how if you walk any direction away from the north pole,
+
+00:14:14.857 --> 00:14:16.500
+you're approaching the south pole.
+
+00:14:18.820 --> 00:14:22.200
+Now let me just pull up a view of what Felix sees in two dimensions.
+
+00:14:22.920 --> 00:14:27.770
+As I rotate the sphere in various ways, the lines of latitude and longitude drawn
+
+00:14:27.770 --> 00:14:32.440
+on that sphere get projected into various circles and lines in Felix's space.
+
+00:14:33.140 --> 00:14:37.772
+And the way I've done things up here, the checkerboard pattern on the surface of the
+
+00:14:37.772 --> 00:14:41.798
+sphere is accurately reflected in the projected view you see with Felix,
+
+00:14:41.798 --> 00:14:46.375
+and the pink dot represents where the point that started at the north pole ends up
+
+00:14:46.375 --> 00:14:51.118
+after the rotation, and the yellow circle represents where the equator ended up after
+
+00:14:51.118 --> 00:14:52.000
+the projection.
+
+00:14:52.980 --> 00:14:55.460
+The more you put yourself in Felix's shoes right now,
+
+00:14:55.460 --> 00:14:58.408
+the easier quaternions will be in a moment, and as with Linus,
+
+00:14:58.408 --> 00:15:01.590
+it helps to focus on a few key reference objects rather than trying
+
+00:15:01.590 --> 00:15:02.760
+to see the whole sphere.
+
+00:15:03.600 --> 00:15:07.613
+This circle, passing through 1, i, negative 1, and negative i,
+
+00:15:07.613 --> 00:15:11.820
+gets mapped onto a line which Felix sees as the horizontal axis.
+
+00:15:12.560 --> 00:15:16.480
+It's important to remind Felix that what he sees is not the same thing as the i-axis.
+
+00:15:17.120 --> 00:15:22.166
+Remember, we're only projecting the numbers that have a distance 1 from the origin,
+
+00:15:22.166 --> 00:15:25.752
+so most points on the actual i-axis, like 0, 2i, 3i, etc.,
+
+00:15:25.752 --> 00:15:27.880
+are completely invisible to Felix.
+
+00:15:30.580 --> 00:15:33.962
+Similarly, the circle that passes through 1, j, negative 1,
+
+00:15:33.962 --> 00:15:37.860
+and negative j gets projected onto what he sees as a vertical line.
+
+00:15:38.400 --> 00:15:41.549
+In general, any line Felix sees comes from some
+
+00:15:41.549 --> 00:15:45.100
+circle on the sphere that passes through negative 1.
+
+00:15:45.840 --> 00:15:49.820
+In some sense, a line is just a circle that passes through the point at infinity.
+
+00:15:55.120 --> 00:15:58.120
+Now think about what Felix sees as we rotate the sphere.
+
+00:15:58.590 --> 00:16:02.503
+A 90 degree rotation about the j-axis brings 1 to i,
+
+00:16:02.503 --> 00:16:07.320
+i to negative 1, negative 1 to negative i, and negative i to 1.
+
+00:16:08.060 --> 00:16:11.089
+So what Felix the Flatlander sees is an extension of
+
+00:16:11.089 --> 00:16:14.060
+the rotation that Linus the Linelander was seeing.
+
+00:16:14.720 --> 00:16:20.418
+Notice also that this action rotates the i, j unit circle to the position where the 1,
+
+00:16:20.418 --> 00:16:22.140
+j unit circle used to be.
+
+00:16:22.420 --> 00:16:27.389
+So what Felix sees is his yellow unit circle getting transformed into a vertical line,
+
+00:16:27.389 --> 00:16:31.260
+while the red vertical line gets transformed into the unit circle.
+
+00:16:32.160 --> 00:16:35.552
+Of course, from our perspective, we know this is all just rigid motion,
+
+00:16:35.552 --> 00:16:37.940
+no actual stretching or morphing is taking place.
+
+00:16:38.320 --> 00:16:40.580
+All of that is just an artifact of the projection.
+
+00:16:42.320 --> 00:16:46.503
+Similarly, a rotation about the i-axis involves moving 1 to j,
+
+00:16:46.503 --> 00:16:50.820
+j to negative 1, negative 1 to negative j, and negative j to 1.
+
+00:16:51.340 --> 00:16:55.859
+This rotation turns the i, j unit circle into the 1, i unit circle,
+
+00:16:55.859 --> 00:17:01.660
+which to Felix looks like the unit circle getting transformed into a horizontal line.
+
+00:17:09.020 --> 00:17:13.226
+A rotation about the real axis is actually quite easy for Felix to understand,
+
+00:17:13.226 --> 00:17:16.730
+since the whole projection simply gets rotated about the origin,
+
+00:17:16.730 --> 00:17:21.043
+where the only points staying fixed in place are 1 at the origin and negative 1
+
+00:17:21.043 --> 00:17:21.960
+off at infinity.
+
+00:17:29.030 --> 00:17:33.674
+In the same way that the complex numbers included the real numbers with a single
+
+00:17:33.674 --> 00:17:37.621
+extra quote unquote imaginary dimension, represented by the unit i,
+
+00:17:37.621 --> 00:17:41.975
+and that the not-actually-a-number system thing we had in three dimensions
+
+00:17:41.975 --> 00:17:46.329
+included a second imaginary direction, j, the quaternions include the real
+
+00:17:46.329 --> 00:17:51.379
+numbers together with three separate imaginary dimensions, represented by the units i,
+
+00:17:51.379 --> 00:17:51.960
+j, and k.
+
+00:17:52.620 --> 00:17:57.163
+Each of these three imaginary dimensions is perpendicular to the real number line,
+
+00:17:57.163 --> 00:18:00.100
+and they're all perpendicular to each other somehow.
+
+00:18:01.760 --> 00:18:06.192
+So in the same way that complex numbers are represented as a pair of real numbers,
+
+00:18:06.192 --> 00:18:09.218
+each quaternion can be written using four real numbers,
+
+00:18:09.218 --> 00:18:11.380
+and it lives in four-dimensional space.
+
+00:18:11.960 --> 00:18:15.824
+You often think of this as being broken up into a real or scalar part,
+
+00:18:15.824 --> 00:18:17.480
+and then a 3D imaginary part.
+
+00:18:18.020 --> 00:18:22.340
+And Hamilton used a special word for quaternions that had no real part and just i,
+
+00:18:22.340 --> 00:18:25.607
+j, k components, a word which was previously somewhat foreign
+
+00:18:25.607 --> 00:18:27.820
+in the lingo of math and physics, vector.
+
+00:18:28.900 --> 00:18:33.573
+On the one hand, you could just define quaternion multiplication by giving the rules for
+
+00:18:33.573 --> 00:18:38.140
+how i, j, and k multiply together, and saying that everything must distribute nicely.
+
+00:18:38.590 --> 00:18:42.094
+This is analogous to defining complex multiplication by saying that i
+
+00:18:42.094 --> 00:18:45.700
+times i is negative 1, and then distributing and simplifying products.
+
+00:18:46.240 --> 00:18:50.638
+And indeed, this is how you would tell a computer to perform quaternion multiplication,
+
+00:18:50.638 --> 00:18:54.934
+and the relative compactness of this operation compared to say matrix multiplication
+
+00:18:54.934 --> 00:18:59.180
+is what's made quaternion so useful for graphics programming and many other things.
+
+00:18:59.880 --> 00:19:03.747
+There's also a rather elegant form of this multiplication rule written in terms of
+
+00:19:03.747 --> 00:19:06.482
+the dot product and the cross product, and in some sense,
+
+00:19:06.482 --> 00:19:09.218
+quaternion multiplication subsumes both of these notions,
+
+00:19:09.218 --> 00:19:11.340
+at least as they appear in three dimensions.
+
+00:19:12.460 --> 00:19:16.615
+But just as a deeper understanding for complex multiplication comes from understanding
+
+00:19:16.615 --> 00:19:20.867
+its geometry that multiplying by a complex number involves a combination of scaling and
+
+00:19:20.867 --> 00:19:24.587
+rotating, you and I are here for the four-dimensional geometry of quaternion
+
+00:19:24.587 --> 00:19:25.360
+multiplication.
+
+00:19:25.800 --> 00:19:29.423
+And just as the magnitude of a complex number, its distance from zero,
+
+00:19:29.423 --> 00:19:32.683
+is the square root of the sum of the squares of its component,
+
+00:19:32.683 --> 00:19:35.840
+that same operation gives you the magnitude of a quaternion.
+
+00:19:38.120 --> 00:19:41.775
+And multiplying one quaternion, q1, by another, q2,
+
+00:19:41.775 --> 00:19:45.573
+has the effect of scaling q2 by the magnitude of q1,
+
+00:19:45.573 --> 00:19:50.160
+followed by a very special type of rotation in four dimensions.
+
+00:19:50.980 --> 00:19:54.954
+And those special 4D rotations, the heart of what we need to understand,
+
+00:19:54.954 --> 00:19:59.149
+correspond to the hypersphere of quaternions, a distance 1 from the origin,
+
+00:19:59.149 --> 00:20:03.233
+both in the sense that the quaternions whose multiplying action is a pure
+
+00:20:03.233 --> 00:20:07.372
+rotation live on that hypersphere, and in the sense that we can understand
+
+00:20:07.372 --> 00:20:11.015
+this weird 4D action just by following points on the hypersphere,
+
+00:20:11.015 --> 00:20:15.210
+rather than trying to look at all the points in the inconceivable stretches
+
+00:20:15.210 --> 00:20:16.700
+of four-dimensional space.
+
+00:20:17.280 --> 00:20:20.078
+Analogous to what we did for Linus and Felix, we
+
+00:20:20.078 --> 00:20:23.460
+stereographically project this hypersphere into 3D space.
+
+00:20:27.320 --> 00:20:31.705
+This label in the upper right is going to show a given unit quaternion,
+
+00:20:31.705 --> 00:20:37.015
+and this little pink dot will show where that particular quaternion gets projected in
+
+00:20:37.015 --> 00:20:37.880
+our 3D space.
+
+00:20:38.580 --> 00:20:41.669
+Just as before, we're projecting from the number negative 1,
+
+00:20:41.669 --> 00:20:46.250
+which sits on the real number line that is somehow perpendicular to all of our 3D space,
+
+00:20:46.250 --> 00:20:47.640
+and beyond our perception.
+
+00:20:48.340 --> 00:20:53.040
+Just as before, the number 1 ends up projected straight into the center of our space.
+
+00:20:53.740 --> 00:20:58.205
+And in the same way that i and negative i were fixed in place for Linus,
+
+00:20:58.205 --> 00:21:01.801
+and that the ij unit circle was fixed in place for Felix,
+
+00:21:01.801 --> 00:21:06.514
+we get a whole sphere passing through i, j, and k on that unit hypersphere,
+
+00:21:06.514 --> 00:21:09.180
+which stays in place under the projection.
+
+00:21:09.660 --> 00:21:14.301
+So what we see as a unit sphere in our 3D space represents the only unaltered
+
+00:21:14.301 --> 00:21:18.580
+part of the hypersphere of quaternions getting projected down onto us.
+
+00:21:18.880 --> 00:21:21.970
+It's something analogous to the equator of a 3D sphere,
+
+00:21:21.970 --> 00:21:25.959
+and it represents all of the unit quaternions whose real part is zero,
+
+00:21:25.959 --> 00:21:28.880
+what Hamilton would have described as unit vectors.
+
+00:21:31.760 --> 00:21:35.267
+The unit quaternions with positive real parts, between 0 and 1,
+
+00:21:35.267 --> 00:21:39.831
+end up somewhere inside this unit sphere, closer to the number 1 in our 3D space,
+
+00:21:39.831 --> 00:21:44.340
+which should feel analogous to how the northern hemisphere got mapped inside the
+
+00:21:44.340 --> 00:21:45.620
+unit circle for Felix.
+
+00:21:47.480 --> 00:21:50.226
+On the other hand, all the unit quaternions with negative
+
+00:21:50.226 --> 00:21:52.780
+real part end up somewhere outside that unit sphere.
+
+00:22:00.100 --> 00:22:03.099
+The number negative 1 is sitting off at the point at infinity,
+
+00:22:03.099 --> 00:22:05.760
+which you can easily find by walking in any direction.
+
+00:22:06.980 --> 00:22:10.788
+Keep in mind, even though we see the projection of some of these quaternions
+
+00:22:10.788 --> 00:22:13.794
+as being closer or farther from the origin of our 3D space,
+
+00:22:13.794 --> 00:22:16.750
+everything you're looking at represents a unit quaternion,
+
+00:22:16.750 --> 00:22:19.906
+so everything you're looking at really has the same magnitude,
+
+00:22:19.906 --> 00:22:21.760
+the same distance from the number 0.
+
+00:22:22.520 --> 00:22:25.740
+And that number 0 itself is nowhere to be found in this picture.
+
+00:22:26.160 --> 00:22:29.580
+Like all other non-unit quaternions, it's invisible to us.
+
+00:22:30.820 --> 00:22:35.408
+In the same way that for Felix, the circle passing through 1, i, negative 1,
+
+00:22:35.408 --> 00:22:39.091
+and negative i got projected into a line through the origin,
+
+00:22:39.091 --> 00:22:43.619
+when we see this line through the origin passing through i and negative i,
+
+00:22:43.619 --> 00:22:47.060
+we should understand that it really represents a circle.
+
+00:22:47.580 --> 00:22:50.653
+Likewise, up on the hypersphere, invisible to us,
+
+00:22:50.653 --> 00:22:55.170
+there is a unit sphere passing through 1, i, j, negative 1, negative i,
+
+00:22:55.170 --> 00:23:00.188
+and negative j, and that whole sphere gets projected into the plane that we see
+
+00:23:00.188 --> 00:23:05.331
+passing through 1, i, negative i, j, negative j, and negative 1, off at infinity,
+
+00:23:05.331 --> 00:23:07.840
+what you and I might call the xy plane.
+
+00:23:08.580 --> 00:23:12.574
+In general, any plane that you see here really represents the projection of a
+
+00:23:12.574 --> 00:23:16.880
+sphere somewhere up on the hypersphere which passes through the number negative 1.
+
+00:23:19.180 --> 00:23:24.129
+The action of taking a unit quaternion and multiplying it by any other quaternion from
+
+00:23:24.129 --> 00:23:27.927
+the left can be thought of in terms of two separate 2D rotations,
+
+00:23:27.927 --> 00:23:32.991
+happening perpendicular to and in sync with each other in a way that could only ever be
+
+00:23:32.991 --> 00:23:34.660
+possible in four dimensions.
+
+00:23:35.480 --> 00:23:38.040
+As a first example, let's look at multiplication by i.
+
+00:23:38.720 --> 00:23:42.679
+We already know what this does to the circle that passes through 1 and i,
+
+00:23:42.679 --> 00:23:43.980
+which we see as a line.
+
+00:23:45.840 --> 00:23:50.122
+1 goes to i, i goes to negative 1, off at infinity,
+
+00:23:50.122 --> 00:23:56.000
+negative 1 comes back around to negative i, and negative i goes to 1.
+
+00:23:56.700 --> 00:23:59.373
+Remember, just like what Linus saw, all of this is
+
+00:23:59.373 --> 00:24:02.260
+the stereographic projection of a 90 degree rotation.
+
+00:24:03.120 --> 00:24:05.705
+Now look at the circle passing through j and k,
+
+00:24:05.705 --> 00:24:09.720
+which is in a sense perpendicular to the circle passing through 1 and i.
+
+00:24:10.280 --> 00:24:14.071
+It might feel weird to talk about two circles being perpendicular to each other,
+
+00:24:14.071 --> 00:24:18.241
+especially when they have the same center and radius and don't touch each other at all,
+
+00:24:18.241 --> 00:24:20.800
+but nothing could be more natural in four dimensions.
+
+00:24:21.640 --> 00:24:25.480
+You can think of the action of i on this perpendicular circle as obeying
+
+00:24:25.480 --> 00:24:29.320
+a certain right-hand rule, if you'll excuse the intrusion of my ghostly
+
+00:24:29.320 --> 00:24:33.320
+green-screen hand into our otherwise pristine platonic mathematical stage.
+
+00:24:33.700 --> 00:24:37.392
+You let that thumb of your right hand point from the number 1 to i,
+
+00:24:37.392 --> 00:24:38.880
+and you curl your fingers.
+
+00:24:39.400 --> 00:24:43.020
+The j-k circle will rotate in the direction of that curl.
+
+00:24:43.660 --> 00:24:44.120
+How much?
+
+00:24:44.600 --> 00:24:50.020
+Well, by the same amount as the 1i circle rotates, which is 90 degrees in this case.
+
+00:24:50.560 --> 00:24:55.480
+This is what I meant by two rotations perpendicular to and in sync with each other.
+
+00:24:55.480 --> 00:25:05.043
+So j goes to k, k goes to negative j, negative j goes to negative k,
+
+00:25:05.043 --> 00:25:08.700
+and negative k goes to j.
+
+00:25:10.820 --> 00:25:14.545
+This gives us a little table for what the number i does to the other quaternions,
+
+00:25:14.545 --> 00:25:17.075
+but I want this not to be something that you memorize,
+
+00:25:17.075 --> 00:25:20.340
+but something that you could close your eyes and you could really see.
+
+00:25:21.340 --> 00:25:26.213
+Computationally, if you know what a quaternion does to the numbers 1, i, j, and k,
+
+00:25:26.213 --> 00:25:29.244
+you know what it does to any arbitrary quaternion,
+
+00:25:29.244 --> 00:25:31.680
+since multiplication distributes nicely.
+
+00:25:32.240 --> 00:25:36.299
+In the language of linear algebra, 1, i, j, and k form a basis of our
+
+00:25:36.299 --> 00:25:40.358
+4-dimensional space, so knowing what our transformation does to them
+
+00:25:40.358 --> 00:25:44.240
+gives us the full information about what it does to all of space.
+
+00:25:45.220 --> 00:25:48.931
+Geometrically, a 4-dimensional creature would be able to look at those
+
+00:25:48.931 --> 00:25:51.369
+two perpendicular rotations I just described,
+
+00:25:51.369 --> 00:25:56.140
+and understand that they lock you into one and only one rigid motion for the hypersphere.
+
+00:25:56.620 --> 00:25:59.543
+We might lack the intuitions of such a hypothetical creature,
+
+00:25:59.543 --> 00:26:01.220
+but we can maybe try to get close.
+
+00:26:01.680 --> 00:26:05.302
+Here's what the action of repeatedly multiplying by i looks
+
+00:26:05.302 --> 00:26:08.740
+like on our stereographic projection of the ijk sphere.
+
+00:26:09.560 --> 00:26:14.266
+It gets rotated into what we see as a plane, then gets rotated further back to where it
+
+00:26:14.266 --> 00:26:17.079
+used to be, though the orientation is reversed now,
+
+00:26:17.079 --> 00:26:21.676
+then gets rotated again into what we see as a plane, and after the fourth iteration,
+
+00:26:21.676 --> 00:26:23.840
+it ends up right back where it started.
+
+00:26:25.040 --> 00:26:30.208
+As another example, think of a quaternion like q equals negative square root of
+
+00:26:30.208 --> 00:26:33.283
+2 over 2 plus square root of 2 over 2 times i,
+
+00:26:33.283 --> 00:26:36.555
+which if we pull up a picture of a complex plane,
+
+00:26:36.555 --> 00:26:40.480
+is a 135 degree rotation away from 1 in the direction of i.
+
+00:26:41.110 --> 00:26:43.854
+Under our projection, we see this along the line
+
+00:26:43.854 --> 00:26:46.540
+from 1 to i somewhere outside the unit sphere.
+
+00:26:47.260 --> 00:26:50.680
+If that sounds weird, just remember how Linus would have seen this same number.
+
+00:26:51.660 --> 00:26:56.389
+The action of multiplying this q by all other quaternions will look to us
+
+00:26:56.389 --> 00:27:01.118
+like dragging the point at 1 all the way to this projected version of q,
+
+00:27:01.118 --> 00:27:06.300
+while the jk circle gets rotated 135 degrees, according to our right-hand rule.
+
+00:27:09.980 --> 00:27:13.220
+Multiplication by any other quaternion is completely similar.
+
+00:27:13.740 --> 00:27:16.150
+For example, let's see what it looks like for j to act
+
+00:27:16.150 --> 00:27:18.560
+on other quaternions by multiplication from the left.
+
+00:27:19.360 --> 00:27:25.239
+The circle through 1 and j, which we see projected as a line through the origin,
+
+00:27:25.239 --> 00:27:31.780
+gets rotated 90 degrees, dragging 1 up to j, so j times 1 is 1 and j times j is negative
+
+00:27:31.780 --> 00:27:32.000
+1.
+
+00:27:38.060 --> 00:27:43.263
+The circle perpendicular to that one, passing through i and k,
+
+00:27:43.263 --> 00:27:48.215
+gets rotated 90 degrees according to this right-hand rule,
+
+00:27:48.215 --> 00:27:55.600
+where you point your thumb from 1 to j, so j times i is negative k, and j times k is i.
+
+00:28:01.740 --> 00:28:05.784
+In general, for any other unit quaternion you see somewhere in space,
+
+00:28:05.784 --> 00:28:09.945
+start by drawing the unit circle passing through 1, q, and negative 1,
+
+00:28:09.945 --> 00:28:13.520
+which we see in our projection as a line through the origin.
+
+00:28:14.220 --> 00:28:18.100
+Then draw the circle perpendicular to that 1 on what we see as the unit sphere.
+
+00:28:18.900 --> 00:28:22.356
+You rotate the first circle so that 1 ends up where q was,
+
+00:28:22.356 --> 00:28:27.660
+and rotate the perpendicular circle by the same amount according to the right-hand rule.
+
+00:28:40.120 --> 00:28:43.680
+One thing worth noticing here is that order of multiplication matters.
+
+00:28:43.920 --> 00:28:46.700
+It's not, as mathematicians would say, commutative.
+
+00:28:47.280 --> 00:28:51.813
+For example, i times j is k, which you might think of in terms of
+
+00:28:51.813 --> 00:28:55.370
+i acting on the quaternion j, rotating it up to k,
+
+00:28:55.370 --> 00:29:00.740
+but if you think of j as acting on i, j times i, it rotates i to negative k.
+
+00:29:01.740 --> 00:29:05.390
+In fact, commutativity, this ability to swap the order of multiplication,
+
+00:29:05.390 --> 00:29:08.440
+is a way more special property than a lot of people realize.
+
+00:29:09.080 --> 00:29:12.360
+And most groups of actions on some space don't have it.
+
+00:29:12.740 --> 00:29:16.406
+It's like how in solving a Rubik's cube, order matters a lot,
+
+00:29:16.406 --> 00:29:20.732
+or how rotating a cube about the z-axis and then about the x-axis gives
+
+00:29:20.732 --> 00:29:25.660
+a different final state from rotating it about the x-axis, then about the z-axis.
+
+00:29:29.300 --> 00:29:31.910
+And last, as one final but rather important point,
+
+00:29:31.910 --> 00:29:36.451
+so far I've shown you how to think about quaternions as acting by left multiplication,
+
+00:29:36.451 --> 00:29:39.061
+where when you read an expression like i times j,
+
+00:29:39.061 --> 00:29:42.193
+you think of i as a kind of function morphing all of space,
+
+00:29:42.193 --> 00:29:44.960
+and j is just one of the points that it's acting on.
+
+00:29:44.960 --> 00:29:48.414
+But you can also think of them as a different sort of action,
+
+00:29:48.414 --> 00:29:53.000
+by multiplying from the right, where in this expression, j would be acting on i.
+
+00:29:53.680 --> 00:29:56.420
+In that case, the rule for multiplication is very similar.
+
+00:29:56.940 --> 00:30:00.467
+It's still the case that 1 goes to j, and j goes to negative 1,
+
+00:30:00.467 --> 00:30:04.049
+etc., but instead of applying the right-hand rule to the circle
+
+00:30:04.049 --> 00:30:07.520
+perpendicular to the 1j circle, you would use your left hand.
+
+00:30:08.100 --> 00:30:13.517
+So either way, i times j is equal to k, but you can either think about this with
+
+00:30:13.517 --> 00:30:19.408
+your right hand curling the number j to the number k as your thumb points from 1 to i,
+
+00:30:19.408 --> 00:30:24.080
+or as your left hand curling i to k as its thumb points from 1 to j.
+
+00:30:24.920 --> 00:30:29.299
+Understanding this left-hand rule for multiplication from the other side will be
+
+00:30:29.299 --> 00:30:33.843
+extremely useful for understanding how unit quaternions describe rotation in three
+
+00:30:33.843 --> 00:30:34.500
+dimensions.
+
+00:30:35.640 --> 00:30:40.700
+And so far, it's probably not clear how exactly quaternions do describe 3D rotation.
+
+00:30:41.100 --> 00:30:45.137
+I mean, if you consider one of these actions on the unit sphere, passing through i,
+
+00:30:45.137 --> 00:30:48.980
+j, and k, it doesn't leave that sphere in place, it morphs it out of position.
+
+00:30:49.500 --> 00:30:53.420
+So the way that this works is slightly more complicated than a single quaternion product.
+
+00:30:53.840 --> 00:30:57.187
+It involves a process called conjugation, and I'll make a full follow-on
+
+00:30:57.187 --> 00:31:00.580
+video all about it so that we have the time to go through some examples.
+
+00:31:02.020 --> 00:31:06.089
+In the meantime, for more information on the story of quaternions and their relation
+
+00:31:06.089 --> 00:31:10.206
+to orientation in 3D space, Quanta, a mathematical publication I'm sure a lot of you
+
+00:31:10.206 --> 00:31:14.420
+are familiar with, just put out a post in a kind of loose conjunction with this video.
+
+00:31:14.760 --> 00:31:15.540
+Link in the description.
+
+00:31:16.860 --> 00:31:19.721
+If you enjoyed this, consider sharing it with some friends,
+
+00:31:19.721 --> 00:31:23.358
+and if you felt like the narrative structure here was actually helpful for
+
+00:31:23.358 --> 00:31:27.675
+understanding, maybe reassure those friends who would be turned off by a large timestamp
+
+00:31:27.675 --> 00:31:29.760
+that good math is actually worth the time.
+
+00:31:30.420 --> 00:31:32.480
+And many thanks to the patrons among you.
+
+00:31:32.480 --> 00:31:35.617
+I actually spent way longer than I care to admit on this project,
+
+00:31:35.617 --> 00:31:39.140
+so your patience and support is especially appreciated this time around.
+

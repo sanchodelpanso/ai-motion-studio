@@ -1,0 +1,511 @@
+#!/usr/bin/env node
+// The chat's tools (docs/chat-plan.md): reading everything the creator has made, looking at scenes as drawn, drawing
+// concept sketches, and changing things. A small change (a scene's plan, a comment, assets copied, a sketch) is made
+// at once through the app's own API, with how to take it back; any other change to the app is asked for, and waits
+// for the creator's OK in the chat. Started by a CLI for one turn of one chat (CS_MOTION_CHAT = scope/chat/turn).
+// Speaks JSON-RPC on stdout, so nothing else may be printed there.
+import { copyFile, readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { z } from 'zod';
+import { ANIMATIC_SYSTEM, animaticSource, promptStyle, styleCard } from '../src/storyboard/animatic.ts';
+import { readyAssets } from '../src/storyboard/assets.ts';
+import { contentHash } from '../src/storyboard/mock-plan.ts';
+import { IMAGE_MODELS, stillMoments } from '../src/storyboard/image-models.ts';
+import { ENGINE_IDS } from '../src/agents/engines.ts';
+import { durationOf, MAX_NOTE_CHARS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { currentVersion } from '../src/looks/library.ts';
+import { boardRef, findChatRefs } from '../src/chat/refs.ts';
+import type { ChatApproval, ChatChange, ChatEffect, ChatUndo } from '../src/chat/types.ts';
+import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
+import { addEffect, chatDir, imagesDir, newId } from '../tools/chat/store.ts';
+import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
+import { readLibraryLooks } from '../tools/look-library-store.ts';
+import { ensureStudio } from '../tools/render-service.ts';
+import { DATA_ROOT } from '../tools/scene-store.ts';
+import { closeFrames, renderStill, shrinkPictures } from '../tools/sg/frames.ts';
+
+const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
+const HERE = SCOPE === '_library' ? undefined : SCOPE;
+
+type Content = { type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string };
+const text = (t: string): Content => ({ type: 'text', text: t });
+const done = (...content: Content[]) => ({ content });
+const fail = (t: string) => ({ content: [text(t)], isError: true });
+const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}\n…(cut at ${n} of ${s.length} characters)` : s);
+
+/** What the chat's tools did, for the turn and the page: written as it happens. */
+const effect = (e: ChatEffect) => (CHAT && TURN ? addEffect(SCOPE, CHAT, TURN, e) : Promise.resolve());
+/**
+ * A comment's picture as a fix run reads it, a path under scenes/: an asset of the storyboard (its file), or a picture
+ * pasted in this chat, copied into scenes/refs/ as the timeline's own comment pictures are.
+ */
+async function notePicture(doc: StoryboardDoc, image: string): Promise<string> {
+  const asset = doc.assets?.find(a => a.id === image);
+  if (asset) {
+    if (!asset.file?.src.startsWith('scenes/')) throw new Error(`The asset "${image}" has no picture yet.`);
+    return asset.file.src.slice('scenes/'.length);
+  }
+  if (/^img-/.test(image)) {
+    const dir = imagesDir(SCOPE, CHAT), file = (await readdir(dir).catch(() => [] as string[])).find(f => f.startsWith(`${image}.`));
+    if (!file) throw new Error(`No picture "${image}" in this chat.`);
+    const name = `image-${Date.now()}${path.extname(file)}`;
+    await mkdir(path.join(DATA_ROOT, 'scenes', 'refs'), { recursive: true });
+    await copyFile(path.join(dir, file), path.join(DATA_ROOT, 'scenes', 'refs', name));
+    return `refs/${name}`;
+  }
+  throw new Error(`"${image}" is neither an asset of ${boardRef(doc.id)} nor a picture pasted in this chat (img-…).`);
+}
+
+const change = (boardId: string, what: string, undo: ChatUndo) =>
+  effect({ type: 'change', change: { id: newId(), turn: TURN, at: Date.now(), board: boardId, what, undo } satisfies ChatChange });
+
+/** The app's API, through the dev server (which starts the API process when it is not running). */
+async function api<T = unknown>(method: string, p: string, body?: unknown, type = 'application/json'): Promise<T> {
+  const base = await ensureStudio();
+  const res = await fetch(`${base}${p}`, {
+    method, ...(body !== undefined && { headers: { 'Content-Type': type }, body: Buffer.isBuffer(body) ? new Uint8Array(body) : JSON.stringify(body) }),
+    signal: AbortSignal.timeout(120_000),
+  });
+  const raw = await res.text();
+  let json: unknown;
+  try { json = JSON.parse(raw); } catch { json = undefined; }
+  if (!res.ok) throw new Error(`${method} ${p}: ${(json as { error?: string })?.error ?? `${res.status} ${raw.slice(0, 300)}`}`);
+  return (json ?? raw) as T;
+}
+const boardPath = (b: string) => `/api/storyboards/${encodeURIComponent(b)}`;
+/**
+ * A run's engine as the routes read it, top-level fields engine, model, effort: one written as an object
+ * ({engine: {engine, model, effort}}) is spread out, so the request is not refused after the creator's OK.
+ */
+function flatEngine(body: unknown): unknown {
+  const b = body as Record<string, unknown> | null;
+  if (!b || typeof b !== 'object' || Array.isArray(b) || !b.engine || typeof b.engine !== 'object') return body;
+  const e = b.engine as Record<string, unknown>;
+  return { ...b, engine: e.engine, ...(e.model !== undefined && b.model === undefined && { model: e.model }), ...(e.effort !== undefined && b.effort === undefined && { effort: e.effort }) };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Drawing: a scene or a sketch compiled on a look's style and drawn in the render page.
+
+interface Style { style: string; name: string }
+
+/** The style to draw in: a look of the board (by id), a library look (@look or @look/vN), or the board's own. */
+async function styleOf(doc: StoryboardDoc, look?: string, scene?: string): Promise<Style> {
+  if (look?.startsWith('@')) {
+    const [id, version] = look.slice(1).split('/'), lib = (await readLibraryLooks()).find(l => l.id === id);
+    const v = lib && (version ? lib.versions.find(x => x.id === version) : currentVersion(lib));
+    if (!v?.sketch?.style) throw new Error(`${look} is not a drawn 2D look of the library.`);
+    return { style: v.sketch.style, name: `${lib!.name} ${v.id}` };
+  }
+  if (look) {
+    const l = doc.looks2d?.find(x => x.id === look || x.name.toLowerCase() === look.toLowerCase());
+    if (!l || l.graph || !l.style.trim()) throw new Error(`"${doc.title}" has no 2D canvas look "${look}". Its looks: ${(doc.looks2d ?? []).filter(x => !x.graph).map(x => `${x.id} (${x.name})`).join(', ') || 'none'}.`);
+    return { style: l.style, name: l.name };
+  }
+  const own = scene ? sceneLookOf(doc, scene) : doc.looks2d?.find(l => l.id === doc.look2d);
+  const l = own && !own.graph && own.style.trim() ? own : doc.looks2d?.find(x => !x.graph && x.style.trim());
+  if (l) return { style: l.style, name: l.name };
+  if (doc.animatic?.style) return { style: doc.animatic.style, name: 'the mock' };
+  throw new Error(`"${doc.title}" has no 2D look or mock to draw in yet: name a library look (look: "@<look>").`);
+}
+
+const ready = (doc: StoryboardDoc) => readyAssets(doc);
+
+async function draw(doc: StoryboardDoc, style: string, code: string, d: number, times: number[]) {
+  const { source } = animaticSource(style, code, 'cut');
+  return renderStill(source, d, times, ready(doc));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+
+/** The values of the types the request shapes name without listing (an image model, an engine). */
+const VALUES: Record<string, readonly (string | { id: string; note: string })[]> = {
+  ImageModelId: IMAGE_MODELS.map(m => ({ id: m.id, note: `${m.via === 'local' ? 'Local, on this computer: ' : m.via === 'agy' ? 'Cloud, on the Antigravity sign-in: ' : ''}${m.note}` })),
+  ShotEngine: ENGINE_IDS, EngineId: ENGINE_IDS,
+};
+
+const boardArg = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,47}$/).describe('A storyboard id, as in @board:<id>.');
+const sceneArg = z.string().min(1).max(80).describe('A scene id of that storyboard.');
+
+/** Storyboards whose stills this answer has saved as a version before changing them. */
+const savedStills = new Set<string>();
+
+function createServer() {
+  const server = new McpServer({ name: 'studio', version: '0.1.0' }, { capabilities: { tools: {} } });
+
+  server.registerTool('find', {
+    title: 'Search everything',
+    description: 'Search everything the creator has made by words: storyboards, scenes (their titles, narration, beats and type), assets, library looks, their versions and showcase examples, machines and objects. Returns references to read.',
+    inputSchema: z.object({ query: z.string().min(1).max(300), kinds: z.array(z.enum(['board', 'scene', 'assets', 'asset', 'look', 'version', 'example', 'machine', 'object'])).optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ query, kinds }) => done(text(await search(query, kinds))));
+
+  server.registerTool('read', {
+    title: 'Read by reference',
+    description: 'Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>. code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers.',
+    inputSchema: z.object({ ref: z.string().min(2).max(200), code: z.boolean().optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ ref, code }) => {
+    const refs = findChatRefs(ref.startsWith('@') ? ref : `@${ref}`);
+    if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @<look>[/vN[/example]] or @machine:<id>.`);
+    try {
+      const parts = [await describeRef(refs[0], HERE)];
+      const r = refs[0];
+      if (code && r.kind === 'scene') {
+        const doc = await board(r.board), look = sceneLookOf(doc, r.scene), drawn = look?.scenes[r.scene]?.code ?? doc.animatic?.scenes[r.scene];
+        if (!drawn) parts.push('It is not drawn yet.');
+        else if (look?.graph) parts.push(`It is drawn as a scene graph in ${look.name}:\n${clip(drawn, 12_000)}`);
+        else {
+          const style = look?.style ?? doc.animatic?.style ?? '';
+          parts.push(`Drawn in ${look?.name ?? 'the mock'}. ${styleCard(style)}`, `\`\`\`js\n${clip(drawn, 14_000)}\n\`\`\``);
+        }
+      }
+      // An asset: its picture to look at, and the code of a sketch the chat drew.
+      if (r.kind === 'asset') {
+        const b = r.board ?? HERE, doc = b ? await board(b) : null, a = doc?.assets?.find(x => x.id === r.asset);
+        if (b && a?.file) {
+          if (code) { const c = await sketchCode(b, a.id); parts.push(c ? `The code it was drawn from:\n\`\`\`js\n${clip(c, 14_000)}\n\`\`\`` : 'It was not drawn by the chat: there is no code for it.'); }
+          const [picture] = await shrinkPictures([`/${a.file.src}`]);
+          return done(text(parts.join('\n\n')), ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []));
+        }
+      }
+      return done(text(parts.join('\n\n')));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('look_at', {
+    title: 'Look at a scene as drawn',
+    description: 'See a scene of a storyboard as it is drawn, at moments into it (seconds into the scene, at most 4). Without look it is drawn in the look it plays in; look names another 2D look of the board (its id) to see it in that one.',
+    inputSchema: z.object({ board: boardArg, scene: sceneArg, times: z.array(z.number().min(0).max(600)).max(4).optional(), look: z.string().max(80).optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ board: b, scene, times, look }) => {
+    try {
+      const doc = await board(b), s = doc.scenes.find(x => x.id === scene);
+      if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
+      const l = look ? doc.looks2d?.find(x => x.id === look) : sceneLookOf(doc, scene);
+      const code = l?.scenes[scene]?.code ?? (look ? undefined : doc.animatic?.scenes[scene]);
+      if (!code) return fail(`${boardRef(b, scene)} is not drawn${l ? ` in ${l.name}` : ''} yet.`);
+      if (l?.graph) return fail(`${boardRef(b, scene)} is drawn as a scene graph in ${l.name}: read its plan instead.`);
+      const d = durationOf(s), at = (times?.length ? times : [d * 0.2, d * 0.6, d * 0.95]).map(t => Math.min(d, Math.round(t * 10) / 10));
+      const frames = await draw(doc, l?.style ?? doc.animatic!.style, code, d, at);
+      const errors = frames.flatMap(f => f.error ?? []);
+      return done(text(`${boardRef(b, scene)} in ${l?.name ?? 'the mock'} at ${at.join(', ')} s into the scene.${errors.length ? ` It failed to draw: ${errors.join('; ')}` : ''}`),
+        ...frames.map(f => ({ type: 'image' as const, data: f.jpeg, mimeType: 'image/jpeg' })));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('attachment', {
+    title: 'A picture the creator pasted',
+    description: 'See a picture the creator pasted or dropped into a message of this chat, by its id (img-…, named with their message). asset: {name, about, board?, scenes?} also saves it as an illustration asset of a storyboard (this chat\'s, or board), meant for those scenes: then set_stills can show it in a scene\'s Images view, a scene can draw it with pic(), and a look can take it as a reference picture. Saving it is a change the creator can take back.',
+    inputSchema: z.object({
+      id: z.string().regex(/^img-[a-z0-9-]{4,40}$/),
+      asset: z.object({ name: z.string().min(1).max(80), about: z.string().min(1).max(600), board: boardArg.optional(), scenes: z.array(sceneArg).max(30).optional() }).optional(),
+    }),
+  }, async ({ id, asset }) => {
+    try {
+      if (!CHAT) return fail('This is not a chat: it has no pictures.');
+      const dir = imagesDir(SCOPE, CHAT), file = (await readdir(dir).catch(() => [] as string[])).find(f => f.startsWith(`${id}.`));
+      if (!file) return fail(`This chat has no picture ${id}.`);
+      const bytes = await readFile(path.join(dir, file)), ext = file.split('.').pop()!;
+      const mime = ({ png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' } as Record<string, string>)[ext];
+      if (!asset) return done(text(`Picture ${id}, as the creator pasted it.`), { type: 'image', data: bytes.toString('base64'), mimeType: mime });
+      const b = asset.board ?? HERE;
+      if (!b) return fail('Say which storyboard to save it to (asset.board): this chat is on the library.');
+      if (ext === 'gif') return fail('A GIF cannot be an asset: ask the creator for a PNG or JPEG.');
+      const doc = await board(b), known = new Set((doc.assets ?? []).map(a => a.id));
+      const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/assets/change`, { add: { name: asset.name, kind: 'illustration', format: ext === 'jpg' ? 'jpg' : 'png', description: asset.about, query: asset.name, scenes: asset.scenes ?? [] } });
+      const added = after.assets?.find(a => !known.has(a.id))?.id;
+      if (!added) return fail('The picture could not be added as an asset.');
+      await change(b, `Pasted picture saved as asset ${added} "${asset.name}"`, { kind: 'assets', remove: [added] });
+      await api('POST', `${boardPath(b)}/assets/file?asset=${added}&how=upload`, bytes, mime);
+      return done(text(`Saved as asset ${added} of ${boardRef(b)} (pic(c, '${added}', …) shows it in a scene; set_stills with asset: '${added}' holds it as a scene's still).`),
+        { type: 'image', data: bytes.toString('base64'), mimeType: mime });
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('stills', {
+    title: 'The storyboard as pictures',
+    description: 'The stills of a storyboard: the sketch drawn as pictures by an image model, one per beat (the Images view). Without scenes: which scenes have them, with what model, and which are out of date or missing. With scenes (at most 4, 8 pictures): the pictures, each with its moment and the brief it was drawn from; show: true also puts them in the chat for the creator. Drawing stills is a run: start it with api POST /api/storyboards/<id>/stills (read routes "stills" for its request), which waits for the creator\'s OK.',
+    inputSchema: z.object({ board: boardArg, scenes: z.array(sceneArg).max(4).optional(), show: z.boolean().optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ board: b, scenes, show }) => {
+    try {
+      const doc = await board(b), st = doc.stills, has = (id: string) => !!st?.scenes[id]?.frames.length;
+      const stale = (s: StoryScene) => !!st?.scenes[s.id] && st.scenes[s.id].hash !== contentHash(s);
+      if (!scenes?.length) {
+        const models = `Image models a stills run can use: ${IMAGE_MODELS.map(m => `${m.id} (${m.note})`).join('; ')}.`;
+        if (!st || !Object.keys(st.scenes).length) return done(text(`${boardRef(b)} has no stills yet (${doc.scenes.length} scenes to draw).\n${models}`));
+        const drawn = doc.scenes.filter(s => has(s.id)), missing = doc.scenes.filter(s => !has(s.id)), old = drawn.filter(stale);
+        return done(text([
+          `${boardRef(b)}: stills of ${drawn.length} of ${doc.scenes.length} scenes, ${drawn.reduce((n, s) => n + st.scenes[s.id].frames.length, 0)} pictures, drawn with ${st.model}.`,
+          `Drawn: ${drawn.map(s => `${s.id} (${st.scenes[s.id].frames.length}${stale(s) ? ', out of date' : ''})`).join(', ')}.`,
+          missing.length ? `Missing: ${missing.map(s => s.id).join(', ')}.` : 'Every scene has them.',
+          old.length ? `${old.length} are out of date: their scene changed since they were drawn.` : '',
+          models,
+        ].filter(Boolean).join('\n')));
+      }
+      const unknown = scenes.filter(id => !doc.scenes.some(s => s.id === id));
+      if (unknown.length) return fail(`"${doc.title}" has no scene ${unknown.join(', ')}.`);
+      const frames = scenes.flatMap(id => (st?.scenes[id]?.frames ?? []).map(f => ({ id, ...f }))).slice(0, 8);
+      if (!frames.length) return done(text(`${scenes.map(id => boardRef(b, id)).join(', ')} ${scenes.length === 1 ? 'has' : 'have'} no stills yet.`));
+      const url = (file: string) => `/api/storyboards/${encodeURIComponent(b)}/stills/file/${encodeURIComponent(file)}`;
+      const pictures = await shrinkPictures(frames.map(f => url(f.file)));
+      if (show) for (const f of frames) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: url(f.file), caption: `${f.id} at ${f.t} s`, board: b } });
+      const out: Content[] = [];
+      frames.forEach((f, i) => {
+        const s = doc.scenes.find(x => x.id === f.id)!;
+        out.push(text(`${boardRef(b, f.id)} at ${f.t} s${stale(s) ? ' (out of date: the scene changed since)' : ''}: ${f.prompt.slice(0, 400)}`));
+        if (pictures[i]) out.push({ type: 'image', data: pictures[i]!, mimeType: 'image/jpeg' });
+      });
+      return done(...out);
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('set_stills', {
+    title: 'Put pictures in a scene\'s Images view',
+    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat), in place of what an image model drew. Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6); clear: true, no stills for the scene. Saved at once, and the creator can take it back; refused while an image model\'s stills run is drawing on the storyboard.',
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(), look: z.string().max(80).optional(),
+      times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().max(400).optional().describe('What the pictures show, kept as their brief.'),
+    }),
+  }, async ({ board: b, scene, asset, code, look, times, clear, about }) => {
+    if ([asset, code, clear].filter(Boolean).length !== 1) return fail('Give one of asset, code or clear: true.');
+    try {
+      const doc = await board(b), s = doc.scenes.find(x => x.id === scene);
+      if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
+      const dir = path.join(DATA_ROOT, 'renders', 'stills', b), stamp = Date.now().toString(36), frames: StillFrame[] = [], seen: string[] = [];
+      await mkdir(dir, { recursive: true });
+      if (asset) {
+        const a = doc.assets?.find(x => x.id === asset);
+        if (!a?.file) return fail(`"${doc.title}" has no asset "${asset}" with a picture. Its assets: ${(doc.assets ?? []).map(x => x.id).join(', ') || 'none'}.`);
+        const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' } as Record<string, string>)[a.file.mime];
+        if (!ext) return fail(`${asset} is an SVG: draw the still with code instead.`);
+        const file = `${scene}-chat-0-${stamp}.${ext}`;
+        await copyFile(path.resolve(DATA_ROOT, a.file.src), path.join(dir, file));
+        frames.push({ t: 0, file, prompt: about ?? a.description });
+      } else if (code) {
+        const st = await styleOf(doc, look, scene), d = durationOf(s), at = (times ?? stillMoments(s).map(m => m.t)).map(t => Math.min(d, Math.round(t * 100) / 100));
+        const drawn = await draw(doc, st.style, code, d, at);
+        const broken = drawn.flatMap(f => f.error ?? []);
+        if (broken.length) return fail(`It did not draw: ${broken.join('; ')}. Fix the code and call set_stills again.`);
+        for (const [k, f] of drawn.entries()) {
+          const file = `${scene}-chat-${k}-${stamp}.jpg`;
+          await writeFile(path.join(dir, file), Buffer.from(f.full, 'base64'));
+          frames.push({ t: at[k], file, prompt: about ?? `Drawn by the chat in ${st.name}.` });
+          seen.push(f.jpeg);
+        }
+      }
+      // The first change to a storyboard's stills in an answer saves those shown now as a version, unless they are one.
+      if (!savedStills.has(b)) {
+        savedStills.add(b);
+        await api('POST', `${boardPath(b)}/stills/versions/save`, { name: `Before the chat's changes, ${new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}` }).catch(() => undefined);
+      }
+      const next: SceneStills | null = clear ? null : { frames, hash: contentHash(s), at: Date.now(), model: 'chat', writer: 'chat' };
+      const r = await api<{ was: SceneStills | null }>('POST', `${boardPath(b)}/stills/place`, { scene, stills: next });
+      await change(b, `Stills of ${boardRef(b, scene)}: ${clear ? 'none' : `${frames.length} picture${frames.length === 1 ? '' : 's'} ${asset ? `from asset ${asset}` : 'drawn from sketch code'}`}${r.was ? `, in place of ${r.was.frames.length} by ${r.was.model}` : ''}`, { kind: 'stills', scene, was: r.was });
+      const url = (file: string) => `/api/storyboards/${encodeURIComponent(b)}/stills/file/${encodeURIComponent(file)}`;
+      if (code) for (const f of frames) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: url(f.file), caption: `${scene} at ${f.t} s`, board: b } });
+      return done(text(clear ? `${boardRef(b, scene)} has no stills now.` : `${boardRef(b, scene)} shows ${frames.length} picture${frames.length === 1 ? '' : 's'} in the Images view now, at ${frames.map(f => `${f.t} s`).join(', ')}.`),
+        ...seen.map(data => ({ type: 'image' as const, data, mimeType: 'image/jpeg' })));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('canvas_guide', {
+    title: 'How to draw a sketch',
+    description: 'Read before the first sketch: the canvas, the motion kit\'s helpers, and the style of the look the sketch will be drawn in (its palette, LOOK and helpers).',
+    inputSchema: z.object({ board: boardArg, look: z.string().max(80).optional().describe('A 2D look of the board (its id), or a library look (@look or @look/vN). Left out: the video\'s look, else the newest look tried on it.') }),
+    annotations: { readOnlyHint: true },
+  }, async ({ board: b, look }) => {
+    try {
+      const doc = await board(b), st = await styleOf(doc, look), at = ANIMATIC_SYSTEM.indexOf('THE CANVAS'), to = ANIMATIC_SYSTEM.indexOf('HOW A SCENE MOVES');
+      const assets = ready(doc);
+      return done(text([
+        ANIMATIC_SYSTEM.slice(at, to > at ? to : undefined).trim(),
+        `THE LOOK: ${st.name}. Its style, defined before your code (call its helpers, use P's colours):\n\`\`\`js\n${clip(promptStyle(st.style), 16_000)}\n\`\`\``,
+        assets.length ? `The video's pictures pic() draws: ${assets.map(a => `${a.id} (${a.name}, ${a.file.width}×${a.file.height})`).join(', ')}.` : 'The video has no pictures for pic() yet.',
+      ].join('\n\n')));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('sketch', {
+    title: 'Draw a concept sketch',
+    description: 'Draw a still that proposes how to show an idea on screen: code defining function draw(c, s, d) in a look\'s style (read canvas_guide first), drawn at moment `at` of a `d`-second scene. It is saved as an asset of the storyboard (an illustration a scene can show with pic(c, id, …)), shown to the creator in the chat, and returned to you: look at it, and draw again if it does not read. replace: an asset id of a sketch you drew, to draw it anew.',
+    inputSchema: z.object({
+      board: boardArg, title: z.string().min(1).max(80), about: z.string().min(1).max(400).describe('What it shows and how it explains the idea, in a sentence or two.'),
+      code: z.string().min(20).max(60_000), at: z.number().min(0).max(120).optional(), d: z.number().min(0.5).max(120).optional(),
+      look: z.string().max(80).optional(), scenes: z.array(sceneArg).max(12).optional().describe('The scenes it is for.'), replace: z.string().max(48).optional(),
+    }),
+  }, async ({ board: b, title, about, code, at, d = 6, look, scenes, replace }) => {
+    try {
+      const doc = await board(b), st = await styleOf(doc, look, scenes?.[0]), when = Math.min(d, at ?? d);
+      const [frame] = await draw(doc, st.style, code, d, [when]);
+      if (frame.error) return fail(`It did not draw: ${frame.error}. Fix the code and call sketch again.`);
+      let id = replace;
+      if (replace) {
+        if (!doc.assets?.some(a => a.id === replace)) return fail(`"${doc.title}" has no asset "${replace}" to draw anew.`);
+      } else {
+        const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/assets/change`, { add: { name: title, kind: 'illustration', format: 'png', description: about, query: title, scenes: scenes ?? [] } });
+        const known = new Set((doc.assets ?? []).map(a => a.id));
+        id = after.assets?.find(a => !known.has(a.id))?.id;
+        if (!id) return fail('The sketch could not be added as an asset.');
+        await change(b, `Sketch "${title}" added as asset ${id}`, { kind: 'assets', remove: [id] });
+      }
+      const saved = await api<StoryboardDoc>('POST', `${boardPath(b)}/assets/file?asset=${id}&how=upload`, Buffer.from(frame.png, 'base64'), 'image/png');
+      const file = saved.assets?.find(a => a.id === id)?.file;
+      await mkdir(path.join(chatDir(SCOPE, CHAT || 'none'), 'sketches'), { recursive: true }).catch(() => undefined);
+      if (CHAT) await writeFile(path.join(chatDir(SCOPE, CHAT), 'sketches', `${b}-${id}.js`), `// ${title}: ${about}\n// Drawn in ${st.name} at ${when} s of ${d} s.\n${code}\n`).catch(() => undefined);
+      if (file) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: `/${file.src}`, caption: title, board: b, asset: id } });
+      return done(text(`Drawn in ${st.name} and saved as asset ${id} of ${boardRef(b)} (pic(c, '${id}', …) shows it in a scene). The creator sees it in the chat.`),
+        { type: 'image', data: frame.jpeg, mimeType: 'image/jpeg' });
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('edit_scene', {
+    title: 'Change a scene\'s plan',
+    description: `Change one scene of a storyboard's plan, saved at once as a revision of the plan (the creator can take it back). edit holds only the fields to change, each whole: title, narration, beats, type, sfx, motion, composition, keep, purpose, assumes, establishes, link, duration (seconds). narration is the whole list of parts in order, each {"id","say"} or a pause {"id","pause","seconds"?,"reason"?}: keep the id of every part you keep or reword, leave id out of a new one. beats, type and sfx are [seconds into the scene, text] lists. Read the scene first.`,
+    inputSchema: z.object({ board: boardArg, scene: sceneArg, edit: z.record(z.string(), z.unknown()), why: z.string().min(1).max(400) }),
+  }, async ({ board: b, scene, edit, why }) => {
+    try {
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), s = doc.scenes.find(x => x.id === scene);
+      if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
+      const before = Object.fromEntries(Object.keys(edit).map(k => [k, fieldOf(s, k)]));
+      const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', `${boardPath(b)}/edit`, { revision: doc.review?.revision ?? 0, scene, edit, note: `From the chat: ${why}` });
+      const now = r.doc.scenes.find(x => x.id === scene);
+      await change(b, `${boardRef(b, scene)}: ${Object.keys(edit).join(', ')} (${why})`, { kind: 'scene', scene, edit: before, was: s, ...(now && { after: now }) });
+      return done(text(`Saved as revision ${r.doc.review?.revision}.${r.warnings.length ? ` Warnings: ${r.warnings.join(' ')}` : ''}${now ? ` The scene runs ${Math.round(durationOf(now) * 10) / 10} s now.` : ''}`));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('comment', {
+    title: 'Leave a comment on a scene',
+    description: 'Leave a comment on a scene, as the creator would. On its drawing (the default): a note on the video\'s timeline at a moment of the scene (from and to, seconds into it; the whole scene left out), which a fix run addresses by revising the scene\'s drawing as it is, keeping what earlier comments changed; it answers with the note\'s id and the fix run to ask for. cut: true puts it on the cut into the scene instead (half a second either side): the fix run then rewrites how the scene opens from the one before, and redraws neither. On its plan (on: "plan"): a comment for the plan\'s review, anchored by section (scene, role, narration, visuals, onScreen, keep) and quote; no drawing run reads it. image: a picture the fix run looks at with the comment (a reference of how it should look): an asset id of the storyboard, or a picture the creator pasted in this chat (img-…). edit: the id of a comment on the drawing to change instead of leaving a new one: text (and image, if given) replace its own, and a comment done already opens again, for a new fix run.',
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, text: z.string().min(1).max(MAX_NOTE_CHARS), on: z.enum(['drawing', 'plan']).optional(),
+      from: z.number().min(0).optional(), to: z.number().min(0).optional(), cut: z.boolean().optional(),
+      section: z.enum(['scene', 'role', 'narration', 'visuals', 'onScreen', 'keep']).optional(), quote: z.string().max(400).optional(),
+      image: z.string().max(120).optional(), edit: z.string().max(40).optional(),
+    }),
+  }, async ({ board: b, scene, text: words, on = 'drawing', from, to, cut, section, quote, image, edit }) => {
+    try {
+      if (on === 'plan' && (image || edit)) return fail('image and edit are for a comment on the drawing.');
+      if (on === 'plan') {
+        const before = await api<StoryboardDoc>('GET', boardPath(b)), known = new Set((before.review?.findings ?? []).map(f => f.id));
+        const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/findings`, { add: { kind: 'note', text: words, scenes: [scene], ...(section && { anchor: { section, ...(quote && { quote }) } }) } });
+        const added = after.review?.findings.find(f => !known.has(f.id));
+        if (added) await change(b, `Plan comment on ${boardRef(b, scene)}: ${words.slice(0, 80)}`, { kind: 'finding', remove: added.id });
+        return done(text(`Plan comment ${added?.id ?? ''} left on ${boardRef(b, scene)}. It is for the plan's review: no drawing run reads it.`));
+      }
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), s = doc.scenes.find(x => x.id === scene);
+      if (!s) return fail(`No scene "${scene}" in ${boardRef(b)}.`);
+      const picture = image ? await notePicture(doc, image) : undefined;
+      if (edit) {
+        const was = doc.sequence?.notes?.find(n => n.id === edit);
+        if (!was) return fail(`No comment "${edit}" on ${boardRef(b)}'s timeline. Read the scene: its comments are listed with their ids.`);
+        await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { change: { [edit]: { text: words, ...(picture && { image: picture }), ...(was.done && { done: null }) } } } });
+        await change(b, `Comment ${was.n} on ${boardRef(b, scene)} changed: ${words.slice(0, 80)}`, { kind: 'note-edit', id: edit, was: { text: was.text, image: was.image ?? null, done: was.done ?? null } });
+        const look = sceneLookOf(doc, scene);
+        return done(text(`Comment ${was.n} (id ${edit}) changed${picture ? `, with the picture ${picture}` : ''}${was.done ? '; it was done, and is open again' : ''}.${look?.scenes[scene] ? ` To have the drawing changed for it, ask for the fix run: POST ${boardPath(b)}/look2d {"look": "${look.id}", "notes": ["${edit}"], with this chat's engine}.` : ''}`));
+      }
+      // Inside the scene and clear of its cuts: a note across a cut would reconnect the scenes too.
+      const d = durationOf(s), a = Math.min(Math.max(from ?? 0, 0.05), d - 0.2), z = Math.max(Math.min(to ?? d, d - 0.05), a + 0.1);
+      const r2 = (t: number) => Math.round(t * 100) / 100, id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+      // On the cut into the scene: half a second either side, too little of the scene before to redraw it.
+      const prev = doc.scenes[doc.scenes.indexOf(s) - 1];
+      if (cut && !prev) return fail(`${boardRef(b, scene)} opens the video: there is no cut into it.`);
+      const [start, end] = cut ? [Math.max(prev.start, s.start - 0.5), Math.min(s.end, s.start + 0.5)] : [s.start + a, s.start + z];
+      const after = await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { add: [{ id, start: r2(start), end: r2(end), text: words, at: Date.now(), ...(picture && { image: picture }) }] } });
+      const n = after.sequence?.notes?.find(x => x.id === id)?.n;
+      await change(b, `Comment ${n ?? ''} on ${boardRef(b, scene)}: ${words.slice(0, 80)}`, { kind: 'note', remove: id });
+      const look = sceneLookOf(after, scene), drawn = !!look?.scenes[scene];
+      return done(text(`Comment ${n ?? ''} (id ${id})${picture ? `, with the picture ${picture},` : ''} left on ${cut ? `the cut into ${boardRef(b, scene)}` : `${boardRef(b, scene)}, ${a.toFixed(1)}–${z.toFixed(1)} s into it`}.${drawn
+        ? ` To have the drawing changed for it, ask for the fix run: POST ${boardPath(b)}/look2d {"look": "${look!.id}", "notes": ["${id}"], with this chat's engine}. ${cut ? 'It rewrites how the scene opens from the one before; both must be drawn in that look.' : 'It revises the scene as drawn now, keeping what earlier comments changed.'}`
+        : ' The scene is not drawn in a look yet.'}`));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('copy_assets', {
+    title: 'Copy assets between storyboards',
+    description: 'Copy assets (logos, photos, sketches) from one storyboard to another, files and credits with them, each meant for the scenes of the other storyboard you name (read both storyboards to match the scenes). An asset the other storyboard has already is left alone.',
+    inputSchema: z.object({ from: boardArg, to: boardArg, assets: z.array(z.object({ id: z.string().max(48), scenes: z.array(sceneArg).max(30) })).min(1).max(80) }),
+  }, async ({ from, to, assets }) => {
+    try {
+      const r = await api<{ doc: StoryboardDoc; copied: { from: string; id: string }[]; skipped: string[] }>('POST', `${boardPath(to)}/assets/copy`, { from, assets });
+      if (r.copied.length) await change(to, `${r.copied.length} assets copied from ${boardRef(from)}: ${r.copied.map(c => c.id).join(', ')}`, { kind: 'assets', remove: r.copied.map(c => c.id) });
+      return done(text(`Copied ${r.copied.length} into ${boardRef(to)}: ${r.copied.map(c => `${c.id} → ${assets.find(a => a.id === c.from)?.scenes.join(', ') || 'no scene'}`).join('; ') || 'none'}.${r.skipped.length ? ` Left alone: ${r.skipped.join('; ')}.` : ''}`));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('routes', {
+    title: 'The app\'s API',
+    description: 'The documentation of the app\'s API routes, from their source, for the api tool: everything the pages can do (storyboards, the plan and its review, 2D looks and drawing scenes, connecting scenes, stills, assets, voice, sound, the editor, video export, the look library, machines…). filter keeps the routes whose line has that word, and adds the definitions of the requests they take.',
+    inputSchema: z.object({ filter: z.string().max(60).optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ filter }) => {
+    const docs = await routeDocs(), f = filter?.toLowerCase();
+    const out = docs.map(d => ({ file: d.file, lines: f ? d.lines.filter(l => l.toLowerCase().includes(f)) : d.lines })).filter(d => d.lines.length);
+    // With a filter, the requests those routes take, as the code defines them.
+    const shapes = f ? await typeDefs(requestTypes(out.flatMap(d => d.lines)).slice(0, 8)) : [];
+    // The names the shapes take their values from, which the code builds from lists rather than spelling out.
+    const values = Object.entries(VALUES).filter(([name]) => shapes.some(d => new RegExp(`\\b${name}\\b`).test(d))).map(([name, list]) => `type ${name} =\n${list.map(v => (typeof v === 'string' ? `  | '${v}'` : `  | '${v.id}'  // ${v.note}`)).join('\n')}\n;`);
+    if (values.length) shapes.push(values.join('\n'));
+    return done(text(clip([out.map(d => `## ${d.file}\n${d.lines.join('\n')}`).join('\n\n') || `No route mentions "${filter}".`,
+      shapes.length ? `## The requests they take\n\`\`\`ts\n${shapes.join('\n\n')}\n\`\`\`` : ''].filter(Boolean).join('\n\n'), 40_000)));
+  });
+
+  server.registerTool('api', {
+    title: 'Call the app\'s API',
+    description: 'Call any route of the app (read routes first). GET runs at once and returns what the app answers, and so does stopping a run (a POST to a route ending in /cancel, /stop or /pause). Any other POST, PUT, PATCH or DELETE never runs from here: each is put to the creator to approve in the chat, with your title (what it will do, in their words) and why, and runs when they approve it. Use it for anything the other tools do not do: starting runs (drawing or connecting scenes, voice, finding assets, regenerating the plan, export), using a look, deleting.',
+    inputSchema: z.object({
+      method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']), path: z.string().regex(/^\/api\/[\w\-./%?=&:@,]+$/).max(400), body: z.unknown().optional(),
+      title: z.string().max(120).optional(), why: z.string().max(600).optional(),
+      fromScratch: z.boolean().optional().describe('Only when the creator asked for scenes drawn already in a look to be redrawn from scratch: their comment fixes are lost.'),
+    }),
+  }, async ({ method, path: p, body: given, title, why, fromScratch }) => {
+    const body = flatEngine(given);
+    if (method === 'GET') {
+      try {
+        const r = await api('GET', p), out = typeof r === 'string' ? r : JSON.stringify(r);
+        return done(text(clip(out, 14_000) + (out.length > 14_000 && p.startsWith('/api/storyboards/') ? '\nRead a storyboard with read(@board:<id>) instead: it is shorter.' : '')));
+      } catch (e) { return fail((e as Error).message); }
+    }
+    const bare = p.split('?')[0];
+    if (!routePatterns(await routeDocs()).some(r => r.test(bare))) return fail(`No route of the app is ${method} ${bare}. Read routes (with a filter) and use one of them exactly.`);
+    // Stopping a run spends nothing and loses only what it had not drawn yet; saving the stills as a version, and
+    // adding pictures to a draft look's references, only add: they happen at once.
+    if (method === 'POST' && (/\/(cancel|stop|pause)$/.test(bare) || /\/stills\/versions\/save$/.test(bare) || /^\/api\/library\/looks\/[^/]+\/refs$/.test(bare))) {
+      try { const r = await api('POST', p, body ?? {}); return done(text(`Done at once (stopping needs no OK): ${clip(typeof r === 'string' ? r : JSON.stringify(r), 2000)}`)); }
+      catch (e) { return fail((e as Error).message); }
+    }
+    if (!title) return fail('Give the request a title: what it will do, in the creator\'s words.');
+    // Drawing scenes a look has drawn already starts them again from the plan: every comment fixed on them is lost.
+    const draw = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d$/.exec(bare), req = (body ?? {}) as Record<string, unknown>;
+    if (draw && !fromScratch && typeof req.look === 'string' && Array.isArray(req.scenes) && !req.notes && !req.restyle && !req.restage && !req.resume) {
+      try {
+        const doc = await api<StoryboardDoc>('GET', boardPath(decodeURIComponent(draw[1]))), look = doc.looks2d?.find(l => l.id === req.look);
+        const drawn = (req.scenes as unknown[]).filter((id): id is string => typeof id === 'string' && !!look?.scenes[id]);
+        if (look && drawn.length) return fail(`${drawn.map(id => boardRef(doc.id, id)).join(', ')} ${drawn.length === 1 ? 'is' : 'are'} drawn in ${look.name} already: drawing ${drawn.length === 1 ? 'it' : 'them'} again starts from the plan and loses every comment fixed on ${drawn.length === 1 ? 'it' : 'them'}. To change a drawn scene, leave a comment on it (comment) and ask for the fix run with its id: {"look": "${look.id}", "notes": [<id>]}, which revises the drawing as it is. Only if the creator asked to redraw from scratch, send this again with fromScratch: true.`);
+      } catch (e) { return fail((e as Error).message); }
+    }
+    const approval: ChatApproval = { id: newId(), turn: TURN, at: Date.now(), title, ...(why && { why }), method, path: p, ...(body !== undefined && { body }), status: 'waiting' };
+    await effect({ type: 'approval', approval });
+    return done(text(`Waiting for the creator's OK: "${title}" (${method} ${p}). It runs when they approve it in the chat; tell them what it will do. Do not say it ran.`));
+  });
+
+  return server;
+}
+
+/** A scene's value of an edit field, as an edit would set it back. */
+function fieldOf(s: StoryScene, k: string): unknown {
+  if (k === 'duration') return Math.round(durationOf(s) * 10) / 10;
+  if (['beats', 'type', 'sfx', 'motion', 'keep', 'assumes', 'establishes'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? [];
+  if (['purpose', 'link', 'composition'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? '';
+  return (s as unknown as Record<string, unknown>)[k];
+}
+
+const handle = serveStdio(() => createServer(), { onerror: e => console.error('[chat]', e) });
+const stop = async () => { await closeFrames().catch(() => undefined); await handle.close().catch(() => undefined); process.exit(0); };
+process.stdin.on('end', stop);
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);

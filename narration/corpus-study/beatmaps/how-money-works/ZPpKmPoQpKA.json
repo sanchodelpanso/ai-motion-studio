@@ -1,0 +1,150 @@
+{
+ "id": "ZPpKmPoQpKA",
+ "channel": "how-money-works",
+ "title": "Net Worth Figures Are Complete Nonsense That Nobody Should Believe!",
+ "premise": "Public net worth rankings are only accurate for billionaires whose wealth sits in large, mandatory-disclosure public stock holdings, whereas private businesses, diversified portfolios, and celebrity fortunes turn those numbers into educated guesses at best.",
+ "central_question": "How do publications like Forbes and Bloomberg actually figure out what rich people are worth when financial records are private?",
+ "hook": {
+  "type": "question",
+  "description": "After a brief comedic movie clip praising money, the narrator notes how obsessed the public is with billionaire rankings and celebrity net worth searches, points out that most viewers couldn't even calculate their own net worth without digging through private records, and asks how reporters manage to calculate it for secretive billionaires.",
+  "seconds_to_central_question": 60,
+  "why_it_works": "It turns a ubiquitous pop-culture artifact (net worth lists) into a practical puzzle by making the viewer realize they don't know their own number, making it seem impossible that outsiders could know a private billionaire's number."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Opens with a clip about the universal appeal of money, explains why media outlets publish wealth lists as marketing tools, and contrasts the public obsession with net worth against the privacy of personal finances to ask how reporters calculate the numbers.",
+   "technique": "Uses second-person perspective ('if I ask you what your net worth was') to expose the hidden difficulty behind a statistic the audience takes for granted."
+  },
+  {
+   "start": "01:09",
+   "role": "sponsor",
+   "summary": "Promotes the financial news app Finimize, using the 'dollar milkshake theory' as an example of macro-economic insights the app provides.",
+   "technique": "Embeds a mini-lesson on a catchy economic theory inside the ad read to maintain educational momentum."
+  },
+  {
+   "start": "02:35",
+   "role": "complication",
+   "summary": "Defines net worth as assets minus liabilities and explains why gathering this data is nearly impossible when dealing with secretive billionaires and algorithmic hedge funds whose own managers don't know their daily holdings.",
+   "technique": "Contrasts a deceptively simple formula with an extreme real-world edge case (quant funds trading constantly) to show why naive data collection fails."
+  },
+  {
+   "start": "03:35",
+   "role": "setup",
+   "summary": "Introduces Bloomberg as the gold standard for wealth tracking, explaining that its daily billionaires list is a marketing funnel for its $24,000-a-year professional financial terminals.",
+   "technique": "Establishes authority through personal industry credentials ('in my experience working as a banker') and explains the economic incentive behind the data's existence."
+  },
+  {
+   "start": "04:41",
+   "role": "mechanism",
+   "summary": "Explains the easiest tier of wealth calculation: public company founders like Jeff Bezos and diversified titans like Bill Gates, whose stakes above 5% must be disclosed via SEC forms 13D, 13G, and Form 3.",
+   "technique": "Walks from the simplest case (one big stock holding) to a slightly more complex but still verifiable case (a family office plus known physical assets minus charitable pledges)."
+  },
+  {
+   "start": "07:03",
+   "role": "complication",
+   "summary": "Introduces the problem of tightly held private companies that have no public reporting requirements, using Kylie Jenner and Kylie Cosmetics to illustrate illiquidity and brand dependence.",
+   "technique": "Pivots from dry SEC filings to a famous pop-culture controversy (Kylie Jenner's revoked billionaire status) to make valuation concepts like illiquidity concrete."
+  },
+  {
+   "start": "08:50",
+   "role": "mechanism",
+   "summary": "Details Bloomberg's specific valuation discounts for private firms: comparing them to public peers, subtracting 5% for illiquidity, and subtracting 25% for 'key man risk,' illustrated through Donald Trump and Mar-a-Lago.",
+   "technique": "Reveals the exact rules-of-thumb behind the curtain and immediately grounds the abstract 'key man risk' penalty in a vivid, polarizing example."
+  },
+  {
+   "start": "09:45",
+   "role": "mechanism",
+   "summary": "Explains how hedge fund fortunes are estimated using SEC Form ADV filings for assets under management, while noting why this fails for outlier firms like Renaissance Technologies that charge much higher fees and generate superior returns.",
+   "technique": "Shows the workaround for a previously introduced obstacle, then immediately exposes the flaw in that workaround."
+  },
+  {
+   "start": "10:45",
+   "role": "payoff",
+   "summary": "Introduces Bloomberg's 1-to-5 star confidence rating system and explains how anyone keeping stakes below the 5% reporting threshold can remain completely invisible, which proves why celebrity net worth websites are pure guesswork.",
+   "technique": "Answers the title's claim by connecting the structural blind spots of institutional methodology to low-end celebrity net worth sites."
+  },
+  {
+   "start": "11:55",
+   "role": "aside",
+   "summary": "Reveals Bloomberg's final method—simply asking the billionaires—and notes who is missing from the list, including Michael Bloomberg himself (by policy) and the Porsche-Piëch family (through complex corporate structuring).",
+   "technique": "Saves the most ironic, human method ('they just ask') and a few intriguing blind-spot anomalies for the end to transition into a cross-promotion."
+  },
+  {
+   "start": "13:07",
+   "role": "outro",
+   "summary": "Pitches a related video on a secondary channel about the Porsche family's corporate history and closes with a brief thank-you to the sponsor.",
+   "technique": "Uses a cliffhanger example from the final beat as a direct bridge to another video."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do reporters calculate the net worth of people who fiercely guard their financial privacy? (Planted at 00:55, progressively answered from 04:41 to 12:00)",
+  "How can anyone value a hedge fund billionaire when their algorithms trade in and out of assets constantly? (Planted at 03:10, paid off at 09:45 via Form ADV filings)",
+  "How do you value a private company that doesn't report to the SEC and depends entirely on one celebrity's image? (Planted at 07:35, paid off at 08:50 with comparable company analysis, liquidity discounts, and key-man discounts)",
+  "How did the Porsche-Piëch family manage to hide an enormous automobile fortune from the billionaire rankings? (Planted at 12:55, left open as a hook for a separate video on the creator's second channel)"
+ ],
+ "analogies": [
+  {
+   "concept": "Invasiveness of asking a billionaire for their liabilities",
+   "analogy": "Walking up to a stranger on the street and asking how much debt they have (and getting beaten up for it)",
+   "how_it_is_used": "Used right after the textbook definition of net worth to show why the 'subtract liabilities' step is socially and practically impossible to gather directly."
+  }
+ ],
+ "misconceptions": [
+  "Celebrity net worth figures on Google are researched financial facts — confronted by showing that even Bloomberg's $24,000-a-year terminal struggles to value non-public wealth above a 1-star confidence rating, making celebrity sites complete guesses.",
+  "Kylie Jenner was a self-made billionaire — confronted by explaining both the 'self-made' exaggeration and how illiquidity and key-man dependency caused her valuation to be revised below a billion dollars.",
+  "Calculating net worth is hard because the math is complex — confronted early by noting the math is elementary subtraction, whereas the actual barrier is legal disclosure thresholds and private asset opacity."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Difficulty Ladder",
+   "how": "Structures the core explanation from easiest to hardest to value: single-stock public founders (Bezos), diversified public/physical portfolios (Gates), illiquid personal-brand private companies (Kylie Jenner, Trump), opaque hedge funds (Jim Simons), and finally sub-5% stealth portfolios and celebrities."
+  },
+  {
+   "move": "Follow the Incentive",
+   "how": "Explains why the lists exist and why Bloomberg's is superior by examining their business models—specifically that the list is a free consumer marketing funnel for a $24,000/year institutional data terminal."
+  },
+  {
+   "move": "Credential Drop",
+   "how": "Briefly invokes the narrator's past career ('in my experience working as a banker') to validate why Bloomberg terminals are trusted by institutional analysts."
+  },
+  {
+   "move": "Pop-Culture Reaction Clips",
+   "how": "Punctuates dry transitions with short audio/video clips (e.g., Elon Musk saying 'I do not respect the SEC', a clip explaining Robinhood options, a documentary clip about Forbes) to break up the monologue rhythm."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I', 'in my experience') positioned as a knowledgeable insider speaking directly to a second-person viewer ('you').",
+  "tone": "Cynical, dry, authoritative, conversational",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by short, deadpan punchlines and rhetorical questions.",
+  "humor": "Light; dry sarcasm and topical digs at public figures (e.g., an oblique jab at Amber Heard's charity pledges, Kylie Jenner's 'painted-on lips', and Robinhood users trading with 'birthday money').",
+  "signature_habits": [
+   "Working the channel name ('how money works') into the end of the hook and the outro.",
+   "Dropping quick, unannounced topical jokes in the middle of technical explanations without pausing for a laugh.",
+   "Framing media and corporate actions through their underlying marketing or profit motives."
+  ]
+ },
+ "visual_dependence": "low; the narration is nearly self-sufficient radio-style commentary, only occasionally yielding for 2-to-5-second inserted video clips (such as a Forbes interview snippet, an Elon Musk soundbite, or an options trading clip) that illustrate a point or serve as a comedic beat.",
+ "numbers_and_evidence": "Relies on specific regulatory thresholds and institutional rules rather than academic studies: cites exact SEC filing forms (13D, 13G, Form 3, Form ADV), ownership thresholds (5%, 10%, $25 million AUM), Bloomberg's exact valuation haircuts (5% liquidity discount, 25% key-man discount), and concrete price tags ($24,000 terminal license, 270,000 acres of farmland, $50M Da Vinci manuscript).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Introduces an intriguing anomaly—that the wealthy Porsche-Piëch family avoids the billionaire list through clever corporate structuring—and uses it as a cliffhanger to send viewers to a dedicated video on the creator's second channel."
+ },
+ "transferable_lessons": [
+  "Structure explanations of 'how X is measured' as a difficulty ladder, starting with the most transparent, textbook case and progressively adding real-world layers of opacity.",
+  "Ground abstract financial or technical adjustments (like 'illiquidity discount' or 'key man risk') immediately in polarizing, household-name figures whose brands the audience already understands.",
+  "Explain the reliability of a data source by exposing its business model—show how the organization makes money to prove why it cares (or doesn't care) about accuracy.",
+  "Make a ubiquitous public statistic feel mysterious by asking the viewer if they could calculate that same metric for themselves right now.",
+  "Use an unresolved edge case at the very end of the video as a natural narrative bridge to another video rather than ending with a generic 'please subscribe' plea."
+ ],
+ "weaknesses": [
+  "The title promises a takedown of net worth figures as 'complete nonsense,' but the body of the video actually argues that Bloomberg's billionaire index is largely rigorous and only celebrity or privately held valuations are unreliable—a nuance that slightly undercuts the clickbait premise.",
+  "Inserted reaction clips (especially the 7-second clip at 07:26 explaining call and put options after a passing mention of Robinhood) occasionally derail the flow of the argument without adding relevant information."
+ ],
+ "key_lines": [
+  "Like most things in finance, the math is deceptively simple.",
+  "If they don't know what they own, what chance does a journalist?",
+  "Celebrity net worth predictions are completely unreliable."
+ ]
+}

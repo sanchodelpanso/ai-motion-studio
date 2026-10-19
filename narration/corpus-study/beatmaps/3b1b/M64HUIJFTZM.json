@@ -1,0 +1,160 @@
+{
+ "id": "M64HUIJFTZM",
+ "channel": "3b1b",
+ "title": "The unexpectedly hard windmill question (2011 IMO, P2)",
+ "premise": "A notoriously difficult 2011 International Math Olympiad geometry puzzle can be solved without advanced theorems by quantifying a vague spatial intuition to uncover a hidden invariant—a strategy that justifies why contrived mathematical puzzles are valuable training for real-world science.",
+ "central_question": "How can we prove that there is always a starting position where a rotating line will hit every point in a scattered set infinitely many times, and why did this simple-sounding puzzle stump the world's best young mathematicians?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator introduces the prestige and rigor of the International Math Olympiad, noting that in 2011 only one student out of 563 achieved a perfect score because an accessible yet deceptively brutal second problem blocked the runners-up.",
+  "seconds_to_central_question": 165,
+  "why_it_works": "It pairs elite competitive stakes with an accessibility promise: the viewer learns that world-class prodigies failed at this puzzle, yet is immediately assured that anyone watching can grasp the solution."
+ },
+ "beats": [
+  {
+   "start": "00:02",
+   "role": "hook",
+   "summary": "Establishes the prestige of the International Math Olympiad and reveals that in 2011, only a single contestant earned a perfect score, largely due to the unexpected difficulty of Problem 2.",
+   "technique": "Builds elite authority and high stakes while promising the viewer that the solution requires no advanced background."
+  },
+  {
+   "start": "01:26",
+   "role": "setup",
+   "summary": "Walks through the formal problem statement step by step, translating abstract definitions of point sets, non-collinearity, and rotating pivot lines into a visual 'windmill' process.",
+   "technique": "Interleaves formal problem reading with live modeling of how a mathematician sketches examples to unpack constraints."
+  },
+  {
+   "start": "02:41",
+   "role": "question",
+   "summary": "States the exact goal of the problem: proving that some initial point and line orientation will cause the rotating windmill to use every point as a pivot infinitely often.",
+   "technique": "Cleanly separates the rules of the system from the final question to be proved."
+  },
+  {
+   "start": "02:54",
+   "role": "complication",
+   "summary": "Questions why anyone should care about such a contrived puzzle, and backs up its bizarre difficulty with competition statistics showing that five of the six students who solved the hardest problem on the test failed this medium-slotted one.",
+   "technique": "Validates the viewer's potential skepticism ('why care?') and plants a meta-question to be answered after the proof, while using hard data to deepen the mystery of the problem's difficulty."
+  },
+  {
+   "start": "05:09",
+   "role": "demonstration",
+   "summary": "Explores small cases of two, three, and four points to build intuition, discovering that an interior point can get bypassed unless the line starts inside, which raises the worry that the line might eventually drift to the outside and get trapped.",
+   "technique": "Models inductive scratch-paper play—starting trivial and adding complexity only until the first genuine obstacle appears."
+  },
+  {
+   "start": "06:51",
+   "role": "intuition",
+   "summary": "Observes empirically that starting the line roughly 'in the middle' of the point cloud keeps it from escaping to the outside, then asks how to turn that vague spatial feeling into a rigorous mathematical definition.",
+   "technique": "Presents a general problem-solving heuristic: translate a fuzzy visual hunch into an exact countable quantity."
+  },
+  {
+   "start": "07:53",
+   "role": "mechanism",
+   "summary": "Assigns an orientation to the line and colors points on the left blue and points on the right brown, defining 'the middle' for an odd number of points as having equal counts of blue and brown dots.",
+   "technique": "Uses color-coding and directional orientation to turn a geometric configuration into a discrete counting problem."
+  },
+  {
+   "start": "08:41",
+   "role": "reveal",
+   "summary": "Poses the question of how the blue and brown counts change as the windmill rotates, invites the viewer to pause and deduce why they stay constant, and then proves that every pivot handoff swaps the old and new pivot onto the exact same side.",
+   "technique": "Prompts an interactive pause right before the core insight, allowing the viewer to experience the 'aha' moment of conservation."
+  },
+  {
+   "start": "10:10",
+   "role": "payoff",
+   "summary": "Uses a 180-degree rotation to complete the proof for odd point sets (and 360 degrees for even sets): because the line is now parallel and reversed, every blue point must have turned brown by being hit by the line, returning the line to its exact starting state to cycle forever.",
+   "technique": "Combines the newly discovered invariant with global symmetry (a half-turn inversion) to force every point to cross the line without tracking individual trajectories."
+  },
+  {
+   "start": "12:38",
+   "role": "generalization",
+   "summary": "Steps back to draw a social lesson about the curse of knowledge: once you see the invariant, the puzzle feels obvious, which is why teachers and problem writers routinely fail to judge how hard math is for learners.",
+   "technique": "Uses the competition statistics established earlier as an objective anchor to prove the viewer just experienced hindsight bias."
+  },
+  {
+   "start": "14:07",
+   "role": "outro",
+   "summary": "Connects the puzzle's core trick to the universal scientific concept of invariants—like topological holes, energy, and proper time—and compares math puzzles to Aesop's fables that train the mind to spot conserved quantities in real problems.",
+   "technique": "Resolves the earlier 'why care about contrived puzzles?' thread by elevating the specific trick into a universal scientific lens."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did a 'medium' Problem 2 stop the runners-up and stump five of the six geniuses who solved the brutal Problem 6? (Planted at 01:09 and 04:48; paid off at 12:47–14:07 via the discussion of hindsight bias and the unguided search space of invariants.)",
+  "Why does solving an artificial, disconnected puzzle like the windmill problem actually make you better at useful math and physics? (Planted at 02:54; paid off at 14:07–15:30 with the explanation of invariants and Terence Tao's fable analogy.)",
+  "How can we guarantee the rotating line won't drift to the outside of a complex point cloud and get permanently blocked from the inner points? (Planted at 06:30; paid off at 09:19–10:10 by proving the count of points on either side is invariant.)",
+  "Why do the numbers of blue and brown points on either side of the oriented line never change during pivot handoffs? (Planted at 08:41; paid off immediately after a viewer pause prompt at 09:19.)"
+ ],
+ "analogies": [
+  {
+   "concept": "A line rotating clockwise around a point until it hits another point, which then becomes the new rotational center",
+   "analogy": "The blades of a windmill (established by the contest problem itself) and moving a pencil across dots on scratch paper",
+   "how_it_is_used": "Introduced during the problem setup and initial exploration to ground the abstract rules in physical, tactile motion."
+  },
+  {
+   "concept": "Contrived competition math puzzles and their relation to real-world applied mathematics",
+   "analogy": "Aesop's fables and fairy tales that teach moral lessons to children about real life",
+   "how_it_is_used": "Introduced in the final beat (quoting Terence Tao) and extended to cast the windmill puzzle as a 'mathematical Aesop' whose moral is to look for conserved quantities."
+  }
+ ],
+ "misconceptions": [
+  "That the windmill will naturally cycle through all points from any starting configuration—refuted at 05:45 by placing a fourth point inside a triangle of three points, where an outer windmill completely bypasses the interior dot.",
+  "That starting the line on an interior point might still allow the windmill to wander out to the convex hull and get permanently locked out—confronted at 06:30 and disproven by showing the line is trapped in 'the middle' by conservation of point counts.",
+  "That Problem 2 was objectively the hardest question on the 2011 test—the narrator corrects his own earlier framing at 04:40, admitting Problem 6 had fewer solves (6 vs. 22), before showing the deeper anomaly that 5 of those 6 top solvers failed Problem 2.",
+  "That the solution is 'obvious' or 'easy' once understood—confronted at 12:47 by contrasting the viewer's newfound feeling of simplicity against empirical IMO failure rates, exposing the curse of knowledge."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Self-aware statistical correction",
+   "how": "Admits that his opening implication that Problem 2 was the hardest was 'a little disingenuous' since Problem 6 had fewer perfect scores, then pivots to an even stronger statistic: five of the six prodigies who conquered Problem 6 failed Problem 2."
+  },
+  {
+   "move": "Preemptive validation of skepticism",
+   "how": "Explicitly voices the viewer's likely annoyance ('why would anyone care about such a question?') right after stating the puzzle, promising a concrete payoff after the proof so the viewer stays invested."
+  },
+  {
+   "move": "Heuristic extraction",
+   "how": "Steps out of the specific geometry problem to state a universal rule of discovery: whenever you have a vague spatial hunch (like 'staying in the middle'), attach numbers to it and ask how those numbers behave."
+  },
+  {
+   "move": "Guided pause before the crux",
+   "how": "Demonstrates visually that the count of left and right points stays at 5 and 5, then asks the viewer to pause the video and figure out the local geometric reason before giving it away."
+  },
+  {
+   "move": "Empirical inoculation against hindsight bias",
+   "how": "Anticipates that the viewer will think the color-counting proof is trivial once explained, and uses the IMO scoreboard as hard scientific proof of the 'curse of knowledge' in education."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' and 'you', frequently merging into a collaborative 'we' when stepping through the proof and 'you and me' when setting the agenda.",
+  "tone": "Warm, intellectually generous, reflective, and quietly awestruck.",
+  "sentence_style": "Measured, flowing multi-clause explanations punctuated by short conversational transitions ('Alright, that's kind of fun', 'I mean, think about it') and rhetorical questions that steer the next step of reasoning.",
+  "humor": "Light, nerdy, and dry—such as joking about 'the occasional prepubescent prodigy' or reading the viewer's mind about 2011, 563, and 101 all being prime numbers.",
+  "signature_habits": [
+   "Narrating how to read a math problem by pausing after each sentence to translate constraints into visual intuition ('so you can probably predict...').",
+   "Explicitly labeling generalizable problem-solving advice ('As a general problem-solving tip...') before applying it to the puzzle at hand.",
+   "Inviting the viewer to pause and ponder a specific visual invariant before revealing the proof.",
+   "Zooming out after a technical proof to reflect on the psychology of learning and teaching mathematics."
+  ]
+ },
+ "visual_dependence": "High; while the verbal logic is remarkably self-contained, the explanation relies heavily on synchronized animations—showing the rotating line switching pivots, an interior point being skipped by an outer triangle cycle, and points dynamically changing colors between blue, brown, and white ('In the example on screen now, you might notice it's always 5 and 5').",
+ "numbers_and_evidence": "Uses exact competition figures from the 2011 IMO (563 participants, 101 countries, 0–7 point scale, 22 perfect scores on P2 vs. 170 on P5, >44 on P3, and 6 on P6, with 5 of those 6 failing P2) as empirical evidence of cognitive difficulty; cites a former Khan Academy colleague on exercise difficulty and quotes Fields Medalist Terence Tao on puzzles as fables.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Likens the contrived windmill puzzle to an Aesop's fable whose moral is to look for invariants, concluding with a motivating thought that spotting a conserved quantity in a real-world problem one day might make the viewer look like a genius."
+ },
+ "transferable_lessons": [
+  "Unpack formal definitions one constraint at a time, immediately showing what would break if each constraint (like 'no three points collinear') were removed.",
+  "When introducing an abstract puzzle, preemptively voice the audience's 'why should I care?' skepticism and promise a larger philosophical or practical payoff once the puzzle is solved.",
+  "Use objective failure statistics from experts not just to build hype in the hook, but as a callback after the reveal to prove to the audience that a simple-looking insight was genuinely hard to find.",
+  "Model the messy middle of discovery by starting with trivial cases (2 and 3 points) and adding elements one by one until the naive pattern breaks.",
+  "Teach the bridge from intuition to proof by explicitly showing how to turn a fuzzy spatial hunch ('staying in the middle') into a discrete, countable metric ('number of blue vs. brown dots')."
+ ],
+ "weaknesses": [
+  "Walking through the even-numbered points adjustment (11:21–12:30) after the main 180-degree aha moment is already complete feels slightly anti-climactic and procedural, though necessary for mathematical completeness."
+ ],
+ "key_lines": [
+  "When you lose a blue point, you gain a new one.",
+  "Knowing when math is hard is way harder than the math itself.",
+  "We're finding what's called an invariant."
+ ]
+}

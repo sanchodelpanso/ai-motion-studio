@@ -1,0 +1,794 @@
+{
+  "id": "w5ebcowAJD8",
+  "title": "I built a QR code with my bare hands to see how it works",
+  "webpage_url": "https://www.youtube.com/watch?v=w5ebcowAJD8",
+  "thumbnail": "https://i.ytimg.com/vi_webp/w5ebcowAJD8/maxresdefault.webp",
+  "description": "How do QR codes work? The checkerboard patterns taking over the world, demystified. Go to https://Saily.com/veritasium and use the code ‘veritasium’ to get an exclusive 15% off your first purchase.\n\nSpecial thanks to Mashiro Hara and Yuki Watanabe.\n\n00:00 I was wrong\n00:49 How Morse Code revolutionized communication\n03:57 How barcodes work\n10:34 How QR codes store information\n18:16 Why damaged QR codes still work\n29:54 Why are QR codes so common?\n31:21 How safe are QR codes?\n32:25 The future of QR codes\n\nIf you’re looking for a molecular modeling kit, try Snatoms, a kit I invented where the atoms snap together magnetically. https://snatoms.com/\n\n▀▀▀\n\nReferences: https://ve42.co/QRCodeRefs\n\n\nImages & Video:\n1940’s grocery store - H.I.C - https://ve42.co/1940sShop \nWhy Americans Are Obsessed With Peanut Butter via Youtube - https://ve42.co/PeanutButter1 \nJif Peanut Butter 90s Commercial (1998) via Youtube - https://ve42.co/PeanutButter2 \nVericode Symbol via Youtube - https://ve42.co/VericodeSymbol \nOreo introduces Sour Patch Kids cookies via YouTube - https://ve42.co/OreaSour \nBSE - Changes in Behaviour via YouTube - https://ve42.co/BSE \nQR Code with Drones | Firefly Drone Show via YouTube - https://ve42.co/DroneQRCode \nDamaged barcode 1 by christiaangpr via Reddit - https://ve42.co/DamagedBarcode1 \nDamaged barcode 2, Midcom service group https://ve42.co/DamagedBarcode2 \nOskana, G and Petkova, A. (2020 July 1). Testing a nano-barcodes marking technology for identification and protection of the mechanical products, Fig. 1 - https://ve42.co/MatrixCodes \nNASA Celebrates 40 Years of the Voyager Mission via Nasa.gov -  https://ve42.co/Voyager40Yr \nApollo footage via Nasa.gov - https://ve42.co/ApolloFootage \nSnake in a QR code by MattKC via mattkc.com - https://ve42.co/SnakeQR \nScratched CD by Ice3yes via Reddit - https://ve42.co/ScratchedCD \nAlfred Vail Portrait via si.edu - https://ve42.co/AlfredVail \nBernard Silver Portrait vai invent.org - https://ve42.co/BernardSilver \nNorman Joseph Woodland Portrait via usatoday.com https://ve42.co/NormanWoodland \nMasahiro Hara portrait via denso.com https://ve42.co/MasahiroPhoto \nCooke and Wheatstone telegraph patents via Wikipedia:\nhttps://ve42.co/TelegraphPatent1 \nhttps://ve42.co/TelegraphPatent2 \nhttps://ve42.co/TelegraphPatent3 \nhttps://ve42.co/TelegraphPatent4 \nhttps://ve42.co/TelegraphPatent5\nhttps://ve42.co/TelegraphPatent6 \n5 needle telegraph via cachesleuth.com- https://ve42.co/NeedleTelegraph \n\n▀▀▀\nSpecial thanks to our Patreon supporters:\n\nAdam Foreman, Albert Wenger, Anton Ragin, Balkrishna Heroor, Bertrand Serlet, Bill Linder, Blake Byers, Bruce, Dave Kircher, David Johnston, Evgeny Skvortsov, Garrett Mueller, Gnare, I. H., Jack Cuprill, John H. Austin, Jr., Juan Benet, KeyWestr, Kirill Shore, Kyi, Lee Redden, Marinus Kuivenhoven, Matthias Wrobel, Meekay, Michael Krugman, Orlando Bassotto, Paul Peijzel, Reed Spilmann, Richard Sundvall, Sam Lutfi, TTST, Tj Steyn, Ubiquity Ventures, gpoly, john kiehl, meg noah, wolfee\n\n▀▀▀\nDirected by Sumeet Kulkarni\nWritten by Sumeet Kulkarni and Derek Muller\nEdited by Peter Nelson and Luke Molloy\nAnimated by David Szakaly, Fabio Albertelli, James Finnemore, Ivy Tello\nIllustrations by Jakub Misiek, Emma Wright\nFilmed by Derek Muller and Raquel Nuno\nAdditional Research by Gabriel Strong\nProduced by Sumeet Kulkarni, Derek Muller, Rob Beasley Spence, Emily Lazard, Tori Brittain, Emily Zhang\n\nThumbnail contributions by Peter Sheppard, Ren Hurley, David Szakaly, Gregor Čavlović, Raquel Nuno\nAdditional video/photos supplied by Getty Images and Story Blocks \nMusic from Epidemic Sound",
+  "duration": 2112,
+  "upload_date": "20240930",
+  "view_count": 9711450,
+  "like_count": 274304,
+  "comment_count": 11000,
+  "channel": "Veritasium",
+  "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+  "channel_url": "https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA",
+  "uploader_id": "@veritasium",
+  "channel_follower_count": 21400000,
+  "channel_is_verified": true,
+  "language": "en",
+  "tags": [
+    "QR codes",
+    "History of QR codes",
+    "history of communication",
+    "morse code",
+    "samuel morse",
+    "bernard silver",
+    "how QR codes work",
+    "barcodes",
+    "vericode",
+    "Masahiro Hara",
+    "Bernard Silver",
+    "history of information",
+    "Lagrange polynomial",
+    "veritasium",
+    "math",
+    "science",
+    "quick-response code",
+    "universal product code",
+    "Norman Joseph Woodland",
+    "reed solomon codes"
+  ],
+  "categories": [
+    "Science & Technology"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "I was wrong",
+      "end_time": 49
+    },
+    {
+      "start_time": 49,
+      "title": "How Morse Code revolutionized communication",
+      "end_time": 237
+    },
+    {
+      "start_time": 237,
+      "title": "How barcodes work",
+      "end_time": 634
+    },
+    {
+      "start_time": 634,
+      "title": "How QR codes store information",
+      "end_time": 1096
+    },
+    {
+      "start_time": 1096,
+      "title": "Why damaged QR codes still work",
+      "end_time": 1794
+    },
+    {
+      "start_time": 1794,
+      "title": "Why are QR codes so common?",
+      "end_time": 1881
+    },
+    {
+      "start_time": 1881,
+      "title": "How safe are QR codes?",
+      "end_time": 1945
+    },
+    {
+      "start_time": 1945,
+      "title": "The future of QR codes",
+      "end_time": 2112
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "en",
+      "name": "English"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en-orig",
+      "name": "English (Original)"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "ab",
+      "name": "Abkhazian"
+    },
+    {
+      "code": "aa",
+      "name": "Afar"
+    },
+    {
+      "code": "af",
+      "name": "Afrikaans"
+    },
+    {
+      "code": "ak",
+      "name": "Akan"
+    },
+    {
+      "code": "sq",
+      "name": "Albanian"
+    },
+    {
+      "code": "am",
+      "name": "Amharic"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "hy",
+      "name": "Armenian"
+    },
+    {
+      "code": "as",
+      "name": "Assamese"
+    },
+    {
+      "code": "ay",
+      "name": "Aymara"
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "ba",
+      "name": "Bashkir"
+    },
+    {
+      "code": "eu",
+      "name": "Basque"
+    },
+    {
+      "code": "be",
+      "name": "Belarusian"
+    },
+    {
+      "code": "bho",
+      "name": "Bhojpuri"
+    },
+    {
+      "code": "bs",
+      "name": "Bosnian"
+    },
+    {
+      "code": "br",
+      "name": "Breton"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "my",
+      "name": "Burmese"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan"
+    },
+    {
+      "code": "ceb",
+      "name": "Cebuano"
+    },
+    {
+      "code": "zh-Hans",
+      "name": "Chinese (Simplified)"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)"
+    },
+    {
+      "code": "co",
+      "name": "Corsican"
+    },
+    {
+      "code": "hr",
+      "name": "Croatian"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "da",
+      "name": "Danish"
+    },
+    {
+      "code": "dv",
+      "name": "Divehi"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "dz",
+      "name": "Dzongkha"
+    },
+    {
+      "code": "eo",
+      "name": "Esperanto"
+    },
+    {
+      "code": "et",
+      "name": "Estonian"
+    },
+    {
+      "code": "ee",
+      "name": "Ewe"
+    },
+    {
+      "code": "fo",
+      "name": "Faroese"
+    },
+    {
+      "code": "fj",
+      "name": "Fijian"
+    },
+    {
+      "code": "fil",
+      "name": "Filipino"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "gaa",
+      "name": "Ga"
+    },
+    {
+      "code": "gl",
+      "name": "Galician"
+    },
+    {
+      "code": "lg",
+      "name": "Ganda"
+    },
+    {
+      "code": "ka",
+      "name": "Georgian"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "gn",
+      "name": "Guarani"
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati"
+    },
+    {
+      "code": "ht",
+      "name": "Haitian Creole"
+    },
+    {
+      "code": "ha",
+      "name": "Hausa"
+    },
+    {
+      "code": "haw",
+      "name": "Hawaiian"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hmn",
+      "name": "Hmong"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "is",
+      "name": "Icelandic"
+    },
+    {
+      "code": "ig",
+      "name": "Igbo"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "iu",
+      "name": "Inuktitut"
+    },
+    {
+      "code": "ga",
+      "name": "Irish"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "jv",
+      "name": "Javanese"
+    },
+    {
+      "code": "kl",
+      "name": "Kalaallisut"
+    },
+    {
+      "code": "kn",
+      "name": "Kannada"
+    },
+    {
+      "code": "kk",
+      "name": "Kazakh"
+    },
+    {
+      "code": "kha",
+      "name": "Khasi"
+    },
+    {
+      "code": "km",
+      "name": "Khmer"
+    },
+    {
+      "code": "rw",
+      "name": "Kinyarwanda"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "kri",
+      "name": "Krio"
+    },
+    {
+      "code": "ku",
+      "name": "Kurdish"
+    },
+    {
+      "code": "ky",
+      "name": "Kyrgyz"
+    },
+    {
+      "code": "lo",
+      "name": "Lao"
+    },
+    {
+      "code": "la",
+      "name": "Latin"
+    },
+    {
+      "code": "lv",
+      "name": "Latvian"
+    },
+    {
+      "code": "ln",
+      "name": "Lingala"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian"
+    },
+    {
+      "code": "lua",
+      "name": "Luba-Lulua"
+    },
+    {
+      "code": "luo",
+      "name": "Luo"
+    },
+    {
+      "code": "lb",
+      "name": "Luxembourgish"
+    },
+    {
+      "code": "mk",
+      "name": "Macedonian"
+    },
+    {
+      "code": "mg",
+      "name": "Malagasy"
+    },
+    {
+      "code": "ms",
+      "name": "Malay"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam"
+    },
+    {
+      "code": "mt",
+      "name": "Maltese"
+    },
+    {
+      "code": "gv",
+      "name": "Manx"
+    },
+    {
+      "code": "mi",
+      "name": "Māori"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "mn",
+      "name": "Mongolian"
+    },
+    {
+      "code": "mfe",
+      "name": "Morisyen"
+    },
+    {
+      "code": "ne",
+      "name": "Nepali"
+    },
+    {
+      "code": "new",
+      "name": "Newari"
+    },
+    {
+      "code": "nso",
+      "name": "Northern Sotho"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian"
+    },
+    {
+      "code": "ny",
+      "name": "Nyanja"
+    },
+    {
+      "code": "oc",
+      "name": "Occitan"
+    },
+    {
+      "code": "or",
+      "name": "Odia"
+    },
+    {
+      "code": "om",
+      "name": "Oromo"
+    },
+    {
+      "code": "os",
+      "name": "Ossetic"
+    },
+    {
+      "code": "pam",
+      "name": "Pampanga"
+    },
+    {
+      "code": "ps",
+      "name": "Pashto"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-PT",
+      "name": "Portuguese (Portugal)"
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi"
+    },
+    {
+      "code": "qu",
+      "name": "Quechua"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "rn",
+      "name": "Rundi"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "sm",
+      "name": "Samoan"
+    },
+    {
+      "code": "sg",
+      "name": "Sango"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit"
+    },
+    {
+      "code": "gd",
+      "name": "Scottish Gaelic"
+    },
+    {
+      "code": "sr",
+      "name": "Serbian"
+    },
+    {
+      "code": "crs",
+      "name": "Seselwa Creole French"
+    },
+    {
+      "code": "sn",
+      "name": "Shona"
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi"
+    },
+    {
+      "code": "si",
+      "name": "Sinhala"
+    },
+    {
+      "code": "sk",
+      "name": "Slovak"
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian"
+    },
+    {
+      "code": "so",
+      "name": "Somali"
+    },
+    {
+      "code": "st",
+      "name": "Southern Sotho"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "su",
+      "name": "Sundanese"
+    },
+    {
+      "code": "sw",
+      "name": "Swahili"
+    },
+    {
+      "code": "ss",
+      "name": "Swati"
+    },
+    {
+      "code": "sv",
+      "name": "Swedish"
+    },
+    {
+      "code": "tg",
+      "name": "Tajik"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "tt",
+      "name": "Tatar"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "bo",
+      "name": "Tibetan"
+    },
+    {
+      "code": "ti",
+      "name": "Tigrinya"
+    },
+    {
+      "code": "to",
+      "name": "Tongan"
+    },
+    {
+      "code": "ts",
+      "name": "Tsonga"
+    },
+    {
+      "code": "tn",
+      "name": "Tswana"
+    },
+    {
+      "code": "tum",
+      "name": "Tumbuka"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "tk",
+      "name": "Turkmen"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "ug",
+      "name": "Uyghur"
+    },
+    {
+      "code": "uz",
+      "name": "Uzbek"
+    },
+    {
+      "code": "ve",
+      "name": "Venda"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    },
+    {
+      "code": "war",
+      "name": "Waray"
+    },
+    {
+      "code": "cy",
+      "name": "Welsh"
+    },
+    {
+      "code": "fy",
+      "name": "Western Frisian"
+    },
+    {
+      "code": "wo",
+      "name": "Wolof"
+    },
+    {
+      "code": "xh",
+      "name": "Xhosa"
+    },
+    {
+      "code": "yi",
+      "name": "Yiddish"
+    },
+    {
+      "code": "yo",
+      "name": "Yoruba"
+    },
+    {
+      "code": "zu",
+      "name": "Zulu"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=w5ebcowAJD8",
+  "options": {
+    "folder": "veritasium",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "veritasium",
+  "downloadedAt": "2026-10-17T20:03:03.969Z",
+  "downloadedComments": 0
+}

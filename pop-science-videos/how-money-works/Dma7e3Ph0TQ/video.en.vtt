@@ -1,0 +1,552 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.080 --> 00:00:05.680
+Bet on anything markets have just had their best&nbsp;
+years ever. These platforms let you gamble or&nbsp;&nbsp;
+
+00:00:05.680 --> 00:00:10.960
+sorry I mean trade on everything from elections&nbsp;
+to the numbers of starving children in active war&nbsp;&nbsp;
+
+00:00:10.960 --> 00:00:16.400
+zones all the way down to Jake Paul getting the&nbsp;
+snotbeat out of him. Now as a shock to absolutely&nbsp;&nbsp;
+
+00:00:16.400 --> 00:00:21.600
+nobody the proliferation of these markets&nbsp;
+is already having some questionable impacts&nbsp;&nbsp;
+
+00:00:21.600 --> 00:00:26.320
+on the state of our society. But that's easy to&nbsp;
+ignore when these platforms are bringing in this&nbsp;&nbsp;
+
+00:00:26.320 --> 00:00:30.880
+much money. Just call sheet and poly market,&nbsp;
+the two largest prediction markets right now,&nbsp;&nbsp;
+
+00:00:30.880 --> 00:00:35.360
+are on track to handle over a hundred billion&nbsp;
+dollars in trading volume this year alone. And&nbsp;&nbsp;
+
+00:00:35.360 --> 00:00:39.760
+other businesses have noticed this. The mass&nbsp;
+adoption of betting on everything has become so&nbsp;&nbsp;
+
+00:00:39.760 --> 00:00:44.480
+widespread that it's threatening the thinly veiled&nbsp;
+gambling facilitated by platforms like Robin Hood&nbsp;&nbsp;
+
+00:00:44.480 --> 00:00:50.640
+and Coinbase. So they are just starting their own&nbsp;
+prediction markets as well. Within just the last&nbsp;&nbsp;
+
+00:00:50.640 --> 00:00:55.200
+year, no less than 12 major organizations,&nbsp;
+including CME Group, Sports Illustrated,&nbsp;&nbsp;
+
+00:00:55.200 --> 00:00:59.840
+and Trump Media's True Social have launched or&nbsp;
+co-hosted their own prediction markets, so that no&nbsp;&nbsp;
+
+00:00:59.840 --> 00:01:03.920
+matter what platform you happen to be using, you&nbsp;
+can conveniently bet your rent money on whether&nbsp;&nbsp;
+
+00:01:03.920 --> 00:01:09.040
+Aliens will be confirmed before GTA 6 is released.&nbsp;
+Like a lot of modern financial developments, it&nbsp;&nbsp;
+
+00:01:09.040 --> 00:01:14.240
+would almost be funny if it wasn't going to have&nbsp;
+such devastating consequences on average people.&nbsp;&nbsp;
+
+00:01:14.240 --> 00:01:19.520
+But hopefully by now you already knew all of this.&nbsp;
+What most people haven't noticed so far, though,&nbsp;&nbsp;
+
+00:01:19.520 --> 00:01:25.520
+is the businesses that stand to make the most&nbsp;
+money out of all of this. And spoiler alert, it's&nbsp;&nbsp;
+
+00:01:25.520 --> 00:01:31.920
+not the market facilitators themselves. People who&nbsp;
+think they're going to win and literally lose all&nbsp;&nbsp;
+
+00:01:31.920 --> 00:01:36.400
+their money and end up driving Uber. Going to use&nbsp;
+prediction markets to figure out what's actually&nbsp;&nbsp;
+
+00:01:36.400 --> 00:01:41.120
+happening in the world. On eports, on video game&nbsp;
+items, on slots with those items, financial market&nbsp;&nbsp;
+
+00:01:41.120 --> 00:01:46.880
+that prices questions about the future. So now&nbsp;
+I'm here doing Uber Eats on a daily, sleeping in&nbsp;&nbsp;
+
+00:01:46.880 --> 00:01:53.120
+my car. So please don't gamble guys. Trust me.&nbsp;
+Okay. So as a bit of technical housekeeping,&nbsp;&nbsp;
+
+00:01:53.120 --> 00:01:56.480
+it's important to understand the mechanical&nbsp;
+differences between modern prediction markets&nbsp;&nbsp;
+
+00:01:56.480 --> 00:02:01.840
+and more traditional bookmakers. A traditional&nbsp;
+bookie or sports gambling operator like DraftKings&nbsp;&nbsp;
+
+00:02:01.840 --> 00:02:07.120
+or FanDuel effectively makes bets directly against&nbsp;
+their clients. If you bet on Ohio State to beat&nbsp;&nbsp;
+
+00:02:07.120 --> 00:02:12.640
+Michigan, the company themselves needs to pay you&nbsp;
+if Ohio State does indeed win. Now, normally they&nbsp;&nbsp;
+
+00:02:12.640 --> 00:02:16.880
+are going to give you worse odds than the true&nbsp;
+expected value of that bet, which is how they&nbsp;&nbsp;
+
+00:02:16.880 --> 00:02:22.800
+make their money. If the game is a true 50/50&nbsp;
+tossup, then they might only pay out $1.95 for&nbsp;&nbsp;
+
+00:02:22.800 --> 00:02:27.920
+every dollar that bets correctly. Now, the term&nbsp;
+bookmaker actually means that for them to operate&nbsp;&nbsp;
+
+00:02:27.920 --> 00:02:32.400
+consistently, they should build a book of bets for&nbsp;
+both sides on this game so that no matter which&nbsp;&nbsp;
+
+00:02:32.400 --> 00:02:36.880
+team actually wins, the losing bets pay for the&nbsp;
+winning bets, and they get to keep a nice little&nbsp;&nbsp;
+
+00:02:36.880 --> 00:02:42.320
+margin either way. Filling up a book of perfectly&nbsp;
+weighted bets is actually quite challenging. If&nbsp;&nbsp;
+
+00:02:42.320 --> 00:02:46.800
+too many people bet on one particular team, then&nbsp;
+that leaves a bookmaker exposed to a potential&nbsp;&nbsp;
+
+00:02:46.800 --> 00:02:51.280
+loss if that team wins. So to counteract this,&nbsp;
+they will try to get more people to bet on the&nbsp;&nbsp;
+
+00:02:51.280 --> 00:02:55.520
+opposing side by offering better odds to them&nbsp;
+and worse odds on the team that already has&nbsp;&nbsp;
+
+00:02:55.520 --> 00:03:00.160
+lots of people betting on it. In the past, this&nbsp;
+would be done by human traders sitting at a desk&nbsp;&nbsp;
+
+00:03:00.160 --> 00:03:05.280
+that looked like a regular stock trader desk in&nbsp;
+a hedge fund. But today, most platforms like this&nbsp;&nbsp;
+
+00:03:05.280 --> 00:03:10.160
+use sophisticated algorithms to manage all of the&nbsp;
+thousands of individual games they take bets on.&nbsp;&nbsp;
+
+00:03:10.160 --> 00:03:14.880
+Prediction markets like Khalshi, Poly Market, and&nbsp;
+the dozens of copycats that are trying to cash in&nbsp;&nbsp;
+
+00:03:14.880 --> 00:03:20.160
+on this degeneracy are slightly different. They&nbsp;
+never directly take on the bets themselves. They&nbsp;&nbsp;
+
+00:03:20.160 --> 00:03:24.880
+just offer a marketplace where people can come&nbsp;
+together and trade on their disagreements. You&nbsp;&nbsp;
+
+00:03:24.880 --> 00:03:30.080
+might log into one of these platforms and offer&nbsp;
+20 to1 odds on Atrioc reacting to this video,&nbsp;&nbsp;
+
+00:03:30.080 --> 00:03:34.160
+but the platform itself doesn't take you up&nbsp;
+on that bet. It just posts it until someone&nbsp;&nbsp;
+
+00:03:34.160 --> 00:03:39.280
+else comes along and agrees to bet against you. It&nbsp;
+varies slightly from each one of these businesses,&nbsp;&nbsp;
+
+00:03:39.280 --> 00:03:44.480
+but they then normally take a small fee of&nbsp;
+around 1% off payoff from whoever wins. Now,&nbsp;&nbsp;
+
+00:03:44.480 --> 00:03:48.640
+this slightly different model of just facilitating&nbsp;
+bets rather than directly taking them has allowed&nbsp;&nbsp;
+
+00:03:48.640 --> 00:03:54.240
+them to do a few things. The first is skirting&nbsp;
+around regulations. Since they are technically&nbsp;&nbsp;
+
+00:03:54.240 --> 00:03:58.720
+just facilitating trades between two separate&nbsp;
+parties who are agreeing on a financial contract,&nbsp;&nbsp;
+
+00:03:58.720 --> 00:04:02.880
+they are regulated by the Commodity Futures&nbsp;
+Trading Commission, assuming they are regulated&nbsp;&nbsp;
+
+00:04:02.880 --> 00:04:08.640
+at all. These bets are classified as just buying&nbsp;
+financial derivatives. So, the regulations and&nbsp;&nbsp;
+
+00:04:08.640 --> 00:04:14.000
+even age limits are not as high as if they were&nbsp;
+overseen by a state gaming board. Coffeezilla has&nbsp;&nbsp;
+
+00:04:14.000 --> 00:04:18.320
+done a series of great videos on the absurdity of&nbsp;
+how these platforms get around laws that should&nbsp;&nbsp;
+
+00:04:18.320 --> 00:04:22.320
+obviously affect them. So, I will leave a link&nbsp;
+to that below if you haven't already seen them&nbsp;&nbsp;
+
+00:04:22.320 --> 00:04:26.400
+already because I'm sure at this point with the&nbsp;
+amount of gambling or gambling adjacent ads you&nbsp;&nbsp;
+
+00:04:26.400 --> 00:04:32.000
+have had blasted into your prefrontal cortex, none&nbsp;
+of this is all that surprising to you anymore. But&nbsp;&nbsp;
+
+00:04:32.000 --> 00:04:36.480
+the slightly less obvious thing that the business&nbsp;
+model of the bet on everything platforms has&nbsp;&nbsp;
+
+00:04:36.480 --> 00:04:40.800
+allowed them to do is to open up their back door&nbsp;
+to hedge funds who can turn this whole thing into&nbsp;&nbsp;
+
+00:04:40.800 --> 00:04:47.280
+their own protected hunting range. And it should&nbsp;
+probably go without saying, but you are the prey.&nbsp;&nbsp;
+
+00:04:47.280 --> 00:04:51.200
+So, it's time to learn how money works to find&nbsp;
+out how the real money behind these platforms&nbsp;&nbsp;
+
+00:04:51.200 --> 00:04:56.880
+is really getting made. This video is sponsored&nbsp;
+by ODU. ODU is a complete business management&nbsp;&nbsp;
+
+00:04:56.880 --> 00:05:02.160
+platform that brings sales, CRM, accounting,&nbsp;
+inventory, manufacturing, and a ton of other tools&nbsp;&nbsp;
+
+00:05:02.160 --> 00:05:07.760
+inside one connected system. What stands out is&nbsp;
+how easily everything works together. You pick the&nbsp;&nbsp;
+
+00:05:07.760 --> 00:05:12.640
+apps you want, and they sync right away. The CRM&nbsp;
+gives you predictive lead scoring. The inventory&nbsp;&nbsp;
+
+00:05:12.640 --> 00:05:17.280
+and manufacturing tools track everything in real&nbsp;
+time and the whole setup keeps your operations&nbsp;&nbsp;
+
+00:05:17.280 --> 00:05:22.640
+aligned without feeling overwhelming. We have been&nbsp;
+using ODO ourselves for both compounded daily and&nbsp;&nbsp;
+
+00:05:22.640 --> 00:05:28.080
+the how many works library and it has simplified&nbsp;
+a lot. Instead of juggling different services,&nbsp;&nbsp;
+
+00:05:28.080 --> 00:05:33.440
+all our subscriber management, content updates,&nbsp;
+and workflow tasks sit in one dashboard which&nbsp;&nbsp;
+
+00:05:33.440 --> 00:05:38.720
+makes the day-to-day so much smoother. It is&nbsp;
+also very easy to learn. sending invoices,&nbsp;&nbsp;
+
+00:05:38.720 --> 00:05:43.440
+planning production, checking inventory, starting&nbsp;
+new projects, customizing the interface, all of it&nbsp;&nbsp;
+
+00:05:43.440 --> 00:05:48.000
+feels straightforward and organized. If you want&nbsp;
+to see how ODU can streamline your own business,&nbsp;&nbsp;
+
+00:05:48.000 --> 00:05:53.040
+use the link in the description to try it with&nbsp;
+a 15-day free trial or keep any single app free&nbsp;&nbsp;
+
+00:05:53.040 --> 00:05:57.760
+for life with no credit card required. One&nbsp;
+of the other less obvious benefits to the&nbsp;&nbsp;
+
+00:05:57.760 --> 00:06:02.240
+prediction market business model is that since&nbsp;
+these businesses don't take on any of the bets&nbsp;&nbsp;
+
+00:06:02.240 --> 00:06:07.280
+themselves, the amount of money they need to start&nbsp;
+these businesses is far lower. Even under the&nbsp;&nbsp;
+
+00:06:07.280 --> 00:06:12.320
+most accommodating state gaming boards, regular&nbsp;
+casinos or bookmakers are legally required to have&nbsp;&nbsp;
+
+00:06:12.320 --> 00:06:17.760
+enough cash in reserve to cover all bets and cash&nbsp;
+withdrawals at any given time. For big operations,&nbsp;&nbsp;
+
+00:06:17.760 --> 00:06:22.160
+this can be billions of dollars, which is a&nbsp;
+significant barrier to entry for any startup that&nbsp;&nbsp;
+
+00:06:22.160 --> 00:06:27.760
+wants to disrupt the gambling, sorry, prediction&nbsp;
+market. The prediction market model means that&nbsp;&nbsp;
+
+00:06:27.760 --> 00:06:32.640
+people are betting against each other, which means&nbsp;
+the business itself can directly be liable for any&nbsp;&nbsp;
+
+00:06:32.640 --> 00:06:37.440
+payouts. Now, this has made it a lot easier for&nbsp;
+every app in your phone to launch their own micro&nbsp;&nbsp;
+
+00:06:37.440 --> 00:06:44.080
+casino. But it does present another problem. For&nbsp;
+people to uh trade predictions, they need someone&nbsp;&nbsp;
+
+00:06:44.080 --> 00:06:49.280
+to trade against. And nobody is going to put up&nbsp;
+money on a platform to trade against someone else&nbsp;&nbsp;
+
+00:06:49.280 --> 00:06:54.080
+if there is nobody there in the first place. Even&nbsp;
+the big established incumbents often struggle for&nbsp;&nbsp;
+
+00:06:54.080 --> 00:06:58.320
+liquidity across the thousands of potential&nbsp;
+markets they host every single day. So, the&nbsp;&nbsp;
+
+00:06:58.320 --> 00:07:04.240
+solution is a market maker. In regular investment&nbsp;
+markets, a market maker will offer to both sell&nbsp;&nbsp;
+
+00:07:04.240 --> 00:07:09.120
+and buy a given security at a slightly offset&nbsp;
+price to make a little bit of money on the spread.&nbsp;&nbsp;
+
+00:07:09.120 --> 00:07:13.680
+They are essentially scalping cash off regular&nbsp;
+investors, but they are still seen as a welcome&nbsp;&nbsp;
+
+00:07:13.680 --> 00:07:17.920
+participant in the process because it means if you&nbsp;
+ever want to buy or sell a stock, you will almost&nbsp;&nbsp;
+
+00:07:17.920 --> 00:07:23.200
+always have a buyer or a seller there to instantly&nbsp;
+buy or sell to. In the most basic terms, they are&nbsp;&nbsp;
+
+00:07:23.200 --> 00:07:28.080
+the people that stand around in the Grand Exchange&nbsp;
+all day flipping items for a small markup. In real&nbsp;&nbsp;
+
+00:07:28.080 --> 00:07:32.640
+financial markets, this job is a little bit more&nbsp;
+complicated because they are not only offering&nbsp;&nbsp;
+
+00:07:32.640 --> 00:07:37.520
+bids and offers for regular stocks, but also to a&nbsp;
+wide array of derivatives like options and futures&nbsp;&nbsp;
+
+00:07:37.520 --> 00:07:42.560
+that can change very quickly and unpredictably.&nbsp;
+Today, firms like Citadel Securities and Gain&nbsp;&nbsp;
+
+00:07:42.560 --> 00:07:47.520
+Street derive a large portion of their revenue&nbsp;
+from marketmaking and the significant rise in uh&nbsp;&nbsp;
+
+00:07:47.520 --> 00:07:53.520
+let's call it undisiplined retail speculation has&nbsp;
+been one of their all-time biggest opportunities.&nbsp;&nbsp;
+
+00:07:53.520 --> 00:07:58.160
+Highly risky financial instruments like zero&nbsp;
+data expiry option contracts can generate huge&nbsp;&nbsp;
+
+00:07:58.160 --> 00:08:03.040
+returns. But they also present enormous risk.&nbsp;
+Making a market for these kinds of financial&nbsp;&nbsp;
+
+00:08:03.040 --> 00:08:07.680
+derivatives has allowed the quantitative analysts&nbsp;
+at these firms to systematically extract value out&nbsp;&nbsp;
+
+00:08:07.680 --> 00:08:12.560
+of people who are effectively just gambling. The&nbsp;
+more reckless their counterparty is, the easier it&nbsp;&nbsp;
+
+00:08:12.560 --> 00:08:17.520
+is for their algorithms to create markets where&nbsp;
+if it's heads, they win and if it's tails, they&nbsp;&nbsp;
+
+00:08:17.520 --> 00:08:22.160
+also win. prediction markets take the reckless&nbsp;
+behavior of these retail traders and completely&nbsp;&nbsp;
+
+00:08:22.160 --> 00:08:27.440
+get rid of the pretense that this is even in any&nbsp;
+way something that could be considered investing.&nbsp;&nbsp;
+
+00:08:27.440 --> 00:08:33.520
+Unsurprisingly, major hedge funds have jumped&nbsp;
+in to serve these markets. In their extensive&nbsp;&nbsp;
+
+00:08:33.520 --> 00:08:37.840
+advertising, companies like Khi and Poly Market&nbsp;
+would love to make you think that you are betting&nbsp;&nbsp;
+
+00:08:37.840 --> 00:08:42.720
+against some other Joe Sixpack who just happens&nbsp;
+to have a different opinion to you. In reality&nbsp;&nbsp;
+
+00:08:42.720 --> 00:08:48.160
+and in the best case scenario, you're betting&nbsp;
+against this guy or more often than not, you're&nbsp;&nbsp;
+
+00:08:48.160 --> 00:08:53.360
+betting against, sorry, trading against someone&nbsp;
+with inside information. Now, at the moment,&nbsp;&nbsp;
+
+00:08:53.360 --> 00:08:58.000
+these platforms are actually so desperate to scale&nbsp;
+as quickly as possible that behind the scenes,&nbsp;&nbsp;
+
+00:08:58.000 --> 00:09:02.240
+they are offering direct incentives to firms who&nbsp;
+can provide them with liquidity in as many markets&nbsp;&nbsp;
+
+00:09:02.240 --> 00:09:07.120
+as possible. Other prediction market facilitators&nbsp;
+like Crypto.com have taken it one step further&nbsp;&nbsp;
+
+00:09:07.120 --> 00:09:12.080
+and set up internal marketmaking teams to trade&nbsp;
+directly against their own customers, which might&nbsp;&nbsp;
+
+00:09:12.080 --> 00:09:16.080
+make you think, hang on, doesn't that mean they&nbsp;
+have gone all the way back around and become a&nbsp;&nbsp;
+
+00:09:16.080 --> 00:09:22.480
+bookmaker again? The business's official answer to&nbsp;
+that question is, don't worry about it. It's not&nbsp;&nbsp;
+
+00:09:22.480 --> 00:09:28.480
+great. But it gets worse. Around 5 years ago, you&nbsp;
+may have remembered the controversy surrounding&nbsp;&nbsp;
+
+00:09:28.480 --> 00:09:32.800
+the practice of payment for order flow. A firm&nbsp;
+like a big hedge fund would pay a broker like&nbsp;&nbsp;
+
+00:09:32.800 --> 00:09:37.200
+Robin Hood a fee and in return they would get to&nbsp;
+be the first in line to facilitate any customer&nbsp;&nbsp;
+
+00:09:37.200 --> 00:09:42.320
+trades if and when they were made. The same kind&nbsp;
+of process doesn't directly translate to these&nbsp;&nbsp;
+
+00:09:42.320 --> 00:09:47.920
+markets. But the preferential treatment can and&nbsp;
+does. All of these exchanges have back-end trading&nbsp;&nbsp;
+
+00:09:47.920 --> 00:09:52.960
+interfaces with a range of features that are not&nbsp;
+available to regular users like broad market data,&nbsp;&nbsp;
+
+00:09:52.960 --> 00:09:58.480
+low latency connectivity, bulk order management,&nbsp;
+drop copy, and IP whitelisting. Naturally,&nbsp;&nbsp;
+
+00:09:58.480 --> 00:10:02.800
+these programs are only available to institutional&nbsp;
+partners, although you are technically welcome&nbsp;&nbsp;
+
+00:10:02.800 --> 00:10:07.840
+to ask for access to them. In regular investment&nbsp;
+market exchanges like the NASDAQ and the New York&nbsp;&nbsp;
+
+00:10:07.840 --> 00:10:12.000
+Stock Exchange, they have actually tried really&nbsp;
+hard to curb the advantages that big hedge funds&nbsp;&nbsp;
+
+00:10:12.000 --> 00:10:16.880
+can gain through tricks like highfrequency trading&nbsp;
+and darkpool market. They have done this because&nbsp;&nbsp;
+
+00:10:16.880 --> 00:10:21.760
+if a market becomes too unfair, then regular&nbsp;
+investors are not going to participate in it.&nbsp;&nbsp;
+
+00:10:21.760 --> 00:10:26.240
+These prediction exchanges have gone the opposite&nbsp;
+way though and have basically created a perfect&nbsp;&nbsp;
+
+00:10:26.240 --> 00:10:31.120
+playground for sophisticated market makers&nbsp;
+to profit off regular traders. Now you might&nbsp;&nbsp;
+
+00:10:31.120 --> 00:10:36.080
+be thinking, who cares? Most people opening up&nbsp;
+culture or poly market are happy to acknowledge&nbsp;&nbsp;
+
+00:10:36.080 --> 00:10:41.760
+what the regulators aren't. This is just gambling.&nbsp;
+Nobody goes into it actually expecting to make&nbsp;&nbsp;
+
+00:10:41.760 --> 00:10:48.240
+money, right? Well, this should be true. But the&nbsp;
+underhanded way that money is being extracted out&nbsp;&nbsp;
+
+00:10:48.240 --> 00:10:53.360
+of these markets separate from firms themselves&nbsp;
+is going to make them even harder to regulate and&nbsp;&nbsp;
+
+00:10:53.360 --> 00:10:59.120
+even more lucrative to push onto as many customers&nbsp;
+as possible. I hope in whatever way it can,&nbsp;&nbsp;
+
+00:10:59.120 --> 00:11:04.320
+this little video helps to expose the way that&nbsp;
+this industry is really cashing in on desperate&nbsp;&nbsp;
+
+00:11:04.320 --> 00:11:09.440
+people. Now, if you want to see how bad this could&nbsp;
+all really get if we let it go on for long enough,&nbsp;&nbsp;
+
+00:11:09.440 --> 00:11:14.080
+go and watch this video next to see how Australia&nbsp;
+became the gambling capital of the world.&nbsp;&nbsp;
+
+00:11:14.080 --> 00:11:18.160
+I want to end this video by saying thanks to&nbsp;
+all of you for supporting my team and I this&nbsp;&nbsp;
+
+00:11:18.160 --> 00:11:23.840
+year by watching our videos. We will see you&nbsp;
+in 2026 to keep on learning how money works.
+

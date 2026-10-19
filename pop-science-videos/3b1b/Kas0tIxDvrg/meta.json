@@ -1,0 +1,459 @@
+{
+  "id": "Kas0tIxDvrg",
+  "title": "Exponential growth and epidemics",
+  "webpage_url": "https://www.youtube.com/watch?v=Kas0tIxDvrg",
+  "thumbnail": "https://i.ytimg.com/vi/Kas0tIxDvrg/maxresdefault.jpg",
+  "description": "A primer on exponential and logistic growth\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: http://3b1b.co/covid-thanks\nHome page: https://www.3blue1brown.com\r\n\nExcellent visualization of this kind of growth from Minutephysics and Aatish Bhatia:\nhttps://www.youtube.com/watch?v=54XLXg4fYsc\n\nData source: https://www.worldometers.info/coronavirus/coronavirus-cases/#case-tot-outchina\n\nSome have (quite rightfully) commented on how you shouldn't look at the R^2 of linear regressions on cumulative data since even if the changes from one day to the next are completely random, the totals they add up to wouldn't be independent of each other.  Since the derivative of an exponential should also be an exponential, we could instead run the same test on the logarithms of the differences from day to day, which in this case gives R^2 = 0.91.\n\nWhile this video uses COVID-19 as a motivating example, the main goal is simply a math lesson on exponentials and logistic curves.  If you're looking for a video more focused on COVID-19 itself, I'd recommend taking a look at this one from Osmosis: https://youtu.be/cFB_C2ieW5I\n\nExtrapolation xkcd: https://xkcd.com/605/\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\r\n\r\nThese animations are largely made using manim, a scrappy open source python library:  https://github.com/3b1b/manim\r\n\r\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and it has many other quirks you might expect in a library someone wrote with only their own use in mind.\r\n\r\nMusic by Vincent Rubinetti.\r\nDownload the music on Bandcamp:\r\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\r\n\r\nStream the music on Spotify:\r\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\r\n\r\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\r\n\r\n------------------\r\n\r\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\r\n\r\nVarious social media stuffs:\r\nWebsite: https://www.3blue1brown.com\r\nTwitter: https://twitter.com/3blue1brown\r\nReddit: https://www.reddit.com/r/3blue1brown\r\nInstagram: https://www.instagram.com/3blue1brown_animations/\r\nPatreon: https://patreon.com/3blue1brown\r\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 536,
+  "upload_date": "20200308",
+  "view_count": 6046721,
+  "like_count": 167487,
+  "comment_count": 6000,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 60
+    },
+    {
+      "start_time": 60,
+      "title": "Viruses",
+      "end_time": 112
+    },
+    {
+      "start_time": 112,
+      "title": "logarithmic scale",
+      "end_time": 287
+    },
+    {
+      "start_time": 287,
+      "title": "Logistic Curve",
+      "end_time": 341
+    },
+    {
+      "start_time": 341,
+      "title": "Growth Factor",
+      "end_time": 408
+    },
+    {
+      "start_time": 408,
+      "title": "Fractal Pattern",
+      "end_time": 536
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "ca",
+      "name": "Catalan"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (China)"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "Chinese (Traditional)"
+    },
+    {
+      "code": "zh-TW",
+      "name": "Chinese (Taiwan)"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fi",
+      "name": "Finnish"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "no",
+      "name": "Norwegian"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-PT",
+      "name": "Portuguese (Portugal)"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "sr",
+      "name": "Serbian"
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "es-419",
+      "name": "Spanish (Latin America)"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "bg",
+      "name": "bg"
+    },
+    {
+      "code": "ca",
+      "name": "ca"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "zh-CN",
+      "name": "zh-CN"
+    },
+    {
+      "code": "zh-Hant",
+      "name": "zh-Hant"
+    },
+    {
+      "code": "zh-TW",
+      "name": "zh-TW"
+    },
+    {
+      "code": "cs",
+      "name": "cs"
+    },
+    {
+      "code": "nl",
+      "name": "nl"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fi",
+      "name": "fi"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "el",
+      "name": "el"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "no",
+      "name": "no"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pl",
+      "name": "pl"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "pt-PT",
+      "name": "pt-PT"
+    },
+    {
+      "code": "ro",
+      "name": "ro"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "sr",
+      "name": "sr"
+    },
+    {
+      "code": "sl",
+      "name": "sl"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "es-419",
+      "name": "es-419"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=Kas0tIxDvrg",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:45:01.813Z",
+  "downloadedComments": 0
+}

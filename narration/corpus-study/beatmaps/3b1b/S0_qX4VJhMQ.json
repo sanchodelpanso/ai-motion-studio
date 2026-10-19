@@ -1,0 +1,171 @@
+{
+ "id": "S0_qX4VJhMQ",
+ "channel": "3b1b",
+ "title": "Derivative formulas through geometry | Chapter 3, Essence of calculus",
+ "premise": "Standard derivative formulas are not arbitrary symbolic rules to memorize, but direct geometric consequences of nudging a quantity by a tiny amount and ignoring negligible higher-order changes.",
+ "central_question": "Why do the formulas for derivatives like the power rule and the derivative of sine actually work geometrically, rather than just being rules to memorize?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator explains why calculus students spend so much time differentiating abstract functions—because they form the vocabulary for modeling real-world change—while warning that treating this process as rote rule-memorization obscures the core idea of tiny changes.",
+  "seconds_to_central_question": 72,
+  "why_it_works": "It validates a common student frustration (why am I memorizing all these abstract formulas?) and promises an intuitive, visual way out of rote memorization."
+ },
+ "beats": [
+  {
+   "start": "00:12",
+   "role": "hook",
+   "summary": "Explains why computing derivatives of pure functions matters for modeling the real world, while warning against reducing calculus to blind rule memorization.",
+   "technique": "Addresses the viewer's unspoken frustration about school math before promising a visual, intuitive alternative."
+  },
+  {
+   "start": "01:24",
+   "role": "setup",
+   "summary": "Poses the problem of finding the derivative of f(x) = x^2 by first examining the slope of its graph at various points.",
+   "technique": "Starts with the familiar graphical view (tangent slopes) to build qualitative intuition before exposing its limitations for finding an exact formula."
+  },
+  {
+   "start": "02:25",
+   "role": "mechanism",
+   "summary": "Pivots from the graph of x^2 to a literal square of side length x, expanding it by dx to reveal two thin rectangles of area x·dx and a tiny corner square of area dx^2.",
+   "technique": "Translates an algebraic expression into a literal geometric shape and plugs in concrete numbers (x=3, dx=0.01) to make relative magnitudes obvious."
+  },
+  {
+   "start": "03:29",
+   "role": "intuition",
+   "summary": "Explains why the corner square of area dx^2 can be safely ignored, establishing the core principle that a tiny change squared is negligible.",
+   "technique": "Acknowledges visual exaggeration in the diagram ('drawing dx with a fair bit of width') so the viewer doesn't trust the pixel proportions over the math."
+  },
+  {
+   "start": "04:41",
+   "role": "mechanism",
+   "summary": "Extends the geometric method to f(x) = x^3 by expanding a literal cube by dx, showing that almost all new volume comes from three square faces of volume x^2·dx.",
+   "technique": "Scales the exact same spatial logic up one dimension to reinforce the pattern and build confidence in the method."
+  },
+  {
+   "start": "06:20",
+   "role": "payoff",
+   "summary": "Connects the 3x^2 result back to the slope of the x^3 graph, emphasizing that the graph shows qualitative shape while the literal geometry yields the exact formula.",
+   "technique": "Contrasts the two representations (graph vs. literal geometry) to clarify what each mental model is actually good for."
+  },
+  {
+   "start": "06:54",
+   "role": "generalization",
+   "summary": "Introduces the general power rule (nx^(n-1)) and explains why it holds in higher dimensions by expanding (x + dx)^n and keeping only terms with a single dx.",
+   "technique": "Uses the geometric intuition built in 2D and 3D as a bridge to make sense of algebraic expansion in n dimensions."
+  },
+  {
+   "start": "10:07",
+   "role": "analogy",
+   "summary": "Tackles f(x) = 1/x by imagining a 2D puddle of water with constant area 1, where nudging the width by dx forces the height to drop so lost top area equals gained side area.",
+   "technique": "Reframes a fraction as a physical conservation puzzle and deliberately withholds the final algebraic step as a 'pause and ponder' exercise for the viewer."
+  },
+  {
+   "start": "12:36",
+   "role": "setup",
+   "summary": "Introduces the sine function via walking along a unit circle and traces the slope of the resulting wave graph to guess that its derivative looks like cosine.",
+   "technique": "Uses visual pattern-matching on the graph to generate a plausible guess, then immediately questions whether the match is exact or just a coincidence."
+  },
+  {
+   "start": "14:20",
+   "role": "question",
+   "summary": "Challenges the graphical guess by asking why the derivative of sine is genuinely cosine and not just some other wave-like function with matching peaks and valleys.",
+   "technique": "Destabilizes a familiar fact the viewer already accepts, creating a curiosity gap around proving exactness rather than just similarity."
+  },
+  {
+   "start": "14:52",
+   "role": "reveal",
+   "summary": "Zooms into a tiny step dθ along the unit circle's circumference, forming a microscopic right triangle similar to the main radius triangle, proving that d(sin θ)/dθ is adjacent over hypotenuse, or cos θ.",
+   "technique": "Uses local linearity (zooming in until the curve looks straight) to turn a calculus rate-of-change question into basic right-triangle trigonometry."
+  },
+  {
+   "start": "16:30",
+   "role": "outro",
+   "summary": "Summarizes the dual approach—graphs for qualitative feel, literal geometry for exact formulas—challenges the viewer to try cosine on their own, and previews combinations of functions.",
+   "technique": "Leaves the viewer with an immediate parallel problem to test their understanding while teasing the next installment."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do you get the exact formula 2x for the derivative of x^2 if looking at the tangent slope on a graph only gives a rough qualitative feel? (Planted at 01:40, paid off at 04:02)",
+  "How does the geometric picture of squares and cubes generalize to x^n when we can't visualize 4 or 5 spatial dimensions? (Planted at 07:45, paid off at 09:14)",
+  "What is the exact algebraic expression for the derivative of 1/x using the squished-puddle geometry? (Planted at 11:34, intentionally left open at 12:04 for the viewer to solve)",
+  "How do we know the derivative of sin(θ) is *exact* cos(θ) rather than some other wave function that merely shares the same peaks and zeroes? (Planted at 14:20, paid off at 16:10)"
+ ],
+ "analogies": [
+  {
+   "concept": "f(x) = x^2 and f(x) = x^3",
+   "analogy": "Literal expanding square of side length x and cube of side length x",
+   "how_it_is_used": "Introduced after briefly showing the standard coordinate graph, used as the primary engine to derive the exact formulas, and later referenced as a scaffold for understanding the n-dimensional binomial expansion."
+  },
+  {
+   "concept": "f(x) = 1/x",
+   "analogy": "A two-dimensional rectangular puddle of water with fixed area 1 that squishes down when stretched horizontally",
+   "how_it_is_used": "Introduced right after showing the blind symbolic power-rule shortcut, turning an abstract reciprocal into a physical conservation-of-area problem."
+  },
+  {
+   "concept": "sin(θ) and dθ",
+   "analogy": "Walking a distance θ along the perimeter of a unit circle and taking a tiny step dθ forward",
+   "how_it_is_used": "Introduced before graphing the sine wave, then returned to when the graph proves insufficient for an exact proof."
+  }
+ ],
+ "misconceptions": [
+  "Thinking that looking at the slope of a function's graph is the best way to find its exact derivative formula—confronted repeatedly by showing that graphs only give qualitative shape, whereas the literal meaning of the function gives the exact formula.",
+  "Believing that a wave with the same zeroes and peaks as cosine must automatically be cosine—confronted at 14:20 by pointing out that infinitely many different functions share those qualitative features.",
+  "Treating the drawn width of dx on screen as its true scale—addressed at 03:40 by reminding the viewer that dx is only drawn thick for visibility and is conceptually minuscule."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Graph for feel, geometry for precision",
+   "how": "For both polynomials and sine, he first traces tangent slopes on a graph to build a rough intuition, points out that graphs can't prove the exact formula, and then switches to a literal geometric representation for the exact derivation."
+  },
+  {
+   "move": "Concrete number sanity check",
+   "how": "Right after introducing symbolic areas like 2·x·dx and dx^2, he plugs in x = 3 and dx = 0.01 (comparing 0.06 to 0.0001) so the viewer immediately feels why the squared term is negligible."
+  },
+  {
+   "move": "Diagram honesty disclaimer",
+   "how": "Explicitly tells the viewer that dx is drawn wide on screen only so they can see it, preventing visual confusion about why the corner square is called negligible."
+  },
+  {
+   "move": "Spoil the result, problematize the 'why'",
+   "how": "Freely admits that the derivative of sin(θ) is cos(θ) ('spoiler alert'), then makes the viewer curious by questioning how we know it isn't just a lookalike function."
+  },
+  {
+   "move": "Withheld final step ('Pause and ponder')",
+   "how": "Sets up the entire geometric model for 1/x (the constant-area puddle), walks right up to the final ratio, and then stops so the viewer gets the satisfaction of finishing the proof."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' and 'you' partnered into 'we' ('let's start', 'what if I asked you', 'imagine yourself')",
+  "tone": "Warm, patient, intellectually playful, and anti-dogmatic",
+  "sentence_style": "Medium-to-long flowing conversational sentences with natural spoken clauses, punctuated by short questions and occasional single-term answers ('dF.')",
+  "humor": "Light, gentle self-awareness about math culture ('known in the business as the power rule', 'we all quickly just get jaded')",
+  "signature_habits": [
+   "Referring to infinitesimal changes affectionately as 'tiny nudges'",
+   "Inviting the viewer to 'pause and ponder' rather than spoon-feeding every algebraic step",
+   "Using physical verbs for symbolic actions, like an exponent 'hopping down in front'",
+   "Contrasting 'blindly' applying formulas with pausing to appreciate 'geometric delights'"
+  ]
+ },
+ "visual_dependence": "high; the narration constantly points to on-screen geometry using deictic phrases ('what I have here in yellow', 'these two thin rectangles', 'this little angle right here') and relies on animations of shapes expanding and zooming in on curves.",
+ "numbers_and_evidence": "Uses concrete test numbers (like x = 3, x = 5, dx = 0.01, θ = 0.8) to anchor abstract variables and demonstrate orders of magnitude; relies entirely on visual-geometric deduction rather than external citations or data.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Synthesizes the video's dual framework (graphs for rough shape, literal geometry for exact formulas), leaves a parallel challenge (derivative of cosine), and previews how the next episode will apply the same geometric lens to sums, products, and compositions."
+ },
+ "transferable_lessons": [
+  "Separate qualitative intuition from exact proof: use one visual representation (like a graph) to let the audience guess the rough behavior, then switch to a deeper structural representation to prove the exact formula.",
+  "When a result is already famous or obvious from pattern-matching, spoil the answer early and shift the suspense to 'Why is it *precisely* this and not merely something similar?'",
+  "Whenever a diagram must exaggerate a tiny quantity to make it visible on screen, explicitly call out the exaggeration so the viewer doesn't let the visual proportions contradict the conceptual argument.",
+  "Immediately follow an abstract algebraic expression (like 2·x·dx vs. dx^2) with a quick concrete numerical plug-in (like x = 3, dx = 0.01) so the audience viscerally feels the difference in scale.",
+  "Once you have fully built a mental model for a third or fourth example, stop one step short of the final answer and invite the viewer to complete the last bridge themselves."
+ ],
+ "weaknesses": [
+  "The n-dimensional algebraic expansion of (x + dx)^n from 07:58 to 09:30 loses the concrete spatial intuitiveness of the square and cube, relying heavily on verbal descriptions of parenthetical terms.",
+  "Abandoning the 1/x puddle derivation right at the finish line (12:04) may frustrate viewers who struggle to translate 'area lost on top equals area gained on the side' into -1/x^2 without seeing the algebra worked out once."
+ ],
+ "key_lines": [
+  "tiny nudges are at the heart of derivatives.",
+  "a tiny change squared is a negligible change.",
+  "aren't you a little curious about why it's precisely cosine of theta?"
+ ]
+}

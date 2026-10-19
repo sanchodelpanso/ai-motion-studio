@@ -1,0 +1,2237 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.210 --> 00:00:03.750
+- Imagine you are an astronaut
+out drifting in deep space
+
+00:00:03.750 --> 00:00:07.020
+when you throw a rock as hard as you can.
+
+00:00:07.020 --> 00:00:09.270
+What's gonna happen to that rock?
+
+00:00:09.270 --> 00:00:11.130
+Well, you would think
+that it would continue
+
+00:00:11.130 --> 00:00:13.560
+with constant velocity in a straight line.
+
+00:00:13.560 --> 00:00:15.840
+That's just Newton's first law.
+
+00:00:15.840 --> 00:00:20.550
+But what actually happens
+is it eventually slows down
+
+00:00:20.550 --> 00:00:22.650
+and stops.
+
+00:00:22.650 --> 00:00:24.360
+So why does this happen?
+
+00:00:24.360 --> 00:00:26.494
+Where did all the rock's energy go?
+
+00:00:26.494 --> 00:00:27.900
+(pensive orchestral music)
+
+00:00:27.900 --> 00:00:29.250
+At the turn of the 20th century,
+
+00:00:29.250 --> 00:00:31.110
+the problem of energy conservation
+
+00:00:31.110 --> 00:00:33.690
+baffled some of the greatest minds,
+
+00:00:33.690 --> 00:00:35.760
+including Albert Einstein.
+
+00:00:35.760 --> 00:00:38.193
+Einstein came up with a possible solution,
+
+00:00:39.240 --> 00:00:42.060
+but then a little-known
+unpaid mathematician
+
+00:00:42.060 --> 00:00:45.360
+named Emmy Noether proved he was wrong.
+
+00:00:45.360 --> 00:00:46.380
+And in doing so,
+
+00:00:46.380 --> 00:00:48.780
+she created a whole new
+paradigm for physics,
+
+00:00:48.780 --> 00:00:51.300
+one that underlies all of particle physics
+
+00:00:51.300 --> 00:00:54.183
+and explains why anything is conserved.
+
+00:00:55.918 --> 00:00:57.540
+(gentle inquisitive music)
+
+00:00:57.540 --> 00:01:01.260
+It all started in 1915 at
+the University of Gottingen,
+
+00:01:01.260 --> 00:01:03.390
+where Einstein was giving six lectures
+
+00:01:03.390 --> 00:01:05.310
+on his new theory of gravity.
+
+00:01:05.310 --> 00:01:08.373
+What would become the
+general theory of relativity.
+
+00:01:09.210 --> 00:01:11.280
+The lectures were well received,
+
+00:01:11.280 --> 00:01:14.070
+but Einstein hadn't yet
+settled on the final form
+
+00:01:14.070 --> 00:01:15.570
+of the field equations.
+
+00:01:15.570 --> 00:01:17.130
+One problem he was facing
+
+00:01:17.130 --> 00:01:20.100
+was how to show that
+total energy was conserved
+
+00:01:20.100 --> 00:01:21.570
+in his new theory.
+
+00:01:21.570 --> 00:01:23.850
+- And this is the whole
+beginning of this story, right?
+
+00:01:23.850 --> 00:01:25.740
+Classically, they thought
+they had this understanding
+
+00:01:25.740 --> 00:01:28.440
+of what the energy of the
+gravitational field was.
+
+00:01:28.440 --> 00:01:29.940
+All of a sudden with these new equations,
+
+00:01:29.940 --> 00:01:31.530
+they go, "Where is it?
+
+00:01:31.530 --> 00:01:33.210
+You know, is it in the curvature?
+
+00:01:33.210 --> 00:01:35.460
+You know, is it in the
+stress-energy tensor?
+
+00:01:35.460 --> 00:01:38.790
+Where's the term that we're looking for?"
+
+00:01:38.790 --> 00:01:40.350
+- [Derek] Einstein
+suggested that the principle
+
+00:01:40.350 --> 00:01:41.580
+of conservation of energy,
+
+00:01:41.580 --> 00:01:43.770
+long established as a bedrock of physics,
+
+00:01:43.770 --> 00:01:45.360
+might hold the key to working out
+
+00:01:45.360 --> 00:01:47.460
+the correct field equations.
+
+00:01:47.460 --> 00:01:49.290
+In the audience, legendary mathematician
+
+00:01:49.290 --> 00:01:51.780
+David Hilbert was intrigued.
+
+00:01:51.780 --> 00:01:54.510
+So he started to look for the
+energy conservation equations
+
+00:01:54.510 --> 00:01:57.630
+in Einstein's new theory,
+but the best he could find
+
+00:01:57.630 --> 00:02:01.380
+was a set of equations known
+as the Bianchi identities.
+
+00:02:01.380 --> 00:02:03.360
+They showed that energy was conserved,
+
+00:02:03.360 --> 00:02:06.450
+but only in a completely empty universe.
+
+00:02:06.450 --> 00:02:10.893
+So for one like ours filled
+with stuff, they seemed useless.
+
+00:02:11.820 --> 00:02:13.173
+Hilbert was stumped.
+
+00:02:14.400 --> 00:02:17.640
+- Fortunately, he knew just
+the person for the job.
+
+00:02:17.640 --> 00:02:20.851
+His new assistant, Emmy Noether.
+
+00:02:20.851 --> 00:02:21.870
+(light thoughtful music)
+
+00:02:21.870 --> 00:02:23.640
+- [Derek] From an early
+age, Noether had dreamed
+
+00:02:23.640 --> 00:02:25.530
+of following the footsteps of her father,
+
+00:02:25.530 --> 00:02:28.290
+a mathematics professor at
+the University of Erlangen.
+
+00:02:28.290 --> 00:02:29.490
+She got special permission
+
+00:02:29.490 --> 00:02:31.710
+to attend lectures at the university,
+
+00:02:31.710 --> 00:02:35.100
+but they refused to admit
+her as an official student.
+
+00:02:35.100 --> 00:02:36.870
+The Erlangen Academic Senate
+
+00:02:36.870 --> 00:02:38.677
+held that the admission of women
+
+00:02:38.677 --> 00:02:41.721
+"would overthrow all academic order."
+
+00:02:41.721 --> 00:02:42.554
+(lively orchestral music)
+
+00:02:42.554 --> 00:02:46.770
+So in 1903, she spent a
+semester at Gottingen instead.
+
+00:02:46.770 --> 00:02:50.610
+There she learned about a
+new way to approach geometry
+
+00:02:50.610 --> 00:02:51.811
+using symmetry.
+
+00:02:51.811 --> 00:02:54.690
+(gentle thoughtful music)
+
+00:02:54.690 --> 00:02:57.090
+Symmetry is one of those
+ideas that's easy to recognize
+
+00:02:57.090 --> 00:02:58.503
+but harder to describe.
+
+00:02:59.550 --> 00:03:02.670
+- If I align a mirror on
+this triangle like so,
+
+00:03:02.670 --> 00:03:05.370
+then it looks the same
+as without the mirror,
+
+00:03:05.370 --> 00:03:08.370
+and that's because this
+is an axis of symmetry.
+
+00:03:08.370 --> 00:03:10.260
+The reflections about this axis
+
+00:03:10.260 --> 00:03:12.090
+leave the triangle unchanged.
+
+00:03:12.090 --> 00:03:14.940
+And the same thing happens
+if I put the mirror like this
+
+00:03:14.940 --> 00:03:17.910
+or if I orient the mirror like this.
+
+00:03:17.910 --> 00:03:20.883
+So this triangle has
+three axes of symmetry.
+
+00:03:22.200 --> 00:03:25.410
+Now, mathematicians generalize
+the idea of symmetry further
+
+00:03:25.410 --> 00:03:27.150
+to be any action you can take
+
+00:03:27.150 --> 00:03:29.610
+that leaves an object unchanged.
+
+00:03:29.610 --> 00:03:32.820
+So something else I could do
+is I could rotate this triangle
+
+00:03:32.820 --> 00:03:37.230
+by 120 degrees or by 240 degrees
+
+00:03:37.230 --> 00:03:39.960
+or by 360 degrees.
+
+00:03:39.960 --> 00:03:41.820
+Together, these six actions
+
+00:03:41.820 --> 00:03:45.180
+capture all the symmetries
+of the equilateral triangle.
+
+00:03:45.180 --> 00:03:48.180
+- [Derek] But you can also
+have more abstract symmetries,
+
+00:03:48.180 --> 00:03:50.940
+for example, with a mathematical function.
+
+00:03:50.940 --> 00:03:54.840
+If I shift this function up or
+down by some constant amount,
+
+00:03:54.840 --> 00:03:59.040
+call it a, then all of
+its y values will change.
+
+00:03:59.040 --> 00:04:02.280
+But if I differentiate that
+function, I get the slope,
+
+00:04:02.280 --> 00:04:04.260
+and that remains unchanged
+
+00:04:04.260 --> 00:04:07.200
+regardless of whatever constant is added.
+
+00:04:07.200 --> 00:04:10.080
+So you can add any
+constant to this function,
+
+00:04:10.080 --> 00:04:13.170
+and its derivative always stays the same.
+
+00:04:13.170 --> 00:04:16.320
+So there is a kind of
+translation symmetry.
+
+00:04:16.320 --> 00:04:18.540
+And unlike the symmetries of the triangle,
+
+00:04:18.540 --> 00:04:20.700
+this is a continuous symmetry,
+
+00:04:20.700 --> 00:04:24.063
+meaning you can shift it
+by any amount you like.
+
+00:04:25.920 --> 00:04:27.300
+Over the next 12 years,
+
+00:04:27.300 --> 00:04:30.330
+Noether became a leading
+expert on symmetry.
+
+00:04:30.330 --> 00:04:32.640
+She became only the
+second woman in Germany
+
+00:04:32.640 --> 00:04:34.950
+to earn a PhD in mathematics,
+
+00:04:34.950 --> 00:04:37.560
+and she used this
+expertise to help Hilbert
+
+00:04:37.560 --> 00:04:41.070
+and Einstein with their
+problem of energy conservation.
+
+00:04:41.070 --> 00:04:43.230
+The issue had bothered Einstein so much
+
+00:04:43.230 --> 00:04:45.903
+that he proposed a new
+conservation equation.
+
+00:04:47.010 --> 00:04:50.220
+It said that if we add
+together the energy of matter
+
+00:04:50.220 --> 00:04:52.590
+and the energy of the gravitational field,
+
+00:04:52.590 --> 00:04:54.990
+then that total remains constant.
+
+00:04:54.990 --> 00:04:57.873
+Its change over time and space is zero.
+
+00:04:59.550 --> 00:05:00.750
+But when Noether saw this,
+
+00:05:00.750 --> 00:05:04.140
+she was convinced Einstein
+had made a fundamental mistake
+
+00:05:04.140 --> 00:05:07.320
+because this equation disregards
+the foundational principle
+
+00:05:07.320 --> 00:05:09.744
+that general relativity is built on.
+
+00:05:09.744 --> 00:05:11.670
+(light pensive music)
+
+00:05:11.670 --> 00:05:13.740
+10 years earlier, in 1905,
+
+00:05:13.740 --> 00:05:16.740
+Einstein had introduced his
+special theory of relativity,
+
+00:05:16.740 --> 00:05:19.440
+and it was built on the idea
+that the laws of physics
+
+00:05:19.440 --> 00:05:22.470
+were independent of
+your frame of reference.
+
+00:05:22.470 --> 00:05:25.230
+But so far Einstein had
+only applied this principle
+
+00:05:25.230 --> 00:05:27.300
+to inertial frames of reference.
+
+00:05:27.300 --> 00:05:30.510
+Those are frames that
+move at a constant speed.
+
+00:05:30.510 --> 00:05:31.350
+- He began wondering
+
+00:05:31.350 --> 00:05:33.510
+what would it take to generalize that,
+
+00:05:33.510 --> 00:05:35.550
+to consider more general states of motion.
+
+00:05:35.550 --> 00:05:38.730
+After all, trains on the
+platform; he loved trains.
+
+00:05:38.730 --> 00:05:40.440
+Trains would speed up or slow down.
+
+00:05:40.440 --> 00:05:42.660
+People, you know, moving around the world
+
+00:05:42.660 --> 00:05:45.780
+don't only move at a single
+constant speed forever.
+
+00:05:45.780 --> 00:05:47.287
+- In 1907, he wrote,
+
+00:05:47.287 --> 00:05:49.800
+"Is it conceivable that
+the principle of relativity
+
+00:05:49.800 --> 00:05:52.320
+also applies to systems
+that are accelerated
+
+00:05:52.320 --> 00:05:53.910
+relative to each other?"
+
+00:05:53.910 --> 00:05:55.320
+This made him wonder;
+
+00:05:55.320 --> 00:05:58.440
+perhaps his principle could
+also be applied to accelerating
+
+00:05:58.440 --> 00:06:02.760
+and rotating frames, frames
+that move in any way in general.
+
+00:06:02.760 --> 00:06:05.580
+That's the "general"
+in general relativity.
+
+00:06:05.580 --> 00:06:06.810
+So Einstein got to work
+
+00:06:06.810 --> 00:06:09.243
+on this largely intellectual pursuit.
+
+00:06:10.860 --> 00:06:13.890
+- But then, as he was
+daydreaming in the patent office,
+
+00:06:13.890 --> 00:06:16.953
+he had what he called the
+happiest thought of his life.
+
+00:06:18.900 --> 00:06:20.520
+- [Derek] He imagined the window cleaner
+
+00:06:20.520 --> 00:06:22.900
+at the top of the opposite
+building falling off.
+
+00:06:22.900 --> 00:06:25.620
+(window cleaner screams)
+
+00:06:25.620 --> 00:06:28.380
+And Einstein realized that
+while the man was falling,
+
+00:06:28.380 --> 00:06:30.630
+he wouldn't feel his own weight.
+
+00:06:30.630 --> 00:06:32.250
+He would be weightless,
+
+00:06:32.250 --> 00:06:33.930
+and anything he dropped on his way down
+
+00:06:33.930 --> 00:06:36.213
+would remain stationary relative to him.
+
+00:06:37.200 --> 00:06:41.130
+It would be just as if he
+was floating in outer space.
+
+00:06:41.130 --> 00:06:42.097
+- It's ironic, we would've said,
+
+00:06:42.097 --> 00:06:43.590
+"Oh, he's being pulled down to the ground
+
+00:06:43.590 --> 00:06:47.250
+because the gravity of the
+Earth is exerting a force.
+
+00:06:47.250 --> 00:06:50.220
+But Einstein said, while
+that person is in motion,
+
+00:06:50.220 --> 00:06:52.290
+what we call free fall motion,
+
+00:06:52.290 --> 00:06:54.720
+they would actually
+feel no gravity at all.
+
+00:06:54.720 --> 00:06:58.260
+There must be some equivalence
+between accelerated motion
+
+00:06:58.260 --> 00:07:00.210
+and the action of gravity.
+
+00:07:00.210 --> 00:07:01.770
+So Einstein arrived
+
+00:07:01.770 --> 00:07:04.440
+at what he called the
+equivalence principle.
+
+00:07:04.440 --> 00:07:06.780
+- [Derek] If you were stuck
+in a rocket in outer space
+
+00:07:06.780 --> 00:07:09.690
+accelerating at 9.8
+meters per second squared,
+
+00:07:09.690 --> 00:07:11.310
+then it would be the exact same
+
+00:07:11.310 --> 00:07:14.043
+as if you were standing
+on the surface of Earth.
+
+00:07:14.970 --> 00:07:16.200
+- And this was huge
+
+00:07:16.200 --> 00:07:18.150
+because it meant that if
+Einstein could figure out
+
+00:07:18.150 --> 00:07:20.640
+how to understand accelerating frames,
+
+00:07:20.640 --> 00:07:23.070
+then he didn't just get
+a more general theory;
+
+00:07:23.070 --> 00:07:26.490
+he would also have a
+new theory of gravity.
+
+00:07:26.490 --> 00:07:27.540
+- But to achieve this,
+
+00:07:27.540 --> 00:07:29.610
+Einstein needed to make
+sure the laws of gravity
+
+00:07:29.610 --> 00:07:32.407
+had the same form in
+every frame of reference.
+
+00:07:32.407 --> 00:07:34.980
+(train whooshing)
+
+00:07:34.980 --> 00:07:37.380
+This is the idea of general covariance,
+
+00:07:37.380 --> 00:07:40.260
+and it's one of the core
+tenets of general relativity.
+
+00:07:40.260 --> 00:07:43.080
+To satisfy it, Einstein knew he had to use
+
+00:07:43.080 --> 00:07:46.290
+special mathematical
+objects called tensors.
+
+00:07:46.290 --> 00:07:48.510
+A simple kind of tensor is a vector.
+
+00:07:48.510 --> 00:07:50.970
+You can write a vector
+as a set of components
+
+00:07:50.970 --> 00:07:53.070
+multiplied by their basis vectors.
+
+00:07:53.070 --> 00:07:55.260
+For example, this vector can be written as
+
+00:07:55.260 --> 00:07:57.900
+3x hat plus 2y hat.
+
+00:07:57.900 --> 00:07:59.280
+But I can also write this
+
+00:07:59.280 --> 00:08:01.080
+using a different coordinate system.
+
+00:08:01.080 --> 00:08:03.000
+And with these new basis vectors,
+
+00:08:03.000 --> 00:08:07.170
+the original vector is
+now written as 2a plus 1b.
+
+00:08:07.170 --> 00:08:11.010
+So the components, the
+numbers in this list, changed,
+
+00:08:11.010 --> 00:08:12.510
+but the vector didn't.
+
+00:08:12.510 --> 00:08:14.130
+It stayed the same.
+
+00:08:14.130 --> 00:08:16.560
+And that's because when
+the basis vectors change,
+
+00:08:16.560 --> 00:08:19.470
+the components adjust
+in a complementary way
+
+00:08:19.470 --> 00:08:21.630
+to keep the vector the same.
+
+00:08:21.630 --> 00:08:23.550
+The vector itself is independent
+
+00:08:23.550 --> 00:08:26.190
+of which coordinate system you use.
+
+00:08:26.190 --> 00:08:28.170
+And the same is true for tensors,
+
+00:08:28.170 --> 00:08:30.330
+only now instead of having
+just two components,
+
+00:08:30.330 --> 00:08:32.880
+a general tensor can
+have any number of them
+
+00:08:32.880 --> 00:08:34.500
+in the form of a matrix.
+
+00:08:34.500 --> 00:08:37.080
+And just like with vectors,
+you can change a tensor
+
+00:08:37.080 --> 00:08:39.240
+from one coordinate system to another,
+
+00:08:39.240 --> 00:08:41.490
+and the tensor stays the same.
+
+00:08:41.490 --> 00:08:43.380
+So that's why Einstein had to use them
+
+00:08:43.380 --> 00:08:44.703
+to build his new theory.
+
+00:08:46.350 --> 00:08:48.750
+- And that was exactly the
+problem that Noether found
+
+00:08:48.750 --> 00:08:50.100
+because when she looked
+
+00:08:50.100 --> 00:08:52.860
+at Einstein's proposed
+energy conservation equation,
+
+00:08:52.860 --> 00:08:54.930
+it contained a pseudotensor.
+
+00:08:54.930 --> 00:08:58.080
+And as the name implies,
+that isn't quite a tensor.
+
+00:08:58.080 --> 00:08:59.370
+When you try to transform it
+
+00:08:59.370 --> 00:09:01.860
+from one frame of reference to another,
+
+00:09:01.860 --> 00:09:04.800
+it doesn't remain the same
+quantity in different frames.
+
+00:09:04.800 --> 00:09:08.010
+The gravitational energy you
+might observe in one frame
+
+00:09:08.010 --> 00:09:10.770
+completely disappears in another.
+
+00:09:10.770 --> 00:09:11.660
+- And Einstein, you know,
+
+00:09:11.660 --> 00:09:13.440
+he had some strange thoughts about this.
+
+00:09:13.440 --> 00:09:17.810
+I mean, people were trying to
+stamp conservation of energy
+
+00:09:17.810 --> 00:09:22.620
+into relativity by bending the rules
+
+00:09:22.620 --> 00:09:23.943
+of mathematics.
+
+00:09:24.900 --> 00:09:27.660
+- So, Noether knew that
+Einstein's proposed solution
+
+00:09:27.660 --> 00:09:31.477
+couldn't be the answer,
+and that made her think,
+
+00:09:31.477 --> 00:09:32.940
+"What if general covariance
+
+00:09:32.940 --> 00:09:36.146
+and energy conservation
+are simply incompatible?
+
+00:09:36.146 --> 00:09:39.990
+And if that's the case, then why?"
+
+00:09:39.990 --> 00:09:42.420
+General covariance says
+that laws of physics
+
+00:09:42.420 --> 00:09:45.780
+must stay the same when you
+change reference frames.
+
+00:09:45.780 --> 00:09:48.390
+So that is a kind of symmetry,
+
+00:09:48.390 --> 00:09:51.510
+exactly what Noether had
+spent her career studying.
+
+00:09:51.510 --> 00:09:52.830
+So she started thinking
+
+00:09:52.830 --> 00:09:55.200
+about the symmetries of the universe,
+
+00:09:55.200 --> 00:09:58.050
+beginning with the simplest possible case,
+
+00:09:58.050 --> 00:10:00.668
+an empty static universe.
+
+00:10:00.668 --> 00:10:02.130
+(light contemplative music)
+
+00:10:02.130 --> 00:10:05.040
+Imagine you are an
+astronaut in this universe.
+
+00:10:05.040 --> 00:10:07.860
+Since it's empty, there is nothing special
+
+00:10:07.860 --> 00:10:09.480
+about any particular point.
+
+00:10:09.480 --> 00:10:13.620
+I mean, it doesn't matter if
+you're over here or over there;
+
+00:10:13.620 --> 00:10:15.720
+the universe is completely symmetric
+
+00:10:15.720 --> 00:10:18.420
+under translations in space.
+
+00:10:18.420 --> 00:10:20.340
+So suppose you throw a ball;
+
+00:10:20.340 --> 00:10:22.830
+well, it'll travel at a given speed,
+
+00:10:22.830 --> 00:10:24.300
+and after a short amount of time,
+
+00:10:24.300 --> 00:10:26.250
+it will have traveled some distance.
+
+00:10:26.250 --> 00:10:28.410
+But since the laws of
+physics are the same here
+
+00:10:28.410 --> 00:10:31.350
+as just before, we can
+shift the whole universe,
+
+00:10:31.350 --> 00:10:34.200
+and we're back to the
+situation we started with.
+
+00:10:34.200 --> 00:10:37.320
+And we can keep doing this over and over,
+
+00:10:37.320 --> 00:10:40.140
+and this shows us that
+the object will continue
+
+00:10:40.140 --> 00:10:42.303
+with that same speed indefinitely.
+
+00:10:43.290 --> 00:10:44.640
+So what we've discovered
+
+00:10:44.640 --> 00:10:47.190
+is that the principle of
+conservation of momentum
+
+00:10:47.190 --> 00:10:48.660
+is a direct result
+
+00:10:48.660 --> 00:10:51.090
+of the fact that there's
+a translation symmetry
+
+00:10:51.090 --> 00:10:54.420
+in the universe, that an
+experiment done in one spot
+
+00:10:54.420 --> 00:10:55.920
+will give identical results
+
+00:10:55.920 --> 00:10:59.190
+to that same experiment
+done somewhere else.
+
+00:10:59.190 --> 00:11:01.530
+You could move everything
+from one place to another,
+
+00:11:01.530 --> 00:11:03.630
+and the physics won't change.
+
+00:11:03.630 --> 00:11:05.700
+Similarly, the laws of
+physics don't depend
+
+00:11:05.700 --> 00:11:07.890
+on whether you perform
+an experiment like this
+
+00:11:07.890 --> 00:11:10.740
+or rotate everything by 90 degrees.
+
+00:11:10.740 --> 00:11:14.100
+This universe is
+symmetric under rotations.
+
+00:11:14.100 --> 00:11:17.250
+So imagine we take a
+metal rod and spin it.
+
+00:11:17.250 --> 00:11:19.170
+If we let it rotate for a minute,
+
+00:11:19.170 --> 00:11:21.720
+then it will have moved
+through a small angle,
+
+00:11:21.720 --> 00:11:23.970
+but we can rotate the whole universe back
+
+00:11:23.970 --> 00:11:25.140
+by that same angle
+
+00:11:25.140 --> 00:11:27.540
+and now we're at the
+starting position again.
+
+00:11:27.540 --> 00:11:28.800
+And we can keep doing this
+
+00:11:28.800 --> 00:11:31.230
+so that each instant
+looks exactly the same
+
+00:11:31.230 --> 00:11:34.110
+as the one before, which means the object
+
+00:11:34.110 --> 00:11:37.200
+will keep rotating this way indefinitely.
+
+00:11:37.200 --> 00:11:40.050
+So the law of conservation
+of angular momentum
+
+00:11:40.050 --> 00:11:43.173
+comes from the rotational
+symmetry of the universe.
+
+00:11:44.220 --> 00:11:46.740
+Now, another important
+symmetry of this universe
+
+00:11:46.740 --> 00:11:48.840
+is time symmetry.
+
+00:11:48.840 --> 00:11:51.240
+The laws of physics
+don't change over time;
+
+00:11:51.240 --> 00:11:53.610
+if you do an experiment today or tomorrow,
+
+00:11:53.610 --> 00:11:55.710
+you will get the same result.
+
+00:11:55.710 --> 00:11:57.933
+So what does this symmetry lead to?
+
+00:11:59.580 --> 00:12:02.970
+Well, to understand this,
+we're gonna dig into some math
+
+00:12:02.970 --> 00:12:04.890
+and a different way of doing mechanics
+
+00:12:04.890 --> 00:12:07.440
+using the principle of least action.
+
+00:12:07.440 --> 00:12:08.730
+Previously on Veritasium,
+
+00:12:08.730 --> 00:12:11.130
+we learned that everything
+always follows the path
+
+00:12:11.130 --> 00:12:13.830
+that minimizes a quantity
+known as the action.
+
+00:12:13.830 --> 00:12:15.510
+This is equivalent to the integral
+
+00:12:15.510 --> 00:12:18.090
+of the Lagrangian L over time.
+
+00:12:18.090 --> 00:12:19.110
+In the simplest case,
+
+00:12:19.110 --> 00:12:22.050
+that's just the kinetic
+minus potential energy.
+
+00:12:22.050 --> 00:12:23.520
+Euler and Lagrange found
+
+00:12:23.520 --> 00:12:25.650
+that the principle of
+least action is obeyed,
+
+00:12:25.650 --> 00:12:29.670
+so long as this set of differential
+equations is satisfied.
+
+00:12:29.670 --> 00:12:32.550
+So Noether used action to see how physics
+
+00:12:32.550 --> 00:12:35.130
+was affected by different symmetries.
+
+00:12:35.130 --> 00:12:37.050
+- So suppose we do an experiment
+
+00:12:37.050 --> 00:12:38.760
+where the result is the same now
+
+00:12:38.760 --> 00:12:41.970
+as some tiny time interval epsilon later,
+
+00:12:41.970 --> 00:12:44.040
+then how does this affect the action?
+
+00:12:44.040 --> 00:12:47.490
+Well, the time is going
+to change from just t
+
+00:12:47.490 --> 00:12:50.310
+to t plus epsilon,
+
+00:12:50.310 --> 00:12:53.340
+and as a result, the Lagrangian
+is also going to change.
+
+00:12:53.340 --> 00:12:56.430
+So the new Lagrangian will be L prime,
+
+00:12:56.430 --> 00:12:58.740
+which is equal to the old Lagrangian,
+
+00:12:58.740 --> 00:13:02.190
+plus how much the Lagrangian
+changes over time,
+
+00:13:02.190 --> 00:13:03.840
+that's just dL by dt,
+
+00:13:03.840 --> 00:13:06.000
+multiplied by how long that change lasts,
+
+00:13:06.000 --> 00:13:07.923
+so multiplied by epsilon.
+
+00:13:09.060 --> 00:13:11.310
+But now also remember that the result
+
+00:13:11.310 --> 00:13:14.670
+is gonna be the exact same
+now as a little while later,
+
+00:13:14.670 --> 00:13:17.370
+which means that whatever this term is,
+
+00:13:17.370 --> 00:13:21.450
+the dL over dt, doesn't affect
+the equations of motion,
+
+00:13:21.450 --> 00:13:24.420
+and it's from this symmetry in the action
+
+00:13:24.420 --> 00:13:27.450
+that we're gonna be able to
+find the conserved quantity.
+
+00:13:27.450 --> 00:13:31.380
+So let's take dL/dt and rewrite
+it using the chain rule.
+
+00:13:31.380 --> 00:13:35.070
+That gives us the partial
+derivative of L with respect to X
+
+00:13:35.070 --> 00:13:36.810
+times dx over dt,
+
+00:13:36.810 --> 00:13:39.810
+plus the partial derivative
+of L with respect to v
+
+00:13:39.810 --> 00:13:41.730
+times dv over dt.
+
+00:13:41.730 --> 00:13:44.160
+But we can sub in the
+partial derivative of L
+
+00:13:44.160 --> 00:13:45.450
+with respect to x
+
+00:13:45.450 --> 00:13:48.210
+with this term from the
+Euler-Lagrange equation.
+
+00:13:48.210 --> 00:13:49.800
+And we can simplify this further
+
+00:13:49.800 --> 00:13:51.930
+by writing dx over dt as v,
+
+00:13:51.930 --> 00:13:54.150
+and that gives us this expression.
+
+00:13:54.150 --> 00:13:56.370
+And now notice what we've got right here.
+
+00:13:56.370 --> 00:14:00.390
+We've got the time derivative
+of some function, dL over dv,
+
+00:14:00.390 --> 00:14:04.260
+times another function,
+plus that first function
+
+00:14:04.260 --> 00:14:06.930
+times the time derivative
+of the second function.
+
+00:14:06.930 --> 00:14:09.660
+So we can use the reverse
+of the product rule
+
+00:14:09.660 --> 00:14:13.710
+to simplify this to the time
+derivative of dL over dv
+
+00:14:13.710 --> 00:14:15.360
+times v.
+
+00:14:15.360 --> 00:14:19.890
+Then as a final step, we can
+bring dL over dt to the right.
+
+00:14:19.890 --> 00:14:20.970
+So what we found is that
+
+00:14:20.970 --> 00:14:23.010
+if you take the time
+derivative of this quantity,
+
+00:14:23.010 --> 00:14:24.690
+it's equal to zero,
+
+00:14:24.690 --> 00:14:28.650
+which means that whatever
+this is has to be a constant.
+
+00:14:28.650 --> 00:14:30.030
+So what is it?
+
+00:14:30.030 --> 00:14:34.100
+Well, remember that in the
+simplest case, the Lagrangian
+
+00:14:34.100 --> 00:14:36.990
+is just equal to the kinetic
+minus potential energy,
+
+00:14:36.990 --> 00:14:41.990
+which we can write as
+1/2 mv squared minus v.
+
+00:14:42.570 --> 00:14:46.200
+So if we take the partial
+derivative of the Lagrangian
+
+00:14:46.200 --> 00:14:50.487
+with respect to v, we're
+just gonna get d over dt,
+
+00:14:50.487 --> 00:14:53.003
+m times v multiplied by v,
+
+00:14:53.003 --> 00:14:55.080
+so this is gonna become mv squared.
+
+00:14:55.080 --> 00:14:56.700
+And then we can sub in the Lagrangian.
+
+00:14:56.700 --> 00:15:01.700
+So this becomes minus
+1/2 mv squared minus v,
+
+00:15:03.060 --> 00:15:04.110
+but also minus here.
+
+00:15:04.110 --> 00:15:08.490
+So this becomes plus v, and
+all of that's equal to zero,
+
+00:15:08.490 --> 00:15:13.350
+which we can simplify
+to just 1/2 mv squared
+
+00:15:13.350 --> 00:15:17.730
+plus v is equal to zero.
+
+00:15:17.730 --> 00:15:21.360
+But wait a second because
+this is just the total energy.
+
+00:15:21.360 --> 00:15:24.600
+So what we've discovered is
+that time translation symmetry
+
+00:15:24.600 --> 00:15:27.884
+is equivalent to saying
+that energy is conserved.
+
+00:15:27.884 --> 00:15:29.310
+(dramatic orchestral music)
+
+00:15:29.310 --> 00:15:31.590
+- The principle of conservation of energy
+
+00:15:31.590 --> 00:15:35.043
+is a direct consequence of
+time translation symmetry.
+
+00:15:37.110 --> 00:15:38.640
+In a theorem, Noether proved
+
+00:15:38.640 --> 00:15:41.313
+that all of these examples
+are no coincidence.
+
+00:15:42.150 --> 00:15:44.400
+For centuries, people had no idea
+
+00:15:44.400 --> 00:15:46.290
+where conservation laws came from.
+
+00:15:46.290 --> 00:15:50.130
+But now Noether had discovered
+the origin of all of them.
+
+00:15:50.130 --> 00:15:53.250
+She proved that anytime you
+have a continuous symmetry,
+
+00:15:53.250 --> 00:15:56.280
+you get a corresponding conservation law.
+
+00:15:56.280 --> 00:15:59.250
+Translational symmetry gives
+you conservation of momentum,
+
+00:15:59.250 --> 00:16:00.900
+rotational symmetry gives you
+
+00:16:00.900 --> 00:16:02.670
+conservation of angular momentum,
+
+00:16:02.670 --> 00:16:04.230
+and time translation symmetry
+
+00:16:04.230 --> 00:16:06.333
+gives you conservation of energy.
+
+00:16:08.010 --> 00:16:12.003
+But these are all symmetries
+of a static empty universe.
+
+00:16:13.110 --> 00:16:15.573
+The universe we live in is very different.
+
+00:16:16.470 --> 00:16:19.380
+In the 1920s, astronomers
+measured the velocities
+
+00:16:19.380 --> 00:16:21.060
+of distant galaxies,
+
+00:16:21.060 --> 00:16:24.900
+and they realized all of
+them are moving away from us.
+
+00:16:24.900 --> 00:16:27.813
+The farther away they are,
+the faster they're moving.
+
+00:16:28.830 --> 00:16:30.120
+The implication was clear.
+
+00:16:30.120 --> 00:16:31.230
+In the distant past,
+
+00:16:31.230 --> 00:16:34.590
+everything must have been
+much closer together.
+
+00:16:34.590 --> 00:16:37.740
+In the 1990s, precise
+measurements of supernovae
+
+00:16:37.740 --> 00:16:40.770
+revealed that not only was
+the universe expanding,
+
+00:16:40.770 --> 00:16:42.783
+but that expansion was speeding up.
+
+00:16:44.580 --> 00:16:46.200
+This means over large timescales,
+
+00:16:46.200 --> 00:16:48.900
+our universe is not symmetric in time.
+
+00:16:48.900 --> 00:16:51.390
+It was very different
+13 billion years ago,
+
+00:16:51.390 --> 00:16:53.890
+and it'll be different
+billions of years from now.
+
+00:16:55.050 --> 00:16:57.123
+Since we don't have time symmetry,
+
+00:16:57.960 --> 00:17:00.750
+that also means energy,
+as we usually think of it,
+
+00:17:00.750 --> 00:17:02.490
+isn't conserved.
+
+00:17:02.490 --> 00:17:04.950
+- There's no reason for
+energy to be conserved anymore
+
+00:17:04.950 --> 00:17:07.200
+'cause you don't have that symmetry.
+
+00:17:07.200 --> 00:17:08.790
+- [Derek] Think about a
+photon of visible light
+
+00:17:08.790 --> 00:17:12.030
+emitted 380,000 years after the Big Bang,
+
+00:17:12.030 --> 00:17:14.250
+it travels through the universe unimpeded
+
+00:17:14.250 --> 00:17:16.350
+to arrive at our telescopes,
+
+00:17:16.350 --> 00:17:19.980
+not as visible light but as a microwave.
+
+00:17:19.980 --> 00:17:23.340
+It has lost 99.9% of its energy.
+
+00:17:23.340 --> 00:17:24.663
+- Where did the energy go?
+
+00:17:25.710 --> 00:17:27.300
+Doesn't go anywhere.
+
+00:17:27.300 --> 00:17:28.563
+Energy's not conserved.
+
+00:17:30.210 --> 00:17:31.470
+- [Derek] And this is exactly
+
+00:17:31.470 --> 00:17:33.570
+what's happening to the rock as well.
+
+00:17:33.570 --> 00:17:35.040
+It starts off with energy,
+
+00:17:35.040 --> 00:17:37.710
+but as it travels through
+the expanding universe,
+
+00:17:37.710 --> 00:17:39.118
+it slows down and stops.
+
+00:17:39.118 --> 00:17:40.830
+(gentle thoughtful music)
+
+00:17:40.830 --> 00:17:45.390
+The energy doesn't really go
+anywhere; it just disappears.
+
+00:17:45.390 --> 00:17:48.120
+- It ends up coming to rest
+
+00:17:48.120 --> 00:17:52.140
+with regard to the other
+particles in the universe.
+
+00:17:52.140 --> 00:17:54.270
+- This doesn't violate any laws of physics
+
+00:17:54.270 --> 00:17:56.970
+because energy and
+momentum aren't conserved
+
+00:17:56.970 --> 00:17:59.370
+if there is no time or spatial symmetry.
+
+00:17:59.370 --> 00:18:00.990
+- So once you know that
+
+00:18:00.990 --> 00:18:02.820
+symmetries give you conservation laws,
+
+00:18:02.820 --> 00:18:05.580
+and so once those symmetries are gone,
+
+00:18:05.580 --> 00:18:06.413
+you don't have to worry about
+
+00:18:06.413 --> 00:18:08.010
+those conservation laws anymore,
+
+00:18:08.010 --> 00:18:10.020
+then you can start dropping these concepts
+
+00:18:10.020 --> 00:18:12.360
+of trying to force something
+
+00:18:12.360 --> 00:18:15.540
+that you want to say is
+fundamental into the theory,
+
+00:18:15.540 --> 00:18:18.720
+and you just deal with
+what the theory gives you.
+
+00:18:18.720 --> 00:18:21.330
+- But if energy isn't
+conserved in our universe,
+
+00:18:21.330 --> 00:18:23.940
+then why does it usually seem like it is?
+
+00:18:23.940 --> 00:18:25.470
+(light mysterious music)
+
+00:18:25.470 --> 00:18:27.600
+That's because when you're
+looking at the short timescales
+
+00:18:27.600 --> 00:18:28.590
+that we're used to,
+
+00:18:28.590 --> 00:18:31.170
+time translation symmetry
+pretty much holds;
+
+00:18:31.170 --> 00:18:33.660
+an experiment done today
+will give the same results
+
+00:18:33.660 --> 00:18:35.580
+as the same experiment done tomorrow.
+
+00:18:35.580 --> 00:18:38.220
+So that means for all
+intents and purposes,
+
+00:18:38.220 --> 00:18:40.020
+energy is conserved.
+
+00:18:40.020 --> 00:18:43.380
+But over large timescales on
+the order of millions of years,
+
+00:18:43.380 --> 00:18:46.320
+well, then the expansion of the
+universe can't be neglected,
+
+00:18:46.320 --> 00:18:48.390
+and the symmetry is broken.
+
+00:18:48.390 --> 00:18:51.150
+So only when you look
+at timescales that big
+
+00:18:51.150 --> 00:18:54.123
+do you notice that energy isn't conserved.
+
+00:18:55.680 --> 00:18:58.350
+Noether's first theorem
+explains why a rock
+
+00:18:58.350 --> 00:19:00.240
+or a photon loses energy,
+
+00:19:00.240 --> 00:19:02.220
+but it didn't fully solve the problem
+
+00:19:02.220 --> 00:19:05.340
+of energy conservation
+in general relativity.
+
+00:19:05.340 --> 00:19:08.850
+See, so far, Noether had only
+dealt with an empty universe
+
+00:19:08.850 --> 00:19:09.897
+where you could shift the whole universe
+
+00:19:09.897 --> 00:19:12.510
+and the laws of physics
+would stay the same.
+
+00:19:12.510 --> 00:19:14.730
+But this doesn't work
+in general relativity,
+
+00:19:14.730 --> 00:19:17.940
+where the curvature can change
+from one point to another.
+
+00:19:17.940 --> 00:19:19.560
+Now if you shift the whole universe,
+
+00:19:19.560 --> 00:19:22.050
+rotate it, or let it evolve in time,
+
+00:19:22.050 --> 00:19:24.540
+things don't stay exactly the same.
+
+00:19:24.540 --> 00:19:27.600
+So you no longer have
+these global symmetries,
+
+00:19:27.600 --> 00:19:30.903
+but Noether realized there are
+still other symmetries left.
+
+00:19:31.980 --> 00:19:33.600
+See, no matter how you're moving,
+
+00:19:33.600 --> 00:19:36.000
+the laws of physics always look the same.
+
+00:19:36.000 --> 00:19:37.560
+That's general covariance,
+
+00:19:37.560 --> 00:19:40.830
+and it is a kind of symmetry
+that holds everywhere.
+
+00:19:40.830 --> 00:19:42.960
+It means that in any small region,
+
+00:19:42.960 --> 00:19:45.750
+we can always change
+our frame of reference.
+
+00:19:45.750 --> 00:19:48.180
+We can transform the
+points of space around
+
+00:19:48.180 --> 00:19:49.470
+as much as we like.
+
+00:19:49.470 --> 00:19:52.800
+And since these transformations
+aren't global but local,
+
+00:19:52.800 --> 00:19:55.590
+these are called local symmetries.
+
+00:19:55.590 --> 00:19:56.670
+In a second theorem,
+
+00:19:56.670 --> 00:19:59.310
+Noether proved that for
+these local symmetries,
+
+00:19:59.310 --> 00:20:01.860
+you no longer get proper conservation laws
+
+00:20:01.860 --> 00:20:04.200
+like we're used to in classical physics.
+
+00:20:04.200 --> 00:20:06.870
+Instead, you get something
+that only works locally:
+
+00:20:06.870 --> 00:20:08.790
+a continuity equation.
+
+00:20:08.790 --> 00:20:10.680
+One example of a continuity equation
+
+00:20:10.680 --> 00:20:13.053
+describes the flow of
+water through a pipe.
+
+00:20:13.950 --> 00:20:17.100
+This first term tells you how
+the amount of water changes
+
+00:20:17.100 --> 00:20:18.600
+in a section of the pipe,
+
+00:20:18.600 --> 00:20:20.460
+and the second tells you the difference
+
+00:20:20.460 --> 00:20:22.500
+between how much water is flowing out
+
+00:20:22.500 --> 00:20:24.900
+and how much is flowing in.
+
+00:20:24.900 --> 00:20:26.910
+In this case, the first term is positive
+
+00:20:26.910 --> 00:20:30.180
+because the water level in this
+pipe section is increasing,
+
+00:20:30.180 --> 00:20:31.830
+and the second term will be negative
+
+00:20:31.830 --> 00:20:36.030
+because less water is flowing
+out of the section than in.
+
+00:20:36.030 --> 00:20:38.550
+Together, the two terms
+cancel to give zero,
+
+00:20:38.550 --> 00:20:42.300
+which guarantees that no
+water is created or destroyed.
+
+00:20:42.300 --> 00:20:44.880
+If the total amount of
+water changes in a section,
+
+00:20:44.880 --> 00:20:48.600
+there must either be excess
+water flowing in or out.
+
+00:20:48.600 --> 00:20:50.340
+- In the case of general relativity,
+
+00:20:50.340 --> 00:20:52.770
+Noether found a similar
+continuity equation,
+
+00:20:52.770 --> 00:20:54.780
+but with an important difference.
+
+00:20:54.780 --> 00:20:57.990
+Imagine that now our pipes are
+little patches of space-time,
+
+00:20:57.990 --> 00:21:02.010
+and the water is energy flowing
+from one patch to another.
+
+00:21:02.010 --> 00:21:03.450
+In any individual section,
+
+00:21:03.450 --> 00:21:06.870
+the continuity equation looks
+exactly the same as before,
+
+00:21:06.870 --> 00:21:09.120
+so that in any small region of space-time,
+
+00:21:09.120 --> 00:21:10.890
+energy is conserved.
+
+00:21:10.890 --> 00:21:13.380
+But when we link these sections together,
+
+00:21:13.380 --> 00:21:16.650
+we need to take into account
+the curvature of space-time.
+
+00:21:16.650 --> 00:21:18.720
+And this changes the equation.
+
+00:21:18.720 --> 00:21:20.820
+Now, it's as if there are
+little cracks appearing
+
+00:21:20.820 --> 00:21:23.010
+between different sections of pipe,
+
+00:21:23.010 --> 00:21:25.470
+between the local patches of space-time,
+
+00:21:25.470 --> 00:21:29.160
+and through those cracks,
+energy can leak out.
+
+00:21:29.160 --> 00:21:32.340
+- In special activity,
+the pipe is imperturbable
+
+00:21:32.340 --> 00:21:34.170
+because the pipe is fixed.
+
+00:21:34.170 --> 00:21:36.180
+And in general activity, you know,
+
+00:21:36.180 --> 00:21:38.700
+we have to account for the energy
+
+00:21:38.700 --> 00:21:41.850
+that goes into other
+kinds of change over time,
+
+00:21:41.850 --> 00:21:44.280
+and that gets correspondingly more tricky.
+
+00:21:44.280 --> 00:21:45.840
+- [Derek] Now that we
+have this new equation,
+
+00:21:45.840 --> 00:21:46.980
+we can see how it works
+
+00:21:46.980 --> 00:21:49.980
+by expanding it as a
+sum of different terms.
+
+00:21:49.980 --> 00:21:51.660
+This first term is analogous
+
+00:21:51.660 --> 00:21:53.730
+to the continuity equation from before,
+
+00:21:53.730 --> 00:21:55.080
+the one which conserves energy
+
+00:21:55.080 --> 00:21:57.660
+within a local patch of space-time.
+
+00:21:57.660 --> 00:22:00.180
+But now we have all these extra terms.
+
+00:22:00.180 --> 00:22:02.850
+These describe the
+curvature of space-time.
+
+00:22:02.850 --> 00:22:05.520
+So as energy decreases in the first term,
+
+00:22:05.520 --> 00:22:07.950
+these curvature terms increase.
+
+00:22:07.950 --> 00:22:11.070
+- The energy that you lose from
+the system you're tracking,
+
+00:22:11.070 --> 00:22:12.870
+we now start attributing it to things like
+
+00:22:12.870 --> 00:22:14.040
+the gravitational field,
+
+00:22:14.040 --> 00:22:16.200
+which has changed 'cause the
+whole universe is stretched.
+
+00:22:16.200 --> 00:22:17.460
+We have to account for the energy
+
+00:22:17.460 --> 00:22:18.930
+that we attribute to the action
+
+00:22:18.930 --> 00:22:21.390
+of the gravitational field as well
+
+00:22:21.390 --> 00:22:24.690
+because space and time
+themselves aren't sitting still.
+
+00:22:24.690 --> 00:22:26.310
+- And all of this can be described
+
+00:22:26.310 --> 00:22:28.950
+by the continuity equation
+Noether had found.
+
+00:22:28.950 --> 00:22:32.040
+But when she looked at it,
+she realized something.
+
+00:22:32.040 --> 00:22:35.100
+It was exactly equivalent
+to the Bianchi identities,
+
+00:22:35.100 --> 00:22:37.500
+the half-solution Hilbert had found.
+
+00:22:37.500 --> 00:22:39.960
+He had dismissed it
+because it only gave you
+
+00:22:39.960 --> 00:22:42.900
+proper energy conservation
+in an empty universe.
+
+00:22:42.900 --> 00:22:46.020
+But now Noether proved that
+it was the best you could do
+
+00:22:46.020 --> 00:22:47.343
+in general relativity.
+
+00:22:50.250 --> 00:22:52.890
+With one paper, she had
+uncovered the source
+
+00:22:52.890 --> 00:22:56.280
+of all conservation laws, and
+she had solved the problem
+
+00:22:56.280 --> 00:22:59.940
+in general relativity that
+eluded Hilbert and Einstein.
+
+00:22:59.940 --> 00:23:01.200
+- She was so amazing.
+
+00:23:01.200 --> 00:23:02.610
+I mean, I would go out on a limb,
+
+00:23:02.610 --> 00:23:04.650
+and I would say these
+two theorems are probably
+
+00:23:04.650 --> 00:23:07.620
+the most important theorems for
+physics of the 20th century.
+
+00:23:07.620 --> 00:23:08.670
+- [Derek] In the following years,
+
+00:23:08.670 --> 00:23:09.960
+the University of Gottingen
+
+00:23:09.960 --> 00:23:12.690
+took steps to make Noether's
+position more official,
+
+00:23:12.690 --> 00:23:15.810
+allowing her to do what
+she loved most: to teach.
+
+00:23:15.810 --> 00:23:16.950
+They made her a professor,
+
+00:23:16.950 --> 00:23:20.343
+and she even got a small
+salary starting in 1923.
+
+00:23:21.510 --> 00:23:25.200
+But all of that changed on
+the 30th of January, 1933,
+
+00:23:25.200 --> 00:23:28.470
+when Hitler became chancellor of Germany.
+
+00:23:28.470 --> 00:23:32.490
+The Nazis banned Jewish people
+from working at universities,
+
+00:23:32.490 --> 00:23:35.130
+and almost immediately,
+one of her former students
+
+00:23:35.130 --> 00:23:37.740
+told the authorities
+of her Jewish heritage,
+
+00:23:37.740 --> 00:23:39.303
+and she was suspended.
+
+00:23:40.590 --> 00:23:41.820
+Despite this dismissal,
+
+00:23:41.820 --> 00:23:44.613
+she continued teaching in
+the kitchen of her home.
+
+00:23:45.450 --> 00:23:48.268
+Then one day, one of her old
+students knocked on her door.
+
+00:23:48.268 --> 00:23:49.290
+(hand knocking on door)
+
+00:23:49.290 --> 00:23:52.710
+Clothed in the brown shirt
+of the Nazi stormtroopers,
+
+00:23:52.710 --> 00:23:54.183
+Noether let him in.
+
+00:23:55.470 --> 00:23:57.060
+He had come to learn math,
+
+00:23:57.060 --> 00:23:58.810
+and Noether was happy to teach him.
+
+00:23:59.670 --> 00:24:01.830
+- I love what this sort
+of shows about Noether.
+
+00:24:01.830 --> 00:24:05.190
+You know, she truly,
+deeply cared about math,
+
+00:24:05.190 --> 00:24:06.810
+and she wouldn't discriminate.
+
+00:24:06.810 --> 00:24:10.530
+Whether someone was wearing
+a Nazi shirt or not;
+
+00:24:10.530 --> 00:24:11.883
+she taught all.
+
+00:24:12.750 --> 00:24:15.540
+- [Derek] But staying in
+Germany became untenable.
+
+00:24:15.540 --> 00:24:17.850
+Fortunately, with the
+help of other academics,
+
+00:24:17.850 --> 00:24:20.850
+she managed to obtain a
+teaching position at Bryn Mawr,
+
+00:24:20.850 --> 00:24:22.470
+a woman's college in America,
+
+00:24:22.470 --> 00:24:24.513
+where she would teach until her death.
+
+00:24:25.680 --> 00:24:27.480
+In an obituary for the New York Times,
+
+00:24:27.480 --> 00:24:29.370
+Einstein wrote that "Fraulein Noether
+
+00:24:29.370 --> 00:24:32.100
+was the most significant
+creative mathematical genius
+
+00:24:32.100 --> 00:24:33.330
+thus far produced
+
+00:24:33.330 --> 00:24:35.937
+since the higher
+education of women began."
+
+00:24:37.050 --> 00:24:40.270
+- The reason that Noether's
+theorem is so important
+
+00:24:41.220 --> 00:24:44.430
+is that everybody just
+changed their state of mind.
+
+00:24:44.430 --> 00:24:47.070
+All of a sudden, the physicists
+were thinking about physics
+
+00:24:47.070 --> 00:24:48.663
+in terms of these symmetries.
+
+00:24:49.560 --> 00:24:51.510
+- Physicists started applying these ideas
+
+00:24:51.510 --> 00:24:55.050
+to the quantum world too,
+realizing that charged particles
+
+00:24:55.050 --> 00:24:57.870
+like electrons also have symmetries.
+
+00:24:57.870 --> 00:25:00.750
+Electrons have a phase,
+which you can think of
+
+00:25:00.750 --> 00:25:03.330
+as an arrow pointing in some direction,
+
+00:25:03.330 --> 00:25:07.110
+but you can offset this
+phase by any arbitrary amount
+
+00:25:07.110 --> 00:25:11.280
+so long as you do it
+simultaneously for all electrons.
+
+00:25:11.280 --> 00:25:14.490
+And that doesn't change
+anything physically,
+
+00:25:14.490 --> 00:25:16.620
+so there's another symmetry.
+
+00:25:16.620 --> 00:25:21.180
+So what does this offset
+or gauge symmetry lead to?
+
+00:25:21.180 --> 00:25:24.513
+Well, it leads to the
+conservation of electric charge.
+
+00:25:25.620 --> 00:25:27.264
+In the 1960s and '70s,
+
+00:25:27.264 --> 00:25:29.730
+Noether's insights led
+directly to the discovery
+
+00:25:29.730 --> 00:25:31.290
+of new fundamental particles
+
+00:25:31.290 --> 00:25:33.720
+like quarks and the Higgs boson.
+
+00:25:33.720 --> 00:25:36.330
+It taught us where the
+forces of nature come from,
+
+00:25:36.330 --> 00:25:39.330
+and it even helped to explain
+the origin of all mass
+
+00:25:39.330 --> 00:25:40.800
+in the universe.
+
+00:25:40.800 --> 00:25:43.470
+Noether's two theorems,
+although little known,
+
+00:25:43.470 --> 00:25:45.900
+are what has gotten us the
+closest we've ever come
+
+00:25:45.900 --> 00:25:48.360
+to a theory of everything.
+
+00:25:48.360 --> 00:25:49.800
+But all of this and much more
+
+00:25:49.800 --> 00:25:51.420
+will be covered in a second video.
+
+00:25:51.420 --> 00:25:53.190
+So make sure you're subscribed
+
+00:25:53.190 --> 00:25:55.383
+to get notified when that video comes out.
+
+00:25:58.723 --> 00:26:02.640
+(radio waves whizzing)
+
+00:26:02.640 --> 00:26:04.980
+When Emmy Noether set
+out to study mathematics,
+
+00:26:04.980 --> 00:26:07.380
+she was following in
+her father's footsteps,
+
+00:26:07.380 --> 00:26:09.420
+but from there she forged her own path.
+
+00:26:09.420 --> 00:26:11.820
+And before long, she was
+coming up with a whole theory
+
+00:26:11.820 --> 00:26:14.280
+that reshaped our
+understanding of the universe.
+
+00:26:14.280 --> 00:26:16.470
+That is the great thing about learning.
+
+00:26:16.470 --> 00:26:18.150
+You start by following instructions,
+
+00:26:18.150 --> 00:26:20.160
+building on what others
+have done before you.
+
+00:26:20.160 --> 00:26:23.280
+But then at some point, you
+start asking your own questions;
+
+00:26:23.280 --> 00:26:26.520
+you start experimenting
+and making discoveries.
+
+00:26:26.520 --> 00:26:29.760
+I've loved watching my own
+kids start this journey,
+
+00:26:29.760 --> 00:26:33.360
+and my longtime sponsor, KiwiCo,
+has been a big part of it.
+
+00:26:33.360 --> 00:26:34.620
+This month they sent me their
+
+00:26:34.620 --> 00:26:36.330
+Rapid-Fire Disc Launcher crate,
+
+00:26:36.330 --> 00:26:38.760
+and at first, we followed
+the instructions carefully,
+
+00:26:38.760 --> 00:26:40.650
+putting it together step by step.
+
+00:26:40.650 --> 00:26:41.850
+But as soon as it was built,
+
+00:26:41.850 --> 00:26:44.040
+my kids immediately started experimenting.
+
+00:26:44.040 --> 00:26:45.690
+- [Child] Can I launch it?
+
+00:26:45.690 --> 00:26:47.520
+- Testing different launch techniques
+
+00:26:47.520 --> 00:26:49.860
+to better hit the target,
+changing the launch angles,
+
+00:26:49.860 --> 00:26:52.620
+and figuring out what would
+make the discs fly farther.
+
+00:26:52.620 --> 00:26:54.210
+Without even realizing it,
+
+00:26:54.210 --> 00:26:56.700
+they were engaging with the
+same questioning mindset
+
+00:26:56.700 --> 00:26:59.160
+that drives real scientific discoveries.
+
+00:26:59.160 --> 00:27:01.860
+So who knows, maybe a simple disc launcher
+
+00:27:01.860 --> 00:27:03.420
+will inspire a young scientist
+
+00:27:03.420 --> 00:27:05.220
+who will go on to make the
+next great breakthrough
+
+00:27:05.220 --> 00:27:07.020
+in science or engineering.
+
+00:27:07.020 --> 00:27:08.310
+KiwiCo makes this easy
+
+00:27:08.310 --> 00:27:10.950
+by delivering everything
+you need in a single box,
+
+00:27:10.950 --> 00:27:12.810
+and they have projects for all ages
+
+00:27:12.810 --> 00:27:14.670
+designed by experts and tested by kids
+
+00:27:14.670 --> 00:27:16.740
+to make sure they're
+not only loads of fun,
+
+00:27:16.740 --> 00:27:18.840
+but they also inspire
+kids to ask questions
+
+00:27:18.840 --> 00:27:20.370
+and get creative with learning.
+
+00:27:20.370 --> 00:27:21.870
+So if you want to try out KiwiCo,
+
+00:27:21.870 --> 00:27:25.170
+click the link in the
+description or scan this QR code.
+
+00:27:25.170 --> 00:27:27.690
+Use my code Veritasium to get 50% off
+
+00:27:27.690 --> 00:27:29.370
+your first monthly crate.
+
+00:27:29.370 --> 00:27:31.980
+I wanna thank KiwiCo for
+sponsoring this video,
+
+00:27:31.980 --> 00:27:33.730
+and I wanna thank you for watching.
+

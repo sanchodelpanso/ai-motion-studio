@@ -1,0 +1,1674 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.514 --> 00:00:03.450
+It’s the early 2010s.
+
+00:00:03.450 --> 00:00:06.000
+Android phones are being launched.
+
+00:00:06.794 --> 00:00:10.699
+Humanity witnesses the new pattern locks for the first time.
+
+00:00:11.652 --> 00:00:14.801
+It’s a culmination of engineering, art, and security.
+
+00:00:14.801 --> 00:00:16.261
+Everyone is loving it.
+
+00:00:16.261 --> 00:00:19.467
+(Actually I don’t know because I used P.I.N., but anyway)
+
+00:00:19.848 --> 00:00:21.735
+Somewhere, an EDGY TEEN wonders:
+
+00:00:21.735 --> 00:00:23.920
+‘How do I look the most cool 
+ while unlocking my phone?’
+
+00:00:24.861 --> 00:00:26.959
+Somewhere else, a secret agent asks,
+
+00:00:26.959 --> 00:00:30.203
+‘How can I have the maximum security 
+ for my lock pattern?’
+
+00:00:30.648 --> 00:00:35.308
+Mathematicians begin to seek 
+ the ultimate answer to all the questions -
+
+00:00:35.825 --> 00:00:39.024
+What is the most complicated lock pattern?
+
+00:00:55.473 --> 00:00:56.477
+Before we start!
+
+00:00:56.477 --> 00:00:58.822
+There are 4 rules in Android lock patterns.
+
+00:00:58.822 --> 00:01:01.739
+One, a pattern cannot use a dot more than once.
+
+00:01:01.739 --> 00:01:03.939
+Two, a pattern should use at least 4 dots.
+
+00:01:03.939 --> 00:01:05.617
+Three, order matters.
+
+00:01:05.617 --> 00:01:08.837
+This and this are two different patterns.
+
+00:01:08.837 --> 00:01:10.713
+Four, you can’t skip dots.
+
+00:01:10.713 --> 00:01:14.227
+For example, I’ll start from top left 
+ and connect directly to top right,
+
+00:01:14.227 --> 00:01:17.245
+But as you can see the pattern also includes the middle dot.
+
+00:01:17.245 --> 00:01:19.815
+However, if you have already used the middle dot before,
+
+00:01:19.815 --> 00:01:22.102
+Then it’s possible to directly connect.
+
+00:01:24.769 --> 00:01:27.322
+How complex a pattern looks is really subjective,
+
+00:01:27.322 --> 00:01:31.415
+So we can’t just call a pattern 'the most complex' 
+ if we don’t have a definition.
+
+00:01:31.415 --> 00:01:35.397
+In our problem, we define a ‘pattern 
+ with maximum complexity’ like this.
+
+00:01:35.397 --> 00:01:38.077
+First, the pattern must use all 9 of the dots.
+
+00:01:38.077 --> 00:01:40.678
+Pretty simple, more dots, more complexity.
+
+00:01:40.678 --> 00:01:42.520
+But of course that isn’t enough.
+
+00:01:42.520 --> 00:01:46.336
+Look at this pattern, and this one.
+
+00:01:46.336 --> 00:01:48.825
+Why does the second one look more complex?
+
+00:01:48.825 --> 00:01:52.808
+One possible answer is that 
+ the second pattern has more TYPES of lines.
+
+00:01:52.808 --> 00:01:55.919
+So, a line between two dots can have various slopes.
+
+00:01:55.919 --> 00:02:00.514
+There’s the horizontal line, the vertical line, 
+ two 45-degree lines, and so on.
+
+00:02:00.514 --> 00:02:02.896
+There are 8 different lines in total.
+
+00:02:02.896 --> 00:02:07.932
+Now if we look at the first pattern, 
+ it only uses a disappointing 2 kinds of lines.
+
+00:02:07.932 --> 00:02:12.175
+But if we look at the second pattern, 
+ it utilizes 7 different types of lines.
+
+00:02:12.175 --> 00:02:15.627
+So that is going to be our second criterion for complexity.
+
+00:02:15.627 --> 00:02:18.186
+The more types of lines, the more complex.
+
+00:02:18.186 --> 00:02:20.392
+If there is a pattern using all 8 different lines,
+
+00:02:20.392 --> 00:02:22.722
+That would be the most complex pattern.
+
+00:02:22.722 --> 00:02:27.263
+If there are multiple solutions, 
+ then those will all have the maximum complexity.
+
+00:02:27.263 --> 00:02:29.343
+This is what we are going to find.
+
+00:02:29.343 --> 00:02:31.091
+Now you might be wondering,
+
+00:02:31.091 --> 00:02:33.060
+‘Is this a serious video?’
+
+00:02:33.449 --> 00:02:34.457
+Yes.
+
+00:02:34.457 --> 00:02:35.817
+Look at the length.
+
+00:02:35.817 --> 00:02:39.530
+This is my math explainer as a submission to the SoME1 event.
+
+00:02:39.530 --> 00:02:42.207
+Actually this might not even be qualified because of the length,
+
+00:02:42.207 --> 00:02:44.080
+But I’m just fully committed.
+
+00:02:44.080 --> 00:02:45.752
+And to prove how serious I am,
+
+00:02:45.752 --> 00:02:50.701
+I’ve prepared an EXTREMELY FORMAL, 
+ MATHEMATICAL DEFINITION of our problem.
+
+00:03:00.382 --> 00:03:04.329
+First, let’s examine if the most complex pattern actually exists.
+
+00:03:04.329 --> 00:03:07.855
+Let’s name the 8 different types of lines 
+ according to their slope.
+
+00:03:07.855 --> 00:03:10.086
+The horizontal line would be slope 0,
+
+00:03:10.086 --> 00:03:13.132
+This line would be slope 1/2, and so on.
+
+00:03:13.132 --> 00:03:15.349
+The vertical line technically doesn’t have a slope,
+
+00:03:15.349 --> 00:03:18.517
+But lets call it slope infinity for convenience.
+
+00:03:18.517 --> 00:03:22.312
+Let’s also name the dots 1 to 9, starting from the top left.
+
+00:03:22.312 --> 00:03:24.419
+Our pattern will go through all 9 dots,
+
+00:03:24.419 --> 00:03:27.095
+Which means there will be 8 line segments connecting them.
+
+00:03:27.095 --> 00:03:29.046
+Since there are 8 types of line slopes,
+
+00:03:29.046 --> 00:03:32.267
+This means that each slope must be only used once.
+
+00:03:32.267 --> 00:03:36.436
+That’s a pretty tight condition, 
+ so can a pattern actually use all 8 of them?
+
+00:03:36.436 --> 00:03:38.119
+Let’s try making one.
+
+00:03:38.119 --> 00:03:42.064
+My first gut sense is that these weird lines 
+ would be hard to handle,
+
+00:03:42.064 --> 00:03:44.250
+So we could try using them first.
+
+00:03:44.250 --> 00:03:46.878
+I’ll start from dot 1, go 8, 3,
+
+00:03:46.878 --> 00:03:50.933
+Then 4, 9, then maybe 6 and 2...
+
+00:03:50.933 --> 00:03:53.060
+And now I’ve arrived at a dead end.
+
+00:03:53.060 --> 00:03:56.256
+I cannot go to 5 because I’ve already used slope infinity,
+
+00:03:56.256 --> 00:04:00.222
+And I cannot go to 7 because I’ve already used slope 2.
+
+00:04:00.222 --> 00:04:04.019
+I could keep trying with other dots until I find one, or...
+
+00:04:05.468 --> 00:04:06.885
+Dump the job on you!!
+
+00:04:06.885 --> 00:04:09.774
+Throughout this video there will be some questions provided to you.
+
+00:04:09.774 --> 00:04:12.272
+You may pause and try it yourself or just skip it. 
+ (TRYING RECOMMENDED)
+
+00:04:12.272 --> 00:04:16.854
+Our first problem is, 
+ try to create a pattern with all 8 different line slopes.
+
+00:04:16.854 --> 00:04:18.643
+So, a max-complexity pattern.
+
+00:04:18.643 --> 00:04:21.553
+At this point we don’t even know if it exists or not,
+
+00:04:21.553 --> 00:04:24.895
+But just try it for a bit. It’s a fun puzzle!
+
+00:04:29.354 --> 00:04:30.971
+Did you find one?
+
+00:04:30.971 --> 00:04:34.731
+The answer to the existence of a max complexity pattern is:
+
+00:04:34.731 --> 00:04:36.469
+Yes! It does exist.
+
+00:04:36.469 --> 00:04:39.214
+Actually, the pattern in the thumbnail is a valid answer.
+
+00:04:39.214 --> 00:04:43.243
+This was the first solution I found, 
+ when I tried this puzzle back in high school.
+
+00:04:43.243 --> 00:04:48.929
+The pattern starts from dot 1, and goes 8-3-5-2-6-7-9-4.
+
+00:04:48.929 --> 00:04:53.032
+I didn’t have any deep logic while finding it, it was just trial and error.
+
+00:04:53.032 --> 00:04:56.675
+So we found a max complexity pattern pretty quickly.
+
+00:04:56.675 --> 00:04:58.408
+Is this the end?
+
+00:04:58.408 --> 00:04:59.328
+No
+
+00:04:59.328 --> 00:05:02.101
+Our career as lock pattern researchers has just begun,
+
+00:05:02.101 --> 00:05:03.849
+And we can’t just stop at one.
+
+00:05:03.849 --> 00:05:06.799
+Of course we have to find ALL the solutions.
+
+00:05:06.799 --> 00:05:10.751
+Maybe there is a formula that can calculate 
+ the number of max complexity patterns!
+
+00:05:10.751 --> 00:05:16.624
+Or even better, maybe there is a formula 
+ that exactly tells us which patterns have max complexity!
+
+00:05:16.624 --> 00:05:19.904
+However, this approach is quickly met by a wall.
+
+00:05:20.507 --> 00:05:25.402
+There’s most likely no easier way 
+ to calculate the number of max-complexity patterns,
+
+00:05:25.402 --> 00:05:27.839
+Than just finding them one by one.
+
+00:05:27.839 --> 00:05:28.825
+Why?
+
+00:05:28.825 --> 00:05:32.732
+To answer that, let’s just look at a less complex problem.
+
+00:05:32.732 --> 00:05:36.066
+How many smartphone lock patterns are there in general?
+
+00:05:36.066 --> 00:05:38.790
+No conditions whatsoever, just the total numbers.
+
+00:05:38.790 --> 00:05:42.301
+If you google it you’ll find that the answer is this.
+
+00:05:42.301 --> 00:05:44.088
+How was this calculated?
+
+00:05:44.088 --> 00:05:47.564
+By brute-forcing a program to count them one by one.
+
+00:05:47.564 --> 00:05:51.716
+In fact, this problem alone is too complex 
+ mainly because of the ‘no skipping’  rule,
+
+00:05:51.716 --> 00:05:54.514
+And using formulas to count is very impractical.
+
+00:05:54.514 --> 00:05:58.089
+Now, our problem is ‘slightly’ more complicated than this...
+
+00:05:58.089 --> 00:06:00.469
+Is brute-forcing the only way possible?
+
+00:06:00.469 --> 00:06:04.265
+We would have to find presumably 
+ TINY amounts of max-complexity patterns 
+
+00:06:04.265 --> 00:06:07.297
+Among hundreds of thousands of patterns...
+
+00:06:09.266 --> 00:06:13.223
+But this doesn’t mean that we need to 
+ find them blindly without any discipline.
+
+00:06:13.223 --> 00:06:15.870
+We can make a logical procedure to find them.
+
+00:06:15.870 --> 00:06:18.960
+And to help that, I present another problem to you!
+
+00:06:18.960 --> 00:06:22.905
+Try to find another max-complexity pattern WITHOUT any trial-and-error.
+
+00:06:22.905 --> 00:06:25.375
+I will give you the first two dots of the pattern,
+
+00:06:25.375 --> 00:06:27.376
+which are dots 1 and 2.
+
+00:06:27.376 --> 00:06:29.632
+There is only one solution to this problem,
+
+00:06:29.632 --> 00:06:33.264
+and there is only one logical path to take in each step.
+
+00:06:38.534 --> 00:06:39.579
+Here’s the solution.
+
+00:06:39.579 --> 00:06:41.922
+We started from dot 1 and came to 2.
+
+00:06:41.922 --> 00:06:44.343
+(Here’s a list of slopes that we need to use.)
+
+00:06:44.343 --> 00:06:46.752
+Now, watch the slope –2.
+
+00:06:46.752 --> 00:06:48.864
+This slope can only be in two places, 
+
+00:06:48.864 --> 00:06:51.249
+But the left case can never happen in our pattern,
+
+00:06:51.249 --> 00:06:53.841
+Because dot 1 is already used.
+
+00:06:53.841 --> 00:06:55.917
+That means if we are going to include this slope,
+
+00:06:55.917 --> 00:06:57.991
+It has to be the right case.
+
+00:06:57.991 --> 00:06:59.931
+And since we are already in dot 2,
+
+00:06:59.931 --> 00:07:02.399
+We know that the next dot has to be dot 9.
+
+00:07:02.399 --> 00:07:04.259
+The same can be done afterwards.
+
+00:07:04.259 --> 00:07:06.213
+Watch the slope –1/2.
+
+00:07:06.213 --> 00:07:08.827
+The only place left for it is the lower position,
+
+00:07:08.827 --> 00:07:12.286
+And we need to go to dot 4 if we are going to include it.
+
+00:07:12.286 --> 00:07:15.216
+Next we need to use the slope –1,
+
+00:07:15.216 --> 00:07:17.398
+Then slope 2,
+
+00:07:17.398 --> 00:07:19.102
+Then infinity,
+
+00:07:19.102 --> 00:07:20.426
+Then 1/2,
+
+00:07:20.426 --> 00:07:24.565
+And the final slope left is conveniently the one we can use.
+
+00:07:24.565 --> 00:07:28.347
+With this method we can find 
+ all of the max-complexity patterns.
+
+00:07:28.347 --> 00:07:30.576
+Suppose we’re in the middle of drawing a pattern.
+
+00:07:30.576 --> 00:07:34.198
+We must first check if there is a slope 
+ that needs to be used right now.
+
+00:07:34.198 --> 00:07:35.821
+If so, use that slope.
+
+00:07:35.821 --> 00:07:38.810
+If not, just use any slope that hasn’t been used.
+
+00:07:38.810 --> 00:07:40.234
+We can repeat this process.
+
+00:07:40.234 --> 00:07:43.795
+If we end up with a valid pattern, 
+ add that to our list of solutions.
+
+00:07:43.795 --> 00:07:44.982
+If we reach a dead end,
+
+00:07:44.982 --> 00:07:48.228
+Meaning all the options need a slope that’s already been used,
+
+00:07:48.228 --> 00:07:51.150
+Then we retreat and continue with a different path.
+
+00:07:51.150 --> 00:07:56.320
+With this method and sheer willpower 
+ as a professional lock patternologist,
+
+00:07:56.320 --> 00:07:59.387
+I found ALL of the max-complexity patterns BY HAND,
+
+00:07:59.387 --> 00:08:02.840
+Which is TWO HUNDRED AND NINETY-SIX.
+
+00:08:02.840 --> 00:08:05.273
+(Please don’t do this and just use code)
+
+00:08:05.273 --> 00:08:07.485
+If we ignore the rotating and flipping,
+
+00:08:07.485 --> 00:08:09.131
+There are THIRTY-SEVEN unique patterns
+
+00:08:09.131 --> 00:08:10.321
+That I will show RIGHT NOW
+
+00:08:10.321 --> 00:08:12.776
+In ONE GLORIOUS LIST
+
+00:08:18.000 --> 00:08:20.349
+(Full proof and code in description)
+
+00:08:23.596 --> 00:08:25.733
+There are 11 patterns that start from the corner,
+
+00:08:25.733 --> 00:08:27.434
+19 that start from the edge,
+
+00:08:27.434 --> 00:08:29.244
+And 7 that start from the middle.
+
+00:08:29.244 --> 00:08:33.332
+21 of them, when drawn, 
+ goes over one of the nine dots multiple times.
+
+00:08:33.332 --> 00:08:35.618
+Look at this one! 
+ It has a little star.
+
+00:08:35.618 --> 00:08:37.666
+Actually a lot of these have little stars.
+
+00:08:37.666 --> 00:08:40.379
+These two have the most number of polygons in it,
+
+00:08:40.379 --> 00:08:42.379
+Which is eleven.
+
+00:08:42.379 --> 00:08:44.967
+Anyway we found all the max-complexity patterns!
+
+00:08:44.967 --> 00:08:48.192
+Now that you’ve come this far, 
+ I’d like to share a bit of context,
+
+00:08:48.192 --> 00:08:49.826
+How this topic came to be.
+
+00:08:49.826 --> 00:08:51.902
+I’m an undergraduate in Korea.
+
+00:08:51.902 --> 00:08:55.345
+This was my topic for a math report 
+ in my second year of high school.
+
+00:08:55.345 --> 00:08:57.289
+It was one of the most stressful moments,
+
+00:08:57.289 --> 00:08:59.602
+You know, grades, preparing for college,
+
+00:08:59.602 --> 00:09:01.790
+And this was like a little rebellion.
+
+00:09:01.790 --> 00:09:04.274
+This wasn’t even done for a school project at first,
+
+00:09:04.274 --> 00:09:07.260
+I just tried that first puzzle and then got interested afterwards.
+
+00:09:07.260 --> 00:09:10.541
+That’s why this was such a memorable moment 
+ in my high school years.
+
+00:09:10.541 --> 00:09:14.313
+So, thanks to SoME1 and the people there for making me get this video out.
+
+00:09:14.313 --> 00:09:15.233
+Thanks for watching,
+
+00:09:15.233 --> 00:09:18.044
+And now that we’ve found 
+ all of the most complicated lock patterns,
+
+00:09:18.044 --> 00:09:20.802
+Our journey ends here.
+
+00:09:20.802 --> 00:09:24.003
+Except there’s so much more time left in this video.
+
+00:09:25.910 --> 00:09:29.234
+Frankly, a 3×3 pattern is not that secure as a lock.
+
+00:09:29.234 --> 00:09:32.085
+Now we’re on the cutting edge of lock patternology,
+
+00:09:32.085 --> 00:09:34.216
+And we could open a new horizon.
+
+00:09:34.216 --> 00:09:36.802
+What about patterns in a 4×4 grid?
+
+00:09:36.802 --> 00:09:38.325
+What about a 5×5?
+
+00:09:38.325 --> 00:09:40.387
+What about a rectangular grid?
+
+00:09:40.387 --> 00:09:42.815
+Does a max-complexity pattern even exist?
+
+00:09:42.815 --> 00:09:43.877
+How many are there?
+
+00:09:43.877 --> 00:09:45.349
+We need to generalize.
+
+00:09:45.349 --> 00:09:48.201
+First let’s look at the number of slopes for different grids.
+
+00:09:48.201 --> 00:09:50.615
+A 2×2 grid is the simplest case.
+
+00:09:50.615 --> 00:09:52.353
+It has 4 different slopes:
+
+00:09:52.353 --> 00:09:55.407
+0, infinity, 1 and –1.
+
+00:09:55.407 --> 00:09:58.465
+That’s bad news, because there are also 4 dots.
+
+00:09:58.465 --> 00:10:01.182
+A pattern using 4 dots can only have 3 lines,
+
+00:10:01.182 --> 00:10:04.132
+So it’s impossible to use all 4 slopes in a pattern.
+
+00:10:04.132 --> 00:10:06.000
+So according to our definition,
+
+00:10:06.000 --> 00:10:10.200
+A max-complexity pattern 
+ does not exist in a 2×2 grid.
+
+00:10:10.200 --> 00:10:11.830
+How about a 4×4?
+
+00:10:11.830 --> 00:10:13.986
+First there’s slope 0 and infinity.
+
+00:10:13.986 --> 00:10:15.974
+Next we have the positive slopes,
+
+00:10:15.974 --> 00:10:18.759
+Which can be neatly shown starting from the lower left corner,
+
+00:10:18.759 --> 00:10:20.545
+And there are 7 of them.
+
+00:10:20.545 --> 00:10:23.353
+The number of negative slopes is equal to the positive ones,
+
+00:10:23.353 --> 00:10:26.106
+So in total there are 16 slopes.
+
+00:10:26.106 --> 00:10:29.178
+Again, a max-complexity pattern is impossible.
+
+00:10:29.178 --> 00:10:32.389
+We need the number of slopes to be 
+ less than the number of dots.
+
+00:10:32.389 --> 00:10:34.370
+Things change in a 5×5 grid.
+
+00:10:34.370 --> 00:10:36.122
+There are 11 positive slopes,
+
+00:10:36.122 --> 00:10:39.210
+So the total number of slopes is 24.
+
+00:10:39.210 --> 00:10:41.354
+That’s exactly one less than the number of dots,
+
+00:10:41.354 --> 00:10:43.709
+So this time it’s theoretically possible.
+
+00:10:43.709 --> 00:10:46.251
+Well we don’t know for sure until we actually find a pattern,
+
+00:10:46.251 --> 00:10:48.938
+But at least we know it’s not downright impossible.
+
+00:10:48.938 --> 00:10:54.940
+So 2×2 is impossible, 3×3 is okay, 
+ 4×4 is impossible, 5×5 is okay...
+
+00:10:54.940 --> 00:10:56.099
+Do we see a pattern here?
+
+00:10:56.099 --> 00:10:59.111
+Looks like if the grid size is odd, it’s okay.
+
+00:10:59.111 --> 00:11:01.383
+Here are the number of slopes for some rectangular grids,
+
+00:11:01.383 --> 00:11:03.480
+And it seems to follow this pattern.
+
+00:11:03.480 --> 00:11:07.516
+There are less slopes than dots if both x and y are odd.
+
+00:11:07.516 --> 00:11:11.154
+Perhaps this will be true for all sizes of grids?
+
+00:11:11.154 --> 00:11:13.154
+But of course, it’s not that easy.
+
+00:11:14.932 --> 00:11:18.241
+The rule we just found is totally wrong for larger grids.
+
+00:11:18.241 --> 00:11:22.176
+For example, a 9×9 grid has 88 different slopes,
+
+00:11:22.176 --> 00:11:25.020
+Which is 7 more than the number of dots.
+
+00:11:25.020 --> 00:11:26.784
+So we’re stuck at another wall.
+
+00:11:26.784 --> 00:11:29.400
+The problem is more complicated than we thought.
+
+00:11:29.400 --> 00:11:31.297
+What should we do now?
+
+00:11:31.867 --> 00:11:33.816
+There is only one solution:
+
+00:11:33.816 --> 00:11:35.552
+Dump the problem on you!!
+
+00:11:35.552 --> 00:11:39.487
+Right now we only knew the number of slopes 
+ by counting them one by one.
+
+00:11:39.487 --> 00:11:43.187
+Try to find a more mathematical way 
+ to express the number of slopes.
+
+00:11:43.187 --> 00:11:45.542
+Maybe drawing that grid on an x-y plane
+
+00:11:45.542 --> 00:11:48.116
+So that the slopes actually have mathematical meaning.
+
+00:11:48.116 --> 00:11:51.174
+You can technically solve this only using highschool math,
+
+00:11:51.174 --> 00:11:55.195
+But it could be hard so I’ve wrote a big hint in the description.
+
+00:12:00.000 --> 00:12:01.973
+So the answer is simple.
+
+00:12:01.973 --> 00:12:03.648
+All you have to do is make use of
+
+00:12:03.648 --> 00:12:07.113
+THE SUMMATION OF EULER'S PHI FUNCTION
+
+00:12:07.113 --> 00:12:11.068
+Wait wait wait, It’s still possible to solve with simple terms,
+
+00:12:11.068 --> 00:12:13.470
+Euler’s phi function isn’t really needed, OK?
+
+00:12:13.470 --> 00:12:14.704
+Watch this.
+
+00:12:14.704 --> 00:12:20.194
+First, the total number of slopes is equal to 
+ (the number of positive slopes) × 2 + 2.
+
+00:12:20.194 --> 00:12:24.949
+Next, all the positive slopes can be counted 
+ simply by starting from the lower left corner.
+
+00:12:24.949 --> 00:12:27.078
+This is because no matter what line you draw,
+
+00:12:27.078 --> 00:12:31.265
+If it has a positive slope, 
+ you can move it so it starts from that corner.
+
+00:12:31.265 --> 00:12:34.735
+Now, let’s look at all the positive slopes in a 5×5 grid.
+
+00:12:34.735 --> 00:12:39.166
+We will draw an x-y plane so that the lower left point is at (0, 0).
+
+00:12:39.166 --> 00:12:43.318
+Now the position of each dot directly relates to the slope of the line.
+
+00:12:43.318 --> 00:12:45.635
+This line has slope 1/2,
+
+00:12:45.635 --> 00:12:48.001
+So the position of the dot is (2, 1).
+
+00:12:48.001 --> 00:12:50.882
+This line has slope 3, which is just 3/1,
+
+00:12:50.882 --> 00:12:53.966
+So the position of the dot is (1, 3).
+
+00:12:53.966 --> 00:12:57.088
+Now let’s look at dots that didn’t get connected to a line.
+
+00:12:57.088 --> 00:12:59.623
+Why did the dot (4, 2) not get a line?
+
+00:12:59.623 --> 00:13:03.376
+It’s because that line just has a same slope as this line.
+
+00:13:03.376 --> 00:13:06.361
+2/4 is just 1/2.
+
+00:13:06.361 --> 00:13:10.226
+That dot didn’t get a line because we could reduce the fraction.
+
+00:13:10.226 --> 00:13:14.978
+On the other hand, all the dots that got a line 
+ have fractions that cannot be reduced further.
+
+00:13:14.978 --> 00:13:18.151
+There are no common divisors of its x and y coordinates,
+
+00:13:18.151 --> 00:13:21.223
+Or in other words, x and y are coprime.
+
+00:13:21.223 --> 00:13:27.004
+The number of positive slopes in a 5×5 grid 
+ is equal to the number of points where x and y are coprimes.
+
+00:13:27.004 --> 00:13:32.158
+(And of course x and y are limited to be less than 5 
+ because that’s the size of our grid.)
+
+00:13:32.158 --> 00:13:36.781
+To get the number of all slopes, 
+ we just have to multiply this by 2 and add 2.
+
+00:13:36.781 --> 00:13:39.308
+This time, it actually generalizes to all grids.
+
+00:13:39.308 --> 00:13:41.422
+And we have our formula.
+
+00:13:41.422 --> 00:13:45.321
+(By coprime point, I mean a point whose x and y are coprime.)
+
+00:13:45.321 --> 00:13:48.899
+See? We didn’t even need THE SUMMATION OF EULER'S PHI FUNCTION.
+
+00:13:48.899 --> 00:13:53.421
+You may argue that this doesn’t really give 
+ a concrete formula to calculate the number of slopes,
+
+00:13:53.421 --> 00:13:56.760
+that we just redefined the problem in a more technical way.
+
+00:13:56.760 --> 00:13:59.352
+But you see, that was the point all along.
+
+00:13:59.352 --> 00:14:02.231
+Since coprimes are such a popular topic in math,
+
+00:14:02.231 --> 00:14:04.463
+There are tons of theorems found by people,
+
+00:14:04.463 --> 00:14:05.525
+And if you just Google a bit,
+
+00:14:05.525 --> 00:14:08.045
+You can find formulas like THIS,
+
+00:14:08.045 --> 00:14:10.964
+And I’m going to COPY THE HECK OUT OF IT.
+
+00:14:10.964 --> 00:14:12.721
+(I will try to prove this in the next chapter,)
+
+00:14:12.721 --> 00:14:15.637
+(But it’s a bit hard so right now let’s take it as granted.)
+
+00:14:16.113 --> 00:14:21.227
+So now we know that the number of slopes 
+ in an n × n grid is larger [than] or equal to this.
+
+00:14:21.227 --> 00:14:24.685
+Let’s compare that to the number of dots, which is n².
+
+00:14:24.685 --> 00:14:29.076
+If we graph the two functions, we can see that 
+ they meet somewhere around eleven,
+
+00:14:29.076 --> 00:14:33.354
+And after that, the 'pi squared thing' is always above n².
+
+00:14:33.354 --> 00:14:36.725
+Since the number of slopes is 
+ even larger than the 'pi squared thing,'
+
+00:14:36.725 --> 00:14:42.921
+We can say without doubt that all grids 
+ larger than 11×11 have more slopes than dots.
+
+00:14:42.921 --> 00:14:44.891
+For grids smaller than 11×11,
+
+00:14:44.891 --> 00:14:46.849
+We can just check them one by one,
+
+00:14:46.849 --> 00:14:53.008
+And find that only 3×3, 5×5, and 7×7 grids 
+ have less slopes than dots.
+
+00:14:53.008 --> 00:14:56.415
+(By the way, here’s the actual number of slopes for all n × n grids.)
+
+00:14:57.246 --> 00:14:58.067
+In the next chapter,
+
+00:14:58.067 --> 00:15:00.596
+We will prove the equation we saw before,
+
+00:15:00.596 --> 00:15:03.361
+And also calculate the number of slopes for rectangular grids.
+
+00:15:03.361 --> 00:15:06.319
+But this chapter contains more advanced number theory.
+
+00:15:06.319 --> 00:15:09.271
+So if you do not recognize either of these equations,
+
+00:15:09.271 --> 00:15:10.558
+You can skip the next chapter,
+
+00:15:10.558 --> 00:15:12.731
+Or continue at your own risk.
+
+00:15:12.731 --> 00:15:15.380
+You could also watch this 3Blue1Brown video beforehand,
+
+00:15:15.380 --> 00:15:17.166
+The link is in description.
+
+00:15:19.167 --> 00:15:20.890
+Welcome to the bonus chapter.
+
+00:15:20.890 --> 00:15:24.125
+As said before, we will try to prove THIS 
+ with some number theory.
+
+00:15:24.125 --> 00:15:25.426
+Are primes involved?
+
+00:15:25.426 --> 00:15:26.193
+Yes.
+
+00:15:26.193 --> 00:15:27.762
+Is the Basel problem involved?
+
+00:15:27.762 --> 00:15:28.714
+Yes.
+
+00:15:28.714 --> 00:15:32.199
+Do we get to use THE SUMMATION OF EULER'S PHI FUNCTION??
+
+00:15:32.199 --> 00:15:33.667
+Uh, no, not really
+
+00:15:33.667 --> 00:15:36.237
+But you have to know one thing before we start.
+
+00:15:36.237 --> 00:15:38.202
+Here are numbers from one to N.
+
+00:15:38.202 --> 00:15:40.604
+How many of these are divisible by 2?
+
+00:15:40.604 --> 00:15:42.673
+Well, about half of them.
+
+00:15:42.673 --> 00:15:44.551
+How many are divisible by 3?
+
+00:15:44.551 --> 00:15:46.283
+About a third of them.
+
+00:15:46.283 --> 00:15:50.492
+Now’s the question, if we take away 
+ all the numbers divisible by 2,
+
+00:15:50.492 --> 00:15:53.964
+How many of the ones left are divisible by 3?
+
+00:15:53.964 --> 00:15:57.036
+Now you might think ‘Oh ho, this is a bit more complicated-’
+
+00:15:57.036 --> 00:15:59.649
+But no, it’s still just about a third of them.
+
+00:15:59.649 --> 00:16:01.061
+That’s the thing about primes,
+
+00:16:01.061 --> 00:16:03.257
+They just kinda don’t interact like that.
+
+00:16:03.257 --> 00:16:05.747
+A third of odd numbers are divisible by 3,
+
+00:16:05.747 --> 00:16:08.335
+And a third of even numbers are divisible by 3.
+
+00:16:08.335 --> 00:16:11.024
+Same thing goes for any other two primes.
+
+00:16:11.024 --> 00:16:12.482
+Now let’s get to the problem.
+
+00:16:12.482 --> 00:16:14.852
+We have an m × n grid.
+
+00:16:14.852 --> 00:16:20.968
+Draw the x and y axes and we’ll now 
+ look at points (1, 1) to (m-1, n-1).
+
+00:16:20.968 --> 00:16:23.696
+How many of them have x and y coprime?
+
+00:16:23.696 --> 00:16:28.391
+Since x and y are not coprime 
+ if they have a common divisor, we’ll do this.
+
+00:16:28.391 --> 00:16:30.757
+Step 1. Let’s count all the points.
+
+00:16:30.757 --> 00:16:33.837
+That would be (m-1) × (n-1).
+
+00:16:33.837 --> 00:16:38.488
+Step 2. We are going to remove all the dots 
+ that have a common prime divisor.
+
+00:16:38.488 --> 00:16:43.111
+So let’s start by removing all dots 
+ whose x and y are both divisible by 2.
+
+00:16:43.111 --> 00:16:45.956
+About half of dots have x divisible by 2,
+
+00:16:45.956 --> 00:16:48.916
+And about half of dots have y divisible by 2,
+
+00:16:48.916 --> 00:16:51.807
+So about a quarter of dots need to be removed.
+
+00:16:51.807 --> 00:16:57.177
+After removing, the number of dots left 
+ would be about 3/4 of the original dots.
+
+00:16:57.177 --> 00:16:58.815
+Next step, from the dots left,
+
+00:16:58.815 --> 00:17:02.969
+We remove all dots whose x and y are both divisible by 3.
+
+00:17:02.969 --> 00:17:05.977
+We can use the fact that primes just kinda don’t interact.
+
+00:17:05.977 --> 00:17:10.396
+So about a third of dots left have x divisible by 3, 
+ and same for y,
+
+00:17:10.396 --> 00:17:12.850
+So about a ninth of dots needs to be removed.
+
+00:17:12.850 --> 00:17:17.087
+The number of dots left would be about 8/9 
+ of the dots from the previous step.
+
+00:17:17.087 --> 00:17:20.889
+Next, we remove all dots whose x and y are both divisible by 5.
+
+00:17:20.889 --> 00:17:24.450
+We are basically going to do this for all prime numbers, 
+ And when we are done,
+
+00:17:24.450 --> 00:17:29.400
+We can safely say that 
+ The dots left have no common prime divisors between x and y.
+
+00:17:29.400 --> 00:17:33.807
+But the thing is, if we do this for all primes, 
+ we are kinda overkilling it.
+
+00:17:33.807 --> 00:17:36.610
+There are going to be lots of primes larger than the grid size,
+
+00:17:36.610 --> 00:17:42.188
+So that there are no dots in the grid 
+ whose x and y are both divisible by that prime number.
+
+00:17:42.188 --> 00:17:46.017
+And since we are multiplying all these fractions 
+ because we’ve accounted for them,
+
+00:17:46.017 --> 00:17:51.062
+The result on the right side ends up being 
+ a bit smaller than the number of coprime points.
+
+00:17:51.062 --> 00:17:52.336
+This is not a rigorous proof,
+
+00:17:52.336 --> 00:17:54.792
+But in essence that is why the number of coprime points
+
+00:17:54.792 --> 00:18:00.170
+Is larger than or equal to (n-1) × (m-1) × [that thing].
+
+00:18:00.170 --> 00:18:01.743
+Now what is that thing?
+
+00:18:01.743 --> 00:18:04.929
+This is nicely explained in this Mathologer video.
+
+00:18:04.929 --> 00:18:08.535
+It’s actually easier to calculate the reciprocal of that thing.
+
+00:18:08.535 --> 00:18:11.110
+Let’s split the fractions, and look at each of them.
+
+00:18:11.110 --> 00:18:13.625
+Does this remind you of anything? 
+
+00:18:13.625 --> 00:18:17.571
+That’s right, we can use the geometric sum formula 
+ to rewrite this as
+
+00:18:17.571 --> 00:18:20.958
+1 + 1/4 + 1/4² and so on.
+
+00:18:20.958 --> 00:18:22.774
+Do this for all other prime squares,
+
+00:18:22.774 --> 00:18:26.374
+And we arrive at this monstrocity of an expression.
+
+00:18:26.374 --> 00:18:29.486
+But when we actually expand this, we get something nice.
+
+00:18:29.486 --> 00:18:32.231
+If we take all the 1s, then we get 1;
+
+00:18:32.231 --> 00:18:35.375
+If we take 1/4 and then all the 1s, we get that [1/4]
+
+00:18:35.375 --> 00:18:39.102
+If we take 1, then 1/9, and then all the 1s, we get this [1/9]
+
+00:18:39.102 --> 00:18:42.813
+If we take that one which is 1/16 and then all the 1s, we get this [1/16]
+
+00:18:42.813 --> 00:18:47.701
+And basically we will get all the 
+(1 / natural numbers²) exactly once.
+
+00:18:47.701 --> 00:18:51.442
+This is because every natural number is 
+ uniquely factorized into primes,
+
+00:18:51.442 --> 00:18:56.242
+So every squared natural number is 
+ uniquely factorized into squared primes.
+
+00:18:56.242 --> 00:18:58.201
+That sum is from the Basel problem,
+
+00:18:58.201 --> 00:19:00.401
+And it is π²/6.
+
+00:19:00.401 --> 00:19:03.824
+All this means is that that thing from before is the reciprocal,
+
+00:19:03.824 --> 00:19:05.471
+6/π².
+
+00:19:05.471 --> 00:19:07.601
+It’s over now, the number of coprime points,
+
+00:19:07.601 --> 00:19:09.767
+Which is the number of positive slopes if you recall,
+
+00:19:09.767 --> 00:19:12.618
+Is larger than or equal to [this].
+
+00:19:12.618 --> 00:19:15.312
+So the number of all slopes is [this],
+
+00:19:15.312 --> 00:19:20.072
+Which is definitely larger than 12(m-1)(n-1) / π²
+
+00:19:20.072 --> 00:19:21.604
+Which is definitely larger than 12(m-1)(n-1) / π² 
+ End of proof.
+
+00:19:21.604 --> 00:19:26.390
+Let’s also briefly look at which rectangular grids 
+ have less number of slopes than dots.
+
+00:19:26.390 --> 00:19:29.204
+Number of slopes for an x × y grid is larger than [this],
+
+00:19:29.204 --> 00:19:31.195
+And the number of dots is xy.
+
+00:19:31.195 --> 00:19:33.744
+Let’s graph these two functions in 3D.
+
+00:19:33.744 --> 00:19:36.134
+This looks complicated, but in the end we get that
+
+00:19:36.134 --> 00:19:38.504
+If a point (x, y) is in this red region,
+
+00:19:38.504 --> 00:19:40.824
+There are definitely more slopes than dots.
+
+00:19:40.824 --> 00:19:44.355
+So we exclude all of them, and the only ones left are [these].
+
+00:19:44.355 --> 00:19:46.219
+We can check them one by one.
+
+00:19:46.219 --> 00:19:49.088
+For x = 6 ~ 10, we can just check all of them,
+
+00:19:49.088 --> 00:19:52.736
+And conclude that only 7×7 satisfies our condition.
+
+00:19:52.736 --> 00:19:56.694
+For x &lt; 6, we need a bit more thinking 
+ since there are infinite number of them.
+
+00:19:56.694 --> 00:19:57.736
+But it’s not that hard,
+
+00:19:57.736 --> 00:20:03.234
+Because the number of coprime points have a 
+ simple pattern if you limit them to x &lt; 6.
+
+00:20:03.234 --> 00:20:06.412
+For example, this is a 2 × k grid in the x-y plane,
+
+00:20:06.412 --> 00:20:08.570
+(Technically it’s a k × 2, but it doesn’t matter)
+
+00:20:08.570 --> 00:20:10.980
+And it’s easy to count the number of coprime points.
+
+00:20:10.980 --> 00:20:13.156
+It’s just k-1.
+
+00:20:13.156 --> 00:20:16.900
+Multiply by 2 and add 2, and the number of slopes is 2k.
+
+00:20:16.900 --> 00:20:19.336
+So, not less than the number of dots.
+
+00:20:19.336 --> 00:20:21.269
+A 3 × k grid is also easy,
+
+00:20:21.269 --> 00:20:23.504
+All the points in the middle row are coprime
+
+00:20:23.504 --> 00:20:25.943
+And all the points in the top row just alternate.
+
+00:20:25.943 --> 00:20:27.514
+Try finding the number of slopes,
+
+00:20:27.514 --> 00:20:32.288
+And you’ll get that there are 
+ less slopes than dots only if k is odd.
+
+00:20:32.288 --> 00:20:35.451
+I’ll skip the 4 × k and 5 × k grids, but if you calculate,
+
+00:20:35.451 --> 00:20:40.868
+The only grids with slopes less than dots are 5×5 and 5×7.
+
+00:20:42.741 --> 00:20:44.914
+Summary of what we did until now.
+
+00:20:44.914 --> 00:20:47.533
+We started from a puzzle without much logic.
+
+00:20:47.533 --> 00:20:51.471
+We introduced logic and built a procedure
+for solving similar puzzles.
+
+00:20:51.471 --> 00:20:56.877
+Then we generalized to find the potential candidates of grids 
+ that might have a max-complexity pattern.
+
+00:20:56.877 --> 00:20:58.614
+Where can we go from here?
+
+00:20:58.614 --> 00:21:00.001
+I see two ways.
+
+00:21:00.001 --> 00:21:05.115
+One, we can just continue finding patterns in 
+ 5×5, 5×7, and 7×7.
+
+00:21:05.115 --> 00:21:07.663
+But this is just another brute force problem.
+
+00:21:07.663 --> 00:21:09.297
+Anyone could find them with some coding,
+
+00:21:09.297 --> 00:21:12.506
+For example here’s one I found in 5×5.
+
+00:21:12.506 --> 00:21:14.672
+But you see, looking at this doesn’t really give you
+
+00:21:14.672 --> 00:21:18.743
+The same level of satisfaction 
+ When you first found a 3×3 pattern.
+
+00:21:18.743 --> 00:21:22.575
+On the other hand, we have this 
+ infinitely many 3×(odd number) grids.
+
+00:21:22.575 --> 00:21:25.365
+Will all of these have a max complexity pattern?
+
+00:21:25.365 --> 00:21:27.205
+Now this is a completely different problem,
+
+00:21:27.205 --> 00:21:30.001
+And we can’t just brute force because there’s infinite of them.
+
+00:21:30.001 --> 00:21:32.108
+Very exciting! So we’ll go this way.
+
+00:21:32.513 --> 00:21:37.006
+Let me tell you, I actually reached this point 
+ when I was doing this project in high school.
+
+00:21:37.006 --> 00:21:40.748
+Of course I didn’t know anything about the formulas 
+ from the last two chapters,
+
+00:21:40.748 --> 00:21:44.962
+But I somehow got that all the 3 by odd number grids 
+ have less slopes than dots.
+
+00:21:44.962 --> 00:21:47.611
+However I was almost burnt out at this point.
+
+00:21:47.611 --> 00:21:49.490
+I was tired of counting patterns.
+
+00:21:49.490 --> 00:21:51.205
+Don’t get me wrong, patterns are great,
+
+00:21:51.205 --> 00:21:53.753
+But the final exam for the semester was in 2 weeks
+
+00:21:53.753 --> 00:21:55.751
+And I was fed up by all the workbooks.
+
+00:21:55.751 --> 00:21:58.741
+And I was conflicted because, in a corner of my heart,
+
+00:21:58.741 --> 00:22:01.896
+I knew that I had to get an answer to complete my mission.
+
+00:22:01.896 --> 00:22:04.750
+As a cutting-edge pioneer of lock patternology,
+
+00:22:04.750 --> 00:22:07.961
+I knew that finding all possible grids 
+ for a max complexity pattern
+
+00:22:07.961 --> 00:22:10.428
+would be a major breakthrough in the field.
+
+00:22:10.701 --> 00:22:14.618
+Should I try to solve this problem, 
+ even though I don’t know where to start?
+
+00:22:14.618 --> 00:22:17.154
+Is the time spent going to be worth it?
+
+00:22:17.154 --> 00:22:20.720
+𝗜 𝗿𝗲𝗺𝗲𝗺𝗯𝗲𝗿𝗲𝗱 𝗮 𝘁𝗮𝗹𝗲 𝗶𝗻 𝙏𝙝𝙚 𝘼𝙡𝙘𝙝𝙚𝙢𝙞𝙨𝙩 𝗯𝘆 𝗣𝗮𝘂𝗹𝗼 𝗖𝗼𝗲𝗹𝗵𝗼.
+
+00:22:20.720 --> 00:22:25.097
+𝗔 𝗺𝗶𝗻𝗲𝗿 𝘄𝗵𝗼 𝗰𝗮𝗺𝗲 𝘀𝗼 𝗰𝗹𝗼𝘀𝗲 𝘁𝗼 𝗳𝗶𝗻𝗱𝗶𝗻𝗴 
+ 𝗲𝗺𝗲𝗿𝗮𝗹𝗱𝘀 𝗮𝗳𝘁𝗲𝗿 𝗳𝗶𝘃𝗲 𝘆𝗲𝗮𝗿𝘀 𝗼𝗳 𝗺𝗶𝗻𝗶𝗻𝗴.
+
+00:22:25.097 --> 00:22:29.574
+𝗔 𝗵𝗶𝗴𝗵𝗲𝗿 𝗯𝗲𝗶𝗻𝗴 𝘀𝗲𝗲𝘀 𝘁𝗵𝗶𝘀, 
+ 𝗮𝗻𝗱 𝗵𝗲𝗹𝗽𝘀 𝘁𝗵𝗲𝗺 𝗿𝗲𝗺𝗼𝘃𝗲 𝘁𝗵𝗲 𝗳𝗶𝗻𝗮𝗹 𝘀𝘁𝗼𝗻𝗲.
+
+00:22:29.574 --> 00:22:32.419
+𝘐 𝘥𝘰𝘯'𝘵 𝘬𝘯𝘰𝘸 𝘪𝘧 𝘮𝘪𝘳𝘢𝘤𝘭𝘦𝘴 𝘤𝘢𝘯 𝘩𝘢𝘱𝘱𝘦𝘯,
+
+00:22:32.419 --> 00:22:35.056
+𝘉𝘶𝘵 𝘵𝘩𝘦𝘺 𝘸𝘪𝘭𝘭 𝘰𝘯𝘭𝘺 𝘩𝘢𝘱𝘱𝘦𝘯 𝘪𝘧 𝘐 𝘵𝘳𝘺.
+
+00:22:35.056 --> 00:22:36.356
+𝘚𝘰 𝘐 𝘥𝘦𝘤𝘪𝘥𝘦𝘥,
+
+00:22:36.356 --> 00:22:38.882
+𝘓𝘦𝘵’𝘴 𝘫𝘶𝘴𝘵 𝘵𝘳𝘺 𝘢 𝘭𝘪𝘵𝘵𝘭𝘦 𝘣𝘪𝘵 𝘮𝘰𝘳𝘦...
+
+00:22:38.882 --> 00:22:39.919
+Because, well,
+
+00:22:39.919 --> 00:22:42.351
+Anything is more fun than studying in exam periods.
+
+00:22:42.923 --> 00:22:46.600
+Long story short, I put weeks into this nonsense 
+ and eventually found a solution.
+
+00:22:46.600 --> 00:22:48.346
+And it was a miraculous one too,
+
+00:22:48.346 --> 00:22:52.442
+Because the solution literally involved 
+ the very first pattern I found.
+
+00:22:52.442 --> 00:22:54.410
+The trick was to extend this pattern.
+
+00:22:54.410 --> 00:22:56.262
+We add 3 dots to each side,
+
+00:22:56.262 --> 00:23:00.736
+And somehow extend the pattern 
+ to make a 3×5 max complexity pattern.
+
+00:23:00.736 --> 00:23:02.630
+Then we add 3 dots to each side again,
+
+00:23:02.630 --> 00:23:06.280
+And extend the pattern in the same way into 3×7.
+
+00:23:06.280 --> 00:23:08.526
+In other words, we can create a formula
+
+00:23:08.526 --> 00:23:13.185
+That generates a max complexity pattern 
+ for any 3×(odd number) grids.
+
+00:23:13.185 --> 00:23:15.266
+Now this is a very important part.
+
+00:23:15.266 --> 00:23:19.070
+Before I show you that formula, 
+ I want you to try finding it!
+
+00:23:19.070 --> 00:23:22.216
+I admit that this is harder than any of the problems before,
+
+00:23:22.216 --> 00:23:23.773
+But it’s really worth it.
+
+00:23:23.773 --> 00:23:28.175
+You see, this video was structured so that 
+ it gets more and more mathy towards the end.
+
+00:23:28.175 --> 00:23:32.366
+One might think that more mathy only means 
+ more logic and calculations,
+
+00:23:32.366 --> 00:23:34.683
+But that’s not always the case.
+
+00:23:34.683 --> 00:23:38.071
+When I first learned how to prove the 
+ formula of sum from 1 to n,
+
+00:23:38.071 --> 00:23:42.751
+It was weird because it looked like the question only 
+ made sense if you already knew the answer.
+
+00:23:42.751 --> 00:23:46.397
+How would you come up with this exact formula 
+ if you didn’t know it?
+
+00:23:46.397 --> 00:23:48.528
+If you were finding the formula for the first time,
+
+00:23:48.528 --> 00:23:54.001
+I’d guess that it takes a lot of intuition and trial and error 
+ to find a formula that seemingly works,
+
+00:23:54.001 --> 00:23:58.556
+And only then would you try to prove it rigorously 
+ with mathematical induction.
+
+00:23:58.556 --> 00:24:03.224
+Solving our problem is one way to 
+ experience this process yourself.
+
+00:24:03.692 --> 00:24:07.031
+This last ‘try it yourself’ is not that different from the first one.
+
+00:24:07.031 --> 00:24:09.272
+It’s intuition and trial and error.
+
+00:24:09.272 --> 00:24:12.452
+It’s only difficult because you need 
+ more understandings of the problem,
+
+00:24:12.452 --> 00:24:15.633
+Such as the exact number of slopes for each grid.
+
+00:24:15.633 --> 00:24:20.086
+One method I recommend is to divide this pattern into a few parts,
+
+00:24:20.086 --> 00:24:22.300
+Extend them individually,
+
+00:24:22.300 --> 00:24:25.864
+And add all the parts again to make a 3 by 5 pattern.
+
+00:24:25.864 --> 00:24:31.084
+For example, this x pattern on the bottom will be extended like this.
+
+00:24:31.084 --> 00:24:32.932
+That is all I have for the hints.
+
+00:24:32.932 --> 00:24:35.332
+Again, I really recommend trying this yourself.
+
+00:24:35.332 --> 00:24:38.569
+Induction problems using geometry like this are pretty rare.
+
+00:24:43.416 --> 00:24:45.284
+𝗔𝗻𝗱 𝗻𝗼𝘄, 𝘁𝗵𝗲 𝗽𝗿𝗼𝗼𝗳.
+
+00:25:30.180 --> 00:25:33.704
+What you just saw was a large portion of the proof done visually.
+
+00:25:33.704 --> 00:25:38.743
+We made a formula that generates max complexity 
+ patterns for all 3 by odd number grids.
+
+00:25:38.743 --> 00:25:42.131
+The difficulty of finding it may have been 
+ different from person to person,
+
+00:25:42.131 --> 00:25:46.650
+But I think it becomes a lot easier if you 
+ organize the slopes into groups.
+
+00:25:46.650 --> 00:25:50.037
+If you look at the hint, these are the slopes for each color.
+
+00:25:50.037 --> 00:25:55.124
+Organizing slopes of bigger grids, for example, 
+ these slopes from a 3×5 grid,
+
+00:25:55.124 --> 00:25:57.240
+May look like [this].
+
+00:25:57.240 --> 00:25:58.402
+The groups are:
+
+00:25:58.402 --> 00:26:00.919
+The groups are: 
+ 1 over even numbers, 1 over odd numbers,
+
+00:26:00.919 --> 00:26:04.031
+2 over odd numbers, and 0 and infinity.
+
+00:26:04.031 --> 00:26:07.068
+Trying to expand the pattern this way 
+ could have led to the answer.
+
+00:26:07.068 --> 00:26:10.520
+You still have to guess, but it’s more of an educated guess.
+
+00:26:11.110 --> 00:26:14.698
+Also, we still have to prove that this formula is actually correct,
+
+00:26:14.698 --> 00:26:16.766
+But that can be done with a bit of logic.
+
+00:26:16.766 --> 00:26:19.834
+It’s a matter of finding a way to expand the pattern.
+
+00:26:19.834 --> 00:26:22.634
+Again, what you are seeing on the screen is basically the proof,
+
+00:26:22.634 --> 00:26:25.373
+And I’ll leave the stricter proof to you.
+
+00:26:25.373 --> 00:26:29.889
+This is just like completing the mathematical induction 
+ after finding out the formula of sum,
+
+00:26:29.889 --> 00:26:32.586
+And it brings an end to our journey.
+
+00:26:32.586 --> 00:26:36.001
+We can finally say that the most complicated patterns
+
+00:26:36.001 --> 00:26:38.140
+Exist everywhere.
+
+00:26:39.347 --> 00:26:42.953
+So, I guess the ‘mental takeaway’ of this video would be this.
+
+00:26:42.953 --> 00:26:45.609
+Math involves lots of pesky calculations,
+
+00:26:45.609 --> 00:26:48.001
+But it’s also based on intuition.
+
+00:26:48.001 --> 00:26:52.321
+But intuition is different from 
+ just making random guesses on a puzzle.
+
+00:26:52.321 --> 00:26:54.001
+How is it different?
+
+00:26:54.001 --> 00:26:57.276
+How would you explain the beauty of intuition?
+
+00:26:57.276 --> 00:27:00.212
+It’s not quite like the perfect neatness of logic,
+
+00:27:00.212 --> 00:27:04.059
+But it still comes from some 
+ deep part of our complicated brains...
+
+00:27:04.059 --> 00:27:04.971
+You know what?
+
+00:27:04.971 --> 00:27:06.544
+The beauty of intuition...
+
+00:27:06.544 --> 00:27:09.686
+Is just like the beauty of complex patterns.
+
+00:27:24.366 --> 00:27:28.748
+SECRET MESSAGE 
+ Hi, thanks for watching till the end. 
+ 
+ In the future, I'll be making videos that: 
+ - investigates random stuff 
+ - may not be about math 
+ - may be in Korean (but with subtitles) 
+ 
+ Also you may wonder what my lock pattern is. 
+ It's the Zye logo. 
+ (I'm gonna change it now that I've wrote it.) 
+ (I'm not gonna change to a max complexity pattern.) 
+

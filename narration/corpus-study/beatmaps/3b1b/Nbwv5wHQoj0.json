@@ -1,0 +1,192 @@
+{
+ "id": "Nbwv5wHQoj0",
+ "channel": "3b1b",
+ "title": "The last IMO problem AI could not solve",
+ "premise": "Solving the hardest problem on the 2025 International Math Olympiad—and proving that a windmill tiling of k^2 + 2k - 3 tiles is the absolute minimum—requires patient geometric intuition, symmetry-respecting edge associations, and permutation theory, ultimately illustrating why 'motivated explanations' that build human understanding matter more than raw AI-generated proofs.",
+ "central_question": "What made 2025 IMO Problem 6 so hard that no AI could solve it at the time, and how could a human actually discover the proof from scratch?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator introduces the 2025 International Math Olympiad in Australia, highlighting that less than 1% of elite teenage contestants solved Problem 6—and that it was the single problem on the exam that contemporary AI models failed to solve, making it historically the last IMO problem beyond AI's reach.",
+  "seconds_to_central_question": 195,
+  "why_it_works": "It combines extreme exclusivity (less than 1% of geniuses succeeded) with a historic technological milestone (the final frontier of human-only contest math), triggering intense curiosity about what specific cognitive trick defeated the machines."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Frames Problem 6 of the 2025 IMO as the hardest problem of the competition and the final Olympiad problem that AI models failed to solve before conquering the benchmark in 2026. Quotes an AI researcher explaining that models lacked the 'patience' to understand the problem before trying to solve it, and adds that finding the solution requires an appreciation of beauty.",
+   "technique": "Uses a historic AI-versus-human milestone to frame an abstract math puzzle, then plants two thematic lenses (patience and aesthetic beauty) to guide the viewer's mindset."
+  },
+  {
+   "start": "03:55",
+   "role": "setup",
+   "summary": "Introduces the problem statement on a scaled-down 10x10 grid instead of 2025x2025: placing non-overlapping rectangular tiles so every row and column has exactly one uncovered unit square (marked with an X). Demonstrates suboptimal tilings of 21, 17, and 16 tiles, plus a naive diagonal arrangement giving 2(n-1) tiles.",
+   "technique": "Scales down an intimidatingly large constant (2025) to an animatable toy size (10) and walks through progressively better concrete examples to make the rules visceral."
+  },
+  {
+   "start": "06:51",
+   "role": "analogy",
+   "summary": "Steps away from the grid completely to present a classic brain teaser about cutting a 3x3x3 cube into 27 unit cubes in as few planar slices as possible, even if pieces can be stacked between cuts. Reveals that focusing on the six faces of the central 1x1x1 cube immediately proves six cuts are required.",
+   "technique": "Strategic digression into a simpler, seemingly unrelated puzzle to teach the exact proof mechanism (lower-bounding via a local one-to-one correspondence) before applying it to the main problem."
+  },
+  {
+   "start": "10:21",
+   "role": "intuition",
+   "summary": "Applies the cube-slicing insight to the grid by highlighting the four edges of every X-gap and turning them off as tiles touch them. Because no two Xs share a row or column, each side of a tile can touch at most one X, meaning an ideal tile touches at most four Xs.",
+   "technique": "Transforms a global optimization question into a local visual accounting game where tiles 'pay off' highlighted gap edges."
+  },
+  {
+   "start": "12:34",
+   "role": "mechanism",
+   "summary": "Shows that placing an X along the middle of a tile's edge forces adjacent tiles to align and conflict in the same column, wasting potential. Sliding the Xs to the corners resolves the conflict, creating a symmetric 'windmill' cluster of four square tiles around each X that stacks into a tilted grid of size k^2.",
+   "technique": "Demonstrates a local failure case visually so the viewer sees why the corner windmill configuration is forced rather than arbitrary."
+  },
+  {
+   "start": "16:07",
+   "role": "reveal",
+   "summary": "Connects the k^2 grid construction to the contest year by noting that 2025 is 45^2, and shares an anecdote that the Sunshine Coast Airport floor actually features this exact windmill tiling. Counts the interior (k-1)^2 square tiles and 4(k-1) boundary tiles to establish the conjectured minimum formula: k^2 + 2k - 3.",
+   "technique": "Validates a mathematical conjecture using meta-clues (the contest year being a perfect square) and a real-world Easter egg."
+  },
+  {
+   "start": "18:18",
+   "role": "complication",
+   "summary": "Attempts to prove the lower bound using the 4-edges-per-X accounting: 4k^2 - 4 internal gap edges divided by at most 4 edges per tile yields a bound of k^2 - 1 tiles. Notes that this bound is too weak by roughly 2k because boundary tiles touch fewer than four Xs, and admits spending hours on failed boundary-bounding dead ends.",
+   "technique": "Presents the naive proof attempt first to show exactly what algebraic term is missing (2k), while using personal vulnerability about dead ends to normalize the difficulty."
+  },
+  {
+   "start": "21:11",
+   "role": "complication",
+   "summary": "Refines the k^2 - 1 bound into a clean 1-to-1 correspondence by highlighting only the right edge of every X. Visualizes why this still fails to capture the extra 2k tiles: highlighting only one direction misses a cluster of tiles on the opposite side of the board, punishing us for breaking symmetry.",
+   "technique": "Recasts an already-proven weak bound into a simpler 1-to-1 form so its geometric blind spot becomes visually obvious."
+  },
+  {
+   "start": "23:51",
+   "role": "sponsor",
+   "summary": "Briefly pitches 3Blue1Brown's recruiting partnership page (3b1b.co/talent) for technical viewers.",
+   "technique": "Places the ad break at the cliffhanger right before the hardest conceptual leap of the proof to serve as a mental breather."
+  },
+  {
+   "start": "24:41",
+   "role": "mechanism",
+   "summary": "Proposes restoring symmetry by dividing the grid into four directional quadrants using two crisscrossing paths of Xs—one going up-and-right, one going down-and-right. Xs in the right, top, left, and bottom regions get their corresponding outer edge highlighted, while Xs sitting on the boundary paths get two edges highlighted; verifies locally that no tile can ever touch two highlighted edges.",
+   "technique": "Motivates a notoriously opaque proof construct (four regions defined by crisscrossing paths) as the natural geometric fix to unidirectional bias."
+  },
+  {
+   "start": "31:07",
+   "role": "mechanism",
+   "summary": "Labels each X by its row height from 1 to k^2, turning the X positions into a permutation. Shows that the up-and-right path is a Longest Increasing Subsequence (LIS) of length A and the down-and-right path is a Longest Decreasing Subsequence (LDS) of length B, giving a lower bound of k^2 + A + B - 3 tiles—meaning the proof reduces to showing LIS + LDS >= 2k.",
+   "technique": "Translates a spatial geometry configuration into an abstract combinatorial object (permutations) only after the spatial role of the paths is fully established."
+  },
+  {
+   "start": "35:35",
+   "role": "intuition",
+   "summary": "Abstracts away from the grid to represent permutations as height bars, testing extreme cases (sorted order 1..n, evens-then-odds, stride-by-3, and the k-by-k windmill permutation) to discover the trade-off conjecture that LIS * LDS >= n, which implies (LIS + LDS)/2 >= sqrt(n) via the AM-GM inequality.",
+   "technique": "Uses small, systematic experimental cases to let the viewer inductively 'discover' a famous theorem (Erdős-Szekeres) before naming it."
+  },
+  {
+   "start": "39:59",
+   "role": "payoff",
+   "summary": "Proves the Erdős-Szekeres theorem by labeling each bar with the pair (x, y) of longest increasing and decreasing subsequences ending at that bar. Shows every bar must have a unique coordinate pair, and plotting these n unique points on a 2D lattice inside a bounding box of width LIS and height LDS immediately proves LIS * LDS >= n.",
+   "technique": "Refuses to treat a cited theorem as a black box, instead turning its proof into a miniature visual climax using a 2D coordinate bounding-box argument."
+  },
+  {
+   "start": "43:05",
+   "role": "recap",
+   "summary": "Steps back to synthesize the entire multi-step argument from start to finish, including the subtle detail of why non-intersecting paths still add +1 to the bound because the tile at their intersection touches zero highlighted edges. Plugs in k = 45 to arrive at the final answer for 2025.",
+   "technique": "Rapidly replays the full logical chain once all pieces are built, resolving one remaining edge-case nuance now that the viewer has the bandwidth for it."
+  },
+  {
+   "start": "45:57",
+   "role": "outro",
+   "summary": "Switches to on-camera talking head to reflect on AI and mathematics: argues that while AI can now generate formal proofs, the true value of math lies in 'motivated explanations' that advance human understanding and warm the heart, proposing that academia should credit motivated explanations alongside raw proofs.",
+   "technique": "Elevates a specific contest walkthrough into a philosophical thesis on human creativity in the age of AI, closing with an emotional quote from a human solver."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why was 2025 IMO Problem 6 the only problem AI models couldn't solve, and what human qualities did it require? (Planted at 00:18–03:50, revisited and answered philosophically at 45:57–50:40)",
+  "What is the minimum number of rectangular tiles needed to leave one uncovered gap per row and column in a 2025x2025 grid? (Planted at 04:15, conjectured as k^2 + 2k - 3 at 17:48, numerically evaluated for k=45 at 45:32)",
+  "What does slicing a 3x3x3 cube into 27 unit cubes have to do with tiling a 2D grid with gaps? (Planted at 07:08, paid off at 10:21 and 21:11)",
+  "How do we bridge the gap between the naive lower bound of k^2 - 1 tiles and the conjectured minimum of k^2 + 2k - 3? (Planted at 20:07, framework built at 27:55, algebraically closed at 33:35–42:55)",
+  "Why must the sum of the longest increasing and longest decreasing subsequences in a permutation of k^2 items always be at least 2k? (Planted at 33:48, proven via AM-GM and Erdős-Szekeres at 38:23–42:55)"
+ ],
+ "analogies": [
+  {
+   "concept": "Proving a lower bound on tiles by counting uncovered gap edges",
+   "analogy": "Proving a 3x3x3 cube requires at least 6 planar knife cuts by focusing on the 6 faces of the center 1x1x1 cube",
+   "how_it_is_used": "Introduced before the main proof attempt as a standalone brain teaser to teach the strategy of local one-to-one invariants, then explicitly called back twice when setting up the 4-to-1 and 1-to-1 edge-to-tile correspondences."
+  },
+  {
+   "concept": "The constraint that no two X-gaps share a row or column",
+   "analogy": "Non-attacking rooks on a chessboard",
+   "how_it_is_used": "Dropped briefly as a quick mental shorthand during the intuition phase to help viewers immediately grasp the row/column exclusivity constraint."
+  },
+  {
+   "concept": "Arranging square tiles around corner X-gaps without row/column conflicts",
+   "analogy": "Snap-together physical puzzle pieces forming rotating windmills, and the floor tiles of the Sunshine Coast Airport",
+   "how_it_is_used": "Used during the construction phase to make abstract geometric constraints feel tactile and physically inevitable."
+  }
+ ],
+ "misconceptions": [
+  "Solving an IMO problem means computing a final numerical answer (confronted at 00:45 and 05:35 by explaining that the number is trivial compared to constructing the configuration and rigorously proving no smaller tiling can exist).",
+  "Placing X-gaps along the main diagonal and using 2(n-1) horizontal strips is optimal (set up at 06:05 as the easiest generalizable pattern to see, then dismissed as way too large compared to 2D block packing).",
+  "You can reduce the number of cuts needed to dissect a 3x3x3 cube below 6 by cleverly rearranging and stacking pieces between cuts (set up at 08:07 by noting 5 cuts can theoretically yield 32 pieces, then refuted at 09:30 via the inner cube's 6 faces).",
+  "A tile touching four X-gaps can have an X anywhere along its edge (confronted visually at 13:04 by showing that an interior-edge X forces adjacent tiles to share a column edge and waste capacity, proving Xs must sit at corners).",
+  "You can upgrade the k^2 - 1 bound to k^2 + 2k - 3 simply by analyzing how many tiles must touch the outer boundary of the grid (confronted at 20:38 via the narrator's confession that he wasted hours on this intuitive dead end)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Pedagogical Side-Quest (The Stepping-Stone Puzzle)",
+   "how": "Before tackling the intimidating IMO proof, the narrator stops and asks the viewer to solve a 3x3x3 cube-slicing riddle, extracting the exact proof mechanic needed for the main problem so the viewer feels equipped rather than overwhelmed."
+  },
+  {
+   "move": "Productive Failure (The Naive Bound)",
+   "how": "Rather than jumping straight to the four-quadrant proof, the narrator deliberately walks through two weaker proofs (4-edges-per-X and right-edges-only) that yield k^2 - 1, using their exact visual failure mode (missing tiles on the left) to motivate the four-quadrant cross."
+  },
+  {
+   "move": "De-Black-Boxing a Cited Theorem",
+   "how": "When the proof reduces to the Erdős-Szekeres theorem at minute 36, the narrator explicitly notes that an IMO contestant would just cite it and stop, but insists on deriving and proving it visually with bars and lattice points so nothing feels like 'a bolt from out of the blue.'"
+  },
+  {
+   "move": "Delayed nuance (Gloss now, patch in recap)",
+   "how": "When counting the intersection of the two subsequence paths at 32:36, the narrator assumes they intersect on an X to get '- 3' instead of '- 4' without bogging down the momentum, then cleanly patches the case where they intersect on a tile during the final recap at 44:42."
+  },
+  {
+   "move": "Thematic Reframing in the Outro",
+   "how": "Uses an AI benchmark hook to get viewers in the door, spends 40 minutes on pure math, and then pivots in the outro to argue that the very act of creating a 'motivated explanation' is what separates human mathematical practice from machine proof-generation."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') when sharing personal reflections, dead ends, and pedagogical choices; inclusive first-person plural ('we') and direct second-person ('you', 'you, the savvy problem solver') when working through the math.",
+  "tone": "Warm, patient, reverent, intellectually generous, and gently conversational.",
+  "sentence_style": "Measured, multi-clause explanatory sentences balanced with short, punchy questions ('Where on earth do you begin?', 'Alright, are you ready?') and encouraging signposts that pace cognitive load.",
+  "humor": "Light, understated, and nerdy—such as joking that showing all his notebook dead ends would make a nine-hour video, or pointing out the IMO tiling on the local airport floor.",
+  "signature_habits": [
+   "Explicitly checking in on the viewer's cognitive load and validating that a step is hard ('no sweat if it takes a moment to pause and digest', 'hang with me here')",
+   "Repeating the core philosophical maxim that 'math tends to reward you when you respect its symmetries'",
+   "Evaluating mathematical ideas aesthetically ('very pleasing', 'a real gem', 'too beautiful not to share', 'feels like a bolt from out of the blue')",
+   "Casting the viewer into the shoes of the protagonist ('Now if you're a problem solver, at this point you should be smiling')"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly relies on spatial deictics ('this example here', 'notice how these two new ones...', 'looking on the right', 'the width of this bounding box I've put around them') where visual color-coding, highlighting of tile edges, sliding animations, and coordinate plots carry the burden of the proof.",
+ "numbers_and_evidence": "Concrete contest stats (over 600 teenagers, less than 1% / only 6 students got full marks, 4 out of 6 solved by AlphaProof in 2024), scaled-down numerical sandboxes (shrinking 2025x2025 to 10x10, 5x5, and 3x3 before restoring k = 45), and direct quotation of both a Google DeepMind research director (Thang Luong) and an anonymous solver via Patreon.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Switches to on-camera narration to argue that as AI conquers formal proofs, the mathematical community should formalize and credit 'motivated explanations' that advance human understanding, concluding with a poignant quote from a solver comparing the joy of the problem to a touching song."
+ },
+ "transferable_lessons": [
+  "Pre-teach your hardest proof mechanic using a miniature, self-contained brain teaser before applying it to the main problem.",
+  "Never present a clever mathematical construction out of nowhere; show the naive attempt first and let its specific visual flaw dictate the clever fix.",
+  "Scale intimidating problem constants (like 2025) down to small, drawable numbers (like 9 or 10) to build intuition, then reveal why the original constant was chosen (2025 = 45^2).",
+  "Delay edge-case technicalities until the final recap if explaining them mid-proof would derail the viewer's momentum toward the main insight.",
+  "When a proof relies on an external theorem, give the viewer a few extreme concrete examples first so they can guess the theorem's formula before you name or prove it.",
+  "Acknowledge cognitive fatigue explicitly before a deep sub-proof so the viewer braces for the effort rather than zoning out."
+ ],
+ "weaknesses": [
+  "A minor editing artifact leaves raw SRT timestamp strings ('00:20:56,327 --> 00:20:60,000') embedded directly in the spoken caption text around the 20:55 mark.",
+  "The opening frames the video around AI versus human capabilities, which may slightly mislead viewers expecting a technical breakdown of LLM architectures rather than a 40-minute pure combinatorics proof."
+ ],
+ "key_lines": [
+  "What can look like genius is usually the residue of experience.",
+  "Math rewards you when you respect its symmetries."
+ ]
+}

@@ -1,0 +1,237 @@
+// The studio's chat (docs/chat-plan.md) without a model: its @references, the check that a request put to the
+// creator is a route the app has, assets copied between storyboards, the index the chat reads, and a turn whose
+// engine answers from a script while its tools write what they did, which ends in the chat as one answer with its
+// steps, pictures, changes and requests.
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+
+const tmp = await mkdtemp(path.join(os.tmpdir(), 'chat-'));
+process.env.CS_MOTION_DATA = tmp;
+process.env.CS_MOTION_CHATS = path.join(tmp, 'chats');
+const { findChatRefs } = await import('../src/chat/refs.ts');
+const { titleOf, timeText, parseTime } = await import('../src/chat/types.ts');
+const { routeDocs, routePatterns, requestTypes, typeDefs } = await import('../tools/chat/routes.ts');
+const { copyAssets } = await import('../tools/asset-job.ts');
+const { describeRef, search, catalog, refOptions } = await import('../tools/chat/index.ts');
+const { runTurn, labelOf } = await import('../tools/chat/turn.ts');
+const { addEffect, readChat, readTurn, writeChat } = await import('../tools/chat/store.ts');
+const { undo } = await import('../tools/vite-chat.ts');
+const { editPlan } = await import('../tools/plan-review.ts');
+const { readStoryboard } = await import('../tools/storyboard-store.ts');
+
+// Two storyboards made from a small real one: the first has a logo with its file, credit, search results and earlier files.
+const real = JSON.parse(await readFile(new URL('../storyboards/one-step-or-every-step.json', import.meta.url), 'utf8'));
+const [s0, s1] = real.scenes as { id: string; title: string }[];
+const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>';
+const file = { src: 'scenes/assets/src-board/acme-logo-x1.svg', mime: 'image/svg+xml', width: 10, height: 10, bytes: svg.length, how: 'picked', at: 1, credit: { source: 'commons', title: 'Acme logo', license: 'CC0' } };
+await mkdir(path.join(tmp, 'storyboards'), { recursive: true });
+await mkdir(path.join(tmp, 'scenes', 'assets', 'src-board'), { recursive: true });
+await writeFile(path.join(tmp, file.src), svg);
+const logo = { id: 'acme-logo', name: 'Acme logo', kind: 'logo', description: 'Acme\'s mark', scenes: [s0.id], format: 'svg', query: 'acme logo', status: 'accepted', by: 'model', at: 1, file,
+  candidates: [{ id: 'c1', url: 'https://example.com/a.svg', source: 'commons', title: 'Acme' }], earlier: [{ ...file, src: 'scenes/assets/src-board/acme-logo-x0.svg' }] };
+await writeFile(path.join(tmp, 'storyboards', 'src-board.json'), JSON.stringify({ ...real, id: 'src-board', title: 'Source board', assets: [logo] }));
+await writeFile(path.join(tmp, 'storyboards', 'dst-board.json'), JSON.stringify({ ...real, id: 'dst-board', title: 'Destination board', assets: [] }));
+
+test('references: storyboards, scenes, assets, stretches of the timeline, machines and looks', () => {
+  const refs = findChatRefs('Bring @board:src-board/assets into @board:dst-board, see @board:dst-board/intro and @t:2:14-2:40. Also @board:x/t:65-90.5, @machine:token-engine, @two-ink-riso-v1/v2/the-gate and me@mail.com.');
+  assert.deepEqual(refs.map(r => r.kind), ['assets', 'board', 'scene', 'range', 'range', 'machine', 'look']);
+  assert.deepEqual(refs[3], { kind: 'range', raw: '@t:2:14-2:40', from: 134, to: 160 });
+  assert.equal((refs[4] as { board?: string }).board, 'x');
+  assert.equal((refs[4] as { to: number }).to, 90.5);
+  assert.equal((refs[6] as { app?: string }).app, 'the-gate');
+  // A sentence's full stop is not part of a reference; a single moment is a stretch with no length.
+  assert.deepEqual(findChatRefs('At @t:1:05.'), [{ kind: 'range', raw: '@t:1:05', from: 65, to: 65 }]);
+  assert.equal(parseTime('1:02:03'), 3723);
+  assert.ok(Number.isNaN(parseTime('a:b')));
+  assert.equal(timeText(134.5), '2:14.5');
+  assert.equal(timeText(65), '1:05');
+  assert.equal(titleOf('Copy the logos from @board:every-ai-model-explained into this one'), 'Copy the logos from every-ai-model-explained into this one');
+});
+
+test('a request put to the creator must be a route the app documents', async () => {
+  const routes = routePatterns(await routeDocs()), has = (p: string) => routes.some(r => r.test(p));
+  for (const p of ['/api/storyboards/b/look2d', '/api/storyboards/b/look2d/delete', '/api/storyboards/b/assets/change', '/api/storyboards/b/assets/copy', '/api/storyboards/b/thumbnails/delete', '/api/animatics/start', '/api/library/machines/m/revise']) assert.ok(has(p), p);
+  for (const p of ['/api/board/b/looks/x', '/api/storyboards/b/look2d/redraw-everything', '/api/nothing']) assert.ok(!has(p), p);
+});
+
+test('the routes a request names come with the request\'s shape, as the code defines it', async () => {
+  const lines = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/stills'));
+  assert.ok(requestTypes(lines).includes('StillsRequest'));
+  const [def] = await typeDefs(['StillsRequest']);
+  assert.match(def, /^\/\/ src\/storyboard\/api\.ts\nexport interface StillsRequest \{/);
+  assert.match(def, /model: ImageModelId;[\s\S]*stale\?: boolean;[\s\S]*\n\}$/);
+  assert.deepEqual(await typeDefs(['NoSuchRequest']), []);
+});
+
+test('assets are copied with their files and credits, onto the scenes of the other storyboard', async () => {
+  const r = await copyAssets('dst-board', 'src-board', [{ id: 'acme-logo', scenes: [s1.id, 'no-such-scene'] }, { id: 'missing', scenes: [] }]);
+  assert.deepEqual(r.copied, [{ from: 'acme-logo', id: 'acme-logo' }]);
+  assert.equal(r.skipped.length, 1);
+  const a = r.doc.assets!.find(x => x.id === 'acme-logo')!;
+  assert.deepEqual(a.scenes, [s1.id]);
+  assert.equal(a.file!.src, 'scenes/assets/dst-board/acme-logo-x1.svg');
+  assert.equal(a.file!.credit?.license, 'CC0');
+  assert.equal(a.candidates, undefined);
+  assert.equal(a.earlier, undefined);
+  assert.equal(await readFile(path.join(tmp, a.file!.src), 'utf8'), svg);
+  // Copied again, it is left alone.
+  const again = await copyAssets('dst-board', 'src-board', [{ id: 'acme-logo', scenes: [] }]);
+  assert.equal(again.copied.length, 0);
+  assert.match(again.skipped[0], /has it already/);
+  await assert.rejects(copyAssets('src-board', 'src-board', [{ id: 'acme-logo' }]), /another storyboard/);
+});
+
+test('the index: a catalog of everything, search by words, and each thing read by its reference', async () => {
+  const all = await catalog();
+  assert.match(all, /src-board "Source board"/);
+  assert.match(all, /dst-board "Destination board": .*1 assets/);
+  assert.match(await search(s1.title), new RegExp(`@board:(src|dst)-board/${s1.id}`));
+  const scene = await describeRef(findChatRefs(`@board:dst-board/${s1.id}`)[0]);
+  assert.match(scene, new RegExp(`Scene 2 of ${real.scenes.length}`));
+  assert.match(scene, /Narration \(part id: words\)/);
+  assert.match(scene, /Assets it shows: acme-logo/);
+  assert.match(await describeRef(findChatRefs('@board:src-board/assets')[0]), /acme-logo "Acme logo" \(logo, svg, accepted/);
+  assert.match(await describeRef(findChatRefs('@t:0:01-0:03')[0], 'dst-board'), new RegExp(`### ${s0.id}`));
+  assert.match(await describeRef(findChatRefs('@board:nope')[0]).catch(e => (e as Error).message), /No storyboard "nope"/);
+  assert.equal(labelOf('edit_scene', { board: 'b', scene: 's', edit: { title: 'x', narration: [] } }), 'edit @board:b/s (title, narration)');
+});
+
+test('a turn ends in the chat as one answer, with its steps, pictures, changes and requests', async () => {
+  const at = Date.now();
+  await writeChat({ id: 'test-chat-1', scope: 'dst-board', title: 'Test', at, updated: at, engine: { engine: 'claude', model: 'opus', effort: 'medium' }, approvals: [], changes: [], cost: 0.5,
+    messages: [{ id: 'm1', role: 'user', at, text: `Tighten @board:dst-board/${s1.id} and draw how it could look`, context: { page: 'storyboard', board: 'dst-board', scene: s1.id, time: 12 } }] });
+  let seen = { system: '', prompt: '' };
+  const turn = await runTurn({
+    scope: 'dst-board', chat: 'test-chat-1', turn: 'turn-1',
+    run: async ({ system, prompt, onEvent }) => {
+      seen = { system, prompt };
+      onEvent({ type: 'tool', name: 'read', arguments: { ref: `@board:dst-board/${s1.id}` } });
+      onEvent({ type: 'result', name: 'read', ok: true, summary: 'the scene', detail: '', images: 0 });
+      onEvent({ type: 'tool', name: 'sketch', arguments: { title: 'A sketch' } });
+      // What the tool server writes as it works.
+      await addEffect('dst-board', 'test-chat-1', 'turn-1', { type: 'part', part: { type: 'image', at: Date.now(), src: '/scenes/assets/dst-board/sketch.png', caption: 'A sketch', board: 'dst-board', asset: 'a-sketch' } });
+      await addEffect('dst-board', 'test-chat-1', 'turn-1', { type: 'change', change: { id: 'c1', turn: 'turn-1', at: Date.now(), board: 'dst-board', what: 'Sketch added', undo: { kind: 'assets', remove: ['a-sketch'] } } });
+      await addEffect('dst-board', 'test-chat-1', 'turn-1', { type: 'approval', approval: { id: 'a1', turn: 'turn-1', at: Date.now(), title: 'Redraw it', method: 'POST', path: '/api/storyboards/dst-board/look2d', status: 'waiting' } });
+      onEvent({ type: 'result', name: 'sketch', ok: true, summary: 'saved', detail: '', images: 1 });
+      return { text: 'Drew it; the redraw waits for your OK.', cost: 0.25 };
+    },
+  });
+  assert.equal(turn.phase, 'done');
+  assert.match(seen.system, /THE STORYBOARD THIS CHAT IS ON: @board:dst-board/);
+  assert.match(seen.system, /THE CATALOG/);
+  assert.match(seen.system, /"engine": "claude", "model": "opus", "effort": "medium"/);
+  assert.match(seen.prompt, /## Where the creator is\nThey wrote this on the storyboard @board:dst-board, with scene .* selected, the playhead at 0:12/);
+  assert.match(seen.prompt, new RegExp(`## What their references point to[\\s\\S]*"${s1.title}"`));
+  const chat = await readChat('dst-board', 'test-chat-1'), answer = chat.messages.at(-1)!;
+  assert.equal(answer.role, 'assistant');
+  assert.equal(answer.text, 'Drew it; the redraw waits for your OK.');
+  assert.deepEqual(answer.parts!.map(p => (p.type === 'tool' ? `${p.label} ${p.ok}` : `image ${p.asset}`)), [`read @board:dst-board/${s1.id} true`, 'sketch "A sketch" true', 'image a-sketch']);
+  assert.deepEqual(chat.approvals.map(a => [a.id, a.status]), [['a1', 'waiting']]);
+  assert.deepEqual(chat.changes.map(c => c.id), ['c1']);
+  assert.equal(chat.cost, 0.75);
+  assert.equal((await readTurn('dst-board', 'test-chat-1'))!.phase, 'done');
+
+  // A second message: the conversation so far is in its prompt, and a failed run still answers, with why.
+  await writeChat({ ...chat, messages: [...chat.messages, { id: 'm2', role: 'user', at: Date.now(), text: 'And the next one?' }] });
+  const failed = await runTurn({ scope: 'dst-board', chat: 'test-chat-1', turn: 'turn-2', run: async ({ prompt }) => { seen.prompt = prompt; throw new Error('Out of allowance.'); } });
+  assert.equal(failed.phase, 'failed');
+  assert.match(seen.prompt, /## The conversation so far[\s\S]*### You\nDrew it[\s\S]*## Waiting for the creator's OK\n- "Redraw it"/);
+  const after = await readChat('dst-board', 'test-chat-1');
+  assert.equal(after.messages.at(-1)!.error, 'Out of allowance.');
+  assert.ok(!existsSync(path.join(tmp, 'storyboards', 'test-chat-1.json')));
+});
+
+test('taking back a scene edit puts the scene back exactly, cue times and the scenes after it included', async () => {
+  const before = await readStoryboard('dst-board'), scene = before.scenes[1], spoken = scene.narration.find(n => 'say' in n)!;
+  // A longer sentence in a longer scene: its anchored cues are worked out again, and every scene after it moves.
+  const edit = { narration: scene.narration.map(n => (n.id === spoken.id ? { ...n, say: `${(n as { say: string }).say} And then it said a great deal more, for a long while, about very little.` } : n)), duration: Math.round((scene.end - scene.start + 3) * 10) / 10 };
+  const { doc } = await editPlan('dst-board', { parent: before.review?.revision ?? 0, scene: scene.id, edit, author: 'creator' });
+  assert.notEqual(doc.duration, before.duration);
+  const after = doc.scenes.find(s => s.id === scene.id)!;
+  await undo({ id: 'u1', turn: 't', at: Date.now(), board: 'dst-board', what: 'test', undo: { kind: 'scene', scene: scene.id, edit: { narration: scene.narration }, was: scene, after } });
+  const back = await readStoryboard('dst-board');
+  assert.deepEqual(back.scenes, before.scenes);
+  assert.equal(back.duration, before.duration);
+  assert.equal(back.review!.revision, (before.review?.revision ?? 0) + 2);
+});
+
+test('the chat\'s pictures shown as a scene\'s stills, and taken back to what the scene had', async () => {
+  const { setSceneStills } = await import('../tools/stills-job.ts');
+  const dir = path.join(tmp, 'renders', 'stills', 'dst-board');
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, `${s0.id}-chat-0-x.jpg`), 'jpeg');
+  const mine = { frames: [{ t: 0, file: `${s0.id}-chat-0-x.jpg`, prompt: 'A sketch' }], hash: 'h', at: 1, model: 'chat', writer: 'chat' };
+  await assert.rejects(setSceneStills('dst-board', s0.id, { ...mine, frames: [{ t: 0, file: 'nope.jpg', prompt: '' }] }), /No still "nope.jpg"/);
+  const r = await setSceneStills('dst-board', s0.id, mine);
+  assert.equal(r.was, null);
+  assert.deepEqual(r.doc.stills!.scenes[s0.id], mine);
+  await undo({ id: 'u2', turn: 't', at: Date.now(), board: 'dst-board', what: 'test', undo: { kind: 'stills', scene: s0.id, was: r.was } });
+  assert.equal((await readStoryboard('dst-board')).stills!.scenes[s0.id], undefined);
+});
+
+test('one asset by reference: on the storyboard the chat is on, or another\'s; described, and offered as you type', async () => {
+  assert.deepEqual(findChatRefs('make @asset:acme-logo darker, like @board:src-board/asset:acme-logo.').map(r => [r.kind, (r as { board?: string }).board, (r as { asset?: string }).asset]),
+    [['asset', undefined, 'acme-logo'], ['asset', 'src-board', 'acme-logo']]);
+  const here = await describeRef(findChatRefs('@asset:acme-logo')[0], 'dst-board');
+  assert.match(here, /^## @board:dst-board\/asset:acme-logo: "Acme logo", an asset of "Destination board"/);
+  assert.match(here, new RegExp(`Scenes it is for: ${s1.id} \\(2 "`));
+  assert.match(here, /pic\(c, 'acme-logo', x, y, w, h\)/);
+  assert.match(await describeRef(findChatRefs('@asset:nope')[0], 'dst-board'), /has no asset "nope"\. Its assets: acme-logo/);
+  assert.match(await describeRef(findChatRefs('@asset:acme-logo')[0]), /needs a storyboard/);
+  assert.ok((await refOptions()).some(o => o.ref === '@board:src-board/asset:acme-logo' && o.kind === 'asset'));
+});
+
+test('stills saved as a version, shown again later, the set shown before kept; a version deleted takes only its own copies', async () => {
+  const { setSceneStills, saveStillsVersion, useStillsVersion, renameStillsVersion, removeStillsVersion } = await import('../tools/stills-job.ts');
+  const { shownVersion } = await import('../src/storyboard/stills-versions.ts');
+  const dir = path.join(tmp, 'renders', 'stills', 'dst-board'), has = (f: string) => existsSync(path.join(dir, f));
+  await writeFile(path.join(dir, 'a.jpg'), 'A'); await writeFile(path.join(dir, 'b.jpg'), 'B');
+  const set = (file: string, prompt: string, at: number) => setSceneStills('dst-board', s0.id, { frames: [{ t: 0, file, prompt }], hash: 'h', at, model: 'chat' });
+  await set('a.jpg', 'Set A', 1);
+  const first = await saveStillsVersion('dst-board', 'Set A');
+  const copy = first.version.stills.scenes[s0.id].frames[0].file;
+  assert.match(copy, /^a__v[a-z0-9]+\.jpg$/);
+  assert.equal(await readFile(path.join(dir, copy), 'utf8'), 'A');
+  assert.equal(shownVersion(first.doc.stills, first.doc.stillsVersions)?.name, 'Set A');
+  await assert.rejects(saveStillsVersion('dst-board'), /saved already, as “Set A”/);
+
+  // Another set, unsaved; showing Set A again saves it first, and Set A comes back as copies of its pictures.
+  await set('b.jpg', 'Set B', 2);
+  const back = await useStillsVersion('dst-board', first.version.id);
+  assert.equal(back.kept?.name, 'Before “Set A”');
+  const shown = back.doc.stills!.scenes[s0.id].frames[0];
+  assert.equal(shown.prompt, 'Set A');
+  assert.match(shown.file, /^a__r[a-z0-9]+\.jpg$/);
+  assert.equal(await readFile(path.join(dir, shown.file), 'utf8'), 'A');
+  assert.equal(shownVersion(back.doc.stills, back.doc.stillsVersions)?.id, first.version.id);
+  assert.deepEqual(back.doc.stillsVersions!.map(v => v.name), ['Before “Set A”', 'Set A']);
+  // Shown again while it is shown: nothing more is saved.
+  assert.equal((await useStillsVersion('dst-board', first.version.id)).kept, undefined);
+
+  const renamed = await renameStillsVersion('dst-board', back.kept!.id, 'Set B');
+  assert.equal(renamed.stillsVersions![0].name, 'Set B');
+  const bCopy = renamed.stillsVersions![0].stills.scenes[s0.id].frames[0].file;
+  const after = await removeStillsVersion('dst-board', back.kept!.id);
+  assert.deepEqual(after.stillsVersions!.map(v => v.name), ['Set A']);
+  assert.ok(!has(bCopy) && has(copy) && has(shown.file) && has('b.jpg'));
+  await setSceneStills('dst-board', s0.id, null);
+});
+
+test('a look made from a storyboard\'s pictures: its assets copied as the look\'s references, and the writer told to copy them', async () => {
+  const { refsFromAssets } = await import('../tools/look-library-job.ts');
+  const { boardPrompt } = await import('../src/looks/propose.ts');
+  const doc = await readStoryboard('dst-board');
+  await writeFile(path.join(tmp, 'scenes', 'assets', 'dst-board', 'sketch.png'), Buffer.from('89504e470d0a1a0a', 'hex'));
+  const withSketch = { ...doc, assets: [...doc.assets!, { ...doc.assets![0], id: 'a-sketch', name: 'A sketch', kind: 'illustration' as const, file: { ...doc.assets![0].file!, src: 'scenes/assets/dst-board/sketch.png', mime: 'image/png' as const } }] };
+  const refs = await refsFromAssets(withSketch, ['acme-logo', 'a-sketch']);
+  assert.equal(refs.length, 1, 'the SVG logo is passed over');
+  assert.match(refs[0], /^refs\/look-dst-board-a-sketch-[a-z0-9]+\.png$/);
+  assert.ok(existsSync(path.join(tmp, 'scenes', refs[0])));
+  await assert.rejects(refsFromAssets(withSketch, ['nope']), /has no asset "nope"/);
+  assert.match(boardPrompt({ doc, pictures: 2 }), /## The look's pictures\nThe 2 pictures with this message are the look[\s\S]*Copy them exactly/);
+  assert.doesNotMatch(boardPrompt({ doc }), /The look's pictures/);
+});

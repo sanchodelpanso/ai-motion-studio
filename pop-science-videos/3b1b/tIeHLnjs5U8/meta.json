@@ -1,0 +1,328 @@
+{
+  "id": "tIeHLnjs5U8",
+  "title": "Backpropagation calculus | Deep Learning Chapter 4",
+  "webpage_url": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+  "thumbnail": "https://i.ytimg.com/vi_webp/tIeHLnjs5U8/maxresdefault.webp",
+  "description": "Help fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to share the videos.\nSpecial thanks to these supporters: http://3b1b.co/nn3-thanks\nWritten/interactive form of this series: https://www.3blue1brown.com/topics/neural-networks\n\nThis one is a bit more symbol-heavy, and that's actually the point.  The goal here is to represent in somewhat more formal terms the intuition for how backpropagation works in part 3 of the series, hopefully providing some connection between that video and other texts/code that you come across later.\n\nFor more on backpropagation:\nhttp://neuralnetworksanddeeplearning.com/chap2.html\nhttps://github.com/mnielsen/neural-networks-and-deep-learning\nhttp://colah.github.io/posts/2015-08-Backprop/\n\nMusic by Vincent Rubinetti:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nThanks to these viewers for their contributions to translations\nЗвуковая дорожка на русском языке: Влад Бурмистров.\nHebrew: Omer Tuchfeld\n\n------------------\nVideo timeline\n0:00 - Introduction\n0:38 - The Chain Rule in networks\n3:56 - Computing relevant derivatives\n4:45 - What do the derivatives mean?\n5:39 - Sensitivity to weights/biases\n6:42 - Layers with additional neurons\n9:13 - Recap\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe, and click the bell to receive notifications (if you're into that): http://3b1b.co/subscribe\n\nIf you are new to this channel and want to see more, a good place to start is this playlist: http://3b1b.co/recommended\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3Blue1Brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nReddit: https://www.reddit.com/r/3Blue1Brown",
+  "duration": 617,
+  "upload_date": "20171103",
+  "view_count": 3972665,
+  "like_count": 78442,
+  "comment_count": 2300,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction",
+      "end_time": 38
+    },
+    {
+      "start_time": 38,
+      "title": "The Chain Rule in networks",
+      "end_time": 236
+    },
+    {
+      "start_time": 236,
+      "title": "Computing relevant derivatives",
+      "end_time": 285
+    },
+    {
+      "start_time": 285,
+      "title": "What do the derivatives mean?",
+      "end_time": 339
+    },
+    {
+      "start_time": 339,
+      "title": "Sensitivity to weights/biases",
+      "end_time": 402
+    },
+    {
+      "start_time": 402,
+      "title": "Layers with additional neurons",
+      "end_time": 553
+    },
+    {
+      "start_time": 553,
+      "title": "Recap",
+      "end_time": 617
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (China)"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fil",
+      "name": "Filipino"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "zh-CN",
+      "name": "zh-CN"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fil",
+      "name": "fil"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "el",
+      "name": "el"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "pt-BR",
+      "name": "pt-BR"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:51:14.288Z",
+  "downloadedComments": 0
+}

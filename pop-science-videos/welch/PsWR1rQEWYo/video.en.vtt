@@ -1,0 +1,602 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.760 --> 00:00:04.160
+These are the Navier-Stokes equations.
+
+00:00:04.160 --> 00:00:09.440
+They’re some of the most important, and&nbsp;
+the most challenging, equations in physics.&nbsp;
+
+00:00:09.440 --> 00:00:16.880
+Their purpose is simple: to describe the&nbsp;
+motion of fluids in their countless forms.&nbsp;
+
+00:00:16.880 --> 00:00:20.880
+But hidden in this elegant&nbsp;
+formulation is a profound uncertainty.
+
+00:00:20.880 --> 00:00:27.360
+It’s one of the cleanest, simplest models of a&nbsp;
+supercritical equation that we don't understand.
+
+00:00:27.360 --> 00:00:29.920
+That’s because within this term lies the seed of&nbsp;&nbsp;
+
+00:00:29.920 --> 00:00:34.880
+turbulence — one of the deepest and&nbsp;
+most elusive mysteries in physics.
+
+00:00:34.880 --> 00:00:41.600
+Turbulence is so complex that we can’t find exact&nbsp;
+solutions to the Navier-Stokes equations. Instead,&nbsp;&nbsp;
+
+00:00:41.600 --> 00:00:44.640
+we use them as a lighthouse to&nbsp;
+guide our calculations of fluid&nbsp;&nbsp;
+
+00:00:44.640 --> 00:00:51.440
+motion using numerical simulations.
+But even after centuries of success,&nbsp;&nbsp;
+
+00:00:51.440 --> 00:00:54.640
+mathematicians still couldn't&nbsp;
+prove something far more basic:&nbsp;&nbsp;
+
+00:00:54.640 --> 00:00:58.588
+that solutions to the&nbsp;
+equations always behave well.
+
+00:00:58.588 --> 00:00:58.637
+In other words, that the equations never produce&nbsp;&nbsp;
+
+00:00:58.637 --> 00:00:58.720
+something physically impossible – like a&nbsp;
+fluid accelerating to infinite velocity.
+
+00:00:58.720 --> 00:01:02.080
+That challenge became one of&nbsp;
+seven Millennium Prize Problems,&nbsp;&nbsp;
+
+00:01:02.080 --> 00:01:07.440
+each worth one million dollars – and the&nbsp;
+only one grounded in classical physics.
+
+00:01:07.440 --> 00:01:12.160
+And now, an AI-powered proof has&nbsp;
+finally answered the question.
+
+00:01:12.160 --> 00:01:15.600
+So, why are these still among the&nbsp;
+hardest equations in physics? And&nbsp;&nbsp;
+
+00:01:15.600 --> 00:01:21.280
+how does the new proof change our&nbsp;
+understanding of fluid motion?
+
+00:01:21.280 --> 00:01:24.960
+Seventy years after Newton changed&nbsp;
+the world with his laws of motion,&nbsp;&nbsp;
+
+00:01:24.960 --> 00:01:30.960
+Swiss mathematician Leonhard Euler built&nbsp;
+upon these laws to describe how fluids move.
+
+00:01:30.960 --> 00:01:36.240
+Euler saw that fluids, like solids, should&nbsp;
+obey Newton's second law. But fluids are&nbsp;&nbsp;
+
+00:01:36.240 --> 00:01:43.920
+not solid objects. They move and flow and&nbsp;
+deform. They required a new way of thinking.&nbsp;
+
+00:01:43.920 --> 00:01:50.000
+Euler imagined breaking a fluid into a&nbsp;
+grid of infinitesimally tiny volumes.&nbsp;&nbsp;
+
+00:01:50.000 --> 00:01:56.240
+He then tracked the velocity of the fluid&nbsp;
+flow passing through each volume in this grid.
+
+00:01:56.240 --> 00:02:02.240
+Taken together, these velocities build up a vector&nbsp;
+field – a snapshot of the motion of the entire&nbsp;&nbsp;
+
+00:02:02.240 --> 00:02:11.280
+fluid. By evolving this vector field over time,&nbsp;
+Euler could forecast how the fluid would flow.&nbsp;
+
+00:02:11.280 --> 00:02:16.800
+He expressed his insights in two equations.&nbsp;
+The first comes from the conservation of mass:&nbsp;&nbsp;
+
+00:02:16.800 --> 00:02:21.120
+mass flowing into a given volume&nbsp;
+must equal the mass flowing out,&nbsp;&nbsp;
+
+00:02:21.120 --> 00:02:27.840
+so the total flux of the fluid velocity&nbsp;
+across all directions must add up to 0.&nbsp;
+
+00:02:27.840 --> 00:02:34.706
+Then, building on Newton’s second law, Euler&nbsp;
+derived an equation for conservation of momentum.
+
+00:02:34.706 --> 00:02:39.040
+On this side, he turned mass times acceleration&nbsp;
+into density times the rate of change of the&nbsp;&nbsp;
+
+00:02:39.040 --> 00:02:45.600
+fluid’s velocity. This term is called the material&nbsp;
+derivative, and we will dig into it more soon.&nbsp;
+
+00:02:47.440 --> 00:02:51.360
+On the other side, Euler accounts&nbsp;
+for all forces acting on the fluid.
+
+00:02:51.360 --> 00:02:56.000
+This is the force on the fluid due to&nbsp;
+pressure. This triangle, called nabla,&nbsp;&nbsp;
+
+00:02:56.000 --> 00:03:00.240
+indicates the direction of&nbsp;
+the steepest pressure change.
+
+00:03:00.240 --> 00:03:04.960
+This part accounts for any external forces&nbsp;
+acting on the fluid. Often, this is gravity,&nbsp;&nbsp;
+
+00:03:04.960 --> 00:03:12.240
+which is density times gravitational acceleration.
+With these equations, Euler founded the field of&nbsp;&nbsp;
+
+00:03:12.240 --> 00:03:17.040
+fluid mechanics: the study of how&nbsp;
+liquids, gases, and plasmas move.
+
+00:03:17.040 --> 00:03:22.160
+To this day, Euler’s equations remain remarkably&nbsp;
+accurate for describing streamlined flows, where&nbsp;&nbsp;
+
+00:03:22.160 --> 00:03:28.080
+layers of fluid glide smoothly past&nbsp;
+one another in predictable patterns.&nbsp;
+
+00:03:28.080 --> 00:03:32.880
+But they fail to capture the vast majority&nbsp;
+of real-world fluid motion. Because they&nbsp;&nbsp;
+
+00:03:32.880 --> 00:03:37.040
+leave out something essential—something&nbsp;
+at the very heart of what defines a fluid,&nbsp;&nbsp;
+
+00:03:37.040 --> 00:03:42.560
+and makes its behavior so difficult to predict.
+
+00:03:42.560 --> 00:03:48.080
+For nearly a century, the world’s greatest&nbsp;
+mathematical minds searched for this missing link.
+
+00:03:48.080 --> 00:03:54.480
+In 1822, French civil engineer Claude-Louis&nbsp;
+Navier proposed a bold idea: what if fluids&nbsp;&nbsp;
+
+00:03:54.480 --> 00:04:02.320
+experienced internal friction? He was on to&nbsp;
+something, but his formulation wasn’t complete.
+
+00:04:02.320 --> 00:04:07.680
+In 1845, the Irish mathematical physicist&nbsp;
+George Stokes took up the problem.&nbsp;&nbsp;
+
+00:04:07.680 --> 00:04:13.280
+He refined the equations, grounding&nbsp;
+them in a more rigorous framework.&nbsp;
+
+00:04:13.280 --> 00:04:16.720
+Their collective work produced&nbsp;
+the missing term: viscosity,&nbsp;&nbsp;
+
+00:04:16.720 --> 00:04:21.920
+the measure of a fluid’s internal stress.
+This viscosity arises because when&nbsp;&nbsp;
+
+00:04:21.920 --> 00:04:26.720
+layers of a fluid slide past&nbsp;
+each other, they create friction.
+
+00:04:26.720 --> 00:04:29.600
+This [μ] coefficient is a measure&nbsp;
+of a fluid's internal resistance&nbsp;&nbsp;
+
+00:04:29.600 --> 00:04:35.360
+to flow – how thick or sticky it is.&nbsp;
+It's high for honey – and low for air.
+
+00:04:36.640 --> 00:04:41.200
+This term [∇²], called the Laplacian, captures&nbsp;
+how much the velocity is changing locally&nbsp;&nbsp;
+
+00:04:41.200 --> 00:04:46.400
+between neighboring layers. Where velocity&nbsp;
+varies rapidly between neighboring fluid&nbsp;&nbsp;
+
+00:04:46.400 --> 00:04:52.800
+layers, the fluid experiences more&nbsp;
+internal friction due to viscosity.&nbsp;
+
+00:04:52.800 --> 00:04:58.640
+With the addition of this term, we’ve arrived&nbsp;
+at the modern Navier-Stokes equations.
+
+00:04:58.640 --> 00:05:00.800
+This is the simplified form of the equations,&nbsp;&nbsp;
+
+00:05:00.800 --> 00:05:04.480
+for fluids that are incompressible,&nbsp;
+meaning their densities don’t change.
+
+00:05:06.560 --> 00:05:11.200
+Scientists and engineers have used these equations&nbsp;
+to successfully capture the flow of countless&nbsp;&nbsp;
+
+00:05:11.200 --> 00:05:18.640
+real-world fluids with exceptional accuracy.
+But if we’ve been using the Navier-Stokes&nbsp;&nbsp;
+
+00:05:18.640 --> 00:05:25.360
+equations for over a hundred years, why have they&nbsp;
+posed such a profound mathematical challenge?
+
+00:05:25.360 --> 00:05:31.040
+The answer has to do with turbulence,&nbsp;
+the most unpredictable motion in physics.&nbsp;
+
+00:05:31.040 --> 00:05:37.920
+Consider a calm river. The entire fluid moves&nbsp;
+in the same direction at the same speed.
+
+00:05:37.920 --> 00:05:42.640
+But if the river fractures into an eddy, part of&nbsp;
+the flow starts moving in a different direction at&nbsp;&nbsp;
+
+00:05:42.640 --> 00:05:49.040
+a different velocity. That eddy will fracture into&nbsp;
+another, and another, launching an unpredictable&nbsp;&nbsp;
+
+00:05:49.040 --> 00:05:57.520
+cascade of directions, all intermixing at&nbsp;
+various scales. This is turbulent flow.&nbsp;
+
+00:05:59.280 --> 00:06:03.520
+To understand why turbulence pushes math&nbsp;
+to its edge, we must unpack this term,&nbsp;&nbsp;
+
+00:06:03.520 --> 00:06:08.640
+the material derivative. It&nbsp;
+measures how a fluid accelerates.
+
+00:06:08.640 --> 00:06:15.680
+This part tells us how a fluid’s velocity&nbsp;
+changes over time at one fixed point in space.
+
+00:06:15.680 --> 00:06:22.640
+This approach works for solids: if the velocity&nbsp;
+changes here, the whole object moves, too.
+
+00:06:24.000 --> 00:06:28.960
+But to understand the movement of a fluid, you&nbsp;
+have to look beyond a single spot and track how&nbsp;&nbsp;
+
+00:06:28.960 --> 00:06:35.680
+the surrounding flows reshape what you observe.
+That’s where the convective term comes in.&nbsp;&nbsp;
+
+00:06:35.680 --> 00:06:40.800
+It accounts for how a fluid’s&nbsp;
+velocity changes as it moves.
+
+00:06:40.800 --> 00:06:44.160
+To calculate this term, we first&nbsp;
+measure how the flow's velocity&nbsp;&nbsp;
+
+00:06:44.160 --> 00:06:49.760
+varies across space. These rates&nbsp;
+of change are spatial derivatives.
+
+00:06:50.800 --> 00:06:56.560
+Then we combine those derivatives according&nbsp;
+to the speed and direction of the flow.&nbsp;&nbsp;
+
+00:06:56.560 --> 00:07:02.640
+This gives us the convective term.
+Calculating this convective term is&nbsp;&nbsp;
+
+00:07:02.640 --> 00:07:07.040
+like trying to measure the wind while inside&nbsp;
+a hot-air balloon being blown around by the&nbsp;&nbsp;
+
+00:07:07.040 --> 00:07:11.840
+wind. You can't get an accurate reading of the&nbsp;
+isolated wind velocity, because you’re trying to&nbsp;&nbsp;
+
+00:07:11.840 --> 00:07:17.760
+measure it while being affected by it.
+This feedback loop turns the equation&nbsp;&nbsp;
+
+00:07:17.760 --> 00:07:22.800
+nonlinear. Small changes amplify&nbsp;
+unpredictably into chaotic motion.
+
+00:07:22.800 --> 00:07:26.640
+Turbulence is a problem. Famously, weather&nbsp;
+prediction becomes unreliable after one&nbsp;&nbsp;
+
+00:07:26.640 --> 00:07:31.200
+or two weeks. And it is because&nbsp;
+the equations are very chaotic.
+
+00:07:31.200 --> 00:07:37.680
+This chaos is why we can’t find general, exact&nbsp;
+solutions to the Navier-Stokes equations. Instead,&nbsp;&nbsp;
+
+00:07:37.680 --> 00:07:41.520
+scientists rely on simulations:&nbsp;
+they break the fluid into many&nbsp;&nbsp;
+
+00:07:41.520 --> 00:07:46.560
+discrete chunks and compute how each piece&nbsp;
+interacts with and affects its neighbors.&nbsp;
+
+00:07:47.520 --> 00:07:52.320
+The process demands immense computing power&nbsp;
+and still only gives us approximations.&nbsp;
+
+00:07:52.320 --> 00:07:54.800
+But even beyond the limits of computing,&nbsp;&nbsp;
+
+00:07:54.800 --> 00:08:01.200
+there’s a deeper puzzle – one&nbsp;
+that demands a mathematical proof.
+
+00:08:01.200 --> 00:08:05.840
+In turbulent flow, energy dissipates from&nbsp;
+large eddies into smaller and smaller ones,&nbsp;&nbsp;
+
+00:08:05.840 --> 00:08:08.880
+until eventually they diffuse into heat.
+
+00:08:08.880 --> 00:08:13.120
+But in theory, the opposite could&nbsp;
+happen. Instead of dissipating,&nbsp;&nbsp;
+
+00:08:13.120 --> 00:08:17.440
+energy might focus inward, funneling&nbsp;
+into a vanishing point, and causing&nbsp;&nbsp;
+
+00:08:17.440 --> 00:08:22.800
+the fluid there to reach infinite&nbsp;
+velocity and form a singularity.
+
+00:08:22.800 --> 00:08:26.480
+In this scenario, the equations don’t&nbsp;
+just fail to predict the flow — they&nbsp;&nbsp;
+
+00:08:26.480 --> 00:08:34.880
+blow up to infinity and stop making sense at all.
+In the real world, we know that nature has limits,&nbsp;&nbsp;
+
+00:08:34.880 --> 00:08:38.800
+and that fluids don’t spontaneously&nbsp;
+accelerate to infinite speeds.
+
+00:08:38.800 --> 00:08:42.640
+But until recently, no one had proven that,&nbsp;
+mathematically, the Navier-Stokes equations&nbsp;&nbsp;
+
+00:08:42.640 --> 00:08:47.120
+won’t break under extreme conditions.
+This was the question at the heart of&nbsp;&nbsp;
+
+00:08:47.120 --> 00:08:52.160
+the Millennium Prize problem: Prove that&nbsp;
+solutions to the Navier-Stokes equations&nbsp;&nbsp;
+
+00:08:52.160 --> 00:08:58.880
+always exist and remain smooth, meaning that the&nbsp;
+flow stays continuous, free of infinite spikes,&nbsp;&nbsp;
+
+00:08:58.880 --> 00:09:04.240
+and with well-defined velocities at&nbsp;
+every point no matter how close you look.
+
+00:09:04.240 --> 00:09:13.840
+Or find a counterexample – a situation where the&nbsp;
+equations blow up and the math fails to hold.
+
+00:09:13.840 --> 00:09:20.000
+In 1934, Jean Leray made a breakthrough.&nbsp;
+He proved that weak solutions, which are&nbsp;&nbsp;
+
+00:09:20.000 --> 00:09:25.680
+lower-resolution, averaged versions&nbsp;
+of the velocity field, always exist.
+
+00:09:25.680 --> 00:09:32.480
+From there, a new approach emerged: start with&nbsp;
+Leray’s weak solutions and try to smooth them out,&nbsp;&nbsp;
+
+00:09:32.480 --> 00:09:38.960
+gradually extending them to sharper,&nbsp;
+more detailed versions of the equations.&nbsp;
+
+00:09:38.960 --> 00:09:43.040
+Over the following decades, mathematicians&nbsp;
+learned when the equations behaved well,&nbsp;&nbsp;
+
+00:09:43.040 --> 00:09:47.600
+and which tools weren’t powerful enough&nbsp;
+to settle the full three-dimensional case.&nbsp;
+
+00:09:47.600 --> 00:09:52.640
+In 2016, mathematician Terence Tao&nbsp;
+offered a twist. Instead of trying&nbsp;&nbsp;
+
+00:09:52.640 --> 00:09:58.320
+to rule out a singularity, he created&nbsp;
+one. He constructed a modified version&nbsp;&nbsp;
+
+00:09:58.320 --> 00:10:04.640
+of the Navier-Stokes equations and showed,&nbsp;
+for the first time, that they can blow up.
+
+00:10:04.640 --> 00:10:10.000
+What I showed is that if you cheated – if&nbsp;
+you turned off some of the nonlinear effects,&nbsp;&nbsp;
+
+00:10:10.000 --> 00:10:14.320
+but you just kept some of them – the non-linearity&nbsp;
+is still strong enough to create blow-up.&nbsp;
+
+00:10:14.320 --> 00:10:20.400
+But yeah, I rigged the game. It's like&nbsp;
+this casino where you just sort of shut off&nbsp;&nbsp;
+
+00:10:20.400 --> 00:10:25.680
+all the parts that would lead to you&nbsp;
+losing and only lead to you winning.
+
+00:10:26.720 --> 00:10:34.160
+In 2021, Diego Córdoba and Luis Martínez-Zoroa&nbsp;
+took an unconventional approach to the problem.
+
+00:10:34.160 --> 00:10:37.120
+Working with the Euler equations,&nbsp;
+the mathematicians developed an&nbsp;&nbsp;
+
+00:10:37.120 --> 00:10:44.320
+analytic strategy to study singularities&nbsp;
+without relying on computer simulations.
+
+00:10:44.320 --> 00:10:51.520
+By 2023, they had constructed an infinite sequence&nbsp;
+of fluid flows. Each layer remained well behaved&nbsp;&nbsp;
+
+00:10:51.520 --> 00:10:58.560
+on its own, driven by a smooth external force&nbsp;
+– a technique mathematicians call “forcing.”
+
+00:10:58.560 --> 00:11:04.080
+But when the layers were combined, they produced&nbsp;
+an infinite cascade – a vortex that concentrated&nbsp;&nbsp;
+
+00:11:04.080 --> 00:11:11.280
+motion into an ever-smaller region until&nbsp;
+its velocity blew up, forming a singularity.&nbsp;
+
+00:11:11.280 --> 00:11:15.760
+But there was a problem. The forcing function&nbsp;
+they got when they combined their layers was&nbsp;&nbsp;
+
+00:11:15.760 --> 00:11:20.480
+not smooth. That meant their construction&nbsp;
+could produce a singularity in Euler,&nbsp;&nbsp;
+
+00:11:20.480 --> 00:11:28.800
+but it didn’t meet the smooth-forcing&nbsp;
+conditions of the Millennium Prize problem.&nbsp;
+
+00:11:28.800 --> 00:11:34.560
+In September 2026, mathematicians&nbsp;
+Tristan Buckmaster and Levent Alpöge,&nbsp;&nbsp;
+
+00:11:34.560 --> 00:11:39.360
+working with AI models, found a way&nbsp;
+forward. They were able to smooth&nbsp;&nbsp;
+
+00:11:39.360 --> 00:11:43.680
+out the external force, causing&nbsp;
+the Euler equations to blow up.
+
+00:11:44.720 --> 00:11:49.520
+Then, in a stunning development, OpenAI&nbsp;
+claimed it had achieved the same result&nbsp;&nbsp;
+
+00:11:49.520 --> 00:11:56.160
+for Navier-Stokes. The company deployed&nbsp;
+roughly 10,000 AI agents working in parallel,&nbsp;&nbsp;
+
+00:11:56.160 --> 00:12:01.680
+which arrived at a proposed&nbsp;
+solution in just 88 hours.
+
+00:12:01.680 --> 00:12:07.200
+The solution appears to show that, mathematically,&nbsp;
+a fluid can form a vortex that spirals inward,&nbsp;&nbsp;
+
+00:12:07.200 --> 00:12:12.800
+moving faster and faster as it shrinks,&nbsp;
+until its velocity blows up to infinity.
+
+00:12:14.720 --> 00:12:16.960
+The proof has been formalized in Lean,&nbsp;&nbsp;
+
+00:12:16.960 --> 00:12:22.160
+a mathematical language that&nbsp;
+verifies each logical step.
+
+00:12:22.160 --> 00:12:24.480
+If the result withstands further scrutiny,&nbsp;&nbsp;
+
+00:12:24.480 --> 00:12:29.760
+it answers the million-dollar Millennium&nbsp;
+Prize question: under some conditions,&nbsp;&nbsp;
+
+00:12:29.760 --> 00:12:37.920
+the Navier-Stokes equations have&nbsp;
+solutions that break down mathematically.
+
+00:12:37.920 --> 00:12:41.280
+Navier-Stokes isn’t just about&nbsp;
+solving a Millennium Prize problem.&nbsp;&nbsp;
+
+00:12:41.280 --> 00:12:44.160
+It’s about understanding the&nbsp;
+limits of our ability to describe&nbsp;&nbsp;
+
+00:12:44.160 --> 00:12:49.600
+the physical world around us with equations.
+And solving the prize problem doesn’t mean we’ve&nbsp;&nbsp;
+
+00:12:49.600 --> 00:12:55.360
+solved turbulence. We still don’t fully understand&nbsp;
+how turbulent flows evolve across scales,&nbsp;&nbsp;
+
+00:12:55.360 --> 00:13:02.160
+or how to predict them in all their complexity.
+At the same time, the blowup proof reveals&nbsp;&nbsp;
+
+00:13:02.160 --> 00:13:07.120
+something strange about the equations themselves.&nbsp;
+They can describe real fluids with remarkable&nbsp;&nbsp;
+
+00:13:07.120 --> 00:13:12.960
+accuracy, while still allowing behavior that&nbsp;
+could never actually happen in the physical world.
+
+00:13:12.960 --> 00:13:16.800
+Even if mathematically you can create a&nbsp;
+singularity, it doesn’t mean that physically it&nbsp;&nbsp;
+
+00:13:17.360 --> 00:13:21.600
+actually happens. It just means that physically&nbsp;
+you have to use different laws of physics.
+
+00:13:21.600 --> 00:13:28.000
+In this way, Navier-Stokes still stands as&nbsp;
+both a beacon and a warning — of the power,&nbsp;&nbsp;
+
+00:13:28.000 --> 00:13:32.480
+and the limits, of mathematical description.
+

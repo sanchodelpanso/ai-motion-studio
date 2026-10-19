@@ -1,0 +1,170 @@
+{
+ "id": "HZGCoVF3YvM",
+ "channel": "3b1b",
+ "title": "Bayes theorem, the geometry of changing beliefs",
+ "premise": "Bayes' theorem formalizes the intuitive but often-skipped step of weighing new evidence against prior base rates, and can be understood visually as a proportion of areas rather than memorized as a formula.",
+ "central_question": "When someone gives you a trait-based description of a person, how should you actually calculate the odds of what they do for a living?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The video opens with a dramatic framing of Bayes' theorem (treasure hunting, $700M gold, Nobel Prize) and then immediately pivots into the Kahneman/Tversky 'Steve the librarian or farmer' personality puzzle, asking the viewer to make a snap judgment.",
+  "seconds_to_central_question": 91,
+  "why_it_works": "It stakes the formula's importance first (so the viewer believes it's worth their time), then hands them a concrete, answerable puzzle that most people get instinctively wrong, creating a personal stake in finding out if their own answer was irrational."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Frames Bayes' theorem as deeply important by citing a dramatic real-world use case (sunken gold treasure) alongside science and AI.",
+   "technique": "borrowed stakes — attaches abstract math to a concrete, exciting anecdote before any explanation"
+  },
+  {
+   "start": "00:31",
+   "role": "setup",
+   "summary": "Lists the different levels of understanding a formula (plug-and-chug, proof, recognition) and commits to teaching in reverse order, starting with recognition.",
+   "technique": "explicit roadmap that justifies an unconventional teaching order"
+  },
+  {
+   "start": "01:01",
+   "role": "question",
+   "summary": "Presents the Steve description and forces the viewer to privately commit to an answer (librarian vs farmer) before any theory is given.",
+   "technique": "interactive priming — gets the viewer to commit to a guess so the later correction lands personally"
+  },
+  {
+   "start": "01:31",
+   "role": "misconception",
+   "summary": "Reveals the Kahneman/Tversky study and that most people pick librarian, attributing this to ignoring the base rate of farmers vs librarians.",
+   "technique": "names the cognitive bias only after the viewer has already fallen for it"
+  },
+  {
+   "start": "02:40",
+   "role": "mechanism",
+   "summary": "Walks through a concrete representative sample (200 farmers, 10 librarians, estimated fit percentages) to compute the actual probability by hand.",
+   "technique": "replaces abstraction with countable, visualizable numbers before introducing any formula"
+  },
+  {
+   "start": "04:17",
+   "role": "generalization",
+   "summary": "States the core mantra that evidence should update prior beliefs rather than determine them in isolation, then invites the viewer to generalize the worked example into a formula themselves.",
+   "technique": "pause-and-try prompt — asks viewer to derive the formula before showing it"
+  },
+  {
+   "start": "04:52",
+   "role": "mechanism",
+   "summary": "Builds Bayes' theorem term by term (prior, likelihood, posterior) by mapping each piece back to the concrete numbers from the Steve example.",
+   "technique": "formula-by-analogy — every abstract symbol is anchored to a number the viewer already computed"
+  },
+  {
+   "start": "07:50",
+   "role": "payoff",
+   "summary": "Explains why the abstract formula is still worth learning despite being harder than the concrete example: it generalizes to science, AI, and self-reflection.",
+   "technique": "justifies abstraction's cost by widening the scope of application"
+  },
+  {
+   "start": "08:21",
+   "role": "analogy",
+   "summary": "Introduces the geometric square/area diagram as a flexible substitute for memorizing the formula, mapping hypothesis and evidence onto widths and sub-rectangles.",
+   "technique": "swaps a discrete mental model (counting people) for a continuous one (area) to boost flexibility"
+  },
+  {
+   "start": "10:32",
+   "role": "aside",
+   "summary": "Digresses into the related Linda/bank-teller conjunction fallacy experiment to show how phrasing in terms of countable samples (40 out of 100) eliminates a reasoning error that persists when framed as percentages.",
+   "technique": "secondary case study that reinforces the lesson from a different angle before returning to the main thread"
+  },
+  {
+   "start": "12:09",
+   "role": "generalization",
+   "summary": "Reframes probability itself as fundamentally about proportions rather than uncertainty, justifying why geometric area is the right universal lens.",
+   "technique": "reframe/redefinition — redefines the whole field to make the chosen visual tool feel inevitable"
+  },
+  {
+   "start": "13:18",
+   "role": "complication",
+   "summary": "Returns to unfinished business with the Steve example, acknowledging that psychologists dispute what the 'correct' prior even is, since Steve's identity and the questioner's social circle are ambiguous.",
+   "technique": "steelmans the counterargument it set up as settled earlier, adding nuance rather than a clean win"
+  },
+  {
+   "start": "14:21",
+   "role": "outro",
+   "summary": "Closes by restating the core mantra (evidence updates, not determines, belief) and reframes the whole video as being about reprogramming intuition to match the math.",
+   "technique": "callback to the mantra stated earlier, elevated into a closing thesis"
+  }
+ ],
+ "curiosity_gaps": [
+  "Whether the viewer's own instinctive answer about Steve (librarian) is correct — opened at 01:01, paid off at 02:09–02:40",
+  "Where the mysterious number '4' in the final calculation came from — opened at 06:35, paid off immediately within the same beat by deriving it from prior times likelihood",
+  "Whether the Kahneman/Tversky conclusion about Steve is actually valid — opened implicitly early, explicitly revisited and complicated at 13:18"
+ ],
+ "analogies": [
+  {
+   "concept": "Bayes' theorem's abstract prior/likelihood/posterior terms",
+   "analogy": "a representative sample of 200 farmers and 10 librarians, counted directly",
+   "how_it_is_used": "introduced before the formal formula, used to derive every term of the formula by pointing back at specific counts, then explicitly set aside in favor of the area diagram"
+  },
+  {
+   "concept": "probability of a hypothesis given evidence",
+   "analogy": "a 1x1 square divided into regions by width (prior) and further restricted by evidence",
+   "how_it_is_used": "introduced after the counting example as a more flexible, continuous replacement; extended by showing how uneven likelihoods skew the restricted area"
+  }
+ ],
+ "misconceptions": [
+  "Viewers assume Steve is more likely a librarian based purely on personality traits, ignoring the base rate of farmers to librarians — confronted by revealing the Kahneman/Tversky study and recomputing with a representative sample",
+  "People judge a conjunction (bank teller AND feminist) as more probable than one of its components alone (bank teller) — confronted with the Linda experiment and shown that reframing in raw counts eliminates the error",
+  "The implication that Kahneman and Tversky's 'irrationality' verdict is settled fact — complicated near the end by noting the ambiguity of priors depending on who Steve is assumed to be"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "commit-then-correct",
+   "how": "forces the viewer to silently answer the Steve question before revealing most people answer irrationally, making the lesson personal"
+  },
+  {
+   "move": "derive-it-yourself prompt",
+   "how": "explicitly pauses and asks the viewer to generalize the counting example into a formula before showing the formula"
+  },
+  {
+   "move": "named mantra repetition",
+   "how": "repeats the phrase that evidence should update rather than determine belief at multiple points, including the closing line, to anchor the takeaway"
+  },
+  {
+   "move": "steelman the critics",
+   "how": "revisits its own central example near the end to acknowledge legitimate methodological objections, avoiding a one-sided narrative"
+  },
+  {
+   "move": "double case study",
+   "how": "uses two separate psychology experiments (Steve, Linda) to triangulate the same underlying lesson about neglecting base rates/proportions"
+  }
+ ],
+ "voice": {
+  "person": "uses 'you' constantly to address the viewer directly and 'I' for personal asides; occasional 'we' when walking through derivations together",
+  "tone": "warm, patient, intellectually playful",
+  "sentence_style": "long explanatory sentences mixed with short punchy fragments for emphasis; frequent rhetorical questions",
+  "humor": "light — dry asides like noting the treasure hunter's real name or joking about being repetitive",
+  "signature_habits": [
+   "self-aware meta-commentary on his own teaching choices ('I recognize I'm being repetitive')",
+   "direct invitations to pause and try something before being shown the answer",
+   "closing on a reflective, almost philosophical note about intuition and belief"
+  ]
+ },
+ "visual_dependence": "high — the entire back half relies on an area/rectangle diagram that is described verbally but must be seen to track which region represents which probability; phrases like 'notice how' and 'picture a square' hand off directly to the screen",
+ "numbers_and_evidence": "Uses a named academic study (Kahneman and Tversky, Nobel Prize) as its evidentiary backbone, then invents a simplified round-number scenario (200 farmers, 10 librarians, round percentage guesses) purely for pedagogical clarity, explicitly flagging that real-world ratios may differ.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes by stepping back from the specific Steve debate to assert the lasting value of the mantra that evidence updates rather than fixes belief, framing the whole exercise as reprogramming intuition to match the math."
+ },
+ "transferable_lessons": [
+  "Open with a vivid, high-stakes real-world application of the abstract concept before explaining anything, to earn the viewer's patience.",
+  "Give the viewer a concrete puzzle to silently answer before revealing the 'correct' reasoning, so the later correction feels personal rather than lectured.",
+  "Teach the formula by building it piece-by-piece from a worked numeric example, so every abstract symbol maps to a number the viewer already touched.",
+  "Explicitly tell the viewer not to memorize the formula and instead offer a redrawable visual shortcut (the area diagram) as the real takeaway.",
+  "Insert a second, related case study partway through to reinforce the lesson from a new angle before returning to the main thread.",
+  "Revisit your own central example near the end to acknowledge legitimate objections, rather than leaving the first framing as unchallenged truth."
+ ],
+ "weaknesses": [
+  "The Linda/bank-teller digression, while reinforcing, interrupts the momentum built around the geometric diagram and delays the fuller area-based explanation.",
+  "The closing section revisiting critiques of the Steve study adds nuance but ends the video on a somewhat hedged, less punchy note compared to a cleaner final payoff."
+ ],
+ "key_lines": [
+  "New evidence does not completely determine your beliefs in a vacuum.",
+  "Evidence should not determine beliefs, but update them."
+ ]
+}

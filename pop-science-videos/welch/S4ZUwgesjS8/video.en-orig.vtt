@@ -1,0 +1,1240 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.520 --> 00:00:02.510 align:start position:0%
+ 
+last<00:00:00.799><c> time</c><00:00:01.040><c> we</c><00:00:01.199><c> trained</c><00:00:01.599><c> our</c><00:00:01.760><c> neural</c><00:00:02.040><c> network</c>
+
+00:00:02.510 --> 00:00:02.520 align:start position:0%
+last time we trained our neural network
+ 
+
+00:00:02.520 --> 00:00:03.990 align:start position:0%
+last time we trained our neural network
+and<00:00:02.639><c> it</c><00:00:02.760><c> made</c><00:00:03.080><c> suspiciously</c><00:00:03.760><c> good</c>
+
+00:00:03.990 --> 00:00:04.000 align:start position:0%
+and it made suspiciously good
+ 
+
+00:00:04.000 --> 00:00:05.710 align:start position:0%
+and it made suspiciously good
+predictions<00:00:04.480><c> of</c><00:00:04.640><c> your</c><00:00:04.759><c> score</c><00:00:05.040><c> on</c><00:00:05.160><c> a</c><00:00:05.359><c> test</c>
+
+00:00:05.710 --> 00:00:05.720 align:start position:0%
+predictions of your score on a test
+ 
+
+00:00:05.720 --> 00:00:07.550 align:start position:0%
+predictions of your score on a test
+based<00:00:05.960><c> on</c><00:00:06.120><c> how</c><00:00:06.240><c> many</c><00:00:06.440><c> hours</c><00:00:06.720><c> you</c><00:00:06.839><c> slept</c><00:00:07.399><c> and</c>
+
+00:00:07.550 --> 00:00:07.560 align:start position:0%
+based on how many hours you slept and
+ 
+
+00:00:07.560 --> 00:00:09.150 align:start position:0%
+based on how many hours you slept and
+how<00:00:07.680><c> many</c><00:00:07.839><c> hours</c><00:00:08.160><c> you</c><00:00:08.320><c> studied</c><00:00:08.760><c> the</c><00:00:08.880><c> night</c>
+
+00:00:09.150 --> 00:00:09.160 align:start position:0%
+how many hours you studied the night
+ 
+
+00:00:09.160 --> 00:00:11.190 align:start position:0%
+how many hours you studied the night
+before<00:00:09.840><c> before</c><00:00:10.080><c> we</c><00:00:10.280><c> celebrate</c><00:00:10.800><c> and</c><00:00:10.960><c> begin</c>
+
+00:00:11.190 --> 00:00:11.200 align:start position:0%
+before before we celebrate and begin
+ 
+
+00:00:11.200 --> 00:00:13.509 align:start position:0%
+before before we celebrate and begin
+changing<00:00:11.559><c> our</c><00:00:11.759><c> sleep</c><00:00:12.120><c> and</c><00:00:12.280><c> study</c><00:00:12.719><c> habits</c><00:00:13.400><c> we</c>
+
+00:00:13.509 --> 00:00:13.519 align:start position:0%
+changing our sleep and study habits we
+ 
+
+00:00:13.519 --> 00:00:15.470 align:start position:0%
+changing our sleep and study habits we
+need<00:00:13.799><c> some</c><00:00:14.040><c> way</c><00:00:14.240><c> to</c><00:00:14.440><c> ensure</c><00:00:14.799><c> that</c><00:00:14.920><c> our</c><00:00:15.080><c> model</c>
+
+00:00:15.470 --> 00:00:15.480 align:start position:0%
+need some way to ensure that our model
+ 
+
+00:00:15.480 --> 00:00:18.189 align:start position:0%
+need some way to ensure that our model
+reflects<00:00:15.879><c> the</c><00:00:16.080><c> real</c><00:00:16.400><c> world</c><00:00:17.400><c> to</c><00:00:17.560><c> do</c><00:00:17.800><c> this</c><00:00:18.000><c> let's</c>
+
+00:00:18.189 --> 00:00:18.199 align:start position:0%
+reflects the real world to do this let's
+ 
+
+00:00:18.199 --> 00:00:19.990 align:start position:0%
+reflects the real world to do this let's
+first<00:00:18.480><c> spend</c><00:00:18.760><c> some</c><00:00:18.960><c> time</c><00:00:19.240><c> thinking</c><00:00:19.520><c> about</c>
+
+00:00:19.990 --> 00:00:20.000 align:start position:0%
+first spend some time thinking about
+ 
+
+00:00:20.000 --> 00:00:22.710 align:start position:0%
+first spend some time thinking about
+data<00:00:21.000><c> like</c><00:00:21.160><c> a</c><00:00:21.279><c> lot</c><00:00:21.439><c> of</c><00:00:21.640><c> data</c><00:00:21.920><c> our</c><00:00:22.160><c> input</c><00:00:22.519><c> and</c>
+
+00:00:22.710 --> 00:00:22.720 align:start position:0%
+data like a lot of data our input and
+ 
+
+00:00:22.720 --> 00:00:25.189 align:start position:0%
+data like a lot of data our input and
+output<00:00:23.199><c> values</c><00:00:23.599><c> come</c><00:00:23.760><c> from</c><00:00:24.039><c> Real</c><00:00:24.359><c> World</c>
+
+00:00:25.189 --> 00:00:25.199 align:start position:0%
+output values come from Real World
+ 
+
+00:00:25.199 --> 00:00:27.390 align:start position:0%
+output values come from Real World
+observations<00:00:26.199><c> the</c><00:00:26.359><c> Assumption</c><00:00:26.880><c> here</c><00:00:27.119><c> is</c><00:00:27.240><c> that</c>
+
+00:00:27.390 --> 00:00:27.400 align:start position:0%
+observations the Assumption here is that
+ 
+
+00:00:27.400 --> 00:00:29.990 align:start position:0%
+observations the Assumption here is that
+there<00:00:27.519><c> is</c><00:00:27.720><c> some</c><00:00:28.039><c> underlying</c><00:00:28.760><c> process</c><00:00:29.519><c> and</c><00:00:29.640><c> our</c>
+
+00:00:29.990 --> 00:00:30.000 align:start position:0%
+there is some underlying process and our
+ 
+
+00:00:30.000 --> 00:00:31.950 align:start position:0%
+there is some underlying process and our
+observations<00:00:30.599><c> give</c><00:00:30.759><c> us</c><00:00:31.039><c> insight</c><00:00:31.439><c> into</c><00:00:31.720><c> that</c>
+
+00:00:31.950 --> 00:00:31.960 align:start position:0%
+observations give us insight into that
+ 
+
+00:00:31.960 --> 00:00:34.229 align:start position:0%
+observations give us insight into that
+process<00:00:32.719><c> but</c><00:00:32.840><c> our</c><00:00:33.040><c> observations</c><00:00:33.559><c> are</c><00:00:33.800><c> not</c><00:00:34.120><c> the</c>
+
+00:00:34.229 --> 00:00:34.239 align:start position:0%
+process but our observations are not the
+ 
+
+00:00:34.239 --> 00:00:36.270 align:start position:0%
+process but our observations are not the
+same<00:00:34.520><c> thing</c><00:00:34.680><c> as</c><00:00:34.840><c> the</c><00:00:35.079><c> process</c><00:00:35.800><c> they</c><00:00:35.879><c> are</c><00:00:36.120><c> just</c>
+
+00:00:36.270 --> 00:00:36.280 align:start position:0%
+same thing as the process they are just
+ 
+
+00:00:36.280 --> 00:00:37.229 align:start position:0%
+same thing as the process they are just
+a
+
+00:00:37.229 --> 00:00:37.239 align:start position:0%
+a
+ 
+
+00:00:37.239 --> 00:00:40.110 align:start position:0%
+a
+sample<00:00:38.239><c> our</c><00:00:38.480><c> observation</c><00:00:39.120><c> says</c><00:00:39.719><c> that</c><00:00:39.879><c> when</c><00:00:40.000><c> we</c>
+
+00:00:40.110 --> 00:00:40.120 align:start position:0%
+sample our observation says that when we
+ 
+
+00:00:40.120 --> 00:00:42.590 align:start position:0%
+sample our observation says that when we
+sleep<00:00:40.440><c> for</c><00:00:40.640><c> 3</c><00:00:40.920><c> hours</c><00:00:41.320><c> and</c><00:00:41.480><c> study</c><00:00:41.800><c> for</c><00:00:42.039><c> five</c><00:00:42.440><c> the</c>
+
+00:00:42.590 --> 00:00:42.600 align:start position:0%
+sleep for 3 hours and study for five the
+ 
+
+00:00:42.600 --> 00:00:45.470 align:start position:0%
+sleep for 3 hours and study for five the
+grade<00:00:42.840><c> we</c><00:00:42.920><c> earned</c><00:00:43.280><c> was</c><00:00:43.399><c> a</c><00:00:44.039><c> 75</c><00:00:45.039><c> but</c><00:00:45.160><c> does</c><00:00:45.360><c> this</c>
+
+00:00:45.470 --> 00:00:45.480 align:start position:0%
+grade we earned was a 75 but does this
+ 
+
+00:00:45.480 --> 00:00:47.110 align:start position:0%
+grade we earned was a 75 but does this
+mean<00:00:45.680><c> that</c><00:00:45.840><c> every</c><00:00:46.199><c> time</c><00:00:46.399><c> you</c><00:00:46.520><c> sleep</c><00:00:46.800><c> for</c><00:00:46.960><c> 3</c>
+
+00:00:47.110 --> 00:00:47.120 align:start position:0%
+mean that every time you sleep for 3
+ 
+
+00:00:47.120 --> 00:00:48.950 align:start position:0%
+mean that every time you sleep for 3
+hours<00:00:47.399><c> and</c><00:00:47.520><c> steady</c><00:00:47.800><c> for</c><00:00:47.960><c> 5</c><00:00:48.239><c> you</c><00:00:48.320><c> will</c><00:00:48.440><c> earn</c><00:00:48.640><c> a</c>
+
+00:00:48.950 --> 00:00:48.960 align:start position:0%
+hours and steady for 5 you will earn a
+ 
+
+00:00:48.960 --> 00:00:51.510 align:start position:0%
+hours and steady for 5 you will earn a
+75<00:00:49.960><c> of</c><00:00:50.079><c> course</c><00:00:50.360><c> not</c><00:00:50.719><c> because</c><00:00:50.920><c> there</c><00:00:51.039><c> are</c><00:00:51.239><c> many</c>
+
+00:00:51.510 --> 00:00:51.520 align:start position:0%
+75 of course not because there are many
+ 
+
+00:00:51.520 --> 00:00:53.830 align:start position:0%
+75 of course not because there are many
+other<00:00:51.840><c> variables</c><00:00:52.399><c> that</c><00:00:52.559><c> matter</c><00:00:52.960><c> here</c><00:00:53.520><c> such</c><00:00:53.680><c> as</c>
+
+00:00:53.830 --> 00:00:53.840 align:start position:0%
+other variables that matter here such as
+ 
+
+00:00:53.840 --> 00:00:55.869 align:start position:0%
+other variables that matter here such as
+the<00:00:54.239><c> difficulty</c><00:00:54.640><c> the</c><00:00:54.800><c> test</c><00:00:55.520><c> or</c><00:00:55.680><c> whether</c>
+
+00:00:55.869 --> 00:00:55.879 align:start position:0%
+the difficulty the test or whether
+ 
+
+00:00:55.879 --> 00:00:58.189 align:start position:0%
+the difficulty the test or whether
+you've<00:00:56.039><c> been</c><00:00:56.160><c> paying</c><00:00:56.440><c> attention</c><00:00:56.800><c> in</c><00:00:57.199><c> lectures</c>
+
+00:00:58.189 --> 00:00:58.199 align:start position:0%
+you've been paying attention in lectures
+ 
+
+00:00:58.199 --> 00:01:00.270 align:start position:0%
+you've been paying attention in lectures
+we<00:00:58.359><c> could</c><00:00:58.680><c> quantify</c><00:00:59.280><c> these</c><00:00:59.480><c> variables</c><00:01:00.160><c> to</c>
+
+00:01:00.270 --> 00:01:00.280 align:start position:0%
+we could quantify these variables to
+ 
+
+00:01:00.280 --> 00:01:02.630 align:start position:0%
+we could quantify these variables to
+build<00:01:00.480><c> a</c><00:01:00.640><c> better</c><00:01:00.920><c> model</c><00:01:01.600><c> but</c><00:01:01.800><c> even</c><00:01:02.039><c> if</c><00:01:02.160><c> we</c><00:01:02.359><c> did</c>
+
+00:01:02.630 --> 00:01:02.640 align:start position:0%
+build a better model but even if we did
+ 
+
+00:01:02.640 --> 00:01:04.469 align:start position:0%
+build a better model but even if we did
+there<00:01:02.760><c> would</c><00:01:03.039><c> still</c><00:01:03.359><c> be</c><00:01:03.680><c> an</c><00:01:03.920><c> element</c><00:01:04.320><c> of</c>
+
+00:01:04.469 --> 00:01:04.479 align:start position:0%
+there would still be an element of
+ 
+
+00:01:04.479 --> 00:01:05.910 align:start position:0%
+there would still be an element of
+uncertainty<00:01:05.119><c> that</c><00:01:05.239><c> we</c><00:01:05.360><c> could</c><00:01:05.560><c> never</c>
+
+00:01:05.910 --> 00:01:05.920 align:start position:0%
+uncertainty that we could never
+ 
+
+00:01:05.920 --> 00:01:08.789 align:start position:0%
+uncertainty that we could never
+explicitly<00:01:06.640><c> model</c><00:01:07.640><c> for</c><00:01:07.840><c> example</c><00:01:08.439><c> maybe</c><00:01:08.680><c> the</c>
+
+00:01:08.789 --> 00:01:08.799 align:start position:0%
+explicitly model for example maybe the
+ 
+
+00:01:08.799 --> 00:01:10.670 align:start position:0%
+explicitly model for example maybe the
+test<00:01:09.040><c> was</c><00:01:09.200><c> multiple</c><00:01:09.640><c> choice</c><00:01:10.080><c> and</c><00:01:10.200><c> you</c><00:01:10.360><c> guessed</c>
+
+00:01:10.670 --> 00:01:10.680 align:start position:0%
+test was multiple choice and you guessed
+ 
+
+00:01:10.680 --> 00:01:13.469 align:start position:0%
+test was multiple choice and you guessed
+on<00:01:10.799><c> a</c><00:01:10.920><c> few</c><00:01:11.360><c> problems</c><00:01:12.360><c> one</c><00:01:12.560><c> way</c><00:01:12.680><c> to</c><00:01:12.880><c> think</c><00:01:13.119><c> about</c>
+
+00:01:13.469 --> 00:01:13.479 align:start position:0%
+on a few problems one way to think about
+ 
+
+00:01:13.479 --> 00:01:15.550 align:start position:0%
+on a few problems one way to think about
+this<00:01:13.920><c> is</c><00:01:14.040><c> that</c><00:01:14.280><c> observations</c><00:01:14.960><c> are</c><00:01:15.159><c> composed</c>
+
+00:01:15.550 --> 00:01:15.560 align:start position:0%
+this is that observations are composed
+ 
+
+00:01:15.560 --> 00:01:18.469 align:start position:0%
+this is that observations are composed
+of<00:01:15.720><c> signal</c><00:01:16.320><c> and</c><00:01:16.520><c> noise</c><00:01:17.479><c> Nate</c><00:01:17.759><c> silver</c><00:01:18.200><c> the</c><00:01:18.360><c> guy</c>
+
+00:01:18.469 --> 00:01:18.479 align:start position:0%
+of signal and noise Nate silver the guy
+ 
+
+00:01:18.479 --> 00:01:20.350 align:start position:0%
+of signal and noise Nate silver the guy
+who<00:01:18.640><c> correctly</c><00:01:19.040><c> predicted</c><00:01:19.439><c> the</c><00:01:19.560><c> US</c><00:01:19.920><c> election</c>
+
+00:01:20.350 --> 00:01:20.360 align:start position:0%
+who correctly predicted the US election
+ 
+
+00:01:20.360 --> 00:01:23.190 align:start position:0%
+who correctly predicted the US election
+results<00:01:20.840><c> for</c><00:01:21.079><c> 50</c><00:01:21.439><c> out</c><00:01:21.600><c> of</c><00:01:21.759><c> 50</c><00:01:22.159><c> US</c><00:01:22.439><c> states</c><00:01:22.799><c> in</c>
+
+00:01:23.190 --> 00:01:23.200 align:start position:0%
+results for 50 out of 50 US states in
+ 
+
+00:01:23.200 --> 00:01:27.069 align:start position:0%
+results for 50 out of 50 US states in
+2012<00:01:24.200><c> wrote</c><00:01:24.439><c> a</c><00:01:24.600><c> great</c><00:01:24.840><c> book</c><00:01:25.040><c> on</c><00:01:25.360><c> exactly</c><00:01:26.079><c> this</c>
+
+00:01:27.069 --> 00:01:27.079 align:start position:0%
+2012 wrote a great book on exactly this
+ 
+
+00:01:27.079 --> 00:01:28.950 align:start position:0%
+2012 wrote a great book on exactly this
+the<00:01:27.280><c> idea</c><00:01:27.600><c> is</c><00:01:27.799><c> that</c><00:01:27.920><c> we're</c><00:01:28.159><c> interested</c><00:01:28.680><c> in</c><00:01:28.799><c> an</c>
+
+00:01:28.950 --> 00:01:28.960 align:start position:0%
+the idea is that we're interested in an
+ 
+
+00:01:28.960 --> 00:01:31.429 align:start position:0%
+the idea is that we're interested in an
+underlying<00:01:29.560><c> process</c><00:01:30.280><c> the</c><00:01:30.439><c> signal</c><00:01:31.119><c> but</c><00:01:31.240><c> in</c>
+
+00:01:31.429 --> 00:01:31.439 align:start position:0%
+underlying process the signal but in
+ 
+
+00:01:31.439 --> 00:01:33.550 align:start position:0%
+underlying process the signal but in
+real<00:01:31.759><c> data</c><00:01:32.079><c> our</c><00:01:32.320><c> signal</c><00:01:32.680><c> will</c><00:01:33.000><c> always</c><00:01:33.320><c> be</c>
+
+00:01:33.550 --> 00:01:33.560 align:start position:0%
+real data our signal will always be
+ 
+
+00:01:33.560 --> 00:01:35.830 align:start position:0%
+real data our signal will always be
+obscured<00:01:34.200><c> by</c><00:01:34.479><c> some</c><00:01:34.799><c> level</c><00:01:35.079><c> of</c>
+
+00:01:35.830 --> 00:01:35.840 align:start position:0%
+obscured by some level of
+ 
+
+00:01:35.840 --> 00:01:38.350 align:start position:0%
+obscured by some level of
+noise<00:01:36.840><c> an</c><00:01:37.040><c> interesting</c><00:01:37.600><c> example</c><00:01:38.040><c> of</c><00:01:38.240><c> this</c>
+
+00:01:38.350 --> 00:01:38.360 align:start position:0%
+noise an interesting example of this
+ 
+
+00:01:38.360 --> 00:01:40.590 align:start position:0%
+noise an interesting example of this
+shows<00:01:38.680><c> up</c><00:01:38.880><c> when</c><00:01:39.079><c> comparing</c><00:01:39.479><c> the</c><00:01:39.640><c> SAT</c><00:01:40.200><c> scores</c>
+
+00:01:40.590 --> 00:01:40.600 align:start position:0%
+shows up when comparing the SAT scores
+ 
+
+00:01:40.600 --> 00:01:43.310 align:start position:0%
+shows up when comparing the SAT scores
+of<00:01:40.799><c> students</c><00:01:41.119><c> who</c><00:01:41.280><c> take</c><00:01:41.479><c> the</c><00:01:41.600><c> SAT</c><00:01:42.200><c> both</c><00:01:42.479><c> Junior</c>
+
+00:01:43.310 --> 00:01:43.320 align:start position:0%
+of students who take the SAT both Junior
+ 
+
+00:01:43.320 --> 00:01:45.870 align:start position:0%
+of students who take the SAT both Junior
+and<00:01:43.640><c> Senior</c><00:01:44.040><c> year</c><00:01:45.000><c> right</c><00:01:45.200><c> on</c><00:01:45.360><c> the</c><00:01:45.479><c> college</c>
+
+00:01:45.870 --> 00:01:45.880 align:start position:0%
+and Senior year right on the college
+ 
+
+00:01:45.880 --> 00:01:48.270 align:start position:0%
+and Senior year right on the college
+board's<00:01:46.200><c> website</c><00:01:46.600><c> it</c><00:01:46.719><c> says</c><00:01:47.640><c> the</c><00:01:47.799><c> higher</c><00:01:48.119><c> a</c>
+
+00:01:48.270 --> 00:01:48.280 align:start position:0%
+board's website it says the higher a
+ 
+
+00:01:48.280 --> 00:01:50.550 align:start position:0%
+board's website it says the higher a
+student<00:01:48.600><c> scores</c><00:01:49.000><c> as</c><00:01:49.159><c> a</c><00:01:49.320><c> junior</c><00:01:50.119><c> the</c><00:01:50.280><c> more</c>
+
+00:01:50.550 --> 00:01:50.560 align:start position:0%
+student scores as a junior the more
+ 
+
+00:01:50.560 --> 00:01:52.310 align:start position:0%
+student scores as a junior the more
+likely<00:01:50.880><c> that</c><00:01:51.040><c> student</c><00:01:51.439><c> subsequent</c><00:01:51.960><c> scores</c>
+
+00:01:52.310 --> 00:01:52.320 align:start position:0%
+likely that student subsequent scores
+ 
+
+00:01:52.320 --> 00:01:55.230 align:start position:0%
+likely that student subsequent scores
+will<00:01:52.600><c> drop</c><00:01:53.600><c> why</c><00:01:53.719><c> would</c><00:01:53.960><c> this</c><00:01:54.159><c> be</c><00:01:54.799><c> it</c><00:01:54.920><c> seems</c>
+
+00:01:55.230 --> 00:01:55.240 align:start position:0%
+will drop why would this be it seems
+ 
+
+00:01:55.240 --> 00:01:57.109 align:start position:0%
+will drop why would this be it seems
+like<00:01:55.399><c> students</c><00:01:55.759><c> who</c><00:01:55.880><c> did</c><00:01:56.079><c> well</c><00:01:56.360><c> junior</c><00:01:56.759><c> year</c>
+
+00:01:57.109 --> 00:01:57.119 align:start position:0%
+like students who did well junior year
+ 
+
+00:01:57.119 --> 00:01:59.510 align:start position:0%
+like students who did well junior year
+would<00:01:57.360><c> also</c><00:01:57.640><c> do</c><00:01:57.840><c> well</c><00:01:58.119><c> senior</c><00:01:58.520><c> year</c><00:01:59.240><c> we</c><00:01:59.360><c> can</c>
+
+00:01:59.510 --> 00:01:59.520 align:start position:0%
+would also do well senior year we can
+ 
+
+00:01:59.520 --> 00:02:01.270 align:start position:0%
+would also do well senior year we can
+make<00:02:00.000><c> sense</c><00:02:00.159><c> of</c><00:02:00.320><c> this</c><00:02:00.520><c> by</c><00:02:00.680><c> considering</c><00:02:01.079><c> that</c>
+
+00:02:01.270 --> 00:02:01.280 align:start position:0%
+make sense of this by considering that
+ 
+
+00:02:01.280 --> 00:02:03.630 align:start position:0%
+make sense of this by considering that
+SAT<00:02:01.759><c> scores</c><00:02:02.119><c> are</c><00:02:02.320><c> composed</c><00:02:02.680><c> of</c><00:02:02.799><c> a</c><00:02:03.000><c> signal</c><00:02:03.479><c> and</c>
+
+00:02:03.630 --> 00:02:03.640 align:start position:0%
+SAT scores are composed of a signal and
+ 
+
+00:02:03.640 --> 00:02:06.109 align:start position:0%
+SAT scores are composed of a signal and
+a<00:02:03.799><c> noise</c><00:02:04.159><c> component</c><00:02:05.159><c> the</c><00:02:05.320><c> signal</c><00:02:05.680><c> being</c><00:02:05.960><c> the</c>
+
+00:02:06.109 --> 00:02:06.119 align:start position:0%
+a noise component the signal being the
+ 
+
+00:02:06.119 --> 00:02:08.430 align:start position:0%
+a noise component the signal being the
+underlying<00:02:06.799><c> aptitude</c><00:02:07.240><c> of</c><00:02:07.360><c> a</c><00:02:07.479><c> student</c><00:02:08.200><c> and</c><00:02:08.319><c> the</c>
+
+00:02:08.430 --> 00:02:08.440 align:start position:0%
+underlying aptitude of a student and the
+ 
+
+00:02:08.440 --> 00:02:10.150 align:start position:0%
+underlying aptitude of a student and the
+noise<00:02:08.759><c> being</c><00:02:09.119><c> other</c><00:02:09.399><c> factors</c><00:02:09.679><c> that</c><00:02:09.879><c> affect</c>
+
+00:02:10.150 --> 00:02:10.160 align:start position:0%
+noise being other factors that affect
+ 
+
+00:02:10.160 --> 00:02:12.430 align:start position:0%
+noise being other factors that affect
+test<00:02:10.440><c> scores</c><00:02:11.400><c> basically</c><00:02:11.800><c> if</c><00:02:11.920><c> the</c><00:02:12.040><c> student</c><00:02:12.319><c> had</c>
+
+00:02:12.430 --> 00:02:12.440 align:start position:0%
+test scores basically if the student had
+ 
+
+00:02:12.440 --> 00:02:14.949 align:start position:0%
+test scores basically if the student had
+a<00:02:12.560><c> good</c><00:02:12.760><c> day</c><00:02:12.879><c> or</c><00:02:13.200><c> not</c><00:02:14.200><c> of</c><00:02:14.360><c> the</c><00:02:14.480><c> students</c><00:02:14.800><c> who</c>
+
+00:02:14.949 --> 00:02:14.959 align:start position:0%
+a good day or not of the students who
+ 
+
+00:02:14.959 --> 00:02:16.949 align:start position:0%
+a good day or not of the students who
+did<00:02:15.160><c> well</c><00:02:15.360><c> the</c><00:02:15.480><c> first</c><00:02:15.760><c> time</c><00:02:16.200><c> we</c><00:02:16.400><c> expect</c><00:02:16.680><c> a</c>
+
+00:02:16.949 --> 00:02:16.959 align:start position:0%
+did well the first time we expect a
+ 
+
+00:02:16.959 --> 00:02:18.949 align:start position:0%
+did well the first time we expect a
+disproportionate<00:02:17.920><c> number</c><00:02:18.280><c> to</c><00:02:18.440><c> have</c><00:02:18.640><c> had</c><00:02:18.760><c> a</c>
+
+00:02:18.949 --> 00:02:18.959 align:start position:0%
+disproportionate number to have had a
+ 
+
+00:02:18.959 --> 00:02:21.390 align:start position:0%
+disproportionate number to have had a
+good<00:02:19.160><c> day</c><00:02:20.080><c> and</c><00:02:20.239><c> since</c><00:02:20.519><c> having</c><00:02:20.720><c> a</c><00:02:20.879><c> good</c><00:02:21.040><c> day</c><00:02:21.200><c> is</c>
+
+00:02:21.390 --> 00:02:21.400 align:start position:0%
+good day and since having a good day is
+ 
+
+00:02:21.400 --> 00:02:23.430 align:start position:0%
+good day and since having a good day is
+random<00:02:22.040><c> when</c><00:02:22.160><c> the</c><00:02:22.400><c> subset</c><00:02:22.800><c> of</c><00:02:22.959><c> students</c><00:02:23.319><c> have</c>
+
+00:02:23.430 --> 00:02:23.440 align:start position:0%
+random when the subset of students have
+ 
+
+00:02:23.440 --> 00:02:25.670 align:start position:0%
+random when the subset of students have
+a<00:02:23.599><c> regular</c><00:02:24.080><c> or</c><00:02:24.360><c> bad</c><00:02:24.680><c> test</c><00:02:24.959><c> day</c><00:02:25.120><c> on</c><00:02:25.239><c> their</c><00:02:25.400><c> next</c>
+
+00:02:25.670 --> 00:02:25.680 align:start position:0%
+a regular or bad test day on their next
+ 
+
+00:02:25.680 --> 00:02:28.630 align:start position:0%
+a regular or bad test day on their next
+test<00:02:26.360><c> their</c><00:02:26.560><c> scores</c><00:02:27.160><c> on</c><00:02:27.599><c> average</c><00:02:28.160><c> will</c><00:02:28.400><c> go</c>
+
+00:02:28.630 --> 00:02:28.640 align:start position:0%
+test their scores on average will go
+ 
+
+00:02:28.640 --> 00:02:31.589 align:start position:0%
+test their scores on average will go
+down<00:02:30.000><c> so</c><00:02:30.200><c> if</c><00:02:30.319><c> we</c><00:02:30.440><c> can</c><00:02:30.640><c> convince</c><00:02:30.959><c> our</c><00:02:31.120><c> model</c><00:02:31.440><c> to</c>
+
+00:02:31.589 --> 00:02:31.599 align:start position:0%
+down so if we can convince our model to
+ 
+
+00:02:31.599 --> 00:02:33.869 align:start position:0%
+down so if we can convince our model to
+fit<00:02:31.840><c> the</c><00:02:32.000><c> signal</c><00:02:32.440><c> and</c><00:02:32.680><c> not</c><00:02:32.959><c> the</c><00:02:33.160><c> noise</c><00:02:33.760><c> we</c>
+
+00:02:33.869 --> 00:02:33.879 align:start position:0%
+fit the signal and not the noise we
+ 
+
+00:02:33.879 --> 00:02:36.309 align:start position:0%
+fit the signal and not the noise we
+should<00:02:34.080><c> be</c><00:02:34.200><c> able</c><00:02:34.440><c> to</c><00:02:34.640><c> avoid</c><00:02:35.319><c> overfitting</c>
+
+00:02:36.309 --> 00:02:36.319 align:start position:0%
+should be able to avoid overfitting
+ 
+
+00:02:36.319 --> 00:02:37.869 align:start position:0%
+should be able to avoid overfitting
+first<00:02:36.560><c> we'll</c><00:02:36.760><c> work</c><00:02:36.920><c> on</c><00:02:37.160><c> diagnosing</c>
+
+00:02:37.869 --> 00:02:37.879 align:start position:0%
+first we'll work on diagnosing
+ 
+
+00:02:37.879 --> 00:02:39.630 align:start position:0%
+first we'll work on diagnosing
+overfitting<00:02:38.800><c> and</c><00:02:38.959><c> then</c><00:02:39.080><c> we'll</c><00:02:39.280><c> work</c><00:02:39.440><c> on</c>
+
+00:02:39.630 --> 00:02:39.640 align:start position:0%
+overfitting and then we'll work on
+ 
+
+00:02:39.640 --> 00:02:42.149 align:start position:0%
+overfitting and then we'll work on
+fixing<00:02:40.000><c> it</c><00:02:41.000><c> last</c><00:02:41.200><c> time</c><00:02:41.360><c> we</c><00:02:41.480><c> showed</c><00:02:41.720><c> our</c><00:02:41.879><c> model</c>
+
+00:02:42.149 --> 00:02:42.159 align:start position:0%
+fixing it last time we showed our model
+ 
+
+00:02:42.159 --> 00:02:44.190 align:start position:0%
+fixing it last time we showed our model
+predictions<00:02:42.680><c> across</c><00:02:43.000><c> the</c><00:02:43.159><c> input</c><00:02:43.560><c> space</c><00:02:43.840><c> for</c>
+
+00:02:44.190 --> 00:02:44.200 align:start position:0%
+predictions across the input space for
+ 
+
+00:02:44.200 --> 00:02:46.390 align:start position:0%
+predictions across the input space for
+various<00:02:44.720><c> combinations</c><00:02:45.319><c> of</c><00:02:45.519><c> our</c><00:02:45.879><c> sleeping</c><00:02:46.200><c> and</c>
+
+00:02:46.390 --> 00:02:46.400 align:start position:0%
+various combinations of our sleeping and
+ 
+
+00:02:46.400 --> 00:02:49.030 align:start position:0%
+various combinations of our sleeping and
+hour<00:02:46.879><c> studying</c><00:02:47.879><c> we'll</c><00:02:48.080><c> change</c><00:02:48.400><c> our</c><00:02:48.599><c> data</c><00:02:48.879><c> a</c>
+
+00:02:49.030 --> 00:02:49.040 align:start position:0%
+hour studying we'll change our data a
+ 
+
+00:02:49.040 --> 00:02:51.589 align:start position:0%
+hour studying we'll change our data a
+bit<00:02:49.239><c> to</c><00:02:49.440><c> make</c><00:02:49.640><c> overfitting</c><00:02:50.239><c> more</c><00:02:50.599><c> obvious</c><00:02:51.400><c> and</c>
+
+00:02:51.589 --> 00:02:51.599 align:start position:0%
+bit to make overfitting more obvious and
+ 
+
+00:02:51.599 --> 00:02:54.430 align:start position:0%
+bit to make overfitting more obvious and
+retrain<00:02:52.080><c> our</c><00:02:52.239><c> model</c><00:02:52.519><c> on</c><00:02:52.640><c> the</c><00:02:52.760><c> new</c><00:02:52.959><c> data</c><00:02:53.319><c> set</c><00:02:54.319><c> if</c>
+
+00:02:54.430 --> 00:02:54.440 align:start position:0%
+retrain our model on the new data set if
+ 
+
+00:02:54.440 --> 00:02:56.509 align:start position:0%
+retrain our model on the new data set if
+we<00:02:54.680><c> reexamine</c><00:02:55.280><c> our</c><00:02:55.480><c> predictions</c><00:02:56.000><c> across</c><00:02:56.319><c> our</c>
+
+00:02:56.509 --> 00:02:56.519 align:start position:0%
+we reexamine our predictions across our
+ 
+
+00:02:56.519 --> 00:02:58.550 align:start position:0%
+we reexamine our predictions across our
+sample<00:02:56.920><c> space</c><00:02:57.400><c> we</c><00:02:57.519><c> see</c><00:02:57.760><c> some</c><00:02:58.000><c> strange</c>
+
+00:02:58.550 --> 00:02:58.560 align:start position:0%
+sample space we see some strange
+ 
+
+00:02:58.560 --> 00:03:00.990 align:start position:0%
+sample space we see some strange
+Behavior<00:02:59.560><c> ner</c><00:02:59.840><c> NE</c><00:03:00.040><c> networks</c><00:03:00.360><c> are</c><00:03:00.640><c> really</c>
+
+00:03:00.990 --> 00:03:01.000 align:start position:0%
+Behavior ner NE networks are really
+ 
+
+00:03:01.000 --> 00:03:03.470 align:start position:0%
+Behavior ner NE networks are really
+powerful<00:03:01.480><c> models</c><00:03:02.280><c> and</c><00:03:02.440><c> we</c><00:03:02.599><c> see</c><00:03:02.920><c> here</c><00:03:03.120><c> that</c><00:03:03.280><c> all</c>
+
+00:03:03.470 --> 00:03:03.480 align:start position:0%
+powerful models and we see here that all
+ 
+
+00:03:03.480 --> 00:03:05.550 align:start position:0%
+powerful models and we see here that all
+that<00:03:03.799><c> power</c><00:03:04.120><c> has</c><00:03:04.239><c> been</c><00:03:04.400><c> used</c><00:03:04.640><c> to</c><00:03:04.760><c> fit</c><00:03:04.959><c> our</c><00:03:05.159><c> data</c>
+
+00:03:05.550 --> 00:03:05.560 align:start position:0%
+that power has been used to fit our data
+ 
+
+00:03:05.560 --> 00:03:08.030 align:start position:0%
+that power has been used to fit our data
+really<00:03:05.840><c> closely</c><00:03:06.680><c> which</c><00:03:06.879><c> creates</c><00:03:07.159><c> a</c><00:03:07.360><c> problem</c>
+
+00:03:08.030 --> 00:03:08.040 align:start position:0%
+really closely which creates a problem
+ 
+
+00:03:08.040 --> 00:03:10.070 align:start position:0%
+really closely which creates a problem
+our<00:03:08.200><c> model</c><00:03:08.560><c> no</c><00:03:08.799><c> longer</c><00:03:09.120><c> is</c><00:03:09.360><c> reflective</c><00:03:09.840><c> of</c><00:03:09.959><c> the</c>
+
+00:03:10.070 --> 00:03:10.080 align:start position:0%
+our model no longer is reflective of the
+ 
+
+00:03:10.080 --> 00:03:12.630 align:start position:0%
+our model no longer is reflective of the
+real<00:03:10.319><c> world</c><00:03:11.319><c> according</c><00:03:11.640><c> to</c><00:03:11.799><c> our</c><00:03:12.000><c> model</c><00:03:12.440><c> in</c>
+
+00:03:12.630 --> 00:03:12.640 align:start position:0%
+real world according to our model in
+ 
+
+00:03:12.640 --> 00:03:14.550 align:start position:0%
+real world according to our model in
+some<00:03:12.920><c> cases</c><00:03:13.239><c> studying</c><00:03:13.640><c> more</c><00:03:13.920><c> will</c><00:03:14.159><c> actually</c>
+
+00:03:14.550 --> 00:03:14.560 align:start position:0%
+some cases studying more will actually
+ 
+
+00:03:14.560 --> 00:03:16.509 align:start position:0%
+some cases studying more will actually
+push<00:03:14.760><c> your</c><00:03:14.920><c> score</c><00:03:15.319><c> down</c><00:03:16.080><c> which</c><00:03:16.200><c> seems</c>
+
+00:03:16.509 --> 00:03:16.519 align:start position:0%
+push your score down which seems
+ 
+
+00:03:16.519 --> 00:03:18.470 align:start position:0%
+push your score down which seems
+unlikely<00:03:17.159><c> hopefully</c><00:03:17.560><c> studying</c><00:03:18.000><c> more</c><00:03:18.280><c> will</c>
+
+00:03:18.470 --> 00:03:18.480 align:start position:0%
+unlikely hopefully studying more will
+ 
+
+00:03:18.480 --> 00:03:21.350 align:start position:0%
+unlikely hopefully studying more will
+not<00:03:18.840><c> decrease</c><00:03:19.360><c> your</c><00:03:19.680><c> score</c><00:03:20.680><c> so</c><00:03:20.840><c> it</c><00:03:21.000><c> appears</c>
+
+00:03:21.350 --> 00:03:21.360 align:start position:0%
+not decrease your score so it appears
+ 
+
+00:03:21.360 --> 00:03:23.309 align:start position:0%
+not decrease your score so it appears
+our<00:03:21.519><c> model</c><00:03:21.840><c> is</c><00:03:22.000><c> overfitting</c><00:03:22.840><c> but</c><00:03:23.000><c> how</c><00:03:23.080><c> do</c><00:03:23.200><c> we</c>
+
+00:03:23.309 --> 00:03:23.319 align:start position:0%
+our model is overfitting but how do we
+ 
+
+00:03:23.319 --> 00:03:26.229 align:start position:0%
+our model is overfitting but how do we
+know<00:03:23.519><c> for</c><00:03:23.920><c> sure</c><00:03:24.920><c> a</c><00:03:25.120><c> widely</c><00:03:25.519><c> accepted</c><00:03:25.959><c> method</c>
+
+00:03:26.229 --> 00:03:26.239 align:start position:0%
+know for sure a widely accepted method
+ 
+
+00:03:26.239 --> 00:03:28.589 align:start position:0%
+know for sure a widely accepted method
+is<00:03:26.360><c> to</c><00:03:26.480><c> split</c><00:03:26.760><c> our</c><00:03:26.920><c> data</c><00:03:27.200><c> into</c><00:03:27.480><c> two</c><00:03:27.840><c> portions</c>
+
+00:03:28.589 --> 00:03:28.599 align:start position:0%
+is to split our data into two portions
+ 
+
+00:03:28.599 --> 00:03:30.869 align:start position:0%
+is to split our data into two portions
+training<00:03:29.120><c> and</c><00:03:29.319><c> testing</c><00:03:30.080><c> we</c><00:03:30.200><c> won't</c><00:03:30.519><c> touch</c><00:03:30.720><c> our</c>
+
+00:03:30.869 --> 00:03:30.879 align:start position:0%
+training and testing we won't touch our
+ 
+
+00:03:30.879 --> 00:03:32.710 align:start position:0%
+training and testing we won't touch our
+testing<00:03:31.239><c> data</c><00:03:31.519><c> while</c><00:03:31.640><c> training</c><00:03:32.000><c> the</c><00:03:32.120><c> model</c>
+
+00:03:32.710 --> 00:03:32.720 align:start position:0%
+testing data while training the model
+ 
+
+00:03:32.720 --> 00:03:35.070 align:start position:0%
+testing data while training the model
+and<00:03:32.959><c> only</c><00:03:33.319><c> use</c><00:03:33.480><c> it</c><00:03:33.640><c> to</c><00:03:33.760><c> see</c><00:03:34.000><c> how</c><00:03:34.120><c> we're</c><00:03:34.319><c> doing</c>
+
+00:03:35.070 --> 00:03:35.080 align:start position:0%
+and only use it to see how we're doing
+ 
+
+00:03:35.080 --> 00:03:37.309 align:start position:0%
+and only use it to see how we're doing
+our<00:03:35.239><c> testing</c><00:03:35.640><c> data</c><00:03:35.920><c> is</c><00:03:36.000><c> a</c><00:03:36.280><c> simulation</c><00:03:37.080><c> of</c><00:03:37.200><c> the</c>
+
+00:03:37.309 --> 00:03:37.319 align:start position:0%
+our testing data is a simulation of the
+ 
+
+00:03:37.319 --> 00:03:39.789 align:start position:0%
+our testing data is a simulation of the
+real<00:03:37.560><c> world</c><00:03:38.480><c> we</c><00:03:38.560><c> can</c><00:03:38.760><c> plot</c><00:03:39.040><c> the</c><00:03:39.159><c> error</c><00:03:39.480><c> on</c><00:03:39.599><c> our</c>
+
+00:03:39.789 --> 00:03:39.799 align:start position:0%
+real world we can plot the error on our
+ 
+
+00:03:39.799 --> 00:03:41.509 align:start position:0%
+real world we can plot the error on our
+training<00:03:40.159><c> and</c><00:03:40.319><c> testing</c><00:03:40.680><c> sets</c><00:03:41.000><c> as</c><00:03:41.120><c> we</c><00:03:41.239><c> train</c>
+
+00:03:41.509 --> 00:03:41.519 align:start position:0%
+training and testing sets as we train
+ 
+
+00:03:41.519 --> 00:03:44.030 align:start position:0%
+training and testing sets as we train
+our<00:03:41.720><c> model</c><00:03:42.319><c> and</c><00:03:42.519><c> identify</c><00:03:43.040><c> the</c><00:03:43.280><c> exact</c><00:03:43.720><c> point</c>
+
+00:03:44.030 --> 00:03:44.040 align:start position:0%
+our model and identify the exact point
+ 
+
+00:03:44.040 --> 00:03:46.589 align:start position:0%
+our model and identify the exact point
+at<00:03:44.200><c> which</c><00:03:44.400><c> overfitting</c><00:03:45.080><c> begins</c><00:03:46.040><c> we</c><00:03:46.159><c> can</c><00:03:46.319><c> also</c>
+
+00:03:46.589 --> 00:03:46.599 align:start position:0%
+at which overfitting begins we can also
+ 
+
+00:03:46.599 --> 00:03:48.350 align:start position:0%
+at which overfitting begins we can also
+plot<00:03:46.920><c> testing</c><00:03:47.200><c> and</c><00:03:47.360><c> training</c><00:03:47.720><c> error</c><00:03:48.080><c> as</c><00:03:48.200><c> a</c>
+
+00:03:48.350 --> 00:03:48.360 align:start position:0%
+plot testing and training error as a
+ 
+
+00:03:48.360 --> 00:03:50.229 align:start position:0%
+plot testing and training error as a
+function<00:03:48.640><c> of</c><00:03:48.799><c> model</c><00:03:49.159><c> complexity</c><00:03:49.799><c> and</c><00:03:49.920><c> see</c>
+
+00:03:50.229 --> 00:03:50.239 align:start position:0%
+function of model complexity and see
+ 
+
+00:03:50.239 --> 00:03:52.670 align:start position:0%
+function of model complexity and see
+similar<00:03:50.959><c> Behavior</c><00:03:51.959><c> so</c><00:03:52.159><c> now</c><00:03:52.360><c> we</c><00:03:52.480><c> know</c>
+
+00:03:52.670 --> 00:03:52.680 align:start position:0%
+similar Behavior so now we know
+ 
+
+00:03:52.680 --> 00:03:54.670 align:start position:0%
+similar Behavior so now we know
+overfitting<00:03:53.200><c> is</c><00:03:53.319><c> a</c><00:03:53.519><c> problem</c><00:03:54.120><c> but</c><00:03:54.280><c> how</c><00:03:54.360><c> do</c><00:03:54.519><c> we</c>
+
+00:03:54.670 --> 00:03:54.680 align:start position:0%
+overfitting is a problem but how do we
+ 
+
+00:03:54.680 --> 00:03:57.309 align:start position:0%
+overfitting is a problem but how do we
+fix<00:03:54.920><c> it</c><00:03:55.680><c> one</c><00:03:55.920><c> way</c><00:03:56.079><c> is</c><00:03:56.200><c> to</c><00:03:56.319><c> throw</c><00:03:56.599><c> more</c><00:03:56.879><c> data</c><00:03:57.159><c> at</c>
+
+00:03:57.309 --> 00:03:57.319 align:start position:0%
+fix it one way is to throw more data at
+ 
+
+00:03:57.319 --> 00:03:59.390 align:start position:0%
+fix it one way is to throw more data at
+the<00:03:57.560><c> problem</c><00:03:58.120><c> a</c><00:03:58.280><c> simple</c><00:03:58.560><c> rule</c><00:03:58.760><c> of</c><00:03:58.920><c> thumb</c><00:03:59.239><c> as</c>
+
+00:03:59.390 --> 00:03:59.400 align:start position:0%
+the problem a simple rule of thumb as
+ 
+
+00:03:59.400 --> 00:04:01.830 align:start position:0%
+the problem a simple rule of thumb as
+presented<00:03:59.959><c> by</c><00:04:00.079><c> Yasser</c><00:04:00.560><c> Abu</c><00:04:00.920><c> mustaf</c><00:04:01.480><c> in</c><00:04:01.640><c> his</c>
+
+00:04:01.830 --> 00:04:01.840 align:start position:0%
+presented by Yasser Abu mustaf in his
+ 
+
+00:04:01.840 --> 00:04:03.110 align:start position:0%
+presented by Yasser Abu mustaf in his
+excellent<00:04:02.200><c> machine</c><00:04:02.439><c> learning</c><00:04:02.799><c> course</c>
+
+00:04:03.110 --> 00:04:03.120 align:start position:0%
+excellent machine learning course
+ 
+
+00:04:03.120 --> 00:04:05.110 align:start position:0%
+excellent machine learning course
+available<00:04:03.480><c> from</c><00:04:03.760><c> Caltech</c><00:04:04.760><c> is</c><00:04:04.920><c> that</c><00:04:05.040><c> you</c>
+
+00:04:05.110 --> 00:04:05.120 align:start position:0%
+available from Caltech is that you
+ 
+
+00:04:05.120 --> 00:04:07.229 align:start position:0%
+available from Caltech is that you
+should<00:04:05.360><c> have</c><00:04:05.560><c> at</c><00:04:05.760><c> least</c><00:04:06.120><c> 10</c><00:04:06.519><c> times</c><00:04:06.799><c> as</c><00:04:06.959><c> many</c>
+
+00:04:07.229 --> 00:04:07.239 align:start position:0%
+should have at least 10 times as many
+ 
+
+00:04:07.239 --> 00:04:09.350 align:start position:0%
+should have at least 10 times as many
+examples<00:04:08.000><c> as</c><00:04:08.200><c> the</c><00:04:08.319><c> degrees</c><00:04:08.640><c> of</c><00:04:08.799><c> freedom</c><00:04:09.239><c> in</c>
+
+00:04:09.350 --> 00:04:09.360 align:start position:0%
+examples as the degrees of freedom in
+ 
+
+00:04:09.360 --> 00:04:11.910 align:start position:0%
+examples as the degrees of freedom in
+your<00:04:09.640><c> model</c><00:04:10.640><c> for</c><00:04:10.879><c> us</c><00:04:11.079><c> since</c><00:04:11.280><c> we</c><00:04:11.400><c> have</c><00:04:11.599><c> nine</c>
+
+00:04:11.910 --> 00:04:11.920 align:start position:0%
+your model for us since we have nine
+ 
+
+00:04:11.920 --> 00:04:14.429 align:start position:0%
+your model for us since we have nine
+weights<00:04:12.280><c> that</c><00:04:12.400><c> can</c><00:04:12.560><c> change</c><00:04:13.319><c> we</c><00:04:13.439><c> would</c><00:04:13.599><c> need</c><00:04:13.879><c> 90</c>
+
+00:04:14.429 --> 00:04:14.439 align:start position:0%
+weights that can change we would need 90
+ 
+
+00:04:14.439 --> 00:04:16.990 align:start position:0%
+weights that can change we would need 90
+observations<00:04:15.400><c> which</c><00:04:15.560><c> we</c><00:04:15.799><c> certainly</c><00:04:16.239><c> don't</c>
+
+00:04:16.990 --> 00:04:17.000 align:start position:0%
+observations which we certainly don't
+ 
+
+00:04:17.000 --> 00:04:19.509 align:start position:0%
+observations which we certainly don't
+have<00:04:18.000><c> another</c><00:04:18.440><c> popular</c><00:04:18.840><c> and</c><00:04:19.079><c> effective</c><00:04:19.400><c> way</c>
+
+00:04:19.509 --> 00:04:19.519 align:start position:0%
+have another popular and effective way
+ 
+
+00:04:19.519 --> 00:04:21.590 align:start position:0%
+have another popular and effective way
+to<00:04:19.680><c> mitigate</c><00:04:20.120><c> overfitting</c><00:04:20.919><c> is</c><00:04:21.040><c> to</c><00:04:21.239><c> use</c><00:04:21.440><c> a</c>
+
+00:04:21.590 --> 00:04:21.600 align:start position:0%
+to mitigate overfitting is to use a
+ 
+
+00:04:21.600 --> 00:04:23.870 align:start position:0%
+to mitigate overfitting is to use a
+technique<00:04:21.959><c> called</c><00:04:22.479><c> regularization</c><00:04:23.479><c> one</c><00:04:23.759><c> way</c>
+
+00:04:23.870 --> 00:04:23.880 align:start position:0%
+technique called regularization one way
+ 
+
+00:04:23.880 --> 00:04:26.150 align:start position:0%
+technique called regularization one way
+to<00:04:24.080><c> implement</c><00:04:24.560><c> regularization</c><00:04:25.440><c> is</c><00:04:25.560><c> to</c><00:04:25.800><c> add</c><00:04:25.960><c> a</c>
+
+00:04:26.150 --> 00:04:26.160 align:start position:0%
+to implement regularization is to add a
+ 
+
+00:04:26.160 --> 00:04:28.990 align:start position:0%
+to implement regularization is to add a
+term<00:04:26.520><c> to</c><00:04:26.680><c> our</c><00:04:26.919><c> cost</c><00:04:27.240><c> function</c><00:04:27.960><c> that</c><00:04:28.199><c> penalizes</c>
+
+00:04:28.990 --> 00:04:29.000 align:start position:0%
+term to our cost function that penalizes
+ 
+
+00:04:29.000 --> 00:04:32.150 align:start position:0%
+term to our cost function that penalizes
+overly<00:04:29.400><c> comp</c><00:04:29.720><c> complex</c><00:04:30.360><c> models</c><00:04:31.360><c> a</c><00:04:31.560><c> simple</c><00:04:31.919><c> but</c>
+
+00:04:32.150 --> 00:04:32.160 align:start position:0%
+overly comp complex models a simple but
+ 
+
+00:04:32.160 --> 00:04:34.110 align:start position:0%
+overly comp complex models a simple but
+effective<00:04:32.600><c> way</c><00:04:32.720><c> to</c><00:04:32.919><c> do</c><00:04:33.160><c> this</c><00:04:33.400><c> is</c><00:04:33.520><c> to</c><00:04:33.759><c> add</c>
+
+00:04:34.110 --> 00:04:34.120 align:start position:0%
+effective way to do this is to add
+ 
+
+00:04:34.120 --> 00:04:36.070 align:start position:0%
+effective way to do this is to add
+together<00:04:34.400><c> the</c><00:04:34.680><c> square</c><00:04:35.120><c> of</c><00:04:35.280><c> the</c><00:04:35.440><c> weight</c><00:04:35.720><c> to</c><00:04:35.880><c> our</c>
+
+00:04:36.070 --> 00:04:36.080 align:start position:0%
+together the square of the weight to our
+ 
+
+00:04:36.080 --> 00:04:38.510 align:start position:0%
+together the square of the weight to our
+cost<00:04:36.400><c> function</c><00:04:37.400><c> this</c><00:04:37.600><c> way</c><00:04:37.960><c> models</c><00:04:38.360><c> with</c>
+
+00:04:38.510 --> 00:04:38.520 align:start position:0%
+cost function this way models with
+ 
+
+00:04:38.520 --> 00:04:41.670 align:start position:0%
+cost function this way models with
+larger<00:04:39.080><c> magnitudes</c><00:04:39.639><c> of</c><00:04:39.800><c> Weights</c><00:04:40.360><c> cost</c><00:04:40.720><c> more</c>
+
+00:04:41.670 --> 00:04:41.680 align:start position:0%
+larger magnitudes of Weights cost more
+ 
+
+00:04:41.680 --> 00:04:43.430 align:start position:0%
+larger magnitudes of Weights cost more
+we'll<00:04:41.880><c> need</c><00:04:42.039><c> to</c><00:04:42.280><c> normalize</c><00:04:42.919><c> the</c><00:04:43.039><c> other</c><00:04:43.280><c> part</c>
+
+00:04:43.430 --> 00:04:43.440 align:start position:0%
+we'll need to normalize the other part
+ 
+
+00:04:43.440 --> 00:04:45.310 align:start position:0%
+we'll need to normalize the other part
+of<00:04:43.560><c> our</c><00:04:43.720><c> cost</c><00:04:44.039><c> function</c><00:04:44.440><c> to</c><00:04:44.639><c> ensure</c><00:04:44.960><c> that</c><00:04:45.120><c> our</c>
+
+00:04:45.310 --> 00:04:45.320 align:start position:0%
+of our cost function to ensure that our
+ 
+
+00:04:45.320 --> 00:04:47.590 align:start position:0%
+of our cost function to ensure that our
+ratio<00:04:45.919><c> of</c><00:04:46.039><c> the</c><00:04:46.160><c> two</c><00:04:46.400><c> error</c><00:04:46.759><c> terms</c><00:04:47.160><c> does</c><00:04:47.320><c> not</c>
+
+00:04:47.590 --> 00:04:47.600 align:start position:0%
+ratio of the two error terms does not
+ 
+
+00:04:47.600 --> 00:04:49.990 align:start position:0%
+ratio of the two error terms does not
+change<00:04:48.360><c> with</c><00:04:48.560><c> respect</c><00:04:48.840><c> to</c><00:04:49.000><c> the</c><00:04:49.120><c> number</c><00:04:49.400><c> of</c>
+
+00:04:49.990 --> 00:04:50.000 align:start position:0%
+change with respect to the number of
+ 
+
+00:04:50.000 --> 00:04:51.909 align:start position:0%
+change with respect to the number of
+examples<00:04:51.000><c> we'll</c><00:04:51.240><c> introduce</c><00:04:51.720><c> a</c>
+
+00:04:51.909 --> 00:04:51.919 align:start position:0%
+examples we'll introduce a
+ 
+
+00:04:51.919 --> 00:04:54.790 align:start position:0%
+examples we'll introduce a
+regularization<00:04:52.960><c> hyperparameter</c><00:04:53.960><c> Lambda</c>
+
+00:04:54.790 --> 00:04:54.800 align:start position:0%
+regularization hyperparameter Lambda
+ 
+
+00:04:54.800 --> 00:04:57.710 align:start position:0%
+regularization hyperparameter Lambda
+that<00:04:54.960><c> allows</c><00:04:55.280><c> us</c><00:04:55.400><c> to</c><00:04:55.600><c> tune</c><00:04:55.960><c> the</c><00:04:56.120><c> relative</c><00:04:56.720><c> cost</c>
+
+00:04:57.710 --> 00:04:57.720 align:start position:0%
+that allows us to tune the relative cost
+ 
+
+00:04:57.720 --> 00:04:59.710 align:start position:0%
+that allows us to tune the relative cost
+higher<00:04:58.120><c> values</c><00:04:58.440><c> of</c><00:04:58.600><c> Lambda</c><00:04:59.000><c> will</c><00:04:59.160><c> impose</c>
+
+00:04:59.710 --> 00:04:59.720 align:start position:0%
+higher values of Lambda will impose
+ 
+
+00:04:59.720 --> 00:05:01.790 align:start position:0%
+higher values of Lambda will impose
+bigger<00:05:00.039><c> penalties</c><00:05:00.639><c> for</c><00:05:00.919><c> high</c><00:05:01.120><c> model</c>
+
+00:05:01.790 --> 00:05:01.800 align:start position:0%
+bigger penalties for high model
+ 
+
+00:05:01.800 --> 00:05:04.390 align:start position:0%
+bigger penalties for high model
+complexity<00:05:02.800><c> if</c><00:05:02.919><c> we</c><00:05:03.080><c> train</c><00:05:03.400><c> our</c><00:05:03.600><c> model</c><00:05:03.919><c> now</c><00:05:04.280><c> we</c>
+
+00:05:04.390 --> 00:05:04.400 align:start position:0%
+complexity if we train our model now we
+ 
+
+00:05:04.400 --> 00:05:06.710 align:start position:0%
+complexity if we train our model now we
+see<00:05:04.639><c> the</c><00:05:04.800><c> fit</c><00:05:05.039><c> is</c><00:05:05.240><c> still</c><00:05:05.600><c> good</c><00:05:06.080><c> but</c><00:05:06.240><c> our</c><00:05:06.400><c> model</c>
+
+00:05:06.710 --> 00:05:06.720 align:start position:0%
+see the fit is still good but our model
+ 
+
+00:05:06.720 --> 00:05:08.710 align:start position:0%
+see the fit is still good but our model
+is<00:05:06.880><c> no</c><00:05:07.080><c> longer</c><00:05:07.400><c> interested</c><00:05:08.000><c> in</c><00:05:08.280><c> exactly</c>
+
+00:05:08.710 --> 00:05:08.720 align:start position:0%
+is no longer interested in exactly
+ 
+
+00:05:08.720 --> 00:05:11.029 align:start position:0%
+is no longer interested in exactly
+fitting<00:05:09.039><c> our</c><00:05:09.240><c> data</c><00:05:10.160><c> further</c><00:05:10.520><c> our</c><00:05:10.680><c> training</c>
+
+00:05:11.029 --> 00:05:11.039 align:start position:0%
+fitting our data further our training
+ 
+
+00:05:11.039 --> 00:05:13.070 align:start position:0%
+fitting our data further our training
+and<00:05:11.199><c> testing</c><00:05:11.520><c> errors</c><00:05:11.840><c> are</c><00:05:12.000><c> much</c><00:05:12.240><c> closer</c><00:05:12.960><c> and</c>
+
+00:05:13.070 --> 00:05:13.080 align:start position:0%
+and testing errors are much closer and
+ 
+
+00:05:13.080 --> 00:05:15.070 align:start position:0%
+and testing errors are much closer and
+we've<00:05:13.320><c> successfully</c><00:05:13.919><c> reduced</c><00:05:14.479><c> overfitting</c>
+
+00:05:15.070 --> 00:05:15.080 align:start position:0%
+we've successfully reduced overfitting
+ 
+
+00:05:15.080 --> 00:05:17.430 align:start position:0%
+we've successfully reduced overfitting
+on<00:05:15.240><c> this</c><00:05:15.400><c> data</c><00:05:15.759><c> set</c><00:05:16.639><c> to</c><00:05:16.800><c> further</c><00:05:17.160><c> reduce</c>
+
+00:05:17.430 --> 00:05:17.440 align:start position:0%
+on this data set to further reduce
+ 
+
+00:05:17.440 --> 00:05:20.670 align:start position:0%
+on this data set to further reduce
+overfitting<00:05:18.000><c> we</c><00:05:18.160><c> could</c><00:05:18.440><c> increase</c><00:05:19.479><c> Lambda</c><00:05:20.479><c> and</c>
+
+00:05:20.670 --> 00:05:20.680 align:start position:0%
+overfitting we could increase Lambda and
+ 
+
+00:05:20.680 --> 00:05:23.029 align:start position:0%
+overfitting we could increase Lambda and
+that's<00:05:20.919><c> it</c><00:05:21.240><c> we've</c><00:05:21.440><c> trained</c><00:05:21.880><c> and</c><00:05:22.160><c> evaluated</c><00:05:22.840><c> an</c>
+
+00:05:23.029 --> 00:05:23.039 align:start position:0%
+that's it we've trained and evaluated an
+ 
+
+00:05:23.039 --> 00:05:24.790 align:start position:0%
+that's it we've trained and evaluated an
+artificial<00:05:23.479><c> neural</c><00:05:23.840><c> network</c><00:05:24.360><c> to</c><00:05:24.520><c> predict</c>
+
+00:05:24.790 --> 00:05:24.800 align:start position:0%
+artificial neural network to predict
+ 
+
+00:05:24.800 --> 00:05:26.590 align:start position:0%
+artificial neural network to predict
+your<00:05:24.919><c> score</c><00:05:25.199><c> on</c><00:05:25.319><c> a</c><00:05:25.479><c> test</c><00:05:25.880><c> based</c><00:05:26.120><c> on</c><00:05:26.280><c> how</c><00:05:26.400><c> many</c>
+
+00:05:26.590 --> 00:05:26.600 align:start position:0%
+your score on a test based on how many
+ 
+
+00:05:26.600 --> 00:05:28.550 align:start position:0%
+your score on a test based on how many
+hours<00:05:26.880><c> you</c><00:05:27.000><c> slept</c><00:05:27.479><c> and</c><00:05:27.639><c> studied</c><00:05:28.160><c> the</c><00:05:28.319><c> night</c>
+
+00:05:28.550 --> 00:05:28.560 align:start position:0%
+hours you slept and studied the night
+ 
+
+00:05:28.560 --> 00:05:31.270 align:start position:0%
+hours you slept and studied the night
+before
+
+00:05:31.270 --> 00:05:31.280 align:start position:0%
+before
+ 
+
+00:05:31.280 --> 00:05:32.909 align:start position:0%
+before
+I've<00:05:31.440><c> really</c><00:05:31.639><c> enjoyed</c><00:05:32.000><c> making</c><00:05:32.280><c> these</c><00:05:32.520><c> videos</c>
+
+00:05:32.909 --> 00:05:32.919 align:start position:0%
+I've really enjoyed making these videos
+ 
+
+00:05:32.919 --> 00:05:34.510 align:start position:0%
+I've really enjoyed making these videos
+and<00:05:33.080><c> I</c><00:05:33.160><c> wanted</c><00:05:33.360><c> to</c><00:05:33.479><c> say</c><00:05:33.639><c> a</c><00:05:33.800><c> big</c><00:05:34.039><c> thank</c><00:05:34.199><c> you</c><00:05:34.319><c> to</c>
+
+00:05:34.510 --> 00:05:34.520 align:start position:0%
+and I wanted to say a big thank you to
+ 
+
+00:05:34.520 --> 00:05:36.990 align:start position:0%
+and I wanted to say a big thank you to
+everyone<00:05:34.840><c> who's</c><00:05:35.120><c> watched</c><00:05:35.440><c> and</c><00:05:35.919><c> commented</c><00:05:36.919><c> I</c>
+
+00:05:36.990 --> 00:05:37.000 align:start position:0%
+everyone who's watched and commented I
+ 
+
+00:05:37.000 --> 00:05:38.390 align:start position:0%
+everyone who's watched and commented I
+want<00:05:37.160><c> to</c><00:05:37.319><c> point</c><00:05:37.560><c> out</c><00:05:37.800><c> that</c><00:05:37.960><c> supporting</c>
+
+00:05:38.390 --> 00:05:38.400 align:start position:0%
+want to point out that supporting
+ 
+
+00:05:38.400 --> 00:05:40.590 align:start position:0%
+want to point out that supporting
+IPython<00:05:38.960><c> notebooks</c><00:05:39.360><c> are</c><00:05:39.479><c> linked</c><00:05:39.840><c> below</c><00:05:40.319><c> and</c>
+
+00:05:40.590 --> 00:05:40.600 align:start position:0%
+IPython notebooks are linked below and
+ 
+
+00:05:40.600 --> 00:05:42.749 align:start position:0%
+IPython notebooks are linked below and
+available<00:05:41.000><c> at</c><00:05:41.160><c> Welch</c><00:05:41.600><c> labs.com</c>
+
+00:05:42.749 --> 00:05:42.759 align:start position:0%
+available at Welch labs.com
+ 
+
+00:05:42.759 --> 00:05:45.309 align:start position:0%
+available at Welch labs.com
+blog<00:05:43.759><c> to</c><00:05:43.880><c> be</c><00:05:44.080><c> kept</c><00:05:44.319><c> up</c><00:05:44.479><c> todate</c><00:05:44.800><c> on</c><00:05:44.960><c> future</c>
+
+00:05:45.309 --> 00:05:45.319 align:start position:0%
+blog to be kept up todate on future
+ 
+
+00:05:45.319 --> 00:05:47.189 align:start position:0%
+blog to be kept up todate on future
+videos<00:05:45.919><c> you</c><00:05:46.039><c> can</c><00:05:46.199><c> subscribe</c><00:05:46.720><c> below</c><00:05:47.039><c> and</c>
+
+00:05:47.189 --> 00:05:47.199 align:start position:0%
+videos you can subscribe below and
+ 
+
+00:05:47.199 --> 00:05:51.479 align:start position:0%
+videos you can subscribe below and
+follow<00:05:47.479><c> me</c><00:05:47.639><c> on</c><00:05:47.800><c> Twitter</c><00:05:48.479><c> thanks</c>
+

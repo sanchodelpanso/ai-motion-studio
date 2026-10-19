@@ -1,0 +1,298 @@
+{
+  "id": "MzRCDLre1b4",
+  "title": "Some light quantum mechanics (with minutephysics)",
+  "webpage_url": "https://www.youtube.com/watch?v=MzRCDLre1b4",
+  "thumbnail": "https://i.ytimg.com/vi_webp/MzRCDLre1b4/maxresdefault.webp",
+  "description": "The math of superposition and quantum states.\nMinutephysics channel: https://www.youtube.com/user/minutephysics\nHelp fund future projects: https://www.patreon.com/3blue1brown\nThis video was sponsored by Brilliant: https://brilliant.org/3b1b\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: http://3b1b.co/light-quantum-thanks\n\nHuge thanks to my friend Evan Miyazono, both for encouraging me to do this project, and for helping me understand many things along the way.\n\nThis is a simple primer for how the math of quantum mechanics, specifically in the context of polarized light, relates to the math of classical waves, specifically classical electromagnetic waves.\n\nI will say, if you *do* want to go off and learn the math of quantum mechanics, you just can never have too much linear algebra, so check out the series I did at https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab\n\nMistakes: As several astute commenters have pointed out, the force arrow is pointing the wrong way at 2:18.  Thanks for the catch!\n\n*Note on conventions:  Throughout this video, I use a single-headed right arrow to represent the horizontal direction.  The standard in quantum mechanics is actually to use double-headed arrows for describing polarization states, while single-headed arrows are typically reserved for the context of spin.\n\nWhat's the difference?  Well, using a double-headed arrow to represent the horizontal direction emphasizes that in a quantum mechanical context, there's no distinction between left and right.  They each have the same measurable state: horizontal (e.g. they pass through horizontally oriented filters).  Once you're in QM, these kets are typically vectors in a more abstract space where vectors are not necessarily spatial directions but instead represent any kind of state.\n\nBecause of how I chose to motivate things with classical waves, where it makes sense for this arrow to represent a unit vector in the right direction, rather than the more abstract idea of a horizontal state vector, I chose to stick with the single-headed notation throughout, though this runs slightly against convention.\n\nMusic by Vincent Rubinetti:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe, and click the bell to receive notifications (if you're into that).\n\nIf you are new to this channel and want to see more, a good place to start is this playlist: http://3b1b.co/recommended\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3Blue1Brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nReddit: https://www.reddit.com/r/3Blue1Brown",
+  "duration": 1341,
+  "upload_date": "20170913",
+  "view_count": 2201116,
+  "like_count": 55267,
+  "comment_count": 1900,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to quantum",
+      "end_time": 99
+    },
+    {
+      "start_time": 99,
+      "title": "Maxwell's wave equations",
+      "end_time": 226
+    },
+    {
+      "start_time": 226,
+      "title": "Wave mathematics and polarity",
+      "end_time": 436
+    },
+    {
+      "start_time": 436,
+      "title": "Superposition of states",
+      "end_time": 643
+    },
+    {
+      "start_time": 643,
+      "title": "Quantization of light",
+      "end_time": 771
+    },
+    {
+      "start_time": 771,
+      "title": "Photons and measurement",
+      "end_time": 940
+    },
+    {
+      "start_time": 940,
+      "title": "Polarization experiments",
+      "end_time": 1171
+    },
+    {
+      "start_time": 1171,
+      "title": "Generalizing wave mechanics",
+      "end_time": 1341
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "zh-CN",
+      "name": "Chinese (China)"
+    },
+    {
+      "code": "zh-TW",
+      "name": "Chinese (Taiwan)"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "zh-CN",
+      "name": "zh-CN"
+    },
+    {
+      "code": "zh-TW",
+      "name": "zh-TW"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=MzRCDLre1b4",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:52:23.826Z",
+  "downloadedComments": 0
+}

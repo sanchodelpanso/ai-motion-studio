@@ -1,0 +1,197 @@
+{
+ "id": "D8GOeCFFby4",
+ "channel": "welch",
+ "title": "The most complex model we actually understand",
+ "premise": "Although full-scale language models remain largely opaque, researchers have fully reverse-engineered a single-layer transformer trained on modular arithmetic—the most complex AI model we completely understand—revealing that it transitions from rote memorization to genuine generalization ('grokking') by spontaneously discovering Fourier transforms and trigonometric angle-addition identities.",
+ "central_question": "How does a neural network trained only on sparse number tokens suddenly transition from memorizing answers to truly understanding modular math, and what exact calculation is it doing inside?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator opens with the stark assertion that nobody understands how modern AI works, contrasting the simple training rule of next-token prediction against the unexplained emergence of intelligence across billions of calculations, before proposing to strip away complexity to find the largest model we actually understand completely.",
+  "seconds_to_central_question": 73,
+  "why_it_works": "It challenges the viewer's assumption that the creators of AI know how their inventions work, then converts an overwhelming, abstract mystery into a concrete, bounded quest: finding the exact frontier where human understanding stops."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Contrasts the simplicity of next-token prediction with the mystery of emergent intelligence, then stakes the claim that a single-layer transformer learning modular addition is the most complex AI model humanity fully understands.",
+   "technique": "Narrows a massive existential mystery (how ChatGPT thinks) down to a single, tractable boundary case ('how much complexity must we strip away?') and plants a forward teaser about Claude Haiku."
+  },
+  {
+   "start": "02:46",
+   "role": "setup",
+   "summary": "Defines modular addition using a base-5 grid and walks through how an equation like 1 + 2 = is converted into sparse one-hot encoded matrices of zeros and ones.",
+   "technique": "Starts with a tiny, countable toy dimension (modulus 5, 6 inputs) to make matrix dimensions concrete before scaling up to the research paper's actual dimensions."
+  },
+  {
+   "start": "05:52",
+   "role": "intuition",
+   "summary": "Asks the viewer to imagine deducing arithmetic rules purely from unlabelled grids of zeros and ones, connecting this toy setup directly to how full-scale models like Llama process word tokens.",
+   "technique": "Forces perspective-taking by stripping away human symbols ('1', '+', 'Paris') so the viewer feels the cognitive difficulty of the model's raw pattern-matching task."
+  },
+  {
+   "start": "06:48",
+   "role": "complication",
+   "summary": "Tells the story of an OpenAI researcher who left an overfitting, memorizing model running over vacation and returned to find it had suddenly achieved perfect test accuracy thousands of steps later, a phenomenon dubbed 'grokking' after Robert Heinlein's novel.",
+   "technique": "Uses an accidental scientific discovery anecdote and sci-fi etymology to turn a dry training-curve anomaly into a dramatic mystery."
+  },
+  {
+   "start": "08:46",
+   "role": "setup",
+   "summary": "Introduces Neel Nanda's mechanistic interpretability study using a single-layer transformer with modulus 113, tracing the exact vector dimensions from one-hot inputs through embeddings, attention, MLP, and unembedding.",
+   "technique": "Maps the architectural blueprint upfront with exact array sizes (114x3 to 128 to 114) so later probes into internal layers have a clear spatial home."
+  },
+  {
+   "start": "11:02",
+   "role": "demonstration",
+   "summary": "Sweeps the input Y from 0 to 112 while holding X at 0, revealing that individual MLP neurons fire in sine wave patterns and pairs of neurons plot into circular loops—structures that vanish if you rewind training to the memorization phase.",
+   "technique": "Uses a 'rewind the tape' visual comparison between the grokked model and the memorizing model to prove the geometric loops are the smoking gun of generalization."
+  },
+  {
+   "start": "13:13",
+   "role": "sponsor",
+   "summary": "The narrator promotes his own team's newly written, illustrated AI book and offers an ebook discount code while waiting for the second print run.",
+   "technique": "Pivots directly from a cliffhanger question ('perhaps these structures are related to why the model groks...') into a self-sponsorship."
+  },
+  {
+   "start": "13:58",
+   "role": "mechanism",
+   "summary": "Applies a Discrete Fourier Transform to the neuron activations to extract exact frequencies (like 8π/113) and uses a sparse linear probe on the earliest embedding layer to show the network immediately translates inputs into sine and cosine waves.",
+   "technique": "Works backward from the middle of the network to the input layer, showing how a noisy early signal is cleaned up by weighted sums."
+  },
+  {
+   "start": "16:47",
+   "role": "analogy",
+   "summary": "Questions why trigonometry appears in an addition problem, then compares modular arithmetic to an analog clock wrapping around at 12, showing how plotting the network's sine and cosine probes creates a physical circle.",
+   "technique": "Raises the viewer's exact confusion ('what does trig have to do with addition?') right before resolving it with an everyday physical object."
+  },
+  {
+   "start": "18:08",
+   "role": "misconception",
+   "summary": "Explains why the network cannot simply use its built-in addition operations to add X and Y, and why adding cos(X) + cos(Y) in the attention layer fails to rotate the clock hands.",
+   "technique": "Blocks the naive shortcut the viewer thinks the model is taking, re-establishing tension after the clock analogy seemed to solve the problem."
+  },
+  {
+   "start": "19:17",
+   "role": "demonstration",
+   "summary": "Expands the visualization to a 2D surface across all X and Y combinations, revealing that the second MLP layer computes products like cos(X)cos(Y), while the next layer forms diagonal wave crests where every point along a crest sums to the same value modulo 113.",
+   "technique": "Steps up dimensionality from 1D line plots to 2D color surfaces, then rotates the camera to an overhead view to trace concrete coordinate pairs (0+65, 20+45, 91+87) that prove the diagonal crest is an addition detector."
+  },
+  {
+   "start": "23:30",
+   "role": "reveal",
+   "summary": "Shows that subtracting a neuron computing sin(X)sin(Y) from one computing cos(X)cos(Y) causes constructive and destructive surface interference, executing the trigonometric sum-of-angles identity cos(X+Y) = cos(X)cos(Y) - sin(X)sin(Y).",
+   "technique": "Visualizes an abstract high-school math formula as physical 3D surfaces flipping and combining, delivering the core 'aha' moment of how products become sums."
+  },
+  {
+   "start": "25:25",
+   "role": "recap",
+   "summary": "Demonstrates how the final unembedding layer combines shifted diagonal waves to peak at the exact correct sum (such as 7), then summarizes the entire end-to-end Fourier pipeline.",
+   "technique": "Consolidates a complex multi-step mathematical derivation into a single crisp sentence before shifting from 'how it works' back to 'why it grokked'."
+  },
+  {
+   "start": "26:40",
+   "role": "payoff",
+   "summary": "Re-examines the training timeline using 'excluded loss'—measuring error after deleting key frequencies—to show the model quietly building trig circuits during the flat plateau, followed by a 'cleanup phase' where it erases its early memorized lookup table.",
+   "technique": "Answers the overarching mystery from 07:10 by introducing a clever diagnostic metric that makes invisible progress during a flatline visible."
+  },
+  {
+   "start": "29:42",
+   "role": "generalization",
+   "summary": "Connects this toy model to the frontier of mechanistic interpretability by examining Anthropic's study of Claude 3.5 Haiku, which uses helical 6D manifolds and a 'QK twist' in attention heads to count characters and judge when to insert a line break.",
+   "technique": "Validates the toy model's relevance by showing the exact same geometric principles (manifolds, linear probes, rotational offsets) operating inside a commercial LLM."
+  },
+  {
+   "start": "32:22",
+   "role": "big_picture",
+   "summary": "Reflects on Heinlein's Martian word 'grok' and Andrej Karpathy's remark that training LLMs is 'summoning ghosts,' arguing that beneath their human-language veneer, models operate via deeply alien mathematical geometries.",
+   "technique": "Synthesizes the technical journey into a philosophical takeaway, circling back to the sci-fi terminology introduced in the first act."
+  },
+  {
+   "start": "34:04",
+   "role": "outro",
+   "summary": "Drops the scripted narrator persona for an unscripted, candid year-end vlog about exhaustion, leaving an engineering job, book sales, and the financial realities of running the channel full-time.",
+   "technique": "Sharp tonal break into raw personal vulnerability ('I am tired') to build parasocial trust and ask for patronage."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does a model that has already achieved 100% accuracy on its training data via memorization suddenly reorganize itself thousands of steps later to generalize perfectly? (Planted at 07:10, partially explored at 12:39, fully paid off at 26:46–29:07)",
+  "What do sine waves, circular loops, and trigonometry have to do with adding two whole numbers together? (Planted at 11:55 and explicitly asked at 16:47, paid off via the clock analogy at 17:05 and the trig identity at 24:22)",
+  "How does multiplying cosines together (cos(X)cos(Y)) help the network compute a sum (X + Y)? (Planted at 21:01, paid off at 24:22)",
+  "How does a full-sized production model like Claude Haiku use geometry to know when to hit 'Enter' at the end of a line? (Planted at 02:18, paid off at 30:05–32:07)"
+ ],
+ "analogies": [
+  {
+   "concept": "Modular addition and circular neuron activations",
+   "analogy": "An analog 12-hour clock where a 2-hour meeting starting at 11:00 wraps around to 1:00",
+   "how_it_is_used": "Introduced after showing the network's sine and cosine waves to explain why periodic functions naturally map to modular math, then extended to frame the core problem as 'adding the angles of the clock hands.'"
+  },
+  {
+   "concept": "The nature of artificial intelligence vs. biological brains",
+   "analogy": "Summoning ghosts (quoted from Andrej Karpathy) and Martian 'grokking' (from Robert Heinlein)",
+   "how_it_is_used": "Used in the philosophical conclusion to argue against anthropomorphizing LLMs, framing their internal trigonometric circuits as a fundamentally alien point in intelligence space."
+  }
+ ],
+ "misconceptions": [
+  "Models see numbers and words as meaningful symbols: Confronted at 04:36–06:48 by showing one-hot encoding matrices and asking the viewer to solve puzzles made purely of sparse 18-value binary grids.",
+  "Adding X and Y should be trivial for a neural network because networks are built out of addition operations: Confronted at 18:16 by reminding the viewer that the network isn't given the quantities X and Y, only switched-on wire positions labeled X and Y.",
+  "The network can just add cos(X) + cos(Y) in the attention layer to combine the inputs: Confronted at 18:50 by pointing out that adding the trig outputs does not add the underlying angles on the clock face.",
+  "When training and test loss flatline for thousands of steps, the model has finished learning and converged: Confronted at 27:20 by introducing 'excluded loss,' proving fierce structural reorganization is happening underneath a flat accuracy curve."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Scale-Down Then Scale-Up",
+   "how": "Explains one-hot encoding and modular arithmetic using a tiny modulus of 5 (6 inputs) so the viewer can count every row and column, then scales to Nanda's modulus of 113 (114 inputs), and finally to Llama/GPT-5 (100k–200k inputs) and Claude Haiku."
+  },
+  {
+   "move": "Dimensionality Stepping",
+   "how": "Gradually builds visual complexity: starts by probing a single scalar activation (0+0 -> 1.17), sweeps one variable to make a 1D wave, pairs two neurons into a 2D loop, sweeps both X and Y to create a 3D colored surface, and finally rotates to an overhead contour view."
+  },
+  {
+   "move": "Concrete Coordinate Verification",
+   "how": "Instead of just asserting that a diagonal wave crest represents X + Y = 65 mod 113, the narrator walks along the ridge reading out specific coordinate pairs (0+65, 20+45, 91+87 = 178 ≡ 65) so the viewer does the mental arithmetic and verifies the proof."
+  },
+  {
+   "move": "False Finish / Obstacle Injection",
+   "how": "Twice lets the viewer feel the puzzle is solved—first when finding circular representations (18:08) and second when finding attention sums (18:50)—only to explain why that step alone fails to add the angles, motivating the deeper MLP layer analysis."
+  },
+  {
+   "move": "Historical Accident Framing",
+   "how": "Humanizes abstract math by anchoring it in the folklore of a researcher forgetting to turn off a training run before going on vacation."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly collaborative first-person plural ('we pass in', 'let's explore', 'our model') during explanations, shifting to first-person singular ('I'm going to claim', 'It's so satisfying to me', 'I am tired') for thesis claims, aesthetic reactions, and the personal vlog outro.",
+  "tone": "Patient, mathematically rigorous, marveling, and unpretentious.",
+  "sentence_style": "Medium-length, declarative procedural sentences interspersed with direct pivot questions ('But why?', 'And does this get us any closer?') that reset pacing between dense technical steps.",
+  "humor": "None; relies on intellectual wonder and the surprise of mathematical elegance rather than jokes.",
+  "signature_habits": [
+   "Using appreciative adverbs like 'remarkably', 'incredibly', and 'nicely' when a chaotic neural network aligns with clean mathematics",
+   "Explicitly inviting the viewer to change camera angles or variables ('Let's fix the value of x to 0 and sweep...', 'Let's move to an overhead view')",
+   "Pausing after a dense derivation to remind the viewer of the humble starting point ('And remember that our training data is just these sparse patterns...')"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly directs the viewer's eye to custom 2D scatter plots, 7x7 correlation grids, 3D activation surfaces flipping upside down, overhead contour crests, and rotating 6D manifold projections using deictic phrases like 'this first wave,' 'colored purple,' and 'consider these top two crests.'",
+ "numbers_and_evidence": "Every step is anchored in exact architectural numbers rather than hand-waving: modulus 5 vs. 113, 114x3 input matrices, 128-dimensional embeddings, 512 MLP neurons, specific neuron outputs (1.17, 0.6), exact Fourier frequencies (8π/113, 6π/113), training step counts (140 vs. 7,000), and named primary sources (OpenAI 2022, Neel Nanda 2023, Anthropic's Claude 3.5 Haiku paper, Robert Heinlein's 1961 novel).",
+ "ending": {
+  "type": "other",
+  "description": "A dual ending: the scripted essay concludes with a philosophical big-picture reflection comparing LLMs to Heinlein's Martian 'grokking' and Karpathy's 'ghosts,' which is immediately followed by an unscripted, raw 80-second personal vlog detailing the creator's exhaustion and business finances over the past year."
+ },
+ "transferable_lessons": [
+  "Introduce complex data structures at toy scale first (e.g., a 6-token vocabulary) so the audience can count every cell before you scale up to the real research dimensions.",
+  "Build visual complexity one dimension at a time: show a single data point, sweep one variable to make a line, pair two lines to make a loop, and only then introduce a 3D surface.",
+  "Preempt naive shortcuts: explicitly explain why the obvious solution won't work (e.g., why a network made of additions can't just add one-hot inputs) so the audience appreciates why a complex mechanism is necessary.",
+  "Prove visual claims by reading out specific data coordinates along a feature (like checking three pairs of numbers along a diagonal wave crest) so the viewer verifies the pattern in their own head.",
+  "Periodically zoom out from deep mathematical mechanics to remind the viewer of the absurdly simple starting conditions, refreshing their sense of wonder at what emerged."
+ ],
+ "weaknesses": [
+  "At 09:52, the narrator briefly misspeaks the matrix dimension as '113x3' immediately after establishing it as '114x3', which can momentarily trip up an attentive viewer tracking the math.",
+  "The transition at 13:13 uses a mid-sentence syntactic splice ('...related to why the model groks is sponsored by me') that feels slightly jarring right as the technical mystery heats up.",
+  "The jump into Anthropic's Claude Haiku 'QK twist' at 30:21–32:07 moves much faster than the Nanda section, introducing 6-dimensional manifolds and helix rotations without the gentle dimensional scaffolding used earlier."
+ ],
+ "key_lines": [
+  "No one understands modern AI.",
+  "A transparent box in a world of black boxes.",
+  "I am tired."
+ ]
+}

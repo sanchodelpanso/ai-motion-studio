@@ -1,0 +1,155 @@
+{
+ "id": "ZkA5WP7spQ8",
+ "channel": "how-money-works",
+ "title": "How To Make $279,000,000 By Being A Little Snitch",
+ "premise": "The SEC's massive, multi-million-dollar whistleblower payouts are not a wasteful giveaway, but a highly profitable enforcement strategy that crowdsources evidence collection, funds investigations, and deters corporate fraud through high-profile publicity.",
+ "central_question": "Why does the government pay hundreds of millions of dollars to anonymous corporate informants—and how could someone actually claim one of those bounties?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator opens with the staggering news that a single anonymous informant just received $279 million from the SEC, immediately promising to show the viewer how to replicate the feat before cutting to news clips and framing the program as a billion-dollar government lottery.",
+  "seconds_to_central_question": 53,
+  "why_it_works": "It pairs an absurdly large, lottery-sized dollar figure with a direct, tongue-in-cheek promise of personal attainability ('how you can do the same thing'), while triggering curiosity about why a regulatory agency would hand out fortunes instead of returning that money to victims."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the record-breaking $279 million whistleblower payout and promises to teach the viewer how to become a corporate informant.",
+   "technique": "Pairs a shocking real-world financial headline with a direct second-person promise of personal gain."
+  },
+  {
+   "start": "00:10",
+   "role": "setup",
+   "summary": "Establishes the scale of the SEC's reward program Since 2010 and highlights that federal law guarantees total anonymity for recipients.",
+   "technique": "Weaves brief archival news and interview clips into the narration to validate the scale and legitimacy of the payouts."
+  },
+  {
+   "start": "00:46",
+   "role": "question",
+   "summary": "Acknowledges the criticism that bounty money could have gone to fraud victims, then sets up a three-part framework for why the SEC aggressively promotes the program anyway, plus a step-by-step guide at the end.",
+   "technique": "Preempts the viewer's natural objection and uses a numbered list structure ('three good reasons' plus a how-to guide) to create a clear roadmap."
+  },
+  {
+   "start": "01:28",
+   "role": "mechanism",
+   "summary": "Explains the first reason for the program: white-collar criminals actively hide their tracks, leaving roughly 85% of financial crimes undetected without an insider's help.",
+   "technique": "Uses a stark detection statistic and an expert soundbite to prove the regulator's structural helplessness without informants."
+  },
+  {
+   "start": "02:21",
+   "role": "reveal",
+   "summary": "Deduces the secret case behind the $279 million payout by working backward from the SEC's 10-to-30% bounty formula to identify a recent $2 billion Wall Street settlement over unauthorized WhatsApp messages.",
+   "technique": "Turns regulatory math into detective work, solving a real-world mystery live for the viewer."
+  },
+  {
+   "start": "04:01",
+   "role": "payoff",
+   "summary": "Wraps up the first point with an SEC official's clip and delivers the channel's signature title drop before pivoting to the mid-roll.",
+   "technique": "Uses a delayed brand catchphrase ('time to learn how money works') as a structural hinge after proving the video's value."
+  },
+  {
+   "start": "04:28",
+   "role": "sponsor",
+   "summary": "Pitches an online learning platform by connecting career development to the creator's own goal of starting a personal channel.",
+   "technique": "Integrates a personal creator milestone into a standard ad read."
+  },
+  {
+   "start": "05:31",
+   "role": "mechanism",
+   "summary": "Delivers the second reason: the program is self-funding and profitable, because bounties come from fines that exceed victim damages and insiders save the SEC millions in dead-end investigative costs.",
+   "technique": "Rebuts the 'wasted taxpayer money' misconception by tracing the actual accounting flow of the Investor Protection Fund."
+  },
+  {
+   "start": "07:20",
+   "role": "mechanism",
+   "summary": "Presents the third reason: giant payouts generate massive free media attention, which makes an understaffed agency appear omnipresent and deters executives from trusting their co-conspirators.",
+   "technique": "Breaks the fourth wall by pointing out that the very existence of this YouTube video proves the SEC's PR strategy works."
+  },
+  {
+   "start": "08:16",
+   "role": "demonstration",
+   "summary": "Walks through the five practical steps to submitting an SEC tip and claiming a reward, noting that tips come from over a hundred countries.",
+   "technique": "Shifts into a Mock-Instructional guide, using a real celebrity crypto enforcement case (Paul Pierce) to illustrate how the claim portal works and why most claims fail."
+  },
+  {
+   "start": "10:59",
+   "role": "outro",
+   "summary": "Drops the ironic persona to state that bankrupting fraudsters is the best consumer protection, then jokes that the real first step is becoming an investment banker to tee up another video on the channel.",
+   "technique": "Pivots from satire to sincere mission statement, then uses a logical prerequisite of the topic as a seamless funnel to a related video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the SEC hand out hundreds of millions to informants instead of returning that money to fraud victims? (Planted at 00:46, paid off across three reasons from 01:28 to 08:15)",
+  "How can the viewer actually claim a multi-million-dollar whistleblower payday? (Planted at 00:08 and 01:20, paid off in the step-by-step walkthrough at 08:16)",
+  "What secret corporate crime was big enough to trigger a $279 million reward? (Planted at 02:21, paid off via reverse-calculation at 03:11)"
+ ],
+ "analogies": [
+  {
+   "concept": "SEC whistleblower press releases and payout leaderboards",
+   "analogy": "Presenting a novelty-sized check to a Powerball lottery winner",
+   "how_it_is_used": "Used early on to highlight the humorous contrast between strict federal informant secrecy laws and the SEC's flashy, hype-driven promotion of the payouts."
+  },
+  {
+   "concept": "The SEC publicizing massive informant bounties",
+   "analogy": "The MrBeast YouTube playbook and a police car driving right behind a speeder",
+   "how_it_is_used": "Paired together in the third act to explain both sides of the deterrence mechanism: viral cash giveaways capture public attention (MrBeast), which creates the psychological illusion of constant surveillance (the cop car)."
+  }
+ ],
+ "misconceptions": [
+  "Whistleblower payouts take money away from fraud victims or taxpayers: Confronted by explaining how the Investor Protection Fund works—fines are set to cover victim restitution first plus extra penalties, and when there is no specific victim group (as in the WhatsApp record-keeping case), the surplus funds the bounty and the agency itself.",
+  "You have to be a US citizen to claim an SEC bounty: Debunked by citing tip statistics from 114 countries and listing the top five foreign nations submitting tips.",
+  "Reporting a celebrity's public shady tweets qualifies you for a payout: Confronted during the Paul Pierce example by explaining the 'original information' requirement, showing why most opportunistic claims get rejected."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Reverse-Engineering Deduction",
+   "how": "Takes a redacted government secret (the identity of the $279M case), explains the statutory payout bounds (10% to 30%), calculates the implied total fine ($930M to $2.79B), and matches it to the only recent Wall Street settlement of that size."
+  },
+  {
+   "move": "Satirical 'How-To' Framing",
+   "how": "Packages dry regulatory economics inside an ironic tutorial on how to 'become a successful snitch' and 'turn your boss into the feds,' keeping the tone playful and engaging."
+  },
+  {
+   "move": "Meta Self-Reference",
+   "how": "Proves the claim that the SEC uses giant payouts to farm free media publicity by pointing out that the narrator is literally making a video about the SEC right now because of the payout."
+  },
+  {
+   "move": "Prerequisite Funneling",
+   "how": "Concludes the tutorial by noting that to snitch on insider trading, you first need a job with access to material non-public information—using that realization to pitch the channel's video on investment banking."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') as the dry teacher addressing the viewer directly in second-person ('you') as an aspiring corporate informant.",
+  "tone": "Dry, cynical, conversational, and wryly pragmatic.",
+  "sentence_style": "Medium-to-long declarative sentences with a steady, matter-of-fact cadence, punctuated by deadpan punchlines at the ends of clauses.",
+  "humor": "Frequent dry, ironic humor—calling federal whistleblowing 'being a little snitch,' imagining giant novelty checks, and mocking Paul Pierce as a 'financial genius' for tweeting his own crime.",
+  "signature_habits": [
+   "Delaying the channel title drop ('so it's time to learn how money works') until roughly a third of the way into the video after completing the opening case study",
+   "Framing complex institutional or economic incentives as a pragmatic personal hustle for the viewer",
+   "Slipping deadpan sarcasm into the final clause of an otherwise technical explanation",
+   "Referencing adjacent YouTube finance/anti-scam culture (e.g., MrBeast, Coffeezilla)"
+  ]
+ },
+ "visual_dependence": "Low to medium; the audio is almost entirely self-sufficient, save for brief archival news soundbites in the first four minutes and two deictic references ('like this one,' 'fill out this form here') when showing the SEC website and claim form around [09:34–10:12].",
+ "numbers_and_evidence": "Anchors every claim in concrete SEC figures (award amounts, 10–30% statutory brackets, 2022's $6.4B across 760 actions, 4,500 staff count, $3B budget, 26,176 tips from 114 countries) and translates raw totals into averages ($8.4M average penalty) or reverse-calculated ranges to make the math do narrative work.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Steps back from the 'how to snitch' joke to sincerely endorse financial enforcement over mere education, then jokes that the real first step is getting hired as an investment banker—redirecting the viewer to watch the channel's video on investment banking."
+ },
+ "transferable_lessons": [
+  "Reframe an institutional policy analysis as a second-person 'how-to' guide so the viewer feels like an active participant rather than a passive student.",
+  "When an official source withholds a key detail, walk the viewer through the math to deduce the secret yourself—turning dry rules (like a 10–30% payout bracket) into a detective tool.",
+  "Preempt the audience's moral or practical objection early (e.g., 'Shouldn't that money go to victims?') and use the rebuttal as the structural spine of your explanation.",
+  "Use meta-commentary to prove arguments about media or incentives—if an institution designs a program to grab headlines, point to your own video as proof that the strategy succeeded.",
+  "Instead of a generic 'watch another video' outro, identify the logical prerequisite to your video's premise and pitch the exact video in your backlog that teaches that prerequisite."
+ ],
+ "weaknesses": [
+  "The archival news and interview clips clustered in the first four minutes ('they are the voices of our conscience...', 'list suppliers [whistleblowers] provide a critical public service...') drop in abruptly without speaker introductions, slightly jarring the flow.",
+  "The mid-roll sponsor read at [04:28] runs over a minute long right after the title drop, noticeably stalling momentum between Reason 1 and Reason 2."
+ ],
+ "key_lines": [
+  "here is how you can do the same thing",
+  "with such a big payment it's not hard to work backwards",
+  "a crime never committed is the best outcome for everyone"
+ ]
+}

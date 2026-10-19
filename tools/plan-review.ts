@@ -8,7 +8,7 @@ import { applyPreparation, preparePrompt, readPreparation, type Preparation } fr
 import { RENDERS_DIR } from './scene-store.ts';
 import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
-import { applySceneEdit, planChanges, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
+import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
 import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -113,6 +113,34 @@ export function editPlan(board: string, o: { parent: number; scene: string; edit
       ...(rewrite && { rewrite, guidance: rewrite.guidance }),
     });
     return { doc: saved.doc, warnings };
+  });
+}
+
+/**
+ * Put scenes back exactly as they were (a change taken back): each replaces the scene of its id whole, its cue times
+ * and voice timing included, and the scenes are laid end to end again; saved as the next revision with what it
+ * changed. An edit cannot do it: an edit works the anchored cues' times out again from the narration.
+ */
+export function restoreScenes(board: string, scenes: StoryScene[], note: string) {
+  return serially(board, async () => {
+    let before: StoryboardDoc | null = null;
+    const saved = await updateStoryboard(board, doc => {
+      if (!doc) throw fail(404, `No storyboard "${board}".`);
+      const missing = scenes.filter(s => !doc.scenes.some(x => x.id === s.id));
+      if (missing.length) throw fail(409, `The plan no longer has ${missing.map(s => s.id).join(', ')}.`);
+      const next = retime(doc.scenes.map(s => scenes.find(x => x.id === s.id) ?? s));
+      if (!sceneChanges(doc.scenes, next.scenes).length) throw fail(400, 'Nothing changed.');
+      before = doc;
+      const revision = doc.review?.revision ?? 0;
+      return { ...doc, scenes: next.scenes, duration: next.duration, review: { findings: [], ...doc.review, revision: revision + 1 } };
+    });
+    const was = before as unknown as StoryboardDoc, revision = saved.doc.review!.revision;
+    if (!(await readRevisions(board)).revisions.length) await startRevisions(board, was.scenes, 'import', was.guidance);
+    await append(board, {
+      n: revision, parent: revision - 1, at: Date.now(), author: 'creator', note: note.slice(0, MAX_NOTE_CHARS),
+      scenes: scenes.map(s => s.id), changes: sceneChanges(was.scenes, saved.doc.scenes),
+    });
+    return { doc: saved.doc };
   });
 }
 

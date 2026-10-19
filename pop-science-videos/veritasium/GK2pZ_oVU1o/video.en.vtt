@@ -1,0 +1,3783 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.180 --> 00:00:03.285
+- This is the scariest chart
+in electrical engineering.
+
+00:00:03.285 --> 00:00:05.905
+- Puts the fear of God into
+all undergraduate students.
+
+00:00:05.905 --> 00:00:08.109
+- First time that you ever
+laid eyes on this chart,
+
+00:00:08.109 --> 00:00:09.695
+what was your first impression?
+
+00:00:09.695 --> 00:00:11.389
+- Holy....
+- It's like terrifying.
+
+00:00:11.389 --> 00:00:13.950
+- It looks almost like a wormhole
+
+00:00:13.950 --> 00:00:15.290
+in some sci-fi movie.
+
+00:00:15.290 --> 00:00:16.400
+- I mean, on many versions,
+
+00:00:16.400 --> 00:00:19.400
+it literally says Black Magic.
+
+00:00:19.400 --> 00:00:21.809
+But for all the fear, it's everywhere.
+
+00:00:21.809 --> 00:00:23.619
+Millions of copies have been printed,
+
+00:00:23.619 --> 00:00:25.529
+and it's built into the
+most advanced software
+
+00:00:25.529 --> 00:00:28.209
+we have today. That's
+because this chart solves
+
+00:00:28.209 --> 00:00:30.000
+one of the most paradoxical problems
+
+00:00:30.000 --> 00:00:31.529
+in electrical engineering.
+
+00:00:31.529 --> 00:00:33.570
+So we put it to the test.
+- This is crazy.
+
+00:00:33.570 --> 00:00:35.919
+- We're getting way more power transfer,
+
+00:00:35.919 --> 00:00:37.369
+even though we've cut the line.
+
+00:00:37.369 --> 00:00:39.107
+How does that make any sense?
+
+00:00:39.107 --> 00:00:40.290
+(both laughing)
+
+00:00:40.290 --> 00:00:41.739
+There've been some great YouTube videos
+
+00:00:41.739 --> 00:00:43.040
+explaining how to use it,
+
+00:00:43.040 --> 00:00:44.829
+like one from my friend Zach Star,
+
+00:00:44.829 --> 00:00:46.819
+but I always felt like
+
+00:00:46.819 --> 00:00:47.139
+they were missing something essential.
+
+00:00:47.139 --> 00:00:49.855
+You also, you wanna know
+why this chart looks
+
+00:00:49.855 --> 00:00:50.770
+the way it does.
+
+00:00:50.770 --> 00:00:51.603
+- Yes.
+
+00:00:51.603 --> 00:00:53.169
+But then I need to know the physics.
+
+00:00:53.169 --> 00:00:55.440
+I would wanna know what the circles are
+
+00:00:55.440 --> 00:00:57.139
+and what I'm looking at at first.
+
+00:00:57.139 --> 00:00:59.070
+- Because even once you
+know how to use this chart,
+
+00:00:59.070 --> 00:01:00.359
+you're still left wondering
+
+00:01:00.359 --> 00:01:03.349
+how it pulls off its
+strangest bit of witchcraft:
+
+00:01:03.349 --> 00:01:05.799
+trapping infinity inside a finite circle.
+
+00:01:06.689 --> 00:01:09.290
+Well, to understand that,
+we have to go back 100 years
+
+00:01:09.290 --> 00:01:11.654
+to the origins of this chart.
+
+00:01:11.654 --> 00:01:13.139
+In 1928, Philip H. Smith,
+
+00:01:13.139 --> 00:01:14.869
+fresh out of electrical
+engineering school,
+
+00:01:14.869 --> 00:01:17.199
+got his first job at Bell Labs.
+
+00:01:17.199 --> 00:01:19.239
+The telephone industry was booming.
+
+00:01:19.239 --> 00:01:22.639
+Americans were placing more
+than 65 million calls a day.
+
+00:01:22.639 --> 00:01:25.619
+But because telephone calls had
+to go through copper cables,
+
+00:01:25.619 --> 00:01:28.869
+every call had a limit: the coast.
+
+00:01:28.869 --> 00:01:31.579
+At the time, no telephone
+cables crossed the Atlantic,
+
+00:01:31.579 --> 00:01:33.589
+so the only way to call across continents
+
+00:01:33.589 --> 00:01:35.099
+was by using radio waves.
+
+00:01:35.989 --> 00:01:38.269
+Smith began work on a
+mission to send radio signals
+
+00:01:38.269 --> 00:01:39.970
+from New Jersey to receiving stations
+
+00:01:39.970 --> 00:01:41.849
+thousands of kilometers away,
+
+00:01:41.849 --> 00:01:43.659
+one in England and one in Argentina.
+
+00:01:45.369 --> 00:01:47.459
+With only one antenna,
+
+00:01:47.459 --> 00:01:48.349
+the signal radiates across the whole sky,
+
+00:01:48.349 --> 00:01:51.399
+and only a small portion of
+the power reaches the receiver.
+
+00:01:51.399 --> 00:01:53.829
+But with two antennas, the waves combine.
+
+00:01:53.829 --> 00:01:55.599
+In some directions, they
+cancel each other out,
+
+00:01:55.599 --> 00:01:57.379
+and in others, they reinforce.
+
+00:01:57.379 --> 00:01:59.750
+So right here in the
+middle, the power doubles.
+
+00:01:59.750 --> 00:02:00.989
+If you add even more antennas,
+
+00:02:00.989 --> 00:02:02.489
+it narrows the beam further.
+
+00:02:02.489 --> 00:02:04.619
+Focus it to about 10 degrees across,
+
+00:02:04.619 --> 00:02:07.930
+and the power in that direction
+is 400 times stronger.
+
+00:02:07.930 --> 00:02:09.309
+So to have any chance of their signal
+
+00:02:09.309 --> 00:02:10.589
+reaching across the globe,
+
+00:02:10.589 --> 00:02:13.069
+Smith's team connected more
+than 20 smaller antennas
+
+00:02:13.069 --> 00:02:15.029
+into a massive directional array
+
+00:02:15.029 --> 00:02:17.860
+linked by over two kilometers
+of transmission line.
+
+00:02:17.860 --> 00:02:20.039
+Smith's job was to test
+this massive array,
+
+00:02:20.039 --> 00:02:21.900
+but when he tried sending
+a signal from the source
+
+00:02:21.900 --> 00:02:23.580
+down the line to an antenna,
+
+00:02:23.580 --> 00:02:25.869
+well, he noticed something strange.
+
+00:02:25.869 --> 00:02:27.929
+Part of it was bouncing back,
+
+00:02:27.929 --> 00:02:30.330
+and that reflection meant that
+a large portion of the power
+
+00:02:30.330 --> 00:02:32.209
+never reached the antenna.
+
+00:02:32.209 --> 00:02:34.190
+If he wanted to send a
+signal across the planet,
+
+00:02:34.190 --> 00:02:36.649
+he needed to make sure
+
+00:02:36.649 --> 00:02:37.819
+that all the power reached
+the emitting antennas.
+
+00:02:37.819 --> 00:02:39.029
+So he needed to find a way
+
+00:02:39.029 --> 00:02:40.620
+to minimize the reflections.
+
+00:02:40.620 --> 00:02:42.289
+(light music)
+
+00:02:42.289 --> 00:02:44.360
+Now, the reason Smith was
+getting these reflections
+
+00:02:44.360 --> 00:02:46.209
+is that he wasn't working
+with the kind of electricity
+
+00:02:46.209 --> 00:02:47.423
+that we might be used to,
+
+00:02:47.423 --> 00:02:49.349
+like with a battery and a light bulb.
+
+00:02:49.349 --> 00:02:51.610
+Here, the battery provides
+a constant voltage,
+
+00:02:51.610 --> 00:02:53.339
+which drives a steady
+current through the wire,
+
+00:02:53.339 --> 00:02:56.959
+which lights up the bulb.
+This is direct current, or DC.
+
+00:02:56.959 --> 00:02:58.459
+But to generate radio signals,
+
+00:02:58.459 --> 00:03:00.540
+electrons have to oscillate back and forth
+
+00:03:00.540 --> 00:03:01.950
+at radio frequency.
+
+00:03:01.950 --> 00:03:04.360
+As they accelerate,
+
+00:03:04.360 --> 00:03:04.740
+they create changing
+electromagnetic fields
+
+00:03:04.740 --> 00:03:06.550
+that propagate out as radio waves.
+
+00:03:07.510 --> 00:03:09.660
+So the voltage has to rise and fall
+
+00:03:09.660 --> 00:03:11.049
+and reverse direction,
+
+00:03:11.049 --> 00:03:12.950
+and the current has to as well.
+
+00:03:12.950 --> 00:03:15.600
+That's alternating current, or AC.
+
+00:03:15.600 --> 00:03:17.660
+In the simplest case,
+
+00:03:17.660 --> 00:03:19.579
+both the voltage and the
+current are smooth sine waves.
+
+00:03:19.579 --> 00:03:21.689
+Now, in reality, it does
+get a bit more complicated
+
+00:03:21.689 --> 00:03:23.119
+than that, but for now,
+
+00:03:23.119 --> 00:03:26.090
+let's just look at a single
+sinusoidal voltage and current.
+
+00:03:26.090 --> 00:03:27.369
+Let's recreate Smith's signal
+
+00:03:27.369 --> 00:03:29.502
+by shaking a slinky up and down.
+
+00:03:29.502 --> 00:03:30.770
+(light music)
+
+00:03:30.770 --> 00:03:33.036
+You can think of my arm
+as the power source.
+
+00:03:33.036 --> 00:03:34.270
+(light music)
+
+00:03:34.270 --> 00:03:36.239
+So waves travel down the
+line to the other end,
+
+00:03:36.239 --> 00:03:38.439
+and you can see that they
+have some key characteristics.
+
+00:03:38.439 --> 00:03:40.149
+The distance from one peak to another
+
+00:03:40.149 --> 00:03:42.629
+or from one valley to
+another is consistent.
+
+00:03:42.629 --> 00:03:44.020
+This is the wavelength,
+
+00:03:44.020 --> 00:03:46.230
+and how many peaks pass a point per second
+
+00:03:46.230 --> 00:03:48.250
+is the frequency of the wave.
+
+00:03:48.250 --> 00:03:50.379
+So if you know the number
+of peaks that go by
+
+00:03:50.379 --> 00:03:52.520
+and you know the distance
+between those peaks,
+
+00:03:52.520 --> 00:03:54.039
+well, by multiplying the two together,
+
+00:03:54.039 --> 00:03:55.930
+you get the speed of the wave.
+
+00:03:55.930 --> 00:03:57.419
+The formula is that the speed is equal
+
+00:03:57.419 --> 00:03:59.590
+to the wavelength times the frequency.
+
+00:03:59.590 --> 00:04:01.889
+In Smith's case, he needed
+to emit radio waves,
+
+00:04:01.889 --> 00:04:03.909
+and they sit on the
+electromagnetic spectrum,
+
+00:04:03.909 --> 00:04:07.040
+alongside microwaves,
+infrared, and visible light.
+
+00:04:07.040 --> 00:04:08.269
+And light waves all travel
+
+00:04:08.269 --> 00:04:09.720
+at the same speed in a vacuum,
+
+00:04:09.720 --> 00:04:13.159
+about 300 million meters per second, or c.
+
+00:04:13.159 --> 00:04:15.549
+In the transmission line,
+the wave travels more slowly,
+
+00:04:15.549 --> 00:04:18.229
+but for a given line,
+that speed is still fixed,
+
+00:04:18.229 --> 00:04:19.790
+and if the speed is fixed,
+
+00:04:19.790 --> 00:04:21.049
+well, that means that frequency
+
+00:04:21.049 --> 00:04:24.059
+must be inversely
+proportional to wavelength.
+
+00:04:24.059 --> 00:04:25.400
+Let me show you.
+
+00:04:25.400 --> 00:04:27.158
+(slinky clattering)
+
+00:04:27.158 --> 00:04:31.599
+If you decrease the frequency,
+the wavelength gets longer,
+
+00:04:31.599 --> 00:04:34.449
+and if you increase it, the
+wavelength gets shorter,
+
+00:04:35.389 --> 00:04:37.349
+and this wavelength is
+crucial to our problem.
+
+00:04:39.019 --> 00:04:40.599
+We'll also show you in simulation here,
+
+00:04:40.599 --> 00:04:42.869
+without the effects of
+friction and damping.
+
+00:04:42.869 --> 00:04:44.809
+See, if we start out
+with a long wavelength,
+
+00:04:44.809 --> 00:04:46.690
+the signal barely changes during the time
+
+00:04:46.690 --> 00:04:48.739
+it takes to travel down the slinky.
+
+00:04:48.739 --> 00:04:50.699
+Once the wave reaches the other fixed end,
+
+00:04:50.699 --> 00:04:52.129
+any reflection that comes back
+
+00:04:52.129 --> 00:04:54.149
+looks almost identical
+to the original wave.
+
+00:04:55.000 --> 00:04:56.699
+The resulting interference
+of these two waves
+
+00:04:56.699 --> 00:04:59.129
+doesn't change the overall
+shape of the original signal
+
+00:04:59.129 --> 00:05:02.009
+all that much, so there's
+nothing to worry about.
+
+00:05:02.009 --> 00:05:04.439
+But when I increase the
+frequency to the point
+
+00:05:04.439 --> 00:05:07.009
+where the wave becomes shorter
+than the slinky itself,
+
+00:05:07.009 --> 00:05:09.119
+well, now when the wave
+reaches the fixed end,
+
+00:05:09.119 --> 00:05:11.660
+the reflection back interferes
+with the incoming wave.
+
+00:05:11.660 --> 00:05:14.389
+(light music)
+
+00:05:14.389 --> 00:05:15.419
+After a reflection,
+
+00:05:15.419 --> 00:05:17.280
+the forward and reflected waves combine.
+
+00:05:18.860 --> 00:05:20.619
+At some points, the two waves cancel
+
+00:05:20.619 --> 00:05:21.959
+and the voltage is very small,
+
+00:05:23.179 --> 00:05:25.279
+and at other points they add together.
+
+00:05:25.279 --> 00:05:28.820
+This is what's called a
+standing wave pattern.
+
+00:05:28.820 --> 00:05:31.979
+(slinky clattering)
+
+00:05:31.979 --> 00:05:33.069
+In electrical systems,
+
+00:05:33.069 --> 00:05:35.610
+the standing wave pattern
+can be a big problem.
+
+00:05:35.610 --> 00:05:37.779
+That's because if the reflections
+in your transmission line
+
+00:05:37.779 --> 00:05:39.589
+are bad enough,
+
+00:05:39.589 --> 00:05:41.709
+the peak voltages can reach
+up to twice the input voltage.
+
+00:05:41.709 --> 00:05:43.059
+And if your line isn't rated for that,
+
+00:05:43.059 --> 00:05:45.029
+well, it burns out.
+
+00:05:45.029 --> 00:05:46.929
+- There was a huge reflection,
+
+00:05:46.929 --> 00:05:49.649
+and a powerful standing wave did this
+
+00:05:49.649 --> 00:05:53.759
+to the inner conductor of
+that transmission line.
+
+00:05:53.759 --> 00:05:56.099
+This is the effect of the standing wave.
+
+00:05:56.099 --> 00:05:57.516
+It's not made up.
+
+00:05:58.460 --> 00:06:00.240
+- In most electrical
+systems we're used to,
+
+00:06:00.240 --> 00:06:01.890
+this isn't too much of a problem.
+
+00:06:01.890 --> 00:06:03.980
+Your house supplies AC
+power at a frequency
+
+00:06:03.980 --> 00:06:05.790
+of 50 or 60 hertz,
+
+00:06:05.790 --> 00:06:07.290
+so that corresponds to a wavelength
+
+00:06:07.290 --> 00:06:09.440
+of about 5 to 6,000 kilometers,
+
+00:06:09.440 --> 00:06:11.740
+which is far longer than
+any wire that takes power
+
+00:06:11.740 --> 00:06:12.869
+from the station to your home.
+
+00:06:13.730 --> 00:06:15.619
+But Smith was generating radio waves
+
+00:06:15.619 --> 00:06:17.230
+in the megahertz range,
+
+00:06:17.230 --> 00:06:20.299
+and at 10 megahertz, the
+wavelength is about 30 meters.
+
+00:06:20.299 --> 00:06:21.840
+With the transmission
+line he was working on
+
+00:06:21.840 --> 00:06:23.389
+more than two kilometers long,
+
+00:06:23.389 --> 00:06:25.330
+well, that's many times the wavelength.
+
+00:06:25.330 --> 00:06:27.559
+So, reflections were significant.
+
+00:06:27.559 --> 00:06:29.570
+That's why we went to
+Imperial College London's
+
+00:06:29.570 --> 00:06:32.020
+screened radio frequency anechoic chamber,
+
+00:06:32.020 --> 00:06:34.540
+to see if we could recreate
+what Smith was up against.
+
+00:06:34.540 --> 00:06:37.119
+- As you can see, it's very
+small and very compact,
+
+00:06:37.119 --> 00:06:40.000
+but we can do a lot of
+antenna measurements in here.
+
+00:06:40.000 --> 00:06:44.119
+We can do electromagnetic
+compatibility measurements here.
+
+00:06:44.119 --> 00:06:44.980
+- Here's the experiment.
+
+00:06:44.980 --> 00:06:46.919
+We've got a power source
+sending a radio signal
+
+00:06:46.919 --> 00:06:49.326
+down a transmission line
+to an antenna array,
+
+00:06:49.326 --> 00:06:50.659
+and we put it in an anechoic chamber
+
+00:06:50.659 --> 00:06:52.839
+to reduce interference.
+
+00:06:52.839 --> 00:06:53.739
+We've got a receiving
+antenna at the other end,
+
+00:06:53.739 --> 00:06:55.259
+which is able to pick up the signal
+
+00:06:55.259 --> 00:06:57.250
+and tell us just how much
+power is actually making it
+
+00:06:57.250 --> 00:06:58.839
+to our antennas.
+
+00:06:58.839 --> 00:07:00.900
+It's a scaled model of
+Smith's configuration.
+
+00:07:00.900 --> 00:07:02.289
+Now, based on our input power
+
+00:07:02.289 --> 00:07:04.299
+and the distance between the antennas,
+
+00:07:04.299 --> 00:07:07.680
+we expect a signal of
+about negative 55 decibels.
+
+00:07:07.680 --> 00:07:09.849
+But that's not what we see.
+
+00:07:09.849 --> 00:07:11.479
+We've lost half the power.
+
+00:07:11.479 --> 00:07:14.400
+We're picking up around
+negative 59 decibels.
+
+00:07:14.400 --> 00:07:16.799
+And because signal is measured
+on a logarithmic scale,
+
+00:07:16.799 --> 00:07:18.290
+that four decibel drop means
+
+00:07:18.290 --> 00:07:19.989
+we've lost more than half the power,
+
+00:07:21.199 --> 00:07:23.379
+exactly what was happening to Smith.
+
+00:07:23.379 --> 00:07:25.309
+So, let's find out what's stealing it.
+
+00:07:25.309 --> 00:07:27.639
+To do that, let's simplify
+this like a true engineer.
+
+00:07:27.639 --> 00:07:29.070
+We can model the electrical signal
+
+00:07:29.070 --> 00:07:32.320
+as a simple sinusoidal
+voltage and current source,
+
+00:07:32.320 --> 00:07:33.909
+which we draw like this.
+
+00:07:33.909 --> 00:07:35.159
+Next is the transmission line.
+
+00:07:35.159 --> 00:07:38.070
+It consists of two
+conductors that form a loop.
+
+00:07:38.070 --> 00:07:39.589
+At the far end is the antenna,
+
+00:07:39.589 --> 00:07:41.029
+and its exact design varies,
+
+00:07:41.029 --> 00:07:43.709
+so for now we'll just
+represent it with a black box.
+
+00:07:43.709 --> 00:07:45.599
+That gives us a very simple toy model
+
+00:07:45.599 --> 00:07:46.879
+with just three parts.
+
+00:07:46.879 --> 00:07:49.689
+And we can represent
+these parts with slinkys.
+
+00:07:49.689 --> 00:07:51.619
+Now, so far we've used just one slinky,
+
+00:07:51.619 --> 00:07:54.369
+with one set of properties,
+to show how waves travel.
+
+00:07:54.369 --> 00:07:57.589
+But the real setup is more than
+just the transmission line.
+
+00:07:57.589 --> 00:07:59.699
+Since both the antenna
+and the transmission line
+
+00:07:59.699 --> 00:08:01.209
+have their own electrical properties,
+
+00:08:01.209 --> 00:08:02.699
+we can model Smith's whole system
+
+00:08:02.699 --> 00:08:04.679
+by tying two slinkys together.
+
+00:08:04.679 --> 00:08:06.504
+One for the transmission line,
+
+00:08:06.504 --> 00:08:07.919
+and the other for the antenna.
+
+00:08:07.919 --> 00:08:10.440
+First, we're gonna try two
+very different slinkys.
+
+00:08:10.440 --> 00:08:12.209
+One with a high mass per unit length,
+
+00:08:12.209 --> 00:08:14.649
+and one with a low mass per unit length.
+
+00:08:14.649 --> 00:08:16.699
+Let's see what happens.
+
+00:08:16.699 --> 00:08:19.639
+(slinky clattering)
+
+00:08:19.639 --> 00:08:21.729
+Well, when we send a pulse down the line,
+
+00:08:21.729 --> 00:08:24.050
+it reaches the boundary
+between the two Slinkies.
+
+00:08:24.050 --> 00:08:25.875
+Part of the energy continues through.
+
+00:08:25.875 --> 00:08:29.379
+(light music)
+
+00:08:29.379 --> 00:08:31.550
+And part of it reflects back.
+
+00:08:31.550 --> 00:08:34.170
+The severity of the reflection
+is captured by a ratio
+
+00:08:34.170 --> 00:08:35.779
+called the reflection coefficient.
+
+00:08:35.779 --> 00:08:38.289
+Its magnitude is just the
+size of the reflected wave
+
+00:08:38.289 --> 00:08:40.080
+divided by the forward wave.
+
+00:08:40.080 --> 00:08:42.809
+But if the two slinkys have
+the same mass per unit length,
+
+00:08:42.809 --> 00:08:44.876
+the wave passes straight through.
+
+00:08:44.876 --> 00:08:46.849
+The reflection coefficient is then zero.
+
+00:08:46.849 --> 00:08:48.899
+So when there's a big mismatch
+in mass per unit length,
+
+00:08:48.899 --> 00:08:51.089
+we get large reflections.
+
+00:08:51.089 --> 00:08:53.330
+But when the properties match,
+the reflections disappear.
+
+00:08:53.330 --> 00:08:55.300
+That's because how the
+wave actually travels
+
+00:08:55.300 --> 00:08:57.970
+through the slinky
+depends on two properties:
+
+00:08:57.970 --> 00:09:00.156
+how tightly the slinky is stretched,
+
+00:09:00.156 --> 00:09:01.910
+and this mass per unit length.
+
+00:09:01.910 --> 00:09:04.320
+But since in this setup both
+slinkys are tied together,
+
+00:09:04.320 --> 00:09:05.880
+they're under the same tension.
+
+00:09:05.880 --> 00:09:08.599
+So, then the only difference
+is their mass per unit length.
+
+00:09:08.599 --> 00:09:09.990
+If we can match this property,
+
+00:09:09.990 --> 00:09:11.590
+it's like the discontinuity is gone
+
+00:09:11.590 --> 00:09:12.909
+and it's just one slinky again.
+
+00:09:13.969 --> 00:09:16.090
+So you might think Smith
+could do the same thing,
+
+00:09:16.090 --> 00:09:17.129
+except instead of matching slinkys,
+
+00:09:17.129 --> 00:09:20.209
+he had to match his transmission
+line to his antenna.
+
+00:09:20.209 --> 00:09:22.849
+But what electrical
+property could do that?
+
+00:09:22.849 --> 00:09:24.760
+Well, the mass per unit length decides
+
+00:09:24.760 --> 00:09:27.349
+how easy it is for a wave to
+travel through our slinky.
+
+00:09:27.349 --> 00:09:29.540
+So an analogous version
+for our electrical system
+
+00:09:29.540 --> 00:09:31.369
+might just be its resistance,
+
+00:09:31.369 --> 00:09:32.709
+because the higher the resistance,
+
+00:09:32.709 --> 00:09:34.820
+the harder it is for current to flow.
+
+00:09:34.820 --> 00:09:35.959
+That's Ohm's law.
+
+00:09:35.959 --> 00:09:38.275
+The resistance is equal
+to the voltage divided
+
+00:09:38.275 --> 00:09:39.129
+by the current.
+
+00:09:39.129 --> 00:09:41.020
+So if a voltage wave hits the boundary
+
+00:09:41.020 --> 00:09:43.079
+between the transmission
+line and the antenna,
+
+00:09:43.079 --> 00:09:45.629
+and the resistance changes
+across that boundary,
+
+00:09:45.629 --> 00:09:47.489
+well, the whole wave can't pass through.
+
+00:09:47.489 --> 00:09:48.539
+Some of it reflects,
+
+00:09:48.539 --> 00:09:50.989
+just like what we saw with the slinkys.
+
+00:09:50.989 --> 00:09:52.329
+Indeed, in real life when we checked,
+
+00:09:52.329 --> 00:09:53.720
+the resistances didn't match.
+
+00:09:54.640 --> 00:09:57.029
+So the antenna array is
+at 12.5 ohms,
+
+00:09:57.029 --> 00:09:59.199
+and the transmission line is at 50.
+
+00:09:59.199 --> 00:10:00.589
+So, what we're gonna do is we're gonna add
+
+00:10:00.589 --> 00:10:03.159
+this 37.5 ohm or 40 ohm resistor
+
+00:10:03.159 --> 00:10:04.949
+to try to bring it up so that they match,
+
+00:10:04.949 --> 00:10:05.989
+and we'll see what happens to the power.
+
+00:10:07.669 --> 00:10:09.769
+Okay, what are we looking
+at? So now it's at...
+
+00:10:09.769 --> 00:10:11.220
+Yeah, that's, it hasn't helped us at all.
+
+00:10:11.220 --> 00:10:12.949
+It's actually, yeah, we're half the power.
+
+00:10:12.949 --> 00:10:15.939
+Interesting. But why is that?
+
+00:10:15.939 --> 00:10:18.089
+Resistors have a problem.
+
+00:10:18.089 --> 00:10:20.250
+They work by taking power and
+dissipating it through heat,
+
+00:10:20.250 --> 00:10:22.012
+so they're fundamentally lossy.
+
+00:10:22.012 --> 00:10:23.629
+And that means by putting
+it in our system here,
+
+00:10:23.629 --> 00:10:25.930
+we're gonna lose energy no matter what.
+
+00:10:25.930 --> 00:10:27.500
+But there's another problem
+with using resistors,
+
+00:10:27.500 --> 00:10:28.790
+and that's that real-life systems
+
+00:10:28.790 --> 00:10:30.019
+don't just have resistances.
+
+00:10:30.859 --> 00:10:32.939
+Take this disposable camera.
+
+00:10:32.939 --> 00:10:35.779
+When I turn on the flash,
+it takes a moment to charge.
+
+00:10:35.779 --> 00:10:37.400
+You can hear it.
+
+00:10:37.400 --> 00:10:38.650
+And then when I take a picture
+
+00:10:38.650 --> 00:10:41.189
+(camera clicking)
+
+00:10:41.189 --> 00:10:43.610
+releases all that energy at once.
+
+00:10:43.610 --> 00:10:45.699
+That's because inside
+are two conductive plates
+
+00:10:45.699 --> 00:10:47.110
+separated by a gap.
+
+00:10:47.110 --> 00:10:49.919
+When I turn on the flash, I
+apply a voltage across them,
+
+00:10:49.919 --> 00:10:51.000
+and because they're not connected,
+
+00:10:51.000 --> 00:10:53.860
+a charge builds up on
+each side, storing energy.
+
+00:10:53.860 --> 00:10:55.079
+This forms a capacitor,
+
+00:10:55.079 --> 00:10:58.479
+and its ability to store charge
+is called its capacitance.
+
+00:10:58.479 --> 00:11:00.409
+When I take the picture,
+the circuit closes,
+
+00:11:00.409 --> 00:11:02.729
+and that stored energy
+is released all at once,
+
+00:11:02.729 --> 00:11:04.309
+which produces the flash.
+
+00:11:04.309 --> 00:11:06.459
+But this isn't just in cameras.
+
+00:11:06.459 --> 00:11:08.160
+A transmission line has two conductors
+
+00:11:08.160 --> 00:11:11.529
+held a distance apart, so it
+has a capacitance as well.
+
+00:11:11.529 --> 00:11:13.139
+But it uses alternating current,
+
+00:11:13.139 --> 00:11:15.029
+so let's see what happens
+when we have a capacitor
+
+00:11:15.029 --> 00:11:16.879
+with an alternating current signal.
+
+00:11:16.879 --> 00:11:18.220
+Okay, so we're gonna make a chart,
+
+00:11:18.220 --> 00:11:21.086
+and on the horizontal
+axis, I'm gonna draw time.
+
+00:11:21.086 --> 00:11:23.789
+(marker squeaking)
+
+00:11:23.789 --> 00:11:25.689
+And on the vertical axis,
+
+00:11:26.649 --> 00:11:29.389
+we'll just have magnitude of our wave.
+
+00:11:29.389 --> 00:11:31.129
+Okay, so we'll start
+with our voltage wave,
+
+00:11:31.129 --> 00:11:33.420
+which we'll just draw like this.
+
+00:11:33.420 --> 00:11:36.419
+(marker squeaking)
+
+00:11:36.419 --> 00:11:38.077
+Now we'll draw our current wave in red.
+
+00:11:38.077 --> 00:11:40.994
+(marker squeaking)
+
+00:11:42.149 --> 00:11:44.429
+As the voltage rises, charge builds up.
+
+00:11:44.429 --> 00:11:46.629
+At the peak voltage, that buildup stops,
+
+00:11:46.629 --> 00:11:48.470
+and since current is the flow of charge,
+
+00:11:48.470 --> 00:11:50.500
+when the charges stop
+moving, at that point,
+
+00:11:50.500 --> 00:11:52.729
+the current is zero.
+
+00:11:52.729 --> 00:11:54.480
+Then, as the voltage falls,
+the charge flows back,
+
+00:11:54.480 --> 00:11:56.440
+and that's when the
+current is the largest.
+
+00:11:56.440 --> 00:11:57.710
+So unlike resistance,
+
+00:11:57.710 --> 00:12:00.470
+voltage and current don't
+peak at the same time.
+
+00:12:00.470 --> 00:12:02.190
+Since the horizontal axis is time,
+
+00:12:02.190 --> 00:12:04.639
+this shows the current
+peaking before the voltage,
+
+00:12:04.639 --> 00:12:07.830
+always by the same amount,
+a quarter of a cycle.
+
+00:12:07.830 --> 00:12:10.800
+In other words, the voltage
+lags the current by 90 degrees.
+
+00:12:12.209 --> 00:12:14.920
+But there is another effect
+we need to take into account.
+
+00:12:14.920 --> 00:12:17.029
+That's because whenever a
+current flows through a wire,
+
+00:12:17.029 --> 00:12:18.309
+it creates a magnetic field,
+
+00:12:19.410 --> 00:12:21.219
+and if you coil that wire many times over,
+
+00:12:21.219 --> 00:12:23.619
+the magnetic field from
+each loop adds together,
+
+00:12:23.619 --> 00:12:25.639
+which makes the effect much stronger.
+
+00:12:25.639 --> 00:12:27.909
+That's why in circuits
+
+00:12:27.909 --> 00:12:28.969
+you might often see components
+that look like this.
+
+00:12:28.969 --> 00:12:31.849
+But even on a straight wire,
+like our transmission line,
+
+00:12:31.849 --> 00:12:33.770
+these fields still exist,
+
+00:12:33.770 --> 00:12:35.989
+and they affect the way
+
+00:12:35.989 --> 00:12:36.860
+that our current and voltage waves behave.
+
+00:12:36.860 --> 00:12:39.250
+A changing magnetic
+field induces a voltage
+
+00:12:39.250 --> 00:12:41.531
+that opposes any change in the current,
+
+00:12:41.531 --> 00:12:43.070
+and the faster you try
+to change that current,
+
+00:12:43.070 --> 00:12:44.599
+the more voltage pushes back.
+
+00:12:45.529 --> 00:12:46.689
+When the current is at zero,
+
+00:12:46.689 --> 00:12:48.939
+the slope of the curve is at its steepest,
+
+00:12:48.939 --> 00:12:51.389
+so the current is changing the fastest,
+
+00:12:51.389 --> 00:12:53.639
+therefore, the voltage is at its peak.
+
+00:12:53.639 --> 00:12:56.619
+Further along the cycle, the
+current reaches its maximum.
+
+00:12:56.619 --> 00:12:58.639
+For just an instant, it
+has stopped changing,
+
+00:12:58.639 --> 00:13:00.040
+so the slope is flat,
+
+00:13:00.040 --> 00:13:02.349
+and that's when voltage drops to zero.
+
+00:13:02.349 --> 00:13:04.129
+Past the peak, the current begins to fall,
+
+00:13:04.129 --> 00:13:05.700
+and the voltage flips direction.
+
+00:13:06.699 --> 00:13:09.580
+So again, the voltage and
+current peaks don't line up.
+
+00:13:09.580 --> 00:13:12.559
+The voltage leads the
+current by 90 degrees.
+
+00:13:12.559 --> 00:13:15.349
+So that's why matching
+resistances alone wasn't enough
+
+00:13:15.349 --> 00:13:17.029
+in our demo.
+
+00:13:17.029 --> 00:13:19.159
+With resistance, we can only
+describe the relative size
+
+00:13:19.159 --> 00:13:22.119
+of our voltage and current
+waves, or the magnitude,
+
+00:13:22.119 --> 00:13:24.571
+but it says nothing about their timing.
+
+00:13:24.571 --> 00:13:26.949
+Capacitance and inductance
+shift the current wave
+
+00:13:26.949 --> 00:13:28.459
+relative to the voltage wave.
+
+00:13:28.459 --> 00:13:30.229
+That is, they shift the phase.
+
+00:13:30.229 --> 00:13:33.689
+So a real match needs two
+things to line up, not just one.
+
+00:13:33.689 --> 00:13:36.099
+We have to match the
+magnitude and the phase.
+
+00:13:37.209 --> 00:13:39.119
+Now, one common way to represent something
+
+00:13:39.119 --> 00:13:40.779
+with both a magnitude and a phase
+
+00:13:40.779 --> 00:13:42.500
+is to use complex numbers.
+
+00:13:42.500 --> 00:13:44.239
+They consist of two parts, a real part,
+
+00:13:44.239 --> 00:13:46.579
+represented on the X-axis,
+
+00:13:46.579 --> 00:13:50.000
+and an imaginary part,
+represented on the Y-axis.
+
+00:13:50.000 --> 00:13:51.269
+This is the complex plane.
+
+00:13:52.119 --> 00:13:54.729
+Now, because electrical engineers
+use I to refer to current,
+
+00:13:54.729 --> 00:13:56.879
+we're gonna refer to
+imaginary numbers with a j.
+
+00:13:58.229 --> 00:13:59.849
+And just to shake things up even more,
+
+00:13:59.849 --> 00:14:02.369
+most electrical engineering
+textbooks swap the order,
+
+00:14:02.369 --> 00:14:05.690
+so instead of saying
+something like 3j, we have j3.
+
+00:14:05.690 --> 00:14:08.119
+Now, a purely resistive
+component changes the ratio
+
+00:14:08.119 --> 00:14:10.399
+of voltage and current waves
+relative to each other,
+
+00:14:10.399 --> 00:14:12.319
+but it doesn't shift their phase.
+
+00:14:12.319 --> 00:14:14.379
+So on this plane,
+
+00:14:14.379 --> 00:14:15.619
+pure resistance lies
+along the horizontal axis,
+
+00:14:15.619 --> 00:14:16.670
+where phase is zero.
+
+00:14:17.669 --> 00:14:19.410
+Since we care about positive resistances,
+
+00:14:19.410 --> 00:14:21.019
+we're only gonna look at
+the right side of the plane.
+
+00:14:22.300 --> 00:14:24.840
+Now, compare that to pure
+capacitors and inductors.
+
+00:14:24.840 --> 00:14:26.919
+These components do shift
+the phase of our waves
+
+00:14:26.919 --> 00:14:29.109
+relative to each other.
+
+00:14:29.109 --> 00:14:30.479
+Since an inductor causes
+voltage to lead current
+
+00:14:30.479 --> 00:14:32.859
+by 90 degrees,
+
+00:14:32.859 --> 00:14:34.819
+we rotate it up plus 90
+degrees on the vertical axis.
+
+00:14:34.819 --> 00:14:37.919
+A capacitor causes voltage
+to lag current by 90 degrees,
+
+00:14:37.919 --> 00:14:40.099
+so we rotate it down to minus 90 degrees.
+
+00:14:41.839 --> 00:14:43.759
+Put them together
+
+00:14:43.759 --> 00:14:45.479
+and this vertical axis
+is called reactance.
+
+00:14:45.479 --> 00:14:48.250
+We can now describe any
+combination of resistance,
+
+00:14:48.250 --> 00:14:50.450
+capacitance, and inductance pretty easily
+
+00:14:50.450 --> 00:14:51.860
+on this two-dimensional plane
+
+00:14:51.860 --> 00:14:54.850
+as just a combination of a
+resistance value and a reactance.
+
+00:14:55.840 --> 00:14:57.960
+This combined quantity
+we represent with Z.
+
+00:14:57.960 --> 00:14:58.960
+It's called the impedance.
+
+00:15:00.280 --> 00:15:01.800
+Now, impedance is still defined
+
+00:15:01.800 --> 00:15:03.780
+as the ratio of voltage to current.
+
+00:15:03.780 --> 00:15:05.900
+It's Ohm's law for AC circuits.
+
+00:15:05.900 --> 00:15:08.250
+Z is equal to V over I.
+
+00:15:08.250 --> 00:15:10.799
+But now its magnitude
+tells you the relative size
+
+00:15:10.799 --> 00:15:12.330
+of your current and voltage waves,
+
+00:15:12.330 --> 00:15:14.730
+and its angle tells you
+how the phase has shifted.
+
+00:15:14.730 --> 00:15:16.660
+It's a pretty great real life application
+
+00:15:16.660 --> 00:15:18.090
+of "jmaginary" numbers.
+
+00:15:18.090 --> 00:15:21.359
+So perhaps this is what
+Smith needed to match.
+
+00:15:21.359 --> 00:15:23.040
+See, in every transmission line,
+
+00:15:23.040 --> 00:15:24.480
+there's a built-in impedance
+
+00:15:24.480 --> 00:15:27.389
+called its characteristic
+impedance, or Z_0.
+
+00:15:27.389 --> 00:15:29.169
+This is just a fixed property of the line.
+
+00:15:29.169 --> 00:15:30.939
+It's kind of like mass per
+unit length with the Slinkies.
+
+00:15:32.000 --> 00:15:34.700
+Now, in most radio
+frequency or RF systems,
+
+00:15:34.700 --> 00:15:37.980
+this is designed to be 50
+ohms of pure resistance.
+
+00:15:37.980 --> 00:15:40.200
+This is the value we need to match.
+
+00:15:40.200 --> 00:15:41.469
+Do that, and it's like we've made
+
+00:15:41.469 --> 00:15:43.840
+the two Slinkies
+identical, no reflections.
+
+00:15:44.779 --> 00:15:46.330
+Let's suppose we measure
+the impedance at the antenna
+
+00:15:46.330 --> 00:15:48.989
+and it's 10-j30
+
+00:15:48.989 --> 00:15:50.469
+This is a pretty bad match.
+
+00:15:50.469 --> 00:15:52.829
+It's like having two Slinkies
+that are quite different.
+
+00:15:52.829 --> 00:15:55.010
+We have to cancel out that -j30,
+
+00:15:55.010 --> 00:15:58.146
+and we can do that by adding
+a series inductor of +30,
+
+00:15:58.146 --> 00:16:00.189
+and the imaginary part drops to zero.
+
+00:16:00.189 --> 00:16:03.529
+So, inductive and capacitive
+parts cancel each other out.
+
+00:16:03.529 --> 00:16:06.939
+That leaves the real part,
+10 ohms, and we need 50.
+
+00:16:06.939 --> 00:16:09.449
+So you might think just
+add 40 ohms of resistance,
+
+00:16:09.449 --> 00:16:11.930
+but a resistor loses power through heat.
+
+00:16:11.930 --> 00:16:13.689
+That's the very thing
+we're trying to stop.
+
+00:16:13.689 --> 00:16:15.680
+And what if the resistance were too high?
+
+00:16:15.680 --> 00:16:18.629
+You can't add a negative
+resistance in a passive system.
+
+00:16:18.629 --> 00:16:21.319
+So, how do you match a
+resistance without a resistor?
+
+00:16:21.319 --> 00:16:23.110
+Well, the answer actually already lies
+
+00:16:23.110 --> 00:16:25.099
+on the transmission line.
+
+00:16:25.099 --> 00:16:26.189
+When part of a wave reflects,
+
+00:16:26.189 --> 00:16:28.019
+the line now carries two waves at once,
+
+00:16:28.019 --> 00:16:29.579
+the forward one and the reflected one.
+
+00:16:30.639 --> 00:16:32.160
+At any point, the voltage you'd measure
+
+00:16:32.160 --> 00:16:33.969
+is now the two voltage
+waves added together.
+
+00:16:35.169 --> 00:16:37.899
+But the reflected current wave is flipped,
+
+00:16:37.899 --> 00:16:39.799
+so wherever the voltage is reinforced,
+
+00:16:39.799 --> 00:16:41.869
+the current's canceled.
+
+00:16:41.869 --> 00:16:44.559
+That means that the impedance,
+the voltage over the current,
+
+00:16:44.559 --> 00:16:46.389
+isn't just one number anymore.
+
+00:16:46.389 --> 00:16:48.489
+It changes as you move along the line.
+
+00:16:48.489 --> 00:16:50.360
+And if the impedance is changing anyway,
+
+00:16:50.360 --> 00:16:51.939
+well, maybe there's a point on the line
+
+00:16:51.939 --> 00:16:54.040
+where our resistance is matched.
+
+00:16:54.040 --> 00:16:56.299
+All that we have to do
+then is find that point
+
+00:16:56.299 --> 00:16:58.510
+and then deal with the
+remaining imaginary part
+
+00:16:58.510 --> 00:16:59.678
+of the impedance.
+
+00:16:59.678 --> 00:17:02.569
+And we can do that with a
+lossless capacitor or inductor,
+
+00:17:02.569 --> 00:17:04.769
+no resistor needed.
+
+00:17:04.769 --> 00:17:06.069
+At that point,
+
+00:17:06.069 --> 00:17:07.339
+the characteristic impedance
+of the line will be matched.
+
+00:17:07.339 --> 00:17:09.020
+But how do you find that point?
+
+00:17:09.919 --> 00:17:12.050
+Well, more than half a
+century before Smith,
+
+00:17:12.050 --> 00:17:14.789
+Oliver Heaviside had described
+how voltage and current waves
+
+00:17:14.789 --> 00:17:18.110
+behave on transmission lines
+with a set of equations.
+
+00:17:18.110 --> 00:17:20.309
+But actually using them
+to eliminate reflections
+
+00:17:20.309 --> 00:17:23.289
+was difficult. Calculating
+the right values meant working
+
+00:17:23.289 --> 00:17:25.964
+through long expressions
+with a slide rule.
+
+00:17:25.964 --> 00:17:27.069
+(upbeat music)
+
+00:17:27.069 --> 00:17:30.429
+In the 1930s, this was no
+longer just an abstract problem.
+
+00:17:30.429 --> 00:17:32.910
+As political tensions
+rose across the globe,
+
+00:17:32.910 --> 00:17:35.360
+the ability to send clear
+signals across oceans
+
+00:17:35.360 --> 00:17:37.529
+became strategically important.
+
+00:17:37.529 --> 00:17:39.830
+It meant you could
+coordinate ships, aircraft,
+
+00:17:39.830 --> 00:17:41.239
+entire supply networks,
+
+00:17:41.239 --> 00:17:44.330
+activities crucial to waging war.
+
+00:17:44.330 --> 00:17:46.690
+So scientists in other
+powerful nations began
+
+00:17:46.690 --> 00:17:48.579
+to take notice.
+
+00:17:48.579 --> 00:17:50.340
+In the Soviet Union,
+engineer Amiel Volpert
+
+00:17:50.340 --> 00:17:53.030
+began working on the
+same problem as Smith.
+
+00:17:53.030 --> 00:17:56.900
+And in Japan, engineer
+Tōsaku Mizuhashi did as well.
+
+00:17:56.900 --> 00:17:59.889
+They all wanted the same thing,
+a simple graphical system
+
+00:17:59.889 --> 00:18:02.540
+that would make matching
+impedances quick and reliable.
+
+00:18:04.150 --> 00:18:06.080
+See, when Philip Smith
+tried sending a signal
+
+00:18:06.080 --> 00:18:07.289
+down his transmission line,
+
+00:18:07.289 --> 00:18:09.369
+some of the energy didn't
+reach the other end.
+
+00:18:09.369 --> 00:18:12.170
+It reflected, and it came
+bouncing straight back at him.
+
+00:18:12.170 --> 00:18:14.840
+And the same thing happens
+with your personal data.
+
+00:18:14.840 --> 00:18:17.070
+You put it online, meaning
+for it to go to one place,
+
+00:18:17.070 --> 00:18:20.000
+but it ends up coming right
+back at you through scam calls,
+
+00:18:20.000 --> 00:18:21.770
+phishing texts, and identity theft.
+
+00:18:21.770 --> 00:18:23.299
+I know I once got a text from a person
+
+00:18:23.299 --> 00:18:26.239
+who I thought was Derek asking
+me for some personal info.
+
+00:18:26.239 --> 00:18:28.810
+I was in a rush, so I just
+sent it right over to him,
+
+00:18:28.810 --> 00:18:30.610
+and of course, that wasn't actually Derek.
+
+00:18:30.610 --> 00:18:31.970
+They just gathered info about me
+
+00:18:31.970 --> 00:18:34.349
+and then used it to
+trick me into responding.
+
+00:18:34.349 --> 00:18:35.660
+There's a whole business around this,
+
+00:18:35.660 --> 00:18:37.500
+people who grab your data and then sell it
+
+00:18:37.500 --> 00:18:39.879
+to the highest bidder.
+
+00:18:39.879 --> 00:18:40.669
+But there's no hope for an impedance match
+
+00:18:40.669 --> 00:18:42.710
+to solve this problem.
+
+00:18:42.710 --> 00:18:44.320
+Fixing it means tracking
+down hundreds of data brokers
+
+00:18:44.320 --> 00:18:46.869
+and then forcing each
+one to delete your info.
+
+00:18:46.869 --> 00:18:49.270
+But with today's sponsor,
+Incogni, you don't have to.
+
+00:18:49.270 --> 00:18:51.549
+Incogni finds those brokers for you.
+
+00:18:51.549 --> 00:18:53.330
+They figure out who's holding your data,
+
+00:18:53.330 --> 00:18:55.589
+and they send removal
+requests to each one.
+
+00:18:55.589 --> 00:18:58.159
+You just make an account,
+tell them whose data to scrub,
+
+00:18:58.159 --> 00:18:59.739
+and you let them do the work.
+
+00:18:59.739 --> 00:19:02.320
+So far, they've filed 120 requests for me,
+
+00:19:02.320 --> 00:19:04.479
+and 115 have already been completed.
+
+00:19:04.479 --> 00:19:06.939
+That's roughly 86 hours
+that I didn't have to spend
+
+00:19:06.939 --> 00:19:08.449
+arguing with data brokers.
+
+00:19:08.449 --> 00:19:09.849
+Two full work weeks.
+
+00:19:09.849 --> 00:19:11.459
+Now, brokers are one thing.
+
+00:19:11.459 --> 00:19:13.849
+What about that one
+specific site that you know
+
+00:19:13.849 --> 00:19:16.430
+has your info with your
+address sitting right there?
+
+00:19:16.430 --> 00:19:18.709
+Well, with Incogni's
+custom removals feature,
+
+00:19:18.709 --> 00:19:19.860
+you point them at any site
+
+00:19:19.860 --> 00:19:21.379
+where your information is exposed,
+
+00:19:21.379 --> 00:19:24.699
+and then one of their privacy
+agents takes it down for you.
+
+00:19:24.699 --> 00:19:28.110
+If you wanna try it, go
+to incogni.com/veritasium.
+
+00:19:28.110 --> 00:19:29.290
+Click the link in the description
+
+00:19:29.290 --> 00:19:31.229
+or scan this QR code on screen,
+
+00:19:31.229 --> 00:19:33.979
+and use code Veritasium for 60% off.
+
+00:19:33.979 --> 00:19:35.829
+It's the closest thing
+to an impedance match
+
+00:19:35.829 --> 00:19:37.570
+that you'll find for your personal data.
+
+00:19:37.570 --> 00:19:39.290
+The junk stops bouncing back.
+
+00:19:39.290 --> 00:19:40.809
+So head to incogni.com/veritasium
+
+00:19:41.909 --> 00:19:44.389
+and use code Veritasium for 60% off.
+
+00:19:44.389 --> 00:19:46.809
+I'd like to thank Incogni
+for sponsoring this video.
+
+00:19:46.809 --> 00:19:49.199
+Now, Smith, of course,
+didn't have a shortcut.
+
+00:19:49.199 --> 00:19:50.489
+To stop his reflections,
+
+00:19:50.489 --> 00:19:52.790
+he had to build the solution himself.
+
+00:19:52.790 --> 00:19:54.909
+So Smith started designing a chart.
+
+00:19:54.909 --> 00:19:58.779
+He started with the complex
+plane but with a small change.
+
+00:19:58.779 --> 00:20:00.199
+Most transmission lines today
+
+00:20:00.199 --> 00:20:02.649
+have a characteristic
+impedance of 50 ohms,
+
+00:20:02.649 --> 00:20:04.750
+but that value can change.
+
+00:20:04.750 --> 00:20:06.720
+The 75-ohm line, for example,
+
+00:20:06.720 --> 00:20:08.449
+needs a completely different match.
+
+00:20:08.449 --> 00:20:10.520
+So if Smith had just plotted raw values,
+
+00:20:10.520 --> 00:20:12.149
+well, then every system would need its
+
+00:20:12.149 --> 00:20:13.819
+own chart with a different goal.
+
+00:20:14.660 --> 00:20:16.110
+Instead, he divided everything
+
+00:20:16.110 --> 00:20:18.910
+by the characteristic impedance
+of the line, Z_0.
+
+00:20:18.910 --> 00:20:20.290
+This normalized the values
+
+00:20:20.290 --> 00:20:22.930
+so that everything was now dimensionless.
+
+00:20:22.930 --> 00:20:25.389
+And now a value of one
+meant a perfect match,
+
+00:20:25.389 --> 00:20:27.600
+whatever the line's actual
+characteristic impedance.
+
+00:20:28.610 --> 00:20:30.709
+But already there was a problem.
+
+00:20:30.709 --> 00:20:32.419
+See, the values of real circuits
+
+00:20:32.419 --> 00:20:34.940
+can fall anywhere between two extremes.
+
+00:20:34.940 --> 00:20:37.030
+A short circuit, where
+current flows freely
+
+00:20:37.030 --> 00:20:39.889
+with almost no voltage,
+so impedance is zero.
+
+00:20:39.889 --> 00:20:41.399
+And an open circuit,
+
+00:20:41.399 --> 00:20:43.279
+where there's a voltage but no current,
+
+00:20:43.279 --> 00:20:44.919
+so impedance is infinite.
+
+00:20:44.919 --> 00:20:46.880
+A real impedance can take on any value
+
+00:20:46.880 --> 00:20:48.450
+between these two extremes.
+
+00:20:48.450 --> 00:20:49.540
+So to show everything,
+
+00:20:49.540 --> 00:20:52.450
+Smith's chart would also
+have to be infinite.
+
+00:20:52.450 --> 00:20:55.030
+Not so practical.
+
+00:20:55.030 --> 00:20:57.340
+Smith then had a new problem
+to solve, a geometry problem.
+
+00:20:57.340 --> 00:20:59.719
+How to represent infinity
+on a finite chart?
+
+00:21:00.710 --> 00:21:02.740
+Smith realized he was
+a bit out of his depth,
+
+00:21:02.740 --> 00:21:04.830
+so he called in the help
+of two of his colleagues
+
+00:21:04.830 --> 00:21:08.170
+who specialized in mathematics,
+Ferrell and McRae
+
+00:21:08.170 --> 00:21:09.370
+and together they realized
+
+00:21:09.370 --> 00:21:10.880
+they could use a powerful property
+
+00:21:10.880 --> 00:21:12.749
+of complex numbers to address the problem.
+
+00:21:14.240 --> 00:21:16.140
+To see how this works,
+we'll follow an approach
+
+00:21:16.140 --> 00:21:18.889
+3Blue1Brown laid
+out in an excellent video
+
+00:21:18.889 --> 00:21:21.009
+that I highly recommend you checking out.
+
+00:21:21.009 --> 00:21:23.360
+See, if we multiply any complex number z
+
+00:21:23.360 --> 00:21:25.349
+by some constant like three,
+
+00:21:25.349 --> 00:21:27.480
+everything scales by a factor of three.
+
+00:21:27.480 --> 00:21:30.479
+So, multiplying by real numbers
+lets us scale our value.
+
+00:21:31.419 --> 00:21:34.869
+What about multiplying by
+something imaginary, like j?
+
+00:21:34.869 --> 00:21:37.239
+Well, if we start with
+one, multiply it by j,
+
+00:21:37.239 --> 00:21:39.939
+then you move to j, a 90-degree rotation.
+
+00:21:40.939 --> 00:21:42.270
+Multiply by j again,
+
+00:21:42.270 --> 00:21:44.220
+and by definition you get negative one.
+
+00:21:45.250 --> 00:21:47.119
+Again, and you get negative j.
+
+00:21:47.119 --> 00:21:49.259
+One more time and you're back at one.
+
+00:21:49.259 --> 00:21:51.309
+So, multiplying by imaginary numbers
+
+00:21:51.309 --> 00:21:52.769
+lets us rotate our value.
+
+00:21:53.889 --> 00:21:56.400
+In general, multiplying
+by any complex constant
+
+00:21:56.400 --> 00:21:59.069
+it scales and it rotates.
+
+00:22:00.549 --> 00:22:02.919
+Now, suppose instead of
+multiplying by a constant,
+
+00:22:02.919 --> 00:22:07.389
+we try a more complicated
+function, like 1/z,
+
+00:22:07.389 --> 00:22:08.610
+and we apply that transformation
+
+00:22:08.610 --> 00:22:10.310
+to the entire complex plane.
+
+00:22:10.310 --> 00:22:11.869
+(light music)
+
+00:22:11.869 --> 00:22:13.840
+Now the lines curve and
+the whole plane warps,
+
+00:22:13.840 --> 00:22:14.980
+and at first glance,
+
+00:22:14.980 --> 00:22:17.430
+it seems like all geometric
+structure is lost.
+
+00:22:17.430 --> 00:22:20.279
+But zoom in and you'll see
+that at a small enough scale,
+
+00:22:20.279 --> 00:22:22.790
+every tiny patch still looks square.
+
+00:22:22.790 --> 00:22:25.040
+This transformation
+preserves shapes and angles.
+
+00:22:25.040 --> 00:22:27.000
+It's called a conformal map.
+
+00:22:27.000 --> 00:22:28.899
+And you'll notice that
+all the values in this map
+
+00:22:28.899 --> 00:22:30.860
+that used to stretch off to infinity,
+
+00:22:30.860 --> 00:22:32.989
+well, they now fit in
+the center of this chart.
+
+00:22:32.989 --> 00:22:35.489
+So, it represents infinity
+in a finite space.
+
+00:22:36.470 --> 00:22:38.449
+And one over Z is just one example.
+
+00:22:38.449 --> 00:22:41.279
+There are other conformal maps
+that warp the plane this way,
+
+00:22:41.279 --> 00:22:42.750
+and that's what Smith realized.
+
+00:22:42.750 --> 00:22:45.070
+If you could find the
+right map for his problem,
+
+00:22:45.070 --> 00:22:46.669
+then he could bend the impedance plane
+
+00:22:46.669 --> 00:22:48.290
+into something far more useful.
+
+00:22:48.290 --> 00:22:50.290
+See, up 'til now, he'd
+been working in impedance,
+
+00:22:50.290 --> 00:22:51.459
+but it had two problems.
+
+00:22:52.489 --> 00:22:53.869
+It stretched off to infinity,
+
+00:22:53.869 --> 00:22:55.489
+so it wouldn't fit in one chart,
+
+00:22:55.489 --> 00:22:57.399
+and it changed as you
+moved along the line,
+
+00:22:57.399 --> 00:23:00.399
+so there was no single value
+for engineers to match.
+
+00:23:00.399 --> 00:23:02.410
+But think back to those two waves,
+
+00:23:02.410 --> 00:23:04.360
+and instead of dividing
+voltage by current,
+
+00:23:04.360 --> 00:23:07.300
+try dividing the forward
+wave by the reflected one.
+
+00:23:07.300 --> 00:23:09.369
+That gives you the reflection coefficient.
+
+00:23:09.369 --> 00:23:10.569
+Now, on a lossless line,
+
+00:23:10.569 --> 00:23:12.419
+the amplitude of our forward wave stays
+
+00:23:12.419 --> 00:23:13.940
+the same size everywhere.
+
+00:23:13.940 --> 00:23:15.410
+So, does the reflected wave.
+
+00:23:15.410 --> 00:23:17.580
+So, the magnitude of our
+reflection coefficient
+
+00:23:17.580 --> 00:23:19.069
+is constant along the line.
+
+00:23:19.069 --> 00:23:21.949
+The only thing that changes
+as you move is the phase.
+
+00:23:21.949 --> 00:23:24.379
+So, the phase angle of
+the reflection coefficient
+
+00:23:24.379 --> 00:23:26.199
+picks out an impedance on the line.
+
+00:23:26.199 --> 00:23:28.479
+The two quantities then
+carry the same information.
+
+00:23:28.479 --> 00:23:31.080
+But unlike impedance,
+it's a lot more tame.
+
+00:23:31.080 --> 00:23:33.419
+That's because the
+reflected wave can at most
+
+00:23:33.419 --> 00:23:35.479
+be the same size as the forward wave,
+
+00:23:35.479 --> 00:23:38.559
+so the reflection coefficient
+can never grow past one.
+
+00:23:38.559 --> 00:23:41.509
+So you no longer have to deal
+with this problem of infinity.
+
+00:23:41.509 --> 00:23:43.059
+Let's plot it.
+
+00:23:43.059 --> 00:23:44.820
+We start by plotting one vertical line
+
+00:23:44.820 --> 00:23:46.800
+on the complex plane.
+
+00:23:46.800 --> 00:23:48.030
+This is a line of constant resistance.
+
+00:23:48.960 --> 00:23:50.330
+Now apply the transformation,
+
+00:23:51.280 --> 00:23:52.620
+and that line becomes a circle.
+
+00:23:53.700 --> 00:23:55.519
+Let's try another
+constant resistance line.
+
+00:23:56.770 --> 00:23:59.630
+Again, this line becomes a circle.
+
+00:23:59.630 --> 00:24:01.669
+And we can do this
+
+00:24:01.669 --> 00:24:03.240
+for all positive constant
+resistance lines.
+
+00:24:03.240 --> 00:24:06.289
+What we get is this
+whole family of circles.
+
+00:24:06.289 --> 00:24:08.519
+At r=0, the
+circle is the largest.
+
+00:24:08.519 --> 00:24:10.769
+Its diameter runs from negative one to one
+
+00:24:10.769 --> 00:24:12.650
+on the reflection coefficient plane.
+
+00:24:12.650 --> 00:24:13.740
+As we increase resistance,
+
+00:24:13.740 --> 00:24:16.430
+the circles shrink and their
+centers move to the right.
+
+00:24:16.430 --> 00:24:18.869
+At r=1, the circle
+passes through the center.
+
+00:24:18.869 --> 00:24:20.940
+That's the match case,
+
+00:24:20.940 --> 00:24:23.070
+where our resistance equals
+our characteristic impedance.
+
+00:24:23.070 --> 00:24:25.399
+As r increases further,
+going off to infinity,
+
+00:24:25.399 --> 00:24:28.160
+the circles get smaller and
+cluster towards the right,
+
+00:24:28.160 --> 00:24:29.499
+approaching the point one, zero.
+
+00:24:30.439 --> 00:24:33.309
+Now, let's do the same thing,
+
+00:24:33.309 --> 00:24:33.809
+but plot all the lines
+of constant reactance.
+
+00:24:34.250 --> 00:24:37.119
+These are horizontal lines
+on the complex plane.
+
+00:24:37.119 --> 00:24:39.199
+For positive values,
+these are inductances,
+
+00:24:39.199 --> 00:24:41.910
+and they map to circles above the axis.
+
+00:24:41.910 --> 00:24:44.619
+As reactance increases,
+the circles shrink.
+
+00:24:44.619 --> 00:24:45.799
+For negative values,
+these are capacitances,
+
+00:24:46.639 --> 00:24:49.070
+and they map to circles below the axis.
+
+00:24:49.070 --> 00:24:50.279
+As reactance decreases,
+
+00:24:50.279 --> 00:24:52.400
+you get the same pattern mirrored below.
+
+00:24:52.400 --> 00:24:55.320
+When reactance equals zero,
+the circle has infinite radius,
+
+00:24:55.320 --> 00:24:56.680
+so it appears as a straight line
+
+00:24:56.680 --> 00:24:58.339
+along the horizontal axis.
+
+00:24:58.339 --> 00:25:00.389
+We can get rid of the left
+half of the impedance plane,
+
+00:25:00.389 --> 00:25:01.819
+and we're left with our final chart.
+
+00:25:03.070 --> 00:25:05.610
+One family of circles
+now tells you resistance,
+
+00:25:05.610 --> 00:25:07.459
+the other tells you reactance.
+
+00:25:07.459 --> 00:25:09.739
+So we can still easily read
+each point on the chart
+
+00:25:09.739 --> 00:25:10.949
+in terms of its impedance
+
+00:25:10.949 --> 00:25:13.299
+by just seeing where
+these circles intersect.
+
+00:25:13.299 --> 00:25:15.610
+But because this is the
+reflection coefficient plane,
+
+00:25:15.610 --> 00:25:18.419
+every point also maps to
+a reflection coefficient,
+
+00:25:18.419 --> 00:25:20.649
+and how far it sits from the
+center tells you the reflection
+
+00:25:20.649 --> 00:25:21.689
+coefficient's magnitude.
+
+00:25:22.669 --> 00:25:24.159
+Now, that's really the magic.
+
+00:25:24.159 --> 00:25:26.209
+Every point now holds two things at once,
+
+00:25:26.209 --> 00:25:28.529
+an impedance and a reflection coefficient,
+
+00:25:28.529 --> 00:25:30.259
+and as that reflection
+coefficient rotates,
+
+00:25:30.259 --> 00:25:31.889
+it walks you along the line,
+
+00:25:31.889 --> 00:25:34.659
+cycling through every impedance
+you'd actually measure.
+
+00:25:34.659 --> 00:25:36.339
+And just like our 1/z example,
+
+00:25:36.339 --> 00:25:38.750
+those values can now be anything.
+
+00:25:38.750 --> 00:25:40.599
+Impedances that once ran off to infinity
+
+00:25:40.599 --> 00:25:42.969
+now sit inside this single circle,
+
+00:25:42.969 --> 00:25:46.939
+the entire infinite range
+captured on one finite chart.
+
+00:25:46.939 --> 00:25:49.379
+So, Smith found the
+transformation he needed
+
+00:25:49.379 --> 00:25:52.279
+for the Smith Chart.
+
+00:25:52.279 --> 00:25:54.370
+For the first time,
+
+00:25:54.370 --> 00:25:55.375
+engineers had a practical way
+to analyze transmission lines,
+
+00:25:55.375 --> 00:25:57.919
+and it opened up a whole
+new way of solving problems.
+
+00:25:57.919 --> 00:25:59.339
+Let me show you how.
+
+00:25:59.339 --> 00:26:00.389
+Here it is.
+
+00:26:00.389 --> 00:26:03.029
+We've printed a massive chart
+to show you how it works.
+
+00:26:03.029 --> 00:26:04.879
+We're gonna start over here.
+
+00:26:04.879 --> 00:26:06.449
+If you walk along this horizontal line,
+
+00:26:06.449 --> 00:26:08.720
+you're still moving along resistances.
+
+00:26:08.720 --> 00:26:11.569
+Above the line, you
+still have inductances,
+
+00:26:11.569 --> 00:26:15.269
+and below the line you
+still have capacitances.
+
+00:26:15.269 --> 00:26:16.729
+And the whole chart fits in a circle
+
+00:26:16.729 --> 00:26:19.410
+with magnitude of one all the way around.
+
+00:26:19.410 --> 00:26:21.460
+So that's our chart.
+
+00:26:21.460 --> 00:26:22.580
+Now let's put it to work
+to help us with the line
+
+00:26:22.580 --> 00:26:24.989
+we measured earlier, the one
+that was losing half its power.
+
+00:26:25.860 --> 00:26:28.199
+So the measurement in
+the lab gave us 36 ohms
+
+00:26:28.199 --> 00:26:30.829
+of real resistance and
+74 ohms of reactance,
+
+00:26:30.829 --> 00:26:32.470
+so we have to match that impedance.
+
+00:26:32.470 --> 00:26:34.349
+We divide by 50 ohms to normalize,
+
+00:26:34.349 --> 00:26:38.259
+and that gives us a value
+of z equals 0.7 plus 1.5j.
+
+00:26:38.259 --> 00:26:40.339
+So we start with the real
+part of our impedance.
+
+00:26:40.339 --> 00:26:42.540
+These circles get bigger
+along the horizontal axis,
+
+00:26:42.540 --> 00:26:45.340
+so 0.7 is the circle right here.
+
+00:26:46.890 --> 00:26:48.450
+Now let's find the imaginary part.
+
+00:26:48.450 --> 00:26:51.099
+It's positive, so it's above this axis.
+
+00:26:51.099 --> 00:26:54.160
+So I'll walk along this way,
+looking at these circles here,
+
+00:26:54.160 --> 00:26:56.500
+to see where they intersect.
+
+00:26:56.500 --> 00:26:58.059
+And once we find where
+it intersects with 1.5,
+
+00:26:58.059 --> 00:26:59.549
+well, that's our impedance.
+
+00:26:59.549 --> 00:27:00.990
+Finding any impedance on this chart,
+
+00:27:00.990 --> 00:27:02.859
+we just go through the same process.
+
+00:27:02.859 --> 00:27:05.119
+We just find where the
+two circles intersect.
+
+00:27:05.119 --> 00:27:06.969
+Now, we know to eliminate reflections,
+
+00:27:06.969 --> 00:27:09.680
+we need to match the impedance
+of the transmission line,
+
+00:27:09.680 --> 00:27:11.619
+and that happens when
+the resistance is one,
+
+00:27:11.619 --> 00:27:12.909
+so it matches our reference impedance,
+
+00:27:12.909 --> 00:27:14.969
+and that reactance is then zero.
+
+00:27:14.969 --> 00:27:16.819
+That's at the very center of our chart.
+
+00:27:17.860 --> 00:27:19.419
+Now, on a reflection coefficient plane,
+
+00:27:19.419 --> 00:27:22.129
+that's the point zero,
+zero, which makes sense.
+
+00:27:22.129 --> 00:27:23.379
+That's when you have no reflection,
+
+00:27:23.379 --> 00:27:25.509
+so V_r has to be zero.
+
+00:27:25.509 --> 00:27:27.950
+Okay, so our goal is pretty clear.
+
+00:27:27.950 --> 00:27:30.289
+We need to move from our impedance here
+
+00:27:30.289 --> 00:27:31.830
+all the way to the center of the chart.
+
+00:27:32.750 --> 00:27:35.110
+So we draw an arrow from
+the center to our point.
+
+00:27:35.110 --> 00:27:37.509
+Because this plane represents
+the reflection coefficient,
+
+00:27:37.509 --> 00:27:39.369
+the length of that arrow
+is then the magnitude
+
+00:27:39.369 --> 00:27:41.259
+of our reflection coefficient.
+
+00:27:41.259 --> 00:27:44.250
+In this case, the magnitude is 0.68,
+
+00:27:44.250 --> 00:27:46.289
+which means that the
+
+00:27:46.289 --> 00:27:48.949
+reflected wave is 0.68
+times the forward wave,
+
+00:27:48.949 --> 00:27:50.640
+and that's exactly what
+we saw in the demo.
+
+00:27:51.760 --> 00:27:54.239
+We also know that as we move
+along our transmission line,
+
+00:27:54.239 --> 00:27:56.159
+because the same forward
+and reflected waves
+
+00:27:56.159 --> 00:27:58.330
+are interfering, the
+magnitude of the reflection
+
+00:27:58.330 --> 00:28:00.040
+coefficient shouldn't change.
+
+00:28:00.040 --> 00:28:02.549
+So if we keep the distance
+from the center fixed
+
+00:28:02.549 --> 00:28:05.559
+and we rotate around it,
+we can trace out a circle,
+
+00:28:05.559 --> 00:28:07.729
+and then every point on
+that circle corresponds
+
+00:28:07.729 --> 00:28:10.040
+to a different position along the line.
+
+00:28:10.040 --> 00:28:11.830
+Because the standing wave pattern repeats
+
+00:28:11.830 --> 00:28:13.009
+every half wavelength,
+
+00:28:13.009 --> 00:28:16.009
+we know that a 360-degree
+rotation on the chart
+
+00:28:16.009 --> 00:28:19.239
+corresponds to moving half
+a wavelength along the line.
+
+00:28:19.239 --> 00:28:22.519
+And we can use this to
+make our life easier.
+
+00:28:22.519 --> 00:28:24.439
+In our example, we wanna move
+to the center of the chart,
+
+00:28:24.439 --> 00:28:27.250
+and for that, we need a
+normalized resistance of one.
+
+00:28:27.250 --> 00:28:28.729
+So we want our point on this circle.
+
+00:28:29.720 --> 00:28:32.029
+Lucky for us, there are
+already two places on our line
+
+00:28:32.029 --> 00:28:33.834
+that match the resistance we want.
+
+00:28:33.834 --> 00:28:34.667
+Here.
+
+00:28:34.667 --> 00:28:38.279
+(light music)
+
+00:28:38.279 --> 00:28:40.529
+And here.
+
+00:28:40.529 --> 00:28:42.549
+We can take advantage of
+that by moving to that place
+
+00:28:42.549 --> 00:28:46.349
+on the line. To do that, just
+see how far it is to rotate.
+
+00:28:46.349 --> 00:28:48.430
+In this case, it's 12 degrees.
+
+00:28:48.430 --> 00:28:51.309
+Now, since 360 degrees
+is half a wavelength,
+
+00:28:51.309 --> 00:28:54.649
+then 12 degrees here with
+a signal of 1085 megahertz,
+
+00:28:54.649 --> 00:28:56.819
+well, that's 3.1 millimeters.
+
+00:28:56.819 --> 00:28:58.599
+It's a bit close to where
+we want to put the line,
+
+00:28:58.599 --> 00:29:01.270
+so we're actually gonna go
+to the next available spot,
+
+00:29:01.270 --> 00:29:03.869
+which is over here. We
+measure it out on this plate
+
+00:29:03.869 --> 00:29:05.690
+and lay it down in copper tape.
+
+00:29:05.690 --> 00:29:07.389
+28 millimeters of extra line.
+
+00:29:08.549 --> 00:29:10.449
+- I'm gonna say it's there,
+
+00:29:10.449 --> 00:29:11.797
+which is approximately correct.
+
+00:29:11.797 --> 00:29:13.500
+(light music)
+
+00:29:13.500 --> 00:29:15.300
+Nice.
+
+00:29:15.300 --> 00:29:16.919
+Okay, perfect. Now all we have
+is this remaining reactance.
+
+00:29:16.919 --> 00:29:18.639
+In this case, it's on this circle,
+
+00:29:18.639 --> 00:29:21.050
+so it's roughly -1.8.
+
+00:29:21.050 --> 00:29:22.516
+All that's left to do is cancel it out,
+
+00:29:22.516 --> 00:29:24.149
+like what we did before.
+
+00:29:24.149 --> 00:29:27.250
+In this case, since it's
+a negative capacitive 1.8,
+
+00:29:27.250 --> 00:29:30.610
+we can just add a positive
+inductive element in series.
+
+00:29:30.610 --> 00:29:31.709
+The equation's pretty simple.
+
+00:29:31.709 --> 00:29:34.830
+1.8 equals omega L over Z_0.
+
+00:29:34.830 --> 00:29:37.830
+We rearrange and we get 13.2 nanohenries.
+
+00:29:37.830 --> 00:29:40.509
+So, we can try adding
+something like that in the lab.
+
+00:29:40.509 --> 00:29:42.710
+Now we decided to start
+out with a smaller inductor
+
+00:29:42.710 --> 00:29:44.907
+just to test how we move.
+
+00:29:44.907 --> 00:29:46.940
+All right, yeah. Okay, so
+what you can, what you can see
+
+00:29:46.940 --> 00:29:49.830
+is we've moved along the
+constant resistance circle.
+
+00:29:49.830 --> 00:29:51.150
+Not quite enough,
+
+00:29:51.150 --> 00:29:53.275
+so we have to actually up
+the size of our inductor.
+
+00:29:53.275 --> 00:29:55.320
+(machine buzzing)
+
+00:29:55.320 --> 00:29:57.469
+Now we add the inductance
+we actually calculated.
+
+00:29:59.520 --> 00:30:00.853
+And sure enough.
+
+00:30:02.199 --> 00:30:03.760
+Okay.
+- Lo and behold.
+
+00:30:03.760 --> 00:30:05.760
+- There we go.
+- Not bad.
+
+00:30:06.617 --> 00:30:07.827
+- There we go, just like that.
+
+00:30:07.827 --> 00:30:08.660
+Yeah, no reflections.
+
+00:30:08.660 --> 00:30:10.417
+- We did it.
+- We did it.
+
+00:30:10.417 --> 00:30:11.250
+- Let's go.
+
+00:30:11.250 --> 00:30:14.040
+Okay. Come on, come on, brother.
+
+00:30:14.040 --> 00:30:15.750
+Come on.
+
+00:30:15.750 --> 00:30:16.309
+That's fine.
+
+00:30:16.309 --> 00:30:17.099
+Let's go.
+
+00:30:17.099 --> 00:30:17.890
+Look at that.
+
+00:30:17.890 --> 00:30:18.389
+Okay, and we're getting,
+and we're getting what?
+
+00:30:18.389 --> 00:30:19.950
+Like, optimal power transfer now.
+
+00:30:19.950 --> 00:30:20.876
+- Yeah.
+- There we go.
+
+00:30:20.876 --> 00:30:21.709
+- For sure.
+
+00:30:21.709 --> 00:30:23.790
+- Man, that's the highest
+power output we've seen.
+
+00:30:23.790 --> 00:30:24.849
+- I think so.
+
+00:30:24.849 --> 00:30:25.829
+- I do think this is important.
+
+00:30:25.829 --> 00:30:29.250
+Like, we've verified that
+this crazy map switch
+
+00:30:29.250 --> 00:30:32.889
+from the complex plane to the
+reflection coefficient plane
+
+00:30:32.889 --> 00:30:35.360
+leading to these insane appearing circles,
+
+00:30:35.360 --> 00:30:36.629
+they actually mean something.
+
+00:30:36.629 --> 00:30:39.279
+Like, in real life we've used
+it to increase the power.
+
+00:30:39.279 --> 00:30:40.529
+- Crazy.
+- It is crazy.
+
+00:30:40.529 --> 00:30:41.819
+It is crazy.
+
+00:30:41.819 --> 00:30:43.149
+This is cool.
+
+00:30:43.149 --> 00:30:45.619
+This chart represented the
+whole problem graphically
+
+00:30:45.619 --> 00:30:48.389
+and in a way radio engineers
+could actually use,
+
+00:30:48.389 --> 00:30:49.909
+and Smith wasn't alone.
+
+00:30:49.909 --> 00:30:52.439
+In 1937, Smith finished his chart,
+
+00:30:52.439 --> 00:30:53.729
+and almost simultaneously
+
+00:30:53.729 --> 00:30:56.390
+Mizuhashi in Japan arrived
+at a similar representation
+
+00:30:56.390 --> 00:30:58.209
+that same year,
+
+00:30:58.209 --> 00:31:00.919
+and Volpert in the Soviet Union in 1939.
+
+00:31:00.919 --> 00:31:02.659
+Three groups working independently
+
+00:31:02.659 --> 00:31:04.769
+all converged on the
+same elegant solution,
+
+00:31:04.769 --> 00:31:06.159
+and it revealed a much better way
+
+00:31:06.159 --> 00:31:08.080
+to solve the impedance matching problem,
+
+00:31:08.080 --> 00:31:09.470
+one that was rarely used before
+
+00:31:09.470 --> 00:31:11.879
+because it had been too
+difficult to implement.
+
+00:31:11.879 --> 00:31:15.209
+On the chart, an open circuit
+has infinite resistance,
+
+00:31:15.209 --> 00:31:16.292
+so it's here.
+
+00:31:17.400 --> 00:31:19.500
+A short circuit is all
+the way on the other side
+
+00:31:19.500 --> 00:31:22.609
+because it has no resistance,
+so it's over here.
+
+00:31:23.889 --> 00:31:26.470
+What you'll notice is both
+lie on this outer circle,
+
+00:31:26.470 --> 00:31:29.839
+and that makes sense. An open
+or a short absorbs nothing.
+
+00:31:29.839 --> 00:31:31.509
+Every bit of the wave comes back,
+
+00:31:31.509 --> 00:31:33.759
+so it sits on this
+reflection coefficient circle
+
+00:31:33.759 --> 00:31:37.159
+of magnitude one, the
+biggest reflection there is.
+
+00:31:37.159 --> 00:31:40.399
+And this rim works like every
+other circle on the chart.
+
+00:31:40.399 --> 00:31:42.599
+Moving along the line walks you around it,
+
+00:31:42.599 --> 00:31:44.669
+one full lap every half wavelength.
+
+00:31:44.669 --> 00:31:47.399
+So start at a short or an
+open, add a bit of line,
+
+00:31:47.399 --> 00:31:49.009
+and look what you pass through.
+
+00:31:49.009 --> 00:31:50.762
+Every reactance there is.
+
+00:31:50.762 --> 00:31:53.410
+What that means is that by
+adding a short or open circuit
+
+00:31:53.410 --> 00:31:54.520
+with any length of line,
+
+00:31:54.520 --> 00:31:56.509
+we can make any reactance.
+
+00:31:56.509 --> 00:31:58.459
+So instead of adding an
+inductor or capacitor,
+
+00:31:58.459 --> 00:31:59.479
+we get the same effect
+
+00:31:59.479 --> 00:32:01.470
+by just using a length
+of transmission line.
+
+00:32:01.470 --> 00:32:05.099
+So we need to cancel out the
+imaginary part of negative 1.8.
+
+00:32:05.099 --> 00:32:07.080
+Now, the cable we're using is coaxial.
+
+00:32:07.080 --> 00:32:08.770
+It's really two conductors,
+
+00:32:08.770 --> 00:32:10.489
+an inner wire and an outer shield
+
+00:32:10.489 --> 00:32:12.339
+held a precise distance apart.
+
+00:32:12.339 --> 00:32:13.899
+Normally it just runs to the antenna
+
+00:32:13.899 --> 00:32:15.629
+carrying the signal in a loop,
+
+00:32:15.629 --> 00:32:18.646
+but we can splice in a side
+branch of the same cable,
+
+00:32:18.646 --> 00:32:21.529
+a bit of extra transmission
+line called a stub.
+
+00:32:21.529 --> 00:32:24.110
+We've connected one branch to
+the inner cable of the stub,
+
+00:32:24.110 --> 00:32:25.819
+one branch to the outer.
+
+00:32:25.819 --> 00:32:27.209
+And since at the end of our stub
+
+00:32:27.209 --> 00:32:28.709
+the inner wire and the outer shield
+
+00:32:28.709 --> 00:32:29.949
+aren't actually connected,
+
+00:32:29.949 --> 00:32:32.369
+this means we've created
+a break in our circuit.
+
+00:32:32.369 --> 00:32:34.000
+On the Smith Chart, that means we know
+
+00:32:34.000 --> 00:32:35.739
+that the end of the stub lies here
+
+00:32:35.739 --> 00:32:37.800
+at the open circuit position.
+
+00:32:37.800 --> 00:32:40.360
+But the rest of the circuit
+
+00:32:40.360 --> 00:32:42.710
+It sees the impedance at
+the input of the stub,
+
+00:32:42.710 --> 00:32:44.620
+doesn't see the far end directly.
+which is this connection point,
+
+00:32:44.620 --> 00:32:47.190
+and that depends on how long the stub is.
+
+00:32:47.190 --> 00:32:50.230
+Think of the stub as a little
+cove branching off a river.
+
+00:32:50.230 --> 00:32:52.450
+Water runs in, bounces off the back wall,
+
+00:32:52.450 --> 00:32:54.959
+and flows out again, and
+the length of the cove
+
+00:32:54.959 --> 00:32:57.199
+sets the timing of that returning water.
+
+00:32:57.199 --> 00:33:00.010
+Size the cove right and the
+water flowing out pushes exactly
+
+00:33:00.010 --> 00:33:02.900
+when you want it to. And that's
+what the stub's length does.
+
+00:33:02.900 --> 00:33:05.959
+It sets the timing of the
+wave that reflects back.
+
+00:33:05.959 --> 00:33:09.049
+We want it to equal 1.8 positive.
+
+00:33:09.049 --> 00:33:11.110
+So we start at where the open circuit is
+
+00:33:11.110 --> 00:33:13.060
+and walk all the way around our chart.
+
+00:33:13.060 --> 00:33:16.540
+(light music)
+
+00:33:16.540 --> 00:33:18.200
+And we stop at 1.8.
+
+00:33:19.450 --> 00:33:21.769
+When we measure the angle,
+
+00:33:21.769 --> 00:33:23.520
+we see that that's about 302 degrees.
+
+00:33:23.520 --> 00:33:25.899
+Okay, now 302 divided by 360,
+
+00:33:25.899 --> 00:33:28.279
+that gives us how far along
+we've been on the circle.
+
+00:33:28.279 --> 00:33:30.049
+And we know that one full circle turn
+
+00:33:30.049 --> 00:33:31.750
+gives us half the wavelength.
+
+00:33:31.750 --> 00:33:33.289
+We get 77 millimeters.
+
+00:33:33.289 --> 00:33:35.160
+That should be the length of our stub.
+
+00:33:35.160 --> 00:33:36.739
+Now, that's the shortest
+length that works,
+
+00:33:36.739 --> 00:33:38.799
+but since the chart repeats
+every half wavelength,
+
+00:33:38.799 --> 00:33:41.289
+we could add another
+full lap, 92 millimeters,
+
+00:33:41.289 --> 00:33:42.989
+and reach exactly the same reactance.
+
+00:33:44.470 --> 00:33:45.830
+We're gonna start with the longer stub
+
+00:33:45.830 --> 00:33:48.580
+and then trim it down to
+try and tune our match.
+
+00:33:48.580 --> 00:33:50.440
+We haven't matched it yet,
+
+00:33:50.440 --> 00:33:52.080
+so we're still, we still
+have some of this reactance
+
+00:33:52.080 --> 00:33:54.360
+that we have to cancel out.
+
+00:33:54.360 --> 00:33:55.269
+- Exactly, yeah.
+
+00:33:55.269 --> 00:33:56.059
+And hopefully as we cut
+this transmission line
+
+00:33:56.059 --> 00:33:57.799
+shorter and shorter,
+
+00:33:57.799 --> 00:33:59.129
+we'll move through that point.
+
+00:33:59.129 --> 00:34:01.909
+- All right, so let's do it.
+- Let's do it. Let's do it.
+
+00:34:01.909 --> 00:34:03.820
+You tell, tell me what's happening.
+- [Professor Stepan] Okay.
+
+00:34:03.820 --> 00:34:05.369
+It's just like a little bit basically.
+
+00:34:05.369 --> 00:34:07.786
+- [Henry] Like that might be...
+
+00:34:08.809 --> 00:34:11.099
+- [Professor Stepan] Come on, gimme that.
+
+00:34:11.099 --> 00:34:12.586
+- Ooh, that's not too bad.
+
+00:34:12.586 --> 00:34:13.419
+- Yeah.
+
+00:34:13.419 --> 00:34:17.070
+- All right, here's the last little bit.
+
+00:34:17.070 --> 00:34:19.519
+- Ooh, that's not bad.
+- A good match.
+
+00:34:19.519 --> 00:34:22.089
+- That's a good match, okay.
+
+00:34:22.089 --> 00:34:24.199
+That's awesome. It's actually so weird.
+
+00:34:24.199 --> 00:34:27.189
+Literally by just changing
+the length of this line here,
+
+00:34:27.189 --> 00:34:30.099
+this stub, we've matched the impedance.
+
+00:34:30.099 --> 00:34:31.649
+Insane.
+
+00:34:31.649 --> 00:34:32.649
+Look at it.
+
+00:34:32.649 --> 00:34:34.279
+We stopped every reflection on this line
+
+00:34:34.279 --> 00:34:36.169
+with just a break in the circuit,
+
+00:34:36.169 --> 00:34:38.429
+a dangling piece of cable
+connected to nothing
+
+00:34:38.429 --> 00:34:39.729
+trimmed to the right length.
+
+00:34:39.729 --> 00:34:42.709
+And because the stub is
+just more of the same cable,
+
+00:34:42.709 --> 00:34:45.479
+the fix is made of the
+thing that it's fixing.
+
+00:34:45.479 --> 00:34:47.970
+Now, the series stub we've
+shown gets the idea across,
+
+00:34:47.970 --> 00:34:49.369
+but you'd rarely build one this way
+
+00:34:49.369 --> 00:34:51.789
+because a series stub means
+cutting into your line.
+
+00:34:51.789 --> 00:34:54.229
+In practice, you'd rather
+just solder it in parallel,
+
+00:34:54.229 --> 00:34:55.979
+but that introduces a new problem.
+
+00:34:55.979 --> 00:34:58.429
+In series, impedances
+add together cleanly.
+
+00:34:58.429 --> 00:35:01.339
+In parallel they don't, but
+one over impedance does.
+
+00:35:01.339 --> 00:35:03.779
+That's admittance.
+
+00:35:03.779 --> 00:35:04.970
+The only catch is that
+admittance curves the other way
+
+00:35:04.970 --> 00:35:08.089
+on the Smith Chart, so engineers
+use a flipped version of it
+
+00:35:08.089 --> 00:35:09.949
+called the Admittance Smith Chart.
+
+00:35:09.949 --> 00:35:13.669
+Using this chart, matching
+stubs in parallel is easy.
+
+00:35:13.669 --> 00:35:15.330
+So, what we've done today is basically
+
+00:35:15.330 --> 00:35:16.879
+what RF engineers do every day.
+
+00:35:16.879 --> 00:35:18.729
+They play a game trying
+to zigzag their way
+
+00:35:18.729 --> 00:35:19.729
+to the middle of the Smith Chart.
+
+00:35:21.849 --> 00:35:23.729
+But all these charts
+have one big drawback.
+
+00:35:23.729 --> 00:35:25.750
+They only work for a single frequency,
+
+00:35:25.750 --> 00:35:27.610
+but real world signals
+aren't this perfect.
+
+00:35:27.610 --> 00:35:29.769
+The moment you turn them on
+or change them in any way,
+
+00:35:29.769 --> 00:35:32.050
+they spread across a range of frequencies.
+
+00:35:32.050 --> 00:35:34.179
+There are even radio techniques
+that encode information
+
+00:35:34.179 --> 00:35:35.702
+by changing the frequency.
+
+00:35:35.702 --> 00:35:36.690
+I mean, you've probably heard of them,
+
+00:35:36.690 --> 00:35:39.730
+frequency modulation or FM radio.
+
+00:35:39.730 --> 00:35:41.390
+In practice then, the response of a system
+
+00:35:41.390 --> 00:35:43.640
+doesn't just map to a
+single point on a chart,
+
+00:35:43.640 --> 00:35:45.070
+but rather it traces out a curve
+
+00:35:45.070 --> 00:35:46.570
+across its frequency range.
+
+00:35:46.570 --> 00:35:49.009
+So instead of matching one
+point on a Smith Chart,
+
+00:35:49.009 --> 00:35:50.969
+you try to bring that curve
+as close to the center as
+
+00:35:50.969 --> 00:35:53.059
+possible over the range you care about.
+
+00:35:53.059 --> 00:35:55.920
+So even then, the chart is still useful.
+
+00:35:55.920 --> 00:35:57.600
+So Philip Smith designed a chart
+
+00:35:57.600 --> 00:36:00.469
+that could revolutionize
+how radio engineers worked,
+
+00:36:00.469 --> 00:36:03.010
+but at first, no one really cared.
+
+00:36:03.010 --> 00:36:06.100
+It took about two years of
+slow responses and rejections
+
+00:36:06.100 --> 00:36:07.349
+from technical magazines
+
+00:36:07.349 --> 00:36:10.630
+before Electronics finally
+published Smith's chart.
+
+00:36:10.630 --> 00:36:12.349
+Engineers already had their own methods,
+
+00:36:12.349 --> 00:36:14.299
+and this one required
+
+00:36:14.299 --> 00:36:15.079
+a completely different way of thinking.
+
+00:36:15.079 --> 00:36:17.239
+At first, adoption was slow,
+
+00:36:17.239 --> 00:36:19.022
+but World War II changed everything.
+
+00:36:19.022 --> 00:36:21.820
+(upbeat music)
+
+00:36:21.820 --> 00:36:23.009
+In the battle for the Atlantic,
+
+00:36:23.009 --> 00:36:25.139
+German U-boats were sinking Allied ships
+
+00:36:25.139 --> 00:36:27.189
+faster than they could be replaced.
+
+00:36:27.189 --> 00:36:28.669
+At night or in bad weather,
+
+00:36:28.669 --> 00:36:31.559
+the predators were almost
+impossible to find.
+
+00:36:31.559 --> 00:36:33.459
+At the MIT Radiation Laboratory,
+
+00:36:33.459 --> 00:36:36.029
+scientists were building
+new microwave radar systems
+
+00:36:36.029 --> 00:36:38.169
+that could detect
+submarines on the surface
+
+00:36:38.169 --> 00:36:40.479
+even in complete darkness.
+
+00:36:40.479 --> 00:36:41.570
+And in the middle of a war,
+
+00:36:41.570 --> 00:36:43.379
+you don't have time for trial and error.
+
+00:36:43.379 --> 00:36:46.129
+You need a fast, reliable
+way to fix these systems.
+
+00:36:46.129 --> 00:36:48.209
+So, Smith's chart was used constantly.
+
+00:36:48.209 --> 00:36:50.729
+When the war ended,
+
+00:36:50.729 --> 00:36:51.040
+those same engineers
+took the chart with them
+
+00:36:51.040 --> 00:36:53.439
+out into industry, into the
+universities they'd work in,
+
+00:36:53.439 --> 00:36:55.820
+and the textbooks they'd go on to write.
+
+00:36:55.820 --> 00:36:57.549
+Meanwhile, the other versions of the chart
+
+00:36:57.549 --> 00:36:58.819
+by Mizuhashi and Volpert
+
+00:36:58.819 --> 00:37:01.129
+were used in Japan and
+the Soviet Union locally
+
+00:37:01.129 --> 00:37:03.169
+but weren't spread as widely.
+
+00:37:03.169 --> 00:37:06.849
+That's why today we refer to
+this chart as the Smith Chart.
+
+00:37:06.849 --> 00:37:08.809
+Now, granted,
+
+00:37:08.809 --> 00:37:10.320
+engineers don't need to
+impedance match by hand anymore.
+
+00:37:10.320 --> 00:37:12.437
+Computers can do it a lot faster.
+
+00:37:12.437 --> 00:37:14.300
+But this chart is still
+taught around the world
+
+00:37:14.300 --> 00:37:15.449
+in engineering classrooms,
+
+00:37:15.449 --> 00:37:17.789
+and many engineers still
+rely on it to this day.
+
+00:37:18.849 --> 00:37:20.739
+That's because while a
+computer can tell you
+
+00:37:20.739 --> 00:37:23.069
+the perfect match,
+
+00:37:23.069 --> 00:37:24.799
+it doesn't tell you what
+to try or why it works.
+
+00:37:24.799 --> 00:37:26.779
+The Smith Chart encodes that intuition.
+
+00:37:26.779 --> 00:37:28.959
+And because of that,
+
+00:37:28.959 --> 00:37:30.790
+it's still a popular visualization
+tool in modern software,
+
+00:37:30.790 --> 00:37:32.649
+and it's used in almost
+all radio frequency
+
+00:37:32.649 --> 00:37:33.540
+measurement tools.
+
+00:37:33.540 --> 00:37:36.040
+- So historically, we
+would get a Smith Chart
+
+00:37:36.040 --> 00:37:37.180
+and we'd use rulers
+
+00:37:37.180 --> 00:37:40.059
+and we'd use protractors and compasses.
+
+00:37:40.059 --> 00:37:42.139
+These days, we use a Smith Chart
+
+00:37:42.139 --> 00:37:44.209
+more like a back of the
+envelope calculation
+
+00:37:44.209 --> 00:37:45.649
+where it's like a map.
+
+00:37:45.649 --> 00:37:47.360
+It's like if, if somebody asks you,
+
+00:37:47.360 --> 00:37:49.440
+how do you get to the
+nearest tube station?
+
+00:37:49.440 --> 00:37:52.360
+You'd say, well here's an envelope.
+
+00:37:52.360 --> 00:37:54.446
+You go down the street
+here, turn left there,
+
+00:37:54.446 --> 00:37:55.621
+go further down there.
+
+00:37:55.621 --> 00:37:57.160
+And in the same way,
+
+00:37:57.160 --> 00:38:00.129
+we use it to navigate from where we are
+
+00:38:00.129 --> 00:38:02.839
+to where we wanna be.
+- Sure.
+
+00:38:02.839 --> 00:38:03.569
+So it gives you an intuition
+of what direction to go.
+
+00:38:03.569 --> 00:38:05.370
+- That's right.
+
+00:38:05.370 --> 00:38:06.199
+- Okay.
+
+00:38:06.199 --> 00:38:07.360
+Before the Smith Chart,
+
+00:38:07.360 --> 00:38:09.360
+engineers were stuck using
+cumbersome formulas and guessing.
+
+00:38:09.360 --> 00:38:11.389
+It took a concerted
+effort by Philip Smith,
+
+00:38:11.389 --> 00:38:13.629
+Tōsaku Mizuhashi, and Amiel Volpert
+
+00:38:13.629 --> 00:38:16.449
+to make this complex world of
+reflections and standing waves
+
+00:38:16.449 --> 00:38:17.959
+easier to understand.
+
+00:38:17.959 --> 00:38:21.080
+For me, it brings to mind
+Mendeleev and the Periodice Table
+
+00:38:21.080 --> 00:38:23.190
+or Feynman and his diagrams.
+
+00:38:23.190 --> 00:38:25.440
+The Smith Chart is in that same vein.
+
+00:38:25.440 --> 00:38:26.970
+So, much of scientific progress
+
+00:38:26.970 --> 00:38:28.729
+comes not from new discoveries
+
+00:38:28.729 --> 00:38:31.039
+but from new forms of representation.
+
+00:38:31.039 --> 00:38:33.220
+They make hard problems easier to solve
+
+00:38:33.220 --> 00:38:36.040
+and make further innovation
+and discovery possible.
+
+00:38:36.040 --> 00:38:38.860
+The Smith Chart helped advance
+radio frequency engineering.
+
+00:38:38.860 --> 00:38:42.230
+It was crucial in building
+modern radar and sensing systems,
+
+00:38:42.230 --> 00:38:44.430
+and the communication
+networks we rely on today
+
+00:38:44.430 --> 00:38:47.230
+were in no small part
+built from this chart.
+
+00:38:47.230 --> 00:38:50.621
+So yes, it's scary, but
+it's also damn useful.
+
+00:38:50.621 --> 00:38:54.959
+(light music)
+
+00:38:54.959 --> 00:38:56.780
+One last thing.
+
+00:38:56.780 --> 00:38:58.580
+Last year, we launched the
+official Veritasium board game,
+
+00:38:58.580 --> 00:39:01.060
+Elements of Truth.
+
+00:39:01.060 --> 00:39:01.840
+It's a trivia game with over 800 questions
+
+00:39:01.840 --> 00:39:03.230
+about science and technology,
+
+00:39:03.230 --> 00:39:05.090
+but the twist is you don't just answer,
+
+00:39:05.090 --> 00:39:07.439
+you also have to put down
+a number from one to 10
+
+00:39:07.439 --> 00:39:09.110
+for how confident you
+are that you're right.
+
+00:39:09.110 --> 00:39:10.299
+So you can know the answer
+
+00:39:10.299 --> 00:39:12.869
+and still miss out on
+points by doubting yourself,
+
+00:39:12.869 --> 00:39:15.180
+which it turns out gets
+people pretty fired up.
+
+00:39:15.180 --> 00:39:16.189
+Our team is competitive,
+
+00:39:16.189 --> 00:39:18.610
+so every time we play,
+things do get pretty heated.
+
+00:39:18.610 --> 00:39:20.049
+The game comes out later this year,
+
+00:39:20.049 --> 00:39:21.099
+so if you wanna pre-order,
+
+00:39:21.099 --> 00:39:22.250
+there's a link in the description
+
+00:39:22.250 --> 00:39:24.529
+that'll take you to the
+Elements of Truth website.
+
+00:39:24.529 --> 00:39:25.910
+Thank you for supporting this project,
+
+00:39:25.910 --> 00:39:28.827
+and as always, thanks for watching.
+
+00:39:32.536 --> 00:39:33.369
+Before we go,
+
+00:39:33.369 --> 00:39:35.719
+I wanted to thank Imperial
+College of London for having us,
+
+00:39:35.719 --> 00:39:38.070
+and especially Dr. Stepan
+Lucyszyn and Ian Russock
+
+00:39:38.070 --> 00:39:39.279
+for setting up the demo.
+
+00:39:39.279 --> 00:39:41.584
+And as always, I wanted
+to thank you for watching.
+
+00:39:41.584 --> 00:39:43.684
+(people indistinct chattering)
+

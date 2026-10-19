@@ -1,0 +1,97 @@
+[1/567] skipped 3b1b/4NlrfOl0l8U The AI that solved IMO Geometry Problems | Guest video by @Aleph0
+[2/567] skipped 3b1b/2SUvWfNJSsM Binary, Hanoi and Sierpinski, part 1
+[3/567] skipped 3b1b/-j8PzkZ70Lg The Physics of Euler's Formula | Laplace Transform Prelude
+[4/567] skipped 3b1b/4NlrfOl0l8U The AI that solved IMO Geometry Problems | Guest video by @Aleph0
+[5/567] skipped 3b1b/-9OUyo8NFZg Euler's Formula and Graph Duality
+[6/567] skipped 3b1b/3d6DsjIBzJ4 Taylor series | Chapter 11, Essence of calculus
+[7/567] skipped 3b1b/8GPy_UMV-08 The Wallis product for pi, proved geometrically
+[8/567] skipped 3b1b/6dTyOl1fmDo Why colliding blocks compute pi
+[9/567] skipped 3b1b/851U557j6HE Researchers thought this was a bug (Borwein integrals)
+[10/567] skipped 3b1b/-RdOwhmqP5s Newton’s fractal (which Newton knew nothing about)
+[11/567] skipped 3b1b/3s7h2MHQtxc Hilbert's Curve: Is infinite math useful?
+[12/567] skipped 3b1b/8idr1WZ1A7Q Binomial distributions | Probabilities of probabilities, part 1
+[13/567] skipped 3b1b/BLkz5LGWihw Higher order derivatives | Chapter 10, Essence of calculus
+[14/567] skipped 3b1b/BaM7OCEm3G0 Cross products in the light of linear transformations | Chapter 11, Essence of linear algebra
+[15/567] skipped 3b1b/CfW845LNObM The other way to visualize derivatives | Chapter 12, Essence of calculus
+[16/567] skipped 3b1b/Cld0p3a43fU The Brachistochrone, with Steven Strogatz
+[17/567] skipped 3b1b/AmgkSdhK4K8 Who cares about topology?   (Old version)
+[18/567] skipped 3b1b/D__UaR5MQao The DP-3T algorithm for contact tracing (with Nicky Case)
+[19/567] skipped 3b1b/Dlsa9EBKDGI Where my explanation of Grover’s algorithm failed
+[20/567] skipped 3b1b/Dlsa9EBKDGI Where my explanation of Grover’s algorithm failed
+[21/567] skipped 3b1b/Cz4Q4QOuoo8 Answering viewer questions about refraction
+[22/567] skipped 3b1b/BHdbsHFs2P0 Why you can't comb a hairy ball, and why we care
+[23/567] skipped 3b1b/FE-hM1kRK4Y Why Laplace transforms are so useful
+[24/567] skipped 3b1b/F_0yfvm0UoU e to the pi i, a nontraditional take (old version)
+[25/567] skipped 3b1b/FnJqaIESC2s What does area have to do with slope? | Chapter 9, Essence of calculus
+[26/567] skipped 3b1b/GNcFjFmqEc8 But why is a sphere's surface area four times its shadow?
+[27/567] skipped 3b1b/EK32jo7i5LQ Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations
+[28/567] skipped 3b1b/GlYgs6v2YfU But what is cross-entropy? | Compression is Intelligence Part 2
+[29/567] skipped 3b1b/GlYgs6v2YfU But what is cross-entropy? | Compression is Intelligence Part 2
+[30/567] skipped 3b1b/BHdbsHFs2P0 Why you can't comb a hairy ball, and why we care
+[31/567] skipped 3b1b/HEfHFsfGXjs The most unexpected answer to a counting puzzle
+[32/567] skipped 3b1b/GlYgs6v2YfU But what is cross-entropy? | Compression is Intelligence Part 2
+[33/567] skipped 3b1b/IHZwWFHWa-w Gradient descent, how neural networks learn | Deep Learning Chapter 2
+[34/567] skipped 3b1b/IQqtsm-bBRU This open problem taught me what topology is
+[35/567] skipped 3b1b/GlYgs6v2YfU But what is cross-entropy? | Compression is Intelligence Part 2
+[36/567] skipped 3b1b/HZGCoVF3YvM Bayes theorem, the geometry of changing beliefs
+[37/567] skipped 3b1b/FE-hM1kRK4Y Why Laplace transforms are so useful
+[38/567] skipped 3b1b/KTzGBJPuJwM But why would light "slow down"? | Visualizing Feynman's lecture on the refractive index
+[39/567] skipped 3b1b/9-Jl0dxWQs8 How might LLMs store facts | Deep Learning Chapter 7
+[40/567] skipped 3b1b/9vKqVkMQHKk The paradox of the derivative | Chapter 2, Essence of calculus
+[41/567] skipped 3b1b/IaSGqQa5O-M Convolutions | Why X+Y in probability is a beautiful mess
+[42/567] done    3b1b/LPZh9BOjkQs Large Language Models explained briefly
+[43/567] done    3b1b/Ip3X9LOh2dk The determinant | Chapter 6, Essence of linear algebra
+[44/567] done    3b1b/KuXjwB4LzSA But what is a convolution?
+[45/567] done    3b1b/LqbZpur38nw Beyond the Mandelbrot set, an intro to holomorphic dynamics
+[46/567] done    3b1b/Kas0tIxDvrg Exponential growth and epidemics
+[47/567] done    3b1b/Ilg3gGewQ5U Backpropagation, intuitively | Deep Learning Chapter 3
+[48/567] failed  3b1b/LyGKycYT2v0 Dot products and duality | Chapter 9, Essence of linear algebra
+    unparseable reply: Expecting ',' delimiter: line 45 column 34 (char 3346): {
+  "premise": "The numerical formula for the dot product equals geometric projection because 2D vectors and linear transformations from 2D space onto the number line are dual representations of the exact same mathematical object.",
+  "central_question": "Why does pairing up vector coordinates, mult
+[49/567] done    3b1b/M-MgQC6z3VU What was Euclid really doing? | Guest video by Ben Syversen
+[50/567] done    3b1b/MBnnXbOM5S4 The more general uncertainty principle, regarding Fourier transforms
+[51/567] done    3b1b/M64HUIJFTZM The unexpectedly hard windmill question (2011 IMO, P2)
+[52/567] done    3b1b/MzRCDLre1b4 Some light quantum mechanics (with minutephysics)
+[53/567] done    3b1b/M-MgQC6z3VU What was Euclid really doing? | Guest video by Ben Syversen
+[54/567] done    3b1b/NaL_Cb42WyY Pi hiding in prime regularities
+[55/567] done    3b1b/OkmNXy7er84 The hardest problem on the hardest test
+[56/567] done    3b1b/P2LTAUO1TdA Change of basis | Chapter 13, Essence of linear algebra
+[57/567] done    3b1b/Nbwv5wHQoj0 The last IMO problem AI could not solve
+[58/567] done    3b1b/Nbwv5wHQoj0 The last IMO problem AI could not solve
+[59/567] done    3b1b/O85OWBJ2ayo How (and why) to raise e to the power of a matrix | DE6
+[60/567] done    3b1b/PFDu9oVAE-g Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra
+[61/567] failed  3b1b/QJYmyhnaaek All possible pythagorean triples, visualized
+    unparseable reply: Invalid \escape: line 86 column 88 (char 6028): {
+  "premise": "Every possible integer-sided right triangle can be generated and geometrically organized as a single visual pattern by squaring complex numbers with integer coordinates and scaling the results.",
+  "central_question": "How can we find every possible Pythagorean triple and see how the
+[62/567] done    3b1b/S9JGmA5_unY How secure is 256 bit security?
+[63/567] done    3b1b/S0_qX4VJhMQ Derivative formulas through geometry | Chapter 3, Essence of calculus
+[64/567] done    3b1b/RQWpF2Gb-gU But what is quantum computing?  (Grover's Algorithm)
+[65/567] done    3b1b/RQWpF2Gb-gU But what is quantum computing?  (Grover's Algorithm)
+[66/567] done    3b1b/TgKwz5Ikpc8 Abstract vector spaces | Chapter 16, Essence of linear algebra
+[67/567] done    3b1b/ToIXSwZ1pJU Solving the heat equation | DE3
+[68/567] done    3b1b/VYQVlVoWoPY How to lie using visual proofs
+[69/567] done    3b1b/VvCytJvd4H0 Why this puzzle is impossible
+[70/567] done    3b1b/WUvTyaaNkzM The essence of calculus
+[71/567] failed  3b1b/X8jsijhllIA But what are Hamming codes? The origin of error correction
+    unparseable reply: Expecting ',' delimiter: line 137 column 37 (char 10440): {
+  "premise": "By applying simple even-odd parity checks to overlapping halves of a data block arranged like a binary search grid, a machine can pinpoint and fix any single-bit error while sacrificing only a tiny fraction of storage space.",
+  "central_question": "How can you pinpoint and fix a cor
+[72/567] done    3b1b/XFDM1ip5HdU What does it feel like to invent math?
+[73/567] done    3b1b/XkY2DOUCWMU Matrix multiplication as composition | Chapter 4, Essence of linear algebra
+[74/567] done    3b1b/YG15m2VwSjA Visualizing the chain rule and product rule | Chapter 4, Essence of calculus
+[75/567] done    3b1b/YtkIWDE36qU This pattern breaks, but for a good reason | Moser's circle problem
+[76/567] skipped 3b1b/aircAruvnKk But what is a neural network? | Deep learning chapter 1
+[77/567] done    3b1b/ZA4JkHKZM50 Why “probability of 0” does not mean “impossible” | Probabilities of probabilities, part 2
+[78/567] done    3b1b/ZxYOEwM6Wbk What is Euler's formula actually saying? | Ep. 4 Lockdown live math
+[79/567] skipped 3b1b/bBC-nXj3Ng4 But how does bitcoin actually work?
+[80/567] done    3b1b/_UoTTq651dE Why 5/3 is a fundamental constant for turbulence
+[81/567] done    3b1b/_BrFKp-U8GI Exploration & Epiphany | Guest video by Paul Dancstep
+[82/567] skipped 3b1b/bdMfjfT0lKk Binary, Hanoi, and Sierpinski, part 2
+[83/567] done    3b1b/b3NxrZOu_CE Hamming codes part 2: The one-line implementation
+[84/567] done    3b1b/aXRTczANuIs How wiggling charges give rise to light
+[85/567] done    3b1b/b7FxPsqfkOY Winding numbers and domain coloring
+[86/567] done    3b1b/bcPTiiiYDs8 How pi was almost 6.283185...
+[87/567] done    3b1b/bOXCLR3Wric Olympiad level counting  (Generating functions)
+[88/567] done    3b1b/brU5yLm9DZM How colliding blocks act like a beam of light...to compute pi.

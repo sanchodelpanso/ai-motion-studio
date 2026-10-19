@@ -1,0 +1,196 @@
+{
+ "id": "9-Jl0dxWQs8",
+ "channel": "3b1b",
+ "title": "How might LLMs store facts | Deep Learning Chapter 7",
+ "premise": "The video explains, via a concrete toy example, how the MLP blocks of a transformer could plausibly store a discrete fact like 'Michael Jordan plays basketball' as an AND-gate-like computation over directions in high-dimensional space.",
+ "central_question": "Where inside a large language model's billions of parameters does a specific fact actually live, and how does it get retrieved?",
+ "hook": {
+  "type": "question",
+  "description": "Opens with the familiar experience of an LLM correctly completing 'Michael Jordan plays the sport of ___' and uses that to assert the model must have specific knowledge baked in somewhere, then asks where.",
+  "seconds_to_central_question": 35,
+  "why_it_works": "It starts from a completion every viewer has seen an LLM do, making the mystery feel personally verified rather than abstract, then immediately converts that familiarity into an unanswered mechanical question."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Uses the Michael Jordan completion example to assert LLMs clearly memorize facts and asks how/where this happens.",
+   "technique": "grounds an abstract mechanistic question in a concrete, relatable demo"
+  },
+  {
+   "start": "00:35",
+   "role": "setup",
+   "summary": "Cites DeepMind research pointing to MLP blocks as where facts live, and frames this chapter as continuing the attention chapter by tackling MLPs.",
+   "technique": "borrows authority from real researchers to justify the chapter's focus before any math appears"
+  },
+  {
+   "start": "01:53",
+   "role": "setup",
+   "summary": "States the pedagogical device explicitly: build a single toy example (Michael Jordan plays basketball) and walk its computation through step by step.",
+   "technique": "commits to one running example used as scaffolding for every subsequent abstraction"
+  },
+  {
+   "start": "02:35",
+   "role": "intuition",
+   "summary": "Reintroduces the idea that directions in embedding space carry meaning, using the classic woman-man+uncle=aunt vector arithmetic example.",
+   "technique": "reuses a previously established analogy from earlier chapters as a bridge into new material"
+  },
+  {
+   "start": "04:24",
+   "role": "setup",
+   "summary": "Declares the three assumed directions (Michael, Jordan, basketball) that the toy model will use, explicitly flagging them as simplifying assumptions.",
+   "technique": "transparently labels the toy model's assumptions so the viewer can track what is illustrative versus proven"
+  },
+  {
+   "start": "06:17",
+   "role": "mechanism",
+   "summary": "Walks through the first matrix multiplication (up-projection) as asking dot-product 'questions' of the vector, building toward a row that detects 'Michael AND Jordan'.",
+   "technique": "reframes matrix multiplication as rows asking questions, turning linear algebra into a narrative of detection"
+  },
+  {
+   "start": "09:33",
+   "role": "aside",
+   "summary": "Notes the real row count in GPT-3 and why it's a clean multiple of the embedding dimension.",
+   "technique": "drops in a real number to anchor the toy example back to an actual model"
+  },
+  {
+   "start": "10:09",
+   "role": "complication",
+   "summary": "Flags that the pure linear step wrongly also fires for unrelated combinations like Michael Phelps, motivating the need for a nonlinearity.",
+   "technique": "introduces a problem with the mechanism just built, creating a reason to need the next piece"
+  },
+  {
+   "start": "10:46",
+   "role": "mechanism",
+   "summary": "Introduces ReLU and shows how clipping negative values turns the messy linear output into a clean AND gate for the full name.",
+   "technique": "resolves the just-stated complication immediately, giving the viewer a payoff for the tension"
+  },
+  {
+   "start": "12:02",
+   "role": "mechanism",
+   "summary": "Explains the second matrix (down-projection) column by column, showing how an active neuron adds the 'basketball' direction back into the vector.",
+   "technique": "mirrors the earlier row-based explanation with a column-based one for symmetry and reinforcement"
+  },
+  {
+   "start": "15:41",
+   "role": "recap",
+   "summary": "Tallies up MLP parameter counts across all 96 layers of GPT-3 and shows they total the previously promised 175 billion parameters.",
+   "technique": "closes a numeric loop opened in earlier chapters of the series, rewarding returning viewers"
+  },
+  {
+   "start": "16:53",
+   "role": "complication",
+   "summary": "Admits the toy example is a simplification and that real neurons rarely represent single clean features like 'Michael Jordan'.",
+   "technique": "undercuts its own illustrative model to preempt viewer overconfidence before introducing a harder truth"
+  },
+  {
+   "start": "18:03",
+   "role": "misconception",
+   "summary": "Sets up the intuitive belief that an n-dimensional space can only hold n independent (perpendicular) features.",
+   "technique": "states a seemingly obvious mathematical fact as a setup, priming a counterintuitive correction"
+  },
+  {
+   "start": "18:34",
+   "role": "reveal",
+   "summary": "Reveals that relaxing to 'nearly perpendicular' directions allows exponentially many more features than dimensions, demonstrated with a live Python experiment on random vectors.",
+   "technique": "uses a quick simulation as empirical proof of a counterintuitive mathematical claim rather than just asserting it"
+  },
+  {
+   "start": "20:20",
+   "role": "generalization",
+   "summary": "Connects the dimensionality result (superposition) to why larger models might scale so well and why individual neurons resist clean interpretation.",
+   "technique": "generalizes a narrow math trick into an explanation for a much bigger open question in the field"
+  },
+  {
+   "start": "21:20",
+   "role": "outro",
+   "summary": "Points viewers to 'sparse autoencoders' as further reading and previews the next chapter on training.",
+   "technique": "ends with a forward-looking research pointer and a series roadmap rather than a tidy conclusion"
+  }
+ ],
+ "curiosity_gaps": [
+  "Where do facts actually live in the network's parameters? — partially answered at 04:24 when MLPs are proposed as the storage site, fully explored for the rest of the video.",
+  "Why would the model need a nonlinearity at all? — opened at 10:09 with the Michael Phelps false-positive problem, resolved at 10:46 with ReLU.",
+  "Does this toy AND-gate example actually match how real models store facts? — opened at 16:53, resolved at 17:27–18:03 by introducing superposition as the more realistic picture.",
+  "Why would nearly-perpendicular vectors matter if they seem barely different from perpendicular ones? — opened at 18:34, resolved by the simulation showing exponential capacity gains in high dimensions."
+ ],
+ "analogies": [
+  {
+   "concept": "matrix rows in the up-projection",
+   "analogy": "each row is a question being asked of the vector via a dot product",
+   "how_it_is_used": "introduced before the formal matrix-multiplication explanation to make the linear algebra feel like active probing rather than passive transformation"
+  },
+  {
+   "concept": "ReLU-gated neuron detecting a full name",
+   "analogy": "an AND logic gate",
+   "how_it_is_used": "introduced immediately after the nonlinearity is shown, used to crystallize what the clipped output means functionally"
+  },
+  {
+   "concept": "gender encoded as a vector direction",
+   "analogy": "woman minus man plus uncle equals aunt",
+   "how_it_is_used": "reused from an earlier chapter, introduced before the toy fact-storage example to justify that directions can carry meaning"
+  }
+ ],
+ "misconceptions": [
+  "That a purely linear computation could cleanly detect a conjunction like 'Michael AND Jordan' — confronted by showing it also fires on unrelated name combinations before ReLU fixes it.",
+  "That an n-dimensional space can only represent n independent concepts — confronted with the nearly-perpendicular vectors experiment showing exponentially more capacity.",
+  "That individual neurons should correspond to single clean human concepts — confronted by introducing superposition as the more accurate (and more confusing) reality."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "assumption flagging",
+   "how": "repeatedly says things like 'we'll suppose' or 'let's imagine' before each simplifying step, so the viewer never confuses the toy model for a proven mechanism"
+  },
+  {
+   "move": "running example discipline",
+   "how": "never introduces a new mechanism abstractly; every matrix, bias, and nonlinearity is immediately re-explained in terms of the single Michael Jordan example"
+  },
+  {
+   "move": "self-undercutting pivot",
+   "how": "after fully building the clean toy mechanism, explicitly admits it's probably not how real models work, then uses that admission as the doorway into superposition"
+  },
+  {
+   "move": "live code demonstration",
+   "how": "runs an actual Python simulation on screen to empirically back the counterintuitive claim about high-dimensional geometry rather than just asserting it"
+  },
+  {
+   "move": "numeric bookkeeping payoff",
+   "how": "revisits a running parameter count across chapters and shows it sums exactly to the advertised 175 billion, rewarding series continuity"
+  }
+ ],
+ "voice": {
+  "person": "Consistently uses 'you and I' and 'we' to frame the explanation as a joint investigation, occasionally addressing 'you' directly for instructions.",
+  "tone": "calm, methodical, intellectually curious, mildly playful about jargon",
+  "sentence_style": "long, carefully qualified sentences built from clauses, interspersed with short imperative instructions ('take a moment to think about...')",
+  "humor": "light, mostly gentle mockery of deep learning's own terminology",
+  "signature_habits": [
+   "pokes fun at overly grandiose field jargon like 'multi-layer perceptron' or 'rectified linear unit'",
+   "explicitly narrates what simplifying assumption is being made before using it",
+   "revisits and closes numeric tallies from earlier chapters",
+   "poses a question and then immediately tells the viewer to pause and think about it before answering"
+  ]
+ },
+ "visual_dependence": "high — the explanation leans on on-screen diagrams of vectors, matrices, and a live-generated angle-distribution plot; phrases like 'here's what the graph looks like' and 'this plot right here' hand off directly to visuals that carry the mathematical content.",
+ "numbers_and_evidence": "Numbers are introduced as real artifacts of GPT-3 (12,288-dim embeddings, ~50,000 neurons per MLP, 96 layers, 175 billion total parameters) layered on top of a hypothetical toy example, plus a live coded simulation (100-dimensional random vectors, 10,000 of them) used as direct empirical evidence for the superposition claim.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Points viewers toward sparse autoencoders and external interpretability research as further reading, then previews the next chapter on training while admitting it may be a while before it arrives."
+ },
+ "transferable_lessons": [
+  "Anchor an abstract mechanism in one single concrete running example and never let an equation stand without being re-explained in terms of that example.",
+  "Explicitly flag every simplifying assumption as you make it so the viewer can later distinguish the toy model from the real, messier truth.",
+  "Build a mechanism, show where it fails or feels too clean, then use that very failure as the hook into the next, more accurate idea.",
+  "Use a quick live simulation to make a counterintuitive mathematical claim feel verified rather than merely asserted.",
+  "Close numeric loops opened in earlier installments of a series to reward attentive long-term viewers.",
+  "Describe matrix operations as 'questions being asked' or 'gates firing' instead of pure symbol manipulation to keep linear algebra intuitive."
+ ],
+ "weaknesses": [
+  "The admission at 16:53 that real neurons rarely represent single clean features somewhat deflates the entire preceding toy walkthrough, which could leave viewers unsure how much of the detailed mechanism to actually trust.",
+  "The parameter-counting recap section is fairly dry bookkeeping that mainly rewards viewers who watched prior chapters, offering little to newcomers."
+ ],
+ "key_lines": [
+  "Michael Jordan plays the sport of blank",
+  "it very directly mimics the behavior of an AND gate",
+  "individual neurons very rarely represent a single clean feature"
+ ]
+}

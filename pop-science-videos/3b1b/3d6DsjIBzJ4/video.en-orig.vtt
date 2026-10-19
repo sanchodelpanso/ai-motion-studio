@@ -1,0 +1,4104 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.780 --> 00:00:14.950 align:start position:0%
+ 
+[Music]
+
+00:00:14.950 --> 00:00:14.960 align:start position:0%
+[Music]
+ 
+
+00:00:14.960 --> 00:00:16.390 align:start position:0%
+[Music]
+When<00:00:15.120><c> I</c><00:00:15.360><c> first</c><00:00:15.519><c> learned</c><00:00:15.759><c> about</c><00:00:16.000><c> Taylor</c>
+
+00:00:16.390 --> 00:00:16.400 align:start position:0%
+When I first learned about Taylor
+ 
+
+00:00:16.400 --> 00:00:18.310 align:start position:0%
+When I first learned about Taylor
+series,<00:00:16.880><c> I</c><00:00:17.119><c> definitely</c><00:00:17.600><c> didn't</c><00:00:17.840><c> appreciate</c>
+
+00:00:18.310 --> 00:00:18.320 align:start position:0%
+series, I definitely didn't appreciate
+ 
+
+00:00:18.320 --> 00:00:20.390 align:start position:0%
+series, I definitely didn't appreciate
+just<00:00:18.560><c> how</c><00:00:18.800><c> important</c><00:00:19.119><c> they</c><00:00:19.359><c> are.</c><00:00:20.080><c> But</c><00:00:20.160><c> time</c>
+
+00:00:20.390 --> 00:00:20.400 align:start position:0%
+just how important they are. But time
+ 
+
+00:00:20.400 --> 00:00:22.230 align:start position:0%
+just how important they are. But time
+and<00:00:20.560><c> time</c><00:00:20.720><c> again,</c><00:00:21.039><c> they</c><00:00:21.199><c> come</c><00:00:21.359><c> up</c><00:00:21.520><c> in</c><00:00:21.680><c> math</c><00:00:21.920><c> and</c>
+
+00:00:22.230 --> 00:00:22.240 align:start position:0%
+and time again, they come up in math and
+ 
+
+00:00:22.240 --> 00:00:24.390 align:start position:0%
+and time again, they come up in math and
+physics<00:00:22.640><c> and</c><00:00:22.960><c> many</c><00:00:23.199><c> fields</c><00:00:23.519><c> of</c><00:00:23.760><c> engineering</c>
+
+00:00:24.390 --> 00:00:24.400 align:start position:0%
+physics and many fields of engineering
+ 
+
+00:00:24.400 --> 00:00:25.750 align:start position:0%
+physics and many fields of engineering
+because<00:00:24.640><c> they're</c><00:00:24.880><c> one</c><00:00:25.039><c> of</c><00:00:25.119><c> the</c><00:00:25.279><c> most</c><00:00:25.439><c> powerful</c>
+
+00:00:25.750 --> 00:00:25.760 align:start position:0%
+because they're one of the most powerful
+ 
+
+00:00:25.760 --> 00:00:27.830 align:start position:0%
+because they're one of the most powerful
+tools<00:00:26.080><c> that</c><00:00:26.320><c> math</c><00:00:26.560><c> has</c><00:00:26.800><c> to</c><00:00:26.960><c> offer</c><00:00:27.359><c> for</c>
+
+00:00:27.830 --> 00:00:27.840 align:start position:0%
+tools that math has to offer for
+ 
+
+00:00:27.840 --> 00:00:29.910 align:start position:0%
+tools that math has to offer for
+approximating<00:00:28.640><c> functions.</c>
+
+00:00:29.910 --> 00:00:29.920 align:start position:0%
+approximating functions.
+ 
+
+00:00:29.920 --> 00:00:31.269 align:start position:0%
+approximating functions.
+I<00:00:30.160><c> think</c><00:00:30.320><c> one</c><00:00:30.480><c> of</c><00:00:30.560><c> the</c><00:00:30.720><c> first</c><00:00:30.880><c> times</c><00:00:31.039><c> this</c>
+
+00:00:31.269 --> 00:00:31.279 align:start position:0%
+I think one of the first times this
+ 
+
+00:00:31.279 --> 00:00:33.350 align:start position:0%
+I think one of the first times this
+clicked<00:00:31.599><c> for</c><00:00:31.760><c> me</c><00:00:31.840><c> as</c><00:00:32.079><c> a</c><00:00:32.239><c> student</c><00:00:32.640><c> was</c><00:00:32.880><c> not</c><00:00:33.040><c> in</c><00:00:33.200><c> a</c>
+
+00:00:33.350 --> 00:00:33.360 align:start position:0%
+clicked for me as a student was not in a
+ 
+
+00:00:33.360 --> 00:00:36.069 align:start position:0%
+clicked for me as a student was not in a
+calculus<00:00:33.840><c> class,</c><00:00:34.160><c> but</c><00:00:34.399><c> a</c><00:00:34.640><c> physics</c><00:00:35.040><c> class.</c><00:00:35.840><c> We</c>
+
+00:00:36.069 --> 00:00:36.079 align:start position:0%
+calculus class, but a physics class. We
+ 
+
+00:00:36.079 --> 00:00:37.590 align:start position:0%
+calculus class, but a physics class. We
+were<00:00:36.160><c> studying</c><00:00:36.480><c> a</c><00:00:36.719><c> certain</c><00:00:36.960><c> problem</c><00:00:37.200><c> that</c><00:00:37.440><c> had</c>
+
+00:00:37.590 --> 00:00:37.600 align:start position:0%
+were studying a certain problem that had
+ 
+
+00:00:37.600 --> 00:00:39.270 align:start position:0%
+were studying a certain problem that had
+to<00:00:37.680><c> do</c><00:00:37.840><c> with</c><00:00:37.920><c> the</c><00:00:38.160><c> potential</c><00:00:38.559><c> energy</c><00:00:38.879><c> of</c><00:00:39.120><c> a</c>
+
+00:00:39.270 --> 00:00:39.280 align:start position:0%
+to do with the potential energy of a
+ 
+
+00:00:39.280 --> 00:00:41.510 align:start position:0%
+to do with the potential energy of a
+pendulum.<00:00:40.320><c> And</c><00:00:40.559><c> for</c><00:00:40.719><c> that,</c><00:00:40.960><c> you</c><00:00:41.200><c> need</c><00:00:41.280><c> an</c>
+
+00:00:41.510 --> 00:00:41.520 align:start position:0%
+pendulum. And for that, you need an
+ 
+
+00:00:41.520 --> 00:00:43.350 align:start position:0%
+pendulum. And for that, you need an
+expression<00:00:41.920><c> for</c><00:00:42.160><c> how</c><00:00:42.480><c> high</c><00:00:42.719><c> the</c><00:00:42.960><c> weight</c><00:00:43.200><c> of</c>
+
+00:00:43.350 --> 00:00:43.360 align:start position:0%
+expression for how high the weight of
+ 
+
+00:00:43.360 --> 00:00:46.310 align:start position:0%
+expression for how high the weight of
+the<00:00:43.520><c> pendulum</c><00:00:44.000><c> is</c><00:00:44.480><c> above</c><00:00:44.800><c> its</c><00:00:45.120><c> lowest</c><00:00:45.520><c> point.</c>
+
+00:00:46.310 --> 00:00:46.320 align:start position:0%
+the pendulum is above its lowest point.
+ 
+
+00:00:46.320 --> 00:00:47.910 align:start position:0%
+the pendulum is above its lowest point.
+And<00:00:46.480><c> when</c><00:00:46.640><c> you</c><00:00:46.800><c> work</c><00:00:46.960><c> that</c><00:00:47.120><c> out,</c><00:00:47.440><c> it</c><00:00:47.600><c> comes</c><00:00:47.760><c> out</c>
+
+00:00:47.910 --> 00:00:47.920 align:start position:0%
+And when you work that out, it comes out
+ 
+
+00:00:47.920 --> 00:00:50.310 align:start position:0%
+And when you work that out, it comes out
+to<00:00:48.079><c> be</c><00:00:48.239><c> proportional</c><00:00:48.800><c> to</c><00:00:49.120><c> 1</c><00:00:49.360><c> minus</c><00:00:49.680><c> the</c><00:00:49.840><c> coine</c>
+
+00:00:50.310 --> 00:00:50.320 align:start position:0%
+to be proportional to 1 minus the coine
+ 
+
+00:00:50.320 --> 00:00:52.549 align:start position:0%
+to be proportional to 1 minus the coine
+of<00:00:50.559><c> the</c><00:00:50.719><c> angle</c><00:00:51.440><c> between</c><00:00:51.680><c> the</c><00:00:51.840><c> pendulum</c><00:00:52.399><c> and</c>
+
+00:00:52.549 --> 00:00:52.559 align:start position:0%
+of the angle between the pendulum and
+ 
+
+00:00:52.559 --> 00:00:54.869 align:start position:0%
+of the angle between the pendulum and
+the<00:00:52.719><c> vertical.</c><00:00:53.760><c> Now</c><00:00:54.000><c> the</c><00:00:54.160><c> specifics</c><00:00:54.559><c> of</c><00:00:54.719><c> the</c>
+
+00:00:54.869 --> 00:00:54.879 align:start position:0%
+the vertical. Now the specifics of the
+ 
+
+00:00:54.879 --> 00:00:56.229 align:start position:0%
+the vertical. Now the specifics of the
+problem<00:00:55.039><c> we</c><00:00:55.280><c> were</c><00:00:55.440><c> trying</c><00:00:55.520><c> to</c><00:00:55.680><c> solve</c><00:00:55.920><c> are</c>
+
+00:00:56.229 --> 00:00:56.239 align:start position:0%
+problem we were trying to solve are
+ 
+
+00:00:56.239 --> 00:00:58.310 align:start position:0%
+problem we were trying to solve are
+beyond<00:00:56.559><c> the</c><00:00:56.719><c> point</c><00:00:56.960><c> here.</c><00:00:57.520><c> But</c><00:00:57.680><c> what</c><00:00:57.840><c> I'll</c><00:00:58.079><c> say</c>
+
+00:00:58.310 --> 00:00:58.320 align:start position:0%
+beyond the point here. But what I'll say
+ 
+
+00:00:58.320 --> 00:01:00.229 align:start position:0%
+beyond the point here. But what I'll say
+is<00:00:58.480><c> that</c><00:00:58.719><c> this</c><00:00:58.960><c> cosine</c><00:00:59.440><c> function</c><00:00:59.840><c> made</c><00:01:00.000><c> the</c>
+
+00:01:00.229 --> 00:01:00.239 align:start position:0%
+is that this cosine function made the
+ 
+
+00:01:00.239 --> 00:01:03.349 align:start position:0%
+is that this cosine function made the
+problem<00:01:00.879><c> awkward</c><00:01:01.440><c> and</c><00:01:01.920><c> unwieldy</c><00:01:02.879><c> and</c><00:01:03.120><c> it</c><00:01:03.280><c> made</c>
+
+00:01:03.349 --> 00:01:03.359 align:start position:0%
+problem awkward and unwieldy and it made
+ 
+
+00:01:03.359 --> 00:01:05.270 align:start position:0%
+problem awkward and unwieldy and it made
+it<00:01:03.520><c> less</c><00:01:03.760><c> clear</c><00:01:04.000><c> how</c><00:01:04.239><c> pendulums</c><00:01:04.879><c> relate</c><00:01:05.119><c> to</c>
+
+00:01:05.270 --> 00:01:05.280 align:start position:0%
+it less clear how pendulums relate to
+ 
+
+00:01:05.280 --> 00:01:08.550 align:start position:0%
+it less clear how pendulums relate to
+other<00:01:05.519><c> oscillating</c><00:01:06.080><c> phenomena.</c><00:01:07.520><c> But</c><00:01:08.159><c> if</c><00:01:08.320><c> you</c>
+
+00:01:08.550 --> 00:01:08.560 align:start position:0%
+other oscillating phenomena. But if you
+ 
+
+00:01:08.560 --> 00:01:11.350 align:start position:0%
+other oscillating phenomena. But if you
+approximate<00:01:09.200><c> cosine</c><00:01:09.600><c> of</c><00:01:09.840><c> theta</c><00:01:10.159><c> as</c><00:01:10.640><c> 1us</c>
+
+00:01:11.350 --> 00:01:11.360 align:start position:0%
+approximate cosine of theta as 1us
+ 
+
+00:01:11.360 --> 00:01:14.950 align:start position:0%
+approximate cosine of theta as 1us
+theta^<00:01:11.760><c> 2</c><00:01:12.640><c> of</c><00:01:12.799><c> all</c><00:01:13.040><c> things</c><00:01:14.240><c> just</c><00:01:14.479><c> fell</c><00:01:14.720><c> into</c>
+
+00:01:14.950 --> 00:01:14.960 align:start position:0%
+theta^ 2 of all things just fell into
+ 
+
+00:01:14.960 --> 00:01:17.350 align:start position:0%
+theta^ 2 of all things just fell into
+place<00:01:15.200><c> much</c><00:01:15.439><c> more</c><00:01:15.600><c> easily.</c><00:01:16.720><c> Now,</c><00:01:16.960><c> if</c><00:01:17.200><c> you've</c>
+
+00:01:17.350 --> 00:01:17.360 align:start position:0%
+place much more easily. Now, if you've
+ 
+
+00:01:17.360 --> 00:01:19.749 align:start position:0%
+place much more easily. Now, if you've
+never<00:01:17.600><c> seen</c><00:01:17.840><c> anything</c><00:01:18.159><c> like</c><00:01:18.479><c> this</c><00:01:18.799><c> before,</c><00:01:19.520><c> an</c>
+
+00:01:19.749 --> 00:01:19.759 align:start position:0%
+never seen anything like this before, an
+ 
+
+00:01:19.759 --> 00:01:21.429 align:start position:0%
+never seen anything like this before, an
+approximation<00:01:20.400><c> like</c><00:01:20.560><c> that</c><00:01:20.799><c> might</c><00:01:21.040><c> seem</c>
+
+00:01:21.429 --> 00:01:21.439 align:start position:0%
+approximation like that might seem
+ 
+
+00:01:21.439 --> 00:01:23.990 align:start position:0%
+approximation like that might seem
+completely<00:01:21.920><c> out</c><00:01:22.080><c> of</c><00:01:22.240><c> left</c><00:01:22.479><c> field.</c><00:01:23.360><c> I</c><00:01:23.600><c> mean,</c><00:01:23.759><c> if</c>
+
+00:01:23.990 --> 00:01:24.000 align:start position:0%
+completely out of left field. I mean, if
+ 
+
+00:01:24.000 --> 00:01:35.109 align:start position:0%
+completely out of left field. I mean, if
+you<00:01:24.159><c> graph</c><00:01:24.640><c> cosine</c><00:01:25.040><c> of</c>
+
+00:01:35.109 --> 00:01:35.119 align:start position:0%
+ 
+ 
+
+00:01:35.119 --> 00:01:37.270 align:start position:0%
+ 
+think<00:01:35.360><c> to</c><00:01:35.520><c> make</c><00:01:35.680><c> this</c><00:01:35.920><c> approximation</c><00:01:36.960><c> and</c><00:01:37.119><c> how</c>
+
+00:01:37.270 --> 00:01:37.280 align:start position:0%
+think to make this approximation and how
+ 
+
+00:01:37.280 --> 00:01:38.870 align:start position:0%
+think to make this approximation and how
+would<00:01:37.439><c> you</c><00:01:37.600><c> find</c><00:01:37.920><c> that</c><00:01:38.320><c> particular</c>
+
+00:01:38.870 --> 00:01:38.880 align:start position:0%
+would you find that particular
+ 
+
+00:01:38.880 --> 00:01:41.190 align:start position:0%
+would you find that particular
+quadratic?
+
+00:01:41.190 --> 00:01:41.200 align:start position:0%
+quadratic?
+ 
+
+00:01:41.200 --> 00:01:43.109 align:start position:0%
+quadratic?
+The<00:01:41.439><c> study</c><00:01:41.600><c> of</c><00:01:41.759><c> tailaylor</c><00:01:42.159><c> series</c><00:01:42.479><c> is</c><00:01:42.720><c> largely</c>
+
+00:01:43.109 --> 00:01:43.119 align:start position:0%
+The study of tailaylor series is largely
+ 
+
+00:01:43.119 --> 00:01:45.670 align:start position:0%
+The study of tailaylor series is largely
+about<00:01:43.360><c> taking</c><00:01:43.759><c> nonpols</c>
+
+00:01:45.670 --> 00:01:45.680 align:start position:0%
+about taking nonpols
+ 
+
+00:01:45.680 --> 00:01:47.910 align:start position:0%
+about taking nonpols
+and<00:01:45.920><c> finding</c><00:01:46.320><c> polomials</c><00:01:47.040><c> that</c><00:01:47.360><c> approximate</c>
+
+00:01:47.910 --> 00:01:47.920 align:start position:0%
+and finding polomials that approximate
+ 
+
+00:01:47.920 --> 00:01:49.990 align:start position:0%
+and finding polomials that approximate
+them<00:01:48.079><c> near</c><00:01:48.399><c> some</c><00:01:48.560><c> input.</c><00:01:49.360><c> And</c><00:01:49.520><c> the</c><00:01:49.680><c> motive</c>
+
+00:01:49.990 --> 00:01:50.000 align:start position:0%
+them near some input. And the motive
+ 
+
+00:01:50.000 --> 00:01:51.990 align:start position:0%
+them near some input. And the motive
+here<00:01:50.159><c> is</c><00:01:50.320><c> that</c><00:01:50.560><c> polomials</c><00:01:51.280><c> tend</c><00:01:51.439><c> to</c><00:01:51.600><c> be</c><00:01:51.759><c> much</c>
+
+00:01:51.990 --> 00:01:52.000 align:start position:0%
+here is that polomials tend to be much
+ 
+
+00:01:52.000 --> 00:01:53.350 align:start position:0%
+here is that polomials tend to be much
+easier<00:01:52.320><c> to</c><00:01:52.479><c> deal</c><00:01:52.720><c> with</c><00:01:52.880><c> than</c><00:01:53.119><c> other</c>
+
+00:01:53.350 --> 00:01:53.360 align:start position:0%
+easier to deal with than other
+ 
+
+00:01:53.360 --> 00:01:55.510 align:start position:0%
+easier to deal with than other
+functions.<00:01:54.240><c> They're</c><00:01:54.479><c> easier</c><00:01:54.799><c> to</c><00:01:55.040><c> compute,</c>
+
+00:01:55.510 --> 00:01:55.520 align:start position:0%
+functions. They're easier to compute,
+ 
+
+00:01:55.520 --> 00:01:57.270 align:start position:0%
+functions. They're easier to compute,
+easier<00:01:55.759><c> to</c><00:01:55.920><c> take</c><00:01:56.159><c> derivatives,</c><00:01:56.799><c> easier</c><00:01:57.119><c> to</c>
+
+00:01:57.270 --> 00:01:57.280 align:start position:0%
+easier to take derivatives, easier to
+ 
+
+00:01:57.280 --> 00:01:59.190 align:start position:0%
+easier to take derivatives, easier to
+integrate,<00:01:58.000><c> just</c><00:01:58.320><c> all</c><00:01:58.640><c> around</c><00:01:58.880><c> more</c>
+
+00:01:59.190 --> 00:01:59.200 align:start position:0%
+integrate, just all around more
+ 
+
+00:01:59.200 --> 00:02:00.630 align:start position:0%
+integrate, just all around more
+friendly.
+
+00:02:00.630 --> 00:02:00.640 align:start position:0%
+friendly.
+ 
+
+00:02:00.640 --> 00:02:02.709 align:start position:0%
+friendly.
+So<00:02:01.119><c> let's</c><00:02:01.360><c> take</c><00:02:01.520><c> a</c><00:02:01.680><c> look</c><00:02:01.759><c> at</c><00:02:01.920><c> that</c><00:02:02.159><c> function</c>
+
+00:02:02.709 --> 00:02:02.719 align:start position:0%
+So let's take a look at that function
+ 
+
+00:02:02.719 --> 00:02:05.109 align:start position:0%
+So let's take a look at that function
+cosine<00:02:03.119><c> of</c><00:02:03.360><c> x</c><00:02:03.920><c> and</c><00:02:04.159><c> really</c><00:02:04.479><c> take</c><00:02:04.640><c> a</c><00:02:04.799><c> moment</c><00:02:04.960><c> to</c>
+
+00:02:05.109 --> 00:02:05.119 align:start position:0%
+cosine of x and really take a moment to
+ 
+
+00:02:05.119 --> 00:02:06.870 align:start position:0%
+cosine of x and really take a moment to
+think<00:02:05.280><c> about</c><00:02:05.520><c> how</c><00:02:05.759><c> you</c><00:02:05.920><c> might</c><00:02:06.159><c> construct</c><00:02:06.640><c> a</c>
+
+00:02:06.870 --> 00:02:06.880 align:start position:0%
+think about how you might construct a
+ 
+
+00:02:06.880 --> 00:02:11.350 align:start position:0%
+think about how you might construct a
+quadratic<00:02:07.680><c> approximation</c><00:02:08.879><c> near</c><00:02:09.360><c> x=</c><00:02:09.920><c> 0.</c><00:02:11.120><c> That</c>
+
+00:02:11.350 --> 00:02:11.360 align:start position:0%
+quadratic approximation near x= 0. That
+ 
+
+00:02:11.360 --> 00:02:14.150 align:start position:0%
+quadratic approximation near x= 0. That
+is<00:02:11.840><c> among</c><00:02:12.239><c> all</c><00:02:12.480><c> of</c><00:02:12.560><c> the</c><00:02:12.800><c> possible</c><00:02:13.200><c> polomials</c>
+
+00:02:14.150 --> 00:02:14.160 align:start position:0%
+is among all of the possible polomials
+ 
+
+00:02:14.160 --> 00:02:19.510 align:start position:0%
+is among all of the possible polomials
+that<00:02:14.400><c> look</c><00:02:14.640><c> like</c><00:02:14.959><c> c</c><00:02:15.280><c> 0</c><00:02:15.760><c> +</c><00:02:16.160><c> c1</c><00:02:16.720><c> *</c><00:02:16.879><c> x</c><00:02:17.440><c> +</c><00:02:17.760><c> c2</c><00:02:18.400><c> *</c><00:02:18.560><c> x^</c><00:02:18.959><c> 2</c>
+
+00:02:19.510 --> 00:02:19.520 align:start position:0%
+that look like c 0 + c1 * x + c2 * x^ 2
+ 
+
+00:02:19.520 --> 00:02:21.990 align:start position:0%
+that look like c 0 + c1 * x + c2 * x^ 2
+for<00:02:19.840><c> some</c><00:02:20.160><c> choice</c><00:02:20.480><c> of</c><00:02:20.640><c> these</c><00:02:20.959><c> constants</c><00:02:21.440><c> c</c><00:02:21.680><c> 0</c>
+
+00:02:21.990 --> 00:02:22.000 align:start position:0%
+for some choice of these constants c 0
+ 
+
+00:02:22.000 --> 00:02:25.350 align:start position:0%
+for some choice of these constants c 0
+c1<00:02:22.319><c> and</c><00:02:22.560><c> c2.</c><00:02:23.680><c> Find</c><00:02:24.000><c> the</c><00:02:24.239><c> one</c><00:02:24.720><c> that</c><00:02:25.040><c> most</c>
+
+00:02:25.350 --> 00:02:25.360 align:start position:0%
+c1 and c2. Find the one that most
+ 
+
+00:02:25.360 --> 00:02:29.110 align:start position:0%
+c1 and c2. Find the one that most
+resembles<00:02:25.840><c> cosine</c><00:02:26.239><c> of</c><00:02:26.480><c> x</c><00:02:26.959><c> near</c><00:02:27.360><c> x=</c><00:02:28.000><c> 0</c><00:02:28.800><c> whose</c>
+
+00:02:29.110 --> 00:02:29.120 align:start position:0%
+resembles cosine of x near x= 0 whose
+ 
+
+00:02:29.120 --> 00:02:31.190 align:start position:0%
+resembles cosine of x near x= 0 whose
+graph<00:02:29.440><c> kind</c><00:02:29.680><c> of</c><00:02:30.000><c> spoons</c><00:02:30.400><c> with</c><00:02:30.640><c> the</c><00:02:30.800><c> graph</c><00:02:31.040><c> of</c>
+
+00:02:31.190 --> 00:02:31.200 align:start position:0%
+graph kind of spoons with the graph of
+ 
+
+00:02:31.200 --> 00:02:34.550 align:start position:0%
+graph kind of spoons with the graph of
+cosine<00:02:31.680><c> x</c><00:02:31.920><c> at</c><00:02:32.160><c> that</c><00:02:32.400><c> point.</c><00:02:33.840><c> Well,</c><00:02:34.239><c> first</c><00:02:34.400><c> of</c>
+
+00:02:34.550 --> 00:02:34.560 align:start position:0%
+cosine x at that point. Well, first of
+ 
+
+00:02:34.560 --> 00:02:37.350 align:start position:0%
+cosine x at that point. Well, first of
+all,<00:02:34.959><c> at</c><00:02:35.200><c> the</c><00:02:35.360><c> input</c><00:02:35.760><c> 0,</c><00:02:36.400><c> the</c><00:02:36.640><c> value</c><00:02:36.800><c> of</c><00:02:36.959><c> cosine</c>
+
+00:02:37.350 --> 00:02:37.360 align:start position:0%
+all, at the input 0, the value of cosine
+ 
+
+00:02:37.360 --> 00:02:40.229 align:start position:0%
+all, at the input 0, the value of cosine
+of<00:02:37.519><c> x</c><00:02:37.840><c> is</c><00:02:38.160><c> 1.</c><00:02:38.959><c> So,</c><00:02:39.120><c> if</c><00:02:39.280><c> our</c><00:02:39.440><c> approximation</c><00:02:40.080><c> is</c>
+
+00:02:40.229 --> 00:02:40.239 align:start position:0%
+of x is 1. So, if our approximation is
+ 
+
+00:02:40.239 --> 00:02:42.150 align:start position:0%
+of x is 1. So, if our approximation is
+going<00:02:40.400><c> to</c><00:02:40.480><c> be</c><00:02:40.640><c> any</c><00:02:40.959><c> good</c><00:02:41.120><c> at</c><00:02:41.360><c> all,</c><00:02:41.760><c> it</c><00:02:42.000><c> should</c>
+
+00:02:42.150 --> 00:02:42.160 align:start position:0%
+going to be any good at all, it should
+ 
+
+00:02:42.160 --> 00:02:45.670 align:start position:0%
+going to be any good at all, it should
+also<00:02:42.560><c> equal</c><00:02:42.959><c> one</c><00:02:43.280><c> at</c><00:02:43.519><c> the</c><00:02:43.680><c> input</c><00:02:44.080><c> x=</c><00:02:44.720><c> 0.</c>
+
+00:02:45.670 --> 00:02:45.680 align:start position:0%
+also equal one at the input x= 0.
+ 
+
+00:02:45.680 --> 00:02:48.309 align:start position:0%
+also equal one at the input x= 0.
+Plugging<00:02:46.080><c> in</c><00:02:46.319><c> 0</c><00:02:46.720><c> just</c><00:02:46.959><c> results</c><00:02:47.280><c> in</c><00:02:47.599><c> whatever</c><00:02:48.080><c> c</c>
+
+00:02:48.309 --> 00:02:48.319 align:start position:0%
+Plugging in 0 just results in whatever c
+ 
+
+00:02:48.319 --> 00:02:53.030 align:start position:0%
+Plugging in 0 just results in whatever c
+0<00:02:48.640><c> is.</c><00:02:49.120><c> So,</c><00:02:49.280><c> we</c><00:02:49.519><c> can</c><00:02:49.680><c> set</c><00:02:49.840><c> that</c><00:02:50.160><c> equal</c><00:02:50.480><c> to</c><00:02:50.720><c> one.</c>
+
+00:02:53.030 --> 00:02:53.040 align:start position:0%
+0 is. So, we can set that equal to one.
+ 
+
+00:02:53.040 --> 00:02:55.030 align:start position:0%
+0 is. So, we can set that equal to one.
+This<00:02:53.280><c> leaves</c><00:02:53.519><c> us</c><00:02:53.760><c> free</c><00:02:54.000><c> to</c><00:02:54.160><c> choose</c><00:02:54.560><c> constants</c>
+
+00:02:55.030 --> 00:02:55.040 align:start position:0%
+This leaves us free to choose constants
+ 
+
+00:02:55.040 --> 00:02:57.509 align:start position:0%
+This leaves us free to choose constants
+C1<00:02:55.519><c> and</c><00:02:55.680><c> C2</c><00:02:56.160><c> to</c><00:02:56.400><c> make</c><00:02:56.560><c> this</c><00:02:56.720><c> approximation</c><00:02:57.280><c> as</c>
+
+00:02:57.509 --> 00:02:57.519 align:start position:0%
+C1 and C2 to make this approximation as
+ 
+
+00:02:57.519 --> 00:02:59.509 align:start position:0%
+C1 and C2 to make this approximation as
+good<00:02:57.599><c> as</c><00:02:57.760><c> we</c><00:02:58.000><c> can.</c><00:02:58.560><c> But</c><00:02:58.720><c> nothing</c><00:02:59.040><c> we</c><00:02:59.200><c> do</c><00:02:59.360><c> with</c>
+
+00:02:59.509 --> 00:02:59.519 align:start position:0%
+good as we can. But nothing we do with
+ 
+
+00:02:59.519 --> 00:03:01.030 align:start position:0%
+good as we can. But nothing we do with
+them<00:02:59.840><c> is</c><00:03:00.080><c> going</c><00:03:00.160><c> to</c><00:03:00.319><c> change</c><00:03:00.560><c> the</c><00:03:00.720><c> fact</c><00:03:00.879><c> that</c>
+
+00:03:01.030 --> 00:03:01.040 align:start position:0%
+them is going to change the fact that
+ 
+
+00:03:01.040 --> 00:03:05.589 align:start position:0%
+them is going to change the fact that
+the<00:03:01.200><c> polomial</c><00:03:01.920><c> equals</c><00:03:02.319><c> 1</c><00:03:02.879><c> at</c><00:03:03.200><c> X=</c><00:03:03.760><c> 0.</c><00:03:05.200><c> Now</c><00:03:05.440><c> it</c>
+
+00:03:05.589 --> 00:03:05.599 align:start position:0%
+the polomial equals 1 at X= 0. Now it
+ 
+
+00:03:05.599 --> 00:03:07.350 align:start position:0%
+the polomial equals 1 at X= 0. Now it
+would<00:03:05.760><c> also</c><00:03:05.920><c> be</c><00:03:06.080><c> good</c><00:03:06.239><c> if</c><00:03:06.400><c> our</c><00:03:06.640><c> approximation</c>
+
+00:03:07.350 --> 00:03:07.360 align:start position:0%
+would also be good if our approximation
+ 
+
+00:03:07.360 --> 00:03:09.990 align:start position:0%
+would also be good if our approximation
+had<00:03:07.519><c> the</c><00:03:07.760><c> same</c><00:03:08.000><c> tangent</c><00:03:08.560><c> slope</c><00:03:08.879><c> as</c><00:03:09.200><c> cosine</c><00:03:09.760><c> X</c>
+
+00:03:09.990 --> 00:03:10.000 align:start position:0%
+had the same tangent slope as cosine X
+ 
+
+00:03:10.000 --> 00:03:12.630 align:start position:0%
+had the same tangent slope as cosine X
+at<00:03:10.239><c> this</c><00:03:10.400><c> point</c><00:03:10.640><c> of</c><00:03:10.800><c> interest.</c><00:03:11.840><c> Otherwise</c><00:03:12.400><c> the</c>
+
+00:03:12.630 --> 00:03:12.640 align:start position:0%
+at this point of interest. Otherwise the
+ 
+
+00:03:12.640 --> 00:03:14.470 align:start position:0%
+at this point of interest. Otherwise the
+approximation<00:03:13.360><c> drifts</c><00:03:13.840><c> away</c><00:03:14.080><c> from</c><00:03:14.239><c> the</c>
+
+00:03:14.470 --> 00:03:14.480 align:start position:0%
+approximation drifts away from the
+ 
+
+00:03:14.480 --> 00:03:16.390 align:start position:0%
+approximation drifts away from the
+cosine<00:03:14.959><c> graph</c><00:03:15.280><c> much</c><00:03:15.519><c> faster</c><00:03:15.840><c> than</c><00:03:16.000><c> it</c><00:03:16.239><c> needs</c>
+
+00:03:16.390 --> 00:03:16.400 align:start position:0%
+cosine graph much faster than it needs
+ 
+
+00:03:16.400 --> 00:03:18.229 align:start position:0%
+cosine graph much faster than it needs
+to.
+
+00:03:18.229 --> 00:03:18.239 align:start position:0%
+to.
+ 
+
+00:03:18.239 --> 00:03:20.470 align:start position:0%
+to.
+The<00:03:18.400><c> derivative</c><00:03:18.800><c> of</c><00:03:19.040><c> cosine</c><00:03:19.599><c> is</c><00:03:20.000><c> negative</c>
+
+00:03:20.470 --> 00:03:20.480 align:start position:0%
+The derivative of cosine is negative
+ 
+
+00:03:20.480 --> 00:03:24.149 align:start position:0%
+The derivative of cosine is negative
+sign<00:03:21.120><c> and</c><00:03:21.280><c> at</c><00:03:21.519><c> x=</c><00:03:22.000><c> 0</c><00:03:22.400><c> that</c><00:03:22.640><c> equals</c><00:03:23.200><c> 0.</c><00:03:23.920><c> Meaning</c>
+
+00:03:24.149 --> 00:03:24.159 align:start position:0%
+sign and at x= 0 that equals 0. Meaning
+ 
+
+00:03:24.159 --> 00:03:27.350 align:start position:0%
+sign and at x= 0 that equals 0. Meaning
+the<00:03:24.319><c> tangent</c><00:03:24.720><c> line</c><00:03:24.959><c> is</c><00:03:25.200><c> perfectly</c><00:03:25.599><c> flat.</c>
+
+00:03:27.350 --> 00:03:27.360 align:start position:0%
+the tangent line is perfectly flat.
+ 
+
+00:03:27.360 --> 00:03:28.949 align:start position:0%
+the tangent line is perfectly flat.
+On<00:03:27.599><c> the</c><00:03:27.760><c> other</c><00:03:27.840><c> hand,</c><00:03:28.080><c> when</c><00:03:28.319><c> you</c><00:03:28.400><c> work</c><00:03:28.640><c> out</c><00:03:28.720><c> the</c>
+
+00:03:28.949 --> 00:03:28.959 align:start position:0%
+On the other hand, when you work out the
+ 
+
+00:03:28.959 --> 00:03:32.309 align:start position:0%
+On the other hand, when you work out the
+derivative<00:03:29.360><c> of</c><00:03:29.599><c> our</c><00:03:29.840><c> quadratic,</c><00:03:30.720><c> you</c><00:03:30.959><c> get</c><00:03:31.599><c> c1</c>
+
+00:03:32.309 --> 00:03:32.319 align:start position:0%
+derivative of our quadratic, you get c1
+ 
+
+00:03:32.319 --> 00:03:37.830 align:start position:0%
+derivative of our quadratic, you get c1
++<00:03:32.720><c> 2</c><00:03:33.040><c> *</c><00:03:33.280><c> c2</c><00:03:33.840><c> *</c><00:03:34.080><c> x.</c><00:03:35.280><c> At</c><00:03:35.519><c> x=</c><00:03:36.159><c> 0,</c><00:03:36.959><c> this</c><00:03:37.200><c> just</c><00:03:37.360><c> equals</c>
+
+00:03:37.830 --> 00:03:37.840 align:start position:0%
++ 2 * c2 * x. At x= 0, this just equals
+ 
+
+00:03:37.840 --> 00:03:40.630 align:start position:0%
++ 2 * c2 * x. At x= 0, this just equals
+whatever<00:03:38.239><c> we</c><00:03:38.480><c> choose</c><00:03:38.720><c> for</c><00:03:38.959><c> c1.</c><00:03:40.159><c> So</c><00:03:40.400><c> this</c>
+
+00:03:40.630 --> 00:03:40.640 align:start position:0%
+whatever we choose for c1. So this
+ 
+
+00:03:40.640 --> 00:03:42.949 align:start position:0%
+whatever we choose for c1. So this
+constant<00:03:41.040><c> c1</c><00:03:41.680><c> has</c><00:03:41.920><c> complete</c><00:03:42.319><c> control</c><00:03:42.640><c> over</c>
+
+00:03:42.949 --> 00:03:42.959 align:start position:0%
+constant c1 has complete control over
+ 
+
+00:03:42.959 --> 00:03:45.110 align:start position:0%
+constant c1 has complete control over
+the<00:03:43.200><c> derivative</c><00:03:43.680><c> of</c><00:03:44.000><c> our</c><00:03:44.159><c> approximation</c>
+
+00:03:45.110 --> 00:03:45.120 align:start position:0%
+the derivative of our approximation
+ 
+
+00:03:45.120 --> 00:03:47.030 align:start position:0%
+the derivative of our approximation
+around<00:03:45.519><c> x=0.</c>
+
+00:03:47.030 --> 00:03:47.040 align:start position:0%
+around x=0.
+ 
+
+00:03:47.040 --> 00:03:48.869 align:start position:0%
+around x=0.
+Setting<00:03:47.360><c> it</c><00:03:47.519><c> equal</c><00:03:47.760><c> to</c><00:03:47.840><c> zero</c><00:03:48.319><c> ensures</c><00:03:48.720><c> that</c>
+
+00:03:48.869 --> 00:03:48.879 align:start position:0%
+Setting it equal to zero ensures that
+ 
+
+00:03:48.879 --> 00:03:51.030 align:start position:0%
+Setting it equal to zero ensures that
+our<00:03:49.120><c> approximation</c><00:03:49.920><c> also</c><00:03:50.400><c> has</c><00:03:50.560><c> a</c><00:03:50.799><c> flat</c>
+
+00:03:51.030 --> 00:03:51.040 align:start position:0%
+our approximation also has a flat
+ 
+
+00:03:51.040 --> 00:03:53.589 align:start position:0%
+our approximation also has a flat
+tangent<00:03:51.440><c> line</c><00:03:51.680><c> at</c><00:03:51.920><c> this</c><00:03:52.080><c> point.</c><00:03:53.200><c> And</c><00:03:53.360><c> this</c>
+
+00:03:53.589 --> 00:03:53.599 align:start position:0%
+tangent line at this point. And this
+ 
+
+00:03:53.599 --> 00:03:56.309 align:start position:0%
+tangent line at this point. And this
+leaves<00:03:53.840><c> us</c><00:03:54.000><c> free</c><00:03:54.239><c> to</c><00:03:54.480><c> change</c><00:03:54.879><c> C2.</c><00:03:55.920><c> But</c><00:03:56.080><c> the</c>
+
+00:03:56.309 --> 00:03:56.319 align:start position:0%
+leaves us free to change C2. But the
+ 
+
+00:03:56.319 --> 00:03:58.390 align:start position:0%
+leaves us free to change C2. But the
+value<00:03:56.640><c> and</c><00:03:56.879><c> the</c><00:03:57.040><c> slope</c><00:03:57.280><c> of</c><00:03:57.439><c> our</c><00:03:57.599><c> polomial</c><00:03:58.159><c> at</c>
+
+00:03:58.390 --> 00:03:58.400 align:start position:0%
+value and the slope of our polomial at
+ 
+
+00:03:58.400 --> 00:04:01.589 align:start position:0%
+value and the slope of our polomial at
+x=0<00:03:59.360><c> are</c><00:03:59.680><c> locked</c><00:04:00.000><c> in</c><00:04:00.239><c> place</c><00:04:00.560><c> to</c><00:04:00.799><c> match</c><00:04:01.120><c> that</c><00:04:01.360><c> of</c>
+
+00:04:01.589 --> 00:04:01.599 align:start position:0%
+x=0 are locked in place to match that of
+ 
+
+00:04:01.599 --> 00:04:04.229 align:start position:0%
+x=0 are locked in place to match that of
+cosine.
+
+00:04:04.229 --> 00:04:04.239 align:start position:0%
+cosine.
+ 
+
+00:04:04.239 --> 00:04:06.149 align:start position:0%
+cosine.
+The<00:04:04.480><c> final</c><00:04:04.720><c> thing</c><00:04:04.879><c> to</c><00:04:05.120><c> take</c><00:04:05.280><c> advantage</c><00:04:05.599><c> of</c><00:04:05.920><c> is</c>
+
+00:04:06.149 --> 00:04:06.159 align:start position:0%
+The final thing to take advantage of is
+ 
+
+00:04:06.159 --> 00:04:08.309 align:start position:0%
+The final thing to take advantage of is
+the<00:04:06.400><c> fact</c><00:04:06.480><c> that</c><00:04:06.640><c> the</c><00:04:06.799><c> cosine</c><00:04:07.280><c> graph</c><00:04:07.680><c> curves</c>
+
+00:04:08.309 --> 00:04:08.319 align:start position:0%
+the fact that the cosine graph curves
+ 
+
+00:04:08.319 --> 00:04:11.670 align:start position:0%
+the fact that the cosine graph curves
+downward<00:04:09.040><c> above</c><00:04:09.439><c> x=</c><00:04:10.000><c> 0.</c><00:04:10.640><c> It</c><00:04:10.879><c> has</c><00:04:10.959><c> a</c><00:04:11.200><c> negative</c>
+
+00:04:11.670 --> 00:04:11.680 align:start position:0%
+downward above x= 0. It has a negative
+ 
+
+00:04:11.680 --> 00:04:14.229 align:start position:0%
+downward above x= 0. It has a negative
+second<00:04:12.080><c> derivative.</c><00:04:13.280><c> Or</c><00:04:13.519><c> in</c><00:04:13.680><c> other</c><00:04:13.840><c> words,</c>
+
+00:04:14.229 --> 00:04:14.239 align:start position:0%
+second derivative. Or in other words,
+ 
+
+00:04:14.239 --> 00:04:15.910 align:start position:0%
+second derivative. Or in other words,
+even<00:04:14.400><c> though</c><00:04:14.560><c> the</c><00:04:14.799><c> rate</c><00:04:14.959><c> of</c><00:04:15.120><c> change</c><00:04:15.360><c> is</c><00:04:15.519><c> zero</c>
+
+00:04:15.910 --> 00:04:15.920 align:start position:0%
+even though the rate of change is zero
+ 
+
+00:04:15.920 --> 00:04:18.550 align:start position:0%
+even though the rate of change is zero
+at<00:04:16.160><c> that</c><00:04:16.320><c> point,</c><00:04:16.959><c> the</c><00:04:17.199><c> rate</c><00:04:17.359><c> of</c><00:04:17.519><c> change</c><00:04:17.919><c> itself</c>
+
+00:04:18.550 --> 00:04:18.560 align:start position:0%
+at that point, the rate of change itself
+ 
+
+00:04:18.560 --> 00:04:21.509 align:start position:0%
+at that point, the rate of change itself
+is<00:04:18.880><c> decreasing</c><00:04:19.680><c> around</c><00:04:20.000><c> that</c><00:04:20.320><c> point.</c>
+
+00:04:21.509 --> 00:04:21.519 align:start position:0%
+is decreasing around that point.
+ 
+
+00:04:21.519 --> 00:04:23.670 align:start position:0%
+is decreasing around that point.
+Specifically,<00:04:22.320><c> since</c><00:04:22.560><c> its</c><00:04:22.880><c> derivative</c><00:04:23.440><c> is</c>
+
+00:04:23.670 --> 00:04:23.680 align:start position:0%
+Specifically, since its derivative is
+ 
+
+00:04:23.680 --> 00:04:26.390 align:start position:0%
+Specifically, since its derivative is
+negative<00:04:24.080><c> sin</c><00:04:24.320><c> of</c><00:04:24.479><c> x,</c><00:04:25.120><c> its</c><00:04:25.440><c> second</c><00:04:25.759><c> derivative</c>
+
+00:04:26.390 --> 00:04:26.400 align:start position:0%
+negative sin of x, its second derivative
+ 
+
+00:04:26.400 --> 00:04:31.270 align:start position:0%
+negative sin of x, its second derivative
+is<00:04:27.120><c> cosine</c><00:04:27.600><c> of</c><00:04:27.840><c> x</c><00:04:28.479><c> and</c><00:04:28.639><c> at</c><00:04:28.880><c> x=</c><00:04:29.360><c> 0,</c><00:04:30.240><c> that</c><00:04:30.479><c> equals</c>
+
+00:04:31.270 --> 00:04:31.280 align:start position:0%
+is cosine of x and at x= 0, that equals
+ 
+
+00:04:31.280 --> 00:04:32.950 align:start position:0%
+is cosine of x and at x= 0, that equals
+-1.
+
+00:04:32.950 --> 00:04:32.960 align:start position:0%
+-1.
+ 
+
+00:04:32.960 --> 00:04:34.550 align:start position:0%
+-1.
+Now,<00:04:33.120><c> in</c><00:04:33.360><c> the</c><00:04:33.440><c> same</c><00:04:33.600><c> way</c><00:04:33.680><c> that</c><00:04:33.919><c> we</c><00:04:34.080><c> wanted</c><00:04:34.320><c> the</c>
+
+00:04:34.550 --> 00:04:34.560 align:start position:0%
+Now, in the same way that we wanted the
+ 
+
+00:04:34.560 --> 00:04:36.629 align:start position:0%
+Now, in the same way that we wanted the
+derivative<00:04:34.960><c> of</c><00:04:35.120><c> our</c><00:04:35.360><c> approximation</c><00:04:36.080><c> to</c><00:04:36.400><c> match</c>
+
+00:04:36.629 --> 00:04:36.639 align:start position:0%
+derivative of our approximation to match
+ 
+
+00:04:36.639 --> 00:04:38.870 align:start position:0%
+derivative of our approximation to match
+that<00:04:36.800><c> of</c><00:04:36.960><c> the</c><00:04:37.120><c> cosine</c><00:04:37.840><c> so</c><00:04:38.000><c> that</c><00:04:38.160><c> their</c><00:04:38.479><c> values</c>
+
+00:04:38.870 --> 00:04:38.880 align:start position:0%
+that of the cosine so that their values
+ 
+
+00:04:38.880 --> 00:04:41.350 align:start position:0%
+that of the cosine so that their values
+wouldn't<00:04:39.120><c> drift</c><00:04:39.360><c> apart</c><00:04:39.680><c> needlessly</c><00:04:40.240><c> quickly,</c>
+
+00:04:41.350 --> 00:04:41.360 align:start position:0%
+wouldn't drift apart needlessly quickly,
+ 
+
+00:04:41.360 --> 00:04:42.710 align:start position:0%
+wouldn't drift apart needlessly quickly,
+making<00:04:41.680><c> sure</c><00:04:41.840><c> that</c><00:04:42.080><c> their</c><00:04:42.400><c> second</c>
+
+00:04:42.710 --> 00:04:42.720 align:start position:0%
+making sure that their second
+ 
+
+00:04:42.720 --> 00:04:44.950 align:start position:0%
+making sure that their second
+derivatives<00:04:43.360><c> match</c><00:04:43.919><c> will</c><00:04:44.240><c> ensure</c><00:04:44.479><c> that</c><00:04:44.639><c> they</c>
+
+00:04:44.950 --> 00:04:44.960 align:start position:0%
+derivatives match will ensure that they
+ 
+
+00:04:44.960 --> 00:04:47.670 align:start position:0%
+derivatives match will ensure that they
+curve<00:04:45.440><c> at</c><00:04:45.759><c> the</c><00:04:46.000><c> same</c><00:04:46.160><c> rate,</c><00:04:46.960><c> that</c><00:04:47.199><c> the</c><00:04:47.440><c> slope</c>
+
+00:04:47.670 --> 00:04:47.680 align:start position:0%
+curve at the same rate, that the slope
+ 
+
+00:04:47.680 --> 00:04:49.909 align:start position:0%
+curve at the same rate, that the slope
+of<00:04:47.919><c> our</c><00:04:48.080><c> polomial</c><00:04:48.880><c> doesn't</c><00:04:49.199><c> drift</c><00:04:49.520><c> away</c><00:04:49.759><c> from</c>
+
+00:04:49.909 --> 00:04:49.919 align:start position:0%
+of our polomial doesn't drift away from
+ 
+
+00:04:49.919 --> 00:04:52.310 align:start position:0%
+of our polomial doesn't drift away from
+the<00:04:50.240><c> slope</c><00:04:50.479><c> of</c><00:04:50.720><c> cosine</c><00:04:51.280><c> x</c><00:04:51.600><c> any</c><00:04:51.840><c> more</c><00:04:52.000><c> quickly</c>
+
+00:04:52.310 --> 00:04:52.320 align:start position:0%
+the slope of cosine x any more quickly
+ 
+
+00:04:52.320 --> 00:04:54.390 align:start position:0%
+the slope of cosine x any more quickly
+than<00:04:52.479><c> it</c><00:04:52.720><c> needs</c><00:04:52.880><c> to.</c>
+
+00:04:54.390 --> 00:04:54.400 align:start position:0%
+than it needs to.
+ 
+
+00:04:54.400 --> 00:04:55.990 align:start position:0%
+than it needs to.
+pulling<00:04:54.639><c> up</c><00:04:54.800><c> the</c><00:04:55.040><c> same</c><00:04:55.199><c> derivative</c><00:04:55.600><c> we</c><00:04:55.840><c> had</c>
+
+00:04:55.990 --> 00:04:56.000 align:start position:0%
+pulling up the same derivative we had
+ 
+
+00:04:56.000 --> 00:04:58.790 align:start position:0%
+pulling up the same derivative we had
+before<00:04:56.400><c> and</c><00:04:56.720><c> then</c><00:04:56.880><c> taking</c><00:04:57.280><c> its</c><00:04:57.680><c> derivative,</c>
+
+00:04:58.790 --> 00:04:58.800 align:start position:0%
+before and then taking its derivative,
+ 
+
+00:04:58.800 --> 00:05:00.629 align:start position:0%
+before and then taking its derivative,
+we<00:04:59.040><c> see</c><00:04:59.120><c> that</c><00:04:59.360><c> the</c><00:04:59.600><c> second</c><00:04:59.919><c> derivative</c><00:05:00.400><c> of</c>
+
+00:05:00.629 --> 00:05:00.639 align:start position:0%
+we see that the second derivative of
+ 
+
+00:05:00.639 --> 00:05:05.270 align:start position:0%
+we see that the second derivative of
+this<00:05:00.880><c> polomial</c><00:05:01.840><c> is</c><00:05:02.160><c> exactly</c><00:05:02.960><c> 2</c><00:05:03.360><c> *</c><00:05:03.600><c> c2.</c><00:05:04.880><c> So</c><00:05:05.040><c> to</c>
+
+00:05:05.270 --> 00:05:05.280 align:start position:0%
+this polomial is exactly 2 * c2. So to
+ 
+
+00:05:05.280 --> 00:05:06.950 align:start position:0%
+this polomial is exactly 2 * c2. So to
+make<00:05:05.360><c> sure</c><00:05:05.600><c> that</c><00:05:05.840><c> this</c><00:05:06.160><c> second</c><00:05:06.400><c> derivative</c>
+
+00:05:06.950 --> 00:05:06.960 align:start position:0%
+make sure that this second derivative
+ 
+
+00:05:06.960 --> 00:05:11.909 align:start position:0%
+make sure that this second derivative
+also<00:05:07.280><c> equals</c><00:05:07.840><c> -1</c><00:05:08.479><c> at</c><00:05:08.720><c> x=</c><00:05:09.360><c> 0,</c><00:05:10.240><c> 2</c><00:05:10.560><c> *</c><00:05:10.720><c> c2</c><00:05:11.280><c> has</c><00:05:11.520><c> to</c><00:05:11.680><c> be</c>
+
+00:05:11.909 --> 00:05:11.919 align:start position:0%
+also equals -1 at x= 0, 2 * c2 has to be
+ 
+
+00:05:11.919 --> 00:05:16.629 align:start position:0%
+also equals -1 at x= 0, 2 * c2 has to be
+-1,<00:05:12.960><c> meaning</c><00:05:13.280><c> c2</c><00:05:13.680><c> itself</c><00:05:14.400><c> should</c><00:05:14.639><c> be</c><00:05:14.880><c> -2.</c>
+
+00:05:16.629 --> 00:05:16.639 align:start position:0%
+-1, meaning c2 itself should be -2.
+ 
+
+00:05:16.639 --> 00:05:19.510 align:start position:0%
+-1, meaning c2 itself should be -2.
+And<00:05:16.800><c> this</c><00:05:17.039><c> gives</c><00:05:17.199><c> us</c><00:05:17.360><c> the</c><00:05:17.520><c> approximation</c><00:05:18.479><c> 1</c><00:05:19.120><c> +</c>
+
+00:05:19.510 --> 00:05:19.520 align:start position:0%
+And this gives us the approximation 1 +
+ 
+
+00:05:19.520 --> 00:05:24.070 align:start position:0%
+And this gives us the approximation 1 +
+0x<00:05:20.560><c> -</c><00:05:21.280><c> 12</c><00:05:21.520><c> x^2.</c><00:05:22.960><c> And</c><00:05:23.199><c> to</c><00:05:23.360><c> get</c><00:05:23.440><c> a</c><00:05:23.600><c> feel</c><00:05:23.759><c> for</c><00:05:23.919><c> how</c>
+
+00:05:24.070 --> 00:05:24.080 align:start position:0%
+0x - 12 x^2. And to get a feel for how
+ 
+
+00:05:24.080 --> 00:05:26.550 align:start position:0%
+0x - 12 x^2. And to get a feel for how
+good<00:05:24.240><c> it</c><00:05:24.479><c> is,</c><00:05:24.880><c> if</c><00:05:25.120><c> you</c><00:05:25.199><c> estimate</c><00:05:25.759><c> say</c><00:05:26.080><c> cosine</c>
+
+00:05:26.550 --> 00:05:26.560 align:start position:0%
+good it is, if you estimate say cosine
+ 
+
+00:05:26.560 --> 00:05:29.590 align:start position:0%
+good it is, if you estimate say cosine
+of<00:05:26.720><c> 0.1</c><00:05:27.840><c> using</c><00:05:28.080><c> this</c><00:05:28.320><c> polomial,</c><00:05:29.360><c> you'd</c>
+
+00:05:29.590 --> 00:05:29.600 align:start position:0%
+of 0.1 using this polomial, you'd
+ 
+
+00:05:29.600 --> 00:05:32.710 align:start position:0%
+of 0.1 using this polomial, you'd
+estimate<00:05:30.000><c> it</c><00:05:30.160><c> to</c><00:05:30.320><c> be</c><00:05:30.639><c> 0.995.</c>
+
+00:05:32.710 --> 00:05:32.720 align:start position:0%
+estimate it to be 0.995.
+ 
+
+00:05:32.720 --> 00:05:35.110 align:start position:0%
+estimate it to be 0.995.
+And<00:05:33.039><c> this</c><00:05:33.520><c> is</c><00:05:33.680><c> the</c><00:05:33.919><c> true</c><00:05:34.160><c> value</c><00:05:34.400><c> of</c><00:05:34.560><c> cosine</c><00:05:34.960><c> of</c>
+
+00:05:35.110 --> 00:05:35.120 align:start position:0%
+And this is the true value of cosine of
+ 
+
+00:05:35.120 --> 00:05:36.629 align:start position:0%
+And this is the true value of cosine of
+0.1.
+
+00:05:36.629 --> 00:05:36.639 align:start position:0%
+0.1.
+ 
+
+00:05:36.639 --> 00:05:40.310 align:start position:0%
+0.1.
+It's<00:05:36.960><c> a</c><00:05:37.199><c> really</c><00:05:37.520><c> good</c><00:05:37.759><c> approximation.</c>
+
+00:05:40.310 --> 00:05:40.320 align:start position:0%
+It's a really good approximation.
+ 
+
+00:05:40.320 --> 00:05:42.230 align:start position:0%
+It's a really good approximation.
+Take<00:05:40.479><c> a</c><00:05:40.720><c> moment</c><00:05:40.880><c> to</c><00:05:41.199><c> reflect</c><00:05:41.600><c> on</c><00:05:41.759><c> what</c><00:05:42.000><c> just</c>
+
+00:05:42.230 --> 00:05:42.240 align:start position:0%
+Take a moment to reflect on what just
+ 
+
+00:05:42.240 --> 00:05:44.070 align:start position:0%
+Take a moment to reflect on what just
+happened.<00:05:42.880><c> You</c><00:05:43.120><c> had</c><00:05:43.360><c> three</c><00:05:43.680><c> degrees</c><00:05:43.919><c> of</c>
+
+00:05:44.070 --> 00:05:44.080 align:start position:0%
+happened. You had three degrees of
+ 
+
+00:05:44.080 --> 00:05:45.430 align:start position:0%
+happened. You had three degrees of
+freedom<00:05:44.479><c> with</c><00:05:44.720><c> this</c><00:05:44.880><c> quadratic</c>
+
+00:05:45.430 --> 00:05:45.440 align:start position:0%
+freedom with this quadratic
+ 
+
+00:05:45.440 --> 00:05:48.150 align:start position:0%
+freedom with this quadratic
+approximation.<00:05:46.479><c> The</c><00:05:46.720><c> constants</c><00:05:47.199><c> C</c><00:05:47.440><c> 0,</c><00:05:47.759><c> C1,</c>
+
+00:05:48.150 --> 00:05:48.160 align:start position:0%
+approximation. The constants C 0, C1,
+ 
+
+00:05:48.160 --> 00:05:51.430 align:start position:0%
+approximation. The constants C 0, C1,
+and<00:05:48.320><c> C2.</c><00:05:49.520><c> C</c><00:05:49.680><c> 0</c><00:05:50.160><c> was</c><00:05:50.479><c> responsible</c><00:05:50.960><c> for</c><00:05:51.199><c> making</c>
+
+00:05:51.430 --> 00:05:51.440 align:start position:0%
+and C2. C 0 was responsible for making
+ 
+
+00:05:51.440 --> 00:05:52.629 align:start position:0%
+and C2. C 0 was responsible for making
+sure<00:05:51.520><c> that</c><00:05:51.759><c> the</c><00:05:52.000><c> output</c><00:05:52.320><c> of</c><00:05:52.479><c> the</c>
+
+00:05:52.629 --> 00:05:52.639 align:start position:0%
+sure that the output of the
+ 
+
+00:05:52.639 --> 00:05:55.430 align:start position:0%
+sure that the output of the
+approximation<00:05:53.840><c> matches</c><00:05:54.240><c> that</c><00:05:54.479><c> of</c><00:05:54.639><c> cosine</c><00:05:55.199><c> X</c>
+
+00:05:55.430 --> 00:05:55.440 align:start position:0%
+approximation matches that of cosine X
+ 
+
+00:05:55.440 --> 00:05:58.870 align:start position:0%
+approximation matches that of cosine X
+at<00:05:55.680><c> X=</c><00:05:56.240><c> 0.</c><00:05:57.120><c> C1</c><00:05:57.759><c> was</c><00:05:58.000><c> in</c><00:05:58.160><c> charge</c><00:05:58.320><c> of</c><00:05:58.560><c> making</c><00:05:58.720><c> sure</c>
+
+00:05:58.870 --> 00:05:58.880 align:start position:0%
+at X= 0. C1 was in charge of making sure
+ 
+
+00:05:58.880 --> 00:06:01.029 align:start position:0%
+at X= 0. C1 was in charge of making sure
+that<00:05:59.039><c> the</c><00:05:59.280><c> derivatives</c><00:06:00.000><c> match</c><00:06:00.400><c> at</c><00:06:00.720><c> that</c>
+
+00:06:01.029 --> 00:06:01.039 align:start position:0%
+that the derivatives match at that
+ 
+
+00:06:01.039 --> 00:06:04.070 align:start position:0%
+that the derivatives match at that
+point.
+
+00:06:04.070 --> 00:06:04.080 align:start position:0%
+ 
+ 
+
+00:06:04.080 --> 00:06:06.309 align:start position:0%
+ 
+And<00:06:04.319><c> C2</c><00:06:04.960><c> was</c><00:06:05.280><c> responsible</c><00:06:05.680><c> for</c><00:06:05.919><c> making</c><00:06:06.160><c> sure</c>
+
+00:06:06.309 --> 00:06:06.319 align:start position:0%
+And C2 was responsible for making sure
+ 
+
+00:06:06.319 --> 00:06:09.270 align:start position:0%
+And C2 was responsible for making sure
+that<00:06:06.479><c> the</c><00:06:06.720><c> second</c><00:06:07.039><c> derivatives</c><00:06:07.680><c> match</c><00:06:07.919><c> up.</c>
+
+00:06:09.270 --> 00:06:09.280 align:start position:0%
+that the second derivatives match up.
+ 
+
+00:06:09.280 --> 00:06:10.790 align:start position:0%
+that the second derivatives match up.
+This<00:06:09.520><c> ensures</c><00:06:09.919><c> that</c><00:06:10.080><c> the</c><00:06:10.319><c> way</c><00:06:10.479><c> your</c>
+
+00:06:10.790 --> 00:06:10.800 align:start position:0%
+This ensures that the way your
+ 
+
+00:06:10.800 --> 00:06:13.189 align:start position:0%
+This ensures that the way your
+approximation<00:06:11.600><c> changes</c><00:06:12.240><c> as</c><00:06:12.560><c> you</c><00:06:12.720><c> move</c><00:06:12.960><c> away</c>
+
+00:06:13.189 --> 00:06:13.199 align:start position:0%
+approximation changes as you move away
+ 
+
+00:06:13.199 --> 00:06:15.830 align:start position:0%
+approximation changes as you move away
+from<00:06:13.440><c> xals</c><00:06:14.080><c> 0</c><00:06:14.639><c> and</c><00:06:14.880><c> the</c><00:06:15.039><c> way</c><00:06:15.120><c> that</c><00:06:15.280><c> the</c><00:06:15.520><c> rate</c><00:06:15.680><c> of</c>
+
+00:06:15.830 --> 00:06:15.840 align:start position:0%
+from xals 0 and the way that the rate of
+ 
+
+00:06:15.840 --> 00:06:18.950 align:start position:0%
+from xals 0 and the way that the rate of
+change<00:06:16.160><c> itself</c><00:06:16.800><c> changes</c><00:06:17.759><c> is</c><00:06:18.080><c> as</c><00:06:18.319><c> similar</c><00:06:18.720><c> as</c>
+
+00:06:18.950 --> 00:06:18.960 align:start position:0%
+change itself changes is as similar as
+ 
+
+00:06:18.960 --> 00:06:21.270 align:start position:0%
+change itself changes is as similar as
+possible<00:06:19.360><c> to</c><00:06:19.600><c> the</c><00:06:19.759><c> behavior</c><00:06:20.080><c> of</c><00:06:20.240><c> cosine</c><00:06:20.720><c> x</c>
+
+00:06:21.270 --> 00:06:21.280 align:start position:0%
+possible to the behavior of cosine x
+ 
+
+00:06:21.280 --> 00:06:22.790 align:start position:0%
+possible to the behavior of cosine x
+given<00:06:21.600><c> the</c><00:06:21.759><c> amount</c><00:06:21.919><c> of</c><00:06:22.160><c> control</c><00:06:22.400><c> that</c><00:06:22.639><c> you</c>
+
+00:06:22.790 --> 00:06:22.800 align:start position:0%
+given the amount of control that you
+ 
+
+00:06:22.800 --> 00:06:25.590 align:start position:0%
+given the amount of control that you
+have.<00:06:24.240><c> You</c><00:06:24.479><c> could</c><00:06:24.720><c> give</c><00:06:24.880><c> yourself</c><00:06:25.280><c> more</c>
+
+00:06:25.590 --> 00:06:25.600 align:start position:0%
+have. You could give yourself more
+ 
+
+00:06:25.600 --> 00:06:27.590 align:start position:0%
+have. You could give yourself more
+control<00:06:26.000><c> by</c><00:06:26.240><c> allowing</c><00:06:26.639><c> more</c><00:06:26.960><c> terms</c><00:06:27.280><c> in</c><00:06:27.440><c> your</c>
+
+00:06:27.590 --> 00:06:27.600 align:start position:0%
+control by allowing more terms in your
+ 
+
+00:06:27.600 --> 00:06:29.749 align:start position:0%
+control by allowing more terms in your
+polomial<00:06:28.319><c> and</c><00:06:28.560><c> matching</c><00:06:29.039><c> higher</c><00:06:29.440><c> order</c>
+
+00:06:29.749 --> 00:06:29.759 align:start position:0%
+polomial and matching higher order
+ 
+
+00:06:29.759 --> 00:06:32.230 align:start position:0%
+polomial and matching higher order
+derivatives.<00:06:30.880><c> For</c><00:06:30.960><c> example,</c><00:06:31.680><c> let's</c><00:06:31.919><c> say</c><00:06:32.080><c> you</c>
+
+00:06:32.230 --> 00:06:32.240 align:start position:0%
+derivatives. For example, let's say you
+ 
+
+00:06:32.240 --> 00:06:35.270 align:start position:0%
+derivatives. For example, let's say you
+added<00:06:32.560><c> on</c><00:06:32.720><c> the</c><00:06:32.880><c> term</c><00:06:33.280><c> c3</c><00:06:33.919><c> *</c><00:06:34.080><c> x</c><00:06:34.400><c> cubed</c><00:06:34.800><c> for</c><00:06:35.039><c> some</c>
+
+00:06:35.270 --> 00:06:35.280 align:start position:0%
+added on the term c3 * x cubed for some
+ 
+
+00:06:35.280 --> 00:06:38.469 align:start position:0%
+added on the term c3 * x cubed for some
+constant<00:06:35.759><c> c3.</c><00:06:37.120><c> Well,</c><00:06:37.360><c> in</c><00:06:37.520><c> that</c><00:06:37.680><c> case,</c><00:06:38.160><c> if</c><00:06:38.319><c> you</c>
+
+00:06:38.469 --> 00:06:38.479 align:start position:0%
+constant c3. Well, in that case, if you
+ 
+
+00:06:38.479 --> 00:06:40.629 align:start position:0%
+constant c3. Well, in that case, if you
+take<00:06:38.639><c> the</c><00:06:38.960><c> third</c><00:06:39.280><c> derivative</c><00:06:39.840><c> of</c><00:06:40.080><c> a</c><00:06:40.240><c> cubic</c>
+
+00:06:40.629 --> 00:06:40.639 align:start position:0%
+take the third derivative of a cubic
+ 
+
+00:06:40.639 --> 00:06:43.110 align:start position:0%
+take the third derivative of a cubic
+polomial,<00:06:41.759><c> anything</c><00:06:42.080><c> that's</c><00:06:42.400><c> quadratic</c><00:06:42.960><c> or</c>
+
+00:06:43.110 --> 00:06:43.120 align:start position:0%
+polomial, anything that's quadratic or
+ 
+
+00:06:43.120 --> 00:06:46.150 align:start position:0%
+polomial, anything that's quadratic or
+smaller<00:06:43.600><c> goes</c><00:06:43.840><c> to</c><00:06:44.080><c> zero.</c><00:06:45.440><c> And</c><00:06:45.600><c> as</c><00:06:45.759><c> for</c><00:06:46.000><c> that</c>
+
+00:06:46.150 --> 00:06:46.160 align:start position:0%
+smaller goes to zero. And as for that
+ 
+
+00:06:46.160 --> 00:06:48.710 align:start position:0%
+smaller goes to zero. And as for that
+last<00:06:46.400><c> term,</c><00:06:47.120><c> after</c><00:06:47.600><c> three</c><00:06:47.840><c> iterations</c><00:06:48.400><c> of</c><00:06:48.479><c> the</c>
+
+00:06:48.710 --> 00:06:48.720 align:start position:0%
+last term, after three iterations of the
+ 
+
+00:06:48.720 --> 00:06:50.629 align:start position:0%
+last term, after three iterations of the
+power<00:06:48.960><c> rule,</c>
+
+00:06:50.629 --> 00:06:50.639 align:start position:0%
+power rule,
+ 
+
+00:06:50.639 --> 00:06:54.550 align:start position:0%
+power rule,
+it<00:06:50.880><c> looks</c><00:06:51.120><c> like</c><00:06:51.520><c> 1</c><00:06:51.919><c> *</c><00:06:52.160><c> 2</c><00:06:52.479><c> *</c><00:06:52.720><c> 3</c><00:06:53.120><c> *</c><00:06:53.680><c> whatever</c><00:06:54.080><c> c3</c>
+
+00:06:54.550 --> 00:06:54.560 align:start position:0%
+it looks like 1 * 2 * 3 * whatever c3
+ 
+
+00:06:54.560 --> 00:06:56.550 align:start position:0%
+it looks like 1 * 2 * 3 * whatever c3
+is.
+
+00:06:56.550 --> 00:06:56.560 align:start position:0%
+is.
+ 
+
+00:06:56.560 --> 00:06:58.309 align:start position:0%
+is.
+On<00:06:56.800><c> the</c><00:06:56.880><c> other</c><00:06:57.039><c> hand,</c><00:06:57.520><c> the</c><00:06:57.680><c> third</c><00:06:57.919><c> derivative</c>
+
+00:06:58.309 --> 00:06:58.319 align:start position:0%
+On the other hand, the third derivative
+ 
+
+00:06:58.319 --> 00:07:01.589 align:start position:0%
+On the other hand, the third derivative
+of<00:06:58.560><c> cosine</c><00:06:59.120><c> x</c><00:06:59.599><c> comes</c><00:06:59.840><c> out</c><00:07:00.000><c> to</c><00:07:00.240><c> sin</c><00:07:00.560><c> of</c><00:07:00.720><c> x,</c><00:07:01.280><c> which</c>
+
+00:07:01.589 --> 00:07:01.599 align:start position:0%
+of cosine x comes out to sin of x, which
+ 
+
+00:07:01.599 --> 00:07:04.790 align:start position:0%
+of cosine x comes out to sin of x, which
+equals<00:07:01.919><c> 0</c><00:07:02.240><c> at</c><00:07:02.479><c> xals</c><00:07:03.120><c> 0.</c><00:07:03.840><c> So</c><00:07:04.080><c> to</c><00:07:04.319><c> make</c><00:07:04.400><c> sure</c><00:07:04.560><c> that</c>
+
+00:07:04.790 --> 00:07:04.800 align:start position:0%
+equals 0 at xals 0. So to make sure that
+ 
+
+00:07:04.800 --> 00:07:06.870 align:start position:0%
+equals 0 at xals 0. So to make sure that
+the<00:07:05.039><c> third</c><00:07:05.280><c> derivatives</c><00:07:05.919><c> match,</c><00:07:06.720><c> the</c>
+
+00:07:06.870 --> 00:07:06.880 align:start position:0%
+the third derivatives match, the
+ 
+
+00:07:06.880 --> 00:07:10.309 align:start position:0%
+the third derivatives match, the
+constant<00:07:07.280><c> C3</c><00:07:08.080><c> should</c><00:07:08.319><c> be</c><00:07:08.479><c> zero.</c><00:07:09.759><c> Or</c><00:07:10.000><c> in</c><00:07:10.160><c> other</c>
+
+00:07:10.309 --> 00:07:10.319 align:start position:0%
+constant C3 should be zero. Or in other
+ 
+
+00:07:10.319 --> 00:07:14.070 align:start position:0%
+constant C3 should be zero. Or in other
+words,<00:07:10.880><c> not</c><00:07:11.199><c> only</c><00:07:11.520><c> is</c><00:07:11.840><c> 1</c><00:07:12.080><c> -</c><00:07:12.479><c> 1/2x^2</c><00:07:13.520><c> the</c><00:07:13.759><c> best</c>
+
+00:07:14.070 --> 00:07:14.080 align:start position:0%
+words, not only is 1 - 1/2x^2 the best
+ 
+
+00:07:14.080 --> 00:07:16.150 align:start position:0%
+words, not only is 1 - 1/2x^2 the best
+possible<00:07:14.560><c> quadratic</c><00:07:15.360><c> approximation</c><00:07:15.919><c> of</c>
+
+00:07:16.150 --> 00:07:16.160 align:start position:0%
+possible quadratic approximation of
+ 
+
+00:07:16.160 --> 00:07:18.469 align:start position:0%
+possible quadratic approximation of
+cosine,<00:07:17.120><c> it's</c><00:07:17.440><c> also</c><00:07:17.599><c> the</c><00:07:17.840><c> best</c><00:07:18.000><c> possible</c>
+
+00:07:18.469 --> 00:07:18.479 align:start position:0%
+cosine, it's also the best possible
+ 
+
+00:07:18.479 --> 00:07:21.510 align:start position:0%
+cosine, it's also the best possible
+cubic<00:07:18.960><c> approximation.</c>
+
+00:07:21.510 --> 00:07:21.520 align:start position:0%
+cubic approximation.
+ 
+
+00:07:21.520 --> 00:07:23.510 align:start position:0%
+cubic approximation.
+You<00:07:21.840><c> can</c><00:07:22.160><c> actually</c><00:07:22.479><c> make</c><00:07:22.639><c> an</c><00:07:22.880><c> improvement</c><00:07:23.280><c> by</c>
+
+00:07:23.510 --> 00:07:23.520 align:start position:0%
+You can actually make an improvement by
+ 
+
+00:07:23.520 --> 00:07:27.990 align:start position:0%
+You can actually make an improvement by
+adding<00:07:23.759><c> on</c><00:07:23.919><c> a</c><00:07:24.160><c> fourth</c><00:07:24.479><c> order</c><00:07:24.800><c> term</c><00:07:25.520><c> C4</c><00:07:26.160><c> *</c><00:07:26.400><c> x</c><00:07:26.880><c> 4.</c>
+
+00:07:27.990 --> 00:07:28.000 align:start position:0%
+adding on a fourth order term C4 * x 4.
+ 
+
+00:07:28.000 --> 00:07:29.990 align:start position:0%
+adding on a fourth order term C4 * x 4.
+The<00:07:28.240><c> fourth</c><00:07:28.560><c> derivative</c><00:07:28.960><c> of</c><00:07:29.120><c> cosine</c><00:07:29.759><c> is</c>
+
+00:07:29.990 --> 00:07:30.000 align:start position:0%
+The fourth derivative of cosine is
+ 
+
+00:07:30.000 --> 00:07:34.150 align:start position:0%
+The fourth derivative of cosine is
+actually<00:07:30.479><c> itself</c><00:07:31.360><c> which</c><00:07:31.599><c> equals</c><00:07:31.919><c> 1</c><00:07:32.319><c> at</c><00:07:32.560><c> x=</c><00:07:33.120><c> 0.</c>
+
+00:07:34.150 --> 00:07:34.160 align:start position:0%
+actually itself which equals 1 at x= 0.
+ 
+
+00:07:34.160 --> 00:07:35.830 align:start position:0%
+actually itself which equals 1 at x= 0.
+And<00:07:34.319><c> what's</c><00:07:34.560><c> the</c><00:07:34.800><c> fourth</c><00:07:35.039><c> derivative</c><00:07:35.440><c> of</c><00:07:35.599><c> our</c>
+
+00:07:35.830 --> 00:07:35.840 align:start position:0%
+And what's the fourth derivative of our
+ 
+
+00:07:35.840 --> 00:07:39.270 align:start position:0%
+And what's the fourth derivative of our
+polomial<00:07:36.560><c> with</c><00:07:36.800><c> this</c><00:07:37.039><c> new</c><00:07:37.199><c> term?</c><00:07:38.639><c> Well,</c><00:07:39.120><c> when</c>
+
+00:07:39.270 --> 00:07:39.280 align:start position:0%
+polomial with this new term? Well, when
+ 
+
+00:07:39.280 --> 00:07:41.029 align:start position:0%
+polomial with this new term? Well, when
+you<00:07:39.440><c> keep</c><00:07:39.680><c> applying</c><00:07:40.000><c> the</c><00:07:40.160><c> power</c><00:07:40.400><c> rule</c><00:07:40.800><c> over</c>
+
+00:07:41.029 --> 00:07:41.039 align:start position:0%
+you keep applying the power rule over
+ 
+
+00:07:41.039 --> 00:07:42.950 align:start position:0%
+you keep applying the power rule over
+and<00:07:41.199><c> over</c><00:07:41.759><c> with</c><00:07:42.000><c> those</c><00:07:42.240><c> exponents</c><00:07:42.720><c> all</c>
+
+00:07:42.950 --> 00:07:42.960 align:start position:0%
+and over with those exponents all
+ 
+
+00:07:42.960 --> 00:07:45.749 align:start position:0%
+and over with those exponents all
+hopping<00:07:43.280><c> down</c><00:07:43.520><c> in</c><00:07:43.680><c> front,</c><00:07:44.400><c> you</c><00:07:44.639><c> end</c><00:07:44.800><c> up</c><00:07:44.960><c> with</c><00:07:45.360><c> 1</c>
+
+00:07:45.749 --> 00:07:45.759 align:start position:0%
+hopping down in front, you end up with 1
+ 
+
+00:07:45.759 --> 00:07:51.670 align:start position:0%
+hopping down in front, you end up with 1
+*<00:07:45.919><c> 2</c><00:07:46.240><c> *</c><00:07:46.400><c> 3</c><00:07:46.720><c> *</c><00:07:46.960><c> 4</c><00:07:47.360><c> *</c><00:07:47.919><c> c4,</c><00:07:48.880><c> which</c><00:07:49.120><c> is</c><00:07:49.360><c> 24</c><00:07:50.000><c> *</c><00:07:50.240><c> c4.</c><00:07:51.520><c> So</c>
+
+00:07:51.670 --> 00:07:51.680 align:start position:0%
+* 2 * 3 * 4 * c4, which is 24 * c4. So
+ 
+
+00:07:51.680 --> 00:07:53.589 align:start position:0%
+* 2 * 3 * 4 * c4, which is 24 * c4. So
+if<00:07:51.919><c> we</c><00:07:52.080><c> want</c><00:07:52.160><c> this</c><00:07:52.400><c> to</c><00:07:52.639><c> match</c><00:07:53.039><c> the</c><00:07:53.280><c> fourth</c>
+
+00:07:53.589 --> 00:07:53.599 align:start position:0%
+if we want this to match the fourth
+ 
+
+00:07:53.599 --> 00:07:57.350 align:start position:0%
+if we want this to match the fourth
+derivative<00:07:54.000><c> of</c><00:07:54.240><c> cosine</c><00:07:54.720><c> x</c><00:07:55.280><c> which</c><00:07:55.520><c> is</c><00:07:55.680><c> 1</c><00:07:56.639><c> c4</c><00:07:57.199><c> has</c>
+
+00:07:57.350 --> 00:07:57.360 align:start position:0%
+derivative of cosine x which is 1 c4 has
+ 
+
+00:07:57.360 --> 00:08:02.629 align:start position:0%
+derivative of cosine x which is 1 c4 has
+to<00:07:57.520><c> be</c><00:07:57.840><c> 1</c><00:07:58.479><c> 24</c><00:07:59.759><c> and</c><00:07:59.919><c> indeed</c><00:08:00.400><c> the</c><00:08:00.639><c> polomial</c><00:08:01.599><c> 1</c><00:08:02.080><c> -</c>
+
+00:08:02.629 --> 00:08:02.639 align:start position:0%
+to be 1 24 and indeed the polomial 1 -
+ 
+
+00:08:02.639 --> 00:08:08.070 align:start position:0%
+to be 1 24 and indeed the polomial 1 -
+12<00:08:02.879><c> x^2</c><00:08:03.759><c> +</c><00:08:04.639><c> 124</c><00:08:05.280><c> *</c><00:08:05.440><c> x</c><00:08:06.000><c> 4</c><00:08:06.560><c> which</c><00:08:06.879><c> looks</c><00:08:07.120><c> like</c><00:08:07.360><c> this</c>
+
+00:08:08.070 --> 00:08:08.080 align:start position:0%
+12 x^2 + 124 * x 4 which looks like this
+ 
+
+00:08:08.080 --> 00:08:10.950 align:start position:0%
+12 x^2 + 124 * x 4 which looks like this
+is<00:08:08.400><c> a</c><00:08:08.720><c> very</c><00:08:09.199><c> close</c><00:08:09.520><c> approximation</c><00:08:10.160><c> for</c><00:08:10.400><c> cosine</c>
+
+00:08:10.950 --> 00:08:10.960 align:start position:0%
+is a very close approximation for cosine
+ 
+
+00:08:10.960 --> 00:08:14.950 align:start position:0%
+is a very close approximation for cosine
+x<00:08:11.599><c> around</c><00:08:12.080><c> x=</c><00:08:12.639><c> 0.</c><00:08:13.680><c> In</c><00:08:13.919><c> any</c><00:08:14.240><c> physics</c><00:08:14.639><c> problem</c>
+
+00:08:14.950 --> 00:08:14.960 align:start position:0%
+x around x= 0. In any physics problem
+ 
+
+00:08:14.960 --> 00:08:17.029 align:start position:0%
+x around x= 0. In any physics problem
+involving<00:08:15.360><c> the</c><00:08:15.599><c> cosine</c><00:08:16.000><c> of</c><00:08:16.160><c> a</c><00:08:16.319><c> small</c><00:08:16.560><c> angle,</c>
+
+00:08:17.029 --> 00:08:17.039 align:start position:0%
+involving the cosine of a small angle,
+ 
+
+00:08:17.039 --> 00:08:19.589 align:start position:0%
+involving the cosine of a small angle,
+for<00:08:17.120><c> example,</c><00:08:18.080><c> predictions</c><00:08:18.639><c> would</c><00:08:18.879><c> be</c><00:08:19.120><c> almost</c>
+
+00:08:19.589 --> 00:08:19.599 align:start position:0%
+for example, predictions would be almost
+ 
+
+00:08:19.599 --> 00:08:21.350 align:start position:0%
+for example, predictions would be almost
+unnoticeably<00:08:20.479><c> different</c><00:08:20.879><c> if</c><00:08:21.120><c> you</c>
+
+00:08:21.350 --> 00:08:21.360 align:start position:0%
+unnoticeably different if you
+ 
+
+00:08:21.360 --> 00:08:23.830 align:start position:0%
+unnoticeably different if you
+substituted<00:08:21.919><c> this</c><00:08:22.240><c> polomial</c><00:08:22.960><c> for</c><00:08:23.199><c> cosine</c><00:08:23.599><c> of</c>
+
+00:08:23.830 --> 00:08:23.840 align:start position:0%
+substituted this polomial for cosine of
+ 
+
+00:08:23.840 --> 00:08:26.150 align:start position:0%
+substituted this polomial for cosine of
+x.
+
+00:08:26.150 --> 00:08:26.160 align:start position:0%
+x.
+ 
+
+00:08:26.160 --> 00:08:28.230 align:start position:0%
+x.
+Now<00:08:26.479><c> take</c><00:08:26.639><c> a</c><00:08:26.800><c> step</c><00:08:26.960><c> back</c><00:08:27.199><c> and</c><00:08:27.520><c> notice</c><00:08:27.840><c> a</c><00:08:28.080><c> few</c>
+
+00:08:28.230 --> 00:08:28.240 align:start position:0%
+Now take a step back and notice a few
+ 
+
+00:08:28.240 --> 00:08:30.469 align:start position:0%
+Now take a step back and notice a few
+things<00:08:28.479><c> happening</c><00:08:28.800><c> with</c><00:08:29.039><c> this</c><00:08:29.280><c> process.</c>
+
+00:08:30.469 --> 00:08:30.479 align:start position:0%
+things happening with this process.
+ 
+
+00:08:30.479 --> 00:08:32.630 align:start position:0%
+things happening with this process.
+First<00:08:30.639><c> of</c><00:08:30.800><c> all,</c><00:08:31.199><c> factorial</c><00:08:31.840><c> terms</c><00:08:32.159><c> come</c><00:08:32.399><c> up</c>
+
+00:08:32.630 --> 00:08:32.640 align:start position:0%
+First of all, factorial terms come up
+ 
+
+00:08:32.640 --> 00:08:35.269 align:start position:0%
+First of all, factorial terms come up
+very<00:08:32.959><c> naturally</c><00:08:33.360><c> in</c><00:08:33.599><c> this</c><00:08:33.839><c> process.</c><00:08:34.959><c> When</c><00:08:35.200><c> you</c>
+
+00:08:35.269 --> 00:08:35.279 align:start position:0%
+very naturally in this process. When you
+ 
+
+00:08:35.279 --> 00:08:37.430 align:start position:0%
+very naturally in this process. When you
+take<00:08:35.599><c> n</c><00:08:35.919><c> successive</c><00:08:36.479><c> derivatives</c><00:08:37.039><c> of</c><00:08:37.279><c> the</c>
+
+00:08:37.430 --> 00:08:37.440 align:start position:0%
+take n successive derivatives of the
+ 
+
+00:08:37.440 --> 00:08:39.670 align:start position:0%
+take n successive derivatives of the
+function<00:08:37.839><c> x</c><00:08:38.159><c> to</c><00:08:38.240><c> the</c><00:08:38.399><c> n,</c><00:08:38.959><c> letting</c><00:08:39.200><c> the</c><00:08:39.440><c> power</c>
+
+00:08:39.670 --> 00:08:39.680 align:start position:0%
+function x to the n, letting the power
+ 
+
+00:08:39.680 --> 00:08:42.630 align:start position:0%
+function x to the n, letting the power
+rule<00:08:40.000><c> just</c><00:08:40.240><c> keep</c><00:08:40.479><c> cascading</c><00:08:41.039><c> on</c><00:08:41.360><c> down,</c><00:08:42.399><c> what</c>
+
+00:08:42.630 --> 00:08:42.640 align:start position:0%
+rule just keep cascading on down, what
+ 
+
+00:08:42.640 --> 00:08:46.550 align:start position:0%
+rule just keep cascading on down, what
+you'll<00:08:42.880><c> be</c><00:08:43.039><c> left</c><00:08:43.279><c> with</c><00:08:43.760><c> is</c><00:08:44.800><c> 1</c><00:08:45.200><c> *</c><00:08:45.360><c> 2</c><00:08:45.680><c> *</c><00:08:45.839><c> 3</c><00:08:46.160><c> on</c><00:08:46.399><c> and</c>
+
+00:08:46.550 --> 00:08:46.560 align:start position:0%
+you'll be left with is 1 * 2 * 3 on and
+ 
+
+00:08:46.560 --> 00:08:49.750 align:start position:0%
+you'll be left with is 1 * 2 * 3 on and
+on<00:08:46.640><c> and</c><00:08:46.800><c> on</c><00:08:47.040><c> up</c><00:08:47.279><c> to</c><00:08:47.360><c> whatever</c><00:08:47.760><c> n</c><00:08:48.080><c> is.</c><00:08:49.360><c> So</c><00:08:49.519><c> you</c>
+
+00:08:49.750 --> 00:08:49.760 align:start position:0%
+on and on up to whatever n is. So you
+ 
+
+00:08:49.760 --> 00:08:51.509 align:start position:0%
+on and on up to whatever n is. So you
+don't<00:08:49.920><c> simply</c><00:08:50.320><c> set</c><00:08:50.480><c> the</c><00:08:50.720><c> coefficients</c><00:08:51.279><c> of</c><00:08:51.360><c> the</c>
+
+00:08:51.509 --> 00:08:51.519 align:start position:0%
+don't simply set the coefficients of the
+ 
+
+00:08:51.519 --> 00:08:53.910 align:start position:0%
+don't simply set the coefficients of the
+polomial<00:08:52.480><c> equal</c><00:08:52.800><c> to</c><00:08:53.040><c> whatever</c><00:08:53.440><c> derivative</c>
+
+00:08:53.910 --> 00:08:53.920 align:start position:0%
+polomial equal to whatever derivative
+ 
+
+00:08:53.920 --> 00:08:56.150 align:start position:0%
+polomial equal to whatever derivative
+you<00:08:54.080><c> want.</c><00:08:54.720><c> You</c><00:08:54.959><c> have</c><00:08:55.120><c> to</c><00:08:55.279><c> divide</c><00:08:55.680><c> by</c><00:08:55.920><c> the</c>
+
+00:08:56.150 --> 00:08:56.160 align:start position:0%
+you want. You have to divide by the
+ 
+
+00:08:56.160 --> 00:08:58.230 align:start position:0%
+you want. You have to divide by the
+appropriate<00:08:56.560><c> factorial</c><00:08:57.200><c> to</c><00:08:57.440><c> cancel</c><00:08:57.760><c> out</c><00:08:57.920><c> this</c>
+
+00:08:58.230 --> 00:08:58.240 align:start position:0%
+appropriate factorial to cancel out this
+ 
+
+00:08:58.240 --> 00:09:01.190 align:start position:0%
+appropriate factorial to cancel out this
+effect.<00:08:59.440><c> For</c><00:08:59.519><c> example,</c><00:09:00.080><c> that</c><00:09:00.399><c> x</c><00:09:00.959><c> 4th</c>
+
+00:09:01.190 --> 00:09:01.200 align:start position:0%
+effect. For example, that x 4th
+ 
+
+00:09:01.200 --> 00:09:03.590 align:start position:0%
+effect. For example, that x 4th
+coefficient<00:09:02.160><c> was</c><00:09:02.399><c> the</c><00:09:02.640><c> fourth</c><00:09:03.040><c> derivative</c><00:09:03.440><c> of</c>
+
+00:09:03.590 --> 00:09:03.600 align:start position:0%
+coefficient was the fourth derivative of
+ 
+
+00:09:03.600 --> 00:09:09.430 align:start position:0%
+coefficient was the fourth derivative of
+cosine<00:09:04.480><c> 1,</c><00:09:05.120><c> but</c><00:09:05.519><c> divided</c><00:09:06.000><c> by</c><00:09:06.240><c> 4</c><00:09:06.480><c> factorial</c><00:09:07.440><c> 24.</c>
+
+00:09:09.430 --> 00:09:09.440 align:start position:0%
+cosine 1, but divided by 4 factorial 24.
+ 
+
+00:09:09.440 --> 00:09:11.110 align:start position:0%
+cosine 1, but divided by 4 factorial 24.
+The<00:09:09.680><c> second</c><00:09:09.920><c> thing</c><00:09:10.000><c> to</c><00:09:10.240><c> notice</c><00:09:10.560><c> is</c><00:09:10.720><c> that</c>
+
+00:09:11.110 --> 00:09:11.120 align:start position:0%
+The second thing to notice is that
+ 
+
+00:09:11.120 --> 00:09:15.509 align:start position:0%
+The second thing to notice is that
+adding<00:09:11.440><c> on</c><00:09:11.760><c> new</c><00:09:12.000><c> terms</c><00:09:12.640><c> like</c><00:09:12.880><c> this</c><00:09:13.440><c> c4</c><00:09:14.000><c> *</c><00:09:14.160><c> x</c><00:09:14.720><c> 4th</c>
+
+00:09:15.509 --> 00:09:15.519 align:start position:0%
+adding on new terms like this c4 * x 4th
+ 
+
+00:09:15.519 --> 00:09:17.430 align:start position:0%
+adding on new terms like this c4 * x 4th
+doesn't<00:09:15.920><c> mess</c><00:09:16.160><c> up</c><00:09:16.399><c> what</c><00:09:16.640><c> the</c><00:09:16.880><c> old</c><00:09:17.040><c> terms</c>
+
+00:09:17.430 --> 00:09:17.440 align:start position:0%
+doesn't mess up what the old terms
+ 
+
+00:09:17.440 --> 00:09:20.070 align:start position:0%
+doesn't mess up what the old terms
+should<00:09:17.600><c> be.</c><00:09:18.320><c> And</c><00:09:18.480><c> that's</c><00:09:18.720><c> really</c><00:09:18.959><c> important.</c>
+
+00:09:20.070 --> 00:09:20.080 align:start position:0%
+should be. And that's really important.
+ 
+
+00:09:20.080 --> 00:09:22.070 align:start position:0%
+should be. And that's really important.
+For<00:09:20.240><c> example,</c><00:09:20.640><c> the</c><00:09:21.040><c> second</c><00:09:21.360><c> derivative</c><00:09:21.839><c> of</c>
+
+00:09:22.070 --> 00:09:22.080 align:start position:0%
+For example, the second derivative of
+ 
+
+00:09:22.080 --> 00:09:25.670 align:start position:0%
+For example, the second derivative of
+this<00:09:22.240><c> polomial</c><00:09:23.040><c> at</c><00:09:23.200><c> x=</c><00:09:23.760><c> 0</c><00:09:24.560><c> is</c><00:09:24.800><c> still</c><00:09:25.120><c> equal</c><00:09:25.440><c> to</c>
+
+00:09:25.670 --> 00:09:25.680 align:start position:0%
+this polomial at x= 0 is still equal to
+ 
+
+00:09:25.680 --> 00:09:28.310 align:start position:0%
+this polomial at x= 0 is still equal to
+2<00:09:26.000><c> *</c><00:09:26.240><c> the</c><00:09:26.480><c> second</c><00:09:26.720><c> coefficient</c><00:09:27.760><c> even</c><00:09:28.080><c> after</c>
+
+00:09:28.310 --> 00:09:28.320 align:start position:0%
+2 * the second coefficient even after
+ 
+
+00:09:28.320 --> 00:09:31.110 align:start position:0%
+2 * the second coefficient even after
+you<00:09:28.560><c> introduce</c><00:09:29.040><c> higher</c><00:09:29.440><c> order</c><00:09:29.760><c> terms.</c><00:09:30.880><c> And</c>
+
+00:09:31.110 --> 00:09:31.120 align:start position:0%
+you introduce higher order terms. And
+ 
+
+00:09:31.120 --> 00:09:34.230 align:start position:0%
+you introduce higher order terms. And
+it's<00:09:31.360><c> because</c><00:09:31.680><c> we're</c><00:09:31.920><c> plugging</c><00:09:32.240><c> in</c><00:09:32.560><c> x=</c><00:09:33.200><c> 0.</c><00:09:34.000><c> So</c>
+
+00:09:34.230 --> 00:09:34.240 align:start position:0%
+it's because we're plugging in x= 0. So
+ 
+
+00:09:34.240 --> 00:09:35.990 align:start position:0%
+it's because we're plugging in x= 0. So
+the<00:09:34.399><c> second</c><00:09:34.720><c> derivative</c><00:09:35.120><c> of</c><00:09:35.440><c> any</c><00:09:35.680><c> higher</c>
+
+00:09:35.990 --> 00:09:36.000 align:start position:0%
+the second derivative of any higher
+ 
+
+00:09:36.000 --> 00:09:38.870 align:start position:0%
+the second derivative of any higher
+order<00:09:36.320><c> term</c><00:09:36.880><c> which</c><00:09:37.200><c> all</c><00:09:37.440><c> include</c><00:09:37.839><c> an</c><00:09:38.000><c> x</c><00:09:38.560><c> will</c>
+
+00:09:38.870 --> 00:09:38.880 align:start position:0%
+order term which all include an x will
+ 
+
+00:09:38.880 --> 00:09:41.670 align:start position:0%
+order term which all include an x will
+just<00:09:39.120><c> wash</c><00:09:39.519><c> away.</c><00:09:40.640><c> And</c><00:09:40.800><c> the</c><00:09:41.040><c> same</c><00:09:41.200><c> goes</c><00:09:41.440><c> for</c>
+
+00:09:41.670 --> 00:09:41.680 align:start position:0%
+just wash away. And the same goes for
+ 
+
+00:09:41.680 --> 00:09:44.070 align:start position:0%
+just wash away. And the same goes for
+any<00:09:41.920><c> other</c><00:09:42.160><c> derivative</c><00:09:43.120><c> which</c><00:09:43.360><c> is</c><00:09:43.519><c> why</c><00:09:43.760><c> each</c>
+
+00:09:44.070 --> 00:09:44.080 align:start position:0%
+any other derivative which is why each
+ 
+
+00:09:44.080 --> 00:09:47.509 align:start position:0%
+any other derivative which is why each
+derivative<00:09:44.640><c> of</c><00:09:44.800><c> a</c><00:09:44.959><c> polomial</c><00:09:45.760><c> at</c><00:09:46.000><c> x=0</c><00:09:47.200><c> is</c>
+
+00:09:47.509 --> 00:09:47.519 align:start position:0%
+derivative of a polomial at x=0 is
+ 
+
+00:09:47.519 --> 00:09:49.750 align:start position:0%
+derivative of a polomial at x=0 is
+controlled<00:09:47.839><c> by</c><00:09:48.160><c> one</c><00:09:48.560><c> and</c><00:09:48.880><c> only</c><00:09:49.200><c> one</c><00:09:49.440><c> of</c><00:09:49.519><c> the</c>
+
+00:09:49.750 --> 00:09:49.760 align:start position:0%
+controlled by one and only one of the
+ 
+
+00:09:49.760 --> 00:09:52.470 align:start position:0%
+controlled by one and only one of the
+coefficients.
+
+00:09:52.470 --> 00:09:52.480 align:start position:0%
+coefficients.
+ 
+
+00:09:52.480 --> 00:09:54.310 align:start position:0%
+coefficients.
+If<00:09:52.800><c> instead</c><00:09:53.120><c> you</c><00:09:53.360><c> were</c><00:09:53.519><c> approximating</c><00:09:54.080><c> near</c>
+
+00:09:54.310 --> 00:09:54.320 align:start position:0%
+If instead you were approximating near
+ 
+
+00:09:54.320 --> 00:09:57.110 align:start position:0%
+If instead you were approximating near
+an<00:09:54.480><c> input</c><00:09:54.880><c> other</c><00:09:55.120><c> than</c><00:09:55.360><c> zero</c><00:09:55.920><c> like</c><00:09:56.160><c> maybe</c><00:09:56.480><c> x=</c>
+
+00:09:57.110 --> 00:09:57.120 align:start position:0%
+an input other than zero like maybe x=
+ 
+
+00:09:57.120 --> 00:09:59.829 align:start position:0%
+an input other than zero like maybe x=
+pi<00:09:58.000><c> in</c><00:09:58.160><c> order</c><00:09:58.320><c> to</c><00:09:58.480><c> get</c><00:09:58.640><c> the</c><00:09:58.880><c> same</c><00:09:59.120><c> effect</c><00:09:59.680><c> you</c>
+
+00:09:59.829 --> 00:09:59.839 align:start position:0%
+pi in order to get the same effect you
+ 
+
+00:09:59.839 --> 00:10:01.350 align:start position:0%
+pi in order to get the same effect you
+would<00:10:00.000><c> have</c><00:10:00.080><c> to</c><00:10:00.160><c> write</c><00:10:00.399><c> your</c><00:10:00.560><c> polomial</c><00:10:01.200><c> in</c>
+
+00:10:01.350 --> 00:10:01.360 align:start position:0%
+would have to write your polomial in
+ 
+
+00:10:01.360 --> 00:10:04.470 align:start position:0%
+would have to write your polomial in
+terms<00:10:01.600><c> of</c><00:10:01.839><c> powers</c><00:10:02.240><c> of</c><00:10:02.480><c> x</c><00:10:02.720><c> -</c><00:10:03.120><c> pi</c><00:10:03.760><c> or</c><00:10:04.080><c> whatever</c>
+
+00:10:04.470 --> 00:10:04.480 align:start position:0%
+terms of powers of x - pi or whatever
+ 
+
+00:10:04.480 --> 00:10:06.949 align:start position:0%
+terms of powers of x - pi or whatever
+input<00:10:04.800><c> you're</c><00:10:05.040><c> looking</c><00:10:05.200><c> at.</c><00:10:06.320><c> This</c><00:10:06.560><c> makes</c><00:10:06.800><c> it</c>
+
+00:10:06.949 --> 00:10:06.959 align:start position:0%
+input you're looking at. This makes it
+ 
+
+00:10:06.959 --> 00:10:09.110 align:start position:0%
+input you're looking at. This makes it
+look<00:10:07.279><c> noticeably</c><00:10:07.839><c> more</c><00:10:08.080><c> complicated,</c><00:10:08.959><c> but</c>
+
+00:10:09.110 --> 00:10:09.120 align:start position:0%
+look noticeably more complicated, but
+ 
+
+00:10:09.120 --> 00:10:10.790 align:start position:0%
+look noticeably more complicated, but
+all<00:10:09.360><c> we're</c><00:10:09.600><c> doing</c><00:10:09.839><c> is</c><00:10:10.080><c> just</c><00:10:10.320><c> making</c><00:10:10.560><c> sure</c><00:10:10.640><c> that</c>
+
+00:10:10.790 --> 00:10:10.800 align:start position:0%
+all we're doing is just making sure that
+ 
+
+00:10:10.800 --> 00:10:13.269 align:start position:0%
+all we're doing is just making sure that
+the<00:10:11.040><c> point</c><00:10:11.279><c> pi</c><00:10:12.080><c> looks</c><00:10:12.320><c> and</c><00:10:12.640><c> behaves</c><00:10:13.040><c> like</c>
+
+00:10:13.269 --> 00:10:13.279 align:start position:0%
+the point pi looks and behaves like
+ 
+
+00:10:13.279 --> 00:10:16.710 align:start position:0%
+the point pi looks and behaves like
+zero.<00:10:14.160><c> So</c><00:10:14.240><c> that</c><00:10:14.480><c> plugging</c><00:10:14.800><c> in</c><00:10:15.120><c> x=</c><00:10:15.760><c> pi</c><00:10:16.399><c> is</c><00:10:16.640><c> going</c>
+
+00:10:16.710 --> 00:10:16.720 align:start position:0%
+zero. So that plugging in x= pi is going
+ 
+
+00:10:16.720 --> 00:10:18.790 align:start position:0%
+zero. So that plugging in x= pi is going
+to<00:10:16.880><c> result</c><00:10:17.120><c> in</c><00:10:17.279><c> a</c><00:10:17.519><c> lot</c><00:10:17.600><c> of</c><00:10:17.760><c> nice</c><00:10:18.160><c> cancellation</c>
+
+00:10:18.790 --> 00:10:18.800 align:start position:0%
+to result in a lot of nice cancellation
+ 
+
+00:10:18.800 --> 00:10:22.470 align:start position:0%
+to result in a lot of nice cancellation
+that<00:10:19.040><c> leaves</c><00:10:19.279><c> only</c><00:10:19.519><c> one</c><00:10:19.839><c> constant.</c>
+
+00:10:22.470 --> 00:10:22.480 align:start position:0%
+that leaves only one constant.
+ 
+
+00:10:22.480 --> 00:10:24.550 align:start position:0%
+that leaves only one constant.
+And<00:10:22.800><c> finally,</c><00:10:23.200><c> on</c><00:10:23.440><c> a</c><00:10:23.600><c> more</c><00:10:23.839><c> philosophical</c>
+
+00:10:24.550 --> 00:10:24.560 align:start position:0%
+And finally, on a more philosophical
+ 
+
+00:10:24.560 --> 00:10:26.710 align:start position:0%
+And finally, on a more philosophical
+level,<00:10:25.279><c> notice</c><00:10:25.600><c> how</c><00:10:25.760><c> what</c><00:10:26.000><c> we're</c><00:10:26.240><c> doing</c><00:10:26.399><c> here</c>
+
+00:10:26.710 --> 00:10:26.720 align:start position:0%
+level, notice how what we're doing here
+ 
+
+00:10:26.720 --> 00:10:29.190 align:start position:0%
+level, notice how what we're doing here
+is<00:10:27.040><c> basically</c><00:10:27.440><c> taking</c><00:10:28.000><c> information</c><00:10:28.720><c> about</c>
+
+00:10:29.190 --> 00:10:29.200 align:start position:0%
+is basically taking information about
+ 
+
+00:10:29.200 --> 00:10:31.190 align:start position:0%
+is basically taking information about
+higher<00:10:29.519><c> order</c><00:10:29.839><c> derivatives</c><00:10:30.320><c> of</c><00:10:30.480><c> a</c><00:10:30.720><c> function</c>
+
+00:10:31.190 --> 00:10:31.200 align:start position:0%
+higher order derivatives of a function
+ 
+
+00:10:31.200 --> 00:10:33.829 align:start position:0%
+higher order derivatives of a function
+at<00:10:31.519><c> a</c><00:10:31.680><c> single</c><00:10:32.000><c> point</c><00:10:32.800><c> and</c><00:10:33.040><c> then</c><00:10:33.279><c> translating</c>
+
+00:10:33.829 --> 00:10:33.839 align:start position:0%
+at a single point and then translating
+ 
+
+00:10:33.839 --> 00:10:35.910 align:start position:0%
+at a single point and then translating
+that<00:10:34.079><c> into</c><00:10:34.399><c> information</c><00:10:34.880><c> about</c><00:10:35.120><c> the</c><00:10:35.440><c> value</c><00:10:35.680><c> of</c>
+
+00:10:35.910 --> 00:10:35.920 align:start position:0%
+that into information about the value of
+ 
+
+00:10:35.920 --> 00:10:41.350 align:start position:0%
+that into information about the value of
+the<00:10:36.079><c> function</c><00:10:36.880><c> near</c><00:10:37.200><c> that</c><00:10:37.519><c> point.</c>
+
+00:10:41.350 --> 00:10:41.360 align:start position:0%
+ 
+ 
+
+00:10:41.360 --> 00:10:43.190 align:start position:0%
+ 
+You<00:10:41.600><c> can</c><00:10:41.760><c> take</c><00:10:42.000><c> as</c><00:10:42.320><c> many</c><00:10:42.560><c> derivatives</c><00:10:43.040><c> of</c>
+
+00:10:43.190 --> 00:10:43.200 align:start position:0%
+You can take as many derivatives of
+ 
+
+00:10:43.200 --> 00:10:45.430 align:start position:0%
+You can take as many derivatives of
+cosine<00:10:43.680><c> as</c><00:10:43.839><c> you</c><00:10:44.000><c> want.</c><00:10:44.480><c> It</c><00:10:44.720><c> follows</c><00:10:44.959><c> this</c><00:10:45.200><c> nice</c>
+
+00:10:45.430 --> 00:10:45.440 align:start position:0%
+cosine as you want. It follows this nice
+ 
+
+00:10:45.440 --> 00:10:47.910 align:start position:0%
+cosine as you want. It follows this nice
+cyclic<00:10:45.920><c> pattern.</c><00:10:46.480><c> cosine</c><00:10:46.880><c> of</c><00:10:47.040><c> x</c><00:10:47.360><c> negative</c><00:10:47.680><c> sin</c>
+
+00:10:47.910 --> 00:10:47.920 align:start position:0%
+cyclic pattern. cosine of x negative sin
+ 
+
+00:10:47.920 --> 00:10:52.230 align:start position:0%
+cyclic pattern. cosine of x negative sin
+of<00:10:48.079><c> x</c><00:10:48.480><c> negative</c><00:10:48.800><c> cosine</c><00:10:49.600><c> s</c><00:10:50.160><c> and</c><00:10:50.399><c> then</c><00:10:50.720><c> repeat</c>
+
+00:10:52.230 --> 00:10:52.240 align:start position:0%
+of x negative cosine s and then repeat
+ 
+
+00:10:52.240 --> 00:10:54.069 align:start position:0%
+of x negative cosine s and then repeat
+and<00:10:52.399><c> the</c><00:10:52.640><c> value</c><00:10:52.800><c> of</c><00:10:53.040><c> each</c><00:10:53.200><c> one</c><00:10:53.360><c> of</c><00:10:53.440><c> these</c><00:10:53.760><c> is</c>
+
+00:10:54.069 --> 00:10:54.079 align:start position:0%
+and the value of each one of these is
+ 
+
+00:10:54.079 --> 00:10:56.630 align:start position:0%
+and the value of each one of these is
+easy<00:10:54.320><c> to</c><00:10:54.480><c> compute</c><00:10:54.800><c> at</c><00:10:54.959><c> xals</c><00:10:55.519><c> 0.</c><00:10:56.000><c> It</c><00:10:56.160><c> gives</c><00:10:56.399><c> this</c>
+
+00:10:56.630 --> 00:10:56.640 align:start position:0%
+easy to compute at xals 0. It gives this
+ 
+
+00:10:56.640 --> 00:11:01.910 align:start position:0%
+easy to compute at xals 0. It gives this
+cyclic<00:10:57.120><c> pattern</c><00:10:57.680><c> 1</c><00:10:58.320><c> 0</c><00:10:59.360><c> 1</c><00:10:59.839><c> 0</c><00:11:00.320><c> and</c><00:11:00.560><c> then</c><00:11:00.880><c> repeat</c>
+
+00:11:01.910 --> 00:11:01.920 align:start position:0%
+cyclic pattern 1 0 1 0 and then repeat
+ 
+
+00:11:01.920 --> 00:11:03.990 align:start position:0%
+cyclic pattern 1 0 1 0 and then repeat
+and<00:11:02.160><c> knowing</c><00:11:02.480><c> the</c><00:11:02.720><c> values</c><00:11:03.040><c> of</c><00:11:03.360><c> all</c><00:11:03.600><c> of</c><00:11:03.760><c> those</c>
+
+00:11:03.990 --> 00:11:04.000 align:start position:0%
+and knowing the values of all of those
+ 
+
+00:11:04.000 --> 00:11:06.069 align:start position:0%
+and knowing the values of all of those
+higher<00:11:04.320><c> order</c><00:11:04.640><c> derivatives</c><00:11:05.360><c> is</c><00:11:05.600><c> a</c><00:11:05.760><c> lot</c><00:11:05.920><c> of</c>
+
+00:11:06.069 --> 00:11:06.079 align:start position:0%
+higher order derivatives is a lot of
+ 
+
+00:11:06.079 --> 00:11:08.790 align:start position:0%
+higher order derivatives is a lot of
+information<00:11:06.800><c> about</c><00:11:07.120><c> cosine</c><00:11:07.600><c> of</c><00:11:07.760><c> x</c><00:11:08.560><c> even</c>
+
+00:11:08.790 --> 00:11:08.800 align:start position:0%
+information about cosine of x even
+ 
+
+00:11:08.800 --> 00:11:10.710 align:start position:0%
+information about cosine of x even
+though<00:11:08.959><c> it</c><00:11:09.120><c> only</c><00:11:09.360><c> involves</c><00:11:09.760><c> plugging</c><00:11:10.079><c> in</c><00:11:10.399><c> a</c>
+
+00:11:10.710 --> 00:11:10.720 align:start position:0%
+though it only involves plugging in a
+ 
+
+00:11:10.720 --> 00:11:14.389 align:start position:0%
+though it only involves plugging in a
+single<00:11:11.040><c> number</c><00:11:11.680><c> x=</c><00:11:12.240><c> z.</c>
+
+00:11:14.389 --> 00:11:14.399 align:start position:0%
+single number x= z.
+ 
+
+00:11:14.399 --> 00:11:16.310 align:start position:0%
+single number x= z.
+So<00:11:14.640><c> what</c><00:11:14.800><c> we're</c><00:11:14.959><c> doing</c><00:11:15.200><c> is</c><00:11:15.519><c> leveraging</c><00:11:16.000><c> that</c>
+
+00:11:16.310 --> 00:11:16.320 align:start position:0%
+So what we're doing is leveraging that
+ 
+
+00:11:16.320 --> 00:11:18.710 align:start position:0%
+So what we're doing is leveraging that
+information<00:11:17.120><c> to</c><00:11:17.360><c> get</c><00:11:17.519><c> an</c><00:11:17.680><c> approximation</c>
+
+00:11:18.710 --> 00:11:18.720 align:start position:0%
+information to get an approximation
+ 
+
+00:11:18.720 --> 00:11:21.110 align:start position:0%
+information to get an approximation
+around<00:11:19.279><c> this</c><00:11:19.519><c> input.</c><00:11:20.320><c> And</c><00:11:20.480><c> you</c><00:11:20.640><c> do</c><00:11:20.720><c> it</c><00:11:20.880><c> by</c>
+
+00:11:21.110 --> 00:11:21.120 align:start position:0%
+around this input. And you do it by
+ 
+
+00:11:21.120 --> 00:11:23.430 align:start position:0%
+around this input. And you do it by
+creating<00:11:21.440><c> a</c><00:11:21.680><c> polomial</c><00:11:22.480><c> whose</c><00:11:22.800><c> higher</c><00:11:23.120><c> order</c>
+
+00:11:23.430 --> 00:11:23.440 align:start position:0%
+creating a polomial whose higher order
+ 
+
+00:11:23.440 --> 00:11:25.509 align:start position:0%
+creating a polomial whose higher order
+derivatives<00:11:24.000><c> are</c><00:11:24.240><c> designed</c><00:11:24.800><c> to</c><00:11:25.040><c> match</c><00:11:25.360><c> up</c>
+
+00:11:25.509 --> 00:11:25.519 align:start position:0%
+derivatives are designed to match up
+ 
+
+00:11:25.519 --> 00:11:28.150 align:start position:0%
+derivatives are designed to match up
+with<00:11:25.680><c> those</c><00:11:25.920><c> of</c><00:11:26.079><c> cosine</c><00:11:26.880><c> following</c><00:11:27.279><c> the</c><00:11:27.600><c> same</c>
+
+00:11:28.150 --> 00:11:28.160 align:start position:0%
+with those of cosine following the same
+ 
+
+00:11:28.160 --> 00:11:32.470 align:start position:0%
+with those of cosine following the same
+1<00:11:28.480><c> 0</c><00:11:29.279><c> 1</c><00:11:29.600><c> 0</c><00:11:29.920><c> cyclic</c><00:11:30.399><c> pattern.</c><00:11:31.519><c> And</c><00:11:31.680><c> to</c><00:11:31.920><c> do</c><00:11:32.000><c> that</c>
+
+00:11:32.470 --> 00:11:32.480 align:start position:0%
+1 0 1 0 cyclic pattern. And to do that
+ 
+
+00:11:32.480 --> 00:11:34.389 align:start position:0%
+1 0 1 0 cyclic pattern. And to do that
+you<00:11:32.720><c> just</c><00:11:32.880><c> make</c><00:11:33.200><c> each</c><00:11:33.519><c> coefficient</c><00:11:34.079><c> of</c><00:11:34.240><c> the</c>
+
+00:11:34.389 --> 00:11:34.399 align:start position:0%
+you just make each coefficient of the
+ 
+
+00:11:34.399 --> 00:11:36.949 align:start position:0%
+you just make each coefficient of the
+polomial<00:11:35.200><c> follow</c><00:11:35.519><c> that</c><00:11:35.760><c> same</c><00:11:36.000><c> pattern.</c><00:11:36.800><c> But</c>
+
+00:11:36.949 --> 00:11:36.959 align:start position:0%
+polomial follow that same pattern. But
+ 
+
+00:11:36.959 --> 00:11:38.550 align:start position:0%
+polomial follow that same pattern. But
+you<00:11:37.120><c> have</c><00:11:37.200><c> to</c><00:11:37.360><c> divide</c><00:11:37.760><c> each</c><00:11:38.000><c> one</c><00:11:38.160><c> by</c><00:11:38.399><c> the</c>
+
+00:11:38.550 --> 00:11:38.560 align:start position:0%
+you have to divide each one by the
+ 
+
+00:11:38.560 --> 00:11:40.630 align:start position:0%
+you have to divide each one by the
+appropriate<00:11:38.959><c> factorial.</c><00:11:40.000><c> Like</c><00:11:40.240><c> I</c><00:11:40.399><c> mentioned</c>
+
+00:11:40.630 --> 00:11:40.640 align:start position:0%
+appropriate factorial. Like I mentioned
+ 
+
+00:11:40.640 --> 00:11:42.470 align:start position:0%
+appropriate factorial. Like I mentioned
+before,<00:11:41.040><c> this</c><00:11:41.200><c> is</c><00:11:41.360><c> what</c><00:11:41.680><c> cancels</c><00:11:42.079><c> out</c><00:11:42.240><c> the</c>
+
+00:11:42.470 --> 00:11:42.480 align:start position:0%
+before, this is what cancels out the
+ 
+
+00:11:42.480 --> 00:11:44.630 align:start position:0%
+before, this is what cancels out the
+cascading<00:11:43.120><c> effect</c><00:11:43.440><c> of</c><00:11:43.680><c> many</c><00:11:44.000><c> power</c><00:11:44.320><c> rule</c>
+
+00:11:44.630 --> 00:11:44.640 align:start position:0%
+cascading effect of many power rule
+ 
+
+00:11:44.640 --> 00:11:47.110 align:start position:0%
+cascading effect of many power rule
+applications.
+
+00:11:47.110 --> 00:11:47.120 align:start position:0%
+applications.
+ 
+
+00:11:47.120 --> 00:11:49.350 align:start position:0%
+applications.
+The<00:11:47.360><c> polomials</c><00:11:48.000><c> you</c><00:11:48.160><c> get</c><00:11:48.399><c> by</c><00:11:48.720><c> stopping</c><00:11:49.120><c> this</c>
+
+00:11:49.350 --> 00:11:49.360 align:start position:0%
+The polomials you get by stopping this
+ 
+
+00:11:49.360 --> 00:11:51.110 align:start position:0%
+The polomials you get by stopping this
+process<00:11:49.680><c> at</c><00:11:49.920><c> any</c><00:11:50.160><c> point</c><00:11:50.560><c> are</c><00:11:50.880><c> called</c>
+
+00:11:51.110 --> 00:11:51.120 align:start position:0%
+process at any point are called
+ 
+
+00:11:51.120 --> 00:11:53.829 align:start position:0%
+process at any point are called
+tailaylor<00:11:51.519><c> polomials</c><00:11:52.160><c> for</c><00:11:52.320><c> cosine</c><00:11:52.720><c> of</c><00:11:52.880><c> x.</c>
+
+00:11:53.829 --> 00:11:53.839 align:start position:0%
+tailaylor polomials for cosine of x.
+ 
+
+00:11:53.839 --> 00:11:55.509 align:start position:0%
+tailaylor polomials for cosine of x.
+More<00:11:54.079><c> generally</c><00:11:54.640><c> and</c><00:11:54.959><c> hence</c><00:11:55.360><c> more</c>
+
+00:11:55.509 --> 00:11:55.519 align:start position:0%
+More generally and hence more
+ 
+
+00:11:55.519 --> 00:11:57.750 align:start position:0%
+More generally and hence more
+abstractly,<00:11:56.560><c> if</c><00:11:56.800><c> we</c><00:11:56.959><c> were</c><00:11:57.120><c> dealing</c><00:11:57.360><c> with</c><00:11:57.519><c> some</c>
+
+00:11:57.750 --> 00:11:57.760 align:start position:0%
+abstractly, if we were dealing with some
+ 
+
+00:11:57.760 --> 00:11:59.990 align:start position:0%
+abstractly, if we were dealing with some
+other<00:11:58.000><c> function</c><00:11:58.480><c> other</c><00:11:58.720><c> than</c><00:11:58.880><c> cosine,</c><00:11:59.839><c> you</c>
+
+00:11:59.990 --> 00:12:00.000 align:start position:0%
+other function other than cosine, you
+ 
+
+00:12:00.000 --> 00:12:01.990 align:start position:0%
+other function other than cosine, you
+would<00:12:00.160><c> compute</c><00:12:00.480><c> its</c><00:12:00.800><c> derivative,</c><00:12:01.440><c> its</c><00:12:01.680><c> second</c>
+
+00:12:01.990 --> 00:12:02.000 align:start position:0%
+would compute its derivative, its second
+ 
+
+00:12:02.000 --> 00:12:04.310 align:start position:0%
+would compute its derivative, its second
+derivative<00:12:02.720><c> and</c><00:12:02.959><c> so</c><00:12:03.200><c> on</c><00:12:03.680><c> getting</c><00:12:03.920><c> as</c><00:12:04.160><c> many</c>
+
+00:12:04.310 --> 00:12:04.320 align:start position:0%
+derivative and so on getting as many
+ 
+
+00:12:04.320 --> 00:12:05.910 align:start position:0%
+derivative and so on getting as many
+terms<00:12:04.560><c> as</c><00:12:04.720><c> you'd</c><00:12:04.959><c> like</c><00:12:05.440><c> and</c><00:12:05.680><c> you</c><00:12:05.839><c> would</c>
+
+00:12:05.910 --> 00:12:05.920 align:start position:0%
+terms as you'd like and you would
+ 
+
+00:12:05.920 --> 00:12:09.590 align:start position:0%
+terms as you'd like and you would
+evaluate<00:12:06.560><c> each</c><00:12:06.800><c> one</c><00:12:06.959><c> of</c><00:12:07.040><c> them</c><00:12:07.279><c> at</c><00:12:07.600><c> xals</c><00:12:08.240><c> 0.</c>
+
+00:12:09.590 --> 00:12:09.600 align:start position:0%
+evaluate each one of them at xals 0.
+ 
+
+00:12:09.600 --> 00:12:12.470 align:start position:0%
+evaluate each one of them at xals 0.
+Then<00:12:09.920><c> for</c><00:12:10.079><c> the</c><00:12:10.240><c> polomial</c><00:12:10.959><c> approximation</c><00:12:12.160><c> the</c>
+
+00:12:12.470 --> 00:12:12.480 align:start position:0%
+Then for the polomial approximation the
+ 
+
+00:12:12.480 --> 00:12:15.430 align:start position:0%
+Then for the polomial approximation the
+coefficient<00:12:13.279><c> of</c><00:12:13.600><c> each</c><00:12:13.920><c> x</c><00:12:14.160><c> to</c><00:12:14.320><c> the</c><00:12:14.480><c> n</c><00:12:14.720><c> term</c>
+
+00:12:15.430 --> 00:12:15.440 align:start position:0%
+coefficient of each x to the n term
+ 
+
+00:12:15.440 --> 00:12:17.430 align:start position:0%
+coefficient of each x to the n term
+should<00:12:15.680><c> be</c><00:12:15.839><c> the</c><00:12:16.240><c> value</c><00:12:16.639><c> of</c><00:12:16.880><c> the</c><00:12:17.040><c> nth</c>
+
+00:12:17.430 --> 00:12:17.440 align:start position:0%
+should be the value of the nth
+ 
+
+00:12:17.440 --> 00:12:19.990 align:start position:0%
+should be the value of the nth
+derivative<00:12:18.000><c> of</c><00:12:18.240><c> the</c><00:12:18.480><c> function</c><00:12:19.200><c> evaluated</c><00:12:19.760><c> at</c>
+
+00:12:19.990 --> 00:12:20.000 align:start position:0%
+derivative of the function evaluated at
+ 
+
+00:12:20.000 --> 00:12:23.590 align:start position:0%
+derivative of the function evaluated at
+zero<00:12:20.720><c> but</c><00:12:20.959><c> divided</c><00:12:21.440><c> by</c><00:12:21.600><c> n</c><00:12:21.920><c> factorial.</c>
+
+00:12:23.590 --> 00:12:23.600 align:start position:0%
+zero but divided by n factorial.
+ 
+
+00:12:23.600 --> 00:12:26.230 align:start position:0%
+zero but divided by n factorial.
+And<00:12:23.839><c> this</c><00:12:24.240><c> whole</c><00:12:24.639><c> rather</c><00:12:25.040><c> abstract</c><00:12:25.600><c> formula</c>
+
+00:12:26.230 --> 00:12:26.240 align:start position:0%
+And this whole rather abstract formula
+ 
+
+00:12:26.240 --> 00:12:28.069 align:start position:0%
+And this whole rather abstract formula
+is<00:12:26.560><c> something</c><00:12:26.720><c> that</c><00:12:26.959><c> you'll</c><00:12:27.200><c> likely</c><00:12:27.519><c> see</c><00:12:27.760><c> in</c>
+
+00:12:28.069 --> 00:12:28.079 align:start position:0%
+is something that you'll likely see in
+ 
+
+00:12:28.079 --> 00:12:30.150 align:start position:0%
+is something that you'll likely see in
+any<00:12:28.399><c> text</c><00:12:28.720><c> or</c><00:12:28.959><c> any</c><00:12:29.200><c> course</c><00:12:29.519><c> that</c><00:12:29.760><c> touches</c><00:12:30.000><c> on</c>
+
+00:12:30.150 --> 00:12:30.160 align:start position:0%
+any text or any course that touches on
+ 
+
+00:12:30.160 --> 00:12:32.230 align:start position:0%
+any text or any course that touches on
+tailaylor<00:12:30.560><c> polomials.</c><00:12:31.680><c> And</c><00:12:31.839><c> when</c><00:12:32.000><c> you</c><00:12:32.160><c> see</c>
+
+00:12:32.230 --> 00:12:32.240 align:start position:0%
+tailaylor polomials. And when you see
+ 
+
+00:12:32.240 --> 00:12:33.990 align:start position:0%
+tailaylor polomials. And when you see
+it,<00:12:32.560><c> I</c><00:12:32.720><c> want</c><00:12:32.800><c> you</c><00:12:32.959><c> to</c><00:12:33.120><c> think</c><00:12:33.279><c> to</c><00:12:33.440><c> yourself</c><00:12:33.760><c> that</c>
+
+00:12:33.990 --> 00:12:34.000 align:start position:0%
+it, I want you to think to yourself that
+ 
+
+00:12:34.000 --> 00:12:35.990 align:start position:0%
+it, I want you to think to yourself that
+that<00:12:34.320><c> constant</c><00:12:34.720><c> term</c><00:12:35.200><c> ensures</c><00:12:35.600><c> that</c><00:12:35.839><c> the</c>
+
+00:12:35.990 --> 00:12:36.000 align:start position:0%
+that constant term ensures that the
+ 
+
+00:12:36.000 --> 00:12:38.069 align:start position:0%
+that constant term ensures that the
+value<00:12:36.240><c> of</c><00:12:36.399><c> the</c><00:12:36.560><c> polomial</c><00:12:37.279><c> matches</c><00:12:37.680><c> with</c><00:12:37.839><c> the</c>
+
+00:12:38.069 --> 00:12:38.079 align:start position:0%
+value of the polomial matches with the
+ 
+
+00:12:38.079 --> 00:12:40.710 align:start position:0%
+value of the polomial matches with the
+value<00:12:38.240><c> of</c><00:12:38.399><c> f.</c><00:12:39.200><c> The</c><00:12:39.440><c> next</c><00:12:39.600><c> term</c><00:12:40.160><c> ensures</c><00:12:40.560><c> that</c>
+
+00:12:40.710 --> 00:12:40.720 align:start position:0%
+value of f. The next term ensures that
+ 
+
+00:12:40.720 --> 00:12:43.269 align:start position:0%
+value of f. The next term ensures that
+the<00:12:40.959><c> slope</c><00:12:41.360><c> of</c><00:12:41.519><c> the</c><00:12:41.760><c> polomial</c><00:12:42.720><c> matches</c><00:12:43.040><c> the</c>
+
+00:12:43.269 --> 00:12:43.279 align:start position:0%
+the slope of the polomial matches the
+ 
+
+00:12:43.279 --> 00:12:46.629 align:start position:0%
+the slope of the polomial matches the
+slope<00:12:43.680><c> of</c><00:12:43.839><c> the</c><00:12:44.079><c> function</c><00:12:44.560><c> at</c><00:12:44.800><c> x=0.</c><00:12:46.240><c> The</c><00:12:46.480><c> next</c>
+
+00:12:46.629 --> 00:12:46.639 align:start position:0%
+slope of the function at x=0. The next
+ 
+
+00:12:46.639 --> 00:12:48.710 align:start position:0%
+slope of the function at x=0. The next
+term<00:12:47.040><c> ensures</c><00:12:47.440><c> that</c><00:12:47.600><c> the</c><00:12:47.839><c> rate</c><00:12:48.079><c> at</c><00:12:48.320><c> which</c><00:12:48.480><c> the</c>
+
+00:12:48.710 --> 00:12:48.720 align:start position:0%
+term ensures that the rate at which the
+ 
+
+00:12:48.720 --> 00:12:51.110 align:start position:0%
+term ensures that the rate at which the
+slope<00:12:49.040><c> changes</c><00:12:49.360><c> is</c><00:12:49.600><c> the</c><00:12:49.839><c> same</c><00:12:50.079><c> at</c><00:12:50.320><c> that</c><00:12:50.560><c> point</c>
+
+00:12:51.110 --> 00:12:51.120 align:start position:0%
+slope changes is the same at that point
+ 
+
+00:12:51.120 --> 00:12:53.190 align:start position:0%
+slope changes is the same at that point
+and<00:12:51.360><c> so</c><00:12:51.519><c> on</c><00:12:52.000><c> depending</c><00:12:52.320><c> on</c><00:12:52.480><c> how</c><00:12:52.720><c> many</c><00:12:52.880><c> terms</c>
+
+00:12:53.190 --> 00:12:53.200 align:start position:0%
+and so on depending on how many terms
+ 
+
+00:12:53.200 --> 00:12:55.750 align:start position:0%
+and so on depending on how many terms
+you<00:12:53.360><c> want.</c><00:12:54.480><c> And</c><00:12:54.639><c> the</c><00:12:54.800><c> more</c><00:12:54.959><c> terms</c><00:12:55.279><c> you</c><00:12:55.440><c> choose,</c>
+
+00:12:55.750 --> 00:12:55.760 align:start position:0%
+you want. And the more terms you choose,
+ 
+
+00:12:55.760 --> 00:12:57.590 align:start position:0%
+you want. And the more terms you choose,
+the<00:12:55.920><c> closer</c><00:12:56.240><c> the</c><00:12:56.480><c> approximation.</c><00:12:57.279><c> But</c><00:12:57.440><c> the</c>
+
+00:12:57.590 --> 00:12:57.600 align:start position:0%
+the closer the approximation. But the
+ 
+
+00:12:57.600 --> 00:12:59.829 align:start position:0%
+the closer the approximation. But the
+trade-off<00:12:58.079><c> is</c><00:12:58.240><c> that</c><00:12:58.399><c> the</c><00:12:58.639><c> polomial</c><00:12:59.279><c> you'd</c><00:12:59.519><c> get</c>
+
+00:12:59.829 --> 00:12:59.839 align:start position:0%
+trade-off is that the polomial you'd get
+ 
+
+00:12:59.839 --> 00:13:02.470 align:start position:0%
+trade-off is that the polomial you'd get
+would<00:13:00.160><c> be</c><00:13:00.320><c> more</c><00:13:00.560><c> complicated.</c>
+
+00:13:02.470 --> 00:13:02.480 align:start position:0%
+would be more complicated.
+ 
+
+00:13:02.480 --> 00:13:04.710 align:start position:0%
+would be more complicated.
+And<00:13:02.720><c> to</c><00:13:02.880><c> make</c><00:13:03.040><c> things</c><00:13:03.279><c> even</c><00:13:03.600><c> more</c><00:13:03.839><c> general,</c><00:13:04.560><c> if</c>
+
+00:13:04.710 --> 00:13:04.720 align:start position:0%
+And to make things even more general, if
+ 
+
+00:13:04.720 --> 00:13:06.389 align:start position:0%
+And to make things even more general, if
+you<00:13:04.880><c> wanted</c><00:13:05.040><c> to</c><00:13:05.279><c> approximate</c><00:13:05.839><c> near</c><00:13:06.160><c> some</c>
+
+00:13:06.389 --> 00:13:06.399 align:start position:0%
+you wanted to approximate near some
+ 
+
+00:13:06.399 --> 00:13:08.710 align:start position:0%
+you wanted to approximate near some
+input<00:13:06.880><c> other</c><00:13:07.200><c> than</c><00:13:07.440><c> zero,</c><00:13:07.920><c> which</c><00:13:08.160><c> we'll</c><00:13:08.399><c> call</c>
+
+00:13:08.710 --> 00:13:08.720 align:start position:0%
+input other than zero, which we'll call
+ 
+
+00:13:08.720 --> 00:13:11.430 align:start position:0%
+input other than zero, which we'll call
+a,<00:13:09.600><c> you</c><00:13:09.760><c> would</c><00:13:09.920><c> write</c><00:13:10.160><c> this</c><00:13:10.399><c> polomial</c><00:13:11.200><c> in</c>
+
+00:13:11.430 --> 00:13:11.440 align:start position:0%
+a, you would write this polomial in
+ 
+
+00:13:11.440 --> 00:13:14.389 align:start position:0%
+a, you would write this polomial in
+terms<00:13:11.600><c> of</c><00:13:11.839><c> powers</c><00:13:12.320><c> of</c><00:13:12.560><c> x</c><00:13:12.880><c> -</c><00:13:13.200><c> a,</c><00:13:13.920><c> and</c><00:13:14.079><c> you</c><00:13:14.240><c> would</c>
+
+00:13:14.389 --> 00:13:14.399 align:start position:0%
+terms of powers of x - a, and you would
+ 
+
+00:13:14.399 --> 00:13:16.710 align:start position:0%
+terms of powers of x - a, and you would
+evaluate<00:13:14.880><c> all</c><00:13:15.120><c> the</c><00:13:15.279><c> derivatives</c><00:13:15.760><c> of</c><00:13:16.000><c> f</c><00:13:16.399><c> at</c>
+
+00:13:16.710 --> 00:13:16.720 align:start position:0%
+evaluate all the derivatives of f at
+ 
+
+00:13:16.720 --> 00:13:19.110 align:start position:0%
+evaluate all the derivatives of f at
+that<00:13:16.880><c> input</c><00:13:17.600><c> a.</c>
+
+00:13:19.110 --> 00:13:19.120 align:start position:0%
+that input a.
+ 
+
+00:13:19.120 --> 00:13:21.509 align:start position:0%
+that input a.
+This<00:13:19.519><c> is</c><00:13:19.680><c> what</c><00:13:19.920><c> tailor</c><00:13:20.320><c> polomials</c><00:13:21.040><c> look</c><00:13:21.279><c> like</c>
+
+00:13:21.509 --> 00:13:21.519 align:start position:0%
+This is what tailor polomials look like
+ 
+
+00:13:21.519 --> 00:13:24.310 align:start position:0%
+This is what tailor polomials look like
+in<00:13:21.760><c> their</c><00:13:22.079><c> fullest</c><00:13:22.560><c> generality.</c><00:13:23.920><c> Changing</c>
+
+00:13:24.310 --> 00:13:24.320 align:start position:0%
+in their fullest generality. Changing
+ 
+
+00:13:24.320 --> 00:13:26.710 align:start position:0%
+in their fullest generality. Changing
+the<00:13:24.480><c> value</c><00:13:24.720><c> of</c><00:13:25.040><c> a</c><00:13:25.600><c> changes</c><00:13:26.160><c> where</c><00:13:26.480><c> this</c>
+
+00:13:26.710 --> 00:13:26.720 align:start position:0%
+the value of a changes where this
+ 
+
+00:13:26.720 --> 00:13:28.790 align:start position:0%
+the value of a changes where this
+approximation<00:13:27.440><c> is</c><00:13:27.760><c> hugging</c><00:13:28.160><c> the</c><00:13:28.399><c> original</c>
+
+00:13:28.790 --> 00:13:28.800 align:start position:0%
+approximation is hugging the original
+ 
+
+00:13:28.800 --> 00:13:30.790 align:start position:0%
+approximation is hugging the original
+function<00:13:29.519><c> where</c><00:13:29.760><c> its</c><00:13:30.079><c> higher</c><00:13:30.399><c> order</c>
+
+00:13:30.790 --> 00:13:30.800 align:start position:0%
+function where its higher order
+ 
+
+00:13:30.800 --> 00:13:32.790 align:start position:0%
+function where its higher order
+derivatives<00:13:31.360><c> will</c><00:13:31.600><c> be</c><00:13:31.760><c> equal</c><00:13:32.160><c> to</c><00:13:32.399><c> those</c><00:13:32.639><c> of</c>
+
+00:13:32.790 --> 00:13:32.800 align:start position:0%
+derivatives will be equal to those of
+ 
+
+00:13:32.800 --> 00:13:35.829 align:start position:0%
+derivatives will be equal to those of
+the<00:13:32.959><c> original</c><00:13:33.360><c> function.</c>
+
+00:13:35.829 --> 00:13:35.839 align:start position:0%
+the original function.
+ 
+
+00:13:35.839 --> 00:13:37.750 align:start position:0%
+the original function.
+One<00:13:36.000><c> of</c><00:13:36.079><c> the</c><00:13:36.240><c> simplest</c><00:13:36.800><c> meaningful</c><00:13:37.360><c> examples</c>
+
+00:13:37.750 --> 00:13:37.760 align:start position:0%
+One of the simplest meaningful examples
+ 
+
+00:13:37.760 --> 00:13:40.150 align:start position:0%
+One of the simplest meaningful examples
+of<00:13:37.920><c> this</c><00:13:38.240><c> is</c><00:13:38.399><c> the</c><00:13:38.639><c> function</c><00:13:39.040><c> e</c><00:13:39.360><c> to</c><00:13:39.440><c> the</c><00:13:39.680><c> x</c>
+
+00:13:40.150 --> 00:13:40.160 align:start position:0%
+of this is the function e to the x
+ 
+
+00:13:40.160 --> 00:13:42.870 align:start position:0%
+of this is the function e to the x
+around<00:13:40.480><c> the</c><00:13:40.639><c> input</c><00:13:41.040><c> x=0.</c>
+
+00:13:42.870 --> 00:13:42.880 align:start position:0%
+around the input x=0.
+ 
+
+00:13:42.880 --> 00:13:45.190 align:start position:0%
+around the input x=0.
+Computing<00:13:43.279><c> the</c><00:13:43.519><c> derivatives</c><00:13:44.079><c> is</c><00:13:44.480><c> super</c><00:13:44.800><c> nice,</c>
+
+00:13:45.190 --> 00:13:45.200 align:start position:0%
+Computing the derivatives is super nice,
+ 
+
+00:13:45.200 --> 00:13:47.030 align:start position:0%
+Computing the derivatives is super nice,
+as<00:13:45.360><c> nice</c><00:13:45.519><c> as</c><00:13:45.680><c> it</c><00:13:45.839><c> gets,</c><00:13:46.480><c> because</c><00:13:46.800><c> the</c>
+
+00:13:47.030 --> 00:13:47.040 align:start position:0%
+as nice as it gets, because the
+ 
+
+00:13:47.040 --> 00:13:49.670 align:start position:0%
+as nice as it gets, because the
+derivative<00:13:47.440><c> of</c><00:13:47.600><c> e</c><00:13:47.760><c> to</c><00:13:47.920><c> the</c><00:13:48.079><c> x</c><00:13:48.320><c> is</c><00:13:48.560><c> itself.</c><00:13:49.440><c> So</c>
+
+00:13:49.670 --> 00:13:49.680 align:start position:0%
+derivative of e to the x is itself. So
+ 
+
+00:13:49.680 --> 00:13:51.829 align:start position:0%
+derivative of e to the x is itself. So
+the<00:13:49.920><c> second</c><00:13:50.160><c> derivative</c><00:13:50.560><c> is</c><00:13:50.720><c> also</c><00:13:50.959><c> e</c><00:13:51.200><c> to</c><00:13:51.360><c> the</c><00:13:51.440><c> x</c>
+
+00:13:51.829 --> 00:13:51.839 align:start position:0%
+the second derivative is also e to the x
+ 
+
+00:13:51.839 --> 00:13:54.790 align:start position:0%
+the second derivative is also e to the x
+as<00:13:52.000><c> is</c><00:13:52.240><c> its</c><00:13:52.480><c> third.</c><00:13:52.880><c> and</c><00:13:53.120><c> so</c><00:13:53.360><c> on.</c><00:13:54.240><c> So</c><00:13:54.480><c> at</c><00:13:54.639><c> the</c>
+
+00:13:54.790 --> 00:13:54.800 align:start position:0%
+as is its third. and so on. So at the
+ 
+
+00:13:54.800 --> 00:13:59.030 align:start position:0%
+as is its third. and so on. So at the
+point<00:13:55.120><c> x=0</c><00:13:56.480><c> all</c><00:13:56.720><c> of</c><00:13:56.880><c> these</c><00:13:57.279><c> are</c><00:13:57.519><c> equal</c><00:13:57.839><c> to</c><00:13:58.000><c> 1.</c>
+
+00:13:59.030 --> 00:13:59.040 align:start position:0%
+point x=0 all of these are equal to 1.
+ 
+
+00:13:59.040 --> 00:14:01.030 align:start position:0%
+point x=0 all of these are equal to 1.
+And<00:13:59.199><c> what</c><00:13:59.360><c> that</c><00:13:59.600><c> means</c><00:13:59.760><c> is</c><00:14:00.000><c> our</c><00:14:00.320><c> polomial</c>
+
+00:14:01.030 --> 00:14:01.040 align:start position:0%
+And what that means is our polomial
+ 
+
+00:14:01.040 --> 00:14:08.150 align:start position:0%
+And what that means is our polomial
+approximation<00:14:02.320><c> should</c><00:14:02.560><c> look</c><00:14:02.800><c> like</c><00:14:03.600><c> 1</c><00:14:05.040><c> +</c><00:14:05.360><c> 1</c><00:14:05.760><c> *</c><00:14:05.920><c> x</c>
+
+00:14:08.150 --> 00:14:08.160 align:start position:0%
+approximation should look like 1 + 1 * x
+ 
+
+00:14:08.160 --> 00:14:12.069 align:start position:0%
+approximation should look like 1 + 1 * x
++<00:14:08.480><c> 1</c><00:14:08.720><c> /</c><00:14:09.040><c> 2</c><00:14:09.360><c> *</c><00:14:09.519><c> x^2</c>
+
+00:14:12.069 --> 00:14:12.079 align:start position:0%
++ 1 / 2 * x^2
+ 
+
+00:14:12.079 --> 00:14:15.990 align:start position:0%
++ 1 / 2 * x^2
++<00:14:12.399><c> 1</c><00:14:12.880><c> 3</c><00:14:13.040><c> factorial</c><00:14:13.760><c> *</c><00:14:14.000><c> xub</c>
+
+00:14:15.990 --> 00:14:16.000 align:start position:0%
++ 1 3 factorial * xub
+ 
+
+00:14:16.000 --> 00:14:18.150 align:start position:0%
++ 1 3 factorial * xub
+and<00:14:16.240><c> so</c><00:14:16.480><c> on</c><00:14:16.880><c> depending</c><00:14:17.199><c> on</c><00:14:17.440><c> how</c><00:14:17.600><c> many</c><00:14:17.839><c> terms</c>
+
+00:14:18.150 --> 00:14:18.160 align:start position:0%
+and so on depending on how many terms
+ 
+
+00:14:18.160 --> 00:14:21.590 align:start position:0%
+and so on depending on how many terms
+you<00:14:18.399><c> want.</c><00:14:19.519><c> These</c><00:14:20.000><c> are</c><00:14:20.240><c> the</c><00:14:20.480><c> tailor</c><00:14:20.880><c> polomials</c>
+
+00:14:21.590 --> 00:14:21.600 align:start position:0%
+you want. These are the tailor polomials
+ 
+
+00:14:21.600 --> 00:14:26.710 align:start position:0%
+you want. These are the tailor polomials
+for<00:14:21.839><c> e</c><00:14:22.079><c> to</c><00:14:22.240><c> the</c><00:14:22.399><c> x.</c>
+
+00:14:26.710 --> 00:14:26.720 align:start position:0%
+ 
+ 
+
+00:14:26.720 --> 00:14:29.269 align:start position:0%
+ 
+Okay.<00:14:27.199><c> So</c><00:14:27.360><c> with</c><00:14:27.600><c> that</c><00:14:27.920><c> as</c><00:14:28.079><c> a</c><00:14:28.320><c> foundation</c><00:14:29.120><c> in</c>
+
+00:14:29.269 --> 00:14:29.279 align:start position:0%
+Okay. So with that as a foundation in
+ 
+
+00:14:29.279 --> 00:14:30.629 align:start position:0%
+Okay. So with that as a foundation in
+the<00:14:29.440><c> spirit</c><00:14:29.680><c> of</c><00:14:29.839><c> showing</c><00:14:30.000><c> you</c><00:14:30.240><c> just</c><00:14:30.399><c> how</c>
+
+00:14:30.629 --> 00:14:30.639 align:start position:0%
+the spirit of showing you just how
+ 
+
+00:14:30.639 --> 00:14:32.949 align:start position:0%
+the spirit of showing you just how
+connected<00:14:31.120><c> all</c><00:14:31.279><c> the</c><00:14:31.440><c> topics</c><00:14:31.760><c> of</c><00:14:32.000><c> calculus</c><00:14:32.480><c> are</c>
+
+00:14:32.949 --> 00:14:32.959 align:start position:0%
+connected all the topics of calculus are
+ 
+
+00:14:32.959 --> 00:14:35.189 align:start position:0%
+connected all the topics of calculus are
+let<00:14:33.120><c> me</c><00:14:33.279><c> turn</c><00:14:33.440><c> to</c><00:14:33.600><c> something</c><00:14:33.920><c> kind</c><00:14:34.079><c> of</c><00:14:34.240><c> fun.</c><00:14:34.880><c> A</c>
+
+00:14:35.189 --> 00:14:35.199 align:start position:0%
+let me turn to something kind of fun. A
+ 
+
+00:14:35.199 --> 00:14:36.949 align:start position:0%
+let me turn to something kind of fun. A
+completely<00:14:35.760><c> different</c><00:14:36.000><c> way</c><00:14:36.240><c> to</c><00:14:36.480><c> understand</c>
+
+00:14:36.949 --> 00:14:36.959 align:start position:0%
+completely different way to understand
+ 
+
+00:14:36.959 --> 00:14:38.949 align:start position:0%
+completely different way to understand
+this<00:14:37.360><c> second</c><00:14:37.600><c> order</c><00:14:37.920><c> term</c><00:14:38.240><c> of</c><00:14:38.399><c> the</c><00:14:38.560><c> tailaylor</c>
+
+00:14:38.949 --> 00:14:38.959 align:start position:0%
+this second order term of the tailaylor
+ 
+
+00:14:38.959 --> 00:14:41.590 align:start position:0%
+this second order term of the tailaylor
+polinomials<00:14:39.680><c> but</c><00:14:39.920><c> geometrically.</c><00:14:41.279><c> It's</c>
+
+00:14:41.590 --> 00:14:41.600 align:start position:0%
+polinomials but geometrically. It's
+ 
+
+00:14:41.600 --> 00:14:43.110 align:start position:0%
+polinomials but geometrically. It's
+related<00:14:41.839><c> to</c><00:14:42.000><c> the</c><00:14:42.160><c> fundamental</c><00:14:42.639><c> theorem</c><00:14:42.959><c> of</c>
+
+00:14:43.110 --> 00:14:43.120 align:start position:0%
+related to the fundamental theorem of
+ 
+
+00:14:43.120 --> 00:14:44.629 align:start position:0%
+related to the fundamental theorem of
+calculus<00:14:43.680><c> which</c><00:14:43.920><c> I</c><00:14:44.079><c> talked</c><00:14:44.320><c> about</c><00:14:44.399><c> in</c>
+
+00:14:44.629 --> 00:14:44.639 align:start position:0%
+calculus which I talked about in
+ 
+
+00:14:44.639 --> 00:14:46.710 align:start position:0%
+calculus which I talked about in
+chapters<00:14:45.040><c> 1</c><00:14:45.279><c> and</c><00:14:45.519><c> chapters</c><00:14:45.920><c> 8</c><00:14:46.160><c> if</c><00:14:46.320><c> you</c><00:14:46.399><c> need</c><00:14:46.560><c> a</c>
+
+00:14:46.710 --> 00:14:46.720 align:start position:0%
+chapters 1 and chapters 8 if you need a
+ 
+
+00:14:46.720 --> 00:14:49.030 align:start position:0%
+chapters 1 and chapters 8 if you need a
+quick<00:14:46.880><c> refresher.</c><00:14:48.079><c> Like</c><00:14:48.240><c> we</c><00:14:48.480><c> did</c><00:14:48.639><c> in</c><00:14:48.800><c> those</c>
+
+00:14:49.030 --> 00:14:49.040 align:start position:0%
+quick refresher. Like we did in those
+ 
+
+00:14:49.040 --> 00:14:51.030 align:start position:0%
+quick refresher. Like we did in those
+videos,<00:14:49.839><c> consider</c><00:14:50.160><c> a</c><00:14:50.399><c> function</c><00:14:50.639><c> that</c><00:14:50.800><c> gives</c>
+
+00:14:51.030 --> 00:14:51.040 align:start position:0%
+videos, consider a function that gives
+ 
+
+00:14:51.040 --> 00:14:53.590 align:start position:0%
+videos, consider a function that gives
+the<00:14:51.360><c> area</c><00:14:51.839><c> under</c><00:14:52.240><c> some</c><00:14:52.560><c> graph</c><00:14:53.040><c> between</c><00:14:53.360><c> a</c>
+
+00:14:53.590 --> 00:14:53.600 align:start position:0%
+the area under some graph between a
+ 
+
+00:14:53.600 --> 00:14:55.750 align:start position:0%
+the area under some graph between a
+fixed<00:14:53.920><c> left</c><00:14:54.240><c> point</c><00:14:54.560><c> and</c><00:14:54.800><c> a</c><00:14:55.040><c> variable</c><00:14:55.519><c> right</c>
+
+00:14:55.750 --> 00:14:55.760 align:start position:0%
+fixed left point and a variable right
+ 
+
+00:14:55.760 --> 00:14:58.069 align:start position:0%
+fixed left point and a variable right
+point.<00:14:56.880><c> What</c><00:14:57.040><c> we're</c><00:14:57.199><c> going</c><00:14:57.279><c> to</c><00:14:57.360><c> do</c><00:14:57.519><c> here</c><00:14:57.839><c> is</c>
+
+00:14:58.069 --> 00:14:58.079 align:start position:0%
+point. What we're going to do here is
+ 
+
+00:14:58.079 --> 00:15:00.389 align:start position:0%
+point. What we're going to do here is
+think<00:14:58.240><c> about</c><00:14:58.480><c> how</c><00:14:58.639><c> to</c><00:14:58.800><c> approximate</c><00:14:59.600><c> this</c><00:14:59.920><c> area</c>
+
+00:15:00.389 --> 00:15:00.399 align:start position:0%
+think about how to approximate this area
+ 
+
+00:15:00.399 --> 00:15:02.629 align:start position:0%
+think about how to approximate this area
+function,<00:15:01.279><c> not</c><00:15:01.519><c> the</c><00:15:01.760><c> function</c><00:15:02.000><c> for</c><00:15:02.240><c> the</c><00:15:02.399><c> graph</c>
+
+00:15:02.629 --> 00:15:02.639 align:start position:0%
+function, not the function for the graph
+ 
+
+00:15:02.639 --> 00:15:04.870 align:start position:0%
+function, not the function for the graph
+itself<00:15:03.040><c> like</c><00:15:03.199><c> we've</c><00:15:03.440><c> been</c><00:15:03.600><c> doing</c><00:15:03.839><c> before.</c>
+
+00:15:04.870 --> 00:15:04.880 align:start position:0%
+itself like we've been doing before.
+ 
+
+00:15:04.880 --> 00:15:07.030 align:start position:0%
+itself like we've been doing before.
+Focusing<00:15:05.279><c> on</c><00:15:05.519><c> that</c><00:15:05.760><c> area</c><00:15:06.399><c> is</c><00:15:06.639><c> what's</c><00:15:06.880><c> going</c><00:15:06.959><c> to</c>
+
+00:15:07.030 --> 00:15:07.040 align:start position:0%
+Focusing on that area is what's going to
+ 
+
+00:15:07.040 --> 00:15:09.030 align:start position:0%
+Focusing on that area is what's going to
+make<00:15:07.199><c> the</c><00:15:07.440><c> second</c><00:15:07.760><c> order</c><00:15:08.000><c> term</c><00:15:08.320><c> kind</c><00:15:08.560><c> of</c><00:15:08.720><c> pop</c>
+
+00:15:09.030 --> 00:15:09.040 align:start position:0%
+make the second order term kind of pop
+ 
+
+00:15:09.040 --> 00:15:12.310 align:start position:0%
+make the second order term kind of pop
+out.<00:15:09.839><c> Remember</c><00:15:10.959><c> the</c><00:15:11.279><c> fundamental</c><00:15:11.839><c> theorem</c><00:15:12.160><c> of</c>
+
+00:15:12.310 --> 00:15:12.320 align:start position:0%
+out. Remember the fundamental theorem of
+ 
+
+00:15:12.320 --> 00:15:15.030 align:start position:0%
+out. Remember the fundamental theorem of
+calculus<00:15:13.120><c> is</c><00:15:13.360><c> that</c><00:15:13.600><c> this</c><00:15:13.920><c> graph</c><00:15:14.240><c> itself</c>
+
+00:15:15.030 --> 00:15:15.040 align:start position:0%
+calculus is that this graph itself
+ 
+
+00:15:15.040 --> 00:15:17.350 align:start position:0%
+calculus is that this graph itself
+represents<00:15:15.519><c> the</c><00:15:15.760><c> derivative</c><00:15:16.399><c> of</c><00:15:16.720><c> the</c><00:15:16.959><c> area</c>
+
+00:15:17.350 --> 00:15:17.360 align:start position:0%
+represents the derivative of the area
+ 
+
+00:15:17.360 --> 00:15:19.910 align:start position:0%
+represents the derivative of the area
+function.<00:15:18.480><c> And</c><00:15:18.639><c> it's</c><00:15:18.880><c> because</c><00:15:19.199><c> a</c><00:15:19.519><c> slight</c>
+
+00:15:19.910 --> 00:15:19.920 align:start position:0%
+function. And it's because a slight
+ 
+
+00:15:19.920 --> 00:15:22.790 align:start position:0%
+function. And it's because a slight
+nudge<00:15:20.320><c> dx</c><00:15:20.880><c> to</c><00:15:21.040><c> the</c><00:15:21.199><c> right</c><00:15:21.440><c> bound</c><00:15:21.680><c> of</c><00:15:21.760><c> the</c><00:15:22.000><c> area</c>
+
+00:15:22.790 --> 00:15:22.800 align:start position:0%
+nudge dx to the right bound of the area
+ 
+
+00:15:22.800 --> 00:15:24.710 align:start position:0%
+nudge dx to the right bound of the area
+gives<00:15:23.040><c> a</c><00:15:23.279><c> new</c><00:15:23.440><c> bit</c><00:15:23.680><c> of</c><00:15:23.839><c> area</c><00:15:24.160><c> that's</c>
+
+00:15:24.710 --> 00:15:24.720 align:start position:0%
+gives a new bit of area that's
+ 
+
+00:15:24.720 --> 00:15:27.189 align:start position:0%
+gives a new bit of area that's
+approximately<00:15:25.519><c> equal</c><00:15:25.839><c> to</c><00:15:26.399><c> the</c><00:15:26.639><c> height</c><00:15:26.880><c> of</c><00:15:27.040><c> the</c>
+
+00:15:27.189 --> 00:15:27.199 align:start position:0%
+approximately equal to the height of the
+ 
+
+00:15:27.199 --> 00:15:30.150 align:start position:0%
+approximately equal to the height of the
+graph*<00:15:28.560><c> dx.</c>
+
+00:15:30.150 --> 00:15:30.160 align:start position:0%
+graph* dx.
+ 
+
+00:15:30.160 --> 00:15:32.150 align:start position:0%
+graph* dx.
+And<00:15:30.320><c> that</c><00:15:30.560><c> approximation</c><00:15:31.199><c> is</c><00:15:31.519><c> increasingly</c>
+
+00:15:32.150 --> 00:15:32.160 align:start position:0%
+And that approximation is increasingly
+ 
+
+00:15:32.160 --> 00:15:33.910 align:start position:0%
+And that approximation is increasingly
+accurate<00:15:32.560><c> for</c><00:15:32.800><c> smaller</c><00:15:33.120><c> and</c><00:15:33.360><c> smaller</c><00:15:33.680><c> choices</c>
+
+00:15:33.910 --> 00:15:33.920 align:start position:0%
+accurate for smaller and smaller choices
+ 
+
+00:15:33.920 --> 00:15:35.829 align:start position:0%
+accurate for smaller and smaller choices
+of<00:15:34.160><c> dx.</c>
+
+00:15:35.829 --> 00:15:35.839 align:start position:0%
+of dx.
+ 
+
+00:15:35.839 --> 00:15:37.430 align:start position:0%
+of dx.
+But<00:15:36.079><c> if</c><00:15:36.240><c> you</c><00:15:36.320><c> wanted</c><00:15:36.560><c> to</c><00:15:36.720><c> be</c><00:15:36.800><c> more</c><00:15:37.040><c> accurate</c>
+
+00:15:37.430 --> 00:15:37.440 align:start position:0%
+But if you wanted to be more accurate
+ 
+
+00:15:37.440 --> 00:15:39.430 align:start position:0%
+But if you wanted to be more accurate
+about<00:15:37.600><c> this</c><00:15:37.839><c> change</c><00:15:38.079><c> in</c><00:15:38.320><c> area</c><00:15:38.800><c> given</c><00:15:39.199><c> some</c>
+
+00:15:39.430 --> 00:15:39.440 align:start position:0%
+about this change in area given some
+ 
+
+00:15:39.440 --> 00:15:41.509 align:start position:0%
+about this change in area given some
+change<00:15:39.600><c> in</c><00:15:39.839><c> x</c><00:15:40.079><c> that</c><00:15:40.399><c> isn't</c><00:15:40.720><c> meant</c><00:15:40.959><c> to</c><00:15:41.120><c> approach</c>
+
+00:15:41.509 --> 00:15:41.519 align:start position:0%
+change in x that isn't meant to approach
+ 
+
+00:15:41.519 --> 00:15:43.509 align:start position:0%
+change in x that isn't meant to approach
+zero,<00:15:42.399><c> you</c><00:15:42.639><c> would</c><00:15:42.720><c> have</c><00:15:42.880><c> to</c><00:15:43.040><c> take</c><00:15:43.199><c> into</c>
+
+00:15:43.509 --> 00:15:43.519 align:start position:0%
+zero, you would have to take into
+ 
+
+00:15:43.519 --> 00:15:45.990 align:start position:0%
+zero, you would have to take into
+account<00:15:43.920><c> this</c><00:15:44.240><c> portion</c><00:15:44.800><c> right</c><00:15:45.040><c> here,</c><00:15:45.760><c> which</c>
+
+00:15:45.990 --> 00:15:46.000 align:start position:0%
+account this portion right here, which
+ 
+
+00:15:46.000 --> 00:15:49.590 align:start position:0%
+account this portion right here, which
+is<00:15:46.240><c> approximately</c><00:15:47.279><c> a</c><00:15:47.600><c> triangle.</c>
+
+00:15:49.590 --> 00:15:49.600 align:start position:0%
+is approximately a triangle.
+ 
+
+00:15:49.600 --> 00:15:52.710 align:start position:0%
+is approximately a triangle.
+Let's<00:15:49.920><c> name</c><00:15:50.240><c> the</c><00:15:50.560><c> starting</c><00:15:50.959><c> input</c><00:15:51.600><c> A</c><00:15:52.240><c> and</c><00:15:52.560><c> the</c>
+
+00:15:52.710 --> 00:15:52.720 align:start position:0%
+Let's name the starting input A and the
+ 
+
+00:15:52.720 --> 00:15:55.829 align:start position:0%
+Let's name the starting input A and the
+nudged<00:15:53.199><c> input</c><00:15:53.680><c> above</c><00:15:54.000><c> it</c><00:15:54.399><c> X,</c><00:15:55.120><c> so</c><00:15:55.360><c> that</c><00:15:55.440><c> that</c>
+
+00:15:55.829 --> 00:15:55.839 align:start position:0%
+nudged input above it X, so that that
+ 
+
+00:15:55.839 --> 00:15:59.910 align:start position:0%
+nudged input above it X, so that that
+change<00:15:56.320><c> is</c><00:15:56.639><c> X</c><00:15:56.880><c> -</c><00:15:57.199><c> A.</c><00:15:58.560><c> The</c><00:15:58.880><c> base</c><00:15:59.199><c> of</c><00:15:59.440><c> that</c><00:15:59.680><c> little</c>
+
+00:15:59.910 --> 00:15:59.920 align:start position:0%
+change is X - A. The base of that little
+ 
+
+00:15:59.920 --> 00:16:03.749 align:start position:0%
+change is X - A. The base of that little
+triangle<00:16:00.720><c> is</c><00:16:00.959><c> that</c><00:16:01.279><c> change</c><00:16:01.759><c> x</c><00:16:02.079><c> -</c><00:16:02.399><c> a.</c><00:16:03.360><c> And</c><00:16:03.519><c> its</c>
+
+00:16:03.749 --> 00:16:03.759 align:start position:0%
+triangle is that change x - a. And its
+ 
+
+00:16:03.759 --> 00:16:06.949 align:start position:0%
+triangle is that change x - a. And its
+height<00:16:04.560><c> is</c><00:16:04.800><c> the</c><00:16:05.040><c> slope</c><00:16:05.360><c> of</c><00:16:05.600><c> the</c><00:16:05.759><c> graph</c><00:16:06.320><c> times</c><00:16:06.720><c> x</c>
+
+00:16:06.949 --> 00:16:06.959 align:start position:0%
+height is the slope of the graph times x
+ 
+
+00:16:06.959 --> 00:16:10.389 align:start position:0%
+height is the slope of the graph times x
+-<00:16:07.279><c> a.</c><00:16:08.480><c> Since</c><00:16:08.800><c> this</c><00:16:09.120><c> graph</c><00:16:09.440><c> is</c><00:16:09.600><c> the</c><00:16:09.839><c> derivative</c>
+
+00:16:10.389 --> 00:16:10.399 align:start position:0%
+- a. Since this graph is the derivative
+ 
+
+00:16:10.399 --> 00:16:13.350 align:start position:0%
+- a. Since this graph is the derivative
+of<00:16:10.560><c> the</c><00:16:10.800><c> area</c><00:16:11.120><c> function,</c><00:16:11.920><c> its</c><00:16:12.240><c> slope</c><00:16:12.800><c> is</c><00:16:13.040><c> the</c>
+
+00:16:13.350 --> 00:16:13.360 align:start position:0%
+of the area function, its slope is the
+ 
+
+00:16:13.360 --> 00:16:15.590 align:start position:0%
+of the area function, its slope is the
+second<00:16:13.680><c> derivative</c><00:16:14.160><c> of</c><00:16:14.320><c> the</c><00:16:14.560><c> area</c><00:16:14.880><c> function</c>
+
+00:16:15.590 --> 00:16:15.600 align:start position:0%
+second derivative of the area function
+ 
+
+00:16:15.600 --> 00:16:18.470 align:start position:0%
+second derivative of the area function
+evaluated<00:16:16.240><c> at</c><00:16:16.399><c> the</c><00:16:16.560><c> input</c><00:16:16.959><c> a.</c>
+
+00:16:18.470 --> 00:16:18.480 align:start position:0%
+evaluated at the input a.
+ 
+
+00:16:18.480 --> 00:16:20.710 align:start position:0%
+evaluated at the input a.
+So<00:16:18.639><c> the</c><00:16:18.880><c> area</c><00:16:19.040><c> of</c><00:16:19.199><c> this</c><00:16:19.360><c> triangle</c><00:16:20.000><c> 12</c><00:16:20.399><c> base</c>
+
+00:16:20.710 --> 00:16:20.720 align:start position:0%
+So the area of this triangle 12 base
+ 
+
+00:16:20.720 --> 00:16:23.749 align:start position:0%
+So the area of this triangle 12 base
+time<00:16:20.959><c> height</c><00:16:21.600><c> is</c><00:16:21.920><c> 12</c><00:16:22.959><c> *</c><00:16:23.199><c> the</c><00:16:23.440><c> second</c>
+
+00:16:23.749 --> 00:16:23.759 align:start position:0%
+time height is 12 * the second
+ 
+
+00:16:23.759 --> 00:16:25.509 align:start position:0%
+time height is 12 * the second
+derivative<00:16:24.240><c> of</c><00:16:24.399><c> this</c><00:16:24.639><c> area</c><00:16:24.959><c> function</c>
+
+00:16:25.509 --> 00:16:25.519 align:start position:0%
+derivative of this area function
+ 
+
+00:16:25.519 --> 00:16:31.189 align:start position:0%
+derivative of this area function
+evaluated<00:16:26.079><c> at</c><00:16:26.399><c> a</c><00:16:27.199><c> multiplied</c><00:16:27.759><c> by</c><00:16:28.399><c> x</c><00:16:28.639><c> -</c><00:16:29.040><c> a^</c><00:16:29.839><c> 2.</c>
+
+00:16:31.189 --> 00:16:31.199 align:start position:0%
+evaluated at a multiplied by x - a^ 2.
+ 
+
+00:16:31.199 --> 00:16:33.110 align:start position:0%
+evaluated at a multiplied by x - a^ 2.
+And<00:16:31.360><c> this</c><00:16:31.600><c> is</c><00:16:31.920><c> exactly</c><00:16:32.399><c> what</c><00:16:32.639><c> you</c><00:16:32.800><c> would</c><00:16:32.959><c> see</c>
+
+00:16:33.110 --> 00:16:33.120 align:start position:0%
+And this is exactly what you would see
+ 
+
+00:16:33.120 --> 00:16:35.670 align:start position:0%
+And this is exactly what you would see
+with<00:16:33.279><c> a</c><00:16:33.440><c> tailaylor</c><00:16:33.839><c> polomial</c><00:16:34.959><c> if</c><00:16:35.279><c> you</c><00:16:35.440><c> knew</c>
+
+00:16:35.670 --> 00:16:35.680 align:start position:0%
+with a tailaylor polomial if you knew
+ 
+
+00:16:35.680 --> 00:16:37.990 align:start position:0%
+with a tailaylor polomial if you knew
+the<00:16:36.000><c> various</c><00:16:36.399><c> derivative</c><00:16:36.959><c> information</c><00:16:37.680><c> about</c>
+
+00:16:37.990 --> 00:16:38.000 align:start position:0%
+the various derivative information about
+ 
+
+00:16:38.000 --> 00:16:40.949 align:start position:0%
+the various derivative information about
+this<00:16:38.240><c> area</c><00:16:38.639><c> function</c><00:16:39.199><c> at</c><00:16:39.360><c> the</c><00:16:39.600><c> point</c><00:16:39.920><c> a.</c><00:16:40.800><c> How</c>
+
+00:16:40.949 --> 00:16:40.959 align:start position:0%
+this area function at the point a. How
+ 
+
+00:16:40.959 --> 00:16:42.629 align:start position:0%
+this area function at the point a. How
+would<00:16:41.120><c> you</c><00:16:41.360><c> approximate</c><00:16:41.839><c> the</c><00:16:42.000><c> area</c><00:16:42.320><c> at</c><00:16:42.480><c> the</c>
+
+00:16:42.629 --> 00:16:42.639 align:start position:0%
+would you approximate the area at the
+ 
+
+00:16:42.639 --> 00:16:45.670 align:start position:0%
+would you approximate the area at the
+point<00:16:42.880><c> x?</c>
+
+00:16:45.670 --> 00:16:45.680 align:start position:0%
+point x?
+ 
+
+00:16:45.680 --> 00:16:47.350 align:start position:0%
+point x?
+Well,<00:16:46.000><c> you</c><00:16:46.160><c> have</c><00:16:46.240><c> to</c><00:16:46.320><c> include</c><00:16:46.639><c> all</c><00:16:46.880><c> that</c><00:16:47.040><c> area</c>
+
+00:16:47.350 --> 00:16:47.360 align:start position:0%
+Well, you have to include all that area
+ 
+
+00:16:47.360 --> 00:16:51.110 align:start position:0%
+Well, you have to include all that area
+up<00:16:47.519><c> to</c><00:16:47.839><c> a</c><00:16:48.320><c> f</c><00:16:48.560><c> of</c><00:16:48.720><c> a</c><00:16:49.680><c> plus</c><00:16:50.079><c> the</c><00:16:50.320><c> area</c><00:16:50.639><c> of</c><00:16:50.800><c> this</c>
+
+00:16:51.110 --> 00:16:51.120 align:start position:0%
+up to a f of a plus the area of this
+ 
+
+00:16:51.120 --> 00:16:53.269 align:start position:0%
+up to a f of a plus the area of this
+rectangle<00:16:51.680><c> here,</c><00:16:52.399><c> which</c><00:16:52.639><c> is</c><00:16:52.720><c> the</c><00:16:52.959><c> first</c>
+
+00:16:53.269 --> 00:16:53.279 align:start position:0%
+rectangle here, which is the first
+ 
+
+00:16:53.279 --> 00:16:57.189 align:start position:0%
+rectangle here, which is the first
+derivative<00:16:54.160><c> *</c><00:16:54.560><c> x</c><00:16:54.720><c> -</c><00:16:55.120><c> a</c><00:16:56.000><c> plus</c><00:16:56.320><c> the</c><00:16:56.560><c> area</c><00:16:56.800><c> of</c><00:16:56.959><c> that</c>
+
+00:16:57.189 --> 00:16:57.199 align:start position:0%
+derivative * x - a plus the area of that
+ 
+
+00:16:57.199 --> 00:16:59.670 align:start position:0%
+derivative * x - a plus the area of that
+little<00:16:57.440><c> triangle,</c><00:16:58.079><c> which</c><00:16:58.320><c> is</c><00:16:58.720><c> 12</c><00:16:59.279><c> *</c><00:16:59.519><c> the</c>
+
+00:16:59.670 --> 00:16:59.680 align:start position:0%
+little triangle, which is 12 * the
+ 
+
+00:16:59.680 --> 00:17:03.350 align:start position:0%
+little triangle, which is 12 * the
+second<00:16:59.920><c> derivative</c><00:17:00.560><c> *</c><00:17:00.720><c> x</c><00:17:00.959><c> -</c><00:17:01.279><c> a^</c><00:17:01.680><c> 2.</c><00:17:02.880><c> I</c><00:17:03.120><c> really</c>
+
+00:17:03.350 --> 00:17:03.360 align:start position:0%
+second derivative * x - a^ 2. I really
+ 
+
+00:17:03.360 --> 00:17:05.270 align:start position:0%
+second derivative * x - a^ 2. I really
+like<00:17:03.519><c> this</c><00:17:03.920><c> because</c><00:17:04.400><c> even</c><00:17:04.640><c> though</c><00:17:04.799><c> it</c><00:17:04.959><c> looks</c><00:17:05.120><c> a</c>
+
+00:17:05.270 --> 00:17:05.280 align:start position:0%
+like this because even though it looks a
+ 
+
+00:17:05.280 --> 00:17:07.350 align:start position:0%
+like this because even though it looks a
+bit<00:17:05.439><c> messy</c><00:17:05.760><c> all</c><00:17:06.000><c> written</c><00:17:06.319><c> out,</c><00:17:06.880><c> each</c><00:17:07.120><c> one</c><00:17:07.280><c> of</c>
+
+00:17:07.350 --> 00:17:07.360 align:start position:0%
+bit messy all written out, each one of
+ 
+
+00:17:07.360 --> 00:17:09.189 align:start position:0%
+bit messy all written out, each one of
+the<00:17:07.520><c> terms</c><00:17:07.839><c> has</c><00:17:08.000><c> a</c><00:17:08.240><c> very</c><00:17:08.480><c> clear</c><00:17:08.720><c> meaning</c><00:17:08.959><c> that</c>
+
+00:17:09.189 --> 00:17:09.199 align:start position:0%
+the terms has a very clear meaning that
+ 
+
+00:17:09.199 --> 00:17:13.590 align:start position:0%
+the terms has a very clear meaning that
+you<00:17:09.360><c> can</c><00:17:09.439><c> just</c><00:17:09.679><c> point</c><00:17:09.919><c> to</c><00:17:10.240><c> on</c><00:17:10.480><c> the</c><00:17:10.720><c> diagram.</c>
+
+00:17:13.590 --> 00:17:13.600 align:start position:0%
+you can just point to on the diagram.
+ 
+
+00:17:13.600 --> 00:17:15.189 align:start position:0%
+you can just point to on the diagram.
+If<00:17:13.760><c> you</c><00:17:13.919><c> wanted,</c><00:17:14.240><c> we</c><00:17:14.400><c> could</c><00:17:14.559><c> call</c><00:17:14.640><c> it</c><00:17:14.799><c> an</c><00:17:15.039><c> end</c>
+
+00:17:15.189 --> 00:17:15.199 align:start position:0%
+If you wanted, we could call it an end
+ 
+
+00:17:15.199 --> 00:17:17.110 align:start position:0%
+If you wanted, we could call it an end
+here<00:17:15.520><c> and</c><00:17:15.760><c> you</c><00:17:15.919><c> would</c><00:17:16.079><c> have</c><00:17:16.240><c> a</c><00:17:16.480><c> phenomenally</c>
+
+00:17:17.110 --> 00:17:17.120 align:start position:0%
+here and you would have a phenomenally
+ 
+
+00:17:17.120 --> 00:17:19.189 align:start position:0%
+here and you would have a phenomenally
+useful<00:17:17.520><c> tool</c><00:17:17.839><c> for</c><00:17:18.079><c> approximations</c><00:17:18.959><c> with</c>
+
+00:17:19.189 --> 00:17:19.199 align:start position:0%
+useful tool for approximations with
+ 
+
+00:17:19.199 --> 00:17:21.590 align:start position:0%
+useful tool for approximations with
+these<00:17:19.520><c> tailaylor</c><00:17:19.919><c> polomials.</c>
+
+00:17:21.590 --> 00:17:21.600 align:start position:0%
+these tailaylor polomials.
+ 
+
+00:17:21.600 --> 00:17:23.110 align:start position:0%
+these tailaylor polomials.
+But<00:17:22.160><c> if</c><00:17:22.319><c> you're</c><00:17:22.559><c> thinking</c><00:17:22.799><c> like</c><00:17:22.959><c> a</c>
+
+00:17:23.110 --> 00:17:23.120 align:start position:0%
+But if you're thinking like a
+ 
+
+00:17:23.120 --> 00:17:25.350 align:start position:0%
+But if you're thinking like a
+mathematician,<00:17:24.319><c> one</c><00:17:24.640><c> question</c><00:17:24.880><c> you</c><00:17:25.120><c> might</c>
+
+00:17:25.350 --> 00:17:25.360 align:start position:0%
+mathematician, one question you might
+ 
+
+00:17:25.360 --> 00:17:27.429 align:start position:0%
+mathematician, one question you might
+ask<00:17:25.679><c> is</c><00:17:25.919><c> whether</c><00:17:26.160><c> or</c><00:17:26.319><c> not</c><00:17:26.480><c> it</c><00:17:26.720><c> makes</c><00:17:26.880><c> sense</c><00:17:27.199><c> to</c>
+
+00:17:27.429 --> 00:17:27.439 align:start position:0%
+ask is whether or not it makes sense to
+ 
+
+00:17:27.439 --> 00:17:30.070 align:start position:0%
+ask is whether or not it makes sense to
+never<00:17:27.760><c> stop</c><00:17:28.319><c> and</c><00:17:28.559><c> just</c><00:17:28.799><c> add</c><00:17:29.200><c> infinitely</c><00:17:29.760><c> many</c>
+
+00:17:30.070 --> 00:17:30.080 align:start position:0%
+never stop and just add infinitely many
+ 
+
+00:17:30.080 --> 00:17:33.430 align:start position:0%
+never stop and just add infinitely many
+terms.<00:17:31.520><c> In</c><00:17:31.760><c> math,</c><00:17:32.160><c> an</c><00:17:32.400><c> infinite</c><00:17:32.880><c> sum</c><00:17:33.200><c> is</c>
+
+00:17:33.430 --> 00:17:33.440 align:start position:0%
+terms. In math, an infinite sum is
+ 
+
+00:17:33.440 --> 00:17:36.070 align:start position:0%
+terms. In math, an infinite sum is
+called<00:17:33.679><c> a</c><00:17:33.919><c> series.</c><00:17:35.039><c> So</c><00:17:35.440><c> even</c><00:17:35.679><c> though</c><00:17:35.840><c> one</c><00:17:36.000><c> of</c>
+
+00:17:36.070 --> 00:17:36.080 align:start position:0%
+called a series. So even though one of
+ 
+
+00:17:36.080 --> 00:17:37.990 align:start position:0%
+called a series. So even though one of
+these<00:17:36.320><c> approximations</c><00:17:37.039><c> with</c><00:17:37.280><c> finitely</c><00:17:37.760><c> many</c>
+
+00:17:37.990 --> 00:17:38.000 align:start position:0%
+these approximations with finitely many
+ 
+
+00:17:38.000 --> 00:17:40.470 align:start position:0%
+these approximations with finitely many
+terms<00:17:38.320><c> is</c><00:17:38.559><c> called</c><00:17:38.720><c> a</c><00:17:38.880><c> tailaylor</c><00:17:39.280><c> polomial</c>
+
+00:17:40.470 --> 00:17:40.480 align:start position:0%
+terms is called a tailaylor polomial
+ 
+
+00:17:40.480 --> 00:17:43.110 align:start position:0%
+terms is called a tailaylor polomial
+adding<00:17:40.880><c> all</c><00:17:41.280><c> infinitely</c><00:17:41.840><c> many</c><00:17:42.160><c> terms</c><00:17:42.799><c> gives</c>
+
+00:17:43.110 --> 00:17:43.120 align:start position:0%
+adding all infinitely many terms gives
+ 
+
+00:17:43.120 --> 00:17:45.590 align:start position:0%
+adding all infinitely many terms gives
+what's<00:17:43.360><c> called</c><00:17:43.520><c> a</c><00:17:43.679><c> tailaylor</c><00:17:44.080><c> series.</c>
+
+00:17:45.590 --> 00:17:45.600 align:start position:0%
+what's called a tailaylor series.
+ 
+
+00:17:45.600 --> 00:17:47.029 align:start position:0%
+what's called a tailaylor series.
+You<00:17:45.760><c> have</c><00:17:45.919><c> to</c><00:17:46.000><c> be</c><00:17:46.160><c> really</c><00:17:46.400><c> careful</c><00:17:46.640><c> with</c><00:17:46.880><c> the</c>
+
+00:17:47.029 --> 00:17:47.039 align:start position:0%
+You have to be really careful with the
+ 
+
+00:17:47.039 --> 00:17:49.350 align:start position:0%
+You have to be really careful with the
+idea<00:17:47.200><c> of</c><00:17:47.360><c> an</c><00:17:47.520><c> infinite</c><00:17:47.919><c> series</c><00:17:48.640><c> because</c><00:17:49.039><c> it</c>
+
+00:17:49.350 --> 00:17:49.360 align:start position:0%
+idea of an infinite series because it
+ 
+
+00:17:49.360 --> 00:17:51.350 align:start position:0%
+idea of an infinite series because it
+doesn't<00:17:49.760><c> actually</c><00:17:50.160><c> make</c><00:17:50.400><c> sense</c><00:17:50.640><c> to</c><00:17:50.960><c> add</c>
+
+00:17:51.350 --> 00:17:51.360 align:start position:0%
+doesn't actually make sense to add
+ 
+
+00:17:51.360 --> 00:17:53.669 align:start position:0%
+doesn't actually make sense to add
+infinitely<00:17:51.919><c> many</c><00:17:52.240><c> things.</c><00:17:53.039><c> You</c><00:17:53.200><c> can</c><00:17:53.360><c> only</c><00:17:53.520><c> hit</c>
+
+00:17:53.669 --> 00:17:53.679 align:start position:0%
+infinitely many things. You can only hit
+ 
+
+00:17:53.679 --> 00:17:55.430 align:start position:0%
+infinitely many things. You can only hit
+the<00:17:53.840><c> plus</c><00:17:54.080><c> button</c><00:17:54.320><c> on</c><00:17:54.480><c> the</c><00:17:54.640><c> calculator</c><00:17:55.200><c> so</c>
+
+00:17:55.430 --> 00:17:55.440 align:start position:0%
+the plus button on the calculator so
+ 
+
+00:17:55.440 --> 00:17:57.669 align:start position:0%
+the plus button on the calculator so
+many<00:17:55.600><c> times.</c>
+
+00:17:57.669 --> 00:17:57.679 align:start position:0%
+many times.
+ 
+
+00:17:57.679 --> 00:17:59.430 align:start position:0%
+many times.
+But<00:17:57.840><c> if</c><00:17:58.000><c> you</c><00:17:58.080><c> have</c><00:17:58.240><c> a</c><00:17:58.400><c> series</c><00:17:58.799><c> where</c><00:17:59.039><c> adding</c>
+
+00:17:59.430 --> 00:17:59.440 align:start position:0%
+But if you have a series where adding
+ 
+
+00:17:59.440 --> 00:18:01.430 align:start position:0%
+But if you have a series where adding
+more<00:17:59.679><c> and</c><00:17:59.919><c> more</c><00:18:00.080><c> of</c><00:18:00.240><c> the</c><00:18:00.400><c> terms,</c><00:18:00.960><c> which</c><00:18:01.280><c> make</c>
+
+00:18:01.430 --> 00:18:01.440 align:start position:0%
+more and more of the terms, which make
+ 
+
+00:18:01.440 --> 00:18:03.430 align:start position:0%
+more and more of the terms, which make
+sense<00:18:01.679><c> at</c><00:18:01.919><c> each</c><00:18:02.080><c> step,</c><00:18:02.880><c> gets</c><00:18:03.120><c> you</c>
+
+00:18:03.430 --> 00:18:03.440 align:start position:0%
+sense at each step, gets you
+ 
+
+00:18:03.440 --> 00:18:05.430 align:start position:0%
+sense at each step, gets you
+increasingly<00:18:04.160><c> close</c><00:18:04.400><c> to</c><00:18:04.640><c> some</c><00:18:04.960><c> specific</c>
+
+00:18:05.430 --> 00:18:05.440 align:start position:0%
+increasingly close to some specific
+ 
+
+00:18:05.440 --> 00:18:08.150 align:start position:0%
+increasingly close to some specific
+value,<00:18:06.400><c> what</c><00:18:06.640><c> you</c><00:18:06.799><c> say</c><00:18:07.039><c> is</c><00:18:07.200><c> that</c><00:18:07.440><c> the</c><00:18:07.600><c> series</c>
+
+00:18:08.150 --> 00:18:08.160 align:start position:0%
+value, what you say is that the series
+ 
+
+00:18:08.160 --> 00:18:11.510 align:start position:0%
+value, what you say is that the series
+converges<00:18:08.880><c> to</c><00:18:09.120><c> that</c><00:18:09.360><c> value.</c><00:18:10.640><c> Or</c><00:18:11.120><c> if</c><00:18:11.360><c> you're</c>
+
+00:18:11.510 --> 00:18:11.520 align:start position:0%
+converges to that value. Or if you're
+ 
+
+00:18:11.520 --> 00:18:13.350 align:start position:0%
+converges to that value. Or if you're
+comfortable<00:18:12.080><c> extending</c><00:18:12.559><c> the</c><00:18:12.799><c> definition</c><00:18:13.200><c> of</c>
+
+00:18:13.350 --> 00:18:13.360 align:start position:0%
+comfortable extending the definition of
+ 
+
+00:18:13.360 --> 00:18:15.350 align:start position:0%
+comfortable extending the definition of
+equality<00:18:13.919><c> to</c><00:18:14.160><c> include</c><00:18:14.559><c> this</c><00:18:14.720><c> kind</c><00:18:14.880><c> of</c><00:18:15.039><c> series</c>
+
+00:18:15.350 --> 00:18:15.360 align:start position:0%
+equality to include this kind of series
+ 
+
+00:18:15.360 --> 00:18:17.510 align:start position:0%
+equality to include this kind of series
+convergence,<00:18:16.400><c> you'd</c><00:18:16.640><c> say</c><00:18:16.799><c> that</c><00:18:16.960><c> the</c><00:18:17.200><c> series</c>
+
+00:18:17.510 --> 00:18:17.520 align:start position:0%
+convergence, you'd say that the series
+ 
+
+00:18:17.520 --> 00:18:20.710 align:start position:0%
+convergence, you'd say that the series
+as<00:18:17.679><c> a</c><00:18:17.840><c> whole,</c><00:18:18.320><c> this</c><00:18:18.640><c> infinite</c><00:18:19.120><c> sum,</c><00:18:20.080><c> equals</c>
+
+00:18:20.710 --> 00:18:20.720 align:start position:0%
+as a whole, this infinite sum, equals
+ 
+
+00:18:20.720 --> 00:18:23.830 align:start position:0%
+as a whole, this infinite sum, equals
+the<00:18:21.039><c> value</c><00:18:21.200><c> that</c><00:18:21.440><c> it's</c><00:18:21.679><c> converging</c><00:18:22.160><c> to.</c>
+
+00:18:23.830 --> 00:18:23.840 align:start position:0%
+the value that it's converging to.
+ 
+
+00:18:23.840 --> 00:18:25.669 align:start position:0%
+the value that it's converging to.
+For<00:18:24.000><c> example,</c><00:18:24.640><c> look</c><00:18:24.799><c> at</c><00:18:24.960><c> the</c><00:18:25.200><c> tailaylor</c>
+
+00:18:25.669 --> 00:18:25.679 align:start position:0%
+For example, look at the tailaylor
+ 
+
+00:18:25.679 --> 00:18:28.549 align:start position:0%
+For example, look at the tailaylor
+polomial<00:18:26.320><c> for</c><00:18:26.559><c> e</c><00:18:26.880><c> to</c><00:18:26.960><c> the</c><00:18:27.120><c> x</c><00:18:27.679><c> and</c><00:18:27.919><c> plug</c><00:18:28.160><c> in</c><00:18:28.320><c> some</c>
+
+00:18:28.549 --> 00:18:28.559 align:start position:0%
+polomial for e to the x and plug in some
+ 
+
+00:18:28.559 --> 00:18:32.390 align:start position:0%
+polomial for e to the x and plug in some
+input<00:18:29.120><c> like</c><00:18:29.360><c> x=</c><00:18:30.000><c> 1.</c><00:18:31.120><c> As</c><00:18:31.360><c> you</c><00:18:31.520><c> add</c><00:18:31.919><c> more</c><00:18:32.160><c> and</c>
+
+00:18:32.390 --> 00:18:32.400 align:start position:0%
+input like x= 1. As you add more and
+ 
+
+00:18:32.400 --> 00:18:35.909 align:start position:0%
+input like x= 1. As you add more and
+more<00:18:32.640><c> polomial</c><00:18:33.360><c> terms,</c><00:18:34.160><c> the</c><00:18:34.400><c> total</c><00:18:34.720><c> sum</c><00:18:35.520><c> gets</c>
+
+00:18:35.909 --> 00:18:35.919 align:start position:0%
+more polomial terms, the total sum gets
+ 
+
+00:18:35.919 --> 00:18:38.950 align:start position:0%
+more polomial terms, the total sum gets
+closer<00:18:36.240><c> and</c><00:18:36.559><c> closer</c><00:18:36.880><c> to</c><00:18:37.039><c> the</c><00:18:37.280><c> value</c><00:18:37.600><c> e.</c><00:18:38.559><c> So</c><00:18:38.720><c> you</c>
+
+00:18:38.950 --> 00:18:38.960 align:start position:0%
+closer and closer to the value e. So you
+ 
+
+00:18:38.960 --> 00:18:41.669 align:start position:0%
+closer and closer to the value e. So you
+say<00:18:39.120><c> that</c><00:18:39.360><c> this</c><00:18:39.600><c> infinite</c><00:18:40.160><c> series</c><00:18:41.039><c> converges</c>
+
+00:18:41.669 --> 00:18:41.679 align:start position:0%
+say that this infinite series converges
+ 
+
+00:18:41.679 --> 00:18:44.310 align:start position:0%
+say that this infinite series converges
+to<00:18:41.919><c> the</c><00:18:42.080><c> number</c><00:18:42.400><c> e</c><00:18:43.280><c> or</c><00:18:43.679><c> what's</c><00:18:43.919><c> saying</c><00:18:44.080><c> the</c>
+
+00:18:44.310 --> 00:18:44.320 align:start position:0%
+to the number e or what's saying the
+ 
+
+00:18:44.320 --> 00:18:48.070 align:start position:0%
+to the number e or what's saying the
+same<00:18:44.480><c> thing</c><00:18:44.960><c> that</c><00:18:45.200><c> it</c><00:18:45.440><c> equals</c><00:18:45.919><c> the</c><00:18:46.160><c> number</c><00:18:46.400><c> e.</c>
+
+00:18:48.070 --> 00:18:48.080 align:start position:0%
+same thing that it equals the number e.
+ 
+
+00:18:48.080 --> 00:18:50.070 align:start position:0%
+same thing that it equals the number e.
+In<00:18:48.240><c> fact,</c><00:18:48.559><c> it</c><00:18:48.799><c> turns</c><00:18:49.039><c> out</c><00:18:49.200><c> that</c><00:18:49.440><c> if</c><00:18:49.679><c> you</c><00:18:49.840><c> plug</c>
+
+00:18:50.070 --> 00:18:50.080 align:start position:0%
+In fact, it turns out that if you plug
+ 
+
+00:18:50.080 --> 00:18:53.830 align:start position:0%
+In fact, it turns out that if you plug
+in<00:18:50.400><c> any</c><00:18:50.720><c> other</c><00:18:50.960><c> value</c><00:18:51.280><c> of</c><00:18:51.520><c> x</c><00:18:52.000><c> like</c><00:18:52.320><c> x=</c><00:18:52.960><c> 2</c><00:18:53.600><c> and</c>
+
+00:18:53.830 --> 00:18:53.840 align:start position:0%
+in any other value of x like x= 2 and
+ 
+
+00:18:53.840 --> 00:18:55.590 align:start position:0%
+in any other value of x like x= 2 and
+look<00:18:54.000><c> at</c><00:18:54.080><c> the</c><00:18:54.320><c> value</c><00:18:54.559><c> of</c><00:18:54.799><c> the</c><00:18:55.039><c> higher</c><00:18:55.360><c> and</c>
+
+00:18:55.590 --> 00:18:55.600 align:start position:0%
+look at the value of the higher and
+ 
+
+00:18:55.600 --> 00:18:58.070 align:start position:0%
+look at the value of the higher and
+higher<00:18:56.000><c> order</c><00:18:56.320><c> tailaylor</c><00:18:56.720><c> polomials</c><00:18:57.600><c> at</c><00:18:57.840><c> this</c>
+
+00:18:58.070 --> 00:18:58.080 align:start position:0%
+higher order tailaylor polomials at this
+ 
+
+00:18:58.080 --> 00:19:01.430 align:start position:0%
+higher order tailaylor polomials at this
+value,<00:18:59.120><c> they</c><00:18:59.440><c> will</c><00:18:59.760><c> converge</c><00:19:00.400><c> towards</c><00:19:01.039><c> e</c><00:19:01.280><c> to</c>
+
+00:19:01.430 --> 00:19:01.440 align:start position:0%
+value, they will converge towards e to
+ 
+
+00:19:01.440 --> 00:19:05.029 align:start position:0%
+value, they will converge towards e to
+the<00:19:01.600><c> x</c><00:19:02.240><c> which</c><00:19:02.559><c> in</c><00:19:02.799><c> this</c><00:19:02.960><c> case</c><00:19:03.120><c> is</c><00:19:03.360><c> e^2.</c>
+
+00:19:05.029 --> 00:19:05.039 align:start position:0%
+the x which in this case is e^2.
+ 
+
+00:19:05.039 --> 00:19:07.350 align:start position:0%
+the x which in this case is e^2.
+And<00:19:05.280><c> this</c><00:19:05.440><c> is</c><00:19:05.600><c> true</c><00:19:05.840><c> for</c><00:19:06.080><c> any</c><00:19:06.320><c> input</c><00:19:06.880><c> no</c><00:19:07.039><c> matter</c>
+
+00:19:07.350 --> 00:19:07.360 align:start position:0%
+And this is true for any input no matter
+ 
+
+00:19:07.360 --> 00:19:09.990 align:start position:0%
+And this is true for any input no matter
+how<00:19:07.600><c> far</c><00:19:07.840><c> away</c><00:19:08.080><c> from</c><00:19:08.320><c> zero</c><00:19:08.640><c> it</c><00:19:08.880><c> is.</c><00:19:09.679><c> Even</c>
+
+00:19:09.990 --> 00:19:10.000 align:start position:0%
+how far away from zero it is. Even
+ 
+
+00:19:10.000 --> 00:19:11.669 align:start position:0%
+how far away from zero it is. Even
+though<00:19:10.160><c> these</c><00:19:10.480><c> tailaylor</c><00:19:10.880><c> polinomials</c><00:19:11.520><c> are</c>
+
+00:19:11.669 --> 00:19:11.679 align:start position:0%
+though these tailaylor polinomials are
+ 
+
+00:19:11.679 --> 00:19:13.590 align:start position:0%
+though these tailaylor polinomials are
+constructed<00:19:12.320><c> only</c><00:19:12.640><c> from</c><00:19:12.960><c> derivative</c>
+
+00:19:13.590 --> 00:19:13.600 align:start position:0%
+constructed only from derivative
+ 
+
+00:19:13.600 --> 00:19:18.310 align:start position:0%
+constructed only from derivative
+information<00:19:14.240><c> gathered</c><00:19:14.880><c> at</c><00:19:15.200><c> the</c><00:19:15.440><c> input</c><00:19:15.840><c> zero</c>
+
+00:19:18.310 --> 00:19:18.320 align:start position:0%
+information gathered at the input zero
+ 
+
+00:19:18.320 --> 00:19:20.710 align:start position:0%
+information gathered at the input zero
+in<00:19:18.559><c> a</c><00:19:18.720><c> case</c><00:19:18.880><c> like</c><00:19:19.120><c> this</c><00:19:19.679><c> we</c><00:19:19.840><c> say</c><00:19:20.000><c> that</c><00:19:20.240><c> e</c><00:19:20.480><c> to</c><00:19:20.559><c> the</c>
+
+00:19:20.710 --> 00:19:20.720 align:start position:0%
+in a case like this we say that e to the
+ 
+
+00:19:20.720 --> 00:19:23.909 align:start position:0%
+in a case like this we say that e to the
+x<00:19:21.200><c> equals</c><00:19:21.840><c> its</c><00:19:22.160><c> own</c><00:19:22.320><c> tailaylor</c><00:19:22.799><c> series</c><00:19:23.360><c> at</c><00:19:23.679><c> all</c>
+
+00:19:23.909 --> 00:19:23.919 align:start position:0%
+x equals its own tailaylor series at all
+ 
+
+00:19:23.919 --> 00:19:26.549 align:start position:0%
+x equals its own tailaylor series at all
+inputs<00:19:24.480><c> x</c><00:19:25.280><c> which</c><00:19:25.440><c> is</c><00:19:25.600><c> kind</c><00:19:25.760><c> of</c><00:19:25.840><c> a</c><00:19:26.080><c> magical</c>
+
+00:19:26.549 --> 00:19:26.559 align:start position:0%
+inputs x which is kind of a magical
+ 
+
+00:19:26.559 --> 00:19:28.710 align:start position:0%
+inputs x which is kind of a magical
+thing<00:19:26.720><c> to</c><00:19:26.960><c> have</c><00:19:27.200><c> happen.</c>
+
+00:19:28.710 --> 00:19:28.720 align:start position:0%
+thing to have happen.
+ 
+
+00:19:28.720 --> 00:19:30.470 align:start position:0%
+thing to have happen.
+And<00:19:28.880><c> even</c><00:19:29.120><c> though</c><00:19:29.200><c> this</c><00:19:29.440><c> is</c><00:19:29.600><c> also</c><00:19:29.840><c> true</c><00:19:30.080><c> for</c><00:19:30.240><c> a</c>
+
+00:19:30.470 --> 00:19:30.480 align:start position:0%
+And even though this is also true for a
+ 
+
+00:19:30.480 --> 00:19:32.150 align:start position:0%
+And even though this is also true for a
+couple<00:19:30.640><c> other</c><00:19:30.960><c> important</c><00:19:31.360><c> functions,</c><00:19:31.919><c> things</c>
+
+00:19:32.150 --> 00:19:32.160 align:start position:0%
+couple other important functions, things
+ 
+
+00:19:32.160 --> 00:19:35.110 align:start position:0%
+couple other important functions, things
+like<00:19:32.480><c> s</c><00:19:32.799><c> and</c><00:19:33.039><c> cosine,</c><00:19:34.160><c> sometimes</c><00:19:34.799><c> these</c>
+
+00:19:35.110 --> 00:19:35.120 align:start position:0%
+like s and cosine, sometimes these
+ 
+
+00:19:35.120 --> 00:19:37.190 align:start position:0%
+like s and cosine, sometimes these
+series<00:19:35.520><c> only</c><00:19:35.760><c> converge</c><00:19:36.320><c> within</c><00:19:36.720><c> a</c><00:19:36.960><c> certain</c>
+
+00:19:37.190 --> 00:19:37.200 align:start position:0%
+series only converge within a certain
+ 
+
+00:19:37.200 --> 00:19:39.430 align:start position:0%
+series only converge within a certain
+range<00:19:37.600><c> around</c><00:19:37.919><c> the</c><00:19:38.160><c> input</c><00:19:38.559><c> whose</c><00:19:38.880><c> derivative</c>
+
+00:19:39.430 --> 00:19:39.440 align:start position:0%
+range around the input whose derivative
+ 
+
+00:19:39.440 --> 00:19:41.990 align:start position:0%
+range around the input whose derivative
+information<00:19:39.919><c> you're</c><00:19:40.240><c> using.</c><00:19:41.520><c> If</c><00:19:41.679><c> you</c><00:19:41.840><c> work</c>
+
+00:19:41.990 --> 00:19:42.000 align:start position:0%
+information you're using. If you work
+ 
+
+00:19:42.000 --> 00:19:43.990 align:start position:0%
+information you're using. If you work
+out<00:19:42.160><c> the</c><00:19:42.400><c> tailaylor</c><00:19:42.799><c> series</c><00:19:43.200><c> for</c><00:19:43.360><c> the</c><00:19:43.600><c> natural</c>
+
+00:19:43.990 --> 00:19:44.000 align:start position:0%
+out the tailaylor series for the natural
+ 
+
+00:19:44.000 --> 00:19:47.590 align:start position:0%
+out the tailaylor series for the natural
+log<00:19:44.320><c> of</c><00:19:44.480><c> x</c><00:19:45.200><c> around</c><00:19:45.520><c> the</c><00:19:45.760><c> input</c><00:19:46.160><c> x=</c><00:19:46.799><c> 1,</c><00:19:47.280><c> which</c><00:19:47.440><c> is</c>
+
+00:19:47.590 --> 00:19:47.600 align:start position:0%
+log of x around the input x= 1, which is
+ 
+
+00:19:47.600 --> 00:19:49.909 align:start position:0%
+log of x around the input x= 1, which is
+built<00:19:48.000><c> by</c><00:19:48.320><c> evaluating</c><00:19:48.960><c> the</c><00:19:49.200><c> higher</c><00:19:49.600><c> order</c>
+
+00:19:49.909 --> 00:19:49.919 align:start position:0%
+built by evaluating the higher order
+ 
+
+00:19:49.919 --> 00:19:52.630 align:start position:0%
+built by evaluating the higher order
+derivatives<00:19:50.640><c> of</c><00:19:50.880><c> the</c><00:19:51.039><c> natural</c><00:19:51.360><c> log</c><00:19:51.520><c> of</c><00:19:51.760><c> x</c><00:19:52.320><c> at</c>
+
+00:19:52.630 --> 00:19:52.640 align:start position:0%
+derivatives of the natural log of x at
+ 
+
+00:19:52.640 --> 00:19:56.070 align:start position:0%
+derivatives of the natural log of x at
+x=<00:19:53.200><c> 1.</c><00:19:54.400><c> This</c><00:19:54.559><c> is</c><00:19:54.640><c> what</c><00:19:54.799><c> it</c><00:19:54.960><c> would</c><00:19:55.120><c> look</c><00:19:55.280><c> like</c>
+
+00:19:56.070 --> 00:19:56.080 align:start position:0%
+x= 1. This is what it would look like
+ 
+
+00:19:56.080 --> 00:19:58.549 align:start position:0%
+x= 1. This is what it would look like
+when<00:19:56.320><c> you</c><00:19:56.480><c> plug</c><00:19:56.640><c> in</c><00:19:56.799><c> an</c><00:19:56.960><c> input</c><00:19:57.440><c> between</c><00:19:57.919><c> 0</c><00:19:58.240><c> and</c>
+
+00:19:58.549 --> 00:19:58.559 align:start position:0%
+when you plug in an input between 0 and
+ 
+
+00:19:58.559 --> 00:20:00.870 align:start position:0%
+when you plug in an input between 0 and
+two.<00:19:59.280><c> Adding</c><00:19:59.600><c> more</c><00:19:59.760><c> and</c><00:20:00.000><c> more</c><00:20:00.160><c> terms</c><00:20:00.480><c> of</c><00:20:00.640><c> this</c>
+
+00:20:00.870 --> 00:20:00.880 align:start position:0%
+two. Adding more and more terms of this
+ 
+
+00:20:00.880 --> 00:20:03.510 align:start position:0%
+two. Adding more and more terms of this
+series<00:20:01.520><c> will</c><00:20:01.840><c> indeed</c><00:20:02.480><c> get</c><00:20:02.720><c> you</c><00:20:02.960><c> closer</c><00:20:03.280><c> and</c>
+
+00:20:03.510 --> 00:20:03.520 align:start position:0%
+series will indeed get you closer and
+ 
+
+00:20:03.520 --> 00:20:06.310 align:start position:0%
+series will indeed get you closer and
+closer<00:20:03.840><c> to</c><00:20:04.000><c> the</c><00:20:04.240><c> natural</c><00:20:04.559><c> log</c><00:20:04.799><c> of</c><00:20:04.960><c> that</c><00:20:05.200><c> input.</c>
+
+00:20:06.310 --> 00:20:06.320 align:start position:0%
+closer to the natural log of that input.
+ 
+
+00:20:06.320 --> 00:20:08.549 align:start position:0%
+closer to the natural log of that input.
+But<00:20:06.559><c> outside</c><00:20:06.960><c> of</c><00:20:07.120><c> that</c><00:20:07.360><c> range,</c><00:20:07.840><c> even</c><00:20:08.080><c> by</c><00:20:08.320><c> just</c>
+
+00:20:08.549 --> 00:20:08.559 align:start position:0%
+But outside of that range, even by just
+ 
+
+00:20:08.559 --> 00:20:10.950 align:start position:0%
+But outside of that range, even by just
+a<00:20:08.720><c> little</c><00:20:08.880><c> bit,</c><00:20:09.600><c> the</c><00:20:09.840><c> series</c><00:20:10.320><c> fails</c><00:20:10.720><c> to</c>
+
+00:20:10.950 --> 00:20:10.960 align:start position:0%
+a little bit, the series fails to
+ 
+
+00:20:10.960 --> 00:20:13.510 align:start position:0%
+a little bit, the series fails to
+approach<00:20:11.360><c> anything.</c><00:20:12.400><c> As</c><00:20:12.640><c> you</c><00:20:12.799><c> add</c><00:20:13.039><c> on</c><00:20:13.360><c> more</c>
+
+00:20:13.510 --> 00:20:13.520 align:start position:0%
+approach anything. As you add on more
+ 
+
+00:20:13.520 --> 00:20:15.669 align:start position:0%
+approach anything. As you add on more
+and<00:20:13.760><c> more</c><00:20:14.000><c> terms,</c><00:20:14.640><c> the</c><00:20:14.880><c> sum</c><00:20:15.200><c> just</c><00:20:15.360><c> kind</c><00:20:15.520><c> of</c>
+
+00:20:15.669 --> 00:20:15.679 align:start position:0%
+and more terms, the sum just kind of
+ 
+
+00:20:15.679 --> 00:20:18.390 align:start position:0%
+and more terms, the sum just kind of
+bounces<00:20:16.080><c> up</c><00:20:16.320><c> back</c><00:20:16.559><c> and</c><00:20:16.720><c> forth</c><00:20:17.039><c> wildly.</c><00:20:18.160><c> It</c>
+
+00:20:18.390 --> 00:20:18.400 align:start position:0%
+bounces up back and forth wildly. It
+ 
+
+00:20:18.400 --> 00:20:20.549 align:start position:0%
+bounces up back and forth wildly. It
+does<00:20:18.559><c> not,</c><00:20:18.960><c> as</c><00:20:19.200><c> you</c><00:20:19.360><c> might</c><00:20:19.520><c> expect,</c><00:20:20.160><c> approach</c>
+
+00:20:20.549 --> 00:20:20.559 align:start position:0%
+does not, as you might expect, approach
+ 
+
+00:20:20.559 --> 00:20:23.270 align:start position:0%
+does not, as you might expect, approach
+the<00:20:20.799><c> natural</c><00:20:21.120><c> log</c><00:20:21.440><c> of</c><00:20:21.679><c> that</c><00:20:22.000><c> value.</c><00:20:23.039><c> Even</c>
+
+00:20:23.270 --> 00:20:23.280 align:start position:0%
+the natural log of that value. Even
+ 
+
+00:20:23.280 --> 00:20:25.430 align:start position:0%
+the natural log of that value. Even
+though<00:20:23.600><c> the</c><00:20:23.840><c> natural</c><00:20:24.160><c> log</c><00:20:24.400><c> of</c><00:20:24.559><c> x</c><00:20:24.799><c> is</c><00:20:25.039><c> perfectly</c>
+
+00:20:25.430 --> 00:20:25.440 align:start position:0%
+though the natural log of x is perfectly
+ 
+
+00:20:25.440 --> 00:20:27.350 align:start position:0%
+though the natural log of x is perfectly
+well<00:20:25.600><c> defined</c><00:20:26.000><c> for</c><00:20:26.240><c> inputs</c><00:20:26.640><c> that</c><00:20:26.799><c> are</c><00:20:26.960><c> above</c>
+
+00:20:27.350 --> 00:20:27.360 align:start position:0%
+well defined for inputs that are above
+ 
+
+00:20:27.360 --> 00:20:30.310 align:start position:0%
+well defined for inputs that are above
+2,<00:20:28.480><c> in</c><00:20:28.720><c> some</c><00:20:28.960><c> sense,</c><00:20:29.440><c> the</c><00:20:29.679><c> derivative</c>
+
+00:20:30.310 --> 00:20:30.320 align:start position:0%
+2, in some sense, the derivative
+ 
+
+00:20:30.320 --> 00:20:34.070 align:start position:0%
+2, in some sense, the derivative
+information<00:20:30.799><c> of</c><00:20:31.039><c> ln</c><00:20:31.360><c> of</c><00:20:31.600><c> x</c><00:20:32.000><c> at</c><00:20:32.240><c> x=</c><00:20:32.799><c> 1</c><00:20:33.679><c> doesn't</c>
+
+00:20:34.070 --> 00:20:34.080 align:start position:0%
+information of ln of x at x= 1 doesn't
+ 
+
+00:20:34.080 --> 00:20:36.549 align:start position:0%
+information of ln of x at x= 1 doesn't
+propagate<00:20:34.559><c> out</c><00:20:34.799><c> that</c><00:20:35.039><c> far.</c>
+
+00:20:36.549 --> 00:20:36.559 align:start position:0%
+propagate out that far.
+ 
+
+00:20:36.559 --> 00:20:38.549 align:start position:0%
+propagate out that far.
+In<00:20:36.799><c> a</c><00:20:36.960><c> case</c><00:20:37.120><c> like</c><00:20:37.360><c> this,</c><00:20:37.600><c> we're</c><00:20:37.919><c> adding</c><00:20:38.320><c> more</c>
+
+00:20:38.549 --> 00:20:38.559 align:start position:0%
+In a case like this, we're adding more
+ 
+
+00:20:38.559 --> 00:20:40.390 align:start position:0%
+In a case like this, we're adding more
+terms<00:20:38.880><c> of</c><00:20:39.039><c> the</c><00:20:39.200><c> series</c><00:20:39.679><c> doesn't</c><00:20:40.000><c> approach</c>
+
+00:20:40.390 --> 00:20:40.400 align:start position:0%
+terms of the series doesn't approach
+ 
+
+00:20:40.400 --> 00:20:42.390 align:start position:0%
+terms of the series doesn't approach
+anything.<00:20:41.200><c> You</c><00:20:41.360><c> say</c><00:20:41.520><c> that</c><00:20:41.679><c> the</c><00:20:41.919><c> series</c>
+
+00:20:42.390 --> 00:20:42.400 align:start position:0%
+anything. You say that the series
+ 
+
+00:20:42.400 --> 00:20:44.070 align:start position:0%
+anything. You say that the series
+diverges
+
+00:20:44.070 --> 00:20:44.080 align:start position:0%
+diverges
+ 
+
+00:20:44.080 --> 00:20:45.990 align:start position:0%
+diverges
+and<00:20:44.320><c> that</c><00:20:44.559><c> maximum</c><00:20:45.120><c> distance</c><00:20:45.520><c> between</c><00:20:45.760><c> the</c>
+
+00:20:45.990 --> 00:20:46.000 align:start position:0%
+and that maximum distance between the
+ 
+
+00:20:46.000 --> 00:20:48.149 align:start position:0%
+and that maximum distance between the
+input<00:20:46.320><c> you're</c><00:20:46.559><c> approximating</c><00:20:47.200><c> near</c><00:20:47.840><c> and</c>
+
+00:20:48.149 --> 00:20:48.159 align:start position:0%
+input you're approximating near and
+ 
+
+00:20:48.159 --> 00:20:49.669 align:start position:0%
+input you're approximating near and
+points<00:20:48.480><c> where</c><00:20:48.720><c> the</c><00:20:48.880><c> outputs</c><00:20:49.360><c> of</c><00:20:49.440><c> these</c>
+
+00:20:49.669 --> 00:20:49.679 align:start position:0%
+points where the outputs of these
+ 
+
+00:20:49.679 --> 00:20:52.549 align:start position:0%
+points where the outputs of these
+polomials<00:20:50.559><c> actually</c><00:20:50.960><c> do</c><00:20:51.200><c> converge</c><00:20:52.080><c> is</c><00:20:52.400><c> called</c>
+
+00:20:52.549 --> 00:20:52.559 align:start position:0%
+polomials actually do converge is called
+ 
+
+00:20:52.559 --> 00:20:54.789 align:start position:0%
+polomials actually do converge is called
+the<00:20:52.799><c> radius</c><00:20:53.280><c> of</c><00:20:53.520><c> convergence</c><00:20:54.400><c> for</c><00:20:54.640><c> the</c>
+
+00:20:54.789 --> 00:20:54.799 align:start position:0%
+the radius of convergence for the
+ 
+
+00:20:54.799 --> 00:20:56.870 align:start position:0%
+the radius of convergence for the
+tailaylor<00:20:55.200><c> series.</c>
+
+00:20:56.870 --> 00:20:56.880 align:start position:0%
+tailaylor series.
+ 
+
+00:20:56.880 --> 00:20:58.470 align:start position:0%
+tailaylor series.
+There<00:20:57.120><c> remains</c><00:20:57.600><c> more</c><00:20:57.840><c> to</c><00:20:58.080><c> learn</c><00:20:58.240><c> about</c>
+
+00:20:58.470 --> 00:20:58.480 align:start position:0%
+There remains more to learn about
+ 
+
+00:20:58.480 --> 00:21:00.230 align:start position:0%
+There remains more to learn about
+tailaylor<00:20:58.880><c> series.</c><00:20:59.440><c> There</c><00:20:59.600><c> are</c><00:20:59.760><c> many</c><00:21:00.000><c> use</c>
+
+00:21:00.230 --> 00:21:00.240 align:start position:0%
+tailaylor series. There are many use
+ 
+
+00:21:00.240 --> 00:21:02.789 align:start position:0%
+tailaylor series. There are many use
+cases,<00:21:00.960><c> tactics</c><00:21:01.440><c> for</c><00:21:01.679><c> placing</c><00:21:02.000><c> bounds</c><00:21:02.400><c> on</c><00:21:02.559><c> the</c>
+
+00:21:02.789 --> 00:21:02.799 align:start position:0%
+cases, tactics for placing bounds on the
+ 
+
+00:21:02.799 --> 00:21:05.350 align:start position:0%
+cases, tactics for placing bounds on the
+error<00:21:02.960><c> of</c><00:21:03.120><c> these</c><00:21:03.360><c> approximations,</c><00:21:04.640><c> tests</c><00:21:05.039><c> for</c>
+
+00:21:05.350 --> 00:21:05.360 align:start position:0%
+error of these approximations, tests for
+ 
+
+00:21:05.360 --> 00:21:07.190 align:start position:0%
+error of these approximations, tests for
+understanding<00:21:05.840><c> when</c><00:21:06.159><c> series</c><00:21:06.559><c> do</c><00:21:06.720><c> and</c><00:21:06.960><c> don't</c>
+
+00:21:07.190 --> 00:21:07.200 align:start position:0%
+understanding when series do and don't
+ 
+
+00:21:07.200 --> 00:21:09.590 align:start position:0%
+understanding when series do and don't
+converge.<00:21:08.400><c> And</c><00:21:08.559><c> for</c><00:21:08.720><c> that</c><00:21:08.960><c> matter,</c><00:21:09.360><c> there</c>
+
+00:21:09.590 --> 00:21:09.600 align:start position:0%
+converge. And for that matter, there
+ 
+
+00:21:09.600 --> 00:21:11.430 align:start position:0%
+converge. And for that matter, there
+remains<00:21:10.000><c> more</c><00:21:10.159><c> to</c><00:21:10.320><c> learn</c><00:21:10.559><c> about</c><00:21:10.799><c> calculus</c><00:21:11.280><c> as</c>
+
+00:21:11.430 --> 00:21:11.440 align:start position:0%
+remains more to learn about calculus as
+ 
+
+00:21:11.440 --> 00:21:13.590 align:start position:0%
+remains more to learn about calculus as
+a<00:21:11.600><c> whole</c><00:21:11.840><c> and</c><00:21:12.080><c> the</c><00:21:12.320><c> countless</c><00:21:12.880><c> topics</c><00:21:13.280><c> not</c>
+
+00:21:13.590 --> 00:21:13.600 align:start position:0%
+a whole and the countless topics not
+ 
+
+00:21:13.600 --> 00:21:15.990 align:start position:0%
+a whole and the countless topics not
+touched<00:21:13.840><c> by</c><00:21:14.000><c> this</c><00:21:14.240><c> series.</c><00:21:15.440><c> The</c><00:21:15.679><c> goal</c><00:21:15.840><c> with</c>
+
+00:21:15.990 --> 00:21:16.000 align:start position:0%
+touched by this series. The goal with
+ 
+
+00:21:16.000 --> 00:21:17.830 align:start position:0%
+touched by this series. The goal with
+these<00:21:16.320><c> videos</c><00:21:16.799><c> is</c><00:21:17.039><c> to</c><00:21:17.280><c> give</c><00:21:17.440><c> you</c><00:21:17.600><c> the</c>
+
+00:21:17.830 --> 00:21:17.840 align:start position:0%
+these videos is to give you the
+ 
+
+00:21:17.840 --> 00:21:19.909 align:start position:0%
+these videos is to give you the
+fundamental<00:21:18.400><c> intuitions</c><00:21:19.280><c> that</c><00:21:19.600><c> make</c><00:21:19.760><c> you</c>
+
+00:21:19.909 --> 00:21:19.919 align:start position:0%
+fundamental intuitions that make you
+ 
+
+00:21:19.919 --> 00:21:22.390 align:start position:0%
+fundamental intuitions that make you
+feel<00:21:20.159><c> confident</c><00:21:20.720><c> and</c><00:21:21.120><c> efficient</c><00:21:21.760><c> in</c><00:21:22.080><c> learning</c>
+
+00:21:22.390 --> 00:21:22.400 align:start position:0%
+feel confident and efficient in learning
+ 
+
+00:21:22.400 --> 00:21:24.789 align:start position:0%
+feel confident and efficient in learning
+more<00:21:22.640><c> on</c><00:21:22.880><c> your</c><00:21:23.039><c> own</c><00:21:23.600><c> and</c><00:21:23.919><c> potentially</c><00:21:24.400><c> even</c>
+
+00:21:24.789 --> 00:21:24.799 align:start position:0%
+more on your own and potentially even
+ 
+
+00:21:24.799 --> 00:21:26.630 align:start position:0%
+more on your own and potentially even
+rediscovering<00:21:25.440><c> more</c><00:21:25.679><c> of</c><00:21:25.840><c> the</c><00:21:26.000><c> topic</c><00:21:26.400><c> for</c>
+
+00:21:26.630 --> 00:21:26.640 align:start position:0%
+rediscovering more of the topic for
+ 
+
+00:21:26.640 --> 00:21:29.750 align:start position:0%
+rediscovering more of the topic for
+yourself.<00:21:28.080><c> In</c><00:21:28.240><c> the</c><00:21:28.400><c> case</c><00:21:28.480><c> of</c><00:21:28.640><c> Taylor</c><00:21:29.039><c> series,</c>
+
+00:21:29.750 --> 00:21:29.760 align:start position:0%
+yourself. In the case of Taylor series,
+ 
+
+00:21:29.760 --> 00:21:31.750 align:start position:0%
+yourself. In the case of Taylor series,
+the<00:21:30.080><c> fundamental</c><00:21:30.640><c> intuition</c><00:21:31.120><c> to</c><00:21:31.360><c> keep</c><00:21:31.520><c> in</c>
+
+00:21:31.750 --> 00:21:31.760 align:start position:0%
+the fundamental intuition to keep in
+ 
+
+00:21:31.760 --> 00:21:33.590 align:start position:0%
+the fundamental intuition to keep in
+mind<00:21:32.000><c> as</c><00:21:32.320><c> you</c><00:21:32.480><c> explore</c><00:21:32.880><c> more</c><00:21:33.120><c> of</c><00:21:33.200><c> what</c><00:21:33.440><c> there</c>
+
+00:21:33.590 --> 00:21:33.600 align:start position:0%
+mind as you explore more of what there
+ 
+
+00:21:33.600 --> 00:21:36.230 align:start position:0%
+mind as you explore more of what there
+is<00:21:34.320><c> is</c><00:21:34.559><c> that</c><00:21:34.720><c> they</c><00:21:35.039><c> translate</c><00:21:35.679><c> derivative</c>
+
+00:21:36.230 --> 00:21:36.240 align:start position:0%
+is is that they translate derivative
+ 
+
+00:21:36.240 --> 00:21:38.549 align:start position:0%
+is is that they translate derivative
+information<00:21:36.799><c> at</c><00:21:37.039><c> a</c><00:21:37.200><c> single</c><00:21:37.520><c> point</c><00:21:38.159><c> to</c>
+
+00:21:38.549 --> 00:21:38.559 align:start position:0%
+information at a single point to
+ 
+
+00:21:38.559 --> 00:21:40.870 align:start position:0%
+information at a single point to
+approximation<00:21:39.360><c> information</c><00:21:40.159><c> around</c><00:21:40.559><c> that</c>
+
+00:21:40.870 --> 00:21:40.880 align:start position:0%
+approximation information around that
+ 
+
+00:21:40.880 --> 00:21:42.340 align:start position:0%
+approximation information around that
+point.
+
+00:21:42.340 --> 00:21:42.350 align:start position:0%
+point.
+ 
+
+00:21:42.350 --> 00:21:44.070 align:start position:0%
+point.
+[Music]
+
+00:21:44.070 --> 00:21:44.080 align:start position:0%
+[Music]
+ 
+
+00:21:44.080 --> 00:21:45.750 align:start position:0%
+[Music]
+Thank<00:21:44.320><c> you</c><00:21:44.480><c> once</c><00:21:44.720><c> again</c><00:21:44.960><c> to</c><00:21:45.200><c> everybody</c><00:21:45.520><c> who</c>
+
+00:21:45.750 --> 00:21:45.760 align:start position:0%
+Thank you once again to everybody who
+ 
+
+00:21:45.760 --> 00:21:47.830 align:start position:0%
+Thank you once again to everybody who
+supported<00:21:46.080><c> the</c><00:21:46.320><c> series.</c><00:21:47.200><c> The</c><00:21:47.360><c> next</c><00:21:47.520><c> series</c>
+
+00:21:47.830 --> 00:21:47.840 align:start position:0%
+supported the series. The next series
+ 
+
+00:21:47.840 --> 00:21:49.830 align:start position:0%
+supported the series. The next series
+like<00:21:48.080><c> it</c><00:21:48.240><c> will</c><00:21:48.400><c> be</c><00:21:48.559><c> on</c><00:21:48.720><c> probability.</c><00:21:49.520><c> And</c><00:21:49.679><c> if</c>
+
+00:21:49.830 --> 00:21:49.840 align:start position:0%
+like it will be on probability. And if
+ 
+
+00:21:49.840 --> 00:21:51.590 align:start position:0%
+like it will be on probability. And if
+you<00:21:50.000><c> want</c><00:21:50.159><c> early</c><00:21:50.480><c> access</c><00:21:50.880><c> as</c><00:21:51.120><c> those</c><00:21:51.360><c> videos</c>
+
+00:21:51.590 --> 00:21:51.600 align:start position:0%
+you want early access as those videos
+ 
+
+00:21:51.600 --> 00:21:55.130 align:start position:0%
+you want early access as those videos
+are<00:21:51.840><c> made,</c><00:21:52.240><c> you</c><00:21:52.400><c> know</c><00:21:52.559><c> where</c><00:21:52.720><c> to</c><00:21:52.880><c> go.</c>
+
+00:21:55.130 --> 00:21:55.140 align:start position:0%
+are made, you know where to go.
+ 
+
+00:21:55.140 --> 00:22:18.699 align:start position:0%
+are made, you know where to go.
+[Music]
+

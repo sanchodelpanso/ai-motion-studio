@@ -29,7 +29,8 @@ import { readRef } from './shot-agent.ts';
 import { hold } from './busy.ts';
 import { deckLookRefs } from './slide-pictures.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { DATA_ROOT, RENDERS_DIR, SCENES_DIR } from './scene-store.ts';
+import { copyFile, mkdir } from 'node:fs/promises';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
@@ -326,9 +327,31 @@ export function startDeckLook(input: DeckLookInput): LookJob {
  * what the creator asked of its colours and style, and the storyboard kept with its version, so its showcase is
  * proposed from that video's scenes by default.
  */
-export async function createBoardLook(doc: StoryboardDoc, prefs = ''): Promise<LibraryLook> {
+/** The most reference pictures a look takes from a storyboard's assets. */
+export const MAX_ASSET_REFS = 8;
+
+/**
+ * Pictures of a storyboard's assets (its sketches, say) as reference pictures for a look: copied into scenes/refs/,
+ * where a look's pictures are kept. An SVG or an asset with no picture is passed over.
+ */
+export async function refsFromAssets(doc: StoryboardDoc, ids: string[]): Promise<string[]> {
+  const out: string[] = [], dir = path.join(SCENES_DIR, 'refs');
+  await mkdir(dir, { recursive: true });
+  for (const id of [...new Set(ids)].slice(0, MAX_ASSET_REFS)) {
+    const a = doc.assets?.find(x => x.id === id);
+    if (!a) throw Object.assign(new Error(`"${doc.title}" has no asset "${id}".`), { status: 400 });
+    const ext = a.file && ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' } as Record<string, string>)[a.file.mime];
+    if (!a.file || !ext) continue;
+    const name = `look-${doc.id}-${id}-${Date.now().toString(36)}.${ext}`.replace(/[^\w.-]/g, '-');
+    await copyFile(path.join(DATA_ROOT, a.file.src), path.join(dir, name));
+    out.push(`refs/${name}`);
+  }
+  return out;
+}
+
+export async function createBoardLook(doc: StoryboardDoc, prefs = '', refs: string[] = []): Promise<LibraryLook> {
   const title = doc.title.trim().slice(0, 80) || doc.id, asked = prefs.trim().slice(0, MAX_LOOK_PREFS);
-  const look = await createLibraryLook(`Look of ${title}`.slice(0, 80), [`From the storyboard "${title}".`, asked && `Asked for: ${asked}`].filter(Boolean).join('\n'), []);
+  const look = await createLibraryLook(`Look of ${title}`.slice(0, 80), [`From the storyboard "${title}".`, asked && `Asked for: ${asked}`].filter(Boolean).join('\n'), refs);
   const board: LookBoard = { id: doc.id, title, ...(asked && { prefs: asked }) };
   return updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(v => v.id === look.versions[0].id ? { ...v, board } : v) }));
 }
@@ -352,9 +375,11 @@ export function startBoardLook(input: BoardLookInput): LookJob {
   const client = input.client ?? clientFor(input, true);
 
   hold((async () => {
+    // Its pictures (sketches of the video it was asked to look like): read with the plan, and copied.
+    const refs = await pictures(v.refs);
     const messages: ChatMessage[] = [
       { role: 'system', content: boardSystem + (input.reasoning === 'compact' ? compactReasoning : '') },
-      { role: 'user', content: boardPrompt({ doc, prefs: v.board?.prefs }) },
+      { role: 'user', content: boardPrompt({ doc, prefs: v.board?.prefs, pictures: refs.length }), ...(refs.length && { images: refs.map(r => r.bytes.toString('base64')) }) },
     ];
     // Every application is the video's: its title is the subject they all come from.
     const subject = (v.board?.title ?? doc.title).slice(0, 60);

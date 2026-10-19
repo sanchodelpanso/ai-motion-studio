@@ -45,7 +45,7 @@ export default function FinalReview({ doc, manifest, look2d, voiceBusy, onPatch,
     setBusy(f.text); setError(''); setDone('');
     const engine = { engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) };
     try {
-      if (fix.kind === 'redraw') await look2d.start({ look: look!.id, scenes: fix.scenes, ...framesFor(doc, look!.staging, fix.scenes), ...engine });
+      if (fix.kind === 'redraw') await look2d.start({ look: look!.id, scenes: fix.scenes, ...framesFor(doc, look!, fix.scenes), ...engine });
       else if (fix.kind === 'connect') await look2d.start({ look: look!.id, scenes: fix.scenes, connect: true, frames: cutFrames(doc, look!, fix.scenes), ...engine });
       else if (fix.kind === 'voice-settings') { await onPatch({ voice: fix.voice }); onVoiceRefresh(); }
       else if (fix.kind === 'speak') {

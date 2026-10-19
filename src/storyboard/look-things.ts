@@ -124,13 +124,14 @@ export const stateSpecimen = (helper: string, state: string) => `function draw(c
  * The prompt that adds a state to a thing's function, as edits to it: every state it has keeps its code, so every scene
  * drawing the thing in one of them draws it as before; only a scene that asks for the new state sees it.
  */
-export function statePrompt(o: { thing: LookThing; fn: string; code: string; state: { name: string; means: string }; calls: string[] }): string {
+export function statePrompt(o: { thing: LookThing; fn: string; code: string; state: { name: string; means: string }; calls: string[]; picture?: boolean }): string {
   const states = Object.entries(o.thing.states);
   return [
     `## The thing: ${o.thing.name}\nHow the look depicts it: ${o.thing.depiction}${states.length ? `\nIts states now, and how each shows:\n${states.map(([k, v]) => `- ${k}: ${v}`).join('\n')}` : ''}`,
     `## The function that draws it\n\`\`\`js\n${o.code}\n\`\`\``,
     o.calls.length ? `## How scenes call it (each must keep drawing exactly as now)\n${o.calls.map(c => `- \`${c}\``).join('\n')}` : '',
     `## Add a state: "${o.state.name}"\n${o.state.means.trim()}`,
+    o.picture ? `## Reference\nThe picture attached shows what the creator means by "${o.state.name}": take its shape, parts and detail, drawn in the look's own palette, line and texture.` : '',
     `## How
 - Add the state "${o.state.name}" to ${o.fn}(): drawn when o.state is "${o.state.name}". It is the same thing (${o.thing.name}) shown another way, in the look's palette, line and texture, at about the same size.
 - Every state it has now, and its default, keeps its code exactly: no scene that does not ask for "${o.state.name}" may change.

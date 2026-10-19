@@ -1,0 +1,491 @@
+{
+  "id": "gxAaO2rsdIs",
+  "title": "Simulating an epidemic",
+  "webpage_url": "https://www.youtube.com/watch?v=gxAaO2rsdIs",
+  "thumbnail": "https://i.ytimg.com/vi/gxAaO2rsdIs/maxresdefault.jpg",
+  "description": "Experiments with toy SIR models\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: http://3b1b.co/sir-thanks\nHome page: https://www.3blue1brown.com\r\n\r\nAwesome fan-made interactives:\nhttps://prajwalsouza.github.io/Experiments/Epidemic-Simulation.html\nhttps://learningsim.itch.io/pandemic-spread-simulation\n\nSimulations by Harry Stevens at the Washington Post:\nhttps://www.washingtonpost.com/graphics/2020/world/corona-simulator/\n\nSimulations by Kevin Simler at Melting Asphalt:\nhttps://meltingasphalt.com/interactive/outbreak/\n\nExcellent visualization of each country's current growth from Minutephysics and Aatish Bhatia:\nhttps://www.youtube.com/watch?v=54XLXg4fYsc\n\nAnother good interactive to see what effect various parameters have on the shape of the curve:\nhttp://gabgoh.github.io/COVID/index.html\n\nIf you want to hear a mathematician/epidemiologist's summary of COVID-19, I found this MSRI  talk very worthwhile:\nhttps://youtu.be/MZ957qhzcjI\n\nMarcel Salathé on Contact Tracing:\nhttps://twitter.com/marcelsalathe/status/1242430736944201730\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\r\n\r\nThese animations are made using manim, a scrappy open-source python library:  https://github.com/3b1b/manim\r\n\nCode for this video:\nhttps://github.com/3b1b/videos/blob/master/_2020/sir.py\n\nHonestly, given that the code for that video is meant for demo purposes, and not meant to reflect the true data of COVID-19, if you want to apply these ideas to the current situation I'd recommend looking for more professional epidemiological modeling tools that are less centered around animations and pedagogy and more focused on accurate predictions.  For example, the Institute for Disease Modeling has a lot of models free for people to look at and play with.\n\n---------------\n\nOpening music:\nCandlepower by Chris Zabriskie is licensed under a Creative Commons Attribution license (https://creativecommons.org/licenses/by/4.0/)\nSource: http://chriszabriskie.com/divider/\nArtist: http://chriszabriskie.com/\n\nOther music by Vincent Rubinetti.\r\nDownload the music on Bandcamp:\r\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\r\n\r\nStream the music on Spotify:\r\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\r\n\r\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\r\n\r\n------------------\r\n\r\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\r\n\r\nVarious social media stuffs:\r\nWebsite: https://www.3blue1brown.com\r\nTwitter: https://twitter.com/3blue1brown\r\nReddit: https://www.reddit.com/r/3blue1brown\r\nInstagram: https://www.instagram.com/3blue1brown_animations/\r\nPatreon: https://patreon.com/3blue1brown\r\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 1392,
+  "upload_date": "20200327",
+  "view_count": 5225382,
+  "like_count": 159108,
+  "comment_count": 6300,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to simulations",
+      "end_time": 69
+    },
+    {
+      "start_time": 69,
+      "title": "Understanding the SAR model",
+      "end_time": 161
+    },
+    {
+      "start_time": 161,
+      "title": "Basic spread simulations",
+      "end_time": 269
+    },
+    {
+      "start_time": 269,
+      "title": "Impact of central locations",
+      "end_time": 362
+    },
+    {
+      "start_time": 362,
+      "title": "Isolating infectious cases",
+      "end_time": 451
+    },
+    {
+      "start_time": 451,
+      "title": "Tracking across communities",
+      "end_time": 551
+    },
+    {
+      "start_time": 551,
+      "title": "Lethality and quarantine",
+      "end_time": 634
+    },
+    {
+      "start_time": 634,
+      "title": "Social distancing efforts",
+      "end_time": 743
+    },
+    {
+      "start_time": 743,
+      "title": "Reducing travel impact",
+      "end_time": 849
+    },
+    {
+      "start_time": 849,
+      "title": "Quantifying the spread",
+      "end_time": 955
+    },
+    {
+      "start_time": 955,
+      "title": "Central hubs revisited",
+      "end_time": 1066
+    },
+    {
+      "start_time": 1066,
+      "title": "Combined mitigation strategies",
+      "end_time": 1180
+    },
+    {
+      "start_time": 1180,
+      "title": "Contact tracing in action",
+      "end_time": 1241
+    },
+    {
+      "start_time": 1241,
+      "title": "Final takeaways and thoughts",
+      "end_time": 1392
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "sq",
+      "name": "Albanian"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "zh-HK",
+      "name": "Chinese (Hong Kong)"
+    },
+    {
+      "code": "zh-TW",
+      "name": "Chinese (Taiwan)"
+    },
+    {
+      "code": "hr",
+      "name": "Croatian"
+    },
+    {
+      "code": "cs",
+      "name": "Czech"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "et",
+      "name": "Estonian"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "ka",
+      "name": "Georgian"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "el",
+      "name": "Greek"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "ro",
+      "name": "Romanian"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "es-419",
+      "name": "Spanish (Latin America)"
+    },
+    {
+      "code": "es-US",
+      "name": "Spanish (United States)"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil"
+    },
+    {
+      "code": "te",
+      "name": "Telugu"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "sq",
+      "name": "sq"
+    },
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "bg",
+      "name": "bg"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "zh-HK",
+      "name": "zh-HK"
+    },
+    {
+      "code": "zh-TW",
+      "name": "zh-TW"
+    },
+    {
+      "code": "hr",
+      "name": "hr"
+    },
+    {
+      "code": "cs",
+      "name": "cs"
+    },
+    {
+      "code": "nl",
+      "name": "nl"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "et",
+      "name": "et"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "ka",
+      "name": "ka"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "el",
+      "name": "el"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "lt",
+      "name": "lt"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pl",
+      "name": "pl"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "ro",
+      "name": "ro"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "es-419",
+      "name": "es-419"
+    },
+    {
+      "code": "es-US",
+      "name": "es-US"
+    },
+    {
+      "code": "ta",
+      "name": "ta"
+    },
+    {
+      "code": "te",
+      "name": "te"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=gxAaO2rsdIs",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:44:38.095Z",
+  "downloadedComments": 0
+}

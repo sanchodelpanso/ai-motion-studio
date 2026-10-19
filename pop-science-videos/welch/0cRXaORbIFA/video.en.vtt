@@ -1,0 +1,286 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.680
+Last time, we left off with an important question.
+
+00:00:02.960 --> 00:00:06.700
+Should we continue manually programming rules to identify fingers,
+
+00:00:06.700 --> 00:00:08.360
+or should we try something else?
+
+00:00:09.240 --> 00:00:13.420
+To help us decide, let’s pick back up on our history of artificial intelligence.
+
+00:00:13.740 --> 00:00:18.700
+We left off with the first generation of AI researchers of the 1950s and 60s
+
+00:00:18.700 --> 00:00:21.260
+making some wildly optimistic predictions.
+
+00:00:22.580 --> 00:00:26.480
+When these predictions failed to materialize in the early 1970s,
+
+00:00:26.480 --> 00:00:29.740
+AI funding was dramatically cut in the US and elsewhere,
+
+00:00:29.740 --> 00:00:32.360
+leading to what is now called the First AI Winter.
+
+00:00:32.640 --> 00:00:37.180
+Entire areas of research, such as neural networks, dried up for nearly a decade.
+
+00:00:38.020 --> 00:00:41.780
+Fortunately for us, AI came screaming back in the 1980s,
+
+00:00:41.780 --> 00:00:45.760
+thanks to a newfound ability to make piles of money instead of losing them.
+
+00:00:47.500 --> 00:00:50.920
+To make these piles of money, arts of AI were dramatically focused
+
+00:00:50.920 --> 00:00:53.380
+onto narrow and profitable subproblems.
+
+00:00:54.120 --> 00:00:58.180
+One of the earliest of these problems belonged to the Digital Equipment Corporation.
+
+00:00:58.700 --> 00:01:02.300
+DEC’s hot new line of VAX computers were complicated.
+
+00:01:02.800 --> 00:01:06.580
+So complicated, in fact, that you needed an expert just to buy one.
+
+00:01:07.060 --> 00:01:11.680
+Since DEC sold every cable, connection, piece of hardware and software separately,
+
+00:01:11.680 --> 00:01:15.600
+customers would often end up with a bunch of computer parts that wouldn’t work together.
+
+00:01:16.160 --> 00:01:20.940
+When training salespeople to help customers arrive at valid configurations proved challenging,
+
+00:01:20.940 --> 00:01:24.500
+DEC turned to Carnegie Mellon Professor John McDermott for help.
+
+00:01:25.460 --> 00:01:30.720
+McDermott built and delivered a system that dramatically and effectively solved DEC’s problem
+
+00:01:30.720 --> 00:01:34.680
+and that, five years later, would be saving DEC forty million dollars a year.
+
+00:01:35.340 --> 00:01:36.960
+So, how did McDermott do it?
+
+00:01:37.180 --> 00:01:40.480
+How did he harness the power of artificial intelligence to ensure
+
+00:01:40.480 --> 00:01:45.540
+DEC customers received the exact correct combination of chips, modules, software and cables?
+
+00:01:47.360 --> 00:01:51.480
+McDermott did something that sounds simple: he asked the experts.
+
+00:01:51.820 --> 00:01:55.100
+DEC already had experts that knew how to solve these problems,
+
+00:01:55.100 --> 00:01:59.300
+so McDermott rolled up his sleeves and began turning the experts’ knowledge into code.
+
+00:02:00.300 --> 00:02:03.980
+This process, dubbed “knowledge engineering,” proved tedious.
+
+00:02:03.980 --> 00:02:08.960
+Especially when DEC’s own experts disagreed with one another over ideal configurations.
+
+00:02:09.000 --> 00:02:13.720
+But McDermott persisted and the first expert system, the R1, was born.
+
+00:02:14.120 --> 00:02:19.040
+Word quickly spread out the R1’s success, and artificial intelligence was quickly back in vogue.
+
+00:02:19.780 --> 00:02:22.340
+The subsequent growth was explosive.
+
+00:02:22.740 --> 00:02:30.420
+By 1985, 150 companies collectively spent an excess of 1 billion dollars annually on internal AI groups.
+
+00:02:30.780 --> 00:02:33.900
+Demand for AI experts quickly outgrew supply,
+
+00:02:33.900 --> 00:02:36.840
+academic conferences were overwhelmed by business types,
+
+00:02:36.840 --> 00:02:42.260
+and many professors answered the call of venture capital and spun off their own AI companies.
+
+00:02:43.100 --> 00:02:48.180
+And, like all periods of economic boom fueled by dramatically overhyped advances in technology,
+
+00:02:48.180 --> 00:02:53.460
+the expert systems of the 1980s continued to grow indefinitely without any problems!
+
+00:02:54.000 --> 00:02:54.780
+...just kidding.
+
+00:02:54.780 --> 00:02:59.220
+The market for expert systems and the companies that solved them evaporated in the late 80s.
+
+00:03:01.180 --> 00:03:02.860
+So, what went wrong here?
+
+00:03:02.860 --> 00:03:05.280
+What made the market for expert systems disappear?
+
+00:03:05.960 --> 00:03:10.360
+Well, the economics here are largely controlled by perceptions, which are finicky.
+
+00:03:10.360 --> 00:03:13.480
+But there are varied real weaknesses in the expert systems’ approach
+
+00:03:13.480 --> 00:03:16.780
+that became more and more apparent as the decade advanced.
+
+00:03:17.040 --> 00:03:19.280
+One weakness was very practical:
+
+00:03:19.280 --> 00:03:21.360
+huge systems of rules are brittle.
+
+00:03:21.980 --> 00:03:24.260
+In our example, we already have 30 rules,
+
+00:03:24.260 --> 00:03:29.120
+and it’s easy to imagine this number growing tenfold after considering more finger orientations,
+
+00:03:29.120 --> 00:03:30.420
+sizes and shapes.
+
+00:03:30.940 --> 00:03:33.900
+The issue now is, what if something changes?
+
+00:03:34.100 --> 00:03:36.440
+What if we want to recognize other objects?
+
+00:03:36.780 --> 00:03:38.940
+We would have to completely start over.
+
+00:03:39.540 --> 00:03:43.980
+Piles of hand-coded rules are ridiculously complex to maintain and update.
+
+00:03:44.460 --> 00:03:46.140
+Rewrites just aren’t feasible.
+
+00:03:46.840 --> 00:03:54.380
+By 1987, DEC’s R1 system had over 10,000 rules and over a person-century of time invested.
+
+00:03:55.460 --> 00:03:59.520
+While maintaining huge systems of handwritten rules is certainly a daunting task,
+
+00:03:59.520 --> 00:04:04.180
+a deeper problem with the expert system approach also emerged in the 1980s.
+
+00:04:04.780 --> 00:04:09.540
+This problem had everything to do with the types of problems expert systems are able to solve.
+
+00:04:10.660 --> 00:04:13.560
+Expert systems excelled at a specific kind of problem:
+
+00:04:14.080 --> 00:04:17.840
+the type of abstract reasoning problems we humans consider difficult.
+
+00:04:18.300 --> 00:04:21.960
+Things like configuring computer systems, solving logic problems,
+
+00:04:21.960 --> 00:04:24.660
+playing chess and inferring the structure of chemicals.
+
+00:04:25.080 --> 00:04:27.280
+Tasks that require experts.
+
+00:04:27.960 --> 00:04:32.740
+Early AI researchers naturally assumed that, since these tasks were hard for humans,
+
+00:04:32.740 --> 00:04:34.620
+they would also be hard for machines.
+
+00:04:35.000 --> 00:04:40.820
+And the tasks that were easier for humans, like recognizing a face, would also be easier for machines.
+
+00:04:41.380 --> 00:04:45.400
+Remarkably, this assumption turned out to be completely backwards.
+
+00:04:46.240 --> 00:04:49.660
+As the linguist and cognitive scientist Steven Pinker writes,
+
+00:04:49.660 --> 00:04:54.180
+“the main lesson of thirty-five years of AI research is that the hard problems are easy
+
+00:04:54.180 --> 00:04:55.700
+and the easy problems are hard.”
+
+00:04:56.540 --> 00:04:59.900
+This phenomenon, known today as Moravec’s paradox,
+
+00:04:59.900 --> 00:05:02.440
+missed by generations of brilliant scientists,
+
+00:05:02.440 --> 00:05:05.900
+is a result of misunderstanding just what intelligence is.
+
+00:05:06.860 --> 00:05:11.060
+Language, reasoning and abstract thought are certainly central to being human.
+
+00:05:11.060 --> 00:05:15.660
+But that doesn’t mean that these skills represent the most sophisticated functions of our brain.
+
+00:05:16.360 --> 00:05:19.540
+There are many key processes in our brain, such as vision,
+
+00:05:19.540 --> 00:05:23.400
+that happen too quickly and too far below the surface of consciousness
+
+00:05:23.400 --> 00:05:26.280
+for us to understand by simply thinking about how we think.
+
+00:05:27.540 --> 00:05:31.560
+What this means for our problem is that no matter how much time we spend writing code
+
+00:05:31.560 --> 00:05:33.880
+that describes what we think fingers look like.
+
+00:05:33.880 --> 00:05:38.420
+Our code will never be as good at recognizing fingers as our visual cortex is.
+
+00:05:39.560 --> 00:05:42.660
+Simply turning knowledge into code, knowledge engineering,
+
+00:05:42.660 --> 00:05:45.540
+assumes that we know what’s going on between our ears.
+
+00:05:45.540 --> 00:05:50.080
+And we simply don’t, when it comes to many of the problems we solve on a day-to-day basis.
+
+00:05:51.420 --> 00:05:53.180
+So, what are we to do, then?
+
+00:05:53.180 --> 00:05:58.100
+How are we going to program computers to think if we don’t even understand how we do it ourselves?
+
+00:05:59.180 --> 00:06:05.000
+Fortunately, throughout the cycles of AI boom and bust, groups of researchers are quietly working on a solution.
+
+00:06:05.780 --> 00:06:10.460
+An alternative approach that allows us to sidestep many of the problems of knowledge engineering.
+
+00:06:10.460 --> 00:06:14.840
+An approach that has been incredibly successful in the last couple decades
+
+00:06:14.840 --> 00:06:18.980
+and today is arguably responsible for its very own economic bubble.
+
+00:06:19.620 --> 00:06:23.100
+Next time, we’ll see why this alternative approach is so effective.
+

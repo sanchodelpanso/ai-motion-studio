@@ -1,0 +1,2951 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.420 --> 00:00:01.950
+In this video we're
+going to try to make some
+
+00:00:01.980 --> 00:00:04.780
+mathematical models of
+the rise and fall of countries.
+
+00:00:04.780 --> 00:00:06.670
+We'll base this off the
+work of Peter Turchin
+
+00:00:06.690 --> 00:00:08.320
+who's written a
+number of books on the
+
+00:00:08.320 --> 00:00:10.660
+subject both looking
+at historical trends and
+
+00:00:10.670 --> 00:00:13.120
+applying them to try
+predicting the trajectories
+
+00:00:13.120 --> 00:00:14.840
+of countries like
+the United States.
+
+00:00:14.850 --> 00:00:17.440
+You can tell by these titles
+he isn't the most optimistic
+
+00:00:17.460 --> 00:00:19.820
+about the near future.
+One of the things that sets
+
+00:00:19.840 --> 00:00:22.150
+Turchin apart is that he
+explicitly writes out the
+
+00:00:22.180 --> 00:00:24.720
+formulas and data he's
+basing his predictions off of.
+
+00:00:24.730 --> 00:00:26.560
+So we're going to
+try diving into those
+
+00:00:26.560 --> 00:00:28.810
+equations to better
+understand both his theories
+
+00:00:28.820 --> 00:00:31.120
+as well as other complex
+dynamics. We're going to
+
+00:00:31.120 --> 00:00:33.190
+be looking at the simplest
+version of the models
+
+00:00:33.200 --> 00:00:35.200
+he suggests from his
+book Historical Dynamics
+
+00:00:35.200 --> 00:00:37.420
+both because it lets
+us model everything in
+
+00:00:37.430 --> 00:00:39.760
+its totality whereas
+more complicated models
+
+00:00:39.760 --> 00:00:43.440
+will have a number of variables that are
+not really quantifiable in the same way
+
+00:00:43.540 --> 00:00:47.440
+and because as you'll see the math and
+visualizations are going to get complicated
+
+00:00:47.440 --> 00:00:49.300
+enough just with
+these simple models.
+
+00:00:49.320 --> 00:00:51.440
+So starting with the
+most basic concept
+
+00:00:51.590 --> 00:00:53.210
+A big part of
+understanding the models
+
+00:00:53.240 --> 00:00:54.660
+we're going to be
+talking about here lies in
+
+00:00:54.690 --> 00:00:56.840
+having an intuitive
+understanding of the
+
+00:00:56.870 --> 00:00:59.540
+difference between linear
+and exponential growth.
+
+00:00:59.560 --> 00:01:02.160
+Linear growth like we
+have on the left here
+
+00:01:02.310 --> 00:01:04.460
+means we have a
+constant change over time.
+
+00:01:04.470 --> 00:01:07.970
+In this case we have 100 balls
+being added to this pile every second.
+
+00:01:07.970 --> 00:01:10.780
+But in exponential growth
+like we have on the right here
+
+00:01:10.810 --> 00:01:13.680
+the rate of change increases over time.
+
+00:01:13.710 --> 00:01:16.400
+Here I have the balls
+splitting every second or so
+
+00:01:16.550 --> 00:01:18.910
+which means that as the
+number of balls increase
+
+00:01:18.930 --> 00:01:20.960
+there'll be more
+balls that are splitting
+
+00:01:20.960 --> 00:01:25.840
+and therefore the number of new balls added
+each second is going to increase over time.
+
+00:01:26.700 --> 00:01:28.780
+The practical result
+of this is that while
+
+00:01:28.790 --> 00:01:31.040
+exponential growth
+might start slower because
+
+00:01:31.040 --> 00:01:35.760
+it's building over time by the end it
+explodes way faster than linear growth.
+
+00:01:36.460 --> 00:01:38.390
+Now when you're trying
+to mathematically model
+
+00:01:38.410 --> 00:01:40.640
+real life systems there's
+a number of different
+
+00:01:40.640 --> 00:01:42.990
+techniques you can use.
+For example you might
+
+00:01:43.000 --> 00:01:45.360
+know that the equation
+for linear growth looks
+
+00:01:45.360 --> 00:01:47.370
+something like this
+and the equation for
+
+00:01:47.380 --> 00:01:49.600
+exponential growth
+looks something like this.
+
+00:01:49.740 --> 00:01:52.040
+But in this video
+what we're going to be
+
+00:01:52.060 --> 00:01:54.880
+interested in is less
+the full value of some
+
+00:01:54.880 --> 00:01:59.760
+variable at a specific time and more
+the dynamics of how things are changing.
+
+00:01:59.910 --> 00:02:04.800
+Given where we are now in history what's
+likely to happen in the next x years.
+
+00:02:04.950 --> 00:02:07.320
+And for that kind of
+reasoning it's more helpful
+
+00:02:07.330 --> 00:02:09.760
+to look at what are called
+differential equations.
+
+00:02:09.940 --> 00:02:12.340
+Differential equations
+output the rate of change.
+
+00:02:12.360 --> 00:02:14.400
+And so linear growth
+will look like this
+
+00:02:14.400 --> 00:02:15.920
+It's just a constant number.
+
+00:02:15.950 --> 00:02:19.030
+It's always a hundred
+new population every second.
+
+00:02:19.050 --> 00:02:21.070
+Whereas exponential
+growth will look like this -
+
+00:02:21.090 --> 00:02:24.170
+the rate of change is dependent
+on the current population.
+
+00:02:24.190 --> 00:02:26.980
+And I think this is a much more
+intuitive way of understanding
+
+00:02:27.010 --> 00:02:28.550
+the dynamics of
+what's going on here.
+
+00:02:28.550 --> 00:02:31.230
+In our example it's really
+obvious that below a hundred
+
+00:02:31.240 --> 00:02:33.990
+population the exponential
+growth is going to be slower.
+
+00:02:33.990 --> 00:02:36.810
+But above a hundred
+population it's going to be faster.
+
+00:02:36.830 --> 00:02:40.900
+And I think that kind of intuition is a lot
+harder to get from the normal equations.
+
+00:02:40.910 --> 00:02:43.120
+So in this video you're
+going to see a lot of
+
+00:02:43.120 --> 00:02:45.290
+differential equations
+but we're also going to
+
+00:02:45.300 --> 00:02:47.330
+be using what's called
+agent-based modeling.
+
+00:02:47.480 --> 00:02:49.440
+And that's what you
+saw with the balls there.
+
+00:02:49.470 --> 00:02:52.720
+The idea here is that instead
+of just manipulating numbers
+
+00:02:52.750 --> 00:02:56.990
+You can actually make a simulation of the
+thing you're trying to model in real life.
+
+00:02:57.010 --> 00:02:59.270
+It's kind of like making
+a little mock-up video
+
+00:02:59.280 --> 00:03:01.360
+game of the thing
+you're trying to analyze.
+
+00:03:01.510 --> 00:03:04.110
+Here I'm not directly tracking
+the population numbers at all.
+
+00:03:04.120 --> 00:03:05.440
+I'm just having each green ball
+
+00:03:05.440 --> 00:03:10.160
+independently decide when it reproduces
+and then measuring how often that happens.
+
+00:03:10.310 --> 00:03:12.850
+As computers have gotten
+better and better this is becoming
+
+00:03:12.880 --> 00:03:16.300
+an increasingly common way of
+modeling complicated systems.
+
+00:03:16.320 --> 00:03:18.800
+And hopefully I can show in this video
+that sometimes
+
+00:03:18.800 --> 00:03:21.010
+you can understand a
+situation better by seeing
+
+00:03:21.020 --> 00:03:23.440
+the agent-based model
+as opposed to looking at
+
+00:03:23.440 --> 00:03:25.950
+differential equations
+or normal equations.
+
+00:03:25.970 --> 00:03:27.760
+So we're going to
+start by trying to model
+
+00:03:27.760 --> 00:03:30.550
+a country's population.
+And that broadly works
+
+00:03:30.560 --> 00:03:33.600
+according to exponential
+growth. But in real life
+
+00:03:33.600 --> 00:03:35.870
+you can't just
+exponentially grow forever.
+
+00:03:35.880 --> 00:03:38.800
+You'll eventually hit some
+limit on space or resources
+
+00:03:38.800 --> 00:03:40.730
+or whatever that'll
+slow down growth and
+
+00:03:40.740 --> 00:03:43.120
+eventually stop it. So for
+our agent-based model
+
+00:03:43.250 --> 00:03:45.470
+we're going to start with
+the same green balls to
+
+00:03:45.480 --> 00:03:47.380
+represent population
+that we used earlier.
+
+00:03:47.380 --> 00:03:50.240
+But now we're also going to
+have this big field of orange
+
+00:03:50.260 --> 00:03:52.800
+cubes that represent
+resources. The pops will have
+
+00:03:52.960 --> 00:03:56.620
+to consume resources both
+to survive and to reproduce.
+
+00:03:56.630 --> 00:03:59.940
+Each pop will first grab
+up to five resources,
+
+00:03:59.970 --> 00:04:03.070
+place one at its home location it started at,
+
+00:04:03.090 --> 00:04:05.200
+and then the rest in a surplus zone.
+
+00:04:05.230 --> 00:04:09.360
+We'll then create a new green pop for
+every four resources in this surplus zone
+
+00:04:09.460 --> 00:04:11.760
+and then send everyone
+back to do it all again.
+
+00:04:11.780 --> 00:04:14.240
+As I speed this up you'll
+see that the population
+
+00:04:14.240 --> 00:04:16.230
+keeps growing larger
+and larger and the amount
+
+00:04:16.240 --> 00:04:18.160
+of resources they're
+collecting keeps getting
+
+00:04:18.160 --> 00:04:22.480
+bigger and bigger too. But eventually we'll
+reach this point when the pops can grab all
+
+00:04:22.480 --> 00:04:26.240
+the resources that are available. Now the
+population is still going to be growing
+
+00:04:26.240 --> 00:04:31.200
+but each individual pop is collecting less
+resources than they could so the growth is
+
+00:04:31.200 --> 00:04:33.170
+going to start slowing
+down. Eventually we'll
+
+00:04:33.180 --> 00:04:35.120
+reach a saturation
+point where there's only
+
+00:04:35.120 --> 00:04:37.370
+enough resources for
+each pop to get what they
+
+00:04:37.380 --> 00:04:39.840
+need to survive and
+there's no leftover resources
+
+00:04:39.840 --> 00:04:42.630
+left to reproduce. In
+biology this model of
+
+00:04:42.640 --> 00:04:45.760
+exponential growth but
+with diminishing returns
+
+00:04:45.760 --> 00:04:48.030
+is called logistic
+growth. And if you go and
+
+00:04:48.040 --> 00:04:52.000
+look up the equation for logistic growth
+you get something that looks like this:
+
+00:04:52.250 --> 00:04:54.830
+Which at least to me
+is not really intuitive
+
+00:04:54.840 --> 00:04:57.040
+and easy to understand
+what it's doing.
+
+00:04:57.240 --> 00:05:00.880
+But on the other hand if you look up the
+equations for the differential equations
+
+00:05:00.880 --> 00:05:03.590
+for logistic growth
+you can find stuff like
+
+00:05:03.600 --> 00:05:06.080
+this which to me is
+way more intuitive.
+
+00:05:06.230 --> 00:05:09.250
+Here N is the population
+size r is the rate
+
+00:05:09.260 --> 00:05:12.160
+of change and k is
+the carrying capacity
+
+00:05:12.390 --> 00:05:16.000
+which in our case is the maximum
+amount of resources that can be grabbed.
+
+00:05:16.100 --> 00:05:18.570
+If you remember our
+differential equation for
+
+00:05:18.580 --> 00:05:20.880
+exponential growth was
+just r times N.
+
+00:05:20.910 --> 00:05:23.280
+That is the base rate
+of change multiplied by
+
+00:05:23.310 --> 00:05:25.680
+the number of population
+that currently exists.
+
+00:05:25.680 --> 00:05:29.120
+So the only addition that logistic
+growth is making is this element
+
+00:05:29.120 --> 00:05:35.280
+which you can pretty obviously see when
+N is 0 or close to 0 this is around 1
+
+00:05:35.280 --> 00:05:39.360
+And when N is about the
+same as k this ends up being 0.
+
+00:05:39.360 --> 00:05:41.690
+So the rate of change
+for low population numbers
+
+00:05:41.700 --> 00:05:43.840
+is going to be about
+the same as exponential
+
+00:05:43.840 --> 00:05:47.590
+growth but as N approaches
+k the rate of change is going
+
+00:05:47.600 --> 00:05:51.040
+to drop down to 0. When
+logistic growth is applied to
+
+00:05:51.040 --> 00:05:55.600
+human population it sometimes gets called
+Malthusian growth after the author Thomas
+
+00:05:55.600 --> 00:05:58.690
+Malthus who wrote a
+book about this in 1798.
+
+00:05:58.720 --> 00:06:00.800
+To directly quote his words:
+
+00:06:00.850 --> 00:06:05.840
+"Population when unchecked increases in a
+geometrical ratio and subsistence for man
+
+00:06:05.840 --> 00:06:07.680
+in an arithmetical ratio."
+
+00:06:08.020 --> 00:06:10.080
+Now this was written
+over 200 years ago
+
+00:06:10.110 --> 00:06:12.320
+so the language being used
+is a little different.
+
+00:06:12.350 --> 00:06:15.520
+For example in my
+dialect of English the adjective version
+
+00:06:15.520 --> 00:06:18.840
+of 'arithmetic' is 'arithmetic'
+not 'arithmetical'
+
+00:06:18.960 --> 00:06:20.560
+but he's basically talking about
+the same thing we were.
+
+00:06:20.560 --> 00:06:23.080
+By geometrical he's
+talking about exponential
+
+00:06:23.090 --> 00:06:25.680
+growth and by arithmetical
+he's talking about
+
+00:06:25.680 --> 00:06:28.270
+linear growth or at least
+close enough concepts.
+
+00:06:28.280 --> 00:06:30.720
+So he gives the example
+that the United States
+
+00:06:30.720 --> 00:06:33.400
+doubles its population
+every 25 years which is
+
+00:06:33.410 --> 00:06:36.160
+interestingly enough a
+stat he got from Benjamin
+
+00:06:36.160 --> 00:06:38.710
+Franklin but that's a
+whole other tangent.
+
+00:06:38.730 --> 00:06:41.760
+He expects that as of
+1800 when he's writing this
+
+00:06:41.990 --> 00:06:43.840
+the US could maybe
+double the amount of food
+
+00:06:43.850 --> 00:06:46.140
+they're producing in the
+next 25 years to match that.
+
+00:06:46.140 --> 00:06:50.080
+But quoting him again here: "In
+the next 25 years it is impossible to
+
+00:06:50.080 --> 00:06:52.730
+suppose that the produce
+could be quadrupled.
+
+00:06:53.000 --> 00:06:54.400
+It would be contrary
+to all our knowledge of
+
+00:06:54.400 --> 00:06:56.200
+the quantities of the land."
+
+00:06:56.230 --> 00:06:58.980
+So he thinks the amount of food
+produced in the US could maybe
+
+00:06:59.000 --> 00:07:02.660
+be doubled what it is in 1800
+but certainly not quadrupled that.
+
+00:07:02.690 --> 00:07:05.700
+No amount of better farming or
+land management could get over that.
+
+00:07:05.860 --> 00:07:07.760
+And uh I don't know if
+you've been paying attention
+
+00:07:07.790 --> 00:07:10.560
+but let me just pull up this Wikipedia
+page about agriculture in the US.
+
+00:07:10.610 --> 00:07:15.900
+Um from 1997 to 2014
+we doubled the amount of
+
+00:07:15.930 --> 00:07:19.600
+food we produced. His ideas of
+the theoretical limits are
+
+00:07:19.600 --> 00:07:23.920
+so far below what they actually were.
+And that's because he didn't really
+
+00:07:23.920 --> 00:07:27.870
+fully comprehend the effects of
+things like the industrial revolution.
+
+00:07:28.480 --> 00:07:31.160
+The US didn't quite
+double its population every
+
+00:07:31.170 --> 00:07:33.920
+25 years like he said
+the utmost limit could be
+
+00:07:34.070 --> 00:07:36.300
+but our population
+now is like 70 times
+
+00:07:36.310 --> 00:07:38.960
+bigger than when he
+was alive. And in general
+
+00:07:38.960 --> 00:07:41.680
+there's like 8 times as many
+people on the planet now.
+
+00:07:41.700 --> 00:07:43.200
+And I think that's
+important to bring up here
+
+00:07:43.200 --> 00:07:46.100
+because a lot of times
+modeling future situations like
+
+00:07:46.300 --> 00:07:48.800
+this you're going
+to be wrong.
+
+00:07:48.820 --> 00:07:51.290
+But that doesn't mean the
+underlying logic is incorrect.
+
+00:07:51.730 --> 00:07:54.400
+People today generally agree
+with the ideas that Malthus put
+
+00:07:54.400 --> 00:07:56.460
+forward but turns out
+that real life was a lot
+
+00:07:56.470 --> 00:07:58.720
+more complicated. There
+were other things he wasn't
+
+00:07:58.720 --> 00:08:01.160
+taking into account when
+he gave his upper limits
+
+00:08:01.170 --> 00:08:04.230
+of human growth both like
+technologically but also socially.
+
+00:08:04.430 --> 00:08:07.920
+Like if you look at birth rates today
+lots of countries are making more food
+
+00:08:07.920 --> 00:08:10.500
+than ever but have their
+birth rates going down.
+
+00:08:10.510 --> 00:08:13.040
+The decisions of individual
+people is a lot more
+
+00:08:13.040 --> 00:08:15.540
+complicated than
+just food in babies out.
+
+00:08:15.550 --> 00:08:18.640
+Now despite Malthusian
+growth being not accurate to
+
+00:08:18.640 --> 00:08:21.070
+how population works
+anymore it's still the
+
+00:08:21.080 --> 00:08:23.680
+basis of the structural
+demographic theory that
+
+00:08:23.780 --> 00:08:26.080
+Turchin is arguing
+applies to today.
+
+00:08:26.090 --> 00:08:29.520
+But it's applied in a kind of
+more metaphorical sense.
+
+00:08:29.670 --> 00:08:31.950
+The idea is that while
+populations aren't quite
+
+00:08:31.960 --> 00:08:34.400
+following this there are
+other processes that are
+
+00:08:34.400 --> 00:08:36.780
+analogous that are
+still following a model of
+
+00:08:36.790 --> 00:08:39.120
+exponential growth
+with diminishing returns.
+
+00:08:39.220 --> 00:08:41.540
+For example things like
+supply versus demand curves
+
+00:08:41.550 --> 00:08:43.920
+where initially you're going
+to get increasing returns
+
+00:08:43.920 --> 00:08:45.910
+on your investment but
+eventually you're going to
+
+00:08:45.920 --> 00:08:48.160
+saturate a market and get
+lower returns. We'll talk more
+
+00:08:48.160 --> 00:08:50.190
+about that later but
+we're going to keep going
+
+00:08:50.200 --> 00:08:52.240
+with the basic pre-industrial
+version as that's
+
+00:08:52.240 --> 00:08:54.310
+just simpler to model
+for now. So as our next
+
+00:08:54.330 --> 00:08:56.640
+step to get a little more
+realistic than the basic
+
+00:08:56.640 --> 00:08:58.950
+Malthusian model we're
+going to add a concept of
+
+00:08:58.980 --> 00:09:02.790
+a state that takes in
+some resources as taxation
+
+00:09:02.820 --> 00:09:05.340
+and then uses those to
+increase the total amount of
+
+00:09:05.350 --> 00:09:07.840
+resources available. The
+idea is this is analogous
+
+00:09:07.840 --> 00:09:10.190
+to something like
+state-funded infrastructure or
+
+00:09:10.200 --> 00:09:12.560
+civil administration that
+make it more efficient
+
+00:09:12.560 --> 00:09:14.990
+for people to get the
+resources. So our agent-based
+
+00:09:15.000 --> 00:09:17.680
+model is going to start with
+some of the same mechanics.
+
+00:09:17.680 --> 00:09:20.250
+We have pops that grab
+resources from this big
+
+00:09:20.260 --> 00:09:22.960
+field place one at their
+starting location that
+
+00:09:22.960 --> 00:09:27.280
+they used to eat and then place the rest
+of what they gathered in a surplus zone.
+
+00:09:27.430 --> 00:09:29.360
+But now we have a
+couple new mechanics.
+
+00:09:29.370 --> 00:09:31.840
+Some percentage of the
+surplus resources collected
+
+00:09:31.840 --> 00:09:34.060
+is going to go to the
+state as taxation
+
+00:09:34.070 --> 00:09:36.400
+Here represented by this
+smaller box with the dotted
+
+00:09:36.400 --> 00:09:38.790
+line which is 20
+percent of the surplus.
+
+00:09:38.800 --> 00:09:41.840
+The state also has expenses
+which is this box here.
+
+00:09:41.940 --> 00:09:44.430
+In my example here
+we're having the state need
+
+00:09:44.440 --> 00:09:47.040
+0.2 resources for every
+member of the population.
+
+00:09:47.190 --> 00:09:49.690
+If the state made more
+money in taxation than it
+
+00:09:49.700 --> 00:09:52.980
+needs to expense then it can
+store the rest in this box here.
+
+00:09:52.980 --> 00:09:57.520
+And finally we have the state increase
+the supply of resources. So the bigger
+
+00:09:57.520 --> 00:10:00.450
+this box of state
+resources is the bigger this
+
+00:10:00.470 --> 00:10:03.600
+box over here is and
+this is bonus resources that
+
+00:10:03.600 --> 00:10:06.010
+are created by the state.
+I realize that's a number
+
+00:10:06.020 --> 00:10:08.400
+of things to introduce at
+once but the main thing
+
+00:10:08.400 --> 00:10:11.410
+is that this box is the
+state's income and this
+
+00:10:11.420 --> 00:10:14.320
+box is the state's
+expenses. So as long as the
+
+00:10:14.350 --> 00:10:16.760
+income box is bigger
+than the expense box the
+
+00:10:16.770 --> 00:10:19.200
+state is making money
+and the total supply of
+
+00:10:19.200 --> 00:10:21.750
+resources is going up.
+But if the expense box is
+
+00:10:21.760 --> 00:10:24.480
+bigger then the state is
+losing money every cycle
+
+00:10:24.480 --> 00:10:27.680
+and therefore the supply of
+resources is going to go down.
+
+00:10:27.680 --> 00:10:29.490
+Now at this point I'm
+going to speed up the
+
+00:10:29.500 --> 00:10:31.440
+simulation to see what
+happens but I want you
+
+00:10:31.440 --> 00:10:34.300
+to try predicting what
+you think the trajectory
+
+00:10:34.310 --> 00:10:38.800
+of the population size and the
+state size is going to be as this runs.
+
+00:10:38.820 --> 00:10:42.560
+Keeping in mind that the state
+expenses are based on the population size
+
+00:10:42.560 --> 00:10:46.000
+and the state income is based on
+the amount of surplus resources.
+
+00:11:26.000 --> 00:11:29.120
+Okay let's look at some graphs
+to talk about what happened there.
+
+00:11:29.220 --> 00:11:33.600
+So population over time of our first
+Malthusian simulation looks like this.
+
+00:11:33.700 --> 00:11:37.280
+It starts out slow speeds up
+and then slows down again.
+
+00:11:37.280 --> 00:11:40.880
+It starts out slow speeds up
+and then slows down again.
+
+00:11:37.280 --> 00:11:37.360
+It starts out slow speeds up
+and then slows down again.
+
+00:11:37.360 --> 00:11:37.440
+It starts out slow speeds up
+and then slows down again.
+
+00:11:37.440 --> 00:11:40.880
+As it reaches the saturation point of 2500.
+
+00:11:41.510 --> 00:11:43.900
+If we compare that to
+our new model with state
+
+00:11:43.910 --> 00:11:46.160
+taxes we'll see that
+growth starts slower.
+
+00:11:46.260 --> 00:11:49.600
+And that's because a percent of
+the surplus is going to the state
+
+00:11:49.730 --> 00:11:52.320
+and so less is going to
+just growing the population.
+
+00:11:52.370 --> 00:11:56.160
+But because the state is then growing
+the maximum amount of resources
+
+00:11:56.240 --> 00:11:59.760
+the population goes above
+what it was in our old model.
+
+00:11:59.810 --> 00:12:03.120
+Population growth starts slowing
+down as we reach this higher point.
+
+00:12:03.200 --> 00:12:05.790
+But instead of just
+leveling out there it crashes
+
+00:12:05.820 --> 00:12:08.510
+way back down to that
+base level we had before
+
+00:12:08.530 --> 00:12:12.320
+ Interestingly if we look at the state
+resources compared to the population
+
+00:12:12.320 --> 00:12:14.560
+we see that they kind of
+change at different rates
+
+00:12:14.560 --> 00:12:17.220
+with the state resources
+starting to slow down
+
+00:12:17.230 --> 00:12:20.080
+and eventually dip before
+the population crashes.
+
+00:12:20.230 --> 00:12:22.610
+The reason for this lag
+is that state resources
+
+00:12:22.620 --> 00:12:24.800
+are dependent on the
+surplus the population
+
+00:12:24.800 --> 00:12:28.960
+gathers and therefore indirectly on
+the rate of change of the population.
+
+00:12:28.960 --> 00:12:32.800
+The state resources then feed back
+into the rate of change of the population
+
+00:12:32.800 --> 00:12:35.680
+which causes it to snowball
+even faster in its decline.
+
+00:12:35.780 --> 00:12:37.280
+Now like with Malthus I think this
+
+00:12:37.280 --> 00:12:41.040
+is still too simplistic to draw
+conclusions about real life from
+
+00:12:41.240 --> 00:12:44.080
+but the concepts here
+show up in a lot of areas.
+
+00:12:44.080 --> 00:12:47.360
+There's this phrase that
+"Things change slowly and then all at once"
+
+00:12:47.610 --> 00:12:50.800
+This was originally used by Hemingway
+to talk about a character going bankrupt
+
+00:12:51.030 --> 00:12:54.000
+but was also used by John Green to
+talk about a character falling in love
+
+00:12:54.000 --> 00:12:58.400
+and was used by Atrioc to talk about
+the AI bubble amongst other things.
+
+00:12:58.600 --> 00:13:01.280
+That's an interesting
+collection of people to reference.
+
+00:13:01.280 --> 00:13:04.320
+But anyways you can see all
+of these have this kind of idea
+
+00:13:04.320 --> 00:13:07.200
+of some kind of exponential
+combined with linear things.
+
+00:13:07.200 --> 00:13:10.720
+Bankruptcy obviously makes a lot
+of sense to what we're talking about.
+
+00:13:10.920 --> 00:13:13.600
+You can look at falling in love
+as having exponential relations
+
+00:13:13.600 --> 00:13:17.200
+like I find someone more
+attractive if they find me attractive.
+
+00:13:17.350 --> 00:13:19.120
+That's some exponential growth right there.
+
+00:13:19.270 --> 00:13:22.480
+And then there's some linear things
+like the amount of time we spend together.
+
+00:13:22.630 --> 00:13:25.200
+For economic bubbles
+if you look at a graph of
+
+00:13:25.210 --> 00:13:27.680
+the stock of Cisco
+during the dot-com bubble
+
+00:13:27.830 --> 00:13:31.280
+it looks pretty suspiciously similar to
+the graph we had here of population.
+
+00:13:31.430 --> 00:13:35.300
+You can even use roughly the same logic
+where investment acts like population where
+
+00:13:35.310 --> 00:13:37.120
+it's going to
+exponentially grow initially
+
+00:13:37.120 --> 00:13:40.480
+the more money you have the
+faster you can grow kind of thing.
+
+00:13:40.510 --> 00:13:44.720
+And then there's an asymptotic limit
+to how much that can grow in isolation.
+
+00:13:44.900 --> 00:13:48.320
+But then we can add something like
+'hype' which is similar to state finances.
+
+00:13:48.420 --> 00:13:50.730
+It makes sense that
+the hype around a stock
+
+00:13:50.740 --> 00:13:53.120
+would go up if the
+stock is increasing fast
+
+00:13:53.320 --> 00:13:56.080
+which is the same as our
+population having a large surplus.
+
+00:13:56.130 --> 00:13:58.640
+And it also makes sense
+that the hype would go
+
+00:13:58.650 --> 00:14:01.120
+down if the total value
+of the stock is high.
+
+00:14:01.220 --> 00:14:03.280
+People are more worried
+that it's overvalued
+
+00:14:03.280 --> 00:14:07.610
+which is again like the exact same mechanism
+as we were modelling with Population.
+
+00:14:07.910 --> 00:14:12.400
+You obviously can't actually model the
+entirety of a market with two variables
+
+00:14:12.400 --> 00:14:16.160
+but just to emphasize that this
+type of thinking is very important
+
+00:14:16.160 --> 00:14:18.840
+in a lot of situations other than
+the one we're talking about here.
+
+00:14:19.200 --> 00:14:19.770
+*Sponsored Throat Clear*
+
+00:14:20.270 --> 00:14:23.840
+One way to improve your intuition for
+exponential growth models like these
+
+00:14:23.840 --> 00:14:25.920
+is through the sponsor
+of this video Brilliant
+
+00:14:26.020 --> 00:14:28.640
+who recently added a course
+on exponential functions.
+
+00:14:28.640 --> 00:14:31.760
+Brilliant's interactive lessons mean
+you're not just passively learning
+
+00:14:31.860 --> 00:14:34.170
+you're becoming an
+active problem solver who
+
+00:14:34.180 --> 00:14:36.400
+can apply what you
+know to new situations.
+
+00:14:36.400 --> 00:14:39.080
+And they're wide-court course
+catalogue means you can find new things to
+
+00:14:39.100 --> 00:14:41.360
+learn that fit your interests
+and current knowledge.
+
+00:14:41.490 --> 00:14:44.240
+I've personally been going through
+their course on how AI works
+
+00:14:44.340 --> 00:14:47.200
+and have found the interactive
+lessons and impressive visuals
+
+00:14:47.200 --> 00:14:51.200
+a refreshing change of pace for a
+normally dense and literary subject.
+
+00:14:51.300 --> 00:14:54.640
+Brilliant let me customize the course
+by skipping past things I already knew
+
+00:14:54.640 --> 00:14:58.320
+and push me to actually use that
+knowledge with motivating challenges.
+
+00:14:58.450 --> 00:15:01.020
+If this sounds like something
+you'd be interested in you
+
+00:15:01.030 --> 00:15:03.760
+can check it out for free at
+brilliant.org/fractalphilosophy
+
+00:15:03.860 --> 00:15:06.530
+by scanning the QR code or
+clicking the link in the description.
+
+00:15:06.550 --> 00:15:08.510
+Brilliant is also offering
+viewers of this channel
+
+00:15:08.540 --> 00:15:10.780
+20% off an annual
+premium subscription
+
+00:15:10.810 --> 00:15:13.780
+Which will give you unlimited
+daily access to everything on the site.
+
+00:15:13.810 --> 00:15:15.810
+Again thanks to Brilliant
+for sponsoring this video.
+
+00:15:16.270 --> 00:15:18.510
+Alright so now I want
+to try getting a little
+
+00:15:18.530 --> 00:15:20.890
+more insight into our
+state financial model
+
+00:15:20.980 --> 00:15:24.000
+by looking at the differential
+equations that model it.
+
+00:15:24.100 --> 00:15:26.320
+I'm going to show the actual
+equations I'm using here
+
+00:15:26.320 --> 00:15:30.560
+but if you're just watching this video
+casually don't really worry about it.
+
+00:15:30.560 --> 00:15:32.990
+We're going to get to some
+interesting properties afterwards.
+
+00:15:33.010 --> 00:15:34.960
+I'm just including this
+for the type of person
+
+00:15:34.970 --> 00:15:37.480
+who wants to pause and
+try implementing it themselves.
+
+00:15:37.510 --> 00:15:40.240
+We can start with our population
+growth equation from before
+
+00:15:40.370 --> 00:15:43.760
+and now instead of the carrying
+capacity being a fixed value
+
+00:15:43.760 --> 00:15:47.040
+we're going to change that into
+something that's dependent on the state.
+
+00:15:47.240 --> 00:15:51.120
+Here's an equation that gives diminishing
+returns as the state resources increase
+
+00:15:51.220 --> 00:15:53.090
+and then we want to
+add a second differential
+
+00:15:53.110 --> 00:15:55.760
+equation for how the
+state finances work.
+
+00:15:55.960 --> 00:15:58.790
+This whole chunk of the
+population growth equation
+
+00:15:58.800 --> 00:16:01.520
+is the amount of surplus
+that a population gets
+
+00:16:01.670 --> 00:16:04.160
+so we can just plop that
+into the state resources and
+
+00:16:04.170 --> 00:16:06.720
+multiply it by taxation rate
+to get the state revenue.
+
+00:16:06.720 --> 00:16:09.420
+And then we take the
+amount of population and
+
+00:16:09.430 --> 00:16:12.320
+multiply it by some value
+to get state expenses.
+
+00:16:12.320 --> 00:16:15.760
+Again we use 20% for both of
+these values in our agent-based model.
+
+00:16:16.060 --> 00:16:18.120
+Once we have our two
+differential equations we
+
+00:16:18.130 --> 00:16:20.160
+can graph them in what's
+called a phase space
+
+00:16:20.160 --> 00:16:24.960
+where we put our population on a y-axis
+and our state finances on the x-axis.
+
+00:16:24.960 --> 00:16:27.560
+Now we can place a dot
+somewhere on this graph and
+
+00:16:27.570 --> 00:16:30.080
+evaluate our differential
+equation at that point
+
+00:16:30.080 --> 00:16:32.880
+to get a vector that
+dot should move along.
+
+00:16:33.280 --> 00:16:36.640
+Here we can see our dot is at the
+equilibrium point for our population
+
+00:16:36.640 --> 00:16:40.640
+and so if we raise the population
+any higher it'll just fall back down.
+
+00:16:41.290 --> 00:16:45.680
+Our state finances are at zero because when
+we're at the equilibrium point or higher
+
+00:16:46.080 --> 00:16:49.120
+all the food is being consumed
+just to maintain the population.
+
+00:16:50.020 --> 00:16:52.830
+If we raise the state
+funds any higher then
+
+00:16:52.840 --> 00:16:55.600
+we start the cycle of
+state funds going up
+
+00:16:55.600 --> 00:16:58.240
+population going up and
+then eventually crashing.
+
+00:16:59.790 --> 00:17:02.040
+You can see we get
+different arcs of different
+
+00:17:02.050 --> 00:17:04.560
+sizes depending on how
+much state finances we have.
+
+00:17:05.410 --> 00:17:08.750
+We can also lower the
+population below that point
+
+00:17:09.070 --> 00:17:11.520
+and if we lower it far enough...
+
+00:17:11.700 --> 00:17:13.120
+that'll also start the cycle.
+
+00:17:13.220 --> 00:17:15.440
+Because once the population is low enough
+
+00:17:15.490 --> 00:17:19.920
+then each member of the population
+will have a larger chunk of resources
+
+00:17:20.070 --> 00:17:22.720
+and there'll be enough
+that state taxes can come in
+
+00:17:22.820 --> 00:17:25.440
+get some funds for the state
+and start the cycle that way.
+
+00:17:25.520 --> 00:17:29.180
+I find it interesting that in this model
+the state finance is nearly always zero
+
+00:17:29.200 --> 00:17:32.400
+which in real life would be a little more
+complicated because like a lot of states
+
+00:17:32.400 --> 00:17:36.480
+can print money so conceptually a
+state could have no money but still
+
+00:17:36.480 --> 00:17:38.800
+pay for things at the
+cost of creating inflation.
+
+00:17:38.800 --> 00:17:41.200
+But again this is
+intentionally a much simpler
+
+00:17:41.210 --> 00:17:43.360
+model than anything
+going on in real life.
+
+00:17:43.410 --> 00:17:46.880
+Another neat thing we can do in this
+phase space is put dots at multiple points
+
+00:17:46.880 --> 00:17:50.000
+and then run them all together
+to help understand the overall
+
+00:17:50.000 --> 00:17:53.440
+movement pattern of the entire
+system instead of just one run.
+
+00:17:53.540 --> 00:17:55.560
+And an interesting
+thing to note here is that
+
+00:17:55.580 --> 00:17:57.520
+in phase space these
+lines can never cross.
+
+00:17:57.520 --> 00:18:00.710
+That's because in phase
+space a point is a set
+
+00:18:00.730 --> 00:18:04.480
+of values that then give the
+vector of how they change.
+
+00:18:04.580 --> 00:18:08.900
+So for a line to cross that would
+mean at the same point it would have to
+
+00:18:08.910 --> 00:18:11.520
+give two different values
+for how it's gonna change.
+
+00:18:11.570 --> 00:18:15.120
+And this is significant because it
+means for this kind of arcing behavior
+
+00:18:15.120 --> 00:18:17.680
+where the population goes
+up but then goes down later
+
+00:18:17.780 --> 00:18:20.960
+that's only possible to do if
+you have multiple variables.
+
+00:18:20.960 --> 00:18:24.640
+If you're just modeling the population
+number you can't get this kind of behavior.
+
+00:18:25.390 --> 00:18:27.900
+Our population model
+here always ends up at the
+
+00:18:27.910 --> 00:18:30.320
+same equilibrium point
+no matter what you do.
+
+00:18:30.520 --> 00:18:34.670
+But there are some systems of differential
+equations that can have stable loops.
+
+00:18:34.700 --> 00:18:37.440
+A famous example is
+this predator prey model
+
+00:18:37.460 --> 00:18:39.140
+Here there's a number
+of different stable loops
+
+00:18:39.150 --> 00:18:41.920
+depending on where
+your initial condition was
+
+00:18:42.070 --> 00:18:44.440
+but you'll see again none
+of them ever intersect.
+
+00:18:44.760 --> 00:18:47.270
+And actually quick programming
+tangent while we're here -
+
+00:18:47.300 --> 00:18:49.230
+So the simplest way
+to implement differential
+
+00:18:49.240 --> 00:18:51.360
+equations on a computer
+is called Euler's method
+
+00:18:51.540 --> 00:18:54.720
+where you take the rate of change
+you get from your differential equation
+
+00:18:54.870 --> 00:18:58.800
+and then just multiply that by the amount
+of time it takes your computer to run that.
+
+00:18:58.950 --> 00:19:02.160
+So if you're running at like 60 frames
+per second that's like 60 milliseconds.
+
+00:19:02.160 --> 00:19:05.600
+But the problem with that is that
+sometimes you can overshoot curves.
+
+00:19:05.600 --> 00:19:06.240
+So like for these
+
+00:19:06.240 --> 00:19:10.160
+predator and prey equations if I increase
+how fast we're running the simulation
+
+00:19:10.310 --> 00:19:13.520
+then my estimate overshoots the
+curve and it gradually spirals out.
+
+00:19:13.670 --> 00:19:16.080
+If you notice earlier in the video
+there were some distortion patterns
+
+00:19:16.080 --> 00:19:18.480
+with where resources were
+being placed that's kind of similar.
+
+00:19:18.480 --> 00:19:21.600
+It's based on the computer's
+approximation of some stuff.
+
+00:19:21.650 --> 00:19:24.720
+In pure math world this isn't a problem
+because in theory you'd be running this
+
+00:19:24.720 --> 00:19:28.320
+infinite times per second but unfortunately
+computers aren't quite that fast yet
+
+00:19:28.320 --> 00:19:30.270
+so we're gonna have
+to use one of a bunch of
+
+00:19:30.290 --> 00:19:32.160
+algorithms to have a
+better approximation.
+
+00:19:32.360 --> 00:19:34.290
+I'm using one called
+RK4 where you take four
+
+00:19:34.300 --> 00:19:36.160
+different estimates
+and then do a weighted
+
+00:19:36.410 --> 00:19:38.640
+average of them to try to get more stable.
+
+00:19:38.670 --> 00:19:41.470
+It's a whole thing but
+anyways if you're trying to do
+
+00:19:41.470 --> 00:19:44.400
+this on your own know that
+that's a component of this.
+
+00:19:44.500 --> 00:19:46.420
+From here we can look
+at the final component
+
+00:19:46.430 --> 00:19:48.320
+of Turchin's structural
+demographic theory
+
+00:19:48.470 --> 00:19:52.000
+which is to split the population
+into two distinct populations
+
+00:19:52.100 --> 00:19:54.880
+one for the commoners
+and one for the elites.
+
+00:19:54.980 --> 00:19:57.630
+In the pre-industrial
+society the idea here is
+
+00:19:57.640 --> 00:20:00.480
+that instead of the state
+directly taxing people
+
+00:20:00.610 --> 00:20:02.990
+there's like peasants
+who are doing the actual
+
+00:20:03.000 --> 00:20:06.080
+farming and mining and production
+of resources and then there's
+
+00:20:06.080 --> 00:20:10.800
+like nobility or some upper class that
+is directly getting resources from them
+
+00:20:10.900 --> 00:20:14.240
+and then the state is just
+taxing those rich nobility type.
+
+00:20:14.370 --> 00:20:18.160
+This is again an aspect you have to
+abstract a bit to apply to modern societies
+
+00:20:18.160 --> 00:20:20.530
+so you can do something
+like look at the ratio
+
+00:20:20.550 --> 00:20:22.880
+between the elites and
+commoners as an analog
+
+00:20:22.880 --> 00:20:26.160
+for like wealth distribution or something
+like that but for now we're just going to
+
+00:20:26.180 --> 00:20:29.040
+play it straight and have
+these be like actual populations.
+
+00:20:29.140 --> 00:20:32.480
+Implementing that in our agent-based
+model we now have these purple balls
+
+00:20:32.630 --> 00:20:36.000
+which act as the elites. These are
+similar to the normal populations
+
+00:20:36.000 --> 00:20:39.840
+but they grab their resources
+from the normal population surplus
+
+00:20:39.840 --> 00:20:42.860
+deposit one at their
+starting location and then
+
+00:20:42.870 --> 00:20:45.840
+put their surplus in an
+elite surplus location.
+
+00:20:45.840 --> 00:20:49.120
+This is way up here because we
+need room for when things expand.
+
+00:20:49.120 --> 00:20:51.670
+The state works the same
+as before but now the
+
+00:20:51.680 --> 00:20:54.400
+expenses are based on
+the elite population numbers
+
+00:20:54.400 --> 00:20:56.720
+and its revenue is
+based on the elite surplus.
+
+00:20:56.720 --> 00:20:59.680
+With all that in mind we'll run
+it again and see what happens.
+
+00:21:29.330 --> 00:21:33.610
+So overall this model has very similar
+dynamics to both of our previous ones.
+
+00:21:33.630 --> 00:21:35.840
+If you just look at the
+population of the elites
+
+00:21:35.840 --> 00:21:38.030
+it's very similar to our
+last model where they grow
+
+00:21:38.040 --> 00:21:40.320
+and then hit some point
+and then collapse after that.
+
+00:21:40.370 --> 00:21:42.230
+And if you look at the
+behavior of the general
+
+00:21:42.240 --> 00:21:44.240
+population it's very
+similar to our first model.
+
+00:21:44.390 --> 00:21:47.920
+This all happens faster now
+because we have the elite siphoning off
+
+00:21:47.920 --> 00:21:50.390
+some amount of resources
+to feed themselves
+
+00:21:50.400 --> 00:21:52.880
+but it's overall generally
+the same dynamic.
+
+00:21:52.980 --> 00:21:56.640
+This fact that sometimes you can add
+a bunch of new mechanics and still get
+
+00:21:56.720 --> 00:21:59.170
+the same general
+behavior is part of why it's
+
+00:21:59.180 --> 00:22:01.760
+good to keep your models
+as simple as possible.
+
+00:22:01.960 --> 00:22:03.850
+Another thing worth
+noting here is that when you
+
+00:22:03.860 --> 00:22:05.760
+get more complicated
+models like this the amount
+
+00:22:05.760 --> 00:22:10.080
+of parameters we have that control
+how things work keeps going up and up.
+
+00:22:10.180 --> 00:22:12.940
+So like in this model we
+added a parameter for how many
+
+00:22:12.940 --> 00:22:16.320
+resources it takes for a
+new elite pop to be created.
+
+00:22:16.450 --> 00:22:18.950
+And looking at this run
+and seeing that the elites
+
+00:22:18.960 --> 00:22:21.520
+gradually took over the
+entire supply of resources
+
+00:22:21.670 --> 00:22:24.650
+I want to try making
+the elite growth rate go
+
+00:22:24.660 --> 00:22:27.920
+down so I increase this
+value to 15 instead of 4.
+
+00:22:27.920 --> 00:22:31.600
+We're going to try to fast forward
+through this run a little bit to save time
+
+00:22:31.600 --> 00:22:35.680
+but the interesting thing here is with just
+that small modification it went from oh
+
+00:22:35.680 --> 00:22:40.400
+always plateauing and collapsing to
+infinitely growing all three variables.
+
+00:22:40.500 --> 00:22:43.240
+When the elites grow slow
+enough then that means
+
+00:22:43.250 --> 00:22:46.000
+that when they get bigger
+the state gets bigger
+
+00:22:46.000 --> 00:22:51.440
+so then the supply gets bigger and
+then the population rises to that supply.
+
+00:22:51.570 --> 00:22:53.270
+Turns out that the
+only reason that wasn't
+
+00:22:53.280 --> 00:22:55.120
+happening before is
+that the elite population
+
+00:22:55.120 --> 00:22:57.630
+was growing faster than
+the normal population
+
+00:22:57.640 --> 00:23:00.710
+so the elites gradually took
+all the available supplies.
+
+00:23:00.710 --> 00:23:05.600
+I honestly don't know how YouTube's bit
+rate is going to make this look but from my
+
+00:23:05.600 --> 00:23:07.940
+perspective this is
+some cool like abstract
+
+00:23:07.960 --> 00:23:10.640
+algorithm art type stuff
+which is fun to look at
+
+00:23:10.720 --> 00:23:16.240
+but obviously not very realistic in the
+infinite growth of resources in all aspects.
+
+00:23:16.390 --> 00:23:20.720
+ It's also a crazy testament to modern
+computers that I'm getting like 15
+
+00:23:20.750 --> 00:23:25.600
+FPS despite the tens of thousands of
+things moving and happening every second.
+
+00:23:25.650 --> 00:23:29.200
+I'm going to post the source code
+to this, this is like me trying to learn
+
+00:23:29.200 --> 00:23:34.940
+Unity ECS if you know what
+that is but I don't know it's crazy.
+
+00:23:34.940 --> 00:23:37.380
+Anyways we're going to now
+switch over to the differential
+
+00:23:37.400 --> 00:23:39.120
+equations because it's
+a little easier to make
+
+00:23:39.120 --> 00:23:41.200
+changes quickly in
+that. I don't have to code
+
+00:23:41.210 --> 00:23:43.200
+a bunch of new logic
+and state machine type
+
+00:23:43.300 --> 00:23:45.450
+things for that to
+happen. Here's the literal
+
+00:23:45.470 --> 00:23:47.680
+equations that Turchin
+uses which are a little
+
+00:23:47.680 --> 00:23:50.120
+different in a couple
+ways from our simulation.
+
+00:23:50.130 --> 00:23:52.640
+It's like the max carrying
+capacity does have an
+
+00:23:52.640 --> 00:23:54.970
+upper limit and there's
+like diminishing return
+
+00:23:54.990 --> 00:23:57.280
+on state resources. He
+also has what I think a
+
+00:23:57.280 --> 00:23:59.840
+little less intuitive way
+of how the elites get
+
+00:23:59.850 --> 00:24:02.480
+resources where he just
+has at a certain number
+
+00:24:02.480 --> 00:24:03.980
+of elites they get a
+fixed percentage of the
+
+00:24:04.000 --> 00:24:06.860
+resources and then at a certain number
+of elites they get half of the resources.
+
+00:24:06.870 --> 00:24:08.880
+So like say at 100 elites
+they're always going to get
+
+00:24:08.900 --> 00:24:11.370
+50% of the resources
+of the population even
+
+00:24:11.380 --> 00:24:13.920
+if the commoners have
+a million or 10 million
+
+00:24:13.920 --> 00:24:16.390
+population 100 elites
+will still get half of it.
+
+00:24:16.400 --> 00:24:18.880
+Which again is probably
+abstracting some level of
+
+00:24:18.880 --> 00:24:20.950
+bureaucracy or whatever
+but just to know that's
+
+00:24:20.960 --> 00:24:23.600
+a little different from what I
+did in the agent based model.
+
+00:24:23.600 --> 00:24:27.920
+Despite those differences when we
+go to our phase space which is *3D* now
+
+00:24:28.070 --> 00:24:30.960
+we can see that we get basically
+the same behavior as before
+
+00:24:30.960 --> 00:24:33.120
+where population goes
+up which leads to the
+
+00:24:33.140 --> 00:24:35.360
+elite population to go
+up which leads to the
+
+00:24:35.360 --> 00:24:39.280
+state to go up but eventually this starts
+getting reversed when state funds arc down
+
+00:24:39.280 --> 00:24:41.760
+which leads to a reverse
+of all the other trends
+
+00:24:41.770 --> 00:24:45.200
+until everything collapses to 
+a situation where there's no state
+
+00:24:46.460 --> 00:24:47.490
+Turchin does this by changing
+
+00:24:47.510 --> 00:24:49.760
+the equations a little
+bit so instead of worrying
+
+00:24:49.760 --> 00:24:52.150
+about like carrying
+capacity and things like that
+
+00:24:52.160 --> 00:24:54.560
+he simplifies it down and
+just adds this component
+
+00:24:54.560 --> 00:24:57.420
+of elite extinction where
+if there's no state the
+
+00:24:57.430 --> 00:25:00.240
+elite will die off really
+quick and if there's a
+
+00:25:00.240 --> 00:25:02.890
+state that reduces the
+rate of elite extinction.
+
+00:25:02.920 --> 00:25:04.540
+This could in theory be
+modeling a lot of things
+
+00:25:04.560 --> 00:25:07.340
+You could consider something like a
+legal system where what
+
+00:25:07.370 --> 00:25:09.920
+the state's main job
+is is resolving conflicts
+
+00:25:09.920 --> 00:25:12.360
+between wealthy people
+so they don't fight as much.
+
+00:25:12.370 --> 00:25:14.320
+In a more nihilistic
+sense you could say
+
+00:25:14.320 --> 00:25:16.880
+that the state defends
+the interests of the elite
+
+00:25:16.890 --> 00:25:19.360
+and without the state
+the elite will get overrun
+
+00:25:19.360 --> 00:25:20.990
+by the commoners
+or something like that.
+
+00:25:21.000 --> 00:25:23.360
+It could potentially mean a
+lot of things but from a pure
+
+00:25:23.360 --> 00:25:25.670
+math perspective what
+this does is drop elite
+
+00:25:25.680 --> 00:25:27.840
+numbers quicker once
+the state goes broke
+
+00:25:27.970 --> 00:25:31.590
+which then gives room for the commoner
+population to generate a tax base
+
+00:25:31.620 --> 00:25:33.530
+to get the elites
+to have a tax base
+
+00:25:33.560 --> 00:25:36.520
+so then the state can restart
+and loop the whole thing once again
+
+00:25:36.540 --> 00:25:38.640
+And you can see that
+with those modified equations
+
+00:25:38.640 --> 00:25:41.430
+we do in fact see a cyclical
+loop in our 3D space.
+
+00:25:41.440 --> 00:25:44.240
+One of the cool things
+about this set of equations
+
+00:25:44.240 --> 00:25:46.760
+is that it creates a
+limit cycle so we saw
+
+00:25:46.770 --> 00:25:49.600
+that even in 2D you can
+have these stable loops
+
+00:25:49.750 --> 00:25:52.150
+and the predator prey
+example had infinite number
+
+00:25:52.160 --> 00:25:54.480
+of these different stable
+loops but our stable
+
+00:25:54.480 --> 00:25:56.540
+loop in 3D doesn't
+quite work like that.
+
+00:25:56.550 --> 00:25:59.680
+If I pull any of the variables
+off the loop it just gradually
+
+00:25:59.680 --> 00:26:02.390
+settles back down to that
+same loop. It's topologically
+
+00:26:02.400 --> 00:26:05.120
+analogous to a shape like
+this where you have a stable
+
+00:26:05.120 --> 00:26:07.740
+loop and then everything
+inside that loop is going
+
+00:26:07.750 --> 00:26:10.320
+to gradually radiate out
+towards it and anything
+
+00:26:10.320 --> 00:26:12.490
+outside will gradually
+spin in towards it.
+
+00:26:12.510 --> 00:26:15.600
+If I put a variety of starting
+conditions in our phase space
+
+00:26:15.750 --> 00:26:18.090
+we see they all arc and
+gradually will form back
+
+00:26:18.100 --> 00:26:20.400
+towards this stable
+loop. So like I said that's
+
+00:26:20.400 --> 00:26:22.350
+called a limit cycle
+and it's really important
+
+00:26:22.360 --> 00:26:24.320
+in things like engineering
+where you want some
+
+00:26:24.320 --> 00:26:27.200
+behavior to be guaranteed
+to settle back into but in our
+
+00:26:27.220 --> 00:26:30.160
+context of analyzing history
+I think it works really well.
+
+00:26:30.260 --> 00:26:32.530
+The idea is that there's
+this general rise and fall of
+
+00:26:32.540 --> 00:26:35.040
+things that you can predict
+but you're not always going to
+
+00:26:35.040 --> 00:26:37.780
+know it for sure. If there's
+some slight variation
+
+00:26:37.790 --> 00:26:40.320
+to all these numbers it
+can get back on track.
+
+00:26:40.320 --> 00:26:42.300
+The loop might be
+slightly smaller or slightly
+
+00:26:42.310 --> 00:26:45.040
+larger but it'll eventually
+stabilize back to the same thing.
+
+00:26:45.040 --> 00:26:46.910
+And we can show
+that by adding some
+
+00:26:46.920 --> 00:26:49.520
+random jiggle to one of
+our variables and see that
+
+00:26:49.520 --> 00:26:52.220
+we get these kind of
+intermediately sized loops
+
+00:26:52.240 --> 00:26:55.120
+which I think look pretty
+cool. The general pattern
+
+00:26:55.120 --> 00:26:57.660
+we can see from this
+that then Turchin expounds
+
+00:26:57.670 --> 00:27:00.000
+a lot on in his books
+is that we start in a
+
+00:27:00.000 --> 00:27:02.540
+position here where all
+three values are really low
+
+00:27:02.550 --> 00:27:04.960
+and then the commoner
+population starts rising at
+
+00:27:04.960 --> 00:27:07.600
+exponentially which
+after a delay will cause the
+
+00:27:07.620 --> 00:27:10.700
+elite population and the
+state finances to also increase.
+
+00:27:10.700 --> 00:27:14.960
+But eventually because those are increasing
+the tax burden on the commoners is
+
+00:27:14.960 --> 00:27:16.870
+going to go up whether
+directly through the state
+
+00:27:16.880 --> 00:27:18.800
+or indirectly through the
+elites grabbing more and
+
+00:27:18.800 --> 00:27:20.930
+more of the commoner
+surplus. This will eventually
+
+00:27:20.940 --> 00:27:23.120
+cause the commoner
+population to slow down and then
+
+00:27:23.120 --> 00:27:25.480
+start sharply declining
+which will lead to the
+
+00:27:25.490 --> 00:27:27.760
+elites being able to
+take less resources from
+
+00:27:27.760 --> 00:27:32.000
+themselves and then the state to be able
+to take less resources from those elites.
+
+00:27:32.000 --> 00:27:34.880
+This period where there are
+too many elites but not enough for
+
+00:27:34.930 --> 00:27:37.370
+resources for them
+to grab is called elite
+
+00:27:37.380 --> 00:27:40.000
+overproduction by
+Turchin and is a big thing
+
+00:27:40.000 --> 00:27:42.480
+he tries to track over
+history whether through
+
+00:27:42.490 --> 00:27:44.880
+things like actual
+conflict between elites or
+
+00:27:44.880 --> 00:27:47.520
+things like how competitive
+is it to get high-level
+
+00:27:47.530 --> 00:27:50.080
+government positions or
+university professorships
+
+00:27:50.080 --> 00:27:52.230
+or things like that. This
+large amount of elites
+
+00:27:52.240 --> 00:27:54.400
+fighting over a smaller
+and smaller pie is going
+
+00:27:54.400 --> 00:27:56.550
+to put a lot of pressure
+on the state which as
+
+00:27:56.560 --> 00:27:58.720
+we established in this
+model is responsible for
+
+00:27:58.720 --> 00:28:00.440
+somehow alleviating
+this pressure.
+
+00:28:00.790 --> 00:28:02.490
+Eventually the state is
+going to go bankrupt
+
+00:28:02.520 --> 00:28:04.420
+which causes the
+elite population to go down.
+
+00:28:04.450 --> 00:28:05.980
+Again either through either through
+fighting each other
+
+00:28:06.010 --> 00:28:07.260
+and wiping each other out,
+
+00:28:07.280 --> 00:28:09.930
+or through a lack of viable
+positions that they can fill.
+
+00:28:10.330 --> 00:28:13.720
+Eventually the state collapse leads to
+a collapse in elite numbers
+
+00:28:13.740 --> 00:28:16.920
+which leads to less repression on the
+common population which
+
+00:28:16.930 --> 00:28:19.840
+leads them to start
+increasing their numbers again
+
+00:28:19.860 --> 00:28:21.060
+resetting the whole cycle.
+
+00:28:21.580 --> 00:28:23.600
+And that's at a very high level
+
+00:28:23.600 --> 00:28:27.460
+what Turchin argues is
+these 'secular cycles' in history.
+
+00:28:27.490 --> 00:28:29.440
+He does a bunch of
+analysis and proposes
+
+00:28:29.440 --> 00:28:32.020
+how long this whole cycle
+takes quote unquote "by
+
+00:28:32.030 --> 00:28:34.720
+default" but as we saw
+because it's a limit cycle
+
+00:28:34.720 --> 00:28:37.070
+the idea is that if any of
+these variables change
+
+00:28:37.080 --> 00:28:39.440
+because of like war or
+famine or something not in
+
+00:28:39.440 --> 00:28:41.340
+this model it'll
+stabilize back to it.
+
+00:28:41.350 --> 00:28:44.160
+The whole cycle will still
+happen but it might be shorter
+
+00:28:44.160 --> 00:28:45.980
+or longer than
+the default length.
+
+00:28:45.990 --> 00:28:49.120
+Now I really made this video
+because I just think it's cool
+
+00:28:49.120 --> 00:28:51.580
+how closely the math
+can track this overall more
+
+00:28:51.590 --> 00:28:54.160
+narrative description of
+how things are happening.
+
+00:28:54.160 --> 00:28:56.820
+Whether or not any
+of this is accurate is
+
+00:28:56.830 --> 00:28:59.760
+very much not a thing
+I'm super qualified in.
+
+00:28:59.860 --> 00:29:02.240
+Even at a really high
+level you can pretty easily
+
+00:29:02.250 --> 00:29:04.640
+consider ways in which
+different societies should
+
+00:29:04.640 --> 00:29:06.950
+work differently than
+this. Like how are the
+
+00:29:06.960 --> 00:29:09.280
+resources going from
+normal people to elites
+
+00:29:09.280 --> 00:29:11.290
+to the state feels like a
+thing that's going to be
+
+00:29:11.300 --> 00:29:13.280
+different from country
+to country. If you kind of
+
+00:29:13.300 --> 00:29:15.670
+go in a Marxian direction
+you have different like
+
+00:29:15.680 --> 00:29:17.920
+modes of production
+which would tie into that.
+
+00:29:18.070 --> 00:29:20.490
+And also this division
+between commoners and
+
+00:29:20.500 --> 00:29:22.880
+elites to me feels like
+somewhat arbitrary.
+
+00:29:23.030 --> 00:29:26.880
+Like it makes the math work but like I don't
+see any reason you should split it into
+
+00:29:26.960 --> 00:29:29.460
+two groups specifically.
+Conceptually you can
+
+00:29:29.470 --> 00:29:32.160
+do stuff like split this
+up by regions of space.
+
+00:29:32.160 --> 00:29:34.560
+I could apply it to this
+world model that I've
+
+00:29:34.660 --> 00:29:39.840
+been building in other videos or you could
+break it up into more like social classes
+
+00:29:39.840 --> 00:29:41.580
+or time periods
+or things like that.
+
+00:29:41.600 --> 00:29:44.160
+But as you increase the
+number of variables like this
+
+00:29:44.160 --> 00:29:46.200
+eventually you're going
+to stop being able to
+
+00:29:46.210 --> 00:29:48.480
+analyze it in the same way.
+Because as we increase
+
+00:29:48.480 --> 00:29:52.020
+the social classes from
+1 to 2 to 10 to a million
+
+00:29:52.030 --> 00:29:55.440
+to an infinite number
+of divisions then at that
+
+00:29:55.440 --> 00:29:57.340
+point you're not dealing
+with quote-unquote
+
+00:29:57.350 --> 00:29:59.520
+ordinary differential
+equations which is what all
+
+00:29:59.520 --> 00:30:01.970
+of the math we've been
+doing has been. And now you're
+
+00:30:01.980 --> 00:30:04.480
+dealing with partial
+differential equations which is a
+
+00:30:04.630 --> 00:30:06.720
+whole related but
+other field of math.
+
+00:30:06.730 --> 00:30:09.840
+And a lot of the ways we've
+been talking about to analyze
+
+00:30:09.840 --> 00:30:12.120
+this stuff like phase
+space doesn't work on
+
+00:30:12.130 --> 00:30:14.640
+partial differential
+equations. This is getting
+
+00:30:14.640 --> 00:30:17.370
+more into stuff like
+simulating liquids and other
+
+00:30:17.390 --> 00:30:20.240
+big fields of data and is
+actually more complicated
+
+00:30:20.240 --> 00:30:22.160
+then that because unlike
+liquids we have a bunch
+
+00:30:22.170 --> 00:30:24.650
+of these funky non-linearities
+and exponential growths.
+
+00:30:24.650 --> 00:30:26.540
+So you can't use a
+lot of the tools that
+
+00:30:26.550 --> 00:30:29.250
+exist for analyzing other
+partial differential equations.
+
+00:30:29.400 --> 00:30:31.670
+There's also just a
+bunch of variables slash
+
+00:30:31.690 --> 00:30:34.400
+parameters in the math
+that we're just kind of making
+
+00:30:34.400 --> 00:30:37.530
+up. Like you saw how
+arbitrarily I changed it
+
+00:30:37.550 --> 00:30:41.040
+from four resources to
+a pop to 15. I kind of just
+
+00:30:41.040 --> 00:30:43.580
+messed around with numbers
+until things looked good.
+
+00:30:43.590 --> 00:30:47.340
+And so reasonably in Turchin's books he
+spends a lot of time trying to justify what
+
+00:30:47.350 --> 00:30:49.440
+numbers he's picking for
+these kind of things and
+
+00:30:49.440 --> 00:30:51.310
+how he's arriving
+at those numbers.
+
+00:30:51.320 --> 00:30:54.400
+If what I'm doing feels
+arbitrary you should just read his
+
+00:30:54.400 --> 00:30:56.710
+words and not the
+summary you're getting from
+
+00:30:56.720 --> 00:30:59.200
+me. An interesting note
+about this kind of thing
+
+00:30:59.200 --> 00:31:04.320
+is talking about how can we tell what the
+quote-unquote proper number of variables we
+
+00:31:04.320 --> 00:31:06.760
+need to model something
+is. So like we saw with
+
+00:31:06.770 --> 00:31:09.120
+the initial elite model
+we had adding another
+
+00:31:09.120 --> 00:31:11.660
+dimension didn't really
+make the simulation more
+
+00:31:11.670 --> 00:31:14.320
+complicated but there
+are properties that can only
+
+00:31:14.320 --> 00:31:16.450
+exist in certain dimensions.
+Like we talked about
+
+00:31:16.460 --> 00:31:18.640
+you can't curve back on
+yourself in one dimension.
+
+00:31:18.840 --> 00:31:21.350
+There's also a whole
+part of chaos theory which
+
+00:31:21.370 --> 00:31:24.000
+is this idea that you can't
+have a chaotic system
+
+00:31:24.000 --> 00:31:26.080
+unless you have at
+least three variables.
+
+00:31:26.100 --> 00:31:28.640
+The YouTuber Not David
+has a cool video about this
+
+00:31:28.790 --> 00:31:31.550
+where you can use something
+called shadow manifolds to
+
+00:31:31.570 --> 00:31:34.240
+just look at one variable
+and see how it's changing.
+
+00:31:34.390 --> 00:31:36.630
+And use that to determine
+the minimum number of
+
+00:31:36.640 --> 00:31:39.040
+dimensions that the
+underlying system has to have.
+
+00:31:39.140 --> 00:31:40.860
+And doing the research
+for this video actually
+
+00:31:40.870 --> 00:31:42.560
+made me understand
+that more because he has a
+
+00:31:42.560 --> 00:31:44.830
+whole comment about
+how it doesn't work if the
+
+00:31:44.840 --> 00:31:47.120
+lines ever cross and
+he's talking about how in
+
+00:31:47.120 --> 00:31:49.580
+phase space lines can't
+cross and I didn't realize
+
+00:31:49.590 --> 00:31:52.160
+that was what was going
+on in that video but anyways
+
+00:31:52.160 --> 00:31:54.150
+it's a good video you
+should check it out.
+
+00:31:54.160 --> 00:31:56.720
+This video's book recommendation
+is Nonlinear Dynamics
+
+00:31:56.720 --> 00:32:00.290
+and Chaos by Steven
+Srogatz which is literally a math
+
+00:32:00.310 --> 00:32:04.160
+textbook but for me was a
+pretty entertaining read still.
+
+00:32:04.160 --> 00:32:06.380
+Srogatz does a great
+job at giving a lot of
+
+00:32:06.390 --> 00:32:08.720
+interesting examples
+and saying stuff like oh
+
+00:32:08.870 --> 00:32:11.220
+here's the math and
+that's pretty unintuitive so
+
+00:32:11.240 --> 00:32:13.600
+let's look at a diagram
+instead which at least I
+
+00:32:13.600 --> 00:32:15.790
+found a lot more helpful
+than when I learned about
+
+00:32:15.810 --> 00:32:17.920
+this stuff in a university
+course. If you're the
+
+00:32:17.920 --> 00:32:19.830
+type of person who
+learns better from lectures
+
+00:32:19.840 --> 00:32:22.160
+than from reading through
+a book you can check out Dr.
+
+00:32:22.160 --> 00:32:24.690
+Shane Ross's full
+online course that goes
+
+00:32:24.700 --> 00:32:27.520
+through this book on
+YouTube. I'll link that in
+
+00:32:27.520 --> 00:32:29.590
+the video description
+here. If you're surprised
+
+00:32:29.600 --> 00:32:31.680
+that this YouTube channel
+which started with me
+
+00:32:31.680 --> 00:32:34.080
+talking about anime
+is now just me lecturing
+
+00:32:34.960 --> 00:32:38.910
+about calculus I'm also
+surprised so here we are.
+
+00:32:38.920 --> 00:32:42.960
+This whole video actually
+started as a footnote in
+
+00:32:42.960 --> 00:32:45.770
+the script to the last
+world building video where
+
+00:32:45.780 --> 00:32:48.480
+I just had one line in
+the outline that said oh
+
+00:32:48.510 --> 00:32:50.570
+it's interesting that
+structural demographic
+
+00:32:50.580 --> 00:32:52.800
+theory is a limit cycle
+and that was it and you
+
+00:32:52.800 --> 00:32:55.890
+know that's turned into
+this 35 minute long video
+
+00:32:55.900 --> 00:32:58.880
+or whatever but genuinely
+the channel is called
+
+00:32:58.880 --> 00:33:01.380
+fractal philosophy out of
+that idea. Philosophy being
+
+00:33:01.390 --> 00:33:04.000
+the love of knowledge and
+fractals being something that
+
+00:33:04.150 --> 00:33:06.340
+the more you zoom in
+the more detailed they get.
+
+00:33:06.360 --> 00:33:08.560
+So the idea being you
+learn a thing and then you
+
+00:33:08.560 --> 00:33:10.720
+learn some new questions
+that are interesting
+
+00:33:10.730 --> 00:33:13.040
+and then you look into
+those and that causes new
+
+00:33:13.090 --> 00:33:15.880
+questions etc etc. And
+actually this is like the
+
+00:33:15.890 --> 00:33:18.640
+two-year anniversary of
+this YouTube channel so
+
+00:33:18.640 --> 00:33:21.310
+let me know if you've
+been watching since earlier.
+
+00:33:21.320 --> 00:33:23.840
+I genuinely would be
+interested to know if like
+
+00:33:23.890 --> 00:33:26.670
+people came for the anime
+stuff or the video game
+
+00:33:26.680 --> 00:33:29.520
+videos and are still
+interested in this stuff like
+
+00:33:29.520 --> 00:33:31.450
+obviously I'm interested
+in all these things but
+
+00:33:31.470 --> 00:33:33.920
+I'm not sure how much audience
+retention there is or if there's
+
+00:33:33.920 --> 00:33:36.010
+a big split between people
+who watch my technical
+
+00:33:36.040 --> 00:33:38.690
+videos and my less technical
+video essay kind of videos.
+
+00:33:38.690 --> 00:33:41.270
+I don't know let me know.
+I'd be genuinely interested.
+
+00:33:41.280 --> 00:33:45.390
+The next video on this channel is similarly
+a result of me rabbit holing from one
+
+00:33:45.400 --> 00:33:48.080
+line on a previous video
+so it's going to be about
+
+00:33:48.080 --> 00:33:50.180
+the connection between
+stories and games and I
+
+00:33:50.190 --> 00:33:52.480
+think that'll be interesting.
+Next technical video
+
+00:33:52.480 --> 00:33:54.970
+is going to be about
+a variant of rock paper
+
+00:33:54.980 --> 00:33:57.600
+scissors that I'm super
+excited about but like
+
+00:33:58.200 --> 00:34:01.010
+I'm not sure how much I
+can convince other people
+
+00:34:01.020 --> 00:34:03.840
+that it's interesting
+but like I find it so cool.
+
+00:34:03.840 --> 00:34:06.170
+So I'm excited about that
+video. And then there's
+
+00:34:06.180 --> 00:34:08.560
+another AI video in the
+works that's a little more
+
+00:34:08.560 --> 00:34:10.410
+talking about like
+art and philosophy.
+
+00:34:10.420 --> 00:34:13.040
+There's a poll to decide
+whether to do that one or the
+
+00:34:13.040 --> 00:34:17.380
+game video first and the poll
+was very unhelpful so thanks guys.
+
+00:34:17.390 --> 00:34:21.410
+But the real deciding factor is I wanted
+to reference a line that's in the new
+
+00:34:21.420 --> 00:34:23.280
+Chainsaw Man movie
+and that movie's currently
+
+00:34:23.280 --> 00:34:28.080
+only in theaters so I can't really do that
+successfully until it's streaming or on
+
+00:34:28.210 --> 00:34:30.800
+blu-ray or something.
+Also there's currently no
+
+00:34:30.820 --> 00:34:33.760
+shortage of video essays
+on AI so I figure spending a
+
+00:34:33.760 --> 00:34:36.380
+couple months thinking
+about it and letting those
+
+00:34:36.390 --> 00:34:38.720
+ideas marinate a bit
+is probably beneficial.
+
+00:34:38.950 --> 00:34:42.360
+But yeah thanks for being
+around. Year one of this
+
+00:34:42.370 --> 00:34:47.400
+channel was basically me talking to myself
+and year two has been really exciting.
+
+00:34:47.410 --> 00:34:50.480
+We're always learning new
+stuff. Obviously we're trying
+
+00:34:50.480 --> 00:34:52.730
+video sponsorships
+this video. This is also a
+
+00:34:52.750 --> 00:34:54.960
+much more technical
+video than I normally do
+
+00:34:54.960 --> 00:34:58.040
+so we'll see if I'm able
+to convey ideas like
+
+00:34:58.050 --> 00:35:01.280
+that well or not. Also
+like what I'm doing now.
+
+00:35:01.280 --> 00:35:03.000
+This is a new
+thing. Is this weird?
+
+00:35:03.000 --> 00:35:06.740
+Should this be a separate
+video? This is more vloggy style?
+
+00:35:06.750 --> 00:35:10.080
+Should this be on a separate
+channel? I don't know.
+
+00:35:10.230 --> 00:35:14.000
+We're trying things out. Anyways thanks
+for watching this far into the video.
+
+00:35:14.100 --> 00:35:16.940
+Thanks to the patrons
+for helping fund this stuff.
+
+00:35:16.960 --> 00:35:19.200
+I'll be back with
+more stuff next year.
+

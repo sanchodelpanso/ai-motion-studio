@@ -1,0 +1,213 @@
+{
+ "id": "r6sGWTCMz2k",
+ "channel": "3b1b",
+ "title": "But what is a Fourier series?  From heat flow to drawing with circles | DE4",
+ "premise": "A function can be broken into an infinite sum of simple rotating vectors (or sine waves), and this idea—born from solving the heat equation—turns out to be a far more general tool for describing almost anything.",
+ "central_question": "How can something as rigid and simple as uniform rotation, repeated many times, combine to draw literally any shape or represent any function?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Opens on an animation of 300 vectors rotating at constant integer speeds, chained tip to tail, tracing out an intricate drawing purely from their combined motion.",
+  "seconds_to_central_question": 72,
+  "why_it_works": "It front-loads a visually stunning, almost paradoxical payoff before any math is explained, so the viewer's immediate reaction ('how is this possible') becomes the motivation to sit through the derivation."
+ },
+ "beats": [
+  {
+   "start": "00:05",
+   "role": "hook",
+   "summary": "Shows the final rotating-vector animation drawing a shape and names it as a complex Fourier series.",
+   "technique": "leads with the spectacle, withholds the mechanism"
+  },
+  {
+   "start": "00:37",
+   "role": "aside",
+   "summary": "Lingers on the animation, inviting the viewer to marvel at the gap between simple individual motion and complex emergent behavior.",
+   "technique": "explicit instruction to pause and feel awe, framing the problem as a paradox of simplicity vs. complexity"
+  },
+  {
+   "start": "01:42",
+   "role": "setup",
+   "summary": "Reveals that the governing formula is surprisingly short and reframes the topic as a special case of a more general phenomenon, tying it back to the heat equation from earlier videos.",
+   "technique": "promises an anticlimactic-sounding resolution (a short formula) to sustain curiosity, while linking to series continuity"
+  },
+  {
+   "start": "02:18",
+   "role": "history",
+   "summary": "Recaps the heat equation and shows that cosine waves of the right frequency are easy, known solutions that simply decay exponentially over time.",
+   "technique": "builds from a solvable special case before confronting the general problem"
+  },
+  {
+   "start": "03:29",
+   "role": "mechanism",
+   "summary": "Establishes linearity: solutions can be scaled and added to form new solutions, setting up the idea of combining waves.",
+   "technique": "states a property as a tool/dial the viewer will later turn"
+  },
+  {
+   "start": "04:06",
+   "role": "misconception",
+   "summary": "Poses the 'obvious' objection that real-world temperature distributions, like a discontinuous step function between two rods, look nothing like waves.",
+   "technique": "voices the skeptical viewer's objection to make Fourier's leap feel audacious rather than obvious"
+  },
+  {
+   "start": "04:45",
+   "role": "question",
+   "summary": "Frames Fourier's actual question—can any distribution, even a discontinuous step function, be written as a sum of sine waves—as absurd-sounding yet historically pivotal.",
+   "technique": "elevates a technical question into a dramatic turning point ('immortality')"
+  },
+  {
+   "start": "06:21",
+   "role": "complication",
+   "summary": "Addresses the skeptic again: finite sums of waves can never be perfectly flat or discontinuous, so explains that Fourier meant infinite sums.",
+   "technique": "anticipates and answers the viewer's next objection before moving on"
+  },
+  {
+   "start": "07:03",
+   "role": "analogy",
+   "summary": "Uses an infinite sum of fractions converging to pi/4 as a simpler analog for how an infinite sum of functions can converge to a discontinuous one.",
+   "technique": "analogy introduced before the harder case, used to pre-load intuition about limits"
+  },
+  {
+   "start": "08:47",
+   "role": "aside",
+   "summary": "Lists several deep technical questions (does the limit really solve the PDE, does every function have a Fourier series) and explicitly defers them to described links.",
+   "technique": "flags unanswered depth to signal rigor without derailing the main narrative"
+  },
+  {
+   "start": "09:47",
+   "role": "reveal",
+   "summary": "Introduces the pivot to complex-valued functions and rotating vectors as a generalization of the real sine-wave case, explaining this choice makes the coming computation cleaner.",
+   "technique": "justifies a conceptual leap in advance by promising it simplifies what's coming"
+  },
+  {
+   "start": "10:53",
+   "role": "reveal",
+   "summary": "Reframes a real-valued function as a 'boring' one-dimensional drawing, then shows that a sine wave is just two vectors rotating in opposite directions on the real line.",
+   "technique": "re-derives a familiar object (sine wave) from an unfamiliar frame to force a perspective shift"
+  },
+  {
+   "start": "12:34",
+   "role": "mechanism",
+   "summary": "Introduces the complex exponential e^(it) as the engine behind each rotating vector, hinting that it is more than notation and will matter for later differential equations content.",
+   "technique": "plants a forward-looking curiosity gap about why e^(it) truly matters, deferred to future videos"
+  },
+  {
+   "start": "14:11",
+   "role": "mechanism",
+   "summary": "Builds up the general formula for each rotating vector at integer frequency n and explains the coefficient c_n as the dial controlling its starting size and angle.",
+   "technique": "incremental formal buildup from the simplest case (frequency 0) to the general pattern"
+  },
+  {
+   "start": "16:32",
+   "role": "mechanism",
+   "summary": "Shows that the constant coefficient c0 is literally the average (center of mass) of the function's output values, introducing the integral as a continuous average.",
+   "technique": "grounds an abstract integral in an intuitive, visualizable concept (average/center of mass)"
+  },
+  {
+   "start": "18:22",
+   "role": "mechanism",
+   "summary": "Explains the 'trick' of multiplying the function by a counter-rotating exponential to freeze one vector while all others average to zero, isolating any coefficient c_n.",
+   "technique": "uses a vivid analogy (giving a smartphone to an overactive child) to make an abstract algebraic manipulation memorable"
+  },
+  {
+   "start": "20:36",
+   "role": "payoff",
+   "summary": "Declares the compact integral formula for c_n as capturing all the complexity seen in the opening animation, then explains how this is computed numerically from an SVG path.",
+   "technique": "closes the loop back to the opening hook, revealing the 'incredibly short formula' promised earlier"
+  },
+  {
+   "start": "22:26",
+   "role": "recap",
+   "summary": "Returns to the step function example from the heat equation, showing how its Fourier coefficients can be computed by hand, tying the abstract machinery back to the physical motivating problem.",
+   "technique": "full-circle callback that resolves the heat equation thread opened early in the video"
+  },
+  {
+   "start": "23:28",
+   "role": "generalization",
+   "summary": "Closes by connecting this specific technique to the broader role of exponential functions in solving differential equations, foreshadowing future videos in the series.",
+   "technique": "zooms out from the single topic to the series' larger arc"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the short formula for c_n work and what does it really mean (opened ~01:42, paid off ~20:02)",
+  "How can a discontinuous step function possibly equal a sum of smooth waves (opened ~04:45, paid off ~08:17-09:47)",
+  "Why use complex numbers/e^(it) instead of plain 2D vectors (opened ~12:34, explicitly deferred to a future video)",
+  "What do the exact coefficients of the step function look like when computed by hand (opened ~06:21, left as a final exercise rather than fully resolved)"
+ ],
+ "analogies": [
+  {
+   "concept": "infinite sum of functions converging to a discontinuous function",
+   "analogy": "infinite sum of fractions converging to the irrational number pi/4",
+   "how_it_is_used": "introduced before tackling the harder function case, used to normalize the idea that a limit can have a qualitatively different nature than its terms"
+  },
+  {
+   "concept": "isolating one frequency's coefficient via counter-rotation",
+   "analogy": "giving a smartphone to an overactive child to make them hold still",
+   "how_it_is_used": "introduced at the moment of the key algebraic trick, used once for comic/memorable effect rather than extended"
+  },
+  {
+   "concept": "the constant Fourier coefficient c0",
+   "analogy": "center of mass of a drawing",
+   "how_it_is_used": "introduced immediately after posing the problem of finding coefficients, used to make an integral feel like a physical, intuitive quantity"
+  }
+ ],
+ "misconceptions": [
+  "That a flat, discontinuous step function obviously cannot be a sum of smooth wavy functions — confronted by showing Fourier's audacity in asking the question anyway",
+  "That an infinite sum of functions is just a vague or hand-wavy idea — confronted by precisely defining it via the numerical analogy of partial sums approaching a limit",
+  "That adding complex numbers/e^(it) is unnecessary extra abstraction over plain 2D vectors — confronted by asserting (without fully proving) that it will pay off for later differential equations topics"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "voice the skeptic",
+   "how": "narrator repeatedly says things like 'now hang on, I hear some of you saying...' to pre-empt objections and make the audience feel heard before answering them"
+  },
+  {
+   "move": "promise deferred payoff",
+   "how": "explicitly tells viewers a concept (e^(it), real analysis nuances) matters more than it seems and will be explained in a later video, building serial curiosity"
+  },
+  {
+   "move": "reframe a familiar object in an unfamiliar way",
+   "how": "redefines the sine wave as two rotating vectors cancelling into real-line oscillation, forcing viewers to rebuild intuition from a new primitive"
+  },
+  {
+   "move": "full-circle callback",
+   "how": "returns at the end to the exact step-function example introduced early, now solvable with the newly built machinery"
+  },
+  {
+   "move": "direct the gaze",
+   "how": "instructs viewers to 'go full screen,' 'linger,' or 'notice' specific visual behavior, explicitly syncing narration to animation timing"
+  }
+ ],
+ "voice": {
+  "person": "Uses 'I' for the narrator and 'we'/'you' interchangeably for the shared journey, often addressing the viewer directly with second person ('you'll see', 'I want you to')",
+  "tone": "warm, enthusiastic, reverent toward the math, occasionally wry",
+  "sentence_style": "long, clause-heavy sentences mixed with short exclamatory ones for emphasis; frequent rhetorical questions",
+  "humor": "light, mostly through odd similes (the smartphone/child comparison) and dry asides",
+  "signature_habits": [
+   "anticipating and voicing viewer objections before answering them",
+   "explicit meta-comments about pacing or difficulty ('I'll relegate that to the description')",
+   "building anticipation with phrases that frame upcoming content as surprising or important",
+   "calling back to earlier promises almost verbatim later in the video"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly refers to on-screen vector animations, graphs, and the SVG-drawing demo, with instructions like 'notice,' 'consider this graph,' and 'as you add more terms' that only make sense while watching the animation unfold in real time",
+ "numbers_and_evidence": "Numbers are mostly illustrative of a known mathematical result (e.g., the specific coefficient series 1, -1/3, 1/5...) presented as derivable truths rather than sourced data; no external citations or experts, with rigor handled by explicitly deferring proofs to a linked description for interested viewers",
+ "ending": {
+  "type": "big_picture",
+  "description": "Resolves the heat equation subplot via the step-function example, then zooms out to frame the whole video as one instance of a larger recurring pattern—decomposing functions into exponentials—that will reappear across the differential equations series."
+ },
+ "transferable_lessons": [
+  "Open with the fully-assembled payoff visual before any explanation, so curiosity about 'how' is established before teaching 'how'.",
+  "Explicitly voice the skeptical viewer's objection in first person before answering it, rather than silently addressing edge cases.",
+  "Introduce a simpler, already-familiar analog of a hard new concept (numeric infinite sums) immediately before applying the same logic to the harder case (function infinite sums).",
+  "When a generalization (complex numbers over real vectors) could feel like unneeded extra complexity, justify the choice explicitly and promise a concrete future payoff rather than assuming the audience will trust it.",
+  "End by closing the loop back to the original motivating example, so the technical middle section pays off against something introduced at the very start.",
+  "Use one vivid, odd analogy per tricky algebraic step rather than one sustained metaphor throughout, so each hard moment gets its own memorable hook."
+ ],
+ "weaknesses": [
+  "The middle stretch (roughly 07:00–09:30) dwells on technical caveats about limits and real analysis that are explicitly deferred anyway, which risks losing momentum before the complex-vector reveal.",
+  "The shift from real-valued sine waves to complex rotating vectors is asserted to be 'cleaner' several times before the payoff actually appears, requiring the viewer to take this on faith for a few minutes."
+ ],
+ "key_lines": [
+  "How do you express this as a sum of sine waves?",
+  "Isn't that crazy?"
+ ]
+}

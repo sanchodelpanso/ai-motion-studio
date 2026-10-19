@@ -1,0 +1,1402 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.600
+I realized recently that I didn't really understand how a prism works.
+
+00:00:03.800 --> 00:00:08.289
+The standard explanation, what you might hear in a high school physics class for example,
+
+00:00:08.289 --> 00:00:09.600
+goes something like this.
+
+00:00:10.260 --> 00:00:13.253
+When light enters a medium, like glass, it slows down,
+
+00:00:13.253 --> 00:00:16.412
+in the sense that if you look at the crests of the wave,
+
+00:00:16.412 --> 00:00:20.014
+in a vacuum those crests are traveling at c, the speed of light,
+
+00:00:20.014 --> 00:00:24.060
+but inside the glass those crests will be traveling a little bit slower.
+
+00:00:24.700 --> 00:00:29.012
+And the specific ratio between the speed of light in a vacuum and the speed
+
+00:00:29.012 --> 00:00:33.440
+inside a medium like this is called the index of refraction for that medium.
+
+00:00:34.220 --> 00:00:38.833
+The reason we use the word refraction instead of say the index of slowing is
+
+00:00:38.833 --> 00:00:42.171
+that if a beam of light enters this glass at an angle,
+
+00:00:42.171 --> 00:00:46.237
+then a consequence of this slowdown is that it bends a little bit,
+
+00:00:46.237 --> 00:00:48.240
+or using the lingo, it refracts.
+
+00:00:48.640 --> 00:00:52.732
+And the way my high school physics teacher always explained this was to imagine a
+
+00:00:52.732 --> 00:00:56.925
+tank going from some region where it can travel relatively quickly, like concrete,
+
+00:00:56.925 --> 00:01:00.461
+into something slower, like mud, where if it's coming in at an angle,
+
+00:01:00.461 --> 00:01:03.189
+then as one of its treads hits the slow region first,
+
+00:01:03.189 --> 00:01:06.372
+that tread will be going slower while the other one is faster,
+
+00:01:06.372 --> 00:01:08.696
+causing the whole tank to steer a little bit,
+
+00:01:08.696 --> 00:01:12.383
+until that second tread also enters the mud, then it continues straight,
+
+00:01:12.383 --> 00:01:14.000
+just traveling a little slower.
+
+00:01:14.860 --> 00:01:17.704
+We'll get back to the actual reason for bending in a bit,
+
+00:01:17.704 --> 00:01:21.047
+but at this point the high school physics students typically learn
+
+00:01:21.047 --> 00:01:24.740
+a law known as Snell's law, which specifies exactly how much things bend.
+
+00:01:25.260 --> 00:01:29.299
+If you draw a line perpendicular to the boundary between the glass and water,
+
+00:01:29.299 --> 00:01:33.390
+and consider the angle between that perpendicular line and the beam of light,
+
+00:01:33.390 --> 00:01:38.006
+then Snell's law tells us that the sine of this angle divided by the speed of the light
+
+00:01:38.006 --> 00:01:39.160
+is always a constant.
+
+00:01:39.920 --> 00:01:42.434
+So the slower the light, the lower that angle will be,
+
+00:01:42.434 --> 00:01:45.320
+and that lets you actually calculate how much things refract.
+
+00:01:46.220 --> 00:01:49.736
+What's going on with a prism, then, is that the specific amount
+
+00:01:49.736 --> 00:01:53.140
+that light slows down depends a little bit on its frequency.
+
+00:01:53.780 --> 00:01:57.119
+For example, blue light, which has a relatively high frequency,
+
+00:01:57.119 --> 00:02:00.086
+would get slowed down more aggressively than red light,
+
+00:02:00.086 --> 00:02:02.100
+which has a relatively low frequency.
+
+00:02:02.980 --> 00:02:06.349
+Now most of the light that you see is not a clean pure sine wave,
+
+00:02:06.349 --> 00:02:10.288
+in particular the white light coming from the sun is not a clean sine wave,
+
+00:02:10.288 --> 00:02:14.072
+it's something much messier, but it can be expressed as a sum of a bunch
+
+00:02:14.072 --> 00:02:17.700
+of clean sine waves, each one corresponding to a pure spectral color.
+
+00:02:18.260 --> 00:02:20.983
+So when you shine white light into a prism like this,
+
+00:02:20.983 --> 00:02:24.888
+all those different components get refracted by slightly different amounts,
+
+00:02:24.888 --> 00:02:27.920
+causing this iconic separation of the pure rainbow colors.
+
+00:02:28.620 --> 00:02:32.118
+So that is the standard explanation, and it's not wrong per se,
+
+00:02:32.118 --> 00:02:36.060
+it's just that all of the key components are handed down from on high.
+
+00:02:36.680 --> 00:02:38.660
+Why would light slow down like this?
+
+00:02:39.040 --> 00:02:41.240
+And what exactly do we mean by slowing down?
+
+00:02:41.740 --> 00:02:44.392
+And even if you understand that, why would the amount that it
+
+00:02:44.392 --> 00:02:47.000
+slows down have anything to do with the color of the light?
+
+00:02:47.200 --> 00:02:49.260
+Is that just a coincidence, or is it necessary?
+
+00:02:49.680 --> 00:02:52.539
+If you have a sufficiently high standard for explanations,
+
+00:02:52.539 --> 00:02:54.954
+you want both of these facts to feel discovered,
+
+00:02:54.954 --> 00:02:57.320
+rather than feeling like they were handed down.
+
+00:02:57.940 --> 00:03:01.091
+The first explanation I saw that started to give this feeling came from
+
+00:03:01.091 --> 00:03:04.376
+the Feynman lectures on the matter, and a lot of what I'd like to do with
+
+00:03:04.376 --> 00:03:07.660
+this video is simply animate a lot of the key points that he makes there.
+
+00:03:08.080 --> 00:03:11.613
+It involves really digging in to think about each individual wiggling
+
+00:03:11.613 --> 00:03:15.249
+charge in the material, and the propagating light waves caused by each
+
+00:03:15.249 --> 00:03:19.140
+one of those charges, and how all of them superimpose on top of each other.
+
+00:03:19.320 --> 00:03:21.686
+Which feels like it should be a complete mess,
+
+00:03:21.686 --> 00:03:26.160
+but it actually works out to be not only understandable, but satisfyingly explanatory.
+
+00:03:26.860 --> 00:03:29.630
+For example, it explains why it has to depend on color,
+
+00:03:29.630 --> 00:03:33.610
+and the key intuition there really comes down to what happens if you're bad at
+
+00:03:33.610 --> 00:03:35.020
+pushing a child on a swing.
+
+00:03:35.520 --> 00:03:37.520
+Bear with me, I promise that'll make sense later.
+
+00:03:38.540 --> 00:03:41.674
+Also, when I mentioned on Patreon the intention to cover this topic,
+
+00:03:41.674 --> 00:03:44.900
+a lot of people had a lot of questions about the index of refraction.
+
+00:03:44.900 --> 00:03:48.875
+For example, numerous people asked about how it's possible for this number
+
+00:03:48.875 --> 00:03:51.347
+to be lower than 1, which really does happen,
+
+00:03:51.347 --> 00:03:55.161
+despite that seeming to imply the impossibility of something traveling
+
+00:03:55.161 --> 00:03:56.880
+faster than the speed of light.
+
+00:03:57.400 --> 00:03:59.497
+There was also a question about birefringence,
+
+00:03:59.497 --> 00:04:02.780
+which is where a material can have two different indices of refraction,
+
+00:04:02.780 --> 00:04:05.060
+causing you to c-double when you look through it.
+
+00:04:05.280 --> 00:04:08.567
+And that actually ties in really nicely to putting in the final puzzle
+
+00:04:08.567 --> 00:04:11.620
+piece from the last two videos about the barber pole phenomenon.
+
+00:04:12.140 --> 00:04:16.740
+And a couple people also asked about why light slowing down would imply a bending
+
+00:04:16.740 --> 00:04:21.339
+like this, and I agree that deserves a better explanation than the tank analogy.
+
+00:04:21.839 --> 00:04:24.507
+I promise we'll get to all of these questions later,
+
+00:04:24.507 --> 00:04:28.458
+but it makes sense to first lay down some groundwork by spending the bulk of
+
+00:04:28.458 --> 00:04:32.461
+our time on the key question of why passing through a medium would change the
+
+00:04:32.461 --> 00:04:34.000
+speed of a light wave at all.
+
+00:04:34.560 --> 00:04:37.862
+And for this, I want you to think of your material, like glass,
+
+00:04:37.862 --> 00:04:40.588
+as being broken up into a bunch of distinct layers,
+
+00:04:40.588 --> 00:04:43.680
+all perpendicular to the direction the light is traveling.
+
+00:04:44.100 --> 00:04:46.293
+And we'll start by focusing our attention on the
+
+00:04:46.293 --> 00:04:48.760
+effect of just one of those layers on the light wave.
+
+00:04:49.260 --> 00:04:53.871
+The true effect would be miniscule, but if you'll let me exaggerate it for a moment,
+
+00:04:53.871 --> 00:04:56.560
+what it does is kick back the phase of the wave.
+
+00:04:57.400 --> 00:04:59.442
+And maybe it's worth a brief aside to make sure we're
+
+00:04:59.442 --> 00:05:01.600
+all on the same page when it comes to wave terminology.
+
+00:05:01.960 --> 00:05:06.116
+If you go and graph the function sine of x, when you put some term in front of it,
+
+00:05:06.116 --> 00:05:10.576
+affecting how high that wave oscillates up and down, that's what we call the amplitude,
+
+00:05:10.576 --> 00:05:14.580
+when you put a term in front of x, this will affect how rapidly it oscillates.
+
+00:05:14.660 --> 00:05:16.991
+If this is meant to describe a wave over time,
+
+00:05:16.991 --> 00:05:19.473
+that term would be called the angular frequency,
+
+00:05:19.473 --> 00:05:22.159
+whereas if it's meant to describe a wave over space,
+
+00:05:22.159 --> 00:05:24.540
+that constant would be called the wave number.
+
+00:05:24.940 --> 00:05:28.561
+Then if you were to add some other constant inside that sine function,
+
+00:05:28.561 --> 00:05:31.251
+and notice how as you change what that constant is,
+
+00:05:31.251 --> 00:05:35.700
+it sort of slides the wave left and right, that term describes the phase of the wave.
+
+00:05:36.640 --> 00:05:40.391
+So when I say that our light wave hitting a layer of glass causes its phase to
+
+00:05:40.391 --> 00:05:44.094
+get kicked back, I mean if you take whatever function describes it before it
+
+00:05:44.094 --> 00:05:48.037
+hits the glass, then the function describing it after that looks almost the same,
+
+00:05:48.037 --> 00:05:51.740
+just with a little extra something added to the input of that sine function.
+
+00:05:52.300 --> 00:05:54.937
+Like I said, in reality that'll be a very small number,
+
+00:05:54.937 --> 00:05:58.246
+something proportional to the infinitesimal thickness of that layer,
+
+00:05:58.246 --> 00:06:02.130
+but I'll keep drawing it as something exaggerated and keep track of the value of
+
+00:06:02.130 --> 00:06:04.000
+that phase kick over here on the left.
+
+00:06:04.740 --> 00:06:07.697
+Let's say you go and add a bunch of other layers of the glass,
+
+00:06:07.697 --> 00:06:10.940
+each one also applying their own kickback to the phase of the wave.
+
+00:06:11.340 --> 00:06:13.820
+The question for you is what does that new wave look like?
+
+00:06:14.380 --> 00:06:18.350
+If the value of that phase kick applied by each layer is something really close to zero,
+
+00:06:18.350 --> 00:06:20.200
+then the wave is hardly affected at all.
+
+00:06:20.600 --> 00:06:23.279
+But the larger that phase kick, the more the wave kind
+
+00:06:23.279 --> 00:06:25.760
+of gets squished together among all those layers.
+
+00:06:26.680 --> 00:06:29.755
+Admittedly, right here it looks all kaleidoscopic and weird,
+
+00:06:29.755 --> 00:06:33.034
+but that's really just because I have a discrete set of layers,
+
+00:06:33.034 --> 00:06:35.340
+each applying an unrealistically large kick.
+
+00:06:35.920 --> 00:06:39.786
+Notice what happens if I smooth it out by doubling the density of layers,
+
+00:06:39.786 --> 00:06:42.540
+but having each one only apply half the phase kick.
+
+00:06:43.260 --> 00:06:46.206
+And then I do that again, I double the density of the layers,
+
+00:06:46.206 --> 00:06:48.620
+but have each one only apply half the phase kick.
+
+00:06:49.540 --> 00:06:54.619
+As I continue this over and over, approaching a situation where you have a continuum of
+
+00:06:54.619 --> 00:06:58.414
+glass, each layer applying just a tiny infinitesimal phase kick,
+
+00:06:58.414 --> 00:07:02.033
+what you end up with is identical to, indistinguishable from,
+
+00:07:02.033 --> 00:07:07.171
+a wave that's simply traveling slower, oscillating up and down with the same frequency,
+
+00:07:07.171 --> 00:07:10.440
+but with a wavelength that's been kind of scrunched up.
+
+00:07:10.920 --> 00:07:14.080
+This right here is the first key idea with the index of refraction.
+
+00:07:14.560 --> 00:07:17.623
+Instead of asking why does light slow down in glass,
+
+00:07:17.623 --> 00:07:21.158
+what we really need to ask is why does its interaction with
+
+00:07:21.158 --> 00:07:25.400
+a single layer of that glass cause a kickback to the phase of the wave?
+
+00:07:26.180 --> 00:07:30.087
+And then when we want to get quantitative and understand exactly how much
+
+00:07:30.087 --> 00:07:34.529
+the light slows down, which is critical for understanding why it depends on color,
+
+00:07:34.529 --> 00:07:37.740
+instead the real question is how strong is that phase kick?
+
+00:07:39.140 --> 00:07:42.960
+From here it's helpful to turn back to the fundamentals of what light even is.
+
+00:07:43.160 --> 00:07:45.555
+This is something we talked a lot about in the last video,
+
+00:07:45.555 --> 00:07:48.280
+but a little review never hurts so let me go over the essentials.
+
+00:07:48.840 --> 00:07:52.134
+As many of you know, light is a wave in the electromagnetic field,
+
+00:07:52.134 --> 00:07:54.680
+but here we'll just be drawing the electric field.
+
+00:07:55.320 --> 00:07:59.245
+The electric field associates each point in 3D space with a little
+
+00:07:59.245 --> 00:08:03.051
+3-dimensional vector telling you what force would be applied to
+
+00:08:03.051 --> 00:08:06.560
+a hypothetical unit charge sitting at that point in space.
+
+00:08:08.120 --> 00:08:12.047
+The key thing going on with light is that if you have a charged particle
+
+00:08:12.047 --> 00:08:14.611
+and something causes it to wiggle up and down,
+
+00:08:14.611 --> 00:08:19.302
+that results in these propagating ripples in the electric field away from the charge,
+
+00:08:19.302 --> 00:08:23.120
+and that propagation is traveling at the speed c, the speed of light.
+
+00:08:23.740 --> 00:08:26.870
+Whenever those ripples happen to reach another charged particle,
+
+00:08:26.870 --> 00:08:30.048
+they cause it to wiggle up and down, albeit a little more weakly
+
+00:08:30.048 --> 00:08:33.520
+than the initial wiggle, and that in turn causes its own propagations.
+
+00:08:34.480 --> 00:08:38.987
+The way we described this in the last video was that if at some point in time
+
+00:08:38.987 --> 00:08:43.903
+a charge is accelerating, then after a little delay, which depends on this speed c,
+
+00:08:43.903 --> 00:08:48.000
+the existence of that acceleration induces a force on another charge.
+
+00:08:48.680 --> 00:08:51.266
+We went over the specific force law describing this,
+
+00:08:51.266 --> 00:08:54.746
+it's something that can be derived downstream of Maxwell's equations,
+
+00:08:54.746 --> 00:08:58.724
+but for our purposes here, the main thing to tuck away in your mind is that the
+
+00:08:58.724 --> 00:09:02.752
+amount of time it takes that initial acceleration to cause any kind of influence
+
+00:09:02.752 --> 00:09:04.840
+elsewhere travels at exactly the speed c.
+
+00:09:05.300 --> 00:09:09.064
+And really, you should think of c not so much as the speed of light per se,
+
+00:09:09.064 --> 00:09:10.620
+but as the speed of causality.
+
+00:09:10.960 --> 00:09:13.764
+It determines how fast any kind of influence travels,
+
+00:09:13.764 --> 00:09:18.260
+it's just that one of multiple consequences of that is that it's the speed of light.
+
+00:09:18.580 --> 00:09:22.433
+In particular, when you get a charge oscillating up and down in a nice
+
+00:09:22.433 --> 00:09:26.175
+clean sinusoidal motion, you can think of these rippling effects in
+
+00:09:26.175 --> 00:09:29.918
+the electric field as describing the force that would be applied to
+
+00:09:29.918 --> 00:09:33.660
+another charge sitting there as a result of that past acceleration.
+
+00:09:34.340 --> 00:09:38.331
+I will freely admit that I had a bit too much fun in that video just simulating how the
+
+00:09:38.331 --> 00:09:40.579
+electric field responds to accelerating charges,
+
+00:09:40.579 --> 00:09:42.782
+and that I'm kind of doing the same thing here,
+
+00:09:42.782 --> 00:09:46.360
+but there are two important facts for our pursuit of the index of refraction.
+
+00:09:46.940 --> 00:09:51.090
+The first is that when you have multiple different charges oscillating up and down,
+
+00:09:51.090 --> 00:09:54.740
+the net effect on the electric field is just the sum of what it would be
+
+00:09:54.740 --> 00:09:58.140
+for each individual charge, which is kind of what you would expect.
+
+00:09:58.580 --> 00:10:02.624
+And then the way that it shakes out is that if you have a row of charges
+
+00:10:02.624 --> 00:10:06.219
+oscillating in sync with each other, or for our purposes today,
+
+00:10:06.219 --> 00:10:10.207
+a plane of charges all wiggling up and down in sync within that plane,
+
+00:10:10.207 --> 00:10:14.476
+then the effects of each individual charge tend to cancel each other out in
+
+00:10:14.476 --> 00:10:17.453
+most directions, except perpendicular to that plane,
+
+00:10:17.453 --> 00:10:19.700
+they actually constructively interfere.
+
+00:10:20.120 --> 00:10:22.540
+This is how you can get a concentrated beam of light.
+
+00:10:22.900 --> 00:10:23.860
+That's the important thing.
+
+00:10:24.040 --> 00:10:28.093
+If you have a layer of charges wiggling up and down in sync with each other,
+
+00:10:28.093 --> 00:10:32.040
+then even far away from that layer, it produces this nice sinusoidal wave
+
+00:10:32.040 --> 00:10:35.880
+in the electric field that we're so fond of drawing to represent light.
+
+00:10:37.720 --> 00:10:40.089
+When I draw a light wave like this, it's really only
+
+00:10:40.089 --> 00:10:42.960
+depicting the electric field on a single one-dimensional line.
+
+00:10:43.500 --> 00:10:47.660
+A more full picture of light in three dimensions would look something more like this.
+
+00:10:48.140 --> 00:10:51.340
+That tends to be a little bit busier, so usually we just draw the sine wave.
+
+00:10:52.920 --> 00:10:57.085
+So thinking back to the question of why interactions with a layer of material
+
+00:10:57.085 --> 00:11:01.520
+would cause a kickback to the phase of the wave, let's start thinking it through.
+
+00:11:02.000 --> 00:11:04.769
+When a light beam enters a material, like glass,
+
+00:11:04.769 --> 00:11:08.576
+then it causes all of the charges inside that material, you know,
+
+00:11:08.576 --> 00:11:12.786
+electrons or maybe the occasional ion, to wiggle up and down in response
+
+00:11:12.786 --> 00:11:13.940
+to that light wave.
+
+00:11:14.540 --> 00:11:17.951
+You might think that adding together all the propagations from all those
+
+00:11:17.951 --> 00:11:21.740
+charges is a complete nightmare, but we can think about it one layer at a time.
+
+00:11:22.860 --> 00:11:25.999
+As the light wave causes this layer to wiggle up and down,
+
+00:11:25.999 --> 00:11:30.220
+that wiggling produces its own second-order light wave at the same frequency.
+
+00:11:30.720 --> 00:11:34.300
+And it propagates in both directions perpendicular to that layer.
+
+00:11:34.860 --> 00:11:37.768
+The overall electric field, then, looks like the initial
+
+00:11:37.768 --> 00:11:41.040
+incoming light wave added together with the second-order wave.
+
+00:11:42.620 --> 00:11:46.523
+By far the most distracting part of what's going on here is everything on the left,
+
+00:11:46.523 --> 00:11:49.580
+and this actually corresponds to the light being reflected back.
+
+00:11:50.160 --> 00:11:53.843
+And from experience, you all know that when you look at water or you look at glass,
+
+00:11:53.843 --> 00:11:56.860
+light not only goes through it, but some of it gets reflected back.
+
+00:11:56.860 --> 00:12:00.848
+And we could have a whole interesting discussion on quantifying exactly how much,
+
+00:12:00.848 --> 00:12:04.443
+but in the spirit of staying focused, we will completely ignore that for
+
+00:12:04.443 --> 00:12:07.840
+today and only focus on what's happening to the right of that layer.
+
+00:12:08.440 --> 00:12:10.180
+You can probably predict what I'm going to say.
+
+00:12:10.840 --> 00:12:14.079
+It turns out that when you add that second-order oscillation,
+
+00:12:14.079 --> 00:12:17.371
+the overall effect is almost identical to the incoming light,
+
+00:12:17.371 --> 00:12:19.920
+but just shifted back in phase by a little bit.
+
+00:12:20.220 --> 00:12:24.537
+And then because many successive shifts to the phase like this are the same thing
+
+00:12:24.537 --> 00:12:28.640
+as light slowing down, this will ultimately explain the index of refraction.
+
+00:12:29.460 --> 00:12:32.503
+But of course the sufficiently curious viewers will now be raising their
+
+00:12:32.503 --> 00:12:35.420
+hands and asking, why is that the effect when you add them together?
+
+00:12:36.240 --> 00:12:38.167
+And so here it might be worth a little sidebar
+
+00:12:38.167 --> 00:12:40.220
+on how to think about adding two waves together.
+
+00:12:40.840 --> 00:12:45.090
+If you draw some sine wave with some particular amplitude, some specific frequency,
+
+00:12:45.090 --> 00:12:48.264
+and some specific phase, and then you draw another sine wave,
+
+00:12:48.264 --> 00:12:50.875
+also with its own amplitude, frequency, and phase,
+
+00:12:50.875 --> 00:12:54.971
+in general it's very hard to think about what the sum of those two waves should
+
+00:12:54.971 --> 00:12:57.480
+look like as you tweak those initial parameters.
+
+00:13:02.180 --> 00:13:06.865
+In the specific case where the frequencies are the same, which is true for our example,
+
+00:13:06.865 --> 00:13:10.580
+the result will also look like a sine wave with that same frequency.
+
+00:13:11.380 --> 00:13:14.920
+But even then it's a little tricky to think about exactly how to describe that wave.
+
+00:13:15.260 --> 00:13:19.797
+It has some amplitude and some phase, and if I ask you to concretely compute both of
+
+00:13:19.797 --> 00:13:23.632
+those numbers based on the amplitudes and phases of the initial waves,
+
+00:13:23.632 --> 00:13:28.062
+it's not immediately clear how you would do that without throwing a bunch of trig
+
+00:13:28.062 --> 00:13:29.520
+identities at the problem.
+
+00:13:30.140 --> 00:13:32.120
+But here's a really nice way to think about it.
+
+00:13:32.280 --> 00:13:36.860
+Imagine that first wave describes the y component of some rotating vector.
+
+00:13:38.480 --> 00:13:42.288
+The length of that vector corresponds with the amplitude of our wave,
+
+00:13:42.288 --> 00:13:46.980
+and then the initial rotation of that vector corresponds with the phase of our wave.
+
+00:13:47.680 --> 00:13:51.870
+Similarly, think of that second wave as describing the y component of another
+
+00:13:51.870 --> 00:13:56.605
+rotating vector, where again the amplitude corresponds with the length of that vector,
+
+00:13:56.605 --> 00:14:00.360
+and the phase of the wave tells us the initial angle of that vector.
+
+00:14:02.840 --> 00:14:05.255
+Now to think about the sum of the two waves, just
+
+00:14:05.255 --> 00:14:07.720
+think about adding those two vectors tip to tail.
+
+00:14:08.380 --> 00:14:12.369
+And because they both have the same frequency as both of them rotate,
+
+00:14:12.369 --> 00:14:14.740
+their sum rotates in lockstep with them.
+
+00:14:17.420 --> 00:14:20.680
+So if you want to think about the amplitude of our resulting wave,
+
+00:14:20.680 --> 00:14:23.051
+it comes down to the length of this vector sum,
+
+00:14:23.051 --> 00:14:26.460
+and similarly the phase corresponds to the angle of that vector sum.
+
+00:14:27.000 --> 00:14:30.097
+In some cases this tells you things that you probably already knew,
+
+00:14:30.097 --> 00:14:32.223
+like if the two phases happen to be the same,
+
+00:14:32.223 --> 00:14:35.920
+then you get constructive interference and you have a bigger wave that results.
+
+00:14:36.360 --> 00:14:38.960
+And if the phases were 180 degrees out of sync,
+
+00:14:38.960 --> 00:14:43.440
+then you get deconstructive interference with a relatively small resulting wave.
+
+00:14:44.360 --> 00:14:48.524
+What's a little bit less obvious, but what's crucial for our discussion here,
+
+00:14:48.524 --> 00:14:52.904
+is that if the phase of that second wave happens to be exactly 90 degrees behind
+
+00:14:52.904 --> 00:14:56.365
+the phase of the first, so kind of a quarter cycle out of sync,
+
+00:14:56.365 --> 00:14:59.934
+and if that second wave is also very small compared to the first,
+
+00:14:59.934 --> 00:15:03.233
+then if you look at the little vector sum on the lower left,
+
+00:15:03.233 --> 00:15:07.559
+you'll notice how this means that the resulting wave is almost identical to the
+
+00:15:07.559 --> 00:15:11.020
+initial wave, but just shifted back in its phase by a tiny bit.
+
+00:15:11.660 --> 00:15:14.479
+Moreover, the size of that phase shift depends
+
+00:15:14.479 --> 00:15:17.360
+on the specific amplitude of that second wave.
+
+00:15:18.560 --> 00:15:22.756
+So looking back at our previous animation, where we have some wiggling charges
+
+00:15:22.756 --> 00:15:26.845
+in a layer of glass causing these second order propagations that need to be
+
+00:15:26.845 --> 00:15:31.095
+added together with the incoming light, the way it works out is that the phase
+
+00:15:31.095 --> 00:15:35.560
+of that second wave is exactly a quarter of a cycle behind the phase of the first.
+
+00:15:36.000 --> 00:15:38.760
+So when you add them together, you get this little phase shift.
+
+00:15:39.320 --> 00:15:43.713
+And then, critically, the size of that phase shift is bigger when that second
+
+00:15:43.713 --> 00:15:48.220
+order wave is larger, and then smaller when that second order wave is smaller.
+
+00:15:49.240 --> 00:15:52.501
+Again, the very curious viewers will be raising their hands and saying,
+
+00:15:52.501 --> 00:15:55.440
+why does it work out to be exactly a quarter of a cycle behind?
+
+00:15:56.020 --> 00:15:59.700
+There is a very nice reason, but it's just a little too much detail for us today.
+
+00:16:00.020 --> 00:16:01.928
+If you're curious, I highly encourage you to take
+
+00:16:01.928 --> 00:16:03.720
+a look at the Feynman lectures on the matter.
+
+00:16:04.440 --> 00:16:09.426
+For our purposes, step back for a second and think about what you need to explain the key
+
+00:16:09.426 --> 00:16:14.300
+question of prisms, which is why the index of refraction would depend on color at all.
+
+00:16:15.000 --> 00:16:19.248
+As you now know, that index depends on how much each layer of glass kicks back
+
+00:16:19.248 --> 00:16:23.278
+the phase of the wave, and that phase kick depends on the strength of the
+
+00:16:23.278 --> 00:16:27.580
+second order wave resulting from charge oscillations in a layer of that glass.
+
+00:16:28.000 --> 00:16:31.338
+So you need to drill in and understand exactly how much
+
+00:16:31.338 --> 00:16:34.980
+those charges wiggle in response to an incoming light wave.
+
+00:16:35.700 --> 00:16:39.708
+So let's zoom in on that layer and think of each one of those charged particles,
+
+00:16:39.708 --> 00:16:43.415
+and even though the specific molecular structure is going to be something
+
+00:16:43.415 --> 00:16:47.122
+very complicated, we're going to model each one of those charges as if it
+
+00:16:47.122 --> 00:16:51.080
+was bound to some equilibrium position by a spring, or maybe a set of springs.
+
+00:16:51.600 --> 00:16:55.540
+I don't mean this literally, of course, I just mean if we describe the
+
+00:16:55.540 --> 00:16:59.592
+displacement of this charge from its equilibrium with a little vector x
+
+00:16:59.592 --> 00:17:04.320
+that's going to depend on time, then in our model, the force applied to the charge,
+
+00:17:04.320 --> 00:17:08.541
+pulling it back to that equilibrium, is going to be something proportional
+
+00:17:08.541 --> 00:17:12.819
+to the size of that displacement, with a little proportionality constant k.
+
+00:17:13.319 --> 00:17:15.440
+This is the same law that governs how springs work.
+
+00:17:15.880 --> 00:17:19.796
+You might ask if that's accurate, and the idea is that for very small displacements,
+
+00:17:19.796 --> 00:17:21.800
+it's actually a really good approximation.
+
+00:17:21.800 --> 00:17:24.207
+This is a very common thing to do throughout physics,
+
+00:17:24.207 --> 00:17:26.160
+we would call it a linear restoring force.
+
+00:17:26.540 --> 00:17:30.414
+The idea is that maybe the actual force law depends on the position in a much more
+
+00:17:30.414 --> 00:17:34.146
+complicated way, but we're basically taking a low order approximation near the
+
+00:17:34.146 --> 00:17:34.760
+equilibrium.
+
+00:17:35.700 --> 00:17:38.766
+If I just run this as a simulation, plugging in this force law,
+
+00:17:38.766 --> 00:17:41.880
+here's what that displacement looks like as a function of time.
+
+00:17:42.440 --> 00:17:46.318
+What you get looks like a sine wave, this is called simple harmonic motion,
+
+00:17:46.318 --> 00:17:50.040
+and the frequency of this wave is going to matter a lot for you and me,
+
+00:17:50.040 --> 00:17:53.763
+and finding that comes down to solving a certain differential equation,
+
+00:17:53.763 --> 00:17:57.434
+because the force is really the same thing as mass times acceleration,
+
+00:17:57.434 --> 00:18:01.880
+and the acceleration is the same thing as the second derivative of that displacement.
+
+00:18:02.340 --> 00:18:05.254
+So what we're saying is we want some function whose second
+
+00:18:05.254 --> 00:18:08.720
+derivative looks like a certain constant times that function itself.
+
+00:18:09.360 --> 00:18:11.360
+Any differential equation students among you might
+
+00:18:11.360 --> 00:18:13.000
+enjoy thinking about how you solve this.
+
+00:18:13.240 --> 00:18:16.500
+I won't go over the full details, but the answer is reasonably intuitive,
+
+00:18:16.500 --> 00:18:19.760
+and anyone who knows a little calculus can just check it for themselves.
+
+00:18:20.230 --> 00:18:24.909
+The way it shakes out is that if the initial condition is that our little charge has a
+
+00:18:24.909 --> 00:18:29.478
+velocity of zero, but it's offset from the equilibrium by a little vector x-naught,
+
+00:18:29.478 --> 00:18:34.320
+then the way it evolves over time looks like x-naught multiplied by a cosine expression.
+
+00:18:35.400 --> 00:18:38.150
+So the amplitude of this wave is kind of uninteresting,
+
+00:18:38.150 --> 00:18:41.200
+it just depends on how far we pulled things back originally,
+
+00:18:41.200 --> 00:18:44.600
+but the meet is this frequency term, square root of k divided by m.
+
+00:18:45.320 --> 00:18:48.620
+And if you think about it, this should hopefully be at least a little intuitive.
+
+00:18:48.980 --> 00:18:52.827
+For example, if you increase k, which is kind of like increasing the
+
+00:18:52.827 --> 00:18:56.560
+strength of that spring, then it results in a faster oscillation.
+
+00:18:57.020 --> 00:18:59.782
+Whereas if you increase m, the mass of the particle,
+
+00:18:59.782 --> 00:19:03.340
+there's a lot more inertia and it results in a slower oscillation.
+
+00:19:04.220 --> 00:19:07.233
+This term, square root of k divided by m, has a special name,
+
+00:19:07.233 --> 00:19:10.740
+it's called the resonant frequency for our simple harmonic oscillator.
+
+00:19:11.120 --> 00:19:14.640
+And being a little more precise, I should call this the resonant angular frequency.
+
+00:19:15.100 --> 00:19:17.793
+This is always a little bit of an awkwardness with physics,
+
+00:19:17.793 --> 00:19:20.213
+where whenever you have some kind of cyclic process,
+
+00:19:20.213 --> 00:19:24.139
+when you give an intuitive description, it's natural to phrase things in terms of the
+
+00:19:24.139 --> 00:19:27.380
+frequency, the number of cycles that this process makes per unit time.
+
+00:19:27.700 --> 00:19:31.370
+But when doing math, it's often more natural to talk about the angular frequency,
+
+00:19:31.370 --> 00:19:34.043
+which you could think of as describing how much angle this
+
+00:19:34.043 --> 00:19:35.900
+process covers in radians per unit time.
+
+00:19:36.000 --> 00:19:38.900
+It's just the same as the frequency, but multiplied by 2 pi.
+
+00:19:39.320 --> 00:19:42.443
+So for example, if you have something like a cosine expression,
+
+00:19:42.443 --> 00:19:46.707
+which you might think of as describing the x component of a cycling vector like this,
+
+00:19:46.707 --> 00:19:51.020
+then the term sitting right in front of the t in that cosine is the angular frequency.
+
+00:19:51.440 --> 00:19:53.880
+This is why angular frequency makes the math a little cleaner.
+
+00:19:54.160 --> 00:19:57.793
+For example, in our simple harmonic motion, the term sitting in front of t
+
+00:19:57.793 --> 00:20:01.720
+looks like the square root of k divided by m, which I'm writing as omega sub r.
+
+00:20:02.340 --> 00:20:05.730
+Let's package all of that up and call that our solution in the simple
+
+00:20:05.730 --> 00:20:09.120
+case where there's no external force acting on our charged particle.
+
+00:20:09.780 --> 00:20:13.050
+But of course, what we're interested in is what happens when
+
+00:20:13.050 --> 00:20:16.430
+you shine a beam of light on this material, which intuitively
+
+00:20:16.430 --> 00:20:19.700
+causes this charge to jiggle, but the question is how much.
+
+00:20:20.440 --> 00:20:24.900
+In our equation, this looks like adding a new force term corresponding to the light wave.
+
+00:20:25.280 --> 00:20:29.825
+That force oscillates up and down, also according to some kind of cosine function,
+
+00:20:29.825 --> 00:20:34.480
+but this time with a distinct angular frequency that I'm going to call omega sub l.
+
+00:20:35.080 --> 00:20:37.613
+E naught here describes the strength of the wave,
+
+00:20:37.613 --> 00:20:41.180
+and then q describes the charge of whatever particle we're modeling.
+
+00:20:41.980 --> 00:20:46.244
+As usual, it's a lot easier to think about when we only draw a subset of that light wave,
+
+00:20:46.244 --> 00:20:49.119
+and in this case we're going to draw it on the plane of the
+
+00:20:49.119 --> 00:20:50.700
+layer of material we care about.
+
+00:20:51.080 --> 00:20:54.123
+You might think of gusts of wind blowing our little ball
+
+00:20:54.123 --> 00:20:57.220
+on the spring up and down in a clean sinusoidal pattern.
+
+00:20:57.780 --> 00:21:01.120
+Or as another analogy, it's similar to pushing a child on a swing.
+
+00:21:01.120 --> 00:21:05.003
+The swing would oscillate on its own due to the force of gravity,
+
+00:21:05.003 --> 00:21:09.843
+but you as the pusher are applying an external force which itself is oscillating
+
+00:21:09.843 --> 00:21:10.500
+over time.
+
+00:21:11.240 --> 00:21:15.635
+Although a key difference here is that the frequency of that external force in
+
+00:21:15.635 --> 00:21:20.200
+general has nothing to do with the resonant frequency of that little oscillator.
+
+00:21:20.920 --> 00:21:24.631
+The better analogy would be if you're pushing the child on the swing with a
+
+00:21:24.631 --> 00:21:28.540
+cyclic force that has nothing to do with what the swing naturally wants to do.
+
+00:21:29.180 --> 00:21:33.070
+And my favorite part in literally trying to do this with my niece is that
+
+00:21:33.070 --> 00:21:36.960
+at some point she gently murmurs to herself, this isn't how mom does it.
+
+00:21:37.600 --> 00:21:41.628
+Now, in trying to understand how much our charge is oscillating in response to
+
+00:21:41.628 --> 00:21:45.760
+the incoming light, let me start by just simulating it and plotting the result.
+
+00:21:47.040 --> 00:21:51.488
+You'll notice that there's a little startup period where it kind of has to get going,
+
+00:21:51.488 --> 00:21:56.040
+but then after that, mercifully, it looks nice and clean, just like another sine wave.
+
+00:21:56.340 --> 00:21:59.232
+Now you might be thinking, yeah yeah, everything is sine waves,
+
+00:21:59.232 --> 00:22:03.226
+but it's important to understand that this one has a very different character from the
+
+00:22:03.226 --> 00:22:04.420
+sine wave we saw earlier.
+
+00:22:04.860 --> 00:22:08.897
+Earlier, without any external forces, the frequency of that wave
+
+00:22:08.897 --> 00:22:12.935
+came down to the spring constant and the mass, which is to say,
+
+00:22:12.935 --> 00:22:16.720
+it depends exclusively on material properties of the glass.
+
+00:22:17.160 --> 00:22:20.269
+By contrast, with this external cycling driving force,
+
+00:22:20.269 --> 00:22:24.760
+the frequency in that steady state is the same as the frequency of the light.
+
+00:22:25.280 --> 00:22:28.988
+In our first case, the amplitude of the wave was kind of uninteresting,
+
+00:22:28.988 --> 00:22:32.540
+it just depends on how far you pulled the spring out to begin with.
+
+00:22:32.640 --> 00:22:35.067
+But in the second case, the amplitude of this wave
+
+00:22:35.067 --> 00:22:37.640
+is actually where all the interesting stuff happens.
+
+00:22:38.080 --> 00:22:42.460
+Exactly how much will this charge be oscillating in response to the light wave?
+
+00:22:43.420 --> 00:22:46.419
+Again, I won't go over the full details of solving this,
+
+00:22:46.419 --> 00:22:51.077
+but any eager calculus students among you might enjoy going through the exercise where
+
+00:22:51.077 --> 00:22:55.682
+if you just guess that a solution looks like a cosine wave with the same frequency as
+
+00:22:55.682 --> 00:23:00.180
+the light, and you solve for the amplitude, you can get a concrete solution to this
+
+00:23:00.180 --> 00:23:01.840
+equation that looks like this.
+
+00:23:02.500 --> 00:23:05.532
+This is worth unpacking for a bit, and just to be clear,
+
+00:23:05.532 --> 00:23:08.348
+this is only describing things in the steady state,
+
+00:23:08.348 --> 00:23:10.460
+after things have gotten up and going.
+
+00:23:10.820 --> 00:23:13.980
+A fully descriptive solution would be notably more complicated.
+
+00:23:14.440 --> 00:23:17.608
+As I said, everything interesting here comes down to the amplitude,
+
+00:23:17.608 --> 00:23:20.209
+which here looks like a large collection of constants,
+
+00:23:20.209 --> 00:23:24.040
+most of which should be pretty intuitive if you take a moment to think about it.
+
+00:23:24.300 --> 00:23:27.729
+For example, it is proportional to the strength of that incoming light wave,
+
+00:23:27.729 --> 00:23:30.120
+so the stronger the light the more the oscillations.
+
+00:23:30.500 --> 00:23:33.580
+It's also proportional to the charge, which again makes sense.
+
+00:23:34.020 --> 00:23:38.250
+And the real heart of the matter comes down to what's sitting in the denominator here,
+
+00:23:38.250 --> 00:23:41.202
+the difference between the square of the resonant frequency
+
+00:23:41.202 --> 00:23:43.120
+and the square of the light frequency.
+
+00:23:43.620 --> 00:23:46.693
+And to build a little intuition, take a moment to think about
+
+00:23:46.693 --> 00:23:49.765
+what would happen if the frequency of the incoming light was
+
+00:23:49.765 --> 00:23:53.140
+something very close to the resonant frequency of this oscillator.
+
+00:23:54.020 --> 00:23:57.856
+This is analogous to the normal situation pushing a child on a swing,
+
+00:23:57.856 --> 00:24:02.860
+where the frequency of your force lines up quite closely with what the swing wants to do.
+
+00:24:03.620 --> 00:24:07.918
+In this case, running the simulation, notice how the oscillations of that
+
+00:24:07.918 --> 00:24:12.040
+particle will grow and grow and grow, becoming quite large over time.
+
+00:24:13.320 --> 00:24:17.236
+Some of you may know the famous example of the Millennium Bridge in London,
+
+00:24:17.236 --> 00:24:21.674
+where on its opening day it started oscillating way more than the engineers expected
+
+00:24:21.674 --> 00:24:22.040
+it to.
+
+00:24:22.480 --> 00:24:26.972
+And what was going on is that the frequency of the steps of the crowd lined up
+
+00:24:26.972 --> 00:24:31.580
+very closely with a resonant frequency, causing this worryingly high amplitude.
+
+00:24:33.220 --> 00:24:37.906
+By contrast, notice what happens in the simulation if the frequency of the light,
+
+00:24:37.906 --> 00:24:41.320
+ωL, is something much smaller than the resonant frequency.
+
+00:24:43.500 --> 00:24:46.975
+For this particular simulation it takes a little bit of a moment before
+
+00:24:46.975 --> 00:24:50.891
+things get into their full swing, eventually it finds a nice sinusoidal motion,
+
+00:24:50.891 --> 00:24:54.220
+but the amplitude of that motion is much more modest in comparison.
+
+00:24:54.900 --> 00:24:59.120
+So what our equation is telling us is that the larger the difference between those
+
+00:24:59.120 --> 00:25:01.487
+frequencies, then the bigger the denominator,
+
+00:25:01.487 --> 00:25:04.060
+so the smaller the overall wiggle to that charge.
+
+00:25:04.680 --> 00:25:07.520
+And again, this is something you can see in the footage with my niece.
+
+00:25:07.900 --> 00:25:11.743
+As I'm applying a force with a frequency that's very different from
+
+00:25:11.743 --> 00:25:16.504
+what the swing wants to she ends up oscillating at the same frequency as my force,
+
+00:25:16.504 --> 00:25:19.200
+but she's going at a relatively low amplitude.
+
+00:25:20.700 --> 00:25:25.615
+Stepping back, what this means is that as you shine light into a material like glass,
+
+00:25:25.615 --> 00:25:29.721
+it's not just that it induces wiggles in the charges of that material,
+
+00:25:29.721 --> 00:25:33.595
+but the specific size of those wiggles depends on the frequency of
+
+00:25:33.595 --> 00:25:36.660
+the light as a consequence of this denominator term.
+
+00:25:36.960 --> 00:25:41.480
+And the more those wiggle, the bigger the size of this second order wave caused by
+
+00:25:41.480 --> 00:25:46.000
+that layer, which in turn causes a bigger shift to the phase of the overall wave.
+
+00:25:46.460 --> 00:25:49.963
+Because a lot of different shifts to the phase are what causes this
+
+00:25:49.963 --> 00:25:53.362
+apparent slowdown to the light, it means that the amount that it
+
+00:25:53.362 --> 00:25:56.760
+will slow down ultimately depends on the frequency of the light.
+
+00:25:57.460 --> 00:25:59.820
+So that is the real reason why prisms work.
+
+00:26:00.120 --> 00:26:02.850
+You cannot truly explain the light separation until
+
+00:26:02.850 --> 00:26:05.420
+you get down to the driven harmonic oscillator.
+
+00:26:07.000 --> 00:26:09.543
+Now, I have left out a number of details, and again,
+
+00:26:09.543 --> 00:26:13.260
+I encourage the curious viewers to take a look at the Feynman lectures that
+
+00:26:13.260 --> 00:26:14.580
+a lot of this is based on.
+
+00:26:15.080 --> 00:26:19.060
+One quite important detail that would be a little criminal not to mention is that when
+
+00:26:19.060 --> 00:26:22.994
+we're modeling our charge as a little harmonic oscillator with this linear restoring
+
+00:26:22.994 --> 00:26:27.020
+force, there should really also be a term that depends on the velocity of that charge.
+
+00:26:27.380 --> 00:26:29.480
+You might think of this as a kind of drag force.
+
+00:26:30.000 --> 00:26:32.281
+This term accounts for the fact that energy from
+
+00:26:32.281 --> 00:26:34.800
+the incoming light wave is absorbed by the material.
+
+00:26:35.500 --> 00:26:39.812
+Without it, this whole explanation would seem to imply that light always passes through
+
+00:26:39.812 --> 00:26:44.125
+every material, not just glass and water, when as you can tell just by looking around,
+
+00:26:44.125 --> 00:26:48.140
+there's all sorts of materials for which light is mostly reflected and absorbed.
+
+00:26:48.940 --> 00:26:52.246
+As I mentioned at the start, folks on Patreon had numerous questions
+
+00:26:52.246 --> 00:26:55.407
+about the index of refraction, like how it can be less than one,
+
+00:26:55.407 --> 00:26:59.005
+and why slowing implies bending, so I made a supplemental video answering
+
+00:26:59.005 --> 00:27:02.700
+a handful of those questions, which should be published in just a few days.
+
+00:27:03.480 --> 00:27:07.215
+In the meantime, my friend Mithena from the channel Looking Glass Universe
+
+00:27:07.215 --> 00:27:11.152
+just put out a pair of videos on the related but definitely distinct question
+
+00:27:11.152 --> 00:27:14.938
+of whether light slows down in a medium, not in the sense of following the
+
+00:27:14.938 --> 00:27:17.613
+crests of a clean, pure sine wave in a steady state,
+
+00:27:17.613 --> 00:27:21.045
+but in the sense of trying to send information through that medium,
+
+00:27:21.045 --> 00:27:22.660
+like with a little wave packet.
+
+00:27:23.040 --> 00:27:27.384
+I definitely owe the existence of this video to many conversations with her about this
+
+00:27:27.384 --> 00:27:30.465
+topic, and viewers here will definitely enjoy taking a look,
+
+00:27:30.465 --> 00:27:31.980
+especially at the second one.
+
+00:27:33.260 --> 00:27:37.223
+By the way, some collaborators and I made this notebook that I think a lot of viewers
+
+00:27:37.223 --> 00:27:41.140
+might enjoy, and given that it's the holiday season it seems worth a quick mention.
+
+00:27:41.480 --> 00:27:45.274
+The premise is that every one of the pages has a quote that's related to math,
+
+00:27:45.274 --> 00:27:48.630
+and I had a lot of fun curating them all, trying to constrain myself
+
+00:27:48.630 --> 00:27:51.500
+to quotes conveying some genuinely thought-provoking idea.
+
+00:27:52.120 --> 00:27:56.329
+And then aside from the content, I basically made the kind of notebook that I most
+
+00:27:56.329 --> 00:28:00.589
+enjoy taking notes in, something that's readily portable with very faint gridlines
+
+00:28:00.589 --> 00:28:03.104
+helpful for diagrams, but otherwise unobtrusive,
+
+00:28:03.104 --> 00:28:05.260
+all bound in this nice soft faux leather.
+
+00:28:05.680 --> 00:28:08.172
+If that seems up your alley, you can find them in the 3blue1brown
+
+00:28:08.172 --> 00:28:10.280
+store next to a lot of other mathematical merchandise.
+

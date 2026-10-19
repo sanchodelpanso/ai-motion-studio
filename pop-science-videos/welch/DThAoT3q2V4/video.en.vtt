@@ -1,0 +1,102 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:07.280
+Last time, we decided to let the square
+root of minus 1 be its own new type of number, hoping it would help us solve Cardan's problem.
+
+00:00:07.280 --> 00:00:13.460
+Doing so is helpful, but finding a solution requires one more insight from our friend, Rafael Bombelli.
+
+00:00:13.520 --> 00:00:16.180
+Bombelli knew that because of the way cubics are shaped,
+
+00:00:16.180 --> 00:00:20.020
+our function had to have a solution that didn't involve the square root of minus 1.
+
+00:00:20.020 --> 00:00:24.660
+It had to be a plain old regular positive or negative number as he had seen before.
+
+00:00:24.660 --> 00:00:27.800
+The second big insight here was that for this to be the case,
+
+00:00:27.800 --> 00:00:33.460
+the root of minus 1 parts of each half of the equation must cancel out when added together.
+
+00:00:33.460 --> 00:00:41.520
+Bombelli use this idea to equate the two parts of the equation to a+b√(-1) and a-b√(-1),
+
+00:00:41.520 --> 00:00:44.620
+where a and b are constants that we need to find.
+
+00:00:44.620 --> 00:00:49.480
+To solve, we can first eliminate that annoying cube root by cubing both sides.
+
+00:00:49.480 --> 00:00:52.720
+The result is a particularly tough system of equations.
+
+00:00:52.720 --> 00:00:56.480
+Bombelli was able to get around this through some clever guessing and checking.
+
+00:00:56.480 --> 00:01:02.200
+If we look at our original equation and test a few integers, we eventually see that 4 is a solution.
+
+00:01:02.200 --> 00:01:09.200
+If we substitute 4 into our new equations, we can solve for a and b and obtain a=2 and b=1.
+
+00:01:09.210 --> 00:01:16.070
+These values make the two parts of our expression equal to 2+√(-1) and 2-√(-1).
+
+00:01:16.160 --> 00:01:19.680
+We can cube these and show that they are in fact equivalent to what we started with.
+
+00:01:19.799 --> 00:01:28.219
+And more importantly, when we add the two parts as the formula tells us to do, we just get 4, which we know is a solution to our original equation.
+
+00:01:28.220 --> 00:01:31.080
+We have found the solution to Cardan's problem.
+
+00:01:31.080 --> 00:01:37.079
+And what's really interesting is that our problem had nothing to do with the square root of minus 1 and neither did our answer.
+
+00:01:37.079 --> 00:01:42.799
+However, along the way, we found that by extending our number system to include the square root of minus 1,
+
+00:01:42.799 --> 00:01:44.939
+we were able to find a solution.
+
+00:01:44.940 --> 00:01:50.380
+And it turns out that extending our number system in this way is helpful in lots and lots of other problems as well.
+
+00:01:50.380 --> 00:01:56.500
+So what did Bombelli do to celebrate after discovering a number so crucial to the future of science and mathematics?
+
+00:01:56.500 --> 00:02:01.200
+He actually did nothing. He just scattered
+his discovery and basically said it was a hack.
+
+00:02:01.200 --> 00:02:06.260
+As ridiculous as that might seem now, Bombelli drew a pretty reasonable conclusion at the time.
+
+00:02:06.260 --> 00:02:11.460
+It just seemed a little too convenient, like a trick devised just to solve problems like this.
+
+00:02:11.460 --> 00:02:18.280
+Squaring numbers had up until that point largely been associated with what the operation is named for: squares.
+
+00:02:18.280 --> 00:02:24.100
+A square's area is equal to the length of its side squared, so positive areas makes sense.
+
+00:02:24.100 --> 00:02:28.660
+But what could a negative area be? What even is the square root of minus 1?
+
+00:02:28.660 --> 00:02:32.520
+Questions like these slow down the development of imaginary numbers.
+
+00:02:32.520 --> 00:02:36.520
+It turns out there is a much deeper and richer meaning lurking below the surface,
+
+00:02:36.520 --> 00:02:40.020
+but it would take long after Bombelli's death to be revealed.
+

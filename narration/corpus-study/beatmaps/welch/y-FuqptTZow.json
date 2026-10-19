@@ -1,0 +1,192 @@
+{
+ "id": "y-FuqptTZow",
+ "channel": "welch",
+ "title": "The Most Dangerous Rock in the World",
+ "premise": "The video traces how a single uranium-bearing rock, pitchblende, led through a chain of accidental discoveries and theoretical breakthroughs to the understanding of nuclear fission and the possibility of the atomic bomb.",
+ "central_question": "What is actually happening inside this rock that makes it capable of producing world-changing — and world-ending — amounts of energy?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator names an ordinary-looking mineral 'the most dangerous rock in the world' and traces it to a specific mine, immediately implying there's a hidden secret inside it worth uncovering.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "Labeling something mundane-looking as maximally dangerous creates an instant mismatch between appearance and reality that the brain wants resolved, and naming a real, specific place grounds the mystery in fact rather than hype."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A rock from a named real mine is declared the most dangerous in the world, then traced to the metal extracted from it in 1789.",
+   "technique": "Opens with a provocative label on a mundane object instead of a definition, deferring the explanation of 'dangerous' for the entire video."
+  },
+  {
+   "start": "00:28",
+   "role": "history",
+   "summary": "Klaproth extracts the metal from the ore; decades later Stokes shows it makes glass fluoresce under UV light.",
+   "technique": "Chains two small, unrelated-seeming facts across 60 years to quietly load the setup for the next, bigger discovery."
+  },
+  {
+   "start": "01:00",
+   "role": "setup",
+   "summary": "Becquerel designs an experiment to test a specific hypothesis: that UV-triggered fluorescence in the metal generates X-rays.",
+   "technique": "States a scientist's hypothesis explicitly so the audience can watch it get tested and then subverted."
+  },
+  {
+   "start": "01:30",
+   "role": "reveal",
+   "summary": "A cloudy week in Paris makes Becquerel forget his experiment; when he develops the plate anyway he finds radiation with no sunlight involved at all.",
+   "technique": "Uses a pure accident as the pivot of the story, framed explicitly as one of the luckiest moments in science."
+  },
+  {
+   "start": "02:10",
+   "role": "reveal",
+   "summary": "The unexplained radiation draws in the Curies and Rutherford, who discover the metal, uranium, is transmuting into other elements and releasing energy.",
+   "technique": "Escalates from a personal anecdote to a scientific crisis by stating that this contradicts the long-held assumption that atoms are indivisible."
+  },
+  {
+   "start": "03:10",
+   "role": "demonstration",
+   "summary": "A glowing radium party trick in Pierre Curie's Paris garden is paired with Rutherford noticing Pierre's radiation-burned hands.",
+   "technique": "Plants a visceral, human image of danger (burned hands) well before the bomb narrative, foreshadowing the title's claim."
+  },
+  {
+   "start": "04:00",
+   "role": "history",
+   "summary": "Szilard, reading a dismissive Rutherford speech while crossing a London street, has the flash of insight that nuclear reactions could be deliberately triggered rather than waited for.",
+   "technique": "Pairs a famous authority's public dismissal ('moonshine') with a rival's private epiphany in the same scene to create dramatic irony."
+  },
+  {
+   "start": "05:20",
+   "role": "mechanism",
+   "summary": "Szilard reasons that neutrons, lacking charge, are better projectiles than protons, and imagines a self-sustaining chain reaction where each split atom releases more neutrons.",
+   "technique": "Walks through the logical steps of an idea in real time, including the failed intermediate (protons) before the better one (neutrons)."
+  },
+  {
+   "start": "05:50",
+   "role": "mechanism",
+   "summary": "Fermi methodically bombards every element on the periodic table with neutrons, mostly finding small, predictable decays.",
+   "technique": "Establishes a baseline of 'normal' behavior so the uranium anomaly that follows stands out clearly."
+  },
+  {
+   "start": "06:20",
+   "role": "complication",
+   "summary": "Uranium doesn't behave like any other element; Fermi guesses it's transmuting into a new, undiscovered heavier element.",
+   "technique": "Plants an unresolved anomaly and lets a Nobel-winning scientist's own guess turn out to be wrong, raising the stakes of the real answer."
+  },
+  {
+   "start": "06:50",
+   "role": "reveal",
+   "summary": "Otto Hahn repeatedly finds barium in his uranium samples, which would require the entire nucleus splitting apart, something thought mathematically impossible; alarmed, he writes to Meitner.",
+   "technique": "Uses the scientist's own disbelief and repeated re-testing to signal to the viewer how shocking the result is."
+  },
+  {
+   "start": "07:20",
+   "role": "aside",
+   "summary": "Meitner's forced exile as an Austrian Jew, separated from family sent to a concentration camp, sets the scene for her Christmas Eve walk with nephew Otto Frisch.",
+   "technique": "Interrupts the physics with a personal, historical stake to make the following insight feel earned and human rather than purely academic."
+  },
+  {
+   "start": "08:00",
+   "role": "analogy",
+   "summary": "The nucleus is modeled as a liquid drop, balancing inward surface tension against outward coulomb repulsion, which explains the mass-defect binding energy curve via E=mc².",
+   "technique": "Introduces a physical analogy after establishing the puzzle (missing mass) it's meant to solve, then formalizes it into a predictive equation."
+  },
+  {
+   "start": "09:30",
+   "role": "payoff",
+   "summary": "Meitner and Frisch push the liquid-drop analogy further, proposing the nucleus can oscillate and tear apart, then compute that fission should release around 200 MeV — matching the binding-energy math exactly.",
+   "technique": "Breaks the analogy on purpose (a drop that doesn't just sit still but wobbles and splits) to let it explain the impossible result."
+  },
+  {
+   "start": "10:40",
+   "role": "payoff",
+   "summary": "The discovery is named 'fission' and spreads instantly, with Bohr's 'what fools we have been' and Alvarez abandoning a haircut to tell Oppenheimer.",
+   "technique": "Uses quoted real reactions from famous scientists as a proxy for how big the discovery is, rather than stating its importance directly."
+  },
+  {
+   "start": "12:00",
+   "role": "generalization",
+   "summary": "Confirmation that fission releases multiple neutrons per reaction makes Szilard's chain reaction real; the energy math scales to 20 million times the energy of the same mass of TNT.",
+   "technique": "Converts an abstract physics result into a visceral comparison (TNT multiplier) to make the danger concrete."
+  },
+  {
+   "start": "12:30",
+   "role": "outro",
+   "summary": "As WWII looms, the US, Germany, and Japan all begin atomic bomb research, closing on 'the race had begun.'",
+   "technique": "Ends on stakes rather than resolution, looping back to the opening claim that the rock is dangerous."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the rock/metal fluoresce and might it produce X-rays? — opened at 1:00, resolved into a bigger mystery (self-generated radiation) at 1:30",
+  "Where is the radiation's energy actually coming from? — opened at 1:30-2:10, only fully resolved via E=mc² and binding energy at ~8:00-9:30",
+  "Is Szilard's chain reaction actually possible, or is Rutherford right that it's 'moonshine'? — opened at 4:00-4:40, resolved at ~11:30 when multiple neutrons per fission are confirmed",
+  "What is uranium actually turning into, and how can barium come from it? — opened at 6:20, resolved by Meitner/Frisch's oscillating-drop fission model at ~9:30"
+ ],
+ "analogies": [
+  {
+   "concept": "atomic nucleus structure and binding energy",
+   "analogy": "a liquid drop held together by surface tension and pushed apart by internal repulsion",
+   "how_it_is_used": "introduced after the mass-defect puzzle is posed, formalized into the semi-empirical mass formula, then deliberately extended (the drop can wobble and split) to explain fission itself"
+  }
+ ],
+ "misconceptions": [
+  "Atoms are indivisible, unchanging building blocks of matter — confronted when Curie and Rutherford show uranium transmuting into other elements.",
+  "Splitting atoms could never be a practical energy source, per Rutherford's 'moonshine' dismissal — confronted by Szilard's neutron-based chain reaction idea and later proven wrong by confirmed fission.",
+  "A decade of nuclear experiments suggested nuclei only shed small fragments (alpha particles, protons) during decay — confronted when Hahn finds the uranium nucleus appears to split entirely into barium."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "provocative mislabeling",
+   "how": "calls an ordinary rock 'the most dangerous in the world' at the very start to force a reinterpretation of something mundane"
+  },
+  {
+   "move": "relay of accidents and epiphanies",
+   "how": "structures the entire history as a sequence of individually lucky or sudden moments — a cloudy week, a street crossing, a walk in the snow — rather than steady incremental research"
+  },
+  {
+   "move": "humanizing stakes insertion",
+   "how": "drops in personal/historical details (Pierre's burned hands, Meitner's exile) right before or after dense physics to keep emotional tension alongside the technical content"
+  },
+  {
+   "move": "borrowed reaction shots",
+   "how": "quotes contemporaries' disbelief (Bohr's 'what fools we have been', Alvarez skipping his haircut) to signal magnitude instead of asserting it directly"
+  },
+  {
+   "move": "number-to-analogy conversion",
+   "how": "immediately translates raw energy figures (terajoules, MeV) into relatable comparisons like hours of powering London or multiples of TNT"
+  }
+ ],
+ "voice": {
+  "person": "third person throughout, narrating historical figures; occasional inclusive 'we' only in the physics-explanation passages (e.g., discussing binding energy)",
+  "tone": "documentary, reverent toward scientific discovery, building toward ominous",
+  "sentence_style": "long, run-on, clause-chained sentences with minimal pauses, punctuated by short rhetorical questions ('did such an element exist?')",
+  "humor": "none",
+  "signature_habits": [
+   "poses a short direct question right after planting a mystery, then withholds the answer for minutes",
+   "anchors abstract physics with precise numbers, dates, and names to build credibility",
+   "introduces a new scientist by name right as the narrative needs their specific expertise"
+  ]
+ },
+ "visual_dependence": "medium — the historical/biographical sections work as pure voiceover, but the liquid-drop model, binding-energy curve, and nucleus-splitting explanation clearly lean on diagrams the narration references without describing in words",
+ "numbers_and_evidence": "Uses precise historical dates and named scientists as factual anchors, then layers in exact physical quantities (volts, MeV, terajoules, percentage error of the mass formula) as proof the mechanism is real, consistently converting the more abstract figures into everyday-scale comparisons (city power, TNT equivalence) for the viewer.",
+ "ending": {
+  "type": "callback",
+  "description": "Closes with nations racing to build the atomic bomb at the outset of WWII, implicitly cashing in the opening's 'most dangerous rock' claim without restating it directly."
+ },
+ "transferable_lessons": [
+  "Open by slapping a dramatic, slightly absurd label on an ordinary object, then spend the whole video earning that label.",
+  "Tell scientific history as a relay of individual human accidents and epiphanies (a cloudy week, a walk, a street crossing) rather than as abstract progress.",
+  "Let an authority figure state a confident wrong belief on screen, then let a rival's quiet insight overturn it later for a bigger payoff.",
+  "Translate every important number into a physical, relatable comparison the instant it appears, never leaving raw units to speak for themselves.",
+  "Insert brief personal/historical stakes for key figures right before their big technical insight so the discovery feels earned, not just stated.",
+  "Save the full causal mechanism for the end, after multiple partial mysteries have been planted and left open across the runtime."
+ ],
+ "weaknesses": [
+  "The liquid-drop model and semi-empirical mass formula section is dense and fast relative to earlier biographical beats, risking losing non-physics viewers.",
+  "A large number of scientists are introduced in quick succession (Klaproth, Stokes, Becquerel, the Curies, Rutherford, Szilard, Fermi, Hahn, Meitner, Frisch, Bohr, Alvarez), which could blur who contributed what on a single viewing.",
+  "The ending compresses the WWII stakes into a very short final stretch after a long technical buildup, making the pacing feel abrupt."
+ ],
+ "key_lines": [
+  "this is the most dangerous rock in the world",
+  "what fools we have been",
+  "did such an element exist"
+ ]
+}

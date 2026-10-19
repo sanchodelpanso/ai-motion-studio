@@ -26,8 +26,10 @@ const MODELS: { engine: ShotEngine; models: readonly { id: string; label: string
 ];
 
 /** What producing in a look has left to do: scenes to direct, things without helpers yet, scenes to draw. */
-export function producePlan(doc: StoryboardDoc, look?: Look2D) {
+export function producePlan(doc: StoryboardDoc, look?: Look2D, fromStills = false): { direct: number; things: number; draw: number; stills?: true } {
   const things = doc.entities?.length ?? 0;
+  // From the stills: on the look's own style, every scene drawn again from its stills where the look was drawn otherwise.
+  if (fromStills) return { direct: 0, things: 0, draw: !look || look.fromStills ? producePlan(doc, look).draw : doc.scenes.length, stills: true };
   if (!look) return { direct: doc.scenes.length, things, draw: doc.scenes.length };
   return {
     direct: look.staging === 'keep' ? 0 : doc.scenes.filter(s => !look.direction?.scenes[s.id]).length,
@@ -56,8 +58,8 @@ function ModelPick({ value, onChange, label }: { value: EngineSpec; onChange(v: 
   </span>;
 }
 
-export function ProduceModal({ doc, name, look, onProduce, onClose }: {
-  doc: StoryboardDoc; name: string; look?: Look2D; onProduce(models: Partial<Record<Look2DPart, EngineSpec>>): void; onClose(): void;
+export function ProduceModal({ doc, name, look, fromStills = false, onProduce, onClose }: {
+  doc: StoryboardDoc; name: string; look?: Look2D; fromStills?: boolean; onProduce(models: Partial<Record<Look2DPart, EngineSpec>>): void; onClose(): void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { box.current?.focus(); }, []);
@@ -66,12 +68,12 @@ export function ProduceModal({ doc, name, look, onProduce, onClose }: {
     return Object.fromEntries(LOOK2D_PARTS.map(p => [p, kept[p] && MODELS.some(m => m.engine === kept[p]!.engine) ? kept[p]! : DEFAULTS[p]])) as Record<Look2DPart, EngineSpec>;
   });
   const set = (part: Look2DPart, v: EngineSpec) => setModels(m => { const next = { ...m, [part]: v }; store.set(KEY, next); return next; });
-  const plan = producePlan(doc, look);
+  const plan = producePlan(doc, look, fromStills);
   const steps: { part: Look2DPart; title: string; does: string; calls: string }[] = [
     ...(plan.direct ? [{ part: 'direction' as const, title: tr('Direction'), does: `${plan.direct} ${tr('scenes not directed yet: how each is framed, and how every cut joins the next. Worth the most careful model: the whole video follows it.')}`, calls: tr('1 call') }] : []),
     ...(plan.things ? [{ part: 'style' as const, title: tr('Helpers'), does: `${tr('Drawing code for')} ${plan.things} ${tr('things the video shows that have none yet, on the look\'s style.')}`, calls: tr('1 call') }] : []),
-    ...(plan.draw ? [{ part: 'scenes' as const, title: tr('Scenes'), does: `${plan.draw} ${tr('scenes drawn in the look, a few at once. Code that does not run is sent back.')}`, calls: `${plan.draw} ${tr('calls')}` }] : []),
-    { part: 'connect' as const, title: tr('Cuts'), does: tr('Each cut that carries something over is joined: the next scene opens on what the one before closes on.'), calls: tr('a call per cut') },
+    ...(plan.draw ? [{ part: 'scenes' as const, title: tr('Scenes'), does: `${plan.draw} ${plan.stills ? tr('scenes drawn in the look from their stills, a few at once. Code that does not run is sent back.') : tr('scenes drawn in the look, a few at once. Code that does not run is sent back.')}`, calls: `${plan.draw} ${tr('calls')}` }] : []),
+    ...(plan.stills ? [] : [{ part: 'connect' as const, title: tr('Cuts'), does: tr('Each cut that carries something over is joined: the next scene opens on what the one before closes on.'), calls: tr('a call per cut') }]),
   ];
   return <Overlay><div className="look-modal" role="dialog" aria-modal="true" aria-label={tr('Produce the whole video')} tabIndex={-1} ref={box}
     onClick={e => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={e => { if (e.key === 'Escape') onClose(); }}>

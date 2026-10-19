@@ -1,0 +1,189 @@
+{
+ "id": "GVsUOuSjvcg",
+ "channel": "veritasium",
+ "title": "Future Computers Will Be Radically Different (Analog Computing)",
+ "premise": "Because artificial neural networks rely on massive, imprecise matrix multiplications that push digital hardware to its physical and energetic limits, obsolete analog computing is poised for a major comeback.",
+ "central_question": "Why would we ever go back to old, imprecise analog computers when digital computers have completely won?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator contrasts the centuries-long dominance of analog devices with today's digital monopoly, then claims a convergence of modern pressures is bringing analog back while physically patching wires on an analog board.",
+  "seconds_to_central_question": 15,
+  "why_it_works": "It challenges the viewer's deeply ingrained assumption that technological progress is a one-way street toward digitization, creating immediate curiosity about what could possibly make obsolete tech outperform modern microchips."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the historical shift from analog to digital dominance and claims conditions are ripe for an analog revival, showing a physical patch-cable computer.",
+   "technique": "Upends the evolutionary myth of technology by positioning an antique-looking device as the future."
+  },
+  {
+   "start": "00:34",
+   "role": "demonstration",
+   "summary": "Simulates a damped spring and the chaotic Lorenz attractor on an oscilloscope by adjusting physical dials on the analog computer.",
+   "technique": "Uses immediate visual feedback on an oscilloscope to make the abstract concept of continuous, non-binary computation concrete."
+  },
+  {
+   "start": "01:46",
+   "role": "mechanism",
+   "summary": "Contrasts the dozens or thousands of transistors needed for digital addition and multiplication with simply joining two wires or running current through a single resistor via Ohm's law.",
+   "technique": "Juxtaposes complex digital circuitry with elementary physics to prove analog's speed and energy advantage."
+  },
+  {
+   "start": "02:34",
+   "role": "complication",
+   "summary": "Lists the severe flaws of analog computing: it is single-purpose, non-repeatable, and suffers from component manufacturing tolerances of around one percent.",
+   "technique": "Steelmans the argument against the video's own thesis, making the eventual comeback seem impossible."
+  },
+  {
+   "start": "03:36",
+   "role": "history",
+   "summary": "Pivots to the 1950s birth of artificial intelligence and Frank Rosenblatt's perceptron, explaining how biological neurons inspired weighted inputs and biases.",
+   "technique": "Apparent non-sequitur pivot that plants a long-term curiosity gap about how AI connects back to analog circuits."
+  },
+  {
+   "start": "05:15",
+   "role": "mechanism",
+   "summary": "Breaks down how the perceptron classifies 20x20 pixel shapes using vector dot products and a simple weight-updating rule.",
+   "technique": "Visualizes mathematical weights directly as pixel grids so the viewer can see how the machine learns."
+  },
+  {
+   "start": "07:03",
+   "role": "complication",
+   "summary": "Describes the media hype around the perceptron, its failure to distinguish complex categories like cats and dogs, the Minsky-Papert critique, the first AI winter, and Rosenblatt's death.",
+   "technique": "Uses archival clips and personal tragedy to dramatize a mathematical limitation."
+  },
+  {
+   "start": "08:13",
+   "role": "history",
+   "summary": "Covers the 1980s self-driving truck ALVINN, introducing hidden layers and matrix multiplication, while noting the truck could only crawl because matrix math was too slow.",
+   "technique": "Foreshadows the hardware bottleneck by showing a physical truck literally slowed down by math."
+  },
+  {
+   "start": "10:12",
+   "role": "history",
+   "summary": "Follows the second AI lull into Fei-Fei Li's creation of the ImageNet dataset and the 2012 AlexNet breakthrough powered by parallel GPUs.",
+   "technique": "Uses a competition scoreboard (top-5 error rate percentages) to build momentum and prove that massive scale solves AI."
+  },
+  {
+   "start": "13:34",
+   "role": "complication",
+   "summary": "Reveals the three walls digital AI is hitting: massive electricity demand, the Von Neumann memory-fetching bottleneck, and transistors reaching atomic scale.",
+   "technique": "Rule-of-three escalation that turns AI's greatest triumph (scale) into an existential hardware crisis."
+  },
+  {
+   "start": "14:26",
+   "role": "payoff",
+   "summary": "Connects the two halves of the video: deep learning boils down to one task (matrix multiplication) and tolerates slight inaccuracy, neutralizing every analog drawback listed earlier.",
+   "technique": "Thematic convergence where the exact flaws established in Beat 4 are reframed as irrelevant to the crisis in Beat 10."
+  },
+  {
+   "start": "14:58",
+   "role": "demonstration",
+   "summary": "Visits startup Mythic AI to demo real-time pose tracking and single-camera depth estimation running on analog chips.",
+   "technique": "Shifts from historical exposition to on-site field reporting and casual conversation to prove the tech is real."
+  },
+  {
+   "start": "15:52",
+   "role": "mechanism",
+   "summary": "Explains how Mythic traps precise amounts of electrons on flash memory floating gates to turn binary storage cells into variable resistors that multiply voltage by conductance.",
+   "technique": "Callbacks to Ohm's law from the opening, showing how a familiar digital part is repurposed for continuous math."
+  },
+  {
+   "start": "17:38",
+   "role": "complication",
+   "summary": "Compares the 3-watt analog chip to 100-watt GPUs, discusses edge use cases, and admits analog noise still forces engineers to convert signals back to digital between layers.",
+   "technique": "Maintains credibility through intellectual honesty, letting the interviewee admit the tech isn't a silver bullet."
+  },
+  {
+   "start": "19:18",
+   "role": "reveal",
+   "summary": "Reveals that Rosenblatt actually built his original 1958 perceptron as a custom analog computer with motor-driven variable resistors because digital IBM machines were too slow.",
+   "technique": "Historical twist that closes the loop, showing that AI and analog were united at birth."
+  },
+  {
+   "start": "19:42",
+   "role": "outro",
+   "summary": "Reflects on how digital might just be a transitional phase in computing history, comparing digital-analog hybrids to the architecture of the human brain.",
+   "technique": "Zooms out to a philosophical reframe of technological history and human cognition."
+  },
+  {
+   "start": "20:42",
+   "role": "sponsor",
+   "summary": "Pitches Brilliant's interactive neural networks course by linking hands-on problem solving to the narrator's own experience playing with the analog computer.",
+   "technique": "Experiential bridge from the host's physical prop to the sponsor's interactive platform."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why would analog computers make a comeback despite being single-purpose, non-repeatable, and inaccurate? (Planted at 00:15 and sharpened at 03:20; paid off at 14:26)",
+  "What does a 10-minute history lesson on 1950s AI and image recognition have to do with analog circuits? (Planted at 03:36; hinted at 10:05; paid off at 14:26)",
+  "How can you manufacture a modern microchip with variable resistors without bulky components? (Planted at 14:58; paid off at 15:52)"
+ ],
+ "analogies": [
+  {
+   "concept": "Analog computation of differential equations",
+   "analogy": "Oscillating voltage acting as a physical stand-in for a damped mass bouncing on a spring",
+   "how_it_is_used": "Demonstrated live at the start to define the word 'analog' literally—the circuit doesn't calculate the physics, its voltage is an exact physical parallel."
+  },
+  {
+   "concept": "Artificial neural networks",
+   "analogy": "Biological neurons firing in the human brain with excitatory and inhibitory synaptic strengths",
+   "how_it_is_used": "Introduced before the formal math of weights and biases to give an intuitive scaffold for dot products, then revisited in the conclusion to compare hybrid chips to the brain."
+  }
+ ],
+ "misconceptions": [
+  "That digital computing is the ultimate, permanent endpoint of information technology—confronted by showing how every computation in digital requires dozens of transistor switches while physical laws can compute in a single step.",
+  "That computers always require 100% repeatability and exact precision—confronted by pointing out that in AI classification, distinguishing 96% from 98% confidence on a chicken image is meaningless."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Flaw-to-Feature Inversion",
+   "how": "Spends a full minute convincing the viewer that analog's three flaws (single-purpose, inexact, unrepeatable) are fatal deal-breakers, then later reveals a massive modern industry (deep learning) that only does one thing (matrix math) and thrives on rough probabilities."
+  },
+  {
+   "move": "The Extended Historical Detour",
+   "how": "Abandons the main topic of analog computing for over ten minutes (03:36 to 14:26) to tell the chronological story of neural networks, trusting the tension of the unfulfilled premise to hold the viewer until the two storylines collide."
+  },
+  {
+   "move": "Law-of-Physics Mic Drop",
+   "how": "Contrasts 1,000 digital transistors switching ones and zeros with Ohm's Law (V = I × R) and Kirchhoff's current law, showing that nature multiplies and adds numbers for free when current meets resistance."
+  },
+  {
+   "move": "Withheld Historical Irony",
+   "how": "Introduces Rosenblatt's perceptron at 03:50 as the dawn of AI, but waits until 19:18 to reveal that Rosenblatt actually built it as an analog machine with motorized resistors."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') when demonstrating hardware, interviewing, or sharing personal realizations; shifts to inclusive 'we' and second-person 'you' when walking through mathematical models.",
+  "tone": "Inquisitive, lucid, measured, and quietly awestruck.",
+  "sentence_style": "Medium-length declarative sentences with clear causal connectors ('So', 'Now', 'But'), punctuated by short punchy summaries after technical explanations.",
+  "humor": "Light and dry; uses casual understatement ('you're not gonna run Microsoft Word on this thing') and self-deprecating skepticism during interviews ('is this for the metaverse thing?').",
+  "signature_habits": [
+   "Opening new sections with conversational signposts like 'Now' or 'So' to signal a logical step.",
+   "Summarizing complex technical trade-offs into crisp three-adjective triplets ('powerful, fast, and energy-efficient, but also single-purpose, non-repeatable, and inexact').",
+   "Asking pointed, skeptical layman questions during expert interviews to prevent corporate PR speak."
+  ]
+ },
+ "visual_dependence": "High; the narration frequently relies on deictic phrases ('by connecting these wires', 'on the oscilloscope, you can actually see', 'like here, when shown a rectangle') that require seeing physical props, animated pixel weight grids, and live webcam heatmaps.",
+ "numbers_and_evidence": "Contrasts orders of magnitude to make hardware physics visceral (50 or 1,000 transistors vs. 1 resistor; 25 trillion operations at 3 watts vs. 100 watts), tracks progress via benchmark percentages (ImageNet error dropping from 28.2% to 3.6%), and weaves in primary historical archival clips and on-site startup demos.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Following the historical callback that Rosenblatt's perceptron was actually analog, the narrator zooms out to suggest that the past 50 years of digitization may just be a starting point toward brain-like analog-digital hybrid intelligence."
+ },
+ "transferable_lessons": [
+  "Establish the fatal flaws of an underdog technology early and explicitly so that when you later introduce a modern problem that ignores those exact flaws, the match feels like an inevitable revelation.",
+  "When explaining an abstract mathematical algorithm like matrix multiplication, translate the numbers into a visual grid where each value corresponds to a pixel's brightness so the audience can watch the math converge.",
+  "Commit fully to a long historical B-story without anxiously reminding the viewer of the main thesis every two minutes; let the unbridged gap between the two topics generate suspense.",
+  "Save a crucial piece of historical trivia from your first act to use as a twist ending in your final act, proving that your opening and closing themes were secretly connected all along.",
+  "During on-site tech demos, leave in your own skeptical follow-up questions ('obviously this isn't an apples-to-apples comparison, right?') so the expert is forced to state the limitations of their own product."
+ ],
+ "weaknesses": [
+  "The ten-minute historical detour into AI (from 03:36 to 14:26) never once mentions analog computing, which risks losing viewers who clicked specifically for hardware physics and already know basic neural network history.",
+  "The walkthrough of the perceptron weight-updating rule (05:45 to 06:52) is heavily dependent on screen visuals and reads somewhat dryly compared to the surrounding historical drama."
+ ],
+ "key_lines": [
+  "Today, a perfect storm of factors is setting the scene.",
+  "Now, here's why analog computers may be making a comeback.",
+  "Ultimately, his idea of neural networks turned out to be right."
+ ]
+}

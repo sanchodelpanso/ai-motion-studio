@@ -1,0 +1,129 @@
+{
+ "id": "YHvR8siIiD0",
+ "channel": "welch",
+ "title": "Imaginary Numbers Are Real [Part 7: Complex Multiplication]",
+ "premise": "Multiplying complex numbers algebraically is equivalent to rotating them by adding their angles and scaling them by multiplying their distances from the origin on the complex plane, which motivates representing complex numbers in polar form.",
+ "central_question": "What happens geometrically on the complex plane when you multiply two complex numbers together?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The narrator immediately restates an unresolved geometric puzzle from the previous episode and sets up four concrete test cases on screen so the viewer can hunt for a visual pattern.",
+  "seconds_to_central_question": 5,
+  "why_it_works": "Framing a mathematical rule as an empirical mystery where the viewer can inspect four plotted examples triggers active pattern-recognition instead of passive formula memorization."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Restates the cliffhanger question from the previous episode and plots four algebraic multiplication examples on the complex plane to inspect for patterns.",
+   "technique": "Frames abstract math as an empirical investigation where the viewer and narrator are co-discoverers."
+  },
+  {
+   "start": "00:24",
+   "role": "intuition",
+   "summary": "Recalls from an earlier episode that the imaginary unit relates to rotation, suggesting that tracking angles from the real axis is the right starting clue.",
+   "technique": "Uses prior knowledge to motivate which variable to measure first, avoiding an arbitrary jump to trigonometry."
+  },
+  {
+   "start": "00:35",
+   "role": "mechanism",
+   "summary": "Uses the arctangent function to calculate the angles of the factors and products across the examples, revealing that the product's angle equals the sum of the factors' angles.",
+   "technique": "Measures concrete examples first and lets the arithmetic relationship emerge as a pattern before stating the rule."
+  },
+  {
+   "start": "01:10",
+   "role": "complication",
+   "summary": "Compares the first two examples to show that their angles match even though the resulting points are in different locations, proving that angles alone are insufficient.",
+   "technique": "Uses a counterexample within the existing dataset to expose an incomplete theory and plant a follow-up question."
+  },
+  {
+   "start": "01:40",
+   "role": "reveal",
+   "summary": "Applies the Pythagorean theorem to measure each point's distance from the origin and discovers that the distances multiply while the angles add.",
+   "technique": "Repeats the exact same 'measure and spot the pattern' loop used for angles to deliver the second half of the rule symmetrically."
+  },
+  {
+   "start": "02:18",
+   "role": "payoff",
+   "summary": "Contrasts the algebraic and geometric methods of complex multiplication as two completely different processes that describe the exact same underlying reality.",
+   "technique": "Steps back from calculation to highlight the philosophical beauty of dual mathematical representations."
+  },
+  {
+   "start": "03:02",
+   "role": "generalization",
+   "summary": "Introduces polar form and the term 'magnitude' as a natural notation built around the two quantities that actually matter during multiplication and division.",
+   "technique": "Delays formal terminology and notation until after the viewer already understands why those specific quantities are useful."
+  },
+  {
+   "start": "03:52",
+   "role": "outro",
+   "summary": "Teases the next episode by promising to apply this geometric shortcut to make difficult algebra problems fast and intuitive.",
+   "technique": "Pivots from intellectual satisfaction ('cool') to practical utility ('useful') to create a forward curiosity gap."
+  }
+ ],
+ "curiosity_gaps": [
+  "How does algebraic multiplication translate to geometry on the complex plane? (Planted at 00:00, partially paid off at 00:50, fully paid off at 01:55)",
+  "If the angles in the first two examples are identical, what accounts for the difference in where the resulting points land? (Planted at 01:10, paid off at 01:55)",
+  "How can this geometric perspective make hard algebra problems easier? (Planted at 03:52, left open as a cliffhanger for Part 8)"
+ ],
+ "analogies": [
+  {
+   "concept": "Algebraic vs. geometric complex multiplication",
+   "analogy": "Viewing the same underlying physical or mathematical process from two separate vantage points",
+   "how_it_is_used": "Introduced after the geometric rule is fully derived to philosophically frame why two radically different calculation procedures yield identical results."
+  }
+ ],
+ "misconceptions": [
+  "Tracking rotation angles alone is enough to describe complex multiplication on the plane — confronted at 01:10 by pointing out two examples with identical angles that land at different distances from the origin.",
+  "Mathematical notation on a page is the math itself — addressed at 02:50 by framing algebraic and polar forms as mere expressions of a deeper geometric truth."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Inductive discovery before formal definition",
+   "how": "Plots four solved examples and extracts the angle-addition and distance-multiplication patterns before ever naming 'polar form' or 'magnitude'."
+  },
+  {
+   "move": "Deliberate partial solution",
+   "how": "Solves the angle half of the rule first, celebrates it, and then immediately breaks its sufficiency by comparing two examples with the same angle but different lengths."
+  },
+  {
+   "move": "Simulated pause for viewer reflection",
+   "how": "Uses phrases referring to 'a little pondering' while numerical values sit on screen so the viewer has a beat to spot the arithmetic relationship themselves."
+  },
+  {
+   "move": "Philosophical zoom-out",
+   "how": "Pauses the technical lesson at the midpoint to reflect on why equivalent representations reveal deeper truths beyond symbols on a page."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'our') for all mathematical exploration, shifting briefly to first-person singular ('I') when sharing personal appreciation for the beauty of math.",
+  "tone": "Curious, methodical, warm, and quietly awe-struck",
+  "sentence_style": "Clear, medium-length declarative sentences with steady pacing, punctuated by direct guiding questions at transitions.",
+  "humor": "none",
+  "signature_habits": [
+   "Explicitly narrates the thinking process as a shared job ('Our job now is to look for patterns', 'After a little pondering')",
+   "Restates discoveries in clean, parallel summary sentences immediately after deriving them",
+   "Introduces technical vocabulary casually at the very end of an explanation ('gets a special name: magnitude')"
+  ]
+ },
+ "visual_dependence": "high; the narration relies heavily on four plotted examples on screen, omitting the actual numbers from the spoken script while directing the viewer's eyes ('Notice that the angles are identical', 'After a little pondering, we see...') as the graphics display the values.",
+ "numbers_and_evidence": "Almost no raw numbers are spoken aloud (only '4 examples', '2i', and 'i'); all specific angle degrees and triangle distances are offloaded to on-screen graphics while the voiceover describes the operations (arctangent, Pythagorean theorem) and resulting patterns.",
+ "ending": {
+  "type": "open_question",
+  "description": "Promises that the next episode will turn this theoretical insight into a practical tool for solving hard algebra problems faster and more intuitively."
+ },
+ "transferable_lessons": [
+  "Plot solved concrete examples side by side and ask the audience to spot the pattern in the outputs before stating a general rule.",
+  "Break a two-part mechanism into two sequential passes over the same examples—solve the first variable, show why it is incomplete by comparing two cases, and then solve the second.",
+  "Withhold jargon and formal notation (like 'polar form' and 'magnitude') until the audience already understands why those exact quantities need to be tracked.",
+  "Keep spoken narration free of arithmetic clutter by letting on-screen visuals hold the specific numbers while the voiceover describes the relationships between them.",
+  "Follow a technical derivation with a brief philosophical zoom-out that explains what the result reveals about the deeper nature of the subject."
+ ],
+ "weaknesses": [
+  "Because the spoken narration never states the actual complex numbers or angle measurements of the four examples, the audio is impossible to verify or follow fully without looking at the screen.",
+  "Division in polar form is tacked on in two quick sentences near the end without the visual or intuitive grounding given to multiplication."
+ ],
+ "key_lines": [
+  "Our job now is to look for patterns.",
+  "There's more to math than what we see on the page."
+ ]
+}

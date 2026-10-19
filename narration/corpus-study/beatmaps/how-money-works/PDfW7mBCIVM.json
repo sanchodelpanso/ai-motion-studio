@@ -1,0 +1,173 @@
+{
+ "id": "PDfW7mBCIVM",
+ "channel": "how-money-works",
+ "title": "Just Work Six Days A Week!",
+ "premise": "While Greece's mandatory six-day workweek is a counterproductively exploitative response to demographic decline and brain drain, Western workers are already quietly enduring the same grueling schedule through dual-income household pressures, unpaid overtime, and survival-driven side hustles.",
+ "central_question": "Why did Greece legalize a six-day workweek, and could that actually spread to the rest of us?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator sarcastically praises Greece for introducing a 48-hour, six-day workweek just as the rest of Europe succeeds with four-day trials, then warns that this regressive gamble might actually spread.",
+  "seconds_to_central_question": 19,
+  "why_it_works": "It pairs an absurd policy contrast (six days vs. four days) with personal threat—warning the viewer that their own working conditions are at risk if Greece's experiment succeeds or catches on."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces Greece's new six-day, 48-hour workweek alongside clips of successful four-day workweek trials elsewhere in Europe, warning that this regressive policy might spread.",
+   "technique": "Juxtaposes two opposite trends and immediately inserts viewer stakes followed by brief news clips as proof."
+  },
+  {
+   "start": "00:46",
+   "role": "setup",
+   "summary": "Explains the demographic crisis driving the law: an aging population combined with half a million young, educated Greeks emigrating to wealthier EU nations.",
+   "technique": "Grounds an absurd-sounding policy in a real macroeconomic bind so the villain's motive is clear before dismantling it."
+  },
+  {
+   "start": "01:19",
+   "role": "complication",
+   "summary": "Shows why the government's basic multiplication of hours times workers backfires: worsening conditions in a free-movement zone only accelerates brain drain to countries offering double the pay for four days of work.",
+   "technique": "Concedes the surface arithmetic ('makes sense, kind of') before exposing the fatal human behavioral flaw."
+  },
+  {
+   "start": "02:01",
+   "role": "misconception",
+   "summary": "Tests the defense that long hours are the hallmark of high-paying careers like medicine, law, and investment banking, using personal banking experience to show those hours come from deliberate understaffing to hoard bonuses.",
+   "technique": "Steelmans a counterargument and then subverts it with insider personal anecdote."
+  },
+  {
+   "start": "03:33",
+   "role": "reveal",
+   "summary": "Reveals that white-collar office jobs are mostly exempt from the Greek law; instead, it targets low-wage shift workers in retail, hospitality, and construction who cannot easily leave.",
+   "technique": "Pulls the rug on the white-collar framing to expose who actually bears the brunt of the policy."
+  },
+  {
+   "start": "04:22",
+   "role": "misconception",
+   "summary": "Debunks the stereotype of lazy, siesta-taking Greeks with OECD data showing Greeks already work 80 hours more per year than Americans and 500 more than Germans, who are twice as productive.",
+   "technique": "Uses comparative statistics to invert a cultural cliché and prove hours do not equal output."
+  },
+  {
+   "start": "04:58",
+   "role": "mechanism",
+   "summary": "Breaks down how high unemployment and legal loopholes turn 'optional' two-hour daily unpaid overtime into an unavoidable mandate that kills the five-day week for workers too poor to emigrate.",
+   "technique": "Contrasts the polite legal wording of a policy with the coercive power dynamics of the actual labor market."
+  },
+  {
+   "start": "06:11",
+   "role": "question",
+   "summary": "Drops the neutral analytical tone to call the Greek policy 'f***ing dumb,' then pivots by warning that Greece isn't the only place adopting the six-day week.",
+   "technique": "Uses a blunt tonal break to close the first act and plant a bigger curiosity gap right before the mid-roll sponsor."
+  },
+  {
+   "start": "06:44",
+   "role": "sponsor",
+   "summary": "Pitches the data-broker removal service DeleteMe.",
+   "technique": "Transitions via the channel's signature catchphrase ('time to learn how money works') into an ad read."
+  },
+  {
+   "start": "08:08",
+   "role": "generalization",
+   "summary": "Pivots from laughing at Greek politicians to examining the broader cost-of-living squeeze, noting that official OECD data actually shows individual annual work hours declining since the 1950s.",
+   "technique": "Sets up a statistical paradox where the chart says life is getting easier while the viewer's lived experience says the opposite."
+  },
+  {
+   "start": "09:07",
+   "role": "mechanism",
+   "summary": "Resolves the chart paradox by shifting the unit of analysis from the individual to the household: because two incomes are now required to survive, total household working hours and uncompensated domestic chores have surged.",
+   "technique": "Reframes a misleading per-capita statistic by looking at the household unit and demographic retirement pressure."
+  },
+  {
+   "start": "10:36",
+   "role": "payoff",
+   "summary": "Reveals that Americans already work an average of 9.2 hours of unpaid overtime per week and are filing record business applications in low-employment states just to formalize survival gig work and side hustles.",
+   "technique": "Reinterprets two 'positive' or hidden metrics—unreported overtime and record small-business formation—as symptoms of economic distress."
+  },
+  {
+   "start": "12:51",
+   "role": "recap",
+   "summary": "Concludes that between split domestic chores, off-the-clock Slack messages, and sub-minimum-wage side hustles, Western workers are already working a six-day week—Greece was just honest enough to make it official.",
+   "technique": "Reframes the foreign oddity from the opening hook as a mirror of the viewer's own life."
+  },
+  {
+   "start": "13:16",
+   "role": "outro",
+   "summary": "Promotes the creator's free newsletter covering four-day workweek trials and funnels viewers into another video about housing affordability.",
+   "technique": "Links the unresolved root cause of overwork (saving for a house) directly to the next video."
+  }
+ ],
+ "curiosity_gaps": [
+  "How could Greece's six-day workweek possibly 'work' or spread to the rest of us? (Planted at 00:19, deepened at 06:36, paid off between 10:36 and 13:12 by showing we already work six days covertly.)",
+  "If high-paying professions work 60+ hours, why won't a longer workweek attract high-paying jobs to Greece? (Planted at 02:08, paid off at 03:20 and 03:33 by showing talent has already fled and the law actually exempts office jobs.)",
+  "If OECD charts show annual hours per worker have fallen steadily since the 1950s, why does everyone feel more overworked than ever? (Planted at 08:40, paid off from 09:07 to 11:30 via dual-income households, unpaid overtime, and gig work.)"
+ ],
+ "analogies": [
+  {
+   "concept": "White-collar office productivity vs. shift work",
+   "analogy": "Finishing a finite checklist of office tasks and spending the rest of the week pretending to look busy, versus needing a physical body behind a retail counter or on construction tools for every open hour.",
+   "how_it_is_used": "Used right before revealing who the Greek law actually targets, contrasting task-based work with presence-based work to expose the government's false narrative."
+  }
+ ],
+ "misconceptions": [
+  "More hours per worker equals proportionally more national output — confronted by showing that in an open EU labor market, worse conditions just cause productive workers to leave for four-day weeks in Belgium.",
+  "Long hours create high-paying prestige jobs — confronted by pointing out that bankers and doctors work long hours due to artificial understaffing and bonus hoarding, and that the Greek law explicitly excludes most office roles anyway.",
+  "Greeks are lazy and take afternoon siestas — debunked with OECD data showing Greeks work 80 hours a year more than Americans and 500 hours more than twice-as-productive Germans.",
+  "Workers are working less than in the 1950s and enjoying a boom in entrepreneurship — dismantled by showing that dual-income survival eliminated the stay-at-home partner, Americans log 9.2 hours of unpaid overtime, and record LLC filings are mostly gig workers formalizing side hustles in struggling states."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Ironic concession before demolition",
+   "how": "Grants the surface logic of a bad argument ('by raw arithmetic their logic makes sense, kind of') before showing how human incentives immediately break it."
+  },
+  {
+   "move": "Breaking neutrality for emphasis",
+   "how": "Explicitly tells the audience that he usually tries to present both sides of an issue, then drops a censored profanity to declare the policy completely stupid, making the condemnation hit harder."
+  },
+  {
+   "move": "Channel title drop as structural pivot",
+   "how": "Uses the phrase 'it's time to learn how money works' to pivot from the localized Greek news story to the universal economic thesis (and bridge across the sponsor break)."
+  },
+  {
+   "move": "Symptom inversion",
+   "how": "Takes a statistic that normally signals economic health—an all-time high of 5.5 million new US business applications—and reveals it is actually a distress signal coming from states with the worst employment."
+  },
+  {
+   "move": "Foreign mirror reveal",
+   "how": "Spends the first half treating a foreign country's law as an absurd dystopian outlier, then spends the second half proving the domestic audience is living the exact same reality without a law on the books."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') when sharing investment banking stories or editorializing, shifting to collective 'we' and direct 'you' when diagnosing how modern workers experience the economy.",
+  "tone": "Dry, sardonic, pragmatic, and disillusioned.",
+  "sentence_style": "Medium-to-long analytical sentences punctuated by short, deadpan punchlines and sarcastic asides.",
+  "humor": "Frequent dry irony and deadpan sarcasm (e.g., calling Greece 'the Paragon of wise economic decisions' or pretending that wages lagging inflation is a 'big bold claim').",
+  "signature_habits": [
+   "Opening with heavy sarcasm about an institution's competence",
+   "Drawing on personal background as a former investment banker and YouTube side-hustler to ground claims",
+   "Working the channel name ('how money works') into the mid-video pivot and the final line of the outro",
+   "Using self-aware understatement ('a little bit more complicated', 'crazy, I know') before dropping grim economic data"
+  ]
+ },
+ "visual_dependence": "Low to medium; the narration is almost entirely self-sufficient audio commentary, except when it hands off to news clips at 00:25-00:46 and briefly references on-screen trend lines ('what these charts show', 'you might have also noticed') around 09:00-10:36.",
+ "numbers_and_evidence": "Weaves statistics directly into conversational sentences by naming the institution (Hellenic Statistical Authority, OECD, DW, WageIndicator, ADP Research, US Chamber of Commerce, Bankrate) and immediately translating the raw number into a relatable comparison (e.g., comparing Greek hours directly to American and German hours, or noticing that 9.2 hours of US unpaid overtime almost exactly matches Greece's sixth workday).",
+ "ending": {
+  "type": "big_picture",
+  "description": "Synthesizes all the hidden American labor trends to conclude that we are already working Greece's six-day week in disguise, then seamlessly pitches a newsletter on four-day weeks and a related video on housing prices."
+ },
+ "transferable_lessons": [
+  "Use a bizarre foreign policy headline as a Trojan horse to diagnose an invisible domestic problem your audience is already living through.",
+  "When a statistic contradicts how people actually feel (like declining individual work hours), resolve the tension by changing the unit of measurement (from individual worker to two-earner household).",
+  "Look for 'good news' economic metrics (like record new business filings) and check whether they are actually distress signals in disguise.",
+  "Concede the narrow arithmetic of a bad policy for one sentence before showing how real-world human incentives will cause it to backfire.",
+  "Save a single break from your composed analytical tone—such as an explicit, blunt dismissal—for the exact midpoint pivot to reset viewer attention."
+ ],
+ "weaknesses": [
+  "The hook's phrasing ('unfortunately it just might' work) slightly muddies the central premise: the video never argues that the Greek law will succeed economically, only that the six-day schedule is spreading covertly elsewhere.",
+  "The mid-roll sponsor read is placed right after the dramatic midpoint cliffhanger ('why the six-day workweek might be catching on everywhere'), stalling momentum for nearly a minute and a half."
+ ],
+ "key_lines": [
+  "for the sake of working conditions everywhere we better hope it doesn't",
+  "this is about squeezing what is left from who is left",
+  "a lot of us are working 6 days a week"
+ ]
+}

@@ -14,11 +14,20 @@ import { evaluate } from './evaluate.ts';
 import { loadLookFaces } from './fonts.ts';
 import { measureIn, paintFrame } from './paint.ts';
 import type { Kit, SceneDoc, Theme } from './types.ts';
+import { loadAssetImages } from '../storyboard/asset-images.ts';
+import type { StoryAsset } from '../storyboard/types.ts';
 
 interface SgPage {
   ready: boolean;
   render(doc: SceneDoc, theme: Theme, kit: Kit, times: number[], width?: number): { frames: string[]; warnings: string[]; errors: string[] };
   reference(source: string, d: number, times: number[], width?: number): string[];
+  /**
+   * Stills of a raw canvas scene with the video's pictures loaded for pic(): a PNG and a JPEG at full size and a JPEG
+   * `width` wide of each moment, or why a moment could not be drawn (the chat's sketches, stills and look at a scene).
+   */
+  still(source: string, d: number, times: number[], width?: number, assets?: StoryAsset[]): Promise<{ png: string; jpeg: string; full: string; error?: string }[]>;
+  /** Pictures (URLs on this server) as JPEGs `width` wide, for a model to look at: null for one that does not load. */
+  shrink(srcs: string[], width?: number): Promise<(string | null)[]>;
   sheet(rows: { label: string; frames: string[] }[], heads: string[], width?: number): Promise<string>;
   /** How far apart two frames are: the mean difference per channel (0–255), on a 160 × 90 copy of each. */
   diff(a: string, b: string): Promise<number>;
@@ -50,6 +59,33 @@ window.__sg = {
     const made = new Function(source)() as { frame(c: CanvasRenderingContext2D, s: number, d: number): void };
     const cv = canvasOf(width), c = cv.getContext('2d')!;
     return times.map(t => { c.setTransform(width / 1600, 0, 0, width / 1600, 0, 0); c.save(); made.frame(c, t, d); c.restore(); return cv.toDataURL('image/jpeg', 0.85); });
+  },
+  async still(source, d, times, width = 960, assets = []) {
+    await loadAssetImages({ assets });
+    let made: { frame(c: CanvasRenderingContext2D, s: number, d: number): void } | null = null, error = '';
+    try { made = new Function(source)(); } catch (e) { error = (e as Error).message; }
+    const full = canvasOf(1600), c = full.getContext('2d')!, small = canvasOf(width), k = small.getContext('2d')!;
+    return times.map(t => {
+      let why = error;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1600, 900); c.save();
+      try { made?.frame(c, t, d); } catch (e) { why = `at ${t} s: ${(e as Error).message}`; }
+      c.restore();
+      k.drawImage(full, 0, 0, small.width, small.height);
+      return { png: full.toDataURL('image/png'), jpeg: small.toDataURL('image/jpeg', 0.85), full: full.toDataURL('image/jpeg', 0.9), ...(why && { error: why }) };
+    });
+  },
+  shrink(srcs, width = 768) {
+    return Promise.all(srcs.map(src => new Promise<string | null>(done => {
+      const im = new Image();
+      im.onload = () => {
+        const cv = document.createElement('canvas'), k = Math.min(1, width / im.naturalWidth);
+        cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+        cv.getContext('2d')!.drawImage(im, 0, 0, cv.width, cv.height);
+        done(cv.toDataURL('image/jpeg', 0.82));
+      };
+      im.onerror = () => done(null);
+      im.src = src;
+    })));
   },
   async diff(a, b) {
     const load = (src: string) => new Promise<HTMLImageElement>((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = src.startsWith('data:') ? src : `data:image/jpeg;base64,${src}`; });

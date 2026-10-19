@@ -1,0 +1,223 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:03.757 --> 00:00:07.515
+Not infected yet, infected and contagious but with no symptoms, 
+
+00:00:07.515 --> 00:00:10.217
+and infected, contagious and showing symptoms.
+
+00:00:10.877 --> 00:00:13.453
+If you have widespread testing, you can get people 
+
+00:00:13.453 --> 00:00:15.777
+to self-isolate as soon as they show symptoms.
+
+00:00:16.257 --> 00:00:19.229
+The problem is that the virus still spreads because of all the 
+
+00:00:19.229 --> 00:00:22.437
+contacts that happened while people are contagious but asymptomatic.
+
+00:00:23.177 --> 00:00:27.753
+However, if when someone shows symptoms and tests positive, you isolate not only them, 
+
+00:00:27.753 --> 00:00:32.277
+but everyone they've been in contact with, you're staying one step ahead of the virus.
+
+00:00:33.097 --> 00:00:36.682
+The old-school way to do this is with interviews, but that's slow, 
+
+00:00:36.682 --> 00:00:40.697
+it's inefficient, and frankly it's quite the intrusion on people's privacy.
+
+00:00:41.517 --> 00:00:44.666
+Another approach in the modern world would be to ask people who've 
+
+00:00:44.666 --> 00:00:48.334
+tested positive to forfeit all the geolocation information from their phones, 
+
+00:00:48.334 --> 00:00:51.437
+and then to track down the people who've been in those same spots.
+
+00:00:51.997 --> 00:00:54.564
+But now we're well into big brother territory, 
+
+00:00:54.564 --> 00:00:57.077
+so do we have to sacrifice privacy for health?
+
+00:00:57.777 --> 00:01:00.597
+Well, I'll just let Nicky's illustration speak for itself here.
+
+00:01:01.297 --> 00:01:04.713
+There are several clever algorithms that let you alert everybody 
+
+00:01:04.713 --> 00:01:08.760
+who's recently been in contact with someone who tests positive for COVID-19, 
+
+00:01:08.760 --> 00:01:11.757
+but without compromising the privacy of anybody involved.
+
+00:01:12.557 --> 00:01:14.897
+Side note here, I found this very surprising.
+
+00:01:15.357 --> 00:01:19.129
+I know it shouldn't have been, since I've gone through this dance many times 
+
+00:01:19.129 --> 00:01:22.754
+of thinking something's impossible only to see that cryptography makes it 
+
+00:01:22.754 --> 00:01:26.379
+actually possible, but I would not blame anybody at all for assuming that 
+
+00:01:26.379 --> 00:01:30.151
+downloading an app that can alert everybody you've been in contact with must 
+
+00:01:30.151 --> 00:01:34.216
+necessarily be tracking and revealing your location and a lot of other information.
+
+00:01:35.097 --> 00:01:39.666
+The code for these apps is entirely open, so you don't have to trust me or whoever 
+
+00:01:39.666 --> 00:01:44.567
+wrote the app or Nicky or anyone to believe it's doing what it really claims to be doing.
+
+00:01:45.227 --> 00:01:46.587
+Anyway, back to the post.
+
+00:01:47.687 --> 00:01:50.507
+Let's see how this works with the help of Alice and Bob.
+
+00:01:51.127 --> 00:01:52.527
+Alice gets a tracing app.
+
+00:01:52.947 --> 00:01:55.788
+Every five minutes her phone sends out some uniquely 
+
+00:01:55.788 --> 00:01:59.327
+pseudo-random gibberish to all the nearby devices using Bluetooth.
+
+00:02:00.487 --> 00:02:04.611
+Because these messages are pseudo-random, they don't use GPS and contain 
+
+00:02:04.611 --> 00:02:08.567
+no information about Alice's identity, not her location, not anything.
+
+00:02:08.927 --> 00:02:13.027
+It really is gibberish, but the key point is that this gibberish is unique.
+
+00:02:14.087 --> 00:02:18.527
+Now, while her phone sends out messages, it also listens for messages from nearby phones.
+
+00:02:19.127 --> 00:02:20.727
+For example, Bob's.
+
+00:02:20.907 --> 00:02:26.767
+Bob also has a privacy-first tracing app that's compatible with, or the same, as Alice's.
+
+00:02:27.247 --> 00:02:30.788
+If Alice and Bob stay close to each other for more than five minutes, 
+
+00:02:30.788 --> 00:02:34.127
+their phones will exchange respective strings of unique gibberish.
+
+00:02:34.707 --> 00:02:37.449
+Both of these phones remember all of the messages 
+
+00:02:37.449 --> 00:02:40.027
+that they said and heard over the last 14 days.
+
+00:02:40.967 --> 00:02:44.507
+Again, because the random messages contain no information, 
+
+00:02:44.507 --> 00:02:47.687
+Alice's privacy is protected from Bob and vice versa.
+
+00:02:49.167 --> 00:02:52.727
+The next day, Alice develops a dry cough and a fever.
+
+00:02:53.327 --> 00:02:54.207
+Alice gets tested.
+
+00:02:54.727 --> 00:02:55.887
+Alice has COVID-19.
+
+00:02:56.547 --> 00:02:57.827
+This is not a good day for Alice.
+
+00:02:58.427 --> 00:02:59.787
+But she won't suffer in vain.
+
+00:03:00.287 --> 00:03:03.499
+Alice tells her app to upload all of the random gibberish 
+
+00:03:03.499 --> 00:03:06.767
+messages that it's been sending out to a hospital database.
+
+00:03:07.607 --> 00:03:10.867
+And to do this, she uses a one-time passcode given to her by her doctor.
+
+00:03:11.287 --> 00:03:12.627
+This code is to prevent spam.
+
+00:03:13.467 --> 00:03:16.609
+The database then stores Alice's gibberish, and again, 
+
+00:03:16.609 --> 00:03:20.493
+the random messages give no information about Alice, where she was, 
+
+00:03:20.493 --> 00:03:24.607
+who she was with, what she was doing, or even how many people Alice met.
+
+00:03:24.967 --> 00:03:26.887
+It really is meaningless to the hospital.
+
+00:03:27.187 --> 00:03:29.327
+But it's not meaningless to Bob's phone.
+
+00:03:29.887 --> 00:03:32.773
+Bob's phone often checks this hospital list of random 
+
+00:03:32.773 --> 00:03:35.767
+messages that have come in from COVID-19 positive cases.
+
+00:03:36.387 --> 00:03:40.167
+Essentially, the hospital's database is saying to all the phones out there, 
+
+00:03:40.167 --> 00:03:42.307
+hey, we just got this new random gibberish.
+
+00:03:42.627 --> 00:03:46.612
+If you've seen that same random gibberish sometime in the last 14 days, 
+
+00:03:46.612 --> 00:03:51.207
+it means you've been in contact with someone who just tested positive for COVID-19.
+
+00:03:52.367 --> 00:03:56.808
+Once Bob's phone recognizes some of these numbers that are the gibberish snippets now 
+
+00:03:56.808 --> 00:04:01.147
+known to be associated with positive test cases, it can warn Bob to self quarantine.
+
+00:04:01.987 --> 00:04:04.227
+And so Bob cuts off the chain of transmissions.
+
+00:04:04.727 --> 00:04:06.267
+We're staying one step ahead of the virus.
+
+00:04:06.987 --> 00:04:07.507
+And that's it.
+
+00:04:07.687 --> 00:04:10.925
+That's how digital contact tracing apps can proactively 
+
+00:04:10.925 --> 00:04:14.627
+prevent the spread of COVID-19 while also protecting our rights.
+
+00:04:15.307 --> 00:04:16.087
+Thanks, Alice and Bob.
+
+00:04:16.627 --> 00:04:17.287
+Stay safe.
+

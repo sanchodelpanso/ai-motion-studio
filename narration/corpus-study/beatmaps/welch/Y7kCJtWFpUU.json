@@ -1,0 +1,149 @@
+{
+ "id": "Y7kCJtWFpUU",
+ "channel": "welch",
+ "title": "How To Science [Part 4: Science]",
+ "premise": "By translating qualitative observations of a vibrating string into an explicit inverse proportionality equation, calculating predictions before testing, and comparing them against high-speed camera measurements, we can rediscover Mersenne's First Law and use the same scientific workflow to investigate tension and linear mass density.",
+ "central_question": "How do we turn a rough observation about string length and pitch into an exact mathematical formula that predicts real experimental measurements?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The narrator recaps a prior experiment's cliffhanger—trying to replicate Galileo's guess relating string length to vibration frequency—and immediately points out that knowing 'longer means lower' is too vague to make exact numerical predictions.",
+  "seconds_to_central_question": 21,
+  "why_it_works": "It turns a qualitative truism into a concrete quantitative gap, challenging the viewer to spot the numerical symmetry (doubling vs. halving) right alongside the host."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recaps the previous episode's goal of matching Galileo's insight and notes that simple directional trends aren't precise enough to predict specific frequencies.",
+   "technique": "Raises the bar from qualitative observation ('goes up/goes down') to quantitative precision ('specific predictions')."
+  },
+  {
+   "start": "00:25",
+   "role": "intuition",
+   "summary": "Points out the numerical pattern in the data—doubling length halves frequency, and halving length doubles frequency—and asks what math operation flips 2 and 1/2.",
+   "technique": "Frames a mathematical definition (the reciprocal/inverse) as the answer to a simple number riddle."
+  },
+  {
+   "start": "01:02",
+   "role": "setup",
+   "summary": "Invokes Feynman's rule that predictions must be computed before running the experiment, then states the baseline string setup (3,200g tension, 40cm length, 174 Hz) and the three target lengths (80, 50, and 20cm). Computes the 80cm case mentally by halving.",
+   "technique": "Starts with an easy mental-math case (40cm to 80cm) to build confidence before hitting a computational roadblock."
+  },
+  {
+   "start": "01:55",
+   "role": "complication",
+   "summary": "Notes that going from 40cm to 50cm isn't a clean doubling or halving, forcing us to convert the proportionality statement into an explicit algebraic equation.",
+   "technique": "Motivates algebraic formalism ($f = k/L$) only after intuitive mental shortcuts fail on an awkward number."
+  },
+  {
+   "start": "02:13",
+   "role": "mechanism",
+   "summary": "Introduces the constant of proportionality $k$ to rewrite inverse proportionality as $f = k/L$, clarifying what the term strictly means versus casual usage.",
+   "technique": "Contrasts everyday vague language with strict mathematical meaning to sharpen the viewer's definition."
+  },
+  {
+   "start": "03:07",
+   "role": "demonstration",
+   "summary": "Uses the baseline 40cm / 174 Hz measurement to solve for $k$, then plugs in 50cm and 20cm to lock in the three specific frequency predictions (87, 139.2, and 348 Hz).",
+   "technique": "Puts the predictions on the record before showing any experimental results, honoring the scientific method constraint established earlier."
+  },
+  {
+   "start": "03:54",
+   "role": "payoff",
+   "summary": "Reveals the slow-motion camera measurements (91, 141, and 343 Hz), calculates percent errors under 5%, and names the result Mersenne's First Law.",
+   "technique": "Validates the math with empirical data and rewards the viewer by naming the historical law they just derived."
+  },
+  {
+   "start": "04:41",
+   "role": "generalization",
+   "summary": "Zooms out from the string experiment to celebrate the scientific method itself—observation, guessing, prediction, and testing—as a tool for probing the universe.",
+   "technique": "Elevates a tabletop physics calculation into a philosophical milestone about how humans decode nature."
+  },
+  {
+   "start": "05:05",
+   "role": "history",
+   "summary": "Briefly mentions 18th-century battles over the vibrating string that birthed differential equations and Fourier analysis, then sets those aside to focus on Mersenne's remaining two laws.",
+   "technique": "Teases deeper mathematical history to show the topic's depth while keeping the current scope manageable."
+  },
+  {
+   "start": "05:56",
+   "role": "setup",
+   "summary": "Sets up the experiment for Mersenne's Second Law (tension vs. frequency) by fixing string length at 60cm, collecting baseline observations, and establishing a 40cm test configuration for the viewer to predict.",
+   "technique": "Repeats the exact experimental structure from the first half, handing the cognitive reins over to the audience."
+  },
+  {
+   "start": "06:48",
+   "role": "complication",
+   "summary": "Introduces the third variable—string mass across six guitar string gauges—and explains why total string mass is misleading when only a fixed segment vibrates, solving it via mass per unit length.",
+   "technique": "Preempts an experimental design flaw (total mass vs. vibrating segment mass) to teach variable normalization naturally."
+  },
+  {
+   "start": "08:03",
+   "role": "outro",
+   "summary": "Collects the mass-per-unit-length observations and ends by challenging the viewer to use the linked PDF dataset to discover Mersenne's second and third laws on their own.",
+   "technique": "Turns the video's conclusion into an interactive homework assignment with real data."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do we mathematically express the operation that turns 2 into 1/2 and 1/2 into 2? (Planted at 00:44, paid off immediately at 00:50 with the reciprocal/inverse).",
+  "How do we predict the frequency at 50cm when 40cm to 50cm isn't a neat doubling or halving? (Planted at 01:55, paid off at 02:13–03:35 by introducing the constant of proportionality $k$).",
+  "Will Galileo's inverse proportionality guess actually match the slow-motion camera measurements at 80, 50, and 20cm? (Planted at 01:02, paid off at 03:54).",
+  "What are the hidden mathematical connections between tension and frequency, and between mass per unit length and frequency? (Planted at 05:35 and 08:25, left open as a viewer challenge for the next episode)."
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Thinking 'inversely proportional' just means 'when one variable gets bigger, the other gets smaller'—confronted at 02:47 by contrasting casual speech with the strict algebraic requirement $f = k / L$.",
+  "Measuring the total mass of a guitar string to study how mass affects frequency—confronted at 07:03 by pointing out that unplucked overhang doesn't vibrate, requiring normalization to mass per unit length (grams per centimeter)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Just-in-time formalism",
+   "how": "Uses simple mental doubling to predict the 80cm string, then hits the awkward 40cm-to-50cm jump so the viewer feels the practical need for the equation $f = k/L$ before seeing it written."
+  },
+  {
+   "move": "Authority anchor",
+   "how": "Cites Richard Feynman's rule (compute predictions before comparing to experiment) to justify the deliberate pause for algebra before running the camera test."
+  },
+  {
+   "move": "Precision callout",
+   "how": "Pauses after deriving $f = k/L$ to explicitly contrast what laypeople think 'inversely proportional' means with what scientists actually mean."
+  },
+  {
+   "move": "Scaffolded handoff",
+   "how": "Walks the viewer step-by-step through Mersenne's First Law, then sets up the exact same two-string verification protocol for the Second and Third Laws but withholds the math so the viewer can solve it."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'our string', 'let's see') paired with direct second-person address ('notice that', 'what do you think') at moments of inquiry.",
+  "tone": "Patient, methodical, collaborative, and quietly enthusiastic.",
+  "sentence_style": "Medium-length, logical conditional sentences ('since...', 'if we...', 'now that we have...') punctuated by direct Socratic questions.",
+  "humor": "light — gentle, self-aware understatement about having to 'actually do some math' and a cheeky parenthetical ('assuming they know what they're talking about') when defining inverse proportionality.",
+  "signature_habits": [
+   "Signposting transitions with conversational markers like 'now that we have...', 'just as before', and 'all right, after all that work'.",
+   "Echoing the phrase 'hidden mathematical connection' to romanticize empirical formulas.",
+   "Framing experimental precautions with 'we need to be a little careful here'."
+  ]
+ },
+ "visual_dependence": "high — relies heavily on on-screen algebraic manipulations, data tables being populated during silent or music-backed pauses (especially during the tension and mass measurement montages), and footage of the physical string rig and slow-motion camera.",
+ "numbers_and_evidence": "Concrete experimental measurements (lengths in cm, tensions in grams, frequencies in Hz, and percent errors to one decimal place) are spoken directly in the narration to work through the example, while bulk data tables for the final two experiments are displayed visually and provided via an external PDF.",
+ "ending": {
+  "type": "open_question",
+  "description": "After gathering baseline and test-configuration measurements for string tension and linear mass density, the narrator directly asks the viewer to find the two hidden mathematical formulas using a linked PDF of the experimental data."
+ },
+ "transferable_lessons": [
+  "Introduce an algebraic formula only after a simpler mental-math shortcut fails on an awkward number (like jumping from 40cm to 50cm).",
+  "Explicitly contrast the casual, everyday meaning of a technical term ('as one goes up, the other goes down') with its strict mathematical definition ($f = k/L$).",
+  "State numerical predictions out loud and lock them in before revealing experimental test measurements to create genuine suspense around percent error.",
+  "When introducing a normalized unit like mass per unit length, first show why the raw measurement (total string mass) creates a practical nuisance for the experimenter.",
+  "Structure multi-part lessons by fully solving the first case together, then running the identical experimental setup for the remaining variables and handing the raw data to the audience to solve."
+ ],
+ "weaknesses": [
+  "The second half (05:56–08:20) describes two separate experimental setups and test configurations in a row using nearly identical phrasing ('just as before, we'll go ahead and set up a second string configuration...'), which feels repetitive without an immediate payoff in the same video.",
+  "The brief detour into 18th-century differential equations and Fourier analysis (05:05–05:32) dangles an exciting narrative thread only to immediately dismiss it with 'we'll save these stories for another day.'"
+ ],
+ "key_lines": [
+  "what mathematical relationship turns 2 into 1/2 and 1/2 into 2",
+  "so we might have to actually do some math",
+  "we have found our first scientific law"
+ ]
+}

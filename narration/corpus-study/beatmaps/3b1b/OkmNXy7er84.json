@@ -1,0 +1,177 @@
+{
+ "id": "OkmNXy7er84",
+ "channel": "3b1b",
+ "title": "The hardest problem on the hardest test",
+ "premise": "Intractable math problems can often be solved effortlessly by reducing them to simpler dimensions and reframing the entire question around the auxiliary helper constructs invented along the way.",
+ "central_question": "What is the probability that a tetrahedron formed by four random points on a sphere contains the sphere's center—and how could a human naturally discover the trick to solve it?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator introduces the Putnam exam, where even self-selected math enthusiasts have a median score of 1 or 2 out of 120, then promises to show how the hardest problem on such a test yields to a surprisingly short, elegant shift in perspective.",
+  "seconds_to_central_question": 77,
+  "why_it_works": "Combining extreme difficulty (a 1-out-of-120 median score) with the promise of an accessible, short mental trick creates a status and mastery gap: the viewer gets to experience conquering an elite challenge without needing brute-force technical machinery."
+ },
+ "beats": [
+  {
+   "start": "00:03",
+   "role": "hook",
+   "summary": "Introduces the Putnam competition's brutal scoring statistics and notes that the hardest-ranked problems often hide the most elegant, perspective-shifting solutions.",
+   "technique": "Contrasts intimidating quantitative stakes with the promise of a simple conceptual key."
+  },
+  {
+   "start": "00:54",
+   "role": "setup",
+   "summary": "Establishes that the goal of the video is not merely stating the short answer, but modeling how a problem solver could naturally stumble upon the insight.",
+   "technique": "Meta-framing: elevates the video from a specific puzzle solution to a transferable lesson in discovery."
+  },
+  {
+   "start": "01:18",
+   "role": "question",
+   "summary": "Poses the problem of picking four random points on a sphere and finding the chance their tetrahedron encloses the center, then pauses for the viewer to ponder it.",
+   "technique": "Direct prompt for mental simulation before offering any guidance."
+  },
+  {
+   "start": "01:48",
+   "role": "intuition",
+   "summary": "Steps down from three dimensions to two, turning the sphere and tetrahedron into a circle and a triangle formed by three labeled random points.",
+   "technique": "Dimensional reduction heuristic to make visualization effortless."
+  },
+  {
+   "start": "02:18",
+   "role": "mechanism",
+   "summary": "Fixes the first two points on the circle and draws lines through the center, revealing that the third point must land in the opposite arc for the triangle to capture the center.",
+   "technique": "Freezes degrees of freedom and introduces an auxiliary geometric construct (diametric lines)."
+  },
+  {
+   "start": "03:00",
+   "role": "payoff",
+   "summary": "Calculates the 2D probability by observing that as the angle between the first two points varies uniformly from 0 to 180 degrees, the target arc averages one-quarter of the circle.",
+   "technique": "Replaces formal integration with a symmetry and average-value argument."
+  },
+  {
+   "start": "04:25",
+   "role": "complication",
+   "summary": "Attempts to scale the 2D method back up to the 3D sphere using three lines and planes to form a spherical triangle, but hits a wall when trying to average its area.",
+   "technique": "Lets the naive generalization fail to motivate the need for a deeper reframing."
+  },
+  {
+   "start": "05:31",
+   "role": "setup",
+   "summary": "Retreats to the 2D answer of 1/4, noting that such a clean fraction hints at a hidden symmetry, and advises reframing problems around helpful auxiliary constructs.",
+   "technique": "Treats a suspiciously neat answer as a clue and states a general problem-solving rule right before applying it."
+  },
+  {
+   "start": "06:16",
+   "role": "reveal",
+   "summary": "Reconstructs the 2D random process: instead of picking three points, pick two random diametric lines and one point first, then flip two coins to assign which endpoints of the lines become the first two points.",
+   "technique": "Inverts the generative process of randomness so the hard continuous geometry collapses into discrete coin flips."
+  },
+  {
+   "start": "07:02",
+   "role": "payoff",
+   "summary": "Shows that out of the four equally likely coin-flip outcomes for the first two points, exactly one puts them opposite the third point, making the 1/4 probability obvious regardless of line positions.",
+   "technique": "Demonstrates invariant probability across all configurations."
+  },
+  {
+   "start": "07:45",
+   "role": "generalization",
+   "summary": "Applies the line-and-coin-flip method to the 3D sphere: three random lines through the center and three coin flips yield eight equally likely configurations, exactly one of which encloses the center, giving 1/8.",
+   "technique": "Effortless scaling of the reframed mechanism to solve the original hard problem."
+  },
+  {
+   "start": "08:38",
+   "role": "aside",
+   "summary": "Acknowledges that this solution relies on visual intuition and points toward a formal linear algebra proof in the description, distinguishing raw insight from formal write-up skills.",
+   "technique": "Preempts rigor objections while validating the viewer's intuitive grasp."
+  },
+  {
+   "start": "09:11",
+   "role": "recap",
+   "summary": "Summarizes the two core heuristics: simplify the problem until you find a foothold, then reframe the original question entirely around whatever helper construct gave you that foothold.",
+   "technique": "Distills the narrative arc into an explicit two-step algorithm for thinking."
+  },
+  {
+   "start": "09:32",
+   "role": "sponsor",
+   "summary": "Presents a Putnam-themed circular cheating probability puzzle to transition into a promotion for Brilliant.org.",
+   "technique": "Thematic bridge that embeds an unanswsered mini-puzzle inside the sponsor read."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can a problem from the hardest slot on an exam where the median score is 1 or 2 out of 120 have a 'surprisingly short' solution? (Planted at 00:40, paid off at 08:15)",
+  "What is the probability that a random tetrahedron on a sphere contains the center? (Planted at 01:20, paid off at 08:15)",
+  "How do we find the probability in the simpler 2D circle case when the target arc keeps changing size? (Planted at 03:15, paid off at 03:58)",
+  "Why does the 2D answer come out to a 'suspiciously clean' 1/4, and what does the 4 actually represent? (Planted at 05:42, paid off at 07:13)",
+  "How can we bypass the nasty 3D surface integral when the 2D averaging method fails to generalize? (Planted at 05:08, paid off at 07:45)"
+ ],
+ "analogies": [
+  {
+   "concept": "Uniformly selecting random points on a circle or sphere",
+   "analogy": "Drawing random lines through the center and flipping fair coins to pick which endpoint of each line becomes the chosen point",
+   "how_it_is_used": "Introduced after the first 2D solution as an alternative model of the same probability distribution; extended directly to 3D where three coin flips immediately yield 8 outcomes."
+  },
+  {
+   "concept": "3D tetrahedron inside a sphere",
+   "analogy": "2D triangle inside a circle",
+   "how_it_is_used": "Introduced early as a simplified stepping stone; used first to find a brute-force averaging solution, and then used as a laboratory to discover the coin-flip reframing."
+  }
+ ],
+ "misconceptions": [
+  "That the hardest problems on elite math competitions require the heaviest technical machinery—countered in the intro by noting that problems 5 and 6 often rely on subtle perspective shifts rather than brute force.",
+  "That the natural way to solve the 3D sphere problem is to extend the 2D average-size method using a multivariable surface integral—confronted by walking the viewer up to the integral, admitting how painful it is, and pivoting back to 2D to find a structural shortcut."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Process over product framing",
+   "how": "Explicitly tells the audience that the solution is short, but promises instead to teach how a human mind could stumble onto the trick from scratch."
+  },
+  {
+   "move": "Progressive freezing of variables",
+   "how": "When random points feel too chaotic, the narrator fixes two points in place to watch one move, then fixes one to watch the second move, turning probability into static geometry."
+  },
+  {
+   "move": "Productive dead-end",
+   "how": "Leads the viewer down the intuitive path of averaging the 2D arc, brings that exact method into 3D, and lets it crash into a difficult surface integral so the viewer feels the necessity of a cleverer insight."
+  },
+  {
+   "move": "Interrogating a clean answer",
+   "how": "Uses the neatness of the fraction 1/4 not as a stopping point, but as a forensic clue that four discrete, symmetric possibilities must be hiding underneath."
+  },
+  {
+   "move": "Promoting the helper construct",
+   "how": "Takes the diametric lines—originally drawn just as visual aids to mark the target arc—and promotes them to the primary random objects being chosen."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' as a friendly guide and 'you' / 'we' to place the viewer in the driver's seat of the mathematical discovery.",
+  "tone": "Warm, patient, conspiratorial, and intellectually curious.",
+  "sentence_style": "Medium-length spoken sentences with natural conversational qualifiers ('kind of', 'go ahead'), punctuated by short rhetorical questions that mimic internal monologue during problem solving.",
+  "humor": "light, consisting of gentle understatement and wry sympathy about exam difficulty and unpleasant calculus integrals.",
+  "signature_habits": [
+   "Direct invitations for the viewer to pause and mentally play with the setup ('Go ahead, take a moment...', 'imagine fixing P1 in place')",
+   "Explicitly naming problem-solving heuristics right as they are deployed ('it's always helpful to name things', 'knock things down to two dimensions')",
+   "Validating the viewer's struggle before offering a pivot ('And of course it should be difficult... what do you expect?')",
+   "Stepping back to appreciate aesthetic elegance immediately after a proof step ('isn't that elegant?', 'now that's very subtle')"
+  ]
+ },
+ "visual_dependence": "high, because the entire proof rests on seeing how diametric lines and planes partition a circle into four arcs and a sphere into eight spherical triangles, and why only the opposite sector captures the center; the narrator hands off to the animations using spatial deictics ('this arc', 'these planes') and prompts to observe geometric invariance.",
+ "numbers_and_evidence": "Uses concrete test statistics early on (6 hours, 12 questions, max score 120, median score 1 or 2) to establish real-world stakes, then relies entirely on pure geometric symmetry and simple fractions (1/4, 1/8) rather than external citations, deferring formal linear algebra rigor to a link in the description.",
+ "ending": {
+  "type": "summary",
+  "description": "Before transitioning into a thematically linked puzzle for the sponsor, the narrator briefly recaps the two universal problem-solving takeaways: reduce to simpler cases to find a foothold, then reframe the problem around whatever auxiliary construct helped you."
+ },
+ "transferable_lessons": [
+  "Anchor the difficulty of an abstract challenge using concrete human performance metrics (like a 1-out-of-120 median score) before promising an accessible insight.",
+  "When a solution relies on a clever trick, do not present the trick first; walk through a naive method that works in a toy case and let it fail in the real case so the viewer feels why the trick is necessary.",
+  "Reduce complex spatial or multi-variable problems by freezing most variables in place and varying only one at a time.",
+  "Treat a suspiciously simple numerical result (like 1/4) as a clue that a simpler, symmetric counting argument is hiding beneath a messy continuous calculation.",
+  "Explicitly name the meta-heuristic you are using (such as reframing the question around a helper line you drew) so the audience learns a reusable thinking tool rather than an isolated fact."
+ ],
+ "weaknesses": [
+  "In the 3D reveal around 08:15, the claim that 'one and only one' of the eight coin-flip outcomes places the first three points opposite the fourth point relies heavily on 3D spatial intuition that is much harder for a viewer to verify mentally than the 2D circle case."
+ ],
+ "key_lines": [
+  "the median score is around 1 or 2.",
+  "That answer, one-fourth, looks suspiciously clean",
+  "one and only one of these eight equally likely outcomes"
+ ]
+}

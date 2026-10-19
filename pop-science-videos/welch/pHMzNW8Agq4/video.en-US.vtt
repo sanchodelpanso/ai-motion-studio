@@ -1,0 +1,199 @@
+WEBVTT
+Kind: captions
+Language: en-US
+
+00:00:00.000 --> 00:00:05.040
+Last time, we did a bunch of calculus to find the rate of change of our cost, J,
+
+00:00:05.040 --> 00:00:07.580
+with respect to our parameters, W.
+
+00:00:07.580 --> 00:00:12.540
+Although each calculus step was pretty straight forward, it’s still relatively easy to make mistakes.
+
+00:00:12.540 --> 00:00:17.540
+What’s worse, is that our network doesn’t have a good way to tell us that it’s broken
+
+00:00:17.540 --> 00:00:22.240
+– code with incorrectly implemented gradients may appear to be functioning just fine.
+
+00:00:22.240 --> 00:00:26.740
+This is the most nefarious kind of error when building complex systems.
+
+00:00:26.980 --> 00:00:29.780
+Big, in-your-face errors suck initially
+
+00:00:29.780 --> 00:00:33.440
+but it’s clear that you must fix this error for your work to succeed.
+
+00:00:33.440 --> 00:00:39.180
+More subtle errors can be more troublesome because they hide in your code and steal hours of your time,
+
+00:00:39.180 --> 00:00:42.800
+slowly degrading performance, while you wonder what the problem is.
+
+00:00:42.800 --> 00:00:47.300
+A good solution here is to test the gradient computation part of our code,
+
+00:00:47.300 --> 00:00:51.020
+just as developer would unit test new portions of their code.
+
+00:00:51.020 --> 00:00:57.340
+We’ll combine a simple understanding of the derivative with some mild cleverness to perform numerical gradient checking.
+
+00:00:57.700 --> 00:00:59.620
+If our code passes this test,
+
+00:00:59.620 --> 00:01:04.120
+we can be quite confident that we have computed and coded up our gradients correctly.
+
+00:01:04.120 --> 00:01:06.720
+To get started, let’s quickly review derivatives.
+
+00:01:06.960 --> 00:01:10.800
+Derivatives tell us the slope, or how steep a function is.
+
+00:01:10.800 --> 00:01:12.620
+Once you’re familiar with calculus,
+
+00:01:12.620 --> 00:01:15.740
+it’s easy to take for granted the inner workings of the derivative
+
+00:01:16.280 --> 00:01:20.520
+we just accept that the derivative of x^2 is 2x by the power rule.
+
+00:01:20.520 --> 00:01:24.260
+However, depending on how mean your calculus teacher was,
+
+00:01:24.260 --> 00:01:30.740
+you may have spent months not being taught the power rule, and instead required to compute derivatives using the definition.
+
+00:01:31.180 --> 00:01:34.060
+Taking derivatives this way is a bit tedious,
+
+00:01:34.060 --> 00:01:35.020
+but still important
+
+00:01:35.020 --> 00:01:38.140
+it provides us a deeper understanding of what a derivative is,
+
+00:01:38.140 --> 00:01:41.000
+and it’s going to help us solve our current problem.
+
+00:01:41.520 --> 00:01:46.240
+The definition of the derivative is really a glorified slope formula.
+
+00:01:46.240 --> 00:01:49.160
+The numerator gives us the change in y values,
+
+00:01:49.160 --> 00:01:53.320
+while the denominator is convenient way to express the change in x values.
+
+00:01:53.320 --> 00:01:59.400
+By including the limit, we are applying the slope formula across an infinitely small region
+
+00:01:59.400 --> 00:02:02.800
+it’s like zooming in on our function, until it becomes linear.
+
+00:02:02.820 --> 00:02:07.860
+The definition tells us to zoom in until our x distance is infinitely small,
+
+00:02:07.860 --> 00:02:11.080
+but computers can’t really handle infinitely small numbers,
+
+00:02:11.080 --> 00:02:13.760
+especially when they’re in the bottom parts of fractions
+
+00:02:13.780 --> 00:02:16.420
+if we try to plug in something too small,
+
+00:02:16.420 --> 00:02:18.240
+we will quickly lose precision.
+
+00:02:18.240 --> 00:02:22.320
+The good news here is that if we plug in something reasonable small,
+
+00:02:22.320 --> 00:02:26.420
+we can still get surprisingly good numerical estimates of the derivative.
+
+00:02:26.420 --> 00:02:32.380
+We’ll modify our approach slightly by picking a point in the middle of the interval we would like to test,
+
+00:02:32.380 --> 00:02:35.400
+and call the distance we move in each direction epsilon.
+
+00:02:35.940 --> 00:02:39.700
+Let’s test our method with a simple function, x squared.
+
+00:02:39.700 --> 00:02:42.920
+We’ll choose a reasonable small value for epsilon,
+
+00:02:42.920 --> 00:02:49.820
+and compute the slope of x^2 at a given point by finding the function value just above and just below our test point.
+
+00:02:49.860 --> 00:02:53.940
+We can then compare our result to our symbolic derivative 2x,
+
+00:02:53.940 --> 00:02:55.280
+at the test point
+
+00:02:55.280 --> 00:02:57.960
+If the numbers match, we’re in business!
+
+00:02:58.780 --> 00:03:03.140
+We can use the same approach to numerically evaluate the gradient of our neural network.
+
+00:03:03.140 --> 00:03:07.700
+It’s a little more complicated this time, since we have 9 gradient values,
+
+00:03:07.700 --> 00:03:10.540
+and we’re interested in the gradient of our cost function.
+
+00:03:10.540 --> 00:03:14.120
+We’ll make things simpler by testing one gradient at a time.
+
+00:03:14.480 --> 00:03:16.400
+We’ll “perturb” each weight
+
+00:03:16.400 --> 00:03:19.980
+adding epsilon to the current value and computing the cost function,
+
+00:03:19.980 --> 00:03:23.980
+subtracting epsilon from the current value and computing the cost function,
+
+00:03:23.980 --> 00:03:27.500
+and then computing the slope between these two values.
+
+00:03:27.800 --> 00:03:31.160
+We’ll repeat this process across all our weights,
+
+00:03:31.160 --> 00:03:34.220
+and when we’re done we’ll have a numerical gradient vector,
+
+00:03:34.220 --> 00:03:37.500
+with the same number of values as we have weights.
+
+00:03:37.500 --> 00:03:42.100
+It’s this vector we would like to compare to our official gradient calculation.
+
+00:03:42.360 --> 00:03:45.320
+We see that our vectors appear very similar,
+
+00:03:45.320 --> 00:03:49.220
+which is a good sign, but we need to quantify just how similar they are.
+
+00:03:49.300 --> 00:03:53.140
+A nice way to do this is to divide the norm of the difference
+
+00:03:53.140 --> 00:03:56.380
+by the norm of the sum of the vectors we would like to compare.
+
+00:03:56.600 --> 00:04:03.240
+Typical results should be on the order of 10^-8 or less if you’ve computed your gradient correctly.
+
+00:04:03.240 --> 00:04:09.400
+And that’s it, we can now check our computations and eliminate gradient errors before they become a problem.
+
+00:04:09.460 --> 00:04:12.260
+Next time we’ll train our Neural Network.
+

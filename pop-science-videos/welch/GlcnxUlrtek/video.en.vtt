@@ -1,0 +1,265 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.370 --> 00:00:03.959
+Last time we decided to use gradient descent to train our Neural Network
+
+00:00:04.470 --> 00:00:06.780
+so it could make better predictions of your score on a test
+
+00:00:06.940 --> 00:00:10.769
+based on how many hours you slept and how many hours you studied the night before.
+
+00:00:11.620 --> 00:00:17.789
+To perform gradient descent we need an equation and some code for our gradient ∂J/∂W.
+
+00:00:18.400 --> 00:00:21.090
+Our weights W are spread across two matrices.
+
+00:00:21.670 --> 00:00:23.670
+W(1) and W(2)
+
+00:00:23.800 --> 00:00:31.349
+We'll separate our ∂J/∂W computation in the same way, by computing ∂J/∂W(1) and ∂J/∂W(2)
+
+00:00:32.020 --> 00:00:33.399
+independently.
+
+00:00:33.400 --> 00:00:39.300
+We should have just as many gradient values as weight values, so when we're done our matrices
+
+00:00:39.300 --> 00:00:45.440
+∂J/∂W(1) and ∂J/∂W(2) will be the same size as W(1) and W(2)
+
+00:00:47.170 --> 00:00:49.800
+Let's work on ∂J/∂W(2) first
+
+00:00:50.680 --> 00:00:56.249
+The sum in our cost function adds the error from each example to create an overall cost.
+
+00:00:56.949 --> 00:01:04.139
+We'll take advantage of the sum rule in differentiation which says that the derivative of the sums equals the sum of the derivatives.
+
+00:01:04.600 --> 00:01:10.049
+We can move our sigma (Σ) outside and just worry about the derivative of the inside expression first.
+
+00:01:11.080 --> 00:01:14.700
+To keep things simple, we'll temporarily forget about our summation.
+
+00:01:15.380 --> 00:01:18.480
+Once we've computed ∂J/∂W for a single example,
+
+00:01:18.480 --> 00:01:22.180
+we'll go back and add all our individual derivative terms together
+
+00:01:23.200 --> 00:01:29.939
+We can now evaluate our first derivative. The power rule tells us to bring down our exponent 2 and multiply.
+
+00:01:30.400 --> 00:01:33.449
+To finish our derivative we need to apply the chain rule.
+
+00:01:33.840 --> 00:01:38.220
+The chain rule tells us how to take the derivative of a function inside of a function
+
+00:01:38.500 --> 00:01:44.760
+and generally says that we take the derivative of the outside function and multiply it by the derivative of the inside function
+
+00:01:45.640 --> 00:01:53.309
+One way to express the chain rule is as the product of derivatives this will come in very handy as we progress through backpropagation
+
+00:01:53.640 --> 00:01:59.099
+In fact a better name for backpropagation might be: Don't stop doing the chain rule, ever.
+
+00:02:00.010 --> 00:02:06.179
+We've taken the derivative of the outside of our cost function. Now we need to multiply it by the derivative of the inside.
+
+00:02:07.539 --> 00:02:14.609
+y is just our test scores which won't change so the derivative of y, a constant, with respect to W is zero
+
+00:02:15.370 --> 00:02:18.600
+y-hat (ŷ), on the other hand, does change with respect to W(2)
+
+00:02:19.030 --> 00:02:24.750
+So we'll apply the chain rule and multiply our results by minus ∂ŷ/∂W(2)
+
+00:02:25.390 --> 00:02:29.699
+We now need to think about the derivative of ŷ with respect to W(2)
+
+00:02:30.670 --> 00:02:37.739
+Equation (4) tells us that ŷ is our activation function of z(3) so it will be helpful to apply the chain rule again
+
+00:02:38.100 --> 00:02:40.379
+to break ∂ŷ/∂W(2) into
+
+00:02:41.019 --> 00:02:44.609
+∂ŷ/∂z(3) times ∂z(3)/∂W(2)
+
+00:02:45.550 --> 00:02:51.959
+to find the rate of change of ŷ with respect to z(3) we need to differentiate our sigmoid activation function
+
+00:02:52.390 --> 00:02:54.390
+with respect to z
+
+00:02:54.760 --> 00:03:00.209
+Now is a good time to add a new Python method for our derivative of our sigmoid function, sigmoidPrime
+
+00:03:00.790 --> 00:03:06.599
+Our derivative should be largest where sigmoid function is the steepest, at the value z=0
+
+00:03:07.180 --> 00:03:12.480
+we can now replace ∂ŷ/∂z(3) with f-prime of z(3)
+
+00:03:13.480 --> 00:03:16.829
+Our final piece of the puzzle is ∂z(3)/∂W(2)
+
+00:03:17.350 --> 00:03:23.699
+This term represents the change of z, our third layer activity, with respect to the weights in the second layer.
+
+00:03:24.040 --> 00:03:29.159
+z(3) is the matrix product of our activities a(2) and our weights W(2).
+
+00:03:29.709 --> 00:03:35.819
+The activities from layer 2 are multiplied by their corresponding weights and added together to yield z(3)
+
+00:03:36.370 --> 00:03:43.679
+If we focus on a single synapse for a moment, we see a simple linear relationship between W and z where a is the slope.
+
+00:03:44.260 --> 00:03:50.070
+So for each synapse, ∂z/∂W(2) is just the activation a, on that synapse
+
+00:03:50.950 --> 00:03:56.830
+Another way to think about what the calculus is doing here is that it is backpropagating the error to each weight.
+
+00:03:57.440 --> 00:04:04.800
+By multiplying by the activity on each synapse, the weights that contribute more to the overall error will have larger activations,
+
+00:04:05.020 --> 00:04:07.540
+yield larger ∂J/∂W(2) values,
+
+00:04:07.880 --> 00:04:10.800
+and will be changed more when we perform gradient descent.
+
+00:04:11.270 --> 00:04:17.439
+We need to be careful with our dimensionality here, and if we're clever, we can take care of that summation we got rid of earlier.
+
+00:04:18.260 --> 00:04:25.089
+The first part of our equation, y-ŷ, is of the same dimension of their output data, 3x1.
+
+00:04:25.790 --> 00:04:31.029
+f-prime of z 3 is of the same size and our first operation is a scalar multiplication.
+
+00:04:31.460 --> 00:04:36.640
+Our resulting 3x1 matrix is referred to as the backpropagating error, δ(3)
+
+00:04:37.550 --> 00:04:42.430
+We determined that ∂z(3)/∂W(2) is equal to the activity of each synapse.
+
+00:04:42.980 --> 00:04:46.689
+Each value in δ(3) needs to be multiplied by each activity.
+
+00:04:47.390 --> 00:04:52.330
+We can achieve this by transposing a(2) and matrix multiplying by δ(3)
+
+00:04:52.910 --> 00:04:57.640
+What's cool here Is that the matrix multiplication also takes care of our earlier omission.
+
+00:04:57.710 --> 00:05:01.480
+It adds up the ∂J/∂W terms across all our examples
+
+00:05:02.720 --> 00:05:09.519
+Another way to think about what's happening here is that each example our algorithm sees has a certain cost and a certain gradient.
+
+00:05:10.070 --> 00:05:15.129
+The gradient with respect to each example pulls our gradient descent algorithm in a certain direction.
+
+00:05:15.890 --> 00:05:21.789
+It's like every example gets a vote on which way is downhill and when we perform batch gradient descent,
+
+00:05:22.100 --> 00:05:26.580
+we just add together everyone's vote, call it downhill, and move in that direction.
+
+00:05:27.970 --> 00:05:32.040
+We'll code up our gradients in Python, in a new method, costFunctionPrime
+
+00:05:32.770 --> 00:05:39.029
+Numpy's .multiply() method performs element-wise multiplication and the .dot() method performs matrix multiplication
+
+00:05:40.120 --> 00:05:44.010
+We now have one final term to compute, ∂J/∂W(1)
+
+00:05:44.620 --> 00:05:50.200
+The derivation begins the same way as before, by computing the derivative through our final layer,
+
+00:05:50.260 --> 00:05:53.520
+first ∂J/∂ŷ, then ∂ŷ/∂z(3).
+
+00:05:54.100 --> 00:05:56.820
+We now take the derivative across our synapses,
+
+00:05:56.820 --> 00:06:02.700
+which is a little different from our job last time, which was computing the derivative with respect to the weights on our synapses.
+
+00:06:03.250 --> 00:06:06.420
+There's still a nice linear relationship along each synapse,
+
+00:06:06.700 --> 00:06:10.800
+but now we're interested in the rate of change of z(3) with respect to a(2)
+
+00:06:11.650 --> 00:06:14.909
+Now the slope is just equal to the weight value for that synapse.
+
+00:06:15.700 --> 00:06:20.069
+We can achieve this mathematically by multiplying by W(2) transposed
+
+00:06:20.980 --> 00:06:24.400
+Our next term to work on is ∂a(2)/∂z(2).
+
+00:06:24.460 --> 00:06:31.100
+This step is just like the derivative across our layer 3 neurons, so we can just multiply by f-prime of z(2).
+
+00:06:32.080 --> 00:06:35.640
+Our final computation here is ∂z(2)/∂W(1)
+
+00:06:36.010 --> 00:06:41.400
+This is very similar to our ∂z(3)/∂W(2) computation. There is a simple linear
+
+00:06:41.650 --> 00:06:48.599
+relationship on the synapses between z and W(1). In this case though, the slope is the input value, x.
+
+00:06:48.910 --> 00:06:52.529
+We can use the same technique as last time and multiplied by x transposed,
+
+00:06:53.440 --> 00:06:57.520
+effectively applying the derivative and adding our ∂J/∂W(1)s together
+
+00:06:57.520 --> 00:07:02.280
+across all our examples. All that's left is to code this equation in Python.
+
+00:07:02.800 --> 00:07:08.310
+What's cool here is that if we want to make a deeper neural network, we could just stack a bunch of these operations together.
+
+00:07:09.790 --> 00:07:13.230
+So how should we change our Ws to decrease our cost?
+
+00:07:13.840 --> 00:07:20.549
+We can now compute ∂J/∂W, which tells us which way is uphill in our 9-dimensional optimization space.
+
+00:07:21.279 --> 00:07:26.189
+If we move this way by adding a scalar times our derivative to all of our weights,
+
+00:07:26.289 --> 00:07:29.248
+our cost will increase. And if we do the opposite,
+
+00:07:29.830 --> 00:07:34.109
+subtract our gradient from our weights, we will move downhill and reduce our cost.
+
+00:07:34.780 --> 00:07:38.380
+This simple step downhill is the core of gradient descent
+
+00:07:38.380 --> 00:07:43.719
+and a key part of how even very sophisticated learning algorithms are trained.
+
+00:07:43.720 --> 00:07:48.220
+Next time we'll perform numerical gradient checking to make sure our math is correct.
+

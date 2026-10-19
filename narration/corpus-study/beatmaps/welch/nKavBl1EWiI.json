@@ -1,0 +1,149 @@
+{
+ "id": "nKavBl1EWiI",
+ "channel": "welch",
+ "title": "Waffles And Harmonic Motion [Part 1]",
+ "premise": "A mass on a spring generates a wave-like motion solely because its restoring force is negatively proportional to its displacement, a dynamic that can be simulated step-by-step and unexpectedly forms a circle when position is plotted against velocity.",
+ "central_question": "How does a simple spring system 'know' to move in a wave pattern no matter how we push it, and where does that wave shape come from?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator contrasts everyday objects that stop after being pushed with a mass on a spring that stubbornly oscillates in a wave pattern regardless of how the motion is started, framing the spring as having hidden built-in instructions.",
+  "seconds_to_central_question": 42,
+  "why_it_works": "It anthropomorphizes a mundane physical object—suggesting the spring 'decides' how to move—which turns a textbook physics topic into a puzzle about hidden rules in nature."
+ },
+ "beats": [
+  {
+   "start": "00:10",
+   "role": "hook",
+   "summary": "Contrasts objects that quickly come to rest with a spring-mass system that persistently moves in a wave pattern no matter how it is started.",
+   "technique": "Frames an everyday physical phenomenon as if the object possesses agency and internal instructions."
+  },
+  {
+   "start": "00:52",
+   "role": "question",
+   "summary": "Asks how the system knows how to move like a wave and whether the wave shape is fundamental to nature or just a coincidence.",
+   "technique": "Splits the overarching mystery into two distinct questions—mechanism first, deeper geometry second—to give the video a two-act roadmap."
+  },
+  {
+   "start": "01:09",
+   "role": "setup",
+   "summary": "Introduces Newton's Second Law and Hooke's Law, showing that the spring's restoring force is linear and always opposes displacement.",
+   "technique": "Grounds abstract formulas in physical intuition (stretching and compressing) before writing down the algebra."
+  },
+  {
+   "start": "01:55",
+   "role": "mechanism",
+   "summary": "Combines the two force equations into a single relationship linking position and acceleration, then notes that no wave is visibly obvious in this formula yet.",
+   "technique": "Explicitly acknowledges the gap between writing an equation and seeing the behavior it produces ('somewhere in this equation there should be a wave hiding')."
+  },
+  {
+   "start": "02:35",
+   "role": "intuition",
+   "summary": "Explains the causal chain from acceleration to velocity to position over time, proposing that we can predict the motion step-by-step.",
+   "technique": "Replaces formal calculus (differential equations) with an intuitive iterative loop: ask the equation where the mass goes next, move there, and repeat."
+  },
+  {
+   "start": "03:35",
+   "role": "demonstration",
+   "summary": "Sets all constants (mass, spring constant, initial position) to 1 and defines a small time step of 0.1 seconds to calculate changes in velocity and position.",
+   "technique": "Strips away algebraic clutter by setting constants to 1 so the viewer can follow the arithmetic mentally."
+  },
+  {
+   "start": "04:20",
+   "role": "complication",
+   "summary": "Points out that velocity changes continuously during each time interval, and resolves this by sampling the velocity at the midpoint of the interval.",
+   "technique": "Introduces the leapfrog numerical integration method purely through common-sense reasoning ('it seems silly to use the beginning or the end') without naming the jargon."
+  },
+  {
+   "start": "05:00",
+   "role": "demonstration",
+   "summary": "Walks through the first time step in a table, then transitions to a short Python function to automate the repetitive calculations and plot the resulting wave.",
+   "technique": "Computes one step by hand to prove the logic is simple, then offloads the tedium to code to earn the visual payoff."
+  },
+  {
+   "start": "06:06",
+   "role": "question",
+   "summary": "Notes that while the simulation reproduces the wave, a list of numbers is unsatisfying and returns to the deeper question of where wave shapes actually come from.",
+   "technique": "Pivots from a solved problem (simulating the motion) to a representation problem (finding a clean mathematical form)."
+  },
+  {
+   "start": "06:30",
+   "role": "reveal",
+   "summary": "Drops time from the graph axes and plots position directly against velocity, revealing that the oscillator's state traces a perfect circle.",
+   "technique": "Uses a sudden representation shift ('let's try something weird') to uncover a hidden geometric symmetry."
+  },
+  {
+   "start": "07:18",
+   "role": "outro",
+   "summary": "Concludes that harmonic oscillators are fundamentally linked to circles and teases this connection as the subject of the next episode.",
+   "technique": "Ends on a visual geometric cliffhanger rather than a closed summary."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the title mention 'Waffles'? (Never mentioned or paid off in Part 1; left entirely implicit or deferred to Part 2)",
+  "How does a spring 'know' to move in a wave regardless of how you push it? (Paid off around 05:55 when the iterative force-to-position feedback loop generates the waveform)",
+  "Where is the wave hiding inside the simple linear equation ma = -kx? (Paid off across 02:35–05:55 by unpacking the time derivatives into a step-by-step simulation)",
+  "Where do wave shapes come from mathematically beyond a raw list of simulated numbers? (Partially paid off at 06:50 with the phase-space circle reveal, then left as a cliffhanger for Part 2)"
+ ],
+ "analogies": [
+  {
+   "concept": "Governing differential equation (ma = -kx)",
+   "analogy": "Built-in 'instructions' inside the spring and a 'mathematical machine'",
+   "how_it_is_used": "Used in the hook and setup before the math is solved, framing physical laws as code or machinery that takes current position as input and outputs future motion."
+  }
+ ],
+ "misconceptions": [
+  "Accelerating an object immediately changes its position: confronted at 02:42 by clarifying the two-step buffer where acceleration changes velocity, and velocity changes position.",
+  "Using the velocity at the start or end of a time step is good enough for stepping forward: confronted at 04:25 by pointing out that velocity is changing throughout the interval, motivating the midpoint (leapfrog) approximation."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Jargon-free numerical methods",
+   "how": "Teaches Euler/Leapfrog numerical integration and phase-space plots without ever using the terms 'differential equation', 'numerical integration', 'leapfrog method', or 'phase space'."
+  },
+  {
+   "move": "Unit simplification",
+   "how": "Sets k = 1, m = 1, and x0 = 1 so the physics equation reduces to a = -x, letting the viewer focus purely on the feedback loop rather than arithmetic."
+  },
+  {
+   "move": "Honest bafflement",
+   "how": "Looks at the combined equation ma = -kx and admits 'I don't see a wave in here yet,' validating the viewer's own inability to intuit sinusoidal solutions from a second-order equation."
+  },
+  {
+   "move": "Dimensional reframing",
+   "how": "Points out that plotting time on an axis is an arbitrary choice ('converting it to a spatial dimension') to justify dropping time and plotting position against velocity."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly collaborative first-person plural ('we', 'let's', 'our mass') with occasional first-person singular ('I don't see it yet') when modeling confusion.",
+  "tone": "Patient, curious, conversational, and unpretentious.",
+  "sentence_style": "Medium-length, logical cause-and-effect sentences punctuated by guiding questions and casual transitions ('so that's all well and good, but...').",
+  "humor": "Light and understated—mostly gentle anthropomorphism (the spring 'doesn't really care') and dry understatement ('computers happen to be really good at that sort of thing').",
+  "signature_habits": [
+   "Referring to equations as active agents that we 'ask' for predictions",
+   "Repeatedly using 'our mass' and 'our spring' to build ownership over the thought experiment",
+   "Signposting pivots with casual invitations like 'let's do the sensible thing' or 'let's try something weird'"
+  ]
+ },
+ "visual_dependence": "High; the narration relies heavily on synchronized visuals—watching a physical spring trace a wave, viewing linear force graphs, inspecting mathematical notation ('a few different ways'), reading a step-by-step data table, examining a Python function, and watching the position-versus-velocity plot trace a circle.",
+ "numbers_and_evidence": "Instead of citing external studies or messy experimental measurements, the narrator uses idealized unit numbers (m = 1, k = 1, x = 1, dt = 0.1) and a live Python simulation as constructive mathematical proof.",
+ "ending": {
+  "type": "open_question",
+  "description": "Reveals that plotting position against velocity produces an exact circle, states that oscillators and circles are deeply connected, and promises to explore why in the next video."
+ },
+ "transferable_lessons": [
+  "When an equation's behavior isn't obvious at a glance, admit it out loud ('somewhere in here a wave is hiding, I don't see it yet') to align yourself with the viewer's intuition.",
+  "Replace intimidating calculus with a step-by-step loop: calculate one step by hand with constants set to 1, then hand the repetition over to a few lines of code.",
+  "Introduce clever mathematical fixes (like midpoint sampling or phase space) as common-sense patches to a practical problem before—or without ever—naming the formal jargon.",
+  "Question default graphing habits: explicitly remind the viewer that putting time on the horizontal axis is a choice, then swap axes to reveal hidden geometry.",
+  "End Part 1 of a two-part explanation not by summarizing what was learned, but by re-plotting the data you already have into a surprising new shape that demands an explanation."
+ ],
+ "weaknesses": [
+  "The title word 'Waffles' is never mentioned or explained anywhere in this seven-minute part, leaving a dangling disconnect for viewers who clicked for the title hook.",
+  "The verbal explanation of the half-step velocity indexing around 05:30 ('the velocity halfway through the previous interval... halfway through the current interval') becomes a tongue-twister that is hard to parse by ear alone."
+ ],
+ "key_lines": [
+  "built into this system there must be instructions on how to move",
+  "somewhere in this equation there should be a wave hiding",
+  "what if we don't plot time at all"
+ ]
+}

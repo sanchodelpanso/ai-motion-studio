@@ -1,0 +1,171 @@
+{
+ "id": "ozVb14bNwzQ",
+ "channel": "how-money-works",
+ "title": "AI Is Laying Off... Senior Executives",
+ "premise": "Although AI is technically better suited and far more cost-effective at replacing high-level analytical work done by management consultants and senior executives than entry-level labor, executives' control over hiring decisions and legal accountability rules insulate the top of the corporate ladder while squeezing middle management and junior career paths.",
+ "central_question": "Could AI actually end up replacing the bosses and consultants who are trying to use it to fire everyone else?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator notes that while bosses have spent the last few years eagerly trying to replace expensive workers with AI, their botched rollouts have revealed a comedic irony: the priciest, most purely analytical jobs in any company are actually the executives and consultants themselves, followed by a quick montage of news clips about consulting AI blunders.",
+  "seconds_to_central_question": 77,
+  "why_it_works": "It taps into the viewer's workplace anxiety about AI layoffs and flips it into schadenfreude, promising evidence that the people swinging the axe might accidentally cut themselves."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes the corporate rush to cut labor costs with AI, notes that many companies are now regretting premature layoffs, and flips the premise by pointing out that executives and consultants do the exact kind of expensive analytical work AI targets.",
+   "technique": "Bait-and-switch from a familiar anxiety (workers losing jobs to AI) to a satisfying ironic inversion (bosses being the prime targets)."
+  },
+  {
+   "start": "01:17",
+   "role": "setup",
+   "summary": "Cuts through rapid-fire news soundbites of consulting and corporate AI failures before introducing the multi-billion-dollar management consulting industry and what clients supposedly pay them for.",
+   "technique": "Uses a cold montage of media clips as proof of relevance before stepping back to explain the baseline industry mechanics."
+  },
+  {
+   "start": "02:05",
+   "role": "mechanism",
+   "summary": "Breaks down how consulting firms actually operate behind the scenes: inexperienced college graduates gather data, partners grill them and fact-check it, and the result is packaged into a slide deck.",
+   "technique": "Demystifies an elite industry by reducing its workflow to mundane steps that immediately sound like LLM prompts."
+  },
+  {
+   "start": "03:28",
+   "role": "complication",
+   "summary": "Shows how AI is already reshaping consulting firms from broad pyramids of junior analysts into narrow 'obelisks' where fewer juniors use AI to feed rainmaking partners, creating massive data-security and quality risks.",
+   "technique": "Introduces a structural visual metaphor from external research to make workforce hollowing concrete."
+  },
+  {
+   "start": "04:05",
+   "role": "demonstration",
+   "summary": "Recounts a real-world scandal where Deloitte charged the Australian government a quarter-million dollars for a welfare crackdown report that included AI-hallucinated court cases and fake papers.",
+   "technique": "Uses a darkly ironic case study to prove the theoretical weakness just explained."
+  },
+  {
+   "start": "05:19",
+   "role": "reveal",
+   "summary": "Explains that consulting revenues are booming because they sell AI implementation advice, but reveals the existential trap: managers mostly hire consultants to rubber-stamp pre-made decisions, and citing an AI model can now serve the exact same political purpose for free.",
+   "technique": "Cynical reframing of the product's true value—shifting from objective expertise to corporate CYA—to show why AI threatens the entire business model."
+  },
+  {
+   "start": "06:49",
+   "role": "sponsor",
+   "summary": "Pitches an all-in-one business management software suite, noting the channel's own migration to the platform.",
+   "technique": "Thematic bridge from corporate efficiency and AI tools directly into an enterprise software ad read."
+  },
+  {
+   "start": "07:55",
+   "role": "misconception",
+   "summary": "Challenges the standard assumption that automation replaces the bottom of the org chart first, arguing via MIT and EPI data that replacing a CEO earning 280x the average worker makes far more financial sense than building expensive bespoke systems to replace cheap entry-level labor.",
+   "technique": "Juxtaposes two unrelated statistics (CEO pay ratios and AI pilot failure rates) to make a unit-economics argument."
+  },
+  {
+   "start": "09:15",
+   "role": "demonstration",
+   "summary": "Details a Cambridge study where an off-the-shelf LLM competed against 344 business students and executives in an auto-industry simulation, beating the humans on almost every financial metric and matching them even when factoring in hallucinations.",
+   "technique": "Presents an academic experiment like a head-to-head sporting match, withholding the one metric the AI failed at to create a new curiosity gap."
+  },
+  {
+   "start": "10:42",
+   "role": "mechanism",
+   "summary": "Adds the third advantage of AI executives: 24/7 availability, which removes the approval bottlenecks caused by busy human leaders.",
+   "technique": "Appeals to the everyday workplace frustration of waiting on slow managerial sign-offs."
+  },
+  {
+   "start": "11:13",
+   "role": "complication",
+   "summary": "Pivots to why AI won't fully replace the C-suite, starting with legal accountability under Sarbanes-Oxley: public companies must list real humans who can be sent to prison for fraud, so firms instead shrink leadership teams and flatten middle management.",
+   "technique": "Dampens the viewer's schadenfreude with a hard legal constraint, then traces the unintended collateral damage onto regular workers' career ladders."
+  },
+  {
+   "start": "13:26",
+   "role": "payoff",
+   "summary": "Delivers the earlier caveat from the Cambridge study: while the AI CEO maximized normal operations, it got fired by the board during simulated Black Swan crises like COVID-19, leading researchers to propose using AI as a corporate 'autopilot' with humans kept for emergencies.",
+   "technique": "Closes a planted open loop and immediately points out the hypocrisy that executives accept the 'augmentation not replacement' argument for themselves while denying it to lower-level staff."
+  },
+  {
+   "start": "14:40",
+   "role": "generalization",
+   "summary": "Reveals the ultimate barrier—executives decide who gets fired—and uses an IBM/Oxford survey of 3,000 C-suite leaders to expose their cognitive dissonance: they claim senior roles are safe while simultaneously predicting over 90% disruption in senior-heavy finance, risk, and compliance departments.",
+   "technique": "Uses survey data to let the subjects indict their own logic without needing further narrator exaggeration."
+  },
+  {
+   "start": "15:40",
+   "role": "outro",
+   "summary": "Teases a follow-up video examining what executives actually do all day and asks viewers to like and subscribe.",
+   "technique": "Redirects the lingering cynicism into a click-through hook for an adjacent video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why are the most expensive decision-makers in a company actually more vulnerable to AI than frontline workers? (Planted at 01:08, paid off across 02:05–10:42)",
+  "What did the Cambridge study discover about AI's ability to do consulting and executive work? (Teased at 05:37, partially paid off at 09:30)",
+  "What was the 'big caveat' in the Cambridge study where the AI CEO failed despite beating humans on profit and market share? (Planted at 10:40, paid off at 13:26)"
+ ],
+ "analogies": [
+  {
+   "concept": "Changing staffing ratios in consulting firms from many juniors per partner to very few AI-assisted juniors",
+   "analogy": "Shifting from a pyramid structure to an obelisk",
+   "how_it_is_used": "Borrowed from Harvard Business Review right after explaining the traditional workflow to give a quick geometric image of a hollowed-out entry level."
+  },
+  {
+   "concept": "AI handling routine executive data monitoring and daily approvals while a human CEO steps in only during Black Swan crises",
+   "analogy": "Modern plane autopilot with a human pilot at the helm for emergencies",
+   "how_it_is_used": "Introduced after the Cambridge crisis-failure reveal to summarize the researchers' proposed fix, then immediately turned against the executives to show that lower-level workers deserve the same treatment."
+  }
+ ],
+ "misconceptions": [
+  "Companies hire elite consulting firms for objective, experienced wisdom—confronted by showing that the actual legwork is done by fresh graduates and that managers mostly buy prestige to rubber-stamp decisions they already made.",
+  "Automation naturally replaces workers from the bottom of the corporate hierarchy upward—confronted with unit economics showing that building custom AI for low-wage physical or nuanced jobs fails 95% of the time, whereas replacing a single 280x-paid executive pays for an entire engineering team."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical Corporate Translation",
+   "how": "Takes sanitized business jargon ('refining headcount', 'promoting a flat corporate structure', 'vetted by top consultants') and immediately translates it into blunt, self-serving reality."
+  },
+  {
+   "move": "Split Study Payoff",
+   "how": "Introduces the Cambridge CEO simulation at 09:30 to prove AI's superiority, withholds the second metric (getting fired during a crisis) at 10:40, and cashes it in three minutes later when discussing executive hurdles."
+  },
+  {
+   "move": "Equivalent Bullshit Defense",
+   "how": "Preempts the viewer's obvious objection that LLMs hallucinate by noting that human CEOs also routinely make things up with total confidence, neutralizing the flaw by comparing it to an imperfect baseline."
+  },
+  {
+   "move": "Contradictory Survey Trap",
+   "how": "Closes the argument by placing two stats from the same executive survey side by side (22% think senior roles will be affected vs. 93–97% think finance/compliance/procurement will be replaced) so the contradiction speaks for itself."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for dry editorial asides and second-person ('you') to address the viewer as a fellow skeptical worker.",
+  "tone": "Dry, sardonic, anti-corporate, analytical",
+  "sentence_style": "Medium-to-long conversational explanations punctuated by short, deadpan punchlines that deflate corporate pretension.",
+  "humor": "Frequent dry sarcasm, schadenfreude, and understated mockery of corporate jargon and executive incompetence.",
+  "signature_habits": [
+   "Working the channel title ('how money works') into the mid-video thesis pivot and the final sign-off",
+   "Apologizing facetiously before or after going on a cynical tangent about management ('I promised myself I wouldn't let this whole video devolve into a rant...', 'Now, obviously, I am being facetious')",
+   "Using euphemisms followed by blunt translations ('hallucinations, or in plain English, just confidently making [__] up')"
+  ]
+ },
+ "visual_dependence": "low; aside from a brief montage of news clips around 01:17, the audio carries the entire logical thread without ever pointing to on-screen charts or requiring the viewer to look at the screen.",
+ "numbers_and_evidence": "Anchors every major claim in named institutional studies (Harvard Business Review, MIT, Cambridge University, Economic Policy Institute, IBM/Oxford Economics) and specific headline figures (280x CEO pay, 95% AI pilot failure rate, 344 participants, $250,000 Deloitte contract), always translating the raw findings into plain-spoken takeaways.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After exposing the contradiction in how executives view their own replaceability, the narrator points undecided viewers to another video on the channel about what executives actually do all day, followed by a standard reminder to like and subscribe."
+ },
+ "transferable_lessons": [
+  "Split a single academic study across two acts—use its positive findings to build your counterintuitive case, plant a 'big caveat' teaser, and reveal its failure mode later when you pivot to limitations.",
+  "Reframe an elite job by listing its literal daily inputs and outputs in mundane terms before comparing it to technology, so the audience sees the overlap before you even state it.",
+  "Neutralize a flaw in a new technology by comparing it to the flawed human baseline it replaces rather than to theoretical perfection.",
+  "Use unit economics to flip conventional wisdom: compare the high cost of automating a cheap, complex job against the massive savings of automating an expensive, narrow one.",
+  "End an institutional critique by contrasting two answers from the same industry survey to expose a blind spot without sounding like you are just ranting."
+ ],
+ "weaknesses": [
+  "The news-clip montage at 01:17–01:44 is stitched together without narration transitions, reading as slightly disjointed fragments when divorced from the visuals.",
+  "The promise of 'three big advantages and three challenges' at 08:06 is loosely tracked—the three advantages (cost, decision performance, availability) and three hurdles (Sarbanes-Oxley liability, Black Swan crises, executives controlling the layoffs) are interrupted by a secondary list of 'three problems' with flat hierarchies at 12:34, muddying the signposting."
+ ],
+ "key_lines": [
+  "The thinking jobs are the ones that are most at risk",
+  "Translated from corpo, they both mean the same thing.",
+  "You can't send an AI to prison."
+ ]
+}

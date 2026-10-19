@@ -3,7 +3,8 @@
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
 import { tr } from '../i18n/index.ts';
-import { ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
+import { Copy, ImagePlus, Maximize, MessageSquare, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
+import { chatInsertPicture } from '../chat/context.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { durationOf, type EditNote, type Look2D, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -40,6 +41,9 @@ export const noteState = (n: EditNote) => n.done ? 'done' : n.declined ? 'declin
 
 const boxStyle = ([x, y, w, h]: Box): CSSProperties => ({ left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
 const overlaps = ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box) => ax < bx + bw && bx < ax + aw && ay < by + bh && by < ay + ah;
+
+/** How far a comment on a cut reaches either side of it, in seconds. */
+const CUT_SIDE = 0.5;
 
 export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside, onEnd }: {
   doc: StoryboardDoc; index: number; look: Look2D;
@@ -81,9 +85,13 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [writing, setWriting] = useState(false);
   const [text, setText] = useState('');
+  /** The comment is about the cut into the next scene: it spans it, so applying it connects the next scene to this one. */
+  const [onCut, setOnCut] = useState(false);
   const [attachedImage, setAttachedImage] = useState<string | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageError, setImageError] = useState('');
+  /** What copying the selected area did, shown for a moment. */
+  const [copied, setCopied] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [objects, setObjects] = useState<FrameNode[]>([]);
   const [fonts, setFonts] = useState(0);
@@ -103,6 +111,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     setMarquee(null);
     setWriting(false);
     setText('');
+    setOnCut(false);
     setAttachedImage(null);
     setUploadingImage(false);
     setImageError('');
@@ -213,11 +222,69 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     const parts = covered.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
     const content = text.trim() || tr('See attached image');
     const words = `${content}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}]`;
-    const at = s.start + time.current;
-    await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(s.end, at + 1)), text: words, ...(attachedImage && { image: attachedImage }), at: Date.now() }] } });
+    const at = s.start + time.current, next = doc.scenes[index + 1];
+    // On the cut: half a second either side of it, too little of this scene to redraw it, so the next one is connected.
+    const [start, end] = onCut && next ? [Math.max(s.start, s.end - CUT_SIDE), Math.min(next.end, s.end + CUT_SIDE)] : [at, Math.min(s.end, at + 1)];
+    await onPatch({ notes: { add: [{ id, start: r2(start), end: r2(end), text: words, ...(attachedImage && { image: attachedImage }), at: Date.now() }] } });
     cancelArea();
     setCommenting(false);
     onCommented?.(id);
+  };
+  /**
+   * The area selected as the chat takes it: the frame with the area outlined, the area up close, and a reference to the
+   * scene, its moment and the area (what the frame drew there) with the words written. Null when nothing is selected.
+   */
+  const areaShot = () => {
+    const c = canvas.current;
+    if (!area || !c) return null;
+    const [x, y, w, h] = area, W = c.width, H = c.height;
+    const whole = document.createElement('canvas');
+    whole.width = W; whole.height = H;
+    const g = whole.getContext('2d')!;
+    g.drawImage(c, 0, 0);
+    g.strokeStyle = '#00b8d9'; g.lineWidth = Math.max(3, W / 320);
+    g.strokeRect(x * W, y * H, w * W, h * H);
+    const k = Math.min(2, 1200 / Math.max(w * W, h * H, 1)), crop = document.createElement('canvas');
+    crop.width = Math.max(1, Math.round(w * W * k)); crop.height = Math.max(1, Math.round(h * H * k));
+    crop.getContext('2d')!.drawImage(c, x * W, y * H, w * W, h * H, 0, 0, crop.width, crop.height);
+    const at = time.current.toFixed(1), [px, py, pw, ph] = area.map(v => Math.round(v * 100));
+    const parts = covered.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 8);
+    const name = `${String(index + 1).padStart(2, '0')} ${s.short || s.title} at ${at} s`;
+    const ref = `@board:${doc.id}/${s.id} at ${at} s in ${look.name}, the area x ${px}–${px + pw}%, y ${py}–${py + ph}% of the frame${parts.length ? ` (it covers ${parts.join(', ')})` : ''}:${text.trim() ? ` ${text.trim()}` : ''}`;
+    return { whole, crop, name, ref };
+  };
+  /** The area put in this page's chat: the outlined frame and the close-up, the reference in its field. */
+  const askChat = () => {
+    const shot = areaShot();
+    if (!shot) return;
+    chatInsertPicture({ data: shot.whole.toDataURL('image/png'), name: `${shot.name}, area outlined` });
+    chatInsertPicture({ data: shot.crop.toDataURL('image/png'), name: `${shot.name}, the area`, text: shot.ref });
+    cancelArea();
+    setCommenting(false);
+  };
+  /**
+   * The area copied, to paste in any chat (another storyboard's): one picture, the outlined frame with the close-up
+   * beside it, and the reference as text with it. Pasted into a chat, the picture is attached and the text written.
+   */
+  const copyArea = async () => {
+    const shot = areaShot();
+    if (!shot) return;
+    const gap = 16, ch = shot.whole.height, cw = Math.round(shot.crop.width * ch / shot.crop.height), both = document.createElement('canvas');
+    both.width = shot.whole.width + gap + cw; both.height = ch;
+    const g = both.getContext('2d')!;
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, both.width, both.height);
+    g.drawImage(shot.whole, 0, 0);
+    g.drawImage(shot.crop, shot.whole.width + gap, 0, cw, ch);
+    const png = new Promise<Blob>((ok, no) => both.toBlob(b => (b ? ok(b) : no(new Error('The frame could not be copied.'))), 'image/png'));
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png, 'text/plain': new Blob([shot.ref], { type: 'text/plain' }) })]);
+      setCopied(tr('Copied: paste it into any chat'));
+    } catch {
+      // Without picture copying, the reference alone.
+      try { await navigator.clipboard.writeText(shot.ref); setCopied(tr('Copied the reference only: this browser would not copy the picture')); }
+      catch (e) { setCopied((e as Error).message); }
+    }
+    setTimeout(() => setCopied(''), 2500);
   };
   const point = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -289,6 +356,9 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void save(); }
           if (e.key === 'Escape') cancelArea();
         }} />
+        {doc.scenes[index + 1] && <label className="comment-on-cut" title={tr('The comment spans the cut: applying it rewrites how the next scene opens from this one, and redraws neither scene')}>
+          <input type="checkbox" checked={onCut} onChange={e => setOnCut(e.target.checked)} /> {tr('About the cut into the next scene')}
+        </label>}
         <div className="comment-attach-area">
           {uploadingImage ? (
             <div className="comment-attach-loading"><span className="scene-spinner" /> {tr('Uploading image…')}</div>
@@ -317,6 +387,11 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         </div>
         <div className="inspect-actions">
           <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
+          {copied && <span className="hint" role="status">{copied}</span>}
+          <button className="quiet" disabled={uploadingImage} onClick={() => void copyArea()} title={tr('Copy this area (the frame with it outlined, the area up close, and its reference) to paste into another storyboard\'s chat')}>
+            <Copy className="glyph" /> {tr('Copy')}</button>
+          <button className="quiet" disabled={uploadingImage} onClick={askChat} title={tr('Put this area in the chat: the frame with it outlined, the area up close, and a reference to the scene and moment, with what you wrote')}>
+            <MessageSquare className="glyph" /> {tr('Ask in chat')}</button>
           <button className="go" disabled={(!text.trim() && !attachedImage) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
         </div>
       </div>}
@@ -335,7 +410,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         title={voiceSrc ? tr('Voice-over') : tr('No voice-over that matches the narration: generate it in Voice-over')} aria-label={tr('Voice-over')}>
         {voiceOn && voiceSrc ? <Volume2 /> : <VolumeX />}
       </button>
-      <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Comment on an area of the frame')} aria-label={tr('Comment on an area')}>
+      <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Select an area of the frame: comment on it, or ask the chat about it')} aria-label={tr('Comment on an area')}>
         <SquareDashed />
       </button>
       <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen') : tr('Full screen')} aria-label={full ? tr('Exit full screen') : tr('Full screen')}

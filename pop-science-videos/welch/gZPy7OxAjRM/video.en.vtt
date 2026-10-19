@@ -1,0 +1,220 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:06.120
+So far we've built a neural network, learned about imaginary numbers, and trained a decision tree to recognize fingers and images.
+
+00:00:07.270 --> 00:00:09.689
+Along the way many of you had really nice things to say.
+
+00:00:10.330 --> 00:00:16.320
+Some of you had weird things to say and quite a few of you asked some really good questions and made some really great points.
+
+00:00:17.410 --> 00:00:24.449
+You translated Welch Labs videos into 17 languages, used the videos in your classrooms, and dug into the supporting code.
+
+00:00:25.420 --> 00:00:28.109
+You've shown me what I really hoped could be true about the world.
+
+00:00:28.689 --> 00:00:35.999
+That in an age where an explosion of human knowledge has led to reductionism, or some of the most beautiful important and useful ideas
+
+00:00:36.489 --> 00:00:41.968
+humanity has wrestled from nature are often boiled down to meaningless abstractions, you've shown that
+
+00:00:41.969 --> 00:00:46.859
+there's still value and depth. The real understanding is worth investing in.
+
+00:00:48.039 --> 00:00:53.309
+I wouldn't be making videos if I hadn't first been inspired by some incredible math and science YouTubers.
+
+00:00:53.890 --> 00:01:01.379
+And I think the incredible response these channels and others, and to a much smaller but very real extent Welch Labs have received, showed
+
+00:01:01.379 --> 00:01:05.129
+just how much you care about deeply understanding mathematics and science.
+
+00:01:06.130 --> 00:01:09.420
+I can't express how optimistic this makes me about living on this planet.
+
+00:01:10.450 --> 00:01:12.450
+Thank you.
+
+00:01:12.990 --> 00:01:14.990
+Now, what's next for Welch Labs?
+
+00:01:16.920 --> 00:01:23.570
+After careful consideration, I've decided that... I have no idea. Well, that's not entirely true.
+
+00:01:23.570 --> 00:01:25.570
+I actually have a whole bunch of ideas.
+
+00:01:26.399 --> 00:01:34.800
+But if there's anything I've learned after doing this for a couple years, it's that creating a YouTube series, like any good journey, is not exactly predictable.
+
+00:01:34.950 --> 00:01:38.839
+You see, over the years, I've developed a highly refined creation process.
+
+00:01:39.390 --> 00:01:46.159
+It all starts with research. This usually goes really smoothly and definitely never leads to feelings of crippling inadequacy.
+
+00:01:47.190 --> 00:01:52.560
+After research it's time for writing. This generally consists of waking up early in the morning and making coffee
+
+00:01:52.560 --> 00:01:56.100
+and staring at a mostly empty Microsoft word document for two hours.
+
+00:01:56.200 --> 00:02:01.339
+After a few days of this I realize that I have no idea how the very simplest and most
+
+00:02:01.560 --> 00:02:04.640
+fundamental part of what I'm trying to explain actually works.
+
+00:02:05.280 --> 00:02:07.280
+So then it's back to the books.
+
+00:02:07.350 --> 00:02:11.899
+Except this time instead of pretending to understand what I'm reading, I have to actually learn something.
+
+00:02:12.450 --> 00:02:16.519
+This generally turns out to be much less pleasant than the pretend learning I was doing earlier.
+
+00:02:17.100 --> 00:02:22.639
+After doing this for a while, it's back to writing where I quickly learn that I still have no idea what's going on.
+
+00:02:23.579 --> 00:02:27.500
+This research writing cycle invariably goes on for a while until I realize that
+
+00:02:27.700 --> 00:02:33.500
+my entire initial approach and conception of what I was trying to explain was fatally flawed.
+
+00:02:33.750 --> 00:02:39.949
+If I'm lucky, along with this realization of just how bad my original approach was, comes the kernel of a new idea.
+
+00:02:40.530 --> 00:02:44.200
+When I set out to write the imaginary number series, I actually didn't.
+
+00:02:44.500 --> 00:02:47.419
+It was supposed to be a series on the Fourier transform.
+
+00:02:47.420 --> 00:02:52.160
+But after I realized that I had no idea what the i was really doing in Fourier's equation,
+
+00:02:52.160 --> 00:02:56.149
+I stumbled into what turned out to be a really fun series on imaginary numbers.
+
+00:02:57.750 --> 00:03:02.210
+Anyway, the point here is that after some more research writing death spiraling for a while, sometimes
+
+00:03:02.210 --> 00:03:06.859
+I'll be left with a half-decent script. I'll then edit this for a while and once I'm sick of that
+
+00:03:06.860 --> 00:03:08.610
+it's time to make a video.
+
+00:03:08.610 --> 00:03:11.570
+Video production starts with storyboarding and recording narration.
+
+00:03:12.840 --> 00:03:16.099
+Narrating is super easy and I basically always get everything right on the first...
+
+00:03:17.880 --> 00:03:22.579
+Storyboarding isn't too bad. The real issue is thinking of visuals that I actually have the skills to create.
+
+00:03:23.670 --> 00:03:26.000
+After storyboarding it's on to shooting.
+
+00:03:26.100 --> 00:03:31.609
+For simpler shots, I'll shoot in a light box with a few clamp lights and a simple overhead camera setup.
+
+00:03:32.880 --> 00:03:37.370
+I completely stole this idea from MinutePhysics creator Henry Reich. Hopefully that's cool.
+
+00:03:38.610 --> 00:03:41.240
+For larger shots, I shoot on this motion rig thing I built.
+
+00:03:41.850 --> 00:03:46.400
+Something I learned early on is that, if you don't want your videos to look like a low budget hostage
+
+00:03:46.530 --> 00:03:48.680
+ransom video, you really need good lighting.
+
+00:03:49.350 --> 00:03:54.559
+The rig is lit from three sides with high CRI LEDs and overhead with a ton of CFLs.
+
+00:03:55.220 --> 00:04:02.360
+For static shots, I use an overhead camera mount, and for fancier shots, I use this five axis motion rig I built from camera sliders.
+
+00:04:03.060 --> 00:04:05.300
+The motors are controlled from an IPython notebook.
+
+00:04:09.680 --> 00:04:12.060
+After shooting, it's on to color correction and editing.
+
+00:04:12.860 --> 00:04:15.819
+Maybe I'm just really slow, but when I sit down to edit,
+
+00:04:15.819 --> 00:04:21.400
+I'm pretty sure the fabric of space-time conspires against me to ensure that at least six hours will pass
+
+00:04:21.500 --> 00:04:23.859
+before I have anything reasonable to show for it.
+
+00:04:24.800 --> 00:04:28.030
+I'll then desperately review my completed video in search for errors
+
+00:04:28.400 --> 00:04:33.500
+typically only to discover that I've missed something so painfully obvious that someone is able to point it out
+
+00:04:33.600 --> 00:04:36.710
+within one minute of me uploading... somehow.
+
+00:04:36.710 --> 00:04:42.400
+So as you can see, the Welch Labs video creation process is a fine-tuned well-oiled machine.
+
+00:04:42.950 --> 00:04:46.059
+Next time, we'll dig deeper into this amazing creation process.
+
+00:04:47.120 --> 00:04:50.500
+Just kidding! A multi-part channel update would be lame.
+
+00:04:50.500 --> 00:04:54.500
+All right back to the question I've been avoiding. What's next for Welch Labs?
+
+00:04:55.130 --> 00:04:57.669
+Well, a couple things. First, a new series.
+
+00:04:58.250 --> 00:05:03.579
+Since spiraling through a few research writing cycles seems to be a necessary condition for making videos,
+
+00:05:03.740 --> 00:05:08.470
+there won't be a new video for a little while. Let's say we'll start the next season in July.
+
+00:05:09.229 --> 00:05:15.189
+And since it takes some time to converge onto a good topic, we won't be picking an exact topic just yet.
+
+00:05:15.190 --> 00:05:17.190
+However, I do have a direction for you.
+
+00:05:17.780 --> 00:05:24.820
+I really enjoyed creating the imaginary numbers series, and a topic I really, really wanted to get to was applications of imaginary numbers.
+
+00:05:25.430 --> 00:05:31.150
+These applications are often connected to two other fascinating topics: Euler's formula and waves.
+
+00:05:32.030 --> 00:05:35.440
+So the direction I'm heading for research is the intersection of these topics.
+
+00:05:37.010 --> 00:05:39.609
+Secondly, today I'm launching a Welch Labs Patreon.
+
+00:05:40.190 --> 00:05:44.320
+By supporting Welch Labs, you can help me make more and higher quality videos.
+
+00:05:44.930 --> 00:05:46.930
+Your support is much appreciated.
+
+00:05:47.720 --> 00:05:49.929
+Alright, thanks for watching and I'll see you in July.
+

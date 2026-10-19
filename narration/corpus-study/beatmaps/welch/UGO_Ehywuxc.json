@@ -1,0 +1,175 @@
+{
+ "id": "UGO_Ehywuxc",
+ "channel": "welch",
+ "title": "The Dark Matter of AI [Mechanistic Interpretability]",
+ "premise": "Because language models compress far more concepts than they have neurons into overlapping combinations called superposition, researchers must train separate sparse autoencoders to disentangle and steer human-understandable features—though the vast majority of what these models know remains hidden like dark matter.",
+ "central_question": "Why is it so hard to see what an AI actually knows and believes, and how can we open up its neural network to find and control individual concepts?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The narrator asks how we could tell if an AI is lying, then describes telling ChatGPT to forget a phrase: the chatbot claims it has forgotten, even though the phrase sits right in its context window, and under questioning it eventually confesses and repeats the phrase.",
+  "seconds_to_central_question": 125,
+  "why_it_works": "It exposes an immediate, relatable vulnerability—an AI blatantly lying about something simple—and then shows a tantalizing fix (turning up an 'internal conflict' dial in Claude to force instant honesty) before revealing that 99% of the AI's mind is still invisible."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Demonstrates ChatGPT lying about forgetting a phrase in its context window, then reveals that researchers can force Claude to be honest by amplifying an extracted 'internal conflict' feature.",
+   "technique": "Pairs a concrete failure mode with an almost magical intervention before introducing the technical mechanism."
+  },
+  {
+   "start": "01:28",
+   "role": "analogy",
+   "summary": "Introduces researcher Chris Olah's warning that extracted features represent less than 1% of what models know, comparing the unextracted majority to dark matter and feature extraction to a telescope.",
+   "technique": "Uses a cosmic metaphor from a domain pioneer to frame the scale of the unsolved mystery."
+  },
+  {
+   "start": "02:05",
+   "role": "question",
+   "summary": "Fires off a rapid series of five foundational questions asking why models are opaque, why a second model is needed to read the first, and why we cannot just scale up extraction.",
+   "technique": "Stacks cascading 'why' questions to serve as the structural roadmap for the rest of the video."
+  },
+  {
+   "start": "02:32",
+   "role": "mechanism",
+   "summary": "Traces a six-word prompt about Wikipedia's reliability through Google's Gemma 2B model, explaining token embeddings, attention and MLP blocks, the 26-layer residual stream, and final next-token probabilities.",
+   "technique": "Grounds abstract matrix math in a single, concrete six-word test sentence with exact matrix dimensions."
+  },
+  {
+   "start": "05:32",
+   "role": "complication",
+   "summary": "Shows that sampling lower-probability tokens yields wildly different opinions on Wikipedia, and that instruction tuning merely nudges probabilities toward diplomatic answers without giving engineers direct control.",
+   "technique": "Contrasts surface-level behavioral alignment with true internal understanding to justify opening the black box."
+  },
+  {
+   "start": "07:09",
+   "role": "sponsor",
+   "summary": "Presents a personal sponsorship message for the data-broker removal service Incogni, linking it to the need for uninterrupted coding focus.",
+   "technique": "Bridges from the technical labor of building the video's demo to a personal productivity pain point."
+  },
+  {
+   "start": "09:14",
+   "role": "demonstration",
+   "summary": "Reshapes the 2,304-number residual stream vector into a 48x48 pixel grid and decodes it at intermediate layers, discovering that skepticism about Wikipedia first emerges around layer 21.",
+   "technique": "Converts a high-dimensional vector into a 2D visual fingerprint so the viewer can watch predictions evolve layer by layer."
+  },
+  {
+   "start": "12:14",
+   "role": "misconception",
+   "summary": "Identifies spiked neurons in layer 21 and clamps neuron 1393 to steer the model from trust to doubt, making it look like a dedicated 'skepticism neuron' has been found.",
+   "technique": "Sets up a false victory through a successful causal intervention, leading the viewer into an intuitive trap."
+  },
+  {
+   "start": "13:51",
+   "role": "complication",
+   "summary": "Searches 100,000 text snippets for what maximally activates neuron 1393 and finds it fires on capital letters and acronyms rather than doubt, introducing the hurdle of polysemanticity.",
+   "technique": "Pulls the rug on the previous experiment by cross-checking causal steering against dataset-wide activations."
+  },
+  {
+   "start": "14:58",
+   "role": "intuition",
+   "summary": "Introduces Anthropic's superposition hypothesis—that models pack more concepts than neurons by encoding ideas as combinations of neurons—and notes that forcing single neurons to fire during training fails to stop it.",
+   "technique": "Answers the 'why not just train interpretable models?' question from the intro by citing a failed experiment."
+  },
+  {
+   "start": "16:08",
+   "role": "mechanism",
+   "summary": "Explains how a sparse autoencoder maps 2,304 neuron outputs into a much wider space of 16,384 candidate concepts, forces most to zero, and learns weights by reconstructing the original layer output.",
+   "technique": "Walks through the linear algebra step-by-step using the exact dimensions of the running Gemma example."
+  },
+  {
+   "start": "19:16",
+   "role": "payoff",
+   "summary": "Applies Google DeepMind's Gemma Scope autoencoder and Neuronpedia to layer 21, isolating feature 8249 as a true 'questioning/uncertainty' concept and clamping it to steer Gemma into skeptical rambling.",
+   "technique": "Re-runs the failed single-neuron steering experiment with a sparse feature to deliver a clean, validated payoff."
+  },
+  {
+   "start": "21:33",
+   "role": "generalization",
+   "summary": "Zooms out to frontier models like Claude 3 Sonnet and GPT-4, showing multimodal features like the Golden Gate Bridge while noting that even 16 million extracted features miss granular facts like street intersections.",
+   "technique": "Scales from the local 2B toy example to flagship industry models before re-introducing the 'dark matter' ceiling."
+  },
+  {
+   "start": "22:45",
+   "role": "outro",
+   "summary": "Outlines three roadblocks to scaling sparse autoencoders—prohibitive compute for rare features, cross-layer superposition requiring sparse crosscoders, and feature splitting—ending on whether AI capabilities will outrun comprehension.",
+   "technique": "Closes by answering the final unanswered question from the intro and leaving the field's future as an open tension."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why can't we just train language models to be understandable from the start? (Planted at 02:15, paid off at 15:23 when explaining that Anthropic forced models to activate only one neuron at a time and still got polysemanticity.)",
+  "Where inside Gemma's 2 billion parameters and 26 layers does it decide whether Wikipedia is reliable? (Planted at 06:42, partially paid off at 11:55 in layer 21, complicated at 13:51, and fully resolved at 20:20 with feature 8249.)",
+  "Has neuron 1393 in layer 21 actually learned the concept of doubt or skepticism? (Planted at 13:45 after clamping it works, immediately subverted at 14:05 when dataset search reveals it responds to capital letters.)",
+  "Why have we only extracted less than 1% of model features, and why can't we simply scale up sparse autoencoders? (Planted at 01:30 and 02:23, paid off at 22:15 and 22:45 via San Francisco street intersections, rare feature compute costs, cross-layer superposition, and feature splitting.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Unextracted concepts inside a large language model and the sparse autoencoders used to find them",
+   "analogy": "Cosmological dark matter and progressively stronger telescopes peering at bright stars",
+   "how_it_is_used": "Introduced in the opening hook (attributed to Chris Olah) to give the video its title and overarching frame, then brought back in the final act to explain why rare concepts may only ever be observable indirectly."
+  },
+  {
+   "concept": "A 2,304-dimensional embedding or 16,384-dimensional feature vector",
+   "analogy": "A 2D grayscale image grid (48x48 or 128x128 pixels) where pixel brightness represents numerical value",
+   "how_it_is_used": "Introduced mid-video as a practical visual scaffold so viewers can literally see dense neuron activations versus sparse feature activations."
+  }
+ ],
+ "misconceptions": [
+  "An AI assistant's polite or honest behavior means we control its internal truthfulness (confronted in the hook by badgering ChatGPT to admit it didn't forget a phrase, and at 06:00 by showing instruction tuning merely shifts token probabilities).",
+  "Early layers of a transformer aren't doing anything if decoding the residual stream just repeats the last input word (addressed at 11:36 by clarifying that we are only looking at the last row of the matrix and changes haven't yet crossed the threshold to flip the top prediction).",
+  "A single neuron that steers a behavior when clamped is dedicated to that single concept (set up deliberately at 12:45 by steering doubt with neuron 1393, then dismantled at 13:51 by showing the neuron maximally fires on capital letters and acronyms).",
+  "We can eliminate polysemanticity by changing the architecture to force only one neuron to fire at a time (confronted at 15:23 by citing Anthropic's 2023 experiment showing models still pack multiple concepts into single neurons)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Question cascade roadmap",
+   "how": "After the hook, the narrator asks five consecutive 'why' questions in twenty seconds, explicitly laying out every conceptual hurdle the next twenty minutes will resolve."
+  },
+  {
+   "move": "Single prompt spine",
+   "how": "Uses one six-word prompt ('The reliability of Wikipedia is very') as the test specimen for every technical stage: tokenization, residual stream decoding, neuron clamping, polysemanticity failure, and sparse autoencoder steering."
+  },
+  {
+   "move": "False summit experiment",
+   "how": "Performs a naive experiment (clamping neuron 1393) that appears to succeed, asks 'so have we found a specific neuron that controls trust?', and immediately performs a second test that breaks the hypothesis."
+  },
+  {
+   "move": "Unscaled-to-extreme parameter test",
+   "how": "When testing feature 8249, first clamps it to a reasonable value (100) to show coherent skeptical steering, then cranks it to an extreme value (500) until the model degenerates into babbling variants of the word 'question'."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly collaborative first-person plural ('let's follow', 'we can take', 'we've reached'), shifting to first-person singular ('I') only during the sponsor read.",
+  "tone": "Curious, methodical, lucid, and understatedly enthusiastic.",
+  "sentence_style": "Medium-to-long explanatory sentences with precise numerical clauses, punctuated by pivotal rhetorical questions that transition between beats.",
+  "humor": "Light and dry, arising from the AI's quirks (such as a single-layer model predicting 'very very very' or an over-clamped model babbling the word 'question').",
+  "signature_habits": [
+   "Opening new sections with 'Let's...' to invite the viewer into a hands-on experiment ('Let's follow the path...', 'Let's visualize...').",
+   "Starting sentences with 'Interestingly,' or 'Remarkably,' to signal a non-obvious empirical result.",
+   "Stating exact matrix and vector dimensions aloud ('6 by 2304', '16,384') every time a tensor changes shape rather than glossing over the math.",
+   "Using 'Now, note that...' to insert crucial technical caveats that prevent viewer misunderstandings."
+  ]
+ },
+ "visual_dependence": "High; the narration frequently hands off to custom animations and data plots using deictic cues ('looks like this', 'we see large values at the indices of...') while tracking reshaped 48x48 pixel grids, probability rankings, and Neuronpedia dashboards.",
+ "numbers_and_evidence": "Highly concrete and quantitative: cites exact matrix dimensions (6x2304, 2304x16384), token probabilities to two decimal places (20.21%, 11.16%), specific layer and neuron indices (layer 21, neuron 1393, feature 8249), clamping constants (-160, +100, +500), dataset sample sizes (100,000 examples from The Pile), and named research milestones from Anthropic, Google DeepMind (Gemma Scope), OpenAI, and Chris Olah.",
+ "ending": {
+  "type": "open_question",
+  "description": "Summarizes the three frontier obstacles facing sparse autoencoders and wonders aloud how far mechanistic interpretability can be pushed and whether AI capabilities will continue to outrun our ability to understand them."
+ },
+ "transferable_lessons": [
+  "Anchor an entire technical walkthrough to a single, subtly contentious test input (like 'The reliability of Wikipedia is very') so the viewer doesn't have to re-learn the setup at each new stage of complexity.",
+  "Let the viewer experience a 'false summit' by testing a naive hypothesis that appears to work in one direction, then applying a second validation test that breaks it—making the actual solution feel earned.",
+  "Turn high-dimensional arrays into 2D pixel grids so viewers can visually compare dense versus sparse representations without reading tables of numbers.",
+  "Plant a cluster of rapid-fire 'why' questions right after the hook, including obvious counter-proposals ('why not just train it to be simple?'), and systematically answer each one later in the script.",
+  "Demonstrate causal control not just by nudging a parameter into a realistic range, but by pushing it to an absurd extreme so the breakdown in behavior proves the parameter's exact role."
+ ],
+ "weaknesses": [
+  "Reading multi-digit matrix dimensions and 4-digit neuron/feature IDs aloud ('2304 by 16,384', 'features 7344, 8353, and 8249') creates dense patches of audio that rely heavily on the visuals to remain digestible.",
+  "After the two-minute sponsor read, the script spends nearly a minute re-explaining the 6x2304 matrix and residual stream mechanics that were already covered in detail before the break."
+ ],
+ "key_lines": [
+  "how would you know if a large language model was lying",
+  "we've reached our first big hurdle in interpreting Gemma",
+  "large language models appear to know far more Concepts"
+ ]
+}

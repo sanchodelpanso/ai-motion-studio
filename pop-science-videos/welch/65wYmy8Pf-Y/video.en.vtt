@@ -1,0 +1,110 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:05.800
+We left off with Bombelli's discovery that if he allowed the square root of -1 to be its own number,
+
+00:00:05.819 --> 00:00:09.279
+he could solve problems that have been stomping mathematicians for decades.
+
+00:00:09.280 --> 00:00:15.059
+Despite the usefulness of his discovery, Bombelli and other mathematicians generally regarded it as a hack.
+
+00:00:15.059 --> 00:00:19.019
+After all, what could it possibly mean to take the square root of a negative number?
+
+00:00:19.020 --> 00:00:24.700
+Just like our friends 0 and negative numbers before, the square root of -1 was generally regarded with suspicion,
+
+00:00:24.700 --> 00:00:28.619
+because it didn't correspond to anything people could think of in the real world.
+
+00:00:28.619 --> 00:00:34.459
+For this reason, the square root of minus 1 was given the terrible names "imaginary" or "impossible."
+
+00:00:34.460 --> 00:00:41.820
+A century or so later, Euler or begin using the simple 'i' to indicate the square root of negative 1, making the algebra less clunky.
+
+00:00:41.820 --> 00:00:45.840
+Unfortunately, the name imaginary stuck around, and that's still we call these numbers today.
+
+00:00:45.840 --> 00:00:51.260
+In response, everything on the original number line gets the name "real."
+
+00:00:51.260 --> 00:00:57.320
+When we put together a real and imaginary number, we obtain what we today call a complex number.
+
+00:00:57.329 --> 00:01:04.640
+What is remarkable about this time period is that although imaginary and complex numbers were used in calculations and derivations,
+
+00:01:04.640 --> 00:01:10.540
+the deeper meaning behind these numbers left undiscovered for over 200 years after Bombelli's death.
+
+00:01:10.540 --> 00:01:15.440
+Before we dive into this deeper meaning, let's think about 'i' algebraically for a moment.
+
+00:01:15.440 --> 00:01:19.960
+If we raise 'i' to higher and higher powers, it doesn't get bigger as other numbers would.
+
+00:01:19.980 --> 00:01:30.380
+We know i^2 is negative 1 from the definition, and if we keep multiplying i by itself, we see a pattern that repeats every four multiplications, over and over and over and over.
+
+00:01:30.390 --> 00:01:33.260
+Hold onto that fact for 90 seconds!
+
+00:01:33.260 --> 00:01:41.939
+Let's return to our friend the number line.  Remember that all the numbers we know about show up here except imaginary numbers.  They are nowhere to be found.
+
+00:01:41.939 --> 00:01:47.959
+If we think back to our original problem with the roots of negative numbers, we can visualize this using the number line.
+
+00:01:47.960 --> 00:01:54.060
+Remember the issue we had was finding a number that when multiplied by itself would yield a negative.
+
+00:01:54.060 --> 00:01:58.600
+To see this more clearly, we'll use arrows instead of dots to indicate numbers.
+
+00:01:58.600 --> 00:02:04.540
+Multiplying a positive by itself maintains direction on the
+number line. It stays positive.
+
+00:02:04.540 --> 00:02:09.640
+If we multiply by a negative, we flip directions, or rotate 180°.
+
+00:02:09.650 --> 00:02:22.480
+Squaring a negative lands us in the positive numbers because we start on the left side with our first negative and rotate 180° when we multiply by the second negative, so there's no way to land on negative number when squaring.
+
+00:02:22.480 --> 00:02:33.620
+A positive square results in a positive, and a negative square requires starting in the negative territory, and when we multiply by the other negative, we arrive back in the positive numbers.
+
+00:02:33.620 --> 00:02:43.220
+So what we need is something in the middle; a number that when we multiply by it only rotates 90°, not 180° as negatives do.
+
+00:02:43.220 --> 00:02:59.180
+This is exactly what imaginary numbers do. i^2 is negative 1, meaning that the first i puts us 90° from the positive real numbers, and multiplying by i rotates 90° further, exactly where we wanted to be; firmly in negative number territory.
+
+00:02:59.180 --> 00:03:13.280
+Back to that fact you were hanging on to. Since multiplying by i corresponds to one 90° rotation, if we place our imaginary axis at a right angle to our number line, our algebra will perfectly fit with our geometry.
+
+00:03:13.280 --> 00:03:23.820
+If we start with the real number 1 and multiply by i, algebraically we get i, which geometrically corresponds to a 90° rotation from 1 to i.
+
+00:03:23.820 --> 00:03:32.120
+Multiplying by i again results in i^2, which by definition is minus 1, and again matches a 90° rotation from i.
+
+00:03:32.120 --> 00:03:41.720
+As we keep raising i to higher and higher powers, we keep rotating around with our values repeating every 4th power, just as they did algebraically.
+
+00:03:41.720 --> 00:03:50.660
+So the big insight here is that imaginary numbers do not exist apart from the real numbers, but right on top of them; hiding in a perpendicular dimension.
+
+00:03:50.660 --> 00:04:03.200
+This is the deeper meaning behind imaginary numbers. They aren't just some random extra number or hack, they are the natural extension of our number system from one dimension to two; numbers are two-dimensional.
+
+00:04:03.200 --> 00:04:14.920
+And what's even more remarkable is that if we accept this, that numbers have a hidden dimension, we end up not only with a more complete mathematics, but with incredibly powerful tools for science and engineering.
+
+00:04:14.920 --> 00:04:18.740
+Next time, we'll show how and why thinking about numbers this way is useful.
+

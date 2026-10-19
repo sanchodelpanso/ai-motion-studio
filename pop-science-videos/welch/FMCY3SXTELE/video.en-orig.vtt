@@ -1,0 +1,2920 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.120 --> 00:00:01.949 align:start position:0%
+ 
+last<00:00:00.359><c> time</c><00:00:00.599><c> we</c><00:00:00.719><c> found</c><00:00:00.919><c> the</c><00:00:01.160><c> last</c><00:00:01.480><c> piece</c><00:00:01.680><c> of</c><00:00:01.800><c> our</c>
+
+00:00:01.949 --> 00:00:01.959 align:start position:0%
+last time we found the last piece of our
+ 
+
+00:00:01.959 --> 00:00:04.150 align:start position:0%
+last time we found the last piece of our
+decision<00:00:02.280><c> tree</c><00:00:02.600><c> puzzle</c><00:00:03.600><c> in</c><00:00:03.719><c> order</c><00:00:03.959><c> to</c>
+
+00:00:04.150 --> 00:00:04.160 align:start position:0%
+decision tree puzzle in order to
+ 
+
+00:00:04.160 --> 00:00:05.630 align:start position:0%
+decision tree puzzle in order to
+identify<00:00:04.680><c> promising</c><00:00:05.120><c> splits</c><00:00:05.480><c> and</c>
+
+00:00:05.630 --> 00:00:05.640 align:start position:0%
+identify promising splits and
+ 
+
+00:00:05.640 --> 00:00:07.710 align:start position:0%
+identify promising splits and
+successfully<00:00:06.080><c> grow</c><00:00:06.319><c> our</c><00:00:06.480><c> tree</c><00:00:07.040><c> our</c><00:00:07.240><c> impurity</c>
+
+00:00:07.710 --> 00:00:07.720 align:start position:0%
+successfully grow our tree our impurity
+ 
+
+00:00:07.720 --> 00:00:09.910 align:start position:0%
+successfully grow our tree our impurity
+heuristic<00:00:08.440><c> must</c><00:00:08.760><c> be</c>
+
+00:00:09.910 --> 00:00:09.920 align:start position:0%
+heuristic must be
+ 
+
+00:00:09.920 --> 00:00:12.030 align:start position:0%
+heuristic must be
+concave<00:00:10.920><c> now</c><00:00:11.080><c> that</c><00:00:11.200><c> we</c><00:00:11.320><c> have</c><00:00:11.440><c> a</c><00:00:11.559><c> good</c><00:00:11.719><c> idea</c><00:00:11.960><c> of</c>
+
+00:00:12.030 --> 00:00:12.040 align:start position:0%
+concave now that we have a good idea of
+ 
+
+00:00:12.040 --> 00:00:13.549 align:start position:0%
+concave now that we have a good idea of
+what<00:00:12.160><c> makes</c><00:00:12.320><c> a</c><00:00:12.440><c> good</c><00:00:12.559><c> impurity</c><00:00:13.040><c> function</c>
+
+00:00:13.549 --> 00:00:13.559 align:start position:0%
+what makes a good impurity function
+ 
+
+00:00:13.559 --> 00:00:15.269 align:start position:0%
+what makes a good impurity function
+let's<00:00:13.799><c> pick</c>
+
+00:00:15.269 --> 00:00:15.279 align:start position:0%
+let's pick
+ 
+
+00:00:15.279 --> 00:00:17.830 align:start position:0%
+let's pick
+one<00:00:16.279><c> we</c><00:00:16.440><c> decided</c><00:00:16.920><c> last</c><00:00:17.160><c> time</c><00:00:17.320><c> that</c><00:00:17.439><c> we</c><00:00:17.600><c> still</c>
+
+00:00:17.830 --> 00:00:17.840 align:start position:0%
+one we decided last time that we still
+ 
+
+00:00:17.840 --> 00:00:19.550 align:start position:0%
+one we decided last time that we still
+wanted<00:00:18.119><c> our</c><00:00:18.279><c> impurity</c><00:00:18.720><c> function</c><00:00:19.039><c> to</c><00:00:19.199><c> equal</c>
+
+00:00:19.550 --> 00:00:19.560 align:start position:0%
+wanted our impurity function to equal
+ 
+
+00:00:19.560 --> 00:00:22.070 align:start position:0%
+wanted our impurity function to equal
+zero<00:00:19.880><c> for</c><00:00:20.119><c> completely</c><00:00:20.600><c> pure</c><00:00:20.880><c> nodes</c><00:00:21.800><c> that</c><00:00:21.920><c> is</c>
+
+00:00:22.070 --> 00:00:22.080 align:start position:0%
+zero for completely pure nodes that is
+ 
+
+00:00:22.080 --> 00:00:23.710 align:start position:0%
+zero for completely pure nodes that is
+when<00:00:22.240><c> P</c><00:00:22.480><c> our</c><00:00:22.760><c> positive</c><00:00:23.119><c> class</c><00:00:23.400><c> fraction</c>
+
+00:00:23.710 --> 00:00:23.720 align:start position:0%
+when P our positive class fraction
+ 
+
+00:00:23.720 --> 00:00:26.310 align:start position:0%
+when P our positive class fraction
+equals<00:00:24.119><c> 0</c><00:00:24.400><c> or</c><00:00:24.599><c> 1</c><00:00:25.439><c> and</c><00:00:25.560><c> that</c><00:00:25.680><c> our</c><00:00:25.840><c> impurity</c>
+
+00:00:26.310 --> 00:00:26.320 align:start position:0%
+equals 0 or 1 and that our impurity
+ 
+
+00:00:26.320 --> 00:00:27.990 align:start position:0%
+equals 0 or 1 and that our impurity
+function<00:00:26.640><c> should</c><00:00:26.800><c> reach</c><00:00:27.000><c> a</c><00:00:27.199><c> maximum</c><00:00:27.599><c> when</c><00:00:27.760><c> P</c>
+
+00:00:27.990 --> 00:00:28.000 align:start position:0%
+function should reach a maximum when P
+ 
+
+00:00:28.000 --> 00:00:28.950 align:start position:0%
+function should reach a maximum when P
+equal
+
+00:00:28.950 --> 00:00:28.960 align:start position:0%
+equal
+ 
+
+00:00:28.960 --> 00:00:31.109 align:start position:0%
+equal
+1/2<00:00:30.000><c> the</c><00:00:30.080><c> simplest</c><00:00:30.439><c> function</c><00:00:30.720><c> many</c><00:00:30.920><c> of</c><00:00:31.039><c> us</c>
+
+00:00:31.109 --> 00:00:31.119 align:start position:0%
+1/2 the simplest function many of us
+ 
+
+00:00:31.119 --> 00:00:32.269 align:start position:0%
+1/2 the simplest function many of us
+learn<00:00:31.359><c> in</c><00:00:31.480><c> school</c><00:00:31.720><c> that</c><00:00:31.840><c> fits</c><00:00:32.119><c> this</c>
+
+00:00:32.269 --> 00:00:32.279 align:start position:0%
+learn in school that fits this
+ 
+
+00:00:32.279 --> 00:00:34.670 align:start position:0%
+learn in school that fits this
+description<00:00:32.759><c> is</c><00:00:32.880><c> an</c><00:00:33.079><c> upside</c><00:00:33.600><c> down</c>
+
+00:00:34.670 --> 00:00:34.680 align:start position:0%
+description is an upside down
+ 
+
+00:00:34.680 --> 00:00:36.910 align:start position:0%
+description is an upside down
+Parabola<00:00:35.680><c> one</c><00:00:35.920><c> Parabola</c><00:00:36.360><c> with</c><00:00:36.440><c> the</c><00:00:36.520><c> roots</c><00:00:36.760><c> we</c>
+
+00:00:36.910 --> 00:00:36.920 align:start position:0%
+Parabola one Parabola with the roots we
+ 
+
+00:00:36.920 --> 00:00:40.310 align:start position:0%
+Parabola one Parabola with the roots we
+need<00:00:37.120><c> at</c><00:00:37.320><c> 0</c><00:00:37.640><c> and</c><00:00:37.800><c> one</c><00:00:38.160><c> is</c><00:00:38.399><c> p</c><00:00:38.600><c> *</c><00:00:39.000><c> P</c><00:00:39.160><c> minus</c><00:00:39.480><c> 1</c><00:00:40.200><c> and</c>
+
+00:00:40.310 --> 00:00:40.320 align:start position:0%
+need at 0 and one is p * P minus 1 and
+ 
+
+00:00:40.320 --> 00:00:41.910 align:start position:0%
+need at 0 and one is p * P minus 1 and
+to<00:00:40.440><c> make</c><00:00:40.559><c> it</c><00:00:40.719><c> upside</c><00:00:41.079><c> down</c><00:00:41.320><c> we</c><00:00:41.399><c> can</c><00:00:41.520><c> just</c><00:00:41.640><c> add</c><00:00:41.800><c> a</c>
+
+00:00:41.910 --> 00:00:41.920 align:start position:0%
+to make it upside down we can just add a
+ 
+
+00:00:41.920 --> 00:00:43.590 align:start position:0%
+to make it upside down we can just add a
+negative<00:00:42.280><c> sign</c><00:00:42.480><c> out</c>
+
+00:00:43.590 --> 00:00:43.600 align:start position:0%
+negative sign out
+ 
+
+00:00:43.600 --> 00:00:46.069 align:start position:0%
+negative sign out
+front<00:00:44.600><c> this</c><00:00:44.719><c> is</c><00:00:44.840><c> not</c><00:00:45.000><c> an</c><00:00:45.200><c> exotic</c><00:00:45.559><c> or</c><00:00:45.680><c> exciting</c>
+
+00:00:46.069 --> 00:00:46.079 align:start position:0%
+front this is not an exotic or exciting
+ 
+
+00:00:46.079 --> 00:00:47.790 align:start position:0%
+front this is not an exotic or exciting
+impurity<00:00:46.600><c> function</c><00:00:47.000><c> but</c><00:00:47.120><c> it</c><00:00:47.239><c> does</c><00:00:47.440><c> meet</c><00:00:47.680><c> all</c>
+
+00:00:47.790 --> 00:00:47.800 align:start position:0%
+impurity function but it does meet all
+ 
+
+00:00:47.800 --> 00:00:50.029 align:start position:0%
+impurity function but it does meet all
+of<00:00:47.920><c> our</c><00:00:48.440><c> requirements</c><00:00:49.440><c> we</c><00:00:49.559><c> can</c><00:00:49.680><c> make</c><00:00:49.800><c> it</c><00:00:49.920><c> a</c>
+
+00:00:50.029 --> 00:00:50.039 align:start position:0%
+of our requirements we can make it a
+ 
+
+00:00:50.039 --> 00:00:51.590 align:start position:0%
+of our requirements we can make it a
+little<00:00:50.239><c> more</c><00:00:50.440><c> interesting</c><00:00:51.000><c> by</c><00:00:51.120><c> Distributing</c>
+
+00:00:51.590 --> 00:00:51.600 align:start position:0%
+little more interesting by Distributing
+ 
+
+00:00:51.600 --> 00:00:53.950 align:start position:0%
+little more interesting by Distributing
+the<00:00:51.760><c> minus</c><00:00:52.079><c> sign</c><00:00:52.280><c> to</c><00:00:52.440><c> our</c><00:00:52.640><c> P</c><00:00:52.840><c> minus1</c><00:00:53.399><c> term</c><00:00:53.760><c> and</c>
+
+00:00:53.950 --> 00:00:53.960 align:start position:0%
+the minus sign to our P minus1 term and
+ 
+
+00:00:53.960 --> 00:00:56.189 align:start position:0%
+the minus sign to our P minus1 term and
+multiplying<00:00:54.559><c> by</c><00:00:54.719><c> two</c><00:00:55.239><c> to</c><00:00:55.399><c> make</c><00:00:55.559><c> our</c><00:00:55.760><c> Parabola</c>
+
+00:00:56.189 --> 00:00:56.199 align:start position:0%
+multiplying by two to make our Parabola
+ 
+
+00:00:56.199 --> 00:00:57.950 align:start position:0%
+multiplying by two to make our Parabola
+reach<00:00:56.480><c> the</c><00:00:56.600><c> same</c><00:00:56.879><c> maximum</c><00:00:57.359><c> value</c><00:00:57.719><c> as</c><00:00:57.800><c> our</c>
+
+00:00:57.950 --> 00:00:57.960 align:start position:0%
+reach the same maximum value as our
+ 
+
+00:00:57.960 --> 00:01:00.869 align:start position:0%
+reach the same maximum value as our
+unsuccessful<00:00:58.640><c> linear</c><00:00:59.039><c> impurity</c><00:00:59.519><c> function</c>
+
+00:01:00.869 --> 00:01:00.879 align:start position:0%
+unsuccessful linear impurity function
+ 
+
+00:01:00.879 --> 00:01:02.590 align:start position:0%
+unsuccessful linear impurity function
+the<00:01:01.039><c> resulting</c><00:01:01.519><c> function</c><00:01:01.879><c> turns</c><00:01:02.160><c> out</c><00:01:02.280><c> to</c><00:01:02.399><c> be</c>
+
+00:01:02.590 --> 00:01:02.600 align:start position:0%
+the resulting function turns out to be
+ 
+
+00:01:02.600 --> 00:01:04.469 align:start position:0%
+the resulting function turns out to be
+the<00:01:02.719><c> impurity</c><00:01:03.280><c> heuristic</c><00:01:03.760><c> of</c><00:01:03.920><c> choice</c><00:01:04.280><c> among</c>
+
+00:01:04.469 --> 00:01:04.479 align:start position:0%
+the impurity heuristic of choice among
+ 
+
+00:01:04.479 --> 00:01:07.030 align:start position:0%
+the impurity heuristic of choice among
+our<00:01:04.720><c> statistics</c><00:01:05.479><c> researchers</c><00:01:06.479><c> and</c><00:01:06.640><c> has</c><00:01:06.840><c> even</c>
+
+00:01:07.030 --> 00:01:07.040 align:start position:0%
+our statistics researchers and has even
+ 
+
+00:01:07.040 --> 00:01:10.230 align:start position:0%
+our statistics researchers and has even
+been<00:01:07.200><c> given</c><00:01:07.439><c> a</c><00:01:07.560><c> special</c><00:01:07.799><c> name</c><00:01:08.560><c> the</c><00:01:08.720><c> genie</c>
+
+00:01:10.230 --> 00:01:10.240 align:start position:0%
+been given a special name the genie
+ 
+
+00:01:10.240 --> 00:01:12.630 align:start position:0%
+been given a special name the genie
+impurity<00:01:11.240><c> one</c><00:01:11.479><c> interesting</c><00:01:12.000><c> interpretation</c>
+
+00:01:12.630 --> 00:01:12.640 align:start position:0%
+impurity one interesting interpretation
+ 
+
+00:01:12.640 --> 00:01:14.550 align:start position:0%
+impurity one interesting interpretation
+of<00:01:12.759><c> the</c><00:01:12.880><c> genie</c><00:01:13.280><c> impurity</c><00:01:14.000><c> is</c><00:01:14.119><c> as</c><00:01:14.320><c> the</c>
+
+00:01:14.550 --> 00:01:14.560 align:start position:0%
+of the genie impurity is as the
+ 
+
+00:01:14.560 --> 00:01:17.030 align:start position:0%
+of the genie impurity is as the
+misclassification<00:01:15.560><c> error</c><00:01:15.960><c> rate</c><00:01:16.520><c> If</c><00:01:16.720><c> instead</c>
+
+00:01:17.030 --> 00:01:17.040 align:start position:0%
+misclassification error rate If instead
+ 
+
+00:01:17.040 --> 00:01:18.789 align:start position:0%
+misclassification error rate If instead
+of<00:01:17.200><c> assigning</c><00:01:17.640><c> majority</c><00:01:18.080><c> labels</c><00:01:18.439><c> to</c><00:01:18.600><c> each</c>
+
+00:01:18.789 --> 00:01:18.799 align:start position:0%
+of assigning majority labels to each
+ 
+
+00:01:18.799 --> 00:01:21.230 align:start position:0%
+of assigning majority labels to each
+node<00:01:19.400><c> we</c><00:01:19.560><c> had</c><00:01:19.720><c> instead</c><00:01:20.040><c> assign</c><00:01:20.520><c> probabilities</c>
+
+00:01:21.230 --> 00:01:21.240 align:start position:0%
+node we had instead assign probabilities
+ 
+
+00:01:21.240 --> 00:01:25.429 align:start position:0%
+node we had instead assign probabilities
+to<00:01:21.400><c> each</c><00:01:21.600><c> node</c><00:01:21.880><c> based</c><00:01:22.119><c> on</c><00:01:22.360><c> class</c>
+
+00:01:25.429 --> 00:01:25.439 align:start position:0%
+ 
+ 
+
+00:01:25.439 --> 00:01:27.270 align:start position:0%
+ 
+frequencies<00:01:26.439><c> now</c><00:01:26.680><c> when</c><00:01:26.799><c> our</c><00:01:26.960><c> machine</c>
+
+00:01:27.270 --> 00:01:27.280 align:start position:0%
+frequencies now when our machine
+ 
+
+00:01:27.280 --> 00:01:29.149 align:start position:0%
+frequencies now when our machine
+learning<00:01:27.600><c> researcher</c><00:01:28.159><c> Ross</c><00:01:28.479><c> quinland</c><00:01:28.960><c> set</c>
+
+00:01:29.149 --> 00:01:29.159 align:start position:0%
+learning researcher Ross quinland set
+ 
+
+00:01:29.159 --> 00:01:30.550 align:start position:0%
+learning researcher Ross quinland set
+out<00:01:29.280><c> to</c><00:01:29.400><c> create</c><00:01:29.720><c> his</c><00:01:30.000><c> decision</c><00:01:30.320><c> tree</c>
+
+00:01:30.550 --> 00:01:30.560 align:start position:0%
+out to create his decision tree
+ 
+
+00:01:30.560 --> 00:01:33.030 align:start position:0%
+out to create his decision tree
+algorithm<00:01:31.000><c> in</c><00:01:31.119><c> the</c><00:01:31.200><c> late</c><00:01:31.520><c> 1970s</c><00:01:32.520><c> he</c><00:01:32.680><c> set</c><00:01:32.880><c> out</c>
+
+00:01:33.030 --> 00:01:33.040 align:start position:0%
+algorithm in the late 1970s he set out
+ 
+
+00:01:33.040 --> 00:01:35.670 align:start position:0%
+algorithm in the late 1970s he set out
+down<00:01:33.320><c> quite</c><00:01:33.520><c> a</c><00:01:33.640><c> different</c><00:01:34.240><c> path</c><00:01:35.240><c> borrowing</c>
+
+00:01:35.670 --> 00:01:35.680 align:start position:0%
+down quite a different path borrowing
+ 
+
+00:01:35.680 --> 00:01:37.389 align:start position:0%
+down quite a different path borrowing
+from<00:01:35.799><c> the</c><00:01:35.960><c> pervasive</c><00:01:36.399><c> field</c><00:01:36.640><c> of</c><00:01:36.799><c> information</c>
+
+00:01:37.389 --> 00:01:37.399 align:start position:0%
+from the pervasive field of information
+ 
+
+00:01:37.399 --> 00:01:39.310 align:start position:0%
+from the pervasive field of information
+Theory<00:01:38.119><c> quinland</c><00:01:38.520><c> chose</c><00:01:38.759><c> to</c><00:01:38.880><c> measure</c><00:01:39.159><c> the</c>
+
+00:01:39.310 --> 00:01:39.320 align:start position:0%
+Theory quinland chose to measure the
+ 
+
+00:01:39.320 --> 00:01:41.190 align:start position:0%
+Theory quinland chose to measure the
+information<00:01:39.920><c> gained</c><00:01:40.320><c> by</c><00:01:40.479><c> each</c><00:01:40.799><c> possible</c>
+
+00:01:41.190 --> 00:01:41.200 align:start position:0%
+information gained by each possible
+ 
+
+00:01:41.200 --> 00:01:43.030 align:start position:0%
+information gained by each possible
+split<00:01:41.799><c> and</c><00:01:41.960><c> choose</c><00:01:42.280><c> the</c><00:01:42.439><c> split</c><00:01:42.720><c> with</c><00:01:42.840><c> the</c>
+
+00:01:43.030 --> 00:01:43.040 align:start position:0%
+split and choose the split with the
+ 
+
+00:01:43.040 --> 00:01:44.749 align:start position:0%
+split and choose the split with the
+greatest
+
+00:01:44.749 --> 00:01:44.759 align:start position:0%
+greatest
+ 
+
+00:01:44.759 --> 00:01:47.910 align:start position:0%
+greatest
+gain<00:01:45.759><c> now</c><00:01:46.040><c> we</c><00:01:46.159><c> must</c><00:01:46.399><c> be</c><00:01:46.600><c> careful</c><00:01:47.040><c> here</c><00:01:47.680><c> like</c>
+
+00:01:47.910 --> 00:01:47.920 align:start position:0%
+gain now we must be careful here like
+ 
+
+00:01:47.920 --> 00:01:49.590 align:start position:0%
+gain now we must be careful here like
+most<00:01:48.200><c> scientific</c><00:01:48.719><c> terms</c><00:01:49.159><c> the</c><00:01:49.280><c> word</c>
+
+00:01:49.590 --> 00:01:49.600 align:start position:0%
+most scientific terms the word
+ 
+
+00:01:49.600 --> 00:01:51.469 align:start position:0%
+most scientific terms the word
+information<00:01:50.360><c> used</c><00:01:50.640><c> in</c><00:01:50.759><c> the</c><00:01:50.960><c> context</c><00:01:51.320><c> of</c>
+
+00:01:51.469 --> 00:01:51.479 align:start position:0%
+information used in the context of
+ 
+
+00:01:51.479 --> 00:01:53.510 align:start position:0%
+information used in the context of
+information<00:01:52.040><c> theory</c><00:01:52.719><c> has</c><00:01:52.840><c> a</c><00:01:53.000><c> narrow</c><00:01:53.360><c> and</c>
+
+00:01:53.510 --> 00:01:53.520 align:start position:0%
+information theory has a narrow and
+ 
+
+00:01:53.520 --> 00:01:55.270 align:start position:0%
+information theory has a narrow and
+Technical<00:01:54.040><c> definition</c><00:01:54.759><c> that</c><00:01:54.840><c> is</c><00:01:55.000><c> only</c>
+
+00:01:55.270 --> 00:01:55.280 align:start position:0%
+Technical definition that is only
+ 
+
+00:01:55.280 --> 00:01:57.149 align:start position:0%
+Technical definition that is only
+marginally<00:01:55.880><c> related</c><00:01:56.240><c> to</c><00:01:56.399><c> the</c><00:01:56.520><c> way</c><00:01:56.680><c> you</c><00:01:56.799><c> or</c><00:01:57.000><c> I</c>
+
+00:01:57.149 --> 00:01:57.159 align:start position:0%
+marginally related to the way you or I
+ 
+
+00:01:57.159 --> 00:01:59.910 align:start position:0%
+marginally related to the way you or I
+may<00:01:57.320><c> use</c><00:01:57.479><c> the</c><00:01:57.560><c> word</c><00:01:57.759><c> in</c><00:01:58.360><c> conversation</c><00:01:59.360><c> and</c><00:01:59.560><c> as</c>
+
+00:01:59.910 --> 00:01:59.920 align:start position:0%
+may use the word in conversation and as
+ 
+
+00:01:59.920 --> 00:02:01.469 align:start position:0%
+may use the word in conversation and as
+Claud<00:02:00.119><c> Shannon</c><00:02:00.520><c> the</c><00:02:00.640><c> father</c><00:02:00.880><c> of</c><00:02:01.039><c> information</c>
+
+00:02:01.469 --> 00:02:01.479 align:start position:0%
+Claud Shannon the father of information
+ 
+
+00:02:01.479 --> 00:02:04.230 align:start position:0%
+Claud Shannon the father of information
+Theory<00:02:01.840><c> himself</c><00:02:02.320><c> pointed</c><00:02:02.640><c> out</c><00:02:02.759><c> in</c><00:02:03.240><c> 1956</c>
+
+00:02:04.230 --> 00:02:04.240 align:start position:0%
+Theory himself pointed out in 1956
+ 
+
+00:02:04.240 --> 00:02:06.350 align:start position:0%
+Theory himself pointed out in 1956
+information<00:02:04.799><c> theory</c><00:02:05.119><c> is</c><00:02:05.200><c> a</c><00:02:05.320><c> tool</c><00:02:05.719><c> primarily</c>
+
+00:02:06.350 --> 00:02:06.360 align:start position:0%
+information theory is a tool primarily
+ 
+
+00:02:06.360 --> 00:02:08.270 align:start position:0%
+information theory is a tool primarily
+designed<00:02:06.799><c> by</c><00:02:07.000><c> and</c><00:02:07.200><c> for</c><00:02:07.520><c> communications</c>
+
+00:02:08.270 --> 00:02:08.280 align:start position:0%
+designed by and for communications
+ 
+
+00:02:08.280 --> 00:02:10.469 align:start position:0%
+designed by and for communications
+engineers<00:02:09.200><c> and</c><00:02:09.319><c> we</c><00:02:09.440><c> must</c><00:02:09.640><c> use</c><00:02:09.959><c> caution</c><00:02:10.319><c> when</c>
+
+00:02:10.469 --> 00:02:10.479 align:start position:0%
+engineers and we must use caution when
+ 
+
+00:02:10.479 --> 00:02:12.670 align:start position:0%
+engineers and we must use caution when
+applying<00:02:10.879><c> information</c><00:02:11.360><c> Theory</c><00:02:11.640><c> to</c><00:02:11.840><c> other</c>
+
+00:02:12.670 --> 00:02:12.680 align:start position:0%
+applying information Theory to other
+ 
+
+00:02:12.680 --> 00:02:14.990 align:start position:0%
+applying information Theory to other
+fields<00:02:13.680><c> the</c><00:02:13.840><c> communication</c><00:02:14.519><c> systems</c>
+
+00:02:14.990 --> 00:02:15.000 align:start position:0%
+fields the communication systems
+ 
+
+00:02:15.000 --> 00:02:16.710 align:start position:0%
+fields the communication systems
+information<00:02:15.440><c> theory</c><00:02:15.720><c> was</c><00:02:15.959><c> designed</c><00:02:16.239><c> for</c><00:02:16.519><c> are</c>
+
+00:02:16.710 --> 00:02:16.720 align:start position:0%
+information theory was designed for are
+ 
+
+00:02:16.720 --> 00:02:18.710 align:start position:0%
+information theory was designed for are
+often<00:02:16.959><c> modeled</c><00:02:17.319><c> in</c><00:02:17.519><c> three</c><00:02:17.800><c> parts</c><00:02:18.599><c> a</c>
+
+00:02:18.710 --> 00:02:18.720 align:start position:0%
+often modeled in three parts a
+ 
+
+00:02:18.720 --> 00:02:21.710 align:start position:0%
+often modeled in three parts a
+transmitter<00:02:19.400><c> a</c><00:02:19.560><c> channel</c><00:02:19.920><c> and</c><00:02:20.040><c> a</c><00:02:20.599><c> receiver</c><00:02:21.599><c> the</c>
+
+00:02:21.710 --> 00:02:21.720 align:start position:0%
+transmitter a channel and a receiver the
+ 
+
+00:02:21.720 --> 00:02:23.350 align:start position:0%
+transmitter a channel and a receiver the
+transmitter<00:02:22.239><c> sends</c><00:02:22.599><c> messages</c><00:02:23.000><c> over</c><00:02:23.200><c> the</c>
+
+00:02:23.350 --> 00:02:23.360 align:start position:0%
+transmitter sends messages over the
+ 
+
+00:02:23.360 --> 00:02:25.229 align:start position:0%
+transmitter sends messages over the
+channel<00:02:23.680><c> to</c><00:02:23.879><c> be</c><00:02:24.040><c> interpreted</c><00:02:24.519><c> by</c><00:02:24.640><c> the</c>
+
+00:02:25.229 --> 00:02:25.239 align:start position:0%
+channel to be interpreted by the
+ 
+
+00:02:25.239 --> 00:02:27.750 align:start position:0%
+channel to be interpreted by the
+receiver<00:02:26.239><c> a</c><00:02:26.400><c> critical</c><00:02:26.840><c> piece</c><00:02:27.000><c> of</c><00:02:27.200><c> information</c>
+
+00:02:27.750 --> 00:02:27.760 align:start position:0%
+receiver a critical piece of information
+ 
+
+00:02:27.760 --> 00:02:29.470 align:start position:0%
+receiver a critical piece of information
+theory<00:02:28.120><c> is</c><00:02:28.280><c> the</c><00:02:28.440><c> connection</c><00:02:29.040><c> between</c><00:02:29.319><c> the</c>
+
+00:02:29.470 --> 00:02:29.480 align:start position:0%
+theory is the connection between the
+ 
+
+00:02:29.480 --> 00:02:31.190 align:start position:0%
+theory is the connection between the
+probabil<00:02:30.000><c> ility</c><00:02:30.239><c> of</c><00:02:30.560><c> receiving</c><00:02:30.760><c> a</c><00:02:30.879><c> given</c>
+
+00:02:31.190 --> 00:02:31.200 align:start position:0%
+probabil ility of receiving a given
+ 
+
+00:02:31.200 --> 00:02:33.309 align:start position:0%
+probabil ility of receiving a given
+message<00:02:31.840><c> and</c><00:02:32.000><c> the</c><00:02:32.160><c> information</c><00:02:32.680><c> contained</c><00:02:33.160><c> in</c>
+
+00:02:33.309 --> 00:02:33.319 align:start position:0%
+message and the information contained in
+ 
+
+00:02:33.319 --> 00:02:36.110 align:start position:0%
+message and the information contained in
+that<00:02:33.800><c> message</c><00:02:34.800><c> in</c><00:02:34.959><c> his</c><00:02:35.120><c> seminal</c><00:02:35.599><c> work</c><00:02:35.920><c> a</c>
+
+00:02:36.110 --> 00:02:36.120 align:start position:0%
+that message in his seminal work a
+ 
+
+00:02:36.120 --> 00:02:38.150 align:start position:0%
+that message in his seminal work a
+mathematical<00:02:36.720><c> theory</c><00:02:37.000><c> of</c><00:02:37.160><c> communication</c>
+
+00:02:38.150 --> 00:02:38.160 align:start position:0%
+mathematical theory of communication
+ 
+
+00:02:38.160 --> 00:02:39.670 align:start position:0%
+mathematical theory of communication
+Shannon<00:02:38.640><c> argues</c><00:02:39.000><c> that</c><00:02:39.159><c> the</c><00:02:39.280><c> way</c><00:02:39.400><c> we</c><00:02:39.480><c> should</c>
+
+00:02:39.670 --> 00:02:39.680 align:start position:0%
+Shannon argues that the way we should
+ 
+
+00:02:39.680 --> 00:02:41.430 align:start position:0%
+Shannon argues that the way we should
+measure<00:02:40.040><c> the</c><00:02:40.239><c> information</c><00:02:40.800><c> contained</c><00:02:41.159><c> in</c><00:02:41.239><c> a</c>
+
+00:02:41.430 --> 00:02:41.440 align:start position:0%
+measure the information contained in a
+ 
+
+00:02:41.440 --> 00:02:44.070 align:start position:0%
+measure the information contained in a
+message<00:02:42.159><c> is</c><00:02:42.280><c> as</c><00:02:42.480><c> the</c><00:02:42.680><c> logarithm</c><00:02:43.280><c> of</c><00:02:43.400><c> one</c><00:02:43.680><c> over</c>
+
+00:02:44.070 --> 00:02:44.080 align:start position:0%
+message is as the logarithm of one over
+ 
+
+00:02:44.080 --> 00:02:46.630 align:start position:0%
+message is as the logarithm of one over
+the<00:02:44.280><c> probability</c><00:02:44.879><c> of</c><00:02:45.000><c> the</c><00:02:45.120><c> message</c><00:02:45.640><c> occurring</c>
+
+00:02:46.630 --> 00:02:46.640 align:start position:0%
+the probability of the message occurring
+ 
+
+00:02:46.640 --> 00:02:48.430 align:start position:0%
+the probability of the message occurring
+further<00:02:47.040><c> we</c><00:02:47.120><c> can</c><00:02:47.400><c> average</c><00:02:47.800><c> the</c><00:02:47.959><c> information</c>
+
+00:02:48.430 --> 00:02:48.440 align:start position:0%
+further we can average the information
+ 
+
+00:02:48.440 --> 00:02:50.509 align:start position:0%
+further we can average the information
+contained<00:02:48.800><c> in</c><00:02:49.000><c> multiple</c><00:02:49.519><c> messages</c><00:02:50.120><c> by</c><00:02:50.280><c> taking</c>
+
+00:02:50.509 --> 00:02:50.519 align:start position:0%
+contained in multiple messages by taking
+ 
+
+00:02:50.519 --> 00:02:52.509 align:start position:0%
+contained in multiple messages by taking
+a<00:02:50.680><c> weighted</c><00:02:51.159><c> average</c><00:02:51.480><c> over</c><00:02:51.760><c> message</c>
+
+00:02:52.509 --> 00:02:52.519 align:start position:0%
+a weighted average over message
+ 
+
+00:02:52.519 --> 00:02:54.710 align:start position:0%
+a weighted average over message
+probabilities<00:02:53.519><c> that</c><00:02:53.680><c> is</c><00:02:53.959><c> multiplying</c><00:02:54.519><c> the</c>
+
+00:02:54.710 --> 00:02:54.720 align:start position:0%
+probabilities that is multiplying the
+ 
+
+00:02:54.720 --> 00:02:56.390 align:start position:0%
+probabilities that is multiplying the
+probability<00:02:55.280><c> of</c><00:02:55.440><c> each</c><00:02:55.680><c> message</c><00:02:56.120><c> by</c><00:02:56.239><c> the</c>
+
+00:02:56.390 --> 00:02:56.400 align:start position:0%
+probability of each message by the
+ 
+
+00:02:56.400 --> 00:02:58.430 align:start position:0%
+probability of each message by the
+information<00:02:56.879><c> contained</c><00:02:57.319><c> in</c><00:02:57.440><c> the</c><00:02:57.599><c> message</c><00:02:57.959><c> and</c>
+
+00:02:58.430 --> 00:02:58.440 align:start position:0%
+information contained in the message and
+ 
+
+00:02:58.440 --> 00:03:00.790 align:start position:0%
+information contained in the message and
+adding<00:02:59.440><c> the</c><00:02:59.599><c> result</c><00:02:59.879><c> result</c><00:03:00.239><c> the</c><00:03:00.440><c> average</c>
+
+00:03:00.790 --> 00:03:00.800 align:start position:0%
+adding the result result the average
+ 
+
+00:03:00.800 --> 00:03:04.990 align:start position:0%
+adding the result result the average
+information<00:03:01.440><c> content</c><00:03:01.920><c> gets</c><00:03:02.080><c> a</c><00:03:02.280><c> special</c><00:03:02.680><c> name</c>
+
+00:03:04.990 --> 00:03:05.000 align:start position:0%
+information content gets a special name
+ 
+
+00:03:05.000 --> 00:03:07.509 align:start position:0%
+information content gets a special name
+entropy<00:03:06.000><c> so</c><00:03:06.280><c> what</c><00:03:06.480><c> could</c><00:03:06.640><c> all</c><00:03:06.840><c> this</c><00:03:07.120><c> possibly</c>
+
+00:03:07.509 --> 00:03:07.519 align:start position:0%
+entropy so what could all this possibly
+ 
+
+00:03:07.519 --> 00:03:09.470 align:start position:0%
+entropy so what could all this possibly
+have<00:03:07.799><c> to</c><00:03:07.920><c> do</c><00:03:08.159><c> with</c><00:03:08.319><c> node</c><00:03:08.720><c> impurity</c><00:03:09.319><c> when</c>
+
+00:03:09.470 --> 00:03:09.480 align:start position:0%
+have to do with node impurity when
+ 
+
+00:03:09.480 --> 00:03:12.030 align:start position:0%
+have to do with node impurity when
+choosing<00:03:09.840><c> the</c><00:03:10.000><c> best</c><00:03:10.159><c> split</c><00:03:10.480><c> in</c><00:03:10.640><c> decision</c>
+
+00:03:12.030 --> 00:03:12.040 align:start position:0%
+choosing the best split in decision
+ 
+
+00:03:12.040 --> 00:03:14.509 align:start position:0%
+choosing the best split in decision
+trees<00:03:13.040><c> why</c><00:03:13.239><c> did</c><00:03:13.440><c> Ross</c><00:03:13.760><c> quinland</c><00:03:14.159><c> choose</c><00:03:14.360><c> to</c>
+
+00:03:14.509 --> 00:03:14.519 align:start position:0%
+trees why did Ross quinland choose to
+ 
+
+00:03:14.519 --> 00:03:16.509 align:start position:0%
+trees why did Ross quinland choose to
+borrow<00:03:14.840><c> from</c><00:03:15.040><c> information</c>
+
+00:03:16.509 --> 00:03:16.519 align:start position:0%
+borrow from information
+ 
+
+00:03:16.519 --> 00:03:19.229 align:start position:0%
+borrow from information
+Theory<00:03:17.519><c> well</c><00:03:17.720><c> for</c><00:03:17.959><c> one</c><00:03:18.319><c> despite</c><00:03:18.720><c> Shannon's</c>
+
+00:03:19.229 --> 00:03:19.239 align:start position:0%
+Theory well for one despite Shannon's
+ 
+
+00:03:19.239 --> 00:03:21.030 align:start position:0%
+Theory well for one despite Shannon's
+warning<00:03:19.720><c> information</c><00:03:20.280><c> theory</c><00:03:20.640><c> has</c><00:03:20.760><c> been</c>
+
+00:03:21.030 --> 00:03:21.040 align:start position:0%
+warning information theory has been
+ 
+
+00:03:21.040 --> 00:03:23.190 align:start position:0%
+warning information theory has been
+successfully<00:03:21.720><c> applied</c><00:03:22.120><c> across</c><00:03:22.480><c> many</c><00:03:22.720><c> fields</c>
+
+00:03:23.190 --> 00:03:23.200 align:start position:0%
+successfully applied across many fields
+ 
+
+00:03:23.200 --> 00:03:24.910 align:start position:0%
+successfully applied across many fields
+that<00:03:23.319><c> have</c><00:03:23.519><c> nothing</c><00:03:23.879><c> to</c><00:03:24.040><c> do</c><00:03:24.239><c> with</c>
+
+00:03:24.910 --> 00:03:24.920 align:start position:0%
+that have nothing to do with
+ 
+
+00:03:24.920 --> 00:03:26.910 align:start position:0%
+that have nothing to do with
+Communications<00:03:25.920><c> and</c><00:03:26.120><c> secondly</c><00:03:26.519><c> we</c><00:03:26.640><c> can</c><00:03:26.799><c> make</c>
+
+00:03:26.910 --> 00:03:26.920 align:start position:0%
+Communications and secondly we can make
+ 
+
+00:03:26.920 --> 00:03:28.949 align:start position:0%
+Communications and secondly we can make
+a<00:03:27.159><c> reasonable</c><00:03:27.720><c> argument</c><00:03:28.239><c> that</c><00:03:28.400><c> measuring</c><00:03:28.799><c> the</c>
+
+00:03:28.949 --> 00:03:28.959 align:start position:0%
+a reasonable argument that measuring the
+ 
+
+00:03:28.959 --> 00:03:30.750 align:start position:0%
+a reasonable argument that measuring the
+information<00:03:29.400><c> gained</c><00:03:29.799><c> by</c><00:03:29.920><c> a</c><00:03:30.080><c> possible</c><00:03:30.400><c> split</c>
+
+00:03:30.750 --> 00:03:30.760 align:start position:0%
+information gained by a possible split
+ 
+
+00:03:30.760 --> 00:03:32.990 align:start position:0%
+information gained by a possible split
+is<00:03:30.879><c> a</c><00:03:31.120><c> natural</c><00:03:31.519><c> way</c><00:03:31.640><c> to</c><00:03:31.799><c> build</c><00:03:32.120><c> decision</c>
+
+00:03:32.990 --> 00:03:33.000 align:start position:0%
+is a natural way to build decision
+ 
+
+00:03:33.000 --> 00:03:35.509 align:start position:0%
+is a natural way to build decision
+trees<00:03:34.000><c> to</c><00:03:34.159><c> do</c><00:03:34.400><c> this</c><00:03:34.560><c> we</c><00:03:34.720><c> must</c><00:03:35.000><c> of</c><00:03:35.159><c> course</c>
+
+00:03:35.509 --> 00:03:35.519 align:start position:0%
+trees to do this we must of course
+ 
+
+00:03:35.519 --> 00:03:37.270 align:start position:0%
+trees to do this we must of course
+generalize<00:03:36.120><c> the</c><00:03:36.280><c> tools</c><00:03:36.599><c> of</c><00:03:36.799><c> information</c>
+
+00:03:37.270 --> 00:03:37.280 align:start position:0%
+generalize the tools of information
+ 
+
+00:03:37.280 --> 00:03:40.229 align:start position:0%
+generalize the tools of information
+Theory<00:03:37.560><c> to</c><00:03:37.840><c> fit</c><00:03:38.080><c> our</c><00:03:38.519><c> problem</c><00:03:39.519><c> to</c><00:03:39.680><c> measure</c><00:03:40.040><c> the</c>
+
+00:03:40.229 --> 00:03:40.239 align:start position:0%
+Theory to fit our problem to measure the
+ 
+
+00:03:40.239 --> 00:03:42.350 align:start position:0%
+Theory to fit our problem to measure the
+information<00:03:40.840><c> gained</c><00:03:41.159><c> by</c><00:03:41.280><c> a</c><00:03:41.439><c> given</c><00:03:41.720><c> split</c><00:03:42.239><c> we</c>
+
+00:03:42.350 --> 00:03:42.360 align:start position:0%
+information gained by a given split we
+ 
+
+00:03:42.360 --> 00:03:44.229 align:start position:0%
+information gained by a given split we
+need<00:03:42.519><c> to</c><00:03:42.799><c> generalize</c><00:03:43.400><c> the</c><00:03:43.640><c> concept</c><00:03:44.040><c> of</c>
+
+00:03:44.229 --> 00:03:44.239 align:start position:0%
+need to generalize the concept of
+ 
+
+00:03:44.239 --> 00:03:46.670 align:start position:0%
+need to generalize the concept of
+average<00:03:44.599><c> information</c><00:03:45.200><c> content</c>
+
+00:03:46.670 --> 00:03:46.680 align:start position:0%
+average information content
+ 
+
+00:03:46.680 --> 00:03:48.949 align:start position:0%
+average information content
+entropy<00:03:47.680><c> instead</c><00:03:48.000><c> of</c><00:03:48.120><c> strictly</c><00:03:48.560><c> defining</c>
+
+00:03:48.949 --> 00:03:48.959 align:start position:0%
+entropy instead of strictly defining
+ 
+
+00:03:48.959 --> 00:03:51.110 align:start position:0%
+entropy instead of strictly defining
+entropy<00:03:49.480><c> to</c><00:03:49.599><c> be</c><00:03:49.760><c> the</c><00:03:49.920><c> information</c><00:03:50.599><c> content</c>
+
+00:03:51.110 --> 00:03:51.120 align:start position:0%
+entropy to be the information content
+ 
+
+00:03:51.120 --> 00:03:53.270 align:start position:0%
+entropy to be the information content
+averaged<00:03:51.519><c> across</c><00:03:51.879><c> different</c><00:03:52.159><c> messages</c><00:03:53.120><c> let's</c>
+
+00:03:53.270 --> 00:03:53.280 align:start position:0%
+averaged across different messages let's
+ 
+
+00:03:53.280 --> 00:03:55.030 align:start position:0%
+averaged across different messages let's
+allow<00:03:53.560><c> entropy</c><00:03:54.079><c> to</c><00:03:54.200><c> be</c><00:03:54.360><c> the</c><00:03:54.480><c> information</c>
+
+00:03:55.030 --> 00:03:55.040 align:start position:0%
+allow entropy to be the information
+ 
+
+00:03:55.040 --> 00:03:57.270 align:start position:0%
+allow entropy to be the information
+content<00:03:55.480><c> averaged</c><00:03:55.879><c> over</c><00:03:56.120><c> the</c><00:03:56.280><c> elements</c><00:03:56.640><c> of</c><00:03:56.760><c> a</c>
+
+00:03:57.270 --> 00:03:57.280 align:start position:0%
+content averaged over the elements of a
+ 
+
+00:03:57.280 --> 00:04:00.149 align:start position:0%
+content averaged over the elements of a
+set<00:03:58.280><c> in</c><00:03:58.439><c> this</c><00:03:58.599><c> case</c><00:03:58.840><c> our</c><00:03:59.040><c> set</c><00:03:59.239><c> is</c><00:03:59.400><c> the</c><00:03:59.799><c> examples</c>
+
+00:04:00.149 --> 00:04:00.159 align:start position:0%
+set in this case our set is the examples
+ 
+
+00:04:00.159 --> 00:04:03.229 align:start position:0%
+set in this case our set is the examples
+contained<00:04:00.560><c> in</c><00:04:00.680><c> a</c><00:04:00.840><c> given</c><00:04:01.480><c> node</c><00:04:02.480><c> to</c><00:04:02.680><c> compute</c><00:04:03.040><c> the</c>
+
+00:04:03.229 --> 00:04:03.239 align:start position:0%
+contained in a given node to compute the
+ 
+
+00:04:03.239 --> 00:04:05.429 align:start position:0%
+contained in a given node to compute the
+average<00:04:03.560><c> information</c><00:04:04.200><c> content</c><00:04:04.760><c> the</c><00:04:04.920><c> entropy</c>
+
+00:04:05.429 --> 00:04:05.439 align:start position:0%
+average information content the entropy
+ 
+
+00:04:05.439 --> 00:04:07.750 align:start position:0%
+average information content the entropy
+of<00:04:05.519><c> a</c><00:04:05.680><c> given</c><00:04:05.920><c> node</c><00:04:06.560><c> we</c><00:04:06.720><c> treat</c><00:04:07.000><c> our</c><00:04:07.159><c> node</c><00:04:07.400><c> as</c><00:04:07.519><c> a</c>
+
+00:04:07.750 --> 00:04:07.760 align:start position:0%
+of a given node we treat our node as a
+ 
+
+00:04:07.760 --> 00:04:09.630 align:start position:0%
+of a given node we treat our node as a
+transmitter<00:04:08.439><c> capable</c><00:04:08.799><c> of</c><00:04:08.920><c> sending</c><00:04:09.319><c> two</c>
+
+00:04:09.630 --> 00:04:09.640 align:start position:0%
+transmitter capable of sending two
+ 
+
+00:04:09.640 --> 00:04:12.830 align:start position:0%
+transmitter capable of sending two
+messages<00:04:10.640><c> positive</c><00:04:11.040><c> or</c><00:04:11.599><c> negative</c><00:04:12.599><c> the</c>
+
+00:04:12.830 --> 00:04:12.840 align:start position:0%
+messages positive or negative the
+ 
+
+00:04:12.840 --> 00:04:14.869 align:start position:0%
+messages positive or negative the
+probability<00:04:13.439><c> of</c><00:04:13.640><c> each</c><00:04:13.840><c> message</c><00:04:14.280><c> corresponds</c>
+
+00:04:14.869 --> 00:04:14.879 align:start position:0%
+probability of each message corresponds
+ 
+
+00:04:14.879 --> 00:04:16.789 align:start position:0%
+probability of each message corresponds
+to<00:04:15.040><c> the</c><00:04:15.200><c> frequency</c><00:04:15.720><c> of</c><00:04:15.879><c> each</c><00:04:16.160><c> class</c><00:04:16.560><c> within</c>
+
+00:04:16.789 --> 00:04:16.799 align:start position:0%
+to the frequency of each class within
+ 
+
+00:04:16.799 --> 00:04:19.949 align:start position:0%
+to the frequency of each class within
+our<00:04:17.160><c> node</c><00:04:18.160><c> so</c><00:04:18.320><c> for</c><00:04:18.519><c> the</c><00:04:18.680><c> left</c><00:04:18.919><c> node</c><00:04:19.199><c> of</c><00:04:19.320><c> our</c><00:04:19.479><c> X3</c>
+
+00:04:19.949 --> 00:04:19.959 align:start position:0%
+our node so for the left node of our X3
+ 
+
+00:04:19.959 --> 00:04:22.230 align:start position:0%
+our node so for the left node of our X3
+split<00:04:20.639><c> the</c><00:04:20.840><c> probability</c><00:04:21.440><c> of</c><00:04:21.560><c> a</c><00:04:21.840><c> positive</c>
+
+00:04:22.230 --> 00:04:22.240 align:start position:0%
+split the probability of a positive
+ 
+
+00:04:22.240 --> 00:04:24.870 align:start position:0%
+split the probability of a positive
+message<00:04:22.560><c> is</c><00:04:22.880><c> 2/3</c><00:04:23.880><c> and</c><00:04:24.000><c> the</c><00:04:24.160><c> probability</c><00:04:24.639><c> of</c><00:04:24.720><c> a</c>
+
+00:04:24.870 --> 00:04:24.880 align:start position:0%
+message is 2/3 and the probability of a
+ 
+
+00:04:24.880 --> 00:04:26.590 align:start position:0%
+message is 2/3 and the probability of a
+negative<00:04:25.240><c> message</c><00:04:25.560><c> is</c>
+
+00:04:26.590 --> 00:04:26.600 align:start position:0%
+negative message is
+ 
+
+00:04:26.600 --> 00:04:29.150 align:start position:0%
+negative message is
+1/3<00:04:27.600><c> we</c><00:04:27.720><c> can</c><00:04:27.919><c> now</c><00:04:28.120><c> compute</c><00:04:28.440><c> the</c><00:04:28.560><c> entropy</c><00:04:29.000><c> of</c>
+
+00:04:29.150 --> 00:04:29.160 align:start position:0%
+1/3 we can now compute the entropy of
+ 
+
+00:04:29.160 --> 00:04:30.590 align:start position:0%
+1/3 we can now compute the entropy of
+this<00:04:29.280><c> node</c><00:04:29.560><c> by</c><00:04:29.720><c> by</c><00:04:29.840><c> plugging</c><00:04:30.160><c> into</c><00:04:30.360><c> our</c>
+
+00:04:30.590 --> 00:04:30.600 align:start position:0%
+this node by by plugging into our
+ 
+
+00:04:30.600 --> 00:04:32.870 align:start position:0%
+this node by by plugging into our
+formula<00:04:31.360><c> and</c><00:04:31.520><c> obtain</c><00:04:31.840><c> our</c><00:04:32.000><c> first</c><00:04:32.400><c> entropy</c>
+
+00:04:32.870 --> 00:04:32.880 align:start position:0%
+formula and obtain our first entropy
+ 
+
+00:04:32.880 --> 00:04:37.029 align:start position:0%
+formula and obtain our first entropy
+measurement<00:04:34.000><c> 0.92</c><00:04:35.320><c> bits</c><00:04:36.320><c> now</c><00:04:36.600><c> since</c><00:04:36.800><c> our</c>
+
+00:04:37.029 --> 00:04:37.039 align:start position:0%
+measurement 0.92 bits now since our
+ 
+
+00:04:37.039 --> 00:04:39.590 align:start position:0%
+measurement 0.92 bits now since our
+entropy<00:04:37.759><c> our</c><00:04:37.960><c> average</c><00:04:38.320><c> information</c><00:04:38.880><c> content</c>
+
+00:04:39.590 --> 00:04:39.600 align:start position:0%
+entropy our average information content
+ 
+
+00:04:39.600 --> 00:04:41.310 align:start position:0%
+entropy our average information content
+only<00:04:39.960><c> depends</c><00:04:40.320><c> on</c><00:04:40.440><c> the</c><00:04:40.560><c> frequency</c><00:04:41.039><c> of</c>
+
+00:04:41.310 --> 00:04:41.320 align:start position:0%
+only depends on the frequency of
+ 
+
+00:04:41.320 --> 00:04:42.870 align:start position:0%
+only depends on the frequency of
+positive<00:04:41.639><c> and</c><00:04:41.840><c> negative</c><00:04:42.199><c> examples</c><00:04:42.600><c> in</c><00:04:42.720><c> our</c>
+
+00:04:42.870 --> 00:04:42.880 align:start position:0%
+positive and negative examples in our
+ 
+
+00:04:42.880 --> 00:04:45.390 align:start position:0%
+positive and negative examples in our
+node<00:04:43.600><c> we</c><00:04:43.720><c> can</c><00:04:43.960><c> express</c><00:04:44.360><c> our</c><00:04:44.560><c> entropy</c><00:04:45.039><c> in</c><00:04:45.160><c> terms</c>
+
+00:04:45.390 --> 00:04:45.400 align:start position:0%
+node we can express our entropy in terms
+ 
+
+00:04:45.400 --> 00:04:47.909 align:start position:0%
+node we can express our entropy in terms
+of<00:04:45.520><c> our</c><00:04:45.840><c> key</c><00:04:46.120><c> variable</c><00:04:46.520><c> from</c><00:04:46.759><c> last</c><00:04:47.039><c> time</c><00:04:47.680><c> our</c>
+
+00:04:47.909 --> 00:04:47.919 align:start position:0%
+of our key variable from last time our
+ 
+
+00:04:47.919 --> 00:04:51.150 align:start position:0%
+of our key variable from last time our
+positive<00:04:48.320><c> class</c><00:04:48.639><c> fraction</c><00:04:49.639><c> P</c><00:04:50.639><c> since</c><00:04:50.840><c> our</c>
+
+00:04:51.150 --> 00:04:51.160 align:start position:0%
+positive class fraction P since our
+ 
+
+00:04:51.160 --> 00:04:52.990 align:start position:0%
+positive class fraction P since our
+positive<00:04:51.479><c> and</c><00:04:51.680><c> negative</c><00:04:52.120><c> class</c><00:04:52.400><c> fractions</c>
+
+00:04:52.990 --> 00:04:53.000 align:start position:0%
+positive and negative class fractions
+ 
+
+00:04:53.000 --> 00:04:55.070 align:start position:0%
+positive and negative class fractions
+must<00:04:53.320><c> add</c><00:04:53.520><c> to</c><00:04:53.759><c> one</c><00:04:54.400><c> we</c><00:04:54.520><c> can</c><00:04:54.680><c> write</c><00:04:54.880><c> our</c>
+
+00:04:55.070 --> 00:04:55.080 align:start position:0%
+must add to one we can write our
+ 
+
+00:04:55.080 --> 00:04:58.070 align:start position:0%
+must add to one we can write our
+negative<00:04:55.520><c> class</c><00:04:55.800><c> fraction</c><00:04:56.199><c> as</c><00:04:56.400><c> 1</c><00:04:56.639><c> minus</c><00:04:57.000><c> P</c><00:04:57.919><c> so</c>
+
+00:04:58.070 --> 00:04:58.080 align:start position:0%
+negative class fraction as 1 minus P so
+ 
+
+00:04:58.080 --> 00:05:00.350 align:start position:0%
+negative class fraction as 1 minus P so
+we<00:04:58.280><c> now</c><00:04:58.440><c> have</c><00:04:58.600><c> a</c><00:04:58.759><c> new</c><00:04:59.120><c> function</c><00:04:59.759><c> brazenly</c>
+
+00:05:00.350 --> 00:05:00.360 align:start position:0%
+we now have a new function brazenly
+ 
+
+00:05:00.360 --> 00:05:02.469 align:start position:0%
+we now have a new function brazenly
+stolen<00:05:00.759><c> from</c><00:05:01.000><c> information</c><00:05:01.520><c> theory</c><00:05:02.199><c> that</c><00:05:02.360><c> we</c>
+
+00:05:02.469 --> 00:05:02.479 align:start position:0%
+stolen from information theory that we
+ 
+
+00:05:02.479 --> 00:05:04.350 align:start position:0%
+stolen from information theory that we
+hope<00:05:02.840><c> capture</c><00:05:03.240><c> something</c><00:05:03.600><c> meaningful</c><00:05:04.160><c> about</c>
+
+00:05:04.350 --> 00:05:04.360 align:start position:0%
+hope capture something meaningful about
+ 
+
+00:05:04.360 --> 00:05:06.310 align:start position:0%
+hope capture something meaningful about
+the<00:05:04.520><c> information</c><00:05:05.080><c> contained</c><00:05:05.560><c> in</c><00:05:05.800><c> any</c><00:05:06.080><c> given</c>
+
+00:05:06.310 --> 00:05:06.320 align:start position:0%
+the information contained in any given
+ 
+
+00:05:06.320 --> 00:05:08.029 align:start position:0%
+the information contained in any given
+node<00:05:06.639><c> of</c><00:05:06.759><c> our</c><00:05:06.960><c> decision</c>
+
+00:05:08.029 --> 00:05:08.039 align:start position:0%
+node of our decision
+ 
+
+00:05:08.039 --> 00:05:10.590 align:start position:0%
+node of our decision
+tree<00:05:09.039><c> now</c><00:05:09.199><c> that</c><00:05:09.360><c> we</c><00:05:09.520><c> have</c><00:05:09.680><c> this</c><00:05:09.840><c> new</c><00:05:10.039><c> metric</c>
+
+00:05:10.590 --> 00:05:10.600 align:start position:0%
+tree now that we have this new metric
+ 
+
+00:05:10.600 --> 00:05:13.350 align:start position:0%
+tree now that we have this new metric
+what<00:05:10.720><c> should</c><00:05:10.880><c> we</c><00:05:11.039><c> do</c><00:05:11.199><c> with</c><00:05:11.600><c> it</c><00:05:12.600><c> as</c><00:05:12.680><c> we</c><00:05:12.840><c> grow</c><00:05:13.120><c> our</c>
+
+00:05:13.350 --> 00:05:13.360 align:start position:0%
+what should we do with it as we grow our
+ 
+
+00:05:13.360 --> 00:05:15.270 align:start position:0%
+what should we do with it as we grow our
+tree<00:05:13.759><c> are</c><00:05:13.880><c> we</c><00:05:14.039><c> looking</c><00:05:14.280><c> to</c><00:05:14.440><c> create</c><00:05:14.680><c> nodes</c><00:05:15.039><c> with</c>
+
+00:05:15.270 --> 00:05:15.280 align:start position:0%
+tree are we looking to create nodes with
+ 
+
+00:05:15.280 --> 00:05:17.390 align:start position:0%
+tree are we looking to create nodes with
+high<00:05:15.560><c> or</c><00:05:15.800><c> low</c>
+
+00:05:17.390 --> 00:05:17.400 align:start position:0%
+high or low
+ 
+
+00:05:17.400 --> 00:05:19.590 align:start position:0%
+high or low
+entropy<00:05:18.400><c> to</c><00:05:18.560><c> get</c><00:05:18.680><c> a</c><00:05:18.800><c> better</c><00:05:19.039><c> sense</c><00:05:19.319><c> for</c><00:05:19.479><c> our</c>
+
+00:05:19.590 --> 00:05:19.600 align:start position:0%
+entropy to get a better sense for our
+ 
+
+00:05:19.600 --> 00:05:22.430 align:start position:0%
+entropy to get a better sense for our
+new<00:05:19.800><c> metric</c><00:05:20.280><c> let's</c><00:05:20.520><c> plot</c><00:05:20.759><c> it</c><00:05:21.680><c> we</c><00:05:21.800><c> know</c><00:05:22.080><c> P</c><00:05:22.319><c> can</c>
+
+00:05:22.430 --> 00:05:22.440 align:start position:0%
+new metric let's plot it we know P can
+ 
+
+00:05:22.440 --> 00:05:24.950 align:start position:0%
+new metric let's plot it we know P can
+take<00:05:22.600><c> on</c><00:05:22.840><c> any</c><00:05:23.080><c> value</c><00:05:23.360><c> from0</c><00:05:23.880><c> to</c><00:05:24.039><c> 1</c><00:05:24.560><c> so</c><00:05:24.720><c> let's</c>
+
+00:05:24.950 --> 00:05:24.960 align:start position:0%
+take on any value from0 to 1 so let's
+ 
+
+00:05:24.960 --> 00:05:26.950 align:start position:0%
+take on any value from0 to 1 so let's
+visualize<00:05:25.440><c> our</c><00:05:25.560><c> interpre</c><00:05:26.039><c> function</c><00:05:26.479><c> between</c>
+
+00:05:26.950 --> 00:05:26.960 align:start position:0%
+visualize our interpre function between
+ 
+
+00:05:26.960 --> 00:05:27.710 align:start position:0%
+visualize our interpre function between
+these
+
+00:05:27.710 --> 00:05:27.720 align:start position:0%
+these
+ 
+
+00:05:27.720 --> 00:05:30.230 align:start position:0%
+these
+values<00:05:28.720><c> our</c><00:05:28.919><c> resulting</c><00:05:29.319><c> plot</c><00:05:29.800><c> should</c><00:05:30.000><c> look</c>
+
+00:05:30.230 --> 00:05:30.240 align:start position:0%
+values our resulting plot should look
+ 
+
+00:05:30.240 --> 00:05:32.430 align:start position:0%
+values our resulting plot should look
+suspiciously<00:05:31.039><c> similar</c><00:05:31.360><c> to</c><00:05:31.560><c> a</c><00:05:31.720><c> result</c><00:05:32.000><c> from</c>
+
+00:05:32.430 --> 00:05:32.440 align:start position:0%
+suspiciously similar to a result from
+ 
+
+00:05:32.440 --> 00:05:34.950 align:start position:0%
+suspiciously similar to a result from
+earlier<00:05:33.440><c> in</c><00:05:33.639><c> fact</c><00:05:33.840><c> if</c><00:05:33.960><c> we</c><00:05:34.120><c> scale</c><00:05:34.440><c> down</c><00:05:34.639><c> our</c><00:05:34.759><c> new</c>
+
+00:05:34.950 --> 00:05:34.960 align:start position:0%
+earlier in fact if we scale down our new
+ 
+
+00:05:34.960 --> 00:05:37.189 align:start position:0%
+earlier in fact if we scale down our new
+entropy<00:05:35.440><c> function</c><00:05:35.759><c> by</c><00:05:35.880><c> a</c><00:05:36.039><c> factor</c><00:05:36.280><c> of</c><00:05:36.440><c> two</c><00:05:37.080><c> we</c>
+
+00:05:37.189 --> 00:05:37.199 align:start position:0%
+entropy function by a factor of two we
+ 
+
+00:05:37.199 --> 00:05:39.070 align:start position:0%
+entropy function by a factor of two we
+see<00:05:37.360><c> that</c><00:05:37.479><c> our</c><00:05:37.680><c> entropy</c><00:05:38.160><c> is</c><00:05:38.360><c> incredibly</c>
+
+00:05:39.070 --> 00:05:39.080 align:start position:0%
+see that our entropy is incredibly
+ 
+
+00:05:39.080 --> 00:05:42.189 align:start position:0%
+see that our entropy is incredibly
+similar<00:05:39.479><c> to</c><00:05:39.600><c> our</c><00:05:39.800><c> genium</c><00:05:40.680><c> Purity</c><00:05:41.680><c> both</c><00:05:41.880><c> curves</c>
+
+00:05:42.189 --> 00:05:42.199 align:start position:0%
+similar to our genium Purity both curves
+ 
+
+00:05:42.199 --> 00:05:44.070 align:start position:0%
+similar to our genium Purity both curves
+equal<00:05:42.600><c> zero</c><00:05:42.880><c> when</c><00:05:43.000><c> our</c><00:05:43.120><c> nodes</c><00:05:43.400><c> contain</c><00:05:43.759><c> only</c>
+
+00:05:44.070 --> 00:05:44.080 align:start position:0%
+equal zero when our nodes contain only
+ 
+
+00:05:44.080 --> 00:05:46.029 align:start position:0%
+equal zero when our nodes contain only
+positive<00:05:44.400><c> or</c><00:05:44.600><c> negative</c><00:05:44.960><c> examples</c><00:05:45.840><c> both</c>
+
+00:05:46.029 --> 00:05:46.039 align:start position:0%
+positive or negative examples both
+ 
+
+00:05:46.039 --> 00:05:48.110 align:start position:0%
+positive or negative examples both
+curves<00:05:46.280><c> reach</c><00:05:46.440><c> a</c><00:05:46.600><c> maximum</c><00:05:46.960><c> when</c><00:05:47.120><c> P</c><00:05:47.280><c> equal</c><00:05:47.560><c> 1/2</c>
+
+00:05:48.110 --> 00:05:48.120 align:start position:0%
+curves reach a maximum when P equal 1/2
+ 
+
+00:05:48.120 --> 00:05:50.749 align:start position:0%
+curves reach a maximum when P equal 1/2
+and<00:05:48.319><c> both</c><00:05:48.560><c> curves</c><00:05:48.880><c> are</c>
+
+00:05:50.749 --> 00:05:50.759 align:start position:0%
+and both curves are
+ 
+
+00:05:50.759 --> 00:05:53.350 align:start position:0%
+and both curves are
+concave<00:05:51.759><c> so</c><00:05:51.960><c> our</c><00:05:52.240><c> dive</c><00:05:52.479><c> into</c><00:05:52.759><c> information</c>
+
+00:05:53.350 --> 00:05:53.360 align:start position:0%
+concave so our dive into information
+ 
+
+00:05:53.360 --> 00:05:55.230 align:start position:0%
+concave so our dive into information
+theory<00:05:53.800><c> has</c><00:05:53.960><c> led</c><00:05:54.120><c> us</c><00:05:54.240><c> to</c><00:05:54.360><c> an</c><00:05:54.560><c> incredibly</c>
+
+00:05:55.230 --> 00:05:55.240 align:start position:0%
+theory has led us to an incredibly
+ 
+
+00:05:55.240 --> 00:05:58.110 align:start position:0%
+theory has led us to an incredibly
+similar<00:05:55.720><c> result</c><00:05:56.000><c> to</c><00:05:56.160><c> our</c><00:05:56.360><c> much</c><00:05:56.560><c> simpler</c><00:05:57.039><c> Genie</c>
+
+00:05:58.110 --> 00:05:58.120 align:start position:0%
+similar result to our much simpler Genie
+ 
+
+00:05:58.120 --> 00:06:00.070 align:start position:0%
+similar result to our much simpler Genie
+impurity<00:05:59.120><c> which</c><00:05:59.319><c> depend</c><00:05:59.600><c> depending</c><00:05:59.840><c> on</c><00:05:59.960><c> your</c>
+
+00:06:00.070 --> 00:06:00.080 align:start position:0%
+impurity which depend depending on your
+ 
+
+00:06:00.080 --> 00:06:01.550 align:start position:0%
+impurity which depend depending on your
+interpretation<00:06:00.880><c> either</c><00:06:01.080><c> means</c><00:06:01.360><c> we've</c>
+
+00:06:01.550 --> 00:06:01.560 align:start position:0%
+interpretation either means we've
+ 
+
+00:06:01.560 --> 00:06:03.670 align:start position:0%
+interpretation either means we've
+completely<00:06:01.960><c> wasted</c><00:06:02.280><c> our</c><00:06:02.520><c> time</c><00:06:03.160><c> or</c><00:06:03.400><c> that</c><00:06:03.520><c> we're</c>
+
+00:06:03.670 --> 00:06:03.680 align:start position:0%
+completely wasted our time or that we're
+ 
+
+00:06:03.680 --> 00:06:05.070 align:start position:0%
+completely wasted our time or that we're
+really<00:06:03.880><c> on</c><00:06:04.080><c> to</c>
+
+00:06:05.070 --> 00:06:05.080 align:start position:0%
+really on to
+ 
+
+00:06:05.080 --> 00:06:07.230 align:start position:0%
+really on to
+something<00:06:06.080><c> now</c><00:06:06.360><c> remember</c><00:06:06.720><c> that</c><00:06:06.880><c> Ross</c>
+
+00:06:07.230 --> 00:06:07.240 align:start position:0%
+something now remember that Ross
+ 
+
+00:06:07.240 --> 00:06:09.350 align:start position:0%
+something now remember that Ross
+quinland<00:06:07.759><c> original</c><00:06:08.240><c> idea</c><00:06:08.720><c> here</c><00:06:09.080><c> was</c><00:06:09.199><c> to</c>
+
+00:06:09.350 --> 00:06:09.360 align:start position:0%
+quinland original idea here was to
+ 
+
+00:06:09.360 --> 00:06:11.150 align:start position:0%
+quinland original idea here was to
+measure<00:06:09.680><c> the</c><00:06:09.840><c> information</c><00:06:10.479><c> gained</c><00:06:10.840><c> by</c><00:06:11.000><c> each</c>
+
+00:06:11.150 --> 00:06:11.160 align:start position:0%
+measure the information gained by each
+ 
+
+00:06:11.160 --> 00:06:12.909 align:start position:0%
+measure the information gained by each
+split<00:06:11.720><c> and</c><00:06:11.840><c> choose</c><00:06:12.120><c> the</c><00:06:12.240><c> split</c><00:06:12.520><c> that</c><00:06:12.639><c> made</c><00:06:12.800><c> the</c>
+
+00:06:12.909 --> 00:06:12.919 align:start position:0%
+split and choose the split that made the
+ 
+
+00:06:12.919 --> 00:06:14.070 align:start position:0%
+split and choose the split that made the
+largest
+
+00:06:14.070 --> 00:06:14.080 align:start position:0%
+largest
+ 
+
+00:06:14.080 --> 00:06:16.350 align:start position:0%
+largest
+gain<00:06:15.080><c> now</c><00:06:15.240><c> that</c><00:06:15.360><c> we</c><00:06:15.479><c> have</c><00:06:15.599><c> a</c><00:06:15.720><c> measure</c><00:06:16.000><c> of</c><00:06:16.160><c> the</c>
+
+00:06:16.350 --> 00:06:16.360 align:start position:0%
+gain now that we have a measure of the
+ 
+
+00:06:16.360 --> 00:06:18.469 align:start position:0%
+gain now that we have a measure of the
+average<00:06:16.680><c> information</c><00:06:17.280><c> content</c><00:06:17.880><c> the</c><00:06:18.039><c> entropy</c>
+
+00:06:18.469 --> 00:06:18.479 align:start position:0%
+average information content the entropy
+ 
+
+00:06:18.479 --> 00:06:20.230 align:start position:0%
+average information content the entropy
+of<00:06:18.599><c> each</c><00:06:18.800><c> node</c><00:06:19.479><c> we</c><00:06:19.560><c> can</c><00:06:19.720><c> measure</c><00:06:20.080><c> the</c>
+
+00:06:20.230 --> 00:06:20.240 align:start position:0%
+of each node we can measure the
+ 
+
+00:06:20.240 --> 00:06:22.430 align:start position:0%
+of each node we can measure the
+information<00:06:20.759><c> gained</c><00:06:21.319><c> exactly</c><00:06:21.800><c> in</c><00:06:21.919><c> the</c><00:06:22.080><c> same</c>
+
+00:06:22.430 --> 00:06:22.440 align:start position:0%
+information gained exactly in the same
+ 
+
+00:06:22.440 --> 00:06:24.110 align:start position:0%
+information gained exactly in the same
+fashion<00:06:22.800><c> as</c><00:06:22.919><c> we</c><00:06:23.039><c> measured</c><00:06:23.400><c> the</c><00:06:23.599><c> decrease</c><00:06:23.960><c> in</c>
+
+00:06:24.110 --> 00:06:24.120 align:start position:0%
+fashion as we measured the decrease in
+ 
+
+00:06:24.120 --> 00:06:26.670 align:start position:0%
+fashion as we measured the decrease in
+node<00:06:24.800><c> impurity</c><00:06:25.800><c> by</c><00:06:26.000><c> subtracting</c><00:06:26.560><c> the</c>
+
+00:06:26.670 --> 00:06:26.680 align:start position:0%
+node impurity by subtracting the
+ 
+
+00:06:26.680 --> 00:06:28.390 align:start position:0%
+node impurity by subtracting the
+weighted<00:06:27.080><c> average</c><00:06:27.360><c> of</c><00:06:27.479><c> our</c><00:06:27.599><c> entropy</c><00:06:28.120><c> after</c>
+
+00:06:28.390 --> 00:06:28.400 align:start position:0%
+weighted average of our entropy after
+ 
+
+00:06:28.400 --> 00:06:31.350 align:start position:0%
+weighted average of our entropy after
+splitting<00:06:28.880><c> from</c><00:06:29.000><c> our</c><00:06:29.120><c> entropy</c><00:06:29.639><c> before</c>
+
+00:06:31.350 --> 00:06:31.360 align:start position:0%
+splitting from our entropy before
+ 
+
+00:06:31.360 --> 00:06:33.430 align:start position:0%
+splitting from our entropy before
+splitting<00:06:32.360><c> our</c><00:06:32.560><c> new</c><00:06:32.800><c> formula</c><00:06:33.120><c> for</c><00:06:33.319><c> the</c>
+
+00:06:33.430 --> 00:06:33.440 align:start position:0%
+splitting our new formula for the
+ 
+
+00:06:33.440 --> 00:06:35.230 align:start position:0%
+splitting our new formula for the
+information<00:06:33.919><c> gained</c><00:06:34.360><c> turns</c><00:06:34.680><c> out</c><00:06:34.840><c> to</c><00:06:35.000><c> have</c><00:06:35.120><c> a</c>
+
+00:06:35.230 --> 00:06:35.240 align:start position:0%
+information gained turns out to have a
+ 
+
+00:06:35.240 --> 00:06:36.710 align:start position:0%
+information gained turns out to have a
+lot<00:06:35.400><c> in</c><00:06:35.599><c> common</c><00:06:35.880><c> with</c><00:06:36.039><c> other</c><00:06:36.280><c> problems</c><00:06:36.560><c> in</c>
+
+00:06:36.710 --> 00:06:36.720 align:start position:0%
+lot in common with other problems in
+ 
+
+00:06:36.720 --> 00:06:39.390 align:start position:0%
+lot in common with other problems in
+machine<00:06:37.000><c> learning</c><00:06:37.280><c> and</c><00:06:37.440><c> information</c><00:06:38.400><c> Theory</c>
+
+00:06:39.390 --> 00:06:39.400 align:start position:0%
+machine learning and information Theory
+ 
+
+00:06:39.400 --> 00:06:40.909 align:start position:0%
+machine learning and information Theory
+and<00:06:39.599><c> depending</c><00:06:39.919><c> on</c><00:06:40.080><c> how</c><00:06:40.240><c> we</c><00:06:40.360><c> set</c><00:06:40.520><c> up</c><00:06:40.680><c> our</c>
+
+00:06:40.909 --> 00:06:40.919 align:start position:0%
+and depending on how we set up our
+ 
+
+00:06:40.919 --> 00:06:42.589 align:start position:0%
+and depending on how we set up our
+problem<00:06:41.319><c> also</c><00:06:41.560><c> shows</c><00:06:41.840><c> up</c><00:06:42.000><c> under</c><00:06:42.160><c> the</c><00:06:42.280><c> names</c>
+
+00:06:42.589 --> 00:06:42.599 align:start position:0%
+problem also shows up under the names
+ 
+
+00:06:42.599 --> 00:06:45.270 align:start position:0%
+problem also shows up under the names
+colbeck<00:06:43.000><c> lier</c><00:06:43.440><c> Divergence</c><00:06:44.360><c> relative</c><00:06:44.800><c> entropy</c>
+
+00:06:45.270 --> 00:06:45.280 align:start position:0%
+colbeck lier Divergence relative entropy
+ 
+
+00:06:45.280 --> 00:06:47.550 align:start position:0%
+colbeck lier Divergence relative entropy
+and<00:06:45.440><c> mutual</c>
+
+00:06:47.550 --> 00:06:47.560 align:start position:0%
+and mutual
+ 
+
+00:06:47.560 --> 00:06:49.670 align:start position:0%
+and mutual
+information<00:06:48.560><c> now</c><00:06:48.840><c> I</c><00:06:48.960><c> think</c><00:06:49.120><c> it's</c><00:06:49.319><c> important</c>
+
+00:06:49.670 --> 00:06:49.680 align:start position:0%
+information now I think it's important
+ 
+
+00:06:49.680 --> 00:06:51.510 align:start position:0%
+information now I think it's important
+to<00:06:49.880><c> remember</c><00:06:50.360><c> here</c><00:06:50.639><c> that</c><00:06:50.800><c> no</c><00:06:50.960><c> matter</c><00:06:51.240><c> how</c>
+
+00:06:51.510 --> 00:06:51.520 align:start position:0%
+to remember here that no matter how
+ 
+
+00:06:51.520 --> 00:06:53.189 align:start position:0%
+to remember here that no matter how
+fancy<00:06:51.800><c> a</c><00:06:51.919><c> name</c><00:06:52.080><c> we</c><00:06:52.199><c> give</c><00:06:52.319><c> our</c><00:06:52.479><c> new</c><00:06:52.680><c> equation</c>
+
+00:06:53.189 --> 00:06:53.199 align:start position:0%
+fancy a name we give our new equation
+ 
+
+00:06:53.199 --> 00:06:55.710 align:start position:0%
+fancy a name we give our new equation
+for<00:06:53.400><c> us</c><00:06:53.680><c> it's</c><00:06:53.919><c> still</c><00:06:54.240><c> just</c><00:06:54.360><c> a</c><00:06:54.560><c> heuristic</c><00:06:55.520><c> an</c>
+
+00:06:55.710 --> 00:06:55.720 align:start position:0%
+for us it's still just a heuristic an
+ 
+
+00:06:55.720 --> 00:06:58.589 align:start position:0%
+for us it's still just a heuristic an
+educated<00:06:56.560><c> guess</c><00:06:57.560><c> as</c><00:06:57.680><c> we'll</c><00:06:57.840><c> see</c><00:06:58.039><c> shortly</c>
+
+00:06:58.589 --> 00:06:58.599 align:start position:0%
+educated guess as we'll see shortly
+ 
+
+00:06:58.599 --> 00:07:00.589 align:start position:0%
+educated guess as we'll see shortly
+Information<00:06:59.120><c> Gain</c><00:06:59.319><c> work</c><00:06:59.560><c> Works</c><00:06:59.759><c> unreasonably</c>
+
+00:07:00.589 --> 00:07:00.599 align:start position:0%
+Information Gain work Works unreasonably
+ 
+
+00:07:00.599 --> 00:07:02.710 align:start position:0%
+Information Gain work Works unreasonably
+well<00:07:00.840><c> when</c><00:07:00.960><c> growing</c><00:07:01.319><c> decision</c><00:07:01.680><c> trees</c><00:07:02.599><c> and</c>
+
+00:07:02.710 --> 00:07:02.720 align:start position:0%
+well when growing decision trees and
+ 
+
+00:07:02.720 --> 00:07:04.430 align:start position:0%
+well when growing decision trees and
+what's<00:07:02.919><c> truly</c><00:07:03.240><c> remarkable</c><00:07:03.800><c> here</c><00:07:03.960><c> is</c><00:07:04.120><c> that</c><00:07:04.319><c> no</c>
+
+00:07:04.430 --> 00:07:04.440 align:start position:0%
+what's truly remarkable here is that no
+ 
+
+00:07:04.440 --> 00:07:07.589 align:start position:0%
+what's truly remarkable here is that no
+one<00:07:04.680><c> really</c><00:07:04.919><c> knows</c><00:07:05.800><c> why</c><00:07:06.800><c> sure</c><00:07:07.160><c> we</c><00:07:07.240><c> can</c><00:07:07.360><c> make</c>
+
+00:07:07.589 --> 00:07:07.599 align:start position:0%
+one really knows why sure we can make
+ 
+
+00:07:07.599 --> 00:07:09.510 align:start position:0%
+one really knows why sure we can make
+reasonable<00:07:08.080><c> arguments</c><00:07:08.599><c> as</c><00:07:08.720><c> to</c><00:07:08.840><c> why</c><00:07:09.000><c> heris</c>
+
+00:07:09.510 --> 00:07:09.520 align:start position:0%
+reasonable arguments as to why heris
+ 
+
+00:07:09.520 --> 00:07:11.390 align:start position:0%
+reasonable arguments as to why heris
+like<00:07:09.680><c> Genie</c><00:07:10.039><c> impurity</c><00:07:10.520><c> and</c><00:07:10.639><c> Information</c><00:07:11.120><c> Gain</c>
+
+00:07:11.390 --> 00:07:11.400 align:start position:0%
+like Genie impurity and Information Gain
+ 
+
+00:07:11.400 --> 00:07:13.670 align:start position:0%
+like Genie impurity and Information Gain
+should<00:07:11.680><c> work</c><00:07:11.960><c> well</c><00:07:12.840><c> but</c><00:07:13.000><c> at</c><00:07:13.080><c> the</c><00:07:13.199><c> end</c><00:07:13.360><c> of</c><00:07:13.520><c> the</c>
+
+00:07:13.670 --> 00:07:13.680 align:start position:0%
+should work well but at the end of the
+ 
+
+00:07:13.680 --> 00:07:15.270 align:start position:0%
+should work well but at the end of the
+day<00:07:13.919><c> there</c><00:07:14.080><c> appears</c><00:07:14.400><c> to</c><00:07:14.520><c> be</c><00:07:14.800><c> no</c><00:07:15.039><c> deep</c>
+
+00:07:15.270 --> 00:07:15.280 align:start position:0%
+day there appears to be no deep
+ 
+
+00:07:15.280 --> 00:07:17.869 align:start position:0%
+day there appears to be no deep
+underlining<00:07:15.919><c> significance</c><00:07:16.599><c> here</c><00:07:17.599><c> no</c>
+
+00:07:17.869 --> 00:07:17.879 align:start position:0%
+underlining significance here no
+ 
+
+00:07:17.879 --> 00:07:19.950 align:start position:0%
+underlining significance here no
+rigorous<00:07:18.440><c> proof</c><00:07:19.120><c> no</c><00:07:19.360><c> supporting</c>
+
+00:07:19.950 --> 00:07:19.960 align:start position:0%
+rigorous proof no supporting
+ 
+
+00:07:19.960 --> 00:07:21.110 align:start position:0%
+rigorous proof no supporting
+mathematical
+
+00:07:21.110 --> 00:07:21.120 align:start position:0%
+mathematical
+ 
+
+00:07:21.120 --> 00:07:23.469 align:start position:0%
+mathematical
+framework<00:07:22.120><c> or</c><00:07:22.360><c> perhaps</c><00:07:22.840><c> we</c><00:07:22.960><c> just</c><00:07:23.080><c> haven't</c>
+
+00:07:23.469 --> 00:07:23.479 align:start position:0%
+framework or perhaps we just haven't
+ 
+
+00:07:23.479 --> 00:07:24.830 align:start position:0%
+framework or perhaps we just haven't
+discovered<00:07:23.759><c> it</c>
+
+00:07:24.830 --> 00:07:24.840 align:start position:0%
+discovered it
+ 
+
+00:07:24.840 --> 00:07:27.309 align:start position:0%
+discovered it
+yet<00:07:25.840><c> this</c><00:07:26.000><c> brings</c><00:07:26.240><c> us</c><00:07:26.400><c> to</c><00:07:26.560><c> our</c><00:07:26.759><c> final</c><00:07:27.080><c> big</c>
+
+00:07:27.309 --> 00:07:27.319 align:start position:0%
+yet this brings us to our final big
+ 
+
+00:07:27.319 --> 00:07:30.189 align:start position:0%
+yet this brings us to our final big
+point<00:07:28.080><c> in</c><00:07:28.240><c> machine</c><00:07:28.520><c> learning</c><00:07:28.960><c> heuristic</c>
+
+00:07:30.189 --> 00:07:30.199 align:start position:0%
+point in machine learning heuristic
+ 
+
+00:07:30.199 --> 00:07:32.390 align:start position:0%
+point in machine learning heuristic
+rule<00:07:31.199><c> it's</c><00:07:31.360><c> easy</c><00:07:31.560><c> to</c><00:07:31.720><c> forget</c><00:07:32.000><c> that</c><00:07:32.120><c> machine</c>
+
+00:07:32.390 --> 00:07:32.400 align:start position:0%
+rule it's easy to forget that machine
+ 
+
+00:07:32.400 --> 00:07:33.909 align:start position:0%
+rule it's easy to forget that machine
+learning<00:07:32.759><c> just</c><00:07:32.879><c> hasn't</c><00:07:33.120><c> been</c><00:07:33.319><c> around</c><00:07:33.680><c> that</c>
+
+00:07:33.909 --> 00:07:33.919 align:start position:0%
+learning just hasn't been around that
+ 
+
+00:07:33.919 --> 00:07:36.270 align:start position:0%
+learning just hasn't been around that
+long<00:07:34.800><c> and</c><00:07:34.960><c> many</c><00:07:35.199><c> of</c><00:07:35.280><c> the</c><00:07:35.400><c> techniques</c><00:07:35.800><c> used</c><00:07:36.039><c> in</c>
+
+00:07:36.270 --> 00:07:36.280 align:start position:0%
+long and many of the techniques used in
+ 
+
+00:07:36.280 --> 00:07:39.430 align:start position:0%
+long and many of the techniques used in
+practice<00:07:36.599><c> are</c><00:07:36.879><c> simply</c><00:07:37.400><c> heuristics</c><00:07:38.400><c> they</c><00:07:38.599><c> just</c>
+
+00:07:39.430 --> 00:07:39.440 align:start position:0%
+practice are simply heuristics they just
+ 
+
+00:07:39.440 --> 00:07:42.550 align:start position:0%
+practice are simply heuristics they just
+work<00:07:40.440><c> this</c><00:07:40.560><c> can</c><00:07:40.680><c> be</c><00:07:40.879><c> both</c><00:07:41.120><c> frustrating</c><00:07:41.680><c> and</c>
+
+00:07:42.550 --> 00:07:42.560 align:start position:0%
+work this can be both frustrating and
+ 
+
+00:07:42.560 --> 00:07:44.589 align:start position:0%
+work this can be both frustrating and
+liberating<00:07:43.560><c> although</c><00:07:43.840><c> machine</c><00:07:44.120><c> learning</c><00:07:44.440><c> can</c>
+
+00:07:44.589 --> 00:07:44.599 align:start position:0%
+liberating although machine learning can
+ 
+
+00:07:44.599 --> 00:07:46.589 align:start position:0%
+liberating although machine learning can
+appear<00:07:44.960><c> dense</c><00:07:45.360><c> rigorous</c><00:07:45.800><c> and</c><00:07:45.960><c> impenetrable</c>
+
+00:07:46.589 --> 00:07:46.599 align:start position:0%
+appear dense rigorous and impenetrable
+ 
+
+00:07:46.599 --> 00:07:48.469 align:start position:0%
+appear dense rigorous and impenetrable
+from<00:07:46.759><c> the</c><00:07:46.879><c> outside</c><00:07:47.720><c> once</c><00:07:47.879><c> you</c><00:07:48.000><c> find</c><00:07:48.199><c> the</c><00:07:48.360><c> right</c>
+
+00:07:48.469 --> 00:07:48.479 align:start position:0%
+from the outside once you find the right
+ 
+
+00:07:48.479 --> 00:07:50.589 align:start position:0%
+from the outside once you find the right
+angle<00:07:48.759><c> of</c><00:07:48.960><c> attack</c><00:07:49.360><c> it</c><00:07:49.520><c> often</c><00:07:49.879><c> quickly</c><00:07:50.199><c> becomes</c>
+
+00:07:50.589 --> 00:07:50.599 align:start position:0%
+angle of attack it often quickly becomes
+ 
+
+00:07:50.599 --> 00:07:52.070 align:start position:0%
+angle of attack it often quickly becomes
+apparent<00:07:51.039><c> that</c><00:07:51.240><c> much</c><00:07:51.400><c> of</c><00:07:51.520><c> what</c><00:07:51.639><c> we</c><00:07:51.759><c> know</c><00:07:51.919><c> about</c>
+
+00:07:52.070 --> 00:07:52.080 align:start position:0%
+apparent that much of what we know about
+ 
+
+00:07:52.080 --> 00:07:53.830 align:start position:0%
+apparent that much of what we know about
+machine<00:07:52.400><c> learning</c><00:07:52.800><c> came</c><00:07:52.960><c> from</c><00:07:53.199><c> clever</c><00:07:53.680><c> but</c>
+
+00:07:53.830 --> 00:07:53.840 align:start position:0%
+machine learning came from clever but
+ 
+
+00:07:53.840 --> 00:07:55.830 align:start position:0%
+machine learning came from clever but
+more<00:07:54.039><c> importantly</c><00:07:54.639><c> persistent</c><00:07:55.199><c> researchers</c>
+
+00:07:55.830 --> 00:07:55.840 align:start position:0%
+more importantly persistent researchers
+ 
+
+00:07:55.840 --> 00:07:57.749 align:start position:0%
+more importantly persistent researchers
+making<00:07:56.199><c> educated</c>
+
+00:07:57.749 --> 00:07:57.759 align:start position:0%
+making educated
+ 
+
+00:07:57.759 --> 00:08:00.830 align:start position:0%
+making educated
+guesses<00:07:58.759><c> now</c><00:07:59.520><c> it's</c><00:07:59.639><c> time</c><00:07:59.759><c> to</c><00:07:59.879><c> build</c><00:08:00.080><c> our</c>
+
+00:08:00.830 --> 00:08:00.840 align:start position:0%
+guesses now it's time to build our
+ 
+
+00:08:00.840 --> 00:08:03.749 align:start position:0%
+guesses now it's time to build our
+tree<00:08:01.840><c> we</c><00:08:01.960><c> have</c><00:08:02.159><c> two</c><00:08:02.400><c> split</c><00:08:02.759><c> humanistics</c>
+
+00:08:03.749 --> 00:08:03.759 align:start position:0%
+tree we have two split humanistics
+ 
+
+00:08:03.759 --> 00:08:05.749 align:start position:0%
+tree we have two split humanistics
+Information<00:08:04.280><c> Gain</c><00:08:04.599><c> and</c><00:08:04.759><c> Genie</c><00:08:05.120><c> impurity</c><00:08:05.599><c> to</c>
+
+00:08:05.749 --> 00:08:05.759 align:start position:0%
+Information Gain and Genie impurity to
+ 
+
+00:08:05.759 --> 00:08:08.430 align:start position:0%
+Information Gain and Genie impurity to
+choose<00:08:06.199><c> from</c><00:08:07.199><c> we</c><00:08:07.360><c> have</c><00:08:07.479><c> a</c><00:08:07.599><c> greedy</c><00:08:08.000><c> approach</c><00:08:08.280><c> to</c>
+
+00:08:08.430 --> 00:08:08.440 align:start position:0%
+choose from we have a greedy approach to
+ 
+
+00:08:08.440 --> 00:08:10.029 align:start position:0%
+choose from we have a greedy approach to
+Growing<00:08:08.720><c> our</c><00:08:08.879><c> tree</c><00:08:09.199><c> that</c><00:08:09.360><c> should</c><00:08:09.560><c> allow</c><00:08:09.840><c> us</c><00:08:09.919><c> to</c>
+
+00:08:10.029 --> 00:08:10.039 align:start position:0%
+Growing our tree that should allow us to
+ 
+
+00:08:10.039 --> 00:08:11.790 align:start position:0%
+Growing our tree that should allow us to
+find<00:08:10.240><c> a</c><00:08:10.400><c> good</c><00:08:10.599><c> solution</c>
+
+00:08:11.790 --> 00:08:11.800 align:start position:0%
+find a good solution
+ 
+
+00:08:11.800 --> 00:08:14.270 align:start position:0%
+find a good solution
+quickly<00:08:12.800><c> we</c><00:08:12.919><c> have</c><00:08:13.159><c> judiciously</c><00:08:13.759><c> chosen</c><00:08:14.120><c> to</c>
+
+00:08:14.270 --> 00:08:14.280 align:start position:0%
+quickly we have judiciously chosen to
+ 
+
+00:08:14.280 --> 00:08:16.189 align:start position:0%
+quickly we have judiciously chosen to
+use<00:08:14.440><c> a</c><00:08:14.639><c> small</c><00:08:15.000><c> number</c><00:08:15.240><c> of</c><00:08:15.360><c> our</c><00:08:15.479><c> 81</c><00:08:15.879><c> total</c>
+
+00:08:16.189 --> 00:08:16.199 align:start position:0%
+use a small number of our 81 total
+ 
+
+00:08:16.199 --> 00:08:17.950 align:start position:0%
+use a small number of our 81 total
+pixels<00:08:16.639><c> to</c><00:08:16.800><c> ensure</c><00:08:17.120><c> we</c><00:08:17.240><c> strike</c><00:08:17.560><c> the</c><00:08:17.720><c> right</c>
+
+00:08:17.950 --> 00:08:17.960 align:start position:0%
+pixels to ensure we strike the right
+ 
+
+00:08:17.960 --> 00:08:19.830 align:start position:0%
+pixels to ensure we strike the right
+balance<00:08:18.360><c> between</c><00:08:18.720><c> bias</c><00:08:19.000><c> and</c><00:08:19.199><c> variance</c><00:08:19.680><c> and</c>
+
+00:08:19.830 --> 00:08:19.840 align:start position:0%
+balance between bias and variance and
+ 
+
+00:08:19.840 --> 00:08:21.070 align:start position:0%
+balance between bias and variance and
+avoid
+
+00:08:21.070 --> 00:08:21.080 align:start position:0%
+avoid
+ 
+
+00:08:21.080 --> 00:08:24.350 align:start position:0%
+avoid
+overfitting<00:08:22.080><c> we're</c><00:08:22.319><c> finally</c>
+
+00:08:24.350 --> 00:08:24.360 align:start position:0%
+overfitting we're finally
+ 
+
+00:08:24.360 --> 00:08:27.029 align:start position:0%
+overfitting we're finally
+ready<00:08:25.360><c> as</c><00:08:25.440><c> we</c><00:08:25.599><c> grow</c><00:08:25.840><c> our</c><00:08:26.000><c> tree</c><00:08:26.479><c> at</c><00:08:26.599><c> each</c><00:08:26.759><c> node</c>
+
+00:08:27.029 --> 00:08:27.039 align:start position:0%
+ready as we grow our tree at each node
+ 
+
+00:08:27.039 --> 00:08:28.550 align:start position:0%
+ready as we grow our tree at each node
+we<00:08:27.159><c> must</c><00:08:27.400><c> consider</c><00:08:27.720><c> splitting</c><00:08:28.120><c> on</c><00:08:28.280><c> each</c><00:08:28.440><c> of</c>
+
+00:08:28.550 --> 00:08:28.560 align:start position:0%
+we must consider splitting on each of
+ 
+
+00:08:28.560 --> 00:08:30.430 align:start position:0%
+we must consider splitting on each of
+our<00:08:28.639><c> 81</c><00:08:29.120><c> variables</c>
+
+00:08:30.430 --> 00:08:30.440 align:start position:0%
+our 81 variables
+ 
+
+00:08:30.440 --> 00:08:32.190 align:start position:0%
+our 81 variables
+for<00:08:30.639><c> each</c><00:08:30.879><c> possible</c><00:08:31.280><c> split</c><00:08:31.599><c> we'll</c><00:08:31.759><c> show</c><00:08:32.000><c> a</c>
+
+00:08:32.190 --> 00:08:32.200 align:start position:0%
+for each possible split we'll show a
+ 
+
+00:08:32.200 --> 00:08:33.870 align:start position:0%
+for each possible split we'll show a
+subset<00:08:32.599><c> of</c><00:08:32.760><c> the</c><00:08:32.919><c> examples</c><00:08:33.279><c> that</c><00:08:33.440><c> end</c><00:08:33.599><c> up</c><00:08:33.760><c> in</c>
+
+00:08:33.870 --> 00:08:33.880 align:start position:0%
+subset of the examples that end up in
+ 
+
+00:08:33.880 --> 00:08:36.070 align:start position:0%
+subset of the examples that end up in
+each<00:08:34.080><c> node</c><00:08:34.719><c> and</c><00:08:34.880><c> keep</c><00:08:35.080><c> track</c><00:08:35.320><c> of</c><00:08:35.440><c> our</c><00:08:35.640><c> positive</c>
+
+00:08:36.070 --> 00:08:36.080 align:start position:0%
+each node and keep track of our positive
+ 
+
+00:08:36.080 --> 00:08:39.230 align:start position:0%
+each node and keep track of our positive
+class<00:08:36.360><c> fractions</c><00:08:36.839><c> PL</c><00:08:37.200><c> and</c><00:08:37.640><c> P</c><00:08:38.640><c> to</c><00:08:38.800><c> measure</c><00:08:39.080><c> the</c>
+
+00:08:39.230 --> 00:08:39.240 align:start position:0%
+class fractions PL and P to measure the
+ 
+
+00:08:39.240 --> 00:08:40.709 align:start position:0%
+class fractions PL and P to measure the
+quality<00:08:39.599><c> of</c><00:08:39.719><c> each</c><00:08:39.880><c> split</c><00:08:40.200><c> we'll</c><00:08:40.320><c> use</c><00:08:40.479><c> our</c>
+
+00:08:40.709 --> 00:08:40.719 align:start position:0%
+quality of each split we'll use our
+ 
+
+00:08:40.719 --> 00:08:43.070 align:start position:0%
+quality of each split we'll use our
+Information<00:08:41.279><c> Gain</c><00:08:41.599><c> heris</c><00:08:42.599><c> and</c><00:08:42.680><c> we'll</c><00:08:42.880><c> keep</c>
+
+00:08:43.070 --> 00:08:43.080 align:start position:0%
+Information Gain heris and we'll keep
+ 
+
+00:08:43.080 --> 00:08:44.590 align:start position:0%
+Information Gain heris and we'll keep
+track<00:08:43.279><c> of</c><00:08:43.399><c> the</c><00:08:43.560><c> information</c><00:08:44.000><c> gained</c><00:08:44.279><c> by</c><00:08:44.399><c> each</c>
+
+00:08:44.590 --> 00:08:44.600 align:start position:0%
+track of the information gained by each
+ 
+
+00:08:44.600 --> 00:08:47.070 align:start position:0%
+track of the information gained by each
+split<00:08:44.880><c> in</c><00:08:45.000><c> a</c><00:08:45.160><c> 9</c><00:08:45.519><c> by9</c><00:08:45.959><c> grid</c><00:08:46.600><c> where</c><00:08:46.800><c> darker</c>
+
+00:08:47.070 --> 00:08:47.080 align:start position:0%
+split in a 9 by9 grid where darker
+ 
+
+00:08:47.080 --> 00:08:48.630 align:start position:0%
+split in a 9 by9 grid where darker
+shades<00:08:47.360><c> of</c><00:08:47.480><c> blue</c><00:08:47.760><c> represent</c><00:08:48.279><c> higher</c>
+
+00:08:48.630 --> 00:08:48.640 align:start position:0%
+shades of blue represent higher
+ 
+
+00:08:48.640 --> 00:08:53.450 align:start position:0%
+shades of blue represent higher
+information<00:08:49.680><c> gains</c><00:08:50.680><c> all</c><00:08:50.839><c> right</c><00:08:51.240><c> ready</c>
+
+00:08:53.450 --> 00:08:53.460 align:start position:0%
+information gains all right ready
+ 
+
+00:08:53.460 --> 00:09:00.710 align:start position:0%
+information gains all right ready
+[Music]
+
+00:09:00.710 --> 00:09:00.720 align:start position:0%
+[Music]
+ 
+
+00:09:00.720 --> 00:09:02.550 align:start position:0%
+[Music]
+after<00:09:00.920><c> we</c><00:09:01.120><c> test</c><00:09:01.360><c> each</c><00:09:01.519><c> of</c><00:09:01.640><c> our</c><00:09:01.720><c> 81</c><00:09:02.240><c> possible</c>
+
+00:09:02.550 --> 00:09:02.560 align:start position:0%
+after we test each of our 81 possible
+ 
+
+00:09:02.560 --> 00:09:04.590 align:start position:0%
+after we test each of our 81 possible
+splits<00:09:03.040><c> we'll</c><00:09:03.279><c> choose</c><00:09:03.600><c> the</c><00:09:03.760><c> split</c><00:09:04.079><c> that</c><00:09:04.279><c> gains</c>
+
+00:09:04.590 --> 00:09:04.600 align:start position:0%
+splits we'll choose the split that gains
+ 
+
+00:09:04.600 --> 00:09:06.350 align:start position:0%
+splits we'll choose the split that gains
+the<00:09:04.720><c> most</c><00:09:04.959><c> information</c><00:09:05.600><c> and</c><00:09:05.720><c> move</c><00:09:05.920><c> on</c><00:09:06.079><c> to</c><00:09:06.200><c> the</c>
+
+00:09:06.350 --> 00:09:06.360 align:start position:0%
+the most information and move on to the
+ 
+
+00:09:06.360 --> 00:09:07.170 align:start position:0%
+the most information and move on to the
+next
+
+00:09:07.170 --> 00:09:07.180 align:start position:0%
+next
+ 
+
+00:09:07.180 --> 00:09:18.269 align:start position:0%
+next
+[Music]
+
+00:09:18.269 --> 00:09:18.279 align:start position:0%
+[Music]
+ 
+
+00:09:18.279 --> 00:09:20.590 align:start position:0%
+[Music]
+note<00:09:19.279><c> now</c><00:09:19.480><c> we</c><00:09:19.600><c> could</c><00:09:19.800><c> grow</c><00:09:20.079><c> our</c><00:09:20.200><c> tree</c><00:09:20.480><c> to</c>
+
+00:09:20.590 --> 00:09:20.600 align:start position:0%
+note now we could grow our tree to
+ 
+
+00:09:20.600 --> 00:09:22.269 align:start position:0%
+note now we could grow our tree to
+whatever<00:09:20.920><c> depth</c><00:09:21.160><c> we</c><00:09:21.279><c> would</c><00:09:21.480><c> like</c><00:09:21.760><c> but</c><00:09:21.880><c> for</c><00:09:22.079><c> now</c>
+
+00:09:22.269 --> 00:09:22.279 align:start position:0%
+whatever depth we would like but for now
+ 
+
+00:09:22.279 --> 00:09:24.710 align:start position:0%
+whatever depth we would like but for now
+let's<00:09:22.480><c> stop</c><00:09:22.720><c> at</c><00:09:22.959><c> three</c><00:09:23.959><c> notice</c><00:09:24.279><c> that</c><00:09:24.440><c> all</c><00:09:24.600><c> of</c>
+
+00:09:24.710 --> 00:09:24.720 align:start position:0%
+let's stop at three notice that all of
+ 
+
+00:09:24.720 --> 00:09:26.389 align:start position:0%
+let's stop at three notice that all of
+our<00:09:24.839><c> leaves</c><00:09:25.200><c> end</c><00:09:25.360><c> up</c><00:09:25.519><c> with</c><00:09:25.640><c> a</c><00:09:25.800><c> majority</c><00:09:26.200><c> of</c>
+
+00:09:26.389 --> 00:09:26.399 align:start position:0%
+our leaves end up with a majority of
+ 
+
+00:09:26.399 --> 00:09:29.750 align:start position:0%
+our leaves end up with a majority of
+negative<00:09:26.839><c> examples</c><00:09:27.640><c> except</c><00:09:27.920><c> for</c><00:09:28.160><c> one</c>
+
+00:09:29.750 --> 00:09:29.760 align:start position:0%
+negative examples except for one
+ 
+
+00:09:29.760 --> 00:09:31.509 align:start position:0%
+negative examples except for one
+following<00:09:30.120><c> our</c><00:09:30.320><c> majority</c><00:09:30.760><c> class</c><00:09:31.040><c> labeling</c>
+
+00:09:31.509 --> 00:09:31.519 align:start position:0%
+following our majority class labeling
+ 
+
+00:09:31.519 --> 00:09:33.430 align:start position:0%
+following our majority class labeling
+strategy<00:09:32.040><c> we'll</c><00:09:32.240><c> call</c><00:09:32.560><c> examples</c><00:09:33.000><c> that</c><00:09:33.120><c> end</c><00:09:33.320><c> up</c>
+
+00:09:33.430 --> 00:09:33.440 align:start position:0%
+strategy we'll call examples that end up
+ 
+
+00:09:33.440 --> 00:09:35.269 align:start position:0%
+strategy we'll call examples that end up
+in<00:09:33.600><c> any</c><00:09:33.760><c> of</c><00:09:33.839><c> our</c><00:09:34.000><c> majority</c><00:09:34.440><c> negative</c><00:09:34.800><c> leaves</c>
+
+00:09:35.269 --> 00:09:35.279 align:start position:0%
+in any of our majority negative leaves
+ 
+
+00:09:35.279 --> 00:09:37.910 align:start position:0%
+in any of our majority negative leaves
+non<00:09:35.720><c> fingers</c><00:09:36.720><c> and</c><00:09:36.839><c> we'll</c><00:09:37.000><c> call</c><00:09:37.399><c> examples</c><00:09:37.800><c> that</c>
+
+00:09:37.910 --> 00:09:37.920 align:start position:0%
+non fingers and we'll call examples that
+ 
+
+00:09:37.920 --> 00:09:40.630 align:start position:0%
+non fingers and we'll call examples that
+end<00:09:38.079><c> up</c><00:09:38.240><c> in</c><00:09:38.320><c> our</c><00:09:38.519><c> majority</c><00:09:39.040><c> positive</c><00:09:39.399><c> Leaf</c>
+
+00:09:40.630 --> 00:09:40.640 align:start position:0%
+end up in our majority positive Leaf
+ 
+
+00:09:40.640 --> 00:09:42.590 align:start position:0%
+end up in our majority positive Leaf
+fingers<00:09:41.640><c> this</c><00:09:41.760><c> means</c><00:09:42.040><c> that</c><00:09:42.200><c> using</c><00:09:42.440><c> our</c>
+
+00:09:42.590 --> 00:09:42.600 align:start position:0%
+fingers this means that using our
+ 
+
+00:09:42.600 --> 00:09:44.710 align:start position:0%
+fingers this means that using our
+decision<00:09:42.959><c> tree</c><00:09:43.560><c> powered</c><00:09:43.920><c> by</c><00:09:44.040><c> our</c><00:09:44.200><c> Information</c>
+
+00:09:44.710 --> 00:09:44.720 align:start position:0%
+decision tree powered by our Information
+ 
+
+00:09:44.720 --> 00:09:47.230 align:start position:0%
+decision tree powered by our Information
+Gain<00:09:44.959><c> heris</c><00:09:45.920><c> we've</c><00:09:46.120><c> learned</c><00:09:46.480><c> one</c><00:09:46.760><c> rule</c><00:09:47.040><c> to</c>
+
+00:09:47.230 --> 00:09:47.240 align:start position:0%
+Gain heris we've learned one rule to
+ 
+
+00:09:47.240 --> 00:09:49.949 align:start position:0%
+Gain heris we've learned one rule to
+identify<00:09:47.680><c> finger</c><00:09:48.040><c> pixels</c><00:09:48.399><c> and</c><00:09:48.959><c> images</c>
+
+00:09:49.949 --> 00:09:49.959 align:start position:0%
+identify finger pixels and images
+ 
+
+00:09:49.959 --> 00:09:51.630 align:start position:0%
+identify finger pixels and images
+fingers<00:09:50.279><c> are</c><00:09:50.519><c> examples</c><00:09:50.880><c> with</c><00:09:51.000><c> a</c><00:09:51.160><c> one</c><00:09:51.360><c> in</c><00:09:51.519><c> the</c>
+
+00:09:51.630 --> 00:09:51.640 align:start position:0%
+fingers are examples with a one in the
+ 
+
+00:09:51.640 --> 00:09:54.990 align:start position:0%
+fingers are examples with a one in the
+x40<00:09:52.200><c> position</c><00:09:53.040><c> a</c><00:09:53.240><c> z</c><00:09:53.560><c> in</c><00:09:53.640><c> the</c><00:09:53.760><c> x0</c><00:09:54.279><c> position</c><00:09:54.880><c> and</c>
+
+00:09:54.990 --> 00:09:55.000 align:start position:0%
+x40 position a z in the x0 position and
+ 
+
+00:09:55.000 --> 00:09:56.910 align:start position:0%
+x40 position a z in the x0 position and
+a<00:09:55.160><c> 0</c><00:09:55.440><c> in</c><00:09:55.560><c> the</c><00:09:55.680><c> x53</c>
+
+00:09:56.910 --> 00:09:56.920 align:start position:0%
+a 0 in the x53
+ 
+
+00:09:56.920 --> 00:09:59.030 align:start position:0%
+a 0 in the x53
+position<00:09:57.920><c> and</c><00:09:58.040><c> what's</c><00:09:58.240><c> really</c><00:09:58.519><c> remarkable</c>
+
+00:09:59.030 --> 00:09:59.040 align:start position:0%
+position and what's really remarkable
+ 
+
+00:09:59.040 --> 00:10:01.509 align:start position:0%
+position and what's really remarkable
+here<00:09:59.440><c> is</c><00:09:59.640><c> how</c><00:09:59.880><c> good</c><00:10:00.079><c> this</c><00:10:00.240><c> rule</c><00:10:00.600><c> is</c><00:10:01.120><c> and</c><00:10:01.320><c> how</c>
+
+00:10:01.509 --> 00:10:01.519 align:start position:0%
+here is how good this rule is and how
+ 
+
+00:10:01.519 --> 00:10:03.990 align:start position:0%
+here is how good this rule is and how
+quickly<00:10:01.839><c> we</c><00:10:01.920><c> were</c><00:10:02.079><c> able</c><00:10:02.279><c> to</c><00:10:02.440><c> find</c><00:10:02.680><c> it</c><00:10:03.680><c> back</c><00:10:03.800><c> in</c>
+
+00:10:03.990 --> 00:10:04.000 align:start position:0%
+quickly we were able to find it back in
+ 
+
+00:10:04.000 --> 00:10:06.750 align:start position:0%
+quickly we were able to find it back in
+part<00:10:04.200><c> 12</c><00:10:04.519><c> we</c><00:10:04.640><c> tested</c><00:10:05.040><c> all</c>
+
+00:10:06.750 --> 00:10:06.760 align:start position:0%
+part 12 we tested all
+ 
+
+00:10:06.760 --> 00:10:09.630 align:start position:0%
+part 12 we tested all
+68256<00:10:07.760><c> possible</c><00:10:08.120><c> three</c><00:10:08.440><c> pixel</c><00:10:08.800><c> rules</c><00:10:09.519><c> and</c>
+
+00:10:09.630 --> 00:10:09.640 align:start position:0%
+68256 possible three pixel rules and
+ 
+
+00:10:09.640 --> 00:10:11.350 align:start position:0%
+68256 possible three pixel rules and
+sorted<00:10:10.040><c> these</c><00:10:10.200><c> rules</c><00:10:10.519><c> by</c>
+
+00:10:11.350 --> 00:10:11.360 align:start position:0%
+sorted these rules by
+ 
+
+00:10:11.360 --> 00:10:13.750 align:start position:0%
+sorted these rules by
+performance<00:10:12.360><c> and</c><00:10:12.480><c> if</c><00:10:12.600><c> we</c><00:10:12.760><c> look</c><00:10:13.040><c> carefully</c><00:10:13.640><c> we</c>
+
+00:10:13.750 --> 00:10:13.760 align:start position:0%
+performance and if we look carefully we
+ 
+
+00:10:13.760 --> 00:10:15.750 align:start position:0%
+performance and if we look carefully we
+see<00:10:13.920><c> that</c><00:10:14.040><c> the</c><00:10:14.120><c> rule</c><00:10:14.360><c> or</c><00:10:14.560><c> decision</c><00:10:14.880><c> tree</c><00:10:15.160><c> found</c>
+
+00:10:15.750 --> 00:10:15.760 align:start position:0%
+see that the rule or decision tree found
+ 
+
+00:10:15.760 --> 00:10:17.509 align:start position:0%
+see that the rule or decision tree found
+is<00:10:15.959><c> actually</c><00:10:16.279><c> the</c><00:10:16.440><c> fourth</c><00:10:16.839><c> best</c><00:10:17.079><c> performing</c>
+
+00:10:17.509 --> 00:10:17.519 align:start position:0%
+is actually the fourth best performing
+ 
+
+00:10:17.519 --> 00:10:20.430 align:start position:0%
+is actually the fourth best performing
+rule<00:10:17.839><c> out</c><00:10:17.959><c> of</c>
+
+00:10:20.430 --> 00:10:20.440 align:start position:0%
+ 
+ 
+
+00:10:20.440 --> 00:10:22.870 align:start position:0%
+ 
+68256<00:10:21.440><c> and</c><00:10:21.600><c> what's</c><00:10:21.800><c> even</c><00:10:22.000><c> more</c><00:10:22.279><c> remarkable</c>
+
+00:10:22.870 --> 00:10:22.880 align:start position:0%
+68256 and what's even more remarkable
+ 
+
+00:10:22.880 --> 00:10:24.550 align:start position:0%
+68256 and what's even more remarkable
+here<00:10:23.040><c> is</c><00:10:23.160><c> the</c><00:10:23.480><c> tiny</c><00:10:23.760><c> number</c><00:10:23.959><c> of</c><00:10:24.120><c> rules</c><00:10:24.360><c> are</c>
+
+00:10:24.550 --> 00:10:24.560 align:start position:0%
+here is the tiny number of rules are
+ 
+
+00:10:24.560 --> 00:10:26.389 align:start position:0%
+here is the tiny number of rules are
+decision<00:10:24.839><c> tree</c><00:10:25.200><c> tested</c><00:10:25.600><c> before</c><00:10:25.880><c> landing</c><00:10:26.240><c> on</c>
+
+00:10:26.389 --> 00:10:26.399 align:start position:0%
+decision tree tested before landing on
+ 
+
+00:10:26.399 --> 00:10:27.269 align:start position:0%
+decision tree tested before landing on
+this
+
+00:10:27.269 --> 00:10:27.279 align:start position:0%
+this
+ 
+
+00:10:27.279 --> 00:10:29.550 align:start position:0%
+this
+result<00:10:28.279><c> remember</c><00:10:28.640><c> that</c><00:10:28.800><c> at</c><00:10:28.920><c> each</c><00:10:29.120><c> note</c><00:10:29.320><c> node</c>
+
+00:10:29.550 --> 00:10:29.560 align:start position:0%
+result remember that at each note node
+ 
+
+00:10:29.560 --> 00:10:31.949 align:start position:0%
+result remember that at each note node
+our<00:10:29.720><c> decision</c><00:10:30.040><c> tree</c><00:10:30.279><c> tested</c><00:10:30.640><c> 81</c><00:10:31.279><c> possible</c>
+
+00:10:31.949 --> 00:10:31.959 align:start position:0%
+our decision tree tested 81 possible
+ 
+
+00:10:31.959 --> 00:10:34.350 align:start position:0%
+our decision tree tested 81 possible
+rules<00:10:32.959><c> so</c><00:10:33.200><c> across</c><00:10:33.480><c> our</c><00:10:33.640><c> seven</c><00:10:33.880><c> nodes</c><00:10:34.200><c> our</c>
+
+00:10:34.350 --> 00:10:34.360 align:start position:0%
+rules so across our seven nodes our
+ 
+
+00:10:34.360 --> 00:10:38.110 align:start position:0%
+rules so across our seven nodes our
+decision<00:10:34.680><c> tree</c><00:10:34.959><c> incredibly</c><00:10:35.560><c> tested</c><00:10:35.959><c> just</c><00:10:36.560><c> 567</c>
+
+00:10:38.110 --> 00:10:38.120 align:start position:0%
+decision tree incredibly tested just 567
+ 
+
+00:10:38.120 --> 00:10:41.190 align:start position:0%
+decision tree incredibly tested just 567
+rules<00:10:39.120><c> so</c><00:10:39.279><c> our</c><00:10:39.480><c> decision</c><00:10:39.839><c> tree</c><00:10:40.560><c> Guided</c><00:10:40.880><c> by</c><00:10:41.000><c> our</c>
+
+00:10:41.190 --> 00:10:41.200 align:start position:0%
+rules so our decision tree Guided by our
+ 
+
+00:10:41.200 --> 00:10:43.710 align:start position:0%
+rules so our decision tree Guided by our
+Information<00:10:41.720><c> Gain</c><00:10:42.040><c> heris</c><00:10:42.880><c> found</c><00:10:43.160><c> the</c><00:10:43.279><c> fourth</c>
+
+00:10:43.710 --> 00:10:43.720 align:start position:0%
+Information Gain heris found the fourth
+ 
+
+00:10:43.720 --> 00:10:45.949 align:start position:0%
+Information Gain heris found the fourth
+best<00:10:43.959><c> rule</c><00:10:44.240><c> out</c><00:10:44.360><c> of</c>
+
+00:10:45.949 --> 00:10:45.959 align:start position:0%
+best rule out of
+ 
+
+00:10:45.959 --> 00:10:51.750 align:start position:0%
+best rule out of
+68256<00:10:46.959><c> after</c><00:10:47.240><c> only</c><00:10:47.639><c> considering</c><00:10:48.600><c> 567</c><00:10:49.880><c> rules</c>
+
+00:10:51.750 --> 00:10:51.760 align:start position:0%
+68256 after only considering 567 rules
+ 
+
+00:10:51.760 --> 00:10:53.910 align:start position:0%
+68256 after only considering 567 rules
+incredible<00:10:52.760><c> we</c><00:10:52.880><c> have</c><00:10:53.079><c> finally</c><00:10:53.519><c> found</c><00:10:53.760><c> a</c>
+
+00:10:53.910 --> 00:10:53.920 align:start position:0%
+incredible we have finally found a
+ 
+
+00:10:53.920 --> 00:10:55.710 align:start position:0%
+incredible we have finally found a
+method<00:10:54.240><c> to</c><00:10:54.480><c> efficiently</c><00:10:54.959><c> and</c><00:10:55.160><c> reliably</c>
+
+00:10:55.710 --> 00:10:55.720 align:start position:0%
+method to efficiently and reliably
+ 
+
+00:10:55.720 --> 00:10:57.430 align:start position:0%
+method to efficiently and reliably
+identify<00:10:56.200><c> fingers</c><00:10:56.639><c> in</c>
+
+00:10:57.430 --> 00:10:57.440 align:start position:0%
+identify fingers in
+ 
+
+00:10:57.440 --> 00:11:00.030 align:start position:0%
+identify fingers in
+images<00:10:58.440><c> of</c><00:10:58.600><c> course</c><00:10:58.839><c> finding</c><00:10:59.399><c> this</c><00:10:59.519><c> method</c><00:10:59.800><c> was</c>
+
+00:11:00.030 --> 00:11:00.040 align:start position:0%
+images of course finding this method was
+ 
+
+00:11:00.040 --> 00:11:01.470 align:start position:0%
+images of course finding this method was
+anything<00:11:00.399><c> but</c>
+
+00:11:01.470 --> 00:11:01.480 align:start position:0%
+anything but
+ 
+
+00:11:01.480 --> 00:11:03.590 align:start position:0%
+anything but
+straightforward<00:11:02.480><c> tasked</c><00:11:02.839><c> with</c><00:11:03.079><c> identifying</c>
+
+00:11:03.590 --> 00:11:03.600 align:start position:0%
+straightforward tasked with identifying
+ 
+
+00:11:03.600 --> 00:11:06.350 align:start position:0%
+straightforward tasked with identifying
+finger<00:11:03.959><c> pixels</c><00:11:04.279><c> and</c><00:11:04.440><c> images</c><00:11:04.880><c> from</c><00:11:05.079><c> 9x9</c><00:11:05.920><c> binary</c>
+
+00:11:06.350 --> 00:11:06.360 align:start position:0%
+finger pixels and images from 9x9 binary
+ 
+
+00:11:06.360 --> 00:11:08.509 align:start position:0%
+finger pixels and images from 9x9 binary
+pixel<00:11:06.680><c> grids</c><00:11:07.399><c> we</c><00:11:07.560><c> first</c><00:11:07.800><c> tried</c><00:11:08.040><c> a</c><00:11:08.200><c> knowledge</c>
+
+00:11:08.509 --> 00:11:08.519 align:start position:0%
+pixel grids we first tried a knowledge
+ 
+
+00:11:08.519 --> 00:11:10.670 align:start position:0%
+pixel grids we first tried a knowledge
+engineering<00:11:09.120><c> approach</c><00:11:10.120><c> that</c><00:11:10.240><c> is</c><00:11:10.399><c> writing</c>
+
+00:11:10.670 --> 00:11:10.680 align:start position:0%
+engineering approach that is writing
+ 
+
+00:11:10.680 --> 00:11:12.269 align:start position:0%
+engineering approach that is writing
+rules<00:11:10.959><c> that</c><00:11:11.120><c> captured</c><00:11:11.480><c> our</c><00:11:11.920><c> understanding</c><00:11:12.160><c> of</c>
+
+00:11:12.269 --> 00:11:12.279 align:start position:0%
+rules that captured our understanding of
+ 
+
+00:11:12.279 --> 00:11:14.870 align:start position:0%
+rules that captured our understanding of
+what<00:11:12.440><c> fingers</c><00:11:12.880><c> look</c><00:11:13.279><c> like</c><00:11:14.279><c> after</c><00:11:14.480><c> a</c><00:11:14.639><c> little</c>
+
+00:11:14.870 --> 00:11:14.880 align:start position:0%
+what fingers look like after a little
+ 
+
+00:11:14.880 --> 00:11:16.350 align:start position:0%
+what fingers look like after a little
+experimenting<00:11:15.560><c> this</c><00:11:15.720><c> approach</c><00:11:16.040><c> proved</c>
+
+00:11:16.350 --> 00:11:16.360 align:start position:0%
+experimenting this approach proved
+ 
+
+00:11:16.360 --> 00:11:18.509 align:start position:0%
+experimenting this approach proved
+brittle<00:11:16.720><c> and</c><00:11:16.920><c> essentially</c><00:11:17.440><c> impossible</c><00:11:18.000><c> to</c>
+
+00:11:18.509 --> 00:11:18.519 align:start position:0%
+brittle and essentially impossible to
+ 
+
+00:11:18.519 --> 00:11:21.230 align:start position:0%
+brittle and essentially impossible to
+scale<00:11:19.519><c> we</c><00:11:19.680><c> then</c><00:11:19.839><c> borrowed</c><00:11:20.200><c> a</c><00:11:20.399><c> powerful</c><00:11:20.920><c> idea</c>
+
+00:11:21.230 --> 00:11:21.240 align:start position:0%
+scale we then borrowed a powerful idea
+ 
+
+00:11:21.240 --> 00:11:23.590 align:start position:0%
+scale we then borrowed a powerful idea
+from<00:11:21.399><c> the</c><00:11:21.519><c> IBM</c><00:11:21.920><c> researcher</c><00:11:22.440><c> Arthur</c><00:11:22.760><c> Samuel</c>
+
+00:11:23.590 --> 00:11:23.600 align:start position:0%
+from the IBM researcher Arthur Samuel
+ 
+
+00:11:23.600 --> 00:11:25.150 align:start position:0%
+from the IBM researcher Arthur Samuel
+and<00:11:23.720><c> set</c><00:11:23.920><c> up</c><00:11:24.120><c> programming</c><00:11:24.519><c> our</c><00:11:24.680><c> computer</c><00:11:25.040><c> to</c>
+
+00:11:25.150 --> 00:11:25.160 align:start position:0%
+and set up programming our computer to
+ 
+
+00:11:25.160 --> 00:11:26.910 align:start position:0%
+and set up programming our computer to
+learn<00:11:25.399><c> what</c><00:11:25.560><c> fingers</c><00:11:25.920><c> looked</c><00:11:26.200><c> like</c><00:11:26.399><c> from</c><00:11:26.600><c> real</c>
+
+00:11:26.910 --> 00:11:26.920 align:start position:0%
+learn what fingers looked like from real
+ 
+
+00:11:26.920 --> 00:11:29.710 align:start position:0%
+learn what fingers looked like from real
+finger<00:11:27.600><c> data</c><00:11:28.600><c> we</c><00:11:28.760><c> first</c><00:11:29.000><c> tried</c><00:11:29.440><c> simply</c>
+
+00:11:29.710 --> 00:11:29.720 align:start position:0%
+finger data we first tried simply
+ 
+
+00:11:29.720 --> 00:11:32.230 align:start position:0%
+finger data we first tried simply
+memorizing<00:11:30.240><c> our</c><00:11:30.399><c> finger</c><00:11:31.079><c> examples</c><00:11:32.079><c> this</c>
+
+00:11:32.230 --> 00:11:32.240 align:start position:0%
+memorizing our finger examples this
+ 
+
+00:11:32.240 --> 00:11:33.949 align:start position:0%
+memorizing our finger examples this
+strategy<00:11:32.639><c> performed</c><00:11:33.079><c> amazingly</c><00:11:33.600><c> well</c><00:11:33.760><c> on</c>
+
+00:11:33.949 --> 00:11:33.959 align:start position:0%
+strategy performed amazingly well on
+ 
+
+00:11:33.959 --> 00:11:36.150 align:start position:0%
+strategy performed amazingly well on
+data<00:11:34.240><c> it</c><00:11:34.320><c> had</c><00:11:34.480><c> already</c><00:11:34.680><c> seen</c><00:11:35.320><c> and</c><00:11:35.560><c> terribly</c><00:11:35.959><c> on</c>
+
+00:11:36.150 --> 00:11:36.160 align:start position:0%
+data it had already seen and terribly on
+ 
+
+00:11:36.160 --> 00:11:39.590 align:start position:0%
+data it had already seen and terribly on
+data<00:11:36.399><c> it</c><00:11:36.600><c> hadn't</c><00:11:37.440><c> it</c><00:11:37.600><c> didn't</c><00:11:38.440><c> generalize</c><00:11:39.440><c> to</c>
+
+00:11:39.590 --> 00:11:39.600 align:start position:0%
+data it hadn't it didn't generalize to
+ 
+
+00:11:39.600 --> 00:11:41.509 align:start position:0%
+data it hadn't it didn't generalize to
+figure<00:11:39.839><c> out</c><00:11:40.160><c> why</c><00:11:40.360><c> we</c><00:11:40.519><c> then</c><00:11:40.760><c> simplified</c><00:11:41.279><c> our</c>
+
+00:11:41.509 --> 00:11:41.519 align:start position:0%
+figure out why we then simplified our
+ 
+
+00:11:41.519 --> 00:11:44.670 align:start position:0%
+figure out why we then simplified our
+problem<00:11:41.839><c> by</c><00:11:41.959><c> working</c><00:11:42.320><c> with</c><00:11:42.519><c> toy</c><00:11:43.040><c> data</c><00:11:44.040><c> only</c><00:11:44.279><c> to</c>
+
+00:11:44.670 --> 00:11:44.680 align:start position:0%
+problem by working with toy data only to
+ 
+
+00:11:44.680 --> 00:11:46.110 align:start position:0%
+problem by working with toy data only to
+discover<00:11:44.920><c> that</c><00:11:45.079><c> the</c><00:11:45.279><c> very</c><00:11:45.519><c> thing</c><00:11:45.680><c> we</c><00:11:45.800><c> set</c><00:11:46.000><c> out</c>
+
+00:11:46.110 --> 00:11:46.120 align:start position:0%
+discover that the very thing we set out
+ 
+
+00:11:46.120 --> 00:11:48.829 align:start position:0%
+discover that the very thing we set out
+to<00:11:46.279><c> do</c><00:11:46.680><c> learn</c><00:11:47.000><c> from</c><00:11:47.200><c> data</c><00:11:47.720><c> is</c><00:11:47.839><c> a</c><00:11:48.079><c> fundamentally</c>
+
+00:11:48.829 --> 00:11:48.839 align:start position:0%
+to do learn from data is a fundamentally
+ 
+
+00:11:48.839 --> 00:11:52.509 align:start position:0%
+to do learn from data is a fundamentally
+illposed<00:11:49.480><c> problem</c><00:11:50.480><c> there</c><00:11:50.600><c> is</c><00:11:50.880><c> no</c><00:11:51.120><c> one</c><00:11:51.440><c> correct</c>
+
+00:11:52.509 --> 00:11:52.519 align:start position:0%
+illposed problem there is no one correct
+ 
+
+00:11:52.519 --> 00:11:55.269 align:start position:0%
+illposed problem there is no one correct
+answer<00:11:53.519><c> we</c><00:11:53.680><c> then</c><00:11:53.839><c> dug</c><00:11:54.160><c> deeper</c><00:11:54.480><c> into</c><00:11:54.839><c> exactly</c>
+
+00:11:55.269 --> 00:11:55.279 align:start position:0%
+answer we then dug deeper into exactly
+ 
+
+00:11:55.279 --> 00:11:57.310 align:start position:0%
+answer we then dug deeper into exactly
+how<00:11:55.480><c> organisms</c><00:11:56.079><c> like</c><00:11:56.240><c> humans</c><00:11:56.680><c> can</c><00:11:56.800><c> learn</c><00:11:57.040><c> so</c>
+
+00:11:57.310 --> 00:11:57.320 align:start position:0%
+how organisms like humans can learn so
+ 
+
+00:11:57.320 --> 00:11:58.949 align:start position:0%
+how organisms like humans can learn so
+effectively<00:11:57.839><c> when</c><00:11:57.959><c> learning</c><00:11:58.320><c> itself</c><00:11:58.680><c> appears</c>
+
+00:11:58.949 --> 00:11:58.959 align:start position:0%
+effectively when learning itself appears
+ 
+
+00:11:58.959 --> 00:12:01.350 align:start position:0%
+effectively when learning itself appears
+to<00:11:59.040><c> be</c><00:11:59.360><c> ill</c><00:11:59.639><c> posed</c><00:12:00.639><c> and</c><00:12:00.959><c> discovered</c><00:12:01.240><c> that</c>
+
+00:12:01.350 --> 00:12:01.360 align:start position:0%
+to be ill posed and discovered that
+ 
+
+00:12:01.360 --> 00:12:02.949 align:start position:0%
+to be ill posed and discovered that
+learning<00:12:01.720><c> was</c><00:12:01.920><c> really</c><00:12:02.120><c> about</c><00:12:02.360><c> striking</c><00:12:02.760><c> a</c>
+
+00:12:02.949 --> 00:12:02.959 align:start position:0%
+learning was really about striking a
+ 
+
+00:12:02.959 --> 00:12:05.069 align:start position:0%
+learning was really about striking a
+critical<00:12:03.440><c> balance</c><00:12:03.880><c> between</c><00:12:04.240><c> two</c><00:12:04.519><c> conflicting</c>
+
+00:12:05.069 --> 00:12:05.079 align:start position:0%
+critical balance between two conflicting
+ 
+
+00:12:05.079 --> 00:12:08.670 align:start position:0%
+critical balance between two conflicting
+goals<00:12:06.079><c> training</c><00:12:06.399><c> set</c><00:12:06.680><c> performance</c><00:12:07.360><c> and</c>
+
+00:12:08.670 --> 00:12:08.680 align:start position:0%
+goals training set performance and
+ 
+
+00:12:08.680 --> 00:12:10.829 align:start position:0%
+goals training set performance and
+generalization<00:12:09.680><c> new</c><00:12:09.880><c> knowledge</c><00:12:10.240><c> in</c><00:12:10.440><c> hand</c><00:12:10.720><c> we</c>
+
+00:12:10.829 --> 00:12:10.839 align:start position:0%
+generalization new knowledge in hand we
+ 
+
+00:12:10.839 --> 00:12:12.269 align:start position:0%
+generalization new knowledge in hand we
+then<00:12:10.959><c> set</c><00:12:11.120><c> out</c><00:12:11.279><c> to</c><00:12:11.440><c> conquer</c><00:12:11.760><c> the</c><00:12:11.880><c> world</c><00:12:12.160><c> with</c>
+
+00:12:12.269 --> 00:12:12.279 align:start position:0%
+then set out to conquer the world with
+ 
+
+00:12:12.279 --> 00:12:14.430 align:start position:0%
+then set out to conquer the world with
+machine<00:12:12.600><c> learning</c><00:12:13.440><c> only</c><00:12:13.639><c> to</c><00:12:14.040><c> discover</c><00:12:14.279><c> that</c>
+
+00:12:14.430 --> 00:12:14.440 align:start position:0%
+machine learning only to discover that
+ 
+
+00:12:14.440 --> 00:12:15.990 align:start position:0%
+machine learning only to discover that
+just<00:12:14.600><c> because</c><00:12:14.800><c> we</c><00:12:14.920><c> knew</c><00:12:15.199><c> a</c><00:12:15.360><c> good</c><00:12:15.519><c> solution</c>
+
+00:12:15.990 --> 00:12:16.000 align:start position:0%
+just because we knew a good solution
+ 
+
+00:12:16.000 --> 00:12:17.829 align:start position:0%
+just because we knew a good solution
+existed<00:12:16.839><c> did</c><00:12:17.040><c> not</c><00:12:17.199><c> mean</c><00:12:17.399><c> we</c><00:12:17.560><c> had</c><00:12:17.680><c> the</c>
+
+00:12:17.829 --> 00:12:17.839 align:start position:0%
+existed did not mean we had the
+ 
+
+00:12:17.839 --> 00:12:20.470 align:start position:0%
+existed did not mean we had the
+computational<00:12:18.440><c> means</c><00:12:18.760><c> to</c><00:12:18.959><c> find</c><00:12:19.199><c> it</c><00:12:20.199><c> we</c><00:12:20.360><c> then</c>
+
+00:12:20.470 --> 00:12:20.480 align:start position:0%
+computational means to find it we then
+ 
+
+00:12:20.480 --> 00:12:21.790 align:start position:0%
+computational means to find it we then
+turned<00:12:20.760><c> to</c><00:12:20.880><c> our</c><00:12:21.040><c> machine</c><00:12:21.320><c> learning</c><00:12:21.639><c> and</c>
+
+00:12:21.790 --> 00:12:21.800 align:start position:0%
+turned to our machine learning and
+ 
+
+00:12:21.800 --> 00:12:23.230 align:start position:0%
+turned to our machine learning and
+statistics<00:12:22.279><c> researchers</c><00:12:22.800><c> for</c><00:12:23.000><c> a</c>
+
+00:12:23.230 --> 00:12:23.240 align:start position:0%
+statistics researchers for a
+ 
+
+00:12:23.240 --> 00:12:25.670 align:start position:0%
+statistics researchers for a
+computationally<00:12:24.079><c> efficient</c><00:12:24.680><c> solution</c>
+
+00:12:25.670 --> 00:12:25.680 align:start position:0%
+computationally efficient solution
+ 
+
+00:12:25.680 --> 00:12:27.310 align:start position:0%
+computationally efficient solution
+greedily<00:12:26.079><c> grown</c><00:12:26.440><c> decision</c>
+
+00:12:27.310 --> 00:12:27.320 align:start position:0%
+greedily grown decision
+ 
+
+00:12:27.320 --> 00:12:29.670 align:start position:0%
+greedily grown decision
+trees<00:12:28.320><c> we</c><00:12:28.480><c> quickly</c><00:12:28.760><c> learned</c><00:12:29.279><c> that</c><00:12:29.440><c> although</c>
+
+00:12:29.670 --> 00:12:29.680 align:start position:0%
+trees we quickly learned that although
+ 
+
+00:12:29.680 --> 00:12:31.550 align:start position:0%
+trees we quickly learned that although
+the<00:12:29.839><c> basic</c><00:12:30.199><c> idea</c><00:12:30.480><c> of</c><00:12:30.600><c> growing</c><00:12:30.920><c> decision</c><00:12:31.279><c> trees</c>
+
+00:12:31.550 --> 00:12:31.560 align:start position:0%
+the basic idea of growing decision trees
+ 
+
+00:12:31.560 --> 00:12:33.069 align:start position:0%
+the basic idea of growing decision trees
+in<00:12:31.639><c> a</c><00:12:31.720><c> greedy</c><00:12:32.120><c> fashion</c><00:12:32.440><c> is</c><00:12:32.600><c> relatively</c>
+
+00:12:33.069 --> 00:12:33.079 align:start position:0%
+in a greedy fashion is relatively
+ 
+
+00:12:33.079 --> 00:12:34.910 align:start position:0%
+in a greedy fashion is relatively
+straightforward<00:12:34.040><c> choosing</c><00:12:34.399><c> a</c><00:12:34.519><c> method</c><00:12:34.760><c> to</c>
+
+00:12:34.910 --> 00:12:34.920 align:start position:0%
+straightforward choosing a method to
+ 
+
+00:12:34.920 --> 00:12:36.310 align:start position:0%
+straightforward choosing a method to
+guide<00:12:35.120><c> our</c><00:12:35.279><c> growth</c><00:12:35.560><c> is</c>
+
+00:12:36.310 --> 00:12:36.320 align:start position:0%
+guide our growth is
+ 
+
+00:12:36.320 --> 00:12:39.030 align:start position:0%
+guide our growth is
+not<00:12:37.320><c> this</c><00:12:37.440><c> led</c><00:12:37.639><c> us</c><00:12:37.760><c> to</c><00:12:38.079><c> discover</c><00:12:38.320><c> the</c><00:12:38.519><c> key</c><00:12:38.760><c> role</c>
+
+00:12:39.030 --> 00:12:39.040 align:start position:0%
+not this led us to discover the key role
+ 
+
+00:12:39.040 --> 00:12:41.310 align:start position:0%
+not this led us to discover the key role
+heuristics<00:12:39.680><c> play</c><00:12:39.839><c> in</c><00:12:40.000><c> machine</c><00:12:40.279><c> learning</c><00:12:41.199><c> and</c>
+
+00:12:41.310 --> 00:12:41.320 align:start position:0%
+heuristics play in machine learning and
+ 
+
+00:12:41.320 --> 00:12:42.790 align:start position:0%
+heuristics play in machine learning and
+that<00:12:41.440><c> the</c><00:12:41.560><c> heuristic</c><00:12:42.079><c> we</c><00:12:42.199><c> really</c><00:12:42.360><c> needed</c><00:12:42.639><c> to</c>
+
+00:12:42.790 --> 00:12:42.800 align:start position:0%
+that the heuristic we really needed to
+ 
+
+00:12:42.800 --> 00:12:45.150 align:start position:0%
+that the heuristic we really needed to
+guide<00:12:42.959><c> our</c><00:12:43.079><c> search</c><00:12:43.440><c> was</c><00:12:43.560><c> a</c><00:12:43.800><c> concave</c><00:12:44.440><c> function</c>
+
+00:12:45.150 --> 00:12:45.160 align:start position:0%
+guide our search was a concave function
+ 
+
+00:12:45.160 --> 00:12:47.870 align:start position:0%
+guide our search was a concave function
+such<00:12:45.279><c> as</c><00:12:45.399><c> Genie</c><00:12:45.760><c> impurity</c><00:12:46.279><c> or</c><00:12:46.480><c> Information</c>
+
+00:12:47.870 --> 00:12:47.880 align:start position:0%
+such as Genie impurity or Information
+ 
+
+00:12:47.880 --> 00:12:50.310 align:start position:0%
+such as Genie impurity or Information
+Gain<00:12:48.880><c> armed</c><00:12:49.240><c> with</c><00:12:49.399><c> these</c><00:12:49.600><c> remarkable</c>
+
+00:12:50.310 --> 00:12:50.320 align:start position:0%
+Gain armed with these remarkable
+ 
+
+00:12:50.320 --> 00:12:52.189 align:start position:0%
+Gain armed with these remarkable
+discoveries<00:12:50.839><c> we</c><00:12:51.000><c> then</c><00:12:51.160><c> trained</c><00:12:51.480><c> our</c><00:12:51.720><c> very</c><00:12:51.920><c> own</c>
+
+00:12:52.189 --> 00:12:52.199 align:start position:0%
+discoveries we then trained our very own
+ 
+
+00:12:52.199 --> 00:12:54.310 align:start position:0%
+discoveries we then trained our very own
+decision<00:12:52.560><c> tree</c><00:12:53.440><c> allowing</c><00:12:53.760><c> us</c><00:12:53.880><c> to</c><00:12:54.040><c> quickly</c>
+
+00:12:54.310 --> 00:12:54.320 align:start position:0%
+decision tree allowing us to quickly
+ 
+
+00:12:54.320 --> 00:12:56.189 align:start position:0%
+decision tree allowing us to quickly
+find<00:12:54.480><c> a</c><00:12:54.600><c> rule</c><00:12:54.880><c> that</c><00:12:55.120><c> reliably</c><00:12:55.680><c> identified</c>
+
+00:12:56.189 --> 00:12:56.199 align:start position:0%
+find a rule that reliably identified
+ 
+
+00:12:56.199 --> 00:12:57.670 align:start position:0%
+find a rule that reliably identified
+finger<00:12:56.560><c> pixels</c><00:12:56.920><c> and</c>
+
+00:12:57.670 --> 00:12:57.680 align:start position:0%
+finger pixels and
+ 
+
+00:12:57.680 --> 00:13:00.189 align:start position:0%
+finger pixels and
+images<00:12:58.680><c> and</c><00:12:58.839><c> finally</c><00:12:59.160><c> finally</c><00:12:59.480><c> using</c><00:12:59.760><c> our</c><00:12:59.959><c> new</c>
+
+00:13:00.189 --> 00:13:00.199 align:start position:0%
+images and finally finally using our new
+ 
+
+00:13:00.199 --> 00:13:02.230 align:start position:0%
+images and finally finally using our new
+rule<00:13:00.760><c> and</c><00:13:00.880><c> a</c><00:13:01.040><c> simple</c><00:13:01.399><c> algorithm</c><00:13:01.880><c> to</c><00:13:02.000><c> group</c>
+
+00:13:02.230 --> 00:13:02.240 align:start position:0%
+rule and a simple algorithm to group
+ 
+
+00:13:02.240 --> 00:13:04.350 align:start position:0%
+rule and a simple algorithm to group
+finger<00:13:02.600><c> pixel</c><00:13:02.920><c> detections</c><00:13:03.560><c> together</c><00:13:04.079><c> we</c><00:13:04.199><c> were</c>
+
+00:13:04.350 --> 00:13:04.360 align:start position:0%
+finger pixel detections together we were
+ 
+
+00:13:04.360 --> 00:13:06.430 align:start position:0%
+finger pixel detections together we were
+able<00:13:04.600><c> to</c><00:13:04.839><c> accomplish</c><00:13:05.320><c> something</c>
+
+00:13:06.430 --> 00:13:06.440 align:start position:0%
+able to accomplish something
+ 
+
+00:13:06.440 --> 00:13:08.990 align:start position:0%
+able to accomplish something
+incredible<00:13:07.440><c> something</c><00:13:07.760><c> liit</c><00:13:08.240><c> and</c><00:13:08.320><c> deart</c><00:13:08.720><c> only</c>
+
+00:13:08.990 --> 00:13:09.000 align:start position:0%
+incredible something liit and deart only
+ 
+
+00:13:09.000 --> 00:13:10.150 align:start position:0%
+incredible something liit and deart only
+dreamed
+
+00:13:10.150 --> 00:13:10.160 align:start position:0%
+dreamed
+ 
+
+00:13:10.160 --> 00:13:14.150 align:start position:0%
+dreamed
+of<00:13:11.160><c> something</c><00:13:11.440><c> Minsky</c><00:13:11.839><c> and</c><00:13:11.959><c> susman</c><00:13:12.399><c> failed</c><00:13:12.720><c> to</c>
+
+00:13:14.150 --> 00:13:14.160 align:start position:0%
+of something Minsky and susman failed to
+ 
+
+00:13:14.160 --> 00:13:16.590 align:start position:0%
+of something Minsky and susman failed to
+accomplish<00:13:15.160><c> something</c><00:13:15.560><c> only</c><00:13:15.839><c> made</c><00:13:16.199><c> possible</c>
+
+00:13:16.590 --> 00:13:16.600 align:start position:0%
+accomplish something only made possible
+ 
+
+00:13:16.600 --> 00:13:18.110 align:start position:0%
+accomplish something only made possible
+through<00:13:16.839><c> remarkable</c><00:13:17.560><c> discoveries</c><00:13:17.880><c> in</c><00:13:18.000><c> the</c>
+
+00:13:18.110 --> 00:13:18.120 align:start position:0%
+through remarkable discoveries in the
+ 
+
+00:13:18.120 --> 00:13:19.430 align:start position:0%
+through remarkable discoveries in the
+fields<00:13:18.360><c> of</c><00:13:18.560><c> statistics</c><00:13:19.000><c> and</c><00:13:19.160><c> machine</c>
+
+00:13:19.430 --> 00:13:19.440 align:start position:0%
+fields of statistics and machine
+ 
+
+00:13:19.440 --> 00:13:21.590 align:start position:0%
+fields of statistics and machine
+learning<00:13:19.839><c> over</c><00:13:20.000><c> the</c><00:13:20.199><c> last</c><00:13:20.480><c> 50</c>
+
+00:13:21.590 --> 00:13:21.600 align:start position:0%
+learning over the last 50
+ 
+
+00:13:21.600 --> 00:13:24.750 align:start position:0%
+learning over the last 50
+years<00:13:22.600><c> our</c><00:13:22.760><c> algorithm</c><00:13:23.360><c> has</c><00:13:23.560><c> an</c><00:13:23.760><c> unlimited</c><00:13:24.480><c> but</c>
+
+00:13:24.750 --> 00:13:24.760 align:start position:0%
+years our algorithm has an unlimited but
+ 
+
+00:13:24.760 --> 00:13:28.269 align:start position:0%
+years our algorithm has an unlimited but
+very<00:13:25.000><c> real</c><00:13:25.360><c> sense</c><00:13:25.959><c> learn</c><00:13:26.279><c> to</c><00:13:26.880><c> see</c><00:13:27.880><c> thanks</c><00:13:28.079><c> for</c>
+
+00:13:28.269 --> 00:13:28.279 align:start position:0%
+very real sense learn to see thanks for
+ 
+
+00:13:28.279 --> 00:13:31.980 align:start position:0%
+very real sense learn to see thanks for
+watching
+
+00:13:31.980 --> 00:13:31.990 align:start position:0%
+ 
+ 
+
+00:13:31.990 --> 00:13:53.159 align:start position:0%
+ 
+[Music]
+

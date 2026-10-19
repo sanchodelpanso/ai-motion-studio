@@ -1,0 +1,2597 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.090 --> 00:00:03.240
+- This is a video about
+a single simple rule
+
+00:00:03.240 --> 00:00:06.720
+that underpins all of
+physics, every principle,
+
+00:00:06.720 --> 00:00:10.080
+from classical mechanics
+to electromagnetism,
+
+00:00:10.080 --> 00:00:13.560
+from quantum theory to general relativity,
+
+00:00:13.560 --> 00:00:16.740
+right down to the ultimate
+constituents of matter,
+
+00:00:16.740 --> 00:00:18.333
+the fundamental particles.
+
+00:00:19.620 --> 00:00:24.030
+All of it can be replaced
+by this single rule.
+
+00:00:24.030 --> 00:00:26.100
+It feels like we're
+approaching spooky territory.
+
+00:00:26.100 --> 00:00:27.870
+- We're approaching spooky territory.
+
+00:00:27.870 --> 00:00:29.883
+I hear you and I agree.
+
+00:00:30.990 --> 00:00:33.000
+- [Derek] It may in fact
+explain the behavior
+
+00:00:33.000 --> 00:00:34.260
+of life itself.
+
+00:00:34.260 --> 00:00:37.260
+- I think I'm stuck in some
+classical mindset where, to me,
+
+00:00:37.260 --> 00:00:38.520
+the local picture,
+
+00:00:38.520 --> 00:00:39.840
+the differential equation way
+
+00:00:39.840 --> 00:00:41.490
+of thinking about the universe,
+
+00:00:41.490 --> 00:00:43.503
+that that's really what's going on.
+
+00:00:46.980 --> 00:00:49.413
+But I fear that I have
+it exactly backwards.
+
+00:00:51.210 --> 00:00:54.033
+- And it all starts with a simple problem.
+
+00:00:55.650 --> 00:00:58.950
+If you wanna slide a mass
+from point A to point B,
+
+00:00:58.950 --> 00:01:02.253
+what shape of ramp will
+get it there the fastest?
+
+00:01:03.270 --> 00:01:06.870
+This is known as the
+problem of fastest descent.
+
+00:01:06.870 --> 00:01:08.370
+- You know, common sense, you might say
+
+00:01:08.370 --> 00:01:10.110
+take the shortest path.
+
+00:01:10.110 --> 00:01:11.613
+Straight line from A to B.
+
+00:01:12.720 --> 00:01:14.640
+- [Derek] But if you
+bend the ramp down a bit
+
+00:01:14.640 --> 00:01:15.540
+at the beginning,
+
+00:01:15.540 --> 00:01:18.480
+well, the mass accelerates
+to a higher speed earlier.
+
+00:01:18.480 --> 00:01:20.730
+So even though it
+travels slightly farther,
+
+00:01:20.730 --> 00:01:24.270
+it travels faster and
+beats the straight ramp.
+
+00:01:24.270 --> 00:01:27.840
+So the question is, what shape
+provides the perfect balance
+
+00:01:27.840 --> 00:01:30.000
+of acceleration and path length
+
+00:01:30.000 --> 00:01:31.773
+to minimize travel time?
+
+00:01:32.610 --> 00:01:35.643
+According to Galileo, it
+was the arc of a circle.
+
+00:01:36.540 --> 00:01:39.600
+He showed that this is
+faster than any polygon.
+
+00:01:39.600 --> 00:01:41.523
+But is it the fastest?
+
+00:01:43.950 --> 00:01:47.250
+Nearly 60 years later, in June of 1696,
+
+00:01:47.250 --> 00:01:49.920
+Johann Bernoulli set this
+problem as a challenge
+
+00:01:49.920 --> 00:01:52.770
+to the best mathematicians in the world.
+
+00:01:52.770 --> 00:01:54.480
+- Mainly because he's a big show off
+
+00:01:54.480 --> 00:01:57.840
+and he wants to show that
+he's better than all of them.
+
+00:01:57.840 --> 00:01:59.610
+- [Derek] He gave everyone six months
+
+00:01:59.610 --> 00:02:01.260
+to come up with solutions,
+
+00:02:01.260 --> 00:02:02.883
+but none were submitted.
+
+00:02:04.050 --> 00:02:06.420
+So Gottfried Leibniz, a
+friend of Bernoulli's,
+
+00:02:06.420 --> 00:02:08.340
+persuaded him to extend the deadline
+
+00:02:08.340 --> 00:02:10.233
+to give foreigners a chance.
+
+00:02:12.060 --> 00:02:14.400
+- And I think Newton was
+probably the intended target
+
+00:02:14.400 --> 00:02:16.770
+because everybody thought
+of him as the best,
+
+00:02:16.770 --> 00:02:19.050
+and so Johann would've wanted to show
+
+00:02:19.050 --> 00:02:21.150
+that he was better than Newton.
+
+00:02:21.150 --> 00:02:25.890
+He was no longer a really active
+mathematician or physicist.
+
+00:02:25.890 --> 00:02:28.080
+He was working as the warden of the Mint,
+
+00:02:28.080 --> 00:02:30.900
+like a big high government position.
+
+00:02:30.900 --> 00:02:33.750
+- [Derek] And on the
+29th of January, 1697,
+
+00:02:33.750 --> 00:02:36.300
+Newton returned home
+after a long day at work
+
+00:02:36.300 --> 00:02:39.150
+to find Bernoulli's challenge in the mail.
+
+00:02:39.150 --> 00:02:40.777
+Irritated, he wrote,
+
+00:02:40.777 --> 00:02:44.220
+"I do not love to be dunned
+and teased by foreigners
+
+00:02:44.220 --> 00:02:46.107
+about mathematical things."
+
+00:02:47.190 --> 00:02:49.800
+But the problem was too enticing,
+
+00:02:49.800 --> 00:02:53.970
+so Newton spent the rest
+of the day and night on it,
+
+00:02:53.970 --> 00:02:57.810
+and by 4:00 a.m. he had
+come up with a solution,
+
+00:02:57.810 --> 00:03:00.243
+something that took Bernoulli two weeks.
+
+00:03:02.250 --> 00:03:03.690
+Newton submitted his solution
+
+00:03:03.690 --> 00:03:06.273
+to the journal Philosophical Transactions.
+
+00:03:07.110 --> 00:03:09.540
+- He sent his solution
+there but didn't sign it.
+
+00:03:09.540 --> 00:03:13.380
+And Johann Bernoulli,
+after seeing the solution,
+
+00:03:13.380 --> 00:03:15.817
+is alleged to have said,
+
+00:03:15.817 --> 00:03:19.260
+"I recognize the lion by his claw."
+
+00:03:19.260 --> 00:03:22.560
+You know, that, "Okay, you
+don't need to sign it, Newton,
+
+00:03:22.560 --> 00:03:23.940
+I can tell who you are.
+
+00:03:23.940 --> 00:03:25.790
+Who else could give such a solution?"
+
+00:03:27.180 --> 00:03:30.630
+- [Derek] And while overall
+Newton dominated Bernoulli,
+
+00:03:30.630 --> 00:03:31.860
+in this instance,
+
+00:03:31.860 --> 00:03:35.193
+Bernoulli's solution
+actually out-shone Newton's.
+
+00:03:36.330 --> 00:03:38.010
+- I could see why Johann Bernoulli
+
+00:03:38.010 --> 00:03:39.600
+wanted to challenge everybody,
+
+00:03:39.600 --> 00:03:42.000
+because he came up with a really clever,
+
+00:03:42.000 --> 00:03:45.873
+I would say like a truly
+creative, beautiful solution.
+
+00:03:46.710 --> 00:03:48.510
+- To do it, he took inspiration
+
+00:03:48.510 --> 00:03:51.303
+from a problem faced by
+ancient philosophers.
+
+00:03:52.440 --> 00:03:55.413
+How does light travel
+from one place to another?
+
+00:03:56.490 --> 00:03:59.040
+This was contemplated
+by Hero of Alexandria
+
+00:03:59.040 --> 00:04:01.230
+in the 1st century AD.
+
+00:04:01.230 --> 00:04:04.290
+He realized that in a
+single medium, like air,
+
+00:04:04.290 --> 00:04:07.050
+light always follows the shortest path.
+
+00:04:07.050 --> 00:04:10.590
+A consequence is that when
+light reflects, say, off a lake,
+
+00:04:10.590 --> 00:04:12.810
+the angle of incidence is always equal
+
+00:04:12.810 --> 00:04:15.030
+to the angle of reflection.
+
+00:04:15.030 --> 00:04:17.280
+Any other path between
+the start and end points
+
+00:04:17.280 --> 00:04:18.900
+would be longer.
+
+00:04:18.900 --> 00:04:21.330
+But when light goes from
+one medium into another,
+
+00:04:21.330 --> 00:04:23.010
+like from air into water,
+
+00:04:23.010 --> 00:04:25.050
+it bends in a peculiar way.
+
+00:04:25.050 --> 00:04:29.280
+It refracts and it doesn't
+follow the shortest path.
+
+00:04:29.280 --> 00:04:30.450
+- If you've ever dropped something
+
+00:04:30.450 --> 00:04:32.280
+at the bottom of a swimming pool
+
+00:04:32.280 --> 00:04:34.290
+and you look for it through the water,
+
+00:04:34.290 --> 00:04:35.610
+if you put your hand in there,
+
+00:04:35.610 --> 00:04:37.620
+it's not necessarily where you think it is
+
+00:04:37.620 --> 00:04:41.223
+because the light has bent
+away from the flat surface.
+
+00:04:42.270 --> 00:04:45.123
+- So what is the guiding principle here?
+
+00:04:47.310 --> 00:04:50.550
+Well, over the next 1,600
+years people slowly figured out
+
+00:04:50.550 --> 00:04:52.860
+that the sine of the angle of incidence
+
+00:04:52.860 --> 00:04:55.530
+divided by the sine of
+the angle of refraction
+
+00:04:55.530 --> 00:04:58.170
+is equal to a constant, n,
+
+00:04:58.170 --> 00:05:01.260
+which depends on the
+nature of the two media.
+
+00:05:01.260 --> 00:05:04.020
+This came to be known as Snell's Law.
+
+00:05:04.020 --> 00:05:06.930
+But no one knew why it worked.
+
+00:05:06.930 --> 00:05:09.630
+That is, until 1657.
+
+00:05:09.630 --> 00:05:11.190
+- So another great mathematician
+
+00:05:11.190 --> 00:05:12.630
+enters our story at this point.
+
+00:05:12.630 --> 00:05:14.310
+This is Pierre Fermat.
+
+00:05:14.310 --> 00:05:16.440
+By day he was a judge,
+
+00:05:16.440 --> 00:05:17.940
+but at night he'd come home
+
+00:05:17.940 --> 00:05:20.010
+and hang out with his wife and kids
+
+00:05:20.010 --> 00:05:21.900
+and then do what he really loved the most,
+
+00:05:21.900 --> 00:05:24.300
+which was work on math for fun.
+
+00:05:24.300 --> 00:05:25.830
+And he mostly worked in pure math
+
+00:05:25.830 --> 00:05:29.460
+but at one point he got
+interested in the question of,
+
+00:05:29.460 --> 00:05:34.020
+why does light obey this
+principle of refraction?
+
+00:05:34.020 --> 00:05:36.840
+- [Derek] And he thought
+maybe Hero of Alexandria
+
+00:05:36.840 --> 00:05:38.190
+was on the right track,
+
+00:05:38.190 --> 00:05:40.680
+but it's not distance
+that is being minimized,
+
+00:05:40.680 --> 00:05:42.900
+but rather time.
+
+00:05:42.900 --> 00:05:45.420
+But to see if this was true for refraction
+
+00:05:45.420 --> 00:05:46.800
+would be difficult.
+
+00:05:46.800 --> 00:05:47.940
+He would have to work out
+
+00:05:47.940 --> 00:05:50.430
+every possible path light could take
+
+00:05:50.430 --> 00:05:53.280
+by varying the point where
+it intersects the boundary
+
+00:05:53.280 --> 00:05:55.320
+and compute the time for each,
+
+00:05:55.320 --> 00:05:57.360
+and then show that light takes the path
+
+00:05:57.360 --> 00:06:00.720
+for which the total travel
+time is the shortest.
+
+00:06:00.720 --> 00:06:02.100
+- He doesn't know how to solve it
+
+00:06:02.100 --> 00:06:04.620
+and he worries that it's
+gonna come out complicated
+
+00:06:04.620 --> 00:06:06.210
+even if he could solve it,
+
+00:06:06.210 --> 00:06:09.270
+so he's not gonna do it. 
+
+00:06:09.270 --> 00:06:11.190
+I think it's 'cause he
+wasn't super interested
+
+00:06:11.190 --> 00:06:12.810
+in physics, actually.
+
+00:06:12.810 --> 00:06:15.180
+But anyway, years go by,
+
+00:06:15.180 --> 00:06:17.130
+he gets interested in it five years later
+
+00:06:17.130 --> 00:06:18.240
+and tries to solve it,
+
+00:06:18.240 --> 00:06:19.560
+and then he does solve it
+
+00:06:19.560 --> 00:06:22.440
+and he shows that Snell's
+Law actually pops out
+
+00:06:22.440 --> 00:06:25.830
+as the minimizing path
+for light, you know,
+
+00:06:25.830 --> 00:06:28.080
+under these conditions
+of moving from one medium
+
+00:06:28.080 --> 00:06:30.780
+with one speed of light
+to another with another.
+
+00:06:30.780 --> 00:06:32.460
+- [Derek] And that constant, n,
+
+00:06:32.460 --> 00:06:34.320
+well, that's just equal
+to the speed of light
+
+00:06:34.320 --> 00:06:35.310
+in the first medium
+
+00:06:35.310 --> 00:06:37.740
+divided by the speed of
+light in the second medium,
+
+00:06:37.740 --> 00:06:41.163
+which allows us to rewrite
+Snell's Law like this.
+
+00:06:42.330 --> 00:06:43.163
+- And he says this thing,
+
+00:06:43.163 --> 00:06:45.360
+I just wanna read you a
+little quote 'cause I love it.
+
+00:06:45.360 --> 00:06:48.000
+He says that this is
+"the most extraordinary,
+
+00:06:48.000 --> 00:06:49.440
+the most unforeseen,
+
+00:06:49.440 --> 00:06:52.023
+and the happiest calculation" of his life.
+
+00:06:53.100 --> 00:06:54.573
+See, it's good to do physics.
+
+00:06:54.573 --> 00:06:57.510
+(both laugh)
+
+00:06:57.510 --> 00:06:59.400
+If you use that principle of least time,
+
+00:06:59.400 --> 00:07:02.250
+you can explain everything
+that was known about light
+
+00:07:02.250 --> 00:07:04.320
+at the time of Fermat.
+
+00:07:04.320 --> 00:07:06.750
+It's the first time, as far as I know,
+
+00:07:06.750 --> 00:07:09.030
+that anyone shows that nature obeys
+
+00:07:09.030 --> 00:07:10.920
+an optimization principle,
+
+00:07:10.920 --> 00:07:13.770
+that nature does the best possible thing.
+
+00:07:13.770 --> 00:07:17.313
+In this case, that light takes
+the shortest possible time.
+
+00:07:18.450 --> 00:07:19.680
+- [Derek] Now, Bernoulli knew
+
+00:07:19.680 --> 00:07:21.990
+about Fermat's principle of least time,
+
+00:07:21.990 --> 00:07:24.510
+and he thought he could
+use it to solve the problem
+
+00:07:24.510 --> 00:07:26.460
+of fastest descent.
+
+00:07:26.460 --> 00:07:28.770
+- He converted the problem
+from a mechanics problem
+
+00:07:28.770 --> 00:07:31.110
+about a particle sliding down a chute
+
+00:07:31.110 --> 00:07:33.843
+to a problem about optics.
+
+00:07:35.220 --> 00:07:37.830
+- [Derek] Instead of a mass
+that's accelerated by gravity,
+
+00:07:37.830 --> 00:07:41.250
+he imagined a ray of light
+that would go faster and faster
+
+00:07:41.250 --> 00:07:44.343
+as it went into layers of
+less and less dense media.
+
+00:07:45.180 --> 00:07:47.550
+And if you make the
+layers thinner and thinner
+
+00:07:47.550 --> 00:07:50.340
+where Snell's Law is
+obeyed at each interface,
+
+00:07:50.340 --> 00:07:53.103
+you eventually get a continuous curve.
+
+00:07:54.240 --> 00:07:55.470
+Now the question is,
+
+00:07:55.470 --> 00:07:57.060
+how should the speed of light change
+
+00:07:57.060 --> 00:07:58.620
+from one layer to the next
+
+00:07:58.620 --> 00:08:01.980
+so that it accurately
+models a falling object?
+
+00:08:01.980 --> 00:08:03.780
+- [Steven] You could try to
+solve the problem by thinking,
+
+00:08:03.780 --> 00:08:06.150
+if the particle has to fall from A to B,
+
+00:08:06.150 --> 00:08:08.580
+it's gonna be picking up kinetic energy,
+
+00:08:08.580 --> 00:08:11.640
+it's going faster and faster
+as it slides down the chute
+
+00:08:11.640 --> 00:08:14.400
+and it's converting the
+loss in potential energy
+
+00:08:14.400 --> 00:08:15.870
+into this kinetic energy.
+
+00:08:15.870 --> 00:08:18.180
+If you write down the
+conservation of energy
+
+00:08:18.180 --> 00:08:19.770
+for that relationship,
+
+00:08:19.770 --> 00:08:23.490
+you find that the velocity
+that the particle achieves
+
+00:08:23.490 --> 00:08:24.323
+at any time,
+
+00:08:24.323 --> 00:08:27.270
+having fallen a distance, let's say y,
+
+00:08:27.270 --> 00:08:30.360
+its velocity squared will
+be proportional to y,
+
+00:08:30.360 --> 00:08:31.830
+the height from the top.
+
+00:08:31.830 --> 00:08:34.920
+So velocity goes like
+the square root of y.
+
+00:08:34.920 --> 00:08:37.290
+And that'd be sort of like saying
+
+00:08:37.290 --> 00:08:39.780
+imagine light moving in a way where,
+
+00:08:39.780 --> 00:08:41.730
+instead of a constant speed of light,
+
+00:08:41.730 --> 00:08:43.500
+the speed of light is proportional
+
+00:08:43.500 --> 00:08:45.603
+to the distance from the top.
+
+00:08:47.130 --> 00:08:50.280
+- [Derek] Now let's zoom in
+and look at a single interface.
+
+00:08:50.280 --> 00:08:51.750
+We can plug in our expression
+
+00:08:51.750 --> 00:08:53.250
+for the speed of light in each layer
+
+00:08:53.250 --> 00:08:54.780
+into Snell's Law.
+
+00:08:54.780 --> 00:08:56.850
+Then find that the sine of the first angle
+
+00:08:56.850 --> 00:08:59.520
+divided by the square root
+of y for the first layer
+
+00:08:59.520 --> 00:09:01.350
+is equal to the sine of the second angle
+
+00:09:01.350 --> 00:09:04.470
+divided by the square root
+of y for the second layer.
+
+00:09:04.470 --> 00:09:06.570
+And now here's the key insight.
+
+00:09:06.570 --> 00:09:09.330
+Snell's Law also holds for the next layer,
+
+00:09:09.330 --> 00:09:12.570
+and there the ingoing
+angle is simply theta 2.
+
+00:09:12.570 --> 00:09:15.450
+So this is also equal to
+the sine of the third angle
+
+00:09:15.450 --> 00:09:17.880
+divided by the square root of y3.
+
+00:09:17.880 --> 00:09:21.723
+And the same goes for the next
+layer and the next and so on.
+
+00:09:22.980 --> 00:09:23.813
+In other words,
+
+00:09:23.813 --> 00:09:28.080
+this ratio must be equal to
+some constant, call it k.
+
+00:09:28.080 --> 00:09:30.330
+And this equation, the story goes,
+
+00:09:30.330 --> 00:09:32.490
+Bernoulli immediately recognized
+
+00:09:32.490 --> 00:09:34.863
+as the equation of a cycloid.
+
+00:09:35.730 --> 00:09:38.190
+That is the path traced out by a point
+
+00:09:38.190 --> 00:09:40.950
+attached to the rim of a rolling wheel.
+
+00:09:40.950 --> 00:09:43.830
+This is also known as
+a brachistochrone curve
+
+00:09:43.830 --> 00:09:46.800
+from the Greek for shortest time.
+
+00:09:46.800 --> 00:09:48.510
+- [Steven] And so the astonishing solution
+
+00:09:48.510 --> 00:09:50.790
+is that the fastest way to get from A to B
+
+00:09:50.790 --> 00:09:53.040
+is to follow an arc of a cycloid.
+
+00:09:53.040 --> 00:09:56.460
+Not a circle, a shape called a cycloid.
+
+00:09:56.460 --> 00:09:59.760
+- Now, this curve also has
+another surprising property.
+
+00:09:59.760 --> 00:10:01.830
+No matter where I release the mass from,
+
+00:10:01.830 --> 00:10:04.860
+it always reaches the
+end at the same time.
+
+00:10:04.860 --> 00:10:05.820
+For this reason,
+
+00:10:05.820 --> 00:10:08.610
+it's also known as the tautochrone curve,
+
+00:10:08.610 --> 00:10:11.013
+from the Greek for same time.
+
+00:10:13.020 --> 00:10:14.550
+Upon finding this solution,
+
+00:10:14.550 --> 00:10:18.120
+Bernoulli wrote, "In this way
+I have solved at one stroke
+
+00:10:18.120 --> 00:10:20.010
+two important problems,
+
+00:10:20.010 --> 00:10:22.530
+an optical and a mechanical one,
+
+00:10:22.530 --> 00:10:25.530
+and have achieved more than
+I demanded from others.
+
+00:10:25.530 --> 00:10:27.420
+I have shown that the two problems
+
+00:10:27.420 --> 00:10:30.330
+taken from entirely separate
+fields of mathematics
+
+00:10:30.330 --> 00:10:31.857
+have the same character."
+
+00:10:32.700 --> 00:10:37.083
+Little did Bernoulli know he
+was onto something much bigger.
+
+00:10:38.040 --> 00:10:39.390
+Around 40 years later,
+
+00:10:39.390 --> 00:10:41.940
+one of his students,
+Pierre Louis de Maupertuis,
+
+00:10:41.940 --> 00:10:44.880
+also studied the behavior
+of light and particles,
+
+00:10:44.880 --> 00:10:46.590
+and he noticed that there are cases
+
+00:10:46.590 --> 00:10:49.590
+where the two behave very similarly.
+
+00:10:49.590 --> 00:10:50.820
+This made him think,
+
+00:10:50.820 --> 00:10:52.980
+what if Fermat's principle of least time
+
+00:10:52.980 --> 00:10:54.900
+wasn't the most fundamental?
+
+00:10:54.900 --> 00:10:58.710
+I mean, why should nature
+care about minimizing time?
+
+00:10:58.710 --> 00:11:02.700
+Maybe there is a more foundational
+quantity being minimized,
+
+00:11:02.700 --> 00:11:07.440
+one that doesn't only govern
+light, but also particles.
+
+00:11:07.440 --> 00:11:10.260
+So, in the 1740s, he
+proposed a new quantity,
+
+00:11:10.260 --> 00:11:12.600
+which he called the action.
+
+00:11:12.600 --> 00:11:16.380
+It is mass times velocity times distance.
+
+00:11:16.380 --> 00:11:18.600
+His thinking went something like this.
+
+00:11:18.600 --> 00:11:21.570
+The farther something travels,
+the greater the action.
+
+00:11:21.570 --> 00:11:24.390
+The faster it goes,
+the greater the action.
+
+00:11:24.390 --> 00:11:27.090
+And if it's a particle,
+then the more massive it is,
+
+00:11:27.090 --> 00:11:29.100
+the greater the action.
+
+00:11:29.100 --> 00:11:31.440
+If there are multiple
+segments to the journey,
+
+00:11:31.440 --> 00:11:33.750
+then the total action is just the sum
+
+00:11:33.750 --> 00:11:38.070
+of the mass times velocity
+times distance for each segment.
+
+00:11:38.070 --> 00:11:39.810
+To see the principle in action,
+
+00:11:39.810 --> 00:11:44.810
+here is a super simple example
+with no friction or losses.
+
+00:11:44.820 --> 00:11:48.270
+Imagine a 0.5 kilogram ball
+is rolled over the ground
+
+00:11:48.270 --> 00:11:51.270
+for 6 meters at 3 meters per second.
+
+00:11:51.270 --> 00:11:54.510
+Then that would be 9 units of action.
+
+00:11:54.510 --> 00:11:55.860
+If the ball then bounces
+
+00:11:55.860 --> 00:11:59.220
+and travels another 6 meters
+at 3 meters per second,
+
+00:11:59.220 --> 00:12:01.050
+then the action for the whole trip
+
+00:12:01.050 --> 00:12:05.253
+is 9 plus 9, or 18 units of action.
+
+00:12:06.270 --> 00:12:07.890
+Now, what Maupertuis claimed
+
+00:12:07.890 --> 00:12:10.170
+is that out of all possible trajectories
+
+00:12:10.170 --> 00:12:12.030
+where the ball bounces off the wall,
+
+00:12:12.030 --> 00:12:13.350
+the path it will follow
+
+00:12:13.350 --> 00:12:15.963
+is the one that minimizes the action.
+
+00:12:17.880 --> 00:12:19.807
+In 1744, he wrote,
+
+00:12:19.807 --> 00:12:23.250
+"This action is the
+true expense of Nature,
+
+00:12:23.250 --> 00:12:26.367
+which she manages to make
+as small as possible."
+
+00:12:28.140 --> 00:12:32.730
+So what was the response to
+Maupertuis' revolutionary idea?
+
+00:12:32.730 --> 00:12:35.340
+He was attacked and ridiculed.
+
+00:12:35.340 --> 00:12:36.570
+One of his longtime friends,
+
+00:12:36.570 --> 00:12:38.580
+a fellow physicist named Samuel Konig,
+
+00:12:38.580 --> 00:12:41.670
+wrote that "not only is
+your principal wrong,
+
+00:12:41.670 --> 00:12:44.340
+you also stole it from Leibniz."
+
+00:12:44.340 --> 00:12:46.800
+Voltaire, who used to be a
+close friend of Maupertuis,
+
+00:12:46.800 --> 00:12:50.070
+accused him of plagiarism,
+bad physics, being stupid,
+
+00:12:50.070 --> 00:12:52.380
+and just about anything
+else he could think of.
+
+00:12:52.380 --> 00:12:54.870
+In fact, he wrote a 32-page pamphlet
+
+00:12:54.870 --> 00:12:56.880
+just to mock Maupertuis.
+
+00:12:56.880 --> 00:12:58.890
+Of course, this may have
+been partly due to rumors
+
+00:12:58.890 --> 00:13:01.563
+Voltaire's lover had an
+affair with Maupertuis.
+
+00:13:02.910 --> 00:13:05.490
+But not everyone attacked him.
+
+00:13:05.490 --> 00:13:07.473
+Some just ignored him.
+
+00:13:08.910 --> 00:13:11.610
+- Maupertuis, I've taken
+a lot of math and physics
+
+00:13:11.610 --> 00:13:12.443
+in my life.
+
+00:13:12.443 --> 00:13:14.910
+I think you're the first person
+I ever heard pronounce it.
+
+00:13:14.910 --> 00:13:16.310
+He doesn't get much mention.
+
+00:13:18.630 --> 00:13:21.660
+- All of this was terribly
+stressful for Maupertuis
+
+00:13:21.660 --> 00:13:23.730
+who was nearing the end of his life,
+
+00:13:23.730 --> 00:13:24.750
+and more than anything,
+
+00:13:24.750 --> 00:13:26.640
+he thought the principle of least action
+
+00:13:26.640 --> 00:13:28.950
+would be what he was remembered for.
+
+00:13:28.950 --> 00:13:31.140
+That would be his legacy.
+
+00:13:31.140 --> 00:13:35.583
+But now he was attacked,
+mocked, ridiculed, and ignored.
+
+00:13:37.140 --> 00:13:38.670
+Unfortunately, this treatment
+
+00:13:38.670 --> 00:13:40.830
+was at least somewhat justified
+
+00:13:40.830 --> 00:13:43.080
+because Maupertuis came
+up with this principle
+
+00:13:43.080 --> 00:13:46.350
+by kind of just picking
+it out of thin air.
+
+00:13:46.350 --> 00:13:49.470
+There was no obvious reason
+why nature should care
+
+00:13:49.470 --> 00:13:52.200
+about mass times velocity times distance,
+
+00:13:52.200 --> 00:13:56.250
+or even less, why that
+quantity should be minimized.
+
+00:13:56.250 --> 00:13:59.010
+And mathematically, the
+principle of least action
+
+00:13:59.010 --> 00:14:00.663
+wasn't rigorous either.
+
+00:14:01.830 --> 00:14:05.518
+But there was one man who
+vehemently defended it,
+
+00:14:05.518 --> 00:14:07.503
+and that man was Leonhard Euler.
+
+00:14:09.390 --> 00:14:10.620
+The first thing Euler did
+
+00:14:10.620 --> 00:14:13.320
+was he replaced the sum with an integral
+
+00:14:13.320 --> 00:14:15.180
+so you could calculate the action
+
+00:14:15.180 --> 00:14:18.570
+while speed or direction
+changed continuously.
+
+00:14:18.570 --> 00:14:20.940
+And he used this to find
+the path of a particle
+
+00:14:20.940 --> 00:14:22.590
+around a central mass,
+
+00:14:22.590 --> 00:14:25.830
+like the orbit of a planet around a star.
+
+00:14:25.830 --> 00:14:28.560
+Solving this meant that
+out of every possible path
+
+00:14:28.560 --> 00:14:29.850
+between two points,
+
+00:14:29.850 --> 00:14:30.930
+he would have to find the one
+
+00:14:30.930 --> 00:14:33.660
+for which the action was the smallest.
+
+00:14:33.660 --> 00:14:36.780
+This is similar to the
+problem Fermat tried to solve,
+
+00:14:36.780 --> 00:14:39.270
+only now, instead of
+changing one variable,
+
+00:14:39.270 --> 00:14:42.570
+he would have to vary every
+possible point along the path,
+
+00:14:42.570 --> 00:14:45.060
+which is infinitely many.
+
+00:14:45.060 --> 00:14:47.940
+Needless to say, this was an arduous task.
+
+00:14:47.940 --> 00:14:49.770
+Math had not yet developed the tools
+
+00:14:49.770 --> 00:14:51.723
+required to handle such problems.
+
+00:14:54.300 --> 00:14:58.620
+Fortunately, Euler himself
+invented a new method.
+
+00:14:58.620 --> 00:15:02.280
+It was clunky and time
+consuming, but it worked.
+
+00:15:02.280 --> 00:15:03.450
+Through this process,
+
+00:15:03.450 --> 00:15:05.580
+he realized that the
+principle of least action
+
+00:15:05.580 --> 00:15:09.210
+only works if the total
+energy is conserved,
+
+00:15:09.210 --> 00:15:12.810
+and it is the same for
+all paths considered.
+
+00:15:12.810 --> 00:15:14.190
+These were two conditions
+
+00:15:14.190 --> 00:15:16.890
+that Maupertuis hadn't
+realized were necessary.
+
+00:15:16.890 --> 00:15:20.520
+So Euler improved the mathematical
+rigor of the principle.
+
+00:15:20.520 --> 00:15:22.620
+He found two extra conditions
+
+00:15:22.620 --> 00:15:25.773
+and he provided a specific
+example of it working.
+
+00:15:27.000 --> 00:15:30.060
+- Euler is an astonishingly powerful
+
+00:15:30.060 --> 00:15:31.740
+and not just great mathematician,
+
+00:15:31.740 --> 00:15:33.480
+but appears to be a good guy.
+
+00:15:33.480 --> 00:15:36.540
+As far as we could tell,
+he was very generous.
+
+00:15:36.540 --> 00:15:40.440
+You can still read Euler
+and really understand it.
+
+00:15:40.440 --> 00:15:42.330
+He helps you, he's empathetic.
+
+00:15:42.330 --> 00:15:44.970
+You know, he was like you are, man.
+
+00:15:44.970 --> 00:15:47.013
+He's trying to explain stuff.
+
+00:15:48.060 --> 00:15:51.600
+- But Euler was still
+far from a general proof.
+
+00:15:51.600 --> 00:15:55.620
+That would have to wait for
+another legendary mathematician,
+
+00:15:55.620 --> 00:15:57.543
+Joseph-Louis Lagrange.
+
+00:15:59.400 --> 00:16:02.310
+Joseph-Louis Lagrange
+was a shy 19-year-old,
+
+00:16:02.310 --> 00:16:04.110
+mostly self-taught.
+
+00:16:04.110 --> 00:16:05.310
+But despite his age,
+
+00:16:05.310 --> 00:16:08.250
+he was already working at
+the forefront of mathematics,
+
+00:16:08.250 --> 00:16:10.620
+including with Euler's new method.
+
+00:16:10.620 --> 00:16:13.680
+In 1754, he shared his results with Euler,
+
+00:16:13.680 --> 00:16:16.290
+who replied that Lagrange
+had "extolled the theory
+
+00:16:16.290 --> 00:16:18.810
+to the highest summit of perfection,"
+
+00:16:18.810 --> 00:16:21.057
+which caused him "the greatest joy."
+
+00:16:22.290 --> 00:16:24.690
+But besides being world
+class mathematicians,
+
+00:16:24.690 --> 00:16:26.820
+the two had another thing in common.
+
+00:16:26.820 --> 00:16:28.620
+They were both huge proponents
+
+00:16:28.620 --> 00:16:30.630
+of the principle of least action.
+
+00:16:30.630 --> 00:16:32.310
+And around five years later,
+
+00:16:32.310 --> 00:16:34.860
+just a year after Maupertuis' death,
+
+00:16:34.860 --> 00:16:38.043
+Lagrange succeeded in
+providing a general proof.
+
+00:16:40.560 --> 00:16:44.260
+Is there any intuitive
+way to think about action?
+
+00:16:44.260 --> 00:16:47.310
+I feel like there's an intuitive
+way to think about force
+
+00:16:47.310 --> 00:16:50.520
+and there's kind of an intuitive
+way to think about energy,
+
+00:16:50.520 --> 00:16:53.190
+but is there an intuitive
+way to think about action?
+
+00:16:53.190 --> 00:16:54.180
+- I don't know.
+
+00:16:54.180 --> 00:16:56.610
+I wanna watch your show to learn.
+
+00:16:56.610 --> 00:16:57.780
+I hope you'll come up with it
+
+00:16:57.780 --> 00:17:01.380
+because I don't have a
+good feeling about action.
+
+00:17:01.380 --> 00:17:03.660
+- [Derek] Now I wanna
+explain Lagrange's proof,
+
+00:17:03.660 --> 00:17:06.270
+but I don't want to do it the way he did.
+
+00:17:06.270 --> 00:17:08.910
+So instead, we'll go through three steps.
+
+00:17:08.910 --> 00:17:10.860
+First we'll explain the general approach
+
+00:17:10.860 --> 00:17:12.810
+Euler and Lagrange came up with.
+
+00:17:12.810 --> 00:17:16.140
+Then we'll rewrite the
+principle into its modern form.
+
+00:17:16.140 --> 00:17:19.290
+And finally we'll apply this
+math to a simple example
+
+00:17:19.290 --> 00:17:21.453
+to show you why it works.
+
+00:17:23.010 --> 00:17:25.380
+So first, the general approach.
+
+00:17:25.380 --> 00:17:27.960
+If there are infinite possible paths,
+
+00:17:27.960 --> 00:17:30.870
+how do you find the one
+with the least action?
+
+00:17:30.870 --> 00:17:33.450
+Well, Euler and Lagrange
+realized you can do it
+
+00:17:33.450 --> 00:17:37.140
+in a similar way to how you
+find the minimum of a function.
+
+00:17:37.140 --> 00:17:40.680
+There you take the derivative
+and set it equal to 0.
+
+00:17:40.680 --> 00:17:44.970
+And where the slope is horizontal,
+that must be the minimum.
+
+00:17:44.970 --> 00:17:48.420
+So if you took a tiny step
+to the left or the right,
+
+00:17:48.420 --> 00:17:51.690
+the value of the function
+basically doesn't change.
+
+00:17:51.690 --> 00:17:55.440
+And similarly, if you have
+the path of least action,
+
+00:17:55.440 --> 00:17:57.630
+then if you were to change it a little bit
+
+00:17:57.630 --> 00:18:01.530
+by, say, adding a tiny bump
+here or flattening it out there,
+
+00:18:01.530 --> 00:18:04.590
+imagine we're just adding
+a tiny function, eta,
+
+00:18:04.590 --> 00:18:06.390
+to our path of least action,
+
+00:18:06.390 --> 00:18:09.660
+well, then the action
+basically shouldn't change
+
+00:18:09.660 --> 00:18:12.030
+because we're at this
+really special point,
+
+00:18:12.030 --> 00:18:14.220
+the path of least action.
+
+00:18:14.220 --> 00:18:16.200
+You add a little bit to the minimal path
+
+00:18:16.200 --> 00:18:17.520
+but the action is still the same.
+
+00:18:17.520 --> 00:18:20.190
+If that is the optimal path
+that has the least action,
+
+00:18:20.190 --> 00:18:23.340
+then any other path must have more action.
+
+00:18:23.340 --> 00:18:24.870
+- So the counter there
+
+00:18:24.870 --> 00:18:27.360
+is like all of this is the first order.
+
+00:18:27.360 --> 00:18:29.850
+So if you're looking at linear terms
+
+00:18:29.850 --> 00:18:32.463
+that are proportional
+to eta, the deviation,
+
+00:18:32.463 --> 00:18:33.840
+then the first order,
+
+00:18:33.840 --> 00:18:34.853
+the difference in action will be 0.
+
+00:18:34.853 --> 00:18:37.020
+And the way you could imagine this is like
+
+00:18:37.020 --> 00:18:38.790
+let's say you're at the bottom of a bowl
+
+00:18:38.790 --> 00:18:40.110
+and you're at the minimum
+
+00:18:40.110 --> 00:18:43.410
+and you make some tiny step
+away and we call that step eta.
+
+00:18:43.410 --> 00:18:45.510
+If that change would
+be proportional to eta,
+
+00:18:45.510 --> 00:18:47.310
+you would maybe increase on this side
+
+00:18:47.310 --> 00:18:48.420
+but decrease on this side
+
+00:18:48.420 --> 00:18:50.430
+and then this would no
+longer be a minimum.
+
+00:18:50.430 --> 00:18:54.600
+So sort of the coefficient
+of eta has to be 0.
+
+00:18:54.600 --> 00:18:56.010
+But since you're at a minimum,
+
+00:18:56.010 --> 00:18:58.080
+it kind of goes like a parabola,
+
+00:18:58.080 --> 00:18:59.940
+so it can be proportional to eta squared
+
+00:18:59.940 --> 00:19:01.800
+or potentially some higher order term.
+
+00:19:01.800 --> 00:19:05.400
+So there is a tiny
+deviation in the action,
+
+00:19:05.400 --> 00:19:07.410
+but it's not proportional to eta.
+
+00:19:07.410 --> 00:19:09.120
+So the first order,
+
+00:19:09.120 --> 00:19:11.520
+the change in action
+between the optimal path
+
+00:19:11.520 --> 00:19:13.503
+and some trial path is 0.
+
+00:19:15.090 --> 00:19:16.350
+- So what you can write
+
+00:19:16.350 --> 00:19:18.390
+is that the action of this trial path
+
+00:19:18.390 --> 00:19:20.310
+minus the action of the true path
+
+00:19:20.310 --> 00:19:22.923
+is equal to 0 to first order.
+
+00:19:24.000 --> 00:19:25.560
+This is a compact way
+
+00:19:25.560 --> 00:19:27.780
+of writing the principle of least action,
+
+00:19:27.780 --> 00:19:29.640
+and it's the general approach you use
+
+00:19:29.640 --> 00:19:32.250
+to solve all these problems.
+
+00:19:32.250 --> 00:19:33.390
+So with that in hand,
+
+00:19:33.390 --> 00:19:36.420
+let's rewrite the principle
+into its modern form,
+
+00:19:36.420 --> 00:19:38.430
+starting with Maupertuis' action,
+
+00:19:38.430 --> 00:19:42.360
+which is the sum of mass
+times velocity times distance.
+
+00:19:42.360 --> 00:19:44.190
+But Euler changed this into an integral,
+
+00:19:44.190 --> 00:19:46.680
+so it's the integral
+of mass times velocity
+
+00:19:46.680 --> 00:19:48.840
+integrated over distance.
+
+00:19:48.840 --> 00:19:52.140
+Now the velocity is equal to ds over dt,
+
+00:19:52.140 --> 00:19:55.500
+which we can rearrange
+to get ds equals vdt.
+
+00:19:55.500 --> 00:19:56.790
+And plugging this in,
+
+00:19:56.790 --> 00:20:00.570
+we have an integral of
+mv squared over time.
+
+00:20:00.570 --> 00:20:03.570
+But wait, that's just
+twice the kinetic energy.
+
+00:20:03.570 --> 00:20:04.500
+And as Euler pointed out,
+
+00:20:04.500 --> 00:20:06.990
+the total energy must be conserved.
+
+00:20:06.990 --> 00:20:10.050
+Total energy is just
+kinetic plus potential.
+
+00:20:10.050 --> 00:20:14.490
+So we can rewrite this
+as T equals E minus V.
+
+00:20:14.490 --> 00:20:16.830
+And filling this in for
+the second T gives us
+
+00:20:16.830 --> 00:20:21.780
+that the variation of T plus
+E minus V integrated over time
+
+00:20:21.780 --> 00:20:23.343
+is equal to 0.
+
+00:20:24.330 --> 00:20:26.610
+Now we can split this integral into two,
+
+00:20:26.610 --> 00:20:28.380
+and since the energy is constant,
+
+00:20:28.380 --> 00:20:31.980
+we can integrate this term
+over time to get this.
+
+00:20:31.980 --> 00:20:34.110
+And we can simplify this even further.
+
+00:20:34.110 --> 00:20:35.760
+Just like with a normal derivative,
+
+00:20:35.760 --> 00:20:38.340
+we can write the variation of E times t
+
+00:20:38.340 --> 00:20:40.200
+as E times the variation of t
+
+00:20:40.200 --> 00:20:42.690
+plus t times the variation of E.
+
+00:20:42.690 --> 00:20:44.400
+But remember, as Euler found,
+
+00:20:44.400 --> 00:20:47.250
+the energy of different
+paths has to be the same,
+
+00:20:47.250 --> 00:20:49.530
+so the variation between them is 0
+
+00:20:49.530 --> 00:20:51.750
+and this term drops out.
+
+00:20:51.750 --> 00:20:53.670
+If we rearrange this like so,
+
+00:20:53.670 --> 00:20:56.010
+then we find that the
+variation of this integral
+
+00:20:56.010 --> 00:21:00.453
+is equal to minus the energy
+times the variation of time.
+
+00:21:01.560 --> 00:21:04.920
+This looks a lot like some
+other minimization principle,
+
+00:21:04.920 --> 00:21:07.530
+if only this was equal to 0.
+
+00:21:07.530 --> 00:21:09.330
+Well, we can make this 0
+
+00:21:09.330 --> 00:21:12.750
+by only considering paths that
+have the same travel time.
+
+00:21:12.750 --> 00:21:16.350
+If you do that, then there's
+no longer any variation in time
+
+00:21:16.350 --> 00:21:18.330
+and this term drops out.
+
+00:21:18.330 --> 00:21:21.000
+And what we find is that
+Maupertuis' principle
+
+00:21:21.000 --> 00:21:23.580
+has changed into another form
+
+00:21:23.580 --> 00:21:26.340
+where now the variation of kinetic energy
+
+00:21:26.340 --> 00:21:27.960
+minus potential energy
+
+00:21:27.960 --> 00:21:31.320
+integrated over time is equal to 0.
+
+00:21:31.320 --> 00:21:35.250
+- T minus V, kinetic energy
+minus potential energy,
+
+00:21:35.250 --> 00:21:37.770
+and then you integrate that along a path
+
+00:21:37.770 --> 00:21:39.300
+that you're traveling from A to B,
+
+00:21:39.300 --> 00:21:41.490
+and then integrate it
+with respect to time.
+
+00:21:41.490 --> 00:21:42.720
+It's all very strange
+
+00:21:42.720 --> 00:21:46.710
+and yet that turns out to be
+the correct thing to integrate.
+
+00:21:46.710 --> 00:21:48.120
+- [Derek] Now this is a little weird.
+
+00:21:48.120 --> 00:21:50.160
+We started with mass times velocity
+
+00:21:50.160 --> 00:21:51.570
+integrated over distance,
+
+00:21:51.570 --> 00:21:53.070
+and now we have the kinetic energy
+
+00:21:53.070 --> 00:21:54.480
+minus the potential energy
+
+00:21:54.480 --> 00:21:56.250
+integrated over time.
+
+00:21:56.250 --> 00:21:58.020
+And somehow both are ways
+
+00:21:58.020 --> 00:22:00.540
+to write the principle of least action.
+
+00:22:00.540 --> 00:22:02.670
+But that also means
+that this integral here,
+
+00:22:02.670 --> 00:22:04.440
+T minus V integrated over time,
+
+00:22:04.440 --> 00:22:07.200
+is another way to write the action.
+
+00:22:07.200 --> 00:22:08.033
+The first person
+
+00:22:08.033 --> 00:22:09.930
+to write the principle
+of least action like this
+
+00:22:09.930 --> 00:22:13.275
+was William Rowan Hamilton in 1834,
+
+00:22:13.275 --> 00:22:16.890
+and by doing so, he got the
+principle named after him.
+
+00:22:16.890 --> 00:22:18.810
+- So the principle of least action
+
+00:22:18.810 --> 00:22:21.750
+that we write as integral of Ldt,
+
+00:22:21.750 --> 00:22:23.400
+L being being the Lagrangian,
+
+00:22:23.400 --> 00:22:26.370
+the T minus V, the kinetic
+minus potential energy,
+
+00:22:26.370 --> 00:22:28.050
+they don't call it Lagrange's Principle,
+
+00:22:28.050 --> 00:22:30.000
+they call it Hamilton's Principle.
+
+00:22:30.000 --> 00:22:33.810
+So I guess Hamilton is building
+on Lagrange in that way.
+
+00:22:33.810 --> 00:22:35.970
+- Hamilton's Principle is the modern way
+
+00:22:35.970 --> 00:22:37.950
+of writing the principle of least action
+
+00:22:37.950 --> 00:22:40.890
+and the way you'd find it in
+almost every physics book.
+
+00:22:40.890 --> 00:22:43.230
+In part that's because
+Hamilton's Principle tells you
+
+00:22:43.230 --> 00:22:46.020
+how objects move from one place to another
+
+00:22:46.020 --> 00:22:49.170
+rather than just giving
+you the shape of the path.
+
+00:22:49.170 --> 00:22:51.630
+Two other important differences
+between both principles
+
+00:22:51.630 --> 00:22:54.480
+are that the action is
+now an integral over time
+
+00:22:54.480 --> 00:22:55.680
+instead of space.
+
+00:22:55.680 --> 00:22:58.200
+And a consequence is that
+with Hamilton's Principle,
+
+00:22:58.200 --> 00:23:00.150
+you now need a start and end point,
+
+00:23:00.150 --> 00:23:03.210
+and also a start and end time.
+
+00:23:03.210 --> 00:23:05.520
+The third is that with
+Maupertuis' principle,
+
+00:23:05.520 --> 00:23:08.880
+you need to keep the energy
+of different paths the same,
+
+00:23:08.880 --> 00:23:10.500
+but the time can vary.
+
+00:23:10.500 --> 00:23:11.910
+While with Hamilton's Principle,
+
+00:23:11.910 --> 00:23:13.290
+the energies can differ
+
+00:23:13.290 --> 00:23:15.933
+but the time has to be
+the same between paths.
+
+00:23:17.820 --> 00:23:19.920
+So now we have our general approach
+
+00:23:19.920 --> 00:23:21.780
+and the modern way of
+writing the principle,
+
+00:23:21.780 --> 00:23:25.950
+so let's apply it to a simple
+example to see why it works.
+
+00:23:25.950 --> 00:23:29.520
+Let's say I throw this ball
+straight up in the air,
+
+00:23:29.520 --> 00:23:31.620
+so it goes from some start point
+
+00:23:31.620 --> 00:23:35.910
+to say a different end point
+in a certain amount of time.
+
+00:23:35.910 --> 00:23:38.910
+Now if we call the height
+of the ball y of t,
+
+00:23:38.910 --> 00:23:41.757
+then we can plot these two points like so,
+
+00:23:41.757 --> 00:23:43.650
+and then we can imagine
+
+00:23:43.650 --> 00:23:46.020
+infinitely many possible trajectories
+
+00:23:46.020 --> 00:23:47.760
+that could connect these two points.
+
+00:23:47.760 --> 00:23:50.430
+Some go a little higher, some lower,
+
+00:23:50.430 --> 00:23:52.860
+some have wiggles, others don't.
+
+00:23:52.860 --> 00:23:53.970
+The only condition
+
+00:23:53.970 --> 00:23:57.360
+is that all paths must have
+the same start and end point
+
+00:23:57.360 --> 00:24:00.360
+and the same amount of
+time elapsed between them.
+
+00:24:00.360 --> 00:24:02.160
+Now to find the real trajectory,
+
+00:24:02.160 --> 00:24:04.110
+we proceed as before.
+
+00:24:04.110 --> 00:24:07.110
+We imagine that this is
+the true path, y of t,
+
+00:24:07.110 --> 00:24:08.910
+the one with the least action.
+
+00:24:08.910 --> 00:24:11.820
+And then we imagine making
+small variations to it
+
+00:24:11.820 --> 00:24:13.650
+by pushing it up a little here,
+
+00:24:13.650 --> 00:24:15.870
+down a little there, and so on,
+
+00:24:15.870 --> 00:24:18.510
+making tiny changes at every time step,
+
+00:24:18.510 --> 00:24:20.760
+which we'll call eta of t.
+
+00:24:20.760 --> 00:24:23.130
+So when you add y and eta together,
+
+00:24:23.130 --> 00:24:24.810
+you get this new trial path,
+
+00:24:24.810 --> 00:24:26.820
+let's call it q of t.
+
+00:24:26.820 --> 00:24:28.800
+And since the variations are small,
+
+00:24:28.800 --> 00:24:32.610
+the difference in action
+between these two paths is 0.
+
+00:24:32.610 --> 00:24:36.240
+Our next task is to solve this equation.
+
+00:24:36.240 --> 00:24:38.910
+So we compute the action for each path.
+
+00:24:38.910 --> 00:24:41.850
+For this, we need the kinetic
+and potential energy for each,
+
+00:24:41.850 --> 00:24:45.270
+and we write them as a
+function of y and eta.
+
+00:24:45.270 --> 00:24:46.103
+Plugging that in,
+
+00:24:46.103 --> 00:24:49.710
+you get the difference in
+actions is equal to this.
+
+00:24:49.710 --> 00:24:51.540
+But wait, this first integral
+
+00:24:51.540 --> 00:24:53.550
+is just the action of the true path,
+
+00:24:53.550 --> 00:24:55.560
+so these integrals cancel,
+
+00:24:55.560 --> 00:24:58.500
+and what you're left with is just that.
+
+00:24:58.500 --> 00:25:00.420
+m times dy over dt
+
+00:25:00.420 --> 00:25:02.220
+times d eta over dt
+
+00:25:02.220 --> 00:25:05.100
+minus eta times the
+derivative of the potential
+
+00:25:05.100 --> 00:25:06.600
+integrated over time
+
+00:25:06.600 --> 00:25:08.580
+is equal to 0.
+
+00:25:08.580 --> 00:25:11.970
+We can rewrite this further
+by using integration by parts.
+
+00:25:11.970 --> 00:25:15.813
+That allows us to replace
+this term with this one.
+
+00:25:17.130 --> 00:25:18.120
+And if we plug that in,
+
+00:25:18.120 --> 00:25:19.680
+we now have some function
+
+00:25:19.680 --> 00:25:22.590
+that when multiplied by eta
+and integrated over time
+
+00:25:22.590 --> 00:25:24.570
+has to be equal to 0.
+
+00:25:24.570 --> 00:25:27.120
+But since eta can be just about anything,
+
+00:25:27.120 --> 00:25:31.110
+this can only be true if this part is 0.
+
+00:25:31.110 --> 00:25:34.500
+So what we found is that the
+action is minimal for the path
+
+00:25:34.500 --> 00:25:38.283
+that satisfies this curious
+differential equation.
+
+00:25:39.660 --> 00:25:43.080
+Now it might look
+complicated, but it's not.
+
+00:25:43.080 --> 00:25:47.370
+Minus the derivative of the
+potential is just the force.
+
+00:25:47.370 --> 00:25:49.770
+And the second derivative of height?
+
+00:25:49.770 --> 00:25:52.320
+Well, that's just acceleration.
+
+00:25:52.320 --> 00:25:54.000
+So if we rearrange this,
+
+00:25:54.000 --> 00:25:55.860
+we find that the path that satisfies
+
+00:25:55.860 --> 00:25:57.600
+the principle of least action
+
+00:25:57.600 --> 00:26:00.573
+is the one that obeys F equals ma.
+
+00:26:04.050 --> 00:26:07.440
+In other words, the principle
+of least action is equivalent
+
+00:26:07.440 --> 00:26:09.930
+to Newton's Second Law,
+
+00:26:09.930 --> 00:26:12.363
+but it covers more than just mechanics.
+
+00:26:14.520 --> 00:26:15.990
+Fermat's principle of least time
+
+00:26:15.990 --> 00:26:18.420
+turned out to be nothing
+more than a special case
+
+00:26:18.420 --> 00:26:20.133
+of the principle of least action.
+
+00:26:21.810 --> 00:26:23.700
+So with this single principle,
+
+00:26:23.700 --> 00:26:25.560
+you could suddenly describe everything,
+
+00:26:25.560 --> 00:26:28.320
+from light reflecting and refracting,
+
+00:26:28.320 --> 00:26:30.720
+to the swinging of a pendulum clock,
+
+00:26:30.720 --> 00:26:32.310
+to planets orbiting the sun
+
+00:26:32.310 --> 00:26:35.073
+and stars orbiting the core of the galaxy.
+
+00:26:35.910 --> 00:26:36.990
+What used to be viewed
+
+00:26:36.990 --> 00:26:39.450
+as entirely separate fields of physics
+
+00:26:39.450 --> 00:26:43.710
+were now all unified under
+a single simple rule.
+
+00:26:43.710 --> 00:26:46.443
+The variation of the action is 0.
+
+00:26:48.270 --> 00:26:50.490
+After Euler found out
+about Lagrange's proof,
+
+00:26:50.490 --> 00:26:51.877
+he wrote to him,
+
+00:26:51.877 --> 00:26:54.510
+"How satisfied would
+not Mr. Maupertuis be,
+
+00:26:54.510 --> 00:26:55.950
+were he still alive,
+
+00:26:55.950 --> 00:26:58.050
+if he could see his
+principle of least action
+
+00:26:58.050 --> 00:27:00.030
+applied to the highest degree of dignity
+
+00:27:00.030 --> 00:27:01.767
+to which it is susceptible."
+
+00:27:08.700 --> 00:27:10.260
+With Lagrange's proof,
+
+00:27:10.260 --> 00:27:13.740
+we now have two ways to
+solve any mechanics problem.
+
+00:27:13.740 --> 00:27:16.020
+You can either use forces and vectors
+
+00:27:16.020 --> 00:27:18.750
+or you can use energies and scalars.
+
+00:27:18.750 --> 00:27:20.820
+It seems like the
+principle of least action
+
+00:27:20.820 --> 00:27:22.710
+is just way too complicated.
+
+00:27:22.710 --> 00:27:24.510
+It is so unnecessary.
+
+00:27:24.510 --> 00:27:26.190
+Who would ever use this, you know,
+
+00:27:26.190 --> 00:27:27.660
+when you could just use
+Newton's Second Law?
+
+00:27:27.660 --> 00:27:29.400
+Like that's a piece of cake.
+
+00:27:29.400 --> 00:27:33.060
+- Your options are either use all of this
+
+00:27:33.060 --> 00:27:34.590
+or just start with F equals ma,
+
+00:27:34.590 --> 00:27:35.910
+and they give you the same answer.
+
+00:27:35.910 --> 00:27:38.310
+Why ever use the
+principle of least action?
+
+00:27:38.310 --> 00:27:41.370
+Well, that's because Euler and
+Lagrange came up with a way
+
+00:27:41.370 --> 00:27:44.133
+to make all of this like
+super, super simple.
+
+00:27:44.970 --> 00:27:46.800
+- [Derek] If this is the action,
+
+00:27:46.800 --> 00:27:49.980
+then T minus V is called the Lagrangian.
+
+00:27:49.980 --> 00:27:52.170
+Now let's replace everything we did before
+
+00:27:52.170 --> 00:27:54.150
+with the Lagrangian.
+
+00:27:54.150 --> 00:27:56.790
+Then you see that the
+principle of least action works
+
+00:27:56.790 --> 00:28:00.090
+whenever this differential
+equation is satisfied.
+
+00:28:00.090 --> 00:28:01.590
+- So all you have to do now
+
+00:28:01.590 --> 00:28:04.050
+if you wanna solve any mechanics problem
+
+00:28:04.050 --> 00:28:06.930
+is you just write down the
+kinetic and potential energy
+
+00:28:06.930 --> 00:28:10.950
+and you plug it into this
+equation and you're done.
+
+00:28:10.950 --> 00:28:14.490
+And that becomes extremely powerful.
+
+00:28:14.490 --> 00:28:15.487
+- I remember thinking,
+
+00:28:15.487 --> 00:28:18.210
+"Man, force is like hard
+to get the right answer."
+
+00:28:18.210 --> 00:28:19.620
+You can do it if you're good,
+
+00:28:19.620 --> 00:28:21.960
+and people who are good
+at mechanics can do it.
+
+00:28:21.960 --> 00:28:23.730
+But with the Lagrangian approach,
+
+00:28:23.730 --> 00:28:25.290
+you have this machine
+
+00:28:25.290 --> 00:28:27.780
+crank out the principle
+of least action on it
+
+00:28:27.780 --> 00:28:29.460
+and you get the right equation to motion
+
+00:28:29.460 --> 00:28:31.320
+and you don't have to be a good physicist.
+
+00:28:31.320 --> 00:28:32.970
+That was what I took from it,
+
+00:28:32.970 --> 00:28:35.250
+that as a math guy I can do physics
+
+00:28:35.250 --> 00:28:37.350
+thanks to Lagrange and Euler.
+
+00:28:37.350 --> 00:28:39.870
+- And it doesn't just
+work in one dimension.
+
+00:28:39.870 --> 00:28:41.400
+If you have more dimensions,
+
+00:28:41.400 --> 00:28:43.980
+then you just solve the
+Euler-Lagrange equation
+
+00:28:43.980 --> 00:28:45.720
+for each coordinate.
+
+00:28:45.720 --> 00:28:46.830
+- Another thing that's great is
+
+00:28:46.830 --> 00:28:48.810
+you could use weird coordinate systems
+
+00:28:48.810 --> 00:28:51.090
+that might be better
+suited to the problem.
+
+00:28:51.090 --> 00:28:53.850
+Like if you were doing a
+problem with something rotating,
+
+00:28:53.850 --> 00:28:56.070
+you might want to use polar coordinates
+
+00:28:56.070 --> 00:28:57.960
+instead of Cartesian coordinates.
+
+00:28:57.960 --> 00:29:00.210
+And this will give you the
+correct equations of motion
+
+00:29:00.210 --> 00:29:01.830
+in polar coordinates,
+
+00:29:01.830 --> 00:29:04.920
+which again might be kind of
+tricky to do with vectors.
+
+00:29:04.920 --> 00:29:06.660
+- [Derek] Like with the double pendulum.
+
+00:29:06.660 --> 00:29:10.020
+Trying to solve this using
+forces is extremely hard.
+
+00:29:10.020 --> 00:29:12.150
+- Because as one pendulum is swinging,
+
+00:29:12.150 --> 00:29:13.710
+it provides the attachment point
+
+00:29:13.710 --> 00:29:15.027
+for the pendulum hanging below it,
+
+00:29:15.027 --> 00:29:17.700
+and so that pendulum is in
+this moving reference frame
+
+00:29:17.700 --> 00:29:18.900
+as it's swinging.
+
+00:29:18.900 --> 00:29:23.040
+It's a very nasty job to write
+down the correct F equals ma
+
+00:29:23.040 --> 00:29:24.870
+for a double pendulum.
+
+00:29:24.870 --> 00:29:27.750
+But if you write it down with
+kinetic and potential energy,
+
+00:29:27.750 --> 00:29:29.250
+it's pretty easy.
+
+00:29:29.250 --> 00:29:32.463
+- This is actually how
+we made this simulation.
+
+00:29:33.690 --> 00:29:35.760
+Now, there is one little side note
+
+00:29:35.760 --> 00:29:37.770
+we should give about the
+principle of least action,
+
+00:29:37.770 --> 00:29:40.950
+because the name is a little misleading.
+
+00:29:40.950 --> 00:29:43.110
+- Although we often refer to the principle
+
+00:29:43.110 --> 00:29:45.273
+as the principle of least action,
+
+00:29:46.170 --> 00:29:49.140
+it's probably good to
+add a little caveat here,
+
+00:29:49.140 --> 00:29:52.020
+that sometimes it's not
+necessarily the minimum.
+
+00:29:52.020 --> 00:29:53.880
+Just as when you find in calculus
+
+00:29:53.880 --> 00:29:55.650
+when you set a derivative to 0,
+
+00:29:55.650 --> 00:29:57.660
+that doesn't guarantee
+you're getting the minimum
+
+00:29:57.660 --> 00:29:58.710
+of a function.
+
+00:29:58.710 --> 00:30:01.440
+The principle of least
+action more properly stated
+
+00:30:01.440 --> 00:30:03.960
+should be the principle
+of stationary action.
+
+00:30:03.960 --> 00:30:04.980
+That the laws of motion
+
+00:30:04.980 --> 00:30:07.170
+come from demanding a stationary point,
+
+00:30:07.170 --> 00:30:09.180
+which is tantamount to this condition
+
+00:30:09.180 --> 00:30:11.460
+of setting a certain derivative to 0
+
+00:30:11.460 --> 00:30:14.760
+and then getting the
+Euler-Lagrange equation from that.
+
+00:30:14.760 --> 00:30:19.500
+So very often it is a true
+minimum, but not always.
+
+00:30:19.500 --> 00:30:21.810
+- But action is much more fundamental
+
+00:30:21.810 --> 00:30:23.910
+than just classical mechanics.
+
+00:30:23.910 --> 00:30:25.890
+Around the turn of the 20th century,
+
+00:30:25.890 --> 00:30:28.620
+action popped up as the
+key part of a solution
+
+00:30:28.620 --> 00:30:30.870
+to one of the biggest
+problems in atomic physics
+
+00:30:30.870 --> 00:30:31.890
+at the time.
+
+00:30:31.890 --> 00:30:34.020
+The UV catastrophe.
+
+00:30:34.020 --> 00:30:38.010
+- It's kind of spooky
+that this breakthrough
+
+00:30:38.010 --> 00:30:40.920
+that starts the ball rolling
+toward quantum theory
+
+00:30:40.920 --> 00:30:42.210
+brings action in.
+
+00:30:42.210 --> 00:30:44.763
+Not energy and not force, action.
+
+00:30:46.440 --> 00:30:49.110
+It gives you a hint, yeah.
+
+00:30:49.110 --> 00:30:51.300
+- But that and much more
+
+00:30:51.300 --> 00:30:53.400
+will have to wait for a separate video,
+
+00:30:53.400 --> 00:30:54.720
+so make sure you're subscribed
+
+00:30:54.720 --> 00:30:56.673
+to get notified when it comes out.
+
+00:31:02.640 --> 00:31:04.590
+The story of the principle of least action
+
+00:31:04.590 --> 00:31:06.990
+is the story of how knowledge compounds,
+
+00:31:06.990 --> 00:31:10.170
+growing through steady
+progress one step at a time
+
+00:31:10.170 --> 00:31:13.080
+until it changes how we
+see the world completely.
+
+00:31:13.080 --> 00:31:15.480
+And it's not just big
+scientific discoveries
+
+00:31:15.480 --> 00:31:16.440
+where this happens.
+
+00:31:16.440 --> 00:31:19.680
+Learning a little every
+day compounds over time,
+
+00:31:19.680 --> 00:31:22.290
+making you smarter and
+a better problem-solver.
+
+00:31:22.290 --> 00:31:24.840
+And you can start doing
+this right now for free
+
+00:31:24.840 --> 00:31:26.940
+with this video's sponsor, Brilliant.
+
+00:31:26.940 --> 00:31:29.400
+Brilliant helps you get smarter every day
+
+00:31:29.400 --> 00:31:31.560
+while building real practical skills
+
+00:31:31.560 --> 00:31:33.480
+in everything from math and physics
+
+00:31:33.480 --> 00:31:35.550
+to data science and programming,
+
+00:31:35.550 --> 00:31:38.250
+whatever it is that sparks your curiosity.
+
+00:31:38.250 --> 00:31:41.040
+What I love most about Brilliant
+is that you learn by doing,
+
+00:31:41.040 --> 00:31:43.260
+getting hands on with real problems
+
+00:31:43.260 --> 00:31:44.970
+that help you build intuition.
+
+00:31:44.970 --> 00:31:47.250
+And since all their
+lessons are bite-sized,
+
+00:31:47.250 --> 00:31:51.450
+it's easy to take small steps
+toward mastering huge topics
+
+00:31:51.450 --> 00:31:54.390
+like the language of most
+of physics, calculus.
+
+00:31:54.390 --> 00:31:55.770
+Brilliant recently updated
+
+00:31:55.770 --> 00:31:57.300
+their excellent course on calculus
+
+00:31:57.300 --> 00:32:00.120
+which doesn't just
+explain the big concepts,
+
+00:32:00.120 --> 00:32:04.350
+it guides you through them
+interactively one step at a time.
+
+00:32:04.350 --> 00:32:06.750
+That way you don't just memorize concepts,
+
+00:32:06.750 --> 00:32:09.840
+you really understand them
+in a way that just clicks.
+
+00:32:09.840 --> 00:32:12.600
+Now, I truly believe that
+learning a little bit every day
+
+00:32:12.600 --> 00:32:14.760
+is one of the best gifts
+you can give yourself.
+
+00:32:14.760 --> 00:32:17.340
+And with Brilliant, it's super easy.
+
+00:32:17.340 --> 00:32:18.960
+All it takes is a few minutes,
+
+00:32:18.960 --> 00:32:22.080
+which could be on your
+commute, on a break, whenever.
+
+00:32:22.080 --> 00:32:23.160
+And before you know it,
+
+00:32:23.160 --> 00:32:25.560
+you're ending each day a bit smarter.
+
+00:32:25.560 --> 00:32:27.930
+So to try everything Brilliant
+has to offer for free
+
+00:32:27.930 --> 00:32:29.070
+for a full 30 days,
+
+00:32:29.070 --> 00:32:31.560
+visit brilliant.org/veritasium,
+
+00:32:31.560 --> 00:32:34.620
+click that link in the
+description or scan this QR code.
+
+00:32:34.620 --> 00:32:35.580
+And if you sign up,
+
+00:32:35.580 --> 00:32:38.940
+you'll also get 20% off their
+annual premium subscription.
+
+00:32:38.940 --> 00:32:41.250
+So I wanna thank Brilliant
+for sponsoring this video
+
+00:32:41.250 --> 00:32:43.263
+and I wanna thank you for watching.
+

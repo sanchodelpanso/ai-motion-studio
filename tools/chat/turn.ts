@@ -1,0 +1,141 @@
+// One answer of a chat (docs/chat-plan.md), in a process of its own so it carries on through the API's restarts:
+// the chat's engine with the chat's tool server (mcp/chat-server.ts), what it does written to the chat's turn file
+// as it goes, and the answer, with the pictures it drew, the changes it made and the requests it put to the
+// creator, added to the chat as it ends.
+//   node --import tsx tools/chat/turn.ts <scope> <chat> <turn>
+import { appendFile } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { AgentEvent, AgentProgress } from '../../src/agents/agent-events.ts';
+import type { ChatApproval, ChatChange, ChatPart, ChatTurn } from '../../src/chat/types.ts';
+import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
+import { runToolAgent } from '../mcp-agent.ts';
+import { ROOT } from '../scene-store.ts';
+import { promptFor, systemFor } from './prompt.ts';
+import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
+
+export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'comment', 'copy_assets', 'routes', 'api'];
+/** The most one answer may spend, in US dollars (Claude). */
+const TURN_BUDGET = 5;
+
+export const chatServer = (scope: string, chat: string, turn: string): McpServerSpec =>
+  ({ name: 'studio', ...tsServer(path.join(ROOT, 'mcp', 'chat-server.ts'), { CS_MOTION_CHAT: `${scope}/${chat}/${turn}` }), tools: CHAT_TOOLS });
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+/** A tool call as the chat shows it: "read @board:…/tokens". */
+export function labelOf(name: string, a: Record<string, unknown>): string {
+  const scene = (b: unknown, s: unknown) => `@board:${str(b)}${s ? `/${str(s)}` : ''}`;
+  switch (name) {
+    case 'find': return `find "${str(a.query)}"`;
+    case 'read': return `read ${str(a.ref)}${a.code ? ' with its code' : ''}`;
+    case 'look_at': return `look at ${scene(a.board, a.scene)}`;
+    case 'stills': return `look at the stills of ${Array.isArray(a.scenes) && a.scenes.length ? (a.scenes as unknown[]).map(x => scene(a.board, x)).join(', ') : scene(a.board, '')}`;
+    case 'canvas_guide': return 'read the canvas guide';
+    case 'attachment': return a.asset ? `save picture ${str(a.id)} as asset "${str((a.asset as { name?: unknown }).name)}"` : `look at picture ${str(a.id)}`;
+    case 'sketch': return `sketch "${str(a.title)}"`;
+    case 'set_stills': return `${a.clear ? 'clear the stills of' : 'set the stills of'} ${scene(a.board, a.scene)}${a.asset ? ` to asset ${str(a.asset)}` : a.code ? ' from sketch code' : ''}`;
+    case 'edit_scene': return `edit ${scene(a.board, a.scene)} (${Object.keys((a.edit as object) ?? {}).join(', ')})`;
+    case 'comment': return `comment on ${scene(a.board, a.scene)}`;
+    case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
+    case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
+    case 'api': return `${str(a.method)} ${str(a.path)}`;
+    default: return name;
+  }
+}
+
+export interface TurnOptions {
+  scope: string; chat: string; turn: string; signal?: AbortSignal;
+  /** Stands in for the engine in tests. */
+  run?: (o: { system: string; prompt: string; onEvent(e: AgentEvent): void; onProgress(p: AgentProgress): void }) => Promise<{ text: string; cost?: number }>;
+  log?(line: string): void;
+}
+
+export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
+  const chat = await readChat(o.scope, o.chat), message = [...chat.messages].reverse().find(m => m.role === 'user');
+  const started = Date.now();
+  const state: ChatTurn = { chat: o.chat, turn: o.turn, phase: 'working', pid: process.pid, started, text: '', parts: [], doing: 'Reading' };
+  let pending: NodeJS.Timeout | null = null;
+  const save = (now = false) => {
+    if (now) { if (pending) clearTimeout(pending); pending = null; return writeTurn(o.scope, o.chat, state); }
+    pending ??= setTimeout(() => { pending = null; void writeTurn(o.scope, o.chat, state); }, 300);
+    return Promise.resolve();
+  };
+  await save(true);
+  const onEvent = (e: AgentEvent) => {
+    if (e.type === 'tool') { const label = labelOf(e.name, e.arguments); state.parts.push({ type: 'tool', at: Date.now(), name: e.name, label }); state.doing = label; }
+    if (e.type === 'result') {
+      const p = [...state.parts].reverse().find((x): x is Extract<ChatPart, { type: 'tool' }> => x.type === 'tool' && x.name === e.name && x.ok === undefined);
+      if (p) { p.ok = e.ok; p.summary = e.summary.slice(0, 200); }
+    }
+    if (e.type === 'text' && e.text.trim()) state.text = e.text.trim();
+    if (e.type === 'done' && e.text.trim()) state.text = e.text.trim();
+    void save();
+  };
+  const onProgress = (p: AgentProgress) => {
+    state.doing = p.phase === 'thinking' ? 'Thinking' : p.phase === 'writing' ? `Writing ${p.tool ?? 'a call'}` : 'Answering';
+    void save();
+  };
+
+  let cost: number | undefined, error: string | undefined, phase: ChatTurn['phase'] = 'done';
+  try {
+    if (!message) throw new Error('The chat has no message to answer.');
+    const [system, prompt] = await Promise.all([systemFor(chat), promptFor(chat, message)]);
+    const e = chat.engine;
+    const run = o.run ?? (async ({ system, prompt, onEvent, onProgress }) => {
+      if (e.engine === 'ollama') {
+        const { Client } = await import('@modelcontextprotocol/client');
+        const { StdioClientTransport } = await import('@modelcontextprotocol/client/stdio');
+        const r = await runToolAgent({
+          model: e.model, prompt, system, vision: true, maxSteps: 24, numCtx: 65_536, signal: o.signal, onEvent,
+          connect() {
+            const client = new Client({ name: 'cs-motion-chat', version: '0.1.0' });
+            const transport = new StdioClientTransport({ command: process.execPath, args: ['--import', 'tsx', 'mcp/chat-server.ts'], cwd: ROOT, stderr: 'ignore', env: { ...process.env, CS_MOTION_CHAT: `${o.scope}/${o.chat}/${o.turn}` } as Record<string, string> });
+            return { client, connected: client.connect(transport) };
+          },
+        });
+        return { text: r.text };
+      }
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn), budget: TURN_BUDGET, signal: o.signal, onEvent, onProgress });
+      return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
+    });
+    const r = await run({ system, prompt, onEvent, onProgress });
+    state.text = r.text.trim() || state.text;
+    cost = r.cost;
+  } catch (e) {
+    const err = e as Error;
+    phase = err.name === 'AbortError' || o.signal?.aborted ? 'stopped' : 'failed';
+    error = phase === 'stopped' ? 'Stopped.' : err.message;
+    o.log?.(`turn ${o.turn} ${phase}: ${error}`);
+  }
+
+  // What the tools did, now in the chat for good.
+  const effects = await readEffects(o.scope, o.chat, o.turn);
+  const images = effects.flatMap(x => (x.type === 'part' ? [x.part] : []));
+  const approvals = effects.flatMap((x): ChatApproval[] => (x.type === 'approval' ? [x.approval] : []));
+  const changes = effects.flatMap((x): ChatChange[] => (x.type === 'change' ? [x.change] : []));
+  const parts = [...state.parts, ...images].sort((a, b) => a.at - b.at);
+  const seconds = Math.round((Date.now() - started) / 100) / 10;
+  await updateChat(o.scope, o.chat, c => ({
+    ...c, updated: Date.now(), cost: Math.round((c.cost + (cost ?? 0)) * 10_000) / 10_000,
+    messages: [...c.messages, { id: newId(), role: 'assistant', at: Date.now(), text: state.text, ...(parts.length && { parts }), turn: o.turn, engine: c.engine, ...(cost !== undefined && { cost }), seconds, ...(error && { error }) }],
+    approvals: [...c.approvals, ...approvals.filter(a => !c.approvals.some(x => x.id === a.id))],
+    changes: [...c.changes, ...changes.filter(x => !c.changes.some(y => y.id === x.id))],
+  }));
+  Object.assign(state, { phase, finished: Date.now(), parts, ...(error && { error }), doing: undefined });
+  await save(true);
+  o.log?.(`turn ${o.turn} ${phase} in ${seconds} s${cost !== undefined ? `, $${cost.toFixed(2)}` : ''}: ${parts.length} steps, ${changes.length} changes, ${approvals.length} to approve`);
+  return state;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const [scope, chat, turn] = process.argv.slice(2);
+  if (!scope || !chat || !turn) { console.log('Usage: turn.ts <scope> <chat> <turn>'); process.exit(1); }
+  const { enableDetachedMonitor } = await import('../dev-monitor.ts');
+  const { API_LOG } = await import('../api-process.ts');
+  enableDetachedMonitor({ source: `Chat · ${scope}`, ...(scope !== '_library' && { board: scope }) });
+  const controller = new AbortController();
+  process.on('SIGTERM', () => controller.abort());
+  process.on('SIGINT', () => controller.abort());
+  const r = await runTurn({ scope, chat, turn, signal: controller.signal, log: line => { console.log(line); appendFile(API_LOG, `${new Date().toLocaleTimeString()} [chat ${scope}/${chat}] ${line}\n`).catch(() => undefined); } });
+  process.exit(r.phase === 'failed' ? 1 : 0);
+}

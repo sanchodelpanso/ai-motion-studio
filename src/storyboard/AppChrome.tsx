@@ -6,6 +6,7 @@ import { setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
+import { ChatDock } from '../chat/ChatDrawer.tsx';
 import { APP_ICON, APP_NAME, sections, type Section } from './nav.ts';
 
 
@@ -24,9 +25,9 @@ export function AppMenu({ current }: { current?: Section }) {
   </details>;
 }
 
-/** Every page's top bar: the burger menu and the brand first, then what the page puts there. */
+/** Every page's top bar: the burger menu and the brand first, then what the page puts there, and the chat last. */
 export function TopBar({ section, children }: { section?: Section; children?: ReactNode }) {
-  return <header className="topbar"><AppMenu current={section} /><Brand />{children}</header>;
+  return <header className="topbar"><AppMenu current={section} /><Brand />{children}<ChatDock /></header>;
 }
 
 const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {

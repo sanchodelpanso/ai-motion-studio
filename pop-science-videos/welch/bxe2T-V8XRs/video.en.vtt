@@ -1,0 +1,208 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.290 --> 00:00:03.010
+let's say you want to predict some
+output value y
+
+00:00:03.010 --> 00:00:06.399
+given some input value x. For example
+
+00:00:06.399 --> 00:00:10.570
+maybe you want to predict your score on test
+based on how many hours you sleep and
+
+00:00:10.570 --> 00:00:11.750
+how many hours you study
+
+00:00:11.750 --> 00:00:15.170
+the night before. To use a machine
+learning approach
+
+00:00:15.170 --> 00:00:19.000
+we first need some data. Let's say for the
+last three tests
+
+00:00:19.000 --> 00:00:22.529
+you recorded your number of hours studying, you number of hours sleeping,
+
+00:00:22.529 --> 00:00:26.920
+and your score on the test. We'll use the
+programming language Python
+
+00:00:26.920 --> 00:00:31.980
+to store data in two-dimensional "numpy"
+arrays. Now that we have some data
+
+00:00:31.980 --> 00:00:35.000
+we're going to use it to train a model to
+predict how well you'll do
+
+00:00:35.000 --> 00:00:36.079
+on your next test,
+
+00:00:36.079 --> 00:00:40.559
+based on how many hours you sleep and
+how many hours you study. This is called a
+
+00:00:40.559 --> 00:00:42.399
+supervised regression problem.
+
+00:00:42.400 --> 00:00:45.760
+It's supervised because our examples
+have inputs
+
+00:00:45.760 --> 00:00:49.789
+and outputs. It's a regression problem
+because we're predicting your test
+
+00:00:49.789 --> 00:00:50.700
+score, which is a
+
+00:00:50.700 --> 00:00:54.460
+continuous output. If, we
+were predicting your letter grade
+
+00:00:54.460 --> 00:00:58.360
+this would be called a classification
+problem and not a regression problem.
+
+00:00:58.360 --> 00:01:02.140
+There are an overwhelming number of
+models within machine learning
+
+00:01:02.140 --> 00:01:05.339
+here we're going to use a particularly
+interesting one
+
+00:01:05.339 --> 00:01:09.610
+called an artificial neural network
+these guys are loosely based on how the
+
+00:01:09.610 --> 00:01:11.110
+neurons in your brain work
+
+00:01:11.110 --> 00:01:14.479
+and had been particularly successful
+recently at solving really big
+
+00:01:14.479 --> 00:01:17.400
+and really hard problems
+
+00:01:17.400 --> 00:01:20.970
+before we throw our data into the model we need to account for the differences in
+
+00:01:20.970 --> 00:01:22.700
+the units of our data.
+
+00:01:22.700 --> 00:01:25.660
+Both of our inputs are on hours, but our
+
+00:01:25.670 --> 00:01:28.900
+output is a test score, scaled between 0
+and 100.
+
+00:01:28.900 --> 00:01:33.270
+Neural networks are smart, but not smart
+enough to guess the units of our data.
+
+00:01:33.270 --> 00:01:36.700
+It's kinda like asking our model to
+compare apples to oranges
+
+00:01:36.700 --> 00:01:40.050
+when most learning models really only
+want to compare apples to apples.
+
+00:01:40.050 --> 00:01:45.470
+The solution is to scale our data, thus
+our model will only see standardized units.
+
+00:01:45.470 --> 00:01:49.600
+Here we're going to take advantage of
+the fact that all our data is positive
+
+00:01:49.600 --> 00:01:52.730
+and simply divide by the maximum value
+for each variable
+
+00:01:52.730 --> 00:01:57.150
+effectively scaling a result between 0 and 1.
+
+00:01:57.150 --> 00:02:01.310
+Now we can build our neural net. We know
+our network must have two inputs,
+
+00:02:01.310 --> 00:02:04.409
+and one output because these are the
+dimensions of our data.
+
+00:02:04.409 --> 00:02:08.500
+We'll call or output layer y hat,
+because it's an estimate of y,
+
+00:02:08.500 --> 00:02:13.150
+but not the same as y. Any layer
+between our input and output layers is called a
+
+00:02:13.150 --> 00:02:13.970
+hidden layer
+
+00:02:13.970 --> 00:02:18.040
+recently researchers have built networks
+with many many many hidden layers
+
+00:02:18.040 --> 00:02:22.680
+these are known as deep belief networks
+giving rise to the term deep learning
+
+00:02:22.680 --> 00:02:26.170
+here going to use one hidden layer with
+three hidden units
+
+00:02:26.170 --> 00:02:29.810
+but if we wanted to build a deep
+neural network we would just stack a bunch of these
+
+00:02:29.810 --> 00:02:30.709
+layers together.
+
+00:02:30.709 --> 00:02:35.050
+In neural net visuals, circles represent
+neurons
+
+00:02:35.050 --> 00:02:37.000
+and lines represent synapses
+
+00:02:37.000 --> 00:02:42.290
+Synapses have a really simple job, they take a value from their input, multiply it by a
+
+00:02:42.290 --> 00:02:43.230
+specific weight
+
+00:02:43.230 --> 00:02:46.930
+and output the result. Neurons are a
+little more complicated
+
+00:02:46.930 --> 00:02:50.640
+their job is to add together the output
+from other synapses
+
+00:02:50.640 --> 00:02:55.209
+and apply an activation function. Certain
+activation functions allow neural
+
+00:02:55.209 --> 00:02:56.650
+nets to model complex
+
+00:02:56.650 --> 00:03:01.630
+nonlinear patterns that simpler models
+may miss. For our neural net we'll use
+
+00:03:01.630 --> 00:03:03.410
+sigmoid activation functions.
+
+00:03:03.410 --> 00:03:05.750
+Next we'll build out our neural net in Python
+

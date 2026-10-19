@@ -32,6 +32,7 @@ import { distillApi } from './vite-distill.ts';
 import { sgActivity, sgApi, sgEnded } from './vite-sg.ts';
 import { looksApi } from './vite-looks.ts';
 import { machinesApi } from './vite-machines.ts';
+import { chatApi } from './vite-chat.ts';
 import { storyboardApi } from './vite-storyboard.ts';
 import { shareApi } from './vite-share.ts';
 import { videoApi } from './vite-video.ts';
@@ -62,7 +63,7 @@ for (const k of ['log', 'info', 'warn', 'error'] as const) {
 }
 process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
-const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
+const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi()]);
 enableModelMonitor();
 // @references to the look library in any prompt are resolved before the request reaches an engine.
 setRequestExpander(expandLookRefs);

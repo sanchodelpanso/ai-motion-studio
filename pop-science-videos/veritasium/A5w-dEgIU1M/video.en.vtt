@@ -1,0 +1,1230 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.467 --> 00:00:04.044
+The key thing missing was a
+way to make a ton of money.
+
+00:00:05.754 --> 00:00:06.924
+In the 1950s,
+
+00:00:06.924 --> 00:00:08.874
+a young physics graduate, Ed
+Thorpe,
+
+00:00:08.874 --> 00:00:10.899
+was doing his PhD in Los Angeles,
+
+00:00:10.899 --> 00:00:12.357
+but a few hours drive away,
+
+00:00:12.357 --> 00:00:14.165
+Las Vegas was quickly becoming
+
+00:00:14.165 --> 00:00:15.856
+the gambling capital of the world,
+
+00:00:15.856 --> 00:00:18.834
+and Thorpe saw a way to make a fortune.
+
+00:00:18.834 --> 00:00:21.744
+He headed to Vegas and sat
+down at the blackjack table,
+
+00:00:21.744 --> 00:00:24.234
+back then, the dealer only
+used a single deck of cards,
+
+00:00:24.234 --> 00:00:27.084
+so Thorpe could keep a
+mental note of all the cards
+
+00:00:27.084 --> 00:00:29.424
+that had been played as he saw them.
+
+00:00:29.424 --> 00:00:30.594
+This allowed him to work out
+
+00:00:30.594 --> 00:00:32.352
+if he had an advantage.
+
+00:00:32.352 --> 00:00:34.418
+He would bet a bigger portion of his funds
+
+00:00:34.418 --> 00:00:35.964
+when the odds were in his favor
+
+00:00:35.964 --> 00:00:38.022
+and less when they weren't.
+
+00:00:38.022 --> 00:00:40.854
+He had invented card counting.
+
+00:00:40.854 --> 00:00:43.020
+This is a remarkable innovation,
+
+00:00:43.020 --> 00:00:44.521
+considering blackjack had been around
+
+00:00:44.521 --> 00:00:47.429
+in various forms for hundreds of years,
+
+00:00:47.429 --> 00:00:50.784
+and for a while this
+made him a lot of money.
+
+00:00:50.784 --> 00:00:53.034
+But the casinos got wise to his strategy
+
+00:00:53.034 --> 00:00:55.194
+and they added more decks
+of cards to the game
+
+00:00:55.194 --> 00:00:57.684
+to reduce the benefit of card counting.
+
+00:00:57.684 --> 00:00:59.454
+So Thorpe took his winnings to
+
+00:00:59.454 --> 00:01:03.023
+what he called the
+biggest casino on Earth:
+
+00:01:03.023 --> 00:01:04.439
+the stock market.
+
+00:01:05.724 --> 00:01:07.584
+He started a hedge fund that would go on
+
+00:01:07.584 --> 00:01:09.719
+to make a 20% return every year
+
+00:01:09.719 --> 00:01:11.094
+for 20 years,
+
+00:01:11.094 --> 00:01:13.744
+the best performance
+ever seen at that time.
+
+00:01:13.744 --> 00:01:15.851
+And he did it by transferring
+the skills he honed
+
+00:01:15.851 --> 00:01:18.354
+at the blackjack table
+to the stock market.
+
+00:01:18.354 --> 00:01:20.474
+Thorpe pioneered a type of hedging,
+
+00:01:20.474 --> 00:01:23.094
+a way to protect against
+losses with balancing
+
+00:01:23.094 --> 00:01:25.194
+or compensating transactions.
+
+00:01:25.194 --> 00:01:26.844
+- Thorpe did it mathematically.
+
+00:01:26.844 --> 00:01:29.364
+He looked at the odds
+of winning and losing
+
+00:01:29.364 --> 00:01:32.819
+and decided that under certain
+conditions you can actually
+
+00:01:32.819 --> 00:01:36.594
+tilt the odds in your favor
+by using certain patterns
+
+00:01:36.594 --> 00:01:37.674
+to be able to make bets.
+
+00:01:39.114 --> 00:01:42.324
+- Suppose Bob sells Alice
+a call option on a stock,
+
+00:01:42.324 --> 00:01:43.824
+and let's say the stock has gone up,
+
+00:01:43.824 --> 00:01:46.674
+so now it's in the money for Alice.
+
+00:01:46.674 --> 00:01:50.034
+Well now for every additional
+$1, the stock price goes up,
+
+00:01:50.034 --> 00:01:52.744
+Bob will lose $1,
+
+00:01:52.744 --> 00:01:57.124
+but he can eliminate this risk
+by owning one unit of stock.
+
+00:01:57.124 --> 00:02:00.364
+Then if the price goes up, he
+would lose $1 from the option
+
+00:02:00.364 --> 00:02:03.034
+but gain that dollar back from the stock.
+
+00:02:03.034 --> 00:02:05.554
+And if the stock drops back
+outta the money for Alice,
+
+00:02:05.554 --> 00:02:06.712
+he sells the stock
+
+00:02:06.712 --> 00:02:09.934
+so he doesn't risk losing
+any money from that either.
+
+00:02:09.934 --> 00:02:12.154
+This is called dynamic hedging.
+
+00:02:12.154 --> 00:02:13.834
+It means Bob can make a profit
+
+00:02:13.834 --> 00:02:17.044
+with minimal risk from
+fluctuating stock prices.
+
+00:02:17.044 --> 00:02:19.660
+A hedge portfolio pi at any one time
+
+00:02:19.660 --> 00:02:21.493
+will offset the option V
+
+00:02:21.493 --> 00:02:24.064
+with some amount of stock delta.
+
+00:02:24.064 --> 00:02:27.339
+- It basically means I
+can sell you something
+
+00:02:27.339 --> 00:02:30.994
+without having to take the
+opposite side of the trade.
+
+00:02:30.994 --> 00:02:32.917
+And the way to think about it is
+
+00:02:32.917 --> 00:02:35.409
+I have synthetically manufactured
+
+00:02:35.409 --> 00:02:38.284
+an option for you.
+
+00:02:38.284 --> 00:02:40.264
+I've created it out of nothing
+
+00:02:40.264 --> 00:02:44.657
+by doing dynamic trading. Dynamic hedging.
+
+00:02:44.657 --> 00:02:46.790
+- As we saw with Bob's
+example delta,
+
+00:02:46.790 --> 00:02:48.398
+the amount of stock he has to hold,
+
+00:02:48.398 --> 00:02:50.944
+changes depending on current prices.
+
+00:02:50.944 --> 00:02:52.444
+Mathematically, it represents
+
+00:02:52.444 --> 00:02:54.544
+how much the current option price changes
+
+00:02:54.544 --> 00:02:56.944
+with a change in the stock price.
+
+00:02:56.944 --> 00:02:59.469
+But Thorpe wasn't satisfied
+with Bachelier's model
+
+00:02:59.469 --> 00:03:00.574
+for pricing options.
+
+00:03:00.574 --> 00:03:04.084
+I mean, for one thing, stock
+prices aren't entirely random.
+
+00:03:04.084 --> 00:03:06.844
+They can increase over time
+if the business is doing well
+
+00:03:06.844 --> 00:03:08.535
+or fall if it isn't.
+
+00:03:08.535 --> 00:03:10.734
+Bachelier's model ignored this.
+
+00:03:10.734 --> 00:03:12.849
+So Thorpe came up with
+a more accurate model
+
+00:03:12.849 --> 00:03:16.504
+for pricing options, which
+took this drift into account.
+
+00:03:16.504 --> 00:03:19.264
+- I actually figured out
+
+00:03:19.264 --> 00:03:21.964
+what this model was back in
+
+00:03:21.964 --> 00:03:24.844
+the middle of 1967,
+
+00:03:24.844 --> 00:03:28.864
+and I decided that I would
+just use it for myself
+
+00:03:28.864 --> 00:03:32.764
+and then later I kept it
+quiet for my own investors.
+
+00:03:32.764 --> 00:03:34.599
+The idea was to basically make a lot
+
+00:03:34.599 --> 00:03:36.154
+of money out of it for everybody.
+
+00:03:36.154 --> 00:03:38.586
+- His strategy was if the
+option was going cheap,
+
+00:03:38.586 --> 00:03:40.684
+according to his model, buy it.
+
+00:03:40.684 --> 00:03:42.817
+If it was overvalued, short sell it,
+
+00:03:42.817 --> 00:03:44.250
+that is bet against it.
+
+00:03:44.250 --> 00:03:46.084
+And that way, more often than not,
+
+00:03:46.084 --> 00:03:48.394
+he would end up on the
+winning side of the trade.
+
+00:03:49.684 --> 00:03:52.924
+This lasted until 1973.
+
+00:03:52.924 --> 00:03:54.724
+In that year, Fischer Black
+
+00:03:54.724 --> 00:03:56.584
+and Myron Scholes came up with an equation
+
+00:03:56.584 --> 00:03:58.414
+that changed the industry.
+
+00:03:58.414 --> 00:04:01.144
+Robert Merton independently
+published his own version,
+
+00:04:01.144 --> 00:04:04.114
+which was based on the mathematics
+of stochastic calculus,
+
+00:04:04.114 --> 00:04:06.334
+so he is also credited.
+
+00:04:06.334 --> 00:04:08.374
+- I thought I'd have the field to myself,
+
+00:04:08.374 --> 00:04:10.564
+but unfortunately, Fischer Black
+
+00:04:10.564 --> 00:04:13.864
+and Myron Scholes published the idea
+
+00:04:13.864 --> 00:04:16.564
+and they did a better job
+of the model than I did
+
+00:04:16.564 --> 00:04:19.054
+because they had very tight mathematics
+
+00:04:19.054 --> 00:04:20.824
+behind their derivation
+
+00:04:20.824 --> 00:04:21.882
+- Like Bachelier,
+
+00:04:21.882 --> 00:04:24.274
+they thought that option
+prices should offer a fair bet
+
+00:04:24.274 --> 00:04:26.164
+to both buyers and sellers,
+
+00:04:26.164 --> 00:04:28.834
+but their approach was totally new.
+
+00:04:28.834 --> 00:04:30.339
+They said if it was possible
+
+00:04:30.339 --> 00:04:32.884
+to construct a risk-free
+portfolio of options
+
+00:04:32.884 --> 00:04:34.384
+and stocks just like Thorpe was doing
+
+00:04:34.384 --> 00:04:37.564
+with his delta hedging,
+then in an efficient market,
+
+00:04:37.564 --> 00:04:41.254
+a fair market, this portfolio
+should return nothing more
+
+00:04:41.254 --> 00:04:42.844
+than the risk-free rate,
+
+00:04:42.844 --> 00:04:44.596
+what the same money would earn if invested
+
+00:04:44.596 --> 00:04:47.764
+in the safest asset, US treasury bonds.
+
+00:04:47.764 --> 00:04:49.711
+The assumption was that
+if you're not taking on
+
+00:04:49.711 --> 00:04:52.124
+any additional risk, then
+it shouldn't be possible
+
+00:04:52.124 --> 00:04:55.394
+to receive any extra returns.
+
+00:04:55.394 --> 00:04:57.974
+To describe how stock
+prices change over time,
+
+00:04:57.974 --> 00:05:01.244
+Black, Scholes, and Merton
+used an improved version
+
+00:05:01.244 --> 00:05:03.224
+of Bachelier's model just like Thorpe.
+
+00:05:03.224 --> 00:05:05.899
+This says that at any time
+we expect the stock price
+
+00:05:05.899 --> 00:05:07.248
+to move randomly,
+
+00:05:07.248 --> 00:05:11.422
+plus a general trend
+up or down, the drift.
+
+00:05:11.422 --> 00:05:14.414
+By combining these two equations,
+Black, Scholes, and Merton
+
+00:05:14.414 --> 00:05:18.194
+came up with the most
+famous equation in finance.
+
+00:05:18.194 --> 00:05:21.794
+It relates the price of any
+kind of contract to any asset,
+
+00:05:21.794 --> 00:05:23.774
+stocks, bonds, you name it.
+
+00:05:23.774 --> 00:05:25.574
+The same year they
+published this equation,
+
+00:05:25.574 --> 00:05:28.154
+the Chicago Board Options
+Exchange was founded.
+
+00:05:29.414 --> 00:05:32.422
+Why is that equation so important?
+
+00:05:32.422 --> 00:05:34.994
+Like for finance, how
+did that change the game?
+
+00:05:34.994 --> 00:05:36.704
+- Well, because when you solve
+
+00:05:36.704 --> 00:05:38.504
+that partial differential equation,
+
+00:05:38.504 --> 00:05:41.744
+you get an explicit formula
+of the price of the option
+
+00:05:41.744 --> 00:05:44.864
+as a function of a bunch
+of these input parameters.
+
+00:05:44.864 --> 00:05:46.544
+And for the very first time,
+
+00:05:46.544 --> 00:05:48.464
+you now have an explicit expression
+
+00:05:48.464 --> 00:05:50.684
+where you plug in the parameters
+
+00:05:50.684 --> 00:05:52.517
+and out pops this number
+
+00:05:52.517 --> 00:05:55.334
+so that people can actually
+use it to trade on.
+
+00:05:55.334 --> 00:05:57.974
+- This led to one of the
+fastest adoptions by industry
+
+00:05:57.974 --> 00:06:01.394
+of an academic idea in all
+of the social sciences.
+
+00:06:01.394 --> 00:06:03.614
+- Within just a couple of years,
+
+00:06:03.614 --> 00:06:07.844
+the Black Scholes formula was
+adopted as the benchmark
+
+00:06:07.844 --> 00:06:10.124
+for Wall Street for trading options.
+
+00:06:10.124 --> 00:06:13.814
+The exchange traded
+options market has exploded
+
+00:06:13.814 --> 00:06:17.084
+and it's now a multi-trillion
+dollar industry,
+
+00:06:17.084 --> 00:06:20.174
+the volume in this
+market has been doubling
+
+00:06:20.174 --> 00:06:21.584
+roughly every five years.
+
+00:06:21.584 --> 00:06:24.134
+So this is the financial
+equivalent of Moore's Law.
+
+00:06:24.134 --> 00:06:25.609
+There are other businesses
+
+00:06:25.609 --> 00:06:28.342
+that have grown just as quickly,
+
+00:06:28.342 --> 00:06:30.794
+like credit default swaps market,
+
+00:06:30.794 --> 00:06:32.910
+the OTC derivatives market,
+
+00:06:32.910 --> 00:06:34.668
+the securitized debt market.
+
+00:06:34.668 --> 00:06:37.754
+All of these are multi-trillion
+dollar industries
+
+00:06:37.754 --> 00:06:38.804
+that in one form
+
+00:06:38.804 --> 00:06:41.294
+or another make use of the idea
+
+00:06:41.294 --> 00:06:44.414
+of Black Scholes Merton option pricing.
+
+00:06:44.414 --> 00:06:48.284
+- This opened up a whole new
+way to hedge against anything,
+
+00:06:48.284 --> 00:06:50.354
+and not just for hedge funds.
+
+00:06:50.354 --> 00:06:53.114
+Nowadays, pretty much every
+large company, governments,
+
+00:06:53.114 --> 00:06:55.844
+and even individual investors use options
+
+00:06:55.844 --> 00:06:58.964
+to hedge against their own specific risks.
+
+00:06:58.964 --> 00:07:00.674
+Suppose you're running an airline
+
+00:07:00.674 --> 00:07:02.954
+and you're worried that an
+increase in oil prices
+
+00:07:02.954 --> 00:07:04.829
+would eat into your profits.
+
+00:07:04.829 --> 00:07:07.129
+Well, using the Black
+Scholes Merton equation,
+
+00:07:07.129 --> 00:07:08.384
+there's a way to accurately
+
+00:07:08.384 --> 00:07:10.544
+and efficiently hedge that risk.
+
+00:07:10.544 --> 00:07:12.536
+You price an option to
+buy something that tracks
+
+00:07:12.536 --> 00:07:15.285
+the price of oil, and
+that option will pay off
+
+00:07:15.285 --> 00:07:17.468
+if oil prices go up,
+
+00:07:17.468 --> 00:07:19.634
+and that will help compensate
+you for the higher cost
+
+00:07:19.634 --> 00:07:21.524
+of fuel you have to pay.
+
+00:07:21.524 --> 00:07:24.314
+So Black Scholes Merton
+can help reduce risk,
+
+00:07:24.314 --> 00:07:26.624
+but it can also provide leverage.
+
+00:07:26.624 --> 00:07:30.044
+- An ongoing battle
+between bullish day traders
+
+00:07:30.044 --> 00:07:31.784
+and hedge fund short sellers
+
+00:07:31.784 --> 00:07:33.911
+that have bet against the stock,
+
+00:07:33.911 --> 00:07:38.114
+GameStop shares, have now risen some 700%.
+
+00:07:38.114 --> 00:07:40.394
+- Well, GameStop is a
+really interesting example
+
+00:07:40.394 --> 00:07:41.564
+for all sorts of reasons,
+
+00:07:41.564 --> 00:07:44.174
+but options figured
+prominently in that example
+
+00:07:44.174 --> 00:07:46.557
+because a small cadre of users
+
+00:07:46.557 --> 00:07:49.614
+on this Reddit sub-channel
+r/wallstreetbets
+
+00:07:49.614 --> 00:07:51.864
+decided that the hedge fund managers
+
+00:07:51.864 --> 00:07:53.364
+that were shorting the stock
+
+00:07:53.364 --> 00:07:56.047
+and betting that the company
+would go out of business
+
+00:07:56.047 --> 00:07:57.774
+needed to be punished.
+
+00:07:57.774 --> 00:08:01.482
+And so they bought
+shares of GameStop stock
+
+00:08:01.482 --> 00:08:03.174
+to try to drive up price.
+
+00:08:03.174 --> 00:08:05.784
+Turns out that buying
+the stock was not enough,
+
+00:08:05.784 --> 00:08:08.454
+because with a dollar's worth of cash,
+
+00:08:08.454 --> 00:08:10.284
+you can buy a dollar's worth of stock,
+
+00:08:10.284 --> 00:08:14.244
+but with a dollar's worth
+of cash, you can buy options
+
+00:08:14.244 --> 00:08:17.574
+that affected many more than
+a dollar's worth of stock,
+
+00:08:17.574 --> 00:08:19.599
+perhaps in some cases $10
+
+00:08:19.599 --> 00:08:22.884
+or $20 worth of stock for a
+dollar's worth of options.
+
+00:08:22.884 --> 00:08:25.644
+And so there's natural leverage embedded
+
+00:08:25.644 --> 00:08:27.174
+in these securities.
+
+00:08:27.174 --> 00:08:30.804
+And so the combination
+of buying both the stock
+
+00:08:30.804 --> 00:08:34.374
+and the options caused the
+prices to rise very quickly.
+
+00:08:34.374 --> 00:08:37.259
+And what that did was to cause
+these hedge fund managers
+
+00:08:37.259 --> 00:08:39.744
+to lose a lot of money quickly.
+
+00:08:39.744 --> 00:08:41.934
+- How big is this market for derivatives?
+
+00:08:41.934 --> 00:08:44.634
+How big is this whole area that kind of
+
+00:08:44.634 --> 00:08:47.304
+comes out of Black Scholes Merton?
+
+00:08:47.304 --> 00:08:51.324
+- There are estimates of how
+large derivatives markets are,
+
+00:08:51.324 --> 00:08:53.604
+and first, let's be clear
+what a derivative is.
+
+00:08:53.604 --> 00:08:58.169
+A derivative is a financial
+security whose value derived
+
+00:08:58.169 --> 00:09:00.654
+from another financial security.
+
+00:09:00.654 --> 00:09:03.354
+So an option is an
+example of a derivative.
+
+00:09:03.354 --> 00:09:06.737
+In general, the size of
+derivative markets globally
+
+00:09:06.737 --> 00:09:08.394
+is the on the order
+
+00:09:08.394 --> 00:09:10.884
+of several hundred trillion dollars.
+
+00:09:10.884 --> 00:09:13.014
+- How does that compare to the size
+
+00:09:13.014 --> 00:09:15.654
+of the underlying
+securities they're based on?
+
+00:09:15.654 --> 00:09:19.374
+- It's multiples of the
+underlying securities.
+
+00:09:19.374 --> 00:09:23.124
+- I just have to interrupt
+because it seems kind of crazy
+
+00:09:23.124 --> 00:09:25.764
+that you have more money
+riding on the things
+
+00:09:25.764 --> 00:09:29.244
+that are based on the thing
+than the thing itself.
+
+00:09:29.244 --> 00:09:30.602
+- That's right.
+
+00:09:30.602 --> 00:09:32.952
+- So tell me how that makes any sense.
+
+00:09:32.952 --> 00:09:36.204
+- Because what options allow you to do is
+
+00:09:36.204 --> 00:09:38.484
+to take the underlying thing
+
+00:09:38.484 --> 00:09:41.964
+and turn it into 5, 10, 20, 50 things.
+
+00:09:41.964 --> 00:09:43.297
+So these pieces of paper
+
+00:09:43.297 --> 00:09:45.513
+that we call options and derivatives,
+
+00:09:45.513 --> 00:09:48.054
+they basically allow us to create many,
+
+00:09:48.054 --> 00:09:51.406
+many different versions of
+the underlying asset,
+
+00:09:51.406 --> 00:09:55.584
+versions that individuals
+find more palatable
+
+00:09:55.584 --> 00:09:58.314
+because of their own
+risk reward preferences.
+
+00:09:59.154 --> 00:10:01.524
+- Does this make the markets
+
+00:10:01.524 --> 00:10:04.614
+and the global economy more stable,
+
+00:10:04.614 --> 00:10:07.061
+or less stable, or no effect?
+
+00:10:07.974 --> 00:10:12.436
+- All three. So it turns out
+that during normal times,
+
+00:10:13.464 --> 00:10:17.604
+these markets are a very
+significant source of liquidity
+
+00:10:17.604 --> 00:10:19.070
+and therefore stability.
+
+00:10:19.070 --> 00:10:21.786
+During abnormal times,
+
+00:10:21.786 --> 00:10:25.692
+by that I mean when there are
+periods of market stress,
+
+00:10:25.692 --> 00:10:29.434
+all of these securities
+can go in one direction,
+
+00:10:29.434 --> 00:10:31.200
+typically down,
+
+00:10:31.200 --> 00:10:32.994
+and when they go down together,
+
+00:10:32.994 --> 00:10:36.804
+that creates a really big market crash.
+
+00:10:36.804 --> 00:10:39.054
+So in those circumstances,
+
+00:10:39.054 --> 00:10:42.504
+derivatives markets can
+exacerbate these kinds
+
+00:10:42.504 --> 00:10:44.691
+of market dislocations.
+
+00:10:45.634 --> 00:10:46.984
+- In 1997, Merton
+
+00:10:46.984 --> 00:10:49.954
+and Scholes were awarded the
+Nobel Prize in economics.
+
+00:10:49.954 --> 00:10:51.784
+Black was acknowledged
+for his contributions,
+
+00:10:51.784 --> 00:10:53.534
+but unfortunately he had passed away
+
+00:10:53.534 --> 00:10:55.309
+just two years earlier.
+
+00:10:55.309 --> 00:10:56.934
+- We were gonna make a
+lot of money in options,
+
+00:10:56.934 --> 00:10:59.259
+but now Black and Shoals
+have told everybody
+
+00:10:59.259 --> 00:11:01.624
+what the secret is.
+
+00:11:01.624 --> 00:11:03.474
+- With the option pricing formula now out
+
+00:11:03.474 --> 00:11:04.599
+for everyone to see
+
+00:11:04.599 --> 00:11:07.119
+hedge funds would need
+to discover better ways
+
+00:11:07.119 --> 00:11:09.454
+to find market inefficiencies.
+
+00:11:09.454 --> 00:11:12.094
+Enter Jim Simons.
+
+00:11:12.094 --> 00:11:14.794
+Before Simons had any
+exposure to the stock market,
+
+00:11:14.794 --> 00:11:16.474
+he was a mathematician.
+
+00:11:16.474 --> 00:11:19.774
+His work on Riemann geometry
+was instrumental in many areas
+
+00:11:19.774 --> 00:11:22.264
+of mathematics and physics,
+including knot theory,
+
+00:11:22.264 --> 00:11:25.684
+quantum field theory, and
+quantum computing
+
+00:11:25.684 --> 00:11:27.964
+Chern Simon's theory laid the
+mathematical foundation
+
+00:11:27.964 --> 00:11:29.522
+for string theory.
+
+00:11:29.522 --> 00:11:30.696
+In 1976,
+
+00:11:30.696 --> 00:11:32.721
+the American Mathematical
+Society presented him
+
+00:11:32.721 --> 00:11:35.854
+with the Oswald Veblen Prize in geometry.
+
+00:11:35.854 --> 00:11:39.574
+But at the top of his academic
+career, Simons went looking
+
+00:11:39.574 --> 00:11:41.464
+for a new challenge.
+
+00:11:41.464 --> 00:11:44.314
+When he founded Renaissance
+Technologies in 1978,
+
+00:11:44.314 --> 00:11:46.389
+his strategy was to use machine learning
+
+00:11:46.389 --> 00:11:48.771
+to find patterns in the stock market.
+
+00:11:48.771 --> 00:11:51.784
+Patterns provide
+opportunities to make money.
+
+00:11:51.784 --> 00:11:54.989
+- The real thing was to gather
+a tremendous amount of data
+
+00:11:54.989 --> 00:11:58.522
+and we had to get it by
+hand in the early days,
+
+00:11:58.522 --> 00:12:00.139
+we went down to the Federal Reserve
+
+00:12:00.139 --> 00:12:03.066
+and copied interest rate
+histories and stuff like that
+
+00:12:03.066 --> 00:12:05.494
+'cause it didn't exist on computers.
+
+00:12:05.494 --> 00:12:08.164
+- His rationale was that the
+market is far too complex
+
+00:12:08.164 --> 00:12:11.074
+for anyone to be able to make
+predictions with certainty.
+
+00:12:11.074 --> 00:12:12.644
+But Simons had worked for
+
+00:12:12.644 --> 00:12:14.627
+the US Institute for Defense Analysis
+
+00:12:14.627 --> 00:12:16.954
+during the Cold War,
+breaking Russian codes
+
+00:12:16.954 --> 00:12:20.374
+by extracting patterns
+from masses of data.
+
+00:12:20.374 --> 00:12:21.664
+Simons was convinced
+
+00:12:21.664 --> 00:12:24.154
+that a similar approach
+could beat the market.
+
+00:12:24.154 --> 00:12:26.799
+He then used his academic
+contacts to hire a bunch
+
+00:12:26.799 --> 00:12:29.044
+of the best scientists he could find.
+
+00:12:29.044 --> 00:12:31.114
+- What was your employment criteria then?
+
+00:12:31.114 --> 00:12:32.456
+If they knew nothing about finance,
+
+00:12:32.456 --> 00:12:33.804
+what were you looking for in them?
+
+00:12:33.804 --> 00:12:37.804
+Someone with a PhD in physics
+and who'd had five years out
+
+00:12:37.804 --> 00:12:39.184
+and had written a few good papers
+
+00:12:39.184 --> 00:12:42.994
+and was obviously a
+smart guy or in astronomy
+
+00:12:42.994 --> 00:12:45.477
+or in mathematics or in statistics.
+
+00:12:47.044 --> 00:12:50.974
+Someone who had done
+science and done it well.
+
+00:12:50.974 --> 00:12:52.894
+- It's not surprising that mathematicians
+
+00:12:52.894 --> 00:12:55.834
+and physicists are involved in this field.
+
+00:12:55.834 --> 00:12:58.306
+First of all, finance pays a
+lot better than, you know,
+
+00:12:58.306 --> 00:13:00.909
+being an assistant
+professor of mathematics.
+
+00:13:00.909 --> 00:13:04.444
+And for a number of
+mathematicians, the beauty
+
+00:13:04.444 --> 00:13:07.804
+of option pricing is equally
+compelling to anything else
+
+00:13:07.804 --> 00:13:09.844
+that they're doing in their professions.
+
+00:13:09.844 --> 00:13:12.214
+- One of these was Leonard Baum, a pioneer
+
+00:13:12.214 --> 00:13:14.254
+of Hidden Markov models.
+
+00:13:14.254 --> 00:13:15.964
+Just as Einstein realized that
+
+00:13:15.964 --> 00:13:17.704
+although we can't directly observe atoms,
+
+00:13:17.704 --> 00:13:18.994
+we can infer their existence
+
+00:13:18.994 --> 00:13:21.274
+through their effect on pollen grains,
+
+00:13:21.274 --> 00:13:23.554
+Hidden Markov models aim to find factors
+
+00:13:23.554 --> 00:13:25.414
+that are not directly observable,
+
+00:13:25.414 --> 00:13:28.174
+but do have an effect
+on what we can observe.
+
+00:13:28.174 --> 00:13:29.174
+And soon after that,
+
+00:13:29.174 --> 00:13:30.999
+Renaissance launched their now-famous
+
+00:13:30.999 --> 00:13:32.932
+Medallion fund.
+
+00:13:32.932 --> 00:13:34.507
+Using hidden Markov models
+
+00:13:34.507 --> 00:13:36.184
+and other data driven strategies,
+
+00:13:36.184 --> 00:13:38.416
+The Medallion fund became
+the highest returning
+
+00:13:38.416 --> 00:13:40.984
+investment fund of all time.
+
+00:13:40.984 --> 00:13:43.571
+This led Bradford Cornell
+of UCLA, in his paper
+
+00:13:43.571 --> 00:13:46.486
+Medallion Fund: The
+Ultimate Counterexample?
+
+00:13:46.486 --> 00:13:49.592
+to conclude that maybe the
+efficient market hypothesis
+
+00:13:49.592 --> 00:13:51.644
+itself is wrong.
+
+00:13:51.644 --> 00:13:54.344
+- In 1988, I published a paper testing it,
+
+00:13:54.344 --> 00:13:56.114
+the US Stock Market,
+
+00:13:56.114 --> 00:14:00.404
+and what I found was that
+the hypothesis is false.
+
+00:14:00.404 --> 00:14:03.944
+You can actually reject
+the hypothesis in the data.
+
+00:14:03.944 --> 00:14:05.910
+And so there are predictabilities
+
+00:14:05.910 --> 00:14:07.754
+in the stock market.
+
+00:14:07.754 --> 00:14:12.754
+- So it's possible to beat the
+market is what you're saying.
+
+00:14:12.914 --> 00:14:15.919
+- It's possible to beat the
+market if you have
+
+00:14:15.919 --> 00:14:18.396
+the right models, the right training,
+
+00:14:18.396 --> 00:14:21.337
+the resources, the computational power,
+
+00:14:21.337 --> 00:14:23.612
+and so on and so forth, yes.
+
+00:14:25.064 --> 00:14:26.872
+- The people who have found the patterns
+
+00:14:26.872 --> 00:14:27.905
+in the stock market,
+
+00:14:27.905 --> 00:14:29.924
+and the randomness for that matter,
+
+00:14:29.924 --> 00:14:32.744
+have often been physicists
+and mathematicians,
+
+00:14:32.744 --> 00:14:36.494
+but their impact has gone
+beyond just making them rich.
+
+00:14:36.494 --> 00:14:38.144
+By modeling market dynamics,
+
+00:14:38.144 --> 00:14:40.784
+they've provided new insight into risk
+
+00:14:40.784 --> 00:14:43.304
+and opened up whole new markets.
+
+00:14:43.304 --> 00:14:45.469
+They've determined what the accurate price
+
+00:14:45.469 --> 00:14:47.624
+of derivatives should be,
+
+00:14:47.624 --> 00:14:48.679
+and in doing so,
+
+00:14:48.679 --> 00:14:52.094
+they have helped eliminate
+market inefficiencies.
+
+00:14:52.094 --> 00:14:54.224
+Ironically, if we are ever able
+
+00:14:54.224 --> 00:14:56.590
+to discover all the patterns
+in the stock market,
+
+00:14:56.590 --> 00:14:59.924
+knowing what they are will
+allow us to eliminate them.
+
+00:14:59.924 --> 00:15:03.284
+Then we will finally have
+a perfectly efficient market
+
+00:15:03.284 --> 00:15:07.264
+where all price movements
+are truly random.
+

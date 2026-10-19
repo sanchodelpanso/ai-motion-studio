@@ -1,0 +1,211 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:05.060
+Last time we left off wondering if there is some formula or set of rules we could use
+
+00:00:05.060 --> 00:00:08.900
+to determine if a set of 81 pixels showed a finger or something else.
+
+00:00:11.440 --> 00:00:15.660
+Before we begin searching for a solution, let’s simplify our problem a bit,
+
+00:00:15.660 --> 00:00:21.400
+by reducing the number of possible intensity values for each pixel from 256 to just two.
+
+00:00:22.460 --> 00:00:26.400
+We’ll replace every pixel value greater than or equal to 92 with a 1,
+
+00:00:26.400 --> 00:00:29.160
+and every pixel value less than 92 with a 0.
+
+00:00:29.900 --> 00:00:35.020
+By reducing the possible values for each pixel, we’ve significantly simplified our problem,
+
+00:00:35.020 --> 00:00:37.240
+while preserving the structure of our data.
+
+00:00:38.080 --> 00:00:42.660
+Our 9×9 grids around each pixel now only contain 1s and 0s.
+
+00:00:43.940 --> 00:00:46.540
+We can now really begin to think about solutions.
+
+00:00:47.680 --> 00:00:50.740
+Since we have a pretty good idea of what fingers look like,
+
+00:00:50.740 --> 00:00:53.960
+we should be able to write some code that captures this understanding.
+
+00:00:54.920 --> 00:01:00.460
+We can do this by creating our own 9×9 grid that shows what we expect a finger to look like.
+
+00:01:01.900 --> 00:01:06.300
+We can make this into a rule in Python by creating a 9×9 NumPy array
+
+00:01:06.540 --> 00:01:09.640
+with 1s where the finger is and 0s where it’s not.
+
+00:01:10.580 --> 00:01:13.780
+If a 9×9 grid matches our pattern, it’s a finger!
+
+00:01:13.900 --> 00:01:15.160
+If it doesn’t, it’s not.
+
+00:01:16.080 --> 00:01:18.200
+Now that we have a rule, let’s test it.
+
+00:01:18.820 --> 00:01:20.780
+We’ll search for matches to our pattern
+
+00:01:20.780 --> 00:01:25.760
+and we’ll indicate matches by coloring the central pixel of the matching grid on our original images.
+
+00:01:27.280 --> 00:01:30.800
+We see some matches, but we’ve missed most finger pixels.
+
+00:01:31.740 --> 00:01:33.940
+Why did our rule miss so many pixels?
+
+00:01:35.400 --> 00:01:38.140
+One reason is that our rule is way too specific.
+
+00:01:38.560 --> 00:01:44.200
+It only returns a match if the finger is exactly centered in the 9×9 grid of pixels we’re considering.
+
+00:01:45.580 --> 00:01:50.920
+We would really like our finger-finding algorithm to return a match for any pixel that belongs to a finger,
+
+00:01:50.920 --> 00:01:54.100
+even if that pixel is not right in the center of the finger.
+
+00:01:55.800 --> 00:01:58.940
+We can fix this problem by simply adding more rules.
+
+00:01:59.380 --> 00:02:03.820
+We could manually enter more arrays of 0s and 1s, as we did with our first rule,
+
+00:02:03.820 --> 00:02:08.580
+but to save time, we’ll write a Python loop that shifts our finger pattern around for us.
+
+00:02:09.660 --> 00:02:14.320
+This results in 30 new patterns that should help us identify more finger pixels.
+
+00:02:15.940 --> 00:02:21.220
+Our finger-finding algorithm now consists of searching for matches to any of our 30 patterns.
+
+00:02:22.100 --> 00:02:27.700
+If we color our images with our new matches, we see that our new approach does find more finger pixels.
+
+00:02:28.000 --> 00:02:30.140
+However, we’re still missing quite a few.
+
+00:02:30.300 --> 00:02:32.220
+And, perhaps a little bit more alarmingly,
+
+00:02:32.220 --> 00:02:35.680
+our algorithm is labeling some non-finger pixels as fingers.
+
+00:02:37.020 --> 00:02:39.000
+This brings us to an important point.
+
+00:02:39.480 --> 00:02:42.600
+There is more than one way in which our algorithm can be wrong.
+
+00:02:43.780 --> 00:02:47.080
+We could be wrong because we fail to identify finger pixels,
+
+00:02:47.080 --> 00:02:50.720
+or because we mislabel pixels that actually don’t belong to fingers.
+
+00:02:52.000 --> 00:02:55.400
+A popular way to represent this idea is with a confusion matrix.
+
+00:02:57.060 --> 00:03:02.620
+For a given image and algorithm to identify fingers, each pixel could belong to a finger or not,
+
+00:03:02.620 --> 00:03:05.380
+and may be labeled by our algorithm as a finger or not.
+
+00:03:06.660 --> 00:03:09.380
+This creates four total possibilities.
+
+00:03:09.380 --> 00:03:12.520
+Two where our algorithm is correct and two where it’s not.
+
+00:03:13.280 --> 00:03:17.740
+This distinction between the two types of errors, false positives and false negatives,
+
+00:03:17.740 --> 00:03:20.340
+is not such a big deal for our application.
+
+00:03:20.840 --> 00:03:23.980
+But there are other types of problems where this distinction is critical.
+
+00:03:24.580 --> 00:03:29.940
+If we’re predicting heart attacks, a false positive means you’re prepared for a heart attack and nothing happens,
+
+00:03:30.360 --> 00:03:34.500
+while a false negative means you give the all-clear and the patient does have a heart attack.
+
+00:03:35.920 --> 00:03:40.600
+The difference between false positives and false negatives is far thus important to us,
+
+00:03:40.600 --> 00:03:43.720
+but we’ll still keep track of both of these to see how we’re doing.
+
+00:03:44.280 --> 00:03:46.720
+Speaking of how we’re doing... How ARE we doing?
+
+00:03:47.440 --> 00:03:49.860
+We can see that we’re making errors of each type.
+
+00:03:50.080 --> 00:03:52.600
+But we would really like to know exactly how many.
+
+00:03:53.120 --> 00:03:56.840
+To count our errors, we need correct labels to compare our labels to.
+
+00:03:57.640 --> 00:04:03.380
+We could label images by hand, by manually marking each pixel as belonging to a finger or not.
+
+00:04:04.420 --> 00:04:06.880
+This would work just fine, but it’s of course slow.
+
+00:04:07.120 --> 00:04:11.260
+Instead, we’ll use Leap Motion hand-tracking software and some custom Python code
+
+00:04:11.260 --> 00:04:13.280
+to determine correct finger labels.
+
+00:04:14.200 --> 00:04:18.020
+Now that we have the correct labels for each pixel, we can measure exactly
+
+00:04:18.020 --> 00:04:20.560
+how well our finger-finding rules are performing.
+
+00:04:22.380 --> 00:04:28.140
+We can see that our algorithm is correctly identifying some finger pixels, but it’s still missing most of them.
+
+00:04:29.560 --> 00:04:32.040
+At this point we have an important decision to make.
+
+00:04:32.660 --> 00:04:35.880
+Should we continue with our current strategy, or reevaluate?
+
+00:04:36.820 --> 00:04:39.340
+We certainly could improve our current approach.
+
+00:04:39.780 --> 00:04:43.580
+We’ve accounted for different locations of fingers in our 9×9 grid,
+
+00:04:43.580 --> 00:04:47.180
+but we haven’t yet considered different rotations or sizes of fingers.
+
+00:04:47.900 --> 00:04:50.240
+To help us decide which strategy is best,
+
+00:04:50.240 --> 00:04:53.260
+next time we’ll visit artificial intelligence in the 1980s.
+

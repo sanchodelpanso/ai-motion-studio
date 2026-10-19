@@ -1,0 +1,156 @@
+{
+ "id": "P2LTAUO1TdA",
+ "channel": "3b1b",
+ "title": "Change of basis | Chapter 13, Essence of linear algebra",
+ "premise": "Changing basis in linear algebra is an act of translation between different coordinate languages, allowing us to express both vectors and linear transformations from an alternate geometric perspective using matrix multiplication and inverses.",
+ "central_question": "How do we mathematically translate coordinates and transformations between two completely different coordinate systems?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The narrator takes a familiar 2D vector with coordinates (3, 2) and reframes what coordinates actually are: not fixed physical locations, but scalars that stretch or squish two chosen basis vectors that hold all the hidden assumptions of our coordinate system.",
+  "seconds_to_central_question": 240,
+  "why_it_works": "It destabilizes something the viewer thought was trivial—plotting a point on a grid—by revealing that standard coordinates rely on arbitrary hidden assumptions, naturally priming curiosity about what happens when those assumptions change."
+ },
+ "beats": [
+  {
+   "start": "00:12",
+   "role": "hook",
+   "summary": "Reframes standard 2D vector coordinates (3, 2) from simple grid directions into scalars that stretch two specific unit vectors, i-hat and j-hat.",
+   "technique": "Defamiliarizes a basic concept by exposing the implicit assumptions baked into standard notation."
+  },
+  {
+   "start": "01:30",
+   "role": "setup",
+   "summary": "Introduces a fictional friend, Jennifer, who uses an alternative pair of basis vectors, causing her to assign the coordinates (5/3, 1/3) to the exact same vector.",
+   "technique": "Personifies an abstract mathematical system as a character with her own point of view, while planting a specific numerical mystery to solve later."
+  },
+  {
+   "start": "02:37",
+   "role": "intuition",
+   "summary": "Clarifies that while we describe Jennifer's basis vectors as (2, 1) and (-1, 1), to Jennifer they are simply (1, 0) and (0, 1), and points out that the background grid is just an artificial visual construct.",
+   "technique": "Separates the underlying geometric reality (space and vectors) from the arbitrary human overlay (the coordinate grid)."
+  },
+  {
+   "start": "03:53",
+   "role": "question",
+   "summary": "Notes that both systems share the same origin (0, 0) before posing the central practical problem: how to translate a vector's coordinates from Jennifer's language into ours.",
+   "technique": "Establishes common ground between the two systems before asking how to bridge the difference."
+  },
+  {
+   "start": "04:26",
+   "role": "mechanism",
+   "summary": "Works through translating Jennifer's vector (-1, 2) into our system by scaling her basis vectors (written in our coordinates) and adding them, revealing that this operation is simply matrix-vector multiplication.",
+   "technique": "Computes a concrete numerical example from first principles first, then names the general mathematical structure behind it."
+  },
+  {
+   "start": "05:39",
+   "role": "misconception",
+   "summary": "Explains the geometric meaning of this change-of-basis matrix and resolves a common confusion: why a matrix that geometrically moves our grid to Jennifer's grid numerically translates her coordinates into ours.",
+   "technique": "Validates the learner's likely confusion through personal anecdote ('it always felt kind of backwards to me') and reframes the matrix as transforming 'our misconception of what she means' into the vector she actually meant."
+  },
+  {
+   "start": "07:18",
+   "role": "payoff",
+   "summary": "Shows how to translate in the opposite direction—from our language to Jennifer's—by taking the inverse of the change-of-basis matrix, paying off the earlier (3, 2) to (5/3, 1/3) example.",
+   "technique": "Closes an open loop from the beginning of the video using the inverse operation."
+  },
+  {
+   "start": "08:27",
+   "role": "complication",
+   "summary": "Summarizes vector translation, then raises the stakes: how do we translate a linear transformation, like a 90-degree rotation, into Jennifer's coordinate system?",
+   "technique": "Pivots from static objects (vectors) to dynamic actions (transformations) to deepen the concept."
+  },
+  {
+   "start": "09:36",
+   "role": "misconception",
+   "summary": "Warns against the tempting shortcut of simply translating the columns of our rotation matrix into Jennifer's language, explaining why that fails.",
+   "technique": "Preempts a plausible wrong intuition before introducing the correct three-step method."
+  },
+  {
+   "start": "10:06",
+   "role": "mechanism",
+   "summary": "Constructs the transformation in Jennifer's language as a three-step detour: translate her vector to our language, apply our transformation matrix, and translate the result back to her language.",
+   "technique": "Breaks a complex formula ($A^{-1}MA$) into a narrative sequence of three already-understood steps."
+  },
+  {
+   "start": "11:58",
+   "role": "generalization",
+   "summary": "Interprets the expression $A^{-1}MA$ philosophically as 'mathematical empathy'—seeing a transformation through someone else's perspective—and teases the next video on eigenvectors as the reason we care.",
+   "technique": "Condenses a dense algebraic formula into an unforgettable human metaphor, then plants a hook for the next episode."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did the narrator calculate that our vector (3, 2) has coordinates (5/3, 1/3) in Jennifer's system? (Planted at 02:01, explicitly promised at 02:18, paid off at 07:18–08:27).",
+  "Why does a matrix that geometrically transforms our grid into Jennifer's grid numerically translate coordinates in the reverse direction, from her language to ours? (Planted at 05:39, highlighted as a paradox at 06:40, resolved at 06:47).",
+  "How would Jennifer write the matrix for a 90-degree rotation in her coordinate system if simply translating our matrix's columns doesn't work? (Planted at 09:36, resolved via the three-matrix composition at 10:06–11:58).",
+  "Why would anyone actually want to use an alternate, skewed coordinate system in the first place? (Addressed at 11:58 as a cliffhanger pointing to the next video on eigenvectors and eigenvalues)."
+ ],
+ "analogies": [
+  {
+   "concept": "Different coordinate systems / bases",
+   "analogy": "Different spoken languages describing the exact same physical object in space, plus a fictional friend named Jennifer who lives in 'her world' and speaks 'her language'.",
+   "how_it_is_used": "Introduced right after the formal definition of basis vectors and extended relentlessly throughout the entire video; instead of saying 'basis B' and 'standard basis', the narrator says 'Jennifer's language' and 'our language' to keep the direction of translation intuitive."
+  },
+  {
+   "concept": "Matrix conjugation / similarity transformation ($A^{-1}MA$)",
+   "analogy": "Mathematical empathy (shifting into someone else's perspective).",
+   "how_it_is_used": "Introduced at the very end after the mechanics are fully derived, giving emotional and conceptual permanence to a standard algebraic formula."
+  }
+ ],
+ "misconceptions": [
+  "The coordinate grid is an intrinsic feature of 2D space: Confronted at 03:12 by removing the standard square grid and showing that space is blank, making any grid an arbitrary visual tool tied to a chosen basis.",
+  "In Jennifer's system, her basis vectors have coordinates (2, 1) and (-1, 1): Confronted at 02:37 by emphasizing that in her own system, her basis vectors are by definition (1, 0) and (0, 1).",
+  "A matrix whose columns are Jennifer's basis vectors should translate our coordinates into hers (since it moves our grid to hers): Confronted at 06:35 by admitting this feels backwards, then explaining that applying the matrix takes 'our misconception' of her coordinates and moves that vector to what she actually meant.",
+  "To write a transformation matrix in Jennifer's basis, you just translate the columns of our transformation matrix into her coordinates: Confronted at 09:55 by pointing out that our columns only track where i-hat and j-hat go, whereas Jennifer needs a matrix tracking where b1 and b2 go."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Delayed numerical payoff",
+   "how": "Gives the exact fractional answer (5/3, 1/3) early on to make the scenario concrete, promises to show how to calculate it later, and returns to the exact same numbers five minutes later once the inverse matrix tool is built."
+  },
+  {
+   "move": "Empathetic validation of confusion",
+   "how": "Explicitly pauses at the hardest conceptual hurdle to share that he personally found the direction of translation 'backwards' when first learning it, lowering viewer anxiety before delivering the mental trick that fixed it for him."
+  },
+  {
+   "move": "De-jargoning via character substitution",
+   "how": "Replaces standard textbook labels ('Basis B', 'Basis S', 'v_B') with social pronouns ('Jennifer's language', 'our language', 'what we think she means'), turning index-tracking into social perspective-taking."
+  },
+  {
+   "move": "Prerequisite signposting",
+   "how": "Directly tells viewers which earlier chapters (Chapters 3 and 4) are required mental models right before ramping up complexity, keeping the current explanation streamlined."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' as the guide, 'you and I' / 'we' / 'our' to align the viewer and narrator in the standard coordinate system, and 'she / her' for the alternate coordinate system.",
+  "tone": "Warm, patient, philosophical, and deeply intuitive.",
+  "sentence_style": "Medium-to-long flowing explanatory sentences punctuated by direct rhetorical questions that initiate new sections ('What about going the other way around?', 'How do you translate from her language to ours?').",
+  "humor": "Light and understated—mostly comes from the slightly absurd premise of having a friend who arbitrarily perceives space on a skewed grid and calling our literal interpretation of her coordinates 'our misconception of what Jennifer means'.",
+  "signature_habits": [
+   "Naming abstract mathematical operations as human mental actions ('the things we think of when we say...', 'what she really meant').",
+   "Explicitly contrasting 'geometrically' versus 'numerically' to bridge visual animation and algebra.",
+   "Summarizing a multi-step derivation with a grounding phrase like 'So that, in a nutshell, is...' before escalating to the next tier of difficulty."
+  ]
+ },
+ "visual_dependence": "High; the narration constantly relies on spatial deictics ('sitting here', 'that vector that I showed earlier', 'this square grid') and depends on seeing the grid morph from orthogonal squares to skewed parallelograms while vectors stay fixed in space.",
+ "numbers_and_evidence": "Uses small, toy 2D integers like (3, 2), (2, 1), and (-1, 1) that inevitably produce simple fractions like (5/3, 1/3) when inverted, proving the math is real while explicitly telling viewers that in higher dimensions a computer handles the arithmetic.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Zooms out to frame the algebraic structure $A^{-1}MA$ as 'a mathematical sort of empathy'—seeing a transformation through someone else's eyes—before briefly teasing the next video on eigenvectors as the practical payoff for why we change coordinate systems."
+ },
+ "transferable_lessons": [
+  "Personify competing frameworks as characters with different 'languages' so the audience can track perspective shifts using social intuition rather than subscript notation.",
+  "Plant a specific, slightly non-obvious numerical result early on (like 5/3, 1/3) and promise to derive it later, using the unresolved number as a thread that pulls the viewer through the theory.",
+  "When a concept feels counterintuitive or 'backwards,' openly admit that you also found it confusing when learning it, then share the exact mental reframe that made it click for you.",
+  "Strip away the visual scaffolding of a problem (like erasing the coordinate grid) to show the audience what is actually real versus what is a human convention.",
+  "After deriving a multi-part formula, translate each component into a narrative role (e.g., 'the middle part is the action, the outer parts are empathy') so the syntax carries a memorable story."
+ ],
+ "weaknesses": [
+  "The video defers the entire motivation for *why* anyone would ever want to use a weird, skewed basis like Jennifer's until a one-sentence teaser in the final 15 seconds, asking the viewer to invest 12 minutes into pure mechanism before seeing a real-world or mathematical payoff.",
+  "There is a minor slip at [06:17] where the narrator says '1 times the place where i-hat lands' instead of '-1 times', which could momentarily trip up a viewer closely tracking the arithmetic."
+ ],
+ "key_lines": [
+  "Space itself has no intrinsic grid.",
+  "So in effect, we're speaking different languages.",
+  "It suggests a mathematical sort of empathy."
+ ]
+}

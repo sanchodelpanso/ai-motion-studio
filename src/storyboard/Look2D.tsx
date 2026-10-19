@@ -55,7 +55,8 @@ export function runLine(doc: StoryboardDoc, job: NonNullable<Look2DStatus['job']
 }
 
 /** The mock's frames are sent only to keep the mock's layout; a look staged anew is drawn from its direction. */
-export const framesFor = (doc: StoryboardDoc, staging: Staging | undefined, ids: string[]) => staging === 'keep' ? { frames: mockFrames(doc, ids) } : {};
+/** The mock's frames for a look keeping its layout; a look drawn from the stills is sent them by the server. */
+export const framesFor = (doc: StoryboardDoc, look: Pick<Look2D, 'staging' | 'fromStills'>, ids: string[]) => look.staging === 'keep' && !look.fromStills ? { frames: mockFrames(doc, ids) } : {};
 
 /** Each scene to connect, seen at the cut: the last frame of the scene before, and its own first moment. */
 export function cutFrames(doc: StoryboardDoc, look: Look2D, ids: string[]): NonNullable<Look2DRequest['frames']> {
@@ -320,6 +321,9 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
   // A new try is always staged anew in the look. Keeping the sketch mock's layout is the Sketch tab's work, not a
   // choice here; a try drawn that way earlier keeps it when more of its scenes are drawn.
   const staging: Staging = 'free';
+  /** Or each scene drawn from the board's stills, on the look's own style: their structure kept, in the look. */
+  const stilled = Object.keys(doc.stills?.scenes ?? {}).length > 0;
+  const [fromStills, setFromStills] = useState(false);
   const [hovered, setHovered] = useState('');
   /** The test card scene whose row plays, in every look side by side. */
   const [comparing, setComparing] = useState('');
@@ -381,9 +385,9 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
   const tryIt = async () => {
     // The same try again (the same look and version, engine and model, way of drawing, and every scene drawn already)
     // is not a new card: asked first, its scenes are drawn again in it, the drawings now kept as earlier versions.
-    const graph = inGraph && hasGraph;
+    const graph = inGraph && hasGraph, stills = fromStills && stilled && !inGraph;
     const sameAs = (lib: { id: string; version: string } | null) => tries.find(t => (lib ? t.library?.look === lib.id && t.library.version === lib.version : !t.library)
-      && t.engine === choice.engine && t.model === choice.model && !!t.graph === graph && scenes.every(id => t.scenes[id]));
+      && t.engine === choice.engine && t.model === choice.model && !!t.graph === graph && !!t.fromStills === stills && scenes.every(id => t.scenes[id]));
     const chosen = ownChosen ? [null, ...libs] : libs;
     const going = chosen.filter(l => running.some(j => j.kind === 'try' && (l ? j.library?.look === l.id && j.library.version === l.version : !j.library) && j.engine === choice.engine && j.model === choice.model));
     if (going.length) return setError(`${going.map(l => l?.name ?? tr('This storyboard\'s art direction')).join(', ')}: ${tr('being tried with this model already.')}`);
@@ -393,9 +397,9 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
     if (again.length && !confirm(`${again.map(a => a.t.name).join(', ')} ${again.length === 1 ? 'was' : 'were'} tried on ${named} with ${choice.engine} ${choice.model} already.\n\nDraw ${again.length === 1 ? 'it' : 'them'} again as the next version? The direction and style are kept (a model call a scene); the drawings now stay as earlier versions, to flip back to.`)) return;
     setError('');
     try {
-      for (const { t } of again) await start({ look: t.id, scenes, ...framesFor(doc, t.staging, scenes), ...engine });
+      for (const { t } of again) await start({ look: t.id, scenes, ...framesFor(doc, t, scenes), ...engine });
       const [first, ...rest] = fresh;
-      if (fresh.length) await start({ scenes, staging, ...framesFor(doc, staging, scenes), ...(first && { source: { library: { look: first.id, version: first.version } } }),
+      if (fresh.length) await start({ scenes, ...(stills ? { staging: 'keep', fromStills: true } : { staging, ...framesFor(doc, { staging }, scenes) }), ...(first && { source: { library: { look: first.id, version: first.version } } }),
         ...(rest.length && { next: rest.map(l => ({ look: l!.id, version: l!.version })) }), ...(graph && { graph: true }), ...engine });
     } catch (e) { setError((e as Error).message); }
   };
@@ -446,6 +450,8 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
               onClick={() => setScenes(all => all.includes(s.id) ? all.filter(x => x !== s.id) : [...all, s.id])}><span className="n">{pad2(i + 1)}</span>{s.short}</button>)}
           </div>
         </div>
+        {stilled && !asGraph && <label className="check" title={tr('Each scene is drawn on the look\'s own style from this storyboard\'s stills: their composition, things and labels are kept, their colours and drawing are the look\'s. No visual director: one call a scene. Library looks only.')}>
+          <input type="checkbox" checked={fromStills} disabled={locked} onChange={e => { setFromStills(e.target.checked); if (e.target.checked) setSources(s => s.filter(x => x !== OWN)); }} /> {tr('Compose from the stills')}</label>}
       </div>
       {pick && asGraph && <div className="vfield">
         {asGraph && !hasGraph && <div className="actions">
@@ -490,9 +496,9 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
         // The button and what it will do, on one line; the whole of it in the button's tooltip.
         const named = scenes.map(id => `SC ${pad2(doc.scenes.findIndex(x => x.id === id) + 1)}`).join(', ');
         // A library look in canvas code sets up in one call (direction and helpers); otherwise the direction, then the style or objects.
-        const oneCall = !inGraph && libs.length > 0 && !ownChosen;
-        const calls = count * ((oneCall ? 1 : 2) + scenes.length);
-        const steps = (oneCall ? [tr('in one call, how these scenes\' things look and how the scenes are framed, with helpers for them on the look\'s own style'), `${tr('then draws')} ${named}`]
+        const oneCall = !inGraph && libs.length > 0 && !ownChosen, stills = fromStills && stilled && !inGraph;
+        const calls = count * ((stills ? 0 : oneCall ? 1 : 2) + scenes.length);
+        const steps = (stills ? [`${tr('draws')} ${named} ${tr('from their stills, on the look\'s own style')}`] : oneCall ? [tr('in one call, how these scenes\' things look and how the scenes are framed, with helpers for them on the look\'s own style'), `${tr('then draws')} ${named}`]
           : [tr('a direction for these scenes only (how the look shows each thing, and how it frames them; the rest are directed if you produce in it)'),
             inGraph ? tr('the objects these scenes show, in the look') : tr('the look\'s style for this video'), `${tr('then draws')} ${named}`]).join(' → ');
         const blocked = inGraph && !hasGraph;
@@ -550,7 +556,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
                     title={chosen ? tr('The video is produced in this look: open it in the 2D animatic.') : tr('Opens the 2D animatic with this look chosen, to produce the video in it. Its drawn scenes are kept: only the rest are drawn.')}>{chosen ? tr('Open in the 2D animatic') : tr('Use for the video')} →</button>
                   {(() => {
                     const missing = scenes.filter(id => !l.scenes[id]);
-                    return missing.length > 0 && <button className="quiet" disabled={drawingLook(l.id) || !choice.ready || (!l.style && !l.graph)} onClick={() => go({ look: l.id, scenes: missing, ...framesFor(doc, l.staging, missing) })}
+                    return missing.length > 0 && <button className="quiet" disabled={drawingLook(l.id) || !choice.ready || (!l.style && !l.graph)} onClick={() => go({ look: l.id, scenes: missing, ...framesFor(doc, l, missing) })}
                       title={tr('Draws the test card scenes this look has not drawn yet (a model call each), so it compares with the other looks on the same scenes.')}>{tr('Draw test card')} ({missing.length})</button>;
                   })()}
                   <button className="icon danger look2d-delete" disabled={drawingLook(l.id)} onClick={() => remove(l)} aria-label={`${tr('Delete this try')}: ${l.name}`}

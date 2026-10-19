@@ -1,0 +1,208 @@
+{
+ "id": "6dTyOl1fmDo",
+ "channel": "3b1b",
+ "title": "Why colliding blocks compute pi",
+ "premise": "A seemingly playful physics puzzle about colliding blocks encodes the digits of pi because conservation of energy and momentum trace out a circle in an abstracted state space, and this same geometric trick secretly underlies a quantum search algorithm.",
+ "central_question": "How can something as mundane as two blocks bouncing off each other possibly produce the exact digits of pi?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator recaps his own earlier viral video: two blocks collide, you count the clacks, and for a 10000:1 mass ratio the count comes out to 314, then teases an unknown deeper link to quantum computing's Grover's algorithm plus a confession that the pi connection is technically an unsolved problem.",
+  "seconds_to_central_question": 60,
+  "why_it_works": "Stacking a known surprising result (pi from collisions) with two new unresolved claims (quantum link, unsolved status) signals there's more depth than viewers already assume, converting 'I already know this' into 'wait, I don't actually know this.'"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "References the viral 2019 video and promises a hidden quantum computing connection plus an unsolved caveat.",
+   "technique": "Credibility-by-popularity plus a dangled unresolved claim to re-engage even viewers who already know the premise."
+  },
+  {
+   "start": "01:09",
+   "role": "setup",
+   "summary": "Recaps the collision puzzle with escalating mass ratios (3, 31, 314 collisions), building the pattern-recognition payoff.",
+   "technique": "Repeats a numeric pattern three times with increasing drama (including a staged pause) so the viewer feels the pi reveal rather than being told it."
+  },
+  {
+   "start": "02:23",
+   "role": "complication",
+   "summary": "Admits the physical unrealism (sound, relativity) and reframes the puzzle as a pure idealized classical problem.",
+   "technique": "Preempts skeptical objections before stating them, building trust for the abstraction that follows."
+  },
+  {
+   "start": "03:34",
+   "role": "aside",
+   "summary": "Cites real physical demonstrations (University of Bonn students, Matt Parker) validating smaller cases.",
+   "technique": "Grounds the abstraction with real-world proof-of-concept before diving into pure math."
+  },
+  {
+   "start": "04:04",
+   "role": "setup",
+   "summary": "Steps outside the specific puzzle to frame it as a lesson in general problem-solving, listing principles like 'write down relevant equations' and 'draw pictures.'",
+   "technique": "Meta-commentary turns the solution into a transferable method, not just an answer to this one puzzle."
+  },
+  {
+   "start": "04:43",
+   "role": "mechanism",
+   "summary": "Introduces conservation of energy and momentum as the two governing equations.",
+   "technique": "States the tools before using them, so the state-space idea lands as the clever payoff rather than a given."
+  },
+  {
+   "start": "05:54",
+   "role": "mechanism",
+   "summary": "Builds the abstract velocity-space plot, where a point moving around encodes the evolving system.",
+   "technique": "Translates a physical process into a geometric object, the pivotal reframing the whole video hinges on."
+  },
+  {
+   "start": "07:35",
+   "role": "intuition",
+   "summary": "Shows conservation of energy traces an ellipse in this space.",
+   "technique": "Names the shape explicitly so the next move (turning it into a circle) feels motivated rather than arbitrary."
+  },
+  {
+   "start": "08:48",
+   "role": "mechanism",
+   "summary": "Rescales coordinates to turn the ellipse into a circle, explicitly chasing pi's natural home.",
+   "technique": "States the goal ('chase symmetry because pi likes circles') before performing the algebraic trick, making the move feel purposeful."
+  },
+  {
+   "start": "10:37",
+   "role": "mechanism",
+   "summary": "Shows momentum conservation is a line of fixed slope, and each collision alternates between two points where the line crosses the circle.",
+   "technique": "Converts a physics process into a deterministic zig-zag geometric game, finishing the translation from physics to pure geometry."
+  },
+  {
+   "start": "13:16",
+   "role": "generalization",
+   "summary": "Restates the whole problem as an abstract geometry puzzle: count zig-zag bounces inside a circle until landing in an 'end zone.'",
+   "technique": "Explicit reframing/renaming ('the end zone') to let viewers reason about geometry without tracking physics anymore."
+  },
+  {
+   "start": "14:28",
+   "role": "reveal",
+   "summary": "Observes the arcs cut by each bounce look equal, then proves this with the inscribed angle theorem.",
+   "technique": "Invites the viewer to notice a pattern visually before formalizing it, mimicking discovery rather than lecturing."
+  },
+  {
+   "start": "16:50",
+   "role": "mechanism",
+   "summary": "Reframes 'how many arcs fit' as 'what's the biggest multiple of a small angle that stays under pi,' directly tying the geometry to digits of pi.",
+   "technique": "Rephrases the question twice until the pi connection becomes almost definitional."
+  },
+  {
+   "start": "18:30",
+   "role": "complication",
+   "summary": "Reveals the angle is actually an arctangent, not a clean power of 10, threatening to break the tidy pi connection.",
+   "technique": "Introduces a wrinkle right after the reveal to delay full resolution and demand one more tool (small-angle approximation)."
+  },
+  {
+   "start": "20:07",
+   "role": "mechanism",
+   "summary": "Explains the small-angle approximation geometrically via a unit circle, justifying why arctangent of a small number equals the number.",
+   "technique": "Gives a visual/geometric proof rather than asserting the approximation, reinforcing the 'why', not just the 'what'."
+  },
+  {
+   "start": "21:18",
+   "role": "complication",
+   "summary": "Raises the rigor objection (could an off-by-one error ever occur?) and shows it depends on an unproven property of pi's digits.",
+   "technique": "Self-skepticism move: anticipates the pedantic viewer's objection and uses it to honestly downgrade the claim to 'unsolved problem.'"
+  },
+  {
+   "start": "23:41",
+   "role": "payoff",
+   "summary": "Defends the value of idealization: simple models are stepping stones to realistic ones, and purity exposes hidden connections (mirrors, quantum computing).",
+   "technique": "Zooms out from the specific puzzle to a philosophy-of-math statement, converting the gimmick into a worldview."
+  },
+  {
+   "start": "24:47",
+   "role": "outro",
+   "summary": "Teases the follow-up video on the quantum computing connection and closes on the idea that mathematical abstraction builds a web of hidden connections.",
+   "technique": "Open loop deliberately left unresolved to drive a sequel, paired with a closing thesis statement."
+  }
+ ],
+ "curiosity_gaps": [
+  "The promised link to Grover's algorithm/quantum computing, opened at 00:00, explicitly deferred to a future video and never resolved in this one.",
+  "Why pi appears at all in a block-collision count, opened at 01:50, paid off gradually through the state-space/circle argument culminating around 20:43.",
+  "Whether the pi digit match could ever fail (off-by-one error), opened at 21:18, resolved at 22:34 by showing it's unsolved but implausible.",
+  "The unrealism caveats (sound, relativity) raised at 02:23 are acknowledged but deliberately set aside rather than fully resolved, framing the rest as idealized."
+ ],
+ "analogies": [
+  {
+   "concept": "two colliding blocks with changing velocities",
+   "analogy": "a single point moving around in an abstract velocity/state space",
+   "how_it_is_used": "introduced early as the key problem-solving trick, then extended through rescaling into a circle and used for the rest of the video"
+  },
+  {
+   "concept": "counting collisions",
+   "analogy": "counting zig-zag line segments inside a circle until landing in a bounded 'end zone'",
+   "how_it_is_used": "fully replaces the physical framing once established, letting the rest of the derivation be pure geometry"
+  },
+  {
+   "concept": "colliding blocks computing pi",
+   "analogy": "a beam of light bouncing between two angled mirrors",
+   "how_it_is_used": "mentioned briefly near the end as a parallel discovery from the same original paper, pointing to another video rather than being developed here"
+  }
+ ],
+ "misconceptions": [
+  "That the collision sounds mean energy is being lost; addressed directly by clarifying the collisions are idealized as perfectly elastic and sound is an artistic add-on.",
+  "That the critical angle in the circle puzzle is a perfectly clean power of 10; corrected by showing it's actually an arctangent, only approximately that clean, which could in principle (but doesn't in practice) break the pi pattern.",
+  "That the pi connection is a fully proven mathematical fact; corrected explicitly at the end by framing it as empirically overwhelming but formally unsolved."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "staged pause for drama",
+   "how": "narrator describes 'the universe has a strong taste for drama' before revealing the collision count 314, dramatizing a numeric result"
+  },
+  {
+   "move": "pre-empt the skeptic",
+   "how": "repeatedly voices the objection a careful viewer would raise (sound, rigor, realism) before the viewer can, then answers it immediately"
+  },
+  {
+   "move": "rename for clarity",
+   "how": "coins terms like 'end zone' and 'state space' to make abstract geometric objects feel concrete and memorable"
+  },
+  {
+   "move": "escalate then abstract away",
+   "how": "builds up three numeric examples (3, 31, 314) from the real puzzle, then fully strips the physics language in favor of pure geometry"
+  },
+  {
+   "move": "downgrade the claim honestly",
+   "how": "ends the core explanation by admitting the pi-digit match is technically unproven, trading a clean triumphant ending for intellectual honesty"
+  }
+ ],
+ "voice": {
+  "person": "I/we — narrator frequently says 'we' when walking through derivations, addressing the viewer as a co-solver",
+  "tone": "enthusiastic, precise, a little wry about physics conventions",
+  "sentence_style": "long, clause-heavy explanatory sentences interspersed with short rhetorical questions ('What is slope? What is that telling us?')",
+  "humor": "light, mostly dry asides (e.g. joking there's an 'international law' requiring a small-angle approximation in physics)",
+  "signature_habits": [
+   "poses a question then immediately starts answering it himself",
+   "flags 'principles' explicitly by name while solving ('another principle I want to bring up')",
+   "repeatedly reassures the viewer with phrases that signal where the derivation is headed before doing the algebra"
+  ]
+ },
+ "visual_dependence": "high — the entire middle section depends on an on-screen state-space/circle diagram with moving points, lines of given slope, and shaded regions ('end zone') that the narration references directly ('here I'm drawing a slope of 4', 'you might notice those arcs')",
+ "numbers_and_evidence": "Uses concrete worked examples (3, 31, 314, 3141 collisions) escalating by powers of 100 to let the viewer see the pattern before it's explained; cites external validation (University of Bonn students, Matt Parker's video, original Galperin paper) rather than data or interviews; uses a Taylor-series error term to quantify precisely how good the approximation is instead of hand-waving.",
+ "ending": {
+  "type": "open_question",
+  "description": "Closes by explicitly deferring the quantum computing payoff to a future video and pivoting to a broader thesis that mathematical idealization is valuable because it reveals hidden structural connections across fields."
+ },
+ "transferable_lessons": [
+  "Reveal a numeric pattern through repeated concrete examples before explaining the mechanism behind it, so the audience feels the surprise themselves.",
+  "State the tools you'll use (relevant equations, 'draw a diagram') explicitly as general principles before applying them, turning a single solution into a reusable method.",
+  "When translating a concrete problem into an abstract space, name the new objects plainly ('end zone', 'state space') so viewers can track the abstraction without re-deriving physics intuition each time.",
+  "Voice the skeptical viewer's objection yourself right after making a surprising or idealized claim, then resolve it immediately to preserve trust.",
+  "Deliberately leave one thread open (the quantum computing link) to convert a single video into a series without feeling like a cliffhanger gimmick.",
+  "End on honesty about the limits of your own claim rather than oversell certainty, using the unresolved status as intellectual payoff rather than a letdown."
+ ],
+ "weaknesses": [
+  "The rescaling-coordinates algebra step (turning the ellipse into a circle) moves quickly and could lose viewers without strong visual reinforcement.",
+  "The deferred quantum computing payoff may frustrate viewers who came specifically for that promised connection, since it's withheld entirely to a separate video.",
+  "The lengthy problem-solving-principles framing (04:04) slightly delays momentum right after the strong cold open."
+ ],
+ "key_lines": [
+  "the final count is 3",
+  "the exact answer rolls in at 314",
+  "this is an unsolved problem"
+ ]
+}

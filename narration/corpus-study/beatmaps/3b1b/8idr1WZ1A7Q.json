@@ -1,0 +1,196 @@
+{
+ "id": "8idr1WZ1A7Q",
+ "channel": "3b1b",
+ "title": "Binomial distributions | Probabilities of probabilities, part 1",
+ "premise": "The video builds the mathematical machinery (the binomial distribution) needed to rationally judge how trustworthy an online rating is when the true success rate behind it is unknown.",
+ "central_question": "How do I weigh a seller with very few reviews and a perfect rating against a seller with way more reviews and a slightly lower rating?",
+ "hook": {
+  "type": "puzzle",
+  "description": "Three online sellers are shown with different rating percentages and wildly different review counts (10, 50, 200 reviews), and the viewer is asked which one they'd actually buy from.",
+  "seconds_to_central_question": 33,
+  "why_it_works": "It's a decision almost every viewer has faced, so they already have a gut answer; naming the vague instinct ('more data increases confidence') and immediately asking how to make it rigorous creates a gap between intuition and justification that the viewer wants closed."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Presents three sellers with different rating percentages and review counts and asks which to trust.",
+   "technique": "relatable everyday decision used as a disguised probability problem"
+  },
+  {
+   "start": "00:33",
+   "role": "question",
+   "summary": "Names the vague shared intuition about sample size and credits the specific example to a source blog, then asks how to make the intuition quantitative.",
+   "technique": "citing provenance for credibility, then reframing a hunch as an open technical question"
+  },
+  {
+   "start": "01:08",
+   "role": "setup",
+   "summary": "Announces this is the first of a three-part series, with this video covering the binomial distribution.",
+   "technique": "explicit roadmap/signposting to set expectations for a long topic"
+  },
+  {
+   "start": "01:39",
+   "role": "reveal",
+   "summary": "Gives away one of the eventual answers (Laplace's rule of succession) early, in simplified form, before any derivation.",
+   "technique": "'throw you a bone' — reward curiosity early to sustain motivation through the harder math ahead"
+  },
+  {
+   "start": "02:20",
+   "role": "payoff",
+   "summary": "Applies the simple rule to the three sellers and gets a counterintuitive winner, then says the underlying assumptions still need to be unpacked.",
+   "technique": "partial payoff that immediately reopens a deeper question"
+  },
+  {
+   "start": "02:54",
+   "role": "setup",
+   "summary": "Defines the model: each seller has a fixed but unknown true success rate S, and the task is to reason about what we don't know.",
+   "technique": "naming the unknown explicitly before touching any formula"
+  },
+  {
+   "start": "03:25",
+   "role": "demonstration",
+   "summary": "Runs a simulation of a 95%-success seller to show that a run of 10/10 positive reviews is actually fairly common even when the seller isn't perfect.",
+   "technique": "simulate first, derive formula later — let the viewer see the empirical pattern before the math explains it"
+  },
+  {
+   "start": "04:45",
+   "role": "analogy",
+   "summary": "Contrasts this situation with textbook coin flips or dice, where the probability is known in advance, versus here where the long-run rate itself is uncertain.",
+   "technique": "analogy used by negation — defines the new concept by showing how it differs from a familiar one"
+  },
+  {
+   "start": "05:21",
+   "role": "generalization",
+   "summary": "Extends the problem beyond online reviews to a factory testing defect rates on a small batch of cars before scaling to a million.",
+   "technique": "swaps domains to signal the method is general, not just about shopping"
+  },
+  {
+   "start": "05:57",
+   "role": "question",
+   "summary": "Poses a concrete sub-problem: if you magically knew the true success rate, how would you compute the probability of seeing the observed review pattern?",
+   "technique": "splits the big unsolved question into a smaller, solvable one and challenges the viewer directly"
+  },
+  {
+   "start": "06:29",
+   "role": "mechanism",
+   "summary": "Derives the binomial probability formula piece by piece using the 'choose' function and the independence assumption, checking it against the simulated 26.1% figure.",
+   "technique": "validates the formula against the earlier empirical result instead of asserting it"
+  },
+  {
+   "start": "08:23",
+   "role": "generalization",
+   "summary": "Names the formula as the binomial distribution and states where else it applies (any repeated two-outcome random process).",
+   "technique": "delayed terminology — builds intuition first, then attaches the formal name"
+  },
+  {
+   "start": "08:54",
+   "role": "complication",
+   "summary": "Points out that this formula gives the probability of the data given a success rate, but what's actually wanted is the reverse: the probability of a success rate given the data.",
+   "technique": "explicitly flags the logical inversion needed, planting the Bayes' rule cliffhanger"
+  },
+  {
+   "start": "08:54",
+   "role": "demonstration",
+   "summary": "Shows how the likelihood curve over possible values of S changes shape, peaking near the observed rating and shrinking toward the extremes.",
+   "technique": "visual sweep over a parameter to build intuition before naming it a 'curve'"
+  },
+  {
+   "start": "10:29",
+   "role": "aside",
+   "summary": "Invites the viewer to predict how the curve would look with ten times more data, as a self-check exercise.",
+   "technique": "pauses to assign an inferable exercise rather than just stating the result"
+  },
+  {
+   "start": "11:05",
+   "role": "misconception",
+   "summary": "Tests the naive idea of just taking the peak of the likelihood curve as the true probability, and shows it breaks badly on the 10/10 case, implying a 100% guarantee.",
+   "technique": "sets a plausible wrong answer, then uses an extreme case to visibly break it"
+  },
+  {
+   "start": "11:43",
+   "role": "outro",
+   "summary": "Gestures at the right idea (a center of mass of the curve) but stops short, saying Bayes' rule and probability density functions are needed first, deferring to part 2.",
+   "technique": "ends on an unresolved idea deliberately, using the next video as the explicit payoff"
+  }
+ ],
+ "curiosity_gaps": [
+  "Which seller should you actually buy from — teased with a quick rule at 01:39/02:20, but the 'why' is deferred to parts 2 and 3",
+  "How do you get the probability of a success rate given the data (the reverse of the binomial formula) — opened at 08:54, explicitly deferred to part 2 via Bayes' rule",
+  "Why doesn't just picking the peak of the likelihood curve work — raised and broken at 11:05, left unresolved as the hook into part 2"
+ ],
+ "analogies": [
+  {
+   "concept": "unknown long-run success rate",
+   "analogy": "coin flips and dice in an intro probability class, where the rate is known in advance",
+   "how_it_is_used": "introduced after the formal idea of S is named, used to sharpen the distinction by contrast rather than similarity"
+  },
+  {
+   "concept": "inferring a true rate from limited samples",
+   "analogy": "a factory testing 100 cars before scaling to a million",
+   "how_it_is_used": "introduced after the seller example to generalize the problem to a non-shopping domain, not extended further"
+  }
+ ],
+ "misconceptions": [
+  "That more reviews simply equals more trustworthiness in a way you can feel but not justify — confronted by making the tradeoff explicit and promising a quantitative rule",
+  "That a 100% rating implies a 100% true success rate — confronted via simulation showing a 95%-rate seller still frequently produces 10/10",
+  "That the most likely value of the success rate (the peak of the likelihood curve) is the right number to use as 'your' probability of a good experience — confronted by showing this logic implies a literal 100% guarantee for a 10/10 seller"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "early answer, late justification",
+   "how": "gives the Laplace's rule shortcut and its numeric result long before deriving why it works, to keep momentum through the setup math"
+  },
+  {
+   "move": "simulate before deriving",
+   "how": "repeatedly shows a simulated/empirical result (e.g., 26.1%) first, then presents the closed-form formula as something that must match it"
+  },
+  {
+   "move": "direct challenge to viewer",
+   "how": "poses explicit mini-problems ('As your first challenge, let me ask you...') before giving the method"
+  },
+  {
+   "move": "explicit series roadmap",
+   "how": "states up front that the topic needs three videos and names what each one will cover"
+  },
+  {
+   "move": "source attribution",
+   "how": "credits the specific numeric example to John Cook's blog post, lending it outside legitimacy"
+  }
+ ],
+ "voice": {
+  "person": "mixes 'I' for framing/teaching moves with 'we' for joint exploration and direct 'you' for challenges",
+  "tone": "patient, curious, rigorous but conversational",
+  "sentence_style": "long, clause-stacked explanatory sentences interspersed with short direct questions to the viewer",
+  "humor": "light, dry — understated phrases like 'throw you a bone' or 'known in the business as'",
+  "signature_habits": [
+   "posing a problem as a direct personal challenge to the viewer before solving it",
+   "validating a formula by first showing a simulated/empirical match",
+   "naming a formal concept only after building intuition for it informally",
+   "explicitly flagging when two related probabilities are easy to conflate but are logically distinct"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly refers to on-screen graphs, histograms, and highlighted bars ('this highlighted 48th bar', 'this plot on the bottom') that carry the actual argument, with simulations shown running live before formulas are stated",
+ "numbers_and_evidence": "Uses concrete running examples (10/10, 48/50, 186/14 reviews) and empirical simulation percentages (26.1%, 'about 60%', '1 in 1000') to validate the analytic formula, and cites an external blog post as the source of the specific example and the Laplace's rule shortcut.",
+ "ending": {
+  "type": "open_question",
+  "description": "The video gestures toward using a 'center of mass' of the likelihood curve as the right answer but stops before explaining it, explicitly saying Bayes' rule and probability density functions are needed and promising part 2."
+ },
+ "transferable_lessons": [
+  "Open with a decision the viewer has actually faced, where their gut instinct exists but can't be justified — that gap is the hook.",
+  "Give away a simplified version of the final answer early to sustain motivation, then spend the rest of the video earning the right to explain why it works.",
+  "Before deriving a formula, show its result empirically (simulation, demo, or quick experiment) so the formula later feels like it's confirming something the viewer already half-believes.",
+  "When two related quantities are easy to conflate (probability of data given a cause vs. probability of a cause given data), stop and name the distinction explicitly rather than letting it blur.",
+  "Break a multi-stage problem into an explicit numbered roadmap (e.g., three videos, each with one named tool) so the viewer always knows what's been solved and what's deferred.",
+  "Use an extreme edge case (10 out of 10) to stress-test a plausible-but-wrong intermediate answer and visibly break it before offering the real fix."
+ ],
+ "weaknesses": [
+  "The middle stretch (roughly 06:00–08:00) walks through the combinatorial derivation in enough formula detail that it may lose viewers who don't need the full 'n choose k' justification, slowing the pacing between the hook and the next curiosity gap.",
+  "The episode ends on an explicit unresolved cliffhanger with no self-contained payoff, which works for a planned series but leaves this video alone feeling incomplete."
+ ],
+ "key_lines": [
+  "Which one should you buy from?",
+  "a kind of probability of probabilities",
+  "to throw you a bone"
+ ]
+}

@@ -1,0 +1,310 @@
+{
+  "id": "mH0oCDa74tE",
+  "title": "Group theory, abstraction, and the 196,883-dimensional monster",
+  "webpage_url": "https://www.youtube.com/watch?v=mH0oCDa74tE",
+  "thumbnail": "https://i.ytimg.com/vi/mH0oCDa74tE/maxresdefault.jpg",
+  "description": "An introduction to group theory (Minor error corrections below)\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: https://3b1b.co/monster-thanks\n\n\nTimestamps:\n0:00 - The size of the monster\n0:50 - What is a group?\n7:06 - What is an abstract group?\n13:27 - Classifying groups\n18:31 - About the monster\n\nErrors:\n*Typo on the \"hard problem\" at 14:11, it should be a/(b+c) + b/(a+c) + c/(a+b) = 4\n*Typo-turned-speako: The classification of quasithin groups is 1221 pages long, not 12,000.  The full collection of papers proving the CFSG theorem do comprise tens of thousands of pages, but no one paper was quite that crazy.\n\n\n\nThanks to Richard Borcherds for his helpful comments while putting this video together.  He has a wonderful hidden gem of a channel: https://youtu.be/a9k_QmZbwX8\n\nYou may also enjoy this brief article giving an overview of this monster:\nhttp://www.ams.org/notices/200209/what-is.pdf\n\nIf you want to learn more about group theory, check out the expository papers here:\nhttps://kconrad.math.uconn.edu/blurbs/\n\nVideos with John Conway talking about the Monster:\nhttps://youtu.be/jsSeoGpiWsw\nhttps://youtu.be/lbN8EMcOH5o\n\nMore on Noether's Theorem:\nhttps://youtu.be/CxlHLqJ9I0A\nhttps://youtu.be/04ERSb06dOg\n\nThe symmetry ambigram was designed by Punya Mishra:\nhttps://punyamishra.com/2013/05/31/symmetry-new-ambigram/\n\nThe Monster image comes from the Noun Project, via Nicky Knicky\n\nThis video is part of the #MegaFavNumbers project: https://www.youtube.com/playlist?list=PLar4u0v66vIodqt3KSZPsYyuULD5meoAo\n\nTo join the gang, upload your own video on your own favorite number over 1,000,000 with the hashtag #MegaFavNumbers, and the word MegaFavNumbers in the title by September 2nd, 2020, and it'll be added to the playlist above.\n\r\nThanks to these viewers for their contributions to translations\nGerman: dlatikaynen\nHebrew: Omer Tuchfeld\nItalian: mulstato\n\n------------------\r\n\r\nThese animations are largely made using manim, a scrappy open-source python library:  https://github.com/3b1b/manim\r\n\r\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and it has many other quirks you might expect in a library someone wrote with only their own use in mind.\r\n\r\nMusic by Vincent Rubinetti.\r\nDownload the music on Bandcamp:\r\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\r\n\r\nStream the music on Spotify:\r\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\r\n\r\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\r\n\r\n------------------\r\n\r\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\r\n\r\nVarious social media stuffs:\r\nWebsite: https://www.3blue1brown.com\r\nTwitter: https://twitter.com/3blue1brown\r\nReddit: https://www.reddit.com/r/3blue1brown\r\nInstagram: https://www.instagram.com/3blue1brown_animations/\r\nPatreon: https://patreon.com/3blue1brown\r\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 1317,
+  "upload_date": "20200819",
+  "view_count": 3790726,
+  "like_count": 130830,
+  "comment_count": 5700,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "The size of the monster",
+      "end_time": 50
+    },
+    {
+      "start_time": 50,
+      "title": "What is a group?",
+      "end_time": 426
+    },
+    {
+      "start_time": 426,
+      "title": "What is an abstract group?",
+      "end_time": 807
+    },
+    {
+      "start_time": 807,
+      "title": "Classifying groups",
+      "end_time": 1111
+    },
+    {
+      "start_time": 1111,
+      "title": "About the monster",
+      "end_time": 1317
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "bn",
+      "name": "Bangla"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "es-419",
+      "name": "Spanish (Latin America)"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "bn",
+      "name": "bn"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "nl",
+      "name": "nl"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "es-419",
+      "name": "es-419"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=mH0oCDa74tE",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:43:49.864Z",
+  "downloadedComments": 0
+}

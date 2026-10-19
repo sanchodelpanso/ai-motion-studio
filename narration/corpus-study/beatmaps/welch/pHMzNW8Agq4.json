@@ -1,0 +1,137 @@
+{
+ "id": "pHMzNW8Agq4",
+ "channel": "welch",
+ "title": "Neural Networks Demystified [Part 5: Numerical Gradient Checking]",
+ "premise": "Numerical gradient checking uses the finite difference formula from basic calculus to unit-test analytical neural network gradients and prevent silent, performance-degrading bugs.",
+ "central_question": "How can we verify our neural network's calculus and gradient code are actually right when broken gradients fail silently?",
+ "hook": {
+  "type": "stakes",
+  "description": "After briefly recalling the previous episode's calculus derivations, the narrator warns that gradient mistakes don't crash the program—they fail silently while pretending to work, making them the most dangerous class of engineering bug.",
+  "seconds_to_central_question": 42,
+  "why_it_works": "It triggers a programmer's worst fear—wasting hours debugging a silent flaw that subtly ruins results—creating an immediate practical need for a verification method."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recaps the previous calculus derivation and introduces the danger of silent bugs in gradient calculations that run without crashing.",
+   "technique": "Contrasts obvious, noisy errors with insidious silent errors to establish high practical stakes."
+  },
+  {
+   "start": "00:33",
+   "role": "setup",
+   "summary": "Frames the solution as unit testing for math, proposing numerical gradient checking as a way to guarantee our analytical gradients are coded properly.",
+   "technique": "Maps an unfamiliar mathematical verification technique onto a familiar software engineering practice (unit testing)."
+  },
+  {
+   "start": "01:04",
+   "role": "intuition",
+   "summary": "Reviews what a derivative means—the slope of a function—and contrasts shortcut rules like the power rule with the tedious limit definition taught in introductory calculus.",
+   "technique": "Evokes a shared classroom memory to re-introduce a fundamental formula the viewer likely dismissed as uselessly tedious."
+  },
+  {
+   "start": "01:41",
+   "role": "complication",
+   "summary": "Breaks down the limit definition as a basic slope formula zoomed in infinitely close, then explains why computers fail when dividing by near-zero numbers due to floating-point precision loss.",
+   "technique": "Introduces a hardware constraint that prevents a naive translation of pure math into code."
+  },
+  {
+   "start": "02:18",
+   "role": "demonstration",
+   "summary": "Introduces the centered finite difference approximation using a small step epsilon, and demonstrates it on a simple parabola (x squared) by sampling points just above and below a test value.",
+   "technique": "Validates the new tool on a toy problem where the viewer already knows the exact answer before applying it to the complex neural network."
+  },
+  {
+   "start": "02:49",
+   "role": "mechanism",
+   "summary": "Verifies the toy example against the symbolic derivative 2x, then scales the method up to the neural network by perturbing each of the nine weights one at a time by plus and minus epsilon.",
+   "technique": "Uses a 'divide and conquer' framing to bridge the gap from a single-variable function to a multi-parameter cost function."
+  },
+  {
+   "start": "03:27",
+   "role": "payoff",
+   "summary": "Assembles the perturbed slopes into a numerical gradient vector, visually compares it to the analytical gradient vector, and introduces the normalized Euclidean distance formula with a concrete pass threshold (10^-8).",
+   "technique": "Moves from a qualitative visual check ('they look similar') to a rigorous, quantitative pass/fail metric."
+  },
+  {
+   "start": "04:03",
+   "role": "outro",
+   "summary": "Wraps up the verification step and teases the next video in the series where the network will finally be trained.",
+   "technique": "Closes the loop on the opening problem and immediately plants forward momentum for the next episode."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do you catch a bug in gradient math when the program runs without errors? (Planted at 00:12, resolved conceptually at 00:42 and mechanically by 03:27)",
+  "Why did calculus teachers force us to compute derivatives the long way using limits, and how does that help us now? (Planted at 01:21, paid off at 02:18)",
+  "If computers lose precision with infinitely small numbers in denominators, how can we use the limit definition in code? (Planted at 02:02, paid off at 02:18)",
+  "How do we turn a visual similarity between two vectors into a single definitive pass/fail number? (Planted at 03:38, paid off at 03:46)"
+ ],
+ "analogies": [
+  {
+   "concept": "Numerical gradient checking",
+   "analogy": "Software unit testing",
+   "how_it_is_used": "Introduced early in the setup to give programmers an immediate mental model for why we write extra code just to check existing math code."
+  },
+  {
+   "concept": "Taking the limit in a derivative",
+   "analogy": "Zooming in on a curved function until it looks like a straight line",
+   "how_it_is_used": "Used briefly during the calculus review to demystify limit notation and justify why a small finite interval still looks nearly linear."
+  }
+ ],
+ "misconceptions": [
+  "If neural network training code runs without throwing errors or crashing, the gradient implementation is working (confronted in the opening by explaining how broken gradients fail silently and merely degrade performance).",
+  "The limit definition of a derivative is just classroom torture made obsolete by shortcut rules like the power rule (confronted by showing it is the exact basis for numerical verification).",
+  "Smaller step sizes in a computer always yield a more accurate derivative approximation (confronted by noting that dividing by tiny numbers in floating-point arithmetic destroys precision)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Demotion of fancy notation",
+   "how": "Calls the formal limit definition of a derivative 'really a glorified slope formula' to strip away math intimidation."
+  },
+  {
+   "move": "Toy-problem sandbox",
+   "how": "Tests the numerical approximation on f(x) = x^2 against 2x first so the viewer trusts the mechanics before applying it to a 9-weight neural network."
+  },
+  {
+   "move": "Empathy via shared annoyance",
+   "how": "Connects with the viewer over two universal frustrations: hunting down silent bugs in code and enduring 'mean' calculus teachers who withhold the power rule."
+  },
+  {
+   "move": "Qualitative-to-quantitative escalation",
+   "how": "Shows the two vectors side-by-side so the viewer sees they match, then insists on a formal norm-ratio formula and a hard numeric cutoff (10^-8)."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we', 'our') for the coding journey, shifting to second-person ('you', 'your') when talking about programming frustrations, classroom memories, or practical thresholds.",
+  "tone": "Pragmatic, encouraging, conversational, demystifying",
+  "sentence_style": "Medium-length declarative sentences with smooth logical connectors ('Although...', 'However...', 'The good news here is...'), briskly paced at 176 wpm with zero fluff.",
+  "humor": "Light, dry, relatable nerd humor ('depending on how mean your calculus teacher was', calling a calculus formula 'glorified', 'mild cleverness').",
+  "signature_habits": [
+   "Understates mathematical difficulty with disarming modifiers ('a bunch of calculus', 'some mild cleverness', 'glorified slope formula', 'a little more complicated').",
+   "Uses 'The good news here is...' or 'A nice way to do this is...' to pivot immediately from a complication to a practical fix.",
+   "Avoids reading raw equations aloud, instead narrating what the top, bottom, or parts of the expression actually do."
+  ]
+ },
+ "visual_dependence": "High; the narration never reads out the limit formula, the centered difference equation, the specific value chosen for epsilon, the test numbers for x^2, or the norm equation—it relies entirely on onscreen animations and code output to supply the exact symbols and numbers while the voice explains their purpose.",
+ "numbers_and_evidence": "Uses almost no external citations or abstract data; only states two key quantities aloud—the 9 gradient values of the toy network and the 10^-8 pass threshold—while letting visuals display the specific numerical outputs of the code.",
+ "ending": {
+  "type": "summary",
+  "description": "A brisk two-sentence wrap-up that confirms the problem from the hook is solved and immediately points to the next episode (training the network)."
+ },
+ "transferable_lessons": [
+  "Motivate verification or debugging topics by contrasting loud, obvious crashes with silent bugs that quietly ruin a project's performance.",
+  "Redeem a 'tedious' schoolroom concept the audience likely hated by showing how it solves a practical engineering problem when the shortcut fails.",
+  "Never read complex fractions or equations aloud symbol-by-symbol; describe the role of the numerator and denominator in plain English while showing the math onscreen.",
+  "Prove a new algorithm works on a trivial toy example (like y = x^2) where the viewer can do the math in their head before applying it to the real system.",
+  "When comparing two outputs in a tutorial, show them side-by-side for intuitive visual confirmation first, then introduce the exact formula and rule-of-thumb threshold for automated testing."
+ ],
+ "weaknesses": [
+  "Viewers listening without looking at the screen will miss the actual formulas (centered difference and relative norm error) and the chosen value of epsilon, because the script only describes them conceptually.",
+  "The jump from perturbing a single scalar x to perturbing 9 weights in a matrix skips over how indexing works in code, relying heavily on the visual or companion notebook."
+ ],
+ "key_lines": [
+  "This is the most nefarious kind of error when building complex systems.",
+  "The definition of the derivative is really a glorified slope formula.",
+  "If the numbers match, we’re in business!"
+ ]
+}

@@ -1,0 +1,1758 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.240 --> 00:00:03.510
+- [Derek] There are
+robots the size of bees,
+
+00:00:03.510 --> 00:00:05.790
+others that can jump on water,
+
+00:00:05.790 --> 00:00:07.200
+and some that are powered
+
+00:00:07.200 --> 00:00:10.503
+by tiny combustion engines
+the size of a penny.
+
+00:00:11.370 --> 00:00:13.860
+One day they could work in swarms,
+
+00:00:13.860 --> 00:00:17.253
+they could save your
+life, or even spy on you.
+
+00:00:18.540 --> 00:00:21.533
+We got access to the best micro
+robotics labs in the world.
+
+00:00:21.533 --> 00:00:22.950
+- Whoo, that flipped.
+
+00:00:22.950 --> 00:00:25.200
+- [Derek] To learn
+how these robots work
+
+00:00:25.200 --> 00:00:27.810
+and what are they for.
+
+00:00:27.810 --> 00:00:30.660
+This video is sponsored by Onshape.
+
+00:00:30.660 --> 00:00:33.720
+This is a tiny yellow submarine.
+
+00:00:33.720 --> 00:00:35.160
+Under water, it can move around
+
+00:00:35.160 --> 00:00:38.643
+by flapping these miniature
+wings nine times per second,
+
+00:00:39.900 --> 00:00:41.580
+but you can use those same wings
+
+00:00:41.580 --> 00:00:43.710
+when the submarine is out of the water,
+
+00:00:43.710 --> 00:00:47.430
+only now you have to flap
+them 250 times a second
+
+00:00:47.430 --> 00:00:48.930
+to make it fly.
+
+00:00:48.930 --> 00:00:50.760
+So, this robot can do both.
+
+00:00:50.760 --> 00:00:53.070
+It can fly and swim,
+
+00:00:53.070 --> 00:00:55.710
+but since it weighs only 175 milligrams,
+
+00:00:55.710 --> 00:00:57.510
+about the mass of two Cheerios,
+
+00:00:57.510 --> 00:01:00.330
+surface tension is a problem.
+
+00:01:00.330 --> 00:01:03.330
+- That's a consequence of
+physics at a smaller scale.
+
+00:01:03.330 --> 00:01:04.770
+The surface tension is like a wall
+
+00:01:04.770 --> 00:01:07.440
+that blocks the transition process.
+
+00:01:07.440 --> 00:01:09.120
+- This happens because water molecules
+
+00:01:09.120 --> 00:01:10.290
+are slightly polar.
+
+00:01:10.290 --> 00:01:13.320
+Groups of these molecules
+pull in all directions,
+
+00:01:13.320 --> 00:01:15.750
+but at the surface there's no water above,
+
+00:01:15.750 --> 00:01:18.840
+so the pull is only
+sideways and downwards.
+
+00:01:18.840 --> 00:01:21.330
+This imbalance creates
+strong, cohesive forces
+
+00:01:21.330 --> 00:01:24.600
+that compress the surface
+into a tightly packed layer,
+
+00:01:24.600 --> 00:01:26.253
+making it difficult to break.
+
+00:01:27.180 --> 00:01:28.350
+This is the same effect
+
+00:01:28.350 --> 00:01:29.940
+that lets water striders walk
+
+00:01:29.940 --> 00:01:31.893
+on the surfaces of ponds and lakes.
+
+00:01:33.030 --> 00:01:36.270
+This other robot weighs only 68 milligrams
+
+00:01:36.270 --> 00:01:39.600
+and by using a spring mechanism
+that mimics a flea's leg,
+
+00:01:39.600 --> 00:01:42.660
+it can jump without breaking
+the water's surface,
+
+00:01:42.660 --> 00:01:44.282
+just like a water strider.
+
+00:01:44.282 --> 00:01:46.470
+(upbeat music)
+(water bubbles)
+
+00:01:46.470 --> 00:01:49.315
+It's like there's solid ground below.
+
+00:01:49.315 --> 00:01:51.450
+(water bubbles)
+
+00:01:51.450 --> 00:01:54.360
+Now that's great if you wanna
+stay on top of the water,
+
+00:01:54.360 --> 00:01:56.400
+but this barrier can also be a problem
+
+00:01:56.400 --> 00:01:58.443
+if you want to go underwater.
+
+00:02:00.030 --> 00:02:01.470
+To escape this trap,
+
+00:02:01.470 --> 00:02:05.220
+the submarine splits water
+into hydrogen and oxygen
+
+00:02:05.220 --> 00:02:08.580
+and then stores these gases
+in a buoyancy chamber.
+
+00:02:08.580 --> 00:02:11.730
+It does this because the
+wings are super fragile.
+
+00:02:11.730 --> 00:02:13.800
+If they started flapping while the robot
+
+00:02:13.800 --> 00:02:17.730
+was still trapped under water,
+they would break right off.
+
+00:02:17.730 --> 00:02:21.150
+So, the buoyancy from the gas
+helps bring the fragile parts
+
+00:02:21.150 --> 00:02:23.373
+of the robot out of the water,
+
+00:02:24.210 --> 00:02:25.680
+but the robot is still stuck
+
+00:02:25.680 --> 00:02:28.470
+in that top layer of surface tension.
+
+00:02:28.470 --> 00:02:32.520
+So, a sparker inside the
+chamber ignites the gas,
+
+00:02:32.520 --> 00:02:34.740
+and the explosion breaks
+the surface tension
+
+00:02:34.740 --> 00:02:37.833
+and shoots the robot 30
+centimeters into the air.
+
+00:02:39.150 --> 00:02:42.303
+And once it's free, this robot can fly.
+
+00:02:44.220 --> 00:02:45.810
+This robot found a different way
+
+00:02:45.810 --> 00:02:47.430
+to break through the surface tension.
+
+00:02:47.430 --> 00:02:50.700
+It uses these large water
+repellent copper pads on its feet
+
+00:02:50.700 --> 00:02:52.023
+to walk on the water,
+
+00:02:53.070 --> 00:02:55.140
+but when it needs to dive beneath,
+
+00:02:55.140 --> 00:02:57.750
+it applies 600 volts to those pads,
+
+00:02:57.750 --> 00:02:59.340
+which creates a positive charge
+
+00:02:59.340 --> 00:03:01.020
+that attracts water molecules to it
+
+00:03:01.020 --> 00:03:03.240
+and breaks the hydrophobic barrier,
+
+00:03:03.240 --> 00:03:05.674
+and that allows it to sink on command.
+
+00:03:05.674 --> 00:03:08.490
+(gentle music)
+(water gurgling)
+
+00:03:08.490 --> 00:03:11.403
+Then, once submerged,
+it can walk underwater.
+
+00:03:13.260 --> 00:03:17.160
+Both of these robots were
+made by Dr. Kevin Chen at MIT.
+
+00:03:17.160 --> 00:03:18.570
+- We're looking at the flight room,
+
+00:03:18.570 --> 00:03:21.450
+and this is where we do all
+of our flight experiment.
+
+00:03:21.450 --> 00:03:24.273
+As you can see, it has
+motion capture cameras.
+
+00:03:25.350 --> 00:03:26.183
+- [Derek] This lab
+
+00:03:26.183 --> 00:03:27.420
+is one of the only places in the world
+
+00:03:27.420 --> 00:03:29.520
+where robots this small attempt flight.
+
+00:03:29.520 --> 00:03:31.680
+- [Henry] Okay, so because
+this robot's so small,
+
+00:03:31.680 --> 00:03:33.000
+it is such low inertia, right?
+
+00:03:33.000 --> 00:03:34.650
+So, you're saying that
+it could flip faster
+
+00:03:34.650 --> 00:03:36.120
+than any other drone in the world?
+
+00:03:36.120 --> 00:03:38.820
+- Beyond 7,000 degrees per second.
+
+00:03:38.820 --> 00:03:40.800
+I mean, you can actually hit the button.
+
+00:03:40.800 --> 00:03:42.060
+- You'd let me hit the button?
+
+00:03:42.060 --> 00:03:43.020
+Yeah, I'd love to.
+
+00:03:43.020 --> 00:03:44.100
+- Ready?
+- Yep.
+
+00:03:44.100 --> 00:03:46.349
+- Okay.
+- Three, two, one.
+
+00:03:46.349 --> 00:03:48.188
+(robot buzzing)
+(triumphant music)
+
+00:03:48.188 --> 00:03:50.259
+(group cheering)
+
+00:03:50.259 --> 00:03:52.293
+(defeated music)
+(robot buzzing)
+
+00:03:52.293 --> 00:03:53.280
+- We know who's fault it is.
+
+00:03:53.280 --> 00:03:55.770
+(group laughing)
+
+00:03:55.770 --> 00:03:58.020
+- [Derek] Getting these
+robots flying is tough.
+
+00:03:58.020 --> 00:04:00.060
+I mean, they're the size of bees,
+
+00:04:00.060 --> 00:04:03.360
+so the internal mechanisms
+have to be even smaller,
+
+00:04:03.360 --> 00:04:05.190
+like the parts of a watch.
+
+00:04:05.190 --> 00:04:06.480
+- Yep.
+(wing buzzes)
+
+00:04:06.480 --> 00:04:07.313
+- You got that?
+
+00:04:07.313 --> 00:04:08.340
+- [Derek] Components
+have to be precise
+
+00:04:08.340 --> 00:04:10.080
+to within five microns.
+
+00:04:10.080 --> 00:04:13.260
+That's a 10th the width of a human hair.
+
+00:04:13.260 --> 00:04:14.093
+- In the summer,
+
+00:04:14.093 --> 00:04:17.010
+we have those very big
+flies zipping by in the lab,
+
+00:04:17.010 --> 00:04:18.637
+and I was making the statement of,
+
+00:04:18.637 --> 00:04:20.047
+"Oh, they're just showing off."
+
+00:04:20.047 --> 00:04:21.780
+(group laughing)
+
+00:04:21.780 --> 00:04:23.310
+- [Henry] Take two.
+
+00:04:23.310 --> 00:04:24.838
+- Three, two, one.
+
+00:04:24.838 --> 00:04:27.057
+(robot buzzes)
+
+00:04:27.057 --> 00:04:28.450
+- Whoo!
+
+00:04:28.450 --> 00:04:31.559
+(gentle music)
+
+00:04:31.559 --> 00:04:33.644
+- That flipped.
+- There we go.
+
+00:04:33.644 --> 00:04:36.394
+(group clapping)
+
+00:04:40.730 --> 00:04:43.410
+- So these bots fly but not like birds.
+
+00:04:43.410 --> 00:04:45.270
+I mean, they don't soar.
+
+00:04:45.270 --> 00:04:47.970
+Instead, they have to use
+a whole lot more energy,
+
+00:04:47.970 --> 00:04:51.600
+flapping their wings
+hundreds of times per second.
+
+00:04:51.600 --> 00:04:53.730
+So why do they do that?
+
+00:04:53.730 --> 00:04:57.750
+Well, it comes down to
+this scale phenomenon.
+
+00:04:57.750 --> 00:05:00.630
+Larger objects typically
+have less surface area
+
+00:05:00.630 --> 00:05:02.610
+relative to their volume,
+
+00:05:02.610 --> 00:05:03.660
+and that's important.
+
+00:05:04.590 --> 00:05:07.470
+Let's just approximate a flyer by a cube.
+
+00:05:07.470 --> 00:05:10.650
+Let's say it's 10 centimeters on a side.
+
+00:05:10.650 --> 00:05:14.070
+Well then that would have
+a volume of 10 by 10 by 10,
+
+00:05:14.070 --> 00:05:16.080
+or a thousand cubic centimeters,
+
+00:05:16.080 --> 00:05:19.740
+and it would have an area
+of 10 by 10 by six sides,
+
+00:05:19.740 --> 00:05:21.990
+600 square centimeters.
+
+00:05:21.990 --> 00:05:26.220
+So the surface area to volume
+ratio would be 0.6 to one.
+
+00:05:26.220 --> 00:05:28.470
+But now imagine we have
+a much smaller flyer
+
+00:05:28.470 --> 00:05:31.920
+that is just one cubic
+centimeter in volume.
+
+00:05:31.920 --> 00:05:36.390
+Well, its surface area is going
+to be one by one times six.
+
+00:05:36.390 --> 00:05:38.610
+That is six square centimeters.
+
+00:05:38.610 --> 00:05:41.880
+So that's gonna be 10
+times the surface area
+
+00:05:41.880 --> 00:05:42.713
+to volume ratio.
+
+00:05:42.713 --> 00:05:44.310
+It's gonna have a surface
+area to volume ratio
+
+00:05:44.310 --> 00:05:46.140
+of six to one.
+
+00:05:46.140 --> 00:05:48.090
+Now why is that so important?
+
+00:05:48.090 --> 00:05:51.150
+Well, it's because drag
+depends on surface area.
+
+00:05:51.150 --> 00:05:53.820
+So if you have more surface area to volume,
+
+00:05:53.820 --> 00:05:56.130
+well you're gonna have a lot more drag,
+
+00:05:56.130 --> 00:05:58.740
+and also, at that small scale,
+
+00:05:58.740 --> 00:06:01.560
+you'll be much lighter
+relative to that drag.
+
+00:06:01.560 --> 00:06:03.300
+So you're not gonna have as much inertia,
+
+00:06:03.300 --> 00:06:06.600
+so you'll get pushed
+around more by the air,
+
+00:06:06.600 --> 00:06:09.510
+so you can't just soar
+through it like a bird.
+
+00:06:09.510 --> 00:06:10.590
+And that's why bees
+
+00:06:10.590 --> 00:06:13.173
+and other insects flap their wings a lot.
+
+00:06:14.520 --> 00:06:17.190
+What they're doing is
+generating swirls of air
+
+00:06:17.190 --> 00:06:18.810
+above the top of the wing,
+
+00:06:18.810 --> 00:06:22.290
+and those vortices create
+low-pressure zones.
+
+00:06:22.290 --> 00:06:24.510
+When combined with the high
+pressure below the wing,
+
+00:06:24.510 --> 00:06:26.670
+that is what generates lift.
+
+00:06:26.670 --> 00:06:29.910
+So they're pushed up into
+that low pressure region
+
+00:06:29.910 --> 00:06:32.373
+by flapping their wings back and forth.
+
+00:06:35.550 --> 00:06:38.948
+This robot was inspired by
+seeds from a maple tree.
+
+00:06:38.948 --> 00:06:40.710
+(gentle music)
+
+00:06:40.710 --> 00:06:43.590
+Their unique shape creates
+the same swirling vortices
+
+00:06:43.590 --> 00:06:45.603
+above the seed's leading edge,
+
+00:06:47.130 --> 00:06:48.060
+and as they fall,
+
+00:06:48.060 --> 00:06:51.243
+they spin and generate
+surprisingly high lift.
+
+00:06:52.440 --> 00:06:55.320
+These seeds are still just falling,
+
+00:06:55.320 --> 00:06:58.140
+but if you add miniature electric rotors
+
+00:06:58.140 --> 00:07:00.690
+to the ends of each wingtip on this robot,
+
+00:07:00.690 --> 00:07:03.475
+then it can generate enough lift to fly.
+
+00:07:03.475 --> 00:07:08.475
+(gentle music)
+(robot whirring)
+
+00:07:08.850 --> 00:07:12.450
+But this robot isn't quite insect scale.
+
+00:07:12.450 --> 00:07:15.720
+It actually weighs about 50
+times more than the RoboBees
+
+00:07:15.720 --> 00:07:17.220
+in Kevin's lab.
+
+00:07:17.220 --> 00:07:19.350
+So to power something that small,
+
+00:07:19.350 --> 00:07:21.810
+you can't just use electric motors.
+
+00:07:21.810 --> 00:07:24.870
+I mean, the magnets and coils
+don't scale down effectively
+
+00:07:24.870 --> 00:07:26.673
+to such a small size.
+
+00:07:27.801 --> 00:07:29.190
+(gentle music)
+
+00:07:29.190 --> 00:07:31.230
+So to power the first RoboBees,
+
+00:07:31.230 --> 00:07:33.720
+they had wings driven by special crystals
+
+00:07:33.720 --> 00:07:36.630
+called piezoelectric crystals.
+
+00:07:36.630 --> 00:07:38.790
+By applying a voltage across the crystal,
+
+00:07:38.790 --> 00:07:40.500
+they contract slightly,
+
+00:07:40.500 --> 00:07:42.690
+but only around 0.1%,
+
+00:07:42.690 --> 00:07:45.753
+not nearly enough of a
+deflection to make a robot fly.
+
+00:07:46.650 --> 00:07:48.780
+So roboticists designed a chassis
+
+00:07:48.780 --> 00:07:52.500
+that mechanically amplifies
+the motion 30 times.
+
+00:07:52.500 --> 00:07:53.970
+If you then turn the voltage on
+
+00:07:53.970 --> 00:07:56.250
+and off 120 times per second,
+
+00:07:56.250 --> 00:07:59.073
+the RoboBee flaps its wings and flies.
+
+00:08:01.860 --> 00:08:04.890
+But there is a downside
+to piezoelectric crystals,
+
+00:08:04.890 --> 00:08:06.840
+which is, they're fragile.
+
+00:08:06.840 --> 00:08:10.650
+Even a small impact to the
+wings and the crystal cracks,
+
+00:08:10.650 --> 00:08:12.960
+and the RoboBee stops working.
+
+00:08:12.960 --> 00:08:17.190
+So at MIT, they are building
+their RoboBees differently.
+
+00:08:17.190 --> 00:08:20.280
+- They're so confident that
+it will survive being dropped
+
+00:08:20.280 --> 00:08:22.590
+that they're gonna let me
+throw it off of a building.
+
+00:08:22.590 --> 00:08:25.105
+So, I mean, here we go.
+
+00:08:25.105 --> 00:08:27.458
+(robot dings)
+
+00:08:27.458 --> 00:08:29.584
+(laughing)
+Okay, we gotta go see it. Come on.
+
+00:08:29.584 --> 00:08:34.584
+(gentle music)
+(henry laughs)
+
+00:08:34.650 --> 00:08:35.850
+I mean, it looks pretty good.
+
+00:08:35.850 --> 00:08:37.350
+This is amazing.
+
+00:08:37.350 --> 00:08:40.950
+Like how does this thing
+survive? I have no idea.
+
+00:08:40.950 --> 00:08:43.470
+- [Derek] Well, these
+robots have a secret ingredient.
+
+00:08:43.470 --> 00:08:45.150
+- So put into scale.
+- Okay.
+
+00:08:45.150 --> 00:08:46.320
+- Zero it.
+
+00:08:46.320 --> 00:08:48.570
+- [Derek] Instead of using
+piezos to drive the wings,
+
+00:08:48.570 --> 00:08:50.940
+these bees use soft polymers.
+
+00:08:50.940 --> 00:08:53.190
+They effectively work like tiny muscles.
+
+00:08:53.190 --> 00:08:55.050
+- Just drop it here.
+
+00:08:55.050 --> 00:08:56.250
+- [Derek] They take a polymer
+
+00:08:56.250 --> 00:08:59.310
+and they coat each side
+with carbon nanotubes
+
+00:08:59.310 --> 00:09:02.670
+that creates two effective
+conducting plates.
+
+00:09:02.670 --> 00:09:05.250
+So if you apply opposite
+charges to these plates,
+
+00:09:05.250 --> 00:09:08.940
+that pulls them together,
+stretching out the polymer.
+
+00:09:08.940 --> 00:09:12.690
+But if like charges are applied
+to both plates, they repel,
+
+00:09:12.690 --> 00:09:15.270
+and so the polymer shrinks
+
+00:09:15.270 --> 00:09:17.850
+and if we roll up layers
+like this into a tube,
+
+00:09:17.850 --> 00:09:20.370
+we can amplify the force they generate.
+
+00:09:20.370 --> 00:09:24.450
+It stretches up to 25% of its length.
+
+00:09:24.450 --> 00:09:27.300
+By cycling the voltage
+hundreds of times per second,
+
+00:09:27.300 --> 00:09:30.123
+these muscles drive the RoboBees wings.
+
+00:09:32.850 --> 00:09:35.280
+- When you shrink down to smaller scale,
+
+00:09:35.280 --> 00:09:37.440
+your fly wing frequency goes up higher.
+
+00:09:37.440 --> 00:09:39.390
+So we are at the 400 hertz range.
+
+00:09:39.390 --> 00:09:41.790
+- Which is right in between
+a honeybee and a mosquito.
+
+00:09:41.790 --> 00:09:44.490
+- Yes.
+(group laughs)
+
+00:09:44.490 --> 00:09:46.320
+- [Derek] This flexible
+muscle can take bumps
+
+00:09:46.320 --> 00:09:48.240
+and scrapes and keep working,
+
+00:09:48.240 --> 00:09:50.430
+but if it's pierced by a needle,
+
+00:09:50.430 --> 00:09:53.250
+the carbon nanotubes get pulled in
+
+00:09:53.250 --> 00:09:54.750
+and then the plates touch,
+
+00:09:54.750 --> 00:09:57.990
+causing a short circuit that
+renders the muscle useless.
+
+00:09:57.990 --> 00:10:00.870
+But the scientists have even
+found a way around this.
+
+00:10:00.870 --> 00:10:02.850
+When high current is cycled,
+
+00:10:02.850 --> 00:10:05.730
+the carbon nanotubes that
+are touching burn off
+
+00:10:05.730 --> 00:10:08.370
+and so the muscle self-heals.
+
+00:10:08.370 --> 00:10:10.350
+Kevin and his team even invented a process
+
+00:10:10.350 --> 00:10:13.350
+to perform laser surgery on the robot.
+
+00:10:13.350 --> 00:10:15.240
+- You're creating smaller defect
+
+00:10:15.240 --> 00:10:17.070
+around a very, very big defect
+
+00:10:17.070 --> 00:10:19.020
+and then by isolating the small defect,
+
+00:10:19.020 --> 00:10:21.480
+you're using the small defect
+to isolate the big defect.
+
+00:10:21.480 --> 00:10:22.560
+So that was what we call
+
+00:10:22.560 --> 00:10:25.770
+the laser-assisted clearing process.
+
+00:10:25.770 --> 00:10:28.590
+- One robot was really
+tested to its limits.
+
+00:10:28.590 --> 00:10:31.470
+Its artificial muscle was
+pierced by cactus needles
+
+00:10:31.470 --> 00:10:33.270
+and hit by a laser beam
+(laser sizzling)
+
+00:10:33.270 --> 00:10:35.463
+and it could still fly,
+
+00:10:36.630 --> 00:10:39.060
+but these muscles are energy intensive
+
+00:10:39.060 --> 00:10:41.910
+and for robots at this scale
+that have to be so light,
+
+00:10:41.910 --> 00:10:44.700
+there's no room for extra batteries.
+
+00:10:44.700 --> 00:10:48.240
+Luckily, there is another
+way to get around.
+
+00:10:48.240 --> 00:10:49.620
+- [Henry] That's a jumping, flying robot.
+
+00:10:49.620 --> 00:10:50.528
+- [Kevin] Yeah.
+
+00:10:50.528 --> 00:10:51.570
+(upbeat music)
+
+00:10:51.570 --> 00:10:54.810
+- [Derek] This RoboBee
+conserves energy by hopping.
+
+00:10:54.810 --> 00:10:56.580
+This tech was used on another drone
+
+00:10:56.580 --> 00:10:59.010
+at the City University of Hong Kong.
+
+00:10:59.010 --> 00:11:01.650
+Normally this drone can
+only fly continuously
+
+00:11:01.650 --> 00:11:03.540
+for 6.3 minutes,
+
+00:11:03.540 --> 00:11:05.400
+but with the hopping attachment,
+
+00:11:05.400 --> 00:11:07.860
+it can keep moving for 50 minutes,
+
+00:11:07.860 --> 00:11:09.191
+nearly 10 times longer.
+
+00:11:09.191 --> 00:11:11.400
+(RoboBee buzzing)
+
+00:11:11.400 --> 00:11:13.650
+Scientists believe this
+could be even more effective
+
+00:11:13.650 --> 00:11:17.190
+in low-gravity, low-air
+resistance environments like Mars.
+
+00:11:17.190 --> 00:11:20.793
+So it would be perfect for
+an ingenuity version 2.0.
+
+00:11:21.990 --> 00:11:24.838
+But microrobots are
+already being used today.
+
+00:11:24.838 --> 00:11:27.180
+(gentle music)
+(airplane whooshing)
+
+00:11:27.180 --> 00:11:30.480
+Every day planes complete
+hundreds of thousands of flights
+
+00:11:30.480 --> 00:11:33.510
+and most of them have
+multiple turbine engines.
+
+00:11:33.510 --> 00:11:36.060
+Now a crack in a turbine
+can be catastrophic,
+
+00:11:36.060 --> 00:11:39.300
+so manufacturers inspect
+them every 3000 flight cycles
+
+00:11:39.300 --> 00:11:41.340
+or 180 days,
+
+00:11:41.340 --> 00:11:44.130
+but inspections cost tens
+of thousands of dollars
+
+00:11:44.130 --> 00:11:46.500
+and can take a whole day.
+
+00:11:46.500 --> 00:11:49.380
+That's where this cockroach-inspired
+robot from earlier,
+
+00:11:49.380 --> 00:11:50.880
+HAMR, comes in.
+
+00:11:50.880 --> 00:11:52.470
+It's incredibly fast,
+
+00:11:52.470 --> 00:11:55.530
+it can run 10.5 body lengths per second.
+
+00:11:55.530 --> 00:11:57.120
+Speaking in relative terms,
+
+00:11:57.120 --> 00:12:00.450
+that's faster than a
+horse, and it's versatile.
+
+00:12:00.450 --> 00:12:03.300
+Its special foot pads can apply a voltage
+
+00:12:03.300 --> 00:12:05.370
+to polarized metal surfaces,
+
+00:12:05.370 --> 00:12:08.310
+creating an opposite
+charge underneath its feet
+
+00:12:08.310 --> 00:12:11.010
+and that's how it's able
+to stick to metal surfaces,
+
+00:12:11.010 --> 00:12:13.560
+similar to a balloon sticking to a wall
+
+00:12:13.560 --> 00:12:15.660
+after you rub it on your hair.
+
+00:12:15.660 --> 00:12:17.880
+Rolls-Royce and Harvard
+are working to put HAMR
+
+00:12:17.880 --> 00:12:21.030
+inside of engines to
+inspect for turbine cracks
+
+00:12:21.030 --> 00:12:22.650
+even upside down.
+
+00:12:22.650 --> 00:12:24.660
+And since its mass is so small,
+
+00:12:24.660 --> 00:12:28.320
+adhesion forces are much
+stronger relative to its weight.
+
+00:12:28.320 --> 00:12:31.740
+So HAMR can get into some tight spaces
+
+00:12:31.740 --> 00:12:34.577
+and that can be pretty useful.
+
+00:12:34.577 --> 00:12:35.880
+(sirens wailing)
+One of the first times
+
+00:12:35.880 --> 00:12:38.610
+that robots were deployed
+in an emergency situation
+
+00:12:38.610 --> 00:12:42.570
+was during the 9/11 search
+for survivors at Ground Zero.
+
+00:12:42.570 --> 00:12:45.600
+Unfortunately, they didn't
+turn out to be that helpful.
+
+00:12:45.600 --> 00:12:49.560
+They were big and expensive
+and they'd get stuck.
+
+00:12:49.560 --> 00:12:52.950
+Three different types inspected
+eight sections of rubble,
+
+00:12:52.950 --> 00:12:55.350
+but none found survivors.
+
+00:12:55.350 --> 00:12:57.060
+So an ideal rescue robot
+
+00:12:57.060 --> 00:12:58.980
+should be able to navigate tight spaces,
+
+00:12:58.980 --> 00:13:00.990
+withstand damage and debris,
+
+00:13:00.990 --> 00:13:02.880
+operate across varied environments,
+
+00:13:02.880 --> 00:13:06.540
+and be inexpensive enough
+to be replaced if destroyed.
+
+00:13:06.540 --> 00:13:08.460
+- The material cost is actually quite low
+
+00:13:08.460 --> 00:13:10.237
+for making the robot.
+
+00:13:10.237 --> 00:13:12.240
+The human labor is high,
+
+00:13:12.240 --> 00:13:13.950
+but in terms of the material, right,
+
+00:13:13.950 --> 00:13:15.330
+couple of dollars per robot,
+
+00:13:15.330 --> 00:13:16.163
+but it's really not that much.
+
+00:13:16.163 --> 00:13:17.760
+- Really?
+- Yes.
+
+00:13:17.760 --> 00:13:20.280
+- So the idea is to deploy swarms
+
+00:13:20.280 --> 00:13:22.080
+of insect-sized microrobots
+
+00:13:22.080 --> 00:13:24.702
+to search for survivors in disaster zones.
+
+00:13:24.702 --> 00:13:29.702
+(dramatic music)
+(siren wailing)
+
+00:13:29.790 --> 00:13:31.740
+But I understand when I say swarm,
+
+00:13:31.740 --> 00:13:33.630
+you might get a little worried.
+
+00:13:33.630 --> 00:13:35.970
+I mean, swarms of miniature killer robots
+
+00:13:35.970 --> 00:13:39.480
+are straight out of dystopian sci-fi.
+
+00:13:39.480 --> 00:13:41.100
+Think the hunter-seeker from "Dune"
+
+00:13:41.100 --> 00:13:43.800
+or the killer robot bees
+from "Black Mirror."
+
+00:13:43.800 --> 00:13:44.633
+- You might be familiar
+
+00:13:44.633 --> 00:13:46.890
+with that like famous
+"Black Mirror" TV episode
+
+00:13:46.890 --> 00:13:47.861
+where all like the bees.
+
+00:13:47.861 --> 00:13:48.694
+- Yeah, yeah.
+- Yeah.
+
+00:13:48.694 --> 00:13:49.527
+When that came out,
+
+00:13:49.527 --> 00:13:51.480
+everybody that I had ever
+met in my entire life
+
+00:13:51.480 --> 00:13:53.197
+sent me a text message and was like,
+
+00:13:53.197 --> 00:13:54.537
+"Hey bro, you seen this?"
+
+00:13:56.160 --> 00:13:58.620
+- [Derek] But this
+idea isn't so farfetched.
+
+00:13:58.620 --> 00:14:01.650
+In the early 2000s, bees were dying off.
+
+00:14:01.650 --> 00:14:03.840
+- It's called
+colony collapse disorder.
+
+00:14:03.840 --> 00:14:05.190
+- Congress is holding hearings,
+
+00:14:05.190 --> 00:14:06.870
+even the Vice President has been briefed.
+
+00:14:06.870 --> 00:14:08.520
+- In fact, the whole
+RoboBee project started
+
+00:14:08.520 --> 00:14:11.100
+with the goal of replacing the bees.
+
+00:14:11.100 --> 00:14:14.160
+Thankfully that idea didn't last long.
+
+00:14:14.160 --> 00:14:16.440
+- Bees can do much better jobs
+
+00:14:16.440 --> 00:14:20.103
+in terms of pollination than
+those robots much more cheaply.
+
+00:14:21.090 --> 00:14:21.923
+To pollinate,
+
+00:14:21.923 --> 00:14:26.310
+you need a huge colony of
+bees to do those effectively.
+
+00:14:26.310 --> 00:14:28.680
+Also, from an environmental
+protection perspective,
+
+00:14:28.680 --> 00:14:29.910
+I think it doesn't make sense
+
+00:14:29.910 --> 00:14:33.030
+to replace bees with robotics bees
+
+00:14:33.030 --> 00:14:35.580
+from a cost-effective perspective
+
+00:14:35.580 --> 00:14:37.607
+and also from the
+perspective of, you know,
+
+00:14:37.607 --> 00:14:39.480
+if you have so much money,
+
+00:14:39.480 --> 00:14:42.240
+why you making those bees
+than protecting the real bees.
+
+00:14:42.240 --> 00:14:44.130
+- Okay, so they won't replace the bees,
+
+00:14:44.130 --> 00:14:46.200
+but I can still easily imagine a world
+
+00:14:46.200 --> 00:14:47.430
+where these same robots
+
+00:14:47.430 --> 00:14:49.950
+that are supposed to help in a disaster
+
+00:14:49.950 --> 00:14:52.289
+are secretly being used to spy on me.
+
+00:14:52.289 --> 00:14:54.780
+(tense music)
+(robot buzzing)
+
+00:14:54.780 --> 00:14:59.066
+I mean, it's a bug that would
+literally look like a bug.
+
+00:14:59.066 --> 00:15:00.990
+(shower water dripping)
+That's terrifying.
+
+00:15:00.990 --> 00:15:02.160
+- Is there any fear from you
+
+00:15:02.160 --> 00:15:05.280
+about what they could be
+used for, like ethically?
+
+00:15:05.280 --> 00:15:07.470
+- We really focus on
+the fundamental science
+
+00:15:07.470 --> 00:15:09.480
+and solving the fun technical problems.
+
+00:15:09.480 --> 00:15:11.880
+And as a society in general,
+
+00:15:11.880 --> 00:15:14.280
+we all should think about collectively
+
+00:15:14.280 --> 00:15:17.760
+how to prevent those new
+technology from doing harm.
+
+00:15:17.760 --> 00:15:20.130
+- But we're getting a
+bit ahead of ourselves.
+
+00:15:20.130 --> 00:15:21.990
+I mean, most of the robots we've seen
+
+00:15:21.990 --> 00:15:23.760
+aren't able to spy on us.
+
+00:15:23.760 --> 00:15:26.790
+In fact, they're not
+even fully autonomous.
+
+00:15:26.790 --> 00:15:30.600
+- We have offboard sensing
+from those cameras,
+
+00:15:30.600 --> 00:15:32.640
+you have offboard power from those,
+
+00:15:32.640 --> 00:15:34.140
+and offboard computation.
+
+00:15:34.140 --> 00:15:36.900
+What you see today is
+everything is offboard.
+
+00:15:36.900 --> 00:15:38.070
+But hopefully in five years,
+
+00:15:38.070 --> 00:15:39.960
+then we can combine both sensing autonomy
+
+00:15:39.960 --> 00:15:40.830
+and power autonomy,
+
+00:15:40.830 --> 00:15:41.702
+and that's the longer-term goal.
+
+00:15:41.702 --> 00:15:42.600
+- That's awesome.
+
+00:15:42.600 --> 00:15:45.660
+- Harvard's RoboBee has
+managed short bursts
+
+00:15:45.660 --> 00:15:47.910
+of untethered autonomous flight.
+
+00:15:47.910 --> 00:15:50.640
+So it's fair to say we aren't that far off
+
+00:15:50.640 --> 00:15:54.300
+from robot insects
+operating freely around us.
+
+00:15:54.300 --> 00:15:55.650
+Still, there is a limit
+
+00:15:55.650 --> 00:15:59.223
+to how far these robots
+can go on just batteries.
+
+00:16:00.750 --> 00:16:02.790
+Batteries need shielding
+to prevent damage,
+
+00:16:02.790 --> 00:16:04.440
+short circuits, and leaks.
+
+00:16:04.440 --> 00:16:06.660
+And the thing is, as
+batteries are scaled down,
+
+00:16:06.660 --> 00:16:09.390
+this shielding has to stay
+about the same thickness.
+
+00:16:09.390 --> 00:16:11.250
+So that means smaller batteries
+
+00:16:11.250 --> 00:16:13.233
+become increasingly inefficient.
+
+00:16:14.190 --> 00:16:16.380
+And that's ignoring that
+the energy-to-weight ratio
+
+00:16:16.380 --> 00:16:18.390
+of batteries is just fundamentally lower
+
+00:16:18.390 --> 00:16:19.953
+than that of chemical fuels.
+
+00:16:21.540 --> 00:16:25.170
+At the insect scale,
+every milligram matters.
+
+00:16:25.170 --> 00:16:27.660
+- We just said, like let's
+just sail past all of that
+
+00:16:27.660 --> 00:16:30.990
+and just use a video game cheat code
+
+00:16:30.990 --> 00:16:32.250
+and just power our robot
+
+00:16:32.250 --> 00:16:34.800
+with the smallest explosions possible
+
+00:16:34.800 --> 00:16:38.340
+and put two tiny internal
+combustion engines on board it,
+
+00:16:38.340 --> 00:16:40.213
+and it works.
+
+00:16:40.213 --> 00:16:41.490
+(upbeat music)
+(robot tapping)
+
+00:16:41.490 --> 00:16:42.930
+And it sounds like a combustion engine,
+
+00:16:42.930 --> 00:16:44.851
+which is probably my favorite part of it.
+
+00:16:44.851 --> 00:16:47.670
+(robot tapping)
+
+00:16:47.670 --> 00:16:49.380
+- [Derek] Cameron's
+penny-sized engine runs
+
+00:16:49.380 --> 00:16:52.500
+on a constant stream
+of methane and oxygen.
+
+00:16:52.500 --> 00:16:56.370
+This is fed into a chamber
+where it's ignited by a spark
+
+00:16:56.370 --> 00:16:59.730
+and so it combusts,
+releasing a burst of energy.
+
+00:16:59.730 --> 00:17:01.500
+The hot gases rapidly expand,
+
+00:17:01.500 --> 00:17:03.630
+pushing against a
+flexible polymer membrane
+
+00:17:03.630 --> 00:17:04.893
+that acts like a piston.
+
+00:17:05.970 --> 00:17:07.860
+- So the membrane moves as the piston
+
+00:17:07.860 --> 00:17:10.380
+and then instead of having
+to, like, have any sort
+
+00:17:10.380 --> 00:17:12.150
+of elaborate system
+that brings it back down
+
+00:17:12.150 --> 00:17:14.520
+because it just naturally is elastic,
+
+00:17:14.520 --> 00:17:16.530
+it sort of has its own restoring force.
+
+00:17:16.530 --> 00:17:19.500
+That was our clever little innovation.
+
+00:17:19.500 --> 00:17:21.150
+- As the membrane shrinks back,
+
+00:17:21.150 --> 00:17:24.832
+it vents the exhaust gases,
+allowing the cycle to repeat.
+
+00:17:24.832 --> 00:17:25.665
+(mechanism tapping)
+
+00:17:25.665 --> 00:17:28.380
+Despite the continuous
+flow of methane and oxygen,
+
+00:17:28.380 --> 00:17:31.080
+the fuel line never catches fire.
+
+00:17:31.080 --> 00:17:33.090
+That's because as explosions get smaller,
+
+00:17:33.090 --> 00:17:36.540
+their volume shrinks much
+faster than their surface area.
+
+00:17:36.540 --> 00:17:38.820
+This causes them to lose heat more quickly
+
+00:17:38.820 --> 00:17:40.230
+to their surroundings.
+
+00:17:40.230 --> 00:17:41.520
+In Cameron's robot,
+
+00:17:41.520 --> 00:17:44.250
+only a small amount of
+gas burns at a time,
+
+00:17:44.250 --> 00:17:46.980
+so heat quickly escapes
+into the fuel line,
+
+00:17:46.980 --> 00:17:48.000
+cooling the gas
+
+00:17:48.000 --> 00:17:51.153
+and stopping the flame from
+traveling back up the line.
+
+00:17:52.170 --> 00:17:54.360
+With just two of these combustion chambers
+
+00:17:54.360 --> 00:17:55.410
+on a little robot,
+
+00:17:55.410 --> 00:17:57.390
+one for the front legs
+and one for the back,
+
+00:17:57.390 --> 00:17:59.850
+Cameron can control its heading.
+
+00:17:59.850 --> 00:18:02.070
+- You can actuate just
+one of the two sides
+
+00:18:02.070 --> 00:18:03.720
+at a given time if you want
+
+00:18:03.720 --> 00:18:05.400
+because both sides are operational.
+
+00:18:05.400 --> 00:18:07.410
+So if we spark in both
+sides, it'll move straight.
+
+00:18:07.410 --> 00:18:09.990
+But if we just do one or
+the other, it'll pivot.
+
+00:18:09.990 --> 00:18:10.823
+- [Derek] And this robot
+
+00:18:10.823 --> 00:18:13.080
+is super powerful for its size.
+
+00:18:13.080 --> 00:18:15.480
+- It weighs 1.6 grams,
+
+00:18:15.480 --> 00:18:18.134
+which is about as much
+as a gummy bear weighs.
+
+00:18:18.134 --> 00:18:19.470
+(robot tapping)
+
+00:18:19.470 --> 00:18:21.480
+It can jump like two feet
+in the air approximately.
+
+00:18:21.480 --> 00:18:23.400
+It can carry 22 times its body weight,
+
+00:18:23.400 --> 00:18:26.730
+which is about what a cockroach
+or a lot of beetles can do.
+
+00:18:26.730 --> 00:18:29.490
+We'll be able to put
+a fuel tank, you know,
+
+00:18:29.490 --> 00:18:32.610
+microelectronics sensors,
+a camera battery,
+
+00:18:32.610 --> 00:18:34.350
+and still have weight left over to go,
+
+00:18:34.350 --> 00:18:36.243
+and this thing will still chug along.
+
+00:18:37.920 --> 00:18:39.670
+That's the future. That's the goal.
+
+00:18:41.730 --> 00:18:43.410
+- Scientists have created robots
+
+00:18:43.410 --> 00:18:45.990
+that can do what some insects do
+
+00:18:45.990 --> 00:18:49.080
+and there are clear
+applications for this work.
+
+00:18:49.080 --> 00:18:52.980
+But for these roboticists,
+these self-labeled misfits,
+
+00:18:52.980 --> 00:18:55.110
+that's not what it's all about.
+
+00:18:55.110 --> 00:18:56.430
+- If it's about application,
+
+00:18:56.430 --> 00:18:57.840
+we should all like make a startup
+
+00:18:57.840 --> 00:18:59.730
+and try to like think about what we can do
+
+00:18:59.730 --> 00:19:01.380
+to make money, right?
+
+00:19:01.380 --> 00:19:03.660
+We think there are nice applications,
+
+00:19:03.660 --> 00:19:06.120
+like inspection and search and rescue,
+
+00:19:06.120 --> 00:19:08.040
+but I would say as a research lab,
+
+00:19:08.040 --> 00:19:10.410
+we are mostly driven by curiosity.
+
+00:19:10.410 --> 00:19:13.983
+I think that's a very
+honest answer. (laughs)
+
+00:19:13.983 --> 00:19:16.950
+(quirky electronic music)
+
+00:19:16.950 --> 00:19:17.783
+- So cool.
+
+00:19:19.380 --> 00:19:20.670
+If you are someone
+
+00:19:20.670 --> 00:19:24.660
+who designs hardware like
+these robots, mini or mighty,
+
+00:19:24.660 --> 00:19:27.570
+you know that you need to
+create a CAD model first
+
+00:19:27.570 --> 00:19:30.540
+so you can prototype and
+bring your ideas to life.
+
+00:19:30.540 --> 00:19:33.210
+But the problem with most
+mainstream CAD software
+
+00:19:33.210 --> 00:19:36.960
+is you need a very powerful
+computer and a mighty budget.
+
+00:19:36.960 --> 00:19:39.900
+That's why we reached out
+to today's sponsor, Onshape.
+
+00:19:39.900 --> 00:19:41.670
+Onshape is a modern CAD
+
+00:19:41.670 --> 00:19:44.070
+and PDM system designed for businesses.
+
+00:19:44.070 --> 00:19:47.490
+And unlike any other
+professional CAD system,
+
+00:19:47.490 --> 00:19:49.680
+Onshape is built entirely in the cloud,
+
+00:19:49.680 --> 00:19:51.930
+powered by Amazon Web Services.
+
+00:19:51.930 --> 00:19:54.960
+That means you don't need
+expensive computer hardware,
+
+00:19:54.960 --> 00:19:58.740
+it never crashes, and
+you never lose your work.
+
+00:19:58.740 --> 00:20:01.500
+It just runs in your
+browser on any system,
+
+00:20:01.500 --> 00:20:05.520
+be it Windows, Mac, Linux,
+or even on your phone.
+
+00:20:05.520 --> 00:20:08.580
+I can actually pull up that
+mini robot model right now
+
+00:20:08.580 --> 00:20:11.730
+and start moving some
+of these things around.
+
+00:20:11.730 --> 00:20:13.380
+It's also built to be collaborative
+
+00:20:13.380 --> 00:20:14.970
+so you can work alongside friends
+
+00:20:14.970 --> 00:20:16.620
+or colleagues like never before
+
+00:20:16.620 --> 00:20:19.500
+on the same design in real time.
+
+00:20:19.500 --> 00:20:22.530
+For businesses, you can
+trial Onshape for six months
+
+00:20:22.530 --> 00:20:25.410
+and for students' hobbyists,
+it's completely free to use.
+
+00:20:25.410 --> 00:20:28.080
+Just head over to onshape.pro/veritasium
+
+00:20:28.080 --> 00:20:30.120
+and sign up to get started today.
+
+00:20:30.120 --> 00:20:31.530
+Onshape also uses tried
+
+00:20:31.530 --> 00:20:33.720
+and tested Git-style
+version control methods
+
+00:20:33.720 --> 00:20:36.180
+from software design so
+you don't have to worry
+
+00:20:36.180 --> 00:20:38.160
+about sending multiple large files around
+
+00:20:38.160 --> 00:20:40.440
+and keeping track of all
+the different iterations.
+
+00:20:40.440 --> 00:20:42.240
+It is all done for you.
+
+00:20:42.240 --> 00:20:44.790
+None of this emailing V2 final final
+
+00:20:44.790 --> 00:20:47.580
+for real this time one nonsense.
+
+00:20:47.580 --> 00:20:49.410
+If you work for a government agency
+
+00:20:49.410 --> 00:20:52.500
+or have contracts with the
+government, I have good news.
+
+00:20:52.500 --> 00:20:54.930
+Onshape now has a plan that enables teams
+
+00:20:54.930 --> 00:20:58.680
+to comply with federal
+regulations like ITAR and EAR,
+
+00:20:58.680 --> 00:21:00.510
+so nothing is holding you back.
+
+00:21:00.510 --> 00:21:03.630
+Go sign up for free at
+onshape.pro/veritasium
+
+00:21:03.630 --> 00:21:06.240
+to get started engineering
+for the future today.
+
+00:21:06.240 --> 00:21:08.580
+I wanna thank Onshape for
+sponsoring this video,
+
+00:21:08.580 --> 00:21:10.953
+and I want to thank you for watching.
+
+00:21:14.400 --> 00:21:15.363
+It's so cool.
+

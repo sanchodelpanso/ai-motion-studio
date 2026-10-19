@@ -1,0 +1,145 @@
+{
+ "id": "pjqRWQ3xwkU",
+ "channel": "how-money-works",
+ "title": "Poor People Are Starting Lots of New Businesses...",
+ "premise": "Record-high new business registrations in the United States are not a sign of economic prosperity, but rather a symptom of financial distress driven by suburban relocation, gig work, and the misclassification of employees as independent contractors.",
+ "central_question": "Why is a record-breaking surge in people starting new businesses actually a bad sign for the economy?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator invokes the classic cultural myth of entrepreneurship as the path to wealth and notes that new business applications have doubled since the pandemic, then immediately flips this positive milestone by claiming it is being driven by poor people and signals economic decay.",
+  "seconds_to_central_question": 42,
+  "why_it_works": "It subverts a universally accepted economic truism—that more entrepreneurship equals a healthier economy—creating immediate cognitive dissonance that demands an explanation."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the cultural ideal of the small business owner and contrasts the post-pandemic surge in business applications with the grim claim that poor people are driving the trend out of desperation.",
+   "technique": "Sets up a familiar patriotic trope ('the American dream') only to immediately undercut it with a cynical thesis, followed by rapid-fire news and political clips to establish real-world relevance."
+  },
+  {
+   "start": "01:14",
+   "role": "intuition",
+   "summary": "Explains why economists normally celebrate new business formation: it signals consumer confidence, requires upfront household savings, creates jobs, and boosts productivity.",
+   "technique": "Steelmans the conventional wisdom first so the subsequent reversal feels weightier and better earned."
+  },
+  {
+   "start": "03:03",
+   "role": "complication",
+   "summary": "Begins answering why the current boom is different by citing academic research showing that new registrations are concentrated in lower-income counties and suburbs, largely reflecting city-center businesses relocating for remote workers while old registrations remain on the books.",
+   "technique": "Signposts a three-part framework ('there are actually three reasons') and starts with a benign statistical distortion before escalating to darker systemic issues."
+  },
+  {
+   "start": "04:01",
+   "role": "question",
+   "summary": "Pivots from harmless suburban relocation to people forced into entrepreneurship by a lack of options, promising to explain how this trend quietly damages the broader economy.",
+   "technique": "Uses the channel's signature catchphrase as a mid-video title drop and cliffhanger right before the sponsor break."
+  },
+  {
+   "start": "04:17",
+   "role": "sponsor",
+   "summary": "Promotes the Morning Brew daily newsletter as a quick, free way to keep up with business news.",
+   "technique": "Bridges from the video's theme of economic awareness into the ad read, using self-deprecating humor about dry business news."
+  },
+  {
+   "start": "05:19",
+   "role": "mechanism",
+   "summary": "Explains how government agencies rely on outdated historical heuristics to measure the economy, noting how 'ghost job' listings inflate hiring metrics and how business applications no longer correlate with job growth.",
+   "technique": "Exposes the flawed measurement machinery behind the headlines, showing how an old statistical rule of thumb now points in the exact opposite direction."
+  },
+  {
+   "start": "06:16",
+   "role": "reveal",
+   "summary": "Reveals that counties with the highest business creation also suffer the highest job destruction because laid-off workers are registering LLCs to drive for gig apps, which requires no capital and creates zero secondary jobs.",
+   "technique": "Connects academic correlation data to an everyday reality viewers recognize, contrasting traditional capital-backed founders with cash-strapped gig workers."
+  },
+  {
+   "start": "07:45",
+   "role": "complication",
+   "summary": "Explains why government agencies willfully ignore this statistical distortion: inflated numbers help politicians win reelection and allow agencies like the SBA to claim credit for minority entrepreneurship when people are merely signing up for food delivery.",
+   "technique": "Moves from explaining a statistical error to diagnosing institutional incentives, briefly preempting comment-section political debates to keep focus on the data."
+  },
+  {
+   "start": "08:50",
+   "role": "generalization",
+   "summary": "Extends the trend from low-skill gig work to experienced white-collar professionals who are pushed into independent contracting, forced to work in-office under non-competes without employee benefits, or working multiple jobs to survive.",
+   "technique": "Broadens the stakes so white-collar viewers cannot dismiss the problem as something that only affects delivery drivers."
+  },
+  {
+   "start": "10:15",
+   "role": "payoff",
+   "summary": "Argues that hiding behind flattering charts prevents policymakers from passing real reforms like banning non-competes or decoupling healthcare from employment, before pointing to platform middlemen as the true beneficiaries.",
+   "technique": "Steps out of pure analysis to offer a brief policy prescription, then pivots to a new villain to seamlessly tee up another video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is record-setting small business creation making people angry and signaling economic failure? (Planted at 00:35, partially answered at 03:08, fully paid off at 06:16)",
+  "What are the three reasons this entrepreneurship boom isn't good news? (Planted at 03:05; first reason given immediately, remaining reasons held across the sponsor break and paid off between 05:19 and 09:00)",
+  "How is a surge in individual business registrations actively breaking macroeconomic policy? (Planted at 04:10, paid off at 05:50 and 10:15 regarding interest rate decisions and neglected labor reforms)",
+  "Why isn't the government fixing its flawed counting methods if the data is so obviously skewed? (Planted at 07:50, paid off immediately at 07:57 with two political motives)"
+ ],
+ "analogies": [
+  {
+   "concept": "White-collar contractor misclassification",
+   "analogy": "Combining the lack of autonomy of a traditional employee with the lack of safety net of a business owner",
+   "how_it_is_used": "Used as an ironic synthesis after describing in-office mandates and non-competes to show how contractors get the worst of both worlds."
+  }
+ ],
+ "misconceptions": [
+  "More business applications mean people are financially secure and optimistic: Refuted by showing that applications are surging fastest in low-income areas experiencing high job destruction.",
+  "New business creation automatically generates new jobs: Refuted by explaining that modern gig workers and solo contractors register as businesses for tax purposes without ever intending to hire staff or rent space.",
+  "SBA minority business booms reflect newfound entrepreneurial empowerment: Refuted by pointing out that the metrics fail to distinguish between funded startups and people registering to deliver for Uber Eats."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Ironic specificity",
+   "how": "Illustrates the lofty economic ideal of 'valuable B2B innovation' by deadpanning an example of software that streamlines AI-generated LinkedIn appreciation posts, mocking corporate bloat while explaining productivity theory."
+  },
+  {
+   "move": "Comment-section preemption",
+   "how": "Briefly steps aside when discussing minority business loans to acknowledge the debate over race-based versus class-based aid, neutralizing a potential distraction by noting both show the exact same statistical flaw."
+  },
+  {
+   "move": "The mid-roll cliffhanger drop",
+   "how": "Works the channel name ('how money works') into a high-stakes thesis statement right at the four-minute mark, using the momentum to carry viewers into and through the sponsor read."
+  },
+  {
+   "move": "Chiasmic irony",
+   "how": "Summarizes the plight of modern independent contractors by inverting the perks of employment and entrepreneurship—showing they have the freedom of an employee and the security of a founder."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second-person ('you') to place the viewer in hypothetical economic scenarios, mixed with occasional first-person ('I', 'me') for dry meta-commentary.",
+  "tone": "Cynical, deadpan, conversational, and analytically pragmatic.",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by blunt, conversational transitions ('So...', 'Now...', 'Unfortunately...') and sharp, ironic one-liners.",
+  "humor": "Light and dry; relies on corporate satire, understated cynicism, and occasional bleeped profanity for emphasis.",
+  "signature_habits": [
+   "Opening with a textbook economic truism and immediately appending a skeptical qualifier",
+   "Inserting hyper-specific, satirical corporate examples inside otherwise straightforward textbook explanations",
+   "Explicitly working the channel title into the script at the main structural pivot and again at the sign-off",
+   "Acknowledging his own reputation for making 'depressing videos every week' to build rapport with regular viewers"
+  ]
+ },
+ "visual_dependence": "Low; the script is nearly self-sufficient as audio, relying on visuals only during the opening montage of news/political clips (00:46–01:14) and a brief meta-reference to 'these charts' near the end (10:21).",
+ "numbers_and_evidence": "Grounds claims in named institutional papers (Decker and Haltiwanger from the Federal Reserve and University of Maryland, the National Employment Law Project, the Census Bureau, and the SBA), translating their findings into plain-English trends while using only a few memorable headline stats (e.g., 5.5 million applications, 36% of the workforce in the gig economy).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After briefly listing policy fixes, the narrator pivots to blaming platform monopolies for encouraging this blind spot, using that new angle to pitch another video on the channel before a quick subscribe reminder."
+ },
+ "transferable_lessons": [
+  "Steelman the textbook theory before you demolish it: spend a full beat explaining why a metric is *supposed* to be good news so the audience feels the weight of the reversal when you show why it is broken.",
+  "Use hyper-specific satire inside dry definitions: when explaining an abstract concept like productivity growth, swap out generic widgets for a relatable corporate absurdity (like AI-generated LinkedIn posts) to keep viewers entertained during textbook exposition.",
+  "Preemptively defuse tangential controversies: if a piece of evidence touches a culture-war nerve, acknowledge the debate in one sentence and show why the data proves your point either way so viewers don't get derailed.",
+  "Escalate from benign explanations to systemic ones: when unpacking a trend, start with the harmless statistical quirk (like suburban relocation) before revealing the darker human reality (desperation gig work) to build narrative momentum.",
+  "Bridge into your next video by naming the beneficiary of the problem: instead of ending on a flat summary, identify who profits from the broken status quo and make them the subject of the recommended video."
+ ],
+ "weaknesses": [
+  "The promise at 03:05 of 'three reasons' why business creation isn't great news is loosely structured; after clearly labeling the first reason (location/relocation), the script blends the remaining points (desperation gig work, bad government data, political incentives, and contractor misclassification) without clear numbering.",
+  "In the opening montage (00:46), a caption glitch ('5 1.5 million') and uncontextualized audio clips blur together slightly if the viewer isn't watching the screen."
+ ],
+ "key_lines": [
+  "small business is the backbone of our economy",
+  "those new businesses are being started by poor people",
+  "They were starting them because they had no other choice"
+ ]
+}

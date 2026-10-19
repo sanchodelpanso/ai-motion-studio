@@ -5,13 +5,17 @@
 //                                                {deck: {filename, pictures, text?}, engine, model, effort?}: one read
 //                                                from a presentation: a few of its pictures (storyboards/sources/…)
 //                                                kept as its own, its first applications taken from its words (text)
-//                                                {board: {id, prefs?}, engine, model, effort?, reasoning?}: one written for
-//                                                a storyboard from its plan, steered by the creator's words on its colours
-//                                                and style (prefs); its first applications taken from the video's scenes
+//                                                {board: {id, prefs?, assets?}, engine, model, effort?, reasoning?}: one written
+//                                                for a storyboard from its plan, steered by the creator's words on its colours
+//                                                and style (prefs) and copying the pictures of its assets named (assets, its
+//                                                sketches: kept as the look's reference pictures); its first applications
+//                                                taken from the video's scenes
 //   GET  /api/library/looks/<id>                the look with every version
 //   POST /api/library/looks/<id>/rename         {name}
 //   POST /api/library/looks/<id>/delete
 //   POST /api/library/looks/<id>/edit           {version, notes?, refs?, applications?}: change a draft in place
+//   POST /api/library/looks/<id>/refs           {version, board, assets}: pictures of a storyboard's assets (its sketches) added to a
+//                                                draft's reference pictures, which drawing it copies
 //   POST /api/library/looks/<id>/branch         {from}: a new draft made from a version
 //   POST /api/library/looks/<id>/current        {version}: the version boards take
 //   POST /api/library/looks/<id>/version-delete {version}
@@ -50,7 +54,7 @@ import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, createBoardLook, createDeckLook, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
+import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -170,7 +174,8 @@ export function looksApi(): Plugin {
                 if (typeof from.id !== 'string' || !from.id) throw fail(400, 'Choose the storyboard to make the look for.');
                 const doc = await boardOf(from.id);
                 const prefs = typeof from.prefs === 'string' ? from.prefs.slice(0, MAX_LOOK_PREFS).trim() : '';
-                const look = await createBoardLook(doc, prefs);
+                if (from.assets !== undefined && !(Array.isArray(from.assets) && from.assets.every(a => typeof a === 'string'))) throw fail(400, 'board.assets is a list of the storyboard\'s asset ids.');
+                const look = await createBoardLook(doc, prefs, await refsFromAssets(doc, (from.assets as string[] | undefined) ?? []));
                 return reply(res, 202, { look, job: startBoardLook({ ...run, look, doc }) });
               }
               const name = text(b.name, 80, 'name').trim();
@@ -199,6 +204,16 @@ export function looksApi(): Plugin {
             const name = text(b.name, 80, 'name').trim();
             if (!name) throw fail(400, 'Give the look a name.');
             return reply(res, 200, await updateLibraryLook(id, l => ({ ...l, name })));
+          }
+          // Pictures of a storyboard's assets (its sketches) added to a draft's reference pictures, for its drawing to copy.
+          if (action === 'refs') {
+            idle(id);
+            if (typeof b.board !== 'string' || !Array.isArray(b.assets) || !b.assets.length || !b.assets.every(a => typeof a === 'string')) throw fail(400, 'Refs from assets are {version, board, assets: [asset ids]}.');
+            const look = await readLibraryLook(id), v = versionOf(look, String(b.version));
+            if (!isDraft(v)) throw fail(409, `${v.id} is drawn and kept as it is: make a new version from it to change its pictures.`);
+            const added = await refsFromAssets(await boardOf(b.board), b.assets as string[]);
+            if (!added.length) throw fail(400, 'None of those assets has a PNG, JPEG or WebP picture.');
+            return reply(res, 200, await updateLibraryLook(id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? { ...x, refs: [...new Set([...x.refs, ...added])].slice(-MAX_LOOK_REFS) } : x) })));
           }
           if (action === 'edit') {
             idle(id);

@@ -1,0 +1,162 @@
+{
+ "id": "Kg8W_q8pHik",
+ "channel": "welch",
+ "title": "Learning To See [Part 12: Let's Get Greedy]",
+ "premise": "Greedy decision trees bypass the exponential cost of brute-force rule searching by giving up on finding the single optimal solution and instead choosing the single best-performing split at each step based on majority-class misclassification error.",
+ "central_question": "How can we find a good classification rule among millions of possibilities without testing every single one?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator recalls a puzzle from the previous episode: how 1970s and 80s researchers beat a modern brute-force search for finger-detection rules, likening it to finding a needle in a haystack without checking the hay.",
+  "seconds_to_central_question": 16,
+  "why_it_works": "It pits human ingenuity from decades ago against raw brute-force computation and frames the solution as a seemingly impossible trick—finding something hidden without searching."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recaps the cliffhanger of how 1970s and 80s researchers beat brute-force rule searching, framing it as finding a needle in a haystack without searching the hay.",
+   "technique": "Opens on an unresolved historical puzzle from the previous episode to create immediate momentum."
+  },
+  {
+   "start": "00:22",
+   "role": "analogy",
+   "summary": "Revises the haystack metaphor by pointing out there are actually multiple needles because machine learning problems are ill-posed.",
+   "technique": "Modifies a familiar cliché to smuggle in a foundational statistical insight."
+  },
+  {
+   "start": "00:40",
+   "role": "mechanism",
+   "summary": "Compares training set and test set error curves across top rules to show that the second-best training rule actually beats the first out of sample, making the top 10 or 20 rules equally good.",
+   "technique": "Uses empirical out-of-sample data to prove that perfection on training data is an illusion, justifying a relaxed search goal."
+  },
+  {
+   "start": "01:49",
+   "role": "setup",
+   "summary": "Acknowledges that even finding 10 good rules out of 6.8 million is still too hard, then shifts to a four-pixel toy dataset to diagnose why the rule count explodes.",
+   "technique": "Scales down from an intimidating real-world number to a tiny toy model where the math can be visualized."
+  },
+  {
+   "start": "02:23",
+   "role": "intuition",
+   "summary": "Builds a branching tree diagram on the four-pixel toy data and compares it to the 81-pixel real data to visually demonstrate why adding pixels causes exponential growth.",
+   "technique": "Reframes an abstract combinatorial explosion as a geometric branching problem that the viewer can see."
+  },
+  {
+   "start": "03:37",
+   "role": "reveal",
+   "summary": "Reveals how the researchers stopped the branching: at each level of the tree, they kept only the single best branch and threw away all the others.",
+   "technique": "Pre-empts viewer skepticism by admitting the solution sounds foolish before naming it."
+  },
+  {
+   "start": "04:08",
+   "role": "complication",
+   "summary": "Raises the obvious objection—that we cannot know if a discarded branch held a great rule—and admits we can't be sure, but notes this 'greedy' strategy works remarkably well in practice.",
+   "technique": "Validates the viewer's doubt directly, then resolves it pragmatically by trading guaranteed optimality for tractability."
+  },
+  {
+   "start": "05:09",
+   "role": "mechanism",
+   "summary": "Simplifies the search diagram into a binary classification tree that splits the dataset in two at each node, noting that positive leaf branches automatically become rules.",
+   "technique": "Transforms the visualization from a search-space tree into a data-splitting tree once the greedy constraint is applied."
+  },
+  {
+   "start": "05:56",
+   "role": "demonstration",
+   "summary": "Tests the splitting idea on a simple toy dataset where variable X1 cleanly separates positive and negative examples in one step.",
+   "technique": "Starts with a trivial case where the right choice is visually obvious before introducing ambiguity."
+  },
+  {
+   "start": "06:21",
+   "role": "complication",
+   "summary": "Introduces a second toy dataset where no single variable cleanly divides the data, and points out that although X4 looks promising a few steps ahead, the greedy rule forbids looking ahead.",
+   "technique": "Tempts the viewer with a look-ahead intuition and then enforces the algorithm's strict single-level rule to create a need for a formal metric."
+  },
+  {
+   "start": "06:58",
+   "role": "mechanism",
+   "summary": "Introduces majority-class node labeling and misclassification error counting, showing that splitting on X4 drops errors from two to one while X1, X2, and X3 leave errors unchanged.",
+   "technique": "Walks through a concrete numerical tie-breaker on the toy set to formalize the selection rule."
+  },
+  {
+   "start": "08:25",
+   "role": "outro",
+   "summary": "Returns to the real finger dataset (7,372 non-fingers, 495 fingers), establishes a baseline of 495 errors by guessing all non-fingers, and asks whether splitting on pixel x0 or x40 will beat that baseline.",
+   "technique": "Sets up a concrete numerical cliffhanger on the real dataset that secretly primes a failure mode for the next episode."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did 1970s/80s researchers find a needle in a haystack without searching all the hay? (partially reframed at 00:22, answered at 03:37 with greedy pruning)",
+  "Why does the number of rules grow exponentially as we add pixels? (planted at 02:09, paid off at 02:23 with the branching tree diagram)",
+  "How can we possibly know if an entire branch is good or bad after looking at just one level? (planted at 04:08, answered immediately at 04:19 with 'we can't', then reframed around practical success)",
+  "How do we choose which variable to split on when no split cleanly separates the data and we aren't allowed to look ahead? (planted at 06:21, paid off at 06:58 via majority-class misclassification counts)",
+  "Will splitting the real imbalanced finger dataset on pixel x0 or pixel x40 do better, equal to, or worse than the baseline of 495 errors? (planted at 09:20, withheld for the next episode)"
+ ],
+ "analogies": [
+  {
+   "concept": "Searching a massive space of candidate rules for one that generalizes well",
+   "analogy": "Finding a needle in a haystack, revised to a haystack containing multiple needles",
+   "how_it_is_used": "Introduced in the hook from a previous episode and immediately broken/modified before the technical explanation to justify relaxing the search from the single best rule to any top-tier rule."
+  },
+  {
+   "concept": "Combinatorial explosion of multi-pixel rules and subsequent sequential variable splitting",
+   "analogy": "A branching tree where branches are lopped off, evolving into a binary classification tree with leaves",
+   "how_it_is_used": "Introduced as a visual representation of brute-force choices, extended through the greedy pruning metaphor ('lopping off branches'), and then restructured into a binary data-splitting tree."
+  }
+ ],
+ "misconceptions": [
+  "That machine learning requires finding the single best-performing rule on the training set; confronted by plotting test-set errors alongside training-set errors to show the #2 rule beats #1 out of sample.",
+  "That discarding the vast majority of the search space after checking only one level is too reckless to work; confronted by acknowledging the lack of guarantees while showing how it makes an intractable problem tractable.",
+  "That we can pick a split because it looks like it will separate the data nicely in one or two more steps; confronted by reminding the viewer that a greedy algorithm is strictly blind beyond the current level."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Constraint relaxation before optimization",
+   "how": "Before explaining how to speed up the search, the narrator proves using test-set noise that we don't actually need the #1 rule, lowering the bar the algorithm must clear."
+  },
+  {
+   "move": "Toy-world sandbox",
+   "how": "Steps away from the 81-pixel, 6.8-million-rule real dataset into a 4-pixel toy dataset whenever introducing a new structural concept (branching and error counting), then scales back up."
+  },
+  {
+   "move": "Voicing the skeptic's objection",
+   "how": "Explicitly calls the greedy pruning move 'something that may sound foolish at first' and asks how we could possibly know a branch is bad from one level, disarming the viewer's doubt."
+  },
+  {
+   "move": "Trivial-to-ambiguous progression",
+   "how": "First shows a toy dataset where split X1 is visually perfect, then swaps in a harder toy dataset where no split is clean and intuitive look-ahead is illegal, forcing the introduction of an objective metric."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'our', 'let's') throughout, addressing the viewer directly as 'you' only in the final cliffhanger question.",
+  "tone": "Patient, methodical, conversational, and collaborative.",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by chains of short 'why' and 'how' questions at transitions and occasional punchy three-word answers ('In short, we can't.').",
+  "humor": "Light, dry understatement (e.g., 'even in toy data land, life is not always so simple', 'something that may sound foolish at first').",
+  "signature_habits": [
+   "Using 'of course' to Cushion transitions or acknowledge obvious caveats before pivoting to the main point",
+   "Stacking two or three rhetorical questions in a row to pivot between sections",
+   "Referring to the shared dataset and diagrams possessively ('our tree', 'our toy data', 'our rules')"
+  ]
+ },
+ "visual_dependence": "high; the narration relies heavily on synchronized plots and tree diagrams, handing off to visuals with deictic cues like 'what about this training set', 'notice that before we split', and 'in our X4 case, we'll label the left node negative'.",
+ "numbers_and_evidence": "Uses exact, unrounded combinatorics and dataset counts (6,820,560 rules; 162 branches spawning 160 each; 7,372 non-fingers vs. 495 fingers) to make computational scale and class imbalance concrete, paired with 1-to-4 integer counts in the toy examples.",
+ "ending": {
+  "type": "open_question",
+  "description": "Establishes a 495-error majority-class baseline on the real imbalanced dataset and asks the viewer to predict whether splitting on edge pixel x0 or center pixel x40 will beat, tie, or lose to that baseline next time."
+ },
+ "transferable_lessons": [
+  "Break a cliché metaphor early if its flaw teaches your core premise—turning 'one needle in a haystack' into 'many needles' makes statistical noise intuitive before any math appears.",
+  "Justify an approximation algorithm by first showing that exact optimization is pointless due to measurement or sampling noise.",
+  "When introducing a heuristic that throws away information, call it 'foolish' yourself and admit what it cannot guarantee before explaining why it works anyway.",
+  "Teach a selection metric in two stages: first show a toy case where the choice is visually obvious without math, then tweak the example so intuition fails or breaks the rules, forcing the need for a formula.",
+  "End an episode in a multi-part series by applying the newly built rule to real numbers and asking the audience to predict a specific quantitative outcome."
+ ],
+ "weaknesses": [
+  "The jump from the 8-branch/48-branch search tree to the simplified 2-branch binary classification tree around [05:09] happens quickly and relies heavily on the visual change without fully unpacking why pixel-value choices (1 vs. 0) collapse into a single two-way node split.",
+  "Heavy repetition of the word 'our' (sometimes three or four times in a single sentence) occasionally makes the prose feel padded."
+ ],
+ "key_lines": [
+  "there's probably more than one needle",
+  "they chose the best possible branch and forgot the rest",
+  "now greed alone is not enough"
+ ]
+}

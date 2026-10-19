@@ -1,0 +1,845 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:05.940 --> 00:00:10.080
+Recently we did a video on the most
+mysterious and beautiful identity in
+
+00:00:10.080 --> 00:00:10.980
+mathematics
+
+00:00:10.980 --> 00:00:16.350
+e to the pi i is equal to minus one.
+Comes up three times in the Simpsons
+
+00:00:16.350 --> 00:00:19.680
+which, of course, makes it even more
+important. Now,
+
+00:00:19.680 --> 00:00:23.790
+afterwards a few people challenged me to
+come up with an explanation that even
+
+00:00:23.790 --> 00:00:28.200
+Homer can understand and I've actually been agonizing over this ever since.
+
+00:00:28.770 --> 00:00:31.890
+And today I want to do just that, I want
+to explain
+
+00:00:31.890 --> 00:00:38.670
+e to the pi is equal to minus 1 to
+someone like Homer. Ok, someone like Homer
+
+00:00:38.670 --> 00:00:42.149
+who can only do addition, subtraction,
+multiplication, division.
+
+00:00:43.320 --> 00:00:48.300
+So, we have to remind him or tell him
+two things. The first one is that  i  is this
+
+00:00:48.300 --> 00:00:51.390
+strange complex number square root of  -1,
+
+00:00:51.390 --> 00:00:56.339
+i  squared is -1. Second thing is just
+kind of a reminder. If you've got a
+
+00:00:56.339 --> 00:01:01.499
+semicircle of radius 1 then the length of
+the semicircle is   pi.
+
+00:01:01.499 --> 00:01:05.159
+Ok, so keep those two things in mind, we
+have to use them later on.
+
+00:01:05.159 --> 00:01:12.930
+The first thing I have to explain to
+Homer is what is  e. So to do that I
+
+00:01:12.930 --> 00:01:18.300
+give him a dollar and tell him "Go to the
+bank". Now I've arranged with the manager here
+
+00:01:18.300 --> 00:01:23.100
+to give him 100% interest
+over a year, ok.
+
+00:01:23.100 --> 00:01:27.240
+So what happens to this one dollar
+when Homer puts it in?
+
+00:01:27.240 --> 00:01:34.200
+Well after one year he has 1+1 = 2 dollars.
+
+00:01:34.200 --> 00:01:39.690
+Now this is actually not the best you can do with a 100%
+
+00:01:39.690 --> 00:01:45.660
+interest, you can do better if
+you find a better bank. And we found a
+
+00:01:45.660 --> 00:01:48.330
+better bank, the Second Bank of
+Springfield. At the Second Bank of
+
+00:01:48.330 --> 00:01:54.720
+Springfield they calculate and credit
+interest twice a year. So after six months
+
+00:01:54.720 --> 00:01:55.820
+what happens?
+
+00:01:55.820 --> 00:02:00.290
+You get fifty percent on what you've got
+there. So that's 50 cents which gives 1.5 dollars.
+
+00:02:00.290 --> 00:02:03.979
+Now another six months pass.
+
+00:02:04.729 --> 00:02:11.840
+Half of 1.5 is  0.75, so you have to add that to 1.5 and that gives you 2.25. That's what
+
+00:02:11.840 --> 00:02:12.350
+you've got
+
+00:02:12.350 --> 00:02:17.630
+at the end of the year if you calculate
+and credit twice. Now, at the Third Bank
+
+00:02:17.630 --> 00:02:20.840
+of Springfield they do it three times.
+
+00:02:20.840 --> 00:02:25.040
+So what do you get? After four months you
+get that, after
+
+00:02:25.700 --> 00:02:29.569
+eight months you get that and at the end
+of the year
+
+00:02:30.230 --> 00:02:33.290
+you've got that, even more.
+
+00:02:33.290 --> 00:02:37.280
+And it's actually quite easy to figure
+out the general formula for this.
+
+00:02:37.280 --> 00:02:37.879
+Well, maybe
+
+00:02:37.879 --> 00:02:41.959
+Homer cannot do it, ... ,  but I can do it. So
+it's this one here and you can probably
+
+00:02:41.959 --> 00:02:43.819
+do it, too, if you're watching this video.
+
+00:02:43.819 --> 00:02:48.410
+So, it's (1+1/n^n. So, if you credit  n  times
+
+00:02:48.410 --> 00:02:49.819
+throughout the year
+
+00:02:49.819 --> 00:02:53.510
+that's how much money you have at the
+end of the year. Let's just check this for the
+
+00:02:53.510 --> 00:02:58.880
+simplest cases 2 and 2.25. So for  n=1, we've got 1+1=2
+
+00:02:58.880 --> 00:03:01.220
+hmm is 2 - okay.
+
+00:03:01.220 --> 00:03:06.799
+1+1/2 = 1.5 squared is 2.25, ok,
+works.
+
+00:03:06.799 --> 00:03:12.260
+Ok, works in general. Now, this is really
+good news but maybe what you think now,
+
+00:03:12.260 --> 00:03:16.940
+Homer definitely thinks this is:
+Well I divide more and I get more money. So,
+
+00:03:16.940 --> 00:03:20.900
+if I just divide enough maybe I get a
+trillion dollars at the end of the year.
+
+00:03:20.900 --> 00:03:22.880
+Sadly that doesn't work.
+
+00:03:22.880 --> 00:03:28.549
+So, for example, if you divide in 125
+parts you get that much money at the end
+
+00:03:28.549 --> 00:03:31.010
+of the year, or have that much money
+at the end of the year.
+
+00:03:31.010 --> 00:03:35.420
+Now, if you crank up the  n  what happens
+is, well, that number goes up but it goes up
+
+00:03:35.420 --> 00:03:38.870
+very slowly and actually settles down to
+a number. So, if we push the whole thing to
+
+00:03:38.870 --> 00:03:40.130
+infinity,
+
+00:03:40.130 --> 00:03:44.150
+take the limit of this, we get this
+number here: 2.718...
+
+00:03:44.150 --> 00:03:50.180
+dollars and that's the absolute maximum,
+that's "continuously compounding interest",
+
+00:03:50.180 --> 00:03:53.090
+that's what it is, so we can't do any
+better than this,
+
+00:03:53.090 --> 00:03:57.650
+that's  e. And that's also where  e  comes up for the first time
+
+00:03:57.650 --> 00:04:02.329
+historically, exactly this sort of
+consideration, ok.  Cool, so
+
+00:04:02.329 --> 00:04:08.299
+now we've got  e.  We're ready to move on.
+e^(pi i). Well, not so fast. Let's just
+
+00:04:08.299 --> 00:04:14.870
+go to  e^pi first which is
+actually almost as mysterious as  e  to
+
+00:04:14.870 --> 00:04:17.840
+the  pi  i.  Why is that? Well it's got a
+special name
+
+00:04:17.840 --> 00:04:20.930
+it's called Gelfond's constant and eventually
+I'll definitely make a video about
+
+00:04:20.930 --> 00:04:23.539
+this one, but just for today
+
+00:04:23.539 --> 00:04:28.820
+just ponder it a little bit. What 
+does this actually say. Well it says weird
+
+00:04:28.820 --> 00:04:30.919
+number to the power of another weird
+number
+
+00:04:30.919 --> 00:04:34.190
+and you supposed to calculate this. How
+do you calculate something like this? I give
+
+00:04:34.190 --> 00:04:37.340
+it to you on a piece of paper and
+you don't have a calculator.
+
+00:04:37.340 --> 00:04:40.520
+That's ... strange.
+
+00:04:40.520 --> 00:04:44.780
+I think nobody will be able to do this. Well, it would be doable if  pi  was equal
+
+00:04:44.780 --> 00:04:48.050
+to 3 because then we know we just
+have to multiply,
+
+00:04:48.050 --> 00:04:53.780
+you know, maybe chopped off bits here (at the dots),
+three times together and we get
+
+00:04:53.780 --> 00:04:58.130
+a rough approximation to what we are
+looking for. But, no, we have this one here.
+
+00:04:58.130 --> 00:05:00.620
+So we really want to calculate this,
+
+00:05:00.620 --> 00:05:03.830
+we want to really know for some strange
+reason
+
+00:05:03.830 --> 00:05:10.190
+how much money Homer has after pi 
+years if you're compounding interest
+
+00:05:10.190 --> 00:05:11.810
+continuously.
+
+00:05:11.810 --> 00:05:15.800
+That's what I want to know, I can't go
+to sleep tonight if I don't know.
+
+00:05:15.800 --> 00:05:22.219
+Ok, now the trick here is, we have got this
+bit here, which gets us closer close to  e
+
+00:05:22.219 --> 00:05:24.530
+the more we crank up the  n.
+
+00:05:24.530 --> 00:05:29.270
+Ok, and so if I put that one up here and
+put a large number in here we get the
+
+00:05:29.270 --> 00:05:32.180
+right thing, or approximately the right
+thing, or as close to the right as we
+
+00:05:32.180 --> 00:05:33.110
+want.
+
+00:05:33.110 --> 00:05:38.719
+Alright now that looks still pretty
+awful, okay, and, well, let's muck around a
+
+00:05:38.719 --> 00:05:39.950
+little bit with it.
+
+00:05:39.950 --> 00:05:41.720
+So, the first thing we do is we
+
+00:05:41.720 --> 00:05:46.880
+multiply by  pi  here and there, and
+see when you do this on the top and the
+
+00:05:46.880 --> 00:05:47.240
+bottom
+
+00:05:47.240 --> 00:05:52.520
+obviously nothing changes and it actually looks a bit uglier than before. But what's nice
+
+00:05:52.520 --> 00:05:57.710
+is that these two bits are the same and,
+you know, what you have to do now
+
+00:05:57.710 --> 00:06:01.040
+to get this is  to just crank up the bit in
+the box.
+
+00:06:01.040 --> 00:06:06.950
+So  n = 1 we have this, n = 2 we
+have that, and then that, and .... that's still
+
+00:06:06.950 --> 00:06:08.750
+pretty awful !
+
+00:06:08.750 --> 00:06:13.010
+Except what's really important here, and
+that's a really really nice trick, is,
+
+00:06:13.010 --> 00:06:15.950
+what's really essential here is, that
+we're going up.
+
+00:06:15.950 --> 00:06:18.680
+It doesn't matter how we're going up, as
+long as we're going up towards infinity,
+
+00:06:18.680 --> 00:06:24.260
+we can go up via nice numbers: 1, 2, 3, ...
+
+00:06:24.260 --> 00:06:30.260
+That will also get us there, and that's
+actually what we do and this here is
+
+00:06:30.260 --> 00:06:34.520
+exactly what we're looking for. So here
+it's like really awful to the power of
+
+00:06:34.520 --> 00:06:39.500
+awful, but now we've just got addition,
+division, multiplication
+
+00:06:40.280 --> 00:06:45.320
+that's all we have to do ... just a lot.
+But that's basically all we have to do,
+
+00:06:45.320 --> 00:06:47.060
+so we are getting there.
+
+00:06:47.060 --> 00:06:51.290
+And, of course, the  pi  here stands for
+really any number whatsoever.
+
+00:06:51.800 --> 00:06:55.970
+So what we've done  is actually
+we've figured out how to calculate the
+
+00:06:55.970 --> 00:06:59.270
+exponential function with basically
+nothing, with just this.
+
+00:06:59.270 --> 00:07:03.229
+That's what we've  just figure out, that's a pretty pretty good effort.
+
+00:07:03.229 --> 00:07:08.450
+Alright, so let's graph this (e^x) and a
+couple of those guys (the functions on the right) and see what
+
+00:07:08.450 --> 00:07:09.080
+happens.
+
+00:07:09.080 --> 00:07:13.850
+So I've graphed the exponential function
+and I graphed the first one of these guys,
+
+00:07:13.850 --> 00:07:18.350
+well the second one really where we take  m = 2.
+
+00:07:18.350 --> 00:07:21.350
+Not a terribly good fit but if you crank
+up the m
+
+00:07:21.960 --> 00:07:27.330
+you can really see how good this gets.
+And, actually, when you press, you know,
+
+00:07:27.330 --> 00:07:32.789
+the button on the calculator that's what
+your calculator does at some level.
+
+00:07:32.789 --> 00:07:36.389
+It just adds and multiplies and divides
+and these sorts of things. That's all you
+
+00:07:36.389 --> 00:07:40.680
+can do. Anything, anything complicated in
+mathematics, you know, when you do it numerically
+
+00:07:40.680 --> 00:07:44.250
+has to be reduced to just basic
+arithmetic
+
+00:07:44.880 --> 00:07:48.000
+otherwise it doesn't work. Okay here we
+go.
+
+00:07:48.720 --> 00:07:54.449
+Almost there now. Just chuck in your  pi  i, that's what we're interested in, and go
+
+00:07:54.449 --> 00:07:58.710
+for it. And actually we could go for it at
+this stage. It's actually not very hard
+
+00:07:58.710 --> 00:08:02.190
+to multiply things like this.
+
+00:08:02.190 --> 00:08:06.090
+Well, this is basically a complex number in
+here, so we've got a nice number plus a
+
+00:08:06.090 --> 00:08:12.539
+nice number times  i.  It's actually not that hard to multiply a
+
+00:08:12.539 --> 00:08:15.240
+couple of those things together I could
+teach you in a second actually i'm going
+
+00:08:15.240 --> 00:08:17.580
+to teach you in a second.
+
+00:08:17.580 --> 00:08:21.930
+Let's just do it on Mathematica and see
+what Mathematica spits out.
+
+00:08:22.560 --> 00:08:27.210
+So for m = 1 we get this number,
+it's also a complex number. Doesn't
+
+00:08:27.210 --> 00:08:29.190
+matter what you put up there,
+
+00:08:29.190 --> 00:08:32.880
+doesn't matter what  m  is, the result is
+always going to be a complex number. So,
+
+00:08:32.880 --> 00:08:34.349
+let's crank it up now.
+
+00:08:34.349 --> 00:08:39.510
+Crank it up, crank it up, crank it up, all
+the way to ... what did I do, a hundred.
+
+00:08:39.510 --> 00:08:44.610
+And you can see that this first bit here
+gets closer and closer to -1 and
+
+00:08:44.610 --> 00:08:48.990
+the second bit here, that nice
+number in front of the  i  goes to 0. So
+
+00:08:48.990 --> 00:08:52.920
+basically the ugly part goes away and
+were left with the -1 if you kind
+
+00:08:52.920 --> 00:08:57.420
+of go to infinity. We could stop here,
+but actually I've got this really, really
+
+00:08:57.420 --> 00:09:02.100
+nice way of multiplying complex numbers
+which we can apply to this, multiplying complex numbers with triangles.
+
+00:09:02.100 --> 00:09:04.350
+Let me just show you.
+
+00:09:04.350 --> 00:09:07.770
+Ok so here we go. Now complex numbers you can draw.
+
+00:09:08.470 --> 00:09:12.610
+Real numbers you can draw on the number line, complex numbers you can draw in the xy-plane.
+
+00:09:12.610 --> 00:09:17.410
+Actually Homer stands right on
+top of the xy-plane so we might as well
+
+00:09:17.410 --> 00:09:20.530
+use it and he can really relate to it at
+this point in time.
+
+00:09:21.070 --> 00:09:28.150
+So here we've got the real number line
+there is 0, there is 1, there is 2, and so on. And, well, we've
+
+00:09:28.150 --> 00:09:31.390
+extended this real line by the complex
+plane. It's just this whole thing.
+
+00:09:31.390 --> 00:09:37.630
+Every complex number corresponds to a
+point in here. For example, 1.5+i  is just
+
+00:09:37.630 --> 00:09:44.050
+the point where you go 1.5 over here along
+the x-axis and then one up in the direction of the
+
+00:09:44.050 --> 00:09:48.370
+y-axis. And then this guy here,
+for example, 1+2i. Well, 1 over here
+
+00:09:48.370 --> 00:09:50.950
+and then 2 units up.
+
+00:09:50.950 --> 00:09:56.170
+Ok, now multiply those two things
+together.
+
+00:09:56.170 --> 00:10:07.000
+So what do we do? Well, we do 1 x 1.5 is
+1.5 then 1 x i  is i.  2i x 1.5 is 3i
+
+00:10:07.000 --> 00:10:09.100
+and then the last one
+
+00:10:09.100 --> 00:10:13.210
+that's where we have to remember
+that  i  squared is equal to -1, so
+
+00:10:13.210 --> 00:10:16.420
+this is  -1 x 2 is -2.
+
+00:10:16.420 --> 00:10:21.100
+Now we just combine things together in the 
+obvious way, so there and there and that's
+
+00:10:21.100 --> 00:10:24.700
+the product. And, of course, that
+corresponds to a point, that guy out there.
+
+00:10:26.770 --> 00:10:31.780
+Well how do you get from here to there? Not
+obvious, right, we can do this, but you can
+
+00:10:31.780 --> 00:10:35.890
+actually see at a glance, you can see at
+a glance that these two guys get you up
+
+00:10:35.890 --> 00:10:37.630
+there. How? With triangles!
+
+00:10:37.630 --> 00:10:42.970
+Okay, so to every point, to every complex
+number we associated a triangle and the
+
+00:10:42.970 --> 00:10:45.520
+corners are 0, 1 and that point here.
+
+00:10:45.520 --> 00:10:49.120
+So that's the first triangle. Let's just
+save it.
+
+00:10:49.120 --> 00:10:53.380
+Second triangle 0, 1, point.
+
+00:10:53.380 --> 00:10:54.940
+Now we align them
+
+00:10:54.940 --> 00:11:00.190
+like that, stretch this one, the red one,
+so that these two sides are the same and
+
+00:11:00.190 --> 00:11:02.260
+there is your product.
+
+00:11:02.260 --> 00:11:06.610
+Brilliant isn't it. So you just kind of 
+aline and stretch these triangles and you
+
+00:11:06.610 --> 00:11:09.760
+know what happens. And actually if
+you know the triangles
+
+00:11:09.760 --> 00:11:12.220
+it's pretty easy to predict where the
+product is going to be. Let's do another
+
+00:11:12.220 --> 00:11:15.790
+example. Let's do this one here
+squared. So what you do for squared is
+
+00:11:15.790 --> 00:11:17.770
+this triangle twice.
+
+00:11:17.770 --> 00:11:21.730
+Ok stretch it, that's the square. Now,
+
+00:11:21.730 --> 00:11:25.510
+cubing and we're going to have higher
+powers so we need to see what happens
+
+00:11:25.510 --> 00:11:28.480
+here, so just make another triangle,
+stretch it,
+
+00:11:28.480 --> 00:11:31.540
+that's the cube of this number here.
+
+00:11:31.540 --> 00:11:37.990
+Alright now higher powers. That's the
+complex plane. For the higher powers this
+
+00:11:37.990 --> 00:11:42.670
+circle here, the unit circle, the circle
+of radius 1, around 0 plays a very
+
+00:11:42.670 --> 00:11:44.440
+very special role.
+
+00:11:44.440 --> 00:11:49.360
+Why is that? Well here is a complex number
+on that unit circle. The triangle that
+
+00:11:49.360 --> 00:11:55.030
+corresponds to it has two equal sides, there and there. So, when you align two such
+
+00:11:55.030 --> 00:11:56.050
+triangles
+
+00:11:56.050 --> 00:11:59.980
+what happens? Well you don't have to stretch, right.
+
+00:11:59.980 --> 00:12:04.390
+Let's see what happens when I kind of
+raise this to the power of 8 ... 2nd power, 3rd
+
+00:12:04.390 --> 00:12:08.410
+power, 4th, 5th, 6th, 7th, 8th. That's the 8th
+power of that guy here.
+
+00:12:08.920 --> 00:12:15.550
+So this power spiral, or whatever you want to call it, is  just kind of wrapping around the unit circle.
+
+00:12:15.550 --> 00:12:20.440
+So it doesn't matter how high a power
+you choose, it's just going to end up
+
+00:12:20.440 --> 00:12:22.540
+somewhere here on that circle.
+
+00:12:22.540 --> 00:12:26.530
+And what happens when you  move
+that guy here off the unit circle?
+
+00:12:26.530 --> 00:12:31.630
+Let's just move it inside. So we move it
+inside, what do we get? Well, we get this nice
+
+00:12:31.630 --> 00:12:36.250
+spiral here, kind of spiraling inside. And,
+actually, to go higher and higher it goes
+
+00:12:36.250 --> 00:12:37.810
+closer and closer to 0.
+
+00:12:37.810 --> 00:12:42.460
+If we move this guy outside, well it's
+always going to be a spiral, but the
+
+00:12:42.460 --> 00:12:48.310
+spiral kind of spirals outside. Main
+lesson to take away from this is that
+
+00:12:48.310 --> 00:12:54.790
+the closer you start at the unit circle
+the closer the spiral, this power spiral will
+
+00:12:54.790 --> 00:12:58.960
+wrap around the unit circle. So now
+let's go for the real thing, the one
+
+00:12:58.960 --> 00:13:00.370
+we're really interested in.
+
+00:13:00.370 --> 00:13:04.779
+Ok, this guy here. So there's the complex
+number, here in the middle.
+
+00:13:05.380 --> 00:13:09.730
+What is that? Well it's 1 over here and
+then you have to go up
+
+00:13:09.730 --> 00:13:14.050
+pi /m so that's kind of going
+up there. Let's go for m=3.
+
+00:13:14.050 --> 00:13:15.670
+Ok, let's just draw this.
+
+00:13:15.670 --> 00:13:21.040
+There we go 1 over here, pi/3 up
+there, and then we have to do cubes, right.
+
+00:13:21.040 --> 00:13:26.560
+So 3 times same triangle, scaling, and so
+on, what we've just done. And it gets us over
+
+00:13:26.560 --> 00:13:27.160
+there.
+
+00:13:27.160 --> 00:13:34.720
+Ok, right. Now what's going to happen when
+I make this  m  bigger?
+
+00:13:35.230 --> 00:13:38.500
+Well, the 1 stays the same. I make the  m  bigger,
+
+00:13:39.040 --> 00:13:44.530
+that means that this number here gets ....
+smaller, right?
+
+00:13:44.530 --> 00:13:48.040
+That means that it's going to wander down
+here, that it's going to get closer and closer
+
+00:13:48.040 --> 00:13:52.120
+to this point, and actually I can make it
+as close to this point as I want, as
+
+00:13:52.120 --> 00:13:53.890
+close to 1 as I want
+
+00:13:53.890 --> 00:13:56.710
+by making m bigger and bigger. It's just going to wander down here, down here, down here.
+
+00:13:56.710 --> 00:14:01.390
+This means that the spiral is going to
+wrap close to the unit circle.
+
+00:14:02.740 --> 00:14:10.000
+Well let's do it. So, crank up to
+4, four triangles. Now crank up to 5,
+
+00:14:10.000 --> 00:14:12.700
+five triangles now. It's wrapping closer, right.
+
+00:14:12.700 --> 00:14:16.690
+5, 6 now let's just let it go and see how
+that guy here
+
+00:14:17.300 --> 00:14:20.180
+gets closer and closer to -1. 
+It's real magic about to
+
+00:14:20.180 --> 00:14:22.100
+happen. Ready to go for the magic?
+
+00:14:22.100 --> 00:14:29.180
+There we go, cranking it up all the
+way. Well not all the way, up to a hundred :)
+
+00:14:29.180 --> 00:14:33.019
+We can see it's really getting closer
+and closer to -1 and it's pretty
+
+00:14:33.019 --> 00:14:33.950
+obvious why, right?
+
+00:14:33.950 --> 00:14:37.730
+I mean the bit that's obvious so far is that
+because that guy here wanders down and
+
+00:14:37.730 --> 00:14:40.040
+down, it gets closer and closer to the
+unit circle
+
+00:14:40.040 --> 00:14:44.269
+we should get a closer and closer wrap
+around the unit circle but what's not
+
+00:14:44.269 --> 00:14:49.700
+clear at the moment, maybe, is why we
+don't wrap further or closer. Why do we only
+
+00:14:50.420 --> 00:14:56.990
+go halfways around. And for that you have
+to remember what I said at the very
+
+00:14:56.990 --> 00:15:02.000
+beginning this reminder about the length
+of this semicircle. What's the length of
+
+00:15:02.000 --> 00:15:03.320
+this semicircle again?
+
+00:15:03.320 --> 00:15:10.940
+It's  pi, okay it's pi. And what is this? This is
+the mth part of pi.
+
+00:15:10.940 --> 00:15:17.300
+So, basically we're starting out with the mth part  pi  here and then we're doing
+
+00:15:17.300 --> 00:15:22.430
+this  m  times so pi/m times m
+is pi.
+
+00:15:22.430 --> 00:15:28.010
+So we're going to eventually wrap around
+halfways, smack on, and we're going to get
+
+00:15:28.010 --> 00:15:35.540
+e^(pi i) = -1 and I think this is the way to explain it.
+
+00:15:35.540 --> 00:15:36.290
+Hopefully,
+
+00:15:36.290 --> 00:15:42.440
+well I don't know about Homer but
+you know hopefully you who are masters
+
+00:15:42.440 --> 00:15:44.360
+of plus, minus, multipl,y and so on
+
+00:15:44.360 --> 00:15:45.470
+got something out of it.
+

@@ -1,0 +1,123 @@
+{
+ "id": "HEfHFsfGXjs",
+ "channel": "3b1b",
+ "title": "The most unexpected answer to a counting puzzle",
+ "premise": "A frictionless block-collision system counts out the exact digits of pi, revealing a hidden connection between collision counting and circles.",
+ "central_question": "Why would pi, a number about circles, show up as the exact count of collisions between two sliding blocks?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The narrator sets up a toy physics scenario (two blocks and a wall, no friction, elastic collisions) and starts counting collisions for increasingly extreme mass ratios, with clack sounds marking each hit.",
+  "seconds_to_central_question": 148,
+  "why_it_works": "It invites the viewer to play a simple counting game, then escalates the examples (3, 31, 314, 3141) until the pattern becomes undeniable and shocking, creating a 'wait, what?' moment before any explanation is given."
+ },
+ "beats": [
+  {
+   "start": "00:04",
+   "role": "hook",
+   "summary": "Introduces the idealized block-and-wall setup and the rule: count collisions, with clacks added for audibility.",
+   "technique": "frames a seemingly trivial physics toy as a 'puzzle' to invite active counting"
+  },
+  {
+   "start": "00:42",
+   "role": "demonstration",
+   "summary": "Shows the equal-mass case (3 collisions) as a baseline, then jumps to 100x mass ratio (31 collisions), comparing the bouncing motion to Breakout.",
+   "technique": "escalates stakes by scaling up a parameter and using a pop-culture analogy to make abstract motion vivid"
+  },
+  {
+   "start": "01:23",
+   "role": "demonstration",
+   "summary": "Reveals 10,000x mass gives 313, then corrects to 314 collisions, and 1,000,000x gives 3141, explicitly inviting the viewer to spot the digit pattern.",
+   "technique": "deliberate near-miss/self-correction ('wait for it') builds suspense right before the reveal, then direct pattern reveal without yet explaining cause"
+  },
+  {
+   "start": "02:28",
+   "role": "reveal",
+   "summary": "States plainly that the collision count equals the digits of pi, credits the discoverer, and frames the algorithm as simultaneously elegant and absurdly inefficient.",
+   "technique": "undercuts the awe with self-deprecating humor to keep tone light rather than purely reverent"
+  },
+  {
+   "start": "02:58",
+   "role": "demonstration",
+   "summary": "Walks through the 'algorithm' steps and computes the absurd real-world scale needed for just 20 digits (mass of a supermassive black hole, collisions faster than comprehensible).",
+   "technique": "pushes the thought experiment to physically absurd extremes to dramatize scale, reinforcing that this is a curiosity, not a practical method"
+  },
+  {
+   "start": "04:09",
+   "role": "question",
+   "summary": "Explicitly poses the deeper mystery: why does pi, normally tied to continuous circular quantities, show up counting discrete collisions, and promises a hidden circle from energy conservation.",
+   "technique": "names the core cognitive dissonance (discrete count vs. continuous constant) to sharpen the open question"
+  },
+  {
+   "start": "04:42",
+   "role": "outro",
+   "summary": "Defers the full explanation to a sequel video and challenges viewers to attempt the proof themselves, socially.",
+   "technique": "cliffhanger ending that converts curiosity into homework/engagement rather than resolving it"
+  }
+ ],
+ "curiosity_gaps": [
+  "What explains the jump from 3 to 31 to 314 collisions? Not resolved in this video — explicitly deferred to the next one.",
+  "Why does pi, a continuous/circular constant, emerge from a discrete counting process? Teased at the end with 'hidden circle' but left unanswered here."
+ ],
+ "analogies": [
+  {
+   "concept": "repeated bouncing of a light block between a wall and a heavy block",
+   "analogy": "a game of Breakout",
+   "how_it_is_used": "introduced immediately after showing the 100x-mass case to make the visual motion intuitively familiar, not extended further"
+  }
+ ],
+ "misconceptions": [
+  "Viewers might assume pi only ever arises from measuring something continuous (circles, curves); the video confronts this by pointing out the collision count is discrete yet still produces pi's digits."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "escalating parameter demonstration",
+   "how": "repeats the same setup with mass ratios of 1, 100, 10,000, 1,000,000 so the viewer sees the pattern emerge inductively before being told what it is"
+  },
+  {
+   "move": "self-aware deflation of practicality",
+   "how": "immediately calls the 'algorithm' comically inefficient right after revealing it, preempting skeptical viewers and keeping tone playful"
+  },
+  {
+   "move": "deliberate cliffhanger",
+   "how": "names the mechanism category (conservation of energy, hidden circle) without explaining it, explicitly promising resolution in a future video"
+  },
+  {
+   "move": "absurd scale extrapolation",
+   "how": "translates the math into physically unimaginable quantities (black-hole mass, collisions faster than any clock) to make the reader feel the extremity of the idea"
+  }
+ ],
+ "voice": {
+  "person": "I/we for narrator, 'you' and 'let's' directly addressing and including the viewer in the experiment",
+  "tone": "enthusiastic, wry, intellectually playful",
+  "sentence_style": "medium-length explanatory sentences punctuated by short dramatic beats ('Wait for it.') and rhetorical questions",
+  "humor": "light, mostly self-deprecating about the impracticality of the 'algorithm' and the absurdity of the required black-hole mass",
+  "signature_habits": [
+   "explicitly naming the idealizations/assumptions before using them",
+   "credits the source of the fact by name",
+   "uses short standalone sentences for comic timing before a reveal"
+  ]
+ },
+ "visual_dependence": "high — the collision counts, clack sounds, and the physical motion (blocks sliding, bouncing pattern) are central to the demonstration and are not fully describable from narration alone",
+ "numbers_and_evidence": "Numbers are introduced as an escalating sequence of concrete simulation outputs (3, 31, 314, 3141 collisions) that build toward a pattern-recognition payoff, plus one real-world analogy (black hole mass) used purely for dramatic scale rather than rigorous evidence; a historical/attribution credit (Galperin, 1995/2003) grounds the fact in real mathematics.",
+ "ending": {
+  "type": "open_question",
+  "description": "The video stops short of explaining the mechanism, naming only its category (hidden circle, energy conservation) and challenges viewers to try solving it themselves before the follow-up video."
+ },
+ "transferable_lessons": [
+  "Reveal a numeric pattern through repeated, escalating demonstrations before naming it, so the viewer discovers it instead of being told.",
+  "Insert a deliberate error or hesitation right before a big reveal to heighten anticipation.",
+  "Undercut an awe-inspiring result with a joke about its impracticality to keep the tone from becoming lecture-like.",
+  "Push a thought experiment to physically absurd extremes to make an abstract scale emotionally felt.",
+  "End on a named-but-unexplained mechanism as a cliffhanger, converting curiosity into a call to attempt the problem independently.",
+  "Credit the human source of a fact by name to add narrative texture and authenticity."
+ ],
+ "weaknesses": [
+  "The core explanatory payoff is withheld entirely, which may frustrate viewers wanting closure in a single video.",
+  "The jump from 313 to 314 collisions with the 'wait for it' joke risks feeling like padding on a repeat viewing."
+ ],
+ "key_lines": [
+  "Where there is pi, there is a hidden circle.",
+  "The total number of collisions have the same digits as pi.",
+  "Step 1, implement a physics engine."
+ ]
+}

@@ -1,0 +1,280 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:06.220
+Last time, we left off wondering how to improve on our knowledge engineering approach to identifying fingers in images.
+
+00:00:07.400 --> 00:00:12.540
+Fortunately for us, there is a better approach, and its roots go all the way back to the beginning of AI.
+
+00:00:13.600 --> 00:00:21.680
+In the late 1940s, IBM engineer Arthur Samuel took on an interesting side project, writing a computer programing to play checkers.
+
+00:00:22.900 --> 00:00:29.540
+Samuel developed his algorithm in his spare time on IBM-701 computers that were often still on the production line.
+
+00:00:30.740 --> 00:00:35.180
+After a few years of work, it became apparent that Samuel had achieved something remarkable.
+
+00:00:36.220 --> 00:00:41.620
+His program could not only beat its creator; it could defeat all but the very best checkers players.
+
+00:00:42.600 --> 00:00:46.020
+And what's really remarkable here is how Samuel accomplished this.
+
+00:00:47.120 --> 00:00:52.340
+Samuel didn't write a program to play checkers; he wrote a program that learned to play checkers.
+
+00:00:52.860 --> 00:00:54.160
+The difference is powerful.
+
+00:00:55.060 --> 00:01:04.700
+Rather than spending his time coding up optimal checkers-playing rules, Samuel allowed his program to find the best strategies by testing their performance on real games.
+
+00:01:06.140 --> 00:01:13.000
+Playing game after game against itself, his program made incremental improvements until it could compete with the very best players.
+
+00:01:14.280 --> 00:01:20.040
+Samuel's approach is called machine learning, and it's going to help us find a better solution to our finger-counting problem.
+
+00:01:21.060 --> 00:01:26.220
+Thanks to our labeling back in part 2, we have lots of examples of fingers and non-fingers.
+
+00:01:27.340 --> 00:01:33.740
+Machine learning says that instead of writing our own rules, we should instead write a program that learns rules from our examples.
+
+00:01:34.860 --> 00:01:38.940
+One way to do this is to simply allow our examples to be rules.
+
+00:01:39.820 --> 00:01:43.080
+To see what I mean here, let's have a closer look at our examples.
+
+00:01:43.920 --> 00:01:47.380
+Remember that we're sampling a nine-by-nine grid around each pixel
+
+00:01:47.380 --> 00:01:52.500
+and using that information alone to determine if a pixel belongs to a finger or something else.
+
+00:01:53.720 --> 00:02:01.000
+Our three images contain a total of 7,867 pixels, and of these, 495 correspond to fingers.
+
+00:02:02.080 --> 00:02:05.740
+This does not mean we have 7,867 examples, however,
+
+00:02:05.740 --> 00:02:07.640
+because quite a few are redundant.
+
+00:02:09.200 --> 00:02:12.160
+The most redundant example is a completely empty grid.
+
+00:02:12.700 --> 00:02:15.320
+This makes sense because our images are mostly empty.
+
+00:02:16.160 --> 00:02:20.200
+We can have a look at the other most common patterns to get a better feel for our data.
+
+00:02:27.940 --> 00:02:34.580
+After removing the redundancies, we have 3,090 unique examples, and 413 of these examples show fingers.
+
+00:02:35.840 --> 00:02:39.440
+Our 413 finger examples should be pretty useful to us
+
+00:02:39.440 --> 00:02:42.980
+because we know they correspond to actual fingers in actual images.
+
+00:02:44.680 --> 00:02:50.780
+If a new example matches one of our 413 finger examples, we'll call it a finger; otherwise, we wont.
+
+00:02:51.320 --> 00:02:53.820
+This is our first machine learning algorithm.
+
+00:02:55.360 --> 00:03:02.680
+Our algorithm learns by remembering a bunch of examples of fingers, directly comparing new data to these examples, and looking for matches.
+
+00:03:04.380 --> 00:03:07.420
+So, how will our first machine learning algorithm perform?
+
+00:03:08.460 --> 00:03:11.820
+Hopefully, it will outperform our knowledge engineering approach from part 2.
+
+00:03:12.540 --> 00:03:17.180
+But before we dive into comparing our two approaches, let's make sure that our comparison will be fair.
+
+00:03:18.200 --> 00:03:20.980
+Back in part 2, we talked about confusion matrices.
+
+00:03:21.880 --> 00:03:25.400
+These give us a good idea of how a single algorithm is performing
+
+00:03:25.400 --> 00:03:28.200
+but are difficult to compare across algorithms.
+
+00:03:28.920 --> 00:03:31.820
+We need a way of scoring our confusion matrices,
+
+00:03:31.820 --> 00:03:33.500
+some type of performance metric.
+
+00:03:35.040 --> 00:03:37.880
+With a little investigation, there turns out to be a huge number
+
+00:03:37.880 --> 00:03:41.140
+of performance metrics we could compute from our confusion matrix.
+
+00:03:42.340 --> 00:03:44.660
+The simplest to interpret is accuracy,
+
+00:03:44.660 --> 00:03:49.480
+which is the total number of correct classifications divided by the total number of examples.
+
+00:03:50.580 --> 00:03:53.540
+The results from our knowledge engineering approach last time
+
+00:03:53.540 --> 00:03:56.820
+give us an impressive accuracy of 94.2%.
+
+00:03:58.020 --> 00:04:01.040
+Unfortunately, accuracy doesn't always tell the whole story.
+
+00:04:02.160 --> 00:04:06.420
+Although our knowledge engineering–based approach *is* 94.2% accurate,
+
+00:04:06.420 --> 00:04:10.580
+we can clearly see that we're not correctly classifying most finger pixels.
+
+00:04:11.860 --> 00:04:15.540
+So how does such a crappy classifier achieve such a high accuracy?
+
+00:04:16.560 --> 00:04:18.320
+It's all about baselines.
+
+00:04:19.000 --> 00:04:23.420
+Notice that 93.7% of our pixels don't correspond to fingers.
+
+00:04:24.200 --> 00:04:29.680
+We can exploit this imbalance in our data by constructing the world's simplest classification algorithm:
+
+00:04:30.140 --> 00:04:31.980
+all examples are negative.
+
+00:04:32.940 --> 00:04:37.680
+By simply classifying all pixels as not-fingers, we, of course, miss all the fingers.
+
+00:04:37.920 --> 00:04:41.460
+But who cares? They only account for 6.3% of the data.
+
+00:04:41.780 --> 00:04:44.240
+We're 93.7% accurate.
+
+00:04:45.100 --> 00:04:47.820
+Clearly, our choice of performance metrics matters.
+
+00:04:48.520 --> 00:04:50.920
+And what we need here are some better metrics.
+
+00:04:51.780 --> 00:04:53.760
+We'll use a popular pair of metrics that will give us
+
+00:04:53.760 --> 00:04:57.080
+a far more nuanced indication of how our algorithm is doing:
+
+00:04:57.460 --> 00:04:58.560
+recall and precision.
+
+00:04:59.560 --> 00:05:03.720
+In our case, recall is the portion of all finger pixels correctly identified,
+
+00:05:03.720 --> 00:05:07.220
+and precision is the portion of all finger predictions that are correct.
+
+00:05:08.940 --> 00:05:11.540
+These metrics take a little more time to wrap your head around
+
+00:05:11.540 --> 00:05:13.760
+but are critical if we're going to make meaningful
+
+00:05:13.760 --> 00:05:16.000
+comparisons between algorithms.
+
+00:05:16.560 --> 00:05:19.960
+We can compute our precision and recall for our approaches thus far
+
+00:05:19.960 --> 00:05:22.560
+and get a much better representation of how we're doing.
+
+00:05:23.600 --> 00:05:26.440
+To keep things organized, we'll keep track of the approaches we've
+
+00:05:26.440 --> 00:05:28.520
+tried thus far in one big table.
+
+00:05:29.940 --> 00:05:31.940
+After all that work on performance metrics,
+
+00:05:31.940 --> 00:05:34.520
+we're finally ready to see how our machine learning approach
+
+00:05:34.520 --> 00:05:37.520
+compares to our baseline and knowledge engineering approach.
+
+00:05:38.840 --> 00:05:41.320
+Remember that our machine learning approach consisted of
+
+00:05:41.320 --> 00:05:44.280
+matching data to our existing examples of fingers.
+
+00:05:44.760 --> 00:05:46.580
+If the data matches, it's a finger.
+
+00:05:46.580 --> 00:05:47.720
+Otherwise, it's not.
+
+00:05:48.800 --> 00:05:50.860
+Let's try it out on our three examples.
+
+00:05:51.540 --> 00:05:53.900
+As we can see, our performance is incredible.
+
+00:05:54.580 --> 00:05:58.580
+In fact, our recall is 100%, and our precision is 97%.
+
+00:05:59.640 --> 00:06:04.580
+We've correctly identified all finger pixels and made almost no mistakes in the process.
+
+00:06:04.760 --> 00:06:07.020
+Absolutely incredible performance.
+
+00:06:07.800 --> 00:06:11.140
+Now, if this number seems suspiciously high to you, it should.
+
+00:06:12.000 --> 00:06:15.020
+We've fallen into the most alluring trap in machine learning.
+
+00:06:16.140 --> 00:06:18.500
+Next time, we'll see why we shouldn't trust these numbers.
+
+00:06:33.840 --> 00:06:38.560
+Let's quickly catch up with Arthur Samuel and his checkers algorithm.
+
+00:06:39.800 --> 00:06:44.460
+Ironically, the success of Samuel's algorithm led to its demise a few years later
+
+00:06:44.460 --> 00:06:48.940
+by attracting so much press attention that IBM's president, Thomas J. Watson,
+
+00:06:48.940 --> 00:06:53.640
+who was perhaps even more ironically named after the same Watson as this Watson,
+
+00:06:53.640 --> 00:06:56.880
+shut the program down because he believed it was a waste of money.
+
+00:06:56.880 --> 00:06:59.640
+And IBM's marketing department felt that consumers were threatened
+
+00:06:59.640 --> 00:07:01.660
+by the idea of intelligent computers.
+
+00:07:02.760 --> 00:07:03.560
+Thanks for watching.
+

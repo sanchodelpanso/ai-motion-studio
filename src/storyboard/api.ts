@@ -653,6 +653,7 @@ export const look2dApi = {
   /** Put back one of the look's earlier styles (0: the one before the last thing drawn anew in it). */
   restoreStyle: (name: string, look: string, index = 0) => fetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
   /** Clear scenes from the look, to be drawn from scratch: their drawings are set aside, to put back. */
+  fromStills: (name: string, look: string, on: boolean) => fetch(board(name, 'look2d/from-stills'), send('POST', { look, on })).then(r => json<StoryboardDoc>(r)),
   clear: (name: string, look: string, scenes: string[]) => fetch(board(name, 'look2d/clear'), send('POST', { look, scenes })).then(r => json<StoryboardDoc>(r)),
   putBackCleared: (name: string, look: string, scene: string) => fetch(board(name, 'look2d/put-back-cleared'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
 };
@@ -717,6 +718,11 @@ export const stillsApi = {
   pick: (name: string, scene: string, k: number, file: string) => fetch(board(name, 'stills/pick'), send('POST', { scene, k, file })).then(r => json<StoryboardDoc>(r)),
   guide: (name: string, file: string, jpeg: Blob) => fetch(`${board(name, 'stills/guide')}?name=${encodeURIComponent(file)}`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } }).then(r => json<{ ok: boolean }>(r)),
   url: (name: string, file: string) => `/api/storyboards/${encodeURIComponent(name)}/stills/file/${encodeURIComponent(file)}`,
+  /** Versions: the stills shown now saved to go back to, one shown again, renamed or deleted. */
+  saveVersion: (name: string, title?: string) => fetch(board(name, 'stills/versions/save'), send('POST', { ...(title && { name: title }) })).then(r => json<{ doc: StoryboardDoc }>(r)),
+  useVersion: (name: string, version: string) => fetch(board(name, 'stills/versions/use'), send('POST', { version })).then(r => json<{ doc: StoryboardDoc; kept?: { name: string } }>(r)),
+  renameVersion: (name: string, version: string, title: string) => fetch(board(name, 'stills/versions/rename'), send('POST', { version, name: title })).then(r => json<StoryboardDoc>(r)),
+  removeVersion: (name: string, version: string) => fetch(board(name, 'stills/versions/remove'), send('POST', { version })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */
@@ -811,7 +817,13 @@ export interface Look2DRequest {
   /** A new try made for one scene of the video: from its first save, that scene is drawn, played and exported in it (sceneLooks). */
   forScene?: string;
   scenes: string[];
+  /**
+   * Only connect the cuts into `scenes`, each drawn already in the look as is the scene before it: nothing is drawn.
+   * The first scene has no cut into it and is left out. To draw scenes and then connect them, use thenConnect.
+   */
   connect?: boolean;
+  /** Draw `scenes` (with look), then connect the cut into each of them whose scene before is drawn in the look. */
+  thenConnect?: boolean;
   /**
    * Produce the whole video in one run, in a new look (`source`) or one tried already (`look`): its direction and
    * style when it has none, every scene not drawn in it yet (or changed since), then the cuts that carry something
@@ -849,6 +861,8 @@ export interface Look2DRequest {
    * scene before it and its own first frame. JPEG or PNG data URLs.
    */
   frames?: Record<string, AnimaticFrames>;
+  /** A new try only: draw each scene from the board's stills, in the mock's layout staging (Look2D.fromStills). */
+  fromStills?: boolean;
   direction?: string;
   /** A new try in a library look: drawn as scene graphs, from the look's graph version (it must have one). */
   graph?: boolean;

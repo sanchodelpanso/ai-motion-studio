@@ -1,0 +1,300 @@
+{
+  "id": "LqbZpur38nw",
+  "title": "Beyond the Mandelbrot set, an intro to holomorphic dynamics",
+  "webpage_url": "https://www.youtube.com/watch?v=LqbZpur38nw",
+  "thumbnail": "https://i.ytimg.com/vi/LqbZpur38nw/maxresdefault.jpg",
+  "description": "An intro to holomorphic dynamics, the study of iterated complex functions.\nVideo on Newton's fractal: https://youtu.be/-RdOwhmqP5s\nSpecial thanks to these supporters: https://3b1b.co/lessons/holomorphic-dynamics#thanks\n\nExtra special thanks to Sergey Shemyakov, of Aix-Marseille University, for helpful conversations and for introducing me to this phenomenon.\n\nIntroduction to Fatou sets and Julia sets, including a discussion of Montel's theorem and its consequences:\nhttp://www.math.stonybrook.edu/~scott/Papers/India/Fatou-Julia.pdf\n\nNumberphile with Ben Sparks on the Mandelbrot set:\nhttps://youtu.be/FFftmWSzgmk\n\nBen explains how he made the Geogebra files on his channel here: \nhttps://youtu.be/ICqj7nJbiRI (part 1) \nhttps://youtu.be/3BXoNOahFJk (part 2)\n\nExcellent article on Acko.net, from the basics of building up complex numbers to Julia sets.\nhttps://acko.net/blog/how-to-fold-a-julia-fractal/\n\nBit of a side note, but if you want an exceedingly beautiful rendering of the quaternion-version of Julia fractals, take a look at this Inigo Quilez video:\nhttps://www.youtube.com/watch?v=rQ2bnU4dkso\n\nI first saw Fatou's theorem in this article:\nhttps://projecteuclid.org/journals/communications-in-mathematical-physics/volume-91/issue-2/On-the-iteration-of-a-rational-function--computer-experiments/cmp/1103940533.pdf\n\nModuli spaces of Newton maps:\nhttps://arxiv.org/pdf/1512.05098.pdf\n\nOn Montel's theorem:\nhttps://people.ucsc.edu/~fmonard/Sp17_Math207/lecture11.pdf\n\nOn Newton's Fractal:\nhttps://core.ac.uk/download/pdf/1633889.pdf\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\n\nThese animations are largely made using a custom python library, manim.  See the FAQ comments here:\nhttps://www.3blue1brown.com/faq#manim\nhttps://github.com/3b1b/manim\nhttps://github.com/ManimCommunity/manim/\n\nYou can find code for specific videos and projects here:\nhttps://github.com/3b1b/videos/\n\nMusic by Vincent Rubinetti.\nhttps://www.vincentrubinetti.com/\n\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\n------------------\n\nTimestamps:\n0:00 - Intro\n3:02 - Rational functions\n4:15 - The Mandelbrot set\n8:12 - Fixed points and stability\n12:51 - Cycles\n16:25 - Hidden Mandelbrot\n21:17 - Fatou sets and Julia sets\n26:24 - Final thoughts\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nInstagram: https://www.instagram.com/3blue1brown_animations/\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 1656,
+  "upload_date": "20211016",
+  "view_count": 1785627,
+  "like_count": 49011,
+  "comment_count": 1500,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 182
+    },
+    {
+      "start_time": 182,
+      "title": "Rational functions",
+      "end_time": 255
+    },
+    {
+      "start_time": 255,
+      "title": "The Mandelbrot set",
+      "end_time": 492
+    },
+    {
+      "start_time": 492,
+      "title": "Fixed points and stability",
+      "end_time": 771
+    },
+    {
+      "start_time": 771,
+      "title": "Cycles",
+      "end_time": 985
+    },
+    {
+      "start_time": 985,
+      "title": "Hidden Mandelbrot",
+      "end_time": 1277
+    },
+    {
+      "start_time": 1277,
+      "title": "Fatou sets and Julia sets",
+      "end_time": 1584
+    },
+    {
+      "start_time": 1584,
+      "title": "Final thoughts",
+      "end_time": 1656
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "mr",
+      "name": "Marathi"
+    },
+    {
+      "code": "fa",
+      "name": "Persian"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "th",
+      "name": "Thai"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "code": "ur",
+      "name": "Urdu"
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "mr",
+      "name": "mr"
+    },
+    {
+      "code": "fa",
+      "name": "fa"
+    },
+    {
+      "code": "pt",
+      "name": "pt"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "th",
+      "name": "th"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    },
+    {
+      "code": "ur",
+      "name": "ur"
+    },
+    {
+      "code": "vi",
+      "name": "vi"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=LqbZpur38nw",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:42:25.461Z",
+  "downloadedComments": 0
+}

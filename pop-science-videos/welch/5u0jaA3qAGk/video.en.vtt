@@ -1,0 +1,250 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:01.479 --> 00:00:06.599
+Last time we built a neural network in python that made really bad predictions of your score on a test
+
+00:00:06.790 --> 00:00:10.800
+Based on how many hours you slept and how many hours you studied the night before?
+
+00:00:11.620 --> 00:00:15.089
+This time we'll focus on the theory of making those predictions better
+
+00:00:15.789 --> 00:00:20.159
+we can initialize the network we built last time and pass in our normalized Data x
+
+00:00:20.410 --> 00:00:24.510
+Using our forward method and have a look at our estimate of y y hat
+
+00:00:25.630 --> 00:00:29.550
+Right now our predictions are pretty inaccurate to improve our model
+
+00:00:29.550 --> 00:00:35.460
+we first need to quantify exactly how wrong our predictions are well do this with a cost function a
+
+00:00:35.950 --> 00:00:41.909
+Cost function allows us to Express exactly how wrong or costly our model is given our examples
+
+00:00:42.910 --> 00:00:49.020
+One way to compute an overall cost is to take each error value square it and add these values together
+
+00:00:50.079 --> 00:00:52.979
+Multiplying by one half will make things simpler down the road
+
+00:00:53.620 --> 00:00:56.939
+now that we have a cost our job is to minimize it and
+
+00:00:57.060 --> 00:01:02.240
+someone says they're training a network what they really mean is that they're minimizing a cost function
+
+00:01:02.480 --> 00:01:05.060
+Our cost is a function of two things
+
+00:01:05.300 --> 00:01:07.580
+Our examples, and the weights on our synapses
+
+00:01:07.900 --> 00:01:12.640
+We don't have much control over our data. So will minimize our cost by changing the weights
+
+00:01:13.740 --> 00:01:18.100
+Conceptually this is a pretty simple concept, we have a collection of nine individual weights.
+
+00:01:18.119 --> 00:01:24.239
+And we're saying that there is some combination of w's that will make our cost, j, as small as possible.
+
+00:01:24.820 --> 00:01:26.849
+When I first saw this problem in Machine learning
+
+00:01:26.850 --> 00:01:32.250
+I thought I'll just try all the weights until I find the best one after all I have a computer
+
+00:01:33.430 --> 00:01:35.409
+enter the curse of dimensionality
+
+00:01:35.409 --> 00:01:40.438
+Here's the problem let's pretend for a second that we only have one weight instead of nine
+
+00:01:40.780 --> 00:01:44.159
+To find the ideal value for our weight that will minimize our cost
+
+00:01:44.290 --> 00:01:49.349
+We need to try a bunch of values for w let's say we test a thousand values
+
+00:01:50.079 --> 00:01:53.729
+That doesn't seem so bad; After all, my computer is pretty fast
+
+00:01:54.280 --> 00:01:59.399
+It takes about point zero four seconds to check a thousand different weight values for our neural Network
+
+00:02:00.159 --> 00:02:06.059
+Since we've competed the cost for a wide range of values of w we can just pick the one with the smallest cost
+
+00:02:06.310 --> 00:02:09.089
+Let that be our weight, and now we've trained our network
+
+00:02:09.729 --> 00:02:13.889
+So you may be thinking that point zero four seconds the trainer network is not so bad
+
+00:02:13.890 --> 00:02:20.009
+And we haven't even optimized anything yet. Plus, there are other way faster languages than python out there
+
+00:02:20.830 --> 00:02:24.509
+Before we optimize though, let's consider the full complexity of the problem
+
+00:02:25.240 --> 00:02:30.089
+Remember the point zero four seconds required is only for one weight, and we have nine total
+
+00:02:31.000 --> 00:02:35.339
+Let's next consider two weights for a moment, to maintain the same precision
+
+00:02:35.340 --> 00:02:42.640
+We now need to check 1,000 times a thousand or a million values. This is a lot of work even for a fast computer.
+
+00:02:43.040 --> 00:02:45.780
+After our million evaluations we found our solution
+
+00:02:46.020 --> 00:02:52.700
+But it took an agonizing 40 seconds the real curse of dimensionality kicks in as we continue to add dimensions
+
+00:02:53.350 --> 00:02:59.369
+Searching through three weights would take a billion evaluations or 11 hours searching through all nine weights
+
+00:02:59.370 --> 00:03:02.550
+We need for our simple Neural Network would take one quadrillion
+
+00:03:03.340 --> 00:03:05.700
+268 Trillion 391 billion
+
+00:03:06.400 --> 00:03:10.560
+679 million three hundred and fifty thousand five hundred and eighty three and a half years
+
+00:03:11.470 --> 00:03:17.130
+For that reason that just try everything or brute Force optimization method is clearly not going to work
+
+00:03:18.160 --> 00:03:21.989
+Let's return to the one-dimensional case and see if we can be more clever
+
+00:03:22.570 --> 00:03:29.040
+Let's evaluate our cost function for a specific value of w if w is 1.1 for example
+
+00:03:29.040 --> 00:03:32.339
+We can run our cost function and see that J is 2.8
+
+00:03:33.370 --> 00:03:38.160
+We haven't learned much yet, but let's try to add a little more information to what we [already] know
+
+00:03:39.280 --> 00:03:46.110
+What if we could figure out which way was downhill if we could we would know whether to make w smaller or larger to?
+
+00:03:46.329 --> 00:03:47.890
+Decrease the cost
+
+00:03:47.890 --> 00:03:53.519
+We could test the cost function immediately to the left and to the right of our test point and see which is smaller
+
+00:03:53.920 --> 00:03:59.039
+This is called numerical estimation and is sometimes a good approach but for us there is a better way
+
+00:03:59.829 --> 00:04:01.829
+Let's look at our equation so far
+
+00:04:02.380 --> 00:04:06.570
+we have five equations, but we could really think of them as one big approach and
+
+00:04:07.269 --> 00:04:13.469
+since we have one big equation that uniquely Determines our cost J from x y w1 and W2
+
+00:04:13.720 --> 00:04:17.410
+We can [use] our good friend calculus to find exactly what looking for
+
+00:04:18.019 --> 00:04:24.429
+We want to know which way is downhill that is what is the rate of change of J with respect to w?
+
+00:04:24.680 --> 00:04:31.780
+Also known as the derivative and in this case since we're just considering one weight at a time. This is a partial derivative
+
+00:04:32.660 --> 00:04:35.259
+We can derive an expression for DJ 2w
+
+00:04:35.259 --> 00:04:40.899
+That will give us the rate of change of J with respect to w for any value of w if DJ
+
+00:04:41.060 --> 00:04:48.459
+Dw is positive then the cost function is going uphill if Dj. Dw is negative and the cost function is going Downhill now
+
+00:04:48.460 --> 00:04:52.479
+We can really speed things up since we [know] in which direction the cost decreases
+
+00:04:52.970 --> 00:04:56.619
+We can save all the time that we would have spent searching in the wrong direction
+
+00:04:57.440 --> 00:05:04.989
+We can save you even more computational time by iteratively taking steps downhill and stopping when the cost stopped getting smaller
+
+00:05:05.270 --> 00:05:10.510
+This method is known as gradient descent and although it may not seem so impressive in one dimension
+
+00:05:10.639 --> 00:05:14.109
+it is capable of incredible speed ups in higher dimensions in
+
+00:05:14.419 --> 00:05:21.009
+Fact in our final video will show that what would have taken 10 to the 27th function evaluations with our brute Force method
+
+00:05:21.320 --> 00:05:24.669
+Will take less than a hundred evaluations with gradient descent?
+
+00:05:25.610 --> 00:05:29.949
+Gradient descent allows us to find needles in very very very large haystacks
+
+00:05:31.190 --> 00:05:34.119
+Now before we celebrate too much here. There is a restriction
+
+00:05:34.760 --> 00:05:40.179
+What if our cost function doesn't always go in the same direction? What if it goes up and then back down?
+
+00:05:40.849 --> 00:05:43.359
+The mathematical name for this is non convex
+
+00:05:43.610 --> 00:05:50.710
+And it could really throw off our gradient descent algorithm by getting it stuck in a local minimum instead of our ideal Global Minima
+
+00:05:51.409 --> 00:05:59.019
+One of the reasons we chose our cost function to be the sum of squared errors was to exploit [the] convex Nature of quadratic equations
+
+00:05:59.870 --> 00:06:06.820
+We know that the graph of y equals x squared is a nice convex parabola and it turns out that higher dimensional versions are to
+
+00:06:07.490 --> 00:06:08.630
+another piece of the puzzle
+
+00:06:08.630 --> 00:06:14.349
+here is that depending on how we use our data it might not matter if our function is convex or not if
+
+00:06:14.750 --> 00:06:18.279
+We use our examples one at a time instead of all at once
+
+00:06:18.949 --> 00:06:23.209
+Sometimes it won't matter our function is convex. We will still find a good solution
+
+00:06:23.969 --> 00:06:26.149
+this is called stochastic gradient descent
+
+00:06:26.909 --> 00:06:32.839
+So maybe we shouldn't be afraid of non convex loss functions as neural Network Wizard Iyanla Kuhn says in his excellent
+
+00:06:32.840 --> 00:06:35.179
+Talk who is afraid of non convex Loss functions?
+
+00:06:36.330 --> 00:06:40.400
+The details of gradient descent are a deep topic for another day for now
+
+00:06:40.400 --> 00:06:42.650
+We're going to do our gradient descent batch style
+
+00:06:43.020 --> 00:06:48.889
+Where we use all our examples at once and the way we've set up our cost function will keep things nice and convex
+
+00:06:49.770 --> 00:06:52.270
+Next time we'll compute and code up our gradients
+

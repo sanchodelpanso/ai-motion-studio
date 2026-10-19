@@ -1,9 +1,14 @@
-// Assets: the real-world pictures the video shows (logos, photos), from proposal to file. A model proposes them from
+// Assets: the real-world pictures the video shows (logos, photos), from proposal to file, as a grid of pictures with
+// what can be done to each as icons, and everything else about one in its details. A model proposes them from
 // the script; the creator accepts or rejects each; a model finds a picture for every accepted one among free sources
 // (and the web, with Claude) and keeps it in the project; a logo is finished as an SVG (redrawn by a model) or a PNG
 // cut out of its background here. Ready assets are drawn in the 2D look with pic() (src/storyboard/assets.ts).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Check, Code, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
+import { chatInsert, onOpenAsset } from '../chat/context.ts';
+import { Overlay } from './LookPicker.tsx';
+import { assetRef } from '../chat/refs.ts';
 import { andSpend } from '../agents/spend.ts';
 import { assetsApi } from './api.ts';
 import { cutOutBackground, type CutMode, type CutOut } from './asset-image.ts';
@@ -72,116 +77,186 @@ function AssetEditor({ doc, asset, onSave, onCancel }: { doc: StoryboardDoc; ass
   </form>;
 }
 
-interface CardProps {
+interface AssetProps {
   doc: StoryboardDoc; asset: StoryAsset; choice: EngineChoice; working: boolean; jobRunning: boolean; busy: string;
-  run(key: string, work: () => Promise<StoryboardDoc | void>): Promise<void>; onFind(ids: string[]): void; onVector(id: string): void; onScene?(index: number): void;
+  run(key: string, work: () => Promise<StoryboardDoc | void>): Promise<void>; onFind(ids: string[]): void; onVector(id: string): void;
+}
+/** What the details open on: the asset, its editor, or its picture cut out of its background. */
+type DetailsMode = 'view' | 'edit' | 'cut';
+
+const usable = (a: StoryAsset) => a.status === 'accepted' && !!a.file;
+const raster = (a: StoryAsset) => !!a.file && a.file.mime !== 'image/svg+xml';
+const vectorable = (a: StoryAsset) => raster(a) && (a.kind === 'logo' || a.kind === 'icon' || a.format === 'svg');
+const picCall = (a: StoryAsset) => `pic(c, '${a.id}', x, y, w, h)`;
+const confirmRemove = (a: StoryAsset) => confirm(tr('Remove “{name}”{files}? This cannot be undone.', { name: a.name, files: a.file ? tr(' and its pictures') : '' }));
+
+/** One icon of a tile, its words as its tooltip. */
+function IconButton({ icon: Icon, label, onClick, disabled, tone }: { icon: LucideIcon; label: string; onClick(): void; disabled?: boolean; tone?: 'go' | 'danger' }) {
+  return <button type="button" className={`asset-icon${tone ? ` ${tone}` : ''}`} title={label} aria-label={label} disabled={disabled} onClick={e => { e.stopPropagation(); onClick(); }}><Icon aria-hidden="true" /></button>;
 }
 
-function AssetCard({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onScene }: CardProps) {
-  const [editing, setEditing] = useState(false);
+/** An asset in the grid: its picture, which opens its details, and what can be done to it, as icons. */
+function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onOpen }: AssetProps & { onOpen(id: string, mode: DetailsMode): void }) {
+  const file = useRef<HTMLInputElement>(null);
+  const [copied, setCopied] = useState(false);
+  const locked = working || !!busy, finish = needsFinish(a);
+  const change = (c: NonNullable<AssetChange['change']>[string]) => run(`change:${a.id}`, () => assetsApi.change(doc.id, { change: { [a.id]: c } }));
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(picCall(a)); } catch { window.prompt(tr('Copy'), picCall(a)); }
+    setCopied(true); setTimeout(() => setCopied(false), 1400);
+  };
+  const flag = a.status === 'accepted' && (a.note || finish)
+    ? a.note ?? (finish === 'vector' ? tr('Wanted as a vector, and this is a picture: cut it out of its background, or redraw it as an SVG.') : tr('Wanted with a transparent background: cut it out of its background.'))
+    : '';
+  return <article id={`asset-${a.id}`} className={`asset-tile ${a.status}${working ? ' working' : ''}`}>
+    <button type="button" className="asset-tile-open" title={a.name} aria-label={`${a.name}: ${tr('details')}`} onClick={() => onOpen(a.id, 'view')}>
+      <Preview file={a.file} kind={a.kind} alt={a.name} />
+      {working && <span className="asset-tile-mark working" title={tr('Working…')}><Loader2 className="spin" aria-hidden="true" /></span>}
+      {!working && flag && <span className="asset-tile-mark flag" title={flag}><TriangleAlert aria-hidden="true" /></span>}
+    </button>
+    <div className="asset-tile-actions" role="toolbar" aria-label={a.name}>
+      {a.status === 'proposed' && <>
+        <IconButton icon={Check} label={tr('Accept')} tone="go" disabled={locked} onClick={() => change({ status: 'accepted' })} />
+        <IconButton icon={X} label={tr('Reject')} disabled={locked} onClick={() => change({ status: 'rejected' })} />
+      </>}
+      {a.status === 'accepted' && <>
+        <IconButton icon={Search} label={a.file || a.searched ? tr('Search again') : tr('Find a picture')} tone={a.file ? undefined : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])} />
+        {raster(a) && <IconButton icon={Scissors} label={tr('Cut out background')} disabled={locked} onClick={() => onOpen(a.id, 'cut')} />}
+        {vectorable(a) && <IconButton icon={PenTool} label={choice.vision ? tr('Redraw as SVG') : tr('Choose a model that can look at pictures')} disabled={locked || jobRunning || !choice.ready || !choice.vision} onClick={() => onVector(a.id)} />}
+        <IconButton icon={Upload} label={tr('Upload…')} disabled={locked} onClick={() => file.current?.click()} />
+        <input ref={file} type="file" hidden accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" onChange={e => {
+          const f = e.target.files?.[0]; e.target.value = '';
+          if (f) run(`upload:${a.id}`, () => assetsApi.upload(doc.id, a.id, f, 'upload'));
+        }} />
+      </>}
+      {a.status === 'rejected' && <IconButton icon={Undo2} label={tr('Accept instead')} disabled={locked} onClick={() => change({ status: 'accepted' })} />}
+      <IconButton icon={MessageSquare} label={`${tr('Ask in chat')}: ${assetRef(undefined, a.id)}`} onClick={() => chatInsert(assetRef(undefined, a.id))} />
+      {usable(a) && <IconButton icon={copied ? Check : Code} label={copied ? tr('Copied') : `${tr('Copy')} ${picCall(a)}`} onClick={() => void copy()} />}
+      <IconButton icon={Trash2} label={tr('Remove')} tone="danger" disabled={locked} onClick={() => { if (confirmRemove(a)) run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); }} />
+    </div>
+  </article>;
+}
+
+/** Everything about an asset: its words, file and credit, scenes, editor, cut-out, the pictures found and its earlier files. */
+function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, onFind, onVector, onScene, mode, dark, onClose }: AssetProps & { onScene?(index: number): void; mode: DetailsMode; dark: boolean; onClose(): void }) {
+  const [editing, setEditing] = useState(mode === 'edit');
   const [cut, setCut] = useState<(CutOut & { mode: CutMode }) | null>(null);
   const [cutError, setCutError] = useState('');
-  const file = useRef<HTMLInputElement>(null);
+  const file = useRef<HTMLInputElement>(null), box = useRef<HTMLDivElement>(null);
+  useEffect(() => { box.current?.focus(); }, []);
   useEffect(() => () => { if (cut) URL.revokeObjectURL(cut.url); }, [cut]);
   const change = (c: NonNullable<AssetChange['change']>[string]) => run(`change:${a.id}`, () => assetsApi.change(doc.id, { change: { [a.id]: c } }));
   const scenes = a.scenes.map(id => doc.scenes.findIndex(s => s.id === id)).filter(i => i >= 0).sort((x, y) => x - y);
   const finish = needsFinish(a);
-  const raster = !!a.file && a.file.mime !== 'image/svg+xml';
   const others = (a.candidates ?? []).filter(c => !(a.file?.credit && c.title === a.file.credit.title && c.source === a.file.credit.source));
   const locked = working || !!busy;
 
-  const tryCut = async (mode: CutMode) => {
+  const tryCut = async (how: CutMode) => {
     if (!a.file) return;
     setCutError('');
-    try { const made = await cutOutBackground(a.file.src, mode); setCut(old => { if (old) URL.revokeObjectURL(old.url); return { ...made, mode }; }); }
+    try { const made = await cutOutBackground(a.file.src, how); setCut(old => { if (old) URL.revokeObjectURL(old.url); return { ...made, mode: how }; }); }
     catch (e) { setCutError((e as Error).message); }
   };
+  // Opened from the tile's scissors: the cut-out is made straight away, to keep or discard.
+  useEffect(() => { if (mode === 'cut') void tryCut('around'); }, []);
 
-  return <article className={`asset-card ${a.status}${working ? ' working' : ''}`} aria-labelledby={`asset-${a.id}-h`}>
-    <Preview file={a.file} kind={a.kind} alt={a.name} />
-    {cut && <div className="asset-preview asset-cut" aria-live="polite"><img src={cut.url} alt={tr('{name}, cut out of its background', { name: a.name })} /></div>}
-    <div className="asset-body">
-      <div className="asset-head">
+  return <div className="look-modal" role="dialog" aria-modal="true" aria-labelledby={`asset-${a.id}-h`} tabIndex={-1} ref={box}
+    onClick={e => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
+    <div className={`look-modal-box asset-modal ${a.status}${working ? ' working' : ''}${dark ? ' dark-backdrop' : ''}`}>
+      <div className="look-modal-head asset-head">
         <h3 id={`asset-${a.id}-h`}>{a.name}</h3>
         <span className="badge">{tr(KIND_LABEL[a.kind])}</span>
+        {a.status !== 'accepted' && <span className="badge">{tr(a.status === 'proposed' ? 'Proposed' : 'Rejected')}</span>}
         {a.by === 'creator' && <span className="badge new">{tr('Added by you')}</span>}
         {working && <span className="badge solid">{tr('Working…')}</span>}
+        <button type="button" className="quiet" onClick={onClose}>{tr('Close')}</button>
       </div>
-      {a.status === 'accepted' && a.file && <p className="asset-use mono" title={tr('How the 2D drawings show it')}>pic(c, '{a.id}', x, y, w, h)</p>}
-      {editing
-        ? <AssetEditor doc={doc} asset={a} onCancel={() => setEditing(false)} onSave={c => { setEditing(false); change(c); }} />
-        : <>
-          <p className="asset-desc">{a.description}</p>
-          {a.why && <p className="hint">{a.why}</p>}
-          <p className="hint">{tr('Wanted as')} {tr(FORMAT_WANTED[a.format])}{a.subject ? ` · ${tr('of')} ${a.subject}` : ''}{a.website ? ` · ${a.website}` : ''} · {tr('search')} “{a.query}”</p>
-          {!!scenes.length && <p className="asset-scenes">{scenes.map(i => onScene
-            ? <button key={i} type="button" className="chip" title={doc.scenes[i].title} onClick={() => onScene(i)}>{tr('SC')} {pad2(i + 1)}</button>
-            : <span key={i} className="chip" title={doc.scenes[i].title}>{tr('SC')} {pad2(i + 1)}</span>)}</p>}
-        </>}
-      {a.file && !cut && <p className="hint asset-file">
-        {MIME_LABEL[a.file.mime]} · {Math.round(a.file.width)} × {Math.round(a.file.height)} · {howLabel(a.file)}{andSpend(a.file.cost)} <Credit credit={a.file.credit} />
-        {a.file.note && <span className="asset-why">“{a.file.note}”</span>}
-      </p>}
-      {finish && !cut && a.status === 'accepted' && <p className="asset-note">{finish === 'vector'
-        ? tr('Wanted as a vector, and this is a picture: cut it out of its background, or redraw it as an SVG.')
-        : tr('Wanted with a transparent background: cut it out of its background.')}</p>}
-      {a.note && !working && <p className="asset-note" role="status">{a.note}</p>}
-      {cutError && <p className="error" role="alert">{cutError}</p>}
+      <div className="asset-modal-body">
+        <div className="asset-modal-pictures">
+          <Preview file={a.file} kind={a.kind} alt={a.name} />
+          {cut && <div className="asset-preview asset-cut" aria-live="polite"><img src={cut.url} alt={tr('{name}, cut out of its background', { name: a.name })} /></div>}
+        </div>
+        <div className="asset-body">
+          <p className="asset-refs">
+            {usable(a) && <span className="asset-use mono" title={tr('How the 2D drawings show it')}>{picCall(a)}</span>}
+            <button type="button" className="asset-chat" onClick={() => { chatInsert(assetRef(undefined, a.id)); onClose(); }} title={`${tr('Point the chat at this asset')}: ${assetRef(undefined, a.id)}`}>
+              <MessageSquare aria-hidden="true" />{tr('Ask in chat')}
+            </button>
+          </p>
+          {editing
+            ? <AssetEditor doc={doc} asset={a} onCancel={() => setEditing(false)} onSave={c => { setEditing(false); change(c); }} />
+            : <>
+              <p className="asset-desc">{a.description}</p>
+              {a.why && <p className="hint">{a.why}</p>}
+              <p className="hint">{tr('Wanted as')} {tr(FORMAT_WANTED[a.format])}{a.subject ? ` · ${tr('of')} ${a.subject}` : ''}{a.website ? ` · ${a.website}` : ''} · {tr('search')} “{a.query}”</p>
+              {!!scenes.length && <p className="asset-scenes">{scenes.map(i => onScene
+                ? <button key={i} type="button" className="chip" title={doc.scenes[i].title} onClick={() => { onClose(); onScene(i); }}>{tr('SC')} {pad2(i + 1)}</button>
+                : <span key={i} className="chip" title={doc.scenes[i].title}>{tr('SC')} {pad2(i + 1)}</span>)}</p>}
+            </>}
+          {a.file && !cut && <p className="hint asset-file">
+            {MIME_LABEL[a.file.mime]} · {Math.round(a.file.width)} × {Math.round(a.file.height)} · {howLabel(a.file)}{andSpend(a.file.cost)} <Credit credit={a.file.credit} />
+            {a.file.note && <span className="asset-why">“{a.file.note}”</span>}
+          </p>}
+          {finish && !cut && a.status === 'accepted' && <p className="asset-note">{finish === 'vector'
+            ? tr('Wanted as a vector, and this is a picture: cut it out of its background, or redraw it as an SVG.')
+            : tr('Wanted with a transparent background: cut it out of its background.')}</p>}
+          {a.note && !working && <p className="asset-note" role="status">{a.note}</p>}
+          {cutError && <p className="error" role="alert">{cutError}</p>}
 
-      {cut ? <div className="asset-actions">
-        <span className="hint">{cut.already ? tr('It was transparent already: trimmed to the logo.') : tr('Cut out, {w} × {h}. Keep it?', { w: cut.width, h: cut.height })}</span>
-        <button type="button" className="go" disabled={!!busy} onClick={() => run(`cut:${a.id}`, async () => { const d = await assetsApi.upload(doc.id, a.id, cut.blob, 'transparent'); setCut(null); return d; })}>{tr('Keep the cut-out')}</button>
-        {!cut.already && <button type="button" className="quiet" onClick={() => tryCut(cut.mode === 'around' ? 'everywhere' : 'around')}>
-          {cut.mode === 'around' ? tr('Clear that colour everywhere') : tr('Clear only around the logo')}</button>}
-        <button type="button" className="quiet" onClick={() => setCut(null)}>{tr('Discard')}</button>
-      </div> : !editing && <div className="asset-actions">
-        {a.status === 'proposed' && <>
-          <button type="button" className="go" disabled={locked} onClick={() => change({ status: 'accepted' })}>{tr('Accept')}</button>
-          <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'rejected' })}>{tr('Reject')}</button>
-        </>}
-        {a.status === 'accepted' && <>
-          <button type="button" className={a.file ? 'quiet' : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])}>{a.file || a.searched ? tr('Search again') : tr('Find a picture')}</button>
-          {raster && <button type="button" className="quiet" disabled={locked} onClick={() => tryCut('around')}>{tr('Cut out background')}</button>}
-          {raster && (a.kind === 'logo' || a.kind === 'icon' || a.format === 'svg') && <button type="button" className="quiet" disabled={locked || jobRunning || !choice.ready || !choice.vision}
-            title={choice.vision ? tr('A model traces the picture as an SVG; the picture stays among the earlier files') : tr('Choose a model that can look at pictures')} onClick={() => onVector(a.id)}>{tr('Redraw as SVG')}</button>}
-          <button type="button" className="quiet" disabled={locked} onClick={() => file.current?.click()}>{tr('Upload…')}</button>
-          <input ref={file} type="file" hidden accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" onChange={e => {
-            const f = e.target.files?.[0]; e.target.value = '';
-            if (f) run(`upload:${a.id}`, () => assetsApi.upload(doc.id, a.id, f, 'upload'));
-          }} />
-        </>}
-        {a.status === 'rejected' && <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'accepted' })}>{tr('Accept instead')}</button>}
-        <button type="button" className="quiet" disabled={locked} onClick={() => setEditing(true)}>{tr('Edit')}</button>
-        <button type="button" className="quiet danger" disabled={locked} onClick={() => {
-          if (confirm(tr('Remove “{name}”{files}? This cannot be undone.', { name: a.name, files: a.file ? tr(' and its pictures') : '' }))) run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] }));
-        }}>{tr('Remove')}</button>
-      </div>}
+          {cut ? <div className="asset-actions">
+            <span className="hint">{cut.already ? tr('It was transparent already: trimmed to the logo.') : tr('Cut out, {w} × {h}. Keep it?', { w: cut.width, h: cut.height })}</span>
+            <button type="button" className="go" disabled={!!busy} onClick={() => run(`cut:${a.id}`, async () => { const d = await assetsApi.upload(doc.id, a.id, cut.blob, 'transparent'); setCut(null); return d; })}>{tr('Keep the cut-out')}</button>
+            {!cut.already && <button type="button" className="quiet" onClick={() => tryCut(cut.mode === 'around' ? 'everywhere' : 'around')}>
+              {cut.mode === 'around' ? tr('Clear that colour everywhere') : tr('Clear only around the logo')}</button>}
+            <button type="button" className="quiet" onClick={() => setCut(null)}>{tr('Discard')}</button>
+          </div> : !editing && <div className="asset-actions">
+            {a.status === 'proposed' && <>
+              <button type="button" className="go" disabled={locked} onClick={() => change({ status: 'accepted' })}>{tr('Accept')}</button>
+              <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'rejected' })}>{tr('Reject')}</button>
+            </>}
+            {a.status === 'accepted' && <>
+              <button type="button" className={a.file ? 'quiet' : 'go'} disabled={locked || jobRunning || !choice.ready} onClick={() => onFind([a.id])}>{a.file || a.searched ? tr('Search again') : tr('Find a picture')}</button>
+              {raster(a) && <button type="button" className="quiet" disabled={locked} onClick={() => tryCut('around')}>{tr('Cut out background')}</button>}
+              {vectorable(a) && <button type="button" className="quiet" disabled={locked || jobRunning || !choice.ready || !choice.vision}
+                title={choice.vision ? tr('A model traces the picture as an SVG; the picture stays among the earlier files') : tr('Choose a model that can look at pictures')} onClick={() => onVector(a.id)}>{tr('Redraw as SVG')}</button>}
+              <button type="button" className="quiet" disabled={locked} onClick={() => file.current?.click()}>{tr('Upload…')}</button>
+              <input ref={file} type="file" hidden accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" onChange={e => {
+                const f = e.target.files?.[0]; e.target.value = '';
+                if (f) run(`upload:${a.id}`, () => assetsApi.upload(doc.id, a.id, f, 'upload'));
+              }} />
+            </>}
+            {a.status === 'rejected' && <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'accepted' })}>{tr('Accept instead')}</button>}
+            <button type="button" className="quiet" disabled={locked} onClick={() => setEditing(true)}>{tr('Edit')}</button>
+            <button type="button" className="quiet danger" disabled={locked} onClick={() => { if (confirmRemove(a)) { onClose(); run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); } }}>{tr('Remove')}</button>
+          </div>}
 
-      {a.status === 'accepted' && !!others.length && !cut && <details className="asset-candidates" open={!a.file}>
-        <summary>{a.file ? tr('{n} other pictures found', { n: others.length }) : tr('{n} pictures found: pick one', { n: others.length })}</summary>
-        <div className="asset-candidate-grid">{others.map(c => <figure key={c.id} className="asset-candidate">
-          <div className="asset-preview"><img src={c.preview ?? c.url} alt={c.title} loading="lazy" referrerPolicy="no-referrer" /></div>
-          <figcaption>
-            <span className="asset-candidate-title" title={c.title}>{c.title}</span>
-            <span className="hint">{SOURCE_LABEL[c.source]}{c.mime ? ` · ${MIME_LABEL[c.mime as AssetFile['mime']] ?? c.mime}` : ''}{c.width && c.height ? ` · ${c.width} × ${c.height}` : ''}</span>
-            {c.license && <span className="hint">{c.page ? <a href={c.page} target="_blank" rel="noreferrer">{c.license}</a> : c.license}</span>}
-            <button type="button" className="quiet" disabled={locked} onClick={() => run(`pick:${a.id}`, () => assetsApi.pick(doc.id, a.id, c.id))}>{busy === `pick:${a.id}` ? tr('Downloading…') : tr('Use this')}</button>
-          </figcaption>
-        </figure>)}</div>
-      </details>}
+          {a.status === 'accepted' && !!others.length && !cut && <details className="asset-candidates" open={!a.file}>
+            <summary>{a.file ? tr('{n} other pictures found', { n: others.length }) : tr('{n} pictures found: pick one', { n: others.length })}</summary>
+            <div className="asset-candidate-grid">{others.map(c => <figure key={c.id} className="asset-candidate">
+              <div className="asset-preview"><img src={c.preview ?? c.url} alt={c.title} loading="lazy" referrerPolicy="no-referrer" /></div>
+              <figcaption>
+                <span className="asset-candidate-title" title={c.title}>{c.title}</span>
+                <span className="hint">{SOURCE_LABEL[c.source]}{c.mime ? ` · ${MIME_LABEL[c.mime as AssetFile['mime']] ?? c.mime}` : ''}{c.width && c.height ? ` · ${c.width} × ${c.height}` : ''}</span>
+                {c.license && <span className="hint">{c.page ? <a href={c.page} target="_blank" rel="noreferrer">{c.license}</a> : c.license}</span>}
+                <button type="button" className="quiet" disabled={locked} onClick={() => run(`pick:${a.id}`, () => assetsApi.pick(doc.id, a.id, c.id))}>{busy === `pick:${a.id}` ? tr('Downloading…') : tr('Use this')}</button>
+              </figcaption>
+            </figure>)}</div>
+          </details>}
 
-      {!!a.earlier?.length && !cut && <details className="asset-candidates">
-        <summary>{tr('{n} earlier files', { n: a.earlier.length })}</summary>
-        <div className="asset-candidate-grid">{a.earlier.map(f => <figure key={f.src} className="asset-candidate">
-          <div className="asset-preview"><img src={`/${f.src}`} alt={tr('An earlier file of {name}', { name: a.name })} loading="lazy" /></div>
-          <figcaption>
-            <span className="hint">{MIME_LABEL[f.mime]} · {howLabel(f)}</span>
-            <button type="button" className="quiet" disabled={locked} onClick={() => run(`use:${a.id}`, () => assetsApi.use(doc.id, a.id, f.src))}>{tr('Use again')}</button>
-          </figcaption>
-        </figure>)}</div>
-      </details>}
+          {!!a.earlier?.length && !cut && <details className="asset-candidates">
+            <summary>{tr('{n} earlier files', { n: a.earlier.length })}</summary>
+            <div className="asset-candidate-grid">{a.earlier.map(f => <figure key={f.src} className="asset-candidate">
+              <div className="asset-preview"><img src={`/${f.src}`} alt={tr('An earlier file of {name}', { name: a.name })} loading="lazy" /></div>
+              <figcaption>
+                <span className="hint">{MIME_LABEL[f.mime]} · {howLabel(f)}</span>
+                <button type="button" className="quiet" disabled={locked} onClick={() => run(`use:${a.id}`, () => assetsApi.use(doc.id, a.id, f.src))}>{tr('Use again')}</button>
+              </figcaption>
+            </figure>)}</div>
+          </details>}
+        </div>
+      </div>
     </div>
-  </article>;
+  </div>;
 }
 
 /** An asset the creator adds by hand: accepted as soon as it is added. */
@@ -263,8 +338,12 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
   const setAll = (list: StoryAsset[], status: StoryAsset['status']) => run('all', () => assetsApi.change(doc.id, { change: Object.fromEntries(list.map(a => [a.id, { status }])) }));
   const add = async (a: NonNullable<AssetChange['add']>) => { let ok = false; await run('add', async () => { const d = await assetsApi.change(doc.id, { add: a }); ok = true; return d; }); return ok; };
 
-  const card = (a: StoryAsset) => <AssetCard key={a.id} doc={doc} asset={a} choice={choice} working={working.has(a.id)} jobRunning={!!job} busy={busy}
-    run={run} onFind={ids => find(ids)} onVector={vector} onScene={onScene} />;
+  // The asset whose details are open, and what they opened on; a followed chat reference opens one too.
+  const [open, setOpen] = useState<{ id: string; mode: DetailsMode } | null>(null);
+  useEffect(() => onOpenAsset(id => setOpen({ id, mode: 'view' })), []);
+  const opened = open ? all.find(a => a.id === open.id) : undefined;
+  const props = (a: StoryAsset) => ({ doc, asset: a, choice, working: working.has(a.id), jobRunning: !!job, busy, run, onFind: (ids: string[]) => find(ids), onVector: vector });
+  const card = (a: StoryAsset) => <AssetTile key={a.id} {...props(a)} onOpen={(id, mode) => setOpen({ id, mode })} />;
 
   return <section className={`assets-panel${dark ? ' dark-backdrop' : ''}`} aria-labelledby="assets-h">
     <h2 className="visually-hidden" id="assets-h">{tr('Assets')}</h2>
@@ -331,5 +410,6 @@ export default function AssetsPanel({ doc, onRefresh, onDoc, onScene }: { doc: S
     </details>}
 
     <AddAsset busy={!!busy} onAdd={add} />
+    {opened && open && <Overlay><AssetDetails key={opened.id} {...props(opened)} onScene={onScene} mode={open.mode} dark={dark} onClose={() => setOpen(null)} /></Overlay>}
   </section>;
 }

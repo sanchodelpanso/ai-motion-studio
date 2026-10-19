@@ -1,0 +1,148 @@
+{
+ "id": "XeZO2cmoYqw",
+ "channel": "how-money-works",
+ "title": "If Companies Are Desperate For Workers... Why Can Nobody Find A Job?",
+ "premise": "The apparent mismatch between record-high US job openings and widespread difficulty getting hired is driven by distorted labor statistics, corporate 'ghost job' strategies, and the collapse of employer-funded training and worker loyalty.",
+ "central_question": "If companies are so desperate for workers and there are millions of open jobs, why can't anyone actually get hired?",
+ "hook": {
+  "type": "paradox",
+  "description": "Contrasts the official narrative of 9.6 million unfilled US job openings and desperate employers against the everyday reality of applicants sending out thousands of resumes without receiving a single reply, punctuated by brief news clips complaining of worker shortages.",
+  "seconds_to_central_question": 18,
+  "why_it_works": "It validates the viewer's personal frustration or observation of the job market while creating immediate cognitive dissonance between official economic numbers and lived reality."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Juxtaposes the 9.6 million reported job openings with the reality of job seekers getting ignored after thousands of applications, supported by news clips about desperate employers.",
+   "technique": "Presents a sharp real-world contradiction and immediately asks the central question."
+  },
+  {
+   "start": "00:38",
+   "role": "setup",
+   "summary": "Contrasts 9.6 million job openings against 6.5 million unemployed people and lays out a four-part roadmap: two reasons job seekers can't get hired, and two reasons companies can't find workers.",
+   "technique": "Uses a symmetrical structural signpost (2 reasons for X, 2 reasons for Y) to organize the essay and build anticipation."
+  },
+  {
+   "start": "01:08",
+   "role": "mechanism",
+   "summary": "Explains the loose federal criteria for counting a 'job opening' and uses leaked Amazon data to show how massive turnover and permanent listings inflate low-skill and high-skill job counts.",
+   "technique": "Deconstructs how a headline statistic is actually measured, then proves how a household-name corporation games that definition."
+  },
+  {
+   "start": "03:45",
+   "role": "misconception",
+   "summary": "Examines the flip side of the JOLTS report, showing how strict Bureau of Labor Statistics definitions exclude 5.4 million job-wanting Americans from the official unemployment count.",
+   "technique": "Attacks the second half of the opening ratio to show the statistical gap is artificial from both sides."
+  },
+  {
+   "start": "04:31",
+   "role": "complication",
+   "summary": "Drops the channel tagline and shows how remote work leads companies to post a single role across dozens of cities, multiplying apparent listings before naming the phenomenon: 'ghost jobs.'",
+   "technique": "Re-hooks the viewer mid-video with the channel slogan and introduces a sticky, named concept ('ghost jobs')."
+  },
+  {
+   "start": "05:49",
+   "role": "mechanism",
+   "summary": "Breaks down why companies post jobs they have no intention of filling: harvesting resumes, spying on competitors' talent and pay, placating overworked staff, and signaling growth to investors.",
+   "technique": "Enumerates hidden corporate incentives to explain seemingly irrational behavior as coldly rational self-interest."
+  },
+  {
+   "start": "07:21",
+   "role": "history",
+   "summary": "Pivots to why companies struggle to hire, contrasting how pharmacists and bank managers used to be high-skill, lifelong roles before software automated their judgment and made them replaceable.",
+   "technique": "Uses a historical before-and-after comparison of two relatable professions to illustrate systemic deskilling."
+  },
+  {
+   "start": "08:33",
+   "role": "mechanism",
+   "summary": "Shows how devaluing loyalty trained workers to job-hop for 50% higher pay, which in turn made companies refuse to pay for training and demand unrealistic credentials for entry-level roles.",
+   "technique": "Traces a feedback loop where corporate cost-cutting creates the exact worker behavior companies now complain about."
+  },
+  {
+   "start": "09:37",
+   "role": "payoff",
+   "summary": "Reveals the catch-22 benefit for employers: if nobody meets their inflated standards, they can publicly complain about a skills shortage to justify outsourcing or hiring captive H-1B visa workers.",
+   "technique": "Cynical reframe showing how a public 'failure' (inability to hire) is actually a strategic win for corporations."
+  },
+  {
+   "start": "10:33",
+   "role": "generalization",
+   "summary": "Presents the final reason companies can't find skilled workers: millions of people are opting out of corporate hiring games altogether to start their own businesses on digital platforms.",
+   "technique": "Connects the micro-frustrations of job interviews back to a macro shift toward self-employment."
+  },
+  {
+   "start": "11:04",
+   "role": "outro",
+   "summary": "Pivots from modern gig platforms to the original internet marketplace, teasing a companion video about Craigslist on a sister channel and pitching the creator's email newsletter.",
+   "technique": "Bridges the final topic directly into a curiosity gap for another video rather than signaling that the video is ending."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why can nobody get hired when there are 9.6 million openings and only 6.5 million unemployed people? (Planted at 00:18, paid off incrementally across the four reasons from 01:08 to 10:56)",
+  "What are the two reasons people can't find jobs and the two reasons companies can't find workers? (Planted at 00:54, paid off at 01:08, 05:17, 07:32, and 10:33)",
+  "Why would a company spend money advertising a 'ghost job' it has no intention of ever filling? (Planted at 05:17, paid off at 05:49–07:21)",
+  "Why would a CEO publicly complain about staffing shortages if admitting operational trouble hurts the stock price? (Planted at 09:50 / 10:12, paid off via H-1B visa and outsourcing incentives at 09:55–10:30)",
+  "Which ugly, bad-reputation online marketplace started self-employment online and will outlive modern tech companies? (Planted at 11:04, revealed as Craigslist at 11:15 as a cross-promo)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Misconception: 9.6 million job openings vs. 6.5 million unemployed people means anyone who wants a job can easily get one. Confronted by inspecting the loose BLS survey rules for counting a job opening alongside the strict four-week active-search rule that hides 5.4 million jobless people.",
+  "Misconception: A posted job listing represents a real, approved vacancy that a company is trying to fill. Confronted with leaked Amazon documents showing only 7,800 of 25,000 AWS listings were approved to be filled, and survey data on 'ghost jobs.'",
+  "Misconception: Companies complaining about a 'skills shortage' are victims of an underqualified workforce. Confronted by showing that companies automated away skill, killed loyalty, stopped training, and use 'no qualified applicants' as cover to hire dependent H-1B visa workers."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Symmetrical 2x2 Roadmap",
+   "how": "Promises two reasons why applicants fail to get hired and two reasons why companies fail to find workers, giving the viewer a clear mental checklist."
+  },
+  {
+   "move": "Audit the Metric",
+   "how": "Instead of accepting government statistics at face value, reads the exact regulatory criteria for how both 'job openings' and 'unemployed' are counted to expose the flaw in the headline ratio."
+  },
+  {
+   "move": "Cui Bono (Follow the Incentives)",
+   "how": "Repeatedly asks how a seemingly broken outcome (unfilled jobs, impossible entry-level requirements, public complaints) secretly benefits corporate management or shareholders."
+  },
+  {
+   "move": "Mid-Roll Title Drop",
+   "how": "Waits over four minutes—until the statistical illusion is fully dismantled—before dropping the channel's signature phrase ('it's time to learn how money works') to transition into the deeper structural causes."
+  },
+  {
+   "move": "Seamless Cross-Promo Bridge",
+   "how": "Uses the final point about gig-economy platforms (Etsy, Uber, Fiverr) to pivot directly into a mystery about the original online marketplace (Craigslist) on his secondary channel."
+  }
+ ],
+ "voice": {
+  "person": "Second person ('you') to place the viewer in the shoes of a frustrated applicant or hiring manager, switching to first person ('my') only in the final cross-promo.",
+  "tone": "Cynical, matter-of-fact, analytical, and unsentimental about corporate motives.",
+  "sentence_style": "Medium-length declarative sentences with clear causal links ('So...', 'But...', 'That means...'), alternating between data citations and blunt, punchy takeaways.",
+  "humor": "light — dry, deadpan corporate sarcasm (e.g., noting Amazon isn't the only company doing this, 'Amazon is just not as good at keeping internal documents from the press').",
+  "signature_habits": [
+   "Explicitly numbering structural points ('The first reason why...', 'The second reason why...') to anchor long explanations",
+   "Working the channel name ('learn how money works') into the script at both the end of the extended intro and the very final word of the video",
+   "Summarizing complex corporate behavior into blunt win-win or lose-lose symmetries ('If they can... they win. If they can't, then they still win')"
+  ]
+ },
+ "visual_dependence": "low — relies almost entirely on spoken exposition, apart from two brief news broadcast clips cut in at [00:22] and [03:45] to illustrate media narratives around the JOLTS numbers.",
+ "numbers_and_evidence": "Anchors every major claim with an institutional source or leaked document—citing the Bureau of Labor Statistics, Congressional Research Service, leaked Amazon reports via Engadget and Business Insider, Harvard Business Review, and a Clarify Capital survey of 10,000 hiring managers—and translates percentages immediately into concrete headcount.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots directly from the rise of self-employment platforms to a teaser for a sister-channel video on Craigslist, followed by a pitch for the Compounded Daily newsletter ending on the channel's tagline."
+ },
+ "transferable_lessons": [
+  "Deconstruct headline statistics by explaining the exact technical criteria required for a data point to be counted on both sides of a ratio.",
+  "Structure two-sided market mysteries as a balanced 2x2 grid (two reasons Party A is struggling, two reasons Party B is struggling) to keep the viewer oriented without feeling one-sided.",
+  "When a corporate or institutional practice seems dysfunctional, explain the hidden incentives—like free market research, investor signaling, or visa leverage—that make the dysfunction profitable.",
+  "Illustrate macro labor trends by contrasting the day-to-day autonomy of two specific, familiar jobs (like a pharmacist and a bank manager) thirty years ago versus today.",
+  "Bridge your final analytical point directly into the premise of another video before the viewer realizes the main essay has concluded."
+ ],
+ "weaknesses": [
+  "The first news clip splice at [00:22] cuts in abruptly with fragmented, overlapping broadcast audio that reads awkwardly and momentarily muddies the opening pacing.",
+  "The fourth main point (self-employment at [10:33]) is rushed in just two paragraphs compared to the deep, multi-minute evidence given to the first three points, serving mostly as a launchpad for the outro promotion."
+ ],
+ "key_lines": [
+  "People are chasing ghost jobs.",
+  "If they can't, then they still win."
+ ]
+}

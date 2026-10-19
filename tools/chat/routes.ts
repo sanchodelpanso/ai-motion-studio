@@ -1,0 +1,89 @@
+// The app's API as its own documentation says it, for the chat (docs/chat-plan.md): the header comments of the
+// routes in tools/vite-*.ts, and the patterns of the paths they name, so a request the chat puts to the creator is
+// one the app has.
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { ROOT } from '../scene-store.ts';
+
+/** The route lines of each tools/vite-*.ts header, with the lines that continue them. */
+export async function routeDocs(): Promise<{ file: string; lines: string[] }[]> {
+  const dir = path.join(ROOT, 'tools'), out = [];
+  for (const f of (await readdir(dir)).filter(f => /^vite-.*\.ts$/.test(f)).sort()) {
+    const lines = (await readFile(path.join(dir, f), 'utf8')).split('\n'), kept: string[] = [];
+    let open = false;
+    for (const l of lines) {
+      const route = /^\s*(?:\/\/|\*)\s+(GET|POST|PUT|PATCH|DELETE)\b.*(?:\/api\/|…\/)/.test(l);
+      if (route) { kept.push(l.replace(/^\s*(?:\/\/|\*)\s?/, '')); open = true; continue; }
+      if (open && /^\s*(?:\/\/|\*)\s{6,}\S/.test(l)) { kept.push(l.replace(/^\s*(?:\/\/|\*)\s?/, '')); continue; }
+      open = false;
+    }
+    if (kept.length) out.push({ file: f, lines: kept });
+  }
+  return out;
+}
+
+/**
+ * The routes the documentation names, as patterns: <name> stands for one segment, and a path written "…/assets/change"
+ * continues the last full path above it ("/api/storyboards/<name>/assets/propose" gives "/api/storyboards/<name>").
+ */
+export function routePatterns(docs: { lines: string[] }[]): RegExp[] {
+  const out: RegExp[] = [];
+  for (const d of docs) {
+    let last = '';
+    for (const l of d.lines) {
+      for (const [p] of l.matchAll(/(?:\/api\/|…\/)[^\s,;:()]+/g)) {
+        let full = p.replace(/[.…]+$/, '');
+        if (full.startsWith('…/')) {
+          const first = `/${full.slice(2).split('/')[0]}`, at = last.indexOf(`${first}/`) >= 0 ? last.indexOf(`${first}/`) : last.endsWith(first) ? last.length - first.length : last.lastIndexOf('/');
+          full = `${last.slice(0, Math.max(0, at))}${full.slice(1)}`;
+        } else last = full;
+        const re = full.split('?')[0].replace(/[.*+^${}()|[\]\\]/g, '\\$&').replace(/<[^>]+>/g, '[^/]+');
+        out.push(new RegExp(`^${re}$`));
+      }
+    }
+  }
+  return out;
+}
+
+const CODE_DIRS = ['src', 'tools'];
+let sources: Promise<{ file: string; text: string }[]> | null = null;
+async function sourceFiles() {
+  sources ??= (async () => {
+    const out: { file: string; text: string }[] = [];
+    for (const dir of CODE_DIRS) {
+      for (const f of await readdir(path.join(ROOT, dir), { recursive: true })) {
+        if (!/\.tsx?$/.test(f) || f.includes('node_modules') || /\.test\.tsx?$/.test(f)) continue;
+        out.push({ file: `${dir}/${f}`, text: await readFile(path.join(ROOT, dir, f), 'utf8') });
+      }
+    }
+    return out;
+  })();
+  return sources;
+}
+
+/** The request types route lines name (StillsRequest, AssetChange…): the names, in the order first written. */
+export const requestTypes = (lines: string[]) => [...new Set(lines.flatMap(l => [...l.matchAll(/\b([A-Z][A-Za-z0-9]+(?:Request|Change|Run|Patch))\b/g)].map(m => m[1])))];
+
+/** Each type's definition as the code exports it (an interface, or a type alias), with its comments, at most `max` characters. */
+export async function typeDefs(names: string[], max = 2500): Promise<string[]> {
+  const out: string[] = [];
+  for (const name of names) {
+    for (const { file, text } of await sourceFiles()) {
+      const at = text.search(new RegExp(`^export (?:interface ${name}\\b|type ${name}\\s*=)`, 'm'));
+      if (at < 0) continue;
+      // From its opening to the brace that closes it, or the semicolon that ends an alias.
+      let depth = 0, end = at, opened = false;
+      for (let i = at; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === '{') { depth++; opened = true; }
+        if (ch === '}') depth--;
+        if ((opened && depth === 0 && ch === '}') || (!opened && ch === ';')) { end = i + 1; break; }
+        if (!opened && ch === '\n' && /type /.test(text.slice(at, i)) && text[i + 1] !== ' ' && text[i + 1] !== '|') { end = i; break; }
+      }
+      const def = text.slice(at, end);
+      out.push(`// ${file}\n${def.length > max ? `${def.slice(0, max)}\n…` : def}`);
+      break;
+    }
+  }
+  return out;
+}

@@ -1,0 +1,163 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:05.500
+We left off last time with Cardan and
+his broken formula for finding the roots of cubic functions.
+
+00:00:05.500 --> 00:00:08.180
+Cardan knew that his problem had to have a solution,
+
+00:00:08.180 --> 00:00:12.900
+but didn't know what to do with the square roots of negative numbers that kept popping up in his equations.
+
+00:00:12.900 --> 00:00:17.740
+Cardan came close to finding a way to make his formula work, but got stuck in an algebraic loop,
+
+00:00:17.740 --> 00:00:20.960
+where a bunch of work would just lead him right back to where he started.
+
+00:00:20.960 --> 00:00:24.900
+It took one more generation of mathematicians to get to the bottom of this.
+
+00:00:24.900 --> 00:00:30.029
+Cardan's student Rafael Bombelli made some incredible insights about what's really going on here.
+
+00:00:30.040 --> 00:00:37.900
+Let's remember why Cardan was stuck. The square roots of negative numbers ask us to find a number, that when multiplied by itself will yield a negative.
+
+00:00:37.900 --> 00:00:41.480
+Neither positive nor negative numbers
+will work.
+
+00:00:41.480 --> 00:00:46.200
+Bombelli's first big insight was simply to accept that if positive numbers won't work
+
+00:00:46.200 --> 00:00:51.020
+and negative numbers won't work, then maybe there's some other kind of number out there that will.
+
+00:00:51.020 --> 00:00:56.800
+Now if there is some other kind of number out there, a good follow-up question is, "What are we going to call it?"
+
+00:00:56.850 --> 00:01:02.100
+After all, we need to use it in our equations. Bombelli's approach was a very practical one.
+
+00:01:02.100 --> 00:01:08.280
+Rather than dream up a new name and symbol, Bombelli simply let the square roots of negatives be their own thing.
+
+00:01:08.280 --> 00:01:12.820
+In the past, mathematicians would have thrown in the towel here and declared the problem impossible,
+
+00:01:12.820 --> 00:01:18.100
+but Bombelli was able to press on simply by allowing the square roots of negatives to exist.
+
+00:01:18.100 --> 00:01:22.220
+Let's take a simple example of our new numbers: the square root of negative 1.
+
+00:01:22.229 --> 00:01:27.540
+For being a new kind of number, it doesn't look very exciting and might kind of seem like our old numbers,
+
+00:01:27.540 --> 00:01:31.140
+but remember, it does have the exact special property we need:
+
+00:01:31.140 --> 00:01:33.920
+when we square it, the result is negative.
+
+00:01:33.920 --> 00:01:39.200
+Further, since our number doesn't behave like a positive or a negative, it must be something new.
+
+00:01:39.200 --> 00:01:44.700
+Now, if this all seems a bit fishy to you, like a slightly too convenient algebra trick, you're in good company.
+
+00:01:44.700 --> 00:01:49.760
+In fact, it's hard to introduce imaginary numbers without them sounding like an arbitrary invention.
+
+00:01:49.760 --> 00:01:57.600
+However, before we dismiss the square root of minus 1 as some abstraction invented to torture students, let's review what we've learned so far.
+
+00:01:57.600 --> 00:02:02.600
+Cardan and Bombelli were genuinely stuck on a tough problem that they knew had a solution.
+
+00:02:02.610 --> 00:02:11.600
+What Bombelli was able to see, is that if he extended the existing number system, as had been done so many times before, he could solve the problem.
+
+00:02:11.600 --> 00:02:16.600
+Just as people needed fractions, zero, and negative numbers to solve new problems in the past,
+
+00:02:16.600 --> 00:02:23.100
+to solve this problem, Bombelli now needed the square root of negative 1 to be its own, brand new number.
+
+00:02:23.130 --> 00:02:28.050
+Let's make sure we're clear about what it means for the square root of negative 1 to be its own number.
+
+00:02:28.050 --> 00:02:34.400
+If our new number is truly a discovery and not an invention, it should behave like the other numbers we already know about.
+
+00:02:34.400 --> 00:02:42.140
+It should follow the established rules of algebra and arithmetic, and it turns out the square root of minus one does, for the most part.
+
+00:02:42.180 --> 00:02:49.300
+Just as we can split apart the root of the product of two positive numbers, we can also split apart the square roots of negatives.
+
+00:02:49.300 --> 00:02:54.800
+The square root of minus 25 splits into the square root of 25 times the square root of negative 1.
+
+00:02:54.810 --> 00:03:01.100
+This process is important because it allows us to express the root of any negative using the square root of minus 1.
+
+00:03:01.140 --> 00:03:05.680
+The square root of minus 25 becomes 5√(-1).
+
+00:03:05.680 --> 00:03:13.800
+We can use this process to expand the root of any negative number, writing it as some number we already
+know about, times the square root of minus one.
+
+00:03:13.880 --> 00:03:19.100
+Let's quickly make sure that our new numbers follow the same algebra rules as our old numbers.
+
+00:03:19.100 --> 00:03:23.560
+In algebra problems with x, only like terms can be added and subtracted:
+
+00:03:23.560 --> 00:03:25.760
+2x+3x is 5x,
+
+00:03:25.760 --> 00:03:29.060
+but 2+3x is just 2+3x.
+
+00:03:29.069 --> 00:03:35.300
+Likewise, 2√(-1)+3√(-1) is equal to 5√(-1),
+
+00:03:35.300 --> 00:03:39.780
+but 2+3√(-1) is just 2+3√(-1).
+
+00:03:39.780 --> 00:03:44.180
+Finally, unlike terms can be multiplied just as in algebra with x.
+
+00:03:44.180 --> 00:03:46.460
+5 times x is just 5x,
+
+00:03:46.460 --> 00:03:50.360
+and 5 times √(-1) is just 5√(-1).
+
+00:03:50.360 --> 00:03:58.500
+Now, there are some cases where our new numbers behave a little strangely, but these can often be avoided by first separating out the square root of minus one.
+
+00:03:58.560 --> 00:04:03.840
+Now that we have a grasp on how our new numbers work, we can see how they fix one of our problems from last time.
+
+00:04:03.840 --> 00:04:06.900
+We now have a strategy for dealing with the roots of negatives.
+
+00:04:06.930 --> 00:04:12.500
+We can evaluate the square root of negative 9 we were stuck on and obtain 3√(-1).
+
+00:04:12.569 --> 00:04:16.500
+All this is important, but it isn't enough to solve Cardan's problem;
+
+00:04:16.500 --> 00:04:20.160
+we still need to figure out how to deal with the cube roots of these numbers.
+
+00:04:20.160 --> 00:04:26.600
+Bombelli was able to solve our problem through one more powerful insight, and that's what we'll discuss next time.
+

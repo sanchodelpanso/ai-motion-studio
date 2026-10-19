@@ -1,0 +1,137 @@
+{
+ "id": "2ZhQkD1QKFw",
+ "channel": "welch",
+ "title": "Learning To See [Part 2: Rules on Rules on Rules]",
+ "premise": "Attempting to recognize objects in images using handcrafted binary rules fails to generalize and introduces false positives, motivating the need for systematic error measurement via confusion matrices and ground-truth labels before reevaluating the rule-based paradigm.",
+ "central_question": "Can we write a set of explicit rules in code to reliably detect whether a 9x9 grid of pixels shows a finger?",
+ "hook": {
+  "type": "question",
+  "description": "The narrator briefly recalls the previous episode's cliffhanger—how to tell if an 81-pixel patch contains a finger—and immediately begins simplifying the data by binarizing pixel values.",
+  "seconds_to_central_question": 5,
+  "why_it_works": "Because this is part two of a series, it skips theatrical preamble and rewards returning viewers with immediate, concrete problem-solving action."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "setup",
+   "summary": "Restates the goal of classifying an 81-pixel grid as finger or non-finger, then simplifies the data by thresholding 256 grayscale values into binary 1s and 0s at a cutoff of 92.",
+   "technique": "Reduces problem complexity upfront so the upcoming rule-building feels tractable and visually clean."
+  },
+  {
+   "start": "00:38",
+   "role": "intuition",
+   "summary": "Proposes translating human visual intuition of a finger's shape into a single hardcoded 9x9 array of 1s and 0s in Python.",
+   "technique": "Starts with the most naive, intuitive solution the viewer would naturally think of first."
+  },
+  {
+   "start": "01:10",
+   "role": "demonstration",
+   "summary": "Tests the single template against the test images, coloring matched center pixels, and diagnoses why it misses almost everything: it only detects perfectly centered fingers.",
+   "technique": "Visualizes failure on actual data immediately after proposing a rule, then asks a diagnostic question to drive the next iteration."
+  },
+  {
+   "start": "01:45",
+   "role": "complication",
+   "summary": "Expands the single rule into 30 shifted templates using a Python loop so off-center finger pixels can also match.",
+   "technique": "Automates the naive fix to show the best-case version of the current approach before revealing its deeper flaw."
+  },
+  {
+   "start": "02:15",
+   "role": "complication",
+   "summary": "Tests the 30-rule matcher, showing it catches more finger pixels but still misses many while now falsely flagging background pixels as fingers.",
+   "technique": "Uses an empirical side-effect (new false matches) to pivot from ad-hoc tinkering to a fundamental theoretical concept."
+  },
+  {
+   "start": "02:52",
+   "role": "mechanism",
+   "summary": "Introduces the confusion matrix as a 2x2 grid of possibilities—two correct states and two error types (false positives and false negatives).",
+   "technique": "Introduces formal terminology only after the viewer has just witnessed both error types happen on screen."
+  },
+  {
+   "start": "03:24",
+   "role": "analogy",
+   "summary": "Contrasts false positives and false negatives in medical heart-attack prediction to show why distinguishing error types matters, then pivots back to counting errors in the finger detector.",
+   "technique": "Borrows a high-stakes real-world scenario to make an abstract statistical distinction feel consequential, then uses a conversational pivot ('Speaking of...') to return to the main thread."
+  },
+  {
+   "start": "03:57",
+   "role": "mechanism",
+   "summary": "Explains that counting errors requires ground-truth labels, rejecting slow manual pixel labeling in favor of automated labeling via Leap Motion tracking hardware, which reveals the 30 rules still miss most finger pixels.",
+   "technique": "Contrasts the tedious manual method with a clever automated engineering shortcut to establish an objective scoreboard."
+  },
+  {
+   "start": "04:29",
+   "role": "outro",
+   "summary": "Weighs whether to keep adding rules for rotation and scale or abandon the strategy altogether, teasing a trip to 1980s AI in the next episode.",
+   "technique": "Ends at a strategic fork in the road, using a historical cliffhanger to motivate the next installment."
+  }
+ ],
+ "curiosity_gaps": [
+  "Can we write a formula or rule set to tell if 81 pixels show a finger? (planted at 00:00, tested at 01:10 and 02:15, left unresolved at 04:29)",
+  "Why did our first 9x9 template miss so many finger pixels? (planted at 01:28, answered immediately at 01:33)",
+  "How well are our 30 rules actually performing quantitatively? (planted at 03:42, paid off at 04:18 after building the ground-truth labeling pipeline)",
+  "Should we keep adding rules for rotation and size, or switch strategies completely? (planted at 04:29, deferred to the next episode)"
+ ],
+ "analogies": [
+  {
+   "concept": "Asymmetry between false positives and false negatives",
+   "analogy": "Predicting a heart attack where a false alarm means unnecessary preparation, whereas a missed detection means clearing a patient who then suffers a heart attack",
+   "how_it_is_used": "Introduced right after the formal definition of the confusion matrix to show why separating the two error types matters in high-stakes domains, even while admitting the distinction is less critical for finger tracking."
+  }
+ ],
+ "misconceptions": [
+  "Since humans easily recognize what a finger looks like, we can easily write explicit code rules to capture that visual understanding (set up at 00:44 and dismantled through iterative testing from 01:10 to 04:25).",
+  "Adding more shifted templates will simply catch more fingers without downside (confronted at 02:15 when expanding to 30 rules introduces false positives alongside persistent misses)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Try-Fail-Diagnose Loop",
+   "how": "Proposes a simple coding idea, applies it to real images, inspects the visual failure, and uses the specific failure mode to motivate the next technical concept."
+  },
+  {
+   "move": "Just-in-Time Theory",
+   "how": "Withholds the formal concept of a confusion matrix until the algorithm visibly produces both missed detections and false alarms at 02:30."
+  },
+  {
+   "move": "Conversational Pivot",
+   "how": "Echoes a phrase from the end of one point ('see how we're doing') as a question ('How ARE we doing?') to transition smoothly from error theory to ground-truth data collection."
+  },
+  {
+   "move": "Manual-vs-Automated Foil",
+   "how": "Mentions the tedious manual way to do something (typing 30 arrays by hand; labeling every pixel by hand) right before introducing the programmatic shortcut."
+  }
+ ],
+ "voice": {
+  "person": "Collaborative first-person plural ('we', 'let's', 'our') throughout, treating the viewer as a pair-programming partner.",
+  "tone": "Methodical, earnest, clear, and constructively curious.",
+  "sentence_style": "Medium-length declarative sentences with clean logical connectors ('Since...', 'If... However...'), punctuated by occasional short diagnostic questions.",
+  "humor": "light, subtle understatement ('perhaps a little bit more alarmingly') and gentle self-awareness when transitioning.",
+  "signature_habits": [
+   "Framing every step as a shared engineering decision using 'we'",
+   "Stating a tedious manual approach first before revealing the code automation ('We could... Instead, we'll...')",
+   "Using rhetorical questions to pivot from an empirical observation to the next engineering requirement"
+  ]
+ },
+ "visual_dependence": "high; the narration relies heavily on the viewer seeing the 9x9 binary grids, the color-coded match overlays on the hand images, the 30 shifted pattern arrays, and the quantitative confusion matrix results ('we see some matches', 'coloring the central pixel').",
+ "numbers_and_evidence": "Quantities are concrete implementation parameters derived directly from the code: 81 pixels, 9x9 grids, 256 intensity values thresholded at 92 into 1s and 0s, 30 shifted patterns, and 4 confusion-matrix cells. Proof is demonstrated visually and empirically on the dataset rather than cited from academic papers.",
+ "ending": {
+  "type": "open_question",
+  "description": "Poses a strategic dilemma—whether to keep patching the rule-based system for rotation and scale or rethink the approach—and teases a look at 1980s AI in the next episode to find the answer."
+ },
+ "transferable_lessons": [
+  "Simplify the raw data representation upfront (e.g., grayscale to binary) so the audience can mentally trace the algorithm without getting lost in arithmetic.",
+  "Let the naive approach fail on screen before introducing formal evaluation metrics; introduce tools like the confusion matrix only after the viewer has seen the exact errors they measure.",
+  "When introducing an engineering tool or automation step, briefly contrast it with how tedious the manual alternative would be so the audience appreciates why the tool exists.",
+  "When a statistical distinction has low stakes in your toy example, briefly borrow a life-or-death domain (like medical diagnosis) to make the distinction memorable before returning to your project.",
+  "End middle episodes of a technical series at a paradigm crossroads where the current method still has obvious patches available, forcing the viewer to wonder whether scaling up or pivoting is smarter."
+ ],
+ "weaknesses": [
+  "The threshold value of 92 is stated without explaining how it was chosen.",
+  "The transcript says 'The difference between false positives and false negatives is far thus important to us' at 03:38 (likely a captioning garble of 'not as important to us'), which momentarily muddies the transition back from the heart-attack analogy.",
+  "At 04:18, after setting up the confusion matrix to get exact error counts, the narration only says the algorithm is 'correctly identifying some finger pixels, but it's still missing most of them,' leaving the actual numbers entirely to the on-screen graphic."
+ ],
+ "key_lines": [
+  "If a 9×9 grid matches our pattern, it’s a finger!",
+  "Should we continue with our current strategy, or reevaluate?"
+ ]
+}

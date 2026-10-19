@@ -1,0 +1,173 @@
+{
+ "id": "vT6qh72wCZk",
+ "channel": "how-money-works",
+ "title": "The (Overdue) Collapse Of Short Term Rentals",
+ "premise": "Short-term rentals exploded into a massive industry by fixing real problems with traditional hotels, but structural flaws affecting hosts, guests, the public, and the platforms themselves are now causing the whole market to unwind.",
+ "central_question": "Why is Airbnb and the short-term rental boom suddenly collapsing after it seemed unstoppable and made people rich?",
+ "hook": {
+  "type": "paradox",
+  "description": "A rapid montage of real quotes and news lines — a party-ban announcement, a host insisting they followed every rule, an accusation that Airbnb is hiding up to a billion dollars of unpaid debt, a politician promising to free up housing — is cut together before the narrator states that a market that minted fortunes is now being rejected by its own customers, hosts, regulators and the public simultaneously.",
+  "seconds_to_central_question": 50,
+  "why_it_works": "Stacking contradictory, emotionally loaded voices (victim host, whistleblower, official) before any explanation creates the impression of a scandal in progress, so the viewer needs the narrator to sort out who is right and why it's all falling apart."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Montage of soundbites (party ban, a host's sunk savings, an accusation of hidden Airbnb debt, a city official's housing promise) framed by the narrator's claim that every stakeholder is now turning on short-term rentals.",
+   "technique": "Opens with conflict and unresolved accusations rather than explanation, forcing the viewer to want context"
+  },
+  {
+   "start": "01:00",
+   "role": "history",
+   "summary": "Quick origin story of Chesky and Gebbia renting an air mattress during a sold-out conference, growing into a company now worth more than Hilton and Wyndham combined.",
+   "technique": "Humble-beginnings story used to establish scale before the fall, heightening the eventual irony"
+  },
+  {
+   "start": "01:45",
+   "role": "setup",
+   "summary": "States the video's organizing structure explicitly: four groups — hosts, customers, the public, and the platform — each have a distinct problem threatening the market.",
+   "technique": "Announces a numbered roadmap so the viewer can track payoffs as each group is addressed in turn"
+  },
+  {
+   "start": "02:15",
+   "role": "mechanism",
+   "summary": "Explains how hosting economics evolved from casual roommate-replacement to full investment strategy, with 'Airbnb Barons' optimizing properties purely to minimize upkeep and qualify for more loans.",
+   "technique": "Walks the audience up an escalation ladder (roommate → spare room → full property → multi-property investor) so the eventual oversaturation feels inevitable"
+  },
+  {
+   "start": "04:00",
+   "role": "complication",
+   "summary": "Shows how oversaturation and rising long-term rents have narrowed the gap between short- and long-term rental income, forcing marginal hosts toward selling.",
+   "technique": "Pays off the first of the four promised threads before moving to the next"
+  },
+  {
+   "start": "04:50",
+   "role": "question",
+   "summary": "Narrator pivots with the channel's signature line, explicitly restating the episode's real question: why did short-term rentals get so big and then fail.",
+   "technique": "Mid-video restatement of the thesis functions as a chapter marker, re-anchoring attention after a dense section"
+  },
+  {
+   "start": "05:10",
+   "role": "mechanism",
+   "summary": "Explains Airbnb's original value proposition against overpriced, impersonal hotels, then cites a University of Waterloo hospitality study showing most guests never wanted the 'local host' cultural experience Airbnb marketed — they wanted privacy and a whole home to themselves.",
+   "technique": "Introduces outside academic data specifically to debunk the company's own marketing narrative"
+  },
+  {
+   "start": "06:30",
+   "role": "reveal",
+   "summary": "Lists three ways Airbnb lost its original edge: prices have risen faster than bookings, hotel chains now copy the apartment-style home-away-from-home format, and hosts' cleaning-fee and chore demands have soured the guest experience.",
+   "technique": "Groups the counterarguments into a clean three-part structure that mirrors the earlier host section"
+  },
+  {
+   "start": "08:00",
+   "role": "generalization",
+   "summary": "Ranks the human cost by sympathy: hosts and the general public are framed as not truly victims, but renters priced out of long-term housing are presented as the real losers, prompting cities to regulate or ban unlicensed short-term rentals.",
+   "technique": "Explicit least-to-most-sympathetic ordering turns an economics explainer into a moral argument"
+  },
+  {
+   "start": "09:15",
+   "role": "reveal",
+   "summary": "Reveals HOAs — not usually cast as sympathetic — as unexpected enforcers cracking down on short-term rentals in residential buildings, and cites an LA study estimating tens of millions in potential fines from illegal listings.",
+   "technique": "Uses an ironic 'unlikely hero' twist to re-engage attention late in the video"
+  },
+  {
+   "start": "10:15",
+   "role": "payoff",
+   "summary": "Delivers the fourth cause: Airbnb has no real competitive moat beyond its brand, so rivals like VRBO, TripAdvisor, Booking.com and Expedia are launching their own short-term rental products and undercutting its fees.",
+   "technique": "Finally pays off the earlier teased question of why Airbnb keeps advertising 'local host' stays nobody wants — it's brand/PR defense against regulators, not genuine demand"
+  },
+  {
+   "start": "10:45",
+   "role": "payoff",
+   "summary": "Adds a 'bonus fifth' reason: the platform was never designed for long-term durability, and its founders already profited enormously regardless of what happens next.",
+   "technique": "Breaks the stated four-part structure with a bonus beat, signaling the argument is wrapping up"
+  },
+  {
+   "start": "11:30",
+   "role": "outro",
+   "summary": "Closes by redirecting viewers to the creator's other video series about companies built to last, and pitches an email newsletter.",
+   "technique": "Cross-promotion and subscription call-to-action replace a narrative callback to the cold open"
+  }
+ ],
+ "curiosity_gaps": [
+  "The opening accusation that Airbnb is hiding up to a billion dollars of unpaid debt is never substantiated or revisited — planted purely for shock value",
+  "The four-party roadmap ('hosts, customers, public, platform') stated early is paid off sequentially, one group per section, through the rest of the video",
+  "The question of why Airbnb keeps marketing a 'local host' cultural experience that surveyed guests don't actually want is explicitly deferred ('for a reason that will come up later') and resolved near the end as a PR/legal defense"
+ ],
+ "analogies": [
+  {
+   "concept": "running a multi-property Airbnb portfolio",
+   "analogy": "effectively buying yourself a job as a hotel general manager",
+   "how_it_is_used": "introduced after describing the escalation from casual host to full-time investor, used to underline the hidden labor cost of scaling up"
+  },
+  {
+   "concept": "new hotel apartment-style rooms",
+   "analogy": "a hybrid combining hotel consistency with Airbnb's space and price",
+   "how_it_is_used": "introduced after the Airbnb advantage is established, directly used to show a competitor closing the gap"
+  }
+ ],
+ "misconceptions": [
+  "That Airbnb is still a cheap, budget-friendly alternative to hotels — dismantled with company data showing booking value growth outpacing booking volume",
+  "That guests choose Airbnb for cultural connection with a local host — dismantled with survey data showing most guests want a whole home to themselves",
+  "That short-term rental backlash is driven mainly by angry tenants or activists — subverted by casting homeowners associations as the unexpected enforcers"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "soundbite montage cold open",
+   "how": "stitches together conflicting real quotes (host, whistleblower, official) before any narration to imply scandal and urgency"
+  },
+  {
+   "move": "numbered cause structure",
+   "how": "explicitly labels each section 'first/second/third/fourth/bonus fifth cause of the bust' so the argument feels itemized and complete"
+  },
+  {
+   "move": "sympathy ladder",
+   "how": "orders the affected groups from least deserving of pity (investors) to most (priced-out renters) to inject a moral stance into an economic piece"
+  },
+  {
+   "move": "ironic unlikely-hero twist",
+   "how": "frames homeowners associations, normally villainized, as the surprising enforcers protecting housing"
+  },
+  {
+   "move": "data-as-debunker",
+   "how": "deploys one named academic study with specific percentages right at the point where the company's own marketing claim needs to be disproven"
+  }
+ ],
+ "voice": {
+  "person": "mostly objective third-person ('hosts,' 'the market,' 'customers'), with one first-person slip ('my video') in the outro revealing a singular creator persona behind the channel's 'we'",
+  "tone": "dry, analytical, mildly sarcastic",
+  "sentence_style": "long, clause-chained explanatory sentences built on repeated 'but' and 'so' pivots, punctuated by short declarative payoff lines",
+  "humor": "light, deadpan one-liners",
+  "signature_habits": [
+   "nicknaming a phenomenon for effect (e.g. calling large-scale investors 'Barons')",
+   "closing sections with an explicit 'that's cause number N' tag",
+   "ending with cross-promotion of another video and a newsletter pitch"
+  ]
+ },
+ "visual_dependence": "medium — the cold open leans on cutaway interview/news clips to carry the quoted voices, but the explanatory body is a self-contained verbal essay that doesn't require visuals to track the argument, aside from charts implied behind the cited statistics",
+ "numbers_and_evidence": "Mixes company-reported figures (booking volume vs. gross value growth), one named academic study with specific percentages used to overturn a marketing claim, fee-structure math (3%/14%/17%), and a university researcher's city-specific fine estimate, each introduced right where it's needed to support or debunk a claim rather than clustered together",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After the bonus fifth cause, the video closes by pointing viewers to a sister video about long-lasting companies and prompting a newsletter subscription, without returning to the cold-open quotes or debt accusation",
+  "weaknesses": []
+ },
+ "transferable_lessons": [
+  "Open with a fast-cut montage of real, conflicting quotes before any narration, so unresolved tension does the hooking instead of a thesis statement",
+  "State the full multi-part structure of your argument early so the audience can track exactly how many payoffs remain",
+  "When debunking an institution's own marketing claim, introduce one named outside study with concrete percentages right at that moment, not earlier",
+  "Order the people affected by an economic story from least to most sympathetic to smuggle in a moral argument without sounding preachy",
+  "Save one ironic 'unlikely hero or villain' reveal for the back half of a long explainer to re-spike attention after the dense technical middle",
+  "Tag the end of each causal section with an explicit numbered label so the argument reads as a checklist the viewer can mentally tally"
+ ],
+ "weaknesses": [
+  "The opening's dramatic claim about Airbnb hiding up to a billion dollars in debt is never substantiated or mentioned again",
+  "The cited LA fine estimate is presented with figures in a confusing, possibly reversed order",
+  "The host-economics section is disproportionately long compared to the other three promised 'parties,' unbalancing the four-part structure"
+ ],
+ "key_lines": [
+  "the parties over for Airbnb renters",
+  "get an Airbnb and get a place to yourself anyway",
+  "that's the fourth cause of the Airbnb bust"
+ ]
+}

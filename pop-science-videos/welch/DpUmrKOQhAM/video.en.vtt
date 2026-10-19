@@ -1,0 +1,204 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.300 --> 00:00:04.230
+last time we left off wondering why some
+paths on W plane
+
+00:00:04.230 --> 00:00:08.690
+led us to completely new values on our Z
+plane, while others didn't
+
+00:00:08.690 --> 00:00:12.929
+Gauss's student Bernhard Riemann made some
+powerful insights into problems like
+
+00:00:12.929 --> 00:00:17.991
+this in the mid-nineteenth century. The
+first part of Riemann contribution
+
+00:00:18.000 --> 00:00:20.340
+is the idea that for problems like this
+
+00:00:20.340 --> 00:00:25.200
+we need more than two complex planes to
+visualize our function. Since each point
+
+00:00:25.200 --> 00:00:29.640
+on W plane map to two points on our Z
+plane we can begin to resolve our
+
+00:00:29.640 --> 00:00:34.410
+ambiguity by adding a second W plane and
+letting each of our two points on Z
+
+00:00:34.410 --> 00:00:37.529
+map to its very own copy of the W plane.
+
+00:00:37.530 --> 00:00:42.600
+So, that's fine, but it immediately raises
+an important question: How do we pick
+
+00:00:42.600 --> 00:00:49.790
+which Z values to map to each plane? A simple and effective approach here is to
+
+00:00:49.790 --> 00:00:53.460
+simply divide the Z plane into two
+halves. We will let the right half map to
+
+00:00:53.460 --> 00:00:57.569
+our first W plane and the left half map
+to our second W plane.
+
+00:00:57.569 --> 00:01:00.929
+These restricted versions of our
+multifunction are called ★branches★.
+
+00:01:01.469 --> 00:01:08.880
+Let's draw a path again, but this time
+just on our first W plane. Things look
+
+00:01:08.880 --> 00:01:12.658
+just fine until we cross the negative
+real axis and our path on the Z plane
+
+00:01:12.659 --> 00:01:14.250
+suddenly jumps!
+
+00:01:14.250 --> 00:01:18.780
+This of course is what must happen we
+have required points from our first W
+
+00:01:18.780 --> 00:01:24.360
+plane to only map to the right side of
+our Z plane. Almost every point on W has
+
+00:01:24.360 --> 00:01:26.400
+two possible solutions on Z
+
+00:01:26.400 --> 00:01:29.850
+and with our first branch we've decided
+to always pick the one on the right,
+
+00:01:31.260 --> 00:01:35.700
+so our path now jumps around the Z plane,
+but what's perhaps more disappointing
+
+00:01:35.700 --> 00:01:38.940
+here is that we haven't gained any
+insight into our interesting loop
+
+00:01:38.940 --> 00:01:40.740
+behavior we saw last time.
+
+00:01:40.740 --> 00:01:45.600
+In fact we can even recreate the set up,
+no matter what kind of loopy draw we
+
+00:01:45.600 --> 00:01:49.260
+always end up exactly where we started
+on both the Z and W planes.
+
+00:01:49.260 --> 00:01:52.260
+It seems we have legalized this behavior
+out of existence.
+
+00:01:53.140 --> 00:01:57.220
+Further, the fact that our function jumps
+across the Z plane means that our
+
+00:01:57.220 --> 00:02:02.350
+branches are discontinuous, a huge
+problem mathematically. Functions of
+
+00:02:02.350 --> 00:02:06.250
+complex variables are a big part of
+modern mathematics and science and if
+
+00:02:06.250 --> 00:02:08.410
+our functions are jumping around like
+this
+
+00:02:08.410 --> 00:02:11.410
+we can't do important things, like take
+derivatives and integrals.
+
+00:02:12.520 --> 00:02:16.390
+So we fix the multivalued problem by
+splitting our multi function into
+
+00:02:16.390 --> 00:02:19.149
+branches, our function is now one to one.
+
+00:02:19.150 --> 00:02:23.770
+But in the process we have introduced
+some serious issues. Thus far Riemann
+
+00:02:23.770 --> 00:02:25.870
+solution is not looking so great.
+
+00:02:25.870 --> 00:02:29.200
+Fortunately that was just part 1 and
+part 2 is much cooler (!)
+
+00:02:30.130 --> 00:02:34.810
+Let's consider our discontinuity problem
+in a bit more detail will switch back to
+
+00:02:34.810 --> 00:02:38.200
+our forward function momentarily, and
+again drawn our Z plane.
+
+00:02:38.740 --> 00:02:44.200
+Let's pay careful attention to where
+just continuity show up we'll follow the
+
+00:02:44.200 --> 00:02:47.920
+points along a single path and to make
+sure we can tell our points apart, we will
+
+00:02:47.920 --> 00:02:50.829
+continuously change the color of our
+path.
+
+00:02:50.830 --> 00:02:55.570
+As we move from quadrant 1 to quadrant 2
+on Z we switch branches, we switch back
+
+00:02:55.570 --> 00:03:01.150
+to our first branch when moving from
+quarter three to four, for our path to be
+
+00:03:01.150 --> 00:03:02.110
+continuous
+
+00:03:02.110 --> 00:03:07.150
+we need to somehow connect the two W planes at
+the exact point to our path jumps.
+
+00:03:07.150 --> 00:03:12.490
+What Riemann saw here was a way to bring
+together are too complex planes in such
+
+00:03:12.490 --> 00:03:16.300
+a way that are multi function would be
+perfectly continuous while maintaining
+
+00:03:16.300 --> 00:03:19.420
+the nice one to one properties of two W
+plane solution.
+
+00:03:20.110 --> 00:03:23.830
+Our next step is to grab some scissors
+and tape we'll figure out what to do
+
+00:03:23.830 --> 00:03:26.830
+with them next time.
+
+00:03:47.310 --> 00:03:51.300
+ok
+
+00:03:55.140 --> 00:03:57.290
+yeah
+

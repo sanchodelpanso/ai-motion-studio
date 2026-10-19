@@ -1,0 +1,4808 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.080 --> 00:00:03.669 align:start position:0%
+ 
+In<00:00:00.320><c> 1971,</c><00:00:01.600><c> the</c><00:00:01.920><c> US</c><00:00:02.159><c> government</c><00:00:02.480><c> agency</c><00:00:03.040><c> ARPA</c>
+
+00:00:03.669 --> 00:00:03.679 align:start position:0%
+In 1971, the US government agency ARPA
+ 
+
+00:00:03.679 --> 00:00:05.829 align:start position:0%
+In 1971, the US government agency ARPA
+launched<00:00:04.000><c> a</c><00:00:04.240><c> program</c><00:00:04.480><c> to</c><00:00:04.720><c> push</c><00:00:04.960><c> the</c><00:00:05.200><c> frontiers</c>
+
+00:00:05.829 --> 00:00:05.839 align:start position:0%
+launched a program to push the frontiers
+ 
+
+00:00:05.839 --> 00:00:08.549 align:start position:0%
+launched a program to push the frontiers
+of<00:00:06.080><c> speech</c><00:00:06.480><c> recognition.</c><00:00:07.759><c> ARPA</c><00:00:08.240><c> set</c><00:00:08.400><c> an</c>
+
+00:00:08.549 --> 00:00:08.559 align:start position:0%
+of speech recognition. ARPA set an
+ 
+
+00:00:08.559 --> 00:00:11.190 align:start position:0%
+of speech recognition. ARPA set an
+ambitious<00:00:09.120><c> 5-year</c><00:00:09.679><c> goal,</c><00:00:10.559><c> a</c><00:00:10.800><c> system</c><00:00:10.960><c> that</c>
+
+00:00:11.190 --> 00:00:11.200 align:start position:0%
+ambitious 5-year goal, a system that
+ 
+
+00:00:11.200 --> 00:00:12.549 align:start position:0%
+ambitious 5-year goal, a system that
+could<00:00:11.360><c> recognize</c><00:00:11.840><c> a</c><00:00:12.000><c> thousand</c><00:00:12.320><c> different</c>
+
+00:00:12.549 --> 00:00:12.559 align:start position:0%
+could recognize a thousand different
+ 
+
+00:00:12.559 --> 00:00:16.230 align:start position:0%
+could recognize a thousand different
+words<00:00:12.880><c> with</c><00:00:13.200><c> 90%</c><00:00:14.080><c> accuracy.</c><00:00:15.440><c> 5</c><00:00:15.679><c> years</c><00:00:15.920><c> later,</c>
+
+00:00:16.230 --> 00:00:16.240 align:start position:0%
+words with 90% accuracy. 5 years later,
+ 
+
+00:00:16.240 --> 00:00:18.150 align:start position:0%
+words with 90% accuracy. 5 years later,
+a<00:00:16.480><c> team</c><00:00:16.560><c> from</c><00:00:16.800><c> Carnegie</c><00:00:17.199><c> Melon</c><00:00:17.600><c> demonstrated</c>
+
+00:00:18.150 --> 00:00:18.160 align:start position:0%
+a team from Carnegie Melon demonstrated
+ 
+
+00:00:18.160 --> 00:00:20.630 align:start position:0%
+a team from Carnegie Melon demonstrated
+Harpy,<00:00:19.199><c> an</c><00:00:19.439><c> AI</c><00:00:19.840><c> system</c><00:00:20.080><c> capable</c><00:00:20.480><c> of</c>
+
+00:00:20.630 --> 00:00:20.640 align:start position:0%
+Harpy, an AI system capable of
+ 
+
+00:00:20.640 --> 00:00:23.269 align:start position:0%
+Harpy, an AI system capable of
+recognizing<00:00:21.199><c> a,01</c><00:00:22.240><c> different</c><00:00:22.560><c> words</c><00:00:22.880><c> with</c>
+
+00:00:23.269 --> 00:00:23.279 align:start position:0%
+recognizing a,01 different words with
+ 
+
+00:00:23.279 --> 00:00:26.870 align:start position:0%
+recognizing a,01 different words with
+95%<00:00:24.400><c> accuracy.</c><00:00:25.519><c> The</c><00:00:25.680><c> ARPA</c><00:00:26.160><c> program</c><00:00:26.480><c> was</c><00:00:26.640><c> a</c>
+
+00:00:26.870 --> 00:00:26.880 align:start position:0%
+95% accuracy. The ARPA program was a
+ 
+
+00:00:26.880 --> 00:00:29.509 align:start position:0%
+95% accuracy. The ARPA program was a
+success,<00:00:27.920><c> but</c><00:00:28.160><c> over</c><00:00:28.400><c> the</c><00:00:28.560><c> next</c><00:00:28.800><c> decade,</c><00:00:29.279><c> the</c>
+
+00:00:29.509 --> 00:00:29.519 align:start position:0%
+success, but over the next decade, the
+ 
+
+00:00:29.519 --> 00:00:31.509 align:start position:0%
+success, but over the next decade, the
+core<00:00:29.679><c> of</c><00:00:29.840><c> Harpy's</c><00:00:30.400><c> intelligence,</c><00:00:31.279><c> an</c>
+
+00:00:31.509 --> 00:00:31.519 align:start position:0%
+core of Harpy's intelligence, an
+ 
+
+00:00:31.519 --> 00:00:33.590 align:start position:0%
+core of Harpy's intelligence, an
+enormous<00:00:32.079><c> knowledge</c><00:00:32.559><c> graph,</c><00:00:33.200><c> would</c><00:00:33.440><c> be</c>
+
+00:00:33.590 --> 00:00:33.600 align:start position:0%
+enormous knowledge graph, would be
+ 
+
+00:00:33.600 --> 00:00:35.350 align:start position:0%
+enormous knowledge graph, would be
+replaced<00:00:34.000><c> by</c><00:00:34.239><c> something</c><00:00:34.640><c> completely</c>
+
+00:00:35.350 --> 00:00:35.360 align:start position:0%
+replaced by something completely
+ 
+
+00:00:35.360 --> 00:00:38.709 align:start position:0%
+replaced by something completely
+different.<00:00:36.640><c> Each</c><00:00:36.880><c> of</c><00:00:37.040><c> the</c><00:00:37.200><c> over</c><00:00:37.600><c> 14,000</c><00:00:38.399><c> nodes</c>
+
+00:00:38.709 --> 00:00:38.719 align:start position:0%
+different. Each of the over 14,000 nodes
+ 
+
+00:00:38.719 --> 00:00:40.709 align:start position:0%
+different. Each of the over 14,000 nodes
+in<00:00:38.879><c> Harpy's</c><00:00:39.360><c> knowledge</c><00:00:39.680><c> graph</c><00:00:40.079><c> represents</c><00:00:40.480><c> a</c>
+
+00:00:40.709 --> 00:00:40.719 align:start position:0%
+in Harpy's knowledge graph represents a
+ 
+
+00:00:40.719 --> 00:00:43.830 align:start position:0%
+in Harpy's knowledge graph represents a
+single<00:00:41.200><c> phone.</c><00:00:42.239><c> One</c><00:00:42.480><c> of</c><00:00:42.559><c> the</c><00:00:42.719><c> 98</c><00:00:43.200><c> basic</c><00:00:43.600><c> sounds</c>
+
+00:00:43.830 --> 00:00:43.840 align:start position:0%
+single phone. One of the 98 basic sounds
+ 
+
+00:00:43.840 --> 00:00:45.910 align:start position:0%
+single phone. One of the 98 basic sounds
+the<00:00:44.079><c> team</c><00:00:44.320><c> used</c><00:00:44.640><c> to</c><00:00:44.800><c> break</c><00:00:44.960><c> apart</c><00:00:45.440><c> spoken</c>
+
+00:00:45.910 --> 00:00:45.920 align:start position:0%
+the team used to break apart spoken
+ 
+
+00:00:45.920 --> 00:00:47.830 align:start position:0%
+the team used to break apart spoken
+American<00:00:46.480><c> English.</c>
+
+00:00:47.830 --> 00:00:47.840 align:start position:0%
+American English.
+ 
+
+00:00:47.840 --> 00:00:49.510 align:start position:0%
+American English.
+The<00:00:48.079><c> graph</c><00:00:48.320><c> itself</c><00:00:48.719><c> captures</c><00:00:49.200><c> all</c><00:00:49.360><c> the</c>
+
+00:00:49.510 --> 00:00:49.520 align:start position:0%
+The graph itself captures all the
+ 
+
+00:00:49.520 --> 00:00:51.029 align:start position:0%
+The graph itself captures all the
+different<00:00:49.760><c> ways</c><00:00:50.000><c> these</c><00:00:50.320><c> phones</c><00:00:50.719><c> can</c><00:00:50.879><c> be</c>
+
+00:00:51.029 --> 00:00:51.039 align:start position:0%
+different ways these phones can be
+ 
+
+00:00:51.039 --> 00:00:53.189 align:start position:0%
+different ways these phones can be
+strung<00:00:51.440><c> together</c><00:00:52.079><c> to</c><00:00:52.320><c> create</c><00:00:52.640><c> sentences</c>
+
+00:00:53.189 --> 00:00:53.199 align:start position:0%
+strung together to create sentences
+ 
+
+00:00:53.199 --> 00:00:55.830 align:start position:0%
+strung together to create sentences
+considered<00:00:53.680><c> valid</c><00:00:54.000><c> by</c><00:00:54.239><c> Harpy.</c>
+
+00:00:55.830 --> 00:00:55.840 align:start position:0%
+considered valid by Harpy.
+ 
+
+00:00:55.840 --> 00:00:57.430 align:start position:0%
+considered valid by Harpy.
+In<00:00:56.079><c> this</c><00:00:56.239><c> part</c><00:00:56.399><c> of</c><00:00:56.559><c> the</c><00:00:56.719><c> graph,</c><00:00:57.039><c> we</c><00:00:57.280><c> can</c><00:00:57.360><c> see</c>
+
+00:00:57.430 --> 00:00:57.440 align:start position:0%
+In this part of the graph, we can see
+ 
+
+00:00:57.440 --> 00:00:59.510 align:start position:0%
+In this part of the graph, we can see
+the<00:00:57.680><c> pathway</c><00:00:58.160><c> for</c><00:00:58.320><c> the</c><00:00:58.480><c> phrases,</c><00:00:59.039><c> tell</c><00:00:59.280><c> me</c>
+
+00:00:59.510 --> 00:00:59.520 align:start position:0%
+the pathway for the phrases, tell me
+ 
+
+00:00:59.520 --> 00:01:02.229 align:start position:0%
+the pathway for the phrases, tell me
+about<00:00:59.760><c> China,</c><00:01:00.559><c> tell</c><00:01:00.800><c> me</c><00:01:01.039><c> about</c><00:01:01.280><c> Nixon,</c><00:01:02.000><c> and</c>
+
+00:01:02.229 --> 00:01:02.239 align:start position:0%
+about China, tell me about Nixon, and
+ 
+
+00:01:02.239 --> 00:01:04.469 align:start position:0%
+about China, tell me about Nixon, and
+give<00:01:02.480><c> me</c><00:01:02.640><c> the</c><00:01:02.800><c> headlines.</c>
+
+00:01:04.469 --> 00:01:04.479 align:start position:0%
+give me the headlines.
+ 
+
+00:01:04.479 --> 00:01:06.550 align:start position:0%
+give me the headlines.
+Each<00:01:04.799><c> phone</c><00:01:05.040><c> in</c><00:01:05.199><c> Harpy's</c><00:01:05.680><c> graph</c><00:01:06.000><c> includes</c><00:01:06.320><c> an</c>
+
+00:01:06.550 --> 00:01:06.560 align:start position:0%
+Each phone in Harpy's graph includes an
+ 
+
+00:01:06.560 --> 00:01:09.030 align:start position:0%
+Each phone in Harpy's graph includes an
+expected<00:01:07.040><c> frequency</c><00:01:07.680><c> curve</c><00:01:08.320><c> for</c><00:01:08.560><c> the</c><00:01:08.799><c> sound</c>
+
+00:01:09.030 --> 00:01:09.040 align:start position:0%
+expected frequency curve for the sound
+ 
+
+00:01:09.040 --> 00:01:12.149 align:start position:0%
+expected frequency curve for the sound
+of<00:01:09.200><c> the</c><00:01:09.439><c> phone.</c><00:01:10.799><c> These</c><00:01:11.040><c> curves</c><00:01:11.439><c> are</c><00:01:11.600><c> tuned</c><00:01:12.000><c> for</c>
+
+00:01:12.149 --> 00:01:12.159 align:start position:0%
+of the phone. These curves are tuned for
+ 
+
+00:01:12.159 --> 00:01:15.350 align:start position:0%
+of the phone. These curves are tuned for
+the<00:01:12.320><c> current</c><00:01:12.640><c> speaker</c><00:01:13.680><c> as</c><00:01:14.000><c> audio</c><00:01:14.400><c> comes</c><00:01:14.720><c> in.</c>
+
+00:01:15.350 --> 00:01:15.360 align:start position:0%
+the current speaker as audio comes in.
+ 
+
+00:01:15.360 --> 00:01:17.270 align:start position:0%
+the current speaker as audio comes in.
+For<00:01:15.520><c> example,</c><00:01:15.840><c> if</c><00:01:16.080><c> I</c><00:01:16.240><c> say</c><00:01:16.560><c> tell</c><00:01:16.799><c> me</c><00:01:16.960><c> about</c>
+
+00:01:17.270 --> 00:01:17.280 align:start position:0%
+For example, if I say tell me about
+ 
+
+00:01:17.280 --> 00:01:19.910 align:start position:0%
+For example, if I say tell me about
+China,<00:01:18.320><c> a</c><00:01:18.560><c> signal</c><00:01:18.880><c> processing</c><00:01:19.360><c> algorithm</c>
+
+00:01:19.910 --> 00:01:19.920 align:start position:0%
+China, a signal processing algorithm
+ 
+
+00:01:19.920 --> 00:01:22.550 align:start position:0%
+China, a signal processing algorithm
+chops<00:01:20.320><c> the</c><00:01:20.479><c> waveform</c><00:01:20.960><c> into</c><00:01:21.200><c> blocks</c><00:01:22.159><c> and</c><00:01:22.400><c> the</c>
+
+00:01:22.550 --> 00:01:22.560 align:start position:0%
+chops the waveform into blocks and the
+ 
+
+00:01:22.560 --> 00:01:24.390 align:start position:0%
+chops the waveform into blocks and the
+frequency<00:01:23.040><c> content</c><00:01:23.439><c> of</c><00:01:23.600><c> each</c><00:01:23.840><c> block</c><00:01:24.159><c> is</c>
+
+00:01:24.390 --> 00:01:24.400 align:start position:0%
+frequency content of each block is
+ 
+
+00:01:24.400 --> 00:01:25.910 align:start position:0%
+frequency content of each block is
+computed.
+
+00:01:25.910 --> 00:01:25.920 align:start position:0%
+computed.
+ 
+
+00:01:25.920 --> 00:01:27.670 align:start position:0%
+computed.
+From<00:01:26.159><c> here,</c><00:01:26.400><c> the</c><00:01:26.560><c> frequency</c><00:01:26.960><c> content</c><00:01:27.280><c> of</c><00:01:27.439><c> our</c>
+
+00:01:27.670 --> 00:01:27.680 align:start position:0%
+From here, the frequency content of our
+ 
+
+00:01:27.680 --> 00:01:29.510 align:start position:0%
+From here, the frequency content of our
+first<00:01:27.840><c> block</c><00:01:28.159><c> is</c><00:01:28.400><c> compared</c><00:01:28.720><c> to</c><00:01:28.799><c> the</c><00:01:29.040><c> phones</c><00:01:29.360><c> at</c>
+
+00:01:29.510 --> 00:01:29.520 align:start position:0%
+first block is compared to the phones at
+ 
+
+00:01:29.520 --> 00:01:32.870 align:start position:0%
+first block is compared to the phones at
+the<00:01:29.680><c> start</c><00:01:29.840><c> of</c><00:01:29.920><c> our</c><00:01:30.159><c> graph.</c><00:01:31.200><c> G</c><00:01:31.439><c> in</c><00:01:31.759><c> give</c><00:01:32.159><c> and</c><00:01:32.560><c> T</c>
+
+00:01:32.870 --> 00:01:32.880 align:start position:0%
+the start of our graph. G in give and T
+ 
+
+00:01:32.880 --> 00:01:36.230 align:start position:0%
+the start of our graph. G in give and T
+in<00:01:33.119><c> tell.</c><00:01:34.240><c> T</c><00:01:34.479><c> is</c><00:01:34.640><c> a</c><00:01:34.880><c> better</c><00:01:35.119><c> match.</c><00:01:35.840><c> So,</c><00:01:36.000><c> we</c>
+
+00:01:36.230 --> 00:01:36.240 align:start position:0%
+in tell. T is a better match. So, we
+ 
+
+00:01:36.240 --> 00:01:38.870 align:start position:0%
+in tell. T is a better match. So, we
+progress<00:01:36.640><c> down</c><00:01:36.880><c> this</c><00:01:37.119><c> part</c><00:01:37.360><c> of</c><00:01:37.520><c> the</c><00:01:37.680><c> tree.</c><00:01:38.640><c> We</c>
+
+00:01:38.870 --> 00:01:38.880 align:start position:0%
+progress down this part of the tree. We
+ 
+
+00:01:38.880 --> 00:01:40.390 align:start position:0%
+progress down this part of the tree. We
+then<00:01:39.040><c> move</c><00:01:39.200><c> to</c><00:01:39.360><c> the</c><00:01:39.520><c> second</c><00:01:39.759><c> block</c><00:01:40.000><c> in</c><00:01:40.240><c> our</c>
+
+00:01:40.390 --> 00:01:40.400 align:start position:0%
+then move to the second block in our
+ 
+
+00:01:40.400 --> 00:01:43.830 align:start position:0%
+then move to the second block in our
+waveform.<00:01:41.360><c> This</c><00:01:41.600><c> is</c><00:01:41.680><c> the</c><00:01:42.000><c> L</c><00:01:42.400><c> intel</c><00:01:43.280><c> and</c><00:01:43.600><c> find</c>
+
+00:01:43.830 --> 00:01:43.840 align:start position:0%
+waveform. This is the L intel and find
+ 
+
+00:01:43.840 --> 00:01:47.109 align:start position:0%
+waveform. This is the L intel and find
+its<00:01:44.079><c> closest</c><00:01:44.560><c> match.</c><00:01:45.920><c> Block</c><00:01:46.320><c> by</c><00:01:46.560><c> block,</c><00:01:46.880><c> we</c>
+
+00:01:47.109 --> 00:01:47.119 align:start position:0%
+its closest match. Block by block, we
+ 
+
+00:01:47.119 --> 00:01:49.350 align:start position:0%
+its closest match. Block by block, we
+progress<00:01:47.360><c> through</c><00:01:47.600><c> our</c><00:01:47.759><c> knowledge</c><00:01:48.240><c> graph</c>
+
+00:01:49.350 --> 00:01:49.360 align:start position:0%
+progress through our knowledge graph
+ 
+
+00:01:49.360 --> 00:01:51.270 align:start position:0%
+progress through our knowledge graph
+using<00:01:49.600><c> a</c><00:01:49.759><c> frequency</c><00:01:50.240><c> matching</c><00:01:50.720><c> score</c><00:01:51.040><c> to</c>
+
+00:01:51.270 --> 00:01:51.280 align:start position:0%
+using a frequency matching score to
+ 
+
+00:01:51.280 --> 00:01:53.990 align:start position:0%
+using a frequency matching score to
+guide<00:01:51.600><c> our</c><00:01:51.840><c> search,</c><00:01:52.880><c> resulting</c><00:01:53.280><c> in</c><00:01:53.439><c> a</c><00:01:53.680><c> final</c>
+
+00:01:53.990 --> 00:01:54.000 align:start position:0%
+guide our search, resulting in a final
+ 
+
+00:01:54.000 --> 00:01:56.870 align:start position:0%
+guide our search, resulting in a final
+sentence.<00:01:55.439><c> Note</c><00:01:55.680><c> that</c><00:01:55.840><c> the</c><00:01:55.920><c> Harpy</c><00:01:56.399><c> team</c><00:01:56.640><c> also</c>
+
+00:01:56.870 --> 00:01:56.880 align:start position:0%
+sentence. Note that the Harpy team also
+ 
+
+00:01:56.880 --> 00:01:58.550 align:start position:0%
+sentence. Note that the Harpy team also
+used<00:01:57.119><c> a</c><00:01:57.360><c> somewhat</c><00:01:57.680><c> more</c><00:01:57.920><c> sophisticated</c>
+
+00:01:58.550 --> 00:01:58.560 align:start position:0%
+used a somewhat more sophisticated
+ 
+
+00:01:58.560 --> 00:02:00.870 align:start position:0%
+used a somewhat more sophisticated
+search<00:01:58.880><c> method</c><00:01:59.200><c> called</c><00:01:59.520><c> beam</c><00:01:59.920><c> search</c><00:02:00.479><c> to</c><00:02:00.719><c> help</c>
+
+00:02:00.870 --> 00:02:00.880 align:start position:0%
+search method called beam search to help
+ 
+
+00:02:00.880 --> 00:02:02.709 align:start position:0%
+search method called beam search to help
+find<00:02:01.119><c> the</c><00:02:01.280><c> best</c><00:02:01.520><c> overall</c><00:02:02.000><c> path</c><00:02:02.320><c> through</c><00:02:02.560><c> the</c>
+
+00:02:02.709 --> 00:02:02.719 align:start position:0%
+find the best overall path through the
+ 
+
+00:02:02.719 --> 00:02:05.030 align:start position:0%
+find the best overall path through the
+graph<00:02:03.600><c> instead</c><00:02:03.920><c> of</c><00:02:04.079><c> just</c><00:02:04.240><c> greedily</c><00:02:04.719><c> choosing</c>
+
+00:02:05.030 --> 00:02:05.040 align:start position:0%
+graph instead of just greedily choosing
+ 
+
+00:02:05.040 --> 00:02:07.990 align:start position:0%
+graph instead of just greedily choosing
+the<00:02:05.200><c> best</c><00:02:05.439><c> match</c><00:02:05.680><c> at</c><00:02:05.920><c> each</c><00:02:06.079><c> step.</c>
+
+00:02:07.990 --> 00:02:08.000 align:start position:0%
+the best match at each step.
+ 
+
+00:02:08.000 --> 00:02:09.589 align:start position:0%
+the best match at each step.
+The<00:02:08.239><c> way</c><00:02:08.399><c> Harpy's</c><00:02:08.879><c> knowledge</c><00:02:09.200><c> graph</c><00:02:09.440><c> is</c>
+
+00:02:09.589 --> 00:02:09.599 align:start position:0%
+The way Harpy's knowledge graph is
+ 
+
+00:02:09.599 --> 00:02:11.430 align:start position:0%
+The way Harpy's knowledge graph is
+constructed<00:02:10.080><c> is</c><00:02:10.399><c> painstaking</c><00:02:11.120><c> and</c>
+
+00:02:11.430 --> 00:02:11.440 align:start position:0%
+constructed is painstaking and
+ 
+
+00:02:11.440 --> 00:02:12.949 align:start position:0%
+constructed is painstaking and
+fascinating.
+
+00:02:12.949 --> 00:02:12.959 align:start position:0%
+fascinating.
+ 
+
+00:02:12.959 --> 00:02:14.869 align:start position:0%
+fascinating.
+First,<00:02:13.360><c> a</c><00:02:13.599><c> language</c><00:02:14.000><c> design</c><00:02:14.400><c> expert</c>
+
+00:02:14.869 --> 00:02:14.879 align:start position:0%
+First, a language design expert
+ 
+
+00:02:14.879 --> 00:02:17.990 align:start position:0%
+First, a language design expert
+specifies<00:02:15.440><c> a</c><00:02:15.680><c> grammar.</c><00:02:17.120><c> Harpy</c><00:02:17.599><c> could</c><00:02:17.840><c> not</c>
+
+00:02:17.990 --> 00:02:18.000 align:start position:0%
+specifies a grammar. Harpy could not
+ 
+
+00:02:18.000 --> 00:02:20.710 align:start position:0%
+specifies a grammar. Harpy could not
+accept<00:02:18.480><c> arbitrary</c><00:02:19.200><c> sequences</c><00:02:19.680><c> of</c><00:02:19.840><c> words.</c>
+
+00:02:20.710 --> 00:02:20.720 align:start position:0%
+accept arbitrary sequences of words.
+ 
+
+00:02:20.720 --> 00:02:22.309 align:start position:0%
+accept arbitrary sequences of words.
+This<00:02:20.879><c> would</c><00:02:21.040><c> have</c><00:02:21.200><c> significantly</c><00:02:21.760><c> degraded</c>
+
+00:02:22.309 --> 00:02:22.319 align:start position:0%
+This would have significantly degraded
+ 
+
+00:02:22.319 --> 00:02:24.070 align:start position:0%
+This would have significantly degraded
+performance.
+
+00:02:24.070 --> 00:02:24.080 align:start position:0%
+performance.
+ 
+
+00:02:24.080 --> 00:02:26.309 align:start position:0%
+performance.
+Instead,<00:02:24.480><c> a</c><00:02:24.720><c> formal</c><00:02:25.200><c> grammar</c><00:02:25.599><c> was</c><00:02:25.840><c> used</c><00:02:26.160><c> to</c>
+
+00:02:26.309 --> 00:02:26.319 align:start position:0%
+Instead, a formal grammar was used to
+ 
+
+00:02:26.319 --> 00:02:28.150 align:start position:0%
+Instead, a formal grammar was used to
+capture<00:02:26.800><c> valid</c><00:02:27.120><c> sentence</c><00:02:27.520><c> structures</c><00:02:27.920><c> for</c>
+
+00:02:28.150 --> 00:02:28.160 align:start position:0%
+capture valid sentence structures for
+ 
+
+00:02:28.160 --> 00:02:30.229 align:start position:0%
+capture valid sentence structures for
+Harpy's<00:02:28.560><c> intended</c><00:02:29.040><c> use</c><00:02:29.280><c> case</c><00:02:29.440><c> of</c><00:02:29.760><c> document</c>
+
+00:02:30.229 --> 00:02:30.239 align:start position:0%
+Harpy's intended use case of document
+ 
+
+00:02:30.239 --> 00:02:31.750 align:start position:0%
+Harpy's intended use case of document
+retrieval.
+
+00:02:31.750 --> 00:02:31.760 align:start position:0%
+retrieval.
+ 
+
+00:02:31.760 --> 00:02:34.070 align:start position:0%
+retrieval.
+This<00:02:32.080><c> small</c><00:02:32.400><c> example</c><00:02:32.800><c> Harpy</c><00:02:33.280><c> grammar</c><00:02:33.840><c> tells</c>
+
+00:02:34.070 --> 00:02:34.080 align:start position:0%
+This small example Harpy grammar tells
+ 
+
+00:02:34.080 --> 00:02:36.070 align:start position:0%
+This small example Harpy grammar tells
+us<00:02:34.239><c> that</c><00:02:34.400><c> the</c><00:02:34.560><c> word</c><00:02:34.800><c> tell</c><00:02:35.200><c> can</c><00:02:35.360><c> be</c><00:02:35.519><c> followed</c><00:02:35.840><c> by</c>
+
+00:02:36.070 --> 00:02:36.080 align:start position:0%
+us that the word tell can be followed by
+ 
+
+00:02:36.080 --> 00:02:40.390 align:start position:0%
+us that the word tell can be followed by
+me<00:02:36.400><c> or</c><00:02:36.640><c> us</c><00:02:37.440><c> and</c><00:02:37.680><c> then</c><00:02:38.000><c> by</c><00:02:38.319><c> all</c><00:02:38.560><c> or</c><00:02:38.879><c> about.</c>
+
+00:02:40.390 --> 00:02:40.400 align:start position:0%
+me or us and then by all or about.
+ 
+
+00:02:40.400 --> 00:02:41.910 align:start position:0%
+me or us and then by all or about.
+From<00:02:40.640><c> here,</c><00:02:40.959><c> each</c><00:02:41.120><c> word</c><00:02:41.280><c> in</c><00:02:41.440><c> Harpy's</c>
+
+00:02:41.910 --> 00:02:41.920 align:start position:0%
+From here, each word in Harpy's
+ 
+
+00:02:41.920 --> 00:02:43.990 align:start position:0%
+From here, each word in Harpy's
+vocabulary<00:02:42.480><c> is</c><00:02:42.720><c> broken</c><00:02:43.040><c> into</c><00:02:43.360><c> individual</c>
+
+00:02:43.990 --> 00:02:44.000 align:start position:0%
+vocabulary is broken into individual
+ 
+
+00:02:44.000 --> 00:02:46.949 align:start position:0%
+vocabulary is broken into individual
+phones.<00:02:45.440><c> These</c><00:02:45.760><c> breakdowns</c><00:02:46.239><c> are</c><00:02:46.400><c> themselves</c>
+
+00:02:46.949 --> 00:02:46.959 align:start position:0%
+phones. These breakdowns are themselves
+ 
+
+00:02:46.959 --> 00:02:49.350 align:start position:0%
+phones. These breakdowns are themselves
+little<00:02:47.200><c> graphs.</c><00:02:48.239><c> Here's</c><00:02:48.560><c> the</c><00:02:48.720><c> pronunciation</c>
+
+00:02:49.350 --> 00:02:49.360 align:start position:0%
+little graphs. Here's the pronunciation
+ 
+
+00:02:49.360 --> 00:02:51.350 align:start position:0%
+little graphs. Here's the pronunciation
+graph<00:02:49.680><c> the</c><00:02:49.840><c> Harpy</c><00:02:50.239><c> team</c><00:02:50.480><c> used</c><00:02:50.720><c> for</c><00:02:50.879><c> the</c><00:02:51.120><c> word</c>
+
+00:02:51.350 --> 00:02:51.360 align:start position:0%
+graph the Harpy team used for the word
+ 
+
+00:02:51.360 --> 00:02:54.470 align:start position:0%
+graph the Harpy team used for the word
+tell.<00:02:52.720><c> Note</c><00:02:52.959><c> that</c><00:02:53.120><c> the</c><00:02:53.360><c> graph</c><00:02:53.680><c> branches</c><00:02:54.239><c> due</c>
+
+00:02:54.470 --> 00:02:54.480 align:start position:0%
+tell. Note that the graph branches due
+ 
+
+00:02:54.480 --> 00:02:56.470 align:start position:0%
+tell. Note that the graph branches due
+to<00:02:54.640><c> the</c><00:02:54.800><c> possibility</c><00:02:55.280><c> of</c><00:02:55.519><c> pronouncing</c><00:02:56.160><c> tell</c>
+
+00:02:56.470 --> 00:02:56.480 align:start position:0%
+to the possibility of pronouncing tell
+ 
+
+00:02:56.480 --> 00:02:58.790 align:start position:0%
+to the possibility of pronouncing tell
+in<00:02:56.720><c> different</c><00:02:56.959><c> ways.</c><00:02:58.160><c> tell</c><00:02:58.480><c> can</c><00:02:58.640><c> be</c>
+
+00:02:58.790 --> 00:02:58.800 align:start position:0%
+in different ways. tell can be
+ 
+
+00:02:58.800 --> 00:03:00.550 align:start position:0%
+in different ways. tell can be
+pronounced<00:02:59.120><c> with</c><00:02:59.280><c> an</c><00:02:59.440><c> extra</c><00:02:59.760><c> vowel</c><00:03:00.080><c> sound</c><00:03:00.319><c> in</c>
+
+00:03:00.550 --> 00:03:00.560 align:start position:0%
+pronounced with an extra vowel sound in
+ 
+
+00:03:00.560 --> 00:03:03.190 align:start position:0%
+pronounced with an extra vowel sound in
+the<00:03:00.720><c> middle.</c><00:03:02.000><c> Replacing</c><00:03:02.400><c> each</c><00:03:02.720><c> word</c><00:03:02.879><c> in</c><00:03:03.040><c> our</c>
+
+00:03:03.190 --> 00:03:03.200 align:start position:0%
+the middle. Replacing each word in our
+ 
+
+00:03:03.200 --> 00:03:05.430 align:start position:0%
+the middle. Replacing each word in our
+word<00:03:03.440><c> graph</c><00:03:03.760><c> with</c><00:03:03.920><c> its</c><00:03:04.159><c> phone</c><00:03:04.560><c> breakdown,</c><00:03:05.200><c> we</c>
+
+00:03:05.430 --> 00:03:05.440 align:start position:0%
+word graph with its phone breakdown, we
+ 
+
+00:03:05.440 --> 00:03:07.750 align:start position:0%
+word graph with its phone breakdown, we
+get<00:03:05.519><c> a</c><00:03:05.760><c> larger</c><00:03:06.159><c> graph.</c><00:03:06.879><c> But</c><00:03:06.959><c> we</c><00:03:07.120><c> aren't</c><00:03:07.519><c> done</c>
+
+00:03:07.750 --> 00:03:07.760 align:start position:0%
+get a larger graph. But we aren't done
+ 
+
+00:03:07.760 --> 00:03:09.270 align:start position:0%
+get a larger graph. But we aren't done
+yet.
+
+00:03:09.270 --> 00:03:09.280 align:start position:0%
+yet.
+ 
+
+00:03:09.280 --> 00:03:11.110 align:start position:0%
+yet.
+When<00:03:09.519><c> we</c><00:03:09.680><c> speak,</c><00:03:10.000><c> we</c><00:03:10.159><c> often</c><00:03:10.480><c> change</c><00:03:10.720><c> the</c><00:03:10.959><c> way</c>
+
+00:03:11.110 --> 00:03:11.120 align:start position:0%
+When we speak, we often change the way
+ 
+
+00:03:11.120 --> 00:03:12.869 align:start position:0%
+When we speak, we often change the way
+words<00:03:11.519><c> sound</c><00:03:11.920><c> depending</c><00:03:12.239><c> on</c><00:03:12.400><c> the</c><00:03:12.640><c> words</c>
+
+00:03:12.869 --> 00:03:12.879 align:start position:0%
+words sound depending on the words
+ 
+
+00:03:12.879 --> 00:03:14.869 align:start position:0%
+words sound depending on the words
+around<00:03:13.280><c> them.</c><00:03:14.000><c> This</c><00:03:14.159><c> is</c><00:03:14.319><c> known</c><00:03:14.560><c> as</c><00:03:14.720><c> a</c>
+
+00:03:14.869 --> 00:03:14.879 align:start position:0%
+around them. This is known as a
+ 
+
+00:03:14.879 --> 00:03:17.270 align:start position:0%
+around them. This is known as a
+juncture.<00:03:16.000><c> When</c><00:03:16.239><c> saying</c><00:03:16.480><c> a</c><00:03:16.720><c> phrase</c><00:03:16.959><c> like</c>
+
+00:03:17.270 --> 00:03:17.280 align:start position:0%
+juncture. When saying a phrase like
+ 
+
+00:03:17.280 --> 00:03:20.550 align:start position:0%
+juncture. When saying a phrase like
+about<00:03:17.840><c> China,</c><00:03:18.720><c> the</c><00:03:18.959><c> T</c><00:03:19.280><c> in</c><00:03:19.519><c> about</c><00:03:19.920><c> is</c><00:03:20.159><c> often</c>
+
+00:03:20.550 --> 00:03:20.560 align:start position:0%
+about China, the T in about is often
+ 
+
+00:03:20.560 --> 00:03:23.910 align:start position:0%
+about China, the T in about is often
+dropped,<00:03:21.440><c> leaving</c><00:03:21.920><c> about</c><00:03:22.400><c> China.</c>
+
+00:03:23.910 --> 00:03:23.920 align:start position:0%
+dropped, leaving about China.
+ 
+
+00:03:23.920 --> 00:03:26.949 align:start position:0%
+dropped, leaving about China.
+And<00:03:24.159><c> in</c><00:03:24.319><c> transitions</c><00:03:24.800><c> like</c><00:03:25.120><c> me</c><00:03:25.440><c> all,</c><00:03:26.319><c> a</c><00:03:26.560><c> subtle</c>
+
+00:03:26.949 --> 00:03:26.959 align:start position:0%
+And in transitions like me all, a subtle
+ 
+
+00:03:26.959 --> 00:03:29.430 align:start position:0%
+And in transitions like me all, a subtle
+extra<00:03:27.360><c> Y</c><00:03:27.760><c> sound</c><00:03:28.080><c> known</c><00:03:28.400><c> as</c><00:03:28.480><c> a</c><00:03:28.720><c> glide</c><00:03:29.040><c> is</c><00:03:29.200><c> added</c>
+
+00:03:29.430 --> 00:03:29.440 align:start position:0%
+extra Y sound known as a glide is added
+ 
+
+00:03:29.440 --> 00:03:31.589 align:start position:0%
+extra Y sound known as a glide is added
+by<00:03:29.680><c> some</c><00:03:30.000><c> speakers</c><00:03:30.400><c> to</c><00:03:30.640><c> transition</c><00:03:31.120><c> between</c>
+
+00:03:31.589 --> 00:03:31.599 align:start position:0%
+by some speakers to transition between
+ 
+
+00:03:31.599 --> 00:03:33.430 align:start position:0%
+by some speakers to transition between
+vowels.
+
+00:03:33.430 --> 00:03:33.440 align:start position:0%
+vowels.
+ 
+
+00:03:33.440 --> 00:03:35.589 align:start position:0%
+vowels.
+The<00:03:33.680><c> Harpy</c><00:03:34.080><c> team</c><00:03:34.239><c> accounted</c><00:03:34.720><c> for</c><00:03:34.879><c> this</c><00:03:35.280><c> by</c>
+
+00:03:35.589 --> 00:03:35.599 align:start position:0%
+The Harpy team accounted for this by
+ 
+
+00:03:35.599 --> 00:03:37.670 align:start position:0%
+The Harpy team accounted for this by
+creating<00:03:36.000><c> rules</c><00:03:36.319><c> to</c><00:03:36.560><c> manipulate</c><00:03:37.040><c> the</c><00:03:37.280><c> phone</c>
+
+00:03:37.670 --> 00:03:37.680 align:start position:0%
+creating rules to manipulate the phone
+ 
+
+00:03:37.680 --> 00:03:40.070 align:start position:0%
+creating rules to manipulate the phone
+graph<00:03:38.319><c> to</c><00:03:38.560><c> allow</c><00:03:38.799><c> for</c><00:03:39.040><c> various</c><00:03:39.440><c> junctures</c>
+
+00:03:40.070 --> 00:03:40.080 align:start position:0%
+graph to allow for various junctures
+ 
+
+00:03:40.080 --> 00:03:42.789 align:start position:0%
+graph to allow for various junctures
+between<00:03:40.640><c> phones.</c>
+
+00:03:42.789 --> 00:03:42.799 align:start position:0%
+between phones.
+ 
+
+00:03:42.799 --> 00:03:44.630 align:start position:0%
+between phones.
+Now,<00:03:43.120><c> although</c><00:03:43.440><c> Harpy</c><00:03:43.840><c> achieved</c><00:03:44.159><c> Arper's</c>
+
+00:03:44.630 --> 00:03:44.640 align:start position:0%
+Now, although Harpy achieved Arper's
+ 
+
+00:03:44.640 --> 00:03:47.350 align:start position:0%
+Now, although Harpy achieved Arper's
+ambitious<00:03:45.200><c> goal</c><00:03:45.519><c> of</c><00:03:45.840><c> 90%</c><00:03:46.480><c> accuracy</c><00:03:47.040><c> on</c><00:03:47.280><c> a</c>
+
+00:03:47.350 --> 00:03:47.360 align:start position:0%
+ambitious goal of 90% accuracy on a
+ 
+
+00:03:47.360 --> 00:03:49.589 align:start position:0%
+ambitious goal of 90% accuracy on a
+thousandword<00:03:48.080><c> vocabulary,</c>
+
+00:03:49.589 --> 00:03:49.599 align:start position:0%
+thousandword vocabulary,
+ 
+
+00:03:49.599 --> 00:03:51.350 align:start position:0%
+thousandword vocabulary,
+further<00:03:50.000><c> scaling</c><00:03:50.319><c> Harpy's</c><00:03:50.879><c> performance</c>
+
+00:03:51.350 --> 00:03:51.360 align:start position:0%
+further scaling Harpy's performance
+ 
+
+00:03:51.360 --> 00:03:53.990 align:start position:0%
+further scaling Harpy's performance
+proved<00:03:51.760><c> difficult.</c><00:03:53.200><c> And</c><00:03:53.440><c> over</c><00:03:53.680><c> the</c><00:03:53.840><c> next</c>
+
+00:03:53.990 --> 00:03:54.000 align:start position:0%
+proved difficult. And over the next
+ 
+
+00:03:54.000 --> 00:03:55.750 align:start position:0%
+proved difficult. And over the next
+decade,<00:03:54.400><c> Harpy's</c><00:03:54.879><c> knowledge</c><00:03:55.200><c> graph</c><00:03:55.519><c> was</c>
+
+00:03:55.750 --> 00:03:55.760 align:start position:0%
+decade, Harpy's knowledge graph was
+ 
+
+00:03:55.760 --> 00:03:59.429 align:start position:0%
+decade, Harpy's knowledge graph was
+replaced<00:03:56.400><c> by</c><00:03:56.720><c> hidden</c><00:03:57.120><c> markoff</c><00:03:57.680><c> models.</c><00:03:59.120><c> These</c>
+
+00:03:59.429 --> 00:03:59.439 align:start position:0%
+replaced by hidden markoff models. These
+ 
+
+00:03:59.439 --> 00:04:00.949 align:start position:0%
+replaced by hidden markoff models. These
+models<00:03:59.840><c> can</c><00:04:00.000><c> still</c><00:04:00.239><c> be</c><00:04:00.400><c> understood</c><00:04:00.799><c> as</c>
+
+00:04:00.949 --> 00:04:00.959 align:start position:0%
+models can still be understood as
+ 
+
+00:04:00.959 --> 00:04:02.869 align:start position:0%
+models can still be understood as
+implementing<00:04:01.439><c> a</c><00:04:01.599><c> graph</c><00:04:02.000><c> structure</c><00:04:02.400><c> between</c>
+
+00:04:02.869 --> 00:04:02.879 align:start position:0%
+implementing a graph structure between
+ 
+
+00:04:02.879 --> 00:04:05.509 align:start position:0%
+implementing a graph structure between
+phone<00:04:03.200><c> nodes,</c><00:04:04.319><c> but</c><00:04:04.560><c> the</c><00:04:04.720><c> edges</c><00:04:05.040><c> of</c><00:04:05.120><c> the</c><00:04:05.280><c> graph</c>
+
+00:04:05.509 --> 00:04:05.519 align:start position:0%
+phone nodes, but the edges of the graph
+ 
+
+00:04:05.519 --> 00:04:07.429 align:start position:0%
+phone nodes, but the edges of the graph
+are<00:04:05.760><c> now</c><00:04:06.000><c> probabilities</c><00:04:06.640><c> that</c><00:04:06.879><c> are</c><00:04:07.040><c> learned</c>
+
+00:04:07.429 --> 00:04:07.439 align:start position:0%
+are now probabilities that are learned
+ 
+
+00:04:07.439 --> 00:04:10.710 align:start position:0%
+are now probabilities that are learned
+from<00:04:07.680><c> data.</c><00:04:09.040><c> No</c><00:04:09.360><c> language</c><00:04:09.760><c> expert</c><00:04:10.159><c> specified</c>
+
+00:04:10.710 --> 00:04:10.720 align:start position:0%
+from data. No language expert specified
+ 
+
+00:04:10.720 --> 00:04:12.710 align:start position:0%
+from data. No language expert specified
+grammar<00:04:11.200><c> and</c><00:04:11.439><c> no</c><00:04:11.760><c> linguistic</c><00:04:12.319><c> expert</c>
+
+00:04:12.710 --> 00:04:12.720 align:start position:0%
+grammar and no linguistic expert
+ 
+
+00:04:12.720 --> 00:04:15.429 align:start position:0%
+grammar and no linguistic expert
+specified<00:04:13.200><c> juncture</c><00:04:13.680><c> rules.</c>
+
+00:04:15.429 --> 00:04:15.439 align:start position:0%
+specified juncture rules.
+ 
+
+00:04:15.439 --> 00:04:17.270 align:start position:0%
+specified juncture rules.
+This<00:04:15.680><c> was</c><00:04:15.840><c> a</c><00:04:16.079><c> controversial</c><00:04:16.639><c> shift</c><00:04:16.880><c> at</c><00:04:17.040><c> the</c>
+
+00:04:17.270 --> 00:04:17.280 align:start position:0%
+This was a controversial shift at the
+ 
+
+00:04:17.280 --> 00:04:20.150 align:start position:0%
+This was a controversial shift at the
+time.<00:04:18.400><c> Building</c><00:04:18.799><c> our</c><00:04:19.040><c> knowledge</c><00:04:19.359><c> into</c><00:04:19.759><c> AI</c>
+
+00:04:20.150 --> 00:04:20.160 align:start position:0%
+time. Building our knowledge into AI
+ 
+
+00:04:20.160 --> 00:04:22.230 align:start position:0%
+time. Building our knowledge into AI
+systems<00:04:20.560><c> was</c><00:04:20.799><c> considered</c><00:04:21.199><c> critical</c><00:04:21.600><c> by</c><00:04:21.840><c> many</c>
+
+00:04:22.230 --> 00:04:22.240 align:start position:0%
+systems was considered critical by many
+ 
+
+00:04:22.240 --> 00:04:24.230 align:start position:0%
+systems was considered critical by many
+researchers.
+
+00:04:24.230 --> 00:04:24.240 align:start position:0%
+researchers.
+ 
+
+00:04:24.240 --> 00:04:26.550 align:start position:0%
+researchers.
+However,<00:04:24.639><c> by</c><00:04:24.880><c> the</c><00:04:25.040><c> late</c><00:04:25.280><c> 1980s</c><00:04:25.919><c> and</c><00:04:26.240><c> early</c>
+
+00:04:26.550 --> 00:04:26.560 align:start position:0%
+However, by the late 1980s and early
+ 
+
+00:04:26.560 --> 00:04:29.430 align:start position:0%
+However, by the late 1980s and early
+1990s,<00:04:27.840><c> virtually</c><00:04:28.320><c> all</c><00:04:28.639><c> speech</c><00:04:28.960><c> recognition</c>
+
+00:04:29.430 --> 00:04:29.440 align:start position:0%
+1990s, virtually all speech recognition
+ 
+
+00:04:29.440 --> 00:04:31.350 align:start position:0%
+1990s, virtually all speech recognition
+systems<00:04:29.840><c> had</c><00:04:30.080><c> moved</c><00:04:30.320><c> to</c><00:04:30.479><c> hidden</c><00:04:30.880><c> markoff</c>
+
+00:04:31.350 --> 00:04:31.360 align:start position:0%
+systems had moved to hidden markoff
+ 
+
+00:04:31.360 --> 00:04:33.830 align:start position:0%
+systems had moved to hidden markoff
+models.<00:04:32.639><c> And</c><00:04:32.800><c> these</c><00:04:33.040><c> systems</c><00:04:33.360><c> were</c><00:04:33.520><c> able</c><00:04:33.680><c> to</c>
+
+00:04:33.830 --> 00:04:33.840 align:start position:0%
+models. And these systems were able to
+ 
+
+00:04:33.840 --> 00:04:35.990 align:start position:0%
+models. And these systems were able to
+scale<00:04:34.160><c> to</c><00:04:34.320><c> much</c><00:04:34.560><c> larger</c><00:04:34.960><c> vocabularies</c><00:04:35.759><c> of</c>
+
+00:04:35.990 --> 00:04:36.000 align:start position:0%
+scale to much larger vocabularies of
+ 
+
+00:04:36.000 --> 00:04:39.590 align:start position:0%
+scale to much larger vocabularies of
+5,000<00:04:36.560><c> and</c><00:04:36.720><c> then</c><00:04:37.120><c> 20,000</c><00:04:37.919><c> words.</c>
+
+00:04:39.590 --> 00:04:39.600 align:start position:0%
+5,000 and then 20,000 words.
+ 
+
+00:04:39.600 --> 00:04:42.230 align:start position:0%
+5,000 and then 20,000 words.
+Decades<00:04:40.080><c> later,</c><00:04:40.400><c> in</c><00:04:40.560><c> 2019,</c><00:04:41.680><c> the</c><00:04:41.919><c> computer</c>
+
+00:04:42.230 --> 00:04:42.240 align:start position:0%
+Decades later, in 2019, the computer
+ 
+
+00:04:42.240 --> 00:04:43.990 align:start position:0%
+Decades later, in 2019, the computer
+scientist<00:04:42.639><c> Richard</c><00:04:42.960><c> Sutton</c><00:04:43.440><c> published</c><00:04:43.840><c> a</c>
+
+00:04:43.990 --> 00:04:44.000 align:start position:0%
+scientist Richard Sutton published a
+ 
+
+00:04:44.000 --> 00:04:45.749 align:start position:0%
+scientist Richard Sutton published a
+highly<00:04:44.400><c> cited</c><00:04:44.800><c> essay</c><00:04:45.040><c> that</c><00:04:45.199><c> he</c><00:04:45.360><c> called</c><00:04:45.520><c> the</c>
+
+00:04:45.749 --> 00:04:45.759 align:start position:0%
+highly cited essay that he called the
+ 
+
+00:04:45.759 --> 00:04:48.550 align:start position:0%
+highly cited essay that he called the
+bitter<00:04:46.160><c> lesson.</c><00:04:47.280><c> In</c><00:04:47.520><c> his</c><00:04:47.759><c> essay,</c><00:04:48.080><c> Sutton</c>
+
+00:04:48.550 --> 00:04:48.560 align:start position:0%
+bitter lesson. In his essay, Sutton
+ 
+
+00:04:48.560 --> 00:04:50.550 align:start position:0%
+bitter lesson. In his essay, Sutton
+points<00:04:48.800><c> out</c><00:04:48.880><c> that</c><00:04:49.120><c> Harpy's</c><00:04:49.680><c> replacement</c><00:04:50.320><c> with</c>
+
+00:04:50.550 --> 00:04:50.560 align:start position:0%
+points out that Harpy's replacement with
+ 
+
+00:04:50.560 --> 00:04:53.110 align:start position:0%
+points out that Harpy's replacement with
+hidden<00:04:50.880><c> Markoff</c><00:04:51.360><c> model</c><00:04:51.680><c> based</c><00:04:51.919><c> approaches</c><00:04:52.880><c> is</c>
+
+00:04:53.110 --> 00:04:53.120 align:start position:0%
+hidden Markoff model based approaches is
+ 
+
+00:04:53.120 --> 00:04:56.070 align:start position:0%
+hidden Markoff model based approaches is
+part<00:04:53.360><c> of</c><00:04:53.520><c> a</c><00:04:53.759><c> broader</c><00:04:54.240><c> trend.</c><00:04:55.520><c> A</c><00:04:55.680><c> trend</c><00:04:55.919><c> that</c>
+
+00:04:56.070 --> 00:04:56.080 align:start position:0%
+part of a broader trend. A trend that
+ 
+
+00:04:56.080 --> 00:04:58.469 align:start position:0%
+part of a broader trend. A trend that
+Sutton<00:04:56.560><c> calls</c><00:04:56.880><c> the</c><00:04:57.120><c> biggest</c><00:04:57.440><c> lesson</c><00:04:57.840><c> from</c><00:04:58.160><c> 70</c>
+
+00:04:58.469 --> 00:04:58.479 align:start position:0%
+Sutton calls the biggest lesson from 70
+ 
+
+00:04:58.479 --> 00:05:01.350 align:start position:0%
+Sutton calls the biggest lesson from 70
+years<00:04:58.720><c> of</c><00:04:58.960><c> AI</c><00:04:59.360><c> research.</c>
+
+00:05:01.350 --> 00:05:01.360 align:start position:0%
+years of AI research.
+ 
+
+00:05:01.360 --> 00:05:03.350 align:start position:0%
+years of AI research.
+Specifically,<00:05:01.919><c> that</c><00:05:02.320><c> general</c><00:05:02.800><c> methods</c><00:05:03.120><c> that</c>
+
+00:05:03.350 --> 00:05:03.360 align:start position:0%
+Specifically, that general methods that
+ 
+
+00:05:03.360 --> 00:05:05.430 align:start position:0%
+Specifically, that general methods that
+leverage<00:05:03.759><c> computation</c><00:05:04.400><c> are</c><00:05:04.800><c> ultimately</c><00:05:05.199><c> the</c>
+
+00:05:05.430 --> 00:05:05.440 align:start position:0%
+leverage computation are ultimately the
+ 
+
+00:05:05.440 --> 00:05:09.029 align:start position:0%
+leverage computation are ultimately the
+most<00:05:05.840><c> effective</c><00:05:06.720><c> and</c><00:05:07.039><c> by</c><00:05:07.199><c> a</c><00:05:07.440><c> large</c><00:05:07.840><c> margin.</c>
+
+00:05:09.029 --> 00:05:09.039 align:start position:0%
+most effective and by a large margin.
+ 
+
+00:05:09.039 --> 00:05:10.710 align:start position:0%
+most effective and by a large margin.
+and<00:05:09.199><c> that</c><00:05:09.440><c> trying</c><00:05:09.680><c> to</c><00:05:09.840><c> build</c><00:05:10.080><c> human</c><00:05:10.400><c> knowledge</c>
+
+00:05:10.710 --> 00:05:10.720 align:start position:0%
+and that trying to build human knowledge
+ 
+
+00:05:10.720 --> 00:05:13.510 align:start position:0%
+and that trying to build human knowledge
+into<00:05:10.960><c> our</c><00:05:11.280><c> systems</c><00:05:11.759><c> as</c><00:05:12.000><c> the</c><00:05:12.160><c> Harpy</c><00:05:12.560><c> team</c><00:05:12.800><c> did</c>
+
+00:05:13.510 --> 00:05:13.520 align:start position:0%
+into our systems as the Harpy team did
+ 
+
+00:05:13.520 --> 00:05:16.150 align:start position:0%
+into our systems as the Harpy team did
+helps<00:05:14.000><c> initially</c><00:05:14.720><c> but</c><00:05:15.039><c> then</c><00:05:15.280><c> becomes</c><00:05:15.680><c> highly</c>
+
+00:05:16.150 --> 00:05:16.160 align:start position:0%
+helps initially but then becomes highly
+ 
+
+00:05:16.160 --> 00:05:18.070 align:start position:0%
+helps initially but then becomes highly
+counterproductive.
+
+00:05:18.070 --> 00:05:18.080 align:start position:0%
+counterproductive.
+ 
+
+00:05:18.080 --> 00:05:19.990 align:start position:0%
+counterproductive.
+The<00:05:18.320><c> timing</c><00:05:18.639><c> of</c><00:05:18.800><c> Sutton's</c><00:05:19.280><c> essay</c><00:05:19.600><c> could</c><00:05:19.759><c> not</c>
+
+00:05:19.990 --> 00:05:20.000 align:start position:0%
+The timing of Sutton's essay could not
+ 
+
+00:05:20.000 --> 00:05:22.469 align:start position:0%
+The timing of Sutton's essay could not
+have<00:05:20.160><c> been</c><00:05:20.400><c> better.</c><00:05:21.600><c> OpenAI</c><00:05:22.160><c> had</c><00:05:22.320><c> just</c>
+
+00:05:22.469 --> 00:05:22.479 align:start position:0%
+have been better. OpenAI had just
+ 
+
+00:05:22.479 --> 00:05:25.110 align:start position:0%
+have been better. OpenAI had just
+released<00:05:22.800><c> GPT2</c><00:05:23.600><c> a</c><00:05:23.840><c> few</c><00:05:24.000><c> weeks</c><00:05:24.240><c> prior</c><00:05:24.883><c> [music]</c>
+
+00:05:25.110 --> 00:05:25.120 align:start position:0%
+released GPT2 a few weeks prior [music]
+ 
+
+00:05:25.120 --> 00:05:27.510 align:start position:0%
+released GPT2 a few weeks prior [music]
+and<00:05:25.360><c> a</c><00:05:25.600><c> new</c><00:05:25.840><c> paradigm</c><00:05:26.400><c> was</c><00:05:26.639><c> just</c><00:05:26.960><c> beginning</c><00:05:27.280><c> to</c>
+
+00:05:27.510 --> 00:05:27.520 align:start position:0%
+and a new paradigm was just beginning to
+ 
+
+00:05:27.520 --> 00:05:29.270 align:start position:0%
+and a new paradigm was just beginning to
+emerge.
+
+00:05:29.270 --> 00:05:29.280 align:start position:0%
+emerge.
+ 
+
+00:05:29.280 --> 00:05:31.830 align:start position:0%
+emerge.
+A<00:05:29.520><c> general</c><00:05:29.919><c> architecture,</c><00:05:30.639><c> the</c><00:05:30.880><c> transformer,</c>
+
+00:05:31.830 --> 00:05:31.840 align:start position:0%
+A general architecture, the transformer,
+ 
+
+00:05:31.840 --> 00:05:33.909 align:start position:0%
+A general architecture, the transformer,
+focused<00:05:32.240><c> on</c><00:05:32.400><c> a</c><00:05:32.560><c> simple</c><00:05:32.880><c> learning</c><00:05:33.199><c> objective,</c>
+
+00:05:33.909 --> 00:05:33.919 align:start position:0%
+focused on a simple learning objective,
+ 
+
+00:05:33.919 --> 00:05:36.230 align:start position:0%
+focused on a simple learning objective,
+next<00:05:34.240><c> token</c><00:05:34.639><c> prediction,</c><00:05:35.440><c> and</c><00:05:35.680><c> trained</c><00:05:36.000><c> with</c>
+
+00:05:36.230 --> 00:05:36.240 align:start position:0%
+next token prediction, and trained with
+ 
+
+00:05:36.240 --> 00:05:38.390 align:start position:0%
+next token prediction, and trained with
+massive<00:05:36.720><c> amounts</c><00:05:37.039><c> of</c><00:05:37.199><c> compute,</c><00:05:38.160><c> could</c>
+
+00:05:38.390 --> 00:05:38.400 align:start position:0%
+massive amounts of compute, could
+ 
+
+00:05:38.400 --> 00:05:40.550 align:start position:0%
+massive amounts of compute, could
+produce<00:05:38.800><c> shockingly</c><00:05:39.440><c> intelligent</c><00:05:40.080><c> language</c>
+
+00:05:40.550 --> 00:05:40.560 align:start position:0%
+produce shockingly intelligent language
+ 
+
+00:05:40.560 --> 00:05:42.230 align:start position:0%
+produce shockingly intelligent language
+models.
+
+00:05:42.230 --> 00:05:42.240 align:start position:0%
+models.
+ 
+
+00:05:42.240 --> 00:05:44.790 align:start position:0%
+models.
+For<00:05:42.560><c> myself</c><00:05:42.880><c> and</c><00:05:43.199><c> many</c><00:05:43.440><c> others,</c><00:05:44.240><c> it</c><00:05:44.560><c> seemed</c>
+
+00:05:44.790 --> 00:05:44.800 align:start position:0%
+For myself and many others, it seemed
+ 
+
+00:05:44.800 --> 00:05:47.189 align:start position:0%
+For myself and many others, it seemed
+like<00:05:44.880><c> we</c><00:05:45.120><c> had</c><00:05:45.280><c> learned</c><00:05:45.520><c> the</c><00:05:45.680><c> bitter</c><00:05:46.080><c> lesson.</c>
+
+00:05:47.189 --> 00:05:47.199 align:start position:0%
+like we had learned the bitter lesson.
+ 
+
+00:05:47.199 --> 00:05:49.110 align:start position:0%
+like we had learned the bitter lesson.
+We<00:05:47.440><c> had</c><00:05:47.600><c> found</c><00:05:47.759><c> a</c><00:05:48.000><c> method</c><00:05:48.160><c> of</c><00:05:48.400><c> creating</c><00:05:48.720><c> AI</c>
+
+00:05:49.110 --> 00:05:49.120 align:start position:0%
+We had found a method of creating AI
+ 
+
+00:05:49.120 --> 00:05:51.430 align:start position:0%
+We had found a method of creating AI
+systems<00:05:49.840><c> that</c><00:05:50.080><c> leveraged</c><00:05:50.639><c> massive</c><00:05:51.120><c> amounts</c>
+
+00:05:51.430 --> 00:05:51.440 align:start position:0%
+systems that leveraged massive amounts
+ 
+
+00:05:51.440 --> 00:05:54.070 align:start position:0%
+systems that leveraged massive amounts
+of<00:05:51.600><c> compute</c><00:05:52.560><c> and</c><00:05:52.800><c> appeared</c><00:05:53.120><c> to</c><00:05:53.360><c> rely</c><00:05:53.680><c> only</c>
+
+00:05:54.070 --> 00:05:54.080 align:start position:0%
+of compute and appeared to rely only
+ 
+
+00:05:54.080 --> 00:05:56.310 align:start position:0%
+of compute and appeared to rely only
+minimally<00:05:54.639><c> on</c><00:05:54.960><c> human</c><00:05:55.280><c> assumptions</c><00:05:55.759><c> about</c><00:05:56.080><c> how</c>
+
+00:05:56.310 --> 00:05:56.320 align:start position:0%
+minimally on human assumptions about how
+ 
+
+00:05:56.320 --> 00:05:58.870 align:start position:0%
+minimally on human assumptions about how
+AI<00:05:56.720><c> systems</c><00:05:57.280><c> should</c><00:05:57.600><c> work.</c>
+
+00:05:58.870 --> 00:05:58.880 align:start position:0%
+AI systems should work.
+ 
+
+00:05:58.880 --> 00:06:01.510 align:start position:0%
+AI systems should work.
+But<00:05:59.120><c> then</c><00:05:59.360><c> in</c><00:05:59.680><c> 2025,</c><00:06:00.639><c> something</c><00:06:01.120><c> really</c>
+
+00:06:01.510 --> 00:06:01.520 align:start position:0%
+But then in 2025, something really
+ 
+
+00:06:01.520 --> 00:06:04.309 align:start position:0%
+But then in 2025, something really
+surprising<00:06:02.080><c> happened.</c><00:06:03.280><c> Richard</c><00:06:03.600><c> Sutton</c><00:06:04.160><c> went</c>
+
+00:06:04.309 --> 00:06:04.319 align:start position:0%
+surprising happened. Richard Sutton went
+ 
+
+00:06:04.319 --> 00:06:07.270 align:start position:0%
+surprising happened. Richard Sutton went
+on<00:06:04.479><c> a</c><00:06:04.639><c> podcast.</c><00:06:06.080><c> In</c><00:06:06.319><c> the</c><00:06:06.479><c> first</c><00:06:06.639><c> 10</c><00:06:06.880><c> minutes</c><00:06:07.120><c> of</c>
+
+00:06:07.270 --> 00:06:07.280 align:start position:0%
+on a podcast. In the first 10 minutes of
+ 
+
+00:06:07.280 --> 00:06:09.590 align:start position:0%
+on a podcast. In the first 10 minutes of
+Sutton's<00:06:07.759><c> interview</c><00:06:07.919><c> with</c><00:06:08.080><c> Darkash</c><00:06:08.560><c> Patel,</c>
+
+00:06:09.590 --> 00:06:09.600 align:start position:0%
+Sutton's interview with Darkash Patel,
+ 
+
+00:06:09.600 --> 00:06:11.270 align:start position:0%
+Sutton's interview with Darkash Patel,
+it<00:06:09.840><c> became</c><00:06:10.160><c> clear</c><00:06:10.319><c> that</c><00:06:10.479><c> Sutton</c><00:06:10.880><c> had</c><00:06:11.039><c> a</c>
+
+00:06:11.270 --> 00:06:11.280 align:start position:0%
+it became clear that Sutton had a
+ 
+
+00:06:11.280 --> 00:06:12.950 align:start position:0%
+it became clear that Sutton had a
+completely<00:06:11.680><c> different</c><00:06:12.000><c> take</c><00:06:12.319><c> on</c><00:06:12.639><c> large</c>
+
+00:06:12.950 --> 00:06:12.960 align:start position:0%
+completely different take on large
+ 
+
+00:06:12.960 --> 00:06:15.430 align:start position:0%
+completely different take on large
+language<00:06:13.360><c> models</c><00:06:13.680><c> and</c><00:06:13.840><c> the</c><00:06:14.000><c> bitter</c><00:06:14.400><c> lesson.</c>
+
+00:06:15.430 --> 00:06:15.440 align:start position:0%
+language models and the bitter lesson.
+ 
+
+00:06:15.440 --> 00:06:17.350 align:start position:0%
+language models and the bitter lesson.
+So,<00:06:15.759><c> I</c><00:06:15.919><c> mean,</c><00:06:16.000><c> it's</c><00:06:16.240><c> interesting</c><00:06:16.479><c> because</c><00:06:17.120><c> you</c>
+
+00:06:17.350 --> 00:06:17.360 align:start position:0%
+So, I mean, it's interesting because you
+ 
+
+00:06:17.360 --> 00:06:19.189 align:start position:0%
+So, I mean, it's interesting because you
+wrote<00:06:17.520><c> this</c><00:06:17.680><c> essay</c><00:06:17.840><c> in</c><00:06:18.000><c> 2019</c><00:06:18.800><c> titled</c><00:06:19.039><c> The</c>
+
+00:06:19.189 --> 00:06:19.199 align:start position:0%
+wrote this essay in 2019 titled The
+ 
+
+00:06:19.199 --> 00:06:21.830 align:start position:0%
+wrote this essay in 2019 titled The
+Bitter<00:06:19.520><c> Lesson,</c><00:06:20.400><c> and</c><00:06:21.039><c> this</c><00:06:21.280><c> is</c><00:06:21.440><c> the</c><00:06:21.680><c> most</c>
+
+00:06:21.830 --> 00:06:21.840 align:start position:0%
+Bitter Lesson, and this is the most
+ 
+
+00:06:21.840 --> 00:06:23.350 align:start position:0%
+Bitter Lesson, and this is the most
+influential<00:06:22.319><c> essay</c><00:06:22.560><c> perhaps</c><00:06:22.880><c> in</c><00:06:23.039><c> the</c><00:06:23.199><c> history</c>
+
+00:06:23.350 --> 00:06:23.360 align:start position:0%
+influential essay perhaps in the history
+ 
+
+00:06:23.360 --> 00:06:29.270 align:start position:0%
+influential essay perhaps in the history
+of<00:06:23.520><c> AI,</c><00:06:24.720><c> but</c><00:06:25.280><c> people</c><00:06:25.680><c> have</c><00:06:27.039><c> used</c><00:06:27.360><c> that</c><00:06:27.759><c> as</c><00:06:28.319><c> a</c>
+
+00:06:29.270 --> 00:06:29.280 align:start position:0%
+of AI, but people have used that as a
+ 
+
+00:06:29.280 --> 00:06:30.870 align:start position:0%
+of AI, but people have used that as a
+justification
+
+00:06:30.870 --> 00:06:30.880 align:start position:0%
+justification
+ 
+
+00:06:30.880 --> 00:06:34.150 align:start position:0%
+justification
+for<00:06:31.280><c> scaling</c><00:06:31.680><c> up</c><00:06:31.840><c> LLMs</c><00:06:33.039><c> because</c><00:06:33.680><c> in</c><00:06:33.919><c> their</c>
+
+00:06:34.150 --> 00:06:34.160 align:start position:0%
+for scaling up LLMs because in their
+ 
+
+00:06:34.160 --> 00:06:36.870 align:start position:0%
+for scaling up LLMs because in their
+view,<00:06:34.400><c> this</c><00:06:34.639><c> is</c><00:06:35.120><c> the</c><00:06:35.360><c> one</c><00:06:35.759><c> scalable</c><00:06:36.319><c> way</c><00:06:36.560><c> we</c>
+
+00:06:36.870 --> 00:06:36.880 align:start position:0%
+view, this is the one scalable way we
+ 
+
+00:06:36.880 --> 00:06:39.670 align:start position:0%
+view, this is the one scalable way we
+have<00:06:37.120><c> found</c><00:06:37.440><c> to</c><00:06:37.680><c> pour</c><00:06:38.639><c> ungodly</c><00:06:39.199><c> amounts</c><00:06:39.520><c> of</c>
+
+00:06:39.670 --> 00:06:39.680 align:start position:0%
+have found to pour ungodly amounts of
+ 
+
+00:06:39.680 --> 00:06:41.670 align:start position:0%
+have found to pour ungodly amounts of
+compute<00:06:40.160><c> into</c><00:06:40.479><c> learning</c><00:06:40.880><c> about</c><00:06:41.120><c> the</c><00:06:41.360><c> world.</c>
+
+00:06:41.670 --> 00:06:41.680 align:start position:0%
+compute into learning about the world.
+ 
+
+00:06:41.680 --> 00:06:42.870 align:start position:0%
+compute into learning about the world.
+And<00:06:41.840><c> so</c><00:06:42.000><c> it's</c><00:06:42.240><c> interesting</c><00:06:42.479><c> that</c><00:06:42.720><c> your</c>
+
+00:06:42.870 --> 00:06:42.880 align:start position:0%
+And so it's interesting that your
+ 
+
+00:06:42.880 --> 00:06:45.110 align:start position:0%
+And so it's interesting that your
+perspective<00:06:43.199><c> is</c><00:06:43.440><c> that</c><00:06:44.160><c> the</c><00:06:44.400><c> LLMs</c><00:06:44.960><c> are</c>
+
+00:06:45.110 --> 00:06:45.120 align:start position:0%
+perspective is that the LLMs are
+ 
+
+00:06:45.120 --> 00:06:47.110 align:start position:0%
+perspective is that the LLMs are
+actually<00:06:45.280><c> not</c><00:06:45.600><c> bitter</c><00:06:46.000><c> lesson.</c>
+
+00:06:47.110 --> 00:06:47.120 align:start position:0%
+actually not bitter lesson.
+ 
+
+00:06:47.120 --> 00:06:49.590 align:start position:0%
+actually not bitter lesson.
+&gt;&gt; It's<00:06:47.360><c> an</c><00:06:47.440><c> interesting</c><00:06:47.759><c> question</c><00:06:48.080><c> whether</c><00:06:49.360><c> uh</c>
+
+00:06:49.590 --> 00:06:49.600 align:start position:0%
+&gt;&gt; It's an interesting question whether uh
+ 
+
+00:06:49.600 --> 00:06:53.430 align:start position:0%
+&gt;&gt; It's an interesting question whether uh
+large<00:06:49.919><c> language</c><00:06:50.319><c> models</c><00:06:50.800><c> are</c><00:06:52.000><c> are</c><00:06:52.720><c> uh</c><00:06:52.880><c> a</c><00:06:53.120><c> case</c>
+
+00:06:53.430 --> 00:06:53.440 align:start position:0%
+large language models are are uh a case
+ 
+
+00:06:53.440 --> 00:06:55.029 align:start position:0%
+large language models are are uh a case
+of<00:06:53.680><c> the</c><00:06:54.000><c> bitter</c><00:06:54.319><c> lesson.</c>
+
+00:06:55.029 --> 00:06:55.039 align:start position:0%
+of the bitter lesson.
+ 
+
+00:06:55.039 --> 00:06:55.350 align:start position:0%
+of the bitter lesson.
+&gt;&gt; Yeah.
+
+00:06:55.350 --> 00:06:55.360 align:start position:0%
+&gt;&gt; Yeah.
+ 
+
+00:06:55.360 --> 00:06:59.830 align:start position:0%
+&gt;&gt; Yeah.
+&gt;&gt; Because<00:06:55.600><c> they</c><00:06:55.840><c> are</c><00:06:56.080><c> clearly</c><00:06:57.280><c> um</c><00:06:58.319><c> a</c><00:06:58.400><c> a</c><00:06:58.639><c> way</c><00:06:58.880><c> of</c>
+
+00:06:59.830 --> 00:06:59.840 align:start position:0%
+&gt;&gt; Because they are clearly um a a way of
+ 
+
+00:06:59.840 --> 00:07:02.070 align:start position:0%
+&gt;&gt; Because they are clearly um a a way of
+using<00:07:00.080><c> massive</c><00:07:00.560><c> computation</c><00:07:01.759><c> things</c><00:07:02.000><c> that</c>
+
+00:07:02.070 --> 00:07:02.080 align:start position:0%
+using massive computation things that
+ 
+
+00:07:02.080 --> 00:07:05.270 align:start position:0%
+using massive computation things that
+will<00:07:02.319><c> scale</c><00:07:02.560><c> with</c><00:07:02.880><c> computation</c><00:07:03.919><c> up</c><00:07:04.160><c> to</c><00:07:04.880><c> up</c><00:07:05.120><c> to</c>
+
+00:07:05.270 --> 00:07:05.280 align:start position:0%
+will scale with computation up to up to
+ 
+
+00:07:05.280 --> 00:07:06.550 align:start position:0%
+will scale with computation up to up to
+the<00:07:05.360><c> limits</c><00:07:05.680><c> of</c><00:07:05.759><c> the</c><00:07:06.000><c> internet.</c>
+
+00:07:06.550 --> 00:07:06.560 align:start position:0%
+the limits of the internet.
+ 
+
+00:07:06.560 --> 00:07:07.990 align:start position:0%
+the limits of the internet.
+&gt;&gt; Yeah.
+
+00:07:07.990 --> 00:07:08.000 align:start position:0%
+&gt;&gt; Yeah.
+ 
+
+00:07:08.000 --> 00:07:11.430 align:start position:0%
+&gt;&gt; Yeah.
+uh<00:07:08.880><c> but</c><00:07:09.120><c> they're</c><00:07:09.360><c> also</c><00:07:09.919><c> a</c><00:07:10.160><c> way</c><00:07:10.319><c> of</c><00:07:10.479><c> putting</c><00:07:10.800><c> in</c>
+
+00:07:11.430 --> 00:07:11.440 align:start position:0%
+uh but they're also a way of putting in
+ 
+
+00:07:11.440 --> 00:07:17.189 align:start position:0%
+uh but they're also a way of putting in
+lots<00:07:11.680><c> of</c><00:07:12.160><c> um</c><00:07:13.440><c> human</c><00:07:13.759><c> knowledge</c><00:07:15.039><c> and</c><00:07:15.599><c> uh</c><00:07:16.080><c> so</c><00:07:16.880><c> so</c>
+
+00:07:17.189 --> 00:07:17.199 align:start position:0%
+lots of um human knowledge and uh so so
+ 
+
+00:07:17.199 --> 00:07:19.909 align:start position:0%
+lots of um human knowledge and uh so so
+this<00:07:17.360><c> is</c><00:07:17.520><c> an</c><00:07:17.680><c> interesting</c><00:07:18.160><c> question</c><00:07:19.039><c> um</c><00:07:19.680><c> it's</c>
+
+00:07:19.909 --> 00:07:19.919 align:start position:0%
+this is an interesting question um it's
+ 
+
+00:07:19.919 --> 00:07:24.550 align:start position:0%
+this is an interesting question um it's
+a<00:07:20.800><c> sociological</c><00:07:21.599><c> or</c><00:07:22.400><c> industry</c><00:07:23.199><c> question</c><00:07:24.400><c> uh</c>
+
+00:07:24.550 --> 00:07:24.560 align:start position:0%
+a sociological or industry question uh
+ 
+
+00:07:24.560 --> 00:07:28.950 align:start position:0%
+a sociological or industry question uh
+will<00:07:25.599><c> they</c><00:07:26.080><c> reach</c><00:07:26.400><c> the</c><00:07:26.639><c> limits</c><00:07:27.599><c> of</c><00:07:28.080><c> of</c><00:07:28.160><c> of</c><00:07:28.720><c> the</c>
+
+00:07:28.950 --> 00:07:28.960 align:start position:0%
+will they reach the limits of of of the
+ 
+
+00:07:28.960 --> 00:07:32.710 align:start position:0%
+will they reach the limits of of of the
+data<00:07:29.919><c> and</c><00:07:30.800><c> and</c><00:07:31.120><c> be</c><00:07:31.520><c> superseded</c><00:07:32.240><c> by</c><00:07:32.479><c> things</c>
+
+00:07:32.710 --> 00:07:32.720 align:start position:0%
+data and and be superseded by things
+ 
+
+00:07:32.720 --> 00:07:36.309 align:start position:0%
+data and and be superseded by things
+that<00:07:33.280><c> that</c><00:07:34.080><c> are</c><00:07:34.800><c> can</c><00:07:35.039><c> get</c><00:07:35.360><c> more</c><00:07:35.680><c> data</c><00:07:36.080><c> just</c>
+
+00:07:36.309 --> 00:07:36.319 align:start position:0%
+that that are can get more data just
+ 
+
+00:07:36.319 --> 00:07:39.990 align:start position:0%
+that that are can get more data just
+from<00:07:36.560><c> experience</c><00:07:37.120><c> rather</c><00:07:37.440><c> than</c><00:07:37.599><c> from</c><00:07:39.039><c> uh</c><00:07:39.599><c> from</c>
+
+00:07:39.990 --> 00:07:40.000 align:start position:0%
+from experience rather than from uh from
+ 
+
+00:07:40.000 --> 00:07:43.830 align:start position:0%
+from experience rather than from uh from
+people.<00:07:41.440><c> Uh</c><00:07:42.639><c> in</c><00:07:42.800><c> some</c><00:07:42.960><c> ways</c><00:07:43.199><c> it's</c><00:07:43.360><c> a</c><00:07:43.520><c> classic</c>
+
+00:07:43.830 --> 00:07:43.840 align:start position:0%
+people. Uh in some ways it's a classic
+ 
+
+00:07:43.840 --> 00:07:46.309 align:start position:0%
+people. Uh in some ways it's a classic
+case<00:07:44.080><c> of</c><00:07:44.240><c> the</c><00:07:44.400><c> of</c><00:07:44.560><c> the</c><00:07:44.960><c> of</c><00:07:45.199><c> the</c><00:07:45.360><c> bitter</c><00:07:45.759><c> lesson</c>
+
+00:07:46.309 --> 00:07:46.319 align:start position:0%
+case of the of the of the bitter lesson
+ 
+
+00:07:46.319 --> 00:07:48.230 align:start position:0%
+case of the of the of the bitter lesson
+with<00:07:46.560><c> the</c><00:07:46.720><c> more</c><00:07:47.199><c> the</c><00:07:47.440><c> more</c><00:07:47.680><c> human</c><00:07:48.000><c> knowledge</c>
+
+00:07:48.230 --> 00:07:48.240 align:start position:0%
+with the more the more human knowledge
+ 
+
+00:07:48.240 --> 00:07:49.990 align:start position:0%
+with the more the more human knowledge
+we<00:07:48.479><c> put</c><00:07:48.639><c> into</c><00:07:48.800><c> the</c><00:07:49.120><c> large</c><00:07:49.360><c> language</c><00:07:49.680><c> models</c>
+
+00:07:49.990 --> 00:07:50.000 align:start position:0%
+we put into the large language models
+ 
+
+00:07:50.000 --> 00:07:52.150 align:start position:0%
+we put into the large language models
+the<00:07:50.160><c> better</c><00:07:50.319><c> they</c><00:07:50.479><c> can</c><00:07:50.639><c> do</c><00:07:51.280><c> and</c><00:07:51.520><c> so</c><00:07:51.680><c> it</c><00:07:51.919><c> feels</c>
+
+00:07:52.150 --> 00:07:52.160 align:start position:0%
+the better they can do and so it feels
+ 
+
+00:07:52.160 --> 00:07:54.790 align:start position:0%
+the better they can do and so it feels
+good.<00:07:53.280><c> Um</c>
+
+00:07:54.790 --> 00:07:54.800 align:start position:0%
+good. Um
+ 
+
+00:07:54.800 --> 00:07:59.430 align:start position:0%
+good. Um
+and<00:07:55.039><c> yet</c><00:07:56.000><c> uh</c><00:07:57.280><c> one</c><00:07:58.160><c> well</c><00:07:58.319><c> I</c><00:07:58.720><c> in</c><00:07:58.960><c> particular</c>
+
+00:07:59.430 --> 00:07:59.440 align:start position:0%
+and yet uh one well I in particular
+ 
+
+00:07:59.440 --> 00:08:01.350 align:start position:0%
+and yet uh one well I in particular
+expect<00:07:59.840><c> there</c><00:08:00.319><c> to</c><00:08:00.560><c> be</c><00:08:00.720><c> systems</c><00:08:01.039><c> that</c><00:08:01.199><c> can</c>
+
+00:08:01.350 --> 00:08:01.360 align:start position:0%
+expect there to be systems that can
+ 
+
+00:08:01.360 --> 00:08:03.670 align:start position:0%
+expect there to be systems that can
+learn<00:08:01.520><c> from</c><00:08:01.680><c> experience</c><00:08:02.240><c> which</c><00:08:02.720><c> could</c><00:08:03.039><c> well</c>
+
+00:08:03.670 --> 00:08:03.680 align:start position:0%
+learn from experience which could well
+ 
+
+00:08:03.680 --> 00:08:05.830 align:start position:0%
+learn from experience which could well
+perform<00:08:04.240><c> much</c><00:08:04.560><c> much</c><00:08:04.879><c> better</c><00:08:05.199><c> and</c><00:08:05.440><c> be</c><00:08:05.599><c> much</c>
+
+00:08:05.830 --> 00:08:05.840 align:start position:0%
+perform much much better and be much
+ 
+
+00:08:05.840 --> 00:08:09.350 align:start position:0%
+perform much much better and be much
+more<00:08:06.000><c> scalable.</c><00:08:07.120><c> In</c><00:08:07.360><c> which</c><00:08:07.919><c> uh</c><00:08:08.319><c> case</c><00:08:08.960><c> it</c><00:08:09.199><c> will</c>
+
+00:08:09.350 --> 00:08:09.360 align:start position:0%
+more scalable. In which uh case it will
+ 
+
+00:08:09.360 --> 00:08:11.430 align:start position:0%
+more scalable. In which uh case it will
+be<00:08:09.520><c> another</c><00:08:09.919><c> instance</c><00:08:10.240><c> of</c><00:08:10.319><c> the</c><00:08:10.479><c> bitter</c><00:08:10.800><c> lesson</c>
+
+00:08:11.430 --> 00:08:11.440 align:start position:0%
+be another instance of the bitter lesson
+ 
+
+00:08:11.440 --> 00:08:14.309 align:start position:0%
+be another instance of the bitter lesson
+that<00:08:11.759><c> the</c><00:08:12.160><c> things</c><00:08:12.400><c> that</c><00:08:13.120><c> that</c><00:08:13.520><c> used</c><00:08:13.919><c> human</c>
+
+00:08:14.309 --> 00:08:14.319 align:start position:0%
+that the things that that used human
+ 
+
+00:08:14.319 --> 00:08:17.350 align:start position:0%
+that the things that that used human
+knowledge<00:08:15.120><c> were</c><00:08:15.440><c> eventually</c><00:08:16.479><c> superseded</c><00:08:17.120><c> by</c>
+
+00:08:17.350 --> 00:08:17.360 align:start position:0%
+knowledge were eventually superseded by
+ 
+
+00:08:17.360 --> 00:08:21.270 align:start position:0%
+knowledge were eventually superseded by
+things<00:08:17.599><c> that</c><00:08:18.240><c> just</c><00:08:18.800><c> um</c><00:08:19.280><c> trained</c><00:08:19.680><c> from</c><00:08:20.960><c> uh</c>
+
+00:08:21.270 --> 00:08:21.280 align:start position:0%
+things that just um trained from uh
+ 
+
+00:08:21.280 --> 00:08:23.270 align:start position:0%
+things that just um trained from uh
+experience<00:08:21.759><c> and</c><00:08:22.000><c> computation.</c>
+
+00:08:23.270 --> 00:08:23.280 align:start position:0%
+experience and computation.
+ 
+
+00:08:23.280 --> 00:08:26.469 align:start position:0%
+experience and computation.
+&gt;&gt; This<00:08:23.520><c> is</c><00:08:23.680><c> such</c><00:08:23.919><c> a</c><00:08:24.160><c> remarkable</c><00:08:24.800><c> moment.</c><00:08:26.080><c> Sutton</c>
+
+00:08:26.469 --> 00:08:26.479 align:start position:0%
+&gt;&gt; This is such a remarkable moment. Sutton
+ 
+
+00:08:26.479 --> 00:08:28.230 align:start position:0%
+&gt;&gt; This is such a remarkable moment. Sutton
+is<00:08:26.720><c> basically</c><00:08:27.120><c> telling</c><00:08:27.360><c> us</c><00:08:27.520><c> that</c><00:08:27.759><c> much</c><00:08:28.000><c> of</c><00:08:28.080><c> the</c>
+
+00:08:28.230 --> 00:08:28.240 align:start position:0%
+is basically telling us that much of the
+ 
+
+00:08:28.240 --> 00:08:29.830 align:start position:0%
+is basically telling us that much of the
+field<00:08:28.479><c> has</c><00:08:28.639><c> interpreted</c><00:08:29.039><c> his</c><00:08:29.360><c> essay</c><00:08:29.599><c> in</c>
+
+00:08:29.830 --> 00:08:29.840 align:start position:0%
+field has interpreted his essay in
+ 
+
+00:08:29.840 --> 00:08:32.389 align:start position:0%
+field has interpreted his essay in
+exactly<00:08:30.319><c> the</c><00:08:30.639><c> wrong</c><00:08:30.960><c> way.</c><00:08:31.840><c> that</c><00:08:32.080><c> large</c>
+
+00:08:32.389 --> 00:08:32.399 align:start position:0%
+exactly the wrong way. that large
+ 
+
+00:08:32.399 --> 00:08:34.149 align:start position:0%
+exactly the wrong way. that large
+language<00:08:32.800><c> models</c><00:08:33.200><c> are</c><00:08:33.440><c> an</c><00:08:33.680><c> example</c><00:08:33.919><c> of</c><00:08:34.000><c> the</c>
+
+00:08:34.149 --> 00:08:34.159 align:start position:0%
+language models are an example of the
+ 
+
+00:08:34.159 --> 00:08:37.110 align:start position:0%
+language models are an example of the
+bitter<00:08:34.560><c> lesson,</c><00:08:35.039><c> but</c><00:08:35.360><c> a</c><00:08:35.599><c> negative</c><00:08:36.000><c> example,</c>
+
+00:08:37.110 --> 00:08:37.120 align:start position:0%
+bitter lesson, but a negative example,
+ 
+
+00:08:37.120 --> 00:08:39.190 align:start position:0%
+bitter lesson, but a negative example,
+one<00:08:37.279><c> that</c><00:08:37.519><c> like</c><00:08:37.680><c> Harpy</c><00:08:38.240><c> relies</c><00:08:38.560><c> far</c><00:08:38.880><c> too</c><00:08:39.039><c> much</c>
+
+00:08:39.190 --> 00:08:39.200 align:start position:0%
+one that like Harpy relies far too much
+ 
+
+00:08:39.200 --> 00:08:41.990 align:start position:0%
+one that like Harpy relies far too much
+on<00:08:39.440><c> human</c><00:08:39.839><c> knowledge</c><00:08:40.880><c> since</c><00:08:41.200><c> LLMs</c><00:08:41.760><c> are</c>
+
+00:08:41.990 --> 00:08:42.000 align:start position:0%
+on human knowledge since LLMs are
+ 
+
+00:08:42.000 --> 00:08:45.269 align:start position:0%
+on human knowledge since LLMs are
+trained<00:08:42.240><c> on</c><00:08:42.479><c> human</c><00:08:42.800><c> generated</c><00:08:43.360><c> text.</c>
+
+00:08:45.269 --> 00:08:45.279 align:start position:0%
+trained on human generated text.
+ 
+
+00:08:45.279 --> 00:08:48.389 align:start position:0%
+trained on human generated text.
+So,<00:08:45.519><c> is</c><00:08:45.760><c> Sutton</c><00:08:46.240><c> right?</c><00:08:47.200><c> Will</c><00:08:47.440><c> LLMs</c><00:08:48.000><c> hit</c><00:08:48.240><c> a</c>
+
+00:08:48.389 --> 00:08:48.399 align:start position:0%
+So, is Sutton right? Will LLMs hit a
+ 
+
+00:08:48.399 --> 00:08:50.070 align:start position:0%
+So, is Sutton right? Will LLMs hit a
+performance<00:08:48.880><c> barrier</c><00:08:49.519><c> due</c><00:08:49.760><c> to</c><00:08:49.920><c> their</c>
+
+00:08:50.070 --> 00:08:50.080 align:start position:0%
+performance barrier due to their
+ 
+
+00:08:50.080 --> 00:08:52.790 align:start position:0%
+performance barrier due to their
+reliance<00:08:50.480><c> on</c><00:08:50.800><c> human</c><00:08:51.120><c> knowledge</c><00:08:52.160><c> and</c><00:08:52.480><c> need</c><00:08:52.640><c> to</c>
+
+00:08:52.790 --> 00:08:52.800 align:start position:0%
+reliance on human knowledge and need to
+ 
+
+00:08:52.800 --> 00:08:54.470 align:start position:0%
+reliance on human knowledge and need to
+be<00:08:52.959><c> replaced</c><00:08:53.279><c> with</c><00:08:53.519><c> very</c><00:08:53.839><c> different</c><00:08:54.080><c> types</c><00:08:54.320><c> of</c>
+
+00:08:54.470 --> 00:08:54.480 align:start position:0%
+be replaced with very different types of
+ 
+
+00:08:54.480 --> 00:08:57.430 align:start position:0%
+be replaced with very different types of
+AI<00:08:54.959><c> systems?</c><00:08:56.399><c> Sutton</c><00:08:56.800><c> ends</c><00:08:56.959><c> the</c><00:08:57.120><c> bitter</c>
+
+00:08:57.430 --> 00:08:57.440 align:start position:0%
+AI systems? Sutton ends the bitter
+ 
+
+00:08:57.440 --> 00:08:59.829 align:start position:0%
+AI systems? Sutton ends the bitter
+lesson<00:08:57.680><c> with</c><00:08:57.920><c> these</c><00:08:58.160><c> lines.</c>
+
+00:08:59.829 --> 00:08:59.839 align:start position:0%
+lesson with these lines.
+ 
+
+00:08:59.839 --> 00:09:02.230 align:start position:0%
+lesson with these lines.
+We<00:09:00.080><c> want</c><00:09:00.399><c> AI</c><00:09:00.800><c> agents</c><00:09:01.120><c> that</c><00:09:01.360><c> can</c><00:09:01.519><c> discover</c><00:09:02.000><c> like</c>
+
+00:09:02.230 --> 00:09:02.240 align:start position:0%
+We want AI agents that can discover like
+ 
+
+00:09:02.240 --> 00:09:04.870 align:start position:0%
+We want AI agents that can discover like
+we<00:09:02.560><c> can,</c><00:09:03.360><c> not</c><00:09:03.600><c> which</c><00:09:03.920><c> contain</c><00:09:04.320><c> what</c><00:09:04.480><c> we</c><00:09:04.720><c> have</c>
+
+00:09:04.870 --> 00:09:04.880 align:start position:0%
+we can, not which contain what we have
+ 
+
+00:09:04.880 --> 00:09:07.269 align:start position:0%
+we can, not which contain what we have
+discovered.
+
+00:09:07.269 --> 00:09:07.279 align:start position:0%
+discovered.
+ 
+
+00:09:07.279 --> 00:09:09.269 align:start position:0%
+discovered.
+Building<00:09:07.680><c> in</c><00:09:07.839><c> our</c><00:09:08.080><c> discoveries</c><00:09:08.720><c> only</c><00:09:09.040><c> makes</c>
+
+00:09:09.269 --> 00:09:09.279 align:start position:0%
+Building in our discoveries only makes
+ 
+
+00:09:09.279 --> 00:09:11.269 align:start position:0%
+Building in our discoveries only makes
+it<00:09:09.519><c> harder</c><00:09:09.920><c> to</c><00:09:10.160><c> see</c><00:09:10.320><c> how</c><00:09:10.480><c> the</c><00:09:10.720><c> discovering</c>
+
+00:09:11.269 --> 00:09:11.279 align:start position:0%
+it harder to see how the discovering
+ 
+
+00:09:11.279 --> 00:09:14.550 align:start position:0%
+it harder to see how the discovering
+process<00:09:11.839><c> can</c><00:09:12.080><c> be</c><00:09:12.240><c> done.</c>
+
+00:09:14.550 --> 00:09:14.560 align:start position:0%
+process can be done.
+ 
+
+00:09:14.560 --> 00:09:16.550 align:start position:0%
+process can be done.
+So<00:09:14.800><c> what</c><00:09:15.120><c> would</c><00:09:15.279><c> an</c><00:09:15.519><c> AI</c><00:09:15.839><c> system</c><00:09:16.160><c> look</c><00:09:16.320><c> like</c>
+
+00:09:16.550 --> 00:09:16.560 align:start position:0%
+So what would an AI system look like
+ 
+
+00:09:16.560 --> 00:09:19.509 align:start position:0%
+So what would an AI system look like
+that<00:09:16.800><c> can</c><00:09:16.959><c> discover</c><00:09:17.519><c> like</c><00:09:17.760><c> we</c><00:09:18.080><c> can?</c><00:09:19.200><c> The</c>
+
+00:09:19.509 --> 00:09:19.519 align:start position:0%
+that can discover like we can? The
+ 
+
+00:09:19.519 --> 00:09:21.110 align:start position:0%
+that can discover like we can? The
+primary<00:09:19.839><c> way</c><00:09:20.080><c> large</c><00:09:20.399><c> language</c><00:09:20.720><c> models</c><00:09:20.959><c> are</c>
+
+00:09:21.110 --> 00:09:21.120 align:start position:0%
+primary way large language models are
+ 
+
+00:09:21.120 --> 00:09:22.630 align:start position:0%
+primary way large language models are
+trained<00:09:21.360><c> today</c><00:09:21.600><c> is</c><00:09:21.839><c> through</c><00:09:22.000><c> supervised</c>
+
+00:09:22.630 --> 00:09:22.640 align:start position:0%
+trained today is through supervised
+ 
+
+00:09:22.640 --> 00:09:25.509 align:start position:0%
+trained today is through supervised
+learning.<00:09:23.839><c> Given</c><00:09:24.240><c> some</c><00:09:24.399><c> training</c><00:09:24.800><c> text,</c><00:09:25.360><c> for</c>
+
+00:09:25.509 --> 00:09:25.519 align:start position:0%
+learning. Given some training text, for
+ 
+
+00:09:25.519 --> 00:09:27.990 align:start position:0%
+learning. Given some training text, for
+example,<00:09:25.920><c> the</c><00:09:26.160><c> first</c><00:09:26.320><c> line</c><00:09:26.560><c> of</c><00:09:26.720><c> Harry</c><00:09:27.040><c> Potter,</c>
+
+00:09:27.990 --> 00:09:28.000 align:start position:0%
+example, the first line of Harry Potter,
+ 
+
+00:09:28.000 --> 00:09:29.829 align:start position:0%
+example, the first line of Harry Potter,
+the<00:09:28.240><c> text</c><00:09:28.480><c> is</c><00:09:28.640><c> broken</c><00:09:28.959><c> into</c><00:09:29.200><c> little</c><00:09:29.519><c> pieces</c>
+
+00:09:29.829 --> 00:09:29.839 align:start position:0%
+the text is broken into little pieces
+ 
+
+00:09:29.839 --> 00:09:31.990 align:start position:0%
+the text is broken into little pieces
+known<00:09:30.080><c> as</c><00:09:30.320><c> tokens,</c><00:09:31.279><c> and</c><00:09:31.440><c> the</c><00:09:31.600><c> model</c><00:09:31.839><c> is</c>
+
+00:09:31.990 --> 00:09:32.000 align:start position:0%
+known as tokens, and the model is
+ 
+
+00:09:32.000 --> 00:09:34.310 align:start position:0%
+known as tokens, and the model is
+trained<00:09:32.240><c> to</c><00:09:32.399><c> predict</c><00:09:32.720><c> the</c><00:09:32.959><c> next</c><00:09:33.120><c> token</c><00:09:34.000><c> given</c>
+
+00:09:34.310 --> 00:09:34.320 align:start position:0%
+trained to predict the next token given
+ 
+
+00:09:34.320 --> 00:09:36.870 align:start position:0%
+trained to predict the next token given
+all<00:09:34.399><c> the</c><00:09:34.560><c> tokens</c><00:09:34.959><c> that</c><00:09:35.200><c> come</c><00:09:35.360><c> before.</c><00:09:36.560><c> So</c>
+
+00:09:36.870 --> 00:09:36.880 align:start position:0%
+all the tokens that come before. So
+ 
+
+00:09:36.880 --> 00:09:39.750 align:start position:0%
+all the tokens that come before. So
+given<00:09:37.120><c> the</c><00:09:37.279><c> input</c><00:09:37.680><c> Mr.</c><00:09:37.920><c> and</c><00:09:38.160><c> Mrs.</c><00:09:38.480><c> Dersley</c><00:09:38.959><c> of,</c>
+
+00:09:39.750 --> 00:09:39.760 align:start position:0%
+given the input Mr. and Mrs. Dersley of,
+ 
+
+00:09:39.760 --> 00:09:41.269 align:start position:0%
+given the input Mr. and Mrs. Dersley of,
+the<00:09:40.000><c> model</c><00:09:40.240><c> is</c><00:09:40.480><c> trained</c><00:09:40.720><c> to</c><00:09:40.880><c> predict</c><00:09:41.120><c> the</c>
+
+00:09:41.269 --> 00:09:41.279 align:start position:0%
+the model is trained to predict the
+ 
+
+00:09:41.279 --> 00:09:43.750 align:start position:0%
+the model is trained to predict the
+token<00:09:41.600><c> for</c><00:09:41.760><c> the</c><00:09:41.920><c> word</c><00:09:42.240><c> number.</c><00:09:43.200><c> And</c><00:09:43.360><c> given</c><00:09:43.600><c> the</c>
+
+00:09:43.750 --> 00:09:43.760 align:start position:0%
+token for the word number. And given the
+ 
+
+00:09:43.760 --> 00:09:46.230 align:start position:0%
+token for the word number. And given the
+input<00:09:44.080><c> Mr.</c><00:09:44.399><c> and</c><00:09:44.560><c> Mrs.</c><00:09:44.800><c> Dersley</c><00:09:45.279><c> of</c><00:09:45.519><c> number,</c>
+
+00:09:46.230 --> 00:09:46.240 align:start position:0%
+input Mr. and Mrs. Dersley of number,
+ 
+
+00:09:46.240 --> 00:09:47.670 align:start position:0%
+input Mr. and Mrs. Dersley of number,
+the<00:09:46.480><c> model</c><00:09:46.720><c> is</c><00:09:46.880><c> trained</c><00:09:47.120><c> to</c><00:09:47.279><c> predict</c><00:09:47.519><c> the</c>
+
+00:09:47.670 --> 00:09:47.680 align:start position:0%
+the model is trained to predict the
+ 
+
+00:09:47.680 --> 00:09:51.110 align:start position:0%
+the model is trained to predict the
+token<00:09:48.000><c> for</c><00:09:48.160><c> the</c><00:09:48.320><c> word</c><00:09:48.560><c> for</c><00:09:49.120><c> and</c><00:09:49.360><c> so</c><00:09:49.519><c> on.</c>
+
+00:09:51.110 --> 00:09:51.120 align:start position:0%
+token for the word for and so on.
+ 
+
+00:09:51.120 --> 00:09:53.350 align:start position:0%
+token for the word for and so on.
+Token<00:09:51.519><c> by</c><00:09:51.760><c> token,</c><00:09:52.240><c> we're</c><00:09:52.560><c> teaching</c><00:09:52.800><c> the</c><00:09:53.040><c> model</c>
+
+00:09:53.350 --> 00:09:53.360 align:start position:0%
+Token by token, we're teaching the model
+ 
+
+00:09:53.360 --> 00:09:56.230 align:start position:0%
+Token by token, we're teaching the model
+what<00:09:53.519><c> to</c><00:09:53.760><c> say.</c><00:09:54.880><c> And</c><00:09:55.120><c> Sutton's</c><00:09:55.600><c> criticism</c><00:09:56.080><c> here</c>
+
+00:09:56.230 --> 00:09:56.240 align:start position:0%
+what to say. And Sutton's criticism here
+ 
+
+00:09:56.240 --> 00:09:58.470 align:start position:0%
+what to say. And Sutton's criticism here
+is<00:09:56.399><c> that</c><00:09:56.560><c> like</c><00:09:56.800><c> Harpy,</c><00:09:57.360><c> this</c><00:09:57.600><c> process</c><00:09:58.000><c> relies</c>
+
+00:09:58.470 --> 00:09:58.480 align:start position:0%
+is that like Harpy, this process relies
+ 
+
+00:09:58.480 --> 00:10:01.030 align:start position:0%
+is that like Harpy, this process relies
+too<00:09:58.720><c> much</c><00:09:58.880><c> on</c><00:09:59.120><c> human</c><00:09:59.519><c> knowledge</c><00:10:00.560><c> since</c><00:10:00.800><c> we're</c>
+
+00:10:01.030 --> 00:10:01.040 align:start position:0%
+too much on human knowledge since we're
+ 
+
+00:10:01.040 --> 00:10:04.310 align:start position:0%
+too much on human knowledge since we're
+training<00:10:01.279><c> our</c><00:10:01.440><c> model</c><00:10:01.760><c> to</c><00:10:02.000><c> imitate</c><00:10:02.480><c> humans.</c>
+
+00:10:04.310 --> 00:10:04.320 align:start position:0%
+training our model to imitate humans.
+ 
+
+00:10:04.320 --> 00:10:08.310 align:start position:0%
+training our model to imitate humans.
+So,<00:10:04.720><c> how</c><00:10:04.959><c> else</c><00:10:05.200><c> might</c><00:10:05.440><c> we</c><00:10:05.600><c> train</c><00:10:05.920><c> AI</c><00:10:06.399><c> systems?</c>
+
+00:10:08.310 --> 00:10:08.320 align:start position:0%
+So, how else might we train AI systems?
+ 
+
+00:10:08.320 --> 00:10:10.150 align:start position:0%
+So, how else might we train AI systems?
+Sutton<00:10:08.720><c> is</c><00:10:08.880><c> generally</c><00:10:09.279><c> known</c><00:10:09.519><c> as</c><00:10:09.680><c> the</c><00:10:09.839><c> father</c>
+
+00:10:10.150 --> 00:10:10.160 align:start position:0%
+Sutton is generally known as the father
+ 
+
+00:10:10.160 --> 00:10:12.630 align:start position:0%
+Sutton is generally known as the father
+of<00:10:10.320><c> reinforcement</c><00:10:11.120><c> learning.</c><00:10:12.160><c> One</c><00:10:12.399><c> of</c><00:10:12.480><c> the</c>
+
+00:10:12.630 --> 00:10:12.640 align:start position:0%
+of reinforcement learning. One of the
+ 
+
+00:10:12.640 --> 00:10:14.550 align:start position:0%
+of reinforcement learning. One of the
+most<00:10:12.800><c> compelling</c><00:10:13.279><c> modern</c><00:10:13.680><c> examples</c><00:10:14.000><c> of</c><00:10:14.240><c> AI</c>
+
+00:10:14.550 --> 00:10:14.560 align:start position:0%
+most compelling modern examples of AI
+ 
+
+00:10:14.560 --> 00:10:16.310 align:start position:0%
+most compelling modern examples of AI
+systems<00:10:14.959><c> trained</c><00:10:15.279><c> using</c><00:10:15.600><c> reinforcement</c>
+
+00:10:16.310 --> 00:10:16.320 align:start position:0%
+systems trained using reinforcement
+ 
+
+00:10:16.320 --> 00:10:18.230 align:start position:0%
+systems trained using reinforcement
+learning<00:10:16.640><c> instead</c><00:10:16.959><c> of</c><00:10:17.200><c> supervised</c><00:10:17.760><c> learning</c>
+
+00:10:18.230 --> 00:10:18.240 align:start position:0%
+learning instead of supervised learning
+ 
+
+00:10:18.240 --> 00:10:20.470 align:start position:0%
+learning instead of supervised learning
+are<00:10:18.560><c> Google</c><00:10:18.800><c> Deep</c><00:10:19.040><c> Minds</c><00:10:19.360><c> Alph</c><00:10:19.680><c> Go</c><00:10:19.920><c> and</c><00:10:20.160><c> Alph</c>
+
+00:10:20.470 --> 00:10:20.480 align:start position:0%
+are Google Deep Minds Alph Go and Alph
+ 
+
+00:10:20.480 --> 00:10:22.949 align:start position:0%
+are Google Deep Minds Alph Go and Alph
+Go<00:10:20.720><c> Zero</c><00:10:21.120><c> agents.</c>
+
+00:10:22.949 --> 00:10:22.959 align:start position:0%
+Go Zero agents.
+ 
+
+00:10:22.959 --> 00:10:25.430 align:start position:0%
+Go Zero agents.
+Now,<00:10:23.279><c> Alph</c><00:10:23.680><c> Go</c><00:10:23.920><c> and</c><00:10:24.000><c> Alph</c><00:10:24.320><c> Go</c><00:10:24.560><c> Zero</c><00:10:24.880><c> are</c><00:10:25.040><c> game</c>
+
+00:10:25.430 --> 00:10:25.440 align:start position:0%
+Now, Alph Go and Alph Go Zero are game
+ 
+
+00:10:25.440 --> 00:10:27.590 align:start position:0%
+Now, Alph Go and Alph Go Zero are game
+playing<00:10:25.760><c> agents,</c><00:10:26.560><c> not</c><00:10:26.800><c> large</c><00:10:27.200><c> language</c>
+
+00:10:27.590 --> 00:10:27.600 align:start position:0%
+playing agents, not large language
+ 
+
+00:10:27.600 --> 00:10:29.670 align:start position:0%
+playing agents, not large language
+models,<00:10:28.560><c> but</c><00:10:28.800><c> there</c><00:10:28.959><c> are</c><00:10:29.200><c> some</c><00:10:29.440><c> really</c>
+
+00:10:29.670 --> 00:10:29.680 align:start position:0%
+models, but there are some really
+ 
+
+00:10:29.680 --> 00:10:32.470 align:start position:0%
+models, but there are some really
+interesting<00:10:30.240><c> parallels</c><00:10:30.800><c> here.</c>
+
+00:10:32.470 --> 00:10:32.480 align:start position:0%
+interesting parallels here.
+ 
+
+00:10:32.480 --> 00:10:34.069 align:start position:0%
+interesting parallels here.
+Now,<00:10:32.800><c> before</c><00:10:33.040><c> we</c><00:10:33.279><c> see</c><00:10:33.519><c> exactly</c><00:10:33.839><c> how</c>
+
+00:10:34.069 --> 00:10:34.079 align:start position:0%
+Now, before we see exactly how
+ 
+
+00:10:34.079 --> 00:10:35.990 align:start position:0%
+Now, before we see exactly how
+reinforcement<00:10:34.800><c> learning</c><00:10:35.120><c> allows</c><00:10:35.360><c> us</c><00:10:35.519><c> to</c><00:10:35.680><c> push</c>
+
+00:10:35.990 --> 00:10:36.000 align:start position:0%
+reinforcement learning allows us to push
+ 
+
+00:10:36.000 --> 00:10:38.389 align:start position:0%
+reinforcement learning allows us to push
+beyond<00:10:36.320><c> the</c><00:10:36.560><c> limits</c><00:10:36.800><c> of</c><00:10:36.959><c> human</c><00:10:37.279><c> knowledge,</c><00:10:38.160><c> if</c>
+
+00:10:38.389 --> 00:10:38.399 align:start position:0%
+beyond the limits of human knowledge, if
+ 
+
+00:10:38.399 --> 00:10:39.910 align:start position:0%
+beyond the limits of human knowledge, if
+you're<00:10:38.560><c> someone</c><00:10:38.720><c> who's</c><00:10:39.040><c> obsessed</c><00:10:39.440><c> with</c><00:10:39.600><c> this</c>
+
+00:10:39.910 --> 00:10:39.920 align:start position:0%
+you're someone who's obsessed with this
+ 
+
+00:10:39.920 --> 00:10:41.590 align:start position:0%
+you're someone who's obsessed with this
+stuff<00:10:40.240><c> and</c><00:10:40.480><c> looking</c><00:10:40.720><c> for</c><00:10:40.880><c> your</c><00:10:41.040><c> next</c><00:10:41.279><c> career</c>
+
+00:10:41.590 --> 00:10:41.600 align:start position:0%
+stuff and looking for your next career
+ 
+
+00:10:41.600 --> 00:10:43.670 align:start position:0%
+stuff and looking for your next career
+move,<00:10:42.160><c> check</c><00:10:42.320><c> out</c><00:10:42.480><c> this</c><00:10:42.720><c> video</c><00:10:43.040><c> sponsor,</c>
+
+00:10:43.670 --> 00:10:43.680 align:start position:0%
+move, check out this video sponsor,
+ 
+
+00:10:43.680 --> 00:10:46.790 align:start position:0%
+move, check out this video sponsor,
+Tufalabs.<00:10:44.959><c> Tufalabs</c><00:10:45.680><c> recently</c><00:10:46.000><c> won</c><00:10:46.240><c> the</c><00:10:46.399><c> ARC</c>
+
+00:10:46.790 --> 00:10:46.800 align:start position:0%
+Tufalabs. Tufalabs recently won the ARC
+ 
+
+00:10:46.800 --> 00:10:49.910 align:start position:0%
+Tufalabs. Tufalabs recently won the ARC
+AGI3<00:10:47.760><c> preview</c><00:10:48.240><c> competition,</c><00:10:49.360><c> where</c><00:10:49.600><c> AI</c>
+
+00:10:49.910 --> 00:10:49.920 align:start position:0%
+AGI3 preview competition, where AI
+ 
+
+00:10:49.920 --> 00:10:51.670 align:start position:0%
+AGI3 preview competition, where AI
+agents<00:10:50.240><c> must</c><00:10:50.480><c> learn</c><00:10:50.640><c> to</c><00:10:50.880><c> play</c><00:10:51.040><c> and</c><00:10:51.279><c> win</c>
+
+00:10:51.670 --> 00:10:51.680 align:start position:0%
+agents must learn to play and win
+ 
+
+00:10:51.680 --> 00:10:53.829 align:start position:0%
+agents must learn to play and win
+completely<00:10:52.240><c> novel</c><00:10:52.640><c> games</c><00:10:53.120><c> that</c><00:10:53.279><c> the</c><00:10:53.440><c> agents</c>
+
+00:10:53.829 --> 00:10:53.839 align:start position:0%
+completely novel games that the agents
+ 
+
+00:10:53.839 --> 00:10:57.190 align:start position:0%
+completely novel games that the agents
+developers<00:10:54.320><c> have</c><00:10:54.640><c> never</c><00:10:55.040><c> seen</c><00:10:55.360><c> before.</c><00:10:56.720><c> Tufa</c>
+
+00:10:57.190 --> 00:10:57.200 align:start position:0%
+developers have never seen before. Tufa
+ 
+
+00:10:57.200 --> 00:10:59.190 align:start position:0%
+developers have never seen before. Tufa
+Labs<00:10:57.440><c> is</c><00:10:57.519><c> an</c><00:10:57.680><c> independent</c><00:10:58.160><c> AI</c><00:10:58.560><c> lab</c><00:10:58.800><c> based</c><00:10:59.040><c> in</c>
+
+00:10:59.190 --> 00:10:59.200 align:start position:0%
+Labs is an independent AI lab based in
+ 
+
+00:10:59.200 --> 00:11:01.430 align:start position:0%
+Labs is an independent AI lab based in
+Zurich<00:10:59.920><c> and</c><00:11:00.160><c> puts</c><00:11:00.399><c> out</c><00:11:00.640><c> really</c><00:11:00.959><c> interesting</c>
+
+00:11:01.430 --> 00:11:01.440 align:start position:0%
+Zurich and puts out really interesting
+ 
+
+00:11:01.440 --> 00:11:03.590 align:start position:0%
+Zurich and puts out really interesting
+research<00:11:01.839><c> on</c><00:11:02.079><c> the</c><00:11:02.240><c> frontiers</c><00:11:02.640><c> of</c><00:11:02.880><c> LLMs</c><00:11:03.440><c> and</c>
+
+00:11:03.590 --> 00:11:03.600 align:start position:0%
+research on the frontiers of LLMs and
+ 
+
+00:11:03.600 --> 00:11:05.910 align:start position:0%
+research on the frontiers of LLMs and
+reinforcement<00:11:04.320><c> learning.</c><00:11:05.120><c> In</c><00:11:05.360><c> this</c><00:11:05.600><c> recent</c>
+
+00:11:05.910 --> 00:11:05.920 align:start position:0%
+reinforcement learning. In this recent
+ 
+
+00:11:05.920 --> 00:11:08.069 align:start position:0%
+reinforcement learning. In this recent
+paper,<00:11:06.399><c> the</c><00:11:06.560><c> team</c><00:11:06.800><c> achieved</c><00:11:07.279><c> very</c><00:11:07.600><c> impressive</c>
+
+00:11:08.069 --> 00:11:08.079 align:start position:0%
+paper, the team achieved very impressive
+ 
+
+00:11:08.079 --> 00:11:10.470 align:start position:0%
+paper, the team achieved very impressive
+performance<00:11:08.480><c> on</c><00:11:08.640><c> the</c><00:11:08.880><c> MIT</c><00:11:09.440><c> integration</c><00:11:10.160><c> B</c>
+
+00:11:10.470 --> 00:11:10.480 align:start position:0%
+performance on the MIT integration B
+ 
+
+00:11:10.480 --> 00:11:13.269 align:start position:0%
+performance on the MIT integration B
+challenge<00:11:11.600><c> by</c><00:11:11.839><c> creating</c><00:11:12.160><c> a</c><00:11:12.399><c> self-improvement</c>
+
+00:11:13.269 --> 00:11:13.279 align:start position:0%
+challenge by creating a self-improvement
+ 
+
+00:11:13.279 --> 00:11:16.230 align:start position:0%
+challenge by creating a self-improvement
+loop<00:11:14.000><c> where</c><00:11:14.240><c> an</c><00:11:14.480><c> LLM</c><00:11:15.040><c> creates</c><00:11:15.279><c> its</c><00:11:15.600><c> own</c><00:11:15.839><c> math</c>
+
+00:11:16.230 --> 00:11:16.240 align:start position:0%
+loop where an LLM creates its own math
+ 
+
+00:11:16.240 --> 00:11:18.310 align:start position:0%
+loop where an LLM creates its own math
+practice<00:11:16.640><c> problems</c><00:11:17.440><c> and</c><00:11:17.680><c> learns</c><00:11:18.000><c> to</c><00:11:18.160><c> solve</c>
+
+00:11:18.310 --> 00:11:18.320 align:start position:0%
+practice problems and learns to solve
+ 
+
+00:11:18.320 --> 00:11:21.350 align:start position:0%
+practice problems and learns to solve
+them<00:11:18.560><c> via</c><00:11:18.880><c> reinforcement</c><00:11:19.600><c> learning.</c><00:11:20.880><c> Tufa</c>
+
+00:11:21.350 --> 00:11:21.360 align:start position:0%
+them via reinforcement learning. Tufa
+ 
+
+00:11:21.360 --> 00:11:23.829 align:start position:0%
+them via reinforcement learning. Tufa
+Labs<00:11:21.680><c> is</c><00:11:21.839><c> serious</c><00:11:22.240><c> about</c><00:11:22.560><c> compute</c><00:11:23.360><c> and</c><00:11:23.600><c> is</c>
+
+00:11:23.829 --> 00:11:23.839 align:start position:0%
+Labs is serious about compute and is
+ 
+
+00:11:23.839 --> 00:11:25.829 align:start position:0%
+Labs is serious about compute and is
+currently<00:11:24.240><c> expanding</c><00:11:24.800><c> their</c><00:11:25.040><c> infrastructure</c>
+
+00:11:25.829 --> 00:11:25.839 align:start position:0%
+currently expanding their infrastructure
+ 
+
+00:11:25.839 --> 00:11:30.630 align:start position:0%
+currently expanding their infrastructure
+with<00:11:26.160><c> two</c><00:11:26.480><c> Nvidia</c><00:11:27.120><c> NVL72</c><00:11:28.480><c> GB300</c><00:11:29.360><c> racks</c><00:11:30.399><c> which</c>
+
+00:11:30.630 --> 00:11:30.640 align:start position:0%
+with two Nvidia NVL72 GB300 racks which
+ 
+
+00:11:30.640 --> 00:11:32.389 align:start position:0%
+with two Nvidia NVL72 GB300 racks which
+is<00:11:30.720><c> a</c><00:11:30.959><c> significant</c><00:11:31.360><c> amount</c><00:11:31.600><c> of</c><00:11:31.760><c> compute</c><00:11:32.160><c> given</c>
+
+00:11:32.389 --> 00:11:32.399 align:start position:0%
+is a significant amount of compute given
+ 
+
+00:11:32.399 --> 00:11:35.430 align:start position:0%
+is a significant amount of compute given
+the<00:11:32.640><c> relatively</c><00:11:33.120><c> small</c><00:11:33.440><c> team</c><00:11:33.760><c> size.</c><00:11:34.640><c> TUFALabs</c>
+
+00:11:35.430 --> 00:11:35.440 align:start position:0%
+the relatively small team size. TUFALabs
+ 
+
+00:11:35.440 --> 00:11:37.990 align:start position:0%
+the relatively small team size. TUFALabs
+is<00:11:35.600><c> fully</c><00:11:35.920><c> self-funded</c><00:11:36.800><c> by</c><00:11:37.040><c> applying</c><00:11:37.519><c> ML</c><00:11:37.839><c> to</c>
+
+00:11:37.990 --> 00:11:38.000 align:start position:0%
+is fully self-funded by applying ML to
+ 
+
+00:11:38.000 --> 00:11:40.389 align:start position:0%
+is fully self-funded by applying ML to
+quantitative<00:11:38.640><c> finance.</c><00:11:39.760><c> This</c><00:11:40.000><c> funding</c>
+
+00:11:40.389 --> 00:11:40.399 align:start position:0%
+quantitative finance. This funding
+ 
+
+00:11:40.399 --> 00:11:42.949 align:start position:0%
+quantitative finance. This funding
+structure<00:11:40.720><c> is</c><00:11:40.959><c> similar</c><00:11:41.279><c> to</c><00:11:41.519><c> deepseats.</c><00:11:42.720><c> If</c>
+
+00:11:42.949 --> 00:11:42.959 align:start position:0%
+structure is similar to deepseats. If
+ 
+
+00:11:42.959 --> 00:11:44.310 align:start position:0%
+structure is similar to deepseats. If
+this<00:11:43.200><c> sounds</c><00:11:43.519><c> interesting,</c><00:11:43.839><c> you</c><00:11:44.000><c> can</c><00:11:44.079><c> apply</c>
+
+00:11:44.310 --> 00:11:44.320 align:start position:0%
+this sounds interesting, you can apply
+ 
+
+00:11:44.320 --> 00:11:47.509 align:start position:0%
+this sounds interesting, you can apply
+at<00:11:44.480><c> tufalabs.ai/join.</c>
+
+00:11:47.509 --> 00:11:47.519 align:start position:0%
+ 
+ 
+
+00:11:47.519 --> 00:11:50.550 align:start position:0%
+ 
+Now<00:11:47.839><c> back</c><00:11:48.000><c> to</c><00:11:48.079><c> the</c><00:11:48.320><c> bidder</c><00:11:48.800><c> lesson.</c><00:11:50.240><c> When</c>
+
+00:11:50.550 --> 00:11:50.560 align:start position:0%
+Now back to the bidder lesson. When
+ 
+
+00:11:50.560 --> 00:11:52.949 align:start position:0%
+Now back to the bidder lesson. When
+building<00:11:50.880><c> Alph</c><00:11:51.279><c> Go,</c><00:11:51.920><c> the</c><00:11:52.160><c> first</c><00:11:52.399><c> AI</c><00:11:52.800><c> system</c>
+
+00:11:52.949 --> 00:11:52.959 align:start position:0%
+building Alph Go, the first AI system
+ 
+
+00:11:52.959 --> 00:11:54.710 align:start position:0%
+building Alph Go, the first AI system
+that<00:11:53.200><c> reached</c><00:11:53.519><c> superhuman</c><00:11:54.160><c> performance</c><00:11:54.480><c> on</c>
+
+00:11:54.710 --> 00:11:54.720 align:start position:0%
+that reached superhuman performance on
+ 
+
+00:11:54.720 --> 00:11:57.190 align:start position:0%
+that reached superhuman performance on
+the<00:11:54.800><c> board</c><00:11:55.040><c> game</c><00:11:55.360><c> Go,</c><00:11:56.240><c> the</c><00:11:56.399><c> DeepMind</c><00:11:56.959><c> team</c>
+
+00:11:57.190 --> 00:11:57.200 align:start position:0%
+the board game Go, the DeepMind team
+ 
+
+00:11:57.200 --> 00:11:59.190 align:start position:0%
+the board game Go, the DeepMind team
+first<00:11:57.440><c> trained</c><00:11:57.760><c> a</c><00:11:57.920><c> supervised</c><00:11:58.640><c> policy</c>
+
+00:11:59.190 --> 00:11:59.200 align:start position:0%
+first trained a supervised policy
+ 
+
+00:11:59.200 --> 00:12:01.910 align:start position:0%
+first trained a supervised policy
+network.<00:12:00.560><c> In</c><00:12:00.720><c> the</c><00:12:00.880><c> jargon</c><00:12:01.200><c> of</c><00:12:01.360><c> reinforcement</c>
+
+00:12:01.910 --> 00:12:01.920 align:start position:0%
+network. In the jargon of reinforcement
+ 
+
+00:12:01.920 --> 00:12:04.230 align:start position:0%
+network. In the jargon of reinforcement
+learning,<00:12:02.640><c> an</c><00:12:02.800><c> agent's</c><00:12:03.279><c> policy</c><00:12:03.760><c> determines</c>
+
+00:12:04.230 --> 00:12:04.240 align:start position:0%
+learning, an agent's policy determines
+ 
+
+00:12:04.240 --> 00:12:06.230 align:start position:0%
+learning, an agent's policy determines
+what<00:12:04.560><c> action</c><00:12:04.959><c> an</c><00:12:05.200><c> agent</c><00:12:05.519><c> will</c><00:12:05.680><c> take</c><00:12:05.839><c> in</c><00:12:06.079><c> a</c>
+
+00:12:06.230 --> 00:12:06.240 align:start position:0%
+what action an agent will take in a
+ 
+
+00:12:06.240 --> 00:12:09.509 align:start position:0%
+what action an agent will take in a
+given<00:12:06.480><c> state.</c><00:12:07.920><c> In</c><00:12:08.160><c> the</c><00:12:08.240><c> game</c><00:12:08.399><c> of</c><00:12:08.639><c> Go,</c><00:12:09.279><c> the</c>
+
+00:12:09.509 --> 00:12:09.519 align:start position:0%
+given state. In the game of Go, the
+ 
+
+00:12:09.519 --> 00:12:12.069 align:start position:0%
+given state. In the game of Go, the
+current<00:12:09.760><c> state</c><00:12:10.000><c> is</c><00:12:10.240><c> the</c><00:12:10.399><c> board</c><00:12:10.720><c> position,</c><00:12:11.839><c> and</c>
+
+00:12:12.069 --> 00:12:12.079 align:start position:0%
+current state is the board position, and
+ 
+
+00:12:12.079 --> 00:12:13.670 align:start position:0%
+current state is the board position, and
+the<00:12:12.240><c> action</c><00:12:12.560><c> is</c><00:12:12.720><c> where</c><00:12:12.880><c> the</c><00:12:13.040><c> agent</c><00:12:13.279><c> will</c><00:12:13.440><c> place</c>
+
+00:12:13.670 --> 00:12:13.680 align:start position:0%
+the action is where the agent will place
+ 
+
+00:12:13.680 --> 00:12:16.069 align:start position:0%
+the action is where the agent will place
+its<00:12:13.920><c> next</c><00:12:14.160><c> stone</c><00:12:14.480><c> on</c><00:12:14.720><c> the</c><00:12:14.880><c> board.</c><00:12:15.920><c> The</c>
+
+00:12:16.069 --> 00:12:16.079 align:start position:0%
+its next stone on the board. The
+ 
+
+00:12:16.079 --> 00:12:18.230 align:start position:0%
+its next stone on the board. The
+DeepMind<00:12:16.639><c> team</c><00:12:16.880><c> used</c><00:12:17.120><c> a</c><00:12:17.279><c> deep</c><00:12:17.519><c> neural</c><00:12:17.920><c> network</c>
+
+00:12:18.230 --> 00:12:18.240 align:start position:0%
+DeepMind team used a deep neural network
+ 
+
+00:12:18.240 --> 00:12:21.030 align:start position:0%
+DeepMind team used a deep neural network
+to<00:12:18.480><c> learn</c><00:12:18.720><c> this</c><00:12:19.040><c> policy.</c><00:12:20.480><c> This</c><00:12:20.720><c> part</c><00:12:20.880><c> of</c>
+
+00:12:21.030 --> 00:12:21.040 align:start position:0%
+to learn this policy. This part of
+ 
+
+00:12:21.040 --> 00:12:22.870 align:start position:0%
+to learn this policy. This part of
+DeepMind's<00:12:21.600><c> solution</c><00:12:22.000><c> is</c><00:12:22.240><c> strikingly</c>
+
+00:12:22.870 --> 00:12:22.880 align:start position:0%
+DeepMind's solution is strikingly
+ 
+
+00:12:22.880 --> 00:12:24.710 align:start position:0%
+DeepMind's solution is strikingly
+similar<00:12:23.360><c> to</c><00:12:23.680><c> large</c><00:12:23.920><c> language</c><00:12:24.320><c> model</c>
+
+00:12:24.710 --> 00:12:24.720 align:start position:0%
+similar to large language model
+ 
+
+00:12:24.720 --> 00:12:27.910 align:start position:0%
+similar to large language model
+training.<00:12:25.920><c> Given</c><00:12:26.240><c> some</c><00:12:26.399><c> input</c><00:12:26.800><c> text,</c><00:12:27.519><c> large</c>
+
+00:12:27.910 --> 00:12:27.920 align:start position:0%
+training. Given some input text, large
+ 
+
+00:12:27.920 --> 00:12:29.990 align:start position:0%
+training. Given some input text, large
+language<00:12:28.240><c> models</c><00:12:28.560><c> return</c><00:12:28.800><c> a</c><00:12:29.040><c> probability</c><00:12:29.760><c> for</c>
+
+00:12:29.990 --> 00:12:30.000 align:start position:0%
+language models return a probability for
+ 
+
+00:12:30.000 --> 00:12:32.790 align:start position:0%
+language models return a probability for
+each<00:12:30.160><c> token</c><00:12:30.560><c> the</c><00:12:30.800><c> model</c><00:12:31.040><c> could</c><00:12:31.360><c> say</c><00:12:31.600><c> next.</c><00:12:32.639><c> And</c>
+
+00:12:32.790 --> 00:12:32.800 align:start position:0%
+each token the model could say next. And
+ 
+
+00:12:32.800 --> 00:12:35.430 align:start position:0%
+each token the model could say next. And
+given<00:12:33.120><c> an</c><00:12:33.279><c> input</c><00:12:33.600><c> board</c><00:12:33.920><c> position,</c><00:12:34.720><c> Alph</c><00:12:35.120><c> Go's</c>
+
+00:12:35.430 --> 00:12:35.440 align:start position:0%
+given an input board position, Alph Go's
+ 
+
+00:12:35.440 --> 00:12:37.430 align:start position:0%
+given an input board position, Alph Go's
+policy<00:12:35.839><c> network</c><00:12:36.240><c> returns</c><00:12:36.560><c> a</c><00:12:36.720><c> probability</c><00:12:37.279><c> for</c>
+
+00:12:37.430 --> 00:12:37.440 align:start position:0%
+policy network returns a probability for
+ 
+
+00:12:37.440 --> 00:12:39.670 align:start position:0%
+policy network returns a probability for
+each<00:12:37.760><c> board</c><00:12:38.079><c> position</c><00:12:38.639><c> where</c><00:12:38.880><c> Alph</c><00:12:39.200><c> Go</c><00:12:39.519><c> could</c>
+
+00:12:39.670 --> 00:12:39.680 align:start position:0%
+each board position where Alph Go could
+ 
+
+00:12:39.680 --> 00:12:41.670 align:start position:0%
+each board position where Alph Go could
+place<00:12:39.920><c> a</c><00:12:40.160><c> stone.</c>
+
+00:12:41.670 --> 00:12:41.680 align:start position:0%
+place a stone.
+ 
+
+00:12:41.680 --> 00:12:43.829 align:start position:0%
+place a stone.
+Note<00:12:41.920><c> that</c><00:12:42.079><c> Alph</c><00:12:42.480><c> Go</c><00:12:42.720><c> used</c><00:12:42.880><c> a</c><00:12:43.040><c> convolutional</c>
+
+00:12:43.829 --> 00:12:43.839 align:start position:0%
+Note that Alph Go used a convolutional
+ 
+
+00:12:43.839 --> 00:12:46.310 align:start position:0%
+Note that Alph Go used a convolutional
+architecture<00:12:44.800><c> while</c><00:12:45.040><c> LLMs</c><00:12:45.680><c> generally</c><00:12:46.079><c> use</c>
+
+00:12:46.310 --> 00:12:46.320 align:start position:0%
+architecture while LLMs generally use
+ 
+
+00:12:46.320 --> 00:12:48.790 align:start position:0%
+architecture while LLMs generally use
+transformers.<00:12:47.760><c> But</c><00:12:47.920><c> this</c><00:12:48.160><c> distinction</c><00:12:48.560><c> isn't</c>
+
+00:12:48.790 --> 00:12:48.800 align:start position:0%
+transformers. But this distinction isn't
+ 
+
+00:12:48.800 --> 00:12:50.550 align:start position:0%
+transformers. But this distinction isn't
+really<00:12:49.040><c> significant</c><00:12:49.519><c> for</c><00:12:49.680><c> our</c><00:12:50.000><c> comparison</c>
+
+00:12:50.550 --> 00:12:50.560 align:start position:0%
+really significant for our comparison
+ 
+
+00:12:50.560 --> 00:12:52.069 align:start position:0%
+really significant for our comparison
+here.
+
+00:12:52.069 --> 00:12:52.079 align:start position:0%
+here.
+ 
+
+00:12:52.079 --> 00:12:54.790 align:start position:0%
+here.
+Very<00:12:52.399><c> similar</c><00:12:52.639><c> to</c><00:12:52.880><c> LLM</c><00:12:53.440><c> training,</c><00:12:54.079><c> Alph</c><00:12:54.480><c> Go's</c>
+
+00:12:54.790 --> 00:12:54.800 align:start position:0%
+Very similar to LLM training, Alph Go's
+ 
+
+00:12:54.800 --> 00:12:56.629 align:start position:0%
+Very similar to LLM training, Alph Go's
+policy<00:12:55.200><c> network</c><00:12:55.519><c> was</c><00:12:55.760><c> first</c><00:12:56.000><c> trained</c><00:12:56.320><c> using</c>
+
+00:12:56.629 --> 00:12:56.639 align:start position:0%
+policy network was first trained using
+ 
+
+00:12:56.639 --> 00:12:58.949 align:start position:0%
+policy network was first trained using
+supervised<00:12:57.279><c> learning</c><00:12:57.680><c> on</c><00:12:58.000><c> human</c><00:12:58.399><c> generated</c>
+
+00:12:58.949 --> 00:12:58.959 align:start position:0%
+supervised learning on human generated
+ 
+
+00:12:58.959 --> 00:13:01.829 align:start position:0%
+supervised learning on human generated
+examples,<00:13:00.320><c> learning</c><00:13:00.639><c> to</c><00:13:00.800><c> match</c><00:13:01.120><c> expert</c><00:13:01.519><c> human</c>
+
+00:13:01.829 --> 00:13:01.839 align:start position:0%
+examples, learning to match expert human
+ 
+
+00:13:01.839 --> 00:13:05.030 align:start position:0%
+examples, learning to match expert human
+players<00:13:02.240><c> moves</c><00:13:02.560><c> in</c><00:13:02.880><c> recorded</c><00:13:03.360><c> games.</c><00:13:04.800><c> The</c>
+
+00:13:05.030 --> 00:13:05.040 align:start position:0%
+players moves in recorded games. The
+ 
+
+00:13:05.040 --> 00:13:06.870 align:start position:0%
+players moves in recorded games. The
+resulting<00:13:05.519><c> supervised</c><00:13:06.079><c> learning</c><00:13:06.480><c> trained</c>
+
+00:13:06.870 --> 00:13:06.880 align:start position:0%
+resulting supervised learning trained
+ 
+
+00:13:06.880 --> 00:13:09.190 align:start position:0%
+resulting supervised learning trained
+policy<00:13:07.279><c> network</c><00:13:07.600><c> is</c><00:13:07.839><c> a</c><00:13:08.000><c> fairly</c><00:13:08.399><c> competent</c><00:13:08.880><c> Go</c>
+
+00:13:09.190 --> 00:13:09.200 align:start position:0%
+policy network is a fairly competent Go
+ 
+
+00:13:09.200 --> 00:13:11.750 align:start position:0%
+policy network is a fairly competent Go
+player.<00:13:10.399><c> Evaluating</c><00:13:10.959><c> the</c><00:13:11.200><c> model</c><00:13:11.440><c> in</c><00:13:11.600><c> a</c>
+
+00:13:11.750 --> 00:13:11.760 align:start position:0%
+player. Evaluating the model in a
+ 
+
+00:13:11.760 --> 00:13:13.910 align:start position:0%
+player. Evaluating the model in a
+tournament<00:13:12.240><c> against</c><00:13:12.560><c> other</c><00:13:12.800><c> GO</c><00:13:13.120><c> agents</c>
+
+00:13:13.910 --> 00:13:13.920 align:start position:0%
+tournament against other GO agents
+ 
+
+00:13:13.920 --> 00:13:17.350 align:start position:0%
+tournament against other GO agents
+resulted<00:13:14.320><c> in</c><00:13:14.399><c> an</c><00:13:14.560><c> ELO</c><00:13:14.959><c> rating</c><00:13:15.279><c> of</c><00:13:15.519><c> 1517</c>
+
+00:13:17.350 --> 00:13:17.360 align:start position:0%
+resulted in an ELO rating of 1517
+ 
+
+00:13:17.360 --> 00:13:19.190 align:start position:0%
+resulted in an ELO rating of 1517
+putting<00:13:17.600><c> the</c><00:13:17.839><c> network</c><00:13:18.079><c> at</c><00:13:18.320><c> mid</c><00:13:18.639><c> amateur</c>
+
+00:13:19.190 --> 00:13:19.200 align:start position:0%
+putting the network at mid amateur
+ 
+
+00:13:19.200 --> 00:13:21.030 align:start position:0%
+putting the network at mid amateur
+level.
+
+00:13:21.030 --> 00:13:21.040 align:start position:0%
+level.
+ 
+
+00:13:21.040 --> 00:13:22.629 align:start position:0%
+level.
+Now<00:13:21.360><c> in</c><00:13:21.519><c> the</c><00:13:21.680><c> reinforcement</c><00:13:22.320><c> learning</c>
+
+00:13:22.629 --> 00:13:22.639 align:start position:0%
+Now in the reinforcement learning
+ 
+
+00:13:22.639 --> 00:13:25.190 align:start position:0%
+Now in the reinforcement learning
+paradigm<00:13:23.760><c> agents</c><00:13:24.160><c> learn</c><00:13:24.399><c> not</c><00:13:24.639><c> from</c><00:13:24.800><c> direct</c>
+
+00:13:25.190 --> 00:13:25.200 align:start position:0%
+paradigm agents learn not from direct
+ 
+
+00:13:25.200 --> 00:13:27.190 align:start position:0%
+paradigm agents learn not from direct
+supervision<00:13:26.320><c> but</c><00:13:26.560><c> instead</c><00:13:26.959><c> through</c>
+
+00:13:27.190 --> 00:13:27.200 align:start position:0%
+supervision but instead through
+ 
+
+00:13:27.200 --> 00:13:29.910 align:start position:0%
+supervision but instead through
+interacting<00:13:27.600><c> with</c><00:13:27.839><c> their</c><00:13:28.079><c> environments.</c>
+
+00:13:29.910 --> 00:13:29.920 align:start position:0%
+interacting with their environments.
+ 
+
+00:13:29.920 --> 00:13:32.150 align:start position:0%
+interacting with their environments.
+In<00:13:30.079><c> the</c><00:13:30.240><c> case</c><00:13:30.320><c> of</c><00:13:30.480><c> Alph</c><00:13:30.959><c> Go,</c><00:13:31.519><c> this</c><00:13:31.760><c> just</c><00:13:31.920><c> means</c>
+
+00:13:32.150 --> 00:13:32.160 align:start position:0%
+In the case of Alph Go, this just means
+ 
+
+00:13:32.160 --> 00:13:34.150 align:start position:0%
+In the case of Alph Go, this just means
+taking<00:13:32.399><c> the</c><00:13:32.639><c> very</c><00:13:32.959><c> natural</c><00:13:33.440><c> approach</c><00:13:33.920><c> of</c>
+
+00:13:34.150 --> 00:13:34.160 align:start position:0%
+taking the very natural approach of
+ 
+
+00:13:34.160 --> 00:13:37.110 align:start position:0%
+taking the very natural approach of
+learning<00:13:34.560><c> from</c><00:13:34.800><c> actually</c><00:13:35.200><c> playing</c><00:13:35.519><c> the</c><00:13:35.839><c> game.</c>
+
+00:13:37.110 --> 00:13:37.120 align:start position:0%
+learning from actually playing the game.
+ 
+
+00:13:37.120 --> 00:13:39.110 align:start position:0%
+learning from actually playing the game.
+The<00:13:37.360><c> DeepMind</c><00:13:37.920><c> team</c><00:13:38.160><c> took</c><00:13:38.399><c> their</c><00:13:38.639><c> trained</c>
+
+00:13:39.110 --> 00:13:39.120 align:start position:0%
+The DeepMind team took their trained
+ 
+
+00:13:39.120 --> 00:13:41.509 align:start position:0%
+The DeepMind team took their trained
+supervised<00:13:39.680><c> policy</c><00:13:40.160><c> network</c><00:13:40.880><c> and</c><00:13:41.120><c> had</c><00:13:41.279><c> it</c>
+
+00:13:41.509 --> 00:13:41.519 align:start position:0%
+supervised policy network and had it
+ 
+
+00:13:41.519 --> 00:13:44.629 align:start position:0%
+supervised policy network and had it
+play<00:13:41.680><c> against</c><00:13:42.000><c> various</c><00:13:42.399><c> versions</c><00:13:42.720><c> of</c><00:13:42.959><c> itself.</c>
+
+00:13:44.629 --> 00:13:44.639 align:start position:0%
+play against various versions of itself.
+ 
+
+00:13:44.639 --> 00:13:46.949 align:start position:0%
+play against various versions of itself.
+After<00:13:44.959><c> each</c><00:13:45.200><c> game,</c><00:13:45.839><c> the</c><00:13:46.079><c> moves</c><00:13:46.320><c> taken</c><00:13:46.639><c> by</c><00:13:46.800><c> the</c>
+
+00:13:46.949 --> 00:13:46.959 align:start position:0%
+After each game, the moves taken by the
+ 
+
+00:13:46.959 --> 00:13:48.790 align:start position:0%
+After each game, the moves taken by the
+winning<00:13:47.279><c> model</c><00:13:47.519><c> were</c><00:13:47.760><c> used</c><00:13:48.000><c> as</c><00:13:48.240><c> positive</c>
+
+00:13:48.790 --> 00:13:48.800 align:start position:0%
+winning model were used as positive
+ 
+
+00:13:48.800 --> 00:13:51.350 align:start position:0%
+winning model were used as positive
+training<00:13:49.200><c> examples</c><00:13:50.079><c> to</c><00:13:50.320><c> train</c><00:13:50.639><c> the</c><00:13:50.880><c> policy</c>
+
+00:13:51.350 --> 00:13:51.360 align:start position:0%
+training examples to train the policy
+ 
+
+00:13:51.360 --> 00:13:53.829 align:start position:0%
+training examples to train the policy
+network.<00:13:52.639><c> And</c><00:13:52.800><c> the</c><00:13:52.959><c> moves</c><00:13:53.200><c> taken</c><00:13:53.519><c> by</c><00:13:53.600><c> the</c>
+
+00:13:53.829 --> 00:13:53.839 align:start position:0%
+network. And the moves taken by the
+ 
+
+00:13:53.839 --> 00:13:55.509 align:start position:0%
+network. And the moves taken by the
+losing<00:13:54.160><c> model</c><00:13:54.399><c> were</c><00:13:54.639><c> used</c><00:13:54.800><c> as</c><00:13:55.040><c> negative</c>
+
+00:13:55.509 --> 00:13:55.519 align:start position:0%
+losing model were used as negative
+ 
+
+00:13:55.519 --> 00:13:58.230 align:start position:0%
+losing model were used as negative
+examples.<00:13:56.800><c> This</c><00:13:57.040><c> training</c><00:13:57.360><c> process</c><00:13:57.760><c> is</c><00:13:58.000><c> very</c>
+
+00:13:58.230 --> 00:13:58.240 align:start position:0%
+examples. This training process is very
+ 
+
+00:13:58.240 --> 00:14:00.069 align:start position:0%
+examples. This training process is very
+similar<00:13:58.560><c> to</c><00:13:58.800><c> learning</c><00:13:59.040><c> from</c><00:13:59.279><c> human</c><00:13:59.600><c> expert</c>
+
+00:14:00.069 --> 00:14:00.079 align:start position:0%
+similar to learning from human expert
+ 
+
+00:14:00.079 --> 00:14:01.509 align:start position:0%
+similar to learning from human expert
+moves.
+
+00:14:01.509 --> 00:14:01.519 align:start position:0%
+moves.
+ 
+
+00:14:01.519 --> 00:14:02.870 align:start position:0%
+moves.
+The<00:14:01.760><c> key</c><00:14:02.000><c> difference</c><00:14:02.240><c> here</c><00:14:02.399><c> is</c><00:14:02.560><c> that</c><00:14:02.720><c> these</c>
+
+00:14:02.870 --> 00:14:02.880 align:start position:0%
+The key difference here is that these
+ 
+
+00:14:02.880 --> 00:14:04.790 align:start position:0%
+The key difference here is that these
+moves<00:14:03.120><c> are</c><00:14:03.279><c> generated</c><00:14:03.760><c> by</c><00:14:04.000><c> two</c><00:14:04.320><c> policy</c>
+
+00:14:04.790 --> 00:14:04.800 align:start position:0%
+moves are generated by two policy
+ 
+
+00:14:04.800 --> 00:14:07.430 align:start position:0%
+moves are generated by two policy
+networks<00:14:05.360><c> actually</c><00:14:05.760><c> playing</c><00:14:06.160><c> go</c><00:14:07.040><c> and</c><00:14:07.279><c> the</c>
+
+00:14:07.430 --> 00:14:07.440 align:start position:0%
+networks actually playing go and the
+ 
+
+00:14:07.440 --> 00:14:09.269 align:start position:0%
+networks actually playing go and the
+underlying<00:14:07.920><c> signal</c><00:14:08.240><c> the</c><00:14:08.399><c> model</c><00:14:08.720><c> learns</c><00:14:09.040><c> from</c>
+
+00:14:09.269 --> 00:14:09.279 align:start position:0%
+underlying signal the model learns from
+ 
+
+00:14:09.279 --> 00:14:11.990 align:start position:0%
+underlying signal the model learns from
+is<00:14:09.519><c> not</c><00:14:09.680><c> the</c><00:14:09.920><c> opinion</c><00:14:10.320><c> of</c><00:14:10.480><c> a</c><00:14:10.639><c> human</c><00:14:10.959><c> expert</c><00:14:11.760><c> but</c>
+
+00:14:11.990 --> 00:14:12.000 align:start position:0%
+is not the opinion of a human expert but
+ 
+
+00:14:12.000 --> 00:14:15.030 align:start position:0%
+is not the opinion of a human expert but
+instead<00:14:12.320><c> the</c><00:14:12.560><c> outcome</c><00:14:12.880><c> of</c><00:14:13.040><c> a</c><00:14:13.199><c> real</c><00:14:13.519><c> game.</c><00:14:14.800><c> This</c>
+
+00:14:15.030 --> 00:14:15.040 align:start position:0%
+instead the outcome of a real game. This
+ 
+
+00:14:15.040 --> 00:14:17.110 align:start position:0%
+instead the outcome of a real game. This
+approach<00:14:15.279><c> is</c><00:14:15.519><c> known</c><00:14:15.680><c> as</c><00:14:15.839><c> a</c><00:14:16.000><c> policy</c><00:14:16.560><c> gradient</c>
+
+00:14:17.110 --> 00:14:17.120 align:start position:0%
+approach is known as a policy gradient
+ 
+
+00:14:17.120 --> 00:14:19.110 align:start position:0%
+approach is known as a policy gradient
+method<00:14:17.839><c> and</c><00:14:18.079><c> is</c><00:14:18.240><c> a</c><00:14:18.480><c> key</c><00:14:18.639><c> technique</c><00:14:18.880><c> in</c>
+
+00:14:19.110 --> 00:14:19.120 align:start position:0%
+method and is a key technique in
+ 
+
+00:14:19.120 --> 00:14:21.189 align:start position:0%
+method and is a key technique in
+reinforcement<00:14:19.760><c> learning</c><00:14:20.720><c> initially</c>
+
+00:14:21.189 --> 00:14:21.199 align:start position:0%
+reinforcement learning initially
+ 
+
+00:14:21.199 --> 00:14:22.870 align:start position:0%
+reinforcement learning initially
+developed<00:14:21.519><c> by</c><00:14:21.680><c> Sutton</c><00:14:22.079><c> and</c><00:14:22.240><c> others</c><00:14:22.480><c> in</c><00:14:22.720><c> the</c>
+
+00:14:22.870 --> 00:14:22.880 align:start position:0%
+developed by Sutton and others in the
+ 
+
+00:14:22.880 --> 00:14:24.870 align:start position:0%
+developed by Sutton and others in the
+1990s.
+
+00:14:24.870 --> 00:14:24.880 align:start position:0%
+1990s.
+ 
+
+00:14:24.880 --> 00:14:26.710 align:start position:0%
+1990s.
+Now,<00:14:25.199><c> it</c><00:14:25.440><c> turns</c><00:14:25.600><c> out</c><00:14:25.760><c> that</c><00:14:25.920><c> the</c><00:14:26.160><c> reinforcement</c>
+
+00:14:26.710 --> 00:14:26.720 align:start position:0%
+Now, it turns out that the reinforcement
+ 
+
+00:14:26.720 --> 00:14:28.629 align:start position:0%
+Now, it turns out that the reinforcement
+learning<00:14:27.120><c> trained</c><00:14:27.440><c> policy</c><00:14:27.839><c> network</c><00:14:28.160><c> alone</c>
+
+00:14:28.629 --> 00:14:28.639 align:start position:0%
+learning trained policy network alone
+ 
+
+00:14:28.639 --> 00:14:31.430 align:start position:0%
+learning trained policy network alone
+was<00:14:28.959><c> not</c><00:14:29.199><c> enough</c><00:14:29.680><c> to</c><00:14:29.920><c> deliver</c><00:14:30.399><c> superhuman</c><00:14:31.120><c> Go</c>
+
+00:14:31.430 --> 00:14:31.440 align:start position:0%
+was not enough to deliver superhuman Go
+ 
+
+00:14:31.440 --> 00:14:33.030 align:start position:0%
+was not enough to deliver superhuman Go
+performance.
+
+00:14:33.030 --> 00:14:33.040 align:start position:0%
+performance.
+ 
+
+00:14:33.040 --> 00:14:35.110 align:start position:0%
+performance.
+The<00:14:33.279><c> DeepMind</c><00:14:33.839><c> team</c><00:14:34.079><c> needed</c><00:14:34.399><c> one</c><00:14:34.639><c> more</c><00:14:34.880><c> big</c>
+
+00:14:35.110 --> 00:14:35.120 align:start position:0%
+The DeepMind team needed one more big
+ 
+
+00:14:35.120 --> 00:14:39.030 align:start position:0%
+The DeepMind team needed one more big
+idea<00:14:35.519><c> from</c><00:14:35.760><c> reinforcement</c><00:14:36.480><c> learning.</c>
+
+00:14:39.030 --> 00:14:39.040 align:start position:0%
+idea from reinforcement learning.
+ 
+
+00:14:39.040 --> 00:14:40.629 align:start position:0%
+idea from reinforcement learning.
+It<00:14:39.279><c> turns</c><00:14:39.440><c> out</c><00:14:39.600><c> there's</c><00:14:39.920><c> another</c><00:14:40.160><c> way</c><00:14:40.320><c> to</c><00:14:40.480><c> set</c>
+
+00:14:40.629 --> 00:14:40.639 align:start position:0%
+It turns out there's another way to set
+ 
+
+00:14:40.639 --> 00:14:42.949 align:start position:0%
+It turns out there's another way to set
+up<00:14:40.800><c> our</c><00:14:41.040><c> learning</c><00:14:41.360><c> problem</c><00:14:41.760><c> here,</c><00:14:42.480><c> and</c><00:14:42.720><c> it's</c>
+
+00:14:42.949 --> 00:14:42.959 align:start position:0%
+up our learning problem here, and it's
+ 
+
+00:14:42.959 --> 00:14:44.710 align:start position:0%
+up our learning problem here, and it's
+actually<00:14:43.199><c> an</c><00:14:43.440><c> older</c><00:14:43.760><c> and</c><00:14:44.000><c> arguably</c><00:14:44.399><c> more</c>
+
+00:14:44.710 --> 00:14:44.720 align:start position:0%
+actually an older and arguably more
+ 
+
+00:14:44.720 --> 00:14:47.110 align:start position:0%
+actually an older and arguably more
+central<00:14:45.120><c> reinforcement</c><00:14:45.760><c> learning</c><00:14:46.160><c> idea</c><00:14:46.880><c> than</c>
+
+00:14:47.110 --> 00:14:47.120 align:start position:0%
+central reinforcement learning idea than
+ 
+
+00:14:47.120 --> 00:14:50.629 align:start position:0%
+central reinforcement learning idea than
+the<00:14:47.279><c> policy</c><00:14:47.680><c> gradient</c><00:14:48.079><c> method</c><00:14:48.320><c> we've</c><00:14:48.639><c> seen.</c>
+
+00:14:50.629 --> 00:14:50.639 align:start position:0%
+the policy gradient method we've seen.
+ 
+
+00:14:50.639 --> 00:14:52.230 align:start position:0%
+the policy gradient method we've seen.
+Instead<00:14:50.959><c> of</c><00:14:51.120><c> training</c><00:14:51.360><c> a</c><00:14:51.600><c> network</c><00:14:51.839><c> to</c><00:14:52.000><c> predict</c>
+
+00:14:52.230 --> 00:14:52.240 align:start position:0%
+Instead of training a network to predict
+ 
+
+00:14:52.240 --> 00:14:54.629 align:start position:0%
+Instead of training a network to predict
+the<00:14:52.399><c> move</c><00:14:52.639><c> that</c><00:14:52.880><c> should</c><00:14:53.040><c> come</c><00:14:53.279><c> next,</c><00:14:54.320><c> what</c><00:14:54.560><c> if</c>
+
+00:14:54.629 --> 00:14:54.639 align:start position:0%
+the move that should come next, what if
+ 
+
+00:14:54.639 --> 00:14:56.230 align:start position:0%
+the move that should come next, what if
+we<00:14:54.800><c> trained</c><00:14:55.040><c> a</c><00:14:55.199><c> network</c><00:14:55.519><c> to</c><00:14:55.680><c> measure</c><00:14:56.000><c> the</c>
+
+00:14:56.230 --> 00:14:56.240 align:start position:0%
+we trained a network to measure the
+ 
+
+00:14:56.240 --> 00:14:59.269 align:start position:0%
+we trained a network to measure the
+quality<00:14:56.639><c> of</c><00:14:56.800><c> a</c><00:14:57.040><c> given</c><00:14:57.360><c> board</c><00:14:57.680><c> position</c>
+
+00:14:59.269 --> 00:14:59.279 align:start position:0%
+quality of a given board position
+ 
+
+00:14:59.279 --> 00:15:01.350 align:start position:0%
+quality of a given board position
+or<00:14:59.600><c> more</c><00:14:59.839><c> concretely</c><00:15:00.560><c> to</c><00:15:00.720><c> estimate</c><00:15:01.120><c> the</c>
+
+00:15:01.350 --> 00:15:01.360 align:start position:0%
+or more concretely to estimate the
+ 
+
+00:15:01.360 --> 00:15:03.350 align:start position:0%
+or more concretely to estimate the
+probability<00:15:01.839><c> of</c><00:15:02.079><c> winning</c><00:15:02.639><c> starting</c><00:15:02.959><c> from</c><00:15:03.199><c> a</c>
+
+00:15:03.350 --> 00:15:03.360 align:start position:0%
+probability of winning starting from a
+ 
+
+00:15:03.360 --> 00:15:05.430 align:start position:0%
+probability of winning starting from a
+given<00:15:03.600><c> board</c><00:15:03.920><c> position.</c>
+
+00:15:05.430 --> 00:15:05.440 align:start position:0%
+given board position.
+ 
+
+00:15:05.440 --> 00:15:06.870 align:start position:0%
+given board position.
+This<00:15:05.680><c> approach</c><00:15:06.000><c> is</c><00:15:06.160><c> broadly</c><00:15:06.560><c> known</c><00:15:06.720><c> in</c>
+
+00:15:06.870 --> 00:15:06.880 align:start position:0%
+This approach is broadly known in
+ 
+
+00:15:06.880 --> 00:15:08.870 align:start position:0%
+This approach is broadly known in
+reinforcement<00:15:07.440><c> learning</c><00:15:07.760><c> as</c><00:15:08.079><c> value</c><00:15:08.480><c> function</c>
+
+00:15:08.870 --> 00:15:08.880 align:start position:0%
+reinforcement learning as value function
+ 
+
+00:15:08.880 --> 00:15:11.590 align:start position:0%
+reinforcement learning as value function
+estimation<00:15:10.079><c> where</c><00:15:10.240><c> the</c><00:15:10.480><c> term</c><00:15:10.720><c> value</c><00:15:11.279><c> refers</c>
+
+00:15:11.590 --> 00:15:11.600 align:start position:0%
+estimation where the term value refers
+ 
+
+00:15:11.600 --> 00:15:14.710 align:start position:0%
+estimation where the term value refers
+to<00:15:11.839><c> expected</c><00:15:12.399><c> future</c><00:15:12.880><c> rewards</c><00:15:14.000><c> in</c><00:15:14.160><c> this</c><00:15:14.320><c> case</c>
+
+00:15:14.710 --> 00:15:14.720 align:start position:0%
+to expected future rewards in this case
+ 
+
+00:15:14.720 --> 00:15:16.470 align:start position:0%
+to expected future rewards in this case
+winning<00:15:15.040><c> the</c><00:15:15.279><c> game.</c>
+
+00:15:16.470 --> 00:15:16.480 align:start position:0%
+winning the game.
+ 
+
+00:15:16.480 --> 00:15:18.790 align:start position:0%
+winning the game.
+Value<00:15:16.800><c> functions</c><00:15:17.199><c> play</c><00:15:17.440><c> a</c><00:15:17.600><c> central</c><00:15:18.079><c> role</c><00:15:18.480><c> in</c>
+
+00:15:18.790 --> 00:15:18.800 align:start position:0%
+Value functions play a central role in
+ 
+
+00:15:18.800 --> 00:15:20.949 align:start position:0%
+Value functions play a central role in
+Sutton's<00:15:19.199><c> canonical</c><00:15:19.760><c> text</c><00:15:20.000><c> on</c><00:15:20.240><c> reinforcement</c>
+
+00:15:20.949 --> 00:15:20.959 align:start position:0%
+Sutton's canonical text on reinforcement
+ 
+
+00:15:20.959 --> 00:15:23.670 align:start position:0%
+Sutton's canonical text on reinforcement
+learning.<00:15:22.399><c> The</c><00:15:22.639><c> most</c><00:15:22.880><c> important</c><00:15:23.360><c> component</c>
+
+00:15:23.670 --> 00:15:23.680 align:start position:0%
+learning. The most important component
+ 
+
+00:15:23.680 --> 00:15:25.590 align:start position:0%
+learning. The most important component
+of<00:15:23.920><c> almost</c><00:15:24.240><c> all</c><00:15:24.560><c> reinforcement</c><00:15:25.279><c> learning</c>
+
+00:15:25.590 --> 00:15:25.600 align:start position:0%
+of almost all reinforcement learning
+ 
+
+00:15:25.600 --> 00:15:27.990 align:start position:0%
+of almost all reinforcement learning
+algorithms<00:15:26.160><c> we</c><00:15:26.480><c> consider</c><00:15:27.120><c> is</c><00:15:27.279><c> a</c><00:15:27.519><c> method</c><00:15:27.760><c> for</c>
+
+00:15:27.990 --> 00:15:28.000 align:start position:0%
+algorithms we consider is a method for
+ 
+
+00:15:28.000 --> 00:15:30.710 align:start position:0%
+algorithms we consider is a method for
+efficiently<00:15:28.560><c> estimating</c><00:15:29.120><c> values.</c>
+
+00:15:30.710 --> 00:15:30.720 align:start position:0%
+efficiently estimating values.
+ 
+
+00:15:30.720 --> 00:15:32.870 align:start position:0%
+efficiently estimating values.
+The<00:15:30.959><c> central</c><00:15:31.279><c> role</c><00:15:31.519><c> of</c><00:15:31.680><c> value</c><00:15:32.000><c> estimation</c><00:15:32.639><c> is</c>
+
+00:15:32.870 --> 00:15:32.880 align:start position:0%
+The central role of value estimation is
+ 
+
+00:15:32.880 --> 00:15:35.189 align:start position:0%
+The central role of value estimation is
+arguably<00:15:33.360><c> the</c><00:15:33.600><c> most</c><00:15:33.920><c> important</c><00:15:34.399><c> thing</c><00:15:34.959><c> that</c>
+
+00:15:35.189 --> 00:15:35.199 align:start position:0%
+arguably the most important thing that
+ 
+
+00:15:35.199 --> 00:15:36.710 align:start position:0%
+arguably the most important thing that
+has<00:15:35.360><c> been</c><00:15:35.519><c> learned</c><00:15:35.839><c> about</c><00:15:36.000><c> reinforcement</c>
+
+00:15:36.710 --> 00:15:36.720 align:start position:0%
+has been learned about reinforcement
+ 
+
+00:15:36.720 --> 00:15:39.910 align:start position:0%
+has been learned about reinforcement
+learning<00:15:37.040><c> over</c><00:15:37.279><c> the</c><00:15:37.519><c> last</c><00:15:37.839><c> six</c><00:15:38.160><c> decades.</c>
+
+00:15:39.910 --> 00:15:39.920 align:start position:0%
+learning over the last six decades.
+ 
+
+00:15:39.920 --> 00:15:41.509 align:start position:0%
+learning over the last six decades.
+To<00:15:40.240><c> make</c><00:15:40.399><c> use</c><00:15:40.560><c> of</c><00:15:40.720><c> this</c><00:15:40.959><c> reinforcement</c>
+
+00:15:41.509 --> 00:15:41.519 align:start position:0%
+To make use of this reinforcement
+ 
+
+00:15:41.519 --> 00:15:44.150 align:start position:0%
+To make use of this reinforcement
+learning<00:15:41.920><c> idea,</c><00:15:42.880><c> the</c><00:15:43.120><c> Google</c><00:15:43.360><c> DeepMind</c><00:15:43.920><c> team</c>
+
+00:15:44.150 --> 00:15:44.160 align:start position:0%
+learning idea, the Google DeepMind team
+ 
+
+00:15:44.160 --> 00:15:45.750 align:start position:0%
+learning idea, the Google DeepMind team
+trained<00:15:44.399><c> a</c><00:15:44.639><c> second</c><00:15:44.800><c> neural</c><00:15:45.199><c> network</c><00:15:45.519><c> that</c>
+
+00:15:45.750 --> 00:15:45.760 align:start position:0%
+trained a second neural network that
+ 
+
+00:15:45.760 --> 00:15:48.389 align:start position:0%
+trained a second neural network that
+they<00:15:45.920><c> called</c><00:15:46.240><c> a</c><00:15:46.399><c> value</c><00:15:46.800><c> network.</c><00:15:48.160><c> This</c>
+
+00:15:48.389 --> 00:15:48.399 align:start position:0%
+they called a value network. This
+ 
+
+00:15:48.399 --> 00:15:50.310 align:start position:0%
+they called a value network. This
+network<00:15:48.720><c> took</c><00:15:48.959><c> in</c><00:15:49.120><c> the</c><00:15:49.279><c> same</c><00:15:49.519><c> board</c><00:15:49.839><c> position</c>
+
+00:15:50.310 --> 00:15:50.320 align:start position:0%
+network took in the same board position
+ 
+
+00:15:50.320 --> 00:15:53.110 align:start position:0%
+network took in the same board position
+inputs<00:15:50.800><c> as</c><00:15:50.959><c> our</c><00:15:51.199><c> policy</c><00:15:51.759><c> network.</c><00:15:52.959><c> But</c>
+
+00:15:53.110 --> 00:15:53.120 align:start position:0%
+inputs as our policy network. But
+ 
+
+00:15:53.120 --> 00:15:54.790 align:start position:0%
+inputs as our policy network. But
+instead<00:15:53.440><c> of</c><00:15:53.600><c> predicting</c><00:15:54.000><c> what</c><00:15:54.320><c> move</c><00:15:54.560><c> should</c>
+
+00:15:54.790 --> 00:15:54.800 align:start position:0%
+instead of predicting what move should
+ 
+
+00:15:54.800 --> 00:15:57.030 align:start position:0%
+instead of predicting what move should
+come<00:15:55.040><c> next,</c><00:15:55.839><c> the</c><00:15:56.079><c> value</c><00:15:56.320><c> network</c><00:15:56.639><c> predicts</c>
+
+00:15:57.030 --> 00:15:57.040 align:start position:0%
+come next, the value network predicts
+ 
+
+00:15:57.040 --> 00:15:58.949 align:start position:0%
+come next, the value network predicts
+the<00:15:57.199><c> probability</c><00:15:57.680><c> of</c><00:15:57.839><c> Alph</c><00:15:58.240><c> Go</c><00:15:58.480><c> winning</c><00:15:58.720><c> the</c>
+
+00:15:58.949 --> 00:15:58.959 align:start position:0%
+the probability of Alph Go winning the
+ 
+
+00:15:58.959 --> 00:16:01.509 align:start position:0%
+the probability of Alph Go winning the
+game<00:15:59.440><c> from</c><00:15:59.759><c> that</c><00:16:00.000><c> position.</c>
+
+00:16:01.509 --> 00:16:01.519 align:start position:0%
+game from that position.
+ 
+
+00:16:01.519 --> 00:16:03.189 align:start position:0%
+game from that position.
+The<00:16:01.759><c> DeepMind</c><00:16:02.240><c> team</c><00:16:02.480><c> trained</c><00:16:02.720><c> their</c><00:16:02.880><c> value</c>
+
+00:16:03.189 --> 00:16:03.199 align:start position:0%
+The DeepMind team trained their value
+ 
+
+00:16:03.199 --> 00:16:05.030 align:start position:0%
+The DeepMind team trained their value
+network<00:16:03.519><c> on</c><00:16:03.759><c> board</c><00:16:04.000><c> positions</c><00:16:04.399><c> from</c><00:16:04.720><c> games</c>
+
+00:16:05.030 --> 00:16:05.040 align:start position:0%
+network on board positions from games
+ 
+
+00:16:05.040 --> 00:16:07.749 align:start position:0%
+network on board positions from games
+between<00:16:05.440><c> different</c><00:16:05.839><c> versions</c><00:16:06.240><c> of</c><00:16:06.399><c> Alph</c><00:16:06.800><c> Go.</c>
+
+00:16:07.749 --> 00:16:07.759 align:start position:0%
+between different versions of Alph Go.
+ 
+
+00:16:07.759 --> 00:16:09.430 align:start position:0%
+between different versions of Alph Go.
+again<00:16:08.079><c> avoiding</c><00:16:08.560><c> learning</c><00:16:08.800><c> from</c><00:16:09.040><c> human</c>
+
+00:16:09.430 --> 00:16:09.440 align:start position:0%
+again avoiding learning from human
+ 
+
+00:16:09.440 --> 00:16:10.949 align:start position:0%
+again avoiding learning from human
+gameplay.
+
+00:16:10.949 --> 00:16:10.959 align:start position:0%
+gameplay.
+ 
+
+00:16:10.959 --> 00:16:12.389 align:start position:0%
+gameplay.
+Finally,<00:16:11.360><c> the</c><00:16:11.519><c> DeepMind</c><00:16:12.000><c> team</c><00:16:12.240><c> brought</c>
+
+00:16:12.389 --> 00:16:12.399 align:start position:0%
+Finally, the DeepMind team brought
+ 
+
+00:16:12.399 --> 00:16:14.310 align:start position:0%
+Finally, the DeepMind team brought
+together<00:16:12.720><c> their</c><00:16:13.040><c> policy</c><00:16:13.360><c> and</c><00:16:13.680><c> value</c><00:16:14.000><c> network</c>
+
+00:16:14.310 --> 00:16:14.320 align:start position:0%
+together their policy and value network
+ 
+
+00:16:14.320 --> 00:16:16.389 align:start position:0%
+together their policy and value network
+with<00:16:14.560><c> a</c><00:16:14.720><c> method</c><00:16:14.959><c> called</c><00:16:15.199><c> Monte</c><00:16:15.600><c> Carlo</c><00:16:16.079><c> tree</c>
+
+00:16:16.389 --> 00:16:16.399 align:start position:0%
+with a method called Monte Carlo tree
+ 
+
+00:16:16.399 --> 00:16:20.150 align:start position:0%
+with a method called Monte Carlo tree
+search<00:16:17.040><c> to</c><00:16:17.360><c> create</c><00:16:17.600><c> a</c><00:16:17.839><c> formidable</c><00:16:18.560><c> Go</c><00:16:18.880><c> agent.</c>
+
+00:16:20.150 --> 00:16:20.160 align:start position:0%
+search to create a formidable Go agent.
+ 
+
+00:16:20.160 --> 00:16:22.310 align:start position:0%
+search to create a formidable Go agent.
+The<00:16:20.399><c> policy</c><00:16:20.880><c> network</c><00:16:21.199><c> allows</c><00:16:21.519><c> Alph</c><00:16:21.920><c> Go</c><00:16:22.160><c> to</c>
+
+00:16:22.310 --> 00:16:22.320 align:start position:0%
+The policy network allows Alph Go to
+ 
+
+00:16:22.320 --> 00:16:24.550 align:start position:0%
+The policy network allows Alph Go to
+narrow<00:16:22.720><c> down</c><00:16:22.959><c> the</c><00:16:23.199><c> number</c><00:16:23.360><c> of</c><00:16:23.600><c> next</c><00:16:24.000><c> possible</c>
+
+00:16:24.550 --> 00:16:24.560 align:start position:0%
+narrow down the number of next possible
+ 
+
+00:16:24.560 --> 00:16:27.110 align:start position:0%
+narrow down the number of next possible
+moves,<00:16:25.759><c> while</c><00:16:26.000><c> the</c><00:16:26.160><c> value</c><00:16:26.480><c> network</c><00:16:26.800><c> provides</c>
+
+00:16:27.110 --> 00:16:27.120 align:start position:0%
+moves, while the value network provides
+ 
+
+00:16:27.120 --> 00:16:29.509 align:start position:0%
+moves, while the value network provides
+a<00:16:27.440><c> strong</c><00:16:27.759><c> estimate</c><00:16:28.320><c> of</c><00:16:28.560><c> the</c><00:16:28.800><c> probability</c><00:16:29.279><c> of</c>
+
+00:16:29.509 --> 00:16:29.519 align:start position:0%
+a strong estimate of the probability of
+ 
+
+00:16:29.519 --> 00:16:31.749 align:start position:0%
+a strong estimate of the probability of
+winning<00:16:30.160><c> if</c><00:16:30.399><c> Alph</c><00:16:30.800><c> Go</c><00:16:31.040><c> continues</c><00:16:31.440><c> playing</c>
+
+00:16:31.749 --> 00:16:31.759 align:start position:0%
+winning if Alph Go continues playing
+ 
+
+00:16:31.759 --> 00:16:35.269 align:start position:0%
+winning if Alph Go continues playing
+down<00:16:32.079><c> a</c><00:16:32.320><c> given</c><00:16:32.560><c> branch</c><00:16:32.880><c> of</c><00:16:33.040><c> the</c><00:16:33.199><c> tree.</c>
+
+00:16:35.269 --> 00:16:35.279 align:start position:0%
+down a given branch of the tree.
+ 
+
+00:16:35.279 --> 00:16:37.509 align:start position:0%
+down a given branch of the tree.
+Alph<00:16:35.680><c> Go</c><00:16:35.920><c> famously</c><00:16:36.320><c> went</c><00:16:36.480><c> on</c><00:16:36.639><c> to</c><00:16:36.800><c> defeat</c><00:16:37.120><c> Lisa</c>
+
+00:16:37.509 --> 00:16:37.519 align:start position:0%
+Alph Go famously went on to defeat Lisa
+ 
+
+00:16:37.519 --> 00:16:40.230 align:start position:0%
+Alph Go famously went on to defeat Lisa
+Dole<00:16:37.839><c> in</c><00:16:38.000><c> 2016,</c><00:16:39.199><c> the</c><00:16:39.440><c> second</c><00:16:39.680><c> ranked</c><00:16:40.000><c> Go</c>
+
+00:16:40.230 --> 00:16:40.240 align:start position:0%
+Dole in 2016, the second ranked Go
+ 
+
+00:16:40.240 --> 00:16:42.870 align:start position:0%
+Dole in 2016, the second ranked Go
+player<00:16:40.560><c> in</c><00:16:40.720><c> the</c><00:16:40.880><c> world</c><00:16:41.040><c> at</c><00:16:41.279><c> the</c><00:16:41.440><c> time.</c><00:16:42.639><c> The</c>
+
+00:16:42.870 --> 00:16:42.880 align:start position:0%
+player in the world at the time. The
+ 
+
+00:16:42.880 --> 00:16:44.470 align:start position:0%
+player in the world at the time. The
+following<00:16:43.199><c> year,</c><00:16:43.519><c> the</c><00:16:43.680><c> DeepMind</c><00:16:44.160><c> team</c>
+
+00:16:44.470 --> 00:16:44.480 align:start position:0%
+following year, the DeepMind team
+ 
+
+00:16:44.480 --> 00:16:47.509 align:start position:0%
+following year, the DeepMind team
+revealed<00:16:44.880><c> Alph</c><00:16:45.279><c> Go</c><00:16:45.519><c> Zero,</c><00:16:46.320><c> an</c><00:16:46.639><c> even</c><00:16:46.959><c> stronger</c>
+
+00:16:47.509 --> 00:16:47.519 align:start position:0%
+revealed Alph Go Zero, an even stronger
+ 
+
+00:16:47.519 --> 00:16:49.990 align:start position:0%
+revealed Alph Go Zero, an even stronger
+player<00:16:47.759><c> than</c><00:16:47.920><c> Alph</c><00:16:48.320><c> Go</c><00:16:48.959><c> that</c><00:16:49.199><c> remarkably</c><00:16:49.839><c> did</c>
+
+00:16:49.990 --> 00:16:50.000 align:start position:0%
+player than Alph Go that remarkably did
+ 
+
+00:16:50.000 --> 00:16:52.949 align:start position:0%
+player than Alph Go that remarkably did
+not<00:16:50.160><c> learn</c><00:16:50.399><c> from</c><00:16:50.639><c> any</c><00:16:50.959><c> human</c><00:16:51.360><c> games.</c><00:16:52.560><c> Instead,</c>
+
+00:16:52.949 --> 00:16:52.959 align:start position:0%
+not learn from any human games. Instead,
+ 
+
+00:16:52.959 --> 00:16:54.870 align:start position:0%
+not learn from any human games. Instead,
+relying<00:16:53.360><c> only</c><00:16:53.600><c> on</c><00:16:53.839><c> reinforcement</c><00:16:54.560><c> learning</c>
+
+00:16:54.870 --> 00:16:54.880 align:start position:0%
+relying only on reinforcement learning
+ 
+
+00:16:54.880 --> 00:16:57.350 align:start position:0%
+relying only on reinforcement learning
+from<00:16:55.120><c> real</c><00:16:55.440><c> gameplay.</c>
+
+00:16:57.350 --> 00:16:57.360 align:start position:0%
+from real gameplay.
+ 
+
+00:16:57.360 --> 00:16:59.110 align:start position:0%
+from real gameplay.
+By<00:16:57.680><c> learning</c><00:16:57.920><c> from</c><00:16:58.160><c> real</c><00:16:58.399><c> interactions</c><00:16:58.959><c> with</c>
+
+00:16:59.110 --> 00:16:59.120 align:start position:0%
+By learning from real interactions with
+ 
+
+00:16:59.120 --> 00:17:01.590 align:start position:0%
+By learning from real interactions with
+their<00:16:59.360><c> environments,</c><00:17:00.399><c> Alph</c><00:17:00.800><c> Go</c><00:17:00.959><c> and</c><00:17:01.040><c> Alph</c><00:17:01.360><c> Go</c>
+
+00:17:01.590 --> 00:17:01.600 align:start position:0%
+their environments, Alph Go and Alph Go
+ 
+
+00:17:01.600 --> 00:17:03.670 align:start position:0%
+their environments, Alph Go and Alph Go
+Zero<00:17:01.920><c> dramatically</c><00:17:02.560><c> outperformed</c><00:17:03.199><c> agents</c>
+
+00:17:03.670 --> 00:17:03.680 align:start position:0%
+Zero dramatically outperformed agents
+ 
+
+00:17:03.680 --> 00:17:06.230 align:start position:0%
+Zero dramatically outperformed agents
+trained<00:17:03.920><c> to</c><00:17:04.160><c> imitate</c><00:17:04.720><c> human</c><00:17:05.120><c> gameplay</c><00:17:05.919><c> using</c>
+
+00:17:06.230 --> 00:17:06.240 align:start position:0%
+trained to imitate human gameplay using
+ 
+
+00:17:06.240 --> 00:17:08.309 align:start position:0%
+trained to imitate human gameplay using
+supervised<00:17:06.799><c> learning,</c>
+
+00:17:08.309 --> 00:17:08.319 align:start position:0%
+supervised learning,
+ 
+
+00:17:08.319 --> 00:17:10.390 align:start position:0%
+supervised learning,
+discovering<00:17:08.880><c> their</c><00:17:09.120><c> own</c><00:17:09.280><c> ways</c><00:17:09.679><c> to</c><00:17:09.919><c> play</c><00:17:10.160><c> the</c>
+
+00:17:10.390 --> 00:17:10.400 align:start position:0%
+discovering their own ways to play the
+ 
+
+00:17:10.400 --> 00:17:13.510 align:start position:0%
+discovering their own ways to play the
+game.<00:17:11.839><c> Alph</c><00:17:12.240><c> Go's</c><00:17:12.559><c> playing</c><00:17:12.799><c> style</c><00:17:13.120><c> has</c><00:17:13.360><c> been</c>
+
+00:17:13.510 --> 00:17:13.520 align:start position:0%
+game. Alph Go's playing style has been
+ 
+
+00:17:13.520 --> 00:17:15.350 align:start position:0%
+game. Alph Go's playing style has been
+described<00:17:13.839><c> by</c><00:17:14.079><c> experts</c><00:17:14.480><c> as</c><00:17:14.799><c> playing</c><00:17:15.039><c> against</c>
+
+00:17:15.350 --> 00:17:15.360 align:start position:0%
+described by experts as playing against
+ 
+
+00:17:15.360 --> 00:17:17.350 align:start position:0%
+described by experts as playing against
+an<00:17:15.600><c> alien</c><00:17:16.079><c> and</c><00:17:16.319><c> is</c><00:17:16.480><c> from</c><00:17:16.640><c> an</c><00:17:16.880><c> alternate</c>
+
+00:17:17.350 --> 00:17:17.360 align:start position:0%
+an alien and is from an alternate
+ 
+
+00:17:17.360 --> 00:17:19.429 align:start position:0%
+an alien and is from an alternate
+dimension.
+
+00:17:19.429 --> 00:17:19.439 align:start position:0%
+dimension.
+ 
+
+00:17:19.439 --> 00:17:21.189 align:start position:0%
+dimension.
+These<00:17:19.760><c> are</c><00:17:19.839><c> the</c><00:17:20.000><c> types</c><00:17:20.240><c> of</c><00:17:20.319><c> AI</c><00:17:20.720><c> systems</c><00:17:20.959><c> that</c>
+
+00:17:21.189 --> 00:17:21.199 align:start position:0%
+These are the types of AI systems that
+ 
+
+00:17:21.199 --> 00:17:23.510 align:start position:0%
+These are the types of AI systems that
+Sutton<00:17:21.520><c> is</c><00:17:21.760><c> referring</c><00:17:22.079><c> to</c><00:17:22.319><c> when</c><00:17:22.640><c> he</c><00:17:22.799><c> says,</c>
+
+00:17:23.510 --> 00:17:23.520 align:start position:0%
+Sutton is referring to when he says,
+ 
+
+00:17:23.520 --> 00:17:25.990 align:start position:0%
+Sutton is referring to when he says,
+&gt;&gt; "Oh,<00:17:23.760><c> well,</c><00:17:24.000><c> I</c><00:17:24.400><c> in</c><00:17:24.640><c> particular</c><00:17:25.120><c> expect</c><00:17:25.520><c> there</c>
+
+00:17:25.990 --> 00:17:26.000 align:start position:0%
+&gt;&gt; "Oh, well, I in particular expect there
+ 
+
+00:17:26.000 --> 00:17:27.270 align:start position:0%
+&gt;&gt; "Oh, well, I in particular expect there
+to<00:17:26.160><c> be</c><00:17:26.319><c> systems</c><00:17:26.640><c> that</c><00:17:26.880><c> can</c><00:17:26.959><c> learn</c><00:17:27.120><c> from</c>
+
+00:17:27.270 --> 00:17:27.280 align:start position:0%
+to be systems that can learn from
+ 
+
+00:17:27.280 --> 00:17:29.909 align:start position:0%
+to be systems that can learn from
+experience<00:17:27.679><c> and</c><00:17:27.919><c> which</c><00:17:28.400><c> could</c><00:17:28.640><c> well</c><00:17:29.360><c> perform</c>
+
+00:17:29.909 --> 00:17:29.919 align:start position:0%
+experience and which could well perform
+ 
+
+00:17:29.919 --> 00:17:31.669 align:start position:0%
+experience and which could well perform
+much<00:17:30.240><c> much</c><00:17:30.480><c> better</c><00:17:30.799><c> and</c><00:17:31.120><c> be</c><00:17:31.280><c> much</c><00:17:31.440><c> more</c>
+
+00:17:31.669 --> 00:17:31.679 align:start position:0%
+much much better and be much more
+ 
+
+00:17:31.679 --> 00:17:32.870 align:start position:0%
+much much better and be much more
+scalable."
+
+00:17:32.870 --> 00:17:32.880 align:start position:0%
+scalable."
+ 
+
+00:17:32.880 --> 00:17:35.110 align:start position:0%
+scalable."
+&gt;&gt; This<00:17:33.200><c> really</c><00:17:33.440><c> makes</c><00:17:33.760><c> me</c><00:17:34.080><c> wonder</c><00:17:34.559><c> if</c><00:17:34.880><c> our</c>
+
+00:17:35.110 --> 00:17:35.120 align:start position:0%
+&gt;&gt; This really makes me wonder if our
+ 
+
+00:17:35.120 --> 00:17:36.630 align:start position:0%
+&gt;&gt; This really makes me wonder if our
+current<00:17:35.360><c> generation</c><00:17:35.760><c> of</c><00:17:35.919><c> language</c><00:17:36.320><c> models</c>
+
+00:17:36.630 --> 00:17:36.640 align:start position:0%
+current generation of language models
+ 
+
+00:17:36.640 --> 00:17:39.029 align:start position:0%
+current generation of language models
+are<00:17:36.880><c> constrained</c><00:17:37.360><c> in</c><00:17:37.600><c> the</c><00:17:37.840><c> same</c><00:17:38.080><c> way</c><00:17:38.720><c> as</c><00:17:38.880><c> the</c>
+
+00:17:39.029 --> 00:17:39.039 align:start position:0%
+are constrained in the same way as the
+ 
+
+00:17:39.039 --> 00:17:41.110 align:start position:0%
+are constrained in the same way as the
+AlphaGo<00:17:39.679><c> policy</c><00:17:40.160><c> network</c><00:17:40.480><c> that</c><00:17:40.720><c> was</c><00:17:40.880><c> trained</c>
+
+00:17:41.110 --> 00:17:41.120 align:start position:0%
+AlphaGo policy network that was trained
+ 
+
+00:17:41.120 --> 00:17:43.909 align:start position:0%
+AlphaGo policy network that was trained
+with<00:17:41.360><c> supervised</c><00:17:41.840><c> learning</c><00:17:42.240><c> was</c><00:17:43.280><c> unable</c><00:17:43.760><c> to</c>
+
+00:17:43.909 --> 00:17:43.919 align:start position:0%
+with supervised learning was unable to
+ 
+
+00:17:43.919 --> 00:17:45.830 align:start position:0%
+with supervised learning was unable to
+discover<00:17:44.320><c> on</c><00:17:44.480><c> their</c><00:17:44.720><c> own</c><00:17:45.280><c> limited</c><00:17:45.679><c> to</c>
+
+00:17:45.830 --> 00:17:45.840 align:start position:0%
+discover on their own limited to
+ 
+
+00:17:45.840 --> 00:17:47.350 align:start position:0%
+discover on their own limited to
+imitating<00:17:46.480><c> human</c><00:17:46.799><c> language</c><00:17:47.120><c> and</c>
+
+00:17:47.350 --> 00:17:47.360 align:start position:0%
+imitating human language and
+ 
+
+00:17:47.360 --> 00:17:49.190 align:start position:0%
+imitating human language and
+intelligence.
+
+00:17:49.190 --> 00:17:49.200 align:start position:0%
+intelligence.
+ 
+
+00:17:49.200 --> 00:17:50.710 align:start position:0%
+intelligence.
+Now,<00:17:49.520><c> it's</c><00:17:49.760><c> important</c><00:17:50.000><c> to</c><00:17:50.240><c> note</c><00:17:50.400><c> here</c><00:17:50.559><c> that</c>
+
+00:17:50.710 --> 00:17:50.720 align:start position:0%
+Now, it's important to note here that
+ 
+
+00:17:50.720 --> 00:17:52.549 align:start position:0%
+Now, it's important to note here that
+reinforcement<00:17:51.360><c> learning</c><00:17:51.760><c> does</c><00:17:52.080><c> already</c><00:17:52.320><c> play</c>
+
+00:17:52.549 --> 00:17:52.559 align:start position:0%
+reinforcement learning does already play
+ 
+
+00:17:52.559 --> 00:17:54.310 align:start position:0%
+reinforcement learning does already play
+an<00:17:52.799><c> important</c><00:17:53.120><c> role</c><00:17:53.360><c> in</c><00:17:53.679><c> large</c><00:17:53.919><c> language</c>
+
+00:17:54.310 --> 00:17:54.320 align:start position:0%
+an important role in large language
+ 
+
+00:17:54.320 --> 00:17:56.390 align:start position:0%
+an important role in large language
+model<00:17:54.720><c> training.</c>
+
+00:17:56.390 --> 00:17:56.400 align:start position:0%
+model training.
+ 
+
+00:17:56.400 --> 00:17:58.470 align:start position:0%
+model training.
+After<00:17:56.720><c> LLMs</c><00:17:57.280><c> are</c><00:17:57.440><c> trained</c><00:17:57.679><c> on</c><00:17:57.840><c> next</c><00:17:58.160><c> token</c>
+
+00:17:58.470 --> 00:17:58.480 align:start position:0%
+After LLMs are trained on next token
+ 
+
+00:17:58.480 --> 00:18:00.549 align:start position:0%
+After LLMs are trained on next token
+prediction<00:17:58.799><c> using</c><00:17:59.120><c> supervised</c><00:17:59.679><c> learning,</c>
+
+00:18:00.549 --> 00:18:00.559 align:start position:0%
+prediction using supervised learning,
+ 
+
+00:18:00.559 --> 00:18:02.150 align:start position:0%
+prediction using supervised learning,
+reinforcement<00:18:01.280><c> learning</c><00:18:01.600><c> through</c><00:18:01.760><c> human</c>
+
+00:18:02.150 --> 00:18:02.160 align:start position:0%
+reinforcement learning through human
+ 
+
+00:18:02.160 --> 00:18:05.750 align:start position:0%
+reinforcement learning through human
+feedback<00:18:02.720><c> or</c><00:18:03.039><c> RLHF</c><00:18:04.320><c> is</c><00:18:04.559><c> used</c><00:18:04.799><c> to</c><00:18:04.960><c> align</c><00:18:05.440><c> models</c>
+
+00:18:05.750 --> 00:18:05.760 align:start position:0%
+feedback or RLHF is used to align models
+ 
+
+00:18:05.760 --> 00:18:07.909 align:start position:0%
+feedback or RLHF is used to align models
+to<00:18:05.919><c> human</c><00:18:06.240><c> preferences</c><00:18:06.960><c> using</c><00:18:07.280><c> reinforcement</c>
+
+00:18:07.909 --> 00:18:07.919 align:start position:0%
+to human preferences using reinforcement
+ 
+
+00:18:07.919 --> 00:18:10.789 align:start position:0%
+to human preferences using reinforcement
+learning<00:18:08.320><c> techniques.</c><00:18:09.760><c> And</c><00:18:10.000><c> a</c><00:18:10.240><c> great</c><00:18:10.400><c> deal</c><00:18:10.559><c> of</c>
+
+00:18:10.789 --> 00:18:10.799 align:start position:0%
+learning techniques. And a great deal of
+ 
+
+00:18:10.799 --> 00:18:13.430 align:start position:0%
+learning techniques. And a great deal of
+recent<00:18:11.120><c> LLM</c><00:18:11.679><c> progress</c><00:18:12.480><c> has</c><00:18:12.720><c> been</c><00:18:12.880><c> driven</c><00:18:13.200><c> by</c>
+
+00:18:13.430 --> 00:18:13.440 align:start position:0%
+recent LLM progress has been driven by
+ 
+
+00:18:13.440 --> 00:18:15.510 align:start position:0%
+recent LLM progress has been driven by
+reasoning<00:18:13.919><c> models</c><00:18:14.720><c> that</c><00:18:14.960><c> make</c><00:18:15.200><c> use</c><00:18:15.360><c> of</c>
+
+00:18:15.510 --> 00:18:15.520 align:start position:0%
+reasoning models that make use of
+ 
+
+00:18:15.520 --> 00:18:17.510 align:start position:0%
+reasoning models that make use of
+reinforcement<00:18:16.160><c> learning</c><00:18:16.480><c> with</c><00:18:16.720><c> verifiable</c>
+
+00:18:17.510 --> 00:18:17.520 align:start position:0%
+reinforcement learning with verifiable
+ 
+
+00:18:17.520 --> 00:18:20.230 align:start position:0%
+reinforcement learning with verifiable
+rewards<00:18:18.240><c> or</c><00:18:18.640><c> RLVR</c>
+
+00:18:20.230 --> 00:18:20.240 align:start position:0%
+rewards or RLVR
+ 
+
+00:18:20.240 --> 00:18:21.590 align:start position:0%
+rewards or RLVR
+where<00:18:20.480><c> LLMs</c><00:18:21.039><c> are</c><00:18:21.200><c> trained</c><00:18:21.440><c> with</c>
+
+00:18:21.590 --> 00:18:21.600 align:start position:0%
+where LLMs are trained with
+ 
+
+00:18:21.600 --> 00:18:23.510 align:start position:0%
+where LLMs are trained with
+reinforcement<00:18:22.240><c> learning</c><00:18:22.480><c> to</c><00:18:22.720><c> find</c><00:18:22.880><c> their</c><00:18:23.120><c> own</c>
+
+00:18:23.510 --> 00:18:23.520 align:start position:0%
+reinforcement learning to find their own
+ 
+
+00:18:23.520 --> 00:18:25.590 align:start position:0%
+reinforcement learning to find their own
+paths<00:18:23.919><c> to</c><00:18:24.080><c> solving</c><00:18:24.480><c> problems</c><00:18:24.880><c> with</c><00:18:25.200><c> known</c>
+
+00:18:25.590 --> 00:18:25.600 align:start position:0%
+paths to solving problems with known
+ 
+
+00:18:25.600 --> 00:18:27.750 align:start position:0%
+paths to solving problems with known
+answers<00:18:26.559><c> such</c><00:18:26.720><c> as</c><00:18:26.960><c> math</c><00:18:27.200><c> problems</c><00:18:27.600><c> and</c>
+
+00:18:27.750 --> 00:18:27.760 align:start position:0%
+answers such as math problems and
+ 
+
+00:18:27.760 --> 00:18:30.870 align:start position:0%
+answers such as math problems and
+coding.<00:18:29.200><c> Pre-training</c><00:18:29.919><c> on</c><00:18:30.080><c> human</c><00:18:30.400><c> generated</c>
+
+00:18:30.870 --> 00:18:30.880 align:start position:0%
+coding. Pre-training on human generated
+ 
+
+00:18:30.880 --> 00:18:32.789 align:start position:0%
+coding. Pre-training on human generated
+text<00:18:31.360><c> and</c><00:18:31.600><c> then</c><00:18:31.840><c> using</c><00:18:32.080><c> reinforcement</c>
+
+00:18:32.789 --> 00:18:32.799 align:start position:0%
+text and then using reinforcement
+ 
+
+00:18:32.799 --> 00:18:34.630 align:start position:0%
+text and then using reinforcement
+learning<00:18:33.039><c> to</c><00:18:33.200><c> allow</c><00:18:33.520><c> models</c><00:18:33.840><c> to</c><00:18:34.000><c> discover</c><00:18:34.400><c> on</c>
+
+00:18:34.630 --> 00:18:34.640 align:start position:0%
+learning to allow models to discover on
+ 
+
+00:18:34.640 --> 00:18:37.669 align:start position:0%
+learning to allow models to discover on
+their<00:18:34.880><c> own</c><00:18:35.280><c> is</c><00:18:35.600><c> an</c><00:18:35.840><c> exciting</c><00:18:36.320><c> direction,</c><00:18:37.520><c> but</c>
+
+00:18:37.669 --> 00:18:37.679 align:start position:0%
+their own is an exciting direction, but
+ 
+
+00:18:37.679 --> 00:18:39.510 align:start position:0%
+their own is an exciting direction, but
+it<00:18:37.919><c> remains</c><00:18:38.160><c> to</c><00:18:38.400><c> be</c><00:18:38.480><c> seen</c><00:18:38.799><c> how</c><00:18:39.039><c> far</c><00:18:39.280><c> this</c>
+
+00:18:39.510 --> 00:18:39.520 align:start position:0%
+it remains to be seen how far this
+ 
+
+00:18:39.520 --> 00:18:42.230 align:start position:0%
+it remains to be seen how far this
+approach<00:18:40.000><c> can</c><00:18:40.240><c> take</c><00:18:40.400><c> us.</c>
+
+00:18:42.230 --> 00:18:42.240 align:start position:0%
+approach can take us.
+ 
+
+00:18:42.240 --> 00:18:45.110 align:start position:0%
+approach can take us.
+In<00:18:42.480><c> 2025,</c><00:18:43.679><c> David</c><00:18:44.160><c> Silver,</c><00:18:44.720><c> the</c><00:18:44.880><c> lead</c>
+
+00:18:45.110 --> 00:18:45.120 align:start position:0%
+In 2025, David Silver, the lead
+ 
+
+00:18:45.120 --> 00:18:47.270 align:start position:0%
+In 2025, David Silver, the lead
+researcher<00:18:45.520><c> of</c><00:18:45.600><c> the</c><00:18:45.760><c> AlphaGo</c><00:18:46.400><c> project,</c>
+
+00:18:47.270 --> 00:18:47.280 align:start position:0%
+researcher of the AlphaGo project,
+ 
+
+00:18:47.280 --> 00:18:48.870 align:start position:0%
+researcher of the AlphaGo project,
+teamed<00:18:47.600><c> up</c><00:18:47.679><c> with</c><00:18:47.840><c> Richard</c><00:18:48.160><c> Sutton</c><00:18:48.559><c> to</c><00:18:48.720><c> write</c>
+
+00:18:48.870 --> 00:18:48.880 align:start position:0%
+teamed up with Richard Sutton to write
+ 
+
+00:18:48.880 --> 00:18:51.029 align:start position:0%
+teamed up with Richard Sutton to write
+an<00:18:49.120><c> essay</c><00:18:49.440><c> called</c><00:18:49.760><c> Welcome</c><00:18:50.080><c> to</c><00:18:50.320><c> the</c><00:18:50.480><c> Era</c><00:18:50.799><c> of</c>
+
+00:18:51.029 --> 00:18:51.039 align:start position:0%
+an essay called Welcome to the Era of
+ 
+
+00:18:51.039 --> 00:18:53.190 align:start position:0%
+an essay called Welcome to the Era of
+Experience.
+
+00:18:53.190 --> 00:18:53.200 align:start position:0%
+Experience.
+ 
+
+00:18:53.200 --> 00:18:55.590 align:start position:0%
+Experience.
+Silver<00:18:53.520><c> and</c><00:18:53.679><c> Sutton</c><00:18:54.160><c> argue</c><00:18:54.559><c> that</c><00:18:54.880><c> LLMs</c><00:18:55.440><c> are</c>
+
+00:18:55.590 --> 00:18:55.600 align:start position:0%
+Silver and Sutton argue that LLMs are
+ 
+
+00:18:55.600 --> 00:18:57.750 align:start position:0%
+Silver and Sutton argue that LLMs are
+currently<00:18:56.000><c> limited</c><00:18:56.400><c> by</c><00:18:56.640><c> human</c><00:18:56.960><c> knowledge,</c>
+
+00:18:57.750 --> 00:18:57.760 align:start position:0%
+currently limited by human knowledge,
+ 
+
+00:18:57.760 --> 00:18:58.950 align:start position:0%
+currently limited by human knowledge,
+giving<00:18:58.080><c> an</c><00:18:58.320><c> interesting</c><00:18:58.640><c> thought</c>
+
+00:18:58.950 --> 00:18:58.960 align:start position:0%
+giving an interesting thought
+ 
+
+00:18:58.960 --> 00:19:01.430 align:start position:0%
+giving an interesting thought
+experiment.<00:19:00.160><c> If</c><00:19:00.320><c> we</c><00:19:00.400><c> trained</c><00:19:00.640><c> an</c><00:19:00.799><c> LLM</c><00:19:01.280><c> on</c>
+
+00:19:01.430 --> 00:19:01.440 align:start position:0%
+experiment. If we trained an LLM on
+ 
+
+00:19:01.440 --> 00:19:04.150 align:start position:0%
+experiment. If we trained an LLM on
+human<00:19:01.760><c> knowledge</c><00:19:02.080><c> from</c><00:19:02.400><c> 5,000</c><00:19:03.039><c> years</c><00:19:03.280><c> ago,</c><00:19:04.000><c> it</c>
+
+00:19:04.150 --> 00:19:04.160 align:start position:0%
+human knowledge from 5,000 years ago, it
+ 
+
+00:19:04.160 --> 00:19:05.909 align:start position:0%
+human knowledge from 5,000 years ago, it
+would<00:19:04.320><c> reason</c><00:19:04.640><c> about</c><00:19:04.799><c> the</c><00:19:05.039><c> physical</c><00:19:05.360><c> world</c><00:19:05.679><c> in</c>
+
+00:19:05.909 --> 00:19:05.919 align:start position:0%
+would reason about the physical world in
+ 
+
+00:19:05.919 --> 00:19:07.990 align:start position:0%
+would reason about the physical world in
+terms<00:19:06.080><c> of</c><00:19:06.400><c> animism.</c>
+
+00:19:07.990 --> 00:19:08.000 align:start position:0%
+terms of animism.
+ 
+
+00:19:08.000 --> 00:19:09.590 align:start position:0%
+terms of animism.
+If<00:19:08.240><c> we</c><00:19:08.320><c> trained</c><00:19:08.640><c> on</c><00:19:08.799><c> human</c><00:19:09.039><c> knowledge</c><00:19:09.280><c> from</c><00:19:09.520><c> a</c>
+
+00:19:09.590 --> 00:19:09.600 align:start position:0%
+If we trained on human knowledge from a
+ 
+
+00:19:09.600 --> 00:19:11.430 align:start position:0%
+If we trained on human knowledge from a
+thousand<00:19:10.000><c> years</c><00:19:10.240><c> ago,</c><00:19:10.720><c> it</c><00:19:10.880><c> would</c><00:19:11.039><c> reason</c><00:19:11.280><c> in</c>
+
+00:19:11.430 --> 00:19:11.440 align:start position:0%
+thousand years ago, it would reason in
+ 
+
+00:19:11.440 --> 00:19:14.390 align:start position:0%
+thousand years ago, it would reason in
+theistic<00:19:12.000><c> terms,</c><00:19:13.200><c> 300</c><00:19:13.600><c> years</c><00:19:13.760><c> ago</c><00:19:14.080><c> in</c><00:19:14.240><c> terms</c>
+
+00:19:14.390 --> 00:19:14.400 align:start position:0%
+theistic terms, 300 years ago in terms
+ 
+
+00:19:14.400 --> 00:19:17.750 align:start position:0%
+theistic terms, 300 years ago in terms
+of<00:19:14.559><c> Newtonian</c><00:19:15.280><c> physics,</c><00:19:16.720><c> and</c><00:19:17.039><c> 50</c><00:19:17.280><c> years</c><00:19:17.440><c> ago</c>
+
+00:19:17.750 --> 00:19:17.760 align:start position:0%
+of Newtonian physics, and 50 years ago
+ 
+
+00:19:17.760 --> 00:19:20.870 align:start position:0%
+of Newtonian physics, and 50 years ago
+in<00:19:17.919><c> terms</c><00:19:18.080><c> of</c><00:19:18.320><c> quantum</c><00:19:18.799><c> physics.</c>
+
+00:19:20.870 --> 00:19:20.880 align:start position:0%
+in terms of quantum physics.
+ 
+
+00:19:20.880 --> 00:19:22.870 align:start position:0%
+in terms of quantum physics.
+Moving<00:19:21.360><c> from</c><00:19:21.520><c> one</c><00:19:21.760><c> paradigm</c><00:19:22.240><c> to</c><00:19:22.400><c> the</c><00:19:22.559><c> next</c>
+
+00:19:22.870 --> 00:19:22.880 align:start position:0%
+Moving from one paradigm to the next
+ 
+
+00:19:22.880 --> 00:19:24.870 align:start position:0%
+Moving from one paradigm to the next
+requires<00:19:23.440><c> actually</c><00:19:23.919><c> interacting</c><00:19:24.480><c> with</c><00:19:24.640><c> the</c>
+
+00:19:24.870 --> 00:19:24.880 align:start position:0%
+requires actually interacting with the
+ 
+
+00:19:24.880 --> 00:19:27.830 align:start position:0%
+requires actually interacting with the
+physical<00:19:25.360><c> world</c><00:19:26.240><c> as</c><00:19:26.480><c> Silver</c><00:19:26.799><c> and</c><00:19:26.960><c> Sutton</c><00:19:27.360><c> say</c>
+
+00:19:27.830 --> 00:19:27.840 align:start position:0%
+physical world as Silver and Sutton say
+ 
+
+00:19:27.840 --> 00:19:30.150 align:start position:0%
+physical world as Silver and Sutton say
+in<00:19:28.080><c> order</c><00:19:28.240><c> to</c><00:19:28.400><c> overturn</c><00:19:29.039><c> facious</c><00:19:29.679><c> methods</c><00:19:30.000><c> of</c>
+
+00:19:30.150 --> 00:19:30.160 align:start position:0%
+in order to overturn facious methods of
+ 
+
+00:19:30.160 --> 00:19:32.310 align:start position:0%
+in order to overturn facious methods of
+thought.
+
+00:19:32.310 --> 00:19:32.320 align:start position:0%
+thought.
+ 
+
+00:19:32.320 --> 00:19:33.990 align:start position:0%
+thought.
+From<00:19:32.480><c> here,</c><00:19:32.799><c> Sutton</c><00:19:33.120><c> and</c><00:19:33.280><c> Silver</c><00:19:33.600><c> argue</c><00:19:33.840><c> that</c>
+
+00:19:33.990 --> 00:19:34.000 align:start position:0%
+From here, Sutton and Silver argue that
+ 
+
+00:19:34.000 --> 00:19:36.070 align:start position:0%
+From here, Sutton and Silver argue that
+we're<00:19:34.160><c> on</c><00:19:34.320><c> the</c><00:19:34.480><c> threshold</c><00:19:34.880><c> of</c><00:19:35.039><c> a</c><00:19:35.280><c> new</c><00:19:35.679><c> era</c><00:19:35.840><c> of</c>
+
+00:19:36.070 --> 00:19:36.080 align:start position:0%
+we're on the threshold of a new era of
+ 
+
+00:19:36.080 --> 00:19:39.110 align:start position:0%
+we're on the threshold of a new era of
+AI<00:19:37.440><c> where</c><00:19:37.679><c> agents</c><00:19:38.080><c> will</c><00:19:38.320><c> learn</c><00:19:38.559><c> from</c><00:19:38.799><c> real</c>
+
+00:19:39.110 --> 00:19:39.120 align:start position:0%
+AI where agents will learn from real
+ 
+
+00:19:39.120 --> 00:19:41.669 align:start position:0%
+AI where agents will learn from real
+world<00:19:39.440><c> reward</c><00:19:39.919><c> signals</c><00:19:40.640><c> instead</c><00:19:41.039><c> of</c><00:19:41.360><c> human</c>
+
+00:19:41.669 --> 00:19:41.679 align:start position:0%
+world reward signals instead of human
+ 
+
+00:19:41.679 --> 00:19:44.230 align:start position:0%
+world reward signals instead of human
+knowledge,<00:19:43.039><c> discovering</c><00:19:43.600><c> new</c><00:19:43.840><c> ways</c><00:19:44.000><c> to</c>
+
+00:19:44.230 --> 00:19:44.240 align:start position:0%
+knowledge, discovering new ways to
+ 
+
+00:19:44.240 --> 00:19:46.710 align:start position:0%
+knowledge, discovering new ways to
+optimize<00:19:44.799><c> measures</c><00:19:45.360><c> like</c><00:19:45.679><c> cost,</c><00:19:46.400><c> health</c>
+
+00:19:46.710 --> 00:19:46.720 align:start position:0%
+optimize measures like cost, health
+ 
+
+00:19:46.720 --> 00:19:48.950 align:start position:0%
+optimize measures like cost, health
+metrics,<00:19:47.280><c> climate</c><00:19:47.760><c> metrics,</c><00:19:48.320><c> profits,</c>
+
+00:19:48.950 --> 00:19:48.960 align:start position:0%
+metrics, climate metrics, profits,
+ 
+
+00:19:48.960 --> 00:19:52.470 align:start position:0%
+metrics, climate metrics, profits,
+sales,<00:19:49.280><c> and</c><00:19:49.520><c> energy</c><00:19:49.919><c> consumption.</c>
+
+00:19:52.470 --> 00:19:52.480 align:start position:0%
+sales, and energy consumption.
+ 
+
+00:19:52.480 --> 00:19:54.150 align:start position:0%
+sales, and energy consumption.
+Sutton<00:19:52.799><c> and</c><00:19:52.960><c> Silver</c><00:19:53.360><c> give</c><00:19:53.520><c> the</c><00:19:53.679><c> example</c><00:19:54.000><c> of</c>
+
+00:19:54.150 --> 00:19:54.160 align:start position:0%
+Sutton and Silver give the example of
+ 
+
+00:19:54.160 --> 00:19:56.470 align:start position:0%
+Sutton and Silver give the example of
+DeepMind's<00:19:54.799><c> alpha</c><00:19:55.200><c> proof</c><00:19:55.520><c> agent</c><00:19:56.240><c> which</c>
+
+00:19:56.470 --> 00:19:56.480 align:start position:0%
+DeepMind's alpha proof agent which
+ 
+
+00:19:56.480 --> 00:19:58.549 align:start position:0%
+DeepMind's alpha proof agent which
+combines<00:19:56.880><c> LLMs</c><00:19:57.440><c> and</c><00:19:57.600><c> reinforcement</c><00:19:58.240><c> learning</c>
+
+00:19:58.549 --> 00:19:58.559 align:start position:0%
+combines LLMs and reinforcement learning
+ 
+
+00:19:58.559 --> 00:20:00.549 align:start position:0%
+combines LLMs and reinforcement learning
+to<00:19:58.720><c> discover</c><00:19:59.039><c> its</c><00:19:59.360><c> own</c><00:19:59.679><c> very</c><00:20:00.000><c> impressive</c>
+
+00:20:00.549 --> 00:20:00.559 align:start position:0%
+to discover its own very impressive
+ 
+
+00:20:00.559 --> 00:20:04.150 align:start position:0%
+to discover its own very impressive
+methods<00:20:00.960><c> of</c><00:20:01.200><c> mathematical</c><00:20:01.840><c> reasoning.</c>
+
+00:20:04.150 --> 00:20:04.160 align:start position:0%
+methods of mathematical reasoning.
+ 
+
+00:20:04.160 --> 00:20:06.549 align:start position:0%
+methods of mathematical reasoning.
+So,<00:20:04.559><c> have</c><00:20:04.720><c> we</c><00:20:04.880><c> learned</c><00:20:05.120><c> the</c><00:20:05.280><c> bitter</c><00:20:05.600><c> lesson</c><00:20:06.320><c> or</c>
+
+00:20:06.549 --> 00:20:06.559 align:start position:0%
+So, have we learned the bitter lesson or
+ 
+
+00:20:06.559 --> 00:20:09.190 align:start position:0%
+So, have we learned the bitter lesson or
+are<00:20:06.720><c> we</c><00:20:06.880><c> just</c><00:20:07.039><c> repeating</c><00:20:07.440><c> it?</c><00:20:08.640><c> When</c><00:20:08.880><c> we</c><00:20:09.039><c> look</c>
+
+00:20:09.190 --> 00:20:09.200 align:start position:0%
+are we just repeating it? When we look
+ 
+
+00:20:09.200 --> 00:20:11.750 align:start position:0%
+are we just repeating it? When we look
+back<00:20:09.360><c> on</c><00:20:09.600><c> LLMs</c><00:20:10.240><c> one</c><00:20:10.480><c> day,</c><00:20:10.960><c> will</c><00:20:11.200><c> they</c><00:20:11.440><c> feel</c>
+
+00:20:11.750 --> 00:20:11.760 align:start position:0%
+back on LLMs one day, will they feel
+ 
+
+00:20:11.760 --> 00:20:15.190 align:start position:0%
+back on LLMs one day, will they feel
+like<00:20:12.080><c> harpy</c><00:20:13.360><c> so</c><00:20:13.760><c> clearly</c><00:20:14.160><c> limited</c><00:20:14.640><c> by</c><00:20:14.880><c> human</c>
+
+00:20:15.190 --> 00:20:15.200 align:start position:0%
+like harpy so clearly limited by human
+ 
+
+00:20:15.200 --> 00:20:18.070 align:start position:0%
+like harpy so clearly limited by human
+knowledge?<00:20:16.480><c> And</c><00:20:16.720><c> if</c><00:20:16.880><c> so,</c><00:20:17.200><c> is</c><00:20:17.360><c> reinforcement</c>
+
+00:20:18.070 --> 00:20:18.080 align:start position:0%
+knowledge? And if so, is reinforcement
+ 
+
+00:20:18.080 --> 00:20:21.270 align:start position:0%
+knowledge? And if so, is reinforcement
+learning<00:20:18.480><c> the</c><00:20:18.799><c> answer?</c><00:20:20.160><c> And</c><00:20:20.320><c> can</c><00:20:20.559><c> LLM</c><00:20:21.039><c> serve</c>
+
+00:20:21.270 --> 00:20:21.280 align:start position:0%
+learning the answer? And can LLM serve
+ 
+
+00:20:21.280 --> 00:20:23.029 align:start position:0%
+learning the answer? And can LLM serve
+as<00:20:21.440><c> the</c><00:20:21.679><c> scaffolding</c><00:20:22.160><c> that</c><00:20:22.320><c> unlocks</c><00:20:22.799><c> this</c>
+
+00:20:23.029 --> 00:20:23.039 align:start position:0%
+as the scaffolding that unlocks this
+ 
+
+00:20:23.039 --> 00:20:25.350 align:start position:0%
+as the scaffolding that unlocks this
+next<00:20:23.200><c> frontier?</c><00:20:24.400><c> Or</c><00:20:24.559><c> do</c><00:20:24.720><c> we</c><00:20:24.880><c> need</c><00:20:24.960><c> to</c><00:20:25.120><c> try</c>
+
+00:20:25.350 --> 00:20:25.360 align:start position:0%
+next frontier? Or do we need to try
+ 
+
+00:20:25.360 --> 00:20:27.830 align:start position:0%
+next frontier? Or do we need to try
+something<00:20:25.679><c> totally</c><00:20:26.240><c> different?</c>
+
+00:20:27.830 --> 00:20:27.840 align:start position:0%
+something totally different?
+ 
+
+00:20:27.840 --> 00:20:30.230 align:start position:0%
+something totally different?
+My<00:20:28.159><c> take</c><00:20:28.400><c> here</c><00:20:28.880><c> is</c><00:20:29.039><c> that</c><00:20:29.280><c> the</c><00:20:29.440><c> bitter</c><00:20:29.760><c> lesson</c>
+
+00:20:30.230 --> 00:20:30.240 align:start position:0%
+My take here is that the bitter lesson
+ 
+
+00:20:30.240 --> 00:20:31.990 align:start position:0%
+My take here is that the bitter lesson
+in<00:20:30.480><c> Sutton</c><00:20:30.799><c> and</c><00:20:31.039><c> Silver's</c><00:20:31.440><c> reinforcement</c>
+
+00:20:31.990 --> 00:20:32.000 align:start position:0%
+in Sutton and Silver's reinforcement
+ 
+
+00:20:32.000 --> 00:20:34.310 align:start position:0%
+in Sutton and Silver's reinforcement
+learning<00:20:32.320><c> perspectives</c><00:20:33.440><c> form</c><00:20:33.760><c> a</c><00:20:34.000><c> really</c>
+
+00:20:34.310 --> 00:20:34.320 align:start position:0%
+learning perspectives form a really
+ 
+
+00:20:34.320 --> 00:20:37.110 align:start position:0%
+learning perspectives form a really
+helpful<00:20:34.799><c> lens</c><00:20:35.679><c> onto</c><00:20:36.080><c> the</c><00:20:36.240><c> limitations</c><00:20:36.720><c> of</c><00:20:36.880><c> our</c>
+
+00:20:37.110 --> 00:20:37.120 align:start position:0%
+helpful lens onto the limitations of our
+ 
+
+00:20:37.120 --> 00:20:40.149 align:start position:0%
+helpful lens onto the limitations of our
+current<00:20:37.360><c> generation</c><00:20:37.919><c> of</c><00:20:38.159><c> AI.</c>
+
+00:20:40.149 --> 00:20:40.159 align:start position:0%
+current generation of AI.
+ 
+
+00:20:40.159 --> 00:20:42.070 align:start position:0%
+current generation of AI.
+I'm<00:20:40.400><c> more</c><00:20:40.640><c> skeptical</c><00:20:41.120><c> about</c><00:20:41.280><c> a</c><00:20:41.440><c> reinforcement</c>
+
+00:20:42.070 --> 00:20:42.080 align:start position:0%
+I'm more skeptical about a reinforcement
+ 
+
+00:20:42.080 --> 00:20:43.750 align:start position:0%
+I'm more skeptical about a reinforcement
+learning<00:20:42.400><c> renaissance</c><00:20:42.960><c> being</c><00:20:43.200><c> around</c><00:20:43.520><c> the</c>
+
+00:20:43.750 --> 00:20:43.760 align:start position:0%
+learning renaissance being around the
+ 
+
+00:20:43.760 --> 00:20:45.669 align:start position:0%
+learning renaissance being around the
+corner.
+
+00:20:45.669 --> 00:20:45.679 align:start position:0%
+corner.
+ 
+
+00:20:45.679 --> 00:20:47.190 align:start position:0%
+corner.
+mostly<00:20:46.000><c> because</c><00:20:46.159><c> the</c><00:20:46.400><c> domains</c><00:20:46.720><c> we've</c><00:20:46.960><c> seen</c>
+
+00:20:47.190 --> 00:20:47.200 align:start position:0%
+mostly because the domains we've seen
+ 
+
+00:20:47.200 --> 00:20:48.470 align:start position:0%
+mostly because the domains we've seen
+reinforcement<00:20:47.789><c> [music]</c><00:20:47.840><c> learning</c><00:20:48.159><c> perform</c>
+
+00:20:48.470 --> 00:20:48.480 align:start position:0%
+reinforcement [music] learning perform
+ 
+
+00:20:48.480 --> 00:20:50.390 align:start position:0%
+reinforcement [music] learning perform
+really<00:20:48.720><c> well</c><00:20:48.960><c> in</c><00:20:49.440><c> like</c><00:20:49.760><c> playing</c><00:20:50.000><c> games,</c>
+
+00:20:50.390 --> 00:20:50.400 align:start position:0%
+really well in like playing games,
+ 
+
+00:20:50.400 --> 00:20:52.710 align:start position:0%
+really well in like playing games,
+mathematical<00:20:50.960><c> proofs,</c><00:20:51.280><c> and</c><00:20:51.520><c> coding,</c><00:20:52.400><c> still</c>
+
+00:20:52.710 --> 00:20:52.720 align:start position:0%
+mathematical proofs, and coding, still
+ 
+
+00:20:52.720 --> 00:20:55.190 align:start position:0%
+mathematical proofs, and coding, still
+feel<00:20:53.039><c> very</c><00:20:53.440><c> removed</c><00:20:53.840><c> to</c><00:20:54.080><c> me</c><00:20:54.480><c> from</c><00:20:54.720><c> many</c><00:20:54.960><c> of</c><00:20:55.039><c> the</c>
+
+00:20:55.190 --> 00:20:55.200 align:start position:0%
+feel very removed to me from many of the
+ 
+
+00:20:55.200 --> 00:20:58.149 align:start position:0%
+feel very removed to me from many of the
+real<00:20:55.440><c> world</c><00:20:55.679><c> problems</c><00:20:56.000><c> that</c><00:20:56.240><c> we</c><00:20:56.400><c> care</c><00:20:56.640><c> about.</c>
+
+00:20:58.149 --> 00:20:58.159 align:start position:0%
+real world problems that we care about.
+ 
+
+00:20:58.159 --> 00:20:59.990 align:start position:0%
+real world problems that we care about.
+Either<00:20:58.480><c> way,</c><00:20:58.799><c> it</c><00:20:58.960><c> will</c><00:20:59.120><c> be</c><00:20:59.280><c> fascinating</c><00:20:59.760><c> to</c>
+
+00:20:59.990 --> 00:21:00.000 align:start position:0%
+Either way, it will be fascinating to
+ 
+
+00:21:00.000 --> 00:21:05.830 align:start position:0%
+Either way, it will be fascinating to
+see<00:21:00.159><c> what</c><00:21:00.400><c> happens</c><00:21:00.880><c> next.</c>
+
+00:21:05.830 --> 00:21:05.840 align:start position:0%
+ 
+ 
+
+00:21:05.840 --> 00:21:07.750 align:start position:0%
+ 
+The<00:21:06.000><c> Welsh</c><00:21:06.400><c> Labs</c><00:21:06.720><c> team</c><00:21:06.799><c> and</c><00:21:06.960><c> I</c><00:21:07.120><c> have</c><00:21:07.280><c> written</c><00:21:07.520><c> a</c>
+
+00:21:07.750 --> 00:21:07.760 align:start position:0%
+The Welsh Labs team and I have written a
+ 
+
+00:21:07.760 --> 00:21:10.710 align:start position:0%
+The Welsh Labs team and I have written a
+whole<00:21:07.919><c> new</c><00:21:08.080><c> book</c><00:21:08.320><c> on</c><00:21:08.559><c> AI.</c><00:21:09.760><c> It's</c><00:21:10.080><c> beautifully</c>
+
+00:21:10.710 --> 00:21:10.720 align:start position:0%
+whole new book on AI. It's beautifully
+ 
+
+00:21:10.720 --> 00:21:12.630 align:start position:0%
+whole new book on AI. It's beautifully
+illustrated<00:21:11.440><c> and</c><00:21:11.600><c> is</c><00:21:11.760><c> a</c><00:21:11.919><c> great</c><00:21:12.080><c> way</c><00:21:12.240><c> to</c><00:21:12.400><c> dig</c>
+
+00:21:12.630 --> 00:21:12.640 align:start position:0%
+illustrated and is a great way to dig
+ 
+
+00:21:12.640 --> 00:21:14.470 align:start position:0%
+illustrated and is a great way to dig
+deeper<00:21:12.880><c> into</c><00:21:13.120><c> the</c><00:21:13.280><c> topics</c><00:21:13.600><c> we</c><00:21:13.840><c> cover</c><00:21:14.080><c> in</c><00:21:14.240><c> these</c>
+
+00:21:14.470 --> 00:21:14.480 align:start position:0%
+deeper into the topics we cover in these
+ 
+
+00:21:14.480 --> 00:21:17.270 align:start position:0%
+deeper into the topics we cover in these
+videos.<00:21:15.840><c> This</c><00:21:16.000><c> is</c><00:21:16.159><c> the</c><00:21:16.320><c> book</c><00:21:16.559><c> I've</c><00:21:16.880><c> always</c>
+
+00:21:17.270 --> 00:21:17.280 align:start position:0%
+videos. This is the book I've always
+ 
+
+00:21:17.280 --> 00:21:19.590 align:start position:0%
+videos. This is the book I've always
+wanted<00:21:17.600><c> to</c><00:21:17.760><c> write.</c><00:21:18.799><c> We've</c><00:21:19.039><c> really</c><00:21:19.280><c> leaned</c>
+
+00:21:19.590 --> 00:21:19.600 align:start position:0%
+wanted to write. We've really leaned
+ 
+
+00:21:19.600 --> 00:21:22.070 align:start position:0%
+wanted to write. We've really leaned
+into<00:21:19.840><c> the</c><00:21:20.000><c> visuals.</c><00:21:20.960><c> The</c><00:21:21.200><c> book</c><00:21:21.440><c> has</c><00:21:21.679><c> hundreds</c>
+
+00:21:22.070 --> 00:21:22.080 align:start position:0%
+into the visuals. The book has hundreds
+ 
+
+00:21:22.080 --> 00:21:24.789 align:start position:0%
+into the visuals. The book has hundreds
+of<00:21:22.240><c> figures.</c><00:21:23.280><c> I</c><00:21:23.520><c> especially</c><00:21:24.000><c> like</c><00:21:24.159><c> these</c><00:21:24.480><c> full</c>
+
+00:21:24.789 --> 00:21:24.799 align:start position:0%
+of figures. I especially like these full
+ 
+
+00:21:24.799 --> 00:21:27.830 align:start position:0%
+of figures. I especially like these full
+page<00:21:25.120><c> spreads.</c><00:21:26.559><c> This</c><00:21:26.799><c> one</c><00:21:27.039><c> shows</c><00:21:27.280><c> how</c><00:21:27.440><c> lost</c>
+
+00:21:27.830 --> 00:21:27.840 align:start position:0%
+page spreads. This one shows how lost
+ 
+
+00:21:27.840 --> 00:21:30.149 align:start position:0%
+page spreads. This one shows how lost
+landscapes<00:21:28.400><c> are</c><00:21:28.640><c> computed.</c>
+
+00:21:30.149 --> 00:21:30.159 align:start position:0%
+landscapes are computed.
+ 
+
+00:21:30.159 --> 00:21:31.750 align:start position:0%
+landscapes are computed.
+On<00:21:30.400><c> the</c><00:21:30.559><c> next</c><00:21:30.720><c> page,</c><00:21:30.960><c> we</c><00:21:31.200><c> jump</c><00:21:31.360><c> into</c><00:21:31.520><c> this</c>
+
+00:21:31.750 --> 00:21:31.760 align:start position:0%
+On the next page, we jump into this
+ 
+
+00:21:31.760 --> 00:21:34.230 align:start position:0%
+On the next page, we jump into this
+super<00:21:32.080><c> highquality</c><00:21:32.799><c> overhead</c><00:21:33.440><c> contour</c><00:21:33.919><c> plot</c>
+
+00:21:34.230 --> 00:21:34.240 align:start position:0%
+super highquality overhead contour plot
+ 
+
+00:21:34.240 --> 00:21:36.470 align:start position:0%
+super highquality overhead contour plot
+view<00:21:34.480><c> of</c><00:21:34.640><c> our</c><00:21:34.880><c> landscape.</c>
+
+00:21:36.470 --> 00:21:36.480 align:start position:0%
+view of our landscape.
+ 
+
+00:21:36.480 --> 00:21:38.230 align:start position:0%
+view of our landscape.
+and<00:21:36.640><c> we</c><00:21:36.799><c> show</c><00:21:37.039><c> how</c><00:21:37.280><c> we</c><00:21:37.440><c> might</c><00:21:37.679><c> expect</c><00:21:38.000><c> our</c>
+
+00:21:38.230 --> 00:21:38.240 align:start position:0%
+and we show how we might expect our
+ 
+
+00:21:38.240 --> 00:21:39.990 align:start position:0%
+and we show how we might expect our
+model<00:21:38.480><c> to</c><00:21:38.640><c> work</c><00:21:38.799><c> its</c><00:21:39.039><c> way</c><00:21:39.200><c> through</c><00:21:39.440><c> valleys</c><00:21:39.840><c> to</c>
+
+00:21:39.990 --> 00:21:40.000 align:start position:0%
+model to work its way through valleys to
+ 
+
+00:21:40.000 --> 00:21:42.470 align:start position:0%
+model to work its way through valleys to
+reach<00:21:40.240><c> its</c><00:21:40.400><c> global</c><00:21:40.720><c> minimum,</c><00:21:41.679><c> but</c><00:21:41.840><c> it</c><00:21:42.080><c> instead</c>
+
+00:21:42.470 --> 00:21:42.480 align:start position:0%
+reach its global minimum, but it instead
+ 
+
+00:21:42.480 --> 00:21:44.310 align:start position:0%
+reach its global minimum, but it instead
+creates<00:21:42.799><c> what</c><00:21:43.039><c> looks</c><00:21:43.200><c> like</c><00:21:43.360><c> a</c><00:21:43.520><c> wormhole</c><00:21:44.080><c> on</c>
+
+00:21:44.310 --> 00:21:44.320 align:start position:0%
+creates what looks like a wormhole on
+ 
+
+00:21:44.320 --> 00:21:46.470 align:start position:0%
+creates what looks like a wormhole on
+our<00:21:44.480><c> lost</c><00:21:44.880><c> landscape.</c>
+
+00:21:46.470 --> 00:21:46.480 align:start position:0%
+our lost landscape.
+ 
+
+00:21:46.480 --> 00:21:47.990 align:start position:0%
+our lost landscape.
+We're<00:21:46.799><c> putting</c><00:21:46.960><c> a</c><00:21:47.200><c> huge</c><00:21:47.440><c> amount</c><00:21:47.600><c> of</c><00:21:47.760><c> effort</c>
+
+00:21:47.990 --> 00:21:48.000 align:start position:0%
+We're putting a huge amount of effort
+ 
+
+00:21:48.000 --> 00:21:50.310 align:start position:0%
+We're putting a huge amount of effort
+into<00:21:48.240><c> each</c><00:21:48.559><c> chapter</c><00:21:49.280><c> to</c><00:21:49.600><c> create</c><00:21:49.760><c> these</c><00:21:50.080><c> kinds</c>
+
+00:21:50.310 --> 00:21:50.320 align:start position:0%
+into each chapter to create these kinds
+ 
+
+00:21:50.320 --> 00:21:53.110 align:start position:0%
+into each chapter to create these kinds
+of<00:21:50.400><c> visuals</c><00:21:50.799><c> and</c><00:21:51.120><c> deep</c><00:21:51.440><c> explanations,</c><00:21:52.880><c> trying</c>
+
+00:21:53.110 --> 00:21:53.120 align:start position:0%
+of visuals and deep explanations, trying
+ 
+
+00:21:53.120 --> 00:21:55.190 align:start position:0%
+of visuals and deep explanations, trying
+to<00:21:53.280><c> give</c><00:21:53.440><c> the</c><00:21:53.679><c> most</c><00:21:53.919><c> visceral</c><00:21:54.400><c> feel</c><00:21:54.720><c> we</c><00:21:54.960><c> can</c>
+
+00:21:55.190 --> 00:21:55.200 align:start position:0%
+to give the most visceral feel we can
+ 
+
+00:21:55.200 --> 00:21:58.070 align:start position:0%
+to give the most visceral feel we can
+for<00:21:55.440><c> how</c><00:21:55.600><c> this</c><00:21:55.840><c> stuff</c><00:21:56.159><c> really</c><00:21:56.400><c> works.</c>
+
+00:21:58.070 --> 00:21:58.080 align:start position:0%
+for how this stuff really works.
+ 
+
+00:21:58.080 --> 00:21:59.909 align:start position:0%
+for how this stuff really works.
+Each<00:21:58.320><c> chapter</c><00:21:58.720><c> includes</c><00:21:59.120><c> supporting</c><00:21:59.440><c> Python</c>
+
+00:21:59.909 --> 00:21:59.919 align:start position:0%
+Each chapter includes supporting Python
+ 
+
+00:21:59.919 --> 00:22:01.190 align:start position:0%
+Each chapter includes supporting Python
+code<00:22:00.159><c> that</c><00:22:00.400><c> walks</c><00:22:00.495><c> [music]</c><00:22:00.640><c> through</c><00:22:00.799><c> the</c><00:22:01.039><c> key</c>
+
+00:22:01.190 --> 00:22:01.200 align:start position:0%
+code that walks [music] through the key
+ 
+
+00:22:01.200 --> 00:22:03.590 align:start position:0%
+code that walks [music] through the key
+results<00:22:01.600><c> from</c><00:22:01.760><c> that</c><00:22:02.000><c> chapter.</c><00:22:03.200><c> And</c><00:22:03.360><c> there's</c>
+
+00:22:03.590 --> 00:22:03.600 align:start position:0%
+results from that chapter. And there's
+ 
+
+00:22:03.600 --> 00:22:05.590 align:start position:0%
+results from that chapter. And there's
+also<00:22:03.760><c> a</c><00:22:04.000><c> supporting</c><00:22:04.320><c> GitHub</c><00:22:04.799><c> repo</c><00:22:05.200><c> as</c><00:22:05.360><c> well</c>
+
+00:22:05.590 --> 00:22:05.600 align:start position:0%
+also a supporting GitHub repo as well
+ 
+
+00:22:05.600 --> 00:22:08.789 align:start position:0%
+also a supporting GitHub repo as well
+that's<00:22:05.919><c> a</c><00:22:06.080><c> bit</c><00:22:06.240><c> more</c><00:22:06.480><c> comprehensive.</c>
+
+00:22:08.789 --> 00:22:08.799 align:start position:0%
+that's a bit more comprehensive.
+ 
+
+00:22:08.799 --> 00:22:10.789 align:start position:0%
+that's a bit more comprehensive.
+At<00:22:09.039><c> the</c><00:22:09.120><c> end</c><00:22:09.280><c> of</c><00:22:09.360><c> each</c><00:22:09.600><c> chapter,</c><00:22:10.320><c> you'll</c><00:22:10.640><c> also</c>
+
+00:22:10.789 --> 00:22:10.799 align:start position:0%
+At the end of each chapter, you'll also
+ 
+
+00:22:10.799 --> 00:22:13.190 align:start position:0%
+At the end of each chapter, you'll also
+find<00:22:11.200><c> exercises.</c><00:22:12.159><c> We've</c><00:22:12.400><c> put</c><00:22:12.559><c> a</c><00:22:12.799><c> ton</c><00:22:12.960><c> of</c>
+
+00:22:13.190 --> 00:22:13.200 align:start position:0%
+find exercises. We've put a ton of
+ 
+
+00:22:13.200 --> 00:22:15.990 align:start position:0%
+find exercises. We've put a ton of
+thought<00:22:13.360><c> into</c><00:22:13.679><c> these.</c><00:22:15.039><c> Here's</c><00:22:15.360><c> an</c><00:22:15.600><c> exercise</c>
+
+00:22:15.990 --> 00:22:16.000 align:start position:0%
+thought into these. Here's an exercise
+ 
+
+00:22:16.000 --> 00:22:18.230 align:start position:0%
+thought into these. Here's an exercise
+from<00:22:16.159><c> the</c><00:22:16.320><c> chapter</c><00:22:16.559><c> on</c><00:22:16.720><c> back</c><00:22:17.120><c> propagation</c>
+
+00:22:18.230 --> 00:22:18.240 align:start position:0%
+from the chapter on back propagation
+ 
+
+00:22:18.240 --> 00:22:19.830 align:start position:0%
+from the chapter on back propagation
+where<00:22:18.480><c> you're</c><00:22:18.640><c> given</c><00:22:18.880><c> a</c><00:22:19.120><c> small</c><00:22:19.440><c> complete</c>
+
+00:22:19.830 --> 00:22:19.840 align:start position:0%
+where you're given a small complete
+ 
+
+00:22:19.840 --> 00:22:21.990 align:start position:0%
+where you're given a small complete
+neural<00:22:20.240><c> network</c><00:22:20.960><c> and</c><00:22:21.200><c> asked</c><00:22:21.440><c> to</c><00:22:21.600><c> move</c><00:22:21.760><c> some</c>
+
+00:22:21.990 --> 00:22:22.000 align:start position:0%
+neural network and asked to move some
+ 
+
+00:22:22.000 --> 00:22:23.510 align:start position:0%
+neural network and asked to move some
+data<00:22:22.240><c> through</c><00:22:22.400><c> the</c><00:22:22.559><c> network</c><00:22:22.880><c> using</c><00:22:23.120><c> a</c><00:22:23.360><c> few</c>
+
+00:22:23.510 --> 00:22:23.520 align:start position:0%
+data through the network using a few
+ 
+
+00:22:23.520 --> 00:22:25.029 align:start position:0%
+data through the network using a few
+equations.
+
+00:22:25.029 --> 00:22:25.039 align:start position:0%
+equations.
+ 
+
+00:22:25.039 --> 00:22:26.230 align:start position:0%
+equations.
+Then<00:22:25.280><c> you're</c><00:22:25.440><c> asked</c><00:22:25.600><c> to</c><00:22:25.760><c> compute</c><00:22:26.000><c> the</c>
+
+00:22:26.230 --> 00:22:26.240 align:start position:0%
+Then you're asked to compute the
+ 
+
+00:22:26.240 --> 00:22:28.390 align:start position:0%
+Then you're asked to compute the
+network's<00:22:26.640><c> gradients</c><00:22:27.679><c> and</c><00:22:28.000><c> use</c><00:22:28.240><c> your</c>
+
+00:22:28.390 --> 00:22:28.400 align:start position:0%
+network's gradients and use your
+ 
+
+00:22:28.400 --> 00:22:30.310 align:start position:0%
+network's gradients and use your
+computed<00:22:28.799><c> gradients</c><00:22:29.280><c> to</c><00:22:29.440><c> fill</c><00:22:29.600><c> in</c><00:22:29.840><c> steps</c><00:22:30.159><c> in</c>
+
+00:22:30.310 --> 00:22:30.320 align:start position:0%
+computed gradients to fill in steps in
+ 
+
+00:22:30.320 --> 00:22:33.110 align:start position:0%
+computed gradients to fill in steps in
+the<00:22:30.480><c> model's</c><00:22:30.880><c> real</c><00:22:31.200><c> learning</c><00:22:31.600><c> process.</c>
+
+00:22:33.110 --> 00:22:33.120 align:start position:0%
+the model's real learning process.
+ 
+
+00:22:33.120 --> 00:22:34.870 align:start position:0%
+the model's real learning process.
+These<00:22:33.520><c> exercises</c><00:22:34.000><c> are</c><00:22:34.240><c> designed</c><00:22:34.480><c> to</c><00:22:34.640><c> get</c><00:22:34.720><c> you</c>
+
+00:22:34.870 --> 00:22:34.880 align:start position:0%
+These exercises are designed to get you
+ 
+
+00:22:34.880 --> 00:22:37.510 align:start position:0%
+These exercises are designed to get you
+as<00:22:35.120><c> hands-on</c><00:22:35.600><c> as</c><00:22:35.840><c> possible</c><00:22:36.159><c> with</c><00:22:36.480><c> modern</c><00:22:36.799><c> AI</c>
+
+00:22:37.510 --> 00:22:37.520 align:start position:0%
+as hands-on as possible with modern AI
+ 
+
+00:22:37.520 --> 00:22:39.110 align:start position:0%
+as hands-on as possible with modern AI
+and<00:22:37.840><c> solutions</c><00:22:38.240><c> are</c><00:22:38.400><c> in</c><00:22:38.559><c> the</c><00:22:38.720><c> back</c><00:22:38.799><c> of</c><00:22:38.960><c> the</c>
+
+00:22:39.110 --> 00:22:39.120 align:start position:0%
+and solutions are in the back of the
+ 
+
+00:22:39.120 --> 00:22:41.669 align:start position:0%
+and solutions are in the back of the
+book.<00:22:40.159><c> Most</c><00:22:40.400><c> of</c><00:22:40.480><c> the</c><00:22:40.720><c> exercises</c><00:22:41.200><c> are</c><00:22:41.360><c> written</c>
+
+00:22:41.669 --> 00:22:41.679 align:start position:0%
+book. Most of the exercises are written
+ 
+
+00:22:41.679 --> 00:22:43.830 align:start position:0%
+book. Most of the exercises are written
+or<00:22:42.000><c> programming,</c><00:22:42.799><c> but</c><00:22:43.039><c> my</c><00:22:43.280><c> favorite</c><00:22:43.520><c> is</c>
+
+00:22:43.830 --> 00:22:43.840 align:start position:0%
+or programming, but my favorite is
+ 
+
+00:22:43.840 --> 00:22:45.190 align:start position:0%
+or programming, but my favorite is
+probably<00:22:44.080><c> this</c><00:22:44.320><c> spread</c><00:22:44.799><c> that</c><00:22:45.035><c> [music]</c><00:22:45.039><c> gives</c>
+
+00:22:45.190 --> 00:22:45.200 align:start position:0%
+probably this spread that [music] gives
+ 
+
+00:22:45.200 --> 00:22:46.950 align:start position:0%
+probably this spread that [music] gives
+you<00:22:45.440><c> instructions</c><00:22:45.919><c> for</c><00:22:46.159><c> building</c><00:22:46.480><c> your</c><00:22:46.720><c> own</c>
+
+00:22:46.950 --> 00:22:46.960 align:start position:0%
+you instructions for building your own
+ 
+
+00:22:46.960 --> 00:22:49.430 align:start position:0%
+you instructions for building your own
+perceptron<00:22:47.760><c> machine.</c>
+
+00:22:49.430 --> 00:22:49.440 align:start position:0%
+perceptron machine.
+ 
+
+00:22:49.440 --> 00:22:51.190 align:start position:0%
+perceptron machine.
+The<00:22:49.679><c> book</c><00:22:49.840><c> starts</c><00:22:50.080><c> with</c><00:22:50.240><c> a</c><00:22:50.400><c> fresh</c><00:22:50.640><c> take</c><00:22:50.880><c> on</c><00:22:51.039><c> the</c>
+
+00:22:51.190 --> 00:22:51.200 align:start position:0%
+The book starts with a fresh take on the
+ 
+
+00:22:51.200 --> 00:22:53.270 align:start position:0%
+The book starts with a fresh take on the
+fundamentals,<00:22:51.919><c> the</c><00:22:52.159><c> perceptron,</c><00:22:52.880><c> gradient</c>
+
+00:22:53.270 --> 00:22:53.280 align:start position:0%
+fundamentals, the perceptron, gradient
+ 
+
+00:22:53.280 --> 00:22:55.029 align:start position:0%
+fundamentals, the perceptron, gradient
+descent,<00:22:53.550><c> [music]</c><00:22:53.760><c> back</c><00:22:54.000><c> propagation,</c><00:22:54.720><c> deep</c>
+
+00:22:55.029 --> 00:22:55.039 align:start position:0%
+descent, [music] back propagation, deep
+ 
+
+00:22:55.039 --> 00:22:57.190 align:start position:0%
+descent, [music] back propagation, deep
+models,<00:22:55.360><c> and</c><00:22:55.600><c> alexet.</c>
+
+00:22:57.190 --> 00:22:57.200 align:start position:0%
+models, and alexet.
+ 
+
+00:22:57.200 --> 00:22:59.110 align:start position:0%
+models, and alexet.
+and<00:22:57.440><c> then</c><00:22:57.679><c> uses</c><00:22:58.000><c> this</c><00:22:58.240><c> foundation</c><00:22:58.640><c> to</c><00:22:58.880><c> dive</c>
+
+00:22:59.110 --> 00:22:59.120 align:start position:0%
+and then uses this foundation to dive
+ 
+
+00:22:59.120 --> 00:23:01.190 align:start position:0%
+and then uses this foundation to dive
+into<00:22:59.360><c> cutting</c><00:22:59.760><c> edge</c><00:23:00.000><c> topics</c><00:23:00.799><c> including</c>
+
+00:23:01.190 --> 00:23:01.200 align:start position:0%
+into cutting edge topics including
+ 
+
+00:23:01.200 --> 00:23:03.350 align:start position:0%
+into cutting edge topics including
+neural<00:23:01.600><c> scaling</c><00:23:02.000><c> laws,</c><00:23:02.720><c> mechanistic</c>
+
+00:23:03.350 --> 00:23:03.360 align:start position:0%
+neural scaling laws, mechanistic
+ 
+
+00:23:03.360 --> 00:23:05.990 align:start position:0%
+neural scaling laws, mechanistic
+interpretability,<00:23:04.480><c> and</c><00:23:04.720><c> AI</c><00:23:05.120><c> image</c><00:23:05.440><c> and</c><00:23:05.679><c> video</c>
+
+00:23:05.990 --> 00:23:06.000 align:start position:0%
+interpretability, and AI image and video
+ 
+
+00:23:06.000 --> 00:23:08.710 align:start position:0%
+interpretability, and AI image and video
+generation<00:23:06.559><c> models</c><00:23:06.880><c> like</c><00:23:07.200><c> Sora.</c>
+
+00:23:08.710 --> 00:23:08.720 align:start position:0%
+generation models like Sora.
+ 
+
+00:23:08.720 --> 00:23:10.390 align:start position:0%
+generation models like Sora.
+Each<00:23:09.039><c> chapter</c><00:23:09.360><c> goes</c><00:23:09.600><c> along</c><00:23:09.760><c> with</c><00:23:09.840><c> a</c><00:23:10.000><c> Welch</c>
+
+00:23:10.390 --> 00:23:10.400 align:start position:0%
+Each chapter goes along with a Welch
+ 
+
+00:23:10.400 --> 00:23:12.470 align:start position:0%
+Each chapter goes along with a Welch
+Labs<00:23:10.720><c> video</c><00:23:11.120><c> that</c><00:23:11.360><c> came</c><00:23:11.520><c> out</c><00:23:11.760><c> over</c><00:23:12.000><c> the</c><00:23:12.159><c> last</c>
+
+00:23:12.470 --> 00:23:12.480 align:start position:0%
+Labs video that came out over the last
+ 
+
+00:23:12.480 --> 00:23:15.350 align:start position:0%
+Labs video that came out over the last
+18<00:23:12.799><c> months.</c><00:23:14.240><c> I</c><00:23:14.480><c> really</c><00:23:14.720><c> think</c><00:23:14.799><c> that</c><00:23:15.039><c> the</c><00:23:15.200><c> book</c>
+
+00:23:15.350 --> 00:23:15.360 align:start position:0%
+18 months. I really think that the book
+ 
+
+00:23:15.360 --> 00:23:17.430 align:start position:0%
+18 months. I really think that the book
+is<00:23:15.600><c> the</c><00:23:15.840><c> best</c><00:23:16.080><c> way</c><00:23:16.240><c> to</c><00:23:16.480><c> get</c><00:23:16.640><c> deeper</c><00:23:16.960><c> into</c><00:23:17.200><c> each</c>
+
+00:23:17.430 --> 00:23:17.440 align:start position:0%
+is the best way to get deeper into each
+ 
+
+00:23:17.440 --> 00:23:19.830 align:start position:0%
+is the best way to get deeper into each
+video's<00:23:18.000><c> topic.</c>
+
+00:23:19.830 --> 00:23:19.840 align:start position:0%
+video's topic.
+ 
+
+00:23:19.840 --> 00:23:22.149 align:start position:0%
+video's topic.
+The<00:23:20.080><c> book</c><00:23:20.240><c> is</c><00:23:20.400><c> great</c><00:23:20.559><c> for</c><00:23:20.799><c> self-study,</c><00:23:21.760><c> AI</c>
+
+00:23:22.149 --> 00:23:22.159 align:start position:0%
+The book is great for self-study, AI
+ 
+
+00:23:22.159 --> 00:23:24.149 align:start position:0%
+The book is great for self-study, AI
+courses,<00:23:22.960><c> or</c><00:23:23.200><c> just</c><00:23:23.360><c> looks</c><00:23:23.600><c> great</c><00:23:23.840><c> on</c><00:23:24.000><c> your</c>
+
+00:23:24.149 --> 00:23:24.159 align:start position:0%
+courses, or just looks great on your
+ 
+
+00:23:24.159 --> 00:23:27.480 align:start position:0%
+courses, or just looks great on your
+coffee<00:23:24.480><c> table.</c>
+

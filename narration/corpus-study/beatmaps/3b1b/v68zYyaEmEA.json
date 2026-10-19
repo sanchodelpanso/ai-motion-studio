@@ -1,0 +1,162 @@
+{
+ "id": "v68zYyaEmEA",
+ "channel": "3b1b",
+ "title": "Solving Wordle using information theory",
+ "premise": "Shannon entropy—the expected amount of information gained by halving a space of possibilities—provides an objective way to measure uncertainty and build an optimal Wordle-solving algorithm.",
+ "central_question": "How can we mathematically measure the quality of a Wordle guess to find the best possible opening word and strategy?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The narrator connects the viral puzzle Wordle to information theory and immediately tests his custom-built solver bot live on that day's official puzzle, explaining the rules while the bot solves it in three guesses.",
+  "seconds_to_central_question": 218,
+  "why_it_works": "Showing the finished bot effortlessly achieving an impressive score right away proves the math works in practice, while flashing unexplained numerical dashboards in the margins creates immediate curiosity about how the algorithm thinks."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Frames the viral game Wordle as the ideal vehicle for teaching information theory and entropy, then demonstrates his finished solver bot beating the daily puzzle in three tries.",
+   "technique": "Combines a rule explanation with a live demonstration of the final product, displaying complex data on screen while promising to explain it later."
+  },
+  {
+   "start": "02:48",
+   "role": "intuition",
+   "summary": "Explores the common human strategy of picking words with frequent letters, noting its blind spots regarding letter positions and contrasting it with a friend's strategy of guessing rare letters.",
+   "technique": "Validates the viewer's likely initial strategy before exposing its limitations to motivate the need for a rigorous quantitative metric."
+  },
+  {
+   "start": "03:49",
+   "role": "setup",
+   "summary": "Contrasts the 13,000 allowed guess words with the 2,300 human-curated answer words, establishing a rule that the bot cannot directly peek at the official answer list.",
+   "technique": "Imposes a principled constraint (no cheating with the source-code list) that makes the engineering problem harder and the math lesson more universal."
+  },
+  {
+   "start": "05:08",
+   "role": "mechanism",
+   "summary": "Analyzes a single opening guess by plotting the probability distribution across all 243 possible color feedback patterns, showing that rare patterns narrow down the word list drastically while common patterns leave many matches.",
+   "technique": "Visualizes an abstract sample space as a sorted bar chart and pauses for an interactive mini-puzzle asking viewers to guess three matching words."
+  },
+  {
+   "start": "07:45",
+   "role": "mechanism",
+   "summary": "Defines the 'bit' as the standard unit of information representing how many times a possibility space is cut in half, deriving the negative base-2 logarithm formula and showing why logarithmic information adds cleanly.",
+   "technique": "Introduces the intuition of halving possibilities with concrete fractions before revealing the logarithmic equation, preventing math anxiety."
+  },
+  {
+   "start": "10:28",
+   "role": "comparison",
+   "summary": "Overlays bit values onto the pattern distribution to compute the expected information of a guess, showing why a flatter distribution yields nearly a full bit more information on average than a spiky one.",
+   "technique": "Juxtaposes two specific candidate words side by side on the same visual scale so the viewer can see what higher expected information looks like geometrically."
+  },
+  {
+   "start": "11:44",
+   "role": "history",
+   "summary": "Tells the story of how John von Neumann convinced Claude Shannon to call expected information 'entropy', then clarifies the two properties entropy captures: distribution flatness and total number of outcomes.",
+   "technique": "Uses a humorous historical anecdote to demystify an intimidating physics term before summarizing its intuitive meaning."
+  },
+  {
+   "start": "13:54",
+   "role": "demonstration",
+   "summary": "Walks through Version 1 of the solver, showing how it recalculates pattern entropies at each step and tracks remaining uncertainty until it isolates the answer, achieving an average score of 4.124 across all official words.",
+   "technique": "Interacts playfully with his own software by overriding its obscure word suggestions, turning the walkthrough into an interactive quiz on subtracting bits."
+  },
+  {
+   "start": "18:08",
+   "role": "complication",
+   "summary": "Addresses the flaw that obscure words are treated as equally likely as common ones by pulling English word frequency data and passing it through a sigmoid function to assign realistic prior probabilities.",
+   "technique": "Transparently admits to using a rough, subjective estimate ('licking my finger and sticking it into the wind') when tuning the mathematical model's cutoff."
+  },
+  {
+   "start": "20:17",
+   "role": "mechanism",
+   "summary": "Demonstrates how entropy applies to the remaining word pool itself when probabilities are unequal, showing that 4 common words plus 12 ultra-rare words yields 2.11 bits of uncertainty rather than 4 bits.",
+   "technique": "Contrasts a naive word count with weighted entropy using a toy scenario to prove why the logarithmic formula is superior to simply counting remaining matches."
+  },
+  {
+   "start": "23:17",
+   "role": "complication",
+   "summary": "Tests Version 2 of the bot and reveals a late-game trade-off between maximizing information and actually guessing a highly probable answer, solving it by fitting a regression curve to estimate future guesses from remaining uncertainty.",
+   "technique": "Replaces an ad-hoc heuristic with a principled expected-score optimization derived from empirical simulation data."
+  },
+  {
+   "start": "27:50",
+   "role": "payoff",
+   "summary": "Benchmarks Version 2 at an average of 3.6 guesses, then tests a two-step lookahead using the official word list to reach 3.43, revealing 'crane' as the top opener and proving mathematically why an average score of 3.0 is impossible.",
+   "technique": "Closes the loop on the opening demonstration's mystery word and uses basic bit arithmetic to prove a fundamental theoretical limit of the game."
+  }
+ ],
+ "curiosity_gaps": [
+  "What do all the numbers, bars, and bit measurements in the bot's interface mean? (Planted at 01:31, paid off progressively between 10:28 and 16:57)",
+  "Why did the bot choose 'crane' as its opening word in the cold open? (Planted at 01:02, paid off at 29:02)",
+  "How can we assign an objective numerical score to judge the quality of any proposed opening guess? (Planted at 03:39, paid off at 10:42)",
+  "What are the only three English words that match the pattern W _ _ R Y with green W and Y? (Planted at 07:10, paid off at 07:22)",
+  "Why is it useful to track remaining uncertainty in bits when it initially seems like a needlessly complicated way to count remaining words? (Planted at 15:44, paid off at 20:17)"
+ ],
+ "analogies": [
+  {
+   "concept": "Wordle guess scores",
+   "analogy": "Golf par and birdie (4 is par, 3 is birdie)",
+   "how_it_is_used": "Introduced early after the cold open demonstration to give viewers an intuitive benchmark for why getting an average below 4 is the real challenge."
+  },
+  {
+   "concept": "Obscure valid words in the 13,000-word lexicon",
+   "analogy": "Questionable words that spark family arguments during a game of Scrabble",
+   "how_it_is_used": "Used briefly during the setup to explain the difference between valid dictionary guesses and realistic secret answers."
+  }
+ ],
+ "misconceptions": [
+  "Information comes only from getting green and yellow hits: The narrator points out early on that getting all gray tiles on high-frequency letters actually provides a massive amount of information because very few words lack all of those letters.",
+  "A guess that can narrow the list down to a tiny number of matches is automatically a great opener: Confronted by analyzing 'weary', showing that patterns leaving very few words are by definition extremely unlikely to occur, while the most probable patterns leave thousands of words.",
+  "Measuring the quality of a guess just means finding the average number of remaining word matches: Replaced with logarithmic bits because probabilities multiply across sequential guesses while bits add together, and raw match counts fail when words have unequal probabilities."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Deferring interface complexity",
+   "how": "Shows the complete analytical UI during the opening demo to build intrigue, explicitly telling the viewer to ignore the numbers until each column's math has been earned."
+  },
+  {
+   "move": "Concrete-to-abstract formula derivation",
+   "how": "Defines 1, 2, and 3 bits as halving, quartering, and eighthing the word list before asking the viewer to pause and figure out the general log-base-2 equation."
+  },
+  {
+   "move": "Iterative engineering narrative",
+   "how": "Structures the math lesson as an evolving software project (Baseline -> Version 1 -> Version 2 -> Lookahead), where each limitation of the bot naturally motivates the next mathematical refinement."
+  },
+  {
+   "move": "Interactive viewer micro-quizzes",
+   "how": "Pauses during concrete examples to ask the viewer to deduce matching words, derive the bit formula, or subtract bit values to find how many possibilities remain."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') when sharing his coding process and personal testing, shifting to inclusive first-person plural ('we') and second-person ('you') when working through the math and puzzles.",
+  "tone": "Curious, conversational, rigorous, and playfully self-aware.",
+  "sentence_style": "Moderate-to-long conversational sentences with natural spoken qualifiers, punctuated by direct questions that invite the viewer to think along.",
+  "humor": "Light, dry, self-deprecating humor—poking fun at obscure dictionary words ('vetch', 'cambu'), refusing to obey his own bot ('we can't let machines rule our lives'), and wordplay on common five-letter words ('first is not first').",
+  "signature_habits": [
+   "Explicitly inviting the viewer to pause and ponder a formula or puzzle before giving the answer",
+   "Using phrases like 'zooming out' or 'to get a more global view' when transitioning from a single example to a full probability distribution",
+   "Candidly admitting when an engineering step is a rough heuristic rather than pure theory",
+   "Repeatedly grounding abstract bit values back into concrete equivalents ('which is the same as saying there are 64 equally likely outcomes')"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly relies on custom interactive graphics—pointing to specific bars in probability distributions, reading off live calculations in the custom Wordle UI, and referencing scatter plots—using deictic cues like 'something like this', 'over here on the left', and 'these data points sitting above'.",
+ "numbers_and_evidence": "Quantities are grounded in exact counts from the game's lexicon (13,000 valid words, 2,315 answers, 3^5 patterns), real corpus statistics from the Google Books Ngram dataset via Mathematica, and empirical averages from running exhaustive simulations across all 2,315 games.",
+ "ending": {
+  "type": "big_picture",
+  "description": "After revealing the best two-step opener ('crane'), the narrator uses a simple bit-budget calculation (11 bits of initial uncertainty vs. a maximum of 10 bits gained in two steps) to prove mathematically that no algorithm could ever average 3.0 guesses."
+ },
+ "transferable_lessons": [
+  "Use a trending game or everyday puzzle as a Trojan horse to teach an intimidating mathematical concept, stating upfront that the game is an excuse for the deeper lesson.",
+  "Demonstrate your final tool or solution in the opening minute with its full diagnostic interface visible, deliberately postponing the explanation of the numbers to create a curiosity gap.",
+  "Introduce logarithmic or counterintuitive formulas by walking through simple integer examples (like halving a list once, twice, three times) and asking the viewer to spot the pattern before writing the equation.",
+  "Structure technical explanations as an iterative engineering log (Version 1, Version 2) where the failure modes of the simple model create the exact need for the next mathematical refinement.",
+  "When a single metric applies to two different parts of a system (like entropy of a guess's pattern vs. entropy of the remaining candidate pool), explicitly pause to contrast and unify them.",
+  "End an optimization journey by using the core math you just taught to prove a hard theoretical ceiling on how well anyone could ever perform."
+ ],
+ "weaknesses": [
+  "The verbal play-by-play of common English five-letter words around 18:35 ('first is which, after which there's there and there. First itself is not first...') is mildly confusing to follow without looking closely at the text on screen.",
+  "At over 30 minutes, the late-stage explanation of the empirical regression curve for estimating endgame scores (25:40–27:45) feels slightly tangential to the core lesson on Shannon entropy, and the narrator admits he had to cut the two-step lookahead explanation short due to runtime."
+ ],
+ "key_lines": [
+  "what it means to be informative is that it's unlikely."
+ ]
+}

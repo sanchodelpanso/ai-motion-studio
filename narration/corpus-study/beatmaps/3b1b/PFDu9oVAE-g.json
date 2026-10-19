@@ -1,0 +1,162 @@
+{
+ "id": "PFDu9oVAE-g",
+ "channel": "3b1b",
+ "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+ "premise": "Eigenvectors and eigenvalues cease to be arbitrary computational formulas once you visualize them as the vectors that remain on their own span during a linear transformation, providing a natural coordinate system where the matrix acts purely by scaling.",
+ "central_question": "What do eigenvectors and eigenvalues actually mean geometrically, and why do we use that weird determinant formula to calculate them?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator validates the viewer's frustration that eigenvectors feel unintuitive and drowned in calculations, then claims the topic itself is actually simple and well-explained in textbooks—the real problem is lacking a visual foundation in earlier concepts like linear transformations and determinants.",
+  "seconds_to_central_question": 5,
+  "why_it_works": "It immediately empathizes with a common academic struggle while shifting the blame away from the viewer's intelligence or the topic's difficulty, promising that the missing visual prerequisites are about to be unlocked."
+ },
+ "beats": [
+  {
+   "start": "00:19",
+   "role": "hook",
+   "summary": "Acknowledges that students often feel lost in calculations when learning eigenvalues, then argues that the concept is straightforward once earlier visual prerequisites—matrices as transformations, determinants, and change of basis—are firmly in place.",
+   "technique": "Validates viewer frustration and reframes a famously intimidating topic as a simple synthesis of prerequisite visuals."
+  },
+  {
+   "start": "01:15",
+   "role": "intuition",
+   "summary": "Introduces a concrete 2D transformation and observes that while most vectors get knocked off the line of their span, two sets of vectors—those along the x-axis and those along the line y = -x—merely get stretched in place.",
+   "technique": "Shows the geometric phenomenon in a concrete example and lets the viewer observe the special property before naming any jargon."
+  },
+  {
+   "start": "03:12",
+   "role": "reveal",
+   "summary": "Names the vectors that stay on their span 'eigenvectors' and their scaling factors 'eigenvalues', noting that negative eigenvalues simply flip the vector along that same line.",
+   "technique": "Attaches formal terminology only after the visual meaning is completely established."
+  },
+  {
+   "start": "04:01",
+   "role": "payoff",
+   "summary": "Illustrates why this concept matters by considering a 3D rotation, where finding the eigenvector with an eigenvalue of 1 immediately reveals the axis of rotation without relying on an arbitrary coordinate grid.",
+   "technique": "Provides an immediate, physical 3D application to prove the concept's utility before asking the viewer to endure algebra."
+  },
+  {
+   "start": "05:09",
+   "role": "mechanism",
+   "summary": "Introduces the equation Av = λv and rewrites the scalar multiplication on the right side as a matrix multiplication using λ times the identity matrix, allowing both sides to be combined into (A - λI)v = 0.",
+   "technique": "Highlights the algebraic mismatch between matrix and scalar multiplication to motivate why the identity matrix is introduced."
+  },
+  {
+   "start": "07:06",
+   "role": "mechanism",
+   "summary": "Explains that a non-zero vector can only be sent to zero by (A - λI) if that modified transformation squishes space into a lower dimension, which happens precisely when its determinant is zero.",
+   "technique": "Bridges symbolic algebra back to geometry by invoking a previously learned visual rule about zero determinants."
+  },
+  {
+   "start": "07:35",
+   "role": "analogy",
+   "summary": "Visualizes λ as a continuous dial being turned until the transformation A - λI collapses 2D space onto a single line, then walks step-by-step back through the logic and pauses for the viewer to digest it.",
+   "technique": "Turns an abstract algebraic variable into an interactive physical slider, followed by an explicit consolidation recap."
+  },
+  {
+   "start": "09:28",
+   "role": "demonstration",
+   "summary": "Applies the determinant formula to the opening matrix example, showing how the resulting quadratic polynomial yields λ = 2 and λ = 3, and how plugging in λ = 2 recovers the (-1, 1) diagonal line seen at the beginning.",
+   "technique": "Closes the loop by proving that the newly derived symbolic machinery reproduces the exact visual observations from the first beat."
+  },
+  {
+   "start": "10:46",
+   "role": "complication",
+   "summary": "Tests three edge cases: a 90-degree rotation where every vector is knocked off its span (yielding imaginary roots), a shear with only a single line of eigenvectors, and uniform scaling where every vector in the plane shares one eigenvalue.",
+   "technique": "Stress-tests the definition against boundary cases to show how algebraic quirks directly reflect geometric realities."
+  },
+  {
+   "start": "13:03",
+   "role": "setup",
+   "summary": "Shows that when the basis vectors themselves are eigenvectors, the transformation matrix is diagonal, turning the nightmare of multiplying a matrix by itself 100 times into trivial exponentiation of the diagonal entries.",
+   "technique": "Contrasts a painful manual calculation with an effortless special case to make the viewer desire that special case."
+  },
+  {
+   "start": "14:42",
+   "role": "payoff",
+   "summary": "Demonstrates how to use asufficient set of eigenvectors as a new coordinate system—an eigenbasis—by sandwiching the original matrix between the eigenvector matrix and its inverse, converting it into an easy-to-compute diagonal matrix.",
+   "technique": "Synthesizes the current topic with the previous episode's change-of-basis concept to deliver the ultimate practical payoff."
+  },
+  {
+   "start": "16:29",
+   "role": "outro",
+   "summary": "Leaves an on-screen challenge puzzle for viewers to explore eigenbases on their own and teases the series finale on abstract vector spaces.",
+   "technique": "Hands active problem-solving over to the audience rather than ending on a passive summary."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why do students find eigenvectors so unintuitive if textbooks explain them fine, and what does the concept actually look like visually? (Planted at 00:19, paid off visually at 01:57–03:12 and algebraically at 09:10)",
+  "Why would anyone care about vectors that stay on their own span? (Planted at 03:46, paid off first with 3D rotation axes at 04:01 and ultimately with matrix diagonalization at 14:42)",
+  "Where does the strange formula det(A - λI) = 0 come from conceptually? (Planted at 05:09, paid off at 07:06–08:58)",
+  "How do you easily compute the 100th power of a non-diagonal matrix without doing a nightmare of arithmetic? (Planted at 14:09, paid off via eigenbasis change of coordinates at 15:55)"
+ ],
+ "analogies": [
+  {
+   "concept": "An eigenvector remaining on its span during a matrix transformation",
+   "analogy": "A 3D physical rotation spinning around a fixed axis of rotation",
+   "how_it_is_used": "Introduced right after the basic 2D definition to give a concrete, physical intuition of why finding an un-rotated line captures the essence of a transformation."
+  },
+  {
+   "concept": "Solving for the variable λ in det(A - λI) = 0",
+   "analogy": "Turning a physical knob to continuously tweak the diagonal entries of a matrix until the transformed grid squishes flat onto a line",
+   "how_it_is_used": "Used during the algebraic derivation to turn static polynomial root-finding into a dynamic, visual search for a 'sweet spot'."
+  }
+ ],
+ "misconceptions": [
+  "Eigenvectors and eigenvalues are inherently complicated or poorly explained by textbooks — refuted in the opening by arguing that the confusion actually stems from weak visual foundations in prior topics like determinants and linear transformations.",
+  "Only individual isolated vectors are eigenvectors — preempted during the first example by emphasizing that because of linearity, every vector along the entire line spanned by an eigenvector gets stretched by the same factor.",
+  "A single repeated eigenvalue means there is only a single line of eigenvectors — countered at 12:21 by contrasting a shear (one eigenvalue, one line of eigenvectors) with uniform scaling by 2 (one eigenvalue, but every vector in the entire plane is an eigenvector)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Concept before vocabulary",
+   "how": "Spends nearly two minutes examining vectors that stay on vs. get knocked off their span using a concrete matrix before finally saying 'As you might have guessed by now, these special vectors are called the eigenvectors.'"
+  },
+  {
+   "move": "Algebraic friction as motivation",
+   "how": "Points out that Av = λv is awkward because the left side is matrix-vector multiplication while the right is scalar-vector multiplication, making the introduction of the identity matrix I feel like a necessary tool rather than an arbitrary textbook trick."
+  },
+  {
+   "move": "Explicit cognitive breather",
+   "how": "After completing the dense logical chain linking Av = λv to space-squishing determinants, explicitly instructs the viewer to 'pause and ponder' and walks backward through the three steps of reasoning to ensure they stick."
+  },
+  {
+   "move": "Pain-then-relief contrast",
+   "how": "Challenges the viewer to imagine multiplying a non-diagonal matrix by itself 100 times ('Really, try it for a moment. It's a nightmare') right before introducing change-of-basis diagonalization as the effortless solution."
+  }
+ ],
+ "voice": {
+  "person": "Conversational first-person singular ('I') guiding a second-person viewer ('you'), blended with inclusive first-person plural ('let's') when working through derivations.",
+  "tone": "Warm, patient, demystifying, and intellectually curious.",
+  "sentence_style": "Medium-to-long conversational sentences with clear causal connectors ('meaning that', 'since', 'what this is saying is'), punctuated by short punchy asides and direct imperatives.",
+  "humor": "light — playful coined words ('eigenthings', 'eigenstuffs', 'squishification') and gentle understatement ('that's boring', 'reasonably enough').",
+  "signature_habits": [
+   "Referring to mathematical objects affectionately as 'this guy' or 'sneakier vector'",
+   "Explicitly inviting the viewer to 'pause and ponder' after dense conceptual leaps",
+   "Translating equations into plain English with phrases like 'what this expression is saying is...'",
+   "Validating the naturalness of mathematical naming ('called, reasonably enough, a diagonal matrix')"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly relies on on-screen animations of 2D grids warping, basis vectors moving to coordinates, spans rotating, and space collapsing onto a line, handed off via deictic cues like 'like the one shown here', 'notice what happens', and 'take a look at what happens if'.",
+ "numbers_and_evidence": "Uses small, concrete integer matrices—such as columns (3, 0) and (1, 2) or (2, 1) and (2, 3)—as running laboratory specimens, introducing symbolic formulas only after the numbers have been observed visually and then plugging the original numbers back into the formulas to verify they match.",
+ "ending": {
+  "type": "open_question",
+  "description": "Puts a challenge puzzle on screen for viewers to work through on their own using eigenbases, followed by a brief sign-off teasing the final episode of the series."
+ },
+ "transferable_lessons": [
+  "Diagnose prerequisite gaps in your hook: if a topic is famously confusing, tell the audience which foundational mental models they actually need rather than pretending the new topic is hard.",
+  "Demonstrate the special property on a concrete numerical example for a full minute before introducing the technical term for it.",
+  "When introducing an algebraic manipulation (like inserting an identity matrix), first point out the specific awkwardness in the current equation that makes the manipulation necessary.",
+  "Turn static equation-solving into a continuous physical action by asking the viewer to imagine 'turning a knob' on the unknown variable until a visual condition is met.",
+  "Reuse your opening introductory example when demonstrating the formal calculation later so the viewer sees the abstract algebra reproduce the exact answer they already intuited visually.",
+  "Build explicit 'pause and ponder' checkpoints into the script right after multi-step derivations, briefly summarizing the chain of logic in reverse."
+ ],
+ "weaknesses": [
+  "The change-of-basis sandwich formula (A⁻¹MA) around 15:00 is recapped very rapidly; viewers who haven't just watched the previous chapter may lose the thread of why the inverse goes on the left and how the coordinate translation works."
+ ],
+ "key_lines": [
+  "Most vectors are going to get knocked off their span",
+  "And that squishification corresponds to a zero determinant",
+  "Pause and ponder if you need to"
+ ]
+}

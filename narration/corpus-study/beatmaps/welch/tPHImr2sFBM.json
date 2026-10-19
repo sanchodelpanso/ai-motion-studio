@@ -1,0 +1,154 @@
+{
+ "id": "tPHImr2sFBM",
+ "channel": "welch",
+ "title": "Learning To See [Part 14: Better Heuristics]",
+ "premise": "A simple linear impurity heuristic fails to evaluate decision tree splits because weighted averages preserve linearity, meaning a useful impurity function must be mathematically concave so that splitting data actually reduces total impurity.",
+ "central_question": "Why did our reasonable-looking impurity metric give the exact same useless score for every possible split, and what kind of math function do we need instead?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator recalls a baffling result from the previous episode where a seemingly sensible node impurity formula produced identical, unhelpful scores across four different data splits, and sets out to diagnose the hidden mathematical flaw.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "It pits intuitive expectations against a broken empirical outcome, creating a diagnostic detective puzzle where the viewer wants to find the hidden bug in the math."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recaps the failure from the previous episode where a linear impurity function gave identical results across all four splits despite having sensible boundary conditions.",
+   "technique": "Validates the initial intuition before contrasting it with its practical failure, framing the video as a debugging session."
+  },
+  {
+   "start": "00:46",
+   "role": "setup",
+   "summary": "Defines formal notation for the positive fractions in the left, right, and parent nodes alongside the split ratio, then shows numerically that every split reduces to the exact same baseline impurity.",
+   "technique": "Translates a visual observation into symbolic variables so the problem can be manipulated algebraically."
+  },
+  {
+   "start": "02:02",
+   "role": "question",
+   "summary": "Poses the core mathematical mystery: why does the parent node's impurity always equal the weighted average of the child nodes' impurities?",
+   "technique": "Restates a numerical coincidence as a symbolic equation to investigate."
+  },
+  {
+   "start": "02:27",
+   "role": "mechanism",
+   "summary": "Uses a concrete split example to prove that the parent positive fraction is always the exact weighted average of the left and right positive fractions.",
+   "technique": "Starts with specific fractions from the toy dataset before generalizing into an algebraic identity."
+  },
+  {
+   "start": "03:49",
+   "role": "complication",
+   "summary": "Substitutes the newly discovered weighted-average identity into the impurity equation, turning the mystery into a question of why a function of a weighted average equals the weighted average of the functions.",
+   "technique": "Incremental substitution that narrows the culprit down to the properties of the function itself."
+  },
+  {
+   "start": "04:26",
+   "role": "aside",
+   "summary": "Briefly defines linear functions through their two defining rules: preserving addition and preserving scalar multiplication.",
+   "technique": "Just-in-time math refresher that equips the viewer with the exact theorem needed for the upcoming proof."
+  },
+  {
+   "start": "04:56",
+   "role": "reveal",
+   "summary": "Applies linearity properties to the equation to prove that any linear impurity heuristic will cause gains in one node to be perfectly canceled by losses in the other.",
+   "technique": "Closes the first mystery Loop by proving the failure wasn't a fluke of the dataset, but an inevitable consequence of linearity."
+  },
+  {
+   "start": "05:45",
+   "role": "question",
+   "summary": "Pivots from diagnosing the failure to designing a solution, asking what specific mathematical inequality a nonlinear function must satisfy for impurity to decrease after a split.",
+   "technique": "Turns the broken equality into a desired strict inequality to guide the search for a new function shape."
+  },
+  {
+   "start": "06:48",
+   "role": "demonstration",
+   "summary": "Plots the horizontal axis of the inequality first, showing how varying the split ratio slides the parent fraction linearly between the left and right node fractions.",
+   "technique": "Deconstructs a complex two-dimensional inequality by animating one axis at a time as a sliding balance controlled by a single parameter."
+  },
+  {
+   "start": "08:04",
+   "role": "demonstration",
+   "summary": "Plots two arbitrary impurity values on the vertical axis and shows that as the split ratio varies, the post-split weighted average traces a straight chord connecting those two points.",
+   "technique": "Explicitly rewards the viewer's patience ('here's where all our tedious variable manipulation gets interesting') by linking the horizontal and vertical movements through their shared parameter."
+  },
+  {
+   "start": "10:00",
+   "role": "payoff",
+   "summary": "Shows geometrically that for pre-split impurity to exceed post-split impurity across all split ratios, the function curve must arch above the straight chord connecting any two points—meaning it must be concave.",
+   "technique": "Derives the formal mathematical definition of concavity visually before ever naming the term."
+  },
+  {
+   "start": "11:31",
+   "role": "outro",
+   "summary": "Names the derived property as the textbook definition of a concave function and teases the next episode, where specific concave functions from statistics and machine learning will be compared.",
+   "technique": "Resolves the episode's central puzzle while opening a forward curiosity gap for the next installment in the series."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why did all four splits in the previous episode yield the exact same impurity score of 2/5? (Paid off at 04:56 when linearity is shown to cancel out left and right node changes)",
+  "Why does the parent fraction P0 relate so rigidly to the child fractions PL and PR? (Paid off at 03:31 by showing P0 is always the alpha-weighted average of PL and PR)",
+  "What specific shape must a nonlinear function have so that splitting always reduces impurity? (Paid off at 11:00 when the curve arching above the secant chord is revealed to be a concave function)",
+  "Which specific concave functions did machine learning and statistics researchers actually choose? (Planted at 12:05 and left open as a cliffhanger for Part 15)"
+ ],
+ "analogies": [
+  {
+   "concept": "Weighted average controlled by parameter alpha",
+   "analogy": "A physical slider or balance point moving along a line segment between two extremes in proportion to alpha",
+   "how_it_is_used": "Introduced during the geometric derivation to turn abstract algebraic weights (alpha and 1-alpha) into spatial positions along both the horizontal input axis and the diagonal secant line."
+  }
+ ],
+ "misconceptions": [
+  "A piecewise linear triangle function that hits 0 at pure nodes and peaks at 1/2 for a 50/50 mix is a sufficient heuristic for decision tree splitting — confronted by proving algebraically that its linear slopes cause weighted averages before and after any split (that doesn't flip majority classes) to be identical."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Concrete-to-symbolic bridging",
+   "how": "Computes a specific numerical product (3/5 times 2/3 equals 2/5) on the toy split first, then immediately rewrites the exact same relationship using abstract variables (alpha times PL)."
+  },
+  {
+   "move": "Equality-to-inequality pivot",
+   "how": "Takes the exact equation that caused the heuristic to fail (pre-split equals post-split) and swaps the equals sign for a greater-than sign to define the exact specification for a working heuristic."
+  },
+  {
+   "move": "Concept-first, jargon-last",
+   "how": "Guides the viewer to visually draw a downward-curving arch above a straight chord to satisfy the splitting goal, and only introduces the mathematical term 'concave function' and Jensen's inequality at the very end."
+  },
+  {
+   "move": "Empathetic meta-signposting",
+   "how": "Acknowledges when the algebra feels dry ('here's where all our tedious variable manipulation gets interesting') right before delivering the visual payoff."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'let's', 'our') throughout, treating the viewer as a collaborator in a lab investigation.",
+  "tone": "Patient, analytical, curious, and encouraging.",
+  "sentence_style": "Medium-length declarative step-by-step explanations punctuated by clusters of short diagnostic questions at every transition point.",
+  "humor": "Light, dry understatement (calling a mathematical invariance 'some fundamental and annoying way' or an unhelpful result 'unremarkable').",
+  "signature_habits": [
+   "Opening new sections with 'To get to the bottom of this, let's...'",
+   "Stacking two or three rapid-fire questions in a row to frame the next step of the derivation",
+   "Explicitly naming variables out loud with their subscripts ('P sub L', 'P sub R', 'P sub 0') to keep audio locked to on-screen notation"
+  ]
+ },
+ "visual_dependence": "High; the narration relies heavily on synchronized 2D graphing animations—particularly from 06:48 to 11:30, where the speaker uses deictic phrases like 'on our plot', 'a curve like this', and 'notice that' while sliding alpha between 0 and 1 to trace out a chord and an overarching curve.",
+ "numbers_and_evidence": "Uses small, exact fractions (3/5, 2/3, 2/5, 1/2) drawn from a 5-item toy dataset to ground every algebraic identity before generalizing to continuous variables.",
+ "ending": {
+  "type": "open_question",
+  "description": "Celebrates finding concavity as the final piece of the mathematical puzzle, then teases that statistics and machine learning researchers chose different concave functions, setting up the next video to compare them and build the tree."
+ },
+ "transferable_lessons": [
+  "Start with a naive, intuitive solution that fails, and use the exact math of why it failed to derive the requirements for the solution that works.",
+  "Calculate a relationship using small, concrete fractions first, then immediately map those exact numbers onto your algebraic variables before proving a general rule.",
+  "When explaining a multi-variable inequality, animate one side of the inequality on a graph as a single sliding parameter before introducing the other side.",
+  "Acknowledge when algebraic setup is getting tedious right before you reveal the geometric shortcut that makes the math pay off.",
+  "Force the viewer to visually construct the shape of a mathematical property on a graph before you give them its formal textbook name."
+ ],
+ "weaknesses": [
+  "Saying subscript notation aloud ('P sub L', 'P sub R', 'I of P sub L') dozens of times between 07:00 and 11:00 creates dense, repetitive audio that is nearly impossible to follow without staring closely at the screen.",
+  "The condition 'as long as our majority classes don't flip in any of our nodes' is dropped in a single clause at 05:22 without explaining what happens when a split does cross the peak of the triangle function."
+ ],
+ "key_lines": [
+  "According to our impurity heristics, our splits have gained us nothing.",
+  "Here's where all our tedious variable manipulation gets interesting.",
+  "So the impurity function we've been searching for must curve downward."
+ ]
+}

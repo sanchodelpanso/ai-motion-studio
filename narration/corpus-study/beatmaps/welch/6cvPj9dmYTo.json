@@ -1,0 +1,138 @@
+{
+ "id": "6cvPj9dmYTo",
+ "channel": "welch",
+ "title": "Learning to See [Part 10: World Domination]",
+ "premise": "Gradually increasing model complexity from one to three pixels enables an algorithm to autonomously discover meaningful computer vision features like edge detectors that generalize well, until combinatorial explosion suddenly makes brute-force search computationally intractable at four pixels.",
+ "central_question": "What happens when we let our finger-finding algorithm use more than one pixel to make its rules, and will those rules actually learn real patterns that generalize?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator briefly recaps the previous episode's high-bias, single-pixel baseline and immediately proposes stepping up the model's variance by searching for two-pixel classification rules.",
+  "seconds_to_central_question": 19,
+  "why_it_works": "It leverages episodic momentum from an ongoing series, immediately framing the next logical experiment as an actionable test with a measurable outcome."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recaps the single-pixel baseline from the previous episode and proposes increasing model variance by testing rules that use two pixels.",
+   "technique": "Episodic bridge that frames the video as the next step in a controlled experiment."
+  },
+  {
+   "start": "00:26",
+   "role": "mechanism",
+   "summary": "Calculates the exact size of the search space for two-pixel rules using combinatorics and binary state combinations, arriving at 12,960 rules.",
+   "technique": "Walks through the math step-by-step before running the code so the scale of the search feels concrete."
+  },
+  {
+   "start": "01:08",
+   "role": "reveal",
+   "summary": "Runs the search via nested Python loops and announces the winning two-pixel rule based on training set error.",
+   "technique": "Game-show-style reveal of a specific rule number followed immediately by pausing to ask what it actually means."
+  },
+  {
+   "start": "01:28",
+   "role": "question",
+   "summary": "Pauses before evaluating test performance to ask whether the winning rule has learned a real, interpretable pattern.",
+   "technique": "Deliberately delays the final scorecard to build intuition about how the model works under the hood."
+  },
+  {
+   "start": "01:49",
+   "role": "setup",
+   "summary": "Recalls the four classification outcomes from an earlier episode (true/false positives and negatives) and assigns colors to map them onto the training images.",
+   "technique": "Callback to earlier foundational concepts to upgrade a basic visualization into a diagnostic tool."
+  },
+  {
+   "start": "02:27",
+   "role": "intuition",
+   "summary": "Displays only the true positives first, revealing that the two-pixel rule has autonomously discovered a left-edge detector.",
+   "technique": "Isolates one layer of data on the visual plot so the spatial pattern jumps out to the viewer before naming the formal concept."
+  },
+  {
+   "start": "03:11",
+   "role": "complication",
+   "summary": "Predicts where a left-edge detector will fail, then overlays false positives (left edges of palms) and false negatives (right edges of fingers) onto the image.",
+   "technique": "Prompts the viewer to predict the failure mode from first principles before confirming it visually."
+  },
+  {
+   "start": "03:54",
+   "role": "payoff",
+   "summary": "Tests the two-pixel rule on unseen test data, confirming that performance holds up and that balancing bias and variance yielded a generalizable pattern.",
+   "technique": "Zooms out from a single rule's test score to validate the overarching machine learning methodology."
+  },
+  {
+   "start": "04:41",
+   "role": "demonstration",
+   "summary": "Scales the strategy to three-pixel rules, noting the jump to 682,000 combinations, and reveals that the winning rule combines two vertical edge detectors to beat the target accuracy.",
+   "technique": "Accelerates through the established loop (count, search, interpret, test) to build a sense of effortless momentum and triumph."
+  },
+  {
+   "start": "06:06",
+   "role": "complication",
+   "summary": "Pushes further to four-pixel rules with messy nested loops, only to watch the program grind to a halt at 1% completion after 37 seconds, ending on a cliffhanger.",
+   "technique": "Sets up overconfident momentum ('world domination') and crashes it into a real-time execution bottleneck to hook the viewer for the next episode."
+  }
+ ],
+ "curiosity_gaps": [
+  "Will increasing the rule complexity from one pixel to two pixels improve performance? (Planted at 00:19, paid off at 04:01)",
+  "What real-world visual pattern is rule #478 actually detecting with pixels X1 and X40? (Planted at 01:28, paid off at 02:35)",
+  "Where will a simple left-edge detector fail on hand images? (Planted at 03:11, paid off at 03:27)",
+  "Will the two-pixel rule generalize to unseen test data or overfit? (Planted at 03:54, paid off at 04:01)",
+  "Why is the four-pixel search suddenly taking so long compared to one, two, and three pixels? (Planted at 06:34, left unresolved as a cliffhanger for Part 11)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "That a low training error automatically means the model is good: countered by stopping to visually inspect what spatial pattern the rule actually learned and where its false positives and false negatives cluster.",
+  "That if scaling from 1 to 2 to 3 pixels works smoothly, scaling to 4 pixels will be equally trivial: confronted viscerally by letting the viewer watch the progress bar stall at 1%."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Predict-then-reveal visualization",
+   "how": "Before turning on the false-positive layer on the hand image, the narrator asks where a left-edge detector should misfire, letting the viewer deduce that the left side of the palm will trigger false alarms before showing the colored pixels."
+  },
+  {
+   "move": "Layered visual unpacking",
+   "how": "Instead of showing all four confusion-matrix outcomes on the image at once, the narrator turns on true positives first, interprets them, then adds false positives, and finally false negatives."
+  },
+  {
+   "move": "Hubris-to-cliffhanger pivot",
+   "how": "Uses playful hyperbole about conquering the world with machine learning right after the three-pixel success to make the sudden computational wall at four pixels feel comedic and dramatic."
+  },
+  {
+   "move": "Emergent concept naming",
+   "how": "Shows the two-pixel rule (0 on top-left, 1 in center) lighting up the left sides of fingers first, and only then introduces the formal computer vision term 'edge detector'."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we', 'let's', 'our') throughout, treating the viewer as a collaborator running the code alongside the narrator.",
+  "tone": "Methodical, curious, conversational, and lightly self-deprecating.",
+  "sentence_style": "Clear, medium-length declarative sentences interspersed with guiding questions ('does it make any sense?', 'where will our algorithm predict fingers?') and live commentary fragments at the end.",
+  "humor": "Light, self-aware geek humor—joking about messy nested loops, 'world domination' after a 3-pixel rule works, and mock-surprise when the 4-pixel code stalls.",
+  "signature_habits": [
+   "Opening procedural steps with collaborative imperatives ('let's search', 'let's first color in', 'let's crank up')",
+   "Using mild conversational intensifiers ('way the heck back', 'what the heck', 'so freaking slow')",
+   "Explicitly counting combinations before executing a search to ground the computational work",
+   "Announcing winning rules by their exact index number as if calling out a raffle winner"
+  ]
+ },
+ "visual_dependence": "high; the explanation relies heavily on showing 9x9 pixel grids with indexed positions (X1, X9, X40, X53), color-coded confusion matrix overlays mapped onto photographs of hands, performance tables, and a live progress bar stalling at the end, Cued by phrases like 'notice where our correct detections are' and 'if we add our 345 false positives to our plot'.",
+ "numbers_and_evidence": "Exact combinatorics and empirical counts are woven directly into the narrative arc: 81 pixels, 81 choose 2 (3,240 pairs), 12,960 two-pixel rules, rule #478, 362 true positives, 345 false positives, 133 false negatives, 682,000 three-pixel rules, rule #28,858, 65% precision/recall benchmark, and 1% completion after 37 seconds.",
+ "ending": {
+  "type": "open_question",
+  "description": "The narrator runs the four-pixel search, watches it stall at 1% after 37 seconds in confusion, and signs off by promising to figure out why it is so slow in the next episode."
+ },
+ "transferable_lessons": [
+  "Unpack multi-class visual data one layer at a time—show where a model succeeds first, build the intuition for why, and ask the audience to predict where it will fail before revealing the error layer.",
+  "Introduce formal domain terminology (like 'edge detector') as a reward after the viewer has already seen the raw mechanism emerge from a concrete example.",
+  "Quantify the search space at each step of an iterative process (e.g., 12,960 vs. 682,000) so the audience subconsciously feels the exponential growth before it breaks the system.",
+  "Use false confidence and celebratory momentum right before introducing a major technical bottleneck so the failure lands as a dramatic twist rather than a dry caveat.",
+  "Pause between obtaining a model's output and checking its test score to ask whether the internal rule makes intuitive physical sense."
+ ],
+ "weaknesses": [
+  "Referring to pixel locations by raw flat-array indices (X1, X9, X40, X53) in the spoken track requires the viewer to look closely at the 9x9 grid graphic to understand their spatial geometry.",
+  "Because it is Part 10 of a series, terms like bias, variance, precision, and recall are used without brief inline refreshers, making it less self-contained for a newcomer."
+ ],
+ "key_lines": [
+  "now before we test our rule does it make any sense",
+  "wait what the heck 1% done after running for 37 seconds"
+ ]
+}

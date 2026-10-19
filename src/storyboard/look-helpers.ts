@@ -44,23 +44,83 @@ export function topFunctions(code: string): CodeFunction[] {
   return out;
 }
 
+/** A helper this short goes in whole either way: its body costs about what its stub would. */
+const STUB_ABOVE = 400;
+
+/**
+ * The style as one scene's revision needs it: every helper the scene's code calls, those they call in turn and any
+ * `also` names (a note, another scene's code) in full; every other helper as its signature and its comments only,
+ * so the scene can still call it by its options. The scene runs on the whole style: this is only what it is shown.
+ */
+export function styleForScene(style: string, code: string, also = ''): string {
+  const fns = topFunctions(style), text = (f: CodeFunction) => style.slice(f.start, f.end);
+  const kept = new Set<string>();
+  const queue = fns.filter(f => callsHelper(code, f.name) || new RegExp(`\\b${f.name}\\b`).test(also)).map(f => f.name);
+  while (queue.length) {
+    const name = queue.pop()!;
+    if (kept.has(name)) continue;
+    kept.add(name);
+    const body = text(fns.find(f => f.name === name)!);
+    for (const f of fns) if (!kept.has(f.name) && callsHelper(body, f.name)) queue.push(f.name);
+  }
+  let out = '', at = 0;
+  for (const f of fns) {
+    const whole = text(f);
+    if (kept.has(f.name) || whole.length < STUB_ABOVE) continue;
+    const brace = whole.indexOf('{', closing(whole, whole.indexOf('(')));
+    out += `${style.slice(at, f.start)}${whole.slice(0, brace + 1)} /* body left out: this scene does not call it */ }`;
+    at = f.end;
+  }
+  return out + style.slice(at);
+}
+
 const camel = (s: string) => s.toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+(.)/g, (_, c: string) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, '');
-const words = (s: string) => s.toLowerCase().replace(/^the\s+/, '').split(/[^a-z0-9]+/).filter(w => w.length > 2);
+const words = (s: string) => s.toLowerCase().replace(/^the\s+/, '').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !FILLER.has(w));
+/** Words in a thing's name that no helper is named after ("Your own hardware" → ownHardware). */
+const FILLER = new Set(['the', 'your', 'our', 'its', 'their', 'and', 'with']);
 
 /**
  * The style's helper that draws a thing: the function named after it ("model-card" → modelCard), or else the one
- * function whose name holds every word of its id or its name ("training-run" → trainingCost holds "training").
+ * function whose name holds every word of its id or its name ("training-run" → trainingCost holds "training"), or
+ * else the one its "// Depicts:" line names first ("Model as The engine: …" → engineCard).
  */
 export function helperOf(style: string, thing: Pick<Entity, 'id' | 'name'>): string | undefined {
-  const names = topFunctions(style).map(f => f.name);
-  for (const exact of [camel(thing.id), camel(thing.name)]) if (names.includes(exact)) return exact;
+  const fns = topFunctions(style), names = fns.map(f => f.name);
+  // A plural thing ("AI chips") is drawn one at a time by its singular helper (aiChip): its name first, as an id
+  // ("chips" → chip) can be another helper's word.
+  const exact = [camel(thing.id), camel(thing.name)];
+  for (const name of [...exact, ...exact.reverse().map(n => n.replace(/s$/, ''))]) if (names.includes(name)) return name;
+  // Helpers that draw at a place, (c, x, y…): a name holding the words that is not one (appear) is passed over.
+  const draws = names.filter((n, i) => /^function\s+[\w$]+\s*\(\s*\w+\s*,\s*x\s*,\s*y\b/.test(style.slice(fns[i].start, fns[i].end)));
+  // A "// Depicts:" line that names the helpers it is drawn with ("— webPage(), citeBadge()", "(idxChip)"): its first.
+  const depicts = [...style.matchAll(/^\/\/\s*Depicts:\s*(.+?)\s+as\s+(.+)$/gm)].find(m => m[1].trim().toLowerCase() === thing.name.trim().toLowerCase())?.[2];
+  const named = depicts && [...depicts.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)\(|\(([A-Za-z_$][\w$]*)\)/g)].map(m => m[1] ?? m[2]).find(n => names.includes(n));
+  const parts = (n: string) => n.split(/(?=[A-Z])/).map(w => singular(w.toLowerCase()));
   for (const ws of [words(thing.id), words(thing.name)]) {
     if (!ws.length) continue;
     const hits = names.filter(n => ws.every(w => n.toLowerCase().includes(w)));
     if (hits.length === 1) return hits[0];
   }
-  return undefined;
+  if (named) return named;
+  // Else the helper with the most of its words as whole parts of its name ("Nvidia market value" → nvidiaCard), not as
+  // letters inside one ("app" in appear, mapPlate); of several, a drawing helper, and of several of those, see below.
+  const said = [...new Set([...words(thing.id), ...words(thing.name)].map(singular))].filter(w => !GENERIC.has(w));
+  const overlap = (n: string) => said.filter(w => parts(n).includes(w)).length;
+  const most = Math.max(0, ...names.map(overlap)), top = most ? names.filter(n => overlap(n) === most) : [], drawn = top.filter(n => draws.includes(n));
+  if (top.length === 1) return top[0];
+  if (drawn.length === 1) return drawn[0];
+  const pool = drawn.length ? drawn : top;
+  // Still several, or none: the one whose word comes first in what the look depicts it as, its head noun ("A solid
+  // sage block…" → weightsBlock over weightsStack). Among all helpers, only a telling word near the start counts.
+  if (!depicts) return undefined;
+  const narrowed = pool.length > 0, lead = words(depicts.split(/[:.;,]/)[0]).map(singular).filter(w => narrowed || !GENERIC.has(w)).slice(0, narrowed ? undefined : 4);
+  const at = (n: string) => Math.min(...parts(n).map(w => lead.indexOf(w)).filter(i => i >= 0));
+  const ranked = (narrowed ? pool : draws).map(n => ({ n, i: at(n) })).filter(r => Number.isFinite(r.i)).sort((a, b) => a.i - b.i);
+  return ranked.length && (ranked.length === 1 || ranked[0].i < ranked[1].i) ? ranked[0].n : undefined;
 }
+const singular = (w: string) => w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+/** Words most depictions share: alone they say nothing about which thing a helper draws. */
+const GENERIC = new Set(['card', 'block', 'box', 'stack', 'icon', 'glyph', 'pill', 'row', 'shape', 'thing', 'item', 'small', 'big', 'white', 'solid', 'flat', 'rounded', 'round', 'thin', 'fine', 'ink', 'grey', 'gray', 'black', 'one', 'two', 'three', 'tag', 'line', 'label', 'frame', 'panel']);
 
 const callOf = (name: string) => new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}\\s*\\(`, 'g');
 /** Whether code calls a helper (its own declaration of one by that name is not a call). */

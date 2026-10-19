@@ -1,0 +1,1156 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.200 --> 00:00:03.720
+This is a tiny piece of metal&nbsp;
+just three millimeters across.
+
+00:00:03.720 --> 00:00:07.200
+And here's what happens if&nbsp;
+you just keep zooming in:
+
+00:00:07.200 --> 00:00:09.920
+1,000 times,
+
+00:00:09.920 --> 00:00:12.160
+100,000 times,
+
+00:00:12.160 --> 00:00:14.480
+50 million times.
+
+00:00:14.480 --> 00:00:18.520
+Each of these blobs is an actual atom.
+
+00:00:18.520 --> 00:00:20.640
+I saw this the other day at&nbsp;
+the University of Sydney,
+
+00:00:20.640 --> 00:00:24.680
+and it kind of blew my mind&nbsp;
+because up until just 30 years ago,&nbsp;&nbsp;
+
+00:00:24.680 --> 00:00:29.240
+directly seeing atoms like this&nbsp;
+was thought to be impossible.
+
+00:00:29.240 --> 00:00:34.960
+The rooms that you're going to see here are&nbsp;
+perhaps the most shielded rooms on campus,
+
+00:00:34.960 --> 00:00:37.480
+or even in the whole of Sydney, I would say.
+
+00:00:37.480 --> 00:00:40.000
+And perhaps also the most expensive.
+
+00:00:40.000 --> 00:00:41.920
+That's wild.
+
+00:00:41.920 --> 00:00:45.600
+So why is it so hard to see atoms?
+
+00:00:45.600 --> 00:00:48.200
+Well, you can't actually see&nbsp;
+atoms with visible light.
+
+00:00:48.200 --> 00:00:52.560
+That's because while light has wavelengths&nbsp;
+between 380 and 750 nanometers,
+
+00:00:52.560 --> 00:00:57.880
+an atom is still over 3000 times&nbsp;
+smaller, just 0.1 nanometers.
+
+00:00:57.880 --> 00:01:00.920
+And if the wavelength of light is much&nbsp;
+bigger than the thing you're trying to see,
+
+00:01:00.920 --> 00:01:06.360
+the light will just diffract or bend&nbsp;
+around it so you won't be able to see it.
+
+00:01:06.360 --> 00:01:11.440
+So if you want to see atoms, you need&nbsp;
+something with a much, much smaller wavelength.
+
+00:01:11.440 --> 00:01:14.920
+The best candidate isn't even light.
+
+00:01:14.920 --> 00:01:17.760
+It's electrons.
+
+00:01:17.760 --> 00:01:24.440
+In 1924, a French physicist named Louis de Broglie&nbsp;
+worked out that everything was sort of wavelike.
+
+00:01:24.440 --> 00:01:26.440
+Not just light, but matter too.
+
+00:01:26.440 --> 00:01:30.400
+Atoms, molecules, even you&nbsp;
+yourself have a wavelength.
+
+00:01:30.400 --> 00:01:33.280
+And the formula for this&nbsp;
+wavelength is Planck's constant,&nbsp;&nbsp;
+
+00:01:33.280 --> 00:01:37.960
+divided by the object's momentum,&nbsp;
+that is, mass times velocity.
+
+00:01:37.960 --> 00:01:39.320
+So here what you actually see,&nbsp;&nbsp;
+
+00:01:39.320 --> 00:01:44.160
+that's the column of the microscope where&nbsp;
+we accelerate the 300 kV electrons down.
+
+00:01:44.160 --> 00:01:46.560
+300 kilovolts, these electrons?
+
+00:01:46.560 --> 00:01:48.560
+So they are relativistic particles.
+
+00:01:49.462 --> 00:01:51.615
+How fast are they moving?&nbsp;
+99% of the speed of light?
+
+00:01:51.615 --> 00:01:54.555
+Around 80.
+80% the speed of light?
+
+00:01:54.555 --> 00:01:56.360
+Yeah.
+So what would be their wavelength?
+
+00:01:56.360 --> 00:01:59.240
+The wavelength is the Planck&nbsp;
+constant over the momentum, right?
+
+00:01:59.240 --> 00:02:04.280
+So if we calculate that, we come to&nbsp;
+around between 2 to 3 picometers.
+
+00:02:04.280 --> 00:02:05.360
+Whoa!
+
+00:02:05.360 --> 00:02:08.080
+That's over 100,000 times&nbsp;
+smaller than visible light.
+
+00:02:08.080 --> 00:02:13.640
+So theoretically, you get&nbsp;
+100,000 times more resolution.
+
+00:02:13.640 --> 00:02:17.320
+Shortly after de Broglie's discovery, a&nbsp;
+group of scientists in Germany started&nbsp;&nbsp;
+
+00:02:17.320 --> 00:02:21.600
+working on a microscope that would&nbsp;
+use these high-speed electrons.
+
+00:02:21.600 --> 00:02:25.840
+The only problem is you can't&nbsp;
+bend electrons using glass lenses.
+
+00:02:25.840 --> 00:02:28.720
+So how do you focus them?
+
+00:02:28.720 --> 00:02:33.880
+Hans Busch, a German physicist, suggested that&nbsp;
+an electromagnetic lens might do the trick.
+
+00:02:33.880 --> 00:02:38.920
+He published his results in 1926,&nbsp;
+but never actually built one.
+
+00:02:38.920 --> 00:02:46.120
+Fortunately, a copy of his paper fell into the&nbsp;
+hands of an eager young PhD student, Ernst Ruska.
+
+00:02:46.120 --> 00:02:48.320
+Ruska built his first prototype by coiling up&nbsp;&nbsp;
+
+00:02:48.320 --> 00:02:53.040
+some wire and surrounding it with iron —&nbsp;
+taking care to leave a gap in the middle.
+
+00:02:53.040 --> 00:02:55.160
+Then, when he passed a current through the coil,&nbsp;&nbsp;
+
+00:02:55.160 --> 00:02:59.600
+it induced a donut-shaped magnetic field&nbsp;
+through the metal and across this gap.
+
+00:02:59.600 --> 00:03:02.400
+This was his lens.
+
+00:03:02.400 --> 00:03:06.040
+To test it, Ruska first boiled&nbsp;
+electrons off a tungsten filament,&nbsp;&nbsp;
+
+00:03:06.040 --> 00:03:09.640
+the same kind of filament you'd&nbsp;
+find in an incandescent light bulb.
+
+00:03:09.640 --> 00:03:11.640
+He accelerated these free electrons through a&nbsp;&nbsp;
+
+00:03:11.640 --> 00:03:15.920
+positively charged anode down&nbsp;
+to his electromagnetic lens.
+
+00:03:15.920 --> 00:03:20.080
+As an electron approaches the lens, the&nbsp;
+magnetic field exerts a force on it.
+
+00:03:20.080 --> 00:03:24.760
+So if an electron is traveling in the y direction&nbsp;
+and the magnetic fields are in the x direction,
+
+00:03:24.760 --> 00:03:28.840
+this force, called the Lorentz&nbsp;
+force, pushes it in the z direction.
+
+00:03:28.840 --> 00:03:34.080
+But as the electron moves this way, it encounters&nbsp;
+other magnetic field lines along the donut shape,
+
+00:03:34.080 --> 00:03:37.240
+which constantly point its motion in a circle.
+
+00:03:37.240 --> 00:03:40.560
+But then this circular motion means&nbsp;
+the Lorentz force starts pushing the&nbsp;&nbsp;
+
+00:03:40.560 --> 00:03:45.440
+electron inwards as well, spiraling&nbsp;
+it into the center of the lens.
+
+00:03:45.440 --> 00:03:48.480
+Now, if you trace the path of&nbsp;
+the whole beam of electrons,&nbsp;&nbsp;
+
+00:03:48.480 --> 00:03:54.880
+you'll see they all get steered&nbsp;
+into the center, focusing the beam.
+
+00:03:54.880 --> 00:03:59.840
+By 1931, Ruska and his colleague,
+Max Knoll, used this kind of design&nbsp;&nbsp;
+
+00:03:59.840 --> 00:04:02.680
+to build the first working electron microscope.
+
+00:04:02.680 --> 00:04:10.640
+It was pretty basic, made of brass&nbsp;
+roughly bolted together, but it worked.
+
+00:04:10.640 --> 00:04:12.960
+The image itself was created once the focused&nbsp;&nbsp;
+
+00:04:12.960 --> 00:04:15.880
+electron beam hit a sample&nbsp;
+sitting at the focal point.
+
+00:04:15.880 --> 00:04:20.320
+The sample needed to be incredibly&nbsp;
+thin, only around 100 nanometers thick.
+
+00:04:20.320 --> 00:04:23.120
+More electrons would make it through&nbsp;
+the thinner parts of the sample than&nbsp;&nbsp;
+
+00:04:23.120 --> 00:04:27.160
+the thicker parts, creating an&nbsp;
+electron imprint of the sample.
+
+00:04:27.160 --> 00:04:29.880
+Then a second electromagnetic lens magnified this&nbsp;&nbsp;
+
+00:04:29.880 --> 00:04:34.400
+imprint down onto a fluorescent&nbsp;
+detector, producing the final image.
+
+00:04:34.400 --> 00:04:39.800
+This was known as a transmission&nbsp;
+electron microscope or TEM.
+
+00:04:39.800 --> 00:04:43.080
+Now, early versions of the&nbsp;
+microscope barely magnified at all.
+
+00:04:43.080 --> 00:04:46.680
+In fact, it wasn't even better&nbsp;
+than an optical microscope.
+
+00:04:46.680 --> 00:04:50.000
+But Ruska was determined.
+
+00:04:50.000 --> 00:04:52.320
+Over the next few years, he experimented with&nbsp;&nbsp;
+
+00:04:52.320 --> 00:04:56.800
+adding more lenses onto the microscope&nbsp;
+to create bigger and bigger images.
+
+00:04:56.800 --> 00:05:02.840
+By the mid-1930s, Ruska had gotten the&nbsp;
+TEM way past 10,000 times magnification.
+
+00:05:02.840 --> 00:05:05.960
+It could produce close-ups of insects, bacteria,&nbsp;&nbsp;
+
+00:05:05.960 --> 00:05:11.840
+and even viruses at a level far&nbsp;
+surpassing the optical microscope.
+
+00:05:11.840 --> 00:05:16.851
+But right as Ruska's TEM was taking&nbsp;
+off, a German physicist named Otto Scherzer&nbsp;&nbsp;
+
+00:05:16.851 --> 00:05:23.360
+published a paper claiming that the&nbsp;
+microscope was about to hit a brick wall.
+
+00:05:23.360 --> 00:05:29.640
+There was a flaw in the electromagnetic lens,&nbsp;
+he wrote, that was completely unavoidable.
+
+00:05:30.760 --> 00:05:33.520
+For an electron to make it&nbsp;
+to the focus of the lens,&nbsp;&nbsp;
+
+00:05:33.520 --> 00:05:36.400
+it needs to be deflected by a specific amount.
+
+00:05:36.400 --> 00:05:42.240
+If you simplify its trajectory, you can define&nbsp;
+that ideal deflection with this angle theta.
+
+00:05:42.240 --> 00:05:44.360
+This angle depends on the horizontal distance&nbsp;&nbsp;
+
+00:05:44.360 --> 00:05:49.531
+of the electron from the optical&nbsp;
+axis, and how far down the axis the focus is,
+
+00:05:49.531 --> 00:05:51.091
+also known as the focal&nbsp;
+length.
+
+00:05:51.091 --> 00:05:54.800
+The shorter the focal length, the stronger the magnification.
+
+00:05:54.800 --> 00:05:58.440
+If you graph this angle as a function&nbsp;
+of distance to the optical axis,&nbsp;&nbsp;
+
+00:05:58.440 --> 00:06:01.920
+you'll see that it can be approximated as linear.
+
+00:06:01.920 --> 00:06:05.400
+The problem is that the magnetic&nbsp;
+field doesn't scale linearly.
+
+00:06:05.400 --> 00:06:08.600
+It's much stronger near the edges of the magnet.
+
+00:06:08.600 --> 00:06:12.040
+So if you plot the curve for the&nbsp;
+actual deflection of the electrons,&nbsp;&nbsp;
+
+00:06:12.040 --> 00:06:16.040
+you'll see that the magnetic field&nbsp;
+overdeflects the electrons further out.
+
+00:06:16.040 --> 00:06:17.920
+Their angles are bigger than they should be,&nbsp;&nbsp;
+
+00:06:17.920 --> 00:06:21.000
+so they end up focusing&nbsp;
+before the rays in the middle.
+
+00:06:21.000 --> 00:06:23.880
+And as a result, the focus is spread across the&nbsp;&nbsp;
+
+00:06:23.880 --> 00:06:28.000
+optical axis instead of being&nbsp;
+contained in a single point.
+
+00:06:28.000 --> 00:06:33.760
+The blur starts out around the edges of the image,&nbsp;
+but it gets worse the higher the magnification.
+
+00:06:33.760 --> 00:06:40.480
+This is called spherical aberration, and it&nbsp;
+distorts every radially symmetric magnetic lens.
+
+00:06:40.480 --> 00:06:44.040
+In fact, it doesn't just affect magnetic lenses.
+
+00:06:44.040 --> 00:06:50.960
+Every spherical lens, from a camera to a telescope&nbsp;
+to a magnifying glass also suffers from it.
+
+00:06:50.960 --> 00:06:55.800
+But there is a surprisingly simple way to&nbsp;
+minimize spherical aberration. Just add&nbsp;&nbsp;
+
+00:06:55.800 --> 00:06:59.840
+a second lens, one that diverges&nbsp;
+light instead of converging it.
+
+00:07:00.720 --> 00:07:04.240
+Now, a diverging lens also&nbsp;
+suffers from spherical aberration.
+
+00:07:04.240 --> 00:07:09.120
+But if it has the same amount of aberration&nbsp;
+as your converging lens just in reverse,
+
+00:07:09.120 --> 00:07:12.960
+you can stack the two to essentially&nbsp;
+cancel out their effects.
+
+00:07:12.960 --> 00:07:16.320
+And that removes the aberrations almost entirely.
+
+00:07:16.320 --> 00:07:18.640
+Almost all modern lens systems in cameras&nbsp;&nbsp;
+
+00:07:18.640 --> 00:07:22.680
+and microscopes use some sort&nbsp;
+of correcting divergent lens.
+
+00:07:22.680 --> 00:07:26.760
+So you might imagine that the TEM&nbsp;
+simply needs its own version of a&nbsp;&nbsp;
+
+00:07:26.760 --> 00:07:29.920
+diverging spherical lens to magnify further.
+
+00:07:29.920 --> 00:07:33.680
+But with magnets, this is physically impossible.
+
+00:07:33.680 --> 00:07:39.240
+Every magnet has two poles, a North and a&nbsp;
+South. It's impossible to just have one.
+
+00:07:39.240 --> 00:07:41.120
+Even if you split a magnet down the middle,&nbsp;&nbsp;
+
+00:07:41.120 --> 00:07:45.240
+it creates two smaller magnets,&nbsp;
+both with a North and South.
+
+00:07:45.240 --> 00:07:50.840
+And all magnetic field lines have to start at one&nbsp;
+pole and end at the other, forming a closed loop.
+
+00:07:50.840 --> 00:07:54.360
+It's a direct result of the second&nbsp;
+Maxwell equation because the field&nbsp;&nbsp;
+
+00:07:54.360 --> 00:07:59.120
+that you create has field lines that&nbsp;
+start and end at the same magnet.
+
+00:07:59.120 --> 00:08:03.120
+So the electrons will always&nbsp;
+cross through two lines.
+
+00:08:03.120 --> 00:08:08.160
+The first time it passes through, by the Lorentz&nbsp;
+force, it's brought into the spiraling motion.
+
+00:08:08.160 --> 00:08:11.360
+And then the second time&nbsp;
+from that spiraling motion,&nbsp;&nbsp;
+
+00:08:11.360 --> 00:08:16.520
+which has then a slightly different&nbsp;
+direction, it's pushed towards the axis.
+
+00:08:16.520 --> 00:08:24.240
+That's why all electromagnetic lenses by default&nbsp;
+will converge that beam, and never diverge it.
+
+00:08:24.240 --> 00:08:29.440
+Even if you shot electrons in from the other&nbsp;
+side of the lens, they would still get focused.
+
+00:08:30.080 --> 00:08:35.680
+This is what Otto Scherzer's paper proved&nbsp;
+in 1936, stopping progress on the TEM.
+
+00:08:35.680 --> 00:08:41.280
+It is impossible to produce a radially&nbsp;
+symmetric magnetic lens that diverges.
+
+00:08:41.280 --> 00:08:45.040
+And this was, of course, a big roadblock&nbsp;
+for the development of electron microscopy,
+
+00:08:45.040 --> 00:08:50.200
+because people saw, okay, we can&nbsp;
+accelerate electrons as much as we want,
+
+00:08:50.200 --> 00:08:55.360
+the presence of spherical aberration&nbsp;
+will always be in the way.
+
+00:08:55.360 --> 00:08:59.440
+Because of this roadblock, advancements in the&nbsp;
+microscope's resolution slowed significantly.
+
+00:09:00.280 --> 00:09:04.560
+By 1955, another microscope&nbsp;
+beat the TEM to the punch and&nbsp;&nbsp;
+
+00:09:04.560 --> 00:09:09.080
+took the first generally accepted image of atoms.
+
+00:09:09.080 --> 00:09:11.280
+This was called the field ion microscope,&nbsp;&nbsp;
+
+00:09:11.280 --> 00:09:16.520
+and it worked by shooting helium or neon&nbsp;
+atoms at an atomically sharp needle tip.
+
+00:09:16.520 --> 00:09:20.760
+The tip was positively charged. So&nbsp;
+when the gas atoms hit the needle,&nbsp;&nbsp;
+
+00:09:20.760 --> 00:09:24.880
+they got ionized and were ejected&nbsp;
+off perpendicular to the surface.
+
+00:09:24.880 --> 00:09:29.720
+And that could form an impression&nbsp;
+of the atomic structure of the tip.
+
+00:09:29.720 --> 00:09:31.920
+But this method was limited.
+
+00:09:31.920 --> 00:09:36.200
+You could only get a sense of the atomic&nbsp;
+structure of the very tip of the needle.
+
+00:09:36.200 --> 00:09:39.640
+And the images weren't all that impressive.
+
+00:09:39.640 --> 00:09:41.800
+Luckily, Ruska's electron microscope&nbsp;&nbsp;
+
+00:09:41.800 --> 00:09:46.920
+wouldn't stay stuck in the realm&nbsp;
+of insects and bacteria forever.
+
+00:09:46.920 --> 00:09:50.680
+Now, you might not be an insect getting&nbsp;
+bombarded with relativistic electrons,
+
+00:09:50.680 --> 00:09:53.680
+but it can sometimes feel&nbsp;
+like it when you're getting&nbsp;&nbsp;
+
+00:09:53.680 --> 00:09:56.800
+bombarded with spam calls and targeted ads.
+
+00:09:56.800 --> 00:09:59.520
+It's a real problem when we're&nbsp;
+researching for our videos.
+
+00:09:59.520 --> 00:10:01.760
+I was reading up on lenses and optics,&nbsp;&nbsp;
+
+00:10:01.760 --> 00:10:06.840
+and a few days later I started getting&nbsp;
+targeted ads for glasses and eye surgery.
+
+00:10:06.840 --> 00:10:10.320
+So someone out there is probably&nbsp;
+selling my browsing data.
+
+00:10:10.320 --> 00:10:13.400
+But this is where today's&nbsp;
+sponsor, Incogni, comes in.
+
+00:10:13.400 --> 00:10:16.520
+With your permission, Incogni will fight the data&nbsp;&nbsp;
+
+00:10:16.520 --> 00:10:20.640
+brokers on your behalf by finding out&nbsp;
+who has your data, which laws apply,&nbsp;&nbsp;
+
+00:10:20.640 --> 00:10:25.520
+and then they request, with the appropriate&nbsp;
+legal language, your information be deleted.
+
+00:10:25.520 --> 00:10:29.720
+You just sign up and they'll give you a list of&nbsp;
+all the companies that have your information,&nbsp;&nbsp;
+
+00:10:29.720 --> 00:10:33.000
+how severe each claim is, and&nbsp;
+the status of all your requests.
+
+00:10:33.000 --> 00:10:37.520
+Now, I signed up last April, and since&nbsp;
+then they filed 317 requests for me,&nbsp;&nbsp;
+
+00:10:37.520 --> 00:10:42.320
+281 of which have been completed,&nbsp;
+saving me over 210 hours of work.
+
+00:10:42.320 --> 00:10:45.640
+And now I'm no longer getting&nbsp;
+ads for glasses I don't need.
+
+00:10:45.640 --> 00:10:50.904
+So to try it Incogni and fight against the&nbsp;
+data brokers, visit Incogni.com/Veritasium.
+
+00:10:50.904 --> 00:10:54.520
+You can also click the link in the&nbsp;
+description or scan this QR code.
+
+00:10:54.520 --> 00:10:57.160
+Make sure to use the code Veritasium to get 60%&nbsp;&nbsp;
+
+00:10:57.160 --> 00:11:00.680
+off your annual subscription to&nbsp;
+take control of your data today.
+
+00:11:00.680 --> 00:11:03.080
+That's Incogni.com/Veritasium.
+
+00:11:03.080 --> 00:11:06.200
+And now back to the electron microscope.
+
+00:11:06.200 --> 00:11:11.206
+Despite Scherzer's aberration limit&nbsp;
+work on the transmission electron microscope continued.
+
+00:11:11.206 --> 00:11:13.142
+During the next four decades.
+
+00:11:13.142 --> 00:11:17.000
+People tried boosting the resolution with&nbsp;
+clever workarounds, and perhaps none more&nbsp;&nbsp;
+
+00:11:17.000 --> 00:11:21.000
+so than British-American physicist Albert Crewe.
+
+00:11:21.000 --> 00:11:23.480
+His idea was to replace the tungsten filament,&nbsp;&nbsp;
+
+00:11:23.480 --> 00:11:27.840
+which fired off electrons at&nbsp;
+random, with a more directed source.
+
+00:11:27.840 --> 00:11:30.200
+So instead of boiling electrons off the surface,&nbsp;&nbsp;
+
+00:11:30.200 --> 00:11:34.120
+he tried pulling them off with&nbsp;
+a stronger electric field.
+
+00:11:34.120 --> 00:11:37.040
+And, by sharpening the tungsten into a fine tip,&nbsp;&nbsp;
+
+00:11:37.040 --> 00:11:43.360
+he was able to create a narrow beam which was&nbsp;
+over a thousand times brighter than before.
+
+00:11:43.360 --> 00:11:48.640
+He paired his new narrow beam&nbsp;
+with an unlikely technology.
+
+00:11:48.640 --> 00:11:51.320
+The cathode ray tube TV.
+
+00:11:51.320 --> 00:11:55.000
+These TVs worked by scanning an&nbsp;
+electron beam across a screen. The&nbsp;&nbsp;
+
+00:11:55.000 --> 00:11:58.760
+screen was coated in a phosphor that&nbsp;
+produced light when hit by electrons.
+
+00:11:58.760 --> 00:12:01.160
+And by varying the intensity of the electron beam,&nbsp;&nbsp;
+
+00:12:01.160 --> 00:12:07.200
+you could vary the brightness of the&nbsp;
+screen, giving you a black-and-white image.
+
+00:12:07.200 --> 00:12:10.920
+Crewe was inspired to design a&nbsp;
+similar electron beam for the&nbsp;TEM
+
+00:12:10.920 --> 00:12:13.960
+that would scan across the nanoscopic sample.
+
+00:12:13.960 --> 00:12:17.640
+So instead of creating an imprint&nbsp;
+of the whole sample at once,
+
+00:12:17.640 --> 00:12:22.880
+Crewe's&nbsp;electron beam made smaller imprints,&nbsp;
+mapping the sample out bit by bit.
+
+00:12:22.880 --> 00:12:27.042
+This wasn't the first time someone had&nbsp;
+tried to make a scanning version of the&nbsp;TEM.
+
+00:12:27.042 --> 00:12:33.005
+German researcher Manfred von Ardenne&nbsp;
+built an early prototype in the 1930s,&nbsp;&nbsp;
+
+00:12:33.005 --> 00:12:36.120
+but it was destroyed during WWII.
+
+00:12:36.120 --> 00:12:40.280
+When Crewe revived Ardenne's design,&nbsp;
+he made several drastic improvements,&nbsp;&nbsp;
+
+00:12:40.280 --> 00:12:43.200
+and by 1970 he had this.
+
+00:12:43.200 --> 00:12:50.040
+The first image of single atoms&nbsp;
+taken with the electron microscope.
+
+00:12:50.040 --> 00:12:56.080
+Researchers quickly jumped to employ his&nbsp;
+tech, producing countless images of atoms.
+
+00:12:56.080 --> 00:13:00.320
+After nearly a century of improvements&nbsp;
+from Ruska, Crewe, and many others,&nbsp;&nbsp;
+
+00:13:00.320 --> 00:13:05.280
+the magnification upgrades on&nbsp;
+the TEM had reached their peak.
+
+00:13:05.280 --> 00:13:08.280
+But Scherzer's problem persisted.
+
+00:13:08.280 --> 00:13:12.600
+Spherical aberration set a hard&nbsp;
+limit on how small you could see.
+
+00:13:12.600 --> 00:13:17.720
+Even Crewe himself gave up on trying to&nbsp;
+get around it after over ten years of work.
+
+00:13:17.720 --> 00:13:22.280
+"Unfortunately, we could never make it&nbsp;
+work. After many heartbreaking attempts,&nbsp;&nbsp;
+
+00:13:22.280 --> 00:13:25.000
+we were forced to admit defeat."
+
+00:13:25.000 --> 00:13:29.600
+Around this time, other microscopes&nbsp;
+emerged that could also image atoms.
+
+00:13:29.600 --> 00:13:34.920
+These probe microscopes work by gliding an&nbsp;
+incredibly small stylus across the sample.
+
+00:13:34.920 --> 00:13:37.400
+The stylus detects variations in quantum effects&nbsp;&nbsp;
+
+00:13:37.400 --> 00:13:41.720
+or nanoscale forces to then map the&nbsp;
+surface structure of the sample.
+
+00:13:41.720 --> 00:13:45.480
+These were easier to build, and&nbsp;
+because they didn't use any lenses,&nbsp;&nbsp;
+
+00:13:45.480 --> 00:13:48.160
+they weren't limited by spherical aberration.
+
+00:13:48.160 --> 00:13:51.080
+Their images were even 3D.
+
+00:13:51.080 --> 00:13:54.240
+But the looming issue was that&nbsp;
+these probes weren't really&nbsp;&nbsp;
+
+00:13:54.240 --> 00:13:58.160
+seeing atoms. It was more like feeling atoms.
+
+00:13:58.160 --> 00:14:01.880
+Throughout the 80s and 90s, this was all we had.
+
+00:14:01.880 --> 00:14:04.440
+But what if there was another way?
+
+00:14:04.440 --> 00:14:09.400
+Scherzer's theorem proof that a diverging,&nbsp;
+radially symmetric lens isn't possible.
+
+00:14:09.400 --> 00:14:14.400
+But if you're willing to give up on that&nbsp;
+symmetry, well, the theorem no longer applies.
+
+00:14:14.400 --> 00:14:18.400
+The problem is that radial symmetry is&nbsp;
+arguably the most important property of&nbsp;&nbsp;
+
+00:14:18.400 --> 00:14:26.280
+any lens, because if you break the&nbsp;
+symmetry, you also break the image.
+
+00:14:26.280 --> 00:14:29.040
+But three maverick scientists&nbsp;
+thought there might be a way.
+
+00:14:29.800 --> 00:14:32.800
+Knut Urban, Max Haider, and Harold Rose were known&nbsp;&nbsp;
+
+00:14:32.800 --> 00:14:36.040
+in the electron microscope&nbsp;
+community as troublemakers,
+
+00:14:36.040 --> 00:14:40.440
+and for years barely anyone had been&nbsp;
+interested in their research or,&nbsp;&nbsp;
+
+00:14:40.440 --> 00:14:43.080
+more importantly, in funding it.
+
+00:14:43.080 --> 00:14:46.960
+And for a good reason too.&nbsp;
+Their idea was kind of crazy.
+
+00:14:46.960 --> 00:14:51.640
+I mean, they purposely wanted to break the&nbsp;
+image using a lens that wasn't symmetric.
+
+00:14:51.640 --> 00:14:54.200
+Their hope was that there would be a small part&nbsp;&nbsp;
+
+00:14:54.200 --> 00:14:57.960
+of this distorted image that&nbsp;
+would be slightly diverging.
+
+00:14:57.960 --> 00:15:01.760
+And maybe, just maybe, this&nbsp;
+small part could correct the&nbsp;&nbsp;
+
+00:15:01.760 --> 00:15:04.720
+spherical aberration of the original lens.
+
+00:15:04.720 --> 00:15:08.088
+So they got to work
+
+00:15:08.088 --> 00:15:12.600
+To distort the image, they used a massive nest&nbsp;
+of electromagnets with six,&nbsp;&nbsp;
+
+00:15:12.600 --> 00:15:18.000
+eight, or even ten separate coils and&nbsp;
+magnets with bumpy magnetic fields.
+
+00:15:18.000 --> 00:15:22.520
+These were known as the hexapole,&nbsp;
+octopole, and decapole magnets.
+
+00:15:22.520 --> 00:15:25.440
+So as the electron beam passed through a hexapole,&nbsp;&nbsp;
+
+00:15:25.440 --> 00:15:31.000
+it would twist and squeeze the flat&nbsp;
+2D image into a triangular saddle.
+
+00:15:31.000 --> 00:15:35.400
+And the circumference of the original beam&nbsp;
+would be pushed into the three corners,&nbsp;&nbsp;
+
+00:15:35.400 --> 00:15:38.720
+with the rest of the interior stretched out.
+
+00:15:38.720 --> 00:15:42.440
+But now the middle of the image&nbsp;
+would have a slight concave bow,&nbsp;&nbsp;
+
+00:15:42.440 --> 00:15:45.360
+giving the effect of a small divergence.
+
+00:15:45.360 --> 00:15:49.920
+Then Rose, Haider, and Urban forced the&nbsp;
+beam through a second hexapole , one that worked&nbsp;&nbsp;
+
+00:15:49.920 --> 00:15:55.760
+the opposite way, so it would unbend the&nbsp;
+distorted image back into a circular shape.
+
+00:15:55.760 --> 00:15:59.240
+But now they, calculated this&nbsp;
+new image might have the remnants&nbsp;&nbsp;
+
+00:15:59.240 --> 00:16:05.360
+of that tiny divergence still in its center, with&nbsp;
+spherical aberration pointing in the opposite way.
+
+00:16:05.360 --> 00:16:09.960
+So if they got their maths and engineering&nbsp;
+exactly right, they could feed an image with&nbsp;&nbsp;
+
+00:16:09.960 --> 00:16:15.960
+spherical aberration through these two lenses&nbsp;
+to almost completely counteract the effect.
+
+00:16:15.960 --> 00:16:19.920
+And I imagine a lot of people in the field thought&nbsp;
+it was a crazy idea when it was proposed, right?
+
+00:16:19.920 --> 00:16:25.360
+Not only the concept, but, that this is,&nbsp;
+like, technically feasible, I believe.&nbsp;
+
+00:16:25.360 --> 00:16:28.920
+It was thought that this is not possible.
+
+00:16:29.720 --> 00:16:32.520
+By May 1997, the group had just two months of&nbsp;&nbsp;
+
+00:16:32.520 --> 00:16:36.080
+development time left before their&nbsp;
+last sponsor withdrew their backing.
+
+00:16:36.080 --> 00:16:41.240
+And to make matters worse, their latest lens&nbsp;
+iteration was still just on the drawing board.
+
+00:16:41.240 --> 00:16:43.200
+But somehow, by the 23rd of July,&nbsp;&nbsp;
+
+00:16:43.200 --> 00:16:47.840
+just a week before their funding ran&nbsp;
+out, the new lens was ready to test.
+
+00:16:47.840 --> 00:16:50.480
+They gingerly placed it into the microscope,&nbsp;&nbsp;
+
+00:16:50.480 --> 00:16:54.840
+but like every time before it,&nbsp;
+the lens was unstable and failed.
+
+00:16:54.840 --> 00:17:00.320
+So they decided to switch off the equipment&nbsp;
+for 24 hours to allow the magnets to settle.
+
+00:17:00.320 --> 00:17:04.920
+And then at 2 a.m. on the&nbsp;
+24th, they turned it on again,&nbsp;&nbsp;
+
+00:17:04.920 --> 00:17:10.880
+and almost magically, the&nbsp;
+picture started to stabilize.
+
+00:17:10.880 --> 00:17:19.560
+Suddenly, there was no aberration.&nbsp;
+Only beautiful, clear images of atoms.
+
+00:17:19.560 --> 00:17:22.200
+After more than 60 years of failed attempts,&nbsp;&nbsp;
+
+00:17:22.200 --> 00:17:25.840
+Urban, Rose, and Haider pulled&nbsp;
+off the seemingly impossible.
+
+00:17:25.840 --> 00:17:31.720
+With this method, they cut the resolution&nbsp;
+of the TEM down to only 0.13 nanometers.
+
+00:17:31.720 --> 00:17:38.120
+An average TEM image went from&nbsp;
+looking like this to this.
+
+00:17:38.120 --> 00:17:40.080
+A few months after the group's breakthrough,&nbsp;&nbsp;
+
+00:17:40.080 --> 00:17:43.920
+Knut Urban attended a microscopy&nbsp;
+conference to share these results.
+
+00:17:43.920 --> 00:17:45.680
+But because of the group's reputation,&nbsp;&nbsp;
+
+00:17:45.680 --> 00:17:50.840
+he was relegated to a small back&nbsp;
+room that barely anyone noticed.
+
+00:17:50.840 --> 00:17:53.920
+Soon, however, word spread that against all odds,&nbsp;&nbsp;
+
+00:17:53.920 --> 00:17:59.280
+his pictures seemed real. Then&nbsp;
+a crowd of hundreds formed.
+
+00:17:59.280 --> 00:18:09.960
+People were lining up outside, hoping to get&nbsp;
+a glimpse of their stunningly sharp images.
+
+00:18:09.960 --> 00:18:13.080
+So we're going to get a sample holder.
+
+00:18:13.080 --> 00:18:15.720
+Yeah, so we got a sample holder out.
+
+00:18:15.720 --> 00:18:18.280
+We put that under the optical microscope.
+
+00:18:18.280 --> 00:18:26.040
+So the sample itself is a small lamella that&nbsp;
+you can't see without the optical microscope.
+
+00:18:26.040 --> 00:18:28.760
+Yeah.
+Have a look through that.
+
+00:18:30.400 --> 00:18:34.840
+Beautiful. On top of the B there's&nbsp;
+a prong. Yeah. And on the very top&nbsp;&nbsp;
+
+00:18:34.840 --> 00:18:38.840
+of that on the left-hand side,&nbsp;
+looks like a little bit of dust.
+
+00:18:38.840 --> 00:18:47.400
+That's our actual sample.
+
+00:18:47.400 --> 00:18:55.200
+Okay, now I simply go up with the magnification&nbsp;
+and I do a very few, like, more basic alignments.&nbsp;&nbsp;
+
+00:18:55.200 --> 00:18:59.520
+In this electron microscope because it's&nbsp;
+called transmission electron microscope,
+
+00:18:59.520 --> 00:19:01.913
+the electrons always transmit the sample.
+
+00:19:01.913 --> 00:19:05.821
+Here we&nbsp; look through our entire sample at the same time.
+
+00:19:05.821 --> 00:19:08.029
+ And that's why it's so important&nbsp;
+that we align the sample.
+
+00:19:08.058 --> 00:19:14.207
+If you imagine atoms in a high-symmetry&nbsp;
+direction are lined up like pearls on a string.
+
+00:19:14.207 --> 00:19:16.800
+When we look down it, well, we can see an image.
+
+00:19:16.800 --> 00:19:20.600
+But if we are in, like, some random direction&nbsp;
+that everything would be just blurred.
+
+00:19:20.600 --> 00:19:23.400
+So that's why we have to do&nbsp;
+some tilting in the edge.
+
+00:19:23.400 --> 00:19:27.160
+And this is where the actual sample&nbsp;
+starts — the strontium titanate.
+
+00:19:27.160 --> 00:19:32.400
+And this is a thin region where we&nbsp;
+hope to get atomic resolution.
+
+00:19:32.400 --> 00:19:35.560
+So this is 5000 times? Yes
+
+00:19:35.560 --> 00:19:36.200
+Wow.
+
+00:19:36.200 --> 00:19:42.280
+And we see strontium, titanium. We see&nbsp;
+oxygen. We see carbon. That's contamination.
+
+00:19:42.280 --> 00:19:46.360
+So most likely what we're looking&nbsp;
+at is carbon contamination.
+
+00:19:46.360 --> 00:19:49.640
+When you do this focus, what&nbsp;
+are you really looking for?
+
+00:19:49.640 --> 00:19:58.008
+I look for this edge to become sharp.
+
+00:19:58.008 --> 00:19:59.091
+See atoms.
+
+00:19:59.091 --> 00:20:07.679
+What? Just like that. That's wild. &nbsp;
+
+00:20:07.679 --> 00:20:11.172
+Shortly after, the group successfully corrected&nbsp;
+
+00:20:11.172 --> 00:20:13.274
+&nbsp;
+Orndrej Krivanek independently achieved&nbsp;&nbsp;
+
+00:20:13.274 --> 00:20:18.560
+the same for Crewe’s version of&nbsp;
+the microscope, the scanning TEM.
+
+00:20:18.560 --> 00:20:22.680
+And in 2020, all four were awarded&nbsp;
+the prestigious Kavli Prize in&nbsp;&nbsp;
+
+00:20:22.680 --> 00:20:27.520
+Nanoscience for accomplishing what&nbsp;
+so many others thought impossible.
+
+00:20:27.520 --> 00:20:36.440
+Through their persistence and ingenuity,&nbsp;
+seeing atoms like this is, well, normal.
+
+00:20:36.440 --> 00:20:39.560
+How big of a difference does&nbsp;
+aberration correction make?
+
+00:20:39.560 --> 00:20:45.360
+If you want to see atoms and if you want to,&nbsp;
+for example, measure in atomic distances,&nbsp;&nbsp;
+
+00:20:45.360 --> 00:20:50.960
+and if you want to learn what type of atoms&nbsp;
+you have, you need aberration correction.
+
+00:20:50.960 --> 00:20:57.160
+Any research that's material science.&nbsp;
+Materials engineering, chemical engineering...
+
+00:20:57.160 --> 00:20:59.618
+You need to see what's happening at the atomic&nbsp;&nbsp;level
+
+00:20:59.618 --> 00:21:03.120
+because you want to relate&nbsp;
+the properties to the structure.
+
+00:21:03.120 --> 00:21:07.320
+If you can't see the structure at the atomic&nbsp;
+level, you only have half of the information.
+
+00:21:07.320 --> 00:21:08.880
+So that was a game changer.
+
+00:21:08.880 --> 00:21:15.116
+That's why nowadays every university in&nbsp;
+principle needs a microscope like that.
+

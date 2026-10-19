@@ -3,6 +3,7 @@
 import { existsSync } from 'node:fs';
 import type { Browser, Page } from 'playwright';
 import type { Kit, SceneDoc, Theme } from '../../src/sg/types.ts';
+import type { StoryAsset } from '../../src/storyboard/types.ts';
 import { ensureStudio } from '../render-service.ts';
 
 const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -28,6 +29,15 @@ export async function renderRewrite(doc: SceneDoc, theme: Theme, kit: Kit, times
 /** JPEG frames of the original scene (an animatic source). */
 export async function renderOriginal(source: string, d: number, times: number[], width = 640) {
   return (await (await ready()).evaluate(([s, dd, t, w]) => window.__sg!.reference(s, dd, t, w), [source, d, times, width] as const)).map(strip);
+}
+/** Stills of a raw canvas scene (an animatic source) with the video's pictures: PNG and JPEGs (full size, and small), base64, no data: prefix. */
+export async function renderStill(source: string, d: number, times: number[], assets: StoryAsset[] = [], width = 960) {
+  const out = await (await ready()).evaluate(([s, dd, t, w, a]) => window.__sg!.still(s, dd, t, w, a), [source, d, times, width, assets] as const);
+  return out.map(f => ({ png: strip(f.png), jpeg: strip(f.jpeg), full: strip(f.full), ...(f.error && { error: f.error }) }));
+}
+/** Pictures this dev server serves (paths such as /api/storyboards/…/stills/file/…) as JPEGs `width` wide, base64. */
+export async function shrinkPictures(srcs: string[], width = 768): Promise<(string | null)[]> {
+  return (await (await ready()).evaluate(([s, w]) => window.__sg!.shrink(s, w), [srcs, width] as const)).map(f => (f ? strip(f) : null));
 }
 /** Rows of frames side by side under headings: one JPEG (base64). */
 export async function sheet(rows: { label: string; frames: string[] }[], heads: string[], width = 640) {

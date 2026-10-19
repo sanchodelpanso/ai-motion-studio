@@ -1,0 +1,148 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:05.800
+Last time, we decided our performance numbers were suspiciously good for our first hack at machine learning.
+
+00:00:06.560 --> 00:00:09.040
+So, why can't we trust these numbers?
+
+00:00:10.020 --> 00:00:14.320
+We can't trust them because our algorithm actually hasn't learned a single thing.
+
+00:00:15.020 --> 00:00:20.300
+Instead, it's done something that is all too often substituted for learning: memorizing.
+
+00:00:21.380 --> 00:00:26.860
+Memorizing looks like learning, but don't let it fool you. Memorizing is not the same thing as learning.
+
+00:00:27.680 --> 00:00:35.460
+My favorite explainer, the physicist Richard Feynman, makes this point wonderfully in his quasi-autobiography, "Surely You're Joking, Mr. Feynman!"
+
+00:00:35.460 --> 00:00:40.320
+Feynman tells the story of spending a year traveling and teaching physics in Brazil,
+
+00:00:40.320 --> 00:00:47.800
+where he quickly realizes that his students have memorized an impressive number of physics facts but don't have any idea of how to apply them.
+
+00:00:49.080 --> 00:00:56.040
+After further investigation, Feynman discovers that his students have, throughout their academic careers, been rewarded for memorizing.
+
+00:00:56.040 --> 00:01:01.860
+At the end of the story, Feynman shares his findings in a lecture to his Brazilian counterparts,
+
+00:01:01.860 --> 00:01:08.180
+where he dramatically chooses topics at random from the Brazilians' favorite textbook, and explains how, in Feynman's words,
+
+00:01:08.180 --> 00:01:12.400
+"it's not science, but memorizing, in every circumstance."
+
+00:01:39.240 --> 00:01:46.240
+So we suspect our algorithm is performing artificially well by memorizing, but how can we test our suspicion?
+
+00:01:47.240 --> 00:01:54.240
+Just as a good teacher tests students on problems they haven't seen before, we should test our algorithm on examples *it* hasn't seen before.
+
+00:01:55.620 --> 00:02:00.540
+Let's take two new hand images that our algorithm hasn't seen and measure its performance.
+
+00:02:01.900 --> 00:02:03.880
+And our results are absolutely terrible.
+
+00:02:04.840 --> 00:02:08.540
+We correctly identified only eleven percent of finger pixels,
+
+00:02:09.420 --> 00:02:11.760
+and of the predictions we made, only 64% were correct.
+
+00:02:12.420 --> 00:02:16.500
+In fact, our machine learning algorithm does worse than our knowledge engineering approach.
+
+00:02:17.220 --> 00:02:18.920
+So what's going on here?
+
+00:02:20.500 --> 00:02:25.220
+One possibility is that our learning algorithm just hasn't seen enough examples of fingers yet.
+
+00:02:26.180 --> 00:02:31.460
+Let's test this theory by increasing the number of training examples in our data set by a factor of 10.
+
+00:02:32.700 --> 00:02:36.660
+Instead of memorizing examples of fingers from three images, we'll use 30.
+
+00:02:38.060 --> 00:02:47.480
+For our 30 images, we now have 2,160 examples of finger pixels, and our algorithm again performs very well on the data it's already seen.
+
+00:02:48.300 --> 00:02:53.740
+However, when we test on new examples again, our performance returns to its previous dismal state.
+
+00:02:54.760 --> 00:02:59.180
+Increasing our number of training examples by tenfold made almost no difference.
+
+00:03:00.340 --> 00:03:05.940
+This brings us to arguably the most important point in machine learning: to learn is to generalize.
+
+00:03:07.460 --> 00:03:15.320
+To ensure our algorithm is actually learning, we must evaluate its ability to generalize by testing it on data that it hasn't seen yet.
+
+00:03:16.740 --> 00:03:26.700
+By splitting our data into training and testing portions and leaving our testing data alone until it's time to test performance, we can determine if our algorithm is actually learning.
+
+00:03:28.080 --> 00:03:35.540
+So we can confidently say that our memorization approach is not the way to go. It doesn't generalize. It hasn't learned. But why?
+
+00:03:36.520 --> 00:03:43.520
+Simply looking for matches to the examples of fingers we've already seen doesn't seem so outlandish. So what went so wrong here?
+
+00:03:44.440 --> 00:03:47.220
+What is the difference between memorizing and actually learning?
+
+00:03:48.400 --> 00:03:51.780
+To get to the bottom of this, we need to be a bit more quantitative.
+
+00:03:52.820 --> 00:03:56.560
+In some ways, machine learning and artificial intelligence are about search.
+
+00:03:57.440 --> 00:04:04.440
+We can better understand our machine learning process by understanding the landscape of possible rules we're searching through.
+
+00:04:05.380 --> 00:04:07.940
+What does this landscape look like for our problem?
+
+00:04:08.760 --> 00:04:17.960
+By allowing positive examples to be rules, we're saying that any nine-by-nine grid of ones and zeros could be a rule as long as it shows up in our data.
+
+00:04:19.240 --> 00:04:21.480
+How big does this make our landscape?
+
+00:04:21.820 --> 00:04:23.440
+How many possible rules are there?
+
+00:04:24.560 --> 00:04:34.300
+To make things a little more tangible, let's say that our 413 positive examples from our first attempt at machine learning are these 413 blue grains of sand,
+
+00:04:34.900 --> 00:04:39.380
+and our 3,090 negative examples are these 3,090 red grains of sand.
+
+00:04:41.040 --> 00:04:45.040
+Now, say we have one grain of sand for each possible example,
+
+00:04:45.040 --> 00:04:49.500
+so one grain of sand for each possible nine-by-nine grid of ones and zeros.
+
+00:04:50.580 --> 00:04:52.860
+One possible example could look like this.
+
+00:04:52.860 --> 00:04:59.520
+Sure, I've never seen a finger quite like that, but the idea here is to simply compute how many possible examples are out there.
+
+00:05:00.900 --> 00:05:06.300
+Now, taking one grain of sand for each possible nine-by-nine grid of ones and zeros,
+
+00:05:06.300 --> 00:05:09.880
+how much space do you think all these grains of sand would take up?
+
+00:05:11.140 --> 00:05:13.000
+We'll discuss the answer next time.
+

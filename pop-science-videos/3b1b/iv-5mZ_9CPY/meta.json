@@ -1,0 +1,303 @@
+{
+  "id": "iv-5mZ_9CPY",
+  "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
+  "webpage_url": "https://www.youtube.com/watch?v=iv-5mZ_9CPY",
+  "thumbnail": "https://i.ytimg.com/vi/iv-5mZ_9CPY/maxresdefault.jpg",
+  "description": "Diffusion models, CLIP, and the math of turning text into images\nWelch Labs Book: https://www.welchlabs.com/resources/imaginary-numbers-book\n\nSections\n0:00 - Intro\n3:37 - CLIP\n6:25 - Shared Embedding Space\n8:16 - Diffusion Models & DDPM\n11:44 - Learning Vector Fields\n22:00 - DDIM\n25:25 - Dall E 2\n26:37 - Conditioning\n30:02 - Guidance\n33:39 - Negative Prompts\n34:27 - Outro\n35:32 - About guest videos\n\nSpecial Thanks to:\nJonathan Ho - Jonathan is the Author of the DDPM paper and the Classifier Free Guidance Paper.\nhttps://arxiv.org/pdf/2006.11239\nhttps://arxiv.org/pdf/2207.12598\n\nPreetum Nakkiran - Preetum has an excellent introductory diffusion tutorial:\nhttps://arxiv.org/pdf/2406.08929\n\nChenyang Yuan - Many of the animations in this video were implemented using manim and Chenyang’s smalldiffusion library: https://github.com/yuanchenyang/smalldiffusion\n\nCheyang also has a terrific tutorial and MIT course on diffusion models\nhttps://www.chenyang.co/diffusion.html\nhttps://www.practical-diffusion.org/\n\nOther References\nAll of Sander Dieleman’s diffusion blog posts are fantastic: https://sander.ai/\nCLIP Paper: https://arxiv.org/pdf/2103.00020\nDDIM Paper: https://arxiv.org/pdf/2010.02502\nScore-Based Generative Modeling: https://arxiv.org/pdf/2011.13456\nWan2.1: https://github.com/Wan-Video/Wan2.1\nStable Diffusion: https://huggingface.co/stabilityai/stable-diffusion-2\nMidjourney: https://www.midjourney.com/\nVeo: https://deepmind.google/models/veo/\nDallE 2 paper: https://cdn.openai.com/papers/dall-e-2.pdf\nCode for this video: https://github.com/stephencwelch/manim_videos/tree/master/_2025/sora\n\nWritten by: Stephen Welch, with very helpful feedback from Grant Sanderson\nProduced by: Stephen Welch, Sam Baskin, and Pranav Gundu\n\nTechnical Notes\nThe noise videos in the opening have been passed through a VAE (actually, diffusion process happens in a compressed “latent” space), which acts very much like a video compressor - this is why the noise videos don’t look like pure salt and pepper.\n\n6:15 CLIP: Although directly minimizing cosine similarity would push our vectors 180 degrees apart on a single batch, overall in practice, we need CLIP to maximize the uniformity of concepts over the hypersphere it's operating on. For this reason, we animated these vectors as orthogonal-ish. See: https://proceedings.mlr.press/v119/wang20k/wang20k.pdf\n\nPer Chenyang Yuan: at 10:15, the blurry image that results when removing random noise in DDPM is probably due to a mismatch in noise levels when calling the denoiser. When the denoiser is called on x_{t-1} during DDPM sampling, it is expected to have a certain noise level (let's call it sigma_{t-1}). If you generate x_{t-1} from x_t without adding noise, then the noise present in x_{t-1} is always smaller than sigma_{t-1}. This causes the denoiser to remove too much noise, thus pointing towards the mean of the dataset. \n\nThe text conditioning input to stable diffusion is not the 512-dim text embedding vector, but the output of the layer before that, [with dimension 77x512](https://stackoverflow.com/a/79243065)\n\nFor the vectors at 31:40 - Some implementations use f(x, t, cat) + alpha(f(x, t, cat) - f(x, t)), and some that do f(x, t) + alpha(f(x, t, cat) - f(x, t)), where an alpha value of 1 corresponds to no guidance. I chose the second format here to keep things simpler.\n\nAt 30:30, the unconditional t=1 vector field looks a bit different from what it did at the 17:15 mark. This is the result of different models trained for different parts of the video, and likely a result of different random initializations.\n\n\nPremium Beat Music ID: EEDYZ3FP44YX8OWT",
+  "duration": 2240,
+  "upload_date": "20250725",
+  "view_count": 2174128,
+  "like_count": 63735,
+  "comment_count": 2000,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "language": "en",
+  "tags": [
+    "Mathematics",
+    "three blue one brown",
+    "3 blue 1 brown",
+    "3b1b",
+    "3brown1blue",
+    "3 brown 1 blue",
+    "three brown one blue"
+  ],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 217
+    },
+    {
+      "start_time": 217,
+      "title": "CLIP",
+      "end_time": 385
+    },
+    {
+      "start_time": 385,
+      "title": "Shared Embedding Space",
+      "end_time": 496
+    },
+    {
+      "start_time": 496,
+      "title": "Diffusion Models & DDPM",
+      "end_time": 704
+    },
+    {
+      "start_time": 704,
+      "title": "Learning Vector Fields",
+      "end_time": 1320
+    },
+    {
+      "start_time": 1320,
+      "title": "DDIM",
+      "end_time": 1525
+    },
+    {
+      "start_time": 1525,
+      "title": "Dall E 2",
+      "end_time": 1597
+    },
+    {
+      "start_time": 1597,
+      "title": "Conditioning",
+      "end_time": 1802
+    },
+    {
+      "start_time": 1802,
+      "title": "Guidance",
+      "end_time": 2019
+    },
+    {
+      "start_time": 2019,
+      "title": "Negative Prompts",
+      "end_time": 2067
+    },
+    {
+      "start_time": 2067,
+      "title": "Outro",
+      "end_time": 2132
+    },
+    {
+      "start_time": 2132,
+      "title": "About guest videos",
+      "end_time": 2240
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "ar",
+      "name": "Arabic"
+    },
+    {
+      "code": "zh",
+      "name": "Chinese"
+    },
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "de",
+      "name": "German"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian"
+    },
+    {
+      "code": "id",
+      "name": "Indonesian"
+    },
+    {
+      "code": "it",
+      "name": "Italian"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    },
+    {
+      "code": "pl",
+      "name": "Polish"
+    },
+    {
+      "code": "pt-BR",
+      "name": "Portuguese (Brazil)"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    },
+    {
+      "code": "tr",
+      "name": "Turkish"
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "ar",
+      "name": "ar"
+    },
+    {
+      "code": "zh",
+      "name": "zh"
+    },
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "de",
+      "name": "de"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "hu",
+      "name": "hu"
+    },
+    {
+      "code": "id",
+      "name": "id"
+    },
+    {
+      "code": "it",
+      "name": "it"
+    },
+    {
+      "code": "ja",
+      "name": "ja"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    },
+    {
+      "code": "pl",
+      "name": "pl"
+    },
+    {
+      "code": "pt-BR",
+      "name": "pt-BR"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    },
+    {
+      "code": "tr",
+      "name": "tr"
+    },
+    {
+      "code": "uk",
+      "name": "uk"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=iv-5mZ_9CPY",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:36:25.750Z",
+  "downloadedComments": 0
+}

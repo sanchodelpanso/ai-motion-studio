@@ -1,0 +1,239 @@
+{
+ "id": "3d6DsjIBzJ4",
+ "channel": "3b1b",
+ "title": "Taylor series | Chapter 11, Essence of calculus",
+ "premise": "Taylor series work by matching a function's successive derivatives at a single point, turning that local derivative information into a polynomial that approximates the function's values nearby.",
+ "central_question": "How do you actually find a polynomial, like that weird quadratic swap for cosine, that approximates a complicated function near a point?",
+ "hook": {
+  "type": "personal_story",
+  "description": "The narrator recalls that Taylor series didn't click in calculus class but in a physics class, where swapping cosine(theta) for 1 - theta^2/2 in a pendulum potential-energy problem suddenly made everything simpler, and he flags that this substitution looks arbitrary unless you know where it comes from.",
+  "seconds_to_central_question": 101,
+  "why_it_works": "it anchors an abstract topic in a felt 'aha' moment from the narrator's own learning, then dangles a specific, concrete puzzle (why does this particular ugly-looking approximation work?) that the viewer wants resolved rather than just being told a definition"
+ },
+ "beats": [
+  {
+   "start": "00:14",
+   "role": "hook",
+   "summary": "Narrator recounts the pendulum physics problem where replacing cosine with a quadratic simplified everything, and notes the substitution looks unmotivated without context.",
+   "technique": "personal anecdote used to smuggle in a concrete mystery before any formalism"
+  },
+  {
+   "start": "01:41",
+   "role": "question",
+   "summary": "Reframes the goal explicitly: find constants c0, c1, c2 so a quadratic best matches cosine near x=0.",
+   "technique": "converts the vague puzzle into a precise, solvable constraint-satisfaction problem"
+  },
+  {
+   "start": "02:45",
+   "role": "mechanism",
+   "summary": "Matches the value at x=0, pinning down c0=1.",
+   "technique": "solves one degree of freedom at a time and states exactly what job it performs"
+  },
+  {
+   "start": "03:18",
+   "role": "mechanism",
+   "summary": "Matches the first derivative (slope) at x=0, pinning down c1=0.",
+   "technique": "builds the formula incrementally, reusing the same 'what controls what' framing"
+  },
+  {
+   "start": "04:04",
+   "role": "mechanism",
+   "summary": "Explains why matching the second derivative (curvature) matters before computing it.",
+   "technique": "motivates the next step conceptually before doing the algebra"
+  },
+  {
+   "start": "04:54",
+   "role": "demonstration",
+   "summary": "Solves for c2=-1/2 and numerically checks the approximation against the true value of cosine(0.1).",
+   "technique": "a concrete numeric sanity check turns abstract algebra into felt proof of accuracy"
+  },
+  {
+   "start": "05:32",
+   "role": "recap",
+   "summary": "Explicitly recaps what each of the three constants accomplished in the derivation just finished.",
+   "technique": "pauses to narrate 'what just happened' before escalating complexity"
+  },
+  {
+   "start": "06:04",
+   "role": "generalization",
+   "summary": "Adds a cubic term and shows it must be zero, revealing the quadratic was already optimal up to third order.",
+   "technique": "extends the pattern one step further to earn a small surprising payoff"
+  },
+  {
+   "start": "07:28",
+   "role": "generalization",
+   "summary": "Adds a fourth-order term and derives its coefficient, improving the approximation further.",
+   "technique": "repeats the same incremental-constraint method to build viewer confidence it generalizes"
+  },
+  {
+   "start": "08:26",
+   "role": "mechanism",
+   "summary": "Steps back to explain why factorials keep appearing and why earlier coefficients survive once higher terms are added.",
+   "technique": "zooms out mid-derivation to name the hidden structural pattern driving the whole method"
+  },
+  {
+   "start": "09:52",
+   "role": "complication",
+   "summary": "Notes that approximating around a point other than zero requires writing the polynomial in powers of (x - a).",
+   "technique": "introduces a complication as a minor variant rather than a new problem"
+  },
+  {
+   "start": "10:22",
+   "role": "generalization",
+   "summary": "States the philosophical core move: converting higher-order derivative information at one point into approximation information nearby.",
+   "technique": "names the single governing intuition mid-video, priming it to be repeated at the ending"
+  },
+  {
+   "start": "11:47",
+   "role": "reveal",
+   "summary": "Presents the general Taylor polynomial formula with coefficients as nth derivative over n!.",
+   "technique": "delivers the textbook formula only after the viewer has already derived its logic by hand"
+  },
+  {
+   "start": "13:02",
+   "role": "generalization",
+   "summary": "Generalizes further to approximating around an arbitrary center a.",
+   "technique": "widens scope by swapping one variable (0 to a) rather than re-deriving from scratch"
+  },
+  {
+   "start": "13:35",
+   "role": "demonstration",
+   "summary": "Works the e^x example, where every derivative is the function itself, as the cleanest possible case.",
+   "technique": "picks the maximally simple example to let the formula's mechanics shine without clutter"
+  },
+  {
+   "start": "14:26",
+   "role": "analogy",
+   "summary": "Pivots to a geometric reinterpretation of the second-order term using the area-under-a-curve picture from the fundamental theorem of calculus, explicitly linking back to earlier videos.",
+   "technique": "callback to prior chapters plus a second independent derivation route for the same result"
+  },
+  {
+   "start": "16:18",
+   "role": "mechanism",
+   "summary": "Shows the rectangle-plus-triangle area decomposition reproduces exactly the same second-order formula derived algebraically.",
+   "technique": "cross-validates the earlier algebraic result with a purely visual/geometric argument"
+  },
+  {
+   "start": "17:13",
+   "role": "setup",
+   "summary": "Introduces the idea of adding infinitely many terms, naming the result a Taylor series.",
+   "technique": "raises a new, riskier-sounding question (does infinite addition even make sense?) right after settling the finite case"
+  },
+  {
+   "start": "17:45",
+   "role": "mechanism",
+   "summary": "Carefully defines series convergence as the behavior of partial sums approaching a value.",
+   "technique": "slows down and gives a precise definition exactly when the concept gets conceptually dangerous"
+  },
+  {
+   "start": "18:23",
+   "role": "demonstration",
+   "summary": "Shows the e^x Taylor series converging to e^x at every input, calling this result 'magical.'",
+   "technique": "sets up an expectation of universal success to be overturned next"
+  },
+  {
+   "start": "19:05",
+   "role": "complication",
+   "summary": "Introduces ln(x) around x=1, where the series only converges for inputs between 0 and 2.",
+   "technique": "deliberately breaks the pattern just established to force a more careful rule"
+  },
+  {
+   "start": "20:36",
+   "role": "generalization",
+   "summary": "Names the radius of convergence and closes by restating the one core intuition behind the whole topic.",
+   "technique": "compresses the entire lesson into a single portable sentence before ending"
+  },
+  {
+   "start": "21:44",
+   "role": "outro",
+   "summary": "Thanks supporters and teases the next series on probability.",
+   "technique": "standard sign-off/teaser"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does swapping cosine for 1 - theta^2/2 work, raised at 00:14 and paid off through 01:41-05:32",
+  "Can the approximation be improved with more terms, raised implicitly after the quadratic and paid off 06:04-07:28",
+  "Is there one general formula for any function at any point, raised at 10:22 and paid off 11:47-13:02",
+  "What does the second-order term actually mean geometrically, raised at 14:26 and paid off by 16:18",
+  "Does it make sense to add infinitely many terms, raised at 17:13 and paid off at 17:45",
+  "Does a Taylor series always converge everywhere like e^x's does, raised at 18:23 and broken at 19:05-20:36"
+ ],
+ "analogies": [
+  {
+   "concept": "Why Taylor approximation matters",
+   "analogy": "the pendulum potential-energy physics problem",
+   "how_it_is_used": "introduced before any formal idea as the motivating real-world payoff, then never fully resolved mathematically, used purely as narrative hook"
+  },
+  {
+   "concept": "The quadratic (second-order) term of a Taylor polynomial",
+   "analogy": "the rectangle-plus-triangle area under a graph from the fundamental theorem of calculus",
+   "how_it_is_used": "introduced after the algebraic derivation as an independent geometric re-derivation, extended into the full approximation formula, not broken but shown to agree exactly"
+  }
+ ],
+ "misconceptions": [
+  "That an approximation like 1 - theta^2/2 for cosine is arbitrary or 'out of left field' - confronted by showing it falls out of a systematic constraint-matching process",
+  "That a Taylor series, once it works for e^x everywhere, should work for any function everywhere - confronted directly with the ln(x) counterexample and the radius of convergence"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Direct invitation to pause and think",
+   "how": "repeatedly tells the viewer to 'take a moment' to attempt the construction or reflect on a result before being given the answer"
+  },
+  {
+   "move": "Incremental constraint-by-constraint build",
+   "how": "introduces one unknown coefficient at a time and states exactly which derivative-matching job it performs before moving to the next"
+  },
+  {
+   "move": "Explicit mid-derivation recap",
+   "how": "stops after each major step to restate in plain language what was just accomplished before generalizing further"
+  },
+  {
+   "move": "Dual derivation for reinforcement",
+   "how": "re-derives the second-order term geometrically via the area-under-curve picture after already deriving it algebraically"
+  },
+  {
+   "move": "Set up then break a pattern",
+   "how": "showcases e^x converging everywhere as seemingly magical, then immediately introduces ln(x) as a counterexample to force the more careful definition"
+  },
+  {
+   "move": "Single portable takeaway at the close",
+   "how": "compresses the entire video into one repeated sentence about translating derivative information at a point into approximation information nearby"
+  }
+ ],
+ "voice": {
+  "person": "I for the narrator's own experience, you for the viewer treated as an active problem-solver working through each derivation",
+  "tone": "warm, patient, quietly enthusiastic, teacherly",
+  "sentence_style": "long explanatory sentences interleaved with short reflective or imperative ones, frequent rhetorical questions posed to the viewer",
+  "humor": "light, dry asides (e.g. calling a result 'as nice as it gets' or 'kind of magical')",
+  "signature_habits": [
+   "frequent use of 'notice that/notice how' to flag a pattern",
+   "repeated 'take a moment' prompts before reveals",
+   "narrating what job each new symbol or term performs before introducing the next one",
+   "closing a topic by naming one compressed 'fundamental intuition' to retain"
+  ]
+ },
+ "visual_dependence": "high, the entire derivation leans on on-screen graphs of cosine, the growing polynomial curves, and the area-under-curve diagram with labeled rectangle and triangle; narration repeatedly defers to the image with phrases pointing at 'this portion right here' and 'which looks like this'",
+ "numbers_and_evidence": "evidence is entirely self-generated through hand-derivation and one small numeric spot-check (estimating cosine(0.1) and comparing to its true value); no outside experts, data sets, or citations are used, persuasion comes from stepwise algebraic/geometric proof rather than external authority",
+ "ending": {
+  "type": "big_picture",
+  "description": "closes by restating the single governing idea of the whole video - that Taylor series convert derivative information at one point into approximation information around it - before thanking supporters and teasing the next series on probability"
+ },
+ "transferable_lessons": [
+  "Open with a concrete real-world payoff where the technique looks unmotivated or almost magical, then promise a systematic derivation to resolve that mystery.",
+  "Introduce new unknowns one at a time and state in plain language exactly what job each one performs before adding the next.",
+  "After every derivation step, explicitly pause and recap 'what just happened' in words before generalizing to the next level of complexity.",
+  "Re-derive the same key result through a second, independent route (here: algebra vs. geometry) to deepen understanding rather than simply repeating the explanation.",
+  "Let the audience form an optimistic overgeneralization from a clean example, then immediately break it with a counterexample to justify a more precise rule.",
+  "End by compressing the entire lesson into one short, repeatable sentence that the viewer can carry forward independent of the mechanics."
+ ],
+ "weaknesses": [
+  "The long stretch of pure algebraic derivation (roughly 02:45-09:52) has no new narrative hook and depends almost entirely on unseen on-screen graphs to stay engaging",
+  "The pivot to the geometric/FTC explanation is introduced somewhat abruptly as 'something kind of fun' with only a loose justification for why it's needed",
+  "Dense, fast technical narration (reflected even in transcription errors) could be hard to follow for viewers without some prior calculus exposure"
+ ],
+ "key_lines": [
+  "how would you find that particular quadratic?",
+  "It's a really good approximation.",
+  "You say that the series diverges."
+ ]
+}

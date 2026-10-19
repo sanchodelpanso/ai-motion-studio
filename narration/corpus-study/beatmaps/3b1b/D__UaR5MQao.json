@@ -1,0 +1,134 @@
+{
+ "id": "D__UaR5MQao",
+ "channel": "3b1b",
+ "title": "The DP-3T algorithm for contact tracing (with Nicky Case)",
+ "premise": "Digital contact tracing can alert people they've been exposed to COVID-19 without ever revealing anyone's identity or location, by having phones exchange and compare meaningless random codes.",
+ "central_question": "How can an app warn you that you've been near someone infected without tracking where anyone is?",
+ "hook": {
+  "type": "paradox",
+  "description": "The video opens with the three-state model of infection (not infected, contagious-no-symptoms, contagious-with-symptoms) and shows that isolating only symptomatic people still lets the virus spread through the asymptomatic window, setting up the need to trace contacts.",
+  "seconds_to_central_question": 33,
+  "why_it_works": "It establishes an urgent, concrete failure mode (isolating sick people isn't enough) before the viewer even knows a solution exists, so the privacy-vs-tracing dilemma that follows feels like a real bind rather than an abstract setup."
+ },
+ "beats": [
+  {
+   "start": "00:03",
+   "role": "setup",
+   "summary": "Explains the three infection states and why symptom-based isolation alone fails to stop spread.",
+   "technique": "builds the problem from a simple categorical model before naming any solution"
+  },
+  {
+   "start": "00:33",
+   "role": "complication",
+   "summary": "Lists the traditional fixes (manual interviews, geolocation tracking) and shows both are slow or invasive.",
+   "technique": "poses a false dilemma (privacy vs. health) to raise stakes before dissolving it"
+  },
+  {
+   "start": "01:12",
+   "role": "aside",
+   "summary": "The narrator admits he personally assumed this must be impossible, and notes the app's code is open-source so no one needs to take it on trust.",
+   "technique": "borrows credibility from the narrator's own surprise, then preempts skepticism with verifiability"
+  },
+  {
+   "start": "01:45",
+   "role": "mechanism",
+   "summary": "Introduces Alice and Bob; Alice's phone broadcasts random pseudo-random codes via Bluetooth with no identity or location data, while also logging codes from nearby phones.",
+   "technique": "concretizes an abstract cryptographic protocol into a two-character story"
+  },
+  {
+   "start": "02:19",
+   "role": "mechanism",
+   "summary": "Bob's phone receives and stores Alice's codes (and vice versa) for 14 days, reinforcing that the exchanged data is meaningless gibberish to either side.",
+   "technique": "repeats the 'no information' claim at each step to pre-empt the viewer's 'but isn't this tracking?' doubt"
+  },
+  {
+   "start": "02:49",
+   "role": "mechanism",
+   "summary": "Alice tests positive and uploads her own broadcasted codes to a hospital database using a one-time doctor-issued code, and the database still can't learn anything about her.",
+   "technique": "walks the data through its full lifecycle so the viewer can audit the privacy claim themselves"
+  },
+  {
+   "start": "03:24",
+   "role": "reveal",
+   "summary": "Bob's phone cross-checks the hospital's published list of positive-case codes against its own 14-day log, recognizes a match, and warns Bob to quarantine.",
+   "technique": "pays off the opening paradox by showing matching happens locally on Bob's device, not centrally"
+  },
+  {
+   "start": "04:01",
+   "role": "payoff",
+   "summary": "Closes by restating that this lets society stay ahead of the virus without sacrificing privacy, thanking the collaborator.",
+   "technique": "callback to the episode's opening phrase ('one step ahead of the virus') to bookend the explanation"
+  }
+ ],
+ "curiosity_gaps": [
+  "How do you trace contacts without invading privacy, raised at 00:33 and resolved through the full Alice/Bob walkthrough ending at 03:24",
+  "What is the 'gibberish' actually doing if it carries no identity info, planted at 01:45 and resolved when it's shown matching against the hospital list at 03:24"
+ ],
+ "analogies": [
+  {
+   "concept": "privacy-preserving contact matching via Bluetooth code exchange",
+   "analogy": "Alice and Bob swapping random, meaningless gibberish whenever they're near each other",
+   "how_it_is_used": "introduced immediately as the vehicle for the entire explanation rather than added after a formal description; the whole mechanism is taught only through this story, never stated in abstract protocol terms"
+  }
+ ],
+ "misconceptions": [
+  "That any app capable of alerting you to contact with an infected person must be tracking your location or identity — confronted directly via the narrator's own admitted surprise and then dismantled step by step in the Alice/Bob walkthrough.",
+  "That stopping the virus just requires isolating people once they show symptoms — confronted at the very start by pointing out the asymptomatic contagious window."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "personal admission of surprise",
+   "how": "the narrator says he'd have assumed this was impossible, which lets the audience's skepticism be voiced and then answered rather than ignored"
+  },
+  {
+   "move": "open-source as trust mechanism",
+   "how": "instead of asking viewers to trust the claim, points out the code is open so the claim is checkable"
+  },
+  {
+   "move": "named proxy characters",
+   "how": "Alice and Bob stand in for 'any two people,' letting the mechanism be narrated as a linear cause-and-effect story instead of a system diagram"
+  },
+  {
+   "move": "repetition as proof",
+   "how": "the phrase that the data is 'meaningless'/contains 'no information' is repeated at each handoff point (broadcast, storage, upload, database) so the privacy guarantee accumulates rather than being asserted once"
+  },
+  {
+   "move": "bookend callback",
+   "how": "the phrase 'staying one step ahead of the virus' opens the problem framing and closes the resolution, tying the whole explanation into one arc"
+  }
+ ],
+ "voice": {
+  "person": "I for the narrator's own reactions, 'we' for the collaborative framing with Nicky Case, implicit 'you' when addressing the viewer directly",
+  "tone": "calm, measured, quietly reassuring",
+  "sentence_style": "short declarative sentences mixed with occasional longer explanatory ones; few rhetorical questions, used sparingly for emphasis",
+  "humor": "light, mostly in the dry aside about Alice's bad day",
+  "signature_habits": [
+   "crediting and deferring to the collaborator by name rather than presenting the idea as solely his own",
+   "flagging his own prior skepticism as a stand-in for the viewer's likely reaction",
+   "ending on a short, warm direct address to the audience"
+  ]
+ },
+ "visual_dependence": "high — the entire middle section is narrated as if following an animated diagram ('Alice's phone sends,' 'Bob's phone listens'), and the narrator explicitly defers to the illustration at 00:33 ('I'll just let Nicky's illustration speak for itself'), implying the visuals carry much of the mechanism's clarity.",
+ "numbers_and_evidence": "Minimal and procedural rather than statistical: the five-minute broadcast interval and 14-day storage window are given as concrete protocol parameters that make the abstract system feel implementable, not as persuasive data or cited studies.",
+ "ending": {
+  "type": "callback",
+  "description": "Restates the 'one step ahead of the virus' framing from the opening, summarizes that privacy and public health aren't mutually exclusive, and thanks the collaborator and viewer directly."
+ },
+ "transferable_lessons": [
+  "Open with a failure mode of the obvious solution before introducing the real one, so the audience feels the gap before you fill it.",
+  "When explaining something that sounds impossible, say so explicitly in your own voice — admitting your own surprise licenses the viewer's skepticism and then lets you resolve it.",
+  "Walk a technical protocol through two named characters performing one action at a time rather than describing the system in the abstract.",
+  "Repeat the key guarantee ('no information is contained here') at every single step where the audience could plausibly doubt it, rather than stating it once.",
+  "Point to verifiability (open-source code) instead of asking for trust, when a claim sounds too good to be true.",
+  "Close by echoing the exact phrase or frame you opened with, so the explanation reads as a solved arc rather than a list of facts."
+ ],
+ "weaknesses": [
+  "The video leans heavily on an off-screen illustration ('I'll just let Nicky's illustration speak for itself') which likely under-serves viewers who can't see the visual accompaniment, since the audio alone glosses over this transition.",
+  "The mechanism for how Bob's phone 'recognizes' a match in the hospital database is stated as fact without explaining the underlying matching process, leaving a small unexplained technical gap for a curious viewer."
+ ],
+ "key_lines": [
+  "We're staying one step ahead of the virus.",
+  "It really is gibberish, but this gibberish is unique.",
+  "This is not a good day for Alice."
+ ]
+}

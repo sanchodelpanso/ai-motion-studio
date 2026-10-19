@@ -1,0 +1,146 @@
+{
+ "id": "rHLEWRxRGiM",
+ "channel": "3b1b",
+ "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+ "premise": "The video shows that the matrix logic used for 2D linear transformations (tracking where basis vectors land and reading their coordinates off as columns) extends directly to 3D with one extra basis vector and one extra dimension per column.",
+ "central_question": "If a matrix just records where i-hat and j-hat land in 2D, what happens when I add a third dimension — does the whole idea of matrices still work the same way?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator opens by downplaying the video as a quick 'footnote' between chapters, explaining that the series has stuck to 2D for clarity but that it's worth briefly stepping outside that restriction to see the same ideas in 3D.",
+  "seconds_to_central_question": 43,
+  "why_it_works": "Rather than building suspense, it lowers stakes and sets a clear, modest expectation (a short detour, not a new concept), which keeps viewers who already trust the 2D material from previous chapters engaged through curiosity about generalization rather than mystery."
+ },
+ "beats": [
+  {
+   "start": "00:13",
+   "role": "setup",
+   "summary": "Frames the video as a short bridging chapter, reminding viewers that the series has been confined to 2D for ease of visualization, with the promise that core ideas carry over to higher dimensions.",
+   "technique": "expectation-setting to reduce anticlimax before a 'minor' chapter"
+  },
+  {
+   "start": "00:43",
+   "role": "question",
+   "summary": "Poses the idea of a transformation taking 3D vectors to 3D vectors, visualized as smooshing a 3D grid while keeping lines parallel/evenly spaced and the origin fixed.",
+   "technique": "re-uses the exact visualization rule from the 2D chapters so the new case feels like a direct extension, not a new topic"
+  },
+  {
+   "start": "01:13",
+   "role": "intuition",
+   "summary": "Reaffirms that points are really vectors, and introduces k-hat as the third standard basis vector alongside i-hat and j-hat.",
+   "technique": "scaffolding by one-to-one mapping onto prior vocabulary ('a new guy' added to a familiar pair)"
+  },
+  {
+   "start": "01:47",
+   "role": "mechanism",
+   "summary": "Explains that tracking the three basis vectors' landing coordinates, written as columns, fully encodes a 3x3 matrix.",
+   "technique": "simplifies visualization by discarding the full grid and following only basis vectors, reducing visual clutter to make the abstraction land"
+  },
+  {
+   "start": "02:17",
+   "role": "demonstration",
+   "summary": "Walks through a concrete example — a 90-degree rotation around the y-axis — showing exactly where i-hat, j-hat, and k-hat land and assembling those coordinates into a matrix.",
+   "technique": "anchors the abstract column rule with one fully worked numeric example before generalizing further"
+  },
+  {
+   "start": "02:49",
+   "role": "generalization",
+   "summary": "Shows how to find where any vector (x, y, z) lands by scaling each basis vector's column by the corresponding coordinate and summing, explicitly paralleling the 2D method.",
+   "technique": "repeated 'just as with two dimensions' framing to transfer trust from earlier chapters to the new case"
+  },
+  {
+   "start": "03:29",
+   "role": "mechanism",
+   "summary": "Extends matrix multiplication to 3D, noting it still means applying the right-hand transformation first, then the left-hand one.",
+   "technique": "reinforces composition-of-transformations framing rather than introducing new multiplication mechanics"
+  },
+  {
+   "start": "03:29",
+   "role": "aside",
+   "summary": "Notes that 3D matrix multiplication matters in computer graphics and robotics because complex rotations are easier to handle as compositions of simpler ones.",
+   "technique": "brief real-world relevance pointer without data or sourcing, just to motivate the abstraction"
+  },
+  {
+   "start": "04:04",
+   "role": "outro",
+   "summary": "Closes by suggesting viewers test themselves by working out 3D matrix multiplication by hand, then teases that the next video covers the determinant.",
+   "technique": "active self-test challenge plus cliffhanger teaser to pull viewers into the next chapter"
+  }
+ ],
+ "curiosity_gaps": [
+  "Whether 2D matrix ideas 'survive' being generalized to 3D — opened at ~00:43, resolved gradually through the whole video rather than at one single payoff moment",
+  "What the determinant is and why it matters — explicitly deferred, unresolved, to be answered in the next video"
+ ],
+ "analogies": [
+  {
+   "concept": "3D linear transformations",
+   "analogy": "Direct one-to-one extension of 2D transformations already taught in prior chapters",
+   "how_it_is_used": "Introduced after the formal 2D idea (it's a sequel chapter), extended point-by-point (basis vectors, columns, vector landing, multiplication) without ever being broken or complicated"
+  },
+  {
+   "concept": "Being restricted to 2D",
+   "analogy": "The Flatland metaphor ('peek our heads outside of flatland')",
+   "how_it_is_used": "Used once, briefly, purely for flavor and transition, not developed further"
+  }
+ ],
+ "misconceptions": [
+  "Implicit assumption that moving to 3D would require new or harder machinery; the video quietly counters this by repeatedly asserting the process is 'almost identical' to the 2D case rather than staging it as a myth to bust"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Expectation management framing",
+   "how": "Opens by calling the video a 'footnote' so viewers calibrate to a low-stakes, short detour rather than a major new concept"
+  },
+  {
+   "move": "Parallel-structure callback",
+   "how": "Repeats 'just as with two dimensions' / 'similar' at nearly every step to make the new material feel like pattern-matching rather than new learning"
+  },
+  {
+   "move": "Worked example before generalization",
+   "how": "Inserts the 90-degree y-axis rotation as a concrete instance right between the abstract column rule and the general vector-landing formula"
+  },
+  {
+   "move": "Active homework challenge",
+   "how": "Directly instructs the viewer to reason through 3D matrix multiplication themselves as a self-check before the next video"
+  },
+  {
+   "move": "Forward teaser",
+   "how": "Ends by naming the next topic (the determinant) without explaining it, creating a planted question for the next chapter"
+  }
+ ],
+ "voice": {
+  "person": "Narrator uses 'I' for himself and 'we'/'you' for the shared reasoning process and the viewer directly",
+  "tone": "Casual, warm, low-key instructor",
+  "sentence_style": "Long, clause-chained explanatory sentences mixed with short clarifying asides; frequent conditional/parallel constructions ('just as with...')",
+  "humor": "light",
+  "signature_habits": [
+   "Addressing the viewer with casual fillers like 'you know' and 'folks'",
+   "Explicitly naming the pedagogical structure of the series ('in the last two videos...', 'in the next video...')",
+   "Personifying mathematical objects playfully (describing k-hat as 'a new guy')",
+   "Ending chapters with a concrete self-test prompt for the viewer"
+  ]
+ },
+ "visual_dependence": "high — the entire account of grids being 'smooshed,' basis vectors landing at specific coordinates, and vectors being decomposed and reassembled depends on seeing the animated transformation; narration repeatedly says 'we can visualize this' and describes coordinate destinations that only make sense with the on-screen grid and arrows",
+ "numbers_and_evidence": "No statistics, studies, or expert citations; the only 'evidence' is a single fully worked numeric example (the 90-degree rotation matrix) used purely to make the abstract column rule concrete, plus a passing unsupported claim about relevance to computer graphics and robotics",
+ "ending": {
+  "type": "call_to_action",
+  "description": "The narrator asks viewers to work through the 3D matrix multiplication rule themselves as a comprehension check, then previews that the next video will introduce the determinant."
+ },
+ "transferable_lessons": [
+  "When generalizing a concept to a harder case, explicitly restate each sub-step in parallel with the already-learned simpler case so the new material reads as pattern extension rather than new content.",
+  "If a video is a minor bridging chapter, say so upfront to recalibrate viewer expectations instead of forcing a dramatic hook onto thin material.",
+  "Insert exactly one concrete worked example between an abstract rule and its generalized form to anchor the abstraction before scaling it up.",
+  "Close a chapter with an active self-test prompt rather than a passive summary, turning the ending into a checkpoint instead of a recap.",
+  "Plant the next chapter's topic by name at the very end without explaining it, so curiosity carries directly into the next video.",
+  "Use a single playful or personifying aside (not a running joke) to keep dense technical content from feeling dry, without diluting rigor."
+ ],
+ "weaknesses": [
+  "The opening deliberately lowers energy and stakes, so there is little narrative tension or genuine hook — viewers continue mainly on trust built from prior chapters rather than curiosity generated in this video.",
+  "Because almost every beat is phrased as 'just like 2D,' the video offers little independent dramatic structure; it reads more as a technical appendix than a self-contained story.",
+  "Heavy reliance on unseen grid/vector animations means the spoken content alone is hard to fully follow without the visuals, especially the coordinate-landing descriptions."
+ ],
+ "key_lines": [
+  "it's good to peek our heads outside of flatland now and then",
+  "a new guy, the unit vector in the z direction",
+  "In the next video, I'll start getting into the determinant."
+ ]
+}

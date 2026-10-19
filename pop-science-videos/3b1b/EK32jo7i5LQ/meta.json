@@ -1,0 +1,189 @@
+{
+  "id": "EK32jo7i5LQ",
+  "title": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+  "webpage_url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+  "thumbnail": "https://i.ytimg.com/vi_webp/EK32jo7i5LQ/maxresdefault.webp",
+  "description": "A curious pattern, approximations for pi, and prime distributions.\nHelp fund future projects: https://www.patreon.com/3blue1brown\nAn equally valuable form of support is to simply share some of the videos.\nSpecial thanks to these supporters: http://3b1b.co/spiral-thanks\n\nBased on this Math Stack Exchange post:\nhttps://math.stackexchange.com/questions/885879/meaning-of-rays-in-polar-plot-of-prime-numbers/885894\n\nWant to learn more about rational approximations?  See this Mathologer video.\nhttps://youtu.be/CaasbfdJdJg\n\nAlso, if you haven't heard of Ulam Spirals, you may enjoy this Numberphile video:\nhttps://youtu.be/iFuR97YcSLM\n\nDirichlet's paper:\nhttps://arxiv.org/pdf/0808.1408.pdf\n\nTimestamps:\n0:00 - The spiral mystery\n3:35 - Non-prime spirals\n6:10 - Residue classes\n7:20 - Why the galactic spirals\n9:30 - Euler’s totient function\n10:28 - The larger scale\n14:45 - Dirichlet’s theorem\n20:26 - Why care?\n\nCorrections:\n18:30: In the video, I say that Dirichlet showed that the primes are equally distributed among allowable residue classes, but this is not historically accurate.  (By \"allowable\", here, I mean a residue class whose elements are coprime to the modulus, as described in the video).  What he actually showed is that the sum of the reciprocals of all primes in a given allowable residue class diverges, which proves that there are infinitely many primes in such a sequence.\n\nDirichlet observed this equal distribution numerically and noted this in his paper, but it wasn't until decades later that this fact was properly proved, as it required building on some of the work of Riemann in his famous 1859 paper.  If I'm not mistaken, I think it wasn't until Vallée Poussin in (1899), with a version of the prime number theorem for residue classes like this, but I could be wrong there.\n\nIn many ways, this was a very silly error for me to have let through.  It is true that this result was proven with heavy use of complex analysis, and in fact, it's in a complex analysis lecture that I remember first learning about it.  But of course, this would have to have happened after Dirichlet because it would have to have happened after Riemann!\n\nMy apologies for the mistake.  If you notice factual errors in videos that are not already mentioned in the video's description or pinned comment, don't hesitate to let me know.\n\nThanks to these viewers for their contributions to translations\nHebrew: Omer Tuchfeld\n\n------------------\n\nThese animations are largely made using manim, a scrappy open-source python library:  https://github.com/3b1b/manim\n\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and it has many other quirks you might expect in a library someone wrote with only their own use in mind.\n\nMusic by Vincent Rubinetti.\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe: http://3b1b.co/subscribe\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nInstagram: https://www.instagram.com/3blue1brown_animations/\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown",
+  "duration": 1340,
+  "upload_date": "20191008",
+  "view_count": 7628298,
+  "like_count": 200454,
+  "comment_count": 7300,
+  "channel": "3Blue1Brown",
+  "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+  "channel_url": "https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw",
+  "uploader_id": "@3blue1brown",
+  "channel_follower_count": 8700000,
+  "channel_is_verified": true,
+  "language": "en-US",
+  "tags": [],
+  "categories": [
+    "Education"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "The spiral mystery",
+      "end_time": 215
+    },
+    {
+      "start_time": 215,
+      "title": "Non-prime spirals",
+      "end_time": 370
+    },
+    {
+      "start_time": 370,
+      "title": "Residue classes",
+      "end_time": 440
+    },
+    {
+      "start_time": 440,
+      "title": "Why the galactic spirals",
+      "end_time": 570
+    },
+    {
+      "start_time": 570,
+      "title": "Euler’s totient function",
+      "end_time": 628
+    },
+    {
+      "start_time": 628,
+      "title": "The larger scale",
+      "end_time": 885
+    },
+    {
+      "start_time": 885,
+      "title": "Dirichlet’s theorem",
+      "end_time": 1226
+    },
+    {
+      "start_time": 1226,
+      "title": "Why care?",
+      "end_time": 1340
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "name": "French"
+    },
+    {
+      "code": "iw",
+      "name": "Hebrew"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi"
+    },
+    {
+      "code": "ru",
+      "name": "Russian"
+    },
+    {
+      "code": "es",
+      "name": "Spanish"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "fr",
+      "name": "fr"
+    },
+    {
+      "code": "iw",
+      "name": "iw"
+    },
+    {
+      "code": "hi",
+      "name": "hi"
+    },
+    {
+      "code": "ru",
+      "name": "ru"
+    },
+    {
+      "code": "es",
+      "name": "es"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T18:45:38.004Z",
+  "downloadedComments": 0
+}

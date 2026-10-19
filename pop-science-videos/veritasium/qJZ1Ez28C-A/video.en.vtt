@@ -1,0 +1,2148 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.083 --> 00:00:03.545
+As a 42 year old who's
+spent most of my life studying physics,
+
+00:00:03.545 --> 00:00:06.756
+I must admit
+that I had a big misconception.
+
+00:00:06.756 --> 00:00:10.468
+I believed that every object
+has one single trajectory
+
+00:00:10.468 --> 00:00:12.971
+through space, one single path.
+
+00:00:12.971 --> 00:00:17.392
+But in this video, I will prove to you
+that this is not the case.
+
+00:00:17.392 --> 00:00:22.564
+Everything is actually exploring
+all possible paths all at once.
+
+00:00:22.564 --> 00:00:25.567
+So let's start with a simple thought
+experiment.
+
+00:00:25.567 --> 00:00:27.944
+Say you're at a beach when all of a sudden
+
+00:00:27.944 --> 00:00:31.406
+you see your friend
+struggling out in the water.
+
+00:00:31.406 --> 00:00:34.075
+You want to go help them
+as quickly as possible.
+
+00:00:34.075 --> 00:00:38.204
+So which path
+should you take to get there?
+
+00:00:38.204 --> 00:00:43.209
+The shortest path is a straight line,
+so you could head directly towards him.
+
+00:00:43.209 --> 00:00:48.631
+But you can run faster than you can swim,
+and this path requires more swimming.
+
+00:00:48.631 --> 00:00:51.509
+So alternatively,
+you could run down the beach
+
+00:00:51.509 --> 00:00:54.721
+to minimize the
+distance through the water.
+
+00:00:54.721 --> 00:00:55.555
+But now
+
+00:00:55.555 --> 00:00:58.683
+the total
+distance is longer than it needs to be.
+
+00:00:58.683 --> 00:01:03.354
+So the optimal path,
+it turns out, is somewhere in between.
+
+00:01:03.354 --> 00:01:08.526
+To be precise, it depends on the speeds
+at which you can run and swim.
+
+00:01:08.526 --> 00:01:12.030
+Now, you might recognize this
+mathematical relationship because it is
+
+00:01:12.030 --> 00:01:16.993
+the exact same law that governs light
+passing from one medium into another.
+
+00:01:16.993 --> 00:01:21.873
+So light also takes the fastest
+path from point A to point B.
+
+00:01:21.873 --> 00:01:24.209
+What's weird about this is that as humans,
+
+00:01:24.209 --> 00:01:28.463
+we can see where we want to go
+and then figure out the fastest route.
+
+00:01:28.463 --> 00:01:31.257
+But light, I mean, how does light know
+
+00:01:31.257 --> 00:01:34.677
+how to travel
+to minimize its journey time?
+
+00:01:34.677 --> 00:01:37.138
+Now here is where
+my misconception comes in.
+
+00:01:37.138 --> 00:01:38.348
+I shine a laser beam.
+
+00:01:38.348 --> 00:01:40.350
+The light just goes in one direction.
+I throw a ball.
+
+00:01:40.350 --> 00:01:42.018
+The ball just goes in one direction,
+you know?
+
+00:01:42.018 --> 00:01:45.522
+I would have answered,
+there is nothing strange about this.
+
+00:01:45.522 --> 00:01:48.858
+Light sets off from point A
+in some direction.
+
+00:01:48.858 --> 00:01:52.070
+And then a little while later
+it encounters a new medium.
+
+00:01:52.070 --> 00:01:55.115
+And due to local interactions
+with that medium,
+
+00:01:55.115 --> 00:01:58.409
+it changes direction,
+ending up at point B.
+
+00:01:58.409 --> 00:02:02.831
+If you later find that of all the possible
+paths, light took the shortest time
+
+00:02:02.831 --> 00:02:07.127
+to get from A to B, I wouldn't
+think it was optimizing for anything.
+
+00:02:07.127 --> 00:02:11.172
+I would just think that's what happens
+when light obeys local rules.
+
+00:02:11.172 --> 00:02:16.469
+But now I will prove to you that light
+doesn't set out in only one direction.
+
+00:02:16.469 --> 00:02:20.223
+Instead, it really does explore all possible paths.
+
+00:02:20.223 --> 00:02:23.226
+And the same is true for electrons
+and protons.
+
+00:02:23.226 --> 00:02:25.145
+All quantum particles.
+
+00:02:25.145 --> 00:02:29.107
+So the fact that we see things on single,
+well-defined trajectories
+
+00:02:29.107 --> 00:02:34.028
+is, in a way, the most convincing illusion
+nature has ever devised.
+
+00:02:34.028 --> 00:02:40.493
+And the way it works all comes down to a
+quantity known as the action.
+
+00:02:40.493 --> 00:02:44.664
+In a previous video, we showed
+how an obscure scientist, Maupertuis,
+
+00:02:44.664 --> 00:02:47.584
+made an ad hoc proposal
+that there should be a quantity
+
+00:02:47.584 --> 00:02:53.339
+called action, which he defined
+as mass times velocity times distance.
+
+00:02:53.339 --> 00:02:57.719
+And he claimed that everything
+always follows the path that minimizes
+
+00:02:57.719 --> 00:02:59.596
+the action.
+
+00:02:59.596 --> 00:03:03.183
+Hamilton later showed that this action
+is equivalent to the integral
+
+00:03:03.183 --> 00:03:07.812
+over time of kinetic energy
+minus potential energy.
+
+00:03:07.812 --> 00:03:12.108
+Action was useful and an alternative way
+of solving physics problems,
+
+00:03:12.108 --> 00:03:15.069
+especially when Newton's laws
+get too cumbersome.
+
+00:03:15.069 --> 00:03:19.866
+But then, around the turn of the 20th
+century, action showed up at the heart
+
+00:03:19.866 --> 00:03:23.536
+of a scientific revolution:
+the birth of quantum mechanics.
+
+00:03:25.538 --> 00:03:28.583
+It all started with electric
+lighting in Germany.
+
+00:03:28.583 --> 00:03:30.877
+Think about what it's like in the 1890s,
+right?
+
+00:03:30.877 --> 00:03:34.589
+Electricity being more widely available,
+at least in urban sectors.
+
+00:03:34.589 --> 00:03:36.716
+And things like, you know, light bulbs.
+
+00:03:36.716 --> 00:03:37.592
+They were new.
+
+00:03:37.592 --> 00:03:39.719
+They were literally the hot new thing.
+
+00:03:39.719 --> 00:03:44.349
+Germany wanted to replace all their gas
+street lights with electric light bulbs.
+
+00:03:44.349 --> 00:03:47.310
+So an important question was
+how do you maximize
+
+00:03:47.310 --> 00:03:50.521
+the visible light
+given off by a hot filament?
+
+00:03:50.521 --> 00:03:54.359
+Scientists at a German research
+institute, the PTR, studied
+
+00:03:54.359 --> 00:03:59.197
+how much light different materials
+emitted as a function of temperature.
+
+00:03:59.197 --> 00:04:03.368
+At low temperatures, each material
+gave off its own characteristic spectrum,
+
+00:04:03.368 --> 00:04:08.581
+mostly in the infrared,
+but above about 500°C
+
+00:04:08.581 --> 00:04:12.293
+all materials started to glow
+in the same way,
+
+00:04:12.293 --> 00:04:15.964
+with an almost identical
+distribution of light.
+
+00:04:15.964 --> 00:04:18.841
+The hotter the object,
+the more energy was emitted
+
+00:04:18.841 --> 00:04:25.265
+at every wavelength, and the peak
+of the distribution shifted to the left.
+
+00:04:25.265 --> 00:04:28.226
+But they still didn't understand
+how it worked theoretically.
+
+00:04:28.226 --> 00:04:30.561
+So that was sort of the next step, right?
+
+00:04:30.561 --> 00:04:33.356
+If you can understand how it works
+theoretically,
+
+00:04:33.356 --> 00:04:36.734
+then you can use that theory
+to potentially design your products.
+
+00:04:36.734 --> 00:04:40.071
+They started by imagining
+the simplest object possible,
+
+00:04:40.071 --> 00:04:43.449
+one that would absorb all light
+that falls onto it
+
+00:04:43.449 --> 00:04:47.745
+and perfectly emit radiation
+based on its temperature.
+
+00:04:47.745 --> 00:04:52.000
+They came up with a hole in a metal cube.
+
+00:04:52.000 --> 00:04:56.254
+This hole is a perfect blackbody
+because any light that shines onto
+
+00:04:56.254 --> 00:05:00.300
+it will go straight in, bounce
+around inside, and eventually be absorbed.
+
+00:05:00.300 --> 00:05:02.760
+But this also makes it a perfect emitter.
+
+00:05:02.760 --> 00:05:08.516
+Any radiation inside the cube can escape
+through the hole unimpeded.
+
+00:05:08.516 --> 00:05:11.602
+Theorists reasoned that electrons
+in the walls of the cube
+
+00:05:11.602 --> 00:05:15.148
+would wiggle around,
+emitting electromagnetic waves.
+
+00:05:15.148 --> 00:05:19.319
+These waves
+would then bounce off the other walls.
+
+00:05:19.319 --> 00:05:21.779
+When you have two waves
+of the same frequency,
+
+00:05:21.779 --> 00:05:24.907
+where one travels to the right
+and the other to the left,
+
+00:05:24.907 --> 00:05:26.909
+they can interfere in such a way
+
+00:05:26.909 --> 00:05:29.996
+that they create places
+where there's no wave amplitude
+
+00:05:29.996 --> 00:05:34.334
+those are nodes, and places where there is
+maximum wave amplitude,
+
+00:05:34.334 --> 00:05:38.212
+the anti nodes. Waves like this are called
+standing waves
+
+00:05:38.212 --> 00:05:41.758
+because they don't really move left
+or right
+
+00:05:41.758 --> 00:05:45.303
+and inside a cavity,
+given enough time and reflections.
+
+00:05:45.303 --> 00:05:48.056
+It is only these standing waves
+that survive.
+
+00:05:48.056 --> 00:05:51.184
+All the other ones just cancel out.
+
+00:05:51.184 --> 00:05:57.273
+So a sort of order emerges from the chaos.
+
+00:05:57.273 --> 00:06:00.818
+In two dimensions, standing waves
+look something like this.
+
+00:06:00.818 --> 00:06:04.322
+For shorter wavelengths
+or higher frequencies, you can fit more
+
+00:06:04.322 --> 00:06:06.324
+and more different vibrational modes.
+
+00:06:06.324 --> 00:06:08.951
+Inside this cube,
+
+00:06:08.951 --> 00:06:11.788
+so that in three
+dimensions, the total number of modes
+
+00:06:11.788 --> 00:06:16.250
+is proportional to frequency cubed,
+or one over lambda cubed.
+
+00:06:16.250 --> 00:06:19.379
+The expectation was
+there would be more and more waves
+
+00:06:19.379 --> 00:06:22.465
+inside the cube,
+the shorter the wavelength.
+
+00:06:22.465 --> 00:06:27.762
+This led directly to the Rayleigh-Jeans law.
+At longer wavelengths.
+
+00:06:27.762 --> 00:06:30.932
+It matched the experimental data
+pretty well,
+
+00:06:30.932 --> 00:06:35.520
+but at shorter wavelengths
+the theory diverged from experiment.
+
+00:06:35.520 --> 00:06:38.606
+In fact, it predicted
+that at the shortest wavelengths,
+
+00:06:38.606 --> 00:06:42.527
+an infinite amount of energy
+would be emitted.
+
+00:06:42.527 --> 00:06:44.946
+This, for obvious reasons, became known
+
+00:06:44.946 --> 00:06:49.909
+as the ultraviolet catastrophe.
+
+00:06:49.909 --> 00:06:53.204
+The person to solve
+this problem was Max Planck,
+
+00:06:53.204 --> 00:06:56.791
+but Planck almost didn't
+make it into studying physics,
+
+00:06:56.791 --> 00:07:01.421
+because when he was 16 years old,
+he went up to his professor and asked him,
+
+00:07:01.421 --> 00:07:04.132
+well,
+maybe I could do a career in physics.
+
+00:07:04.132 --> 00:07:07.343
+To which his professor responded
+that he'd better find another field
+
+00:07:07.343 --> 00:07:11.347
+to do research in, because physics
+was essentially a complete science.
+
+00:07:11.347 --> 00:07:15.810
+You know, there was just a few tiny
+little problems that they had to clean up.
+
+00:07:15.810 --> 00:07:19.105
+But besides that, it was over.
+
+00:07:19.105 --> 00:07:21.274
+But Planck didn't listen.
+
+00:07:21.274 --> 00:07:26.446
+By 1897, he was a professor himself,
+and for the next three years he struggled
+
+00:07:26.446 --> 00:07:30.116
+to find a theoretical explanation
+for blackbody radiation.
+
+00:07:30.116 --> 00:07:34.287
+He tried approach after approach,
+but no matter what, he tried.
+
+00:07:34.287 --> 00:07:35.997
+Nothing worked.
+
+00:07:35.997 --> 00:07:40.168
+He said I was ready to sacrifice
+every one of my previous convictions
+
+00:07:40.168 --> 00:07:44.547
+about physical laws.
+
+00:07:44.547 --> 00:07:47.133
+Then, in a quote ‘act of desperation’,
+
+00:07:47.133 --> 00:07:50.428
+he did something
+no one had thought to try.
+
+00:07:50.428 --> 00:07:53.598
+According to classical physics,
+the energy of an electromagnetic wave
+
+00:07:53.598 --> 00:07:58.352
+depends only on its amplitude,
+not its wavelength or frequency.
+
+00:07:58.352 --> 00:08:01.564
+And it could take any arbitrary value.
+
+00:08:01.564 --> 00:08:04.233
+So any atom could emit
+any wavelength of light
+
+00:08:04.233 --> 00:08:07.945
+with an arbitrarily
+small amount of energy.
+
+00:08:07.945 --> 00:08:10.114
+But Planck tried restricting the energy
+
+00:08:10.114 --> 00:08:14.202
+so that it could only come in multiples
+of a smallest amount.
+
+00:08:14.202 --> 00:08:15.953
+A quantum.
+
+00:08:15.953 --> 00:08:17.288
+And he made the energy of
+
+00:08:17.288 --> 00:08:21.083
+one quantum
+directly proportional to its frequency.
+
+00:08:21.083 --> 00:08:27.256
+E equals hf, where h is just a constant.
+
+00:08:27.256 --> 00:08:28.341
+Think about what this does
+
+00:08:28.341 --> 00:08:31.886
+to the radiation coming from the blackbody
+at a given temperature.
+
+00:08:31.886 --> 00:08:34.972
+The atoms in the cavity
+have a range of energies.
+
+00:08:34.972 --> 00:08:36.224
+Some have a little bit.
+
+00:08:36.224 --> 00:08:40.811
+A few have a lot, and most of their energy
+somewhere in between.
+
+00:08:40.811 --> 00:08:44.690
+For long wavelength
+low frequency radiation, the energy
+
+00:08:44.690 --> 00:08:49.570
+HF of one quantum is small,
+so all of the atoms have enough energy
+
+00:08:49.570 --> 00:08:51.030
+to emit this wavelength,
+
+00:08:51.030 --> 00:08:55.826
+and the spectrum matches
+the really gene's prediction very well.
+
+00:08:55.826 --> 00:08:58.621
+But at shorter
+wavelengths, higher frequencies,
+
+00:08:58.621 --> 00:09:01.332
+the energy of a quantum increases.
+
+00:09:01.332 --> 00:09:06.504
+And now not all of the atoms have
+enough energy to emit that wavelength.
+
+00:09:06.504 --> 00:09:10.299
+This is why experiment diverges
+from the classical prediction.
+
+00:09:10.299 --> 00:09:14.428
+The spectrum peaks
+and then starts to fall because fewer
+
+00:09:14.428 --> 00:09:19.350
+and fewer atoms have enough energy
+to emit one quantum of that radiation.
+
+00:09:19.350 --> 00:09:20.518
+And there comes a point
+
+00:09:20.518 --> 00:09:24.480
+when none of the atoms have enough energy
+to emit one quantum.
+
+00:09:24.480 --> 00:09:28.985
+So here the spectrum must drop to zero.
+
+00:09:28.985 --> 00:09:33.239
+With this approach, Planck got a new formula
+for the radiation spectrum.
+
+00:09:33.239 --> 00:09:36.492
+Now all that was left for him to do
+was to tune the parameter h.
+
+00:09:36.492 --> 00:09:39.495
+And when he did this just right,
+he got his formula to match up
+
+00:09:39.495 --> 00:09:44.834
+perfectly with experiment.
+
+00:09:44.834 --> 00:09:47.003
+But he was sort of troubled
+
+00:09:47.003 --> 00:09:50.756
+by his own formula because to him
+it was just a mathematical trick.
+
+00:09:50.756 --> 00:09:52.341
+He had no clue why it worked.
+
+00:09:52.341 --> 00:09:54.343
+It was purely formal.
+
+00:09:54.343 --> 00:09:58.639
+And most importantly,
+he had no clue what this H represented.
+
+00:09:58.639 --> 00:10:03.978
+I mean, he had introduced a new
+physical constant without any reason.
+
+00:10:03.978 --> 00:10:06.022
+He wrote a theoretical interpretation
+
+00:10:06.022 --> 00:10:09.650
+had to be found at any cost,
+no matter how high.
+
+00:10:09.650 --> 00:10:14.113
+So from that moment
+on, he dedicated himself to finding one.
+
+00:10:14.113 --> 00:10:18.659
+He later reflected that after some weeks
+of the most strenuous work of my life,
+
+00:10:18.659 --> 00:10:23.080
+light came into the darkness
+and a new undreamed of perspective
+
+00:10:23.080 --> 00:10:27.877
+opened up before me.
+
+00:10:27.877 --> 00:10:31.589
+He introduces
+what we now call Planck's constant,
+
+00:10:31.589 --> 00:10:35.635
+and it has the units of action. Planck's
+constant, h
+
+00:10:35.635 --> 00:10:38.638
+is a quantum of action.
+
+00:10:38.638 --> 00:10:42.475
+Planck later proposed that any time
+any change happened in nature,
+
+00:10:42.475 --> 00:10:46.729
+it would be some whole multiple
+of this quantum of action.
+
+00:10:46.729 --> 00:10:51.192
+So it's kind of spooky, this breakthrough
+that starts the ball rolling toward
+
+00:10:51.192 --> 00:10:56.113
+quantum theory brings action in not energy
+
+00:10:56.113 --> 00:11:01.452
+and not force. Action. Gives you a hint.
+
+00:11:01.452 --> 00:11:05.122
+At first, the quantum of action
+got little attention.
+
+00:11:05.122 --> 00:11:07.917
+That is, until a 26 year old patent clerk
+
+00:11:07.917 --> 00:11:11.212
+came on the scene.
+
+00:11:11.212 --> 00:11:12.755
+In 1905, Albert
+
+00:11:12.755 --> 00:11:17.176
+Einstein claimed that Planck's theory
+wasn't just a mathematical trick.
+
+00:11:17.176 --> 00:11:20.554
+It was telling us
+that light actually comes in discrete
+
+00:11:20.554 --> 00:11:24.684
+packets,
+or photons, each with an energy HF.
+
+00:11:24.684 --> 00:11:27.895
+Einstein used this insight
+to explain the photoelectric effect
+
+00:11:27.895 --> 00:11:31.565
+how light can eject electrons from metal,
+but only when
+
+00:11:31.565 --> 00:11:33.192
+the frequency is high enough.
+
+00:11:33.192 --> 00:11:34.777
+If the frequency is too low,
+
+00:11:34.777 --> 00:11:40.282
+no electrons will be emitted
+regardless of the intensity.
+
+00:11:40.282 --> 00:11:44.245
+The idea of quantization spread.
+
+00:11:44.245 --> 00:11:46.831
+Eight years later,
+Niels Bohr was trying to understand
+
+00:11:46.831 --> 00:11:50.668
+how an atom is stable
+if it has a positive charge in the center
+
+00:11:50.668 --> 00:11:53.212
+and negative electrons whizzing around it.
+
+00:11:53.212 --> 00:11:56.757
+Why don't they just spiral
+into the nucleus, radiating their energy
+
+00:11:56.757 --> 00:11:58.050
+as they go?
+
+00:11:58.050 --> 00:12:00.886
+And what he wants to do is,
+he says there's something fishy
+
+00:12:00.886 --> 00:12:05.474
+about something being discrete
+that seems to be the new ambiguous weirdo
+
+00:12:05.474 --> 00:12:10.104
+lesson of the new quantum of action. Bohr
+realizes that as the electron
+
+00:12:10.104 --> 00:12:13.733
+goes around the nucleus,
+it has an angular momentum.
+
+00:12:13.733 --> 00:12:17.278
+Mass times velocity times radius.
+
+00:12:17.278 --> 00:12:21.907
+So angular momentum
+has the same units as action.
+
+00:12:21.907 --> 00:12:25.870
+And so what he decides to do is discretize
+the orbital angular momentum.
+
+00:12:25.870 --> 00:12:27.329
+For no good reason
+
+00:12:27.329 --> 00:12:30.624
+he says, let me slap that on and say,
+and imagine the electron can only be in
+
+00:12:30.624 --> 00:12:34.712
+one unit, two units,
+three units of the same quantity H.
+
+00:12:34.712 --> 00:12:38.090
+And because it's talking about motion
+in a circle, the factors two pi come in.
+
+00:12:38.090 --> 00:12:42.762
+So is really nh over two pi,
+what we now call an h bar.
+
+00:12:42.762 --> 00:12:44.305
+This comes out of nowhere.
+
+00:12:44.305 --> 00:12:47.224
+There seems like
+absolutely no good reason why
+
+00:12:47.224 --> 00:12:50.186
+angular momentum should be quantized.
+
+00:12:50.186 --> 00:12:54.565
+But by doing it, Bohr finds the correct
+energy levels of the hydrogen atom.
+
+00:12:54.565 --> 00:12:59.195
+When an electron jumps from a higher orbit
+to a lower one, the energy difference
+
+00:12:59.195 --> 00:13:03.115
+is given off as a photon
+of a particular color of light.
+
+00:13:03.115 --> 00:13:06.327
+Exactly reproducing the hydrogen spectrum.
+
+00:13:06.327 --> 00:13:09.580
+And that was a pretty startling thing
+to have fall out.
+
+00:13:09.580 --> 00:13:11.791
+I think that really was compelling.
+
+00:13:11.791 --> 00:13:17.713
+Take some quantity with the unit of action
+and apply some, again, kind of ad hoc,
+
+00:13:17.713 --> 00:13:20.758
+discretization or quantization to it.
+
+00:13:20.758 --> 00:13:23.093
+Now, although it worked
+spectacularly well,
+
+00:13:23.093 --> 00:13:26.096
+no one can make sense of it.
+
+00:13:26.138 --> 00:13:29.683
+That is until 11 years later.
+
+00:13:29.683 --> 00:13:31.227
+For his PhD,
+
+00:13:31.227 --> 00:13:35.231
+Louis de Broglie was contemplating
+the recent discoveries in physics.
+
+00:13:35.231 --> 00:13:39.860
+And his big insight was that if light
+could be both a wave and a particle,
+
+00:13:39.860 --> 00:13:40.945
+then maybe matter
+
+00:13:40.945 --> 00:13:44.448
+particles could also be waves.
+
+00:13:44.448 --> 00:13:46.242
+He proposed that everything.
+
+00:13:46.242 --> 00:13:52.164
+Electrons, basketballs, people,
+absolutely everything has a wavelength.
+
+00:13:52.164 --> 00:13:56.126
+And he defined this wavelength
+analogously to light as Planck's
+
+00:13:56.126 --> 00:13:59.129
+constant,
+divided by the particles momentum or
+
+00:13:59.129 --> 00:14:03.634
+mass times velocity.
+
+00:14:03.634 --> 00:14:07.972
+Now, if an electron is a wave,
+the only way it could stay bound
+
+00:14:07.972 --> 00:14:12.685
+to a nucleus in an atom is
+if it exists as a standing wave.
+
+00:14:12.685 --> 00:14:15.437
+That requires
+that a whole number of wavelengths
+
+00:14:15.437 --> 00:14:18.858
+fit around the circumference of the orbit.
+
+00:14:18.858 --> 00:14:23.362
+You could have one wavelength
+or two wavelengths or three, and so on.
+
+00:14:23.362 --> 00:14:26.156
+So the circumference two pi
+r must be equal
+
+00:14:26.156 --> 00:14:29.827
+to some multiple n times the wavelength.
+
+00:14:29.827 --> 00:14:33.205
+We can sub in de Broglies expression
+for the wavelength to get the two pi
+
+00:14:33.205 --> 00:14:36.292
+r equals NH over mv,
+
+00:14:36.292 --> 00:14:39.962
+but we can rearrange this to get the mvr.
+
+00:14:39.962 --> 00:14:45.843
+The angular momentum
+is equal to NH over two pi.
+
+00:14:45.843 --> 00:14:46.886
+That is
+
+00:14:46.886 --> 00:14:51.265
+precisely Bohr's quantized
+angular momentum condition.
+
+00:14:51.265 --> 00:14:55.060
+But now we have a good physical reason
+why it's quantized.
+
+00:14:55.060 --> 00:14:56.729
+Because electrons are waves
+
+00:14:56.729 --> 00:15:00.691
+and they must exist as standing
+waves to be bound in atoms
+
+00:15:00.691 --> 00:15:04.862
+because they want to have constructive
+interference, have a stable orbit back.
+
+00:15:04.862 --> 00:15:05.446
+That's pretty good.
+
+00:15:05.446 --> 00:15:07.781
+You get a dissertation out of that.
+That's pretty good.
+
+00:15:07.781 --> 00:15:10.242
+It is this wave nature of quantum objects.
+
+00:15:10.242 --> 00:15:13.662
+That means they no longer
+have a single path through space.
+
+00:15:13.662 --> 00:15:19.168
+Instead,
+they must explore all possible paths.
+
+00:15:19.168 --> 00:15:22.254
+Now, I have thought about
+and taught the double slit experiment
+
+00:15:22.254 --> 00:15:26.425
+hundreds of times
+without fully realizing this implication.
+
+00:15:26.425 --> 00:15:27.593
+In the double slit experiment.
+
+00:15:27.593 --> 00:15:30.596
+I feel like the mental thing
+that I'm doing in my head is like, okay,
+
+00:15:30.596 --> 00:15:34.350
+well, the beam is not perfectly straight,
+and of course it's going to intersect
+
+00:15:34.350 --> 00:15:38.395
+both of those slits because they're really
+close together. You know?
+
+00:15:38.395 --> 00:15:40.856
+But then
+I heard this story about a professor
+
+00:15:40.856 --> 00:15:45.903
+teaching the double slit experiment,
+and it makes everything so clear.
+
+00:15:45.903 --> 00:15:49.490
+So the professor starts by explaining
+the setup.
+
+00:15:49.490 --> 00:15:51.867
+Electrons are fired one at a time
+
+00:15:51.867 --> 00:15:55.120
+through two slits
+to be detected at a screen.
+
+00:15:55.120 --> 00:15:58.332
+Now, because you can't say for certain
+which slit the particle went through,
+
+00:15:58.332 --> 00:16:02.127
+quantum mechanics tells us
+it must go through both at the same time.
+
+00:16:02.127 --> 00:16:05.589
+So to get the probability of finding
+a particle somewhere on the screen,
+
+00:16:05.589 --> 00:16:06.715
+you simply add up
+
+00:16:06.715 --> 00:16:09.927
+the amplitude of the wave
+going through one slit, with the amplitude
+
+00:16:09.927 --> 00:16:15.015
+of the wave going through the other slit
+and square it.
+
+00:16:15.015 --> 00:16:18.268
+But that's when a student raised his hand.
+
+00:16:18.268 --> 00:16:21.438
+What if you add a third slit?
+
+00:16:21.438 --> 00:16:23.315
+Well, you just add up the amplitudes
+of the waves
+
+00:16:23.315 --> 00:16:28.445
+going through each of the three slits,
+and you can work out the probability.
+
+00:16:28.445 --> 00:16:29.530
+The professor wanted to
+
+00:16:29.530 --> 00:16:33.575
+continue,
+but then the student interjected again.
+
+00:16:33.575 --> 00:16:37.204
+What if you add a fourth slit and a fifth?
+
+00:16:37.204 --> 00:16:41.834
+The professor, who is now clearly losing
+his patience, replies, I think it's clear
+
+00:16:41.834 --> 00:16:45.796
+to the whole class that you just add up
+the amplitudes from all the slits.
+
+00:16:45.796 --> 00:16:50.551
+It's the same for six, seven, etc.
+
+00:16:50.551 --> 00:16:54.722
+but now the bold student
+pressed his advantage.
+
+00:16:54.722 --> 00:16:58.684
+What if I make it infinite slits
+
+00:16:58.684 --> 00:17:01.854
+so that the screen disappears?
+
+00:17:01.854 --> 00:17:04.690
+And then I add a second screen
+with infinite slits
+
+00:17:04.690 --> 00:17:08.694
+and a third and a fourth.
+
+00:17:08.694 --> 00:17:12.656
+The student's point was clear.
+
+00:17:12.656 --> 00:17:14.992
+Even when we're not doing
+a double slit experiment,
+
+00:17:14.992 --> 00:17:18.912
+when it's just light or particles
+traveling through empty space,
+
+00:17:18.912 --> 00:17:22.291
+they must be exploring all possible paths.
+
+00:17:22.291 --> 00:17:24.043
+Because this is exactly how the math
+
+00:17:24.043 --> 00:17:28.172
+would work if you had infinite screens,
+each with infinite slits.
+
+00:17:28.172 --> 00:17:31.341
+You have to add up the amplitude
+from each slit.
+
+00:17:31.341 --> 00:17:34.261
+That's just the way it works.
+
+00:17:34.261 --> 00:17:35.429
+According to the story,
+
+00:17:35.429 --> 00:17:38.974
+the student was Richard Feynman,
+and while the story is made
+
+00:17:38.974 --> 00:17:41.977
+up, the logic is flawless.
+
+00:17:41.977 --> 00:17:44.188
+Because if you believe
+in the double slit experiment
+
+00:17:44.188 --> 00:17:47.816
+that you can't tell which of the two slits
+the particle went through,
+
+00:17:47.816 --> 00:17:52.279
+then you have to consider the possibility
+that it goes through both.
+
+00:17:52.279 --> 00:17:54.573
+By that same logic, any time
+
+00:17:54.573 --> 00:17:57.659
+any particle goes from place
+one to place two.
+
+00:17:57.659 --> 00:18:00.079
+You have to consider
+all the possible paths
+
+00:18:00.079 --> 00:18:03.874
+it could take to get there, including ones
+that go faster than the speed of light,
+
+00:18:03.874 --> 00:18:05.709
+including ones that go back in time,
+
+00:18:05.709 --> 00:18:09.505
+and including ones that go
+to the other side of the moon and back.
+
+00:18:09.505 --> 00:18:10.839
+I feel like I can't go to the sun
+and back.
+
+00:18:10.839 --> 00:18:12.966
+You have to restrict it
+to be local, right?
+
+00:18:12.966 --> 00:18:14.885
+So the math doesn't do that.
+
+00:18:14.885 --> 00:18:18.305
+I mean, you could see that
+just in the double slit experiment, right?
+
+00:18:18.305 --> 00:18:21.517
+And we'll do light because then there's
+no funky business with the speed.
+
+00:18:21.517 --> 00:18:24.103
+If you're going to say like,
+this path interferes with this
+
+00:18:24.103 --> 00:18:27.272
+path and these distances
+are different, right.
+
+00:18:27.272 --> 00:18:30.359
+And so clearly
+they can’t have the same speed.
+
+00:18:30.359 --> 00:18:34.897
+So you need to consider
+paths that have different speeds.
+
+00:18:34.897 --> 00:18:36.448
+Feynman's way of doing quantum mechanics
+
+00:18:36.448 --> 00:18:38.567
+suggests that anything going from
+
+00:18:38.567 --> 00:18:42.487
+one place to another is connected
+in every possible way.
+
+00:18:42.487 --> 00:18:43.998
+And the internet is kind of like that too
+
+00:18:43.998 --> 00:18:47.919
+connecting us to anything,
+anywhere, at any time.
+
+00:18:47.919 --> 00:18:51.172
+At least in theory,
+there are still artificial barriers
+
+00:18:51.172 --> 00:18:55.552
+like geo blocks and country restrictions
+that block off parts of the internet.
+
+00:18:55.552 --> 00:19:00.223
+But fortunately, there's today's sponsor,
+NordVPN, which can help knock down
+
+00:19:00.223 --> 00:19:01.224
+those barriers.
+
+00:19:01.224 --> 00:19:05.270
+Just connect to one of their thousands of
+servers, for example, this one in the US.
+
+00:19:05.270 --> 00:19:08.565
+And it looks as if you're accessing
+the internet from there.
+
+00:19:08.565 --> 00:19:08.982
+The team and I 
+
+00:19:08.982 --> 00:19:13.611
+travel a lot to make these videos,
+and using a VPN is a game changer.
+
+00:19:13.611 --> 00:19:15.405
+It allows us to access the news sites 
+
+00:19:15.405 --> 00:19:19.242
+and articles we need, no matter
+where in the world we are.
+
+00:19:19.242 --> 00:19:21.953
+And personally, I also love that NordVPN
+allows me to stay up
+
+00:19:21.953 --> 00:19:25.081
+to date with how the Canucks
+are doing back in Canada.
+
+00:19:25.081 --> 00:19:28.293
+Not very well at the moment.
+
+00:19:28.293 --> 00:19:29.502
+Canucks have a real shot
+
+00:19:29.502 --> 00:19:31.880
+at the Cup this year.
+
+00:19:34.090 --> 00:19:35.592
+But to try NordVPN
+for yourself,
+
+00:19:35.592 --> 00:19:39.137
+sign up at nordvpn.com/veritasium.
+
+00:19:39.137 --> 00:19:42.390
+Click that link in the description
+or scan this QR code.
+
+00:19:42.390 --> 00:19:45.435
+And when you do,
+you get a huge discount on a two year plan
+
+00:19:45.435 --> 00:19:48.646
+and an additional four bonus months
+for free.
+
+00:19:48.646 --> 00:19:53.109
+It's the best deal and it also comes
+with a 30 day money back guarantee.
+
+00:19:53.109 --> 00:19:57.322
+So head to nordvpn.com/veritasium
+to try it out risk free.
+
+00:19:57.322 --> 00:19:59.782
+I want to thank NordVPN
+for sponsoring this part of the video.
+
+00:19:59.782 --> 00:20:05.246
+And now let's get back to Feynman's crazy
+way of doing quantum mechanics.
+
+00:20:05.246 --> 00:20:09.292
+So according to Feynman,
+any time a particle, a photon, or even a
+
+00:20:09.292 --> 00:20:12.337
+macroscopic object moves from point 1 to point 2,
+
+00:20:12.337 --> 00:20:15.298
+it has some chance to take any path.
+
+00:20:15.298 --> 00:20:17.508
+And as preposterous as it might sound.
+
+00:20:17.508 --> 00:20:21.512
+He found that we need to include
+all these paths in our calculation,
+
+00:20:21.512 --> 00:20:25.391
+where each path is weighted the same.
+
+00:20:25.391 --> 00:20:26.184
+So why
+
+00:20:26.184 --> 00:20:29.354
+then, do we not see all those crazy paths?
+
+00:20:29.354 --> 00:20:33.524
+Well, that's because we still need
+to add up their amplitudes.
+
+00:20:33.524 --> 00:20:37.278
+For simplicity,
+imagine we only have three paths.
+
+00:20:37.278 --> 00:20:39.072
+Then here's what we're going to do.
+
+00:20:39.072 --> 00:20:40.865
+First, let's take this one.
+
+00:20:40.865 --> 00:20:44.535
+When the particle wave starts
+following it, we start a stopwatch.
+
+00:20:44.535 --> 00:20:48.498
+It goes around and around very fast,
+and when it gets to the end point,
+
+00:20:48.498 --> 00:20:50.250
+we hit stop.
+
+00:20:50.250 --> 00:20:57.199
+We'll do the same for the other two paths.
+And then we add up
+
+00:20:57.199 --> 00:21:00.286
+the arrows, square the result.
+
+00:21:00.286 --> 00:21:02.830
+And that is
+then proportional to the probability
+
+00:21:02.830 --> 00:21:05.416
+the particle took those paths
+to get there.
+
+00:21:05.416 --> 00:21:08.377
+In this case
+the arrow and square are pretty small, so
+
+00:21:08.377 --> 00:21:15.843
+the probability of the particle going from
+1 to 2 using these paths is small.
+
+00:21:15.843 --> 00:21:17.845
+Compare that with these three paths.
+
+00:21:17.845 --> 00:21:20.764
+For example.
+
+00:21:20.764 --> 00:21:23.934
+Well now the arrow is much larger.
+
+00:21:23.934 --> 00:21:25.144
+And this is important.
+
+00:21:25.144 --> 00:21:30.608
+The larger the resulting arrow, the higher
+the probability of that event happening.
+
+00:21:30.608 --> 00:21:34.612
+Now in these examples the stopwatch is not
+actually measuring time.
+
+00:21:34.612 --> 00:21:38.115
+Instead it measures
+something called the phase.
+
+00:21:38.115 --> 00:21:41.535
+Just as in the double slit experiment,
+when a wave takes a different path
+
+00:21:41.535 --> 00:21:46.707
+from point 1 to 2, it will end up there
+with a different phase.
+
+00:21:46.707 --> 00:21:48.834
+And this phase is what determines
+
+00:21:48.834 --> 00:21:52.588
+the amplitude of the wave at that point.
+
+00:21:52.588 --> 00:21:57.676
+Mathematically, we can write the amplitude
+our stopwatch as e to the I phi,
+
+00:21:57.676 --> 00:22:01.680
+where phi is the phase.
+
+00:22:01.680 --> 00:22:05.434
+As the particle wave follows a path,
+its phase increases.
+
+00:22:05.434 --> 00:22:08.229
+Winding the vector around.
+
+00:22:08.229 --> 00:22:10.522
+So now the big question is how much
+
+00:22:10.522 --> 00:22:13.525
+does the phase change for each path?
+
+00:22:13.525 --> 00:22:16.862
+Well, to answer that, imagine
+we split up the path into many tiny
+
+00:22:16.862 --> 00:22:21.533
+sections, each one
+so small that it's effectively straight.
+
+00:22:21.533 --> 00:22:22.534
+Then in each
+
+00:22:22.534 --> 00:22:27.456
+section, the particle wave goes
+a distance delta x and a time delta t,
+
+00:22:27.456 --> 00:22:30.334
+and the increase in phase
+is easy to compute.
+
+00:22:30.334 --> 00:22:34.463
+It just depends on the wavelength
+and frequency of the wave.
+
+00:22:34.463 --> 00:22:37.258
+To find the total increase in phase
+for the whole path,
+
+00:22:37.258 --> 00:22:42.388
+we just add up all the little phase
+increases of all the individual sections.
+
+00:22:42.388 --> 00:22:46.892
+But we can sub in lambda equals
+h over mv from de Broglie,
+
+00:22:46.892 --> 00:22:50.688
+and using e we can sub in for frequency.
+
+00:22:50.688 --> 00:22:54.817
+We can also simplify by writing h over two
+pi as h bar.
+
+00:22:54.817 --> 00:22:57.444
+To get this expression.
+
+00:22:57.444 --> 00:22:59.989
+Then we can take delta t to the right.
+
+00:22:59.989 --> 00:23:03.117
+And if we make delta
+t infinitesimally small,
+
+00:23:03.117 --> 00:23:06.620
+then we can replace this
+sum with an integral.
+
+00:23:06.620 --> 00:23:09.957
+But now Dx by Dt is just velocity.
+
+00:23:09.957 --> 00:23:13.043
+So we can write this as m b squared.
+
+00:23:13.043 --> 00:23:15.963
+Now we know that in the simplest case
+the total energy
+
+00:23:15.963 --> 00:23:19.425
+e is just kinetic plus potential energy.
+
+00:23:19.425 --> 00:23:21.844
+And subbing that in we're left
+with the integral
+
+00:23:21.844 --> 00:23:26.640
+over time of kinetic energy
+minus potential energy.
+
+00:23:26.640 --> 00:23:27.975
+But wait a second.
+
+00:23:27.975 --> 00:23:31.145
+That is just the classical action.
+
+00:23:31.145 --> 00:23:33.480
+So it's action that determines
+
+00:23:33.480 --> 00:23:36.567
+how fast the stopwatch turns.
+
+00:23:36.567 --> 00:23:38.944
+As the particle moves along a trajectory,
+
+00:23:38.944 --> 00:23:43.741
+its action increases,
+and that is what increases the phase.
+
+00:23:43.741 --> 00:23:46.869
+And what's important to note is that h
+bar is tiny.
+
+00:23:46.869 --> 00:23:50.664
+It's about ten to the -34 joule seconds,
+which is way
+
+00:23:50.664 --> 00:23:54.626
+smaller than the action
+of any everyday object.
+
+00:23:54.626 --> 00:23:58.464
+That means the phase of ordinary objects
+on ordinary paths
+
+00:23:58.464 --> 00:24:01.800
+spins around zillions of times,
+eventually pointing
+
+00:24:01.800 --> 00:24:05.095
+in some random direction.
+
+00:24:05.095 --> 00:24:07.681
+If you consider a slightly different path,
+
+00:24:07.681 --> 00:24:13.896
+the action may be slightly different
+say 0.01 joule seconds different.
+
+00:24:13.896 --> 00:24:17.149
+That doesn't seem like much,
+but divide it by h bar
+
+00:24:17.149 --> 00:24:20.861
+and the arrow will spin around
+ten to the 32 more times.
+
+00:24:20.861 --> 00:24:25.324
+So again, it will just point
+in some random direction.
+
+00:24:25.324 --> 00:24:26.033
+This is what
+
+00:24:26.033 --> 00:24:29.244
+happens
+to almost all of the possible paths.
+
+00:24:29.244 --> 00:24:32.206
+So when you add up the phases,
+they just cancel out.
+
+00:24:32.206 --> 00:24:35.000
+They destructively interfere.
+
+00:24:35.000 --> 00:24:38.003
+The only exception is for the paths
+closest
+
+00:24:38.003 --> 00:24:42.716
+to the path of least action,
+because these paths are at a minimum.
+
+00:24:42.716 --> 00:24:46.637
+So if you make tiny changes to the path
+to first order,
+
+00:24:46.637 --> 00:24:50.099
+the action doesn't change.
+
+00:24:50.099 --> 00:24:53.936
+And so for other paths that are very close
+to the path of least action,
+
+00:24:53.936 --> 00:24:57.398
+their arrows point
+in basically the same direction.
+
+00:24:57.398 --> 00:24:59.566
+They constructively interfere.
+
+00:24:59.566 --> 00:25:03.987
+And that is why those are the paths
+we see.
+
+00:25:03.987 --> 00:25:07.074
+This explains how light knows where to go.
+
+00:25:07.074 --> 00:25:08.492
+I mean, it doesn't.
+
+00:25:08.492 --> 00:25:11.370
+It just explores all possible paths,
+
+00:25:11.370 --> 00:25:16.208
+but the past we end up seeing are the ones
+that interfere constructively.
+
+00:25:16.208 --> 00:25:23.257
+And those are the paths of least action.
+
+00:25:23.257 --> 00:25:24.258
+So really,
+
+00:25:24.258 --> 00:25:28.262
+this is how classical mechanics emerges
+from quantum mechanics.
+
+00:25:28.262 --> 00:25:33.350
+It's why a ball follows the trajectory
+it does, and how planets orbit the sun.
+
+00:25:33.350 --> 00:25:36.270
+They don't really have a precise
+trajectory.
+
+00:25:36.270 --> 00:25:40.107
+Instead, everything explores
+all possible paths.
+
+00:25:40.107 --> 00:25:44.111
+It's just that massive particles
+have large actions compared to hbar,
+
+00:25:44.111 --> 00:25:49.324
+so that only paths extremely close
+to the true path of least action survive.
+
+00:25:49.324 --> 00:25:51.952
+Which is why they're much more particle
+like.
+
+00:25:51.952 --> 00:25:55.289
+If you go to much smaller particles
+like electrons or photons,
+
+00:25:55.289 --> 00:25:58.834
+the actions are much smaller,
+and so there's more of a spread
+
+00:25:58.834 --> 00:26:02.713
+in which trajectories
+they actually end up taking.
+
+00:26:02.713 --> 00:26:05.424
+Now, you might say,
+I still don't believe you,
+
+00:26:05.424 --> 00:26:08.302
+but Casper has this incredible demo
+
+00:26:08.302 --> 00:26:13.390
+that should convince you 100%
+that this is really how the world works.
+
+00:26:15.390 --> 00:26:19.186
+To do it, I've taken a light,
+a mirror and a camera.
+
+00:26:19.186 --> 00:26:22.355
+Now there are infinitely many paths
+that the light could take.
+
+00:26:22.355 --> 00:26:25.525
+And according to Feynman,
+we have to add the contributions of each them.
+
+00:26:25.603 --> 00:26:29.023
+Including paths that go like this.
+
+00:26:29.023 --> 00:26:31.479
+Now, you might say he's crazy.
+
+00:26:31.479 --> 00:26:33.668
+I'm not crazy. That's what happens.
+
+00:26:33.668 --> 00:26:36.671
+Another possibility is I could come here
+
+00:26:36.671 --> 00:26:37.546
+and go.
+
+00:26:37.546 --> 00:26:39.215
+Or it could come here and go.
+
+00:26:39.215 --> 00:26:42.968
+Or it could come
+where you'd like it to come and go.
+
+00:26:42.968 --> 00:26:45.429
+And it can go over here
+
+00:26:45.429 --> 00:26:47.264
+and go and so on and so on.
+
+00:26:47.264 --> 00:26:48.728
+And these are all possibilities.
+
+00:26:48.728 --> 00:26:51.814
+And every single one of these paths
+has their own little arrow.
+
+00:26:51.814 --> 00:26:55.860
+So what we can do is we can look at all
+those arrows and see where they line up.
+
+00:26:55.860 --> 00:27:00.000
+And so if I turn on this light,
+that's exactly where you see it reflects
+
+00:27:00.000 --> 00:27:04.129
+that at the angle of incidence
+is equal to the angle of reflection.
+
+00:27:04.129 --> 00:27:07.007
+But now what I'm going to do
+is I'm going to cover up that spot
+
+00:27:07.007 --> 00:27:09.843
+so that we no longer
+see the light reflect.
+
+00:27:09.843 --> 00:27:12.388
+And then I'm going to prove
+that really Feynman is right.
+
+00:27:12.388 --> 00:27:15.224
+That really light
+also goes like this.
+
+00:27:15.224 --> 00:27:18.560
+It's just that most of the time,
+those effects are cancelled out.
+
+00:27:18.560 --> 00:27:21.355
+Now that sounds impossible, right?
+
+00:27:21.355 --> 00:27:24.733
+But let's zoom in to this tiny piece
+right here.
+
+00:27:24.733 --> 00:27:28.153
+Then we see all these different paths
+and all the arrows just go around
+
+00:27:28.153 --> 00:27:29.363
+and around in circles.
+
+00:27:29.363 --> 00:27:33.075
+So when you add them up,
+they all just cancel out.
+
+00:27:33.075 --> 00:27:37.246
+But what if I cover up about half of them
+like so.
+
+00:27:37.681 --> 00:27:42.060
+Well, now when I add up those arrows you
+suddenly do see a large resulting arrow.
+
+00:27:42.060 --> 00:27:46.940
+And so if I can somehow cover up
+this mirror in many, many tiny strips,
+
+00:27:46.940 --> 00:27:50.569
+then I should be able to get the light
+to reflect like this.
+
+00:27:50.569 --> 00:27:55.407
+And I can do that with this piece of foil
+right here on this piece of foil.
+
+00:27:55.407 --> 00:27:59.119
+There are about a thousand lines
+per millimeter, and that should be enough
+
+00:27:59.119 --> 00:28:00.579
+to get this effect.
+
+00:28:00.579 --> 00:28:03.790
+So let me turn off the lights.
+
+00:28:03.790 --> 00:28:07.032
+So let's see
+I'm going to turn it on in 321.
+
+00:28:08.928 --> 00:28:12.807
+We see it.
+
+00:28:13.408 --> 00:28:14.493
+That is so cool.
+
+00:28:14.493 --> 00:28:17.371
+It actually looks a lot weirder
+than I was expecting it to.
+
+00:28:17.371 --> 00:28:19.039
+I was expecting more like, one spot,
+
+00:28:19.039 --> 00:28:22.125
+but there's many, many spots
+where it's reflecting.
+
+00:28:22.125 --> 00:28:23.669
+Oh, okay. Okay.
+
+00:28:23.669 --> 00:28:26.838
+And just to show,
+I haven't been cheating you, right
+
+00:28:26.838 --> 00:28:29.883
+underneath is my finger.
+
+00:28:29.883 --> 00:28:34.137
+And even with the light
+on, you know, we see the light reflect.
+
+00:28:34.137 --> 00:28:37.683
+And if we remove the cover,
+
+00:28:37.683 --> 00:28:40.686
+then what do we see?
+
+00:28:40.686 --> 00:28:44.189
+Yeah, we see exactly the normal reflection
+
+00:28:44.189 --> 00:28:47.276
+where it's always supposed to go,
+which is right there.
+
+00:28:47.276 --> 00:28:50.404
+And then we've got
+now all these extra reflections,
+
+00:28:50.404 --> 00:28:54.700
+all these extra bits
+where the pattern just lines up.
+
+00:28:54.700 --> 00:28:57.129
+So very, very cool.
+
+00:28:57.129 --> 00:28:59.506
+When I was talking about this
+with a friend, actually,
+
+00:28:59.506 --> 00:29:01.717
+he said, yeah,
+but you're using a diffraction grating.
+
+00:29:01.717 --> 00:29:02.884
+That's kind of like cheating.
+
+00:29:02.884 --> 00:29:05.387
+You get all these other reflections
+right now
+
+00:29:05.387 --> 00:29:08.348
+and this light is just
+going in all directions.
+
+00:29:08.348 --> 00:29:10.181
+And so there's one other thing.
+
+00:29:10.181 --> 00:29:13.309
+I've been super, super curious to try.
+
+00:29:13.309 --> 00:29:18.940
+I also want to do this with a laser
+where I shine the laser right next to it.
+
+00:29:18.940 --> 00:29:22.735
+And then if light does take every possible
+path, we should also see it
+
+00:29:22.735 --> 00:29:23.862
+come off here.
+
+00:29:23.862 --> 00:29:25.572
+It probably shouldn't work.
+
+00:29:25.572 --> 00:29:28.783
+I actually have a laser right over here
+
+00:29:28.783 --> 00:29:32.579
+and we can see when I shine it.
+
+00:29:32.579 --> 00:29:33.705
+It really does.
+
+00:29:33.705 --> 00:29:36.291
+Just go to one spot
+and you can see where that spot is.
+
+00:29:36.291 --> 00:29:40.920
+It's right over there, which is about the
+same place where we had our reflection.
+
+00:29:40.920 --> 00:29:44.174
+And you can also see right now if
+
+00:29:44.174 --> 00:29:47.969
+we look at this view that you cannot see
+the laser light at all.
+
+00:29:47.969 --> 00:29:48.595
+Right.
+
+00:29:48.595 --> 00:29:52.307
+Like I could see the laser, but I have to
+bring it out all the way over here.
+
+00:29:52.307 --> 00:29:55.018
+And then I'm able to sort of
+see the light.
+
+00:29:55.018 --> 00:30:00.106
+But if I just put it up here,
+you can see the reflection.
+
+00:30:00.106 --> 00:30:02.692
+Now, what I'm going to do next
+is I'm going to put
+
+00:30:02.692 --> 00:30:06.362
+this foil, this magic foil,
+
+00:30:06.362 --> 00:30:10.074
+and I'm going to put it over here
+and we can turn off this.
+
+00:30:10.074 --> 00:30:13.369
+And now let's see what happens
+when I turn on the laser.
+
+00:30:17.730 --> 00:30:19.133
+Wait wait wait wait.
+
+00:30:19.133 --> 00:30:21.745
+No way,
+
+00:30:22.544 --> 00:30:23.587
+no way.
+
+00:30:23.587 --> 00:30:25.047
+It works.
+
+00:30:25.047 --> 00:30:27.771
+It works. Wait. What?
+
+00:30:27.771 --> 00:30:30.232
+Look where the laser is going.
+
+00:30:30.232 --> 00:30:34.653
+Oh, my God, it actually works.
+
+00:30:34.653 --> 00:30:37.281
+What? What?
+
+00:30:37.281 --> 00:30:40.242
+This is definitely the coolest demo
+I've ever done.
+
+00:30:40.242 --> 00:30:44.288
+So what I was doing is I was holding
+the laser, and I can show you right now.
+
+00:30:44.288 --> 00:30:47.708
+I was shining it down, like, this way off.
+
+00:30:47.708 --> 00:30:50.085
+And you could still see it reflect.
+
+00:30:50.085 --> 00:30:53.380
+But if I take this away, it disappears.
+
+00:30:53.380 --> 00:30:57.718
+And if I put this back, it appears
+
+00:30:57.718 --> 00:31:00.387
+so that it shows really that we cannot
+
+00:31:00.387 --> 00:31:05.142
+get rid of the area which gives zero
+that it really is canceling out.
+
+00:31:05.142 --> 00:31:07.478
+And if we do clever things to it,
+
+00:31:07.478 --> 00:31:15.236
+we can demonstrate the reality of the
+reflections from this part of the mirror.
+
+00:31:15.236 --> 00:31:16.946
+So light and by extension,
+
+00:31:16.946 --> 00:31:20.908
+everything really does
+explore all possible paths.
+
+00:31:20.908 --> 00:31:25.246
+It's just that most of the time
+the crazy paths destructively interfere.
+
+00:31:25.246 --> 00:31:28.999
+That's because the actions of nearby paths
+change rapidly.
+
+00:31:28.999 --> 00:31:30.167
+Now, I've studied physics
+
+00:31:30.167 --> 00:31:33.254
+for most of my life,
+and I feel like I never really appreciated
+
+00:31:33.254 --> 00:31:36.882
+how important action
+and the principle of least action are.
+
+00:31:36.882 --> 00:31:39.385
+But now I think I finally get it.
+
+00:31:39.385 --> 00:31:40.427
+And I finally get why.
+
+00:31:40.427 --> 00:31:42.555
+If you ask theoretical physicists
+what they're working
+
+00:31:42.555 --> 00:31:45.808
+on, they'll rarely talk about energy
+or forces.
+
+00:31:45.808 --> 00:31:48.473
+Most of the time,
+they'll talk about action.
+
+00:31:48.473 --> 00:31:52.185
+Nobody in particle physics approaches
+particle physics
+
+00:31:52.185 --> 00:31:55.146
+from a viewpoint other than least action.
+
+00:31:55.146 --> 00:31:59.734
+But we teach physics historically,
+and no least action
+
+00:31:59.734 --> 00:32:02.988
+is almost like the new kid on the block
+for understanding physics.
+
+00:32:02.988 --> 00:32:04.239
+And so, yeah, we build up to it.
+
+00:32:04.239 --> 00:32:05.323
+But in reality,
+
+00:32:05.323 --> 00:32:09.559
+I think life's a lot easier once
+you realize this underlying principle,
+
+00:32:09.559 --> 00:32:12.604
+because when you do,
+then all you have to do is write down
+
+00:32:12.604 --> 00:32:16.358
+the correct Lagrangian
+so you get the right action and out come
+
+00:32:16.358 --> 00:32:17.943
+the laws of physics.
+
+00:32:17.943 --> 00:32:21.071
+So you've got a separate Lagrangian
+for classical mechanics,
+
+00:32:21.071 --> 00:32:25.242
+for special relativity,
+for electrodynamics, and so on.
+
+00:32:25.242 --> 00:32:29.204
+It's a single mathematical framework
+that, once you've learned it,
+
+00:32:29.204 --> 00:32:34.042
+then you can apply it in different places
+in exactly the same way.
+
+00:32:34.042 --> 00:32:36.294
+The hunt
+for the theory of everything, right.
+
+00:32:36.294 --> 00:32:38.421
+The thing that will encompass
+all of physics
+
+00:32:38.421 --> 00:32:41.841
+in reality, what people are asking is
+what is this Lagrangian
+
+00:32:41.841 --> 00:32:45.262
+that can spit out all of the laws
+of physics in this universe?
+
+00:32:45.262 --> 00:32:47.013
+That's really what they're asking.
+
+00:32:47.013 --> 00:32:48.848
+The moment
+we haven't really found that right.
+
+00:32:48.848 --> 00:32:52.310
+Because we can
+we can sticky tape things together,
+
+00:32:52.310 --> 00:32:55.063
+but we don't know if that's the proper
+mathematical structure.
+
+00:32:55.063 --> 00:32:56.856
+So that's what people are hunting for.
+

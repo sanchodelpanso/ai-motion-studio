@@ -1,0 +1,160 @@
+{
+ "id": "ly4S0oi3Yz8",
+ "channel": "3b1b",
+ "title": "But what is a partial differential equation?  | DE2",
+ "premise": "A partial differential equation models an infinite continuum of values changing in concert, and the heat equation specifically captures how every point's temperature changes in proportion to how much it differs from the average of its immediate neighbors—a relationship mathematically encoded by the second spatial derivative.",
+ "central_question": "How do you write and intuitively understand an equation that predicts how heat flows across an object over time?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The narrator presents a heated metal plate alongside its 3D temperature graph, then simplifies the scenario to two rods of different uniform temperatures touching end-to-end, asking how the exact temperature profile evolves moment by moment.",
+  "seconds_to_central_question": 20,
+  "why_it_works": "It grounds an intimidatingly abstract mathematical topic (PDEs) in an immediate, familiar physical sensation (heat spreading from hot to cold) and shows that while the end state is obvious, the exact path to get there is a gap in the viewer's knowledge."
+ },
+ "beats": [
+  {
+   "start": "00:03",
+   "role": "hook",
+   "summary": "Introduces the heat equation through a visual of a heated metal plate and two touching rods at different temperatures, asking how the temperature distribution evolves over time.",
+   "technique": "Grounds an abstract equation in a visceral, predictable physical phenomenon while highlighting what we cannot easily predict (the exact intermediate states)."
+  },
+  {
+   "start": "01:11",
+   "role": "setup",
+   "summary": "Reassures the viewer about the unfamiliar notation on screen and establishes the high value of the heat equation across physics and finance, while noting that unlike most PDEs, this one is actually solvable.",
+   "technique": "Lowers anxiety by promising to decode the symbols soon, while raising stakes by linking the math to finance, physics, and solvability."
+  },
+  {
+   "start": "02:02",
+   "role": "demonstration",
+   "summary": "Shows a mesmerizing animation of 100 rotating vectors tracing out a cursive letter 'f' to preview Fourier series, revealing that this visual art project uses the exact same math as heat flow.",
+   "technique": "Plants a massive forward-looking curiosity gap by juxtaposing an mesmerizing, seemingly unrelated visual spectacle with the physical problem at hand."
+  },
+  {
+   "start": "03:29",
+   "role": "setup",
+   "summary": "Steps back to define the temperature function along a 1D rod as having two inputs—position and time—and compares graphing time as a static 3D surface versus an animated 2D curve.",
+   "technique": "Explicitly warns the viewer against a common visual confusion (mistaking a 2D space+time surface for a 2D spatial plate) before introducing calculus."
+  },
+  {
+   "start": "04:45",
+   "role": "mechanism",
+   "summary": "Introduces partial derivatives as slicing the spacetime temperature surface along either the spatial axis or the time axis, while critiquing the standard curly-del notation.",
+   "technique": "Demystifies jargon by editorializing against standard mathematical notation, taking the viewer's side that the symbols are needlessly confusing."
+  },
+  {
+   "start": "06:52",
+   "role": "intuition",
+   "summary": "States the 1D heat equation and offers a first-pass geometric intuition: wherever the temperature curve bends, the temperature changes at a rate proportional to that curvature.",
+   "technique": "Provides a high-level geometric summary first before attempting a deeper mechanistic derivation."
+  },
+  {
+   "start": "07:55",
+   "role": "analogy",
+   "summary": "Switches to a 'pixelated universe' with finitely many discrete points in a row, showing that a middle point heats up or cools down depending on whether the average of its two neighbors is hotter or cooler.",
+   "technique": "Replaces a continuous calculus problem with a discrete, finite arithmetic model so the viewer can verify the physics with basic intuition."
+  },
+  {
+   "start": "09:13",
+   "role": "mechanism",
+   "summary": "Algebraically rewrites the comparison between a point and its neighbors' average into 'the difference of the differences' (the second difference), walking through positive, zero, and negative cases.",
+   "technique": "Uses simple algebraic rearrangement to bridge everyday intuition (averaging neighbors) to formal calculus structure (second differences) and pauses for a 'gut check'."
+  },
+  {
+   "start": "11:30",
+   "role": "payoff",
+   "summary": "Takes the limit as the step size shrinks to zero, transforming the discrete second difference into the second spatial partial derivative and locking in the core insight of what a second derivative truly measures.",
+   "technique": "Delivers the conceptual payoff by crystallizing a universal rule of thumb: second derivatives measure how a value compares to the average of its neighbors."
+  },
+  {
+   "start": "13:17",
+   "role": "generalization",
+   "summary": "Contrasts ODE systems (like finitely many gravitating bodies where everything tugs on everything) with PDEs (infinitely many points in a continuum that only interact with their immediate neighbors).",
+   "technique": "Deepens conceptual integration by comparing the new framework back to the previous episode's framework (ODEs vs. PDEs)."
+  },
+  {
+   "start": "14:30",
+   "role": "generalization",
+   "summary": "Extends the 1D rod equation to 2D and 3D objects by introducing the Laplacian operator as the multivariable version of the second derivative, measuring difference from neighbors in all directions.",
+   "technique": "Shows how a scary advanced symbol (the Laplacian) is actually a trivial extension of the intuition the viewer just mastered."
+  },
+  {
+   "start": "15:30",
+   "role": "outro",
+   "summary": "Congratulates the viewer on learning to read a PDE, teases the next episode where Fourier's method will solve it, and recommends Steven Strogatz's book.",
+   "technique": "Validates the viewer's intellectual effort before pivoting to a cliffhanger for the next chapter and an honest, transparent book recommendation."
+  }
+ ],
+ "curiosity_gaps": [
+  "How exactly does the temperature distribution evolve moment-by-moment when a hot rod touches a cold rod? (Planted at 00:39; the governing rule is explained by 12:53, while the full solution is deferred to the next video at 15:44).",
+  "What do 100 rotating vectors tracing out a cursive 'f' have to do with heat flowing through metal? (Planted at 02:22; used as a macro-teaser for the next chapter at 15:49).",
+  "Where does the second spatial derivative in the heat equation actually come from, and how could you invent it yourself? (Planted at 07:55; paid off through the discrete neighbor-averaging derivation at 12:22)."
+ ],
+ "analogies": [
+  {
+   "concept": "Fourier series / complex harmonic components",
+   "analogy": "Rotating vectors connected tip-to-tail with a pencil on the last tip tracing a cursive letter",
+   "how_it_is_used": "Introduced early as a visual hook before the main derivation to spark wonder and tease the upcoming episode."
+  },
+  {
+   "concept": "Continuous spatial domain in a PDE",
+   "analogy": "A pixelated universe with a finite row of discrete points",
+   "how_it_is_used": "Introduced after stating the formal PDE to motivate and derive it from scratch, then dissolved by shrinking the pixel spacing toward zero."
+  }
+ ],
+ "misconceptions": [
+  "Confusing a 3D surface graph of a 1D rod over time (space + time + temperature) with a 3D surface graph of a 2D plate at a single moment (space + space + temperature) — explicitly flagged at 04:26 so the viewer stays oriented.",
+  "Thinking that the curly 'del' symbol in partial derivatives represents a fundamentally different operation from ordinary derivatives — confronted at 05:57 where the narrator calls the notation change 'a little silly' and explains that the real distinction is which input is being nudged.",
+  "Assuming from the name that 'partial' differential equations are a simpler or tamer subset of 'ordinary' differential equations — confronted at 07:24 by contrasting the mild name with the reality that PDEs model infinite dimensions."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Notation demystification via mild critique",
+   "how": "Instead of treating mathematical notation as sacred, the narrator critiques the curly 'del' symbol as slightly silly and explains how he wishes it were written, instantly putting the viewer on equal footing with the math."
+  },
+  {
+   "move": "Discretize-then-limit derivation",
+   "how": "When a continuous calculus equation looks unmotivated, he steps down into a finite, discrete version ('pixelated universe') where only basic averaging is required, rearranges the algebra, and only takes the continuous limit at the end."
+  },
+  {
+   "move": "Explicit 'gut check' pause",
+   "how": "After rewriting the average of neighbors into a 'difference of differences', he stops advancing the math to walk through three concrete cases (equal, positive, negative) so the viewer's intuition catches up with the algebra."
+  },
+  {
+   "move": "Pocketing a reusable aphorism",
+   "how": "At the climax of the derivation, he distills the entire algebraic journey into a single portable sentence about second derivatives and explicitly tells the viewer to 'tuck that away' for future problems."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'we' and 'you' for shared exploration, punctuated by candid first-person 'I' when sharing pedagogical opinions or personal history.",
+  "tone": "Warm, patient, intellectually infectious, and unpretentious.",
+  "sentence_style": "Measured, flowing multi-clause sentences that mirror the pacing of live visual transformations, broken up by direct Socratic questions and brief reassuring asides.",
+  "humor": "Light and affectionate—such as calling historic portraits of Joseph Fourier 'Babyface Fourier' and 'Poodlehaired Fourier', or joking that wanting more people to love calculus is a 'selfish ulterior motive' to grow his channel.",
+  "signature_habits": [
+   "Explicitly coaching the viewer on how to mentally read an equation rather than just stating what it equals",
+   "Offering candid personal opinions on standard mathematical conventions ('Personally, I think it's a little silly...')",
+   "Frequently inviting the viewer to pause and verify ('take a moment to gut check', 'you can quickly check')",
+   "Using gentle transitional self-corrections ('But we're getting ahead of ourselves', 'you don't have to worry about that')"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly directs the viewer's eyes to specific screen regions ('image on the left', 'up top', 'on the bottom'), relies on animated 3D surface slicing to define partial derivatives, and uses synchronized visual highlighting during algebraic rearrangements.",
+ "numbers_and_evidence": "Very few raw numbers are used (only '100 circles' in the Fourier animation and basic indices T1, T2, T3); evidence comes entirely from visual-geometric demonstrations and step-by-step algebraic equivalence.",
+ "ending": {
+  "type": "other",
+  "description": "Combines a cliffhanger tease for the next episode (solving the equation via Fourier series) with a transparent, unsponsored personal recommendation of Steven Strogatz's book 'Infinite Powers'."
+ },
+ "transferable_lessons": [
+  "When introducing intimidating notation, briefly critique its flaws or explain what it obscures so the audience realizes the confusion is the notation's fault, not theirs.",
+  "Derive continuous calculus equations by first retreating to a 'pixelated' discrete version where the rule relies only on basic arithmetic and averages.",
+  "After performing a clever algebraic rewrite, pause the derivation to test zero, positive, and negative cases so the viewer's physical intuition catches up to the symbols.",
+  "Distill complex mathematical operators into a single, memorable one-sentence physical meaning and explicitly tell the viewer to save that rule of thumb.",
+  "Proactively warn viewers when two visual representations look identical on screen—such as a 3D surface representing 2D space versus 1D space plus time."
+ ],
+ "weaknesses": [
+  "The video raises the central question of how the rod's temperature evolves over time and teases Fourier's rotating circles for over a minute, but never actually solves the equation in this installment, deferring the entire resolution to the next episode.",
+  "The verbal walkthrough of the algebraic rearrangement from neighbor-averaging to second differences around [09:20-09:50] is dense with positional references ('the top has half of T1, and in the bottom there are two minus signs') that are hard to follow without staring closely at the equation layout."
+ ],
+ "key_lines": [
+  "How will this distribution change over time?",
+  "So I threw out this equation, but where does this come from?"
+ ]
+}

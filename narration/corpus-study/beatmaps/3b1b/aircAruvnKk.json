@@ -1,0 +1,193 @@
+{
+ "id": "aircAruvnKk",
+ "channel": "3b1b",
+ "title": "But what is a neural network? | Deep learning chapter 1",
+ "premise": "A neural network for digit recognition is just a mathematical function with thousands of tunable weights and biases, structured in layers that hopefully build simple patterns up into complex ones.",
+ "central_question": "What is a neural network actually doing, mechanically, when it 'recognizes' a handwritten digit?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Opens with a messy, low-resolution handwritten 3, pointing out that your brain instantly reads it as a 3 across wildly different pixel patterns, then contrasts that with how hard it would be to write an explicit program to do the same.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "It reframes something the viewer does unconsciously and instantly as a hidden, profound problem, triggering the 'wait, how DO I do that?' gap before any jargon appears."
+ },
+ "beats": [
+  {
+   "start": "00:04",
+   "role": "hook",
+   "summary": "Shows a sloppy 3 and asks the viewer to marvel that brains parse wildly varying pixel grids as the same digit.",
+   "technique": "defamiliarizes an effortless task to manufacture curiosity"
+  },
+  {
+   "start": "01:07",
+   "role": "setup",
+   "summary": "States the video's goal: show what a neural network structurally is, not as a buzzword, deferring 'learning' to a sequel.",
+   "technique": "explicit scope-setting that splits a big topic into a promised series, creating a forward curiosity gap"
+  },
+  {
+   "start": "02:19",
+   "role": "setup",
+   "summary": "Defines neuron as simply a number-holder (0 to 1) and lays out the layer architecture: input pixels, hidden layers, output digits.",
+   "technique": "strips a loaded term down to the simplest possible literal definition before building complexity back up"
+  },
+  {
+   "start": "04:33",
+   "role": "question",
+   "summary": "Poses the real question: how do activations in one layer determine the next, loosely likening it to biological neuron firing.",
+   "technique": "names the mechanism gap explicitly before answering it"
+  },
+  {
+   "start": "05:44",
+   "role": "intuition",
+   "summary": "Describes the 'best hope' for hidden layers: that they detect subcomponents like loops and lines that combine into digit shapes.",
+   "technique": "builds a hopeful mental model the viewer can root for, which will later be partly undercut"
+  },
+  {
+   "start": "06:57",
+   "role": "analogy",
+   "summary": "Pushes the hierarchy one level deeper: loops and lines are made of edges, and compares this to how speech is parsed from sound to syllable to word to phrase.",
+   "technique": "extends one analogy (visual hierarchy) with a second domain (speech) to generalize the pattern beyond digits"
+  },
+  {
+   "start": "08:21",
+   "role": "mechanism",
+   "summary": "Introduces weights as a way to make one neuron respond to a specific pixel region, using green/red pixel visualization for positive/negative weights.",
+   "technique": "turns an abstract parameter into a concrete visual metaphor before any equation appears"
+  },
+  {
+   "start": "10:32",
+   "role": "mechanism",
+   "summary": "Introduces the sigmoid function to squash the weighted sum into 0-1, then the bias term to shift the activation threshold.",
+   "technique": "introduces each new concept only once the previous one creates a visible problem it solves (unbounded sums, always-on neurons)"
+  },
+  {
+   "start": "11:36",
+   "role": "complication",
+   "summary": "Reveals the scale: 784x16 weights plus biases per layer, totaling about 13,000 parameters in this simple network.",
+   "technique": "escalates stakes by quantifying complexity right after the viewer thinks they've understood one neuron"
+  },
+  {
+   "start": "12:42",
+   "role": "aside",
+   "summary": "Reflects on the thought experiment of hand-setting all those weights, framing it as both fun and horrifying, and argues for interpretability over black-box thinking.",
+   "technique": "injects personal voice and a value judgment to humanize an otherwise dry parameter count"
+  },
+  {
+   "start": "13:14",
+   "role": "mechanism",
+   "summary": "Converts the neuron-by-neuron description into compact matrix/vector notation, with a pointer to his separate linear algebra series.",
+   "technique": "re-expresses the same idea twice (verbose then compact) so notation doesn't feel like new content"
+  },
+  {
+   "start": "15:17",
+   "role": "generalization",
+   "summary": "Reframes the whole network as nothing more than one big function from 784 numbers to 10 numbers.",
+   "technique": "zooms back out to restate the core idea in the simplest possible terms as a mini-payoff"
+  },
+  {
+   "start": "16:20",
+   "role": "reveal",
+   "summary": "Explicitly withholds whether the hoped-for edge/loop detection is what the network actually learns, promising to revisit it in the next video.",
+   "technique": "deliberately leaves the central curiosity gap unresolved to drive the viewer to the sequel"
+  },
+  {
+   "start": "16:50",
+   "role": "outro",
+   "summary": "Thanks Patreon supporters and sponsor, then shifts into an interview with Lisha Li about sigmoid vs ReLU activation functions as a bonus/postscript.",
+   "technique": "tacks on an expert coda that extends credibility and previews a more advanced detail without it being load-bearing to the main explanation"
+  }
+ ],
+ "curiosity_gaps": [
+  "How does a program even compute what digit an image shows, raised at ~01:07, structurally answered by the end of the video but learning itself deferred to the next video",
+  "What are the hidden layers actually doing, raised at ~02:19 and given a hopeful hypothesis at 05:44 but explicitly left unconfirmed until 16:20",
+  "Whether the network actually learns to detect edges and loops as hoped, planted at 06:57 and explicitly unresolved, pushed to the sequel",
+  "Why sigmoid vs ReLU matters, opened in the closing interview and only partially answered there as a teaser for deeper study"
+ ],
+ "analogies": [
+  {
+   "concept": "neuron activation",
+   "analogy": "a light bulb that is lit when its number is high",
+   "how_it_is_used": "introduced immediately after the formal 0-1 number definition to give it sensory intuition, used consistently throughout"
+  },
+  {
+   "concept": "hierarchical pattern recognition in vision",
+   "analogy": "hierarchical parsing of speech from sound to phrase",
+   "how_it_is_used": "introduced after the visual hierarchy idea to generalize it, extended briefly rather than developed in depth"
+  },
+  {
+   "concept": "weighted sum of pixels",
+   "analogy": "a grid of green/red pixels showing positive/negative weights",
+   "how_it_is_used": "introduced before the matrix notation to make an abstract parameter visually inspectable, later folded into formal linear algebra"
+  },
+  {
+   "concept": "neural network learning",
+   "analogy": "manually turning 13,000 knobs and dials",
+   "how_it_is_used": "introduced after the parameter count reveal to dramatize scale, broken on purpose by noting this is impractical, setting up the next video's actual method"
+  }
+ ],
+ "misconceptions": [
+  "That hidden layers must correspond to clean, human-interpretable subcomponents like loops and edges; the video builds this hope explicitly then flags it may not be what actually happens",
+  "That a neuron 'firing' is a mysterious brain-like event rather than a plain number between 0 and 1 run through a simple formula"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "defamiliarization opener",
+   "how": "treats an instant human task (reading a messy 3) as mysterious to create a gap before introducing any technical vocabulary"
+  },
+  {
+   "move": "explicit scope contract",
+   "how": "tells the viewer up front this video covers structure only and learning comes next, managing expectations while planting a sequel hook"
+  },
+  {
+   "move": "hypothesis-then-defer",
+   "how": "proposes an appealing mental model (edge/loop detectors) and openly admits it's an unverified hope, deferred to a future payoff"
+  },
+  {
+   "move": "progressive notation reveal",
+   "how": "explains the same weighted-sum operation three times with increasing formality (plain language, pixel grid, matrix notation) so symbols never feel unmotivated"
+  },
+  {
+   "move": "scale shock",
+   "how": "drops a concrete large number (13,000 parameters) right after the viewer feels they've grasped a single neuron, to recalibrate difficulty"
+  },
+  {
+   "move": "self-aware aside on complexity",
+   "how": "comments that the function being complicated is actually reassuring, reframing a potential source of viewer intimidation as a positive sign"
+  }
+ ],
+ "voice": {
+  "person": "Uses 'I' for the explainer's own choices and framing, 'we'/'you' interchangeably to simulate joint discovery with the viewer",
+  "tone": "measured, enthusiastic, slightly informal academic",
+  "sentence_style": "long, multi-clause sentences mixed with short rhetorical questions; frequent mid-thought self-corrections ('well', 'I mean', 'to be honest')",
+  "humor": "light, mostly self-deprecating or wry asides (e.g., about hand-tuning weights being 'horrifying', the joke about YouTube subscriptions)",
+  "signature_habits": [
+   "frequently poses a question and then answers it himself",
+   "uses 'let's' to simulate co-building the idea with the viewer",
+   "flags his own arbitrary design choices honestly (e.g., number of layers/neurons chosen for convenience)",
+   "ends sections by naming the open question that remains"
+  ]
+ },
+ "visual_dependence": "high, the narration constantly references on-screen diagrams (pixel grids, weight visualizations as green/red pixels, matrix notation building up) that carry most of the mechanistic explanation rather than words alone",
+ "numbers_and_evidence": "Numbers are used as concrete anchors for abstract structure (28x28 pixels, 784 neurons, 16 neurons per hidden layer, ~13,000 weights/biases) rather than as empirical proof; no accuracy statistics or benchmarks are cited in this video, and the only outside authority is a brief closing interview with a deep learning PhD for color on activation functions.",
+ "ending": {
+  "type": "open_question",
+  "description": "Closes by explicitly deferring the 'how does it learn' and 'does it actually detect edges' questions to the next video, then shifts into sponsor thanks and a bonus interview on sigmoid versus ReLU."
+ },
+ "transferable_lessons": [
+  "Open by making an effortless human task look mysterious before naming the technical subject, so curiosity precedes vocabulary",
+  "State explicitly what the video will and won't cover, turning scope limits into a forward-looking hook rather than an apology",
+  "Introduce every new parameter or symbol only after showing the concrete problem it solves (e.g., bias only after showing sums can be too eager to activate)",
+  "Present a hopeful, intuitive model of how the system might work, then explicitly flag it as unverified to build suspense for a payoff later",
+  "Re-teach the same mechanism multiple times at increasing levels of formality (plain words, picture, symbolic notation) instead of introducing notation cold",
+  "End on an explicit unresolved question tied directly to the hook, rather than a tidy summary, to justify a sequel"
+ ],
+ "weaknesses": [
+  "The edge/loop hidden-layer hypothesis is built up extensively but never resolved in this video, which may frustrate viewers who don't continue to the sequel",
+  "The matrix notation section is dense and assumes comfort with linear algebra, creating a brief jump in difficulty relative to the rest of the video",
+  "The closing interview on sigmoid versus ReLU is somewhat abrupt and disconnected in pacing from the main narrative, functioning more as bonus content than integrated explanation"
+ ],
+ "key_lines": [
+  "This is a 3. It's sloppily written.",
+  "What are the neurons, and in what sense are they linked together?",
+  "It's just a function nonetheless."
+ ]
+}

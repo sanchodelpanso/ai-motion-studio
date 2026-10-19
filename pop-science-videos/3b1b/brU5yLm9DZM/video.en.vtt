@@ -1,0 +1,670 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:03.258
+You know that feeling you get when you have two mirrors facing each other,
+
+00:00:03.258 --> 00:00:06.340
+and it gives the illusion of there being an infinite tunnel of rooms.
+
+00:00:06.840 --> 00:00:09.963
+Or, if they're at an angle with each other, it makes you feel
+
+00:00:09.963 --> 00:00:14.161
+like you're a part of a strange kaleidoscopic world with many copies of yourself,
+
+00:00:14.161 --> 00:00:16.260
+all separated by angled pieces of glass.
+
+00:00:17.120 --> 00:00:20.810
+What many people may not realize is that the idea underlying these
+
+00:00:20.810 --> 00:00:25.060
+illusions can be surprisingly helpful for solving serious problems in math.
+
+00:00:30.180 --> 00:00:33.605
+We've already seen two videos describing the block-collision puzzle,
+
+00:00:33.605 --> 00:00:35.620
+with its wonderfully surprising answer.
+
+00:00:36.160 --> 00:00:38.639
+Big block comes in from the right, lots of clacks,
+
+00:00:38.639 --> 00:00:41.960
+the total number of clacks looks like pi, and we want to know why.
+
+00:00:42.640 --> 00:00:45.822
+Here, we see one more perspective explaining what's going on,
+
+00:00:45.822 --> 00:00:48.744
+where if the connection to pi wasn't surprising enough,
+
+00:00:48.744 --> 00:00:51.300
+we add one more unexpected connection to optics.
+
+00:00:51.600 --> 00:00:54.340
+But we're doing more than just answering the same question twice.
+
+00:00:54.500 --> 00:00:57.871
+This alternate solution gives a much richer understanding of the whole setup,
+
+00:00:57.871 --> 00:01:00.060
+and it makes it easier to answer other questions.
+
+00:01:00.740 --> 00:01:04.617
+And fun side note, it happens to be core to how I coded the accurate simulations of
+
+00:01:04.617 --> 00:01:08.540
+these blocks without requiring absurdly small time steps and huge computation time.
+
+00:01:09.300 --> 00:01:12.418
+The solution from the last video involved a coordinate plane,
+
+00:01:12.418 --> 00:01:14.820
+where each point encodes a pair of velocities.
+
+00:01:16.060 --> 00:01:18.695
+Here, we'll do something similar, but the points of our plane
+
+00:01:18.695 --> 00:01:21.200
+are going to encode the pair of positions of both blocks.
+
+00:01:21.780 --> 00:01:25.329
+Again, the idea is that by representing the state of a changing
+
+00:01:25.329 --> 00:01:29.046
+system with individual points in some space, problems in dynamics
+
+00:01:29.046 --> 00:01:32.820
+turn into problems in geometry, which hopefully are more solvable.
+
+00:01:34.300 --> 00:01:39.291
+Specifically, let the x-coordinate of a 2D plane represent the distance from the wall to
+
+00:01:39.291 --> 00:01:42.297
+the left edge of the first block, what I'll call d1,
+
+00:01:42.297 --> 00:01:47.232
+and let the y-coordinate represent the distance from the wall to the right edge of the
+
+00:01:47.232 --> 00:01:49.160
+second block, what we'll call d2.
+
+00:01:51.600 --> 00:01:57.537
+That way, the line y equals x shows us where the two blocks clack into each other,
+
+00:01:57.537 --> 00:02:00.940
+since this happens whenever d1 is equal to d2.
+
+00:02:02.540 --> 00:02:05.320
+Here's what it looks like for our scenario to play out.
+
+00:02:05.780 --> 00:02:09.054
+As the two distances of our blocks change, the two dimensional
+
+00:02:09.054 --> 00:02:11.536
+points of our configuration space move around,
+
+00:02:11.536 --> 00:02:15.760
+with positions that always fully encode the information of those two distances.
+
+00:02:16.240 --> 00:02:19.541
+You may notice that at the bottom there, it's bounded by a line,
+
+00:02:19.541 --> 00:02:22.429
+where d2 is the same as the small block's width, which,
+
+00:02:22.429 --> 00:02:26.400
+if you think about it, is what it means for the small block to hit the wall.
+
+00:02:27.560 --> 00:02:29.440
+You may be able to guess where we're going with this.
+
+00:02:29.960 --> 00:02:32.981
+The way this point bounces between the two bounding lines
+
+00:02:32.981 --> 00:02:36.160
+is a bit like a beam of light bouncing between two mirrors.
+
+00:02:39.480 --> 00:02:41.960
+The analogy doesn't quite work, though.
+
+00:02:42.200 --> 00:02:46.800
+In the lingo of optics, the angle of incidence doesn't equal the angle of reflection.
+
+00:02:47.600 --> 00:02:48.540
+Just think of the first collision.
+
+00:02:49.020 --> 00:02:53.529
+A beam of light coming in from the right would bounce off a 45 degree angled mirror,
+
+00:02:53.529 --> 00:02:57.448
+this x equals y line, in such a way that it ends up going straight down,
+
+00:02:57.448 --> 00:03:00.400
+which would mean that only the second block is moving.
+
+00:03:01.180 --> 00:03:04.915
+This does happen in the simplest case, where the second block has the same
+
+00:03:04.915 --> 00:03:08.600
+mass as the first, and picks up all of its momentum like a croquet ball.
+
+00:03:09.120 --> 00:03:11.530
+But in the general case, for other mass ratios,
+
+00:03:11.530 --> 00:03:15.119
+that first block keeps much of its momentum, so the trajectory of our
+
+00:03:15.119 --> 00:03:18.503
+point in this configuration space won't be pointed straight down,
+
+00:03:18.503 --> 00:03:20.400
+it'll be down and to the left a bit.
+
+00:03:21.140 --> 00:03:24.344
+And even if it's not immediately clear why this analogy with light
+
+00:03:24.344 --> 00:03:27.936
+would actually be helpful, and trust me, it will be helpful in many ways,
+
+00:03:27.936 --> 00:03:31.140
+run with me here and see if we can fix this for the general case.
+
+00:03:31.660 --> 00:03:34.700
+Seeking analogies in math is very often a good idea.
+
+00:03:35.820 --> 00:03:39.140
+As with the last video, it's helpful to rescale the coordinates.
+
+00:03:39.800 --> 00:03:42.730
+In fact, motivated by precisely what we did then,
+
+00:03:42.730 --> 00:03:47.094
+you might think to rescale the coordinates so that x is not equal to d1,
+
+00:03:47.094 --> 00:03:50.980
+but is equal to the square root of the first mass, m1, times d1.
+
+00:03:51.640 --> 00:03:54.620
+This has the effect of stretching our space horizontally,
+
+00:03:54.620 --> 00:03:58.542
+so changes in our big block's position now result in larger changes to the
+
+00:03:58.542 --> 00:03:59.640
+x-coordinate itself.
+
+00:04:00.340 --> 00:04:03.771
+And likewise, let's write the y-coordinate as square root of m2 times d2,
+
+00:04:03.771 --> 00:04:06.498
+even though in this particular case the second mass is 1,
+
+00:04:06.498 --> 00:04:09.600
+so it doesn't make a difference, but let's keep things symmetric.
+
+00:04:10.480 --> 00:04:14.886
+Maybe this strikes you as making things uglier, and kind of a random thing to do,
+
+00:04:14.886 --> 00:04:18.857
+but as with last time, when we include square roots of masses like this,
+
+00:04:18.857 --> 00:04:23.100
+everything plays more nicely with the laws of conserving energy and momentum.
+
+00:04:23.900 --> 00:04:27.944
+Specifically, the conservation of energy will translate into the fact that our
+
+00:04:27.944 --> 00:04:31.158
+little point in the space is always moving at the same speed,
+
+00:04:31.158 --> 00:04:35.461
+which in our analogy you might think of meaning there's a constant speed of light,
+
+00:04:35.461 --> 00:04:39.505
+and the conservation of momentum will translate to the fact that as our point
+
+00:04:39.505 --> 00:04:42.149
+bounces off the mirrors of our setup, so to speak,
+
+00:04:42.149 --> 00:04:45.000
+the angle of incidence equals the angle of reflection.
+
+00:04:46.820 --> 00:04:49.545
+Doesn't that seem bizarre in kind of a delightful way,
+
+00:04:49.545 --> 00:04:53.280
+that the laws of kinematics should translate to laws of optics like this?
+
+00:04:54.020 --> 00:04:57.440
+To see why it's true, let's roll up our sleeves and work out the actual math.
+
+00:04:59.020 --> 00:05:01.960
+Focus on the velocity vector of our point in the diagram.
+
+00:05:02.460 --> 00:05:04.640
+It shows which direction it's moving and how quickly.
+
+00:05:05.200 --> 00:05:07.667
+Now keep in mind, this is not a physical velocity,
+
+00:05:07.667 --> 00:05:09.740
+like the velocities of the moving blocks.
+
+00:05:10.200 --> 00:05:15.591
+Instead, it's a more abstract rate of change in the context of this configuration space,
+
+00:05:15.591 --> 00:05:20.920
+whose two dimensions worth of possible directions encode both velocities of the block.
+
+00:05:25.960 --> 00:05:30.212
+The x component of this little vector is the rate of change of x,
+
+00:05:30.212 --> 00:05:33.940
+and likewise its y component is the rate of change of y.
+
+00:05:34.640 --> 00:05:37.200
+What is the rate of change for the x-coordinate?
+
+00:05:39.300 --> 00:05:43.427
+x is the square root of m1 times d1, and the mass doesn't change,
+
+00:05:43.427 --> 00:05:45.840
+so it depends only on how d1 changes.
+
+00:05:46.700 --> 00:05:48.420
+What's the rate at which d1 changes?
+
+00:05:49.080 --> 00:05:50.880
+Well, that's the velocity of the big block.
+
+00:05:51.180 --> 00:05:52.700
+Let's call that v1.
+
+00:05:53.680 --> 00:05:59.580
+Likewise, the rate of change for y is going to be the square root of m2 times v2.
+
+00:06:00.140 --> 00:06:05.240
+Now, notice what the magnitude of our little configuration space changing vector is.
+
+00:06:05.780 --> 00:06:09.783
+Using the Pythagorean theorem, it's the square root of the sum
+
+00:06:09.783 --> 00:06:13.140
+of each of these component rates of change squared,
+
+00:06:13.140 --> 00:06:17.660
+which is square root of m1 times v1 squared plus m2 times v2 squared.
+
+00:06:18.360 --> 00:06:20.841
+This inner expression should look awfully familiar,
+
+00:06:20.841 --> 00:06:23.420
+it's exactly twice the kinetic energy of our system.
+
+00:06:23.900 --> 00:06:27.570
+So the speed of our point in the configuration space is some function of
+
+00:06:27.570 --> 00:06:31.240
+the total energy, and that stays constant throughout the whole process.
+
+00:06:31.920 --> 00:06:34.884
+Remember, a core over-idealizing assumption to this is that
+
+00:06:34.884 --> 00:06:38.100
+there's no energy lost to friction or to any of the collisions.
+
+00:06:40.160 --> 00:06:41.520
+All right, so that's pretty cool.
+
+00:06:41.780 --> 00:06:45.980
+With these rescaled coordinates, our little point is always moving with a constant speed.
+
+00:06:46.600 --> 00:06:49.918
+And I know it's not obvious why you would care, but among other things,
+
+00:06:49.918 --> 00:06:53.143
+it's important for the next step, where the conservation of momentum
+
+00:06:53.143 --> 00:06:55.760
+implies that these two bounding lines act like mirrors.
+
+00:06:59.860 --> 00:07:03.800
+First, let's understand this line d1 equals d2 a little bit better.
+
+00:07:04.240 --> 00:07:08.120
+In our new coordinates, it's no longer that nice 45 degree x equals y line.
+
+00:07:08.780 --> 00:07:12.484
+Instead, if we do a little algebraic manipulation here,
+
+00:07:12.484 --> 00:07:17.940
+we can see that that line is x over square root m1 equals y over square root m2.
+
+00:07:18.560 --> 00:07:21.047
+Rearranging a little bit more, we see that's a
+
+00:07:21.047 --> 00:07:23.480
+line with a slope of square root m2 over m1.
+
+00:07:23.780 --> 00:07:26.540
+That's a nice expression to tuck away in the back of your mind.
+
+00:07:29.980 --> 00:07:33.594
+After the blocks collide, meaning our point hits this line,
+
+00:07:33.594 --> 00:07:38.249
+the way to figure out how they move is to use the conservation of momentum,
+
+00:07:38.249 --> 00:07:43.089
+which says that the value m1 times v1 plus m2 times v2 is the same both before
+
+00:07:43.089 --> 00:07:44.620
+and after the collision.
+
+00:07:45.520 --> 00:07:52.100
+Now notice, this looks like a dot product between two column vectors, m1m2 and v1v2.
+
+00:07:52.540 --> 00:07:55.171
+Rewriting it slightly for our rescaled coordinates,
+
+00:07:55.171 --> 00:07:58.577
+the same thing could be written as a dot product between a column
+
+00:07:58.577 --> 00:08:03.220
+vector with the square roots of the masses, and one with the rates of change for x and y.
+
+00:08:04.180 --> 00:08:07.294
+I know this probably seems like a complicated way to talk about a
+
+00:08:07.294 --> 00:08:10.503
+comparatively simple momentum equation, but there is a good reason
+
+00:08:10.503 --> 00:08:14.000
+for shifting the language to one of dot products in our new coordinates.
+
+00:08:15.560 --> 00:08:18.434
+Notice that second vector is simply the rate of change vector
+
+00:08:18.434 --> 00:08:21.120
+for the point in our diagram that we've been looking at.
+
+00:08:21.120 --> 00:08:26.585
+The key now is that this square root of the masses vector points in the same direction
+
+00:08:26.585 --> 00:08:32.240
+as our collision line, since the rise over run is square root m2 over square root of m1.
+
+00:08:33.300 --> 00:08:35.262
+Now if you're unfamiliar with the dot product,
+
+00:08:35.262 --> 00:08:37.566
+there is another video on this channel describing it,
+
+00:08:37.566 --> 00:08:40.040
+but real quick let's go over what it means geometrically.
+
+00:08:40.700 --> 00:08:44.422
+The dot product of two vectors equals the length of the first one
+
+00:08:44.422 --> 00:08:48.889
+multiplied by the length of the projection of the second one onto that first,
+
+00:08:48.889 --> 00:08:52.840
+where it's considered negative if they point in opposite directions.
+
+00:08:53.500 --> 00:08:57.609
+You often see this written as the product of the lengths of the two vectors,
+
+00:08:57.609 --> 00:08:59.880
+and the cosine of the angle between them.
+
+00:09:04.340 --> 00:09:07.466
+So look back at this conservation of momentum expression,
+
+00:09:07.466 --> 00:09:11.360
+telling us that the dot product between this square root of the masses
+
+00:09:11.360 --> 00:09:14.431
+vector and our little change vector has to be the same,
+
+00:09:14.431 --> 00:09:16.460
+both before and after the collision.
+
+00:09:17.080 --> 00:09:20.794
+Since we just saw that this change vector has a constant magnitude,
+
+00:09:20.794 --> 00:09:24.174
+the only way for this dot product to stay the same is if the
+
+00:09:24.174 --> 00:09:27.500
+angle that it makes with the collision line stays the same.
+
+00:09:28.260 --> 00:09:30.764
+In other words, again using the lingo of optics,
+
+00:09:30.764 --> 00:09:35.460
+the angle of incidence and the angle of reflection off this collision line must be equal.
+
+00:09:36.140 --> 00:09:38.877
+Similarly, when the small block bounces off the wall,
+
+00:09:38.877 --> 00:09:41.769
+our little vector gets reflected about the x direction,
+
+00:09:41.769 --> 00:09:43.680
+since only its y coordinate changes.
+
+00:09:44.260 --> 00:09:48.760
+So our configuration point is bouncing off that horizontal line as if it was a mirror.
+
+00:09:50.100 --> 00:09:53.890
+So step back a moment and think about what this means for our original question of
+
+00:09:53.890 --> 00:09:57.680
+counting block collisions and trying to understand why on earth pi would show up.
+
+00:09:58.080 --> 00:10:00.480
+We can translate it to a completely different question.
+
+00:10:01.340 --> 00:10:04.117
+If you shine a beam of light at a pair of mirrors,
+
+00:10:04.117 --> 00:10:06.949
+meeting each other at some angle, let's say theta,
+
+00:10:06.949 --> 00:10:11.780
+how many times would that light bounce off of the mirrors as a function of that angle?
+
+00:10:12.920 --> 00:10:15.586
+Remember, the mass ratio of our blocks completely
+
+00:10:15.586 --> 00:10:17.980
+determines this angle theta in the analogy.
+
+00:10:19.380 --> 00:10:21.587
+Now I can hear some of you complaining, haven't
+
+00:10:21.587 --> 00:10:23.840
+we just replaced one tricky setup with another?
+
+00:10:24.280 --> 00:10:26.920
+This might make for a cute analogy, but how is it progress?
+
+00:10:27.640 --> 00:10:31.240
+It's true that counting the number of light bounces is hard,
+
+00:10:31.240 --> 00:10:33.220
+but now we have a helpful trick.
+
+00:10:33.740 --> 00:10:37.011
+When the beam of light hits the mirror, instead of thinking of that
+
+00:10:37.011 --> 00:10:40.575
+beam as reflected about the mirror, think of the beam as going straight,
+
+00:10:40.575 --> 00:10:43.260
+while the whole world gets flipped through the mirror.
+
+00:10:43.920 --> 00:10:46.319
+It's as if the beam is passing through a piece of
+
+00:10:46.319 --> 00:10:48.620
+glass into an illusory looking glass universe.
+
+00:10:49.540 --> 00:10:51.060
+Think of actual mirrors here.
+
+00:10:51.500 --> 00:10:54.907
+This wire on the left will represent a laser beam coming into the mirror,
+
+00:10:54.907 --> 00:10:57.520
+and the one on the right will represent its reflection.
+
+00:10:58.320 --> 00:11:01.654
+The illusion is that the beam goes straight through the mirror,
+
+00:11:01.654 --> 00:11:05.040
+as if passing through a window separating us from another room.
+
+00:11:05.720 --> 00:11:08.731
+But notice, crucially, for this illusion to work,
+
+00:11:08.731 --> 00:11:12.480
+the angle of incidence has to equal the angle of reflection.
+
+00:11:13.080 --> 00:11:18.240
+Otherwise, the flipped copy of the reflected beam won't line up with the first part.
+
+00:11:19.000 --> 00:11:21.854
+So all of that work we did, rescaling coordinates and futzing
+
+00:11:21.854 --> 00:11:24.520
+through the momentum equations, was certainly necessary.
+
+00:11:25.000 --> 00:11:27.520
+But now we get to enjoy the fruits of our labor.
+
+00:11:28.140 --> 00:11:31.798
+Watch how this helps us elegantly solve the question of how many mirror bounces
+
+00:11:31.798 --> 00:11:35.780
+there will be, which is also the question of how many block collisions there will be.
+
+00:11:39.000 --> 00:11:43.251
+Every time the beam hits a mirror, don't think of the beam as getting reflected,
+
+00:11:43.251 --> 00:11:46.280
+let it continue straight while the world gets reflected.
+
+00:11:47.000 --> 00:11:50.806
+As this goes on, the illusion to the beam of light is that instead of
+
+00:11:50.806 --> 00:11:54.226
+getting bounced around between two angled mirrors many times,
+
+00:11:54.226 --> 00:11:58.860
+it's passing through a sequence of angled pieces of glass all the same angle apart.
+
+00:12:00.000 --> 00:12:04.483
+Right now I'm showing you all of the reflected copies of the bouncing trajectory,
+
+00:12:04.483 --> 00:12:07.140
+which I think has a very striking beauty to it.
+
+00:12:11.060 --> 00:12:13.796
+But for a clearer view, let's just focus on the
+
+00:12:13.796 --> 00:12:16.940
+original bouncing beam and the illusory straight one.
+
+00:12:17.640 --> 00:12:20.625
+The question of counting bounces turns into a question
+
+00:12:20.625 --> 00:12:23.720
+of how many pieces of glass this illusory beam crosses.
+
+00:12:24.280 --> 00:12:26.980
+How many reflected copies of the world does it pass into?
+
+00:12:34.980 --> 00:12:38.097
+Well, calling the angle between the mirrors theta,
+
+00:12:38.097 --> 00:12:42.897
+the answer here is however many times you can add theta to itself before you
+
+00:12:42.897 --> 00:12:47.635
+get more than halfway around a circle, which is to say before you add up to
+
+00:12:47.635 --> 00:12:49.380
+more than pi total radians.
+
+00:12:51.780 --> 00:12:56.620
+Written as a formula, the answer to this question is the floor of pi divided by theta.
+
+00:12:57.440 --> 00:12:58.680
+So let's review.
+
+00:12:59.080 --> 00:13:02.886
+We started by drawing a configuration space for our colliding blocks where
+
+00:13:02.886 --> 00:13:06.640
+the x and the y coordinates represented the two distances from the wall.
+
+00:13:07.780 --> 00:13:10.702
+This kind of looked like light bouncing between two mirrors,
+
+00:13:10.702 --> 00:13:14.696
+but to make the analogy work properly we needed to rescale the coordinates by the
+
+00:13:14.696 --> 00:13:16.060
+square roots of the masses.
+
+00:13:16.820 --> 00:13:20.382
+This made it so that the slope of one of our lines was square
+
+00:13:20.382 --> 00:13:24.003
+root of m2 divided by square root of m1, so the angle between
+
+00:13:24.003 --> 00:13:27.740
+those bounding lines will be the inverse tangent of that slope.
+
+00:13:28.740 --> 00:13:32.172
+To figure out how many bounces there are between two mirrors like this,
+
+00:13:32.172 --> 00:13:35.604
+think of the illusion of the beam going straight through a sequence of
+
+00:13:35.604 --> 00:13:38.940
+looking glass universes separated by a semi-circular fan of windows.
+
+00:13:39.540 --> 00:13:42.929
+The answer then comes down to how many times the value of
+
+00:13:42.929 --> 00:13:46.200
+this angle fits into 180 degrees, which is pi radians.
+
+00:13:47.100 --> 00:13:51.872
+From here, to understand why exactly the digits of pi show up when the mass ratio is a
+
+00:13:51.872 --> 00:13:56.700
+power of 100, is exactly what we did in the last video, so I won't repeat myself here.
+
+00:13:57.500 --> 00:14:02.137
+And finally, as we reflect now on how absurd the initial appearance of pi seemed,
+
+00:14:02.137 --> 00:14:07.061
+and on the two solutions we've now seen, and on how unexpectedly helpful it can be to
+
+00:14:07.061 --> 00:14:10.611
+represent the state of your system with points in some space,
+
+00:14:10.611 --> 00:14:14.389
+I leave you with this quote from the computer scientist Alan Kay,
+
+00:14:14.389 --> 00:14:17.080
+A change in perspective is worth 80 IQ points.
+

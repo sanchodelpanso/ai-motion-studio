@@ -1,0 +1,174 @@
+{
+ "id": "b7FxPsqfkOY",
+ "channel": "3b1b",
+ "title": "Winding numbers and domain coloring",
+ "premise": "By tracking how many net times a 2D function's output winds around the origin along a boundary—a composable quantity called the winding number—we can efficiently find roots of complex equations and prove the Fundamental Theorem of Algebra.",
+ "central_question": "How can we adapt the 1D bisection method to find the roots of 2D and complex functions, and what mathematical property guarantees our search won't fail when we subdivide a region?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator separates the video into a practical main topic—a colorful visual algorithm capable of finding complex polynomial roots and Riemann zeta zeros—and a deeper philosophical meta-topic about designing mathematical definitions that compose cleanly.",
+  "seconds_to_central_question": 37,
+  "why_it_works": "It hooks two audiences at once: visual learners drawn to the promise of a 'super pretty' algorithm for famous math problems, and deeper thinkers intrigued by the mysterious meta-lesson about mathematical composition."
+ },
+ "beats": [
+  {
+   "start": "00:03",
+   "role": "hook",
+   "summary": "Introduces the dual focus of the video: a colorful algorithm for solving 2D and complex equations, and a broader mathematical principle about defining constructs that compose nicely.",
+   "technique": "Dual-layer framing that pairs a concrete algorithmic payoff with an abstract philosophical mystery."
+  },
+  {
+   "start": "01:02",
+   "role": "setup",
+   "summary": "Reviews how to solve 1D equations like finding the square root of 2 by reframing the problem as finding where a difference function equals zero, then repeatedly halving an interval where the boundary signs differ.",
+   "technique": "Grounds a complex higher-dimensional problem in a familiar 1D baseline (the Intermediate Value Theorem and bisection)."
+  },
+  {
+   "start": "03:03",
+   "role": "mechanism",
+   "summary": "Explores how to visualize 2D-to-2D functions since 4D graphs are impossible, progressing from side-by-side planes to cluttered vector fields, and finally settling on domain coloring where hue represents output direction and brightness represents magnitude.",
+   "technique": "Iterative visual scaffolding—showing inferior visual representations first so the viewer appreciates the elegance and necessity of domain coloring."
+  },
+  {
+   "start": "06:34",
+   "role": "question",
+   "summary": "Poses the core algorithmic challenge: since rendering the full color plane to spot black zero-dots requires computing every pixel, how can we locate zeros efficiently by only sampling along region boundaries?",
+   "technique": "Anticipates the viewer's naive shortcut ('just look at the black dots') and uses computational efficiency to motivate the real mathematical problem."
+  },
+  {
+   "start": "07:39",
+   "role": "intuition",
+   "summary": "Extends the 1D concept of 'opposite signs' into 2D 'all directions,' hypothesizing that if a region's boundary loop passes through every color of the rainbow, the region must contain a zero because only the colorless origin can keep all colors around it as a loop shrinks to a point.",
+   "technique": "Builds a plausible, intuitive hypothesis by translating 1D endpoints into 2D boundary loops."
+  },
+  {
+   "start": "10:12",
+   "role": "complication",
+   "summary": "Tests the naive 'all-colors' bisection algorithm on a 2D region, subdividing successfully several times until the narration stops mid-word when a split yields two halves that both lack all colors, causing the algorithm to fail without finding a zero.",
+   "technique": "Sets a pedagogical trap—walking through a seemingly working demonstration only to let it crash live on screen, including an interrupted sentence for dramatic effect."
+  },
+  {
+   "start": "11:41",
+   "role": "misconception",
+   "summary": "Diagnoses why the naive algorithm broke: unlike 1D sign changes, the binary property 'contains all colors' does not compose predictably when regions are split or combined, allowing a loop to hit every color without enclosing a zero.",
+   "technique": "Explicitly normalizes mathematical failure before connecting the bug back to the opening meta-lesson about composability."
+  },
+  {
+   "start": "13:23",
+   "role": "mechanism",
+   "summary": "Introduces the winding number by tracking not just which colors appear, but the net number of clockwise turns the output makes around the color wheel as we walk along a path or loop.",
+   "technique": "Upgrades a flawed qualitative check into a quantitative, signed invariant using a visual picture-in-picture tracker."
+  },
+  {
+   "start": "16:46",
+   "role": "reveal",
+   "summary": "Demonstrates why winding numbers solve the composability problem: when two adjacent regions are combined, their shared interior boundary is traversed in opposite directions, causing its winding contributions to cancel out so the outer winding number is simply the sum of the two halves.",
+   "technique": "Visual geometric proof of additivity, followed by a brief aside linking the intuition to Stokes' theorem."
+  },
+  {
+   "start": "18:02",
+   "role": "payoff",
+   "summary": "Resolves the earlier failure by showing the broken region actually had a net winding number of zero, and proves that bisecting a loop with a non-zero winding number guarantees at least one half retains a non-zero winding number, doing work proportional only to perimeter rather than area.",
+   "technique": "Returns to the exact scene of the earlier failure with the new tool in hand to close the narrative loop."
+  },
+  {
+   "start": "20:03",
+   "role": "demonstration",
+   "summary": "Watches the completed algorithm subdivide the complex plane to find roots of a fifth-degree polynomial, noting how accidentally hitting a zero directly on a boundary line simply means finding a solution early.",
+   "technique": "Mesmerizing visual payoff paired with practical edge-case handling."
+  },
+  {
+   "start": "21:25",
+   "role": "generalization",
+   "summary": "Explains why the fifth-degree polynomial had a winding number of 5 on a large loop—because the leading x^n term dominates at large distances—which immediately proves the Fundamental Theorem of Algebra.",
+   "technique": "Elevates a numerical computer science algorithm into a profound theoretical proof of a famous theorem."
+  },
+  {
+   "start": "22:33",
+   "role": "outro",
+   "summary": "Teases a follow-up topology video that will fix an error in an older video on the channel, challenges viewers to find the mistake, and credits co-author Sridhar Ramesh.",
+   "technique": "Plants a meta-curiosity gap across the channel catalog to drive further engagement."
+  }
+ ],
+ "curiosity_gaps": [
+  "What does it mean to 'define constructs that compose nicely with each other,' and why is it worth 20 minutes of our time? (Planted at 00:40, paid off at 12:14 and 16:54 when non-composable color-checking fails and composable winding numbers succeed.)",
+  "How do you extend positive/negative signs on a 1D interval into two dimensions? (Planted at 07:39, partially answered at 08:12 with rainbow loops, fully resolved at 13:23 with winding numbers.)",
+  "Why did the 2D bisection algorithm suddenly fail to find a zero even though the outer border had every color? (Planted at 11:30, diagnosed at 12:14, and mechanically explained at 18:02.)",
+  "Why did the large loop around the fifth-degree polynomial happen to have a winding number of exactly 5? (Planted at 20:25, paid off at 21:25 via leading-term dominance.)",
+  "Which older 3Blue1Brown video contains a mathematical mistake that winding numbers will fix? (Planted at 22:33, left open as a cliffhanger for the next video.)"
+ ],
+ "analogies": [
+  {
+   "concept": "1D positive and negative signs",
+   "analogy": "Compass directions pointing left or right along a number line, which naturally generalizes to a full 360-degree circle of directions (and color wheel hues) in 2D.",
+   "how_it_is_used": "Used as a conceptual bridge before introducing 2D boundary loops to show that signs are just a 1D special case of direction."
+  },
+  {
+   "concept": "Domain coloring of a 2D function",
+   "analogy": "Points in the input space hopping over to the output space, getting painted the color of where they land, and hopping back home.",
+   "how_it_is_used": "Used right after defining the output color wheel to make the pull-back mapping from output space to input space concrete and playful."
+  },
+  {
+   "concept": "Signed net winding along a path",
+   "analogy": "An old-fashioned mechanical car odometer that ticks forward when the output spins clockwise and rewinds backward when it spins counterclockwise.",
+   "how_it_is_used": "Introduced alongside the formal idea of winding numbers to explain why counterclockwise rotation counts as negative and why retracing a path cancels out to zero."
+  }
+ ],
+ "misconceptions": [
+  "The viewer might think that seeing black dots on a domain-colored plot already solves the root-finding problem; the narrator confronts this by pointing out that rendering the full image required brute-force computing the function at every single pixel in the area.",
+  "The central pedagogical trap: assuming that if a 2D boundary loop passes through all possible output directions (all colors), it must contain a zero inside. The narrator sets this up as a seemingly solid hypothesis, runs an algorithm based on it until it breaks, and then reveals that a loop can wind halfway through red and reverse through blue to hit every color while netting zero full turns."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Pedagogical Trap (Intentional False Start)",
+   "how": "Spends four minutes building and testing a naive 'all-colors' hypothesis, letting the viewer believe the problem is solved, then cutting off mid-word ('over the func— Well, hang on a second') when the algorithm fails on screen so the viewer genuinely feels the need for winding numbers."
+  },
+  {
+   "move": "Anticipating the Viewer's Objection",
+   "how": "Immediately after showing the three black zero-dots on the colored plane, asks 'So does that count?' on the viewer's behalf to clarify the difference between brute-force pixel rendering and an efficient search algorithm."
+  },
+  {
+   "move": "Meta-Lesson Bookending",
+   "how": "Opens with an abstract rule of thumb ('define constructs that compose nicely') so that when the naive algorithm breaks at the midpoint, the failure feels like a philosophical revelation rather than a dry technical glitch."
+  },
+  {
+   "move": "Normalizing Mathematical Failure",
+   "how": "Pauses after the algorithm crashes to explicitly reassure the viewer that being wrong is a regular part of doing math, shifting the emotional tone from frustration to curiosity."
+  }
+ ],
+ "voice": {
+  "person": "Collaborative 'we' and 'us' for the mathematical journey, paired with direct 'you' when guiding visual attention or intuition, and occasional 'I' for animation choices.",
+  "tone": "Warm, inquisitive, patient, and quietly enthusiastic.",
+  "sentence_style": "Conversational, medium-to-long flowing sentences punctuated by short rhetorical questions, casual transitions ('Alright, so...', 'Well, take a look'), and one dramatic mid-word interruption.",
+  "humor": "Light, understated, and nerdy—such as promising 'this time, there are no bugs,' joking that hitting an undefined zero on a boundary means 'we just lucked out early,' and teasing viewers to binge the whole channel to find an old mistake.",
+  "signature_habits": [
+   "Explicitly pausing to ask the viewer to ponder a hypothesis ('take a moment to think about if this should be true')",
+   "Framing technical definitions as secondary to intuition ('In the jargon mathematicians use...')",
+   "Using aesthetic appreciation as motivation ('super pretty', 'weirdly mesmerizing to just watch this in action')",
+   "Slipping in advanced mathematical connections as low-pressure side notes ('Also side note... this often goes under the name Stokes' theorem')"
+  ]
+ },
+ "visual_dependence": "high, as the narration constantly relies on synchronized animations—using deictic phrases like 'this stripe of pink points on the left', 'up here in the corner', and 'along this loop over here', and relying on the viewer watching color wheels spin and regions subdivide in real time.",
+ "numbers_and_evidence": "Uses concrete toy numbers (squaring 1.5 to get 2.25, winding 1/5 plus 1/5 of a turn, winding number 3, and the polynomial x^5 - x - 1) to build intuition before stating general visual and topological proofs; no external statistics or expert quotes are used.",
+ "ending": {
+  "type": "open_question",
+  "description": "After elevating the algorithm to a proof of the Fundamental Theorem of Algebra, the narrator teases a follow-up topology video that will correct an error in a previous 3Blue1Brown video, challenging viewers to watch the back catalog and spot the mistake first before crediting co-author Sridhar Ramesh."
+ },
+ "transferable_lessons": [
+  "State both the concrete topic and a transferable 'meta-lesson' in the opening minute so viewers have a philosophical anchor when the technical details get dense.",
+  "Before introducing a complex visualization scheme, briefly show the simpler alternatives and let the viewer see them get cluttered on screen so the final visual representation feels earned.",
+  "Design a deliberate 'false start' by building a naive, intuitive version of an algorithm and letting it visibly break on a subtle edge case before introducing the formal mathematical definition that fixes it.",
+  "When a visual representation appears to give away the answer immediately (like seeing the zeros on a fully rendered color plot), explicitly address why that's 'cheating' computationally to justify the algorithm.",
+  "Treat edge cases where a definition breaks down (such as a boundary line landing directly on a zero) with light humor when they actually solve the practical problem early.",
+  "Close a practical, algorithmic video by showing how the exact same mechanism effortlessly proves a famous theoretical result, bridging computer science and pure mathematics."
+ ],
+ "weaknesses": [
+  "The domain coloring explanation (03:20–06:30) spends a bit too long explaining brightness and magnitude differences before admitting that brightness doesn't actually matter for the rest of the video except right at the origin.",
+  "The walk-through of the naive subdivision steps (10:15–11:25) is slightly repetitive as it narrates multiple color checks in a row before hitting the crucial failure point."
+ ],
+ "key_lines": [
+  "There's two things here, the main topic and the meta topic.",
+  "try to define constructs that compose nicely with each other.",
+  "Well, hang on a second. What happened here?"
+ ]
+}

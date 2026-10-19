@@ -1,0 +1,13 @@
+# Transformers and Attention - In 2 Minutes
+channel: welch | duration: 2:40 | views: 83 | uploaded: 20261006 | words: 400 | wpm: 150
+
+[00:01] How does an AI understand a sentence like this? [music] Take the word it. Does it mean the animal or the street? >> [music] >> Older models like recurrent neural networks read [music] one word at a time passing a small memory along the chain. By the time they reach the word it, the memory of animal has faded. >> [music] >> This is the long range dependency problem. Transformers fix this. >> [music] >> Instead of reading word by word, every word looks at every other word all at once.
+
+[00:35] >> [music] >> Step one, tokenize. The sentence is split into tokens and each [music] token gets an ID number. Step two, embed. Each token ID becomes a vector, a list of numbers that captures its meaning. But attention has no sense of order. >> [music] >> So, step three, we add a positional encoding, a unique wave pattern for every position. [music] Now each vector knows what it means and where it sits. Step four, each vector is multiplied by three learned weight matrices >> [music] >> giving three new vectors. The query, what am I looking for? The key, [music] what do I contain? And the value, what information do I pass on?
+
+[01:20] Step five, [music] to decide who to listen to, we take the query of it and dot product it with the key of every word. Multiply the matching numbers then add them up. A big score means a strong match. Then we divide by the square root of the vector size >> [music] >> to keep the number stable. Softmax turns those scores into weights that add up to one. It puts 62% of its attention on animal.
+
+[01:50] Step six, [music] each value vector is scaled by its weight and they are all added together. The result is a brand new vector for it, now packed with information about the animal. >> [music] >> That is the whole of attention in one line. Softmax [music] of QK transpose over root D * V. >> [music] >> And because every word is compared with every other word in a single step, >> distance no longer matters.
+
+[02:20] Finally, each vector passes through a feedforward [music] neural network. And at the last position, the model predicts the next token. >> [music] >> Stack many of these layers and you have a transformer. Query, key, value, that's attention.
+

@@ -1,0 +1,3784 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.160 --> 00:00:02.950 align:start position:0%
+ 
+this<00:00:00.399><c> is</c><00:00:00.520><c> an</c><00:00:00.760><c> activation</c><00:00:01.520><c> Atlas</c><00:00:02.520><c> it</c><00:00:02.639><c> gives</c><00:00:02.840><c> us</c>
+
+00:00:02.950 --> 00:00:02.960 align:start position:0%
+this is an activation Atlas it gives us
+ 
+
+00:00:02.960 --> 00:00:04.510 align:start position:0%
+this is an activation Atlas it gives us
+a<00:00:03.120><c> glimpse</c><00:00:03.399><c> into</c><00:00:03.600><c> the</c><00:00:03.760><c> high-dimensional</c>
+
+00:00:04.510 --> 00:00:04.520 align:start position:0%
+a glimpse into the high-dimensional
+ 
+
+00:00:04.520 --> 00:00:07.269 align:start position:0%
+a glimpse into the high-dimensional
+embedding<00:00:05.080><c> spaces</c><00:00:05.759><c> modern</c><00:00:06.120><c> AI</c><00:00:06.399><c> models</c><00:00:06.759><c> use</c><00:00:07.040><c> to</c>
+
+00:00:07.269 --> 00:00:07.279 align:start position:0%
+embedding spaces modern AI models use to
+ 
+
+00:00:07.279 --> 00:00:09.790 align:start position:0%
+embedding spaces modern AI models use to
+organize<00:00:07.759><c> and</c><00:00:08.000><c> make</c><00:00:08.240><c> sense</c><00:00:08.559><c> of</c><00:00:08.719><c> the</c><00:00:08.880><c> world</c><00:00:09.639><c> the</c>
+
+00:00:09.790 --> 00:00:09.800 align:start position:0%
+organize and make sense of the world the
+ 
+
+00:00:09.800 --> 00:00:11.669 align:start position:0%
+organize and make sense of the world the
+first<00:00:10.040><c> model</c><00:00:10.320><c> to</c><00:00:10.480><c> really</c><00:00:10.719><c> see</c><00:00:10.920><c> the</c><00:00:11.080><c> world</c><00:00:11.440><c> like</c>
+
+00:00:11.669 --> 00:00:11.679 align:start position:0%
+first model to really see the world like
+ 
+
+00:00:11.679 --> 00:00:14.589 align:start position:0%
+first model to really see the world like
+this<00:00:12.160><c> alexnet</c><00:00:13.160><c> was</c><00:00:13.360><c> published</c><00:00:13.679><c> in</c><00:00:13.799><c> 2012</c><00:00:14.360><c> in</c><00:00:14.480><c> an</c>
+
+00:00:14.589 --> 00:00:14.599 align:start position:0%
+this alexnet was published in 2012 in an
+ 
+
+00:00:14.599 --> 00:00:16.630 align:start position:0%
+this alexnet was published in 2012 in an
+8-page<00:00:15.320><c> paper</c><00:00:15.599><c> that</c><00:00:15.759><c> shocked</c><00:00:16.240><c> the</c><00:00:16.320><c> computer</c>
+
+00:00:16.630 --> 00:00:16.640 align:start position:0%
+8-page paper that shocked the computer
+ 
+
+00:00:16.640 --> 00:00:18.870 align:start position:0%
+8-page paper that shocked the computer
+vision<00:00:16.960><c> Community</c><00:00:17.800><c> by</c><00:00:17.920><c> showing</c><00:00:18.240><c> that</c><00:00:18.359><c> an</c><00:00:18.520><c> old</c>
+
+00:00:18.870 --> 00:00:18.880 align:start position:0%
+vision Community by showing that an old
+ 
+
+00:00:18.880 --> 00:00:21.509 align:start position:0%
+vision Community by showing that an old
+AI<00:00:19.320><c> idea</c><00:00:20.039><c> would</c><00:00:20.199><c> work</c><00:00:20.439><c> unbelievably</c><00:00:21.160><c> well</c>
+
+00:00:21.509 --> 00:00:21.519 align:start position:0%
+AI idea would work unbelievably well
+ 
+
+00:00:21.519 --> 00:00:24.390 align:start position:0%
+AI idea would work unbelievably well
+when<00:00:21.760><c> scaled</c><00:00:22.600><c> the</c><00:00:22.760><c> paper</c><00:00:23.119><c> second</c><00:00:23.480><c> author</c><00:00:24.039><c> ilas</c>
+
+00:00:24.390 --> 00:00:24.400 align:start position:0%
+when scaled the paper second author ilas
+ 
+
+00:00:24.400 --> 00:00:27.630 align:start position:0%
+when scaled the paper second author ilas
+HK<00:00:25.199><c> would</c><00:00:25.359><c> go</c><00:00:25.480><c> on</c><00:00:25.800><c> co-found</c><00:00:26.279><c> open</c><00:00:26.599><c> AI</c><00:00:27.320><c> where</c><00:00:27.519><c> he</c>
+
+00:00:27.630 --> 00:00:27.640 align:start position:0%
+HK would go on co-found open AI where he
+ 
+
+00:00:27.640 --> 00:00:29.470 align:start position:0%
+HK would go on co-found open AI where he
+and<00:00:27.760><c> the</c><00:00:27.880><c> open</c><00:00:28.080><c> AI</c><00:00:28.400><c> team</c><00:00:28.640><c> would</c><00:00:29.000><c> massively</c>
+
+00:00:29.470 --> 00:00:29.480 align:start position:0%
+and the open AI team would massively
+ 
+
+00:00:29.480 --> 00:00:31.710 align:start position:0%
+and the open AI team would massively
+scale<00:00:29.759><c> up</c><00:00:30.039><c> this</c><00:00:30.199><c> idea</c><00:00:30.560><c> again</c><00:00:30.840><c> to</c><00:00:31.039><c> create</c><00:00:31.439><c> chat</c>
+
+00:00:31.710 --> 00:00:31.720 align:start position:0%
+scale up this idea again to create chat
+ 
+
+00:00:31.720 --> 00:00:34.910 align:start position:0%
+scale up this idea again to create chat
+GPT<00:00:32.719><c> this</c><00:00:32.880><c> video</c><00:00:33.160><c> is</c><00:00:33.360><c> sponsored</c><00:00:33.800><c> by</c><00:00:33.960><c> kiwico</c>
+
+00:00:34.910 --> 00:00:34.920 align:start position:0%
+GPT this video is sponsored by kiwico
+ 
+
+00:00:34.920 --> 00:00:37.110 align:start position:0%
+GPT this video is sponsored by kiwico
+more<00:00:35.120><c> on</c><00:00:35.320><c> them</c><00:00:35.640><c> later</c><00:00:36.440><c> if</c><00:00:36.520><c> you</c><00:00:36.640><c> look</c><00:00:36.800><c> under</c><00:00:37.000><c> the</c>
+
+00:00:37.110 --> 00:00:37.120 align:start position:0%
+more on them later if you look under the
+ 
+
+00:00:37.120 --> 00:00:39.670 align:start position:0%
+more on them later if you look under the
+hood<00:00:37.280><c> of</c><00:00:37.399><c> chat</c><00:00:37.719><c> GPT</c><00:00:38.719><c> you</c><00:00:38.840><c> won't</c><00:00:39.120><c> find</c><00:00:39.320><c> any</c>
+
+00:00:39.670 --> 00:00:39.680 align:start position:0%
+hood of chat GPT you won't find any
+ 
+
+00:00:39.680 --> 00:00:41.990 align:start position:0%
+hood of chat GPT you won't find any
+obvious<00:00:40.079><c> signs</c><00:00:40.399><c> of</c><00:00:40.640><c> intelligence</c><00:00:41.640><c> instead</c>
+
+00:00:41.990 --> 00:00:42.000 align:start position:0%
+obvious signs of intelligence instead
+ 
+
+00:00:42.000 --> 00:00:44.029 align:start position:0%
+obvious signs of intelligence instead
+you'll<00:00:42.200><c> find</c><00:00:42.440><c> layer</c><00:00:42.840><c> after</c><00:00:43.120><c> layer</c><00:00:43.440><c> of</c><00:00:43.640><c> compute</c>
+
+00:00:44.029 --> 00:00:44.039 align:start position:0%
+you'll find layer after layer of compute
+ 
+
+00:00:44.039 --> 00:00:46.270 align:start position:0%
+you'll find layer after layer of compute
+blocks<00:00:44.440><c> called</c><00:00:44.960><c> transformers</c><00:00:45.960><c> this</c><00:00:46.079><c> is</c><00:00:46.199><c> what</c>
+
+00:00:46.270 --> 00:00:46.280 align:start position:0%
+blocks called transformers this is what
+ 
+
+00:00:46.280 --> 00:00:48.630 align:start position:0%
+blocks called transformers this is what
+the<00:00:46.399><c> T</c><00:00:46.680><c> and</c><00:00:46.840><c> GPT</c><00:00:47.399><c> stands</c><00:00:47.719><c> for</c><00:00:48.399><c> each</c>
+
+00:00:48.630 --> 00:00:48.640 align:start position:0%
+the T and GPT stands for each
+ 
+
+00:00:48.640 --> 00:00:50.389 align:start position:0%
+the T and GPT stands for each
+Transformer<00:00:49.160><c> performs</c><00:00:49.480><c> a</c><00:00:49.640><c> set</c><00:00:49.840><c> of</c><00:00:50.000><c> fixed</c>
+
+00:00:50.389 --> 00:00:50.399 align:start position:0%
+Transformer performs a set of fixed
+ 
+
+00:00:50.399 --> 00:00:52.709 align:start position:0%
+Transformer performs a set of fixed
+Matrix<00:00:50.879><c> operations</c><00:00:51.440><c> on</c><00:00:51.600><c> an</c><00:00:51.800><c> input</c><00:00:52.120><c> Matrix</c><00:00:52.520><c> of</c>
+
+00:00:52.709 --> 00:00:52.719 align:start position:0%
+Matrix operations on an input Matrix of
+ 
+
+00:00:52.719 --> 00:00:54.549 align:start position:0%
+Matrix operations on an input Matrix of
+data<00:00:53.320><c> and</c><00:00:53.440><c> typically</c><00:00:53.920><c> returns</c><00:00:54.160><c> an</c><00:00:54.280><c> output</c>
+
+00:00:54.549 --> 00:00:54.559 align:start position:0%
+data and typically returns an output
+ 
+
+00:00:54.559 --> 00:00:56.950 align:start position:0%
+data and typically returns an output
+Matrix<00:00:54.920><c> of</c><00:00:55.079><c> the</c><00:00:55.239><c> same</c><00:00:55.640><c> size</c><00:00:56.440><c> to</c><00:00:56.600><c> figure</c><00:00:56.800><c> out</c>
+
+00:00:56.950 --> 00:00:56.960 align:start position:0%
+Matrix of the same size to figure out
+ 
+
+00:00:56.960 --> 00:00:58.869 align:start position:0%
+Matrix of the same size to figure out
+what<00:00:57.079><c> it's</c><00:00:57.199><c> going</c><00:00:57.359><c> to</c><00:00:57.480><c> say</c><00:00:57.800><c> next</c><00:00:58.160><c> chat</c><00:00:58.399><c> GPT</c>
+
+00:00:58.869 --> 00:00:58.879 align:start position:0%
+what it's going to say next chat GPT
+ 
+
+00:00:58.879 --> 00:01:00.790 align:start position:0%
+what it's going to say next chat GPT
+breaks<00:00:59.160><c> apart</c><00:00:59.440><c> what</c><00:00:59.559><c> you</c><00:00:59.680><c> ask</c><00:01:00.120><c> get</c><00:01:00.239><c> into</c><00:01:00.480><c> words</c>
+
+00:01:00.790 --> 00:01:00.800 align:start position:0%
+breaks apart what you ask get into words
+ 
+
+00:01:00.800 --> 00:01:03.389 align:start position:0%
+breaks apart what you ask get into words
+and<00:01:01.039><c> word</c><00:01:01.399><c> fragments</c><00:01:02.399><c> Maps</c><00:01:02.760><c> each</c><00:01:02.920><c> of</c><00:01:03.079><c> these</c><00:01:03.239><c> to</c>
+
+00:01:03.389 --> 00:01:03.399 align:start position:0%
+and word fragments Maps each of these to
+ 
+
+00:01:03.399 --> 00:01:05.590 align:start position:0%
+and word fragments Maps each of these to
+a<00:01:03.640><c> vector</c><00:01:04.239><c> and</c><00:01:04.360><c> stacks</c><00:01:04.720><c> all</c><00:01:04.839><c> of</c><00:01:04.960><c> these</c><00:01:05.119><c> vectors</c>
+
+00:01:05.590 --> 00:01:05.600 align:start position:0%
+a vector and stacks all of these vectors
+ 
+
+00:01:05.600 --> 00:01:08.429 align:start position:0%
+a vector and stacks all of these vectors
+together<00:01:05.920><c> into</c><00:01:06.159><c> a</c><00:01:06.720><c> matrix</c><00:01:07.720><c> this</c><00:01:07.960><c> Matrix</c><00:01:08.280><c> is</c>
+
+00:01:08.429 --> 00:01:08.439 align:start position:0%
+together into a matrix this Matrix is
+ 
+
+00:01:08.439 --> 00:01:10.310 align:start position:0%
+together into a matrix this Matrix is
+then<00:01:08.640><c> passed</c><00:01:08.920><c> into</c><00:01:09.159><c> the</c><00:01:09.320><c> first</c><00:01:09.640><c> Transformer</c>
+
+00:01:10.310 --> 00:01:10.320 align:start position:0%
+then passed into the first Transformer
+ 
+
+00:01:10.320 --> 00:01:12.510 align:start position:0%
+then passed into the first Transformer
+block<00:01:11.080><c> which</c><00:01:11.360><c> returns</c><00:01:11.520><c> a</c><00:01:11.680><c> new</c><00:01:11.840><c> Matrix</c><00:01:12.200><c> of</c><00:01:12.320><c> the</c>
+
+00:01:12.510 --> 00:01:12.520 align:start position:0%
+block which returns a new Matrix of the
+ 
+
+00:01:12.520 --> 00:01:14.830 align:start position:0%
+block which returns a new Matrix of the
+same<00:01:12.920><c> size</c><00:01:13.799><c> this</c><00:01:14.000><c> operation</c><00:01:14.479><c> is</c><00:01:14.680><c> then</c>
+
+00:01:14.830 --> 00:01:14.840 align:start position:0%
+same size this operation is then
+ 
+
+00:01:14.840 --> 00:01:17.390 align:start position:0%
+same size this operation is then
+repeated<00:01:15.400><c> again</c><00:01:15.640><c> and</c><00:01:15.799><c> again</c><00:01:16.479><c> 96</c><00:01:17.080><c> times</c><00:01:17.280><c> in</c>
+
+00:01:17.390 --> 00:01:17.400 align:start position:0%
+repeated again and again 96 times in
+ 
+
+00:01:17.400 --> 00:01:20.789 align:start position:0%
+repeated again and again 96 times in
+chat<00:01:17.640><c> GPT</c><00:01:18.080><c> 3.5</c><00:01:18.920><c> and</c><00:01:19.080><c> reportedly</c><00:01:19.640><c> 120</c><00:01:20.439><c> times</c><00:01:20.680><c> in</c>
+
+00:01:20.789 --> 00:01:20.799 align:start position:0%
+chat GPT 3.5 and reportedly 120 times in
+ 
+
+00:01:20.799 --> 00:01:24.830 align:start position:0%
+chat GPT 3.5 and reportedly 120 times in
+chat<00:01:21.079><c> GPT</c><00:01:21.520><c> 4</c><00:01:22.439><c> now</c><00:01:22.840><c> here's</c><00:01:23.119><c> the</c><00:01:23.360><c> Absurd</c><00:01:23.960><c> part</c>
+
+00:01:24.830 --> 00:01:24.840 align:start position:0%
+chat GPT 4 now here's the Absurd part
+ 
+
+00:01:24.840 --> 00:01:27.270 align:start position:0%
+chat GPT 4 now here's the Absurd part
+with<00:01:24.960><c> a</c><00:01:25.079><c> few</c><00:01:25.320><c> caveats</c><00:01:26.119><c> the</c><00:01:26.320><c> next</c><00:01:26.600><c> word</c><00:01:26.799><c> or</c><00:01:27.000><c> word</c>
+
+00:01:27.270 --> 00:01:27.280 align:start position:0%
+with a few caveats the next word or word
+ 
+
+00:01:27.280 --> 00:01:29.710 align:start position:0%
+with a few caveats the next word or word
+fragment<00:01:27.720><c> that</c><00:01:27.840><c> chat</c><00:01:28.079><c> GPT</c><00:01:28.520><c> says</c><00:01:28.880><c> back</c><00:01:29.079><c> to</c><00:01:29.240><c> you</c>
+
+00:01:29.710 --> 00:01:29.720 align:start position:0%
+fragment that chat GPT says back to you
+ 
+
+00:01:29.720 --> 00:01:31.749 align:start position:0%
+fragment that chat GPT says back to you
+is<00:01:29.920><c> is</c><00:01:30.079><c> literally</c><00:01:30.439><c> just</c><00:01:30.600><c> the</c><00:01:30.840><c> last</c><00:01:31.200><c> column</c><00:01:31.600><c> of</c>
+
+00:01:31.749 --> 00:01:31.759 align:start position:0%
+is is literally just the last column of
+ 
+
+00:01:31.759 --> 00:01:34.109 align:start position:0%
+is is literally just the last column of
+its<00:01:31.960><c> final</c><00:01:32.320><c> output</c><00:01:32.799><c> Matrix</c><00:01:33.560><c> mapped</c><00:01:33.840><c> from</c><00:01:33.960><c> a</c>
+
+00:01:34.109 --> 00:01:34.119 align:start position:0%
+its final output Matrix mapped from a
+ 
+
+00:01:34.119 --> 00:01:37.190 align:start position:0%
+its final output Matrix mapped from a
+vector<00:01:34.640><c> back</c><00:01:34.759><c> to</c><00:01:35.040><c> text</c><00:01:36.040><c> to</c><00:01:36.200><c> formulate</c><00:01:36.640><c> a</c><00:01:36.759><c> full</c>
+
+00:01:37.190 --> 00:01:37.200 align:start position:0%
+vector back to text to formulate a full
+ 
+
+00:01:37.200 --> 00:01:39.749 align:start position:0%
+vector back to text to formulate a full
+response<00:01:38.159><c> this</c><00:01:38.320><c> new</c><00:01:38.560><c> word</c><00:01:38.799><c> or</c><00:01:39.040><c> word</c><00:01:39.280><c> fragment</c>
+
+00:01:39.749 --> 00:01:39.759 align:start position:0%
+response this new word or word fragment
+ 
+
+00:01:39.759 --> 00:01:41.749 align:start position:0%
+response this new word or word fragment
+is<00:01:39.920><c> appended</c><00:01:40.360><c> to</c><00:01:40.520><c> the</c><00:01:40.720><c> end</c><00:01:40.920><c> of</c><00:01:41.079><c> the</c><00:01:41.240><c> original</c>
+
+00:01:41.749 --> 00:01:41.759 align:start position:0%
+is appended to the end of the original
+ 
+
+00:01:41.759 --> 00:01:43.950 align:start position:0%
+is appended to the end of the original
+output<00:01:42.520><c> and</c><00:01:42.640><c> this</c><00:01:42.799><c> new</c><00:01:42.960><c> slightly</c><00:01:43.320><c> longer</c><00:01:43.680><c> text</c>
+
+00:01:43.950 --> 00:01:43.960 align:start position:0%
+output and this new slightly longer text
+ 
+
+00:01:43.960 --> 00:01:46.870 align:start position:0%
+output and this new slightly longer text
+is<00:01:44.079><c> fed</c><00:01:44.439><c> back</c><00:01:44.680><c> into</c><00:01:44.920><c> the</c><00:01:45.079><c> input</c><00:01:45.439><c> of</c><00:01:45.560><c> chat</c><00:01:45.880><c> GPT</c>
+
+00:01:46.870 --> 00:01:46.880 align:start position:0%
+is fed back into the input of chat GPT
+ 
+
+00:01:46.880 --> 00:01:49.429 align:start position:0%
+is fed back into the input of chat GPT
+this<00:01:47.159><c> process</c><00:01:47.439><c> is</c><00:01:47.600><c> repeated</c><00:01:48.079><c> again</c><00:01:48.320><c> and</c><00:01:48.600><c> again</c>
+
+00:01:49.429 --> 00:01:49.439 align:start position:0%
+this process is repeated again and again
+ 
+
+00:01:49.439 --> 00:01:51.190 align:start position:0%
+this process is repeated again and again
+with<00:01:49.600><c> one</c><00:01:49.799><c> new</c><00:01:50.000><c> column</c><00:01:50.399><c> added</c><00:01:50.640><c> to</c><00:01:50.759><c> the</c><00:01:50.880><c> input</c>
+
+00:01:51.190 --> 00:01:51.200 align:start position:0%
+with one new column added to the input
+ 
+
+00:01:51.200 --> 00:01:53.270 align:start position:0%
+with one new column added to the input
+Matrix<00:01:51.640><c> each</c><00:01:51.920><c> time</c><00:01:52.600><c> until</c><00:01:52.840><c> the</c><00:01:52.920><c> model's</c>
+
+00:01:53.270 --> 00:01:53.280 align:start position:0%
+Matrix each time until the model's
+ 
+
+00:01:53.280 --> 00:01:55.230 align:start position:0%
+Matrix each time until the model's
+output<00:01:53.719><c> returns</c><00:01:53.920><c> a</c><00:01:54.119><c> special</c><00:01:54.520><c> stop</c><00:01:54.840><c> word</c>
+
+00:01:55.230 --> 00:01:55.240 align:start position:0%
+output returns a special stop word
+ 
+
+00:01:55.240 --> 00:01:58.310 align:start position:0%
+output returns a special stop word
+fragment<00:01:56.240><c> and</c><00:01:56.479><c> that</c><00:01:56.759><c> is</c><00:01:57.000><c> it</c><00:01:57.719><c> one</c><00:01:57.960><c> Matrix</c>
+
+00:01:58.310 --> 00:01:58.320 align:start position:0%
+fragment and that is it one Matrix
+ 
+
+00:01:58.320 --> 00:02:01.270 align:start position:0%
+fragment and that is it one Matrix
+multiply<00:01:58.840><c> after</c><00:01:59.079><c> another</c><00:02:00.039><c> GPT</c><00:02:00.520><c> slowly</c><00:02:00.880><c> morphs</c>
+
+00:02:01.270 --> 00:02:01.280 align:start position:0%
+multiply after another GPT slowly morphs
+ 
+
+00:02:01.280 --> 00:02:03.590 align:start position:0%
+multiply after another GPT slowly morphs
+the<00:02:01.399><c> input</c><00:02:01.759><c> you</c><00:02:01.920><c> give</c><00:02:02.079><c> it</c><00:02:02.320><c> into</c><00:02:02.560><c> the</c><00:02:02.719><c> output</c><00:02:03.119><c> it</c>
+
+00:02:03.590 --> 00:02:03.600 align:start position:0%
+the input you give it into the output it
+ 
+
+00:02:03.600 --> 00:02:06.109 align:start position:0%
+the input you give it into the output it
+returns<00:02:04.600><c> where</c><00:02:05.079><c> is</c><00:02:05.280><c> the</c>
+
+00:02:06.109 --> 00:02:06.119 align:start position:0%
+returns where is the
+ 
+
+00:02:06.119 --> 00:02:08.350 align:start position:0%
+returns where is the
+intelligence<00:02:07.119><c> how</c><00:02:07.320><c> is</c><00:02:07.399><c> it</c><00:02:07.520><c> that</c><00:02:07.640><c> these</c><00:02:08.000><c> 100</c><00:02:08.200><c> or</c>
+
+00:02:08.350 --> 00:02:08.360 align:start position:0%
+intelligence how is it that these 100 or
+ 
+
+00:02:08.360 --> 00:02:10.550 align:start position:0%
+intelligence how is it that these 100 or
+so<00:02:08.560><c> blocks</c><00:02:08.920><c> of</c><00:02:09.119><c> dumb</c><00:02:09.479><c> compute</c><00:02:10.000><c> are</c><00:02:10.160><c> able</c><00:02:10.360><c> to</c>
+
+00:02:10.550 --> 00:02:10.560 align:start position:0%
+so blocks of dumb compute are able to
+ 
+
+00:02:10.560 --> 00:02:12.350 align:start position:0%
+so blocks of dumb compute are able to
+write<00:02:10.840><c> essays</c><00:02:11.440><c> translate</c><00:02:11.920><c> language</c>
+
+00:02:12.350 --> 00:02:12.360 align:start position:0%
+write essays translate language
+ 
+
+00:02:12.360 --> 00:02:14.509 align:start position:0%
+write essays translate language
+summarized<00:02:12.959><c> books</c><00:02:13.400><c> solve</c><00:02:13.760><c> math</c><00:02:14.120><c> problems</c>
+
+00:02:14.509 --> 00:02:14.519 align:start position:0%
+summarized books solve math problems
+ 
+
+00:02:14.519 --> 00:02:16.830 align:start position:0%
+summarized books solve math problems
+explain<00:02:15.040><c> complex</c><00:02:15.519><c> Concepts</c><00:02:16.200><c> or</c><00:02:16.360><c> even</c><00:02:16.560><c> at</c><00:02:16.720><c> the</c>
+
+00:02:16.830 --> 00:02:16.840 align:start position:0%
+explain complex Concepts or even at the
+ 
+
+00:02:16.840 --> 00:02:19.470 align:start position:0%
+explain complex Concepts or even at the
+next<00:02:17.120><c> line</c><00:02:17.440><c> of</c><00:02:17.599><c> this</c><00:02:17.840><c> script</c><00:02:18.680><c> the</c><00:02:18.840><c> answer</c><00:02:19.160><c> lies</c>
+
+00:02:19.470 --> 00:02:19.480 align:start position:0%
+next line of this script the answer lies
+ 
+
+00:02:19.480 --> 00:02:21.509 align:start position:0%
+next line of this script the answer lies
+in<00:02:19.640><c> the</c><00:02:19.920><c> vast</c><00:02:20.280><c> amounts</c><00:02:20.599><c> of</c><00:02:20.760><c> data</c><00:02:21.080><c> these</c><00:02:21.239><c> models</c>
+
+00:02:21.509 --> 00:02:21.519 align:start position:0%
+in the vast amounts of data these models
+ 
+
+00:02:21.519 --> 00:02:23.990 align:start position:0%
+in the vast amounts of data these models
+are<00:02:21.680><c> trained</c><00:02:22.080><c> on</c><00:02:22.640><c> okay</c><00:02:23.000><c> pretty</c><00:02:23.319><c> good</c><00:02:23.599><c> but</c><00:02:23.720><c> not</c>
+
+00:02:23.990 --> 00:02:24.000 align:start position:0%
+are trained on okay pretty good but not
+ 
+
+00:02:24.000 --> 00:02:25.990 align:start position:0%
+are trained on okay pretty good but not
+quite<00:02:24.200><c> what</c><00:02:24.280><c> I</c><00:02:24.400><c> wanted</c><00:02:24.599><c> to</c><00:02:24.800><c> say</c><00:02:25.120><c> next</c><00:02:25.879><c> the</c>
+
+00:02:25.990 --> 00:02:26.000 align:start position:0%
+quite what I wanted to say next the
+ 
+
+00:02:26.000 --> 00:02:28.150 align:start position:0%
+quite what I wanted to say next the
+alexnet<00:02:26.560><c> paper</c><00:02:26.840><c> is</c><00:02:27.040><c> significant</c><00:02:27.879><c> because</c><00:02:28.040><c> it</c>
+
+00:02:28.150 --> 00:02:28.160 align:start position:0%
+alexnet paper is significant because it
+ 
+
+00:02:28.160 --> 00:02:29.910 align:start position:0%
+alexnet paper is significant because it
+marks<00:02:28.480><c> the</c><00:02:28.640><c> first</c><00:02:28.879><c> time</c><00:02:29.080><c> we</c><00:02:29.239><c> really</c><00:02:29.440><c> see</c>
+
+00:02:29.910 --> 00:02:29.920 align:start position:0%
+marks the first time we really see
+ 
+
+00:02:29.920 --> 00:02:31.550 align:start position:0%
+marks the first time we really see
+layers<00:02:30.160><c> of</c><00:02:30.319><c> compute</c><00:02:30.680><c> blocks</c><00:02:31.080><c> like</c><00:02:31.319><c> this</c>
+
+00:02:31.550 --> 00:02:31.560 align:start position:0%
+layers of compute blocks like this
+ 
+
+00:02:31.560 --> 00:02:34.750 align:start position:0%
+layers of compute blocks like this
+learning<00:02:31.920><c> to</c><00:02:32.080><c> do</c><00:02:32.440><c> unbelievable</c><00:02:33.400><c> things</c><00:02:34.200><c> an</c><00:02:34.400><c> AI</c>
+
+00:02:34.750 --> 00:02:34.760 align:start position:0%
+learning to do unbelievable things an AI
+ 
+
+00:02:34.760 --> 00:02:36.710 align:start position:0%
+learning to do unbelievable things an AI
+Tipping<00:02:35.200><c> Point</c><00:02:35.720><c> towards</c><00:02:36.120><c> high</c><00:02:36.319><c> performance</c>
+
+00:02:36.710 --> 00:02:36.720 align:start position:0%
+Tipping Point towards high performance
+ 
+
+00:02:36.720 --> 00:02:39.309 align:start position:0%
+Tipping Point towards high performance
+in<00:02:36.879><c> scale</c><00:02:37.280><c> and</c><00:02:37.480><c> away</c><00:02:37.760><c> from</c><00:02:38.319><c> explainability</c>
+
+00:02:39.309 --> 00:02:39.319 align:start position:0%
+in scale and away from explainability
+ 
+
+00:02:39.319 --> 00:02:41.030 align:start position:0%
+in scale and away from explainability
+while<00:02:39.480><c> chat</c><00:02:39.720><c> GPT</c><00:02:40.239><c> is</c><00:02:40.360><c> trained</c><00:02:40.599><c> to</c><00:02:40.720><c> predict</c><00:02:40.959><c> the</c>
+
+00:02:41.030 --> 00:02:41.040 align:start position:0%
+while chat GPT is trained to predict the
+ 
+
+00:02:41.040 --> 00:02:43.509 align:start position:0%
+while chat GPT is trained to predict the
+next<00:02:41.280><c> word</c><00:02:41.519><c> fragment</c><00:02:41.959><c> given</c><00:02:42.200><c> some</c><00:02:42.480><c> text</c><00:02:43.120><c> Alex</c>
+
+00:02:43.509 --> 00:02:43.519 align:start position:0%
+next word fragment given some text Alex
+ 
+
+00:02:43.519 --> 00:02:45.149 align:start position:0%
+next word fragment given some text Alex
+net<00:02:43.680><c> is</c><00:02:43.760><c> trained</c><00:02:44.000><c> to</c><00:02:44.080><c> predict</c><00:02:44.360><c> a</c><00:02:44.480><c> label</c><00:02:44.920><c> given</c>
+
+00:02:45.149 --> 00:02:45.159 align:start position:0%
+net is trained to predict a label given
+ 
+
+00:02:45.159 --> 00:02:48.190 align:start position:0%
+net is trained to predict a label given
+an<00:02:45.480><c> image</c><00:02:46.480><c> the</c><00:02:46.640><c> input</c><00:02:47.000><c> image</c><00:02:47.239><c> to</c><00:02:47.400><c> alexnet</c><00:02:48.040><c> is</c>
+
+00:02:48.190 --> 00:02:48.200 align:start position:0%
+an image the input image to alexnet is
+ 
+
+00:02:48.200 --> 00:02:49.589 align:start position:0%
+an image the input image to alexnet is
+represented<00:02:48.640><c> as</c><00:02:48.760><c> a</c><00:02:48.879><c> three-dimensional</c>
+
+00:02:49.589 --> 00:02:49.599 align:start position:0%
+represented as a three-dimensional
+ 
+
+00:02:49.599 --> 00:02:53.229 align:start position:0%
+represented as a three-dimensional
+Matrix<00:02:50.000><c> or</c><00:02:50.200><c> tensor</c><00:02:50.840><c> of</c><00:02:51.000><c> RGB</c><00:02:51.560><c> intensity</c><00:02:52.239><c> values</c>
+
+00:02:53.229 --> 00:02:53.239 align:start position:0%
+Matrix or tensor of RGB intensity values
+ 
+
+00:02:53.239 --> 00:02:54.910 align:start position:0%
+Matrix or tensor of RGB intensity values
+and<00:02:53.360><c> the</c><00:02:53.480><c> output</c><00:02:53.879><c> is</c><00:02:54.000><c> a</c><00:02:54.159><c> single</c><00:02:54.480><c> Vector</c><00:02:54.760><c> of</c>
+
+00:02:54.910 --> 00:02:54.920 align:start position:0%
+and the output is a single Vector of
+ 
+
+00:02:54.920 --> 00:02:57.070 align:start position:0%
+and the output is a single Vector of
+length<00:02:55.360><c> 1,000</c><00:02:56.360><c> where</c><00:02:56.519><c> each</c><00:02:56.720><c> entry</c>
+
+00:02:57.070 --> 00:02:57.080 align:start position:0%
+length 1,000 where each entry
+ 
+
+00:02:57.080 --> 00:02:58.710 align:start position:0%
+length 1,000 where each entry
+corresponds<00:02:57.599><c> to</c><00:02:57.760><c> Alex</c><00:02:58.080><c> Net's</c><00:02:58.319><c> predicted</c>
+
+00:02:58.710 --> 00:02:58.720 align:start position:0%
+corresponds to Alex Net's predicted
+ 
+
+00:02:58.720 --> 00:03:00.350 align:start position:0%
+corresponds to Alex Net's predicted
+probability<00:02:59.280><c> that</c><00:02:59.400><c> the</c><00:02:59.519><c> input</c><00:02:59.959><c> put</c><00:03:00.080><c> image</c>
+
+00:03:00.350 --> 00:03:00.360 align:start position:0%
+probability that the input put image
+ 
+
+00:03:00.360 --> 00:03:02.309 align:start position:0%
+probability that the input put image
+belongs<00:03:00.760><c> to</c><00:03:00.920><c> one</c><00:03:01.040><c> of</c><00:03:01.159><c> the</c><00:03:01.319><c> a</c><00:03:01.519><c> thousand</c><00:03:01.959><c> classes</c>
+
+00:03:02.309 --> 00:03:02.319 align:start position:0%
+belongs to one of the a thousand classes
+ 
+
+00:03:02.319 --> 00:03:04.630 align:start position:0%
+belongs to one of the a thousand classes
+in<00:03:02.480><c> the</c><00:03:02.599><c> imag</c><00:03:02.920><c> net</c><00:03:03.200><c> data</c><00:03:03.519><c> set</c><00:03:04.200><c> things</c><00:03:04.440><c> like</c>
+
+00:03:04.630 --> 00:03:04.640 align:start position:0%
+in the imag net data set things like
+ 
+
+00:03:04.640 --> 00:03:06.670 align:start position:0%
+in the imag net data set things like
+tabby<00:03:05.000><c> cats</c><00:03:05.280><c> German</c><00:03:05.560><c> Shepherds</c><00:03:06.120><c> hot</c><00:03:06.360><c> dogs</c>
+
+00:03:06.670 --> 00:03:06.680 align:start position:0%
+tabby cats German Shepherds hot dogs
+ 
+
+00:03:06.680 --> 00:03:08.390 align:start position:0%
+tabby cats German Shepherds hot dogs
+toasters<00:03:07.120><c> and</c><00:03:07.280><c> aircraft</c>
+
+00:03:08.390 --> 00:03:08.400 align:start position:0%
+toasters and aircraft
+ 
+
+00:03:08.400 --> 00:03:11.110 align:start position:0%
+toasters and aircraft
+carriers<00:03:09.400><c> just</c><00:03:09.560><c> like</c><00:03:09.720><c> chat</c><00:03:09.959><c> GPT</c><00:03:10.440><c> today</c>
+
+00:03:11.110 --> 00:03:11.120 align:start position:0%
+carriers just like chat GPT today
+ 
+
+00:03:11.120 --> 00:03:13.309 align:start position:0%
+carriers just like chat GPT today
+alexnet<00:03:11.680><c> was</c><00:03:11.879><c> somehow</c><00:03:12.400><c> magically</c><00:03:12.879><c> able</c><00:03:13.120><c> to</c>
+
+00:03:13.309 --> 00:03:13.319 align:start position:0%
+alexnet was somehow magically able to
+ 
+
+00:03:13.319 --> 00:03:14.990 align:start position:0%
+alexnet was somehow magically able to
+map<00:03:13.599><c> the</c><00:03:13.720><c> inputs</c><00:03:14.120><c> we</c><00:03:14.280><c> give</c><00:03:14.440><c> it</c><00:03:14.640><c> into</c><00:03:14.879><c> the</c>
+
+00:03:14.990 --> 00:03:15.000 align:start position:0%
+map the inputs we give it into the
+ 
+
+00:03:15.000 --> 00:03:17.030 align:start position:0%
+map the inputs we give it into the
+outputs<00:03:15.400><c> we</c><00:03:15.519><c> wanted</c><00:03:16.159><c> using</c><00:03:16.480><c> layer</c><00:03:16.799><c> after</c>
+
+00:03:17.030 --> 00:03:17.040 align:start position:0%
+outputs we wanted using layer after
+ 
+
+00:03:17.040 --> 00:03:19.430 align:start position:0%
+outputs we wanted using layer after
+layer<00:03:17.319><c> of</c><00:03:17.560><c> compute</c><00:03:17.959><c> block</c><00:03:18.680><c> after</c><00:03:18.879><c> training</c><00:03:19.280><c> on</c>
+
+00:03:19.430 --> 00:03:19.440 align:start position:0%
+layer of compute block after training on
+ 
+
+00:03:19.440 --> 00:03:22.229 align:start position:0%
+layer of compute block after training on
+a<00:03:19.599><c> large</c><00:03:20.040><c> data</c><00:03:20.440><c> set</c><00:03:21.440><c> one</c><00:03:21.680><c> nice</c><00:03:21.879><c> thing</c><00:03:22.000><c> about</c>
+
+00:03:22.229 --> 00:03:22.239 align:start position:0%
+a large data set one nice thing about
+ 
+
+00:03:22.239 --> 00:03:23.869 align:start position:0%
+a large data set one nice thing about
+Vision<00:03:22.599><c> models</c><00:03:23.200><c> however</c><00:03:23.440><c> is</c><00:03:23.519><c> that</c><00:03:23.680><c> it's</c>
+
+00:03:23.869 --> 00:03:23.879 align:start position:0%
+Vision models however is that it's
+ 
+
+00:03:23.879 --> 00:03:25.990 align:start position:0%
+Vision models however is that it's
+easier<00:03:24.200><c> to</c><00:03:24.360><c> poke</c><00:03:24.599><c> around</c><00:03:24.840><c> under</c><00:03:25.080><c> the</c><00:03:25.239><c> hood</c><00:03:25.799><c> and</c>
+
+00:03:25.990 --> 00:03:26.000 align:start position:0%
+easier to poke around under the hood and
+ 
+
+00:03:26.000 --> 00:03:27.830 align:start position:0%
+easier to poke around under the hood and
+get<00:03:26.120><c> some</c><00:03:26.400><c> idea</c><00:03:26.760><c> of</c><00:03:26.920><c> what</c><00:03:27.040><c> the</c><00:03:27.200><c> model</c><00:03:27.560><c> has</c>
+
+00:03:27.830 --> 00:03:27.840 align:start position:0%
+get some idea of what the model has
+ 
+
+00:03:27.840 --> 00:03:30.149 align:start position:0%
+get some idea of what the model has
+learned<00:03:28.840><c> one</c><00:03:28.959><c> of</c><00:03:29.080><c> the</c><00:03:29.200><c> first</c><00:03:29.439><c> under</c><00:03:29.879><c> the</c><00:03:29.959><c> hood</c>
+
+00:03:30.149 --> 00:03:30.159 align:start position:0%
+learned one of the first under the hood
+ 
+
+00:03:30.159 --> 00:03:32.589 align:start position:0%
+learned one of the first under the hood
+insights<00:03:30.599><c> that</c><00:03:30.760><c> kfy</c><00:03:31.319><c> suit</c><00:03:31.920><c> and</c><00:03:32.040><c> Hinton</c><00:03:32.400><c> show</c>
+
+00:03:32.589 --> 00:03:32.599 align:start position:0%
+insights that kfy suit and Hinton show
+ 
+
+00:03:32.599 --> 00:03:34.670 align:start position:0%
+insights that kfy suit and Hinton show
+in<00:03:32.720><c> the</c><00:03:32.840><c> Alex</c><00:03:33.159><c> net</c><00:03:33.400><c> paper</c><00:03:34.040><c> is</c><00:03:34.159><c> that</c><00:03:34.280><c> the</c><00:03:34.400><c> model</c>
+
+00:03:34.670 --> 00:03:34.680 align:start position:0%
+in the Alex net paper is that the model
+ 
+
+00:03:34.680 --> 00:03:36.470 align:start position:0%
+in the Alex net paper is that the model
+has<00:03:34.799><c> learned</c><00:03:35.080><c> some</c><00:03:35.280><c> very</c><00:03:35.560><c> interesting</c><00:03:36.040><c> visual</c>
+
+00:03:36.470 --> 00:03:36.480 align:start position:0%
+has learned some very interesting visual
+ 
+
+00:03:36.480 --> 00:03:38.990 align:start position:0%
+has learned some very interesting visual
+patterns<00:03:36.840><c> in</c><00:03:36.959><c> its</c><00:03:37.200><c> first</c><00:03:37.560><c> layer</c><00:03:38.560><c> the</c><00:03:38.720><c> first</c>
+
+00:03:38.990 --> 00:03:39.000 align:start position:0%
+patterns in its first layer the first
+ 
+
+00:03:39.000 --> 00:03:40.470 align:start position:0%
+patterns in its first layer the first
+five<00:03:39.200><c> layers</c><00:03:39.480><c> of</c><00:03:39.599><c> alexnet</c><00:03:40.120><c> are</c><00:03:40.239><c> all</c>
+
+00:03:40.470 --> 00:03:40.480 align:start position:0%
+five layers of alexnet are all
+ 
+
+00:03:40.480 --> 00:03:43.030 align:start position:0%
+five layers of alexnet are all
+convolutional<00:03:41.360><c> blocks</c><00:03:42.360><c> first</c><00:03:42.640><c> developed</c><00:03:43.000><c> in</c>
+
+00:03:43.030 --> 00:03:43.040 align:start position:0%
+convolutional blocks first developed in
+ 
+
+00:03:43.040 --> 00:03:45.149 align:start position:0%
+convolutional blocks first developed in
+the<00:03:43.159><c> late</c><00:03:43.319><c> 1980s</c><00:03:43.959><c> to</c><00:03:44.120><c> classify</c><00:03:44.599><c> handwritten</c>
+
+00:03:45.149 --> 00:03:45.159 align:start position:0%
+the late 1980s to classify handwritten
+ 
+
+00:03:45.159 --> 00:03:47.229 align:start position:0%
+the late 1980s to classify handwritten
+digits<00:03:46.080><c> and</c><00:03:46.200><c> can</c><00:03:46.319><c> be</c><00:03:46.480><c> understood</c><00:03:46.920><c> as</c><00:03:47.040><c> a</c>
+
+00:03:47.229 --> 00:03:47.239 align:start position:0%
+digits and can be understood as a
+ 
+
+00:03:47.239 --> 00:03:48.990 align:start position:0%
+digits and can be understood as a
+special<00:03:47.599><c> case</c><00:03:47.840><c> of</c><00:03:47.959><c> the</c><00:03:48.080><c> Transformer</c><00:03:48.720><c> blocks</c>
+
+00:03:48.990 --> 00:03:49.000 align:start position:0%
+special case of the Transformer blocks
+ 
+
+00:03:49.000 --> 00:03:51.030 align:start position:0%
+special case of the Transformer blocks
+in<00:03:49.120><c> chat</c><00:03:49.360><c> GPT</c><00:03:49.879><c> and</c><00:03:50.040><c> other</c><00:03:50.319><c> large</c><00:03:50.640><c> language</c>
+
+00:03:51.030 --> 00:03:51.040 align:start position:0%
+in chat GPT and other large language
+ 
+
+00:03:51.040 --> 00:03:54.069 align:start position:0%
+in chat GPT and other large language
+models<00:03:51.959><c> in</c><00:03:52.159><c> convolutional</c><00:03:52.879><c> blocks</c><00:03:53.560><c> the</c><00:03:53.760><c> input</c>
+
+00:03:54.069 --> 00:03:54.079 align:start position:0%
+models in convolutional blocks the input
+ 
+
+00:03:54.079 --> 00:03:56.229 align:start position:0%
+models in convolutional blocks the input
+image<00:03:54.400><c> tensor</c><00:03:54.799><c> is</c><00:03:54.959><c> transformed</c><00:03:55.599><c> by</c><00:03:55.680><c> sliding</c><00:03:56.040><c> a</c>
+
+00:03:56.229 --> 00:03:56.239 align:start position:0%
+image tensor is transformed by sliding a
+ 
+
+00:03:56.239 --> 00:03:58.190 align:start position:0%
+image tensor is transformed by sliding a
+much<00:03:56.519><c> smaller</c><00:03:56.879><c> tensor</c><00:03:57.239><c> called</c><00:03:57.400><c> a</c><00:03:57.599><c> kernel</c><00:03:58.120><c> of</c>
+
+00:03:58.190 --> 00:03:58.200 align:start position:0%
+much smaller tensor called a kernel of
+ 
+
+00:03:58.200 --> 00:04:00.509 align:start position:0%
+much smaller tensor called a kernel of
+learned<00:03:58.560><c> weight</c><00:03:58.840><c> values</c><00:03:59.200><c> across</c><00:03:59.840><c> the</c><00:04:00.000><c> image</c>
+
+00:04:00.509 --> 00:04:00.519 align:start position:0%
+learned weight values across the image
+ 
+
+00:04:00.519 --> 00:04:02.509 align:start position:0%
+learned weight values across the image
+and<00:04:00.680><c> at</c><00:04:00.799><c> each</c><00:04:01.040><c> location</c><00:04:01.519><c> Computing</c><00:04:01.920><c> the</c><00:04:02.159><c> dot</c>
+
+00:04:02.509 --> 00:04:02.519 align:start position:0%
+and at each location Computing the dot
+ 
+
+00:04:02.519 --> 00:04:05.110 align:start position:0%
+and at each location Computing the dot
+product<00:04:03.000><c> between</c><00:04:03.280><c> the</c><00:04:03.480><c> image</c><00:04:03.840><c> and</c><00:04:04.120><c> kernel</c>
+
+00:04:05.110 --> 00:04:05.120 align:start position:0%
+product between the image and kernel
+ 
+
+00:04:05.120 --> 00:04:06.509 align:start position:0%
+product between the image and kernel
+here<00:04:05.319><c> it's</c><00:04:05.480><c> helpful</c><00:04:05.760><c> to</c><00:04:05.879><c> think</c><00:04:06.040><c> of</c><00:04:06.159><c> the</c><00:04:06.280><c> dot</c>
+
+00:04:06.509 --> 00:04:06.519 align:start position:0%
+here it's helpful to think of the dot
+ 
+
+00:04:06.519 --> 00:04:08.990 align:start position:0%
+here it's helpful to think of the dot
+product<00:04:06.799><c> as</c><00:04:06.920><c> a</c><00:04:07.079><c> similarity</c><00:04:07.760><c> score</c><00:04:08.640><c> the</c><00:04:08.760><c> more</c>
+
+00:04:08.990 --> 00:04:09.000 align:start position:0%
+product as a similarity score the more
+ 
+
+00:04:09.000 --> 00:04:10.670 align:start position:0%
+product as a similarity score the more
+similar<00:04:09.400><c> a</c><00:04:09.560><c> given</c><00:04:09.840><c> patch</c><00:04:10.040><c> of</c><00:04:10.159><c> the</c><00:04:10.280><c> image</c><00:04:10.480><c> and</c>
+
+00:04:10.670 --> 00:04:10.680 align:start position:0%
+similar a given patch of the image and
+ 
+
+00:04:10.680 --> 00:04:12.910 align:start position:0%
+similar a given patch of the image and
+kernel<00:04:11.079><c> are</c><00:04:11.560><c> the</c><00:04:11.799><c> higher</c><00:04:12.079><c> the</c><00:04:12.239><c> resulting</c><00:04:12.640><c> dot</c>
+
+00:04:12.910 --> 00:04:12.920 align:start position:0%
+kernel are the higher the resulting dot
+ 
+
+00:04:12.920 --> 00:04:15.910 align:start position:0%
+kernel are the higher the resulting dot
+product<00:04:13.280><c> will</c><00:04:13.480><c> be</c><00:04:14.400><c> Alex</c><00:04:14.760><c> net</c><00:04:14.920><c> uses</c><00:04:15.239><c> 96</c>
+
+00:04:15.910 --> 00:04:15.920 align:start position:0%
+product will be Alex net uses 96
+ 
+
+00:04:15.920 --> 00:04:18.189 align:start position:0%
+product will be Alex net uses 96
+individual<00:04:16.479><c> kernels</c><00:04:16.919><c> in</c><00:04:17.040><c> its</c><00:04:17.239><c> first</c><00:04:17.519><c> layer</c>
+
+00:04:18.189 --> 00:04:18.199 align:start position:0%
+individual kernels in its first layer
+ 
+
+00:04:18.199 --> 00:04:20.949 align:start position:0%
+individual kernels in its first layer
+each<00:04:18.359><c> of</c><00:04:18.519><c> Dimension</c><00:04:18.919><c> 11</c><00:04:19.320><c> by</c><00:04:19.440><c> 11</c><00:04:19.799><c> by3</c><00:04:20.759><c> so</c>
+
+00:04:20.949 --> 00:04:20.959 align:start position:0%
+each of Dimension 11 by 11 by3 so
+ 
+
+00:04:20.959 --> 00:04:22.590 align:start position:0%
+each of Dimension 11 by 11 by3 so
+conveniently<00:04:21.519><c> we</c><00:04:21.639><c> can</c><00:04:21.799><c> visualize</c><00:04:22.280><c> them</c><00:04:22.440><c> as</c>
+
+00:04:22.590 --> 00:04:22.600 align:start position:0%
+conveniently we can visualize them as
+ 
+
+00:04:22.600 --> 00:04:25.749 align:start position:0%
+conveniently we can visualize them as
+little<00:04:22.840><c> RGB</c><00:04:23.680><c> images</c><00:04:24.680><c> these</c><00:04:24.880><c> images</c><00:04:25.280><c> give</c><00:04:25.400><c> us</c><00:04:25.560><c> a</c>
+
+00:04:25.749 --> 00:04:25.759 align:start position:0%
+little RGB images these images give us a
+ 
+
+00:04:25.759 --> 00:04:27.310 align:start position:0%
+little RGB images these images give us a
+nice<00:04:26.080><c> idea</c><00:04:26.400><c> of</c><00:04:26.520><c> how</c><00:04:26.639><c> the</c><00:04:26.759><c> first</c><00:04:26.960><c> layer</c><00:04:27.199><c> of</c>
+
+00:04:27.310 --> 00:04:27.320 align:start position:0%
+nice idea of how the first layer of
+ 
+
+00:04:27.320 --> 00:04:30.270 align:start position:0%
+nice idea of how the first layer of
+alexnet<00:04:28.000><c> sees</c><00:04:28.520><c> the</c><00:04:28.680><c> image</c><00:04:29.440><c> the</c><00:04:29.720><c> upper</c><00:04:29.919><c> kernels</c>
+
+00:04:30.270 --> 00:04:30.280 align:start position:0%
+alexnet sees the image the upper kernels
+ 
+
+00:04:30.280 --> 00:04:31.909 align:start position:0%
+alexnet sees the image the upper kernels
+in<00:04:30.400><c> this</c><00:04:30.600><c> figure</c><00:04:30.919><c> show</c><00:04:31.160><c> where</c><00:04:31.320><c> Alex</c><00:04:31.600><c> and</c><00:04:31.800><c> has</c>
+
+00:04:31.909 --> 00:04:31.919 align:start position:0%
+in this figure show where Alex and has
+ 
+
+00:04:31.919 --> 00:04:34.390 align:start position:0%
+in this figure show where Alex and has
+clearly<00:04:32.199><c> learned</c><00:04:32.520><c> to</c><00:04:32.680><c> detect</c><00:04:33.080><c> edges</c><00:04:33.840><c> or</c><00:04:34.160><c> rapid</c>
+
+00:04:34.390 --> 00:04:34.400 align:start position:0%
+clearly learned to detect edges or rapid
+ 
+
+00:04:34.400 --> 00:04:36.350 align:start position:0%
+clearly learned to detect edges or rapid
+changes<00:04:34.800><c> from</c><00:04:35.000><c> light</c><00:04:35.199><c> to</c><00:04:35.400><c> dark</c><00:04:35.720><c> at</c><00:04:35.960><c> various</c>
+
+00:04:36.350 --> 00:04:36.360 align:start position:0%
+changes from light to dark at various
+ 
+
+00:04:36.360 --> 00:04:38.749 align:start position:0%
+changes from light to dark at various
+angles<00:04:37.160><c> images</c><00:04:37.520><c> with</c><00:04:37.759><c> similar</c><00:04:38.199><c> patterns</c><00:04:38.600><c> will</c>
+
+00:04:38.749 --> 00:04:38.759 align:start position:0%
+angles images with similar patterns will
+ 
+
+00:04:38.759 --> 00:04:40.629 align:start position:0%
+angles images with similar patterns will
+generate<00:04:39.280><c> High</c><00:04:39.600><c> Dot</c><00:04:39.919><c> products</c><00:04:40.280><c> with</c><00:04:40.440><c> these</c>
+
+00:04:40.629 --> 00:04:40.639 align:start position:0%
+generate High Dot products with these
+ 
+
+00:04:40.639 --> 00:04:42.909 align:start position:0%
+generate High Dot products with these
+kernels<00:04:41.639><c> below</c><00:04:41.960><c> we</c><00:04:42.039><c> see</c><00:04:42.199><c> where</c><00:04:42.360><c> Alexon</c><00:04:42.800><c> has</c>
+
+00:04:42.909 --> 00:04:42.919 align:start position:0%
+kernels below we see where Alexon has
+ 
+
+00:04:42.919 --> 00:04:44.590 align:start position:0%
+kernels below we see where Alexon has
+learned<00:04:43.160><c> to</c><00:04:43.280><c> detect</c><00:04:43.600><c> Blobs</c><00:04:44.000><c> of</c><00:04:44.199><c> various</c>
+
+00:04:44.590 --> 00:04:44.600 align:start position:0%
+learned to detect Blobs of various
+ 
+
+00:04:44.600 --> 00:04:46.870 align:start position:0%
+learned to detect Blobs of various
+colors<00:04:45.479><c> these</c><00:04:45.680><c> kernels</c><00:04:46.039><c> are</c><00:04:46.199><c> all</c><00:04:46.360><c> initialized</c>
+
+00:04:46.870 --> 00:04:46.880 align:start position:0%
+colors these kernels are all initialized
+ 
+
+00:04:46.880 --> 00:04:49.029 align:start position:0%
+colors these kernels are all initialized
+as<00:04:47.080><c> random</c><00:04:47.440><c> numbers</c><00:04:48.320><c> and</c><00:04:48.440><c> the</c><00:04:48.560><c> patterns</c><00:04:48.880><c> we're</c>
+
+00:04:49.029 --> 00:04:49.039 align:start position:0%
+as random numbers and the patterns we're
+ 
+
+00:04:49.039 --> 00:04:50.950 align:start position:0%
+as random numbers and the patterns we're
+looking<00:04:49.240><c> at</c><00:04:49.400><c> are</c><00:04:49.600><c> completely</c><00:04:50.080><c> learned</c><00:04:50.560><c> from</c>
+
+00:04:50.950 --> 00:04:50.960 align:start position:0%
+looking at are completely learned from
+ 
+
+00:04:50.960 --> 00:04:53.909 align:start position:0%
+looking at are completely learned from
+data<00:04:51.960><c> sliding</c><00:04:52.400><c> each</c><00:04:52.520><c> of</c><00:04:52.639><c> our</c><00:04:52.800><c> 96</c><00:04:53.280><c> kernels</c><00:04:53.720><c> over</c>
+
+00:04:53.909 --> 00:04:53.919 align:start position:0%
+data sliding each of our 96 kernels over
+ 
+
+00:04:53.919 --> 00:04:55.550 align:start position:0%
+data sliding each of our 96 kernels over
+the<00:04:54.039><c> input</c><00:04:54.400><c> image</c><00:04:54.639><c> and</c><00:04:54.800><c> Computing</c><00:04:55.160><c> the</c><00:04:55.280><c> dot</c>
+
+00:04:55.550 --> 00:04:55.560 align:start position:0%
+the input image and Computing the dot
+ 
+
+00:04:55.560 --> 00:04:57.670 align:start position:0%
+the input image and Computing the dot
+product<00:04:55.840><c> at</c><00:04:55.960><c> each</c><00:04:56.199><c> location</c><00:04:56.919><c> produces</c><00:04:57.320><c> a</c><00:04:57.479><c> new</c>
+
+00:04:57.670 --> 00:04:57.680 align:start position:0%
+product at each location produces a new
+ 
+
+00:04:57.680 --> 00:05:00.710 align:start position:0%
+product at each location produces a new
+set<00:04:57.880><c> of</c><00:04:58.039><c> 96</c><00:04:58.680><c> matrices</c><00:05:00.120><c> sometimes</c><00:05:00.400><c> called</c>
+
+00:05:00.710 --> 00:05:00.720 align:start position:0%
+set of 96 matrices sometimes called
+ 
+
+00:05:00.720 --> 00:05:03.510 align:start position:0%
+set of 96 matrices sometimes called
+activation<00:05:01.360><c> Maps</c><00:05:02.360><c> conveniently</c><00:05:02.960><c> we</c><00:05:03.039><c> can</c><00:05:03.160><c> view</c>
+
+00:05:03.510 --> 00:05:03.520 align:start position:0%
+activation Maps conveniently we can view
+ 
+
+00:05:03.520 --> 00:05:06.390 align:start position:0%
+activation Maps conveniently we can view
+these<00:05:03.759><c> as</c><00:05:03.919><c> images</c><00:05:04.479><c> as</c><00:05:04.680><c> well</c><00:05:05.680><c> the</c><00:05:05.880><c> activation</c>
+
+00:05:06.390 --> 00:05:06.400 align:start position:0%
+these as images as well the activation
+ 
+
+00:05:06.400 --> 00:05:08.629 align:start position:0%
+these as images as well the activation
+Maps<00:05:06.759><c> show</c><00:05:07.080><c> us</c><00:05:07.320><c> which</c><00:05:07.520><c> parts</c><00:05:07.800><c> of</c><00:05:07.919><c> an</c><00:05:08.080><c> image</c><00:05:08.440><c> if</c>
+
+00:05:08.629 --> 00:05:08.639 align:start position:0%
+Maps show us which parts of an image if
+ 
+
+00:05:08.639 --> 00:05:11.550 align:start position:0%
+Maps show us which parts of an image if
+any<00:05:09.120><c> match</c><00:05:09.360><c> a</c><00:05:09.479><c> given</c><00:05:09.720><c> kernel</c><00:05:10.280><c> well</c><00:05:11.120><c> if</c><00:05:11.240><c> I</c><00:05:11.360><c> hold</c>
+
+00:05:11.550 --> 00:05:11.560 align:start position:0%
+any match a given kernel well if I hold
+ 
+
+00:05:11.560 --> 00:05:13.510 align:start position:0%
+any match a given kernel well if I hold
+up<00:05:11.759><c> something</c><00:05:12.080><c> visually</c><00:05:12.600><c> similar</c><00:05:13.000><c> to</c><00:05:13.120><c> a</c><00:05:13.240><c> given</c>
+
+00:05:13.510 --> 00:05:13.520 align:start position:0%
+up something visually similar to a given
+ 
+
+00:05:13.520 --> 00:05:16.110 align:start position:0%
+up something visually similar to a given
+kernel<00:05:14.280><c> we</c><00:05:14.440><c> see</c><00:05:14.800><c> high</c><00:05:15.080><c> activation</c><00:05:15.680><c> in</c><00:05:15.880><c> that</c>
+
+00:05:16.110 --> 00:05:16.120 align:start position:0%
+kernel we see high activation in that
+ 
+
+00:05:16.120 --> 00:05:17.749 align:start position:0%
+kernel we see high activation in that
+part<00:05:16.360><c> of</c><00:05:16.479><c> the</c><00:05:16.639><c> activation</c>
+
+00:05:17.749 --> 00:05:17.759 align:start position:0%
+part of the activation
+ 
+
+00:05:17.759 --> 00:05:20.150 align:start position:0%
+part of the activation
+map<00:05:18.759><c> notice</c><00:05:19.160><c> that</c><00:05:19.280><c> it</c><00:05:19.400><c> goes</c><00:05:19.639><c> away</c><00:05:19.880><c> when</c><00:05:20.000><c> I</c>
+
+00:05:20.150 --> 00:05:20.160 align:start position:0%
+map notice that it goes away when I
+ 
+
+00:05:20.160 --> 00:05:23.070 align:start position:0%
+map notice that it goes away when I
+rotate<00:05:20.479><c> the</c><00:05:20.600><c> pattern</c><00:05:20.919><c> by</c><00:05:21.479><c> 90°</c><00:05:22.479><c> the</c><00:05:22.639><c> image</c><00:05:22.880><c> and</c>
+
+00:05:23.070 --> 00:05:23.080 align:start position:0%
+rotate the pattern by 90° the image and
+ 
+
+00:05:23.080 --> 00:05:25.749 align:start position:0%
+rotate the pattern by 90° the image and
+kernel<00:05:23.440><c> are</c><00:05:23.720><c> no</c><00:05:23.960><c> longer</c><00:05:24.479><c> aligned</c><00:05:25.479><c> you</c><00:05:25.600><c> can</c>
+
+00:05:25.749 --> 00:05:25.759 align:start position:0%
+kernel are no longer aligned you can
+ 
+
+00:05:25.759 --> 00:05:27.909 align:start position:0%
+kernel are no longer aligned you can
+also<00:05:26.000><c> see</c><00:05:26.319><c> various</c><00:05:26.759><c> activation</c><00:05:27.280><c> Maps</c><00:05:27.639><c> picking</c>
+
+00:05:27.909 --> 00:05:27.919 align:start position:0%
+also see various activation Maps picking
+ 
+
+00:05:27.919 --> 00:05:30.110 align:start position:0%
+also see various activation Maps picking
+up<00:05:28.080><c> edges</c><00:05:28.400><c> and</c><00:05:28.560><c> other</c><00:05:28.720><c> lowl</c><00:05:29.160><c> features</c><00:05:29.680><c> in</c><00:05:29.800><c> our</c>
+
+00:05:30.110 --> 00:05:30.120 align:start position:0%
+up edges and other lowl features in our
+ 
+
+00:05:30.120 --> 00:05:32.710 align:start position:0%
+up edges and other lowl features in our
+image<00:05:31.120><c> of</c><00:05:31.240><c> course</c><00:05:31.560><c> finding</c><00:05:31.919><c> edges</c><00:05:32.240><c> and</c><00:05:32.440><c> color</c>
+
+00:05:32.710 --> 00:05:32.720 align:start position:0%
+image of course finding edges and color
+ 
+
+00:05:32.720 --> 00:05:35.070 align:start position:0%
+image of course finding edges and color
+blobs<00:05:33.080><c> in</c><00:05:33.280><c> images</c><00:05:33.639><c> is</c><00:05:33.840><c> still</c><00:05:34.199><c> hugely</c><00:05:34.639><c> removed</c>
+
+00:05:35.070 --> 00:05:35.080 align:start position:0%
+blobs in images is still hugely removed
+ 
+
+00:05:35.080 --> 00:05:36.830 align:start position:0%
+blobs in images is still hugely removed
+from<00:05:35.240><c> recognizing</c><00:05:35.800><c> complex</c><00:05:36.280><c> Concepts</c><00:05:36.720><c> like</c>
+
+00:05:36.830 --> 00:05:36.840 align:start position:0%
+from recognizing complex Concepts like
+ 
+
+00:05:36.840 --> 00:05:39.670 align:start position:0%
+from recognizing complex Concepts like
+German<00:05:37.120><c> Shepherds</c><00:05:37.520><c> or</c><00:05:37.759><c> aircraft</c><00:05:38.680><c> carriers</c>
+
+00:05:39.670 --> 00:05:39.680 align:start position:0%
+German Shepherds or aircraft carriers
+ 
+
+00:05:39.680 --> 00:05:41.150 align:start position:0%
+German Shepherds or aircraft carriers
+what's<00:05:39.919><c> astounding</c><00:05:40.400><c> about</c><00:05:40.600><c> deep</c><00:05:40.800><c> neural</c>
+
+00:05:41.150 --> 00:05:41.160 align:start position:0%
+what's astounding about deep neural
+ 
+
+00:05:41.160 --> 00:05:43.749 align:start position:0%
+what's astounding about deep neural
+networks<00:05:41.560><c> like</c><00:05:41.680><c> alexnet</c><00:05:42.199><c> and</c><00:05:42.280><c> chat</c><00:05:42.600><c> GPT</c><00:05:43.600><c> is</c>
+
+00:05:43.749 --> 00:05:43.759 align:start position:0%
+networks like alexnet and chat GPT is
+ 
+
+00:05:43.759 --> 00:05:45.670 align:start position:0%
+networks like alexnet and chat GPT is
+that<00:05:43.919><c> from</c><00:05:44.199><c> here</c><00:05:44.600><c> all</c><00:05:44.759><c> we</c><00:05:44.919><c> do</c><00:05:45.080><c> is</c><00:05:45.240><c> repeat</c><00:05:45.520><c> the</c>
+
+00:05:45.670 --> 00:05:45.680 align:start position:0%
+that from here all we do is repeat the
+ 
+
+00:05:45.680 --> 00:05:47.790 align:start position:0%
+that from here all we do is repeat the
+same<00:05:45.960><c> operation</c><00:05:46.560><c> again</c><00:05:47.360><c> just</c><00:05:47.520><c> with</c><00:05:47.680><c> a</c>
+
+00:05:47.790 --> 00:05:47.800 align:start position:0%
+same operation again just with a
+ 
+
+00:05:47.800 --> 00:05:50.189 align:start position:0%
+same operation again just with a
+different<00:05:48.080><c> set</c><00:05:48.280><c> of</c><00:05:48.440><c> learned</c><00:05:49.000><c> weights</c><00:05:50.000><c> for</c>
+
+00:05:50.189 --> 00:05:50.199 align:start position:0%
+different set of learned weights for
+ 
+
+00:05:50.199 --> 00:05:51.990 align:start position:0%
+different set of learned weights for
+Alex<00:05:50.639><c> net</c><00:05:50.919><c> this</c><00:05:51.000><c> means</c><00:05:51.240><c> that</c><00:05:51.360><c> these</c><00:05:51.520><c> 96</c>
+
+00:05:51.990 --> 00:05:52.000 align:start position:0%
+Alex net this means that these 96
+ 
+
+00:05:52.000 --> 00:05:53.909 align:start position:0%
+Alex net this means that these 96
+activation<00:05:52.560><c> maps</c><00:05:52.840><c> are</c><00:05:53.039><c> stacked</c><00:05:53.600><c> together</c>
+
+00:05:53.909 --> 00:05:53.919 align:start position:0%
+activation maps are stacked together
+ 
+
+00:05:53.919 --> 00:05:56.189 align:start position:0%
+activation maps are stacked together
+into<00:05:54.160><c> a</c><00:05:54.319><c> tensor</c><00:05:55.160><c> that</c><00:05:55.319><c> become</c><00:05:55.600><c> the</c><00:05:55.720><c> input</c><00:05:56.039><c> to</c>
+
+00:05:56.189 --> 00:05:56.199 align:start position:0%
+into a tensor that become the input to
+ 
+
+00:05:56.199 --> 00:05:58.070 align:start position:0%
+into a tensor that become the input to
+the<00:05:56.400><c> exact</c><00:05:56.680><c> same</c><00:05:56.960><c> type</c><00:05:57.160><c> of</c><00:05:57.319><c> convolutional</c>
+
+00:05:58.070 --> 00:05:58.080 align:start position:0%
+the exact same type of convolutional
+ 
+
+00:05:58.080 --> 00:06:00.670 align:start position:0%
+the exact same type of convolutional
+compute<00:05:58.520><c> block</c><00:05:59.319><c> the</c><00:05:59.639><c> second</c><00:05:59.919><c> overall</c><00:06:00.360><c> layer</c>
+
+00:06:00.670 --> 00:06:00.680 align:start position:0%
+compute block the second overall layer
+ 
+
+00:06:00.680 --> 00:06:02.790 align:start position:0%
+compute block the second overall layer
+in<00:06:00.800><c> the</c><00:06:00.960><c> model</c><00:06:01.720><c> we</c><00:06:01.800><c> can</c><00:06:01.960><c> make</c><00:06:02.080><c> our</c><00:06:02.280><c> activations</c>
+
+00:06:02.790 --> 00:06:02.800 align:start position:0%
+in the model we can make our activations
+ 
+
+00:06:02.800 --> 00:06:04.749 align:start position:0%
+in the model we can make our activations
+easier<00:06:03.120><c> to</c><00:06:03.280><c> see</c><00:06:03.600><c> by</c><00:06:03.759><c> removing</c><00:06:04.120><c> the</c><00:06:04.319><c> values</c>
+
+00:06:04.749 --> 00:06:04.759 align:start position:0%
+easier to see by removing the values
+ 
+
+00:06:04.759 --> 00:06:06.950 align:start position:0%
+easier to see by removing the values
+close<00:06:05.000><c> to</c><00:06:05.280><c> zero</c><00:06:06.039><c> unfortunately</c><00:06:06.680><c> in</c><00:06:06.800><c> our</c>
+
+00:06:06.950 --> 00:06:06.960 align:start position:0%
+close to zero unfortunately in our
+ 
+
+00:06:06.960 --> 00:06:08.589 align:start position:0%
+close to zero unfortunately in our
+second<00:06:07.240><c> layer</c><00:06:07.599><c> we</c><00:06:07.759><c> can't</c><00:06:07.919><c> learn</c><00:06:08.240><c> much</c><00:06:08.479><c> by</c>
+
+00:06:08.589 --> 00:06:08.599 align:start position:0%
+second layer we can't learn much by
+ 
+
+00:06:08.599 --> 00:06:10.430 align:start position:0%
+second layer we can't learn much by
+simply<00:06:08.960><c> visualizing</c><00:06:09.479><c> the</c><00:06:09.599><c> weight</c><00:06:09.919><c> values</c><00:06:10.280><c> and</c>
+
+00:06:10.430 --> 00:06:10.440 align:start position:0%
+simply visualizing the weight values and
+ 
+
+00:06:10.440 --> 00:06:13.189 align:start position:0%
+simply visualizing the weight values and
+the<00:06:10.560><c> kernels</c><00:06:11.520><c> themselves</c><00:06:12.520><c> the</c><00:06:12.639><c> first</c><00:06:12.919><c> issue</c>
+
+00:06:13.189 --> 00:06:13.199 align:start position:0%
+the kernels themselves the first issue
+ 
+
+00:06:13.199 --> 00:06:15.710 align:start position:0%
+the kernels themselves the first issue
+is<00:06:13.280><c> that</c><00:06:13.400><c> we</c><00:06:13.560><c> just</c><00:06:13.680><c> can't</c><00:06:13.880><c> see</c><00:06:14.160><c> enough</c><00:06:14.720><c> colors</c>
+
+00:06:15.710 --> 00:06:15.720 align:start position:0%
+is that we just can't see enough colors
+ 
+
+00:06:15.720 --> 00:06:17.589 align:start position:0%
+is that we just can't see enough colors
+the<00:06:15.840><c> depth</c><00:06:16.039><c> of</c><00:06:16.120><c> the</c><00:06:16.240><c> kernel</c><00:06:16.680><c> has</c><00:06:16.800><c> to</c><00:06:17.080><c> match</c><00:06:17.440><c> the</c>
+
+00:06:17.589 --> 00:06:17.599 align:start position:0%
+the depth of the kernel has to match the
+ 
+
+00:06:17.599 --> 00:06:19.909 align:start position:0%
+the depth of the kernel has to match the
+depth<00:06:17.800><c> of</c><00:06:17.919><c> the</c><00:06:18.080><c> incoming</c><00:06:18.599><c> data</c><00:06:19.479><c> in</c><00:06:19.599><c> the</c><00:06:19.720><c> first</c>
+
+00:06:19.909 --> 00:06:19.919 align:start position:0%
+depth of the incoming data in the first
+ 
+
+00:06:19.919 --> 00:06:21.350 align:start position:0%
+depth of the incoming data in the first
+layer<00:06:20.160><c> of</c><00:06:20.280><c> alexnet</c><00:06:20.880><c> the</c><00:06:20.960><c> depth</c><00:06:21.160><c> of</c><00:06:21.280><c> the</c>
+
+00:06:21.350 --> 00:06:21.360 align:start position:0%
+layer of alexnet the depth of the
+ 
+
+00:06:21.360 --> 00:06:23.589 align:start position:0%
+layer of alexnet the depth of the
+incoming<00:06:21.720><c> data</c><00:06:21.960><c> is</c><00:06:22.160><c> just</c><00:06:22.400><c> three</c><00:06:23.240><c> because</c><00:06:23.479><c> the</c>
+
+00:06:23.589 --> 00:06:23.599 align:start position:0%
+incoming data is just three because the
+ 
+
+00:06:23.599 --> 00:06:25.350 align:start position:0%
+incoming data is just three because the
+model<00:06:23.840><c> takes</c><00:06:24.039><c> in</c><00:06:24.199><c> color</c><00:06:24.479><c> images</c><00:06:24.880><c> with</c><00:06:25.120><c> red</c>
+
+00:06:25.350 --> 00:06:25.360 align:start position:0%
+model takes in color images with red
+ 
+
+00:06:25.360 --> 00:06:28.029 align:start position:0%
+model takes in color images with red
+green<00:06:25.599><c> and</c><00:06:25.759><c> blue</c><00:06:26.120><c> color</c><00:06:26.840><c> channels</c><00:06:27.840><c> however</c>
+
+00:06:28.029 --> 00:06:28.039 align:start position:0%
+green and blue color channels however
+ 
+
+00:06:28.039 --> 00:06:29.950 align:start position:0%
+green and blue color channels however
+since<00:06:28.240><c> the</c><00:06:28.360><c> first</c><00:06:28.560><c> layer</c><00:06:28.919><c> computes</c><00:06:29.280><c> 9</c><00:06:29.720><c> 6</c>
+
+00:06:29.950 --> 00:06:29.960 align:start position:0%
+since the first layer computes 9 6
+ 
+
+00:06:29.960 --> 00:06:32.550 align:start position:0%
+since the first layer computes 9 6
+separate<00:06:30.319><c> activation</c><00:06:30.960><c> Maps</c><00:06:31.960><c> the</c><00:06:32.080><c> computation</c>
+
+00:06:32.550 --> 00:06:32.560 align:start position:0%
+separate activation Maps the computation
+ 
+
+00:06:32.560 --> 00:06:34.189 align:start position:0%
+separate activation Maps the computation
+in<00:06:32.720><c> the</c><00:06:32.840><c> second</c><00:06:33.080><c> layer</c><00:06:33.280><c> of</c><00:06:33.400><c> alexnet</c><00:06:33.880><c> is</c><00:06:34.000><c> like</c>
+
+00:06:34.189 --> 00:06:34.199 align:start position:0%
+in the second layer of alexnet is like
+ 
+
+00:06:34.199 --> 00:06:37.150 align:start position:0%
+in the second layer of alexnet is like
+processing<00:06:34.680><c> images</c><00:06:35.039><c> with</c><00:06:35.199><c> 96</c><00:06:35.880><c> separate</c><00:06:36.280><c> color</c>
+
+00:06:37.150 --> 00:06:37.160 align:start position:0%
+processing images with 96 separate color
+ 
+
+00:06:37.160 --> 00:06:39.309 align:start position:0%
+processing images with 96 separate color
+channels<00:06:38.160><c> the</c><00:06:38.319><c> second</c><00:06:38.720><c> factor</c><00:06:39.000><c> that</c><00:06:39.120><c> makes</c>
+
+00:06:39.309 --> 00:06:39.319 align:start position:0%
+channels the second factor that makes
+ 
+
+00:06:39.319 --> 00:06:40.790 align:start position:0%
+channels the second factor that makes
+what's<00:06:39.560><c> happening</c><00:06:39.840><c> in</c><00:06:39.960><c> the</c><00:06:40.080><c> second</c><00:06:40.360><c> layer</c><00:06:40.639><c> of</c>
+
+00:06:40.790 --> 00:06:40.800 align:start position:0%
+what's happening in the second layer of
+ 
+
+00:06:40.800 --> 00:06:43.189 align:start position:0%
+what's happening in the second layer of
+alexnet<00:06:41.400><c> more</c><00:06:41.800><c> difficult</c><00:06:41.919><c> to</c><00:06:42.120><c> visualize</c><00:06:43.080><c> is</c>
+
+00:06:43.189 --> 00:06:43.199 align:start position:0%
+alexnet more difficult to visualize is
+ 
+
+00:06:43.199 --> 00:06:44.710 align:start position:0%
+alexnet more difficult to visualize is
+that<00:06:43.319><c> the</c><00:06:43.479><c> dot</c><00:06:43.759><c> products</c><00:06:44.080><c> are</c><00:06:44.240><c> really</c><00:06:44.440><c> taking</c>
+
+00:06:44.710 --> 00:06:44.720 align:start position:0%
+that the dot products are really taking
+ 
+
+00:06:44.720 --> 00:06:46.150 align:start position:0%
+that the dot products are really taking
+weighted<00:06:45.160><c> combinations</c><00:06:45.840><c> of</c><00:06:46.000><c> the</c>
+
+00:06:46.150 --> 00:06:46.160 align:start position:0%
+weighted combinations of the
+ 
+
+00:06:46.160 --> 00:06:48.749 align:start position:0%
+weighted combinations of the
+computations<00:06:46.800><c> in</c><00:06:46.960><c> the</c><00:06:47.120><c> first</c><00:06:47.440><c> layer</c><00:06:48.440><c> we</c><00:06:48.560><c> need</c>
+
+00:06:48.749 --> 00:06:48.759 align:start position:0%
+computations in the first layer we need
+ 
+
+00:06:48.759 --> 00:06:50.510 align:start position:0%
+computations in the first layer we need
+some<00:06:48.960><c> way</c><00:06:49.080><c> to</c><00:06:49.240><c> visualize</c><00:06:49.720><c> how</c><00:06:49.840><c> the</c><00:06:49.960><c> layers</c><00:06:50.319><c> are</c>
+
+00:06:50.510 --> 00:06:50.520 align:start position:0%
+some way to visualize how the layers are
+ 
+
+00:06:50.520 --> 00:06:52.830 align:start position:0%
+some way to visualize how the layers are
+working<00:06:51.199><c> together</c><00:06:52.039><c> a</c><00:06:52.160><c> simple</c><00:06:52.400><c> way</c><00:06:52.520><c> to</c><00:06:52.639><c> see</c>
+
+00:06:52.830 --> 00:06:52.840 align:start position:0%
+working together a simple way to see
+ 
+
+00:06:52.840 --> 00:06:54.589 align:start position:0%
+working together a simple way to see
+what's<00:06:53.080><c> going</c><00:06:53.240><c> on</c><00:06:53.479><c> is</c><00:06:53.639><c> to</c><00:06:53.800><c> try</c><00:06:53.960><c> to</c><00:06:54.120><c> find</c><00:06:54.360><c> parts</c>
+
+00:06:54.589 --> 00:06:54.599 align:start position:0%
+what's going on is to try to find parts
+ 
+
+00:06:54.599 --> 00:06:56.869 align:start position:0%
+what's going on is to try to find parts
+of<00:06:54.800><c> various</c><00:06:55.280><c> images</c><00:06:55.680><c> that</c><00:06:56.000><c> strongly</c><00:06:56.479><c> activate</c>
+
+00:06:56.869 --> 00:06:56.879 align:start position:0%
+of various images that strongly activate
+ 
+
+00:06:56.879 --> 00:06:59.110 align:start position:0%
+of various images that strongly activate
+the<00:06:57.000><c> outputs</c><00:06:57.400><c> of</c><00:06:57.560><c> the</c><00:06:57.720><c> second</c><00:06:58.080><c> layer</c><00:06:58.960><c> for</c>
+
+00:06:59.110 --> 00:06:59.120 align:start position:0%
+the outputs of the second layer for
+ 
+
+00:06:59.120 --> 00:07:01.350 align:start position:0%
+the outputs of the second layer for
+example<00:06:59.840><c> this</c><00:07:00.039><c> activation</c><00:07:00.599><c> map</c><00:07:00.960><c> appears</c><00:07:01.240><c> to</c>
+
+00:07:01.350 --> 00:07:01.360 align:start position:0%
+example this activation map appears to
+ 
+
+00:07:01.360 --> 00:07:03.150 align:start position:0%
+example this activation map appears to
+be<00:07:01.479><c> putting</c><00:07:01.840><c> together</c><00:07:02.160><c> Edge</c><00:07:02.440><c> detectors</c><00:07:03.000><c> to</c>
+
+00:07:03.150 --> 00:07:03.160 align:start position:0%
+be putting together Edge detectors to
+ 
+
+00:07:03.160 --> 00:07:06.270 align:start position:0%
+be putting together Edge detectors to
+form<00:07:03.639><c> basic</c><00:07:04.199><c> Corners</c><00:07:05.199><c> remarkably</c><00:07:05.800><c> as</c><00:07:05.879><c> we</c><00:07:06.000><c> move</c>
+
+00:07:06.270 --> 00:07:06.280 align:start position:0%
+form basic Corners remarkably as we move
+ 
+
+00:07:06.280 --> 00:07:08.830 align:start position:0%
+form basic Corners remarkably as we move
+deeper<00:07:06.560><c> into</c><00:07:06.879><c> alexnet</c><00:07:07.879><c> strong</c><00:07:08.160><c> activations</c>
+
+00:07:08.830 --> 00:07:08.840 align:start position:0%
+deeper into alexnet strong activations
+ 
+
+00:07:08.840 --> 00:07:11.029 align:start position:0%
+deeper into alexnet strong activations
+correspond<00:07:09.400><c> to</c><00:07:09.680><c> higher</c><00:07:10.000><c> and</c><00:07:10.280><c> higher</c><00:07:10.599><c> level</c>
+
+00:07:11.029 --> 00:07:11.039 align:start position:0%
+correspond to higher and higher level
+ 
+
+00:07:11.039 --> 00:07:13.309 align:start position:0%
+correspond to higher and higher level
+concepts<00:07:12.039><c> by</c><00:07:12.199><c> the</c><00:07:12.280><c> time</c><00:07:12.440><c> we</c><00:07:12.560><c> reach</c><00:07:12.800><c> the</c><00:07:13.000><c> fifth</c>
+
+00:07:13.309 --> 00:07:13.319 align:start position:0%
+concepts by the time we reach the fifth
+ 
+
+00:07:13.319 --> 00:07:15.469 align:start position:0%
+concepts by the time we reach the fifth
+layer<00:07:14.160><c> we</c><00:07:14.319><c> have</c><00:07:14.520><c> activation</c><00:07:15.000><c> maps</c><00:07:15.280><c> that</c>
+
+00:07:15.469 --> 00:07:15.479 align:start position:0%
+layer we have activation maps that
+ 
+
+00:07:15.479 --> 00:07:17.950 align:start position:0%
+layer we have activation maps that
+respond<00:07:16.080><c> very</c><00:07:16.479><c> strongly</c><00:07:16.720><c> to</c><00:07:16.919><c> faces</c><00:07:17.440><c> and</c><00:07:17.639><c> other</c>
+
+00:07:17.950 --> 00:07:17.960 align:start position:0%
+respond very strongly to faces and other
+ 
+
+00:07:17.960 --> 00:07:20.670 align:start position:0%
+respond very strongly to faces and other
+highlevel<00:07:18.680><c> Concepts</c><00:07:19.680><c> and</c><00:07:19.840><c> what's</c><00:07:20.039><c> incredible</c>
+
+00:07:20.670 --> 00:07:20.680 align:start position:0%
+highlevel Concepts and what's incredible
+ 
+
+00:07:20.680 --> 00:07:22.830 align:start position:0%
+highlevel Concepts and what's incredible
+here<00:07:20.960><c> is</c><00:07:21.080><c> that</c><00:07:21.280><c> no</c><00:07:21.400><c> one</c><00:07:21.639><c> explicitly</c><00:07:22.120><c> told</c><00:07:22.440><c> Alex</c>
+
+00:07:22.830 --> 00:07:22.840 align:start position:0%
+here is that no one explicitly told Alex
+ 
+
+00:07:22.840 --> 00:07:25.629 align:start position:0%
+here is that no one explicitly told Alex
+net<00:07:23.120><c> what</c><00:07:23.240><c> a</c><00:07:23.400><c> face</c><00:07:23.960><c> is</c><00:07:24.759><c> all</c><00:07:24.960><c> alexnet</c><00:07:25.440><c> had</c><00:07:25.520><c> to</c>
+
+00:07:25.629 --> 00:07:25.639 align:start position:0%
+net what a face is all alexnet had to
+ 
+
+00:07:25.639 --> 00:07:27.469 align:start position:0%
+net what a face is all alexnet had to
+learn<00:07:25.879><c> from</c><00:07:26.039><c> were</c><00:07:26.240><c> the</c><00:07:26.400><c> images</c><00:07:26.800><c> and</c><00:07:27.000><c> labels</c><00:07:27.360><c> in</c>
+
+00:07:27.469 --> 00:07:27.479 align:start position:0%
+learn from were the images and labels in
+ 
+
+00:07:27.479 --> 00:07:29.629 align:start position:0%
+learn from were the images and labels in
+the<00:07:27.599><c> imag</c><00:07:27.919><c> net</c><00:07:28.160><c> data</c><00:07:28.440><c> set</c><00:07:29.080><c> which</c><00:07:29.199><c> does</c><00:07:29.360><c> not</c><00:07:29.560><c> not</c>
+
+00:07:29.629 --> 00:07:29.639 align:start position:0%
+the imag net data set which does not not
+ 
+
+00:07:29.639 --> 00:07:32.589 align:start position:0%
+the imag net data set which does not not
+contain<00:07:29.879><c> a</c><00:07:30.000><c> person</c><00:07:30.520><c> or</c><00:07:30.759><c> a</c><00:07:30.960><c> face</c><00:07:31.319><c> class</c><00:07:32.240><c> Alex</c>
+
+00:07:32.589 --> 00:07:32.599 align:start position:0%
+contain a person or a face class Alex
+ 
+
+00:07:32.599 --> 00:07:34.270 align:start position:0%
+contain a person or a face class Alex
+net<00:07:32.759><c> was</c><00:07:32.879><c> able</c><00:07:33.080><c> to</c><00:07:33.160><c> learn</c><00:07:33.479><c> completely</c><00:07:33.960><c> on</c><00:07:34.120><c> its</c>
+
+00:07:34.270 --> 00:07:34.280 align:start position:0%
+net was able to learn completely on its
+ 
+
+00:07:34.280 --> 00:07:36.830 align:start position:0%
+net was able to learn completely on its
+own<00:07:34.840><c> both</c><00:07:35.120><c> that</c><00:07:35.280><c> faces</c><00:07:35.560><c> are</c><00:07:35.800><c> important</c><00:07:36.599><c> and</c>
+
+00:07:36.830 --> 00:07:36.840 align:start position:0%
+own both that faces are important and
+ 
+
+00:07:36.840 --> 00:07:39.309 align:start position:0%
+own both that faces are important and
+how<00:07:36.960><c> to</c><00:07:37.120><c> recognize</c><00:07:37.680><c> them</c><00:07:38.599><c> to</c><00:07:38.759><c> better</c>
+
+00:07:39.309 --> 00:07:39.319 align:start position:0%
+how to recognize them to better
+ 
+
+00:07:39.319 --> 00:07:40.629 align:start position:0%
+how to recognize them to better
+understand<00:07:39.479><c> what</c><00:07:39.599><c> a</c><00:07:39.680><c> given</c><00:07:39.919><c> Colonel</c><00:07:40.199><c> and</c><00:07:40.319><c> Alex</c>
+
+00:07:40.629 --> 00:07:40.639 align:start position:0%
+understand what a given Colonel and Alex
+ 
+
+00:07:40.639 --> 00:07:42.749 align:start position:0%
+understand what a given Colonel and Alex
+net<00:07:40.800><c> has</c><00:07:41.000><c> learned</c><00:07:41.800><c> we</c><00:07:41.879><c> can</c><00:07:42.080><c> also</c><00:07:42.360><c> look</c><00:07:42.479><c> at</c><00:07:42.599><c> the</c>
+
+00:07:42.749 --> 00:07:42.759 align:start position:0%
+net has learned we can also look at the
+ 
+
+00:07:42.759 --> 00:07:44.469 align:start position:0%
+net has learned we can also look at the
+examples<00:07:43.160><c> in</c><00:07:43.280><c> the</c><00:07:43.400><c> training</c><00:07:43.800><c> data</c><00:07:44.120><c> set</c><00:07:44.360><c> that</c>
+
+00:07:44.469 --> 00:07:44.479 align:start position:0%
+examples in the training data set that
+ 
+
+00:07:44.479 --> 00:07:46.309 align:start position:0%
+examples in the training data set that
+give<00:07:44.639><c> the</c><00:07:44.800><c> highest</c><00:07:45.159><c> activation</c><00:07:45.759><c> values</c><00:07:46.120><c> for</c>
+
+00:07:46.309 --> 00:07:46.319 align:start position:0%
+give the highest activation values for
+ 
+
+00:07:46.319 --> 00:07:48.710 align:start position:0%
+give the highest activation values for
+that<00:07:46.560><c> kernel</c><00:07:47.560><c> for</c><00:07:47.720><c> our</c><00:07:47.879><c> face</c><00:07:48.199><c> kernel</c><00:07:48.560><c> not</c>
+
+00:07:48.710 --> 00:07:48.720 align:start position:0%
+that kernel for our face kernel not
+ 
+
+00:07:48.720 --> 00:07:50.270 align:start position:0%
+that kernel for our face kernel not
+surprisingly<00:07:49.280><c> we</c><00:07:49.440><c> find</c><00:07:49.680><c> examples</c><00:07:50.159><c> that</c>
+
+00:07:50.270 --> 00:07:50.280 align:start position:0%
+surprisingly we find examples that
+ 
+
+00:07:50.280 --> 00:07:52.550 align:start position:0%
+surprisingly we find examples that
+contain<00:07:50.840><c> people</c><00:07:51.800><c> finally</c><00:07:52.159><c> there's</c><00:07:52.360><c> this</c>
+
+00:07:52.550 --> 00:07:52.560 align:start position:0%
+contain people finally there's this
+ 
+
+00:07:52.560 --> 00:07:53.749 align:start position:0%
+contain people finally there's this
+really<00:07:52.800><c> interesting</c><00:07:53.159><c> technique</c><00:07:53.599><c> called</c>
+
+00:07:53.749 --> 00:07:53.759 align:start position:0%
+really interesting technique called
+ 
+
+00:07:53.759 --> 00:07:55.629 align:start position:0%
+really interesting technique called
+feature<00:07:54.280><c> visualization</c><00:07:55.280><c> where</c><00:07:55.440><c> we</c><00:07:55.520><c> can</c>
+
+00:07:55.629 --> 00:07:55.639 align:start position:0%
+feature visualization where we can
+ 
+
+00:07:55.639 --> 00:07:57.309 align:start position:0%
+feature visualization where we can
+generate<00:07:56.039><c> synthetic</c><00:07:56.479><c> images</c><00:07:56.919><c> that</c><00:07:57.000><c> are</c>
+
+00:07:57.309 --> 00:07:57.319 align:start position:0%
+generate synthetic images that are
+ 
+
+00:07:57.319 --> 00:08:00.469 align:start position:0%
+generate synthetic images that are
+optimized<00:07:57.840><c> to</c><00:07:58.080><c> maximize</c><00:07:58.599><c> a</c><00:07:58.759><c> given</c><00:07:59.000><c> activation</c>
+
+00:08:00.469 --> 00:08:00.479 align:start position:0%
+optimized to maximize a given activation
+ 
+
+00:08:00.479 --> 00:08:02.149 align:start position:0%
+optimized to maximize a given activation
+these<00:08:00.680><c> synthetic</c><00:08:01.120><c> images</c><00:08:01.560><c> give</c><00:08:01.680><c> us</c><00:08:01.840><c> another</c>
+
+00:08:02.149 --> 00:08:02.159 align:start position:0%
+these synthetic images give us another
+ 
+
+00:08:02.159 --> 00:08:03.670 align:start position:0%
+these synthetic images give us another
+way<00:08:02.319><c> to</c><00:08:02.440><c> see</c><00:08:02.560><c> what</c><00:08:02.639><c> a</c><00:08:02.840><c> specific</c><00:08:03.199><c> activation</c>
+
+00:08:03.670 --> 00:08:03.680 align:start position:0%
+way to see what a specific activation
+ 
+
+00:08:03.680 --> 00:08:05.189 align:start position:0%
+way to see what a specific activation
+layer<00:08:04.039><c> is</c><00:08:04.240><c> looking</c>
+
+00:08:05.189 --> 00:08:05.199 align:start position:0%
+layer is looking
+ 
+
+00:08:05.199 --> 00:08:07.510 align:start position:0%
+layer is looking
+for<00:08:06.199><c> by</c><00:08:06.319><c> the</c><00:08:06.400><c> time</c><00:08:06.560><c> we</c><00:08:06.759><c> reach</c><00:08:06.960><c> the</c><00:08:07.039><c> final</c><00:08:07.280><c> layer</c>
+
+00:08:07.510 --> 00:08:07.520 align:start position:0%
+for by the time we reach the final layer
+ 
+
+00:08:07.520 --> 00:08:09.869 align:start position:0%
+for by the time we reach the final layer
+of<00:08:07.720><c> alexnet</c><00:08:08.720><c> our</c><00:08:08.919><c> image</c><00:08:09.159><c> has</c><00:08:09.280><c> been</c><00:08:09.479><c> processed</c>
+
+00:08:09.869 --> 00:08:09.879 align:start position:0%
+of alexnet our image has been processed
+ 
+
+00:08:09.879 --> 00:08:12.189 align:start position:0%
+of alexnet our image has been processed
+into<00:08:10.120><c> a</c><00:08:10.240><c> vector</c><00:08:10.520><c> of</c><00:08:10.680><c> length</c>
+
+00:08:12.189 --> 00:08:12.199 align:start position:0%
+into a vector of length
+ 
+
+00:08:12.199 --> 00:08:14.869 align:start position:0%
+into a vector of length
+4,096<00:08:13.199><c> the</c><00:08:13.319><c> final</c><00:08:13.599><c> layer</c><00:08:13.879><c> performs</c><00:08:14.360><c> one</c><00:08:14.639><c> last</c>
+
+00:08:14.869 --> 00:08:14.879 align:start position:0%
+4,096 the final layer performs one last
+ 
+
+00:08:14.879 --> 00:08:16.589 align:start position:0%
+4,096 the final layer performs one last
+Matrix<00:08:15.240><c> computation</c><00:08:15.840><c> on</c><00:08:16.000><c> this</c><00:08:16.199><c> Vector</c><00:08:16.479><c> to</c>
+
+00:08:16.589 --> 00:08:16.599 align:start position:0%
+Matrix computation on this Vector to
+ 
+
+00:08:16.599 --> 00:08:18.710 align:start position:0%
+Matrix computation on this Vector to
+create<00:08:16.800><c> a</c><00:08:16.919><c> final</c><00:08:17.240><c> output</c><00:08:17.639><c> Vector</c><00:08:17.919><c> of</c><00:08:18.039><c> length</c>
+
+00:08:18.710 --> 00:08:18.720 align:start position:0%
+create a final output Vector of length
+ 
+
+00:08:18.720 --> 00:08:21.029 align:start position:0%
+create a final output Vector of length
+1,000<00:08:19.720><c> with</c><00:08:19.879><c> one</c><00:08:20.080><c> entry</c><00:08:20.440><c> for</c><00:08:20.599><c> each</c><00:08:20.720><c> of</c><00:08:20.840><c> the</c>
+
+00:08:21.029 --> 00:08:21.039 align:start position:0%
+1,000 with one entry for each of the
+ 
+
+00:08:21.039 --> 00:08:23.830 align:start position:0%
+1,000 with one entry for each of the
+classes<00:08:21.400><c> in</c><00:08:21.520><c> the</c><00:08:21.639><c> imag</c><00:08:21.960><c> net</c><00:08:22.199><c> data</c><00:08:22.479><c> set</c><00:08:23.199><c> chfi</c>
+
+00:08:23.830 --> 00:08:23.840 align:start position:0%
+classes in the imag net data set chfi
+ 
+
+00:08:23.840 --> 00:08:25.790 align:start position:0%
+classes in the imag net data set chfi
+suit<00:08:24.400><c> and</c><00:08:24.560><c> Hinton</c><00:08:24.960><c> noticed</c><00:08:25.280><c> that</c><00:08:25.400><c> the</c><00:08:25.560><c> second</c>
+
+00:08:25.790 --> 00:08:25.800 align:start position:0%
+suit and Hinton noticed that the second
+ 
+
+00:08:25.800 --> 00:08:28.029 align:start position:0%
+suit and Hinton noticed that the second
+to<00:08:26.039><c> last</c><00:08:26.319><c> layer</c><00:08:26.800><c> Vector</c><00:08:27.199><c> demonstrated</c><00:08:27.759><c> some</c>
+
+00:08:28.029 --> 00:08:28.039 align:start position:0%
+to last layer Vector demonstrated some
+ 
+
+00:08:28.039 --> 00:08:30.230 align:start position:0%
+to last layer Vector demonstrated some
+very<00:08:28.319><c> interesting</c><00:08:28.879><c> properties</c>
+
+00:08:30.230 --> 00:08:30.240 align:start position:0%
+very interesting properties
+ 
+
+00:08:30.240 --> 00:08:32.110 align:start position:0%
+very interesting properties
+one<00:08:30.440><c> way</c><00:08:30.560><c> to</c><00:08:30.759><c> think</c><00:08:30.919><c> about</c><00:08:31.199><c> this</c><00:08:31.440><c> Vector</c><00:08:31.879><c> is</c><00:08:32.000><c> as</c>
+
+00:08:32.110 --> 00:08:32.120 align:start position:0%
+one way to think about this Vector is as
+ 
+
+00:08:32.120 --> 00:08:35.870 align:start position:0%
+one way to think about this Vector is as
+a<00:08:32.279><c> point</c><00:08:32.519><c> in</c><00:08:33.080><c> 4,096</c><00:08:34.080><c> dimensional</c><00:08:34.719><c> space</c><00:08:35.680><c> each</c>
+
+00:08:35.870 --> 00:08:35.880 align:start position:0%
+a point in 4,096 dimensional space each
+ 
+
+00:08:35.880 --> 00:08:37.190 align:start position:0%
+a point in 4,096 dimensional space each
+image<00:08:36.120><c> we</c><00:08:36.279><c> pass</c><00:08:36.479><c> into</c><00:08:36.680><c> the</c><00:08:36.800><c> model</c><00:08:37.039><c> is</c>
+
+00:08:37.190 --> 00:08:37.200 align:start position:0%
+image we pass into the model is
+ 
+
+00:08:37.200 --> 00:08:39.230 align:start position:0%
+image we pass into the model is
+effectively<00:08:37.719><c> mapped</c><00:08:38.039><c> to</c><00:08:38.159><c> a</c><00:08:38.399><c> point</c><00:08:38.760><c> in</c><00:08:39.000><c> this</c>
+
+00:08:39.230 --> 00:08:39.240 align:start position:0%
+effectively mapped to a point in this
+ 
+
+00:08:39.240 --> 00:08:41.630 align:start position:0%
+effectively mapped to a point in this
+space<00:08:40.159><c> all</c><00:08:40.279><c> we</c><00:08:40.440><c> have</c><00:08:40.519><c> to</c><00:08:40.640><c> do</c><00:08:40.800><c> is</c><00:08:40.919><c> just</c><00:08:41.080><c> stop</c><00:08:41.399><c> one</c>
+
+00:08:41.630 --> 00:08:41.640 align:start position:0%
+space all we have to do is just stop one
+ 
+
+00:08:41.640 --> 00:08:44.710 align:start position:0%
+space all we have to do is just stop one
+layer<00:08:42.000><c> early</c><00:08:42.479><c> and</c><00:08:42.719><c> grab</c><00:08:43.120><c> this</c><00:08:43.399><c> Vector</c><00:08:44.399><c> just</c><00:08:44.560><c> as</c>
+
+00:08:44.710 --> 00:08:44.720 align:start position:0%
+layer early and grab this Vector just as
+ 
+
+00:08:44.720 --> 00:08:46.150 align:start position:0%
+layer early and grab this Vector just as
+we<00:08:44.800><c> can</c><00:08:44.959><c> measure</c><00:08:45.200><c> the</c><00:08:45.360><c> distance</c><00:08:45.720><c> between</c><00:08:45.959><c> two</c>
+
+00:08:46.150 --> 00:08:46.160 align:start position:0%
+we can measure the distance between two
+ 
+
+00:08:46.160 --> 00:08:48.550 align:start position:0%
+we can measure the distance between two
+points<00:08:46.399><c> in</c><00:08:46.600><c> 2D</c><00:08:47.080><c> space</c><00:08:47.760><c> we</c><00:08:47.880><c> can</c><00:08:48.040><c> also</c><00:08:48.279><c> measure</c>
+
+00:08:48.550 --> 00:08:48.560 align:start position:0%
+points in 2D space we can also measure
+ 
+
+00:08:48.560 --> 00:08:50.350 align:start position:0%
+points in 2D space we can also measure
+the<00:08:48.640><c> distance</c><00:08:48.959><c> between</c><00:08:49.279><c> points</c><00:08:49.519><c> or</c><00:08:49.760><c> images</c><00:08:50.200><c> in</c>
+
+00:08:50.350 --> 00:08:50.360 align:start position:0%
+the distance between points or images in
+ 
+
+00:08:50.360 --> 00:08:52.790 align:start position:0%
+the distance between points or images in
+this<00:08:50.600><c> high-dimensional</c><00:08:51.480><c> space</c><00:08:52.440><c> hinton's</c>
+
+00:08:52.790 --> 00:08:52.800 align:start position:0%
+this high-dimensional space hinton's
+ 
+
+00:08:52.800 --> 00:08:54.910 align:start position:0%
+this high-dimensional space hinton's
+team<00:08:53.000><c> ran</c><00:08:53.200><c> a</c><00:08:53.320><c> simple</c><00:08:53.720><c> experiment</c><00:08:54.640><c> where</c><00:08:54.800><c> they</c>
+
+00:08:54.910 --> 00:08:54.920 align:start position:0%
+team ran a simple experiment where they
+ 
+
+00:08:54.920 --> 00:08:56.750 align:start position:0%
+team ran a simple experiment where they
+took<00:08:55.040><c> a</c><00:08:55.200><c> test</c><00:08:55.480><c> image</c><00:08:55.720><c> in</c><00:08:55.839><c> the</c><00:08:55.920><c> imag</c><00:08:56.240><c> net</c><00:08:56.480><c> data</c>
+
+00:08:56.750 --> 00:08:56.760 align:start position:0%
+took a test image in the imag net data
+ 
+
+00:08:56.760 --> 00:08:59.470 align:start position:0%
+took a test image in the imag net data
+set<00:08:57.399><c> computed</c><00:08:57.839><c> its</c><00:08:58.040><c> corresponding</c><00:08:58.680><c> vector</c>
+
+00:08:59.470 --> 00:08:59.480 align:start position:0%
+set computed its corresponding vector
+ 
+
+00:08:59.480 --> 00:09:00.990 align:start position:0%
+set computed its corresponding vector
+and<00:08:59.560><c> then</c><00:08:59.680><c> search</c><00:09:00.040><c> for</c><00:09:00.200><c> the</c><00:09:00.320><c> other</c><00:09:00.519><c> images</c><00:09:00.880><c> in</c>
+
+00:09:00.990 --> 00:09:01.000 align:start position:0%
+and then search for the other images in
+ 
+
+00:09:01.000 --> 00:09:03.190 align:start position:0%
+and then search for the other images in
+the<00:09:01.079><c> imag</c><00:09:01.399><c> net</c><00:09:01.600><c> data</c><00:09:01.880><c> set</c><00:09:02.040><c> that</c><00:09:02.160><c> were</c><00:09:02.480><c> closest</c>
+
+00:09:03.190 --> 00:09:03.200 align:start position:0%
+the imag net data set that were closest
+ 
+
+00:09:03.200 --> 00:09:04.870 align:start position:0%
+the imag net data set that were closest
+or<00:09:03.360><c> the</c><00:09:03.480><c> nearest</c><00:09:03.800><c> neighbors</c><00:09:04.279><c> to</c><00:09:04.440><c> the</c><00:09:04.600><c> test</c>
+
+00:09:04.870 --> 00:09:04.880 align:start position:0%
+or the nearest neighbors to the test
+ 
+
+00:09:04.880 --> 00:09:07.389 align:start position:0%
+or the nearest neighbors to the test
+image<00:09:05.120><c> in</c><00:09:05.279><c> this</c><00:09:05.480><c> High</c><00:09:05.720><c> dimensional</c><00:09:06.399><c> space</c>
+
+00:09:07.389 --> 00:09:07.399 align:start position:0%
+image in this High dimensional space
+ 
+
+00:09:07.399 --> 00:09:09.030 align:start position:0%
+image in this High dimensional space
+remarkably<00:09:07.920><c> the</c><00:09:08.040><c> nearest</c><00:09:08.360><c> neighbor</c><00:09:08.720><c> images</c>
+
+00:09:09.030 --> 00:09:09.040 align:start position:0%
+remarkably the nearest neighbor images
+ 
+
+00:09:09.040 --> 00:09:11.190 align:start position:0%
+remarkably the nearest neighbor images
+showed<00:09:09.519><c> highly</c><00:09:09.880><c> similar</c><00:09:10.399><c> Concepts</c><00:09:10.839><c> to</c><00:09:11.000><c> the</c>
+
+00:09:11.190 --> 00:09:11.200 align:start position:0%
+showed highly similar Concepts to the
+ 
+
+00:09:11.200 --> 00:09:13.949 align:start position:0%
+showed highly similar Concepts to the
+test<00:09:11.680><c> images</c><00:09:12.680><c> in</c><00:09:12.839><c> figure</c><00:09:13.079><c> four</c><00:09:13.360><c> from</c><00:09:13.480><c> the</c><00:09:13.600><c> Alex</c>
+
+00:09:13.949 --> 00:09:13.959 align:start position:0%
+test images in figure four from the Alex
+ 
+
+00:09:13.959 --> 00:09:15.710 align:start position:0%
+test images in figure four from the Alex
+net<00:09:14.200><c> paper</c><00:09:14.600><c> we</c><00:09:14.680><c> see</c><00:09:14.839><c> an</c><00:09:15.000><c> example</c><00:09:15.399><c> where</c><00:09:15.519><c> an</c>
+
+00:09:15.710 --> 00:09:15.720 align:start position:0%
+net paper we see an example where an
+ 
+
+00:09:15.720 --> 00:09:17.470 align:start position:0%
+net paper we see an example where an
+elephant<00:09:16.200><c> test</c><00:09:16.519><c> image</c><00:09:16.839><c> yields</c><00:09:17.200><c> nearest</c>
+
+00:09:17.470 --> 00:09:17.480 align:start position:0%
+elephant test image yields nearest
+ 
+
+00:09:17.480 --> 00:09:19.230 align:start position:0%
+elephant test image yields nearest
+neighbors<00:09:17.880><c> that</c><00:09:18.000><c> are</c><00:09:18.240><c> all</c>
+
+00:09:19.230 --> 00:09:19.240 align:start position:0%
+neighbors that are all
+ 
+
+00:09:19.240 --> 00:09:21.389 align:start position:0%
+neighbors that are all
+elephants<00:09:20.240><c> what's</c><00:09:20.440><c> interesting</c><00:09:20.839><c> here</c><00:09:21.040><c> too</c><00:09:21.279><c> is</c>
+
+00:09:21.389 --> 00:09:21.399 align:start position:0%
+elephants what's interesting here too is
+ 
+
+00:09:21.399 --> 00:09:23.389 align:start position:0%
+elephants what's interesting here too is
+that<00:09:21.560><c> the</c><00:09:21.760><c> pixel</c><00:09:22.160><c> values</c><00:09:22.720><c> themselves</c><00:09:23.079><c> between</c>
+
+00:09:23.389 --> 00:09:23.399 align:start position:0%
+that the pixel values themselves between
+ 
+
+00:09:23.399 --> 00:09:25.910 align:start position:0%
+that the pixel values themselves between
+these<00:09:23.519><c> images</c><00:09:23.800><c> are</c><00:09:24.120><c> very</c><00:09:24.440><c> different</c><00:09:25.399><c> Alex</c><00:09:25.720><c> net</c>
+
+00:09:25.910 --> 00:09:25.920 align:start position:0%
+these images are very different Alex net
+ 
+
+00:09:25.920 --> 00:09:27.350 align:start position:0%
+these images are very different Alex net
+really<00:09:26.160><c> has</c><00:09:26.279><c> learned</c><00:09:26.720><c> high-dimensional</c>
+
+00:09:27.350 --> 00:09:27.360 align:start position:0%
+really has learned high-dimensional
+ 
+
+00:09:27.360 --> 00:09:29.470 align:start position:0%
+really has learned high-dimensional
+representations<00:09:28.040><c> of</c><00:09:28.279><c> data</c><00:09:28.640><c> where</c><00:09:28.800><c> similar</c>
+
+00:09:29.470 --> 00:09:29.480 align:start position:0%
+representations of data where similar
+ 
+
+00:09:29.480 --> 00:09:32.269 align:start position:0%
+representations of data where similar
+concepts<00:09:29.920><c> are</c><00:09:30.120><c> physically</c><00:09:31.079><c> close</c><00:09:32.079><c> this</c>
+
+00:09:32.269 --> 00:09:32.279 align:start position:0%
+concepts are physically close this
+ 
+
+00:09:32.279 --> 00:09:33.910 align:start position:0%
+concepts are physically close this
+high-dimensional<00:09:32.920><c> space</c><00:09:33.200><c> is</c><00:09:33.360><c> often</c><00:09:33.600><c> called</c><00:09:33.800><c> a</c>
+
+00:09:33.910 --> 00:09:33.920 align:start position:0%
+high-dimensional space is often called a
+ 
+
+00:09:33.920 --> 00:09:36.630 align:start position:0%
+high-dimensional space is often called a
+latent<00:09:34.320><c> or</c><00:09:34.560><c> embedding</c><00:09:35.200><c> space</c><00:09:36.160><c> in</c><00:09:36.279><c> the</c><00:09:36.399><c> Years</c>
+
+00:09:36.630 --> 00:09:36.640 align:start position:0%
+latent or embedding space in the Years
+ 
+
+00:09:36.640 --> 00:09:38.750 align:start position:0%
+latent or embedding space in the Years
+following<00:09:37.000><c> the</c><00:09:37.079><c> alexnet</c><00:09:37.680><c> paper</c><00:09:38.200><c> it</c><00:09:38.320><c> was</c><00:09:38.440><c> shown</c>
+
+00:09:38.750 --> 00:09:38.760 align:start position:0%
+following the alexnet paper it was shown
+ 
+
+00:09:38.760 --> 00:09:40.150 align:start position:0%
+following the alexnet paper it was shown
+that<00:09:38.920><c> not</c><00:09:39.120><c> only</c><00:09:39.519><c> distance</c><00:09:39.959><c> but</c>
+
+00:09:40.150 --> 00:09:40.160 align:start position:0%
+that not only distance but
+ 
+
+00:09:40.160 --> 00:09:41.550 align:start position:0%
+that not only distance but
+directionality<00:09:41.000><c> in</c><00:09:41.160><c> some</c><00:09:41.279><c> of</c><00:09:41.440><c> these</c>
+
+00:09:41.550 --> 00:09:41.560 align:start position:0%
+directionality in some of these
+ 
+
+00:09:41.560 --> 00:09:44.550 align:start position:0%
+directionality in some of these
+embedding<00:09:42.000><c> spaces</c><00:09:42.560><c> is</c><00:09:43.040><c> Meaningful</c><00:09:44.040><c> the</c><00:09:44.200><c> demos</c>
+
+00:09:44.550 --> 00:09:44.560 align:start position:0%
+embedding spaces is Meaningful the demos
+ 
+
+00:09:44.560 --> 00:09:46.550 align:start position:0%
+embedding spaces is Meaningful the demos
+you<00:09:44.680><c> see</c><00:09:45.000><c> where</c><00:09:45.200><c> faces</c><00:09:45.560><c> are</c><00:09:45.800><c> age</c><00:09:46.040><c> or</c><00:09:46.240><c> gender</c>
+
+00:09:46.550 --> 00:09:46.560 align:start position:0%
+you see where faces are age or gender
+ 
+
+00:09:46.560 --> 00:09:48.829 align:start position:0%
+you see where faces are age or gender
+shifted<00:09:47.399><c> often</c><00:09:47.640><c> work</c><00:09:47.920><c> by</c><00:09:48.040><c> first</c><00:09:48.279><c> mapping</c><00:09:48.640><c> an</c>
+
+00:09:48.829 --> 00:09:48.839 align:start position:0%
+shifted often work by first mapping an
+ 
+
+00:09:48.839 --> 00:09:51.750 align:start position:0%
+shifted often work by first mapping an
+image<00:09:49.160><c> to</c><00:09:49.360><c> a</c><00:09:49.600><c> vector</c><00:09:49.920><c> in</c><00:09:50.040><c> an</c><00:09:50.200><c> embedding</c><00:09:50.800><c> space</c>
+
+00:09:51.750 --> 00:09:51.760 align:start position:0%
+image to a vector in an embedding space
+ 
+
+00:09:51.760 --> 00:09:53.389 align:start position:0%
+image to a vector in an embedding space
+and<00:09:51.880><c> then</c><00:09:52.040><c> literally</c><00:09:52.399><c> moving</c><00:09:52.760><c> this</c><00:09:52.959><c> point</c><00:09:53.200><c> in</c>
+
+00:09:53.389 --> 00:09:53.399 align:start position:0%
+and then literally moving this point in
+ 
+
+00:09:53.399 --> 00:09:55.430 align:start position:0%
+and then literally moving this point in
+the<00:09:53.600><c> age</c><00:09:53.839><c> or</c><00:09:54.040><c> gender</c><00:09:54.440><c> Direction</c><00:09:55.079><c> in</c><00:09:55.240><c> that</c>
+
+00:09:55.430 --> 00:09:55.440 align:start position:0%
+the age or gender Direction in that
+ 
+
+00:09:55.440 --> 00:09:57.430 align:start position:0%
+the age or gender Direction in that
+embedding<00:09:55.920><c> space</c><00:09:56.800><c> and</c><00:09:56.880><c> then</c><00:09:57.040><c> mapping</c><00:09:57.320><c> the</c>
+
+00:09:57.430 --> 00:09:57.440 align:start position:0%
+embedding space and then mapping the
+ 
+
+00:09:57.440 --> 00:10:00.030 align:start position:0%
+embedding space and then mapping the
+modified<00:09:57.959><c> Vector</c><00:09:58.519><c> back</c><00:09:58.720><c> to</c><00:09:58.920><c> an</c><00:09:59.040><c> image</c>
+
+00:10:00.030 --> 00:10:00.040 align:start position:0%
+modified Vector back to an image
+ 
+
+00:10:00.040 --> 00:10:02.430 align:start position:0%
+modified Vector back to an image
+before<00:10:00.279><c> we</c><00:10:00.440><c> get</c><00:10:00.560><c> into</c><00:10:00.839><c> activation</c><00:10:01.440><c> atlases</c>
+
+00:10:02.430 --> 00:10:02.440 align:start position:0%
+before we get into activation atlases
+ 
+
+00:10:02.440 --> 00:10:03.829 align:start position:0%
+before we get into activation atlases
+which<00:10:02.640><c> give</c><00:10:02.760><c> us</c><00:10:02.920><c> an</c><00:10:03.120><c> amazing</c><00:10:03.560><c> way</c><00:10:03.680><c> to</c>
+
+00:10:03.829 --> 00:10:03.839 align:start position:0%
+which give us an amazing way to
+ 
+
+00:10:03.839 --> 00:10:06.150 align:start position:0%
+which give us an amazing way to
+visualize<00:10:04.240><c> these</c><00:10:04.399><c> embedding</c><00:10:04.920><c> spaces</c><00:10:05.920><c> please</c>
+
+00:10:06.150 --> 00:10:06.160 align:start position:0%
+visualize these embedding spaces please
+ 
+
+00:10:06.160 --> 00:10:07.790 align:start position:0%
+visualize these embedding spaces please
+take<00:10:06.279><c> a</c><00:10:06.399><c> moment</c><00:10:06.600><c> to</c><00:10:06.760><c> consider</c><00:10:07.079><c> if</c><00:10:07.200><c> this</c><00:10:07.440><c> video</c>
+
+00:10:07.790 --> 00:10:07.800 align:start position:0%
+take a moment to consider if this video
+ 
+
+00:10:07.800 --> 00:10:09.509 align:start position:0%
+take a moment to consider if this video
+sponsor<00:10:08.279><c> is</c><00:10:08.440><c> something</c><00:10:08.720><c> that</c><00:10:08.880><c> you</c><00:10:09.079><c> or</c><00:10:09.240><c> someone</c>
+
+00:10:09.509 --> 00:10:09.519 align:start position:0%
+sponsor is something that you or someone
+ 
+
+00:10:09.519 --> 00:10:12.230 align:start position:0%
+sponsor is something that you or someone
+in<00:10:09.640><c> your</c><00:10:09.839><c> life</c><00:10:10.120><c> would</c><00:10:10.320><c> enjoy</c><00:10:11.320><c> I</c><00:10:11.399><c> was</c><00:10:11.600><c> genuinely</c>
+
+00:10:12.230 --> 00:10:12.240 align:start position:0%
+in your life would enjoy I was genuinely
+ 
+
+00:10:12.240 --> 00:10:14.269 align:start position:0%
+in your life would enjoy I was genuinely
+really<00:10:12.519><c> excited</c><00:10:12.839><c> to</c><00:10:12.959><c> work</c><00:10:13.160><c> with</c><00:10:13.320><c> this</c><00:10:13.519><c> company</c>
+
+00:10:14.269 --> 00:10:14.279 align:start position:0%
+really excited to work with this company
+ 
+
+00:10:14.279 --> 00:10:15.590 align:start position:0%
+really excited to work with this company
+they<00:10:14.399><c> make</c><00:10:14.640><c> incredibly</c><00:10:15.120><c> thoughtful</c>
+
+00:10:15.590 --> 00:10:15.600 align:start position:0%
+they make incredibly thoughtful
+ 
+
+00:10:15.600 --> 00:10:17.790 align:start position:0%
+they make incredibly thoughtful
+educational<00:10:16.320><c> products</c><00:10:17.240><c> and</c><00:10:17.360><c> by</c><00:10:17.480><c> using</c><00:10:17.720><c> the</c>
+
+00:10:17.790 --> 00:10:17.800 align:start position:0%
+educational products and by using the
+ 
+
+00:10:17.800 --> 00:10:19.190 align:start position:0%
+educational products and by using the
+link<00:10:17.959><c> in</c><00:10:18.040><c> the</c><00:10:18.200><c> description</c><00:10:18.600><c> below</c><00:10:18.959><c> you're</c>
+
+00:10:19.190 --> 00:10:19.200 align:start position:0%
+link in the description below you're
+ 
+
+00:10:19.200 --> 00:10:21.069 align:start position:0%
+link in the description below you're
+really<00:10:19.440><c> helping</c><00:10:19.760><c> me</c><00:10:20.040><c> make</c><00:10:20.279><c> more</c><00:10:20.560><c> of</c><00:10:20.720><c> these</c>
+
+00:10:21.069 --> 00:10:21.079 align:start position:0%
+really helping me make more of these
+ 
+
+00:10:21.079 --> 00:10:24.710 align:start position:0%
+really helping me make more of these
+videos<00:10:22.079><c> this</c><00:10:22.200><c> video</c><00:10:22.560><c> sponsor</c><00:10:23.040><c> is</c><00:10:23.600><c> kiwo</c><00:10:24.600><c> they</c>
+
+00:10:24.710 --> 00:10:24.720 align:start position:0%
+videos this video sponsor is kiwo they
+ 
+
+00:10:24.720 --> 00:10:26.550 align:start position:0%
+videos this video sponsor is kiwo they
+make<00:10:24.920><c> these</c><00:10:25.160><c> fun</c><00:10:25.440><c> and</c><00:10:25.640><c> super</c><00:10:25.959><c> well-designed</c>
+
+00:10:26.550 --> 00:10:26.560 align:start position:0%
+make these fun and super well-designed
+ 
+
+00:10:26.560 --> 00:10:29.389 align:start position:0%
+make these fun and super well-designed
+educational<00:10:27.120><c> crates</c><00:10:27.480><c> for</c><00:10:27.720><c> kids</c><00:10:27.959><c> of</c><00:10:28.200><c> all</c><00:10:28.519><c> ages</c>
+
+00:10:29.389 --> 00:10:29.399 align:start position:0%
+educational crates for kids of all ages
+ 
+
+00:10:29.399 --> 00:10:30.509 align:start position:0%
+educational crates for kids of all ages
+they<00:10:29.519><c> have</c><00:10:29.680><c> nine</c><00:10:29.959><c> different</c><00:10:30.200><c> monthly</c>
+
+00:10:30.509 --> 00:10:30.519 align:start position:0%
+they have nine different monthly
+ 
+
+00:10:30.519 --> 00:10:32.670 align:start position:0%
+they have nine different monthly
+subscription<00:10:31.000><c> lines</c><00:10:31.279><c> to</c><00:10:31.440><c> choose</c><00:10:31.800><c> from</c><00:10:32.320><c> focus</c>
+
+00:10:32.670 --> 00:10:32.680 align:start position:0%
+subscription lines to choose from focus
+ 
+
+00:10:32.680 --> 00:10:34.949 align:start position:0%
+subscription lines to choose from focus
+on<00:10:32.800><c> different</c><00:10:33.079><c> areas</c><00:10:33.440><c> of</c><00:10:33.640><c> steam</c><00:10:34.600><c> and</c><00:10:34.680><c> you</c><00:10:34.800><c> can</c>
+
+00:10:34.949 --> 00:10:34.959 align:start position:0%
+on different areas of steam and you can
+ 
+
+00:10:34.959 --> 00:10:36.870 align:start position:0%
+on different areas of steam and you can
+also<00:10:35.160><c> buy</c><00:10:35.399><c> individual</c><00:10:35.959><c> crates</c><00:10:36.560><c> which</c><00:10:36.680><c> are</c>
+
+00:10:36.870 --> 00:10:36.880 align:start position:0%
+also buy individual crates which are
+ 
+
+00:10:36.880 --> 00:10:38.829 align:start position:0%
+also buy individual crates which are
+great<00:10:37.079><c> for</c><00:10:37.279><c> trying</c><00:10:37.600><c> out</c><00:10:37.800><c> kiwo</c><00:10:38.360><c> and</c><00:10:38.519><c> make</c>
+
+00:10:38.829 --> 00:10:38.839 align:start position:0%
+great for trying out kiwo and make
+ 
+
+00:10:38.839 --> 00:10:41.670 align:start position:0%
+great for trying out kiwo and make
+amazing<00:10:39.560><c> gifts</c><00:10:40.560><c> growing</c><00:10:40.920><c> up</c><00:10:41.200><c> I</c><00:10:41.320><c> was</c>
+
+00:10:41.670 --> 00:10:41.680 align:start position:0%
+amazing gifts growing up I was
+ 
+
+00:10:41.680 --> 00:10:43.949 align:start position:0%
+amazing gifts growing up I was
+constantly<00:10:42.240><c> building</c><00:10:43.079><c> here</c><00:10:43.240><c> I</c><00:10:43.360><c> am</c><00:10:43.519><c> building</c><00:10:43.800><c> a</c>
+
+00:10:43.949 --> 00:10:43.959 align:start position:0%
+constantly building here I am building a
+ 
+
+00:10:43.959 --> 00:10:45.750 align:start position:0%
+constantly building here I am building a
+tower<00:10:44.360><c> outside</c><00:10:44.760><c> my</c><00:10:44.920><c> house</c><00:10:45.120><c> to</c><00:10:45.320><c> my</c><00:10:45.480><c> second</c>
+
+00:10:45.750 --> 00:10:45.760 align:start position:0%
+tower outside my house to my second
+ 
+
+00:10:45.760 --> 00:10:47.990 align:start position:0%
+tower outside my house to my second
+story<00:10:46.120><c> bedroom</c><00:10:47.000><c> I</c><00:10:47.120><c> was</c><00:10:47.320><c> obsessed</c><00:10:47.720><c> with</c>
+
+00:10:47.990 --> 00:10:48.000 align:start position:0%
+story bedroom I was obsessed with
+ 
+
+00:10:48.000 --> 00:10:49.870 align:start position:0%
+story bedroom I was obsessed with
+electronics<00:10:49.000><c> and</c><00:10:49.120><c> would</c><00:10:49.240><c> have</c><00:10:49.399><c> absolutely</c>
+
+00:10:49.870 --> 00:10:49.880 align:start position:0%
+electronics and would have absolutely
+ 
+
+00:10:49.880 --> 00:10:51.310 align:start position:0%
+electronics and would have absolutely
+loved<00:10:50.320><c> projects</c><00:10:50.680><c> like</c><00:10:50.839><c> this</c><00:10:51.040><c> pencil</c>
+
+00:10:51.310 --> 00:10:51.320 align:start position:0%
+loved projects like this pencil
+ 
+
+00:10:51.320 --> 00:10:53.829 align:start position:0%
+loved projects like this pencil
+sharpener<00:10:51.959><c> from</c><00:10:52.079><c> the</c><00:10:52.200><c> Eureka</c><00:10:52.680><c> crate</c><00:10:53.000><c> line</c>
+
+00:10:53.829 --> 00:10:53.839 align:start position:0%
+sharpener from the Eureka crate line
+ 
+
+00:10:53.839 --> 00:10:55.269 align:start position:0%
+sharpener from the Eureka crate line
+which<00:10:53.959><c> is</c><00:10:54.120><c> focused</c><00:10:54.480><c> on</c><00:10:54.720><c> science</c><00:10:55.079><c> and</c>
+
+00:10:55.269 --> 00:10:55.279 align:start position:0%
+which is focused on science and
+ 
+
+00:10:55.279 --> 00:10:57.230 align:start position:0%
+which is focused on science and
+engineering<00:10:56.279><c> I</c><00:10:56.440><c> really</c><00:10:56.680><c> believe</c><00:10:56.920><c> that</c><00:10:57.079><c> this</c>
+
+00:10:57.230 --> 00:10:57.240 align:start position:0%
+engineering I really believe that this
+ 
+
+00:10:57.240 --> 00:10:59.550 align:start position:0%
+engineering I really believe that this
+type<00:10:57.399><c> of</c><00:10:57.600><c> Hands-On</c><00:10:58.120><c> self-driven</c><00:10:58.680><c> learning</c><00:10:59.040><c> is</c>
+
+00:10:59.550 --> 00:10:59.560 align:start position:0%
+type of Hands-On self-driven learning is
+ 
+
+00:10:59.560 --> 00:11:01.710 align:start position:0%
+type of Hands-On self-driven learning is
+magical<00:11:00.560><c> when</c><00:11:00.680><c> I</c><00:11:00.800><c> really</c><00:11:01.000><c> think</c><00:11:01.160><c> about</c><00:11:01.360><c> my</c><00:11:01.480><c> own</c>
+
+00:11:01.710 --> 00:11:01.720 align:start position:0%
+magical when I really think about my own
+ 
+
+00:11:01.720 --> 00:11:03.629 align:start position:0%
+magical when I really think about my own
+education<00:11:02.600><c> it's</c><00:11:02.760><c> the</c><00:11:02.920><c> times</c><00:11:03.160><c> that</c><00:11:03.320><c> I've</c><00:11:03.440><c> been</c>
+
+00:11:03.629 --> 00:11:03.639 align:start position:0%
+education it's the times that I've been
+ 
+
+00:11:03.639 --> 00:11:05.670 align:start position:0%
+education it's the times that I've been
+fully<00:11:04.040><c> absorbed</c><00:11:04.480><c> in</c><00:11:04.720><c> projects</c><00:11:05.200><c> like</c><00:11:05.440><c> this</c>
+
+00:11:05.670 --> 00:11:05.680 align:start position:0%
+fully absorbed in projects like this
+ 
+
+00:11:05.680 --> 00:11:07.910 align:start position:0%
+fully absorbed in projects like this
+that<00:11:05.800><c> I</c><00:11:05.920><c> learned</c><00:11:06.360><c> the</c><00:11:06.560><c> most</c><00:11:07.440><c> and</c><00:11:07.560><c> now</c><00:11:07.680><c> that</c><00:11:07.800><c> I'm</c>
+
+00:11:07.910 --> 00:11:07.920 align:start position:0%
+that I learned the most and now that I'm
+ 
+
+00:11:07.920 --> 00:11:09.829 align:start position:0%
+that I learned the most and now that I'm
+a<00:11:08.120><c> dad</c><00:11:08.399><c> I</c><00:11:08.560><c> really</c><00:11:08.720><c> want</c><00:11:08.920><c> my</c><00:11:09.120><c> kids</c><00:11:09.360><c> to</c><00:11:09.519><c> have</c><00:11:09.680><c> the</c>
+
+00:11:09.829 --> 00:11:09.839 align:start position:0%
+a dad I really want my kids to have the
+ 
+
+00:11:09.839 --> 00:11:12.470 align:start position:0%
+a dad I really want my kids to have the
+same<00:11:10.120><c> kind</c><00:11:10.279><c> of</c><00:11:10.760><c> experiences</c><00:11:11.760><c> kiwo</c><00:11:12.320><c> really</c>
+
+00:11:12.470 --> 00:11:12.480 align:start position:0%
+same kind of experiences kiwo really
+ 
+
+00:11:12.480 --> 00:11:14.550 align:start position:0%
+same kind of experiences kiwo really
+does<00:11:12.639><c> an</c><00:11:12.800><c> amazing</c><00:11:13.320><c> job</c><00:11:13.560><c> boxing</c><00:11:13.959><c> up</c><00:11:14.120><c> start</c><00:11:14.399><c> to</c>
+
+00:11:14.550 --> 00:11:14.560 align:start position:0%
+does an amazing job boxing up start to
+ 
+
+00:11:14.560 --> 00:11:17.030 align:start position:0%
+does an amazing job boxing up start to
+finish<00:11:14.959><c> projects</c><00:11:15.519><c> like</c><00:11:15.760><c> this</c><00:11:16.600><c> my</c><00:11:16.760><c> daughter</c>
+
+00:11:17.030 --> 00:11:17.040 align:start position:0%
+finish projects like this my daughter
+ 
+
+00:11:17.040 --> 00:11:18.990 align:start position:0%
+finish projects like this my daughter
+just<00:11:17.160><c> got</c><00:11:17.360><c> the</c><00:11:17.519><c> panda</c><00:11:17.920><c> crate</c><00:11:18.160><c> for</c><00:11:18.360><c> fine</c><00:11:18.639><c> motor</c>
+
+00:11:18.990 --> 00:11:19.000 align:start position:0%
+just got the panda crate for fine motor
+ 
+
+00:11:19.000 --> 00:11:21.670 align:start position:0%
+just got the panda crate for fine motor
+skills<00:11:19.920><c> it</c><00:11:20.079><c> includes</c><00:11:20.519><c> these</c><00:11:20.760><c> special</c><00:11:21.120><c> crayons</c>
+
+00:11:21.670 --> 00:11:21.680 align:start position:0%
+skills it includes these special crayons
+ 
+
+00:11:21.680 --> 00:11:23.069 align:start position:0%
+skills it includes these special crayons
+specifically<00:11:22.120><c> designed</c><00:11:22.440><c> to</c><00:11:22.519><c> help</c><00:11:22.680><c> her</c><00:11:22.839><c> learn</c>
+
+00:11:23.069 --> 00:11:23.079 align:start position:0%
+specifically designed to help her learn
+ 
+
+00:11:23.079 --> 00:11:25.230 align:start position:0%
+specifically designed to help her learn
+different<00:11:23.440><c> ways</c><00:11:23.639><c> of</c><00:11:23.880><c> grasping</c><00:11:24.839><c> you</c><00:11:24.920><c> can</c><00:11:25.040><c> see</c>
+
+00:11:25.230 --> 00:11:25.240 align:start position:0%
+different ways of grasping you can see
+ 
+
+00:11:25.240 --> 00:11:26.670 align:start position:0%
+different ways of grasping you can see
+her<00:11:25.440><c> here</c><00:11:25.720><c> insisting</c><00:11:26.160><c> that</c><00:11:26.279><c> she</c><00:11:26.399><c> gets</c><00:11:26.560><c> to</c>
+
+00:11:26.670 --> 00:11:26.680 align:start position:0%
+her here insisting that she gets to
+ 
+
+00:11:26.680 --> 00:11:28.829 align:start position:0%
+her here insisting that she gets to
+bring<00:11:26.880><c> them</c><00:11:27.040><c> in</c><00:11:27.160><c> the</c><00:11:27.320><c> car</c><00:11:27.600><c> with</c><00:11:27.720><c> us</c><00:11:28.600><c> huge</c>
+
+00:11:28.829 --> 00:11:28.839 align:start position:0%
+bring them in the car with us huge
+ 
+
+00:11:28.839 --> 00:11:31.629 align:start position:0%
+bring them in the car with us huge
+thanks<00:11:29.040><c> to</c><00:11:29.360><c> kiwo</c><00:11:29.800><c> for</c><00:11:30.000><c> sponsoring</c><00:11:30.519><c> this</c><00:11:30.760><c> video</c>
+
+00:11:31.629 --> 00:11:31.639 align:start position:0%
+thanks to kiwo for sponsoring this video
+ 
+
+00:11:31.639 --> 00:11:33.910 align:start position:0%
+thanks to kiwo for sponsoring this video
+use<00:11:31.880><c> the</c><00:11:32.000><c> discount</c><00:11:32.360><c> code</c><00:11:32.560><c> Welch</c><00:11:32.880><c> labs</c><00:11:33.200><c> for</c><00:11:33.360><c> 50%</c>
+
+00:11:33.910 --> 00:11:33.920 align:start position:0%
+use the discount code Welch labs for 50%
+ 
+
+00:11:33.920 --> 00:11:36.310 align:start position:0%
+use the discount code Welch labs for 50%
+off<00:11:34.079><c> your</c><00:11:34.279><c> first</c><00:11:34.560><c> month</c><00:11:34.800><c> of</c><00:11:34.920><c> a</c><00:11:35.320><c> subscription</c>
+
+00:11:36.310 --> 00:11:36.320 align:start position:0%
+off your first month of a subscription
+ 
+
+00:11:36.320 --> 00:11:38.910 align:start position:0%
+off your first month of a subscription
+now<00:11:36.800><c> back</c><00:11:36.959><c> to</c><00:11:37.320><c> alexnet</c><00:11:38.320><c> there's</c><00:11:38.519><c> some</c><00:11:38.680><c> really</c>
+
+00:11:38.910 --> 00:11:38.920 align:start position:0%
+now back to alexnet there's some really
+ 
+
+00:11:38.920 --> 00:11:40.790 align:start position:0%
+now back to alexnet there's some really
+amazing<00:11:39.320><c> work</c><00:11:39.600><c> that</c><00:11:39.760><c> combines</c><00:11:40.160><c> the</c><00:11:40.320><c> synthetic</c>
+
+00:11:40.790 --> 00:11:40.800 align:start position:0%
+amazing work that combines the synthetic
+ 
+
+00:11:40.800 --> 00:11:42.629 align:start position:0%
+amazing work that combines the synthetic
+images<00:11:41.200><c> that</c><00:11:41.440><c> maximize</c><00:11:41.880><c> a</c><00:11:42.000><c> given</c><00:11:42.200><c> set</c><00:11:42.360><c> of</c>
+
+00:11:42.629 --> 00:11:42.639 align:start position:0%
+images that maximize a given set of
+ 
+
+00:11:42.639 --> 00:11:44.590 align:start position:0%
+images that maximize a given set of
+activations<00:11:43.639><c> with</c><00:11:43.760><c> a</c><00:11:43.920><c> two-dimensional</c>
+
+00:11:44.590 --> 00:11:44.600 align:start position:0%
+activations with a two-dimensional
+ 
+
+00:11:44.600 --> 00:11:46.389 align:start position:0%
+activations with a two-dimensional
+projection<00:11:45.000><c> or</c><00:11:45.320><c> flattening</c><00:11:45.839><c> out</c><00:11:46.079><c> of</c><00:11:46.240><c> the</c>
+
+00:11:46.389 --> 00:11:46.399 align:start position:0%
+projection or flattening out of the
+ 
+
+00:11:46.399 --> 00:11:48.670 align:start position:0%
+projection or flattening out of the
+embedding<00:11:46.959><c> space</c><00:11:47.680><c> to</c><00:11:47.839><c> make</c><00:11:48.040><c> these</c><00:11:48.200><c> incredible</c>
+
+00:11:48.670 --> 00:11:48.680 align:start position:0%
+embedding space to make these incredible
+ 
+
+00:11:48.680 --> 00:11:51.790 align:start position:0%
+embedding space to make these incredible
+visualizations<00:11:49.480><c> called</c><00:11:49.800><c> activation</c><00:11:50.800><c> atlases</c>
+
+00:11:51.790 --> 00:11:51.800 align:start position:0%
+visualizations called activation atlases
+ 
+
+00:11:51.800 --> 00:11:53.470 align:start position:0%
+visualizations called activation atlases
+Neighbors<00:11:52.200><c> on</c><00:11:52.360><c> the</c><00:11:52.519><c> activation</c><00:11:52.959><c> Atlas</c><00:11:53.360><c> are</c>
+
+00:11:53.470 --> 00:11:53.480 align:start position:0%
+Neighbors on the activation Atlas are
+ 
+
+00:11:53.480 --> 00:11:55.870 align:start position:0%
+Neighbors on the activation Atlas are
+generally<00:11:53.880><c> close</c><00:11:54.200><c> in</c><00:11:54.360><c> the</c><00:11:54.480><c> embedding</c><00:11:55.079><c> space</c>
+
+00:11:55.870 --> 00:11:55.880 align:start position:0%
+generally close in the embedding space
+ 
+
+00:11:55.880 --> 00:11:57.990 align:start position:0%
+generally close in the embedding space
+and<00:11:56.000><c> show</c><00:11:56.320><c> similar</c><00:11:56.800><c> Concepts</c><00:11:57.399><c> the</c><00:11:57.519><c> model</c><00:11:57.839><c> has</c>
+
+00:11:57.990 --> 00:11:58.000 align:start position:0%
+and show similar Concepts the model has
+ 
+
+00:11:58.000 --> 00:12:00.269 align:start position:0%
+and show similar Concepts the model has
+learned<00:11:58.920><c> we're</c><00:11:59.279><c> getting</c><00:11:59.480><c> a</c><00:11:59.600><c> peak</c><00:11:59.880><c> into</c><00:12:00.120><c> how</c>
+
+00:12:00.269 --> 00:12:00.279 align:start position:0%
+learned we're getting a peak into how
+ 
+
+00:12:00.279 --> 00:12:02.550 align:start position:0%
+learned we're getting a peak into how
+deep<00:12:00.480><c> neural</c><00:12:00.800><c> networks</c><00:12:01.360><c> organize</c><00:12:01.959><c> the</c><00:12:02.120><c> visual</c>
+
+00:12:02.550 --> 00:12:02.560 align:start position:0%
+deep neural networks organize the visual
+ 
+
+00:12:02.560 --> 00:12:04.949 align:start position:0%
+deep neural networks organize the visual
+world<00:12:03.519><c> looking</c><00:12:03.760><c> at</c><00:12:03.920><c> the</c><00:12:04.040><c> synthetic</c><00:12:04.519><c> images</c>
+
+00:12:04.949 --> 00:12:04.959 align:start position:0%
+world looking at the synthetic images
+ 
+
+00:12:04.959 --> 00:12:06.590 align:start position:0%
+world looking at the synthetic images
+that<00:12:05.120><c> most</c><00:12:05.480><c> activate</c><00:12:05.959><c> neighborhoods</c><00:12:06.440><c> of</c>
+
+00:12:06.590 --> 00:12:06.600 align:start position:0%
+that most activate neighborhoods of
+ 
+
+00:12:06.600 --> 00:12:08.910 align:start position:0%
+that most activate neighborhoods of
+neurons<00:12:07.519><c> we</c><00:12:07.639><c> can</c><00:12:07.839><c> visually</c><00:12:08.360><c> walk</c><00:12:08.600><c> through</c><00:12:08.800><c> the</c>
+
+00:12:08.910 --> 00:12:08.920 align:start position:0%
+neurons we can visually walk through the
+ 
+
+00:12:08.920 --> 00:12:11.030 align:start position:0%
+neurons we can visually walk through the
+embedding<00:12:09.360><c> space</c><00:12:09.600><c> of</c><00:12:09.720><c> the</c><00:12:09.920><c> model</c><00:12:10.560><c> seeing</c><00:12:10.880><c> it</c>
+
+00:12:11.030 --> 00:12:11.040 align:start position:0%
+embedding space of the model seeing it
+ 
+
+00:12:11.040 --> 00:12:12.829 align:start position:0%
+embedding space of the model seeing it
+Mak<00:12:11.240><c> smooth</c><00:12:11.600><c> visual</c><00:12:12.000><c> transitions</c><00:12:12.600><c> from</c>
+
+00:12:12.829 --> 00:12:12.839 align:start position:0%
+Mak smooth visual transitions from
+ 
+
+00:12:12.839 --> 00:12:15.189 align:start position:0%
+Mak smooth visual transitions from
+Concepts<00:12:13.360><c> like</c><00:12:13.560><c> zebras</c><00:12:14.120><c> to</c><00:12:14.360><c> Tigers</c><00:12:14.920><c> to</c>
+
+00:12:15.189 --> 00:12:15.199 align:start position:0%
+Concepts like zebras to Tigers to
+ 
+
+00:12:15.199 --> 00:12:17.750 align:start position:0%
+Concepts like zebras to Tigers to
+leopards<00:12:15.639><c> to</c><00:12:16.000><c> rabbits</c><00:12:17.000><c> moving</c><00:12:17.240><c> to</c><00:12:17.399><c> the</c><00:12:17.480><c> middle</c>
+
+00:12:17.750 --> 00:12:17.760 align:start position:0%
+leopards to rabbits moving to the middle
+ 
+
+00:12:17.760 --> 00:12:19.629 align:start position:0%
+leopards to rabbits moving to the middle
+layers<00:12:18.079><c> of</c><00:12:18.240><c> the</c><00:12:18.360><c> model</c><00:12:18.880><c> we</c><00:12:19.000><c> can</c><00:12:19.120><c> see</c><00:12:19.399><c> less</c>
+
+00:12:19.629 --> 00:12:19.639 align:start position:0%
+layers of the model we can see less
+ 
+
+00:12:19.639 --> 00:12:21.509 align:start position:0%
+layers of the model we can see less
+fully<00:12:19.959><c> formed</c><00:12:20.399><c> but</c><00:12:20.560><c> still</c><00:12:20.800><c> meaningful</c>
+
+00:12:21.509 --> 00:12:21.519 align:start position:0%
+fully formed but still meaningful
+ 
+
+00:12:21.519 --> 00:12:23.870 align:start position:0%
+fully formed but still meaningful
+Concepts<00:12:22.519><c> moving</c><00:12:22.800><c> along</c><00:12:23.199><c> this</c><00:12:23.519><c> path</c>
+
+00:12:23.870 --> 00:12:23.880 align:start position:0%
+Concepts moving along this path
+ 
+
+00:12:23.880 --> 00:12:25.790 align:start position:0%
+Concepts moving along this path
+amazingly<00:12:24.440><c> correlates</c><00:12:24.920><c> with</c><00:12:25.040><c> the</c><00:12:25.199><c> number</c><00:12:25.560><c> and</c>
+
+00:12:25.790 --> 00:12:25.800 align:start position:0%
+amazingly correlates with the number and
+ 
+
+00:12:25.800 --> 00:12:28.670 align:start position:0%
+amazingly correlates with the number and
+size<00:12:26.000><c> of</c><00:12:26.160><c> pieces</c><00:12:26.440><c> of</c><00:12:26.639><c> fruit</c><00:12:27.000><c> in</c><00:12:27.120><c> an</c><00:12:27.600><c> image</c><00:12:28.600><c> the</c>
+
+00:12:28.670 --> 00:12:28.680 align:start position:0%
+size of pieces of fruit in an image the
+ 
+
+00:12:28.680 --> 00:12:30.829 align:start position:0%
+size of pieces of fruit in an image the
+same<00:12:28.880><c> princip</c><00:12:29.440><c> applies</c><00:12:29.760><c> in</c><00:12:29.959><c> large</c><00:12:30.279><c> language</c>
+
+00:12:30.829 --> 00:12:30.839 align:start position:0%
+same princip applies in large language
+ 
+
+00:12:30.839 --> 00:12:33.110 align:start position:0%
+same princip applies in large language
+models<00:12:31.839><c> words</c><00:12:32.120><c> and</c><00:12:32.279><c> word</c><00:12:32.519><c> fragments</c><00:12:32.959><c> are</c>
+
+00:12:33.110 --> 00:12:33.120 align:start position:0%
+models words and word fragments are
+ 
+
+00:12:33.120 --> 00:12:35.750 align:start position:0%
+models words and word fragments are
+mapped<00:12:33.399><c> to</c><00:12:33.600><c> vectors</c><00:12:33.920><c> in</c><00:12:34.040><c> an</c><00:12:34.199><c> embedding</c><00:12:34.760><c> space</c>
+
+00:12:35.750 --> 00:12:35.760 align:start position:0%
+mapped to vectors in an embedding space
+ 
+
+00:12:35.760 --> 00:12:37.230 align:start position:0%
+mapped to vectors in an embedding space
+where<00:12:35.920><c> words</c><00:12:36.199><c> with</c><00:12:36.360><c> similar</c><00:12:36.639><c> meanings</c><00:12:36.959><c> are</c>
+
+00:12:37.230 --> 00:12:37.240 align:start position:0%
+where words with similar meanings are
+ 
+
+00:12:37.240 --> 00:12:39.230 align:start position:0%
+where words with similar meanings are
+close<00:12:37.519><c> to</c><00:12:37.720><c> each</c><00:12:37.880><c> other</c><00:12:38.560><c> and</c><00:12:38.680><c> the</c><00:12:38.839><c> directions</c>
+
+00:12:39.230 --> 00:12:39.240 align:start position:0%
+close to each other and the directions
+ 
+
+00:12:39.240 --> 00:12:41.030 align:start position:0%
+close to each other and the directions
+in<00:12:39.399><c> the</c><00:12:39.519><c> embedding</c><00:12:40.040><c> space</c><00:12:40.320><c> are</c><00:12:40.720><c> sometimes</c>
+
+00:12:41.030 --> 00:12:41.040 align:start position:0%
+in the embedding space are sometimes
+ 
+
+00:12:41.040 --> 00:12:43.150 align:start position:0%
+in the embedding space are sometimes
+semantically<00:12:41.800><c> meaningful</c><00:12:42.800><c> there's</c><00:12:43.000><c> some</c>
+
+00:12:43.150 --> 00:12:43.160 align:start position:0%
+semantically meaningful there's some
+ 
+
+00:12:43.160 --> 00:12:44.710 align:start position:0%
+semantically meaningful there's some
+incredible<00:12:43.760><c> very</c><00:12:44.000><c> recent</c><00:12:44.320><c> work</c><00:12:44.519><c> from</c><00:12:44.639><c> the</c>
+
+00:12:44.710 --> 00:12:44.720 align:start position:0%
+incredible very recent work from the
+ 
+
+00:12:44.720 --> 00:12:46.990 align:start position:0%
+incredible very recent work from the
+team<00:12:44.959><c> at</c><00:12:45.160><c> anthropic</c><00:12:46.040><c> that</c><00:12:46.160><c> shows</c><00:12:46.440><c> how</c><00:12:46.600><c> sets</c><00:12:46.800><c> of</c>
+
+00:12:46.990 --> 00:12:47.000 align:start position:0%
+team at anthropic that shows how sets of
+ 
+
+00:12:47.000 --> 00:12:49.150 align:start position:0%
+team at anthropic that shows how sets of
+activations<00:12:47.600><c> can</c><00:12:47.720><c> be</c><00:12:47.839><c> mapped</c><00:12:48.120><c> to</c><00:12:48.360><c> Concepts</c><00:12:48.800><c> in</c>
+
+00:12:49.150 --> 00:12:49.160 align:start position:0%
+activations can be mapped to Concepts in
+ 
+
+00:12:49.160 --> 00:12:51.110 align:start position:0%
+activations can be mapped to Concepts in
+language<00:12:50.160><c> these</c><00:12:50.320><c> results</c><00:12:50.639><c> can</c><00:12:50.760><c> help</c><00:12:50.959><c> us</c>
+
+00:12:51.110 --> 00:12:51.120 align:start position:0%
+language these results can help us
+ 
+
+00:12:51.120 --> 00:12:53.710 align:start position:0%
+language these results can help us
+better<00:12:51.680><c> understand</c><00:12:51.920><c> how</c><00:12:52.079><c> llms</c><00:12:52.760><c> work</c><00:12:53.480><c> and</c><00:12:53.600><c> can</c>
+
+00:12:53.710 --> 00:12:53.720 align:start position:0%
+better understand how llms work and can
+ 
+
+00:12:53.720 --> 00:12:56.550 align:start position:0%
+better understand how llms work and can
+be<00:12:53.839><c> used</c><00:12:54.079><c> to</c><00:12:54.360><c> modify</c><00:12:54.839><c> Model</c><00:12:55.320><c> Behavior</c><00:12:56.320><c> after</c>
+
+00:12:56.550 --> 00:12:56.560 align:start position:0%
+be used to modify Model Behavior after
+ 
+
+00:12:56.560 --> 00:12:58.430 align:start position:0%
+be used to modify Model Behavior after
+clamping<00:12:56.920><c> a</c><00:12:57.040><c> set</c><00:12:57.199><c> of</c><00:12:57.360><c> activations</c><00:12:58.279><c> that</c>
+
+00:12:58.430 --> 00:12:58.440 align:start position:0%
+clamping a set of activations that
+ 
+
+00:12:58.440 --> 00:13:00.310 align:start position:0%
+clamping a set of activations that
+correspond<00:12:58.920><c> to</c><00:12:59.199><c> the</c><00:12:59.320><c> concept</c><00:12:59.720><c> Golden</c><00:13:00.079><c> Gate</c>
+
+00:13:00.310 --> 00:13:00.320 align:start position:0%
+correspond to the concept Golden Gate
+ 
+
+00:13:00.320 --> 00:13:03.150 align:start position:0%
+correspond to the concept Golden Gate
+Bridge<00:13:00.680><c> to</c><00:13:00.839><c> a</c><00:13:01.040><c> high</c><00:13:01.360><c> value</c><00:13:02.279><c> the</c><00:13:02.440><c> llm</c><00:13:02.880><c> the</c><00:13:03.000><c> team</c>
+
+00:13:03.150 --> 00:13:03.160 align:start position:0%
+Bridge to a high value the llm the team
+ 
+
+00:13:03.160 --> 00:13:05.150 align:start position:0%
+Bridge to a high value the llm the team
+was<00:13:03.399><c> experimenting</c><00:13:04.000><c> with</c><00:13:04.199><c> began</c><00:13:04.440><c> to</c><00:13:04.639><c> identify</c>
+
+00:13:05.150 --> 00:13:05.160 align:start position:0%
+was experimenting with began to identify
+ 
+
+00:13:05.160 --> 00:13:08.509 align:start position:0%
+was experimenting with began to identify
+itself<00:13:05.800><c> as</c><00:13:05.959><c> the</c><00:13:06.079><c> Golden</c><00:13:06.480><c> Gate</c><00:13:07.120><c> Bridge</c><00:13:08.120><c> Alex</c>
+
+00:13:08.509 --> 00:13:08.519 align:start position:0%
+itself as the Golden Gate Bridge Alex
+ 
+
+00:13:08.519 --> 00:13:10.750 align:start position:0%
+itself as the Golden Gate Bridge Alex
+net<00:13:08.760><c> won</c><00:13:09.079><c> the</c><00:13:09.240><c> imag</c><00:13:09.600><c> net</c><00:13:09.800><c> large</c><00:13:10.120><c> scale</c><00:13:10.440><c> visual</c>
+
+00:13:10.750 --> 00:13:10.760 align:start position:0%
+net won the imag net large scale visual
+ 
+
+00:13:10.760 --> 00:13:12.750 align:start position:0%
+net won the imag net large scale visual
+recognition<00:13:11.279><c> challenge</c><00:13:11.720><c> by</c><00:13:11.880><c> a</c><00:13:12.120><c> wide</c><00:13:12.399><c> margin</c>
+
+00:13:12.750 --> 00:13:12.760 align:start position:0%
+recognition challenge by a wide margin
+ 
+
+00:13:12.760 --> 00:13:15.750 align:start position:0%
+recognition challenge by a wide margin
+in<00:13:13.320><c> 2012</c><00:13:14.320><c> the</c><00:13:14.480><c> third</c><00:13:14.720><c> year</c><00:13:14.959><c> the</c><00:13:15.199><c> challenge</c><00:13:15.560><c> was</c>
+
+00:13:15.750 --> 00:13:15.760 align:start position:0%
+in 2012 the third year the challenge was
+ 
+
+00:13:15.760 --> 00:13:18.670 align:start position:0%
+in 2012 the third year the challenge was
+run<00:13:16.720><c> in</c><00:13:16.959><c> Prior</c><00:13:17.360><c> years</c><00:13:17.959><c> the</c><00:13:18.040><c> winning</c><00:13:18.360><c> teams</c>
+
+00:13:18.670 --> 00:13:18.680 align:start position:0%
+run in Prior years the winning teams
+ 
+
+00:13:18.680 --> 00:13:20.590 align:start position:0%
+run in Prior years the winning teams
+used<00:13:19.000><c> approaches</c><00:13:19.399><c> that</c><00:13:19.560><c> under</c><00:13:19.760><c> the</c><00:13:19.920><c> hood</c><00:13:20.199><c> look</c>
+
+00:13:20.590 --> 00:13:20.600 align:start position:0%
+used approaches that under the hood look
+ 
+
+00:13:20.600 --> 00:13:21.990 align:start position:0%
+used approaches that under the hood look
+much<00:13:20.800><c> more</c><00:13:21.040><c> like</c><00:13:21.199><c> what</c><00:13:21.279><c> you</c><00:13:21.399><c> might</c><00:13:21.600><c> expect</c><00:13:21.839><c> to</c>
+
+00:13:21.990 --> 00:13:22.000 align:start position:0%
+much more like what you might expect to
+ 
+
+00:13:22.000 --> 00:13:25.150 align:start position:0%
+much more like what you might expect to
+find<00:13:22.279><c> in</c><00:13:22.440><c> an</c><00:13:22.639><c> intelligent</c><00:13:23.360><c> system</c><00:13:24.240><c> the</c><00:13:24.399><c> 2011</c>
+
+00:13:25.150 --> 00:13:25.160 align:start position:0%
+find in an intelligent system the 2011
+ 
+
+00:13:25.160 --> 00:13:27.310 align:start position:0%
+find in an intelligent system the 2011
+winner<00:13:25.480><c> used</c><00:13:25.760><c> a</c><00:13:26.040><c> complex</c><00:13:26.519><c> set</c><00:13:26.720><c> of</c><00:13:26.959><c> very</c>
+
+00:13:27.310 --> 00:13:27.320 align:start position:0%
+winner used a complex set of very
+ 
+
+00:13:27.320 --> 00:13:29.269 align:start position:0%
+winner used a complex set of very
+different<00:13:27.760><c> algorithms</c><00:13:28.760><c> starting</c><00:13:29.120><c> starting</c>
+
+00:13:29.269 --> 00:13:29.279 align:start position:0%
+different algorithms starting starting
+ 
+
+00:13:29.279 --> 00:13:31.110 align:start position:0%
+different algorithms starting starting
+with<00:13:29.360><c> an</c><00:13:29.440><c> algorithm</c><00:13:29.880><c> called</c><00:13:30.160><c> sift</c><00:13:30.839><c> which</c><00:13:30.959><c> is</c>
+
+00:13:31.110 --> 00:13:31.120 align:start position:0%
+with an algorithm called sift which is
+ 
+
+00:13:31.120 --> 00:13:33.189 align:start position:0%
+with an algorithm called sift which is
+composed<00:13:31.519><c> of</c><00:13:31.760><c> specialized</c><00:13:32.360><c> image</c><00:13:32.680><c> analysis</c>
+
+00:13:33.189 --> 00:13:33.199 align:start position:0%
+composed of specialized image analysis
+ 
+
+00:13:33.199 --> 00:13:35.430 align:start position:0%
+composed of specialized image analysis
+techniques<00:13:34.160><c> developed</c><00:13:34.600><c> by</c><00:13:34.760><c> experts</c><00:13:35.199><c> over</c>
+
+00:13:35.430 --> 00:13:35.440 align:start position:0%
+techniques developed by experts over
+ 
+
+00:13:35.440 --> 00:13:37.949 align:start position:0%
+techniques developed by experts over
+many<00:13:35.680><c> years</c><00:13:35.920><c> of</c><00:13:36.199><c> research</c><00:13:37.199><c> Alex</c><00:13:37.560><c> net</c><00:13:37.720><c> in</c>
+
+00:13:37.949 --> 00:13:37.959 align:start position:0%
+many years of research Alex net in
+ 
+
+00:13:37.959 --> 00:13:39.990 align:start position:0%
+many years of research Alex net in
+contrast<00:13:38.480><c> is</c><00:13:38.600><c> an</c><00:13:38.760><c> implementation</c><00:13:39.360><c> of</c><00:13:39.480><c> a</c><00:13:39.720><c> much</c>
+
+00:13:39.990 --> 00:13:40.000 align:start position:0%
+contrast is an implementation of a much
+ 
+
+00:13:40.000 --> 00:13:42.990 align:start position:0%
+contrast is an implementation of a much
+older<00:13:40.519><c> AI</c><00:13:41.000><c> idea</c><00:13:41.959><c> an</c><00:13:42.120><c> artificial</c><00:13:42.560><c> neural</c>
+
+00:13:42.990 --> 00:13:43.000 align:start position:0%
+older AI idea an artificial neural
+ 
+
+00:13:43.000 --> 00:13:44.790 align:start position:0%
+older AI idea an artificial neural
+network<00:13:43.920><c> where</c><00:13:44.079><c> the</c><00:13:44.199><c> behavior</c><00:13:44.600><c> of</c><00:13:44.680><c> the</c>
+
+00:13:44.790 --> 00:13:44.800 align:start position:0%
+network where the behavior of the
+ 
+
+00:13:44.800 --> 00:13:46.829 align:start position:0%
+network where the behavior of the
+algorithm<00:13:45.320><c> is</c><00:13:45.440><c> almost</c><00:13:45.760><c> entirely</c><00:13:46.399><c> learned</c>
+
+00:13:46.829 --> 00:13:46.839 align:start position:0%
+algorithm is almost entirely learned
+ 
+
+00:13:46.839 --> 00:13:49.470 align:start position:0%
+algorithm is almost entirely learned
+from<00:13:47.120><c> data</c><00:13:48.120><c> the</c><00:13:48.240><c> dot</c><00:13:48.560><c> product</c><00:13:48.920><c> operation</c>
+
+00:13:49.470 --> 00:13:49.480 align:start position:0%
+from data the dot product operation
+ 
+
+00:13:49.480 --> 00:13:51.269 align:start position:0%
+from data the dot product operation
+between<00:13:49.800><c> the</c><00:13:50.000><c> data</c><00:13:50.320><c> and</c><00:13:50.440><c> a</c><00:13:50.560><c> set</c><00:13:50.759><c> of</c><00:13:50.920><c> Weights</c>
+
+00:13:51.269 --> 00:13:51.279 align:start position:0%
+between the data and a set of Weights
+ 
+
+00:13:51.279 --> 00:13:53.069 align:start position:0%
+between the data and a set of Weights
+was<00:13:51.440><c> originally</c><00:13:51.880><c> proposed</c><00:13:52.240><c> by</c><00:13:52.360><c> molic</c><00:13:52.800><c> and</c>
+
+00:13:53.069 --> 00:13:53.079 align:start position:0%
+was originally proposed by molic and
+ 
+
+00:13:53.079 --> 00:13:55.710 align:start position:0%
+was originally proposed by molic and
+pits<00:13:53.279><c> in</c><00:13:53.360><c> the</c><00:13:53.959><c> 1940s</c><00:13:54.959><c> as</c><00:13:55.079><c> a</c><00:13:55.199><c> dramatically</c>
+
+00:13:55.710 --> 00:13:55.720 align:start position:0%
+pits in the 1940s as a dramatically
+ 
+
+00:13:55.720 --> 00:13:57.670 align:start position:0%
+pits in the 1940s as a dramatically
+oversimplified<00:13:56.519><c> model</c><00:13:56.839><c> of</c><00:13:56.959><c> the</c><00:13:57.079><c> neurons</c><00:13:57.560><c> in</c>
+
+00:13:57.670 --> 00:13:57.680 align:start position:0%
+oversimplified model of the neurons in
+ 
+
+00:13:57.680 --> 00:14:00.069 align:start position:0%
+oversimplified model of the neurons in
+our<00:13:57.880><c> brain</c><00:13:58.839><c> in</c><00:13:59.160><c> the</c><00:13:59.279><c> second</c><00:13:59.560><c> half</c><00:13:59.759><c> of</c><00:13:59.880><c> each</c>
+
+00:14:00.069 --> 00:14:00.079 align:start position:0%
+our brain in the second half of each
+ 
+
+00:14:00.079 --> 00:14:02.670 align:start position:0%
+our brain in the second half of each
+Transformer<00:14:00.600><c> Block</c><00:14:00.839><c> in</c><00:14:00.959><c> chat</c><00:14:01.240><c> GPT</c><00:14:02.199><c> and</c><00:14:02.360><c> at</c><00:14:02.519><c> the</c>
+
+00:14:02.670 --> 00:14:02.680 align:start position:0%
+Transformer Block in chat GPT and at the
+ 
+
+00:14:02.680 --> 00:14:05.749 align:start position:0%
+Transformer Block in chat GPT and at the
+end<00:14:02.880><c> of</c><00:14:03.040><c> alexnet</c><00:14:03.959><c> you'll</c><00:14:04.160><c> find</c><00:14:04.320><c> a</c><00:14:04.480><c> multi-layer</c>
+
+00:14:05.749 --> 00:14:05.759 align:start position:0%
+end of alexnet you'll find a multi-layer
+ 
+
+00:14:05.759 --> 00:14:08.030 align:start position:0%
+end of alexnet you'll find a multi-layer
+perceptron<00:14:06.759><c> the</c><00:14:06.920><c> perceptron</c><00:14:07.440><c> is</c><00:14:07.519><c> a</c><00:14:07.639><c> learning</c>
+
+00:14:08.030 --> 00:14:08.040 align:start position:0%
+perceptron the perceptron is a learning
+ 
+
+00:14:08.040 --> 00:14:10.230 align:start position:0%
+perceptron the perceptron is a learning
+algorithm<00:14:08.600><c> and</c><00:14:08.839><c> physical</c><00:14:09.199><c> machine</c><00:14:09.560><c> from</c><00:14:09.680><c> the</c>
+
+00:14:10.230 --> 00:14:10.240 align:start position:0%
+algorithm and physical machine from the
+ 
+
+00:14:10.240 --> 00:14:13.470 align:start position:0%
+algorithm and physical machine from the
+1950s<00:14:11.240><c> that</c><00:14:11.360><c> uses</c><00:14:11.680><c> molic</c><00:14:12.160><c> and</c><00:14:12.320><c> pits</c><00:14:12.600><c> neurons</c>
+
+00:14:13.470 --> 00:14:13.480 align:start position:0%
+1950s that uses molic and pits neurons
+ 
+
+00:14:13.480 --> 00:14:15.110 align:start position:0%
+1950s that uses molic and pits neurons
+and<00:14:13.560><c> can</c><00:14:13.720><c> learn</c><00:14:13.920><c> to</c><00:14:14.079><c> perform</c><00:14:14.440><c> basic</c><00:14:14.720><c> shaped</c>
+
+00:14:15.110 --> 00:14:15.120 align:start position:0%
+and can learn to perform basic shaped
+ 
+
+00:14:15.120 --> 00:14:18.110 align:start position:0%
+and can learn to perform basic shaped
+recognition<00:14:15.920><c> tasks</c><00:14:16.920><c> back</c><00:14:17.040><c> in</c><00:14:17.160><c> the</c><00:14:17.279><c> 1980s</c><00:14:18.000><c> a</c>
+
+00:14:18.110 --> 00:14:18.120 align:start position:0%
+recognition tasks back in the 1980s a
+ 
+
+00:14:18.120 --> 00:14:19.350 align:start position:0%
+recognition tasks back in the 1980s a
+younger<00:14:18.480><c> Jeff</c><00:14:18.720><c> Hinton</c><00:14:19.079><c> and</c><00:14:19.199><c> his</c>
+
+00:14:19.350 --> 00:14:19.360 align:start position:0%
+younger Jeff Hinton and his
+ 
+
+00:14:19.360 --> 00:14:21.430 align:start position:0%
+younger Jeff Hinton and his
+collaborators<00:14:19.920><c> at</c><00:14:20.040><c> Carnegie</c><00:14:20.440><c> melon</c><00:14:21.160><c> showed</c>
+
+00:14:21.430 --> 00:14:21.440 align:start position:0%
+collaborators at Carnegie melon showed
+ 
+
+00:14:21.440 --> 00:14:23.269 align:start position:0%
+collaborators at Carnegie melon showed
+how<00:14:21.560><c> to</c><00:14:21.680><c> train</c><00:14:21.959><c> multiple</c><00:14:22.440><c> layers</c><00:14:22.839><c> of</c><00:14:23.079><c> these</c>
+
+00:14:23.269 --> 00:14:23.279 align:start position:0%
+how to train multiple layers of these
+ 
+
+00:14:23.279 --> 00:14:25.470 align:start position:0%
+how to train multiple layers of these
+perceptrons<00:14:24.279><c> using</c><00:14:24.560><c> a</c><00:14:24.720><c> multivariate</c>
+
+00:14:25.470 --> 00:14:25.480 align:start position:0%
+perceptrons using a multivariate
+ 
+
+00:14:25.480 --> 00:14:27.470 align:start position:0%
+perceptrons using a multivariate
+calculus<00:14:26.000><c> technique</c><00:14:26.440><c> called</c><00:14:26.759><c> back</c>
+
+00:14:27.470 --> 00:14:27.480 align:start position:0%
+calculus technique called back
+ 
+
+00:14:27.480 --> 00:14:29.990 align:start position:0%
+calculus technique called back
+propagation<00:14:28.480><c> these</c><00:14:28.639><c> models</c><00:14:29.240><c> a</c><00:14:29.320><c> couple</c><00:14:29.560><c> layers</c>
+
+00:14:29.990 --> 00:14:30.000 align:start position:0%
+propagation these models a couple layers
+ 
+
+00:14:30.000 --> 00:14:31.870 align:start position:0%
+propagation these models a couple layers
+deep<00:14:30.440><c> and</c><00:14:30.600><c> remarkably</c><00:14:31.320><c> pretty</c><00:14:31.560><c> good</c><00:14:31.720><c> at</c>
+
+00:14:31.870 --> 00:14:31.880 align:start position:0%
+deep and remarkably pretty good at
+ 
+
+00:14:31.880 --> 00:14:35.749 align:start position:0%
+deep and remarkably pretty good at
+driving<00:14:32.639><c> cars</c><00:14:33.639><c> in</c><00:14:33.759><c> the</c><00:14:33.880><c> 1990s</c><00:14:34.639><c> Yan</c><00:14:34.920><c> laon</c><00:14:35.560><c> now</c>
+
+00:14:35.749 --> 00:14:35.759 align:start position:0%
+driving cars in the 1990s Yan laon now
+ 
+
+00:14:35.759 --> 00:14:38.110 align:start position:0%
+driving cars in the 1990s Yan laon now
+Chief<00:14:36.040><c> AI</c><00:14:36.360><c> scientist</c><00:14:36.720><c> at</c><00:14:36.839><c> meta</c><00:14:37.639><c> was</c><00:14:37.759><c> able</c><00:14:38.000><c> to</c>
+
+00:14:38.110 --> 00:14:38.120 align:start position:0%
+Chief AI scientist at meta was able to
+ 
+
+00:14:38.120 --> 00:14:40.030 align:start position:0%
+Chief AI scientist at meta was able to
+train<00:14:38.519><c> five</c><00:14:38.880><c> layer</c><00:14:39.199><c> deep</c><00:14:39.480><c> models</c><00:14:39.839><c> to</c>
+
+00:14:40.030 --> 00:14:40.040 align:start position:0%
+train five layer deep models to
+ 
+
+00:14:40.040 --> 00:14:42.990 align:start position:0%
+train five layer deep models to
+recognize<00:14:40.600><c> handwritten</c><00:14:41.560><c> digits</c><00:14:42.560><c> despite</c><00:14:42.880><c> the</c>
+
+00:14:42.990 --> 00:14:43.000 align:start position:0%
+recognize handwritten digits despite the
+ 
+
+00:14:43.000 --> 00:14:44.629 align:start position:0%
+recognize handwritten digits despite the
+intermittent<00:14:43.639><c> successes</c><00:14:44.120><c> of</c><00:14:44.240><c> artificial</c>
+
+00:14:44.629 --> 00:14:44.639 align:start position:0%
+intermittent successes of artificial
+ 
+
+00:14:44.639 --> 00:14:46.829 align:start position:0%
+intermittent successes of artificial
+neural<00:14:44.920><c> networks</c><00:14:45.320><c> over</c><00:14:45.519><c> the</c><00:14:45.680><c> years</c><00:14:46.680><c> this</c>
+
+00:14:46.829 --> 00:14:46.839 align:start position:0%
+neural networks over the years this
+ 
+
+00:14:46.839 --> 00:14:48.870 align:start position:0%
+neural networks over the years this
+approach<00:14:47.199><c> was</c><00:14:47.399><c> hardly</c><00:14:47.800><c> the</c><00:14:48.000><c> accepted</c><00:14:48.480><c> way</c><00:14:48.680><c> to</c>
+
+00:14:48.870 --> 00:14:48.880 align:start position:0%
+approach was hardly the accepted way to
+ 
+
+00:14:48.880 --> 00:14:51.710 align:start position:0%
+approach was hardly the accepted way to
+do<00:14:49.160><c> AI</c><00:14:50.120><c> right</c><00:14:50.279><c> up</c><00:14:50.440><c> until</c><00:14:50.639><c> the</c><00:14:50.759><c> publication</c><00:14:51.360><c> of</c>
+
+00:14:51.710 --> 00:14:51.720 align:start position:0%
+do AI right up until the publication of
+ 
+
+00:14:51.720 --> 00:14:54.470 align:start position:0%
+do AI right up until the publication of
+alexnet<00:14:52.720><c> if</c><00:14:52.880><c> this</c><00:14:53.240><c> was</c><00:14:53.680><c> obviously</c><00:14:54.120><c> the</c><00:14:54.240><c> way</c><00:14:54.360><c> to</c>
+
+00:14:54.470 --> 00:14:54.480 align:start position:0%
+alexnet if this was obviously the way to
+ 
+
+00:14:54.480 --> 00:14:56.150 align:start position:0%
+alexnet if this was obviously the way to
+build<00:14:54.720><c> intelligence</c><00:14:55.240><c> systems</c><00:14:55.800><c> we</c><00:14:55.920><c> would</c><00:14:56.040><c> have</c>
+
+00:14:56.150 --> 00:14:56.160 align:start position:0%
+build intelligence systems we would have
+ 
+
+00:14:56.160 --> 00:14:58.470 align:start position:0%
+build intelligence systems we would have
+done<00:14:56.320><c> it</c><00:14:56.680><c> decades</c><00:14:57.120><c> earlier</c><00:14:58.120><c> as</c><00:14:58.240><c> Ian</c>
+
+00:14:58.470 --> 00:14:58.480 align:start position:0%
+done it decades earlier as Ian
+ 
+
+00:14:58.480 --> 00:15:00.110 align:start position:0%
+done it decades earlier as Ian
+Goodfellow<00:14:59.040><c> writes</c><00:14:59.240><c> in</c><00:14:59.360><c> his</c><00:14:59.519><c> excellent</c><00:14:59.880><c> deep</c>
+
+00:15:00.110 --> 00:15:00.120 align:start position:0%
+Goodfellow writes in his excellent deep
+ 
+
+00:15:00.120 --> 00:15:02.069 align:start position:0%
+Goodfellow writes in his excellent deep
+learning<00:15:00.480><c> book</c><00:15:01.279><c> at</c><00:15:01.440><c> this</c><00:15:01.600><c> point</c><00:15:01.839><c> deep</c>
+
+00:15:02.069 --> 00:15:02.079 align:start position:0%
+learning book at this point deep
+ 
+
+00:15:02.079 --> 00:15:03.749 align:start position:0%
+learning book at this point deep
+networks<00:15:02.440><c> were</c><00:15:02.600><c> generally</c><00:15:03.000><c> believed</c><00:15:03.360><c> to</c><00:15:03.480><c> be</c>
+
+00:15:03.749 --> 00:15:03.759 align:start position:0%
+networks were generally believed to be
+ 
+
+00:15:03.759 --> 00:15:06.550 align:start position:0%
+networks were generally believed to be
+very<00:15:04.320><c> difficult</c><00:15:04.480><c> to</c><00:15:04.680><c> train</c><00:15:05.560><c> we</c><00:15:05.720><c> now</c><00:15:05.959><c> know</c><00:15:06.399><c> that</c>
+
+00:15:06.550 --> 00:15:06.560 align:start position:0%
+very difficult to train we now know that
+ 
+
+00:15:06.560 --> 00:15:07.910 align:start position:0%
+very difficult to train we now know that
+algorithms<00:15:07.120><c> that</c><00:15:07.199><c> have</c><00:15:07.360><c> existed</c><00:15:07.680><c> since</c><00:15:07.800><c> the</c>
+
+00:15:07.910 --> 00:15:07.920 align:start position:0%
+algorithms that have existed since the
+ 
+
+00:15:07.920 --> 00:15:10.350 align:start position:0%
+algorithms that have existed since the
+1980s<00:15:08.639><c> work</c><00:15:09.040><c> quite</c><00:15:09.360><c> well</c><00:15:09.839><c> but</c><00:15:09.959><c> this</c><00:15:10.079><c> was</c><00:15:10.199><c> not</c>
+
+00:15:10.350 --> 00:15:10.360 align:start position:0%
+1980s work quite well but this was not
+ 
+
+00:15:10.360 --> 00:15:13.629 align:start position:0%
+1980s work quite well but this was not
+apparent<00:15:10.800><c> Circ</c><00:15:11.720><c> 2006</c><00:15:12.720><c> the</c><00:15:12.839><c> issue</c><00:15:13.120><c> is</c><00:15:13.279><c> perhaps</c>
+
+00:15:13.629 --> 00:15:13.639 align:start position:0%
+apparent Circ 2006 the issue is perhaps
+ 
+
+00:15:13.639 --> 00:15:15.269 align:start position:0%
+apparent Circ 2006 the issue is perhaps
+simply<00:15:13.920><c> that</c><00:15:14.079><c> these</c><00:15:14.240><c> algorithms</c><00:15:14.759><c> were</c><00:15:15.000><c> too</c>
+
+00:15:15.269 --> 00:15:15.279 align:start position:0%
+simply that these algorithms were too
+ 
+
+00:15:15.279 --> 00:15:17.150 align:start position:0%
+simply that these algorithms were too
+computationally<00:15:16.040><c> costly</c><00:15:16.440><c> to</c><00:15:16.639><c> allow</c><00:15:16.920><c> much</c>
+
+00:15:17.150 --> 00:15:17.160 align:start position:0%
+computationally costly to allow much
+ 
+
+00:15:17.160 --> 00:15:18.790 align:start position:0%
+computationally costly to allow much
+experimentation<00:15:17.959><c> with</c><00:15:18.079><c> the</c><00:15:18.279><c> hardware</c>
+
+00:15:18.790 --> 00:15:18.800 align:start position:0%
+experimentation with the hardware
+ 
+
+00:15:18.800 --> 00:15:21.430 align:start position:0%
+experimentation with the hardware
+available<00:15:19.199><c> at</c><00:15:19.360><c> the</c><00:15:19.720><c> time</c><00:15:20.720><c> the</c><00:15:20.880><c> key</c><00:15:21.120><c> difference</c>
+
+00:15:21.430 --> 00:15:21.440 align:start position:0%
+available at the time the key difference
+ 
+
+00:15:21.440 --> 00:15:24.030 align:start position:0%
+available at the time the key difference
+in<00:15:21.600><c> 2012</c><00:15:22.399><c> was</c><00:15:22.560><c> simply</c><00:15:23.040><c> scale</c><00:15:23.320><c> of</c><00:15:23.519><c> data</c><00:15:23.880><c> and</c>
+
+00:15:24.030 --> 00:15:24.040 align:start position:0%
+in 2012 was simply scale of data and
+ 
+
+00:15:24.040 --> 00:15:27.189 align:start position:0%
+in 2012 was simply scale of data and
+scale<00:15:24.360><c> of</c><00:15:24.839><c> compute</c><00:15:25.839><c> the</c><00:15:26.000><c> imag</c><00:15:26.320><c> net</c><00:15:26.519><c> data</c><00:15:26.839><c> set</c>
+
+00:15:27.189 --> 00:15:27.199 align:start position:0%
+scale of compute the imag net data set
+ 
+
+00:15:27.199 --> 00:15:28.790 align:start position:0%
+scale of compute the imag net data set
+was<00:15:27.360><c> the</c><00:15:27.519><c> largest</c><00:15:27.839><c> labeled</c><00:15:28.240><c> data</c><00:15:28.440><c> set</c><00:15:28.560><c> of</c><00:15:28.639><c> its</c>
+
+00:15:28.790 --> 00:15:28.800 align:start position:0%
+was the largest labeled data set of its
+ 
+
+00:15:28.800 --> 00:15:31.949 align:start position:0%
+was the largest labeled data set of its
+kind<00:15:29.040><c> kind</c><00:15:29.319><c> to</c><00:15:29.560><c> date</c><00:15:30.279><c> with</c><00:15:30.440><c> over</c><00:15:30.720><c> 1.3</c><00:15:31.480><c> million</c>
+
+00:15:31.949 --> 00:15:31.959 align:start position:0%
+kind kind to date with over 1.3 million
+ 
+
+00:15:31.959 --> 00:15:35.629 align:start position:0%
+kind kind to date with over 1.3 million
+images<00:15:32.959><c> and</c><00:15:33.120><c> thanks</c><00:15:33.319><c> to</c><00:15:33.480><c> Nvidia</c><00:15:33.920><c> gpus</c><00:15:34.759><c> in</c><00:15:34.920><c> 2012</c>
+
+00:15:35.629 --> 00:15:35.639 align:start position:0%
+images and thanks to Nvidia gpus in 2012
+ 
+
+00:15:35.639 --> 00:15:37.350 align:start position:0%
+images and thanks to Nvidia gpus in 2012
+hinton's<00:15:36.079><c> team</c><00:15:36.319><c> had</c><00:15:36.519><c> access</c><00:15:36.759><c> to</c><00:15:36.959><c> roughly</c>
+
+00:15:37.350 --> 00:15:37.360 align:start position:0%
+hinton's team had access to roughly
+ 
+
+00:15:37.360 --> 00:15:39.949 align:start position:0%
+hinton's team had access to roughly
+10,000<00:15:38.160><c> times</c><00:15:38.399><c> more</c><00:15:38.639><c> compute</c><00:15:39.079><c> power</c><00:15:39.600><c> than</c><00:15:39.759><c> Yan</c>
+
+00:15:39.949 --> 00:15:39.959 align:start position:0%
+10,000 times more compute power than Yan
+ 
+
+00:15:39.959 --> 00:15:43.590 align:start position:0%
+10,000 times more compute power than Yan
+laon<00:15:40.399><c> had</c><00:15:40.600><c> 15</c><00:15:41.000><c> years</c><00:15:41.360><c> before</c><00:15:42.319><c> laon's</c><00:15:42.800><c> layet</c><00:15:43.279><c> 5</c>
+
+00:15:43.590 --> 00:15:43.600 align:start position:0%
+laon had 15 years before laon's layet 5
+ 
+
+00:15:43.600 --> 00:15:45.990 align:start position:0%
+laon had 15 years before laon's layet 5
+model<00:15:44.079><c> had</c><00:15:44.240><c> around</c><00:15:44.560><c> 60,000</c><00:15:45.360><c> learnable</c>
+
+00:15:45.990 --> 00:15:46.000 align:start position:0%
+model had around 60,000 learnable
+ 
+
+00:15:46.000 --> 00:15:48.269 align:start position:0%
+model had around 60,000 learnable
+parameters<00:15:47.000><c> Alex</c><00:15:47.360><c> net</c><00:15:47.560><c> increased</c><00:15:47.959><c> this</c><00:15:48.120><c> a</c>
+
+00:15:48.269 --> 00:15:48.279 align:start position:0%
+parameters Alex net increased this a
+ 
+
+00:15:48.279 --> 00:15:50.829 align:start position:0%
+parameters Alex net increased this a
+thousandfold<00:15:49.199><c> to</c><00:15:49.440><c> around</c><00:15:49.800><c> 60</c><00:15:50.199><c> million</c>
+
+00:15:50.829 --> 00:15:50.839 align:start position:0%
+thousandfold to around 60 million
+ 
+
+00:15:50.839 --> 00:15:53.550 align:start position:0%
+thousandfold to around 60 million
+parameters<00:15:51.839><c> today</c><00:15:52.240><c> chat</c><00:15:52.480><c> GPT</c><00:15:53.000><c> has</c><00:15:53.199><c> well</c><00:15:53.360><c> over</c>
+
+00:15:53.550 --> 00:15:53.560 align:start position:0%
+parameters today chat GPT has well over
+ 
+
+00:15:53.560 --> 00:15:55.949 align:start position:0%
+parameters today chat GPT has well over
+a<00:15:53.759><c> trillion</c><00:15:54.319><c> parameters</c><00:15:55.319><c> making</c><00:15:55.560><c> it</c><00:15:55.720><c> over</c>
+
+00:15:55.949 --> 00:15:55.959 align:start position:0%
+a trillion parameters making it over
+ 
+
+00:15:55.959 --> 00:15:59.430 align:start position:0%
+a trillion parameters making it over
+10,000<00:15:56.800><c> times</c><00:15:57.079><c> larger</c><00:15:57.560><c> than</c><00:15:57.720><c> alexnet</c><00:15:59.160><c> this</c>
+
+00:15:59.430 --> 00:15:59.440 align:start position:0%
+10,000 times larger than alexnet this
+ 
+
+00:15:59.440 --> 00:16:02.309 align:start position:0%
+10,000 times larger than alexnet this
+mindboggling<00:16:00.440><c> scale</c><00:16:01.120><c> is</c><00:16:01.279><c> the</c><00:16:01.440><c> Hallmark</c><00:16:02.160><c> of</c>
+
+00:16:02.309 --> 00:16:02.319 align:start position:0%
+mindboggling scale is the Hallmark of
+ 
+
+00:16:02.319 --> 00:16:04.189 align:start position:0%
+mindboggling scale is the Hallmark of
+this<00:16:02.519><c> third</c><00:16:02.800><c> wave</c><00:16:03.000><c> of</c><00:16:03.160><c> AI</c><00:16:03.480><c> we</c><00:16:03.600><c> find</c><00:16:03.759><c> ourselves</c>
+
+00:16:04.189 --> 00:16:04.199 align:start position:0%
+this third wave of AI we find ourselves
+ 
+
+00:16:04.199 --> 00:16:06.749 align:start position:0%
+this third wave of AI we find ourselves
+in<00:16:04.480><c> today</c><00:16:05.360><c> driving</c><00:16:05.759><c> both</c><00:16:05.920><c> their</c><00:16:06.120><c> performance</c>
+
+00:16:06.749 --> 00:16:06.759 align:start position:0%
+in today driving both their performance
+ 
+
+00:16:06.759 --> 00:16:08.509 align:start position:0%
+in today driving both their performance
+and<00:16:06.959><c> the</c><00:16:07.079><c> fundamental</c><00:16:07.880><c> difficulty</c><00:16:08.120><c> in</c>
+
+00:16:08.509 --> 00:16:08.519 align:start position:0%
+and the fundamental difficulty in
+ 
+
+00:16:08.519 --> 00:16:09.910 align:start position:0%
+and the fundamental difficulty in
+understanding<00:16:08.920><c> how</c><00:16:09.120><c> these</c><00:16:09.279><c> models</c><00:16:09.600><c> are</c><00:16:09.720><c> able</c>
+
+00:16:09.910 --> 00:16:09.920 align:start position:0%
+understanding how these models are able
+ 
+
+00:16:09.920 --> 00:16:12.910 align:start position:0%
+understanding how these models are able
+to<00:16:10.079><c> do</c><00:16:10.440><c> what</c><00:16:10.600><c> they</c><00:16:10.759><c> do</c><00:16:11.759><c> it's</c><00:16:12.000><c> amazing</c><00:16:12.720><c> that</c><00:16:12.839><c> we</c>
+
+00:16:12.910 --> 00:16:12.920 align:start position:0%
+to do what they do it's amazing that we
+ 
+
+00:16:12.920 --> 00:16:14.389 align:start position:0%
+to do what they do it's amazing that we
+can<00:16:13.079><c> figure</c><00:16:13.319><c> out</c><00:16:13.480><c> that</c><00:16:13.639><c> Alex</c><00:16:13.959><c> net</c><00:16:14.079><c> learns</c>
+
+00:16:14.389 --> 00:16:14.399 align:start position:0%
+can figure out that Alex net learns
+ 
+
+00:16:14.399 --> 00:16:16.670 align:start position:0%
+can figure out that Alex net learns
+representations<00:16:15.040><c> of</c><00:16:15.279><c> faces</c><00:16:16.120><c> and</c><00:16:16.240><c> that</c><00:16:16.399><c> large</c>
+
+00:16:16.670 --> 00:16:16.680 align:start position:0%
+representations of faces and that large
+ 
+
+00:16:16.680 --> 00:16:18.389 align:start position:0%
+representations of faces and that large
+language<00:16:17.040><c> models</c><00:16:17.319><c> learn</c><00:16:17.600><c> representations</c><00:16:18.160><c> of</c>
+
+00:16:18.389 --> 00:16:18.399 align:start position:0%
+language models learn representations of
+ 
+
+00:16:18.399 --> 00:16:20.949 align:start position:0%
+language models learn representations of
+Concepts<00:16:18.839><c> like</c><00:16:19.000><c> the</c><00:16:19.120><c> Golden</c><00:16:19.480><c> Gate</c><00:16:19.800><c> Bridge</c><00:16:20.800><c> but</c>
+
+00:16:20.949 --> 00:16:20.959 align:start position:0%
+Concepts like the Golden Gate Bridge but
+ 
+
+00:16:20.959 --> 00:16:23.069 align:start position:0%
+Concepts like the Golden Gate Bridge but
+there<00:16:21.040><c> are</c><00:16:21.319><c> many</c><00:16:21.839><c> many</c><00:16:22.120><c> more</c><00:16:22.440><c> Concepts</c><00:16:22.959><c> these</c>
+
+00:16:23.069 --> 00:16:23.079 align:start position:0%
+there are many many more Concepts these
+ 
+
+00:16:23.079 --> 00:16:24.749 align:start position:0%
+there are many many more Concepts these
+models<00:16:23.440><c> learn</c><00:16:23.759><c> that</c><00:16:23.880><c> we</c><00:16:24.040><c> don't</c><00:16:24.240><c> even</c><00:16:24.519><c> have</c>
+
+00:16:24.749 --> 00:16:24.759 align:start position:0%
+models learn that we don't even have
+ 
+
+00:16:24.759 --> 00:16:27.470 align:start position:0%
+models learn that we don't even have
+words<00:16:25.399><c> for</c><00:16:26.399><c> Activation</c><00:16:26.839><c> atlases</c><00:16:27.279><c> are</c>
+
+00:16:27.470 --> 00:16:27.480 align:start position:0%
+words for Activation atlases are
+ 
+
+00:16:27.480 --> 00:16:29.670 align:start position:0%
+words for Activation atlases are
+beautiful<00:16:27.880><c> and</c><00:16:28.160><c> fascinating</c><00:16:29.199><c> but</c><00:16:29.440><c> very</c>
+
+00:16:29.670 --> 00:16:29.680 align:start position:0%
+beautiful and fascinating but very
+ 
+
+00:16:29.680 --> 00:16:31.710 align:start position:0%
+beautiful and fascinating but very
+low-dimensional<00:16:30.399><c> projections</c><00:16:30.880><c> of</c><00:16:31.160><c> very</c><00:16:31.480><c> high</c>
+
+00:16:31.710 --> 00:16:31.720 align:start position:0%
+low-dimensional projections of very high
+ 
+
+00:16:31.720 --> 00:16:33.870 align:start position:0%
+low-dimensional projections of very high
+dimensional<00:16:32.240><c> spaces</c><00:16:33.240><c> where</c><00:16:33.399><c> our</c><00:16:33.560><c> spatial</c>
+
+00:16:33.870 --> 00:16:33.880 align:start position:0%
+dimensional spaces where our spatial
+ 
+
+00:16:33.880 --> 00:16:36.870 align:start position:0%
+dimensional spaces where our spatial
+reasoning<00:16:34.279><c> abilities</c><00:16:34.839><c> often</c><00:16:35.240><c> fall</c><00:16:35.880><c> apart</c>
+
+00:16:36.870 --> 00:16:36.880 align:start position:0%
+reasoning abilities often fall apart
+ 
+
+00:16:36.880 --> 00:16:38.870 align:start position:0%
+reasoning abilities often fall apart
+it's<00:16:37.079><c> notoriously</c><00:16:38.079><c> difficult</c><00:16:38.319><c> to</c><00:16:38.480><c> predict</c>
+
+00:16:38.870 --> 00:16:38.880 align:start position:0%
+it's notoriously difficult to predict
+ 
+
+00:16:38.880 --> 00:16:41.990 align:start position:0%
+it's notoriously difficult to predict
+where<00:16:39.160><c> AI</c><00:16:39.519><c> will</c><00:16:39.680><c> go</c><00:16:40.279><c> next</c><00:16:41.279><c> almost</c><00:16:41.639><c> no</c><00:16:41.759><c> one</c>
+
+00:16:41.990 --> 00:16:42.000 align:start position:0%
+where AI will go next almost no one
+ 
+
+00:16:42.000 --> 00:16:43.590 align:start position:0%
+where AI will go next almost no one
+expected<00:16:42.399><c> the</c><00:16:42.480><c> neural</c><00:16:42.759><c> networks</c><00:16:43.120><c> of</c><00:16:43.199><c> the</c><00:16:43.279><c> 80s</c>
+
+00:16:43.590 --> 00:16:43.600 align:start position:0%
+expected the neural networks of the 80s
+ 
+
+00:16:43.600 --> 00:16:45.389 align:start position:0%
+expected the neural networks of the 80s
+and<00:16:43.720><c> 90s</c><00:16:44.360><c> scaled</c><00:16:44.720><c> up</c><00:16:44.880><c> by</c><00:16:45.000><c> three</c><00:16:45.120><c> or</c><00:16:45.240><c> four</c>
+
+00:16:45.389 --> 00:16:45.399 align:start position:0%
+and 90s scaled up by three or four
+ 
+
+00:16:45.399 --> 00:16:48.670 align:start position:0%
+and 90s scaled up by three or four
+orders<00:16:45.680><c> of</c><00:16:45.920><c> magnitude</c><00:16:46.519><c> to</c><00:16:46.680><c> yield</c><00:16:47.560><c> alexnet</c><00:16:48.560><c> and</c>
+
+00:16:48.670 --> 00:16:48.680 align:start position:0%
+orders of magnitude to yield alexnet and
+ 
+
+00:16:48.680 --> 00:16:50.670 align:start position:0%
+orders of magnitude to yield alexnet and
+it<00:16:48.800><c> was</c><00:16:49.079><c> almost</c><00:16:49.480><c> impossible</c><00:16:50.040><c> to</c><00:16:50.199><c> predict</c><00:16:50.560><c> that</c>
+
+00:16:50.670 --> 00:16:50.680 align:start position:0%
+it was almost impossible to predict that
+ 
+
+00:16:50.680 --> 00:16:52.430 align:start position:0%
+it was almost impossible to predict that
+a<00:16:50.839><c> generalization</c><00:16:51.519><c> of</c><00:16:51.639><c> the</c><00:16:51.800><c> compute</c><00:16:52.160><c> blocks</c>
+
+00:16:52.430 --> 00:16:52.440 align:start position:0%
+a generalization of the compute blocks
+ 
+
+00:16:52.440 --> 00:16:54.670 align:start position:0%
+a generalization of the compute blocks
+in<00:16:52.560><c> alexnet</c><00:16:53.399><c> scaled</c><00:16:53.759><c> up</c><00:16:53.880><c> by</c><00:16:54.000><c> forers</c><00:16:54.519><c> of</c>
+
+00:16:54.670 --> 00:16:54.680 align:start position:0%
+in alexnet scaled up by forers of
+ 
+
+00:16:54.680 --> 00:16:57.870 align:start position:0%
+in alexnet scaled up by forers of
+magnitude<00:16:55.199><c> would</c><00:16:55.360><c> yield</c><00:16:55.800><c> chat</c><00:16:56.560><c> GPT</c><00:16:57.560><c> maybe</c><00:16:57.759><c> the</c>
+
+00:16:57.870 --> 00:16:57.880 align:start position:0%
+magnitude would yield chat GPT maybe the
+ 
+
+00:16:57.880 --> 00:16:59.389 align:start position:0%
+magnitude would yield chat GPT maybe the
+next<00:16:58.120><c> AI</c><00:16:58.360><c> breakthrough</c><00:16:58.920><c> is</c><00:16:59.079><c> just</c><00:16:59.199><c> another</c>
+
+00:16:59.389 --> 00:16:59.399 align:start position:0%
+next AI breakthrough is just another
+ 
+
+00:16:59.399 --> 00:17:01.389 align:start position:0%
+next AI breakthrough is just another
+three<00:16:59.600><c> to</c><00:16:59.759><c> four</c><00:16:59.880><c> ERS</c><00:17:00.120><c> of</c><00:17:00.279><c> magnitude</c><00:17:00.639><c> of</c><00:17:00.800><c> scale</c>
+
+00:17:01.389 --> 00:17:01.399 align:start position:0%
+three to four ERS of magnitude of scale
+ 
+
+00:17:01.399 --> 00:17:03.990 align:start position:0%
+three to four ERS of magnitude of scale
+away<00:17:02.399><c> or</c><00:17:02.600><c> maybe</c><00:17:02.880><c> some</c><00:17:03.120><c> mostly</c><00:17:03.519><c> forgotten</c>
+
+00:17:03.990 --> 00:17:04.000 align:start position:0%
+away or maybe some mostly forgotten
+ 
+
+00:17:04.000 --> 00:17:06.630 align:start position:0%
+away or maybe some mostly forgotten
+approach<00:17:04.280><c> to</c><00:17:04.480><c> AI</c><00:17:04.839><c> will</c><00:17:05.160><c> resurface</c><00:17:06.160><c> as</c><00:17:06.319><c> Alex</c>
+
+00:17:06.630 --> 00:17:06.640 align:start position:0%
+approach to AI will resurface as Alex
+ 
+
+00:17:06.640 --> 00:17:10.230 align:start position:0%
+approach to AI will resurface as Alex
+net<00:17:06.799><c> did</c><00:17:06.959><c> in</c><00:17:07.480><c> 2012</c><00:17:08.480><c> we'll</c><00:17:08.720><c> have</c><00:17:08.799><c> to</c><00:17:09.000><c> wait</c><00:17:09.520><c> and</c>
+
+00:17:10.230 --> 00:17:10.240 align:start position:0%
+net did in 2012 we'll have to wait and
+ 
+
+00:17:10.240 --> 00:17:12.870 align:start position:0%
+net did in 2012 we'll have to wait and
+see<00:17:11.240><c> are</c><00:17:11.400><c> you</c><00:17:11.640><c> mad</c><00:17:11.880><c> that</c><00:17:12.039><c> I</c><00:17:12.160><c> called</c><00:17:12.439><c> the</c><00:17:12.559><c> blocks</c>
+
+00:17:12.870 --> 00:17:12.880 align:start position:0%
+see are you mad that I called the blocks
+ 
+
+00:17:12.880 --> 00:17:14.520 align:start position:0%
+see are you mad that I called the blocks
+of<00:17:13.120><c> compute</c>
+
+00:17:14.520 --> 00:17:14.530 align:start position:0%
+of compute
+ 
+
+00:17:14.530 --> 00:17:17.069 align:start position:0%
+of compute
+[Music]
+
+00:17:17.069 --> 00:17:17.079 align:start position:0%
+[Music]
+ 
+
+00:17:17.079 --> 00:17:19.029 align:start position:0%
+[Music]
+dumb<00:17:18.079><c> not</c><00:17:18.240><c> at</c>
+
+00:17:19.029 --> 00:17:19.039 align:start position:0%
+dumb not at
+ 
+
+00:17:19.039 --> 00:17:21.750 align:start position:0%
+dumb not at
+all<00:17:20.039><c> describing</c><00:17:20.520><c> the</c><00:17:20.679><c> compute</c><00:17:21.039><c> blocks</c><00:17:21.480><c> as</c>
+
+00:17:21.750 --> 00:17:21.760 align:start position:0%
+all describing the compute blocks as
+ 
+
+00:17:21.760 --> 00:17:23.990 align:start position:0%
+all describing the compute blocks as
+dumb<00:17:22.520><c> highlights</c><00:17:22.959><c> the</c><00:17:23.079><c> impressive</c><00:17:23.520><c> nature</c><00:17:23.839><c> of</c>
+
+00:17:23.990 --> 00:17:24.000 align:start position:0%
+dumb highlights the impressive nature of
+ 
+
+00:17:24.000 --> 00:17:25.750 align:start position:0%
+dumb highlights the impressive nature of
+how<00:17:24.199><c> simple</c><00:17:24.520><c> operations</c><00:17:25.000><c> can</c><00:17:25.199><c> combine</c><00:17:25.600><c> to</c>
+
+00:17:25.750 --> 00:17:25.760 align:start position:0%
+how simple operations can combine to
+ 
+
+00:17:25.760 --> 00:17:27.150 align:start position:0%
+how simple operations can combine to
+produce<00:17:26.120><c> intelligent</c>
+
+00:17:27.150 --> 00:17:27.160 align:start position:0%
+produce intelligent
+ 
+
+00:17:27.160 --> 00:17:29.590 align:start position:0%
+produce intelligent
+Behavior<00:17:28.160><c> it's</c><00:17:28.280><c> a</c><00:17:28.439><c> great</c><00:17:28.600><c> way</c><00:17:28.919><c> to</c><00:17:29.120><c> emphasize</c>
+
+00:17:29.590 --> 00:17:29.600 align:start position:0%
+Behavior it's a great way to emphasize
+ 
+
+00:17:29.600 --> 00:17:31.430 align:start position:0%
+Behavior it's a great way to emphasize
+the<00:17:29.720><c> power</c><00:17:29.960><c> of</c><00:17:30.080><c> the</c><00:17:30.200><c> underlying</c><00:17:30.640><c> algorithms</c>
+
+00:17:31.430 --> 00:17:31.440 align:start position:0%
+the power of the underlying algorithms
+ 
+
+00:17:31.440 --> 00:17:35.039 align:start position:0%
+the power of the underlying algorithms
+and<00:17:31.640><c> training</c><00:17:32.039><c> data</c>
+

@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
-import { claudeCommand, THINKING_SHOWN, usageAccount } from './claude-cli.ts';
+import { childEnv, claudeCommand, THINKING_SHOWN, usageAccount } from './claude-cli.ts';
 import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
@@ -237,7 +237,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
 
   try {
     const budget = o.budget != null ? String(o.budget) : maxBudget();
-    return await drive(bin, dir, o, started, undefined, (finish, resolve, reject) => ({
+    return await drive(bin, dir, o, started, childEnv(), (finish, resolve, reject) => ({
       args: [
         ...prefix, '-p', '--output-format', 'stream-json', '--verbose',
         '--model', o.model, '--effort', effort,

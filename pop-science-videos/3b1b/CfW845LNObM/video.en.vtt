@@ -1,0 +1,643 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:07.740
+[Submit subtitle corrections at criblate.com]
+
+00:00:07.740 --> 00:00:11.802
+The months ahead of you hold within them a lot of hard work, some neat examples,
+
+00:00:11.802 --> 00:00:14.900
+some not-so-neat examples, beautiful connections to physics,
+
+00:00:14.900 --> 00:00:17.338
+not-so-beautiful piles of formulas to memorize,
+
+00:00:17.338 --> 00:00:20.892
+plenty of moments of getting stuck and banging your head into a wall,
+
+00:00:20.892 --> 00:00:24.498
+a few nice aha moments sprinkled in as well, and some genuinely lovely
+
+00:00:24.498 --> 00:00:27.240
+graphical intuition to help guide you through it all.
+
+00:00:27.630 --> 00:00:31.651
+But if the course ahead of you is anything like my first introduction to calculus,
+
+00:00:31.651 --> 00:00:34.496
+or any of the first courses I've seen in the years since,
+
+00:00:34.496 --> 00:00:38.664
+there's one topic you will not see, but which I believe stands to greatly accelerate
+
+00:00:38.664 --> 00:00:39.400
+your learning.
+
+00:00:40.280 --> 00:00:44.620
+You see, almost all of the visual intuitions from that first year are based on graphs.
+
+00:00:45.080 --> 00:00:49.660
+The derivative is the slope of a graph, the integral is a certain area under that graph.
+
+00:00:50.200 --> 00:00:52.751
+But as you generalize calculus beyond functions whose inputs and outputs are
+
+00:00:52.751 --> 00:00:55.469
+simply numbers, it's not always possible to graph the function you're analyzing,
+
+00:00:55.469 --> 00:00:58.020
+there's all sorts of different ways that you'd be visualizing this things.
+
+00:01:00.680 --> 00:01:04.597
+So if all your intuitions for the fundamental ideas, like derivatives,
+
+00:01:04.597 --> 00:01:08.738
+are rooted too rigidly in graphs, it can make for a very tall and largely
+
+00:01:08.738 --> 00:01:13.103
+unnecessary conceptual hurdle between you and the more quote-unquote advanced
+
+00:01:13.103 --> 00:01:17.580
+topics like multivariable calculus and complex analysis, differential geometry.
+
+00:01:18.840 --> 00:01:22.155
+What I want to share with you is a way to think about derivatives,
+
+00:01:22.155 --> 00:01:24.667
+which I'll refer to as the transformational view,
+
+00:01:24.667 --> 00:01:28.384
+that generalizes more seamlessly into some of those more general contexts
+
+00:01:28.384 --> 00:01:29.640
+where calculus comes up.
+
+00:01:29.880 --> 00:01:34.860
+And then we'll use this alternate view to analyze a fun puzzle about repeated fractions.
+
+00:01:35.460 --> 00:01:37.498
+But first off, I just want to make sure we're all
+
+00:01:37.498 --> 00:01:39.660
+on the same page about what the standard visual is.
+
+00:01:40.060 --> 00:01:44.882
+If you were to graph a function, which simply takes real numbers as inputs and outputs,
+
+00:01:44.882 --> 00:01:49.538
+one of the first things you learn in a calculus course is that the derivative gives
+
+00:01:49.538 --> 00:01:54.083
+you the slope of this graph, where what we mean by that is that the derivative of
+
+00:01:54.083 --> 00:01:58.240
+the function is a new function which for every input x returns that slope.
+
+00:01:59.520 --> 00:02:01.934
+Now I'd encourage you not to think of this derivative
+
+00:02:01.934 --> 00:02:04.440
+as slope idea as being the definition of a derivative.
+
+00:02:05.000 --> 00:02:07.512
+Instead think of it as being more fundamentally about how
+
+00:02:07.512 --> 00:02:10.420
+sensitive the function is to tiny little nudges around the input.
+
+00:02:11.020 --> 00:02:14.009
+And the slope is just one way to think about that sensitivity
+
+00:02:14.009 --> 00:02:16.900
+relevant only to this particular way of viewing functions.
+
+00:02:17.340 --> 00:02:19.773
+I have not just another video, but a full series on this
+
+00:02:19.773 --> 00:02:22.120
+topic if it's something you want to learn more about.
+
+00:02:22.600 --> 00:02:25.973
+The basic idea behind the alternate visual for the derivative is to
+
+00:02:25.973 --> 00:02:29.246
+think of this function as mapping all of the input points on the
+
+00:02:29.246 --> 00:02:32.820
+number line to their corresponding outputs on a different number line.
+
+00:02:33.400 --> 00:02:36.759
+In this context, what the derivative gives you is a measure of how
+
+00:02:36.759 --> 00:02:40.220
+much the input space gets stretched or squished in various regions.
+
+00:02:41.860 --> 00:02:46.613
+That is, if you were to zoom in around a specific input and take a look at some
+
+00:02:46.613 --> 00:02:51.426
+evenly spaced points around it, the derivative of the function of that input is
+
+00:02:51.426 --> 00:02:56.600
+going to tell you how spread out or contracted those points become after the mapping.
+
+00:02:57.940 --> 00:02:59.400
+Here, a specific example helps.
+
+00:02:59.740 --> 00:03:05.920
+Take the function x2, it maps 1 to 1, 2 to 4, 3 to 9, and so on.
+
+00:03:06.480 --> 00:03:09.220
+You can also see how it acts on all of the points in between.
+
+00:03:12.720 --> 00:03:16.706
+If you were to zoom in on a little cluster of points around the input 1,
+
+00:03:16.706 --> 00:03:19.585
+and see where they land around the relevant output,
+
+00:03:19.585 --> 00:03:22.132
+which for this function also happens to be 1,
+
+00:03:22.132 --> 00:03:24.900
+you'd notice that they tend to get stretched out.
+
+00:03:25.760 --> 00:03:29.020
+In fact, it roughly looks like stretching out by a factor of 2.
+
+00:03:29.660 --> 00:03:35.467
+The closer you zoom in, the more this local behavior looks just like multiplying by a
+
+00:03:35.467 --> 00:03:41.410
+factor of 2. This is what it means for the derivative of x2 at the input x equals 1 to
+
+00:03:41.410 --> 00:03:41.820
+be 2.
+
+00:03:42.340 --> 00:03:45.400
+It's what that fact looks like in the context of transformations.
+
+00:03:46.460 --> 00:03:49.457
+If you looked at a neighborhood of points around the input 3,
+
+00:03:49.457 --> 00:03:52.160
+they would get roughly stretched out by a factor of 6.
+
+00:03:52.740 --> 00:03:57.440
+This is what it means for the derivative of this function at the input 3 to equal 6.
+
+00:03:58.980 --> 00:04:03.560
+Around the input 1 fourth, a small region tends to get contracted specifically by a
+
+00:04:03.560 --> 00:04:08.360
+factor of 1 half, and that's what it looks like for a derivative to be smaller than 1.
+
+00:04:10.720 --> 00:04:12.600
+The input 0 is interesting.
+
+00:04:13.120 --> 00:04:15.566
+Zooming in by a factor of 10, it doesn't really
+
+00:04:15.566 --> 00:04:17.960
+look like a constant stretching or squishing.
+
+00:04:18.380 --> 00:04:21.680
+For one thing, all of the outputs end up on the right positive side of things.
+
+00:04:23.320 --> 00:04:27.617
+As you zoom in closer and closer, by 100x, or by 1000x,
+
+00:04:27.617 --> 00:04:33.320
+it looks more and more like a small neighborhood of points around 0 just
+
+00:04:33.320 --> 00:04:39.960
+gets collapsed into 0 itself. This is what it looks like for the derivative to be 0.
+
+00:04:40.500 --> 00:04:45.020
+The local behavior looks more and more like multiplying the whole number line by 0.
+
+00:04:45.680 --> 00:04:49.737
+It doesn't have to completely collapse everything to a point at a particular zoom level,
+
+00:04:49.737 --> 00:04:53.840
+instead it's a matter of what the limiting behavior is as you zoom in closer and closer.
+
+00:04:55.280 --> 00:04:58.960
+It's also instructive to take a look at the negative inputs here.
+
+00:05:00.700 --> 00:05:04.492
+Things start to feel a little cramped since they collide with where all the positive
+
+00:05:04.492 --> 00:05:08.013
+input values go, and this is one of the downsides of thinking of functions as
+
+00:05:08.013 --> 00:05:08.780
+transformations.
+
+00:05:09.400 --> 00:05:13.044
+But for derivatives, we only really care about the local behavior anyway,
+
+00:05:13.044 --> 00:05:15.640
+what happens in a small range around a given input.
+
+00:05:16.500 --> 00:05:20.135
+Here, notice that the inputs in a little neighborhood around, say,
+
+00:05:20.135 --> 00:05:24.100
+negative 2, don't just get stretched out, they also get flipped around.
+
+00:05:24.680 --> 00:05:28.309
+Specifically, the action on such a neighborhood looks more and
+
+00:05:28.309 --> 00:05:31.820
+more like multiplying by negative 4 the closer you zoom in.
+
+00:05:32.320 --> 00:05:35.600
+This is what it looks like for the derivative of a function to be negative.
+
+00:05:38.460 --> 00:05:40.910
+And I think you get the point, this is all well and good,
+
+00:05:40.910 --> 00:05:43.660
+but let's see how this is actually useful in solving a problem.
+
+00:05:44.260 --> 00:05:48.138
+A friend of mine recently asked me a pretty fun question about the infinite
+
+00:05:48.138 --> 00:05:51.861
+fraction 1 plus 1 divided by 1 plus 1 divided by 1 plus 1 divided by 1,
+
+00:05:51.861 --> 00:05:56.360
+on and on, and clearly you watch math videos online, so maybe you've seen this before,
+
+00:05:56.360 --> 00:06:00.445
+but my friend's question actually cuts to something you might not have thought
+
+00:06:00.445 --> 00:06:04.220
+about before, relevant to the view of derivatives we're looking at here.
+
+00:06:05.020 --> 00:06:09.606
+The typical way you might evaluate an expression like this is to set it equal to x,
+
+00:06:09.606 --> 00:06:13.640
+and then notice that there is a copy of the full fraction inside itself.
+
+00:06:14.700 --> 00:06:18.780
+So you can replace that copy with another x, and then just solve for x.
+
+00:06:19.440 --> 00:06:24.580
+That is, what you want is to find a fixed point of the function 1 plus 1 divided by x.
+
+00:06:27.160 --> 00:06:30.909
+But here's the thing, there are actually two solutions for x,
+
+00:06:30.909 --> 00:06:36.380
+two special numbers where 1 plus 1 divided by that number gives you back the same thing.
+
+00:06:36.940 --> 00:06:42.872
+One is the golden ratio, phi, around 1.618, and the other is negative 0.618,
+
+00:06:42.872 --> 00:06:46.540
+which happens to be negative 1 divided by phi.
+
+00:06:46.960 --> 00:06:49.633
+I like to call this other number phi's little brother,
+
+00:06:49.633 --> 00:06:52.900
+since just about any property that phi has, this number also has.
+
+00:06:53.560 --> 00:06:58.347
+And this raises the question, would it be valid to say that the infinite
+
+00:06:58.347 --> 00:07:03.600
+fraction we saw is somehow also equal to phi's little brother, negative 0.618?
+
+00:07:04.520 --> 00:07:08.764
+Maybe you initially say, obviously not, everything on the left hand side is positive,
+
+00:07:08.764 --> 00:07:11.260
+so how could it possibly equal a negative number?
+
+00:07:12.500 --> 00:07:17.100
+Well, first we should be clear about what we actually mean by an expression like this.
+
+00:07:17.780 --> 00:07:21.259
+One way you could think about it, and it's not the only way,
+
+00:07:21.259 --> 00:07:26.129
+there's freedom for choice here, is to imagine starting with some constant, like 1,
+
+00:07:26.129 --> 00:07:30.883
+and then repeatedly applying the function 1 plus 1 divided by x, and then asking,
+
+00:07:30.883 --> 00:07:33.260
+what is this approach as you keep going?
+
+00:07:36.040 --> 00:07:38.513
+I mean, certainly symbolically what you get looks more and more
+
+00:07:38.513 --> 00:07:41.261
+like our infinite fraction, so maybe if you wanted to equal a number,
+
+00:07:41.261 --> 00:07:43.420
+you should ask what this series of numbers approaches.
+
+00:07:45.120 --> 00:07:48.467
+And if that's your view of things, maybe you start off with a negative number,
+
+00:07:48.467 --> 00:07:51.300
+so it's not so crazy for the whole expression to end up negative.
+
+00:07:52.740 --> 00:07:55.783
+After all, if you start with negative 1 divided by phi,
+
+00:07:55.783 --> 00:07:59.931
+then applying this function 1 plus 1 over x, you get back the same number,
+
+00:07:59.931 --> 00:08:03.749
+negative 1 divided by phi, so no matter how many times you apply it,
+
+00:08:03.749 --> 00:08:05.740
+you're staying fixed at this value.
+
+00:08:07.820 --> 00:08:10.559
+But even then, there is one reason you should
+
+00:08:10.559 --> 00:08:13.420
+view phi as the favorite brother in this pair.
+
+00:08:14.020 --> 00:08:19.270
+Here, try this, pull up a calculator of some kind, then start with any random number,
+
+00:08:19.270 --> 00:08:22.667
+and plug it into this function, 1 plus 1 divided by x,
+
+00:08:22.667 --> 00:08:28.040
+and plug that number into 1 plus 1 over x, and again, and again, and again, and again.
+
+00:08:28.480 --> 00:08:33.160
+No matter what constant you start with, you eventually end up at 1.618.
+
+00:08:33.800 --> 00:08:38.424
+Even if you start with a negative number, even one that's really close to phi's
+
+00:08:38.424 --> 00:08:43.400
+little brother, eventually it shies away from that value and jumps back over to phi.
+
+00:08:50.820 --> 00:08:52.460
+So, what's going on here?
+
+00:08:52.800 --> 00:08:55.920
+Why is one of these fixed points favored above the other one?
+
+00:08:56.720 --> 00:09:00.116
+Maybe you can already see how the transformational understanding of derivatives
+
+00:09:00.116 --> 00:09:03.942
+is helpful for understanding this setup, but for the sake of having a point of contrast,
+
+00:09:03.942 --> 00:09:07.080
+I want to show you how a problem like this is often taught using graphs.
+
+00:09:07.920 --> 00:09:11.061
+If you were to plug in some random input to this function,
+
+00:09:11.061 --> 00:09:14.040
+the y value tells you the corresponding output, right?
+
+00:09:14.040 --> 00:09:17.802
+So to think about plugging that output back into the function,
+
+00:09:17.802 --> 00:09:21.990
+you might first move horizontally until you hit the line y equals x,
+
+00:09:21.990 --> 00:09:26.723
+and that's going to give you a position where the x value corresponds to your
+
+00:09:26.723 --> 00:09:28.240
+previous y value, right?
+
+00:09:28.920 --> 00:09:34.488
+So then from there, you can move vertically to see what output this new x value has,
+
+00:09:34.488 --> 00:09:35.880
+and then you repeat.
+
+00:09:36.340 --> 00:09:40.550
+You move horizontally to the line y equals x to find a point whose x value is the same
+
+00:09:40.550 --> 00:09:44.760
+as the output you just got, and then you move vertically to apply the function again.
+
+00:09:45.880 --> 00:09:48.374
+Now personally, I think this is kind of an awkward way to
+
+00:09:48.374 --> 00:09:50.780
+think about repeatedly applying a function, don't you?
+
+00:09:51.300 --> 00:09:53.943
+I mean, it makes sense, but you kind of have to pause and
+
+00:09:53.943 --> 00:09:56.540
+think about it to remember which way to draw the lines.
+
+00:09:57.120 --> 00:10:01.370
+And you can, if you want, think through what conditions make this spiderweb
+
+00:10:01.370 --> 00:10:05.280
+process narrow in on a fixed point, versus propagating away from it.
+
+00:10:05.860 --> 00:10:08.900
+In fact, go ahead, pause right now, and try to think it through as an exercise.
+
+00:10:09.240 --> 00:10:10.460
+It has to do with slopes.
+
+00:10:12.020 --> 00:10:15.773
+Or if you want to skip the exercise for something that I think gives a much more
+
+00:10:15.773 --> 00:10:19.620
+satisfying understanding, think about how this function acts as a transformation.
+
+00:10:22.280 --> 00:10:24.882
+So I'm going to go ahead and start here by drawing a bunch of
+
+00:10:24.882 --> 00:10:27.740
+arrows to indicate where the various sampled input points will go.
+
+00:10:28.320 --> 00:10:31.440
+And side note, don't you think this gives a neat emergent pattern?
+
+00:10:31.820 --> 00:10:35.020
+I wasn't expecting this, but it was cool to see it pop up when animating.
+
+00:10:35.020 --> 00:10:38.744
+I guess the action of 1 divided by x gives this nice emergent circle,
+
+00:10:38.744 --> 00:10:41.280
+and then we're just shifting things over by 1.
+
+00:10:42.040 --> 00:10:46.567
+Anyway, I want you to think about what it means to repeatedly apply some function,
+
+00:10:46.567 --> 00:10:48.720
+like 1 plus 1 over x, in this context.
+
+00:10:50.240 --> 00:10:53.535
+Well after letting it map all of the inputs to the outputs,
+
+00:10:53.535 --> 00:10:58.449
+you could consider those as the new inputs, and then just apply the same process again,
+
+00:10:58.449 --> 00:11:01.520
+and then again, and do it however many times you want.
+
+00:11:02.580 --> 00:11:06.470
+Notice, in animating this with a few dots representing the sample points,
+
+00:11:06.470 --> 00:11:10.787
+it doesn't take many iterations at all before all of those dots kind of clump in
+
+00:11:10.787 --> 00:11:11.320
+around 1.
+
+00:11:11.320 --> 00:11:12.000
+618.
+
+00:11:14.620 --> 00:11:19.994
+Now remember, we know that 1.618 and its little brother, negative 0.618 on and on,
+
+00:11:19.994 --> 00:11:23.860
+stay fixed in place during each iteration of this process.
+
+00:11:24.860 --> 00:11:27.480
+But zoom in on a neighborhood around phi.
+
+00:11:27.480 --> 00:11:32.707
+During the map, points in that region get contracted around phi,
+
+00:11:32.707 --> 00:11:39.323
+meaning that the function 1 plus 1 over x has a derivative with a magnitude less
+
+00:11:39.323 --> 00:11:41.120
+than 1 at this input.
+
+00:11:41.880 --> 00:11:45.200
+In fact, this derivative works out to be around negative 0.38.
+
+00:11:46.120 --> 00:11:50.260
+So what that means is that each repeated application scrunches the neighborhood
+
+00:11:50.260 --> 00:11:54.400
+around this number smaller and smaller, like a gravitational pull towards phi.
+
+00:11:54.960 --> 00:11:58.620
+So now tell me what you think happens in the neighborhood of phi's little brother.
+
+00:12:01.320 --> 00:12:05.365
+Over there, the derivative actually has a magnitude larger than 1,
+
+00:12:05.365 --> 00:12:08.920
+so points near the fixed point are repelled away from it.
+
+00:12:09.520 --> 00:12:11.560
+And when you work it out, you can see that they get
+
+00:12:11.560 --> 00:12:13.800
+stretched by more than a factor of 2 in each iteration.
+
+00:12:14.420 --> 00:12:17.630
+They also get flipped around, because the derivative is negative here,
+
+00:12:17.630 --> 00:12:20.840
+but the salient fact for the sake of stability is just the magnitude.
+
+00:12:23.440 --> 00:12:26.916
+Mathematicians would call this right value a stable fixed point,
+
+00:12:26.916 --> 00:12:29.360
+and the left one is an unstable fixed point.
+
+00:12:30.000 --> 00:12:33.363
+Something is considered stable if when you perturb it just a little bit,
+
+00:12:33.363 --> 00:12:37.100
+it tends to come back towards where it started, rather than going away from it.
+
+00:12:38.180 --> 00:12:40.727
+So what we're seeing is a very useful little fact,
+
+00:12:40.727 --> 00:12:45.262
+that the stability of a fixed point is determined by whether or not the magnitude of its
+
+00:12:45.262 --> 00:12:47.300
+derivative is bigger or smaller than 1.
+
+00:12:47.300 --> 00:12:50.429
+This explains why phi always shows up in the numerical play,
+
+00:12:50.429 --> 00:12:53.871
+where you're just hitting enter on your calculator over and over,
+
+00:12:53.871 --> 00:12:55.800
+but phi's little brother never does.
+
+00:12:56.460 --> 00:12:59.573
+As to whether or not you want to consider phi's little brother a
+
+00:12:59.573 --> 00:13:02.880
+valid value of the infinite fraction, well that's really up to you.
+
+00:13:03.260 --> 00:13:06.919
+Everything we just showed suggests that if you think of this expression
+
+00:13:06.919 --> 00:13:10.474
+as representing a limiting process, then because every possible seed
+
+00:13:10.474 --> 00:13:14.391
+value other than phi's little brother gives you a series converging to phi,
+
+00:13:14.391 --> 00:13:17.740
+it does feel silly to put them on equal footing with each other.
+
+00:13:18.260 --> 00:13:21.721
+But maybe you don't think of it as a limit, maybe the kind of math
+
+00:13:21.721 --> 00:13:25.549
+you're doing lends itself to treating this as a purely algebraic object,
+
+00:13:25.549 --> 00:13:29.220
+like the solutions of a polynomial, which simply has multiple values.
+
+00:13:30.340 --> 00:13:34.585
+Anyway, that's beside the point, and my point here is not that viewing derivatives as
+
+00:13:34.585 --> 00:13:38.780
+this change in density is somehow better than the graphical intuition on the whole.
+
+00:13:39.600 --> 00:13:42.156
+In fact, picturing an entire function this way can be
+
+00:13:42.156 --> 00:13:44.760
+kind of clunky and impractical as compared to graphs.
+
+00:13:45.340 --> 00:13:48.176
+My point is that it deserves more of a mention in most of the
+
+00:13:48.176 --> 00:13:50.872
+introductory calculus courses, because it can help make a
+
+00:13:50.872 --> 00:13:53.940
+student's understanding of the derivative a little more flexible.
+
+00:13:54.900 --> 00:13:58.313
+Like I mentioned, the real reason I'd recommend you carry this perspective
+
+00:13:58.313 --> 00:14:01.772
+with you as you learn new topics is not so much for what it does with your
+
+00:14:01.772 --> 00:14:05.000
+understanding of single variable calculus, it's for what comes after.
+

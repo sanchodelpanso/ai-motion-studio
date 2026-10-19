@@ -1,0 +1,1182 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.400 --> 00:00:05.760
+This is a sine wave. And when you combine&nbsp;a bunch of them, they can make any image,
+
+00:00:05.760 --> 00:00:10.000
+any sound, and any motion. So can I&nbsp;make video game that doesn't have a
+
+00:00:10.000 --> 00:00:15.440
+single image file or MP3 - no assets - but&nbsp;generates them all in real-time using just
+
+00:00:15.440 --> 00:00:20.160
+sine waves? For this project, I'm going to&nbsp;code tools, write a custom audio engine,
+
+00:00:20.160 --> 00:00:26.560
+and over-engineer pretty much everything to make&nbsp;the art, fonts, sound effects, music, and gameplay
+
+00:00:26.560 --> 00:00:34.960
+using sine. Because sine waves are underrated,&nbsp;and I want to honor them to the fullest degree.
+
+00:00:34.960 --> 00:00:39.920
+Alright to make this game with sine waves, we'll&nbsp;need to create a few things: we need a new way to
+
+00:00:39.920 --> 00:00:45.280
+draw all the graphics and animations, including&nbsp;the fonts and the interface, we need to generate
+
+00:00:45.280 --> 00:00:50.560
+all the sound effects and music, and then maybe we&nbsp;can package it all in an absurd way, I don't know.
+
+00:00:50.560 --> 00:00:54.080
+So yeah to understand why sine&nbsp;waves are powerful, let's start
+
+00:00:54.080 --> 00:01:00.880
+with sound real quick, since it's simple enough. This is what a single sine wave sounds like. Yeah
+
+00:01:00.880 --> 00:01:08.720
+just one perfect, smooth tone. It can be played&nbsp;faster, slower, louder, and quieter. But something
+
+00:01:08.720 --> 00:01:15.120
+cool happens when we add a bunch of them together.&nbsp;If we align the sine waves just right, we get a
+
+00:01:15.120 --> 00:01:22.240
+sawtooth wave. Neat. Or, if you combine only half&nbsp;of them, we end up with a square wave. Or if you
+
+00:01:22.240 --> 00:01:28.800
+combine them in this way, you get a triangle wave. Turns out, you can create literally any waveform
+
+00:01:28.800 --> 00:01:33.440
+just by combining sine waves. We'll use&nbsp;this and more techniques to make the sound
+
+00:01:33.440 --> 00:01:37.920
+effects and music in this experiment. But a similar idea can be used in two
+
+00:01:37.920 --> 00:01:43.360
+dimensions. If we control how high up or&nbsp;down this dot is by fixing it to a sine wave,
+
+00:01:43.360 --> 00:01:48.000
+then we control how far left and right it is by&nbsp;fixing it to a copy of the sine wave... then as
+
+00:01:48.000 --> 00:01:53.440
+long as we offset one side by a quarter turn, the&nbsp;dot goes in a perfect circle. Just like before,
+
+00:01:53.440 --> 00:02:00.080
+we can add in a higher frequency sine. And in&nbsp;this case it makes like a cloud or some loops.
+
+00:02:00.080 --> 00:02:04.960
+But what's mind-blowing is, if we combine the&nbsp;right set of these sine waves, we can create a
+
+00:02:04.960 --> 00:02:16.960
+square. Or a triangle. Or a duck! You can make any&nbsp;shape, with just basically one set of sine waves.
+
+00:02:17.920 --> 00:02:25.760
+One common way to picture this same thing is by&nbsp;connecting a chain of rotating circles together.
+
+00:02:25.760 --> 00:02:31.360
+Higher pitched sine waves are the ones spinning&nbsp;faster. And the louder sine waves are larger.
+
+00:02:31.360 --> 00:02:38.720
+When you trace the path the last circle makes, we&nbsp;get our desired shape. It's approximately magic.
+
+00:02:38.720 --> 00:02:41.120
+But whether we're combining waves to create sound,
+
+00:02:41.120 --> 00:02:45.520
+or combining circles to create shapes,&nbsp;in the end, we're just adding different
+
+00:02:45.520 --> 00:02:50.160
+frequencies of sine waves together. And I&nbsp;know this idea as the Fourier Transform,
+
+00:02:50.160 --> 00:02:57.040
+or using a Fourier Series. Because Joseph&nbsp;Fourier believed in the power of sine. As do I.
+
+00:02:57.040 --> 00:03:00.960
+Okay what's the goal of the game&nbsp;we're making about sine waves?
+
+00:03:00.960 --> 00:03:09.520
+You wave signs? Sign waivers? Savor wines?&nbsp;Well, yes, we'll be waving signs, sort of.
+
+00:03:09.520 --> 00:03:15.520
+To make this game, we first need to make the&nbsp;universe of course. I can create a planet, just
+
+00:03:15.520 --> 00:03:21.200
+by combining like, a low frequency, high amplitude&nbsp;circle, with smaller high frequency bumps, which I
+
+00:03:21.200 --> 00:03:29.120
+can randomize. If we reduce the high frequencies&nbsp;each time, we have a cool depth effect. I'll get
+
+00:03:29.120 --> 00:03:35.440
+to grass and wind physics in a bit, but yeah&nbsp;circles are boring. To make more complicated,
+
+00:03:35.440 --> 00:03:40.640
+more recognizable shapes, like the duck from&nbsp;earlier, I really have to be able to draw the
+
+00:03:40.640 --> 00:03:45.840
+shape and then convert it to all the right sine&nbsp;wave frequencies. You know I can't just guess.
+
+00:03:45.840 --> 00:03:51.360
+So I built a simple tool. On the left side,&nbsp;I can draw any shape I want. And behind the
+
+00:03:51.360 --> 00:03:55.920
+scenes, it'll just transform it into the&nbsp;frequency domain using a Fourier Transform,
+
+00:03:55.920 --> 00:04:01.040
+so it becomes a bunch of sine waves. I wrote&nbsp;a slow version of the Fourier Transform,
+
+00:04:01.040 --> 00:04:05.440
+but that's totally fine for this use case;&nbsp;it's only used for creating the assets,
+
+00:04:05.440 --> 00:04:11.200
+not actually displaying them in the final game. To display the frequencies as a shape again on
+
+00:04:11.200 --> 00:04:15.440
+the right, it just has to combine all the&nbsp;sine waves again. And that's basically how
+
+00:04:15.440 --> 00:04:21.120
+my game will render out the shapes - never&nbsp;storing the original drawing; just sine waves.
+
+00:04:21.120 --> 00:04:26.080
+The absurdity and effort that goes into all&nbsp;of this makes me need to answer the question:
+
+00:04:26.080 --> 00:04:31.760
+are there any practical reasons to use&nbsp;Fourier Transforms in a game like this?
+
+00:04:31.760 --> 00:04:36.560
+Well first of all, I was surprised: this&nbsp;tool is definitely not as intuitive to&nbsp;&nbsp;
+
+00:04:36.560 --> 00:04:40.640
+use as I would have thought. Because&nbsp;we're drawing it back out more detailed
+
+00:04:40.640 --> 00:04:44.560
+and smooth than the original input&nbsp;shape is, sometimes a high frequency
+
+00:04:44.560 --> 00:04:49.120
+artifact will ripple through the whole&nbsp;output, making it look extra wiggly.
+
+00:04:49.120 --> 00:04:53.760
+Usually I can nudge the points around to smooth&nbsp;things out. And in some cases I might also want to&nbsp;&nbsp;
+
+00:04:53.760 --> 00:05:00.240
+just remove all the tiny less important sine waves&nbsp;altogether. And that's what this slider is for.
+
+00:05:00.240 --> 00:05:05.920
+If I slide it all the way down, it renders out&nbsp;just one pair of sine waves. A good ol' circle.
+
+00:05:05.920 --> 00:05:12.160
+And if I keep sliding it up, it adds more and more&nbsp;frequencies until it's, you know, maximum detail.
+
+00:05:12.160 --> 00:05:18.800
+And that is a form of compression! I can&nbsp;remove all of the unimportant frequencies,
+
+00:05:18.800 --> 00:05:23.840
+end up with a similar looking shape, which&nbsp;saves data and processing power! That's a
+
+00:05:23.840 --> 00:05:29.840
+huge reason to use Fourier Transforms. The&nbsp;video you're watching right now (hi!) is
+
+00:05:29.840 --> 00:05:34.080
+compressed using variations of this&nbsp;algorithm called Asymmetric Discrete
+
+00:05:34.080 --> 00:05:42.480
+Sine Transform and Discrete Cosine Transform.&nbsp;MP3s, JPEGs, and MP4s use these algorithms,
+
+00:05:42.480 --> 00:05:47.600
+and it helps compress stuff to a smaller&nbsp;file size without losing too much quality.
+
+00:05:47.600 --> 00:05:53.280
+This is what causes the bubbly sound&nbsp;of a super-compressed MP3 audio file.
+
+00:05:53.280 --> 00:05:57.520
+It's the beeps of the sine waves&nbsp;blipping in and out real quickly.&nbsp;
+
+00:05:57.520 --> 00:06:03.360
+This is also why if you zoom into a&nbsp;super compressed deepfried video or JPEG,
+
+00:06:03.360 --> 00:06:08.240
+you can see little ripple patterns. You're&nbsp;seeing the sine waves that make up the image!
+
+00:06:08.240 --> 00:06:14.480
+I'll play around with JPEG compression&nbsp;as a real-time effect in the game, later.
+
+00:06:14.480 --> 00:06:18.480
+So because of sine compression, the&nbsp;duck is around a half the file size
+
+00:06:18.480 --> 00:06:23.520
+of an SVG file. Mostly because an&nbsp;SVG file includes curve information,&nbsp;&nbsp;
+
+00:06:23.520 --> 00:06:29.040
+whereas sine waves are naturally curvy.&nbsp;And a PNG file is even bigger. So at the
+
+00:06:29.040 --> 00:06:33.760
+end of this project, I want to see how much&nbsp;smaller this game is thanks to sine waves.
+
+00:06:33.760 --> 00:06:37.600
+By the way, I added a way to morph&nbsp;between the shapes by fading between
+
+00:06:37.600 --> 00:06:43.600
+the frequencies that make up each keyframe.&nbsp;For example, here we have a duck, a crow,
+
+00:06:43.600 --> 00:06:52.640
+and a goose. So in between I guess we have a&nbsp;"doe"... and a "croose." And perhaps a "goosircle."
+
+00:06:52.640 --> 00:06:58.080
+Anyway I'll take the crow as our main character,&nbsp;and give it a goofy little walk cycle.
+
+00:06:58.960 --> 00:07:03.280
+So we've got a planet made out of sine&nbsp;waves. And we've got our crow character - a
+
+00:07:03.280 --> 00:07:08.640
+mere combination of harmonics. And by changing&nbsp;the starting rotation of all of the harmonics,
+
+00:07:08.640 --> 00:07:14.400
+we can rotate the crow to stand on the&nbsp;planet and walk around. I call it "crotation."
+
+00:07:14.400 --> 00:07:19.840
+Ok now let's give the crow the ability to fly. So I gave it an airplane!
+
+00:07:19.840 --> 00:07:23.120
+The airplane is made of 32 animated harmonics,&nbsp;&nbsp;
+
+00:07:23.120 --> 00:07:27.520
+a propeller that I created by hand&nbsp;so I can make it spin convincingly,
+
+00:07:27.520 --> 00:07:33.520
+and two circles for the landing wheels. Making&nbsp;the propeller by hand was not at all intuitive
+
+00:07:33.520 --> 00:07:40.960
+for me for some reason. Like it's weird that the&nbsp;harmonic frequency of 2 gives 3 propeller blades,
+
+00:07:40.960 --> 00:07:48.080
+but like you can't easily make 2 blades. And being&nbsp;slightly off anywhere gives totally wrong results.
+
+00:07:48.080 --> 00:07:54.480
+All I'm saying is I'm glad I made the&nbsp;drawing tool for more complicated shapes.
+
+00:07:54.480 --> 00:07:58.640
+Finally, here's where I'm going with&nbsp;the game idea. So you're a crow,&nbsp;&nbsp;
+
+00:07:58.640 --> 00:08:04.000
+and your business is sign waving, right? So&nbsp;you get tasks from your neighbors about what
+
+00:08:04.000 --> 00:08:08.720
+messages they want you to fly high in the sky. So you collect letters to form their message,
+
+00:08:08.720 --> 00:08:14.880
+and fly it over the people below. Because&nbsp;no business can run without sines.
+
+00:08:14.880 --> 00:08:17.440
+Clearly we need a way to display text in the game.
+
+00:08:17.440 --> 00:08:25.600
+So we need to encode a font as sine waves. Dare&nbsp;I call it... sine language? He-heh hee heee.
+
+00:08:25.600 --> 00:08:28.960
+I think cursive is a great starting&nbsp;point. So I used my drawing tool to
+
+00:08:28.960 --> 00:08:38.000
+design 26 letters. Then I have them connect&nbsp;together between words, and: cursive!
+
+00:08:38.000 --> 00:08:42.480
+It's not super easy to read, I admit, but&nbsp;it's really cool that you can animate the
+
+00:08:42.480 --> 00:08:48.720
+harmonics to make the text wiggle. And we&nbsp;can have it draw in and out by fading the
+
+00:08:48.720 --> 00:08:56.080
+harmonics slowly. Try doing that with your...&nbsp;your Times New Romans or your Comic Sanses.
+
+00:08:56.080 --> 00:09:06.160
+And that's not enough for me, so I'm&nbsp;going to make another second font.
+
+00:09:06.160 --> 00:09:12.080
+Bubble letters! And they're much more legible!
+
+00:09:12.080 --> 00:09:18.480
+Now we can see what NPCs have to say!
+
+00:09:18.480 --> 00:09:21.280
+Once you're assigned a task,&nbsp;it'll show up in your spiral
+
+00:09:21.280 --> 00:09:25.760
+notebook. The only kind of notebook&nbsp;featuring a sine wave, of course.
+
+00:09:25.760 --> 00:09:31.040
+Then you collect letters by finding them in&nbsp;the sky, in balloons. I just need to add a
+
+00:09:31.040 --> 00:09:36.640
+banner, still. But there are two ways I'm&nbsp;thinking to arrange the balloons in space.
+
+00:09:36.640 --> 00:09:42.720
+The first way is by placing them in different&nbsp;rings. If the distance between rings is the
+
+00:09:42.720 --> 00:09:48.080
+same as the distance between balloons on the&nbsp;rings, then all they appear equally spaced apart,
+
+00:09:48.080 --> 00:09:53.120
+which is good. This is how strongholds&nbsp;are positioned in Minecraft. I guess
+
+00:09:53.120 --> 00:09:58.240
+it's because it's easy to calculate roughly&nbsp;how close the nearest stronghold is at any
+
+00:09:58.240 --> 00:10:03.280
+location. Just which ring are you&nbsp;in, and which section are you in.
+
+00:10:03.280 --> 00:10:06.800
+One time I took this concept to&nbsp;the extreme when I designed the
+
+00:10:06.800 --> 00:10:09.680
+island generator for another game I'm working on.
+
+00:10:09.680 --> 00:10:18.400
+It can create islands anywhere indefinitely,&nbsp;deterministically, because it's just rings.
+
+00:10:18.400 --> 00:10:23.680
+The second way to place the balloons is by&nbsp;placing them in a spiral. This is parabolic
+
+00:10:23.680 --> 00:10:28.880
+spiral. If you separate the items on it by&nbsp;just the right value, you get Vogel's spiral,
+
+00:10:28.880 --> 00:10:35.360
+a spiral you probably recognize from seeds&nbsp;and petals and leaves. It's the golden angle,
+
+00:10:35.360 --> 00:10:42.480
+calculated with this. Wait, we can&nbsp;calculate it with sine instead.
+
+00:10:42.480 --> 00:10:45.440
+Ok, we can use the ring system for the balloons,
+
+00:10:45.440 --> 00:10:50.240
+since it's speedy. And then we'll use&nbsp;the spiral system for planet placement.
+
+00:10:50.240 --> 00:10:56.640
+That's right! You can fly from one planet&nbsp;to the next. In a plane. Game logic, yeah!
+
+00:10:56.640 --> 00:10:59.120
+For the grass, I distribute&nbsp;it across the surface of the
+
+00:10:59.120 --> 00:11:02.960
+planet. And they're little sine&nbsp;waves. And they blow in the wind!
+
+00:11:02.960 --> 00:11:08.320
+The wind simulation is basically like a&nbsp;bunch of small connected springs. And just
+
+00:11:08.320 --> 00:11:12.560
+like how gravitational attraction&nbsp;makes a sort of sinusoidal motion,
+
+00:11:12.560 --> 00:11:17.440
+spring attraction makes it too. So&nbsp;I just had to include it. Also I
+
+00:11:17.440 --> 00:11:23.200
+can just swap it out with water waves,&nbsp;and really it's the exact same thing!
+
+00:11:23.200 --> 00:11:30.000
+Now of course, we can't make a game&nbsp;with sines without adding signs!
+
+00:11:33.200 --> 00:11:39.040
+Okay, last thing before I create&nbsp;sounds and music: I want a mini map.
+
+00:11:39.040 --> 00:11:44.080
+So I drew some plans for a heads-up display&nbsp;for the plane. It's got an altimeter to show
+
+00:11:44.080 --> 00:11:49.280
+how far from up the ground you are,&nbsp;a speedometer, and a map. Maybe it's
+
+00:11:49.280 --> 00:11:55.200
+an analogy for amplitude, frequency, and&nbsp;offset of a sine wave. It's kind of poetic.
+
+00:11:55.200 --> 00:11:59.360
+The speedometer was easy, I just had&nbsp;to draw the dial hand with harmonics,
+
+00:11:59.360 --> 00:12:03.440
+and the rest was pretty straight forward. For the altimeter and map, I want it to
+
+00:12:03.440 --> 00:12:07.920
+feel like a 3D spinning dial. I could&nbsp;map it using a simple sine curve,
+
+00:12:07.920 --> 00:12:12.480
+and it looks decent. But I want it&nbsp;to be more dramatic. I was thinking
+
+00:12:12.480 --> 00:12:16.320
+something along the lines of that&nbsp;super cool hyperbolic art that M.C.
+
+00:12:16.320 --> 00:12:21.840
+Escher made. I was M.C. Escher once, by the way. Young Alex clip: "I'm Martin Cornelius Escher."
+
+00:12:21.840 --> 00:12:26.320
+So yeah, Escher's hyperbolic drawings&nbsp;inspired me to use hyperbolic tangent,
+
+00:12:26.320 --> 00:12:32.320
+to get a similar infinitely squished effect.&nbsp;And since hyperbolic tangent is just like,
+
+00:12:32.320 --> 00:12:38.160
+tangent rotated in the complex plane (don't worry&nbsp;about that), and tangent is just sine over cosine,
+
+00:12:38.160 --> 00:12:44.240
+and cosine is just shifted sine... yeah we're still honoring sine. Right?
+
+00:12:44.240 --> 00:12:49.920
+Anyway, this background is also just&nbsp;part of a sine wave. Simple stuff.
+
+00:12:49.920 --> 00:12:54.480
+Now, we just need to make sound&nbsp;effects and music with sine waves.
+
+00:12:54.480 --> 00:12:58.640
+The pitter-patter of walking around,&nbsp;jumping, landing. Entering the plane,
+
+00:12:58.640 --> 00:13:05.360
+the engine sound. Popping balloons and stuff. Theoretically, I could just, find or record these
+
+00:13:05.360 --> 00:13:10.560
+sounds, use a Fourier Transform to convert it to&nbsp;sine waves, and then play it back in the game.
+
+00:13:10.560 --> 00:13:16.640
+But that's almost the exact same as just including&nbsp;an MP3 in the files, which would defeat the point.
+
+00:13:16.640 --> 00:13:21.040
+Instead, I will be synthesizing&nbsp;the sounds from scratch.
+
+00:13:21.040 --> 00:13:26.560
+This is how the architecture works for this part. I will be using Audio Worklets in the browser.
+
+00:13:26.560 --> 00:13:30.800
+They're little programs that can&nbsp;process audio. For a simple sine wave,
+
+00:13:30.800 --> 00:13:36.400
+I can have parameters for its volume, and&nbsp;its pitch, which we can change over time.
+
+00:13:36.400 --> 00:13:40.160
+Layered on top of that is some code&nbsp;that can manage these parameters,
+
+00:13:40.160 --> 00:13:44.240
+so we can change its pitch based&nbsp;on a note on a piano or something.
+
+00:13:44.240 --> 00:13:48.800
+And then finally, I have an Audio Manager,&nbsp;which simplifies all that down to some easy
+
+00:13:48.800 --> 00:13:54.400
+to use functions, called "beep" or something. Let's start with the sound effect for popping
+
+00:13:54.400 --> 00:14:05.760
+a balloon. For this one, let's&nbsp;get some reference material.
+
+00:14:05.760 --> 00:14:11.760
+It's a really short sound, like 0.05&nbsp;seconds. It looks like a sine wave,
+
+00:14:11.760 --> 00:14:16.640
+like this. But it's got this kind of shape to&nbsp;it, where it ramps up quickly then decreases
+
+00:14:16.640 --> 00:14:22.800
+in volume. I'll control this with an ADSR&nbsp;envelope. That's: Attack, Decay, Sustain,
+
+00:14:22.800 --> 00:14:28.720
+and Release. ADSR. That terminology makes a little&nbsp;bit more sense with music instruments, but that's
+
+00:14:28.720 --> 00:14:33.360
+ok, I'm just keeping the convention here. Another thing to notice is the sine wave
+
+00:14:33.360 --> 00:14:38.400
+speeds up during the pop sound. And that's&nbsp;because the pitch is increasing over time.
+
+00:14:38.400 --> 00:14:43.520
+So I added pitch shifting. In this case, the&nbsp;pop sound over doubled in frequency, meaning
+
+00:14:43.520 --> 00:14:51.680
+the note went up a whole active on the scale.&nbsp;It seemed to go up 14.5 notes, specifically.
+
+00:14:51.680 --> 00:14:55.360
+That sounds so close now, but it's&nbsp;missing something really subtle,
+
+00:14:55.360 --> 00:15:00.160
+but important. Do you see how the sine&nbsp;wave gets all jagged at the start? Let me
+
+00:15:00.160 --> 00:15:07.520
+introduce you to sine's greatest weakness.&nbsp;Its archenemy if it had one: random noise.
+
+00:15:07.520 --> 00:15:12.400
+If we look at the frequency spectrogram, you'll&nbsp;see the main sine wave going up in pitch,
+
+00:15:12.400 --> 00:15:19.280
+but at the start there's every sine wave&nbsp;being active. This is basically white noise.
+
+00:15:19.280 --> 00:15:25.200
+Sine waves are one single pure tone that repeats&nbsp;perfectly. And white noise on the other hand
+
+00:15:25.200 --> 00:15:29.680
+has no tone: it's all frequencies, happening&nbsp;at random, never repeating. And that's kind
+
+00:15:29.680 --> 00:15:34.800
+of why I think of them as cosmic opposites. But I refuse to admit defeat to random noise.
+
+00:15:34.800 --> 00:15:40.080
+We conquered it last video and by golly I'll do&nbsp;it again today! So here is how I approximated a
+
+00:15:40.080 --> 00:15:46.400
+noise generator using just 3 sine waves. It's simple: we do frequency modulation!
+
+00:15:46.400 --> 00:15:54.000
+FM synthesis. You know, the stuff that that&nbsp;made iconic basslines. It's the hallmark of
+
+00:15:54.000 --> 00:16:02.400
+Sega Genesis instruments. And it's hiding&nbsp;pretty much everywhere in sound design.
+
+00:16:02.400 --> 00:16:06.960
+By modulating the pitch of one sine using another,
+
+00:16:06.960 --> 00:16:13.600
+we can introduce all sorts of harmonics with very&nbsp;little effort. And by modulating the modulation,
+
+00:16:13.600 --> 00:16:18.800
+oh yeah, we can add so much complexity&nbsp;that it gets close to random noise.
+
+00:16:18.800 --> 00:16:27.680
+So yeah now I can add 7 milliseconds of that&nbsp;to the pop sound. Yeah that sounds better!
+
+00:16:29.040 --> 00:16:33.520
+But for real though I'm going to use this&nbsp;method to add texture in all sorts of sounds.
+
+00:16:33.520 --> 00:16:38.560
+Like the walking sounds. I can add more layers&nbsp;to the noise, sending some to the left speaker,
+
+00:16:38.560 --> 00:16:46.080
+and some to the right speaker.&nbsp;Then we have jumping and landing.
+
+00:16:46.080 --> 00:16:52.320
+For the door sound, I wanted to make that&nbsp;squeak of the hinge using a saw wave,
+
+00:16:52.320 --> 00:16:55.600
+which y'know, is made of sine&nbsp;waves of course. And I added
+
+00:16:55.600 --> 00:17:02.800
+the "ck-ch" click sound using&nbsp;a square wave with FM applied.
+
+00:17:02.800 --> 00:17:08.720
+When the plane rolls on the ground, I went&nbsp;for some wide, low-frequency noise. It's
+
+00:17:08.720 --> 00:17:14.640
+hard to do low frequency noise with FM,&nbsp;so it'll definitely sounds a bit bubbly.
+
+00:17:14.640 --> 00:17:21.040
+And of course, we have our engine sound. It's&nbsp;a short saw wave and noise sound, played like
+
+00:17:21.040 --> 00:17:30.000
+20 times a second. The pitch alternates between&nbsp;the two notes, and is linked to the plane's speed.
+
+00:17:30.000 --> 00:17:34.240
+Collecting a letter plays a jingle&nbsp;on a triangle wave. Collecting a
+
+00:17:34.240 --> 00:17:39.760
+second one transposes it up a note. And so on.
+
+00:17:39.760 --> 00:17:44.880
+And we can't forget the NPCs - they need&nbsp;a voice, right? I want each character to
+
+00:17:44.880 --> 00:17:50.160
+have a unique waveform that represents&nbsp;it. But like, literally represents it.
+
+00:17:50.160 --> 00:17:54.080
+Yeah I was thinking, the sine wave frequencies&nbsp;that are used to generate the shape of the
+
+00:17:54.080 --> 00:18:01.760
+character can be the exact same sine&nbsp;wave frequencies that make up its voice.
+
+00:18:01.760 --> 00:18:02.960
+I thought that was cool.
+
+00:18:02.960 --> 00:18:10.240
+I asked my Patreon members to give me NPC ideas.&nbsp;So we've got a ghost pig who likes pink mushrooms,
+
+00:18:10.240 --> 00:18:17.840
+a fat cat who prefers wet food, a gorilla&nbsp;with a top hat. And we even have a real pie!
+
+00:18:17.840 --> 00:18:21.520
+Yeah my patrons submitted random&nbsp;stuff I'd never come up with myself,
+
+00:18:21.520 --> 00:18:24.640
+and I love them for it. By&nbsp;the way, you should join!
+
+00:18:24.640 --> 00:18:29.600
+Ok, you ready to program some music? We&nbsp;can make a kick drum by really quickly
+
+00:18:29.600 --> 00:18:35.680
+pitching a waveform down, and adding a little&nbsp;impact noise at the start. A snare drum has
+
+00:18:35.680 --> 00:18:40.880
+a bit of a tonal sound to it, and a lot&nbsp;of noise. It uses 5 whole audio threads,
+
+00:18:40.880 --> 00:18:50.480
+how greedy! Hi hats are just noise.&nbsp;And together, we have: drums! Nice!
+
+00:18:50.480 --> 00:18:54.880
+Since we can form saw waves with sines,&nbsp;that means we can make a really nice,
+
+00:18:54.880 --> 00:19:00.880
+really vintage synthesizer sound called the&nbsp;super saw. It's multiple saw waves, but each is
+
+00:19:00.880 --> 00:19:06.560
+slightly detuned, so they create a phasing sound. By fading out the higher frequency sine waves,
+
+00:19:06.560 --> 00:19:12.160
+we can create a low pass, or a pluck&nbsp;sound. I'll use this as a bass sound.
+
+00:19:12.880 --> 00:19:18.240
+And finally, I'll make a sort of fake wind&nbsp;instrument using a triangle wave layered with
+
+00:19:18.240 --> 00:19:24.000
+a little bit of noise for the air blowing. We can&nbsp;modulate the pitch with a low frequency sine wave
+
+00:19:24.000 --> 00:19:30.640
+to add vibrato as a note is held down. Ok now we just add it together,
+
+00:19:30.640 --> 00:19:38.400
+and now we have background music!&nbsp;With randomized loops for variation.
+
+00:19:38.400 --> 00:19:42.400
+I would love to do so much more with&nbsp;this; this is totally up my alley. But,
+
+00:19:42.400 --> 00:19:48.080
+maybe later I could revive my music program from&nbsp;2015 to add all these features to it! I mean,
+
+00:19:48.080 --> 00:19:51.920
+there are certainly easier ways to make&nbsp;music of course, but just like there are
+
+00:19:51.920 --> 00:19:56.880
+easier ways to make art, or using a font.&nbsp;But y'know, doing things in weird ways is
+
+00:19:56.880 --> 00:20:02.000
+how I end up making my favorite projects,&nbsp;so I will never regret challenging myself.
+
+00:20:02.000 --> 00:20:05.200
+Alright I have a couple more surprises&nbsp;left to code, then I'll send it off to
+
+00:20:05.200 --> 00:20:10.560
+some friends to see what they think of&nbsp;my new game, all made using sine waves!
+
+00:20:10.560 --> 00:20:14.080
+[Zanzlanz:] I'm here with my&nbsp;
+friend, SomeRanDev, again.
+
+00:20:14.080 --> 00:20:15.920
+[SomeRanDev:] Hello!
+[Zanzlanz:] And I'm here with LeahStray!
+
+00:20:15.920 --> 00:20:18.320
+[LeahStray:] Hi, I'm LeahStray!
+[Zanzlanz:] I have a
+
+00:20:18.320 --> 00:20:20.560
+new game to show you.
+[LeahStray:] I love games.
+
+00:20:20.560 --> 00:20:23.600
+[Zanzlanz:] Welcome to Crow Sign.
+[SomeRanDev:] By Zanzlanz.
+
+00:20:23.600 --> 00:20:25.960
+[Zanzlanz:] That's me!
+[SomeRanDev:] Oh my goodness.
+
+00:20:25.960 --> 00:20:31.840
+[LeahStray:] Oh my gosh, this is cute.
+[Zanzlanz:] So this game is a game without any
+
+00:20:31.840 --> 00:20:39.600
+assets - it is just made with sine waves. All the graphics, all the audio, the music that you hear.
+
+00:20:39.600 --> 00:20:50.160
+That's what makes this game unique.
+[SomeRanDev:] The Music...&nbsp;
+
+00:20:50.160 --> 00:20:54.160
+Ok I'm here. I'm a crow. I'm a little sign crow.
+[LeahStray:] Oh my God I'm a
+
+00:20:54.160 --> 00:21:02.360
+little crow! Oh my goodness. See duck for the key. We're off to get the key.
+
+00:21:02.360 --> 00:21:08.880
+[SomeRanDev:] Oh! Press E to talk to duck.
+[LeahStray:] "Congratulations my dear crow."
+
+00:21:08.880 --> 00:21:13.200
+"You passed flight training, you mastered&nbsp;the alphabet, and you're ready to start
+
+00:21:13.200 --> 00:21:19.360
+your new business:" I love that. "Crow Sign!"
+[SomeRanDev:] "To celebrate, I will sponsor free
+
+00:21:19.360 --> 00:21:27.424
+signs for everyone today! My treat! And for your&nbsp;first quest, fly a sign for me that says 'party'."
+
+00:21:27.424 --> 00:21:31.840
+[LeahStray:] "I hereby gift you the&nbsp;key to your plane. Godspeed Crow Sign!"
+
+00:21:31.840 --> 00:21:36.640
+[Zanzlanz:] You're so good at reading cursive!
+[SomeRanDev:] I love the way the text goes from
+
+00:21:38.400 --> 00:21:44.000
+a little tiny scribble to coherent text. I mean as coherent as cursive could be.
+
+00:21:44.000 --> 00:21:47.600
+Yeah look at the 'E' - it like&nbsp;turns from like a moon to an E!
+
+00:21:47.600 --> 00:21:51.200
+Alright I'm getting in the plane, even&nbsp;though I'm a crow. I feel like I should&nbsp;&nbsp;
+
+00:21:51.200 --> 00:21:54.720
+be able to fly without a plane, but...
+[LeahStray:] Let's hop into this plane.
+
+00:21:54.720 --> 00:22:01.440
+I'm all of a sudden scared. Oh my God I don't&nbsp;want to run over duck! Oh it's just truly 'go',
+
+00:22:01.440 --> 00:22:05.240
+it's just trust the system and go, ok.
+[Zanzlanz:] Yeah there you go!
+
+00:22:05.240 --> 00:22:10.680
+[LeahStray:] Oh my God!
+[SomeRanDev:] YO! The way it tilts is so sick.
+
+00:22:10.680 --> 00:22:14.800
+[Zanzlanz:] Yeah you're in gravity.
+[SomeRanDev:] Oh! Ok oh I already&nbsp;
+
+00:22:14.800 --> 00:22:21.520
+messed up, I need to make, what was it - 'party'?
+[LeahStray:] There's no 'P'. You've deleted-- oh&nbsp;&nbsp;
+
+00:22:21.520 --> 00:22:28.480
+wow, ok, ok, ok I'm gonna avoid that bad boy!
+[SomeRanDev:] Whoa. Whoa is that intentional?
+
+00:22:28.480 --> 00:22:34.560
+Is there creepypasta in this game? What is that!&nbsp;
+
+00:22:34.560 --> 00:22:36.320
+[LeahStray:] Alright!
+[Zanzlanz:] 'P'!
+
+00:22:36.320 --> 00:22:43.960
+[SomeRanDev:] Um, 'A'.
+[Zanzlanz:] Woo! You did it!
+
+00:22:43.960 --> 00:22:50.000
+[LeahStray:] I know, look at how cute it is! I don't know what "fly over 3 others"
+
+00:22:50.000 --> 00:22:54.143
+means. There's more than duck?
+[Zanzlanz:] There is more than duck?
+
+00:22:54.143 --> 00:22:59.920
+[LeahStray:] Ahh there's more than duck! Ok.
+[Zanzlanz:] Yeah so you can go from
+
+00:22:59.920 --> 00:23:06.880
+planet to planet; it captures your gravity.
+[SomeRanDev:] Whoawhoawhoawhoa YO! Neddy the 2nd.
+
+00:23:06.880 --> 00:23:12.160
+[SomeRanDev + LeahStray:] "Ah what a&nbsp;warm surprise. A certified aerial pilot."
+
+00:23:12.160 --> 00:23:17.360
+[SomeRanDev:] "May my free sign inspire&nbsp;togetherness. Meet all the neighbors."
+
+00:23:17.360 --> 00:23:20.520
+Alright, I did it - I met one of the neighbors.
+[LeahStray:] "Go! Go meet them."
+
+00:23:20.520 --> 00:23:23.840
+[SomeRanDev:] "A signmaker always&nbsp;carries a dictionary around."&nbsp;
+
+00:23:23.840 --> 00:23:31.280
+"One time I misplaced my dictionary. I was at a loss for words."
+
+00:23:31.280 --> 00:23:34.800
+Ok... alright.
+Ope, we're getting in the plane.&nbsp;
+
+00:23:34.800 --> 00:23:39.280
+[Zanzlanz:] You do have another task to&nbsp;complete once you find a couple more people.
+
+00:23:39.280 --> 00:23:43.120
+[SomeRanDev:] Oh I just noticed the minimap. Ok so there's another thing up here.
+
+00:23:43.120 --> 00:23:48.560
+Oh true. "Your sign [is seen by&nbsp;Kyber]." Oh that's so cool!! Wait, wait,
+
+00:23:48.560 --> 00:23:53.920
+you put way too much work into this! There's&nbsp;like mechanics for people seeing your signs?
+
+00:23:53.920 --> 00:24:01.120
+Wait I gotta talk to them now.
+[LeahStray:] Kyber? Kyber, I'm so sorry.
+
+00:24:01.120 --> 00:24:05.920
+So sorry to interrupt. Oh my gosh! "You have a free sign? I must
+
+00:24:05.920 --> 00:24:11.520
+be dreaming still. Well then,"
+[SomeRanDev:] "Let my sign say 'wet food plz'."
+
+00:24:11.520 --> 00:24:16.400
+"But if you don't mind, I am continuing my nap."
+[LeahStray:] That is so Furb.
+
+00:24:16.400 --> 00:24:21.320
+Enter photo of Furb here.
+[Zanzlanz:] Oh yeah, that is so Furb!
+
+00:24:21.320 --> 00:24:26.480
+[SomeRanDev:] Another cat. They're all&nbsp;like outdoor critters you would see in
+
+00:24:26.480 --> 00:24:29.280
+your local neighborhood.
+[LeahStray:] "I, Maji,
+
+00:24:29.280 --> 00:24:34.800
+am in the business of eating fishies."
+[SomeRanDev:] "Fishies for Maji!"&nbsp;
+
+00:24:34.800 --> 00:24:38.160
+[LeahStray:] "What do you say, do&nbsp;
+we have a deal?" What do I get?
+
+00:24:38.160 --> 00:24:41.980
+"It's only fishy business here." That's hilarious.
+[Zanzlanz:] Right?
+
+00:24:41.980 --> 00:24:45.520
+[SomeRanDev:] "It's only fishy business here." Ok!
+[Zanzlanz:] Gary!
+
+00:24:45.520 --> 00:24:51.600
+[LeahStray:] Gary. Gary! "Just chillin'."
+
+00:24:53.360 --> 00:25:05.200
+Just... how convenient! Ope. I thought&nbsp;we were done with that. I thought...
+
+00:25:05.200 --> 00:25:06.880
+I'm currently making a sign,
+
+00:25:06.880 --> 00:25:13.120
+so that's not something I should dance&nbsp;with at the moment. I'm really busy!&nbsp;
+
+00:25:13.120 --> 00:25:17.648
+Woo!!
+[SomeRanDev:] It's a gorilla with a top hat!
+
+00:25:17.648 --> 00:25:18.160
+[Zanzlanz:] It is.
+[SomeRanDev:] "Please make
+
+00:25:18.160 --> 00:25:21.840
+my sign say SOH CAH TOA."
+[LeahStray:] "It's a mnemonic
+
+00:25:21.840 --> 00:25:24.240
+device to remember trigonometry."
+[SomeRanDev:] "Sine is
+
+00:25:24.240 --> 00:25:27.960
+the opposite over hypotenuse."
+[LeahStray:] "Cosine is adjacent over hypotenuse."
+
+00:25:27.960 --> 00:25:32.400
+[SomeRanDev:] And then, I know&nbsp;this: tan... is the other two.
+
+00:25:32.400 --> 00:25:35.200
+Zanz: It sure is!
+[LeahStray:] It's so true!
+
+00:25:35.200 --> 00:25:38.480
+"Le Soh Cah Toa."
+[SomeRanDev:] "Le Soh Cah Toa."
+
+00:25:38.480 --> 00:25:47.120
+[SomeRanDev:] Who is this? It's like a ghost!
+[LeahStray:] Oh my God. "Sad story:" Yeah,
+
+00:25:47.120 --> 00:25:52.080
+what happened to you PP?
+"Me was a good pig and now me a ghost.
+
+00:25:52.080 --> 00:25:58.480
+But lived good life full of happy! For me love pink mushrooms!" Oh
+
+00:25:58.480 --> 00:26:03.426
+my God they're everywhere.
+"How me die?" - "How me die?"
+
+00:26:03.426 --> 00:26:07.760
+[SomeRanDev:] "You think pink&nbsp;mushrooms poison me? No, not!"
+
+00:26:07.760 --> 00:26:11.320
+"Me test this many times&nbsp;in life. Many, many times."&nbsp;
+
+00:26:11.320 --> 00:26:16.386
+[LeahStray:] This is also so Furb.
+[Zanzlanz:] [laughs] Picture of Furb:.&nbsp;
+
+00:26:16.386 --> 00:26:24.783
+[SomeRanDev:] "It is green mushrooms&nbsp;that are deadly. Me test this. Once." Ok!&nbsp;
+
+00:26:24.783 --> 00:26:31.040
+[LeahStray:] PP! "Please share final message,&nbsp;so me ascend to heavens. Pink mushrooms."
+
+00:26:31.040 --> 00:26:34.278
+[SomeRanDev:] "Pink mushrooms!"
+[Zanzlanz:] Pink mushrooms!
+
+00:26:34.278 --> 00:26:38.840
+[SomeRanDev:] Pink mushrooms!
+[LeahStray:] You know what? Let's do it.
+
+00:26:38.840 --> 00:26:45.760
+[Singing] Pink mushrooms!
+[Zanzlanz:] At this point you might be wondering
+
+00:26:45.760 --> 00:26:51.520
+why it's so repetitive. Let me introduce to you:
+[Voiceover:] The gameplay loop.
+
+00:26:51.520 --> 00:26:57.120
+I intentionally designed this game to feel like a&nbsp;sine wave. You meet a character, get a task, make
+
+00:26:57.120 --> 00:27:03.520
+their sign, fly it around, and then meet the next&nbsp;character. Over and over again. While most games
+
+00:27:03.520 --> 00:27:09.440
+have players making decisions or have a way to&nbsp;fail or something, Crow Sign's gameplay loop only
+
+00:27:09.440 --> 00:27:13.280
+moves in one direction, inspired by a sine wave.
+[SomeRanDev:] The peak is
+
+00:27:13.280 --> 00:27:17.840
+definitely talking to the NPC.
+[LeahStray:] Oh my God, I can't look.
+
+00:27:17.840 --> 00:27:24.040
+[SomeRanDev:] Oh my God, this poor pig. Alright hey, hey I spread the word. What's up?&nbsp;
+
+00:27:24.040 --> 00:27:31.440
+[LeahStray:] Are you ok PP? "Thank you, so&nbsp;much. Crow Sign, you good like pink mushroom.
+
+00:27:31.440 --> 00:27:35.508
+Me set free. Whee!" [Gasps]
+
+00:27:35.508 --> 00:27:38.320
+[Zanzlanz:] Good bye.
+[SomeRanDev:] "Whee!" Aaaaoh!
+
+00:27:38.320 --> 00:27:42.080
+[LeahStray:] Ugh, I'm not gonna cry.
+[SomeRanDev:] Have I spoken to this
+
+00:27:42.080 --> 00:27:48.600
+cat? It's moving! Look at that animation&nbsp;- look at it go, this is like modern art!
+
+00:27:48.600 --> 00:27:52.640
+[Zanzlanz:] Look at those sine waves go!
+[LeahStray:] I will say, Crystal's
+
+00:27:52.640 --> 00:27:58.240
+pace is pretty much Furb's.
+[SomeRanDev:] "Hi everynyan!"
+
+00:27:58.240 --> 00:28:03.400
+Oh I know the reference! "Hello everynyan. Oh my god!"
+
+00:28:03.400 --> 00:28:07.600
+[Zanzlanz:] Let's go meet Lindsey here.
+[LeahStray:] Lindsey's good!
+
+00:28:07.600 --> 00:28:11.520
+[Zanzlanz:] Hi Lindsey!
+[LeahStray:] I promise to make you some Bibimbap.
+
+00:28:11.520 --> 00:28:14.320
+[SomeRanDev:] Bibim... bibimbap!
+[Zanzlanz:] Bibimbap?
+
+00:28:14.320 --> 00:28:16.080
+[LeahStray:] Bibimbap!
+[Zanzlanz:] Bibimbap.
+
+00:28:16.080 --> 00:28:16.960
+[LeahStray:] Bibimbap.
+[Zanzlanz:] Bibimbap!
+
+00:28:16.960 --> 00:28:18.160
+[SomeRanDev:] Bibimbap?
+[LeahStray:] Bibimbap!
+
+00:28:18.160 --> 00:28:24.880
+[SomeRanDev:] "Oh you look confused." I&nbsp;am confused! Ok! "You've never heard?"
+
+00:28:24.880 --> 00:28:30.080
+"Rice, covered in all the veggies you&nbsp;can imagine. With minced meat and more,
+
+00:28:30.080 --> 00:28:36.030
+all with a savoury sauce! Bibimbap!"&nbsp;
+
+00:28:36.030 --> 00:28:36.160
+[Zanzlanz:] "Bibimbap!"
+[LeahStray:] "Bibimbap!"
+
+00:28:36.160 --> 00:28:42.240
+Oh my God!
+
+00:28:42.240 --> 00:28:50.960
+I'm going to talk to pie. [Laughs] I can't scream.
+[SomeRanDev:] "Aaaaaah!!" I can do that! "Sorry
+
+00:28:50.960 --> 00:29:02.080
+sorry. I'm just like, so excited right now."
+[LeahStray:] "Can you fly a sign that says aaah."
+
+00:29:02.080 --> 00:29:06.800
+Ayyy!
+
+00:29:06.800 --> 00:29:11.720
+[Zanzlanz:]&nbsp;Lots of 'A's! Ayyy!
+[SomeRanDev:] This is a really deep water one.
+
+00:29:11.720 --> 00:29:15.360
+[Zanzlanz:] It is.
+[SomeRanDev:] Alright. Yo,
+
+00:29:15.360 --> 00:29:20.760
+that is such a cool effect. It's a shark! Oh&nbsp;my God. I have a friend that loves sharks.
+
+00:29:20.760 --> 00:29:22.840
+[LeahStray:] I'm underwater.
+[Zanzlanz:] You are!
+
+00:29:22.840 --> 00:29:28.600
+[LeahStray:] Can crows do that?
+[SomeRanDev:] Oh my God, hi Tyler! "Whoa!"
+
+00:29:28.600 --> 00:29:31.040
+[LeahStray:] "Make waves!"
+[SomeRanDev:] "Make waves!" Oh my
+
+00:29:31.040 --> 00:29:37.760
+God I love this shark so much. "Also your plane is&nbsp;really cool" Thank you. "Make a big wave on your
+
+00:29:37.760 --> 00:29:49.120
+way out." You... you freaking bet I will. Woo!
+[Zanzlanz:] Oh boy! You did it!
+
+00:29:49.120 --> 00:29:51.600
+You completed the game.
+[LeahStray:] "Whew what
+
+00:29:51.600 --> 00:29:59.520
+a day!" Me and duck, at it again. Is it&nbsp;
+going to be everyone again? Except for PP?
+
+00:29:59.520 --> 00:30:02.146
+[Zanzlanz:] Congratulations,&nbsp;you finished Crow Sign!
+
+00:30:02.146 --> 00:30:07.520
+[SomeRanDev:] Hurray! I gotta say, there's a lot&nbsp;of gameplay for a game that just has a sine wave.
+
+00:30:07.520 --> 00:30:10.480
+[Zanzlanz:] I wonder why it&nbsp;took me 7 months to make!
+
+00:30:10.480 --> 00:30:13.920
+[SomeRanDev:] Are you able to make&nbsp;a binary that's super super tiny
+
+00:30:13.920 --> 00:30:17.120
+because the graphics are just math?
+[Zanzlanz:] Yeah I wanted to see like
+
+00:30:17.120 --> 00:30:20.960
+how much smaller the game would be...
+[Voiceover:] My fonts were roughly half
+
+00:30:20.960 --> 00:30:26.560
+the size of similar TrueType fonts. The way&nbsp;I did sprites also led to half the file size,
+
+00:30:26.560 --> 00:30:32.400
+compared to SVG files, or like a seventh the size&nbsp;compared to PNG files, which I would normally use
+
+00:30:32.400 --> 00:30:40.000
+to make a 2D game. The sound effects are 37 times&nbsp;smaller than if I used MP3s instead. And that's
+
+00:30:40.000 --> 00:30:46.320
+mostly because of NPC voice variations. Without&nbsp;those it's like 6 and a half times smaller.
+
+00:30:46.320 --> 00:30:53.440
+But the music? Generating it with sine waves&nbsp;saved over 500 times the space compared to
+
+00:30:53.440 --> 00:30:58.480
+using MP3 loops. Obviously this is&nbsp;a silly comparison. Can sine waves
+
+00:30:58.480 --> 00:31:06.320
+suddenly solve triple A titles having 100 gigabyte&nbsp;releases? No, I wish it were that easy. But hey,
+
+00:31:06.320 --> 00:31:14.240
+at least Crow Sign is about 11 times&nbsp;smaller because of it! 455 kilobytes.
+
+00:31:14.240 --> 00:31:19.360
+[LeahStray:] Alright, let's fly into a&nbsp;wormhole, shall we? I'm really nervous.
+
+00:31:19.360 --> 00:31:25.440
+Alright yep this is the wormhole in the center&nbsp;of the universe. Behold! And that's not video
+
+00:31:25.440 --> 00:31:31.840
+compression you're seeing; that's the in-game JPEG&nbsp;shader. Each group of pixels is first converted to&nbsp;
+
+00:31:31.840 --> 00:31:37.600
+sine waves using the DCT algorithm. Then, more and&nbsp;more sine waves are discarded, the closer you are
+
+00:31:37.600 --> 00:31:42.400
+to the wormhole. Even on the plane itself!
+[Zanzlanz:] The wormhole eats sine waves.
+
+00:31:42.400 --> 00:31:49.600
+[SomeRanDev:] Oh my good... [laughs] ok!
+[Voiceover:] When you fly through the wormhole,
+
+00:31:49.600 --> 00:31:53.520
+none of your progress is lost. No, you&nbsp;just go to a parallel universe where the
+
+00:31:53.520 --> 00:31:58.720
+balloons are reset. So if you somehow&nbsp;run out of letters, it's not the end.
+
+00:31:58.720 --> 00:32:04.720
+[LeahStray:] It's actually the beginning.
+[SomeRanDev:] It's a pretty smart game. It's
+
+00:32:04.720 --> 00:32:07.280
+a pretty smart game.
+
+00:32:07.280 --> 00:32:12.240
+[Voiceover:] Now to avoid any allegations that this game&nbsp;isn't made with enough sine waves. I've created
+
+00:32:12.240 --> 00:32:18.080
+a program that can convert any text to a set&nbsp;of sine wave signals. And if I record those
+
+00:32:18.080 --> 00:32:24.000
+sine waves again, it'll decode my message. "I shall now send this chocolate bar from
+
+00:32:24.000 --> 00:32:29.200
+one end of the room to the other!" It worked! Therefore, I can do this conversion with the
+
+00:32:29.200 --> 00:32:35.360
+game's code, and say for sure the entire&nbsp;game is now made with just sine waves.
+
+00:32:42.240 --> 00:32:45.920
+But yeah this is way slower than&nbsp;even the earliest dial-up internet
+
+00:32:45.920 --> 00:32:51.760
+modems or fax machines, so maybe I&nbsp;finally took this project too far.
+
+00:32:51.760 --> 00:33:02.240
+This is Zanzlanz, sine-ing off. Subscribe to&nbsp;see my next video. And thanks to all my patrons!
+

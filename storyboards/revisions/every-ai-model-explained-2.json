@@ -4919,6 +4919,1931 @@
         "at": 1792242075737,
         "cost": 2.011028
       }
+    },
+    {
+      "n": 1,
+      "parent": 0,
+      "at": 1792263743217,
+      "author": "creator",
+      "note": "From the chat: Use the opening narration, beats, type and keep from @board:every-ai-model-explained/hook-nvidia-day (part 1)",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "title",
+          "before": "The day Nvidia lost 590 billion dollars",
+          "after": "The day Nvidia lost $590 billion"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a free AI model from a Chinese lab most people had never heard of."
+            }
+          ],
+          "after": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "p7813al",
+              "say": "No US company had ever lost that much in one day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped bar held with its date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a Chinese lab most people had never heard of, and a free AI model with a training cost that sounded impossibly low."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.9s The value after is held beside the value before, the gap labelled",
+            "15.0s One small territory lights up on its own, with no name"
+          ],
+          "after": [
+            "0.0s Nvidia's market value bar stands beneath the map's territories, then drops, dated 27 January 2025",
+            "9.1s The dropped bar is held beside its level before, with the date and the amount",
+            "12.9s One small territory lights up on the open-weight side, far from the others, still unnamed"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data"
+          ],
+          "after": [
+            "27 Jan 2025 · −$590B in one day"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The lab's territory is lit but carries no name",
+            "No other territory is shown yet"
+          ],
+          "after": [
+            "The bar's level before the drop stays visible beside it, and a small source and as-of line sits under the number",
+            "The lab's territory is lit but not named yet"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.939,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              14.973,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's market value bar stands beneath the map's territories, then drops, dated 27 January 2025"
+            ],
+            [
+              9.1,
+              "The dropped bar is held beside its level before, with the date and the amount"
+            ],
+            [
+              12.9,
+              "One small territory lights up on the open-weight side, far from the others, still unnamed"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.939,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ],
+          "after": [
+            [
+              9.1,
+              "27 Jan 2025 · −$590B in one day"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "parent": 1,
+      "at": 1792263763582,
+      "author": "creator",
+      "note": "From the chat: Use the closing narration, beats, type and keep from @board:every-ai-model-explained/hook-nvidia-day (part 2)",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia makes the chips that train most of the world's AI."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "So how could one free model knock that much off it?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of who makes which model and how they're all related."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll read any AI name you meet and know which one fits a job."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdtarlw",
+              "say": "How does one free model shake the company whose chips train most of the world's AI?"
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "To answer that, you need the whole map."
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Who makes which model, how they're all related, and why some you rent and some you can own."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll also know which one to reach for, and what that training bill really covered."
+            }
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "3.3s The dropped value and the lit, unnamed territory held together as the question",
+            "6.0s The map appears around them: empty territory outlines, a faint line running beneath"
+          ],
+          "after": [
+            "0.0s The question is held over the dropped bar and the small territory",
+            "4.7s Pull back to the whole map, every territory in view, a faint line beneath it",
+            "11.6s The camera travels slowly across the map"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "onScreen",
+          "before": [],
+          "after": [
+            "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "link",
+          "before": "Reading any name on that map starts with one rule: the app is not the model.",
+          "after": "Before reading the map, one idea makes it readable: the app is not the model."
+        },
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ],
+          "after": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "The root line is faint and never lit"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              3.256,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              6.016,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The question is held over the dropped bar and the small territory"
+            ],
+            [
+              4.7,
+              "Pull back to the whole map, every territory in view, a faint line beneath it"
+            ],
+            [
+              11.6,
+              "The camera travels slowly across the map"
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "type",
+          "before": [],
+          "after": [
+            [
+              16.4,
+              "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models"
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "duration",
+          "before": 14.8,
+          "after": 16.8
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "parent": 2,
+      "at": 1792263974130,
+      "author": "creator",
+      "note": "Taken back from the chat: @board:every-ai-model-explained-2/nvidia-drop: title, narration, beats, type, keep (Use the opening narration, beats, type and keep from @board:every-ai-model-explained/hook-nvidia-day (part 1))",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "title",
+          "before": "The day Nvidia lost $590 billion",
+          "after": "The day Nvidia lost 590 billion dollars"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "p7813al",
+              "say": "No US company had ever lost that much in one day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped bar held with its date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a Chinese lab most people had never heard of, and a free AI model with a training cost that sounded impossibly low."
+            }
+          ],
+          "after": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a free AI model from a Chinese lab most people had never heard of."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Nvidia's market value bar stands beneath the map's territories, then drops, dated 27 January 2025",
+            "9.1s The dropped bar is held beside its level before, with the date and the amount",
+            "12.9s One small territory lights up on the open-weight side, far from the others, still unnamed"
+          ],
+          "after": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.9s The value after is held beside the value before, the gap labelled",
+            "15.0s One small territory lights up on its own, with no name"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "27 Jan 2025 · −$590B in one day"
+          ],
+          "after": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "The bar's level before the drop stays visible beside it, and a small source and as-of line sits under the number",
+            "The lab's territory is lit but not named yet"
+          ],
+          "after": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The lab's territory is lit but carries no name",
+            "No other territory is shown yet"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Nvidia's market value bar stands beneath the map's territories, then drops, dated 27 January 2025"
+            ],
+            [
+              9.1,
+              "The dropped bar is held beside its level before, with the date and the amount"
+            ],
+            [
+              12.9,
+              "One small territory lights up on the open-weight side, far from the others, still unnamed"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.9,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              15,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              9.1,
+              "27 Jan 2025 · −$590B in one day"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.9,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "parent": 3,
+      "at": 1792263975013,
+      "author": "creator",
+      "note": "Taken back from the chat: @board:every-ai-model-explained-2/the-question: duration, narration, beats, type, keep, link (Use the closing narration, beats, type and keep from @board:every-ai-model-explained/hook-nvidia-day (part 2))",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdtarlw",
+              "say": "How does one free model shake the company whose chips train most of the world's AI?"
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "To answer that, you need the whole map."
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Who makes which model, how they're all related, and why some you rent and some you can own."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll also know which one to reach for, and what that training bill really covered."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia makes the chips that train most of the world's AI."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "So how could one free model knock that much off it?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of who makes which model and how they're all related."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll read any AI name you meet and know which one fits a job."
+            }
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s The question is held over the dropped bar and the small territory",
+            "4.7s Pull back to the whole map, every territory in view, a faint line beneath it",
+            "11.6s The camera travels slowly across the map"
+          ],
+          "after": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "3.0s The dropped value and the lit, unnamed territory held together as the question",
+            "6.0s The map appears around them: empty territory outlines, a faint line running beneath"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "onScreen",
+          "before": [
+            "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models"
+          ],
+          "after": []
+        },
+        {
+          "scene": "the-question",
+          "field": "link",
+          "before": "Before reading the map, one idea makes it readable: the app is not the model.",
+          "after": "Reading any name on that map starts with one rule: the app is not the model."
+        },
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "The root line is faint and never lit"
+          ],
+          "after": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The question is held over the dropped bar and the small territory"
+            ],
+            [
+              4.7,
+              "Pull back to the whole map, every territory in view, a faint line beneath it"
+            ],
+            [
+              11.6,
+              "The camera travels slowly across the map"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              3.015,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              6.03,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "type",
+          "before": [
+            [
+              16.4,
+              "Not covered: coding agents · apps that run models on your laptop · apps that bundle many models"
+            ]
+          ],
+          "after": []
+        },
+        {
+          "scene": "the-question",
+          "field": "duration",
+          "before": 16.8,
+          "after": 14.8
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "parent": 4,
+      "at": 1792264597262,
+      "author": "creator",
+      "note": "The opening two scenes put back exactly as they were before the chat edited them (the take back had left their beat times and the second scene's length a little off, so the voice-over track no longer fitted).",
+      "scenes": [
+        "nvidia-drop",
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.9,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              15,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.939,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              14.973,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.9,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.939,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "3.0s The dropped value and the lit, unnamed territory held together as the question",
+            "6.0s The map appears around them: empty territory outlines, a faint line running beneath"
+          ],
+          "after": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "3.3s The dropped value and the lit, unnamed territory held together as the question",
+            "6.0s The map appears around them: empty territory outlines, a faint line running beneath"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              3.015,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              6.03,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              3.256,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              6.016,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "parent": 5,
+      "at": 1792318349251,
+      "author": "creator",
+      "note": "From the chat: The 2D redraw works from the plan, so the ≈1% of all US stocks card at 11 s (already in the Images view) has to be in the beats for the render to show it.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.9s The value after is held beside the value before, the gap labelled",
+            "15.0s One small territory lights up on its own, with no name"
+          ],
+          "after": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.9s The value after is held beside the value before, the gap labelled",
+            "11.0s The chart slides left and a card sits beside it: a flat US flag and a pie of all US stocks (≈ $60T) with a thin red ≈1% slice for Nvidia's one-day loss",
+            "15.0s One small territory lights up on its own, with no name"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data"
+          ],
+          "after": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data",
+            "all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              8.939,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              14.973,
+              "One small territory lights up on its own, with no name",
+              {
+                "part": "p5hm7m4",
+                "attend": "deepseek"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025"
+            ],
+            [
+              8.9,
+              "The value after is held beside the value before, the gap labelled"
+            ],
+            [
+              11,
+              "The chart slides left and a card sits beside it: a flat US flag and a pie of all US stocks (≈ $60T) with a thin red ≈1% slice for Nvidia's one-day loss"
+            ],
+            [
+              15,
+              "One small territory lights up on its own, with no name"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              8.939,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "27 Jan 2025"
+            ],
+            [
+              8.9,
+              "Nvidia −$590B in one day · Source: market close data"
+            ],
+            [
+              11,
+              "all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "parent": 6,
+      "at": 1792323266063,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 9: The dropped value and the lit territory are both in view while the question is asked",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The dropped value and the lit territory are both in view while the question is asked",
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ],
+          "after": [
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "parent": 7,
+      "at": 1792323266979,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 9: Territories are empty, unnamed outlines",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "Territories are empty, unnamed outlines",
+            "The line beneath is faint and unexplained"
+          ],
+          "after": [
+            "The line beneath is faint and unexplained"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "parent": 8,
+      "at": 1792323267708,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 9: The line beneath is faint and unexplained",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The line beneath is faint and unexplained"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "parent": 9,
+      "at": 1792324408777,
+      "author": "creator",
+      "note": "From the chat: Creator: the map animation plays on the first beat; at the question every company mutes except DeepSeek and the prompt rises from below and types.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s AI chips connect beneath Nvidia's dropped value",
+            "3.3s The dropped value and the lit, unnamed territory held together as the question",
+            "6.0s The map appears around them: empty territory outlines, a faint line running beneath"
+          ],
+          "after": [
+            "0.0s The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each lab rises as a logo card",
+            "3.3s On the question, every lab except DeepSeek mutes to grey; DeepSeek stays in full ink. The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\"",
+            "6.0s Hold: DeepSeek lit among the muted labs, the question resting in the prompt bar"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "AI chips connect beneath Nvidia's dropped value",
+              {
+                "part": "pdtarlw",
+                "attend": "chips"
+              }
+            ],
+            [
+              3.256,
+              "The dropped value and the lit, unnamed territory held together as the question",
+              {
+                "part": "pg9jvcz",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              6.016,
+              "The map appears around them: empty territory outlines, a faint line running beneath",
+              {
+                "part": "psv1tzd",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each lab rises as a logo card"
+            ],
+            [
+              3.3,
+              "On the question, every lab except DeepSeek mutes to grey; DeepSeek stays in full ink. The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\""
+            ],
+            [
+              6,
+              "Hold: DeepSeek lit among the muted labs, the question resting in the prompt bar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "parent": 10,
+      "at": 1792402427750,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 14: The car picture ends in this scene",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "keep",
+          "before": [
+            "ChatGPT and Copilot visibly share one GPT model",
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside",
+            "The car picture ends in this scene"
+          ],
+          "after": [
+            "ChatGPT and Copilot visibly share one GPT model",
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "parent": 11,
+      "at": 1792402635230,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 14: ChatGPT and Copilot visibly share one GPT model",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "keep",
+          "before": [
+            "ChatGPT and Copilot visibly share one GPT model",
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside"
+          ],
+          "after": [
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "parent": 12,
+      "at": 1792402636181,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 14: App and model are labelled apart",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "keep",
+          "before": [
+            "App and model are labelled apart",
+            "Claude and Gemini show the same name outside and inside"
+          ],
+          "after": [
+            "Claude and Gemini show the same name outside and inside"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "parent": 13,
+      "at": 1792402636949,
+      "author": "creator",
+      "note": "Dropped from what the scene must keep, for comment 14: Claude and Gemini show the same name outside and inside",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "keep",
+          "before": [
+            "Claude and Gemini show the same name outside and inside"
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "parent": 14,
+      "at": 1792403900794,
+      "author": "creator",
+      "note": "No car analogy: the app is the harness around the model engine.",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "title",
+          "before": "The car and the engine",
+          "after": "The harness and the engine"
+        },
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the car, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can power several cars, and Microsoft's Copilot runs largely on GPT too."
+            },
+            {
+              "id": "px61ogf",
+              "say": "The names don't help, because Claude and Gemini each use one name for both the app and the model."
+            }
+          ],
+          "after": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness built around it, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside several harnesses, and Microsoft's Copilot runs largely on GPT too."
+            },
+            {
+              "id": "px61ogf",
+              "say": "The names don't help, because Claude and Gemini each use one name for both the app and the model."
+            }
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "visuals",
+          "before": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "3.0s The app opens: a model labelled GPT sits inside",
+            "7.4s The app becomes a car, the model its engine",
+            "10.2s A Copilot car joins, drawing on the same GPT engine",
+            "21.6s Claude and Gemini open to show engines with the same name as the outside; the cars then fall away, leaving the model"
+          ],
+          "after": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "3.0s The app opens: a model labelled GPT sits inside",
+            "7.4s The app lifts apart in layers: the harness outside, the model engine inside",
+            "10.2s A Copilot app joins, its own harness around the same GPT engine",
+            "21.6s Claude and Gemini open to show engines with the same name as the outside; the harnesses then fall away, leaving the model"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "establishes",
+          "before": [
+            "an app is the product, the model is the engine inside it",
+            "ChatGPT is the app, GPT the model",
+            "one model can power several apps",
+            "Claude and Gemini use one name for both app and model"
+          ],
+          "after": [
+            "an app is the harness, the model is the engine inside it",
+            "ChatGPT is the app, GPT the model",
+            "one model can power several apps",
+            "Claude and Gemini use one name for both app and model"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "piq8fwg",
+                "attend": "app"
+              }
+            ],
+            [
+              2.967,
+              "The app opens: a model labelled GPT sits inside",
+              {
+                "part": "p0ay9ez",
+                "attend": "model"
+              }
+            ],
+            [
+              7.372,
+              "The app becomes a car, the model its engine",
+              {
+                "part": "p4bglrf",
+                "attend": "model"
+              }
+            ],
+            [
+              10.18,
+              "A Copilot car joins, drawing on the same GPT engine",
+              {
+                "part": "pljit3v",
+                "attend": "model"
+              }
+            ],
+            [
+              21.624,
+              "Claude and Gemini open to show engines with the same name as the outside; the cars then fall away, leaving the model",
+              {
+                "part": "px61ogf",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "piq8fwg",
+                "attend": "app"
+              }
+            ],
+            [
+              3,
+              "The app opens: a model labelled GPT sits inside",
+              {
+                "part": "p0ay9ez",
+                "attend": "model"
+              }
+            ],
+            [
+              7.4,
+              "The app lifts apart in layers: the harness outside, the model engine inside",
+              {
+                "part": "p4bglrf",
+                "attend": "model"
+              }
+            ],
+            [
+              10.2,
+              "A Copilot app joins, its own harness around the same GPT engine",
+              {
+                "part": "pljit3v",
+                "attend": "model"
+              }
+            ],
+            [
+              21.6,
+              "Claude and Gemini open to show engines with the same name as the outside; the harnesses then fall away, leaving the model",
+              {
+                "part": "px61ogf",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "parent": 15,
+      "at": 1792404567116,
+      "author": "creator",
+      "note": "Cut the Claude/Gemini same-name line; beat 3 turns isometric.",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness built around it, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside several harnesses, and Microsoft's Copilot runs largely on GPT too."
+            },
+            {
+              "id": "px61ogf",
+              "say": "The names don't help, because Claude and Gemini each use one name for both the app and the model."
+            }
+          ],
+          "after": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness built around it, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside several harnesses, and Microsoft's Copilot runs largely on GPT too."
+            }
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "visuals",
+          "before": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "3.0s The app opens: a model labelled GPT sits inside",
+            "7.4s The app lifts apart in layers: the harness outside, the model engine inside",
+            "10.2s A Copilot app joins, its own harness around the same GPT engine",
+            "21.6s Claude and Gemini open to show engines with the same name as the outside; the harnesses then fall away, leaving the model"
+          ],
+          "after": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "2.6s The app opens: a model labelled GPT sits inside",
+            "7.1s The view turns isometric: the phone lifts apart in layers, the harness outside and the model engine inside, a multi-layer stack",
+            "11.6s A Copilot app joins, its own harness around the same GPT engine"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "onScreen",
+          "before": [
+            "ChatGPT (app) → GPT (model)",
+            "Claude: app & model · Gemini: app & model"
+          ],
+          "after": [
+            "ChatGPT (app) → GPT (model)"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "establishes",
+          "before": [
+            "an app is the harness, the model is the engine inside it",
+            "ChatGPT is the app, GPT the model",
+            "one model can power several apps",
+            "Claude and Gemini use one name for both app and model"
+          ],
+          "after": [
+            "an app is the harness, the model is the engine inside it",
+            "ChatGPT is the app, GPT the model",
+            "one model can power several apps"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "piq8fwg",
+                "attend": "app"
+              }
+            ],
+            [
+              3,
+              "The app opens: a model labelled GPT sits inside",
+              {
+                "part": "p0ay9ez",
+                "attend": "model"
+              }
+            ],
+            [
+              7.4,
+              "The app lifts apart in layers: the harness outside, the model engine inside",
+              {
+                "part": "p4bglrf",
+                "attend": "model"
+              }
+            ],
+            [
+              10.2,
+              "A Copilot app joins, its own harness around the same GPT engine",
+              {
+                "part": "pljit3v",
+                "attend": "model"
+              }
+            ],
+            [
+              21.6,
+              "Claude and Gemini open to show engines with the same name as the outside; the harnesses then fall away, leaving the model",
+              {
+                "part": "px61ogf",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "piq8fwg",
+                "attend": "app"
+              }
+            ],
+            [
+              2.6,
+              "The app opens: a model labelled GPT sits inside",
+              {
+                "part": "p0ay9ez",
+                "attend": "model"
+              }
+            ],
+            [
+              7.1,
+              "The view turns isometric: the phone lifts apart in layers, the harness outside and the model engine inside, a multi-layer stack",
+              {
+                "part": "p4bglrf",
+                "attend": "model"
+              }
+            ],
+            [
+              11.6,
+              "A Copilot app joins, its own harness around the same GPT engine",
+              {
+                "part": "pljit3v",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "type",
+          "before": [
+            [
+              2.967,
+              "ChatGPT (app) → GPT (model)",
+              {
+                "part": "p0ay9ez"
+              }
+            ],
+            [
+              16.019,
+              "Claude: app & model · Gemini: app & model",
+              {
+                "part": "px61ogf"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.6,
+              "ChatGPT (app) → GPT (model)",
+              {
+                "part": "p0ay9ez"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "duration",
+          "before": 22,
+          "after": 16.5
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "parent": 16,
+      "at": 1792407662873,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger was a free AI model from a Chinese lab most people had never heard of."
+            }
+          ],
+          "after": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "And the trigger wasn't a scandal or a bad quarter."
+            },
+            {
+              "id": "pn1trg2",
+              "say": "It was a free AI model, from a Chinese lab most people had never heard of."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "parent": 17,
+      "at": 1792407662901,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia makes the chips that train most of the world's AI."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "So how could one free model knock that much off it?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of who makes which model and how they're all related."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "By the end, you'll read any AI name you meet and know which one fits a job."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia sells the chips most of the world's AI is trained on."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "A free model should mean more AI, running on more of those chips."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "So why did it cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of the whole field, starting with what a model actually is."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "parent": 18,
+      "at": 1792407678779,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piq8fwg",
+              "say": "Most people would say ChatGPT is the AI."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open it up, though, and there's a model inside doing the work, called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness built around it, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside several harnesses, and Microsoft's Copilot runs largely on GPT too."
+            }
+          ],
+          "after": [
+            {
+              "id": "piq8fwg",
+              "say": "If you've used both ChatGPT and Microsoft's Copilot, you may have noticed they feel related. They are."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open up either app, and the engine doing most of the work is the same: a model called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside many harnesses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "parent": 19,
+      "at": 1792407678823,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "tokens"
+      ],
+      "changes": [
+        {
+          "scene": "tokens",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pjz81b1",
+              "say": "Every engine does the same basic job."
+            },
+            {
+              "id": "pm213ng",
+              "say": "First it cuts your text into tokens, which are whole words or pieces of words."
+            },
+            {
+              "id": "pbp3cz4",
+              "say": "In English, a token averages about four characters, roughly three quarters of a word."
+            }
+          ],
+          "after": [
+            {
+              "id": "pjz81b1",
+              "say": "So what does the engine actually do?"
+            },
+            {
+              "id": "pm213ng",
+              "say": "It only works with numbers, so first it chops your text into tokens, words or pieces of words, each turned into a number."
+            },
+            {
+              "id": "pbp3cz4",
+              "say": "A token is about three quarters of an English word."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "parent": 20,
+      "at": 1792407678859,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "narration",
+          "before": [
+            {
+              "id": "phq135z",
+              "say": "Then it predicts the next token."
+            },
+            {
+              "id": "p90lqyv",
+              "say": "Given 'The capital of France is', it scores every token it knows, and 'Paris' comes out on top."
+            },
+            {
+              "id": "p4vfjut",
+              "say": "It adds 'Paris' and predicts again, one token at a time, until the answer is done."
+            }
+          ],
+          "after": [
+            {
+              "id": "phq135z",
+              "say": "Then it does one thing, over and over: guess the next token."
+            },
+            {
+              "id": "p90lqyv",
+              "say": "Given 'The capital of France is', it scores every token it knows, and 'Paris' wins."
+            },
+            {
+              "id": "p4vfjut",
+              "say": "It doesn't look the answer up anywhere. It adds 'Paris', and guesses again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "parent": 21,
+      "at": 1792407678890,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdxz6k0",
+              "say": "Those scores come from training."
+            },
+            {
+              "id": "pzcddt3",
+              "say": "On thousands of AI chips, the model reads huge amounts of text and tunes billions of internal numbers, called weights, until its guesses get good."
+            },
+            {
+              "id": "pnhurnq",
+              "say": "Whoever holds the weights can run the model."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdxz6k0",
+              "say": "Nobody wrote those scores."
+            },
+            {
+              "id": "pzcddt3",
+              "say": "Training made them: on thousands of chips, mostly Nvidia's, the model reads mountains of text and nudges billions of internal numbers, its weights, until the guesses come out right."
+            },
+            {
+              "id": "pnhurnq",
+              "say": "Whoever holds the weights can run the model."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "parent": 22,
+      "at": 1792407678928,
+      "author": "creator",
+      "note": "Narration skill test: chapters 1-2 rewrite (narration/skill-tests/every-ai-model-2-ch1-2.md)",
+      "scenes": [
+        "raw-to-chat"
+      ],
+      "changes": [
+        {
+          "scene": "raw-to-chat",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p9gy2e8",
+              "say": "Fresh from that training, a model only continues text."
+            },
+            {
+              "id": "p3missa",
+              "say": "Extra training on examples of helpful answers turns it into a chat model."
+            },
+            {
+              "id": "pmfgqnd",
+              "say": "Apps wrap that chat model in tools like web search, but the models inside almost all share one design."
+            }
+          ],
+          "after": [
+            {
+              "id": "p9gy2e8",
+              "say": "Fresh from training, it won't even answer you. Ask how to fix a leaky tap, and it just carries on the page with more questions."
+            },
+            {
+              "id": "p3missa",
+              "say": "More training on example conversations turns it into a chatbot."
+            },
+            {
+              "id": "pmfgqnd",
+              "say": "And inside almost every chatbot sits one design, from a single 2017 paper."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

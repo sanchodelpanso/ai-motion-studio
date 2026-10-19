@@ -1,0 +1,758 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:02.560
+[Submit subtitle corrections at criblate.com]
+I'm assuming that everybody here is coming from part 1.
+
+00:00:03.060 --> 00:00:06.756
+We were talking about Hamming codes, a way to create a block of data where
+
+00:00:06.756 --> 00:00:10.302
+most of the bits carry a meaningful message, while a few others act as
+
+00:00:10.302 --> 00:00:13.598
+a kind of redundancy, in such a way that if any bit gets flipped,
+
+00:00:13.598 --> 00:00:16.895
+either a message bit or a redundancy bit, anything in this block,
+
+00:00:16.895 --> 00:00:21.240
+a receiver is going to be able to identify that there was an error, and how to fix it.
+
+00:00:21.880 --> 00:00:24.403
+The basic idea presented there was how to use multiple
+
+00:00:24.403 --> 00:00:27.160
+parity checks to binary search your way down to the error.
+
+00:00:28.980 --> 00:00:31.761
+In that video the goal was to make Hamming codes
+
+00:00:31.761 --> 00:00:34.600
+feel as hands-on and rediscoverable as possible.
+
+00:00:35.180 --> 00:00:38.177
+But as you start to think about actually implementing this,
+
+00:00:38.177 --> 00:00:42.241
+either in software or hardware, that framing may actually undersell how elegant
+
+00:00:42.241 --> 00:00:43.460
+these codes really are.
+
+00:00:43.920 --> 00:00:46.960
+You might think that you need to write an algorithm that keeps
+
+00:00:46.960 --> 00:00:51.225
+track of all the possible error locations and cuts that group in half with each check,
+
+00:00:51.225 --> 00:00:53.480
+but it's actually way, way simpler than that.
+
+00:00:53.940 --> 00:00:58.317
+If you read out the answers to the four parity checks we did in the last video,
+
+00:00:58.317 --> 00:01:01.808
+all as 1s and 0s instead of yeses and nos, it literally spells
+
+00:01:01.808 --> 00:01:04.080
+out the position of the error in binary.
+
+00:01:04.780 --> 00:01:08.218
+For example, the number 7 in binary looks like 0111,
+
+00:01:08.218 --> 00:01:11.260
+essentially saying that it's 4 plus 2 plus 1.
+
+00:01:12.540 --> 00:01:18.351
+And notice where the position 7 sits, it does affect the first of our parity groups,
+
+00:01:18.351 --> 00:01:21.740
+and the second, and the third, but not the last.
+
+00:01:22.220 --> 00:01:24.856
+So reading the results of those four checks from bottom
+
+00:01:24.856 --> 00:01:27.540
+to top indeed does spell out the position of the error.
+
+00:01:28.320 --> 00:01:31.521
+There's nothing special about the example 7, this works in general,
+
+00:01:31.521 --> 00:01:35.820
+and this makes the logic for implementing the whole scheme in hardware shockingly simple.
+
+00:01:37.240 --> 00:01:40.237
+Now if you want to see why this magic happens,
+
+00:01:40.237 --> 00:01:43.234
+take these 16 index labels for our positions,
+
+00:01:43.234 --> 00:01:47.925
+but instead of writing them in base 10, let's write them all in binary,
+
+00:01:47.925 --> 00:01:49.880
+running from 0000 up to 1111.
+
+00:01:50.560 --> 00:01:53.370
+As we put these binary labels back into their boxes,
+
+00:01:53.370 --> 00:01:57.800
+let me emphasize that they are distinct from the data that's actually being sent.
+
+00:01:58.320 --> 00:02:00.865
+They're nothing more than a conceptual label to help you
+
+00:02:00.865 --> 00:02:03.500
+and me understand where the four parity groups came from.
+
+00:02:04.140 --> 00:02:08.036
+The elegance of having everything we're looking at be described in binary is maybe
+
+00:02:08.036 --> 00:02:11.980
+undercut by the confusion of having everything we're looking at being described in
+
+00:02:11.980 --> 00:02:12.360
+binary.
+
+00:02:13.020 --> 00:02:14.120
+It's worth it, though.
+
+00:02:14.800 --> 00:02:19.142
+Focus your attention just on that last bit of all of these labels,
+
+00:02:19.142 --> 00:02:23.220
+and then highlight the positions where that final bit is a 1.
+
+00:02:24.240 --> 00:02:27.376
+What we get is the first of our four parity groups,
+
+00:02:27.376 --> 00:02:31.251
+which means you can interpret that first check as asking, hey,
+
+00:02:31.251 --> 00:02:35.740
+if there's an error, is the final bit in the position of that error a 1?
+
+00:02:38.200 --> 00:02:40.871
+Similarly, if you focus on the second to last bit,
+
+00:02:40.871 --> 00:02:43.542
+and highlight all the positions where that's a 1,
+
+00:02:43.542 --> 00:02:46.160
+you get the second parity group from our scheme.
+
+00:02:46.740 --> 00:02:50.317
+In other words, that second check is asking, hey, me again,
+
+00:02:50.317 --> 00:02:54.500
+if there's an error, is the second to last bit of that position a 1?
+
+00:02:55.760 --> 00:02:56.900
+And so on.
+
+00:02:57.220 --> 00:03:02.618
+The third parity check covers every position whose third to last bit is turned on,
+
+00:03:02.618 --> 00:03:05.909
+and the last one covers the last eight positions,
+
+00:03:05.909 --> 00:03:08.740
+those ones whose highest order bit is a 1.
+
+00:03:09.740 --> 00:03:13.975
+Everything we did earlier is the same as answering these four questions,
+
+00:03:13.975 --> 00:03:17.740
+which in turn is the same as spelling out a position in binary.
+
+00:03:19.620 --> 00:03:21.480
+I hope this makes two things clearer.
+
+00:03:22.040 --> 00:03:24.226
+The first is how to systematically generalize
+
+00:03:24.226 --> 00:03:26.460
+to block sizes that are bigger powers of two.
+
+00:03:26.960 --> 00:03:31.879
+If it takes more bits to describe each position, like six bits to describe 64 spots,
+
+00:03:31.879 --> 00:03:36.680
+then each of those bits gives you one of the parity groups that we need to check.
+
+00:03:38.400 --> 00:03:40.855
+Those of you who watched the chessboard puzzle I did with
+
+00:03:40.855 --> 00:03:43.180
+Matt Parker might find all this exceedingly familiar.
+
+00:03:43.660 --> 00:03:46.690
+It's the same core logic, but solving a different problem,
+
+00:03:46.690 --> 00:03:48.780
+and applied to a 64-squared chessboard.
+
+00:03:49.880 --> 00:03:53.755
+The second thing I hope this makes clear is why our parity bits are sitting
+
+00:03:53.755 --> 00:03:57.320
+in the positions that are powers of two, for example 1, 2, 4, and 8.
+
+00:03:58.000 --> 00:04:03.000
+These are the positions whose binary representation has just a single bit turned on.
+
+00:04:03.600 --> 00:04:06.471
+What that means is each of those parity bits sits
+
+00:04:06.471 --> 00:04:09.460
+inside one and only one of the four parity groups.
+
+00:04:12.040 --> 00:04:16.041
+You can also see this in larger examples, where no matter how big you get,
+
+00:04:16.041 --> 00:04:19.340
+each parity bit conveniently touches only one of the groups.
+
+00:04:25.600 --> 00:04:29.109
+Once you understand that these parity checks that we've focused so much of
+
+00:04:29.109 --> 00:04:32.571
+our time on are nothing more than a clever way to spell out the position
+
+00:04:32.571 --> 00:04:36.080
+of an error in binary, then we can draw a connection with a different way
+
+00:04:36.080 --> 00:04:40.015
+to think about hamming codes, one that is arguably a lot simpler and more elegant,
+
+00:04:40.015 --> 00:04:43.240
+and which can basically be written down with a single line of code.
+
+00:04:43.660 --> 00:04:45.500
+It's based on the XOR function.
+
+00:04:46.940 --> 00:04:50.220
+XOR, for those of you who don't know, stands for exclusive or.
+
+00:04:50.780 --> 00:04:55.039
+When you take the XOR of two bits, it's going to return a 1 if either
+
+00:04:55.039 --> 00:04:59.360
+one of those bits is turned on, but not if both are turned on or off.
+
+00:05:00.100 --> 00:05:02.980
+Phrased differently, it's the parity of these two bits.
+
+00:05:03.540 --> 00:05:06.760
+As a math person, I prefer to think about it as addition mod 2.
+
+00:05:07.360 --> 00:05:10.797
+We also commonly talk about the XOR of two different bit strings,
+
+00:05:10.797 --> 00:05:13.440
+which basically does this component by component.
+
+00:05:13.680 --> 00:05:15.720
+It's like addition, but where you never carry.
+
+00:05:16.500 --> 00:05:19.463
+Again, the more mathematically inclined might prefer to
+
+00:05:19.463 --> 00:05:22.480
+think of this as adding two vectors and reducing mod 2.
+
+00:05:23.500 --> 00:05:28.220
+If you open up some Python right now and apply the caret operation between two integers,
+
+00:05:28.220 --> 00:05:32.940
+this is what it's doing but to the bit representations of those numbers under the hood.
+
+00:05:34.960 --> 00:05:39.040
+The key point for you and me is that taking the XOR of many different
+
+00:05:39.040 --> 00:05:44.243
+bit strings is effectively a way to compute the parities of a bunch of separate groups,
+
+00:05:44.243 --> 00:05:47.140
+like so with the columns, all in one fell swoop.
+
+00:05:51.260 --> 00:05:54.906
+This gives us a rather snazzy way to think about the multiple parity checks from
+
+00:05:54.906 --> 00:05:58.780
+our Hamming code algorithm as all being packaged together into one single operation.
+
+00:05:59.480 --> 00:06:02.180
+Though at first glance it does look very different.
+
+00:06:02.820 --> 00:06:07.492
+Specifically write down the 16 positions in binary, like we had before,
+
+00:06:07.492 --> 00:06:12.428
+and now highlight the positions where the message bit is turned on to a 1,
+
+00:06:12.428 --> 00:06:17.100
+and then collect these positions into one big column and take the XOR.
+
+00:06:19.260 --> 00:06:22.522
+You can probably guess that the 4 bits sitting at the bottom as
+
+00:06:22.522 --> 00:06:26.353
+a result are the same as the 4 parity checks we've come to know and love,
+
+00:06:26.353 --> 00:06:29.200
+but take a moment to actually think about why exactly.
+
+00:06:32.220 --> 00:06:37.052
+This last column, for example, is counting all of the positions whose last bit is a 1,
+
+00:06:37.052 --> 00:06:40.479
+but we're already limited only to the highlighted positions,
+
+00:06:40.479 --> 00:06:44.973
+so it's effectively counting how many highlighted positions came from the first
+
+00:06:44.973 --> 00:06:45.760
+parity group.
+
+00:06:46.240 --> 00:06:46.800
+Does that make sense?
+
+00:06:49.080 --> 00:06:54.319
+Likewise, the next column counts how many positions are in the second parity group,
+
+00:06:54.319 --> 00:07:00.000
+the positions whose second to last bit is a 1, and which are also highlighted, and so on.
+
+00:07:00.260 --> 00:07:03.960
+It's really just a small shift in perspective on the same thing we've been doing.
+
+00:07:07.760 --> 00:07:09.600
+And so you know where it goes from here.
+
+00:07:10.000 --> 00:07:13.367
+The sender is responsible for toggling some of the special
+
+00:07:13.367 --> 00:07:16.560
+parity bits to make sure the sum works out to be 0000.
+
+00:07:19.040 --> 00:07:23.207
+Now once we have it like this, this gives us a really nice way to think about why
+
+00:07:23.207 --> 00:07:27.580
+these four resulting bits at the bottom directly spell out the position of an error.
+
+00:07:28.460 --> 00:07:31.860
+Let's say some bit in this block gets toggled from a 0 to a 1.
+
+00:07:32.600 --> 00:07:36.359
+What that means is that the position of that bit is now going to be
+
+00:07:36.359 --> 00:07:40.005
+included in the total XOR, which changes the sum from being 0 to
+
+00:07:40.005 --> 00:07:43.820
+instead being this newly included value, the position of the error.
+
+00:07:44.460 --> 00:07:49.360
+Slightly less obviously, the same is true if there's an error that changes a 1 to a 0.
+
+00:07:50.180 --> 00:07:52.767
+You see, if you add a bit string together twice,
+
+00:07:52.767 --> 00:07:56.593
+it's the same as not having it there at all, basically because in this
+
+00:07:56.593 --> 00:07:57.940
+world 1 plus 1 equals 0.
+
+00:07:58.920 --> 00:08:04.300
+So adding a copy of this position to the total sum has the same effect as we're moving it.
+
+00:08:05.160 --> 00:08:07.851
+And that effect, again, is that the total result at
+
+00:08:07.851 --> 00:08:10.700
+the bottom here spells out the position of the error.
+
+00:08:13.040 --> 00:08:17.033
+To illustrate how elegant this is, let me show that one line of Python code I
+
+00:08:17.033 --> 00:08:21.440
+referenced before, which will capture almost all of the logic on the receiver's end.
+
+00:08:22.080 --> 00:08:26.472
+We'll start by creating a random array of 16 1s and 0s to simulate the data block,
+
+00:08:26.472 --> 00:08:30.329
+and I'll give it the name bits, but of course in practice this would be
+
+00:08:30.329 --> 00:08:34.186
+something we're receiving from a sender, and instead of being random it
+
+00:08:34.186 --> 00:08:37.400
+would be carrying 11 data bits together with 5 parity bits.
+
+00:08:38.120 --> 00:08:42.502
+If I call the function enumerateBits, what it does is pair together each of
+
+00:08:42.502 --> 00:08:47.000
+those bits with a corresponding index, in this case running from 0 up to 15.
+
+00:08:48.180 --> 00:08:51.915
+So if we then create a list that loops over all of these pairs,
+
+00:08:51.915 --> 00:08:56.005
+pairs that look like (i, bit) and then we pull out just the i value,
+
+00:08:56.005 --> 00:09:01.340
+just the index, well it's not that exciting, we just get back those indices 0 through 15.
+
+00:09:01.680 --> 00:09:05.011
+But if we add on the condition to only do this if bit,
+
+00:09:05.011 --> 00:09:10.439
+meaning if that bit is a 1 and not a 0, well then it pulls out only the positions where
+
+00:09:10.439 --> 00:09:12.660
+the corresponding bit is turned on.
+
+00:09:13.380 --> 00:09:17.960
+In this case it looks like those positions are 0, 4, 6, 9, etc.
+
+00:09:19.980 --> 00:09:23.201
+What we want is to collect together all of those positions,
+
+00:09:23.201 --> 00:09:27.240
+the positions of the bits that are turned on, and then XOR them together.
+
+00:09:29.180 --> 00:09:33.220
+To do this in Python, let me first import a couple helpful functions.
+
+00:09:33.900 --> 00:09:38.700
+That way we can call reduce() on this list, and use the XOR function to reduce it.
+
+00:09:39.100 --> 00:09:42.680
+This basically eats its way through the list, taking XORs along the way.
+
+00:09:44.800 --> 00:09:47.120
+If you prefer, you can explicitly write out that XOR
+
+00:09:47.120 --> 00:09:49.440
+function without having to import it from anywhere.
+
+00:09:51.940 --> 00:09:57.318
+So at the moment it looks like if we do this on our random block of 16 bits,
+
+00:09:57.318 --> 00:10:01.280
+it returns 9, which has the binary representation 1001.
+
+00:10:01.980 --> 00:10:06.563
+We won't do it here, but you could write a function where the sender uses that binary
+
+00:10:06.563 --> 00:10:09.475
+representation to set the four parity bits as needed,
+
+00:10:09.475 --> 00:10:14.058
+ultimately getting this block to a state where running this line of code on the full
+
+00:10:14.058 --> 00:10:15.460
+list of bits returns a 0.
+
+00:10:16.080 --> 00:10:18.200
+This would be considered a well-prepared block.
+
+00:10:19.880 --> 00:10:23.894
+What's cool is that if we toggle any one of the bits in this list,
+
+00:10:23.894 --> 00:10:28.639
+simulating a random error from noise, then if you run this same line of code,
+
+00:10:28.639 --> 00:10:30.220
+it prints out that error.
+
+00:10:30.960 --> 00:10:31.520
+Isn't that neat?
+
+00:10:31.820 --> 00:10:36.067
+You could get this block from out of the blue, run this single line on it,
+
+00:10:36.067 --> 00:10:41.060
+and it'll automatically spit out the position of an error, or a 0 if there wasn't any.
+
+00:10:42.500 --> 00:10:45.200
+And there's nothing special about the size 16 here.
+
+00:10:45.400 --> 00:10:49.860
+The same line of code would work if you had a list of, say, 256 bits.
+
+00:10:51.880 --> 00:10:54.695
+Needless to say, there is more code to write here,
+
+00:10:54.695 --> 00:10:57.904
+like doing the meta parity check to detect 2-bit errors,
+
+00:10:57.904 --> 00:11:01.958
+but the idea is that almost all of the core logic from our scheme comes
+
+00:11:01.958 --> 00:11:03.760
+down to a single XOR reduction.
+
+00:11:06.120 --> 00:11:09.951
+Now, depending on your comfort with binary and XORs and software in general,
+
+00:11:09.951 --> 00:11:13.026
+you may either find this perspective a little bit confusing,
+
+00:11:13.026 --> 00:11:17.160
+or so much more elegant and simple that you're wondering why we didn't just start
+
+00:11:17.160 --> 00:11:18.420
+with it from the get-go.
+
+00:11:19.140 --> 00:11:22.849
+Loosely speaking, the multiple parity check perspective is easier to think about
+
+00:11:22.849 --> 00:11:25.585
+when implementing Hamming codes in hardware very directly,
+
+00:11:25.585 --> 00:11:29.155
+and the XOR perspective is easiest to think about when doing it in software,
+
+00:11:29.155 --> 00:11:30.500
+from kind of a higher level.
+
+00:11:31.360 --> 00:11:34.156
+The first one is easiest to actually do by hand,
+
+00:11:34.156 --> 00:11:39.224
+and I think it does a better job instilling the core intuition underlying all of this,
+
+00:11:39.224 --> 00:11:43.767
+which is that the information required to locate a single error is related to
+
+00:11:43.767 --> 00:11:46.854
+the log of the size of the block, or in other words,
+
+00:11:46.854 --> 00:11:50.000
+it grows one bit at a time as the block size doubles.
+
+00:11:51.020 --> 00:11:53.389
+The relevant fact here is that that information
+
+00:11:53.389 --> 00:11:56.060
+directly corresponds to how much redundancy we need.
+
+00:11:56.660 --> 00:11:59.876
+That's really what runs against most people's knee-jerk reaction when
+
+00:11:59.876 --> 00:12:02.718
+they first think about making a message resilient to errors,
+
+00:12:02.718 --> 00:12:06.540
+where usually copying the whole message is the first instinct that comes to mind.
+
+00:12:07.500 --> 00:12:10.728
+And then, by the way, there is this whole other way that you sometimes see
+
+00:12:10.728 --> 00:12:14.000
+Hamming codes presented, where you multiply the message by one big matrix.
+
+00:12:14.670 --> 00:12:18.685
+It's kind of nice because it relates it to the broader family of linear codes,
+
+00:12:18.685 --> 00:12:23.060
+but I think that gives almost no intuition for where it comes from or how it scales.
+
+00:12:25.200 --> 00:12:28.132
+And speaking of scaling, you might notice that the efficiency
+
+00:12:28.132 --> 00:12:31.160
+of this scheme only gets better as we increase the block size.
+
+00:12:35.000 --> 00:12:38.858
+For example, we saw that with 256 bits, you're using only 3% of that
+
+00:12:38.858 --> 00:12:42.660
+space for redundancy, and it just keeps getting better from there.
+
+00:12:43.300 --> 00:12:47.340
+As the number of parity bits grows one by one, the block size keeps doubling.
+
+00:12:49.000 --> 00:12:52.544
+And if you take that to an extreme, you could have a block with,
+
+00:12:52.544 --> 00:12:56.254
+say, a million bits, where you would quite literally be playing 20
+
+00:12:56.254 --> 00:13:00.020
+questions with your parity checks, and it uses only 21 parity bits.
+
+00:13:00.740 --> 00:13:04.007
+And if you step back to think about looking at a million bits
+
+00:13:04.007 --> 00:13:07.060
+and locating a single error, that genuinely feels crazy.
+
+00:13:08.200 --> 00:13:11.043
+The problem, of course, is that with a larger block,
+
+00:13:11.043 --> 00:13:14.707
+the probability of seeing more than one or two bit errors goes up,
+
+00:13:14.707 --> 00:13:17.660
+and Hamming codes do not handle anything beyond that.
+
+00:13:18.320 --> 00:13:21.335
+So in practice, what you'd want is to find the right size so
+
+00:13:21.335 --> 00:13:24.300
+that the probability of too many bit flips isn't too high.
+
+00:13:26.600 --> 00:13:29.697
+Also, in practice, errors tend to come in little bursts,
+
+00:13:29.697 --> 00:13:34.288
+which would totally ruin a single block, so one common tactic to help spread out a
+
+00:13:34.288 --> 00:13:39.044
+burst of errors across many different blocks is to interlace those blocks, like this,
+
+00:13:39.044 --> 00:13:40.980
+before they're sent out or stored.
+
+00:13:45.580 --> 00:13:49.489
+Then again, a lot of this is rendered completely moot by more modern codes,
+
+00:13:49.489 --> 00:13:52.461
+like the much more commonly used Reed-Solomon algorithm,
+
+00:13:52.461 --> 00:13:54.858
+which handles burst errors particularly well,
+
+00:13:54.858 --> 00:13:58.820
+and it can be tuned to be resilient to a larger number of errors per block.
+
+00:13:59.360 --> 00:14:01.340
+But that's a topic for another time.
+
+00:14:02.500 --> 00:14:05.297
+In his book The Art of Doing Science and Engineering,
+
+00:14:05.297 --> 00:14:09.940
+Hamming is wonderfully candid about just how meandering his discovery of this code was.
+
+00:14:10.620 --> 00:14:14.248
+He first tried all sorts of different schemes involving organizing the bits
+
+00:14:14.248 --> 00:14:17.780
+into parts of a higher dimensional lattice and strange things like this.
+
+00:14:18.300 --> 00:14:22.609
+The idea that it might be possible to get parity checks to conspire in a way that spells
+
+00:14:22.609 --> 00:14:26.917
+out the position of an error only came to Hamming when he stepped back after a bunch of
+
+00:14:26.917 --> 00:14:31.226
+other analysis and asked, okay, what is the most efficient I could conceivably be about
+
+00:14:31.226 --> 00:14:31.520
+this?
+
+00:14:32.620 --> 00:14:36.815
+He was also candid about how important it was that parity checks were already on
+
+00:14:36.815 --> 00:14:41.220
+his mind, which would have been way less common back in the 1940s than it is today.
+
+00:14:41.920 --> 00:14:44.996
+There are like half a dozen times throughout this book that he
+
+00:14:44.996 --> 00:14:48.220
+references the Louis Pasteur quote, luck favors a prepared mind.
+
+00:14:49.320 --> 00:14:52.166
+Clever ideas often look deceptively simple in hindsight,
+
+00:14:52.166 --> 00:14:54.300
+which makes them easy to underappreciate.
+
+00:14:54.960 --> 00:14:57.464
+Right now my honest hope is that Hamming codes,
+
+00:14:57.464 --> 00:15:01.300
+or at least the possibility of such codes, feels almost obvious to you.
+
+00:15:01.660 --> 00:15:05.305
+But you shouldn't fool yourself into thinking that they actually are obvious,
+
+00:15:05.305 --> 00:15:06.820
+because they definitely aren't.
+
+00:15:07.880 --> 00:15:11.650
+Part of the reason that clever ideas look deceptively easy is that we only
+
+00:15:11.650 --> 00:15:14.453
+ever see the final result, cleaning up what was messy,
+
+00:15:14.453 --> 00:15:18.121
+never mentioning all of the wrong turns, underselling just how vast the
+
+00:15:18.121 --> 00:15:22.198
+space of explorable possibilities is at the start of a problem solving process,
+
+00:15:22.198 --> 00:15:22.860
+all of that.
+
+00:15:23.820 --> 00:15:24.900
+But this is true in general.
+
+00:15:24.900 --> 00:15:27.732
+I think for some special inventions, there's a second,
+
+00:15:27.732 --> 00:15:30.040
+deeper reason that we underappreciate them.
+
+00:15:30.840 --> 00:15:34.816
+Thinking of information in terms of bits had only really coalesced into a full
+
+00:15:34.816 --> 00:15:38.640
+theory by 1948, with Claude Shannon's seminal paper on information theory.
+
+00:15:39.280 --> 00:15:42.540
+This was essentially concurrent with when Hamming developed his algorithm.
+
+00:15:43.300 --> 00:15:46.786
+This was the same foundational paper that showed, in a certain sense,
+
+00:15:46.786 --> 00:15:49.414
+that efficient error correction is always possible,
+
+00:15:49.414 --> 00:15:52.900
+no matter how high the probability of bit flips, at least in theory.
+
+00:15:53.700 --> 00:15:56.987
+Shannon and Hamming, by the way, shared an office in Bell Labs,
+
+00:15:56.987 --> 00:16:01.160
+despite working on very different things, which hardly seems coincidental here.
+
+00:16:02.380 --> 00:16:05.664
+Fast forward several decades, and these days, many of us are
+
+00:16:05.664 --> 00:16:09.002
+so immersed in thinking about bits and information that it's
+
+00:16:09.002 --> 00:16:12.340
+easy to overlook just how distinct this way of thinking was.
+
+00:16:13.100 --> 00:16:17.652
+Ironically, the ideas that most profoundly shape the ways that a future generation
+
+00:16:17.652 --> 00:16:22.260
+thinks will end up looking to that future generation simpler than they really are.
+

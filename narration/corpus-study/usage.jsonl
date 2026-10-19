@@ -1,0 +1,241 @@
+{"id": "aircAruvnKk", "model": "sonnet", "seconds": 50, "cost_usd": 0.1046762, "input_tokens": 2, "output_tokens": 4073, "cache_creation_input_tokens": 14292, "cache_read_input_tokens": 3401}
+{"id": "bBC-nXj3Ng4", "model": "sonnet", "seconds": 46, "cost_usd": 0.0943712, "input_tokens": 2, "output_tokens": 4073, "cache_creation_input_tokens": 11114, "cache_read_input_tokens": 8521}
+{"id": "bdMfjfT0lKk", "model": "sonnet", "seconds": 49, "cost_usd": 0.0804342, "input_tokens": 2, "output_tokens": 4166, "cache_creation_input_tokens": 7931, "cache_read_input_tokens": 8521}
+{"id": "r6sGWTCMz2k", "model": "sonnet", "seconds": 51, "cost_usd": 0.0999762, "input_tokens": 2, "output_tokens": 4576, "cache_creation_input_tokens": 11207, "cache_read_input_tokens": 8521}
+{"id": "rHLEWRxRGiM", "model": "sonnet", "seconds": 65, "cost_usd": 0.08240120000000001, "input_tokens": 2, "output_tokens": 5798, "cache_creation_input_tokens": 4966, "cache_read_input_tokens": 8521}
+{"id": "2LiOOzEOrx8", "model": "sonnet", "seconds": 46, "cost_usd": 0.07166220000000001, "input_tokens": 2, "output_tokens": 3649, "cache_creation_input_tokens": 7234, "cache_read_input_tokens": 8521}
+{"id": "zvzjgeafUeU", "model": "sonnet", "seconds": 42, "cost_usd": 0.0710242, "input_tokens": 2, "output_tokens": 3406, "cache_creation_input_tokens": 7618, "cache_read_input_tokens": 8521}
+{"id": "1zjcZ661ups", "model": "sonnet", "seconds": 104, "cost_usd": 0.13126120000000002, "input_tokens": 2, "output_tokens": 9592, "cache_creation_input_tokens": 7263, "cache_read_input_tokens": 8521}
+{"id": "vT6qh72wCZk", "model": "sonnet", "seconds": 109, "cost_usd": 0.1332392, "input_tokens": 2, "output_tokens": 9433, "cache_creation_input_tokens": 8033, "cache_read_input_tokens": 8521}
+{"id": "qmZmKZR8S5U", "model": "sonnet", "seconds": 105, "cost_usd": 0.1391792, "input_tokens": 2, "output_tokens": 9293, "cache_creation_input_tokens": 9571, "cache_read_input_tokens": 8521}
+{"id": "pir_muTzYM8", "model": "sonnet", "seconds": 90, "cost_usd": 0.1262832, "input_tokens": 2, "output_tokens": 7807, "cache_creation_input_tokens": 9967, "cache_read_input_tokens": 8521}
+{"id": "AF8d72mA41M", "model": "sonnet", "seconds": 104, "cost_usd": 0.1570772, "input_tokens": 2, "output_tokens": 9190, "cache_creation_input_tokens": 13537, "cache_read_input_tokens": 8521}
+{"id": "MiUHjLxm3V0", "model": "sonnet", "seconds": 117, "cost_usd": 0.20499420000000002, "input_tokens": 2, "output_tokens": 10491, "cache_creation_input_tokens": 20850, "cache_read_input_tokens": 8521}
+{"id": "T647CGsuOVU", "model": "sonnet", "seconds": 39, "cost_usd": 0.0613022, "input_tokens": 2, "output_tokens": 3463, "cache_creation_input_tokens": 5441, "cache_read_input_tokens": 8521}
+{"id": "cMx139eTxoc", "model": "sonnet", "seconds": 126, "cost_usd": 0.2060392, "input_tokens": 2, "output_tokens": 11123, "cache_creation_input_tokens": 19794, "cache_read_input_tokens": 8521}
+{"id": "nD-Dco7xSSU", "model": "sonnet", "seconds": 41, "cost_usd": 0.0603012, "input_tokens": 2, "output_tokens": 3400, "cache_creation_input_tokens": 5388, "cache_read_input_tokens": 8521}
+{"id": "ONAuUyml0yI", "model": "sonnet", "seconds": 71, "cost_usd": 0.0860802, "input_tokens": 2, "output_tokens": 6132, "cache_creation_input_tokens": 5024, "cache_read_input_tokens": 8521}
+{"id": "ZzVpT8w8ILU", "model": "sonnet", "seconds": 40, "cost_usd": 0.062464200000000004, "input_tokens": 2, "output_tokens": 3549, "cache_creation_input_tokens": 5506, "cache_read_input_tokens": 8521}
+{"id": "VkHfRKewkWw", "model": "sonnet", "seconds": 92, "cost_usd": 0.1452842, "input_tokens": 2, "output_tokens": 8268, "cache_creation_input_tokens": 12997, "cache_read_input_tokens": 8521}
+{"id": "y-FuqptTZow", "model": "sonnet", "seconds": 113, "cost_usd": 0.14547720000000003, "input_tokens": 2, "output_tokens": 10637, "cache_creation_input_tokens": 8134, "cache_read_input_tokens": 8521}
+{"id": "3s7h2MHQtxc", "model": "sonnet", "seconds": 48, "cost_usd": 0.08439119999999999, "input_tokens": 2, "output_tokens": 4228, "cache_creation_input_tokens": 8676, "cache_read_input_tokens": 8521}
+{"id": "-RdOwhmqP5s", "model": "sonnet", "seconds": 53, "cost_usd": 0.1025412, "input_tokens": 2, "output_tokens": 4455, "cache_creation_input_tokens": 12002, "cache_read_input_tokens": 8521}
+{"id": "3d6DsjIBzJ4", "model": "sonnet", "seconds": 88, "cost_usd": 0.1274862, "input_tokens": 2, "output_tokens": 8178, "cache_creation_input_tokens": 9390, "cache_read_input_tokens": 8521}
+{"id": "2SUvWfNJSsM", "model": "sonnet", "seconds": 94, "cost_usd": 0.12392919999999999, "input_tokens": 2, "output_tokens": 8516, "cache_creation_input_tokens": 7930, "cache_read_input_tokens": 8521}
+{"id": "4NlrfOl0l8U", "model": "sonnet", "seconds": 48, "cost_usd": 0.08285020000000001, "input_tokens": 2, "output_tokens": 4243, "cache_creation_input_tokens": 8332, "cache_read_input_tokens": 8521}
+{"id": "-j8PzkZ70Lg", "model": "sonnet", "seconds": 105, "cost_usd": 0.1567252, "input_tokens": 2, "output_tokens": 9637, "cache_creation_input_tokens": 12490, "cache_read_input_tokens": 8521}
+{"id": "4NlrfOl0l8U", "model": "sonnet", "seconds": 89, "cost_usd": 0.12074320000000001, "input_tokens": 2, "output_tokens": 8030, "cache_creation_input_tokens": 8334, "cache_read_input_tokens": 8521}
+{"id": "6dTyOl1fmDo", "model": "sonnet", "seconds": 53, "cost_usd": 0.10474720000000001, "input_tokens": 2, "output_tokens": 4512, "cache_creation_input_tokens": 12328, "cache_read_input_tokens": 8521}
+{"id": "8GPy_UMV-08", "model": "sonnet", "seconds": 47, "cost_usd": 0.0945152, "input_tokens": 2, "output_tokens": 4030, "cache_creation_input_tokens": 11204, "cache_read_input_tokens": 8521}
+{"id": "9-Jl0dxWQs8", "model": "sonnet", "seconds": 45, "cost_usd": 0.09302020000000001, "input_tokens": 2, "output_tokens": 4197, "cache_creation_input_tokens": 10569, "cache_read_input_tokens": 8521}
+{"id": "8idr1WZ1A7Q", "model": "sonnet", "seconds": 68, "cost_usd": 0.09658919999999999, "input_tokens": 2, "output_tokens": 6116, "cache_creation_input_tokens": 7238, "cache_read_input_tokens": 8521}
+{"id": "AmgkSdhK4K8", "model": "sonnet", "seconds": 45, "cost_usd": 0.0812942, "input_tokens": 2, "output_tokens": 4089, "cache_creation_input_tokens": 8300, "cache_read_input_tokens": 8521}
+{"id": "851U557j6HE", "model": "sonnet", "seconds": 96, "cost_usd": 0.1330572, "input_tokens": 2, "output_tokens": 8692, "cache_creation_input_tokens": 9494, "cache_read_input_tokens": 8521}
+{"id": "BHdbsHFs2P0", "model": "sonnet", "seconds": 52, "cost_usd": 0.10833020000000002, "input_tokens": 2, "output_tokens": 4582, "cache_creation_input_tokens": 12965, "cache_read_input_tokens": 8521}
+{"id": "BLkz5LGWihw", "model": "sonnet", "seconds": 35, "cost_usd": 0.055312200000000006, "input_tokens": 2, "output_tokens": 2999, "cache_creation_input_tokens": 5147, "cache_read_input_tokens": 8521}
+{"id": "BHdbsHFs2P0", "model": "sonnet", "seconds": 65, "cost_usd": 0.11948220000000001, "input_tokens": 2, "output_tokens": 5696, "cache_creation_input_tokens": 12968, "cache_read_input_tokens": 8521}
+{"id": "9vKqVkMQHKk", "model": "sonnet", "seconds": 76, "cost_usd": 0.11316820000000002, "input_tokens": 2, "output_tokens": 7125, "cache_creation_input_tokens": 8618, "cache_read_input_tokens": 8521}
+{"id": "CfW845LNObM", "model": "sonnet", "seconds": 44, "cost_usd": 0.07687820000000001, "input_tokens": 2, "output_tokens": 3811, "cache_creation_input_tokens": 7959, "cache_read_input_tokens": 8521}
+{"id": "D__UaR5MQao", "model": "sonnet", "seconds": 36, "cost_usd": 0.0550122, "input_tokens": 2, "output_tokens": 3018, "cache_creation_input_tokens": 5046, "cache_read_input_tokens": 8521}
+{"id": "Cld0p3a43fU", "model": "sonnet", "seconds": 49, "cost_usd": 0.0820262, "input_tokens": 2, "output_tokens": 4152, "cache_creation_input_tokens": 8327, "cache_read_input_tokens": 8521}
+{"id": "BaM7OCEm3G0", "model": "sonnet", "seconds": 88, "cost_usd": 0.1151212, "input_tokens": 2, "output_tokens": 8019, "cache_creation_input_tokens": 7148, "cache_read_input_tokens": 8521}
+{"id": "Dlsa9EBKDGI", "model": "sonnet", "seconds": 46, "cost_usd": 0.0853432, "input_tokens": 2, "output_tokens": 4148, "cache_creation_input_tokens": 9037, "cache_read_input_tokens": 8521}
+{"id": "Cz4Q4QOuoo8", "model": "sonnet", "seconds": 86, "cost_usd": 0.11527420000000001, "input_tokens": 2, "output_tokens": 7750, "cache_creation_input_tokens": 7750, "cache_read_input_tokens": 8521}
+{"id": "EK32jo7i5LQ", "model": "sonnet", "seconds": 56, "cost_usd": 0.1005212, "input_tokens": 2, "output_tokens": 4985, "cache_creation_input_tokens": 10437, "cache_read_input_tokens": 8521}
+{"id": "Dlsa9EBKDGI", "model": "sonnet", "seconds": 92, "cost_usd": 0.1299062, "input_tokens": 2, "output_tokens": 8601, "cache_creation_input_tokens": 9044, "cache_read_input_tokens": 8521}
+{"id": "FE-hM1kRK4Y", "model": "sonnet", "seconds": 44, "cost_usd": 0.0913972, "input_tokens": 2, "output_tokens": 3924, "cache_creation_input_tokens": 10771, "cache_read_input_tokens": 8521}
+{"id": "GNcFjFmqEc8", "model": "sonnet", "seconds": 40, "cost_usd": 0.07567420000000001, "input_tokens": 2, "output_tokens": 3514, "cache_creation_input_tokens": 8343, "cache_read_input_tokens": 8521}
+{"id": "FE-hM1kRK4Y", "model": "sonnet", "seconds": 99, "cost_usd": 0.1459412, "input_tokens": 2, "output_tokens": 9378, "cache_creation_input_tokens": 10772, "cache_read_input_tokens": 8521}
+{"id": "F_0yfvm0UoU", "model": "sonnet", "seconds": 80, "cost_usd": 0.10215320000000001, "input_tokens": 2, "output_tokens": 7464, "cache_creation_input_tokens": 5593, "cache_read_input_tokens": 8521}
+{"id": "FnJqaIESC2s", "model": "sonnet", "seconds": 83, "cost_usd": 0.11110420000000001, "input_tokens": 2, "output_tokens": 7752, "cache_creation_input_tokens": 6859, "cache_read_input_tokens": 8521}
+{"id": "GlYgs6v2YfU", "model": "sonnet", "seconds": 56, "cost_usd": 0.1178642, "input_tokens": 2, "output_tokens": 4875, "cache_creation_input_tokens": 14325, "cache_read_input_tokens": 8521}
+{"id": "HEfHFsfGXjs", "model": "sonnet", "seconds": 39, "cost_usd": 0.0526382, "input_tokens": 2, "output_tokens": 2693, "cache_creation_input_tokens": 5219, "cache_read_input_tokens": 8521}
+{"id": "GlYgs6v2YfU", "model": "sonnet", "seconds": 104, "cost_usd": 0.1621382, "input_tokens": 2, "output_tokens": 9304, "cache_creation_input_tokens": 14321, "cache_read_input_tokens": 8521}
+{"id": "HZGCoVF3YvM", "model": "sonnet", "seconds": 44, "cost_usd": 0.0787632, "input_tokens": 2, "output_tokens": 3817, "cache_creation_input_tokens": 8363, "cache_read_input_tokens": 8521}
+{"id": "IQqtsm-bBRU", "model": "sonnet", "seconds": 47, "cost_usd": 0.1028242, "input_tokens": 2, "output_tokens": 4190, "cache_creation_input_tokens": 12628, "cache_read_input_tokens": 8521}
+{"id": "GlYgs6v2YfU", "model": "sonnet", "seconds": 105, "cost_usd": 0.1653522, "input_tokens": 2, "output_tokens": 9625, "cache_creation_input_tokens": 14322, "cache_read_input_tokens": 8521}
+{"id": "IaSGqQa5O-M", "model": "sonnet", "seconds": 50, "cost_usd": 0.1018892, "input_tokens": 2, "output_tokens": 4442, "cache_creation_input_tokens": 11887, "cache_read_input_tokens": 8521}
+{"id": "GlYgs6v2YfU", "model": "sonnet", "seconds": 110, "cost_usd": 0.16886220000000002, "input_tokens": 2, "output_tokens": 9976, "cache_creation_input_tokens": 14322, "cache_read_input_tokens": 8521}
+{"id": "IHZwWFHWa-w", "model": "sonnet", "seconds": 94, "cost_usd": 0.1327092, "input_tokens": 2, "output_tokens": 8629, "cache_creation_input_tokens": 9568, "cache_read_input_tokens": 8521}
+{"id": "KTzGBJPuJwM", "model": "sonnet", "seconds": 53, "cost_usd": 0.1092142, "input_tokens": 2, "output_tokens": 4778, "cache_creation_input_tokens": 12726, "cache_read_input_tokens": 8521}
+{"id": "-9OUyo8NFZg", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 14391, "output_tokens": 3006, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "LPZh9BOjkQs", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 14418, "output_tokens": 3040, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Ip3X9LOh2dk", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 15169, "output_tokens": 2991, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "KuXjwB4LzSA", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 18697, "output_tokens": 3564, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "LqbZpur38nw", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 19268, "output_tokens": 3604, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Kas0tIxDvrg", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 14782, "output_tokens": 3191, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Ilg3gGewQ5U", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 15590, "output_tokens": 3201, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "M-MgQC6z3VU", "model": "gemini-4-argon-low", "seconds": 63, "input_tokens": 19993, "output_tokens": 4034, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "MBnnXbOM5S4", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 16784, "output_tokens": 3411, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "M64HUIJFTZM", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 16357, "output_tokens": 3332, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "MzRCDLre1b4", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 17909, "output_tokens": 3370, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "M-MgQC6z3VU", "model": "gemini-4-argon-low", "seconds": 68, "input_tokens": 19999, "output_tokens": 4208, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "NaL_Cb42WyY", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 19498, "output_tokens": 3460, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "OkmNXy7er84", "model": "gemini-4-argon-low", "seconds": 51, "input_tokens": 15484, "output_tokens": 3156, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "P2LTAUO1TdA", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 15454, "output_tokens": 3185, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Nbwv5wHQoj0", "model": "gemini-4-argon-low", "seconds": 70, "input_tokens": 25747, "output_tokens": 4250, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Nbwv5wHQoj0", "model": "gemini-4-argon-low", "seconds": 72, "input_tokens": 25740, "output_tokens": 4761, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "O85OWBJ2ayo", "model": "gemini-4-argon-low", "seconds": 76, "input_tokens": 18601, "output_tokens": 3421, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "PFDu9oVAE-g", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 16165, "output_tokens": 3081, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "S9JGmA5_unY", "model": "gemini-4-argon-low", "seconds": 42, "input_tokens": 13920, "output_tokens": 2709, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "S0_qX4VJhMQ", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 16714, "output_tokens": 3236, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "RQWpF2Gb-gU", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 22158, "output_tokens": 4077, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "RQWpF2Gb-gU", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 22166, "output_tokens": 4224, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "TgKwz5Ikpc8", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 6307, "output_tokens": 3115, "thinking_tokens": 0, "cache_read_tokens": 9738}
+{"id": "ToIXSwZ1pJU", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 16028, "output_tokens": 3601, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "VYQVlVoWoPY", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 17279, "output_tokens": 3087, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "VvCytJvd4H0", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 17592, "output_tokens": 3581, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "WUvTyaaNkzM", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 6739, "output_tokens": 3519, "thinking_tokens": 0, "cache_read_tokens": 9751}
+{"id": "XFDM1ip5HdU", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 16016, "output_tokens": 3514, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "XkY2DOUCWMU", "model": "gemini-4-argon-low", "seconds": 40, "input_tokens": 15038, "output_tokens": 2478, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "YG15m2VwSjA", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 16063, "output_tokens": 3405, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "YtkIWDE36qU", "model": "gemini-4-argon-low", "seconds": 51, "input_tokens": 16858, "output_tokens": 3435, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ZA4JkHKZM50", "model": "gemini-4-argon-low", "seconds": 61, "input_tokens": 15002, "output_tokens": 2709, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ZxYOEwM6Wbk", "model": "gemini-4-argon-low", "seconds": 64, "input_tokens": 25171, "output_tokens": 3978, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "_UoTTq651dE", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 15225, "output_tokens": 3431, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "_BrFKp-U8GI", "model": "gemini-4-argon-low", "seconds": 72, "input_tokens": 25307, "output_tokens": 4819, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "b3NxrZOu_CE", "model": "gemini-4-argon-low", "seconds": 50, "input_tokens": 16566, "output_tokens": 3264, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "aXRTczANuIs", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 17726, "output_tokens": 3683, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "b7FxPsqfkOY", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 18132, "output_tokens": 3511, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "bcPTiiiYDs8", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 14192, "output_tokens": 2565, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "bOXCLR3Wric", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 21793, "output_tokens": 4011, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "brU5yLm9DZM", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 16031, "output_tokens": 3405, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ly4S0oi3Yz8", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 16778, "output_tokens": 3082, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "v68zYyaEmEA", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 20953, "output_tokens": 3225, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "kfF40MiS7zA", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 16831, "output_tokens": 3814, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "zeJD6dqJ5lo", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 20592, "output_tokens": 3798, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "mH0oCDa74tE", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 17739, "output_tokens": 3518, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "X8jsijhllIA", "model": "gemini-4-argon-low", "seconds": 65, "input_tokens": 17767, "output_tokens": 4180, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "e50Bj7jn9IQ", "model": "gemini-4-argon-low", "seconds": 44, "input_tokens": 15908, "output_tokens": 2745, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "jBsC34PxzoM", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15507, "output_tokens": 3083, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "d_qvLDhkg00", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15851, "output_tokens": 3141, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "hFMaT9oRbs4", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 19329, "output_tokens": 3712, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ldxFjLJ3rVY", "model": "gemini-4-argon-low", "seconds": 69, "input_tokens": 23378, "output_tokens": 4377, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "wTJI_WuZSwE", "model": "gemini-4-argon-low", "seconds": 77, "input_tokens": 17229, "output_tokens": 3598, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "sqixMgMC1FE", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15615, "output_tokens": 2898, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "XeZO2cmoYqw", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 15701, "output_tokens": 2890, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "mUBBqAjVuco", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 18156, "output_tokens": 3691, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ozVb14bNwzQ", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 16612, "output_tokens": 3253, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "yU2raZftgmE", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 16159, "output_tokens": 2761, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "pjqRWQ3xwkU", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 5518, "output_tokens": 2761, "thinking_tokens": 0, "cache_read_tokens": 9742}
+{"id": "iTLi_Yj_jkI", "model": "gemini-4-argon-low", "seconds": 44, "input_tokens": 15402, "output_tokens": 2474, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ewbWx_DQxAk", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 6881, "output_tokens": 3372, "thinking_tokens": 0, "cache_read_tokens": 9746}
+{"id": "ukUGMPB1PT8", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 15605, "output_tokens": 3238, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "uuCuTThT_Tw", "model": "gemini-4-argon-low", "seconds": 114, "input_tokens": 16069, "output_tokens": 3401, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "pATAV2Fehw8", "model": "gemini-4-argon-low", "seconds": 64, "input_tokens": 5717, "output_tokens": 2859, "thinking_tokens": 0, "cache_read_tokens": 9743}
+{"id": "r5xxTIPKY8s", "model": "gemini-4-argon-low", "seconds": 51, "input_tokens": 16267, "output_tokens": 3101, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "q8M5kYmjT4c", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 15715, "output_tokens": 3606, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "wFiEXodlNto", "model": "gemini-4-argon-low", "seconds": 66, "input_tokens": 17590, "output_tokens": 4036, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "VxIxk6h6RiE", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 15835, "output_tokens": 3684, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "fwD9EnCzujM", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 16291, "output_tokens": 3056, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "8xk5pPtwQHs", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 15658, "output_tokens": 3398, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "lZbAQIv3_ZY", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 15431, "output_tokens": 3184, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "_W3qPymBEBA", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 17854, "output_tokens": 3122, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "PDfW7mBCIVM", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 15660, "output_tokens": 3253, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "4DbiPqu5e3s", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15525, "output_tokens": 2971, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "3njmK91bw48", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 15860, "output_tokens": 2949, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "9OUV8iQlgGk", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 16142, "output_tokens": 3399, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "rjDkuggoPuk", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 15641, "output_tokens": 3321, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "6BOxK_JrghY", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 17418, "output_tokens": 3721, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "2PiBakVRgw4", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 16253, "output_tokens": 3442, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "k81cDTgyBOQ", "model": "gemini-4-argon-low", "seconds": 50, "input_tokens": 15682, "output_tokens": 3106, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "e-2GoFws3yE", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 17568, "output_tokens": 3459, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "BnPx7fxG3x4", "model": "gemini-4-argon-low", "seconds": 118, "input_tokens": 16500, "output_tokens": 3603, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "j30LR3uSgj0", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 5663, "output_tokens": 2641, "thinking_tokens": 0, "cache_read_tokens": 9743}
+{"id": "uoCOuO6FO1k", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 15702, "output_tokens": 3065, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ZPpKmPoQpKA", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15715, "output_tokens": 2967, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "AtYmlna6BUo", "model": "gemini-4-argon-low", "seconds": 51, "input_tokens": 15369, "output_tokens": 2905, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "HvOKGKZ3UOw", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 15231, "output_tokens": 2945, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "R0ko-9PS05E", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 16090, "output_tokens": 3377, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Ts26T7AEHS8", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 17408, "output_tokens": 4001, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "ZkA5WP7spQ8", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 15477, "output_tokens": 2988, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "SC2eSujzrUY", "model": "gemini-4-argon-low", "seconds": 87, "input_tokens": 24768, "output_tokens": 5279, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "t-_VPRCtiUg", "model": "gemini-4-argon-low", "seconds": 61, "input_tokens": 16582, "output_tokens": 4008, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "mScpHTIi-kM", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 18509, "output_tokens": 3947, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "aFPJf-wKTd0", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 19330, "output_tokens": 3692, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "vSNtifE0Z2Q", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 18217, "output_tokens": 3855, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Tt6WQYtefXA", "model": "gemini-4-argon-low", "seconds": 112, "input_tokens": 17602, "output_tokens": 3720, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "5eW6Eagr9XA", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 16934, "output_tokens": 3834, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "QtxVdC7pBQM", "model": "gemini-4-argon-low", "seconds": 71, "input_tokens": 22386, "output_tokens": 4832, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "zTDFhWWPZ4Q", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 20391, "output_tokens": 3910, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "jyQwgBAaBag", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 17422, "output_tokens": 3132, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "GVsUOuSjvcg", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 17538, "output_tokens": 3325, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "rWVAzS5duAs", "model": "gemini-4-argon-low", "seconds": 69, "input_tokens": 18222, "output_tokens": 4287, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "20vUNgRdB4o", "model": "gemini-4-argon-low", "seconds": 66, "input_tokens": 19233, "output_tokens": 4216, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "zaXKQ70q4KQ", "model": "gemini-4-argon-low", "seconds": 84, "input_tokens": 19738, "output_tokens": 4137, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "nmgFG7PUHfo", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 8486, "output_tokens": 3495, "thinking_tokens": 0, "cache_read_tokens": 9744}
+{"id": "Rdj5-6t6QI8", "model": "gemini-4-argon-low", "seconds": 67, "input_tokens": 18440, "output_tokens": 3689, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "8DBhTXM_Br4", "model": "gemini-4-argon-low", "seconds": 74, "input_tokens": 20092, "output_tokens": 4155, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "x32Zq-XvID4", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 13576, "output_tokens": 4000, "thinking_tokens": 0, "cache_read_tokens": 9759}
+{"id": "Ol18JoeXlVI", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 19348, "output_tokens": 3423, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "NiCgcUTL9_Q", "model": "gemini-4-argon-low", "seconds": 70, "input_tokens": 21121, "output_tokens": 4450, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "pXoZQsZP2PY", "model": "gemini-4-argon-low", "seconds": 54, "input_tokens": 16444, "output_tokens": 3403, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "vSQjk9jKarg", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 17867, "output_tokens": 3464, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "9M_QK4stCJU", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 18324, "output_tokens": 3774, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Sn07AMCfaAI", "model": "gemini-4-argon-low", "seconds": 63, "input_tokens": 17763, "output_tokens": 3991, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "6bgNm9l_3qU", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 14863, "output_tokens": 3112, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Zce-V0YVzeI", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 17914, "output_tokens": 4282, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "rjXZzB5bUAo", "model": "gemini-4-argon-low", "seconds": 51, "input_tokens": 15292, "output_tokens": 3205, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "QgH9sr7G13Q", "model": "gemini-4-argon-low", "seconds": 71, "input_tokens": 10003, "output_tokens": 4362, "thinking_tokens": 0, "cache_read_tokens": 9754}
+{"id": "dLn5H69lS0w", "model": "gemini-4-argon-low", "seconds": 40, "input_tokens": 14063, "output_tokens": 2643, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "2hcsmtkSzIw", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 17333, "output_tokens": 3790, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "OjIwCOevUew", "model": "gemini-4-argon-low", "seconds": 64, "input_tokens": 17964, "output_tokens": 4248, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "2ZhQkD1QKFw", "model": "gemini-4-argon-low", "seconds": 42, "input_tokens": 13930, "output_tokens": 2501, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "uVKMY-WTrVo", "model": "gemini-4-argon-low", "seconds": 103, "input_tokens": 17707, "output_tokens": 3099, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "GufQYkMkdpw", "model": "gemini-4-argon-low", "seconds": 40, "input_tokens": 13883, "output_tokens": 2385, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "2mrGMMmrVNE", "model": "gemini-4-argon-low", "seconds": 74, "input_tokens": 19948, "output_tokens": 4219, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "tPHImr2sFBM", "model": "gemini-4-argon-low", "seconds": 41, "input_tokens": 15384, "output_tokens": 2663, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "FMCY3SXTELE", "model": "gemini-4-argon-low", "seconds": 90, "input_tokens": 5463, "output_tokens": 2938, "thinking_tokens": 0, "cache_read_tokens": 9742}
+{"id": "gs8mBQkdQ8Q", "model": "gemini-4-argon-low", "seconds": 52, "input_tokens": 15823, "output_tokens": 3036, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "5RTbcwKl_RM", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 16347, "output_tokens": 3284, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "2HrSG0fdxLY", "model": "gemini-4-argon-low", "seconds": 41, "input_tokens": 14069, "output_tokens": 2637, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "4MmSZrAlqKc", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 15156, "output_tokens": 2904, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "0fgbMTC30F8", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 14685, "output_tokens": 3263, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "0VLAoVGf_74", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 16249, "output_tokens": 3467, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "0hiWbdc8QEk", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 14459, "output_tokens": 3514, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "0cRXaORbIFA", "model": "gemini-4-argon-low", "seconds": 61, "input_tokens": 14154, "output_tokens": 2616, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "5u0jaA3qAGk", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 14284, "output_tokens": 2905, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "65wYmy8Pf-Y", "model": "gemini-4-argon-low", "seconds": 41, "input_tokens": 13834, "output_tokens": 2451, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "5eqRuVp65eY", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 17673, "output_tokens": 3783, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "6cvPj9dmYTo", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 13891, "output_tokens": 2594, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "9KM9Td6RVgQ", "model": "gemini-4-argon-low", "seconds": 41, "input_tokens": 13658, "output_tokens": 2532, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "BKoT-Nz_rZk", "model": "gemini-4-argon-low", "seconds": 42, "input_tokens": 13972, "output_tokens": 2760, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "GlcnxUlrtek", "model": "gemini-4-argon-low", "seconds": 40, "input_tokens": 14546, "output_tokens": 2723, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "DIAKL0s4Mzs", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 15055, "output_tokens": 2919, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "D8GOeCFFby4", "model": "gemini-4-argon-low", "seconds": 71, "input_tokens": 20092, "output_tokens": 4380, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "I7rlzkU7zbk", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 14164, "output_tokens": 2683, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Kg8W_q8pHik", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 14422, "output_tokens": 3027, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "MprJN5teQxc", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 15820, "output_tokens": 3397, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "N9QOLrfcKNc", "model": "gemini-4-argon-low", "seconds": 44, "input_tokens": 13984, "output_tokens": 2682, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "NUAb6zHXqdI", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 19664, "output_tokens": 3636, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "NrO20Jb-hy0", "model": "gemini-4-argon-low", "seconds": 67, "input_tokens": 8148, "output_tokens": 3643, "thinking_tokens": 0, "cache_read_tokens": 9751}
+{"id": "S4ZUwgesjS8", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 13967, "output_tokens": 2924, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Phscjl0u6TI", "model": "gemini-4-argon-low", "seconds": 67, "input_tokens": 16188, "output_tokens": 3713, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "UJwK6jAStmg", "model": "gemini-4-argon-low", "seconds": 49, "input_tokens": 13785, "output_tokens": 2032, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "UGO_Ehywuxc", "model": "gemini-4-argon-low", "seconds": 60, "input_tokens": 17505, "output_tokens": 3620, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "UVwwYZMFocg", "model": "gemini-4-argon-low", "seconds": 55, "input_tokens": 15055, "output_tokens": 3498, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "UZDiGooFs54", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 16265, "output_tokens": 4020, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "Y7kCJtWFpUU", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 14365, "output_tokens": 2840, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "YHvR8siIiD0", "model": "gemini-4-argon-low", "seconds": 34, "input_tokens": 3940, "output_tokens": 2065, "thinking_tokens": 0, "cache_read_tokens": 9738}
+{"id": "W06g7gIfwRE", "model": "gemini-4-argon-low", "seconds": 53, "input_tokens": 14749, "output_tokens": 3282, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "b-CPQdWU-sI", "model": "gemini-4-argon-low", "seconds": 43, "input_tokens": 13895, "output_tokens": 2676, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "efR8ybG7Ihs", "model": "gemini-4-argon-low", "seconds": 37, "input_tokens": 4116, "output_tokens": 2414, "thinking_tokens": 0, "cache_read_tokens": 9729}
+{"id": "biy2yU3Auc4", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 14590, "output_tokens": 2911, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "cExJbbwOfcw", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 14352, "output_tokens": 2853, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "f8CXG7dS-D0", "model": "gemini-4-argon-low", "seconds": 58, "input_tokens": 18228, "output_tokens": 4445, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "g_sA8hYU3b8", "model": "gemini-4-argon-low", "seconds": 48, "input_tokens": 14470, "output_tokens": 2746, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "i8D90DkCLhI", "model": "gemini-4-argon-low", "seconds": 46, "input_tokens": 4514, "output_tokens": 2996, "thinking_tokens": 0, "cache_read_tokens": 9735}
+{"id": "hBkmyJ3TE0g", "model": "gemini-4-argon-low", "seconds": 66, "input_tokens": 17550, "output_tokens": 4150, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "iecUL8_OxrU", "model": "gemini-4-argon-low", "seconds": 47, "input_tokens": 13814, "output_tokens": 2282, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "klWUOO4sHaA", "model": "gemini-4-argon-low", "seconds": 50, "input_tokens": 14191, "output_tokens": 3017, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "kYkIdXwW2AE", "model": "gemini-4-argon-low", "seconds": 65, "input_tokens": 20666, "output_tokens": 4448, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "nKavBl1EWiI", "model": "gemini-4-argon-low", "seconds": 41, "input_tokens": 14210, "output_tokens": 2619, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "l-9ALe3U-Fg", "model": "gemini-4-argon-low", "seconds": 59, "input_tokens": 7741, "output_tokens": 3766, "thinking_tokens": 0, "cache_read_tokens": 9740}
+{"id": "pHMzNW8Agq4", "model": "gemini-4-argon-low", "seconds": 40, "input_tokens": 13779, "output_tokens": 2379, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "pNp8Qf20-sA", "model": "gemini-4-argon-low", "seconds": 44, "input_tokens": 14396, "output_tokens": 2790, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "qx7hirqgfuU", "model": "gemini-4-argon-low", "seconds": 65, "input_tokens": 20249, "output_tokens": 3981, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "sarVw-iVWgc", "model": "gemini-4-argon-low", "seconds": 57, "input_tokens": 14229, "output_tokens": 2997, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "v_jDvpEGTIg", "model": "gemini-4-argon-low", "seconds": 62, "input_tokens": 21510, "output_tokens": 3829, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "yLwZEuybaqE", "model": "gemini-4-argon-low", "seconds": 35, "input_tokens": 14366, "output_tokens": 2373, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "yaYER2M8dcs", "model": "gemini-4-argon-low", "seconds": 56, "input_tokens": 14582, "output_tokens": 3017, "thinking_tokens": 0, "cache_read_tokens": 0}
+{"id": "z64a7USuGX0", "model": "gemini-4-argon-low", "seconds": 67, "input_tokens": 19720, "output_tokens": 4300, "thinking_tokens": 0, "cache_read_tokens": 0}

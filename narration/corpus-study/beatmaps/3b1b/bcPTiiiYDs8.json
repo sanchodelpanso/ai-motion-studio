@@ -1,0 +1,136 @@
+{
+ "id": "bcPTiiiYDs8",
+ "channel": "3b1b",
+ "title": "How pi was almost 6.283185...",
+ "premise": "Euler used the symbol pi flexibly to represent whatever circle constant fit the problem at hand—full, half, or quarter turn—showing that productive mathematicians care about solving concrete problems rather than arguing over which notation or convention is objectively right.",
+ "central_question": "If Euler himself used pi to mean 6.28, how did we end up stuck with 3.14 as the standard circle constant?",
+ "hook": {
+  "type": "historical_moment",
+  "description": "The narrator briefly summarizes the familiar internet debate between pi (3.14) and tau (6.28), explicitly refuses to rehash it, and instead pivots to original archival documents by Leonhard Euler showing he once defined pi as 6.28.",
+  "seconds_to_central_question": 87,
+  "why_it_works": "It acknowledges a tired topic the audience already knows, promises not to waste their time repeating it, and then drops a surprising historical artifact that flips expectations about which side history's greatest mathematician was on."
+ },
+ "beats": [
+  {
+   "start": "00:04",
+   "role": "setup",
+   "summary": "Recaps the debate between pi (3.14) and tau (6.28), mentioning Michael Hartl's and Bob Palais's manifestos and why tau makes radian fractions cleaner.",
+   "technique": "Speed-runs the prerequisite background so informed viewers feel respected and newcomers get just enough context."
+  },
+  {
+   "start": "00:45",
+   "role": "hook",
+   "summary": "Dismisses the standard debate as overdone and introduces primary-source archival work from Euler's hometown showing Euler defining pi as 6.28.",
+   "technique": "Pivots from a stale philosophical debate to a concrete historical mystery backed by physical archival evidence."
+  },
+  {
+   "start": "01:31",
+   "role": "question",
+   "summary": "Frames Euler as a potential hero of the 6.28 camp and asks who the 'villain' was who popularized the 3.14 standard via an influential 1748 calculus textbook.",
+   "technique": "Sets up a false hero-versus-villain binary and withholds the textbook author's name to build suspense."
+  },
+  {
+   "start": "02:09",
+   "role": "reveal",
+   "summary": "Reveals that the 'monster' who wrote the 1748 book establishing 3.14 was also Euler, and that he elsewhere used pi for 1.57 (a quarter turn) as well.",
+   "technique": "Subverts the hero/villain setup with a comedic reveal that collapses the dichotomy."
+  },
+  {
+   "start": "02:44",
+   "role": "analogy",
+   "summary": "Compares Euler's use of pi to how modern math uses theta: not as a single fixed constant, but as a contextual label for whatever circle constant fits the problem.",
+   "technique": "Maps an unfamiliar historical practice onto a universal classroom convention the viewer uses without thinking."
+  },
+  {
+   "start": "03:19",
+   "role": "history",
+   "summary": "Illustrates Euler's staggering productivity—over 500 lifetime works, 800 dense pages a year, and 400 posthumous publications—to show his mindset.",
+   "technique": "Uses extreme quantitative scale and a disciplinary joke to establish character and authority."
+  },
+  {
+   "start": "03:51",
+   "role": "payoff",
+   "summary": "Explains that Euler didn't care about choosing one fundamental constant; he chose quarter, half, or full circle constants depending on what made the immediate problem easiest.",
+   "technique": "Connects the historical character study back to the central question to explain why Euler used conflicting definitions."
+  },
+  {
+   "start": "04:21",
+   "role": "generalization",
+   "summary": "Broadens the critique to other pedantic math debates—like 1+2+3+... = -1/12, infinitesimals vs. limits, and dividing by zero—arguing that isolated debates over 'correctness' miss the point.",
+   "technique": "Elevates a specific historical anecdote into a broader philosophy of how to learn and do mathematics."
+  },
+  {
+   "start": "04:53",
+   "role": "outro",
+   "summary": "Concludes that flexibility with conventions correlates with real insight, and urges viewers on Pi Day to steer conversations away from tau pedantry toward actual math problems.",
+   "technique": "Closes with a callback to the opening debate and a practical behavioral takeaway tied to the release date (Pi Day)."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did pi become 3.14 in history if Euler himself used it for 6.28? (Planted at 00:50–01:31, paid off at 02:23)",
+  "Who was the 'villain' who wrote the 1748 calculus textbook that forced 3.14 on Europe? (Planted at 01:38, paid off at 02:23)",
+  "Why would a genius like Euler inconsistently use the same symbol for 6.28, 3.14, and 1.57? (Planted at 02:25, paid off at 02:44–04:10)"
+ ],
+ "analogies": [
+  {
+   "concept": "Euler's shifting use of the symbol pi for 6.28, 3.14, or 1.57 depending on the paper",
+   "analogy": "Modern use of the Greek letter theta to represent whatever angle is relevant in a given problem",
+   "how_it_is_used": "Introduced immediately after the reveal of Euler's apparent inconsistency to turn what looks like sloppy notation into a sensible, familiar practice."
+  }
+ ],
+ "misconceptions": [
+  "That Euler was a partisan champion for tau (6.28) whose better notation was overwritten by some lesser mathematician—set up deliberately as a narrative trap and then shattered when Euler turns out to be on both sides.",
+  "That 3.14 was historically conceived by Euler as circumference-over-diameter; the narrator clarifies Euler still thought in terms of unit circles (radius 1), making 3.14 the ratio of a semi-circumference to radius.",
+  "That mathematical rigor means settling which competing convention or definition is objectively 'right' outside of a specific problem context."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Acknowledge and bypass",
+   "how": "Summarizes the internet's favorite argument in 40 seconds, declares it a beaten dead horse, and uses that dismissal to earn trust and pivot to a fresher angle."
+  },
+  {
+   "move": "False villain trap",
+   "how": "Describes the 1748 textbook in passive/anonymous terms ('an early calculus book', 'the author adds', 'what monster wrote this book') so the viewer assumes a second person is responsible, maximizing the punch of naming Euler again."
+  },
+  {
+   "move": "Parenthetical humanizing aside",
+   "how": "Drops in quick, dry observations—like one of Euler's 128 hand-computed digits being wrong, or Euler writing to the Bernoullis to boast—that make historical figures feel real without derailing pacing."
+  },
+  {
+   "move": "Meta-topic elevation",
+   "how": "Uses a seasonal hook (Pi Day / pi vs. tau) as a Trojan horse to deliver a critique of pedantic internet math culture."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') sharing personal perspective, paired with conversational second-person ('you') and inclusive first-person plural ('we', 'our') when discussing shared mathematical habits.",
+  "tone": "Warm, wry, anti-pedantic, and intellectually grounded",
+  "sentence_style": "Medium-to-long conversational sentences with clauses stacked naturally, punctuated by short punchy reveals and series of rhetorical questions.",
+  "humor": "Light and dry—mock-dramatic villain framing ('what monster wrote this book'), insider math jokes (naming theorems after the second person), and gentle digs at pedantry.",
+  "signature_habits": [
+   "Inserting brief personal preferences or scholarly asides mid-sentence before returning to the main thread",
+   "Framing technical choices in terms of what is 'most natural to think about' in a given context",
+   "Using gentle irony and mock-outrage to poke fun at dogmatic mathematical arguments"
+  ]
+ },
+ "visual_dependence": "low to medium; the argument is fully intelligible from audio alone, though it clearly pairs with on-screen display of Palais's three-legged pi symbol, scans of Euler's Latin manuscripts in Basel, and visual breakdowns of full/half/quarter unit circle arcs.",
+ "numbers_and_evidence": "Blends primary historical documents (scans from the Basel library via a named correspondent, Chapter 8 of Euler's 1748 Introductio in analysin infinitorum) with vivid biographical metrics (500+ books/papers, 800 dense pages per year, 400 posthumous works, 128 digits with 1 error).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Callbacks to the opening pi-versus-tau debate and challenges the viewer, the next time someone brings up celebrating Tau Day on June 28th, to pivot the conversation as fast as possible to an actual math problem."
+ },
+ "transferable_lessons": [
+  "When covering a topic with a famous, exhausted debate, summarize the debate in under a minute, explicitly refuse to adjudicate it, and pivot to a historical or structural question behind it.",
+  "Withhold the attribution of a quote or textbook for a beat if the author is the same person you just introduced on the 'opposite' side—let the audience assume a rival wrote it before springing the reveal.",
+  "Normalize seemingly bizarre historical notation by comparing it to a modern variable convention the audience uses every day (like comparing Euler's shifting 'pi' to 'theta').",
+  "Use a specific notation dispute as a concrete launchpad to teach a broader epistemic attitude—that definitions and conventions are tools chosen for a context, not absolute truths.",
+  "Humanize towering historical figures with one concrete flaw or quirk (like a single wrong digit in a 128-digit expansion or bragging in letters) alongside their staggering output numbers."
+ ],
+ "weaknesses": [
+  "Because the video is a philosophical op-ed disguised as a history lesson, viewers hoping to see an actual mathematical problem where quarter-turn or half-turn constants shine only get asserted claims rather than a worked example."
+ ],
+ "key_lines": [
+  "That dead horse is beat, I'm not here to make that case",
+  "Well, Euler again.",
+  "These questions in isolation just don't matter."
+ ]
+}

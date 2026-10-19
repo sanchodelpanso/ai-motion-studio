@@ -172,6 +172,48 @@ export async function changeAssets(board: string, change: AssetChange): Promise<
   return doc;
 }
 
+/**
+ * Copy assets of another storyboard into this one, each meant for the scenes of this one named (the creator's, or the
+ * chat's, match of them): its file copied into this board's folder with its credit, its search results and earlier
+ * files left behind. One this board has already (by id or by name) is left alone and said so.
+ */
+export async function copyAssets(board: string, from: string, list: { id: string; scenes?: string[] }[]): Promise<{ doc: StoryboardDoc; copied: { from: string; id: string }[]; skipped: string[] }> {
+  if (from === board) throw fail(400, 'Copy from another storyboard.');
+  const source = await readStoryboard(from), dir = boardAssetsDir(board), written: string[] = [];
+  const files = new Map<string, AssetFile>();
+  for (const { id } of list) {
+    const a = source.assets?.find(x => x.id === id);
+    if (!a?.file) continue;
+    const name = path.basename(a.file.src), bytes = await readFile(path.resolve(DATA_ROOT, a.file.src)).catch(() => null);
+    if (!bytes) continue;
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, name), bytes);
+    written.push(`${assetFolder(board)}/${name}`);
+    files.set(id, { ...a.file, src: `${assetFolder(board)}/${name}`, at: Date.now() });
+  }
+  const copied: { from: string; id: string }[] = [], skipped: string[] = [];
+  try {
+    const { doc } = await updateStoryboard(board, d => {
+      if (!d) throw fail(404, 'The storyboard is gone.');
+      const scenes = new Set(d.scenes.map(s => s.id)), assets = [...(d.assets ?? [])];
+      for (const want of list) {
+        const a = source.assets?.find(x => x.id === want.id);
+        if (!a) { skipped.push(`${want.id}: "${source.title}" has no such asset`); continue; }
+        if (assets.some(x => x.id === a.id || x.name.toLowerCase() === a.name.toLowerCase())) { skipped.push(`${a.id}: this storyboard has it already`); continue; }
+        if (assets.length >= MAX_ASSETS) { skipped.push(`${a.id}: a storyboard keeps at most ${MAX_ASSETS} assets`); continue; }
+        const { earlier: _e, candidates: _c, searched: _s, note: _n, file: _f, ...rest } = a;
+        const file = files.get(a.id);
+        assets.push({ ...rest, scenes: [...new Set((want.scenes ?? []).filter(s => scenes.has(s)))], ...(file && { file }), at: Date.now() });
+        copied.push({ from: a.id, id: a.id });
+      }
+      return { ...d, assets };
+    });
+    const used = new Set((doc.assets ?? []).flatMap(a => a.file ? [a.file.src] : []));
+    await removeFiles(board, written.filter(src => !used.has(src))).catch(() => undefined);
+    return { doc, copied, skipped };
+  } catch (e) { await removeFiles(board, written).catch(() => undefined); throw e; }
+}
+
 /** Use one of an asset's earlier files again; the one in use becomes an earlier one. */
 export async function useEarlierFile(board: string, id: string, src: string): Promise<StoryboardDoc> {
   const a = assetOf(await readStoryboard(board), id);

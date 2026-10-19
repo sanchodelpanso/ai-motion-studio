@@ -1,0 +1,150 @@
+{
+ "id": "yU2raZftgmE",
+ "channel": "how-money-works",
+ "title": "How Is Everything Outpacing Inflation At The Same Time?",
+ "premise": "Official inflation rates appear artificially low compared to lived experience because of hedonic quality adjustments on electronics, a flawed rental-equivalence formula for housing, hidden corporate price hurdles, and a temporary dip in fuel costs.",
+ "central_question": "How can the official inflation rate be under 3% when literally everything I buy is getting drastically more expensive?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator poses the title question, contrasts textbook Consumer Price Index theory and low official inflation numbers with the viewer's wallet reality, and shows how even historically cheap tech and fast food are now surging in price.",
+  "seconds_to_central_question": 0,
+  "why_it_works": "It validates the viewer's daily financial frustration and frames a mathematical impossibility: if an average is 2.5% but every visible input is rising much faster, something hidden must be dragging the number down."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the paradox of everything outpacing the average inflation rate at once and contrasts textbook CPI definitions with the viewer's lived experience.",
+   "technique": "Poses the title paradox in the very first sentence, gives a quick textbook definition, then punctures it with a conversational reality check."
+  },
+  {
+   "start": "00:42",
+   "role": "complication",
+   "summary": "Breaks down the traditional CPI chart where cheap electronics used to offset expensive essentials, showing that tech, cars, software, and fast food are now also spiking.",
+   "technique": "Destroys the viewer's go-to mental model by listing rapid-fire, concrete price hikes across formerly deflationary categories."
+  },
+  {
+   "start": "02:18",
+   "role": "demonstration",
+   "summary": "Plays a quick montage of news clips confirming soaring costs in energy, groceries, fast food, cars, and digital subscriptions.",
+   "technique": "Uses external media clips as a pattern interrupt to prove the premise isn't just personal anecdote."
+  },
+  {
+   "start": "02:41",
+   "role": "misconception",
+   "summary": "Reassures viewers they aren't crazy, but dismisses the conspiracy theory that the government is maliciously faking inflation numbers.",
+   "technique": "Validates the viewer's skepticism while steering away from lazy conspiracy theories using Hanlon's Razor."
+  },
+  {
+   "start": "03:17",
+   "role": "mechanism",
+   "summary": "Explains the first statistical distortion: hedonic quality adjustments, where the BLS lowers the recorded price of tech like phones and TVs because their hardware specs improved.",
+   "technique": "Translates bureaucratic methodology into plain English and contrasts theoretical performance gains with how little of that power an average person actually uses."
+  },
+  {
+   "start": "05:27",
+   "role": "sponsor",
+   "summary": "Pivots from small-share tech spending to the channel's signature catchphrase before delivering an ad read for a data-removal service.",
+   "technique": "Withholds the bigger-ticket culprits across the ad break to keep the central mystery open."
+  },
+  {
+   "start": "07:04",
+   "role": "mechanism",
+   "summary": "Introduces CPI category weighting and explains how housing—the largest household expense—is measured via 'owner's equivalent rent' rather than actual home prices.",
+   "technique": "Concedes why economists separate investment from consumption in theory before exposing why the resulting metric fails in practice."
+  },
+  {
+   "start": "08:27",
+   "role": "complication",
+   "summary": "Details three flaws with rental equivalence: lease data lag, inconsistent utility inclusion, and the exclusion of mortgage interest, taxes, insurance, and maintenance.",
+   "technique": "Enumerates three distinct failure modes of a single metric to show how statistical rules erase real monthly bills."
+  },
+  {
+   "start": "09:32",
+   "role": "mechanism",
+   "summary": "Explains the third factor: declining product quality, unrepairable tech, algorithmic dynamic pricing, and mandatory app hoops required to get normal fast-food prices.",
+   "technique": "Connects product degradation to earlier points about old phones, then introduces algorithmic price discrimination with concrete everyday examples."
+  },
+  {
+   "start": "11:36",
+   "role": "reveal",
+   "summary": "Recaps the three methodological distortions, then answers the literal arithmetic question by revealing the one major category actually dropping in price: gasoline and fuel.",
+   "technique": "Returns to the opening mathematical riddle for a literal good-news/bad-news payoff, then immediately undercuts the good news by noting oil prices are rising again."
+  },
+  {
+   "start": "12:31",
+   "role": "outro",
+   "summary": "Acknowledges the dryness of government statistics and explains why CPI still matters deeply for young professionals negotiating raises and growing their savings.",
+   "technique": "Uses self-deprecating meta-commentary about the topic being boring before tying the data directly to the target demographic's paycheck."
+  }
+ ],
+ "curiosity_gaps": [
+  "If inflation is an average and even historically cheap goods are surging, what category is left to pull the average down? (Planted at 00:52 and 02:02; answered methodologically throughout, and literally paid off at 12:18 with gasoline/fuel.)",
+  "How does 'enshittification' prevent consumers from just buying older, cheaper electronics as statisticians suggest? (Teased at 03:25 and 05:27; paid off at 09:32.)",
+  "What are the bigger-ticket items causing the bulk of the statistical anomaly beyond small-share electronics? (Planted at 05:40 right before the sponsor break; paid off at 07:04 with housing.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Treating housing purely as a consumable shelter cost rather than a speculative asset in the CPI",
+   "analogy": "Buying a can of beans, food, or water",
+   "how_it_is_used": "Used briefly during the formal explanation of owner's equivalent rent to contrast simple one-off consumables with assets that build equity."
+  }
+ ],
+ "misconceptions": [
+  "Non-essential electronics and software are still getting cheaper and offsetting rising costs in housing, healthcare, and education (confronted in the intro by showing that the classic 25-year CPI chart has broken down).",
+  "The government is secretly rigging the CPI numbers out of malice to make the economy look good (confronted at 02:48 by noting too many independent analysts check the raw data each month, framing it instead as methodological blind spots).",
+  "Home purchase prices and mortgage rates are directly counted in the inflation basket (confronted at 07:59 by explaining owner's equivalent rent)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Anticipatory pre-emption",
+   "how": "Predicts the viewer's jokey counterexample ('And no, Arizona Iced Tea doesn't count') and familiar mental model ('Now, you might be thinking about something like this chart here') to build rapport and stay one step ahead."
+  },
+  {
+   "move": "Charitable steelmanning before critique",
+   "how": "Explicitly defends the statisticians' logic first ('there's nothing inherently unfair about these adjustments', 'The theory makes sense') so the subsequent critique sounds objective rather than conspiratorial."
+  },
+  {
+   "move": "Self-deprecating personal anecdote",
+   "how": "Uses his own minimal phone habits—messaging three friends and doomscrolling the Financial Times—to prove that 100x hardware improvements don't equal 100x consumer value."
+  },
+  {
+   "move": "Delayed arithmetic resolution",
+   "how": "After spending nine minutes explaining how the ruler is bent, remembers that a weighted average still requires a negative number somewhere, setting up a late reveal of falling fuel prices."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly collective first-person ('we') and direct second-person ('you') to align with the viewer as a fellow consumer, with occasional first-person ('I') for dry self-deprecation and editorializing.",
+  "tone": "Dry, cynical, conversational, pragmatic, and lightly conspiratorial-debunking.",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by short, deadpan conversational tags and rhetorical questions ('because of course it does', 'does it?').",
+  "humor": "Light and deadpan; relies on dry pop-culture asides, self-deprecation about having three friends, and cynical mockery of corporate greed.",
+  "signature_habits": [
+   "Dropping the channel title ('learn how money works') as a structural pivot before the mid-roll sponsor and at the sign-off.",
+   "Inserting dry parenthetical asides that undercut corporate or bureaucratic euphemisms ('because of course it does', 'despite being hilariously immoral').",
+   "Using internet-native economic slang ('enshittification', 'doomscroll', 'TLDR') alongside formal Bureau of Labor Statistics terminology."
+  ]
+ },
+ "visual_dependence": "Low to medium; the script is almost entirely self-sufficient on audio alone, explicitly handing off to visuals only once ('something like this chart here... the stuff down here' at 01:00) and using a 23-second news-clip montage at 02:18 for emotional reinforcement.",
+ "numbers_and_evidence": "Blends broad macro figures from the Bureau of Labor Statistics (3% trending to 2.5% CPI) with hyper-specific, relatable consumer sticker prices ($150 PS5 price hike after a $100 bump, $50,000 average new car, $15 burger, 65-inch TVs) and qualitative descriptions of official BLS methodology.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Steps back to admit the statistical breakdown is dry, explains why the metric still governs raises and savings for young professionals, and funnels viewers into another video about systemic declines in product quality."
+ },
+ "transferable_lessons": [
+  "Open with the gap between an official metric and the audience's gut feeling, then prove their gut right using non-conspiratorial mechanics.",
+  "Pre-empt your audience's favorite joke exception in the first minute so they know you share their cultural shorthand.",
+  "Steelman the bureaucracy's rule before attacking its outcome so your critique reads as analytical rather than reactionary.",
+  "Translate abstract statistical adjustments into personal utility by asking whether the average user actually benefits from the 'upgrade' on paper.",
+  "When explaining why a measurement is flawed, still answer the literal math question you posed in the hook so the viewer doesn't feel baited-and-switched.",
+  "Disarm a dry, technical topic in the conclusion by openly admitting it isn't sexy before showing how it quietly dictates the viewer's paycheck."
+ ],
+ "weaknesses": [
+  "Teases 'enshittification' twice early on (03:25 and 05:27) but when finally reaching the section at 09:32, largely glosses over the product-degradation mechanism itself and tells viewers to watch an older video before pivoting to dynamic pricing.",
+  "The mid-roll transition uses the channel catchphrase to promise 'the bigger ticket items,' which immediately dumps the viewer into a 90-second sponsor read before housing is actually discussed."
+ ],
+ "key_lines": [
+  "But, uh, it doesn't really feel like that, does it?",
+  "And no, Arizona Iced Tea doesn't count.",
+  "Never attribute to malice what can adequately be explained by stupidity."
+ ]
+}

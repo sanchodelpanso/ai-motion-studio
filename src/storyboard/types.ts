@@ -232,6 +232,8 @@ export interface StoryboardDoc {
   thumbnails?: Thumbnail[];
   /** The sketch as still pictures in its look, one per beat, drawn by a local image model (tools/stills-job.ts). */
   stills?: StoryStills;
+  /** Sets of stills saved to go back to, newest first (src/storyboard/stills-versions.ts). */
+  stillsVersions?: StillsVersion[];
   /** The real-world pictures the video shows (logos, photos), proposed from the script and found by a model (src/storyboard/assets.ts). */
   assets?: StoryAsset[];
   /** The creator's edits to the cut, made in the Editor: intents only, resolved into a Program (src/editor/program.ts). */
@@ -409,6 +411,11 @@ export interface Look2D {
    * keeping the beats and each scene's keep), or in the mock's own layout. Left out: in the mock's layout.
    */
   staging?: Staging;
+  /**
+   * Each scene is drawn from the board's stills (with the mock's layout staging): their composition, things and
+   * labels are kept, drawn in this look. Stills in another look give only their structure, never their colours.
+   */
+  fromStills?: boolean;
   /**
    * How the video is shown in this look, written by the visual director from the explanation (never the mock):
    * what each thing is depicted as, and each scene's view, camera, staging and boundaries. Free staging reads it.
@@ -757,6 +764,13 @@ export interface StillFrame { t: number; file: string; prompt: string; options?:
  */
 export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string }
 export interface StoryStills { model: string; at: number; scenes: Record<string, SceneStills> }
+/**
+ * A set of the storyboard's stills saved to go back to: a copy of them as they were, its pictures copies of their own
+ * (files named …__v<id>.<ext> under renders/stills/<board>/) that no run or change to the current stills deletes.
+ */
+export interface StillsVersion { id: string; name: string; at: number; stills: StoryStills }
+/** The most stills versions a storyboard keeps: each is a copy of every picture. */
+export const MAX_STILLS_VERSIONS = 20;
 
 /**
  * How a look is rendered, which decides the recipes, the engine and the words every run is given:
@@ -1616,6 +1630,12 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     && Object.values(d.stills.scenes).every(v => !!v && typeof v.hash === 'string' && Array.isArray(v.frames) && v.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string')))) {
     errors.push('stills must be {model, at, scenes: {<scene id>: {frames: [{t, file, prompt}], hash, at, model}}}.');
   }
+  if (d.stillsVersions !== undefined && !(Array.isArray(d.stillsVersions) && d.stillsVersions.every(v => !!v && text(v.id) && text(v.name) && typeof v.at === 'number'
+    && !!v.stills && typeof v.stills.model === 'string' && !!v.stills.scenes && typeof v.stills.scenes === 'object'
+    && Object.values(v.stills.scenes).every(x => !!x && Array.isArray(x.frames) && x.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string')))
+    && new Set(d.stillsVersions.map(v => v.id)).size === d.stillsVersions.length)) {
+    errors.push('stillsVersions must be {id, name, at, stills: {model, at, scenes}}, each id once.');
+  }
   if (d.assets !== undefined && !(Array.isArray(d.assets) && d.assets.every(isAsset) && new Set(d.assets.map(a => a.id)).size === d.assets.length)) {
     errors.push('assets must be {id, name, kind, description, scenes, format, query, status, by, at, file?: {src: "scenes/assets/<board>/<file>", …}, …}, each id once.');
   }
@@ -1765,6 +1785,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
     ...((next.stills ?? previous.stills) && { stills: next.stills ?? previous.stills }),
+    ...((next.stillsVersions ?? previous.stillsVersions) && { stillsVersions: next.stillsVersions ?? previous.stillsVersions }),
     ...((next.assets ?? previous.assets) && { assets: next.assets ?? previous.assets }),
     ...((next.versions ?? previous.versions) && { versions: next.versions ?? previous.versions }),
     ...((next.entities ?? previous.entities) && { entities: next.entities ?? previous.entities }),

@@ -1,0 +1,6997 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.180 --> 00:00:01.890
+- When people think about robots,
+
+00:00:01.890 --> 00:00:05.370
+they usually imagine something
+like a Boston Dynamics robot,
+
+00:00:05.370 --> 00:00:07.350
+metallic and humanoid.
+
+00:00:07.350 --> 00:00:09.240
+But the robots we'll see in the future
+
+00:00:09.240 --> 00:00:11.310
+might not look like that at all.
+
+00:00:11.310 --> 00:00:13.140
+I mean, if humans are
+interacting with something
+
+00:00:13.140 --> 00:00:15.900
+on a daily basis, it's
+probably best not to make it
+
+00:00:15.900 --> 00:00:17.820
+sharp, delicate, and heavy.
+
+00:00:17.820 --> 00:00:19.050
+- How rude.
+
+00:00:19.050 --> 00:00:21.660
+- [Derek] Instead, advanced
+robots might be made safer
+
+00:00:21.660 --> 00:00:23.070
+if they're soft, flexible,
+
+00:00:23.070 --> 00:00:25.170
+and all kinds of shapes and sizes.
+
+00:00:25.170 --> 00:00:27.270
+So instead of Sonny from I, Robot.
+
+00:00:27.270 --> 00:00:28.103
+- No.
+
+00:00:28.103 --> 00:00:30.360
+- [Derek] Something like
+Baymax from "Big Hero 6"
+
+00:00:30.360 --> 00:00:32.762
+might be closer to what's in our future.
+
+00:00:32.762 --> 00:00:33.679
+- Balalala.
+
+00:00:34.893 --> 00:00:37.500
+- This is a compilation
+video of five of my videos
+
+00:00:37.500 --> 00:00:40.050
+on the surprisingly different
+ways robots can look,
+
+00:00:40.050 --> 00:00:42.510
+and why we build them that way.
+
+00:00:42.510 --> 00:00:44.700
+This is my first time trying out a series,
+
+00:00:44.700 --> 00:00:48.000
+and honestly, it's been a busy
+time for the Veritasium team.
+
+00:00:48.000 --> 00:00:50.730
+We're working on some exciting
+things in the background.
+
+00:00:50.730 --> 00:00:51.563
+But in the meantime,
+
+00:00:51.563 --> 00:00:54.390
+we wanted to put this
+together for all of you.
+
+00:00:54.390 --> 00:00:56.640
+And I also caught up
+with Dr. Elliot Hawkes,
+
+00:00:56.640 --> 00:00:58.290
+the scientist behind two of these robots,
+
+00:00:58.290 --> 00:01:00.360
+to get an update on
+how they're progressing
+
+00:01:00.360 --> 00:01:03.450
+and when we can expect
+to see them in our lives.
+
+00:01:03.450 --> 00:01:04.980
+Are there more developments happening
+
+00:01:04.980 --> 00:01:07.050
+with the jumping robots?
+
+00:01:07.050 --> 00:01:09.657
+- We have a whole nother
+project on jumping,
+
+00:01:09.657 --> 00:01:10.950
+and it doesn't even use springs.
+
+00:01:10.950 --> 00:01:14.640
+So I won't give away our our secrets yet.
+
+00:01:14.640 --> 00:01:16.584
+But keep an eye out for that one too,
+
+00:01:16.584 --> 00:01:17.510
+'cause that's gonna be fun.
+
+00:01:17.510 --> 00:01:19.440
+- So you have another jumping robot
+
+00:01:19.440 --> 00:01:21.660
+which has a totally novel design?
+
+00:01:21.660 --> 00:01:22.493
+- Yep.
+
+00:01:22.493 --> 00:01:23.400
+- And you think it's gonna be better
+
+00:01:23.400 --> 00:01:25.470
+than the one that you had before?
+
+00:01:25.470 --> 00:01:26.303
+- Correct.
+
+00:01:26.303 --> 00:01:27.240
+- And I just wanna shout out
+
+00:01:27.240 --> 00:01:28.800
+our longtime sponsor, Brilliant.
+
+00:01:28.800 --> 00:01:31.050
+They've supported the channel since 2021,
+
+00:01:31.050 --> 00:01:32.910
+and it's great to get
+to talk about something
+
+00:01:32.910 --> 00:01:34.620
+that I actually use myself.
+
+00:01:34.620 --> 00:01:36.780
+I've had Brilliant on my phone for years,
+
+00:01:36.780 --> 00:01:40.110
+and it just allows me to
+learn something new every day,
+
+00:01:40.110 --> 00:01:42.330
+instead of, say, doom scrolling.
+
+00:01:42.330 --> 00:01:44.490
+You should make valuable use of your time.
+
+00:01:44.490 --> 00:01:47.363
+So I will tell you more about
+Brilliant later in the video.
+
+00:01:48.720 --> 00:01:51.060
+Non-humanoid robots aren't just safer
+
+00:01:51.060 --> 00:01:52.440
+for us to interact with.
+
+00:01:52.440 --> 00:01:54.870
+One of their biggest advantages
+over traditional robots
+
+00:01:54.870 --> 00:01:56.820
+is that they don't just do things
+
+00:01:56.820 --> 00:01:58.860
+humans already do, but better.
+
+00:01:58.860 --> 00:02:00.450
+Instead, they're specialized
+
+00:02:00.450 --> 00:02:02.520
+to master entirely new abilities,
+
+00:02:02.520 --> 00:02:05.490
+often ones that no human can tackle.
+
+00:02:05.490 --> 00:02:10.200
+This is a robot that can grow
+to hundreds of times its size,
+
+00:02:10.200 --> 00:02:14.340
+and it can't be stopped
+by adhesives or spikes.
+
+00:02:14.340 --> 00:02:16.740
+Although it looks kind
+of simple and cheap,
+
+00:02:16.740 --> 00:02:19.140
+it has dozens of potential applications,
+
+00:02:19.140 --> 00:02:22.473
+including one day maybe saving your life.
+
+00:02:23.970 --> 00:02:26.760
+These robots can be made
+out of almost any material,
+
+00:02:26.760 --> 00:02:29.430
+but they all follow the
+same basic principle.
+
+00:02:29.430 --> 00:02:33.840
+Powered by compressed air,
+they grow from the tip.
+
+00:02:33.840 --> 00:02:34.673
+- That's good.
+
+00:02:36.660 --> 00:02:38.100
+- [Derek] And this allows the robot
+
+00:02:38.100 --> 00:02:43.100
+to pass through tight spaces,
+and also over sticky surfaces.
+
+00:02:43.590 --> 00:02:45.913
+- Something like a car
+will get stuck to it.
+
+00:02:49.644 --> 00:02:51.000
+It gets stuck in the wheels.
+
+00:02:51.000 --> 00:02:52.920
+Now if I do the same
+thing with the vine robot,
+
+00:02:52.920 --> 00:02:54.810
+see the robot is able to extend.
+
+00:02:54.810 --> 00:02:56.400
+- [Derek] It can navigate this curvy
+
+00:02:56.400 --> 00:02:59.100
+and twisted passageway effortlessly,
+
+00:02:59.100 --> 00:03:00.870
+which suggests some of the applications
+
+00:03:00.870 --> 00:03:02.580
+it's well suited for.
+
+00:03:02.580 --> 00:03:05.146
+Now, you might think spikes
+would be the downfall
+
+00:03:05.146 --> 00:03:07.200
+of an inflatable robot.
+
+00:03:07.200 --> 00:03:09.300
+But even if it's punctured,
+
+00:03:09.300 --> 00:03:11.640
+as long as you have
+sufficient air pressure,
+
+00:03:11.640 --> 00:03:13.650
+the robot keeps going.
+
+00:03:13.650 --> 00:03:14.850
+- And you might be able to hear it.
+
+00:03:14.850 --> 00:03:16.440
+It's actually leaking now.
+
+00:03:16.440 --> 00:03:18.290
+So I'll have to turn up the pressure.
+
+00:03:21.330 --> 00:03:23.070
+This by itself is not yet a robot.
+
+00:03:23.070 --> 00:03:26.010
+But once we add steering,
+a camera, some sensors,
+
+00:03:26.010 --> 00:03:29.190
+and maybe some intelligence as
+to where we're directing it,
+
+00:03:29.190 --> 00:03:30.360
+then we could say it's a robot.
+
+00:03:30.360 --> 00:03:32.580
+So this is sort of the
+backbone of a robot.
+
+00:03:32.580 --> 00:03:36.000
+This is what allows us to
+build our type of robots.
+
+00:03:36.000 --> 00:03:38.820
+- [Derek] So where did the
+idea for this device come from?
+
+00:03:38.820 --> 00:03:43.110
+- I had a vine in my
+office that was on a shelf,
+
+00:03:43.110 --> 00:03:45.210
+and it was kinda out of the sunlight.
+
+00:03:45.210 --> 00:03:46.950
+And over the course of like a year or so,
+
+00:03:46.950 --> 00:03:48.690
+it slowly grew out this tendril,
+
+00:03:48.690 --> 00:03:51.090
+out and around the edge of the shelf
+
+00:03:51.090 --> 00:03:52.620
+and towards the sunlight.
+
+00:03:52.620 --> 00:03:55.770
+I said, that's a pretty cool
+thing it just did, right?
+
+00:03:55.770 --> 00:03:57.060
+So you start thinking,
+
+00:03:57.060 --> 00:03:59.400
+well, is there a way you
+could do that robotically?
+
+00:03:59.400 --> 00:04:02.790
+- [Derek] The solution is really
+elegant in its simplicity.
+
+00:04:02.790 --> 00:04:06.690
+Just take some airtight tubing
+and fold it in on itself.
+
+00:04:06.690 --> 00:04:08.610
+It's kinda like a water wiggly,
+
+00:04:08.610 --> 00:04:11.910
+those toys that are really hard to hold.
+
+00:04:11.910 --> 00:04:14.070
+When you inflate it with compressed air,
+
+00:04:14.070 --> 00:04:16.440
+it starts growing out from the tip.
+
+00:04:16.440 --> 00:04:19.410
+And if you want the tube to
+always bend at a certain spot,
+
+00:04:19.410 --> 00:04:21.720
+you could just tape the
+tubing on the outside
+
+00:04:21.720 --> 00:04:24.060
+to shorten one of the sides.
+
+00:04:24.060 --> 00:04:26.580
+For example, you could tape
+it into a helical shape
+
+00:04:26.580 --> 00:04:28.983
+to create a deployable antenna.
+
+00:04:29.850 --> 00:04:31.800
+What about getting them to retract?
+
+00:04:31.800 --> 00:04:33.930
+- Yeah, that's a challenging problem.
+
+00:04:33.930 --> 00:04:35.250
+When you're in a constrained environment,
+
+00:04:35.250 --> 00:04:40.200
+all you really have to do is
+pull on, we call it the tail,
+
+00:04:40.200 --> 00:04:42.180
+so the material that is passing through
+
+00:04:42.180 --> 00:04:43.380
+the core of the body.
+
+00:04:43.380 --> 00:04:45.090
+You pull on it and it basically outgrows,
+
+00:04:45.090 --> 00:04:46.710
+it just goes back inside itself.
+
+00:04:46.710 --> 00:04:48.990
+Now if you're in a big open area like this
+
+00:04:48.990 --> 00:04:50.670
+and you try pulling on that,
+
+00:04:50.670 --> 00:04:53.640
+instead of inverting, so retracting,
+
+00:04:53.640 --> 00:04:57.270
+it tends to kinda coil
+up and make a ugly shape.
+
+00:04:57.270 --> 00:04:58.680
+- [Derek] And the engineers
+have come up with ways
+
+00:04:58.680 --> 00:05:01.830
+to retract the tube to
+prevent it from buckling
+
+00:05:01.830 --> 00:05:04.410
+using internal rollers.
+
+00:05:04.410 --> 00:05:06.810
+But the tube doesn't have
+to be the same diameter
+
+00:05:06.810 --> 00:05:07.920
+the whole way along.
+
+00:05:07.920 --> 00:05:10.110
+Here there's actually
+a much wider section.
+
+00:05:10.110 --> 00:05:11.940
+Think of it like a pillow
+
+00:05:11.940 --> 00:05:14.850
+that's packed into the end of the robot.
+
+00:05:14.850 --> 00:05:16.440
+- Yeah, if you could
+sit cross-legged on it.
+
+00:05:16.440 --> 00:05:18.270
+- Cross-legged on the table?
+
+00:05:18.270 --> 00:05:20.850
+This sounds super sketchy.
+
+00:05:20.850 --> 00:05:24.240
+So it grows underneath
+the table just as usual,
+
+00:05:24.240 --> 00:05:26.913
+and then, as the pillow
+part starts inflating.
+
+00:05:28.684 --> 00:05:31.050
+Is this not good, or is this okay?
+
+00:05:31.050 --> 00:05:32.883
+It can actually lift me up.
+
+00:05:35.310 --> 00:05:38.417
+So my balance is not great, as we can see.
+
+00:05:38.417 --> 00:05:40.320
+- [Elliot] Try standing on it.
+
+00:05:40.320 --> 00:05:41.790
+- Stand on it?
+- Yeah.
+
+00:05:41.790 --> 00:05:43.800
+- What's amazing is that
+this doesn't require
+
+00:05:43.800 --> 00:05:46.110
+much pressure above atmospheric.
+
+00:05:46.110 --> 00:05:49.530
+Just a tenth of an atmosphere
+applied over a large area,
+
+00:05:49.530 --> 00:05:52.350
+like a square meter, can
+lift something as heavy
+
+00:05:52.350 --> 00:05:57.270
+as a thousand kilograms, all
+the while remaining soft.
+
+00:05:57.270 --> 00:05:58.770
+Whoa.
+
+00:05:58.770 --> 00:06:00.600
+Woo. That was great.
+
+00:06:00.600 --> 00:06:03.000
+That's the paradoxical
+thing about pressure.
+
+00:06:03.000 --> 00:06:06.210
+You can get a large overall
+force with low pressure
+
+00:06:06.210 --> 00:06:08.490
+as long as the area is large enough.
+
+00:06:08.490 --> 00:06:11.610
+What sort of area is
+that, that pillow there?
+
+00:06:11.610 --> 00:06:13.350
+- It's 600 square inches.
+
+00:06:13.350 --> 00:06:16.170
+So with one PSI, 600 pounds.
+
+00:06:16.170 --> 00:06:19.380
+- Yeah, that's just crazy.
+- Two PSI, 1,200 pounds.
+
+00:06:19.380 --> 00:06:21.056
+- [Derek] And the whole
+time, it feels really soft.
+
+00:06:21.056 --> 00:06:22.710
+- Yeah, 'cause there's
+a couple PSI, right?
+
+00:06:22.710 --> 00:06:25.050
+- [Derek] It's important
+that the device is still soft
+
+00:06:25.050 --> 00:06:26.610
+so it doesn't hurt anyone.
+
+00:06:26.610 --> 00:06:28.110
+- So you can design these things
+
+00:06:28.110 --> 00:06:31.800
+to have cross-section that
+changes along its length.
+
+00:06:31.800 --> 00:06:34.230
+So it could be a very small body
+
+00:06:34.230 --> 00:06:37.110
+that could grow into, for
+example, a collapsed building
+
+00:06:37.110 --> 00:06:40.080
+and potentially lift a large object
+
+00:06:40.080 --> 00:06:41.340
+off someone who's trapped,
+
+00:06:41.340 --> 00:06:43.520
+or maybe in a car crash
+or something like that.
+
+00:06:43.520 --> 00:06:45.576
+It can apply huge forces
+
+00:06:45.576 --> 00:06:49.050
+with very soft and
+lightweight, cheap materials.
+
+00:06:49.050 --> 00:06:50.640
+- [Derek] These robots
+can also be deployed
+
+00:06:50.640 --> 00:06:52.440
+in search and rescue operations
+
+00:06:52.440 --> 00:06:56.040
+by attaching sensors like
+a camera onto the front.
+
+00:06:56.040 --> 00:06:57.930
+- These robots are actually
+really hard to stop.
+
+00:06:57.930 --> 00:07:01.230
+So you can take them,
+grow them into a clutter,
+
+00:07:01.230 --> 00:07:03.180
+potentially a collapsed
+building or something like that,
+
+00:07:03.180 --> 00:07:06.240
+and they will continue to go somewhere.
+
+00:07:06.240 --> 00:07:07.980
+An alternative is, they're so cheap.
+
+00:07:07.980 --> 00:07:09.210
+I mean, they're basically free.
+
+00:07:09.210 --> 00:07:10.860
+You could grow a hundred
+of 'em, let's say,
+
+00:07:10.860 --> 00:07:13.620
+into a collapsed building
+with some sensing on them,
+
+00:07:13.620 --> 00:07:16.230
+and maybe only one of them finds somebody.
+
+00:07:16.230 --> 00:07:19.530
+But I mean, that's a
+huge success if it does.
+
+00:07:19.530 --> 00:07:20.820
+- [Derek] But how do you keep a camera
+
+00:07:20.820 --> 00:07:22.290
+connected to the front of the robot
+
+00:07:22.290 --> 00:07:24.570
+when it grows out from the tip?
+
+00:07:24.570 --> 00:07:26.820
+Well, one way is to use an end cap,
+
+00:07:26.820 --> 00:07:29.520
+which allows that camera
+just to stay on the front,
+
+00:07:29.520 --> 00:07:31.410
+pushed from behind by the robot.
+
+00:07:31.410 --> 00:07:33.810
+But there are other
+mechanisms of attachment.
+
+00:07:33.810 --> 00:07:37.950
+The tiny wireless camera is
+mounted on an external frame,
+
+00:07:37.950 --> 00:07:40.860
+but this frame interlocks
+with an internal frame,
+
+00:07:40.860 --> 00:07:43.410
+which is actually inside
+the pressurized part
+
+00:07:43.410 --> 00:07:44.640
+of the robot body.
+
+00:07:44.640 --> 00:07:47.100
+It's similar to how a
+roller coaster's wheels
+
+00:07:47.100 --> 00:07:49.200
+go around the track.
+
+00:07:49.200 --> 00:07:51.420
+So this prevents the
+camera from falling off
+
+00:07:51.420 --> 00:07:53.100
+as the robot grows.
+
+00:07:53.100 --> 00:07:55.890
+What's really interesting
+is how the vine robot
+
+00:07:55.890 --> 00:07:58.230
+can be actively steered.
+
+00:07:58.230 --> 00:08:01.053
+They attach artificial
+muscles to the robot.
+
+00:08:04.002 --> 00:08:07.350
+So the way this muscle works
+is that if you inflate it,
+
+00:08:07.350 --> 00:08:09.240
+it expands sideways,
+
+00:08:09.240 --> 00:08:12.150
+which leads to it contracting in length.
+
+00:08:12.150 --> 00:08:13.770
+- We don't actually use these much anymore
+
+00:08:13.770 --> 00:08:16.770
+because although it's soft,
+it's still somewhat stiff.
+
+00:08:16.770 --> 00:08:18.540
+So what we use instead
+
+00:08:18.540 --> 00:08:21.270
+are simply tubes of this
+ripstop nylon fabric,
+
+00:08:21.270 --> 00:08:23.610
+with the braid oriented at 45 degrees.
+
+00:08:23.610 --> 00:08:24.443
+So in this sense,
+
+00:08:24.443 --> 00:08:26.973
+we just have one single
+layer of airtight fabric.
+
+00:08:29.250 --> 00:08:31.140
+This is the main robot body here.
+
+00:08:31.140 --> 00:08:33.990
+Then we have three pneumatic
+muscles connected to it.
+
+00:08:33.990 --> 00:08:35.250
+Now, these three muscles
+
+00:08:35.250 --> 00:08:36.870
+are each connected to
+their own air supply,
+
+00:08:36.870 --> 00:08:38.940
+connected to regulators over here.
+
+00:08:38.940 --> 00:08:40.650
+As the robot extends from the tip,
+
+00:08:40.650 --> 00:08:43.110
+we can steer it by shortening
+and lengthening the sides.
+
+00:08:43.110 --> 00:08:44.790
+So just the way your hand works
+
+00:08:44.790 --> 00:08:47.010
+is if I shorten this tendon in my arm,
+
+00:08:47.010 --> 00:08:48.540
+my hand will move this way.
+
+00:08:48.540 --> 00:08:49.920
+Or if I shorten the one on this side,
+
+00:08:49.920 --> 00:08:50.970
+it'll move the other way.
+
+00:08:50.970 --> 00:08:53.700
+So our vine robot, we have
+these muscles along its side,
+
+00:08:53.700 --> 00:08:56.220
+so as they inflate,
+they'll turn it one way.
+
+00:08:56.220 --> 00:08:58.080
+Then if I inflate the
+one on the other side,
+
+00:08:58.080 --> 00:08:59.280
+it'll turn the other way.
+
+00:08:59.280 --> 00:09:02.070
+- [Derek] So the vine robot
+can fit through tight spaces,
+
+00:09:02.070 --> 00:09:03.960
+it doesn't typically
+get stuck on anything,
+
+00:09:03.960 --> 00:09:06.390
+and isn't bothered by sharp objects.
+
+00:09:06.390 --> 00:09:08.490
+And once you attach that
+camera on the front,
+
+00:09:08.490 --> 00:09:11.283
+it's ideal for things like archeology.
+
+00:09:14.100 --> 00:09:16.350
+The robot was actually taken to Peru
+
+00:09:16.350 --> 00:09:19.680
+to investigate some very narrow shafts.
+
+00:09:19.680 --> 00:09:22.620
+- So we were looking at
+this archeological site
+
+00:09:22.620 --> 00:09:26.850
+that was built somewhere
+between 1,500 and 500 BC
+
+00:09:26.850 --> 00:09:28.950
+in the Andes Mountains of Peru,
+
+00:09:28.950 --> 00:09:30.540
+and it was an ancient temple
+
+00:09:30.540 --> 00:09:32.850
+that had all these underground spaces.
+
+00:09:32.850 --> 00:09:35.850
+And part of what the
+archeologists were doing
+
+00:09:35.850 --> 00:09:38.730
+was trying to understand
+what the spaces were for,
+
+00:09:38.730 --> 00:09:40.350
+and what the people who built them
+
+00:09:40.350 --> 00:09:42.000
+were trying to do with them.
+
+00:09:42.000 --> 00:09:43.350
+So part of that was unknown.
+
+00:09:43.350 --> 00:09:46.890
+But there were these giant rooms
+that they called galleries,
+
+00:09:46.890 --> 00:09:49.710
+and then there were these
+small ducts, or tunnels
+
+00:09:49.710 --> 00:09:52.650
+that were offshoots of these rooms,
+
+00:09:52.650 --> 00:09:55.740
+and they wanted to know
+where these ducts led,
+
+00:09:55.740 --> 00:09:58.080
+but they were too small
+for a person to go in.
+
+00:09:58.080 --> 00:10:00.690
+So we were able to
+successfully use the vine robot
+
+00:10:00.690 --> 00:10:02.550
+to explore three of the tunnels
+
+00:10:02.550 --> 00:10:04.890
+that couldn't have been
+seen through other means,
+
+00:10:04.890 --> 00:10:06.000
+which was super exciting.
+
+00:10:06.000 --> 00:10:09.240
+And we got video inside the entire tunnels
+
+00:10:09.240 --> 00:10:11.283
+and gave it to the archeology team.
+
+00:10:12.439 --> 00:10:14.310
+- [Derek] There's an
+application where I feel
+
+00:10:14.310 --> 00:10:16.380
+like this solution is just so obvious
+
+00:10:16.380 --> 00:10:18.840
+I wonder why it didn't exist before.
+
+00:10:18.840 --> 00:10:22.020
+- Intubation is literally the process
+
+00:10:22.020 --> 00:10:24.300
+of putting a tube into a patient.
+
+00:10:24.300 --> 00:10:27.390
+The purpose is to breathe for the patient
+
+00:10:27.390 --> 00:10:28.530
+when the patient isn't breathing.
+
+00:10:28.530 --> 00:10:31.890
+And so traditionally, a
+highly-trained medical professional
+
+00:10:31.890 --> 00:10:34.830
+would take their laryngoscope,
+come above the patient.
+
+00:10:34.830 --> 00:10:37.920
+And once they see the trachea,
+
+00:10:37.920 --> 00:10:41.103
+you start to pass your tube down inside.
+
+00:10:42.180 --> 00:10:45.240
+I'm almost there. I can see the light.
+
+00:10:45.240 --> 00:10:46.500
+So if you can see right now,
+
+00:10:46.500 --> 00:10:49.920
+I just got it in to the trachea.
+
+00:10:49.920 --> 00:10:51.333
+- Oh, yeah.
+- Right there.
+
+00:10:52.380 --> 00:10:55.110
+And it took me a couple minutes,
+
+00:10:55.110 --> 00:10:58.890
+and I was really kinda
+wrenching on this patient here.
+
+00:10:58.890 --> 00:11:01.320
+So if there's somebody
+who's not breathing,
+
+00:11:01.320 --> 00:11:02.700
+every second counts.
+
+00:11:02.700 --> 00:11:04.380
+- [Derek] But by using a miniature version
+
+00:11:04.380 --> 00:11:06.870
+of this vine robot, researchers are hoping
+
+00:11:06.870 --> 00:11:09.570
+to make intubation faster and safer.
+
+00:11:09.570 --> 00:11:11.670
+- Somebody like me with no training
+
+00:11:11.670 --> 00:11:14.733
+could pretty simply insert this device,
+
+00:11:15.600 --> 00:11:16.923
+aim towards the nose,
+
+00:11:17.820 --> 00:11:22.820
+and just like that, if you can
+see, we've already intubated,
+
+00:11:25.710 --> 00:11:28.260
+and all it took was a little
+bit of pressurization.
+
+00:11:29.970 --> 00:11:30.803
+Just like that.
+
+00:11:30.803 --> 00:11:33.000
+- [Derek] It almost looks
+like a sort of a party favor.
+
+00:11:33.000 --> 00:11:33.833
+- Yeah, right?
+
+00:11:33.833 --> 00:11:37.560
+It's like a, this reminds
+me a lot of those inflatable
+
+00:11:37.560 --> 00:11:41.220
+kinda like Play-Doh structures
+that you see at car lots.
+
+00:11:41.220 --> 00:11:43.710
+- [Derek] How does it know
+to go down the right tube?
+
+00:11:43.710 --> 00:11:45.900
+- Yeah, so that's one of
+the kind of cool things
+
+00:11:45.900 --> 00:11:48.990
+about soft robotics, is the
+robot is quite compliant,
+
+00:11:48.990 --> 00:11:50.681
+and we see that in a lot of these demos.
+
+00:11:50.681 --> 00:11:53.338
+They can squish, they can bend.
+
+00:11:53.338 --> 00:11:55.020
+And so, how we've designed it is that
+
+00:11:55.020 --> 00:11:57.750
+the main robot grows
+down into the esophagus,
+
+00:11:57.750 --> 00:11:59.040
+and then we have this side branch
+
+00:11:59.040 --> 00:12:01.080
+that heads towards the trachea,
+
+00:12:01.080 --> 00:12:02.580
+and it's quite flexible.
+
+00:12:02.580 --> 00:12:04.590
+And so, it basically finds the opening.
+
+00:12:04.590 --> 00:12:06.330
+So it's a really neat example
+
+00:12:06.330 --> 00:12:08.610
+of kind of a passive intelligence,
+
+00:12:08.610 --> 00:12:10.500
+mechanical intelligence,
+some people call it,
+
+00:12:10.500 --> 00:12:12.300
+where it can find its path
+
+00:12:12.300 --> 00:12:14.853
+even if we don't know
+exactly the shape beforehand.
+
+00:12:15.810 --> 00:12:18.090
+- [Derek] Have you tried
+this on a real person yet?
+
+00:12:18.090 --> 00:12:19.350
+- Not on a real person,
+
+00:12:19.350 --> 00:12:22.140
+but we've actually tried
+this in a cadaver lab,
+
+00:12:22.140 --> 00:12:25.440
+and we've shown that we can move from
+
+00:12:25.440 --> 00:12:30.210
+this nice idealized version
+to an actual in vivo situation
+
+00:12:30.210 --> 00:12:32.790
+and successfully intubate a patient.
+
+00:12:32.790 --> 00:12:34.170
+- [Derek] There's another application,
+
+00:12:34.170 --> 00:12:38.400
+which is burrowing into sand or soil.
+
+00:12:38.400 --> 00:12:41.490
+When you blow compressed air
+into something like sand,
+
+00:12:41.490 --> 00:12:44.940
+it fluidizes, it becomes like a liquid,
+
+00:12:44.940 --> 00:12:46.710
+and that can allow the vine robot
+
+00:12:46.710 --> 00:12:50.970
+to grow into granular materials like sand.
+
+00:12:50.970 --> 00:12:52.200
+- If you've ever been to the beach
+
+00:12:52.200 --> 00:12:55.830
+and you try to stick your
+umbrella pole into the ground,
+
+00:12:55.830 --> 00:12:57.120
+it's fairly difficult.
+
+00:12:57.120 --> 00:12:59.100
+- I'll try to push that
+probe down into the sand,
+
+00:12:59.100 --> 00:13:00.303
+no fluidization.
+
+00:13:01.200 --> 00:13:05.010
+Yeah, it feels like it sort
+of gets wedged in there.
+
+00:13:05.010 --> 00:13:06.510
+- So now I'll turn on the air.
+
+00:13:07.590 --> 00:13:10.143
+- Oh yeah, you can feel it immediately.
+
+00:13:11.910 --> 00:13:12.743
+Oh, wow.
+
+00:13:14.010 --> 00:13:15.480
+Yeah, that's a lot.
+
+00:13:15.480 --> 00:13:17.700
+- So what we've done here is essentially,
+
+00:13:17.700 --> 00:13:20.910
+we just blow a jet of air
+out the front of the robot,
+
+00:13:20.910 --> 00:13:22.560
+and that loosens up the sand enough
+
+00:13:22.560 --> 00:13:25.500
+to reduce the force of the
+sand so that the robot,
+
+00:13:25.500 --> 00:13:27.785
+just by tip extension,
+can make its way through.
+
+00:13:27.785 --> 00:13:31.084
+(air whooshing)
+
+00:13:31.084 --> 00:13:33.751
+(rousing music)
+
+00:13:39.630 --> 00:13:42.060
+- This makes vine robots
+an attractive option
+
+00:13:42.060 --> 00:13:43.650
+for NASA when they look for ways
+
+00:13:43.650 --> 00:13:46.533
+to study the surfaces of other planets.
+
+00:13:52.080 --> 00:13:54.810
+Recently on Mars, they tried
+to have a burrowing robot,
+
+00:13:54.810 --> 00:13:56.280
+but it got stuck.
+
+00:13:56.280 --> 00:13:58.020
+Could you do it better
+basically with this?
+
+00:13:58.020 --> 00:13:58.860
+- Yeah, that's a good question.
+
+00:13:58.860 --> 00:14:02.580
+So the Mars InSight mission,
+they have this heat probe.
+
+00:14:02.580 --> 00:14:04.320
+The idea there was to be able to sort of
+
+00:14:04.320 --> 00:14:05.940
+hammer its way down into the core
+
+00:14:05.940 --> 00:14:07.260
+and then place a sensor
+
+00:14:07.260 --> 00:14:10.050
+that could detect the temperature of Mars.
+
+00:14:10.050 --> 00:14:11.790
+However, the problem they ran into there
+
+00:14:11.790 --> 00:14:14.700
+is that it turned out the
+material that they put it in
+
+00:14:14.700 --> 00:14:16.620
+was more cohesive than they expected.
+
+00:14:16.620 --> 00:14:19.560
+Inside the robot, something
+would wind up and pound it down,
+
+00:14:19.560 --> 00:14:21.000
+wind up and pounded down.
+
+00:14:21.000 --> 00:14:23.310
+But it turned out there
+wasn't enough friction
+
+00:14:23.310 --> 00:14:25.110
+between the probe and the sand.
+
+00:14:25.110 --> 00:14:27.690
+So what was really happening
+was it would wind up,
+
+00:14:27.690 --> 00:14:30.330
+pound down, wind up, pound
+down, wind up, pound down.
+
+00:14:30.330 --> 00:14:31.650
+So it'd never actually go anywhere.
+
+00:14:31.650 --> 00:14:33.480
+The advantage of something
+like this, like tip extension,
+
+00:14:33.480 --> 00:14:35.910
+is you'd have your base,
+you start at the surface,
+
+00:14:35.910 --> 00:14:38.190
+and you just keep extending your way down.
+
+00:14:38.190 --> 00:14:41.160
+You're not necessarily
+relying on the interaction
+
+00:14:41.160 --> 00:14:44.520
+with what is surrounding
+it to make it work.
+
+00:14:44.520 --> 00:14:46.770
+- [Derek] What amazes me about vine robots
+
+00:14:46.770 --> 00:14:51.720
+is how a plant inspired
+this simple, elegant design.
+
+00:14:51.720 --> 00:14:54.180
+It's so easy in fact that
+you could build one yourself
+
+00:14:54.180 --> 00:14:55.710
+in as little as a minute.
+
+00:14:55.710 --> 00:14:58.320
+There are instructions
+online that I'll link to.
+
+00:14:58.320 --> 00:15:00.120
+But from that basic design have come
+
+00:15:00.120 --> 00:15:02.850
+a huge variety of robots,
+
+00:15:02.850 --> 00:15:05.760
+with different applications
+from archeology
+
+00:15:05.760 --> 00:15:10.760
+to search and rescue, or
+intubation to space exploration.
+
+00:15:10.950 --> 00:15:13.683
+And what else can you
+think of to do with it?
+
+00:15:14.970 --> 00:15:18.840
+- I've actually gotten a
+lot of emails from viewers
+
+00:15:18.840 --> 00:15:20.790
+about crazy ideas that
+we hadn't thought of.
+
+00:15:20.790 --> 00:15:22.440
+So keep 'em coming.
+
+00:15:22.440 --> 00:15:23.760
+We love to hear your ideas.
+
+00:15:23.760 --> 00:15:26.610
+- Are there any ideas
+that you can share with us
+
+00:15:26.610 --> 00:15:29.610
+that are like, oh, like
+that's actually really cool?
+
+00:15:29.610 --> 00:15:33.420
+- One idea was for
+clearing mines, landmines.
+
+00:15:33.420 --> 00:15:34.860
+So the idea was that you'd actually
+
+00:15:34.860 --> 00:15:37.380
+run a vine robot through the field
+
+00:15:37.380 --> 00:15:41.130
+and then detonate the landmines,
+and basically make a path
+
+00:15:41.130 --> 00:15:43.800
+that civilians could
+walk through the field.
+
+00:15:43.800 --> 00:15:45.620
+So I thought that was kind of a cool idea.
+
+00:15:45.620 --> 00:15:47.580
+- Do you think they'd
+create enough pressure
+
+00:15:47.580 --> 00:15:48.923
+to trigger these things?
+
+00:15:48.923 --> 00:15:51.150
+- I think the idea was
+they were gonna actually
+
+00:15:51.150 --> 00:15:53.913
+put explosives in the
+vine to detonate the,
+
+00:15:54.914 --> 00:15:57.120
+yeah, the land mines themselves.
+
+00:15:57.120 --> 00:15:59.280
+- I mean, I'm also thinking,
+now that you mention that,
+
+00:15:59.280 --> 00:16:02.790
+like I'm thinking you could
+put metal detector type sensors
+
+00:16:02.790 --> 00:16:03.623
+on the vine robot.
+- Absolutely.
+
+00:16:03.623 --> 00:16:05.384
+- So spread them across the field
+
+00:16:05.384 --> 00:16:07.298
+and they'll pick up where the mines are.
+
+00:16:07.298 --> 00:16:09.030
+- I'll give you another crazy example.
+
+00:16:09.030 --> 00:16:12.970
+Another one was for space
+applications of docking,
+
+00:16:14.850 --> 00:16:17.130
+so two spacecraft docking together,
+
+00:16:17.130 --> 00:16:20.070
+you have to make an airtight seal.
+
+00:16:20.070 --> 00:16:21.270
+And so, the idea was, well,
+
+00:16:21.270 --> 00:16:24.060
+maybe you could use a
+vine robot to do this.
+
+00:16:24.060 --> 00:16:26.952
+- Some sort of like airlock or
+something going out and then.
+
+00:16:26.952 --> 00:16:27.840
+- So basically, yeah, you can imagine
+
+00:16:27.840 --> 00:16:30.570
+the two tubes coming together, not sealed,
+
+00:16:30.570 --> 00:16:32.160
+and then the vine robot growing through
+
+00:16:32.160 --> 00:16:34.020
+and basically making the seal.
+
+00:16:34.020 --> 00:16:35.820
+- Are there any updates
+about the vine robot?
+
+00:16:35.820 --> 00:16:40.110
+Like have the medical
+trials gotten anywhere?
+
+00:16:40.110 --> 00:16:42.720
+- So we just did a trial
+
+00:16:42.720 --> 00:16:47.340
+with emergency medical
+practitioners using our device.
+
+00:16:47.340 --> 00:16:48.720
+We gave 'em five minutes of training,
+
+00:16:48.720 --> 00:16:49.980
+we gave 'em the device,
+
+00:16:49.980 --> 00:16:54.630
+and they were 90-ish percent
+successful in intubating,
+
+00:16:54.630 --> 00:16:57.090
+in very rapid, something like 20 seconds.
+
+00:16:57.090 --> 00:16:57.923
+- Oh, wow.
+
+00:16:57.923 --> 00:16:59.460
+- The nice thing about our our device
+
+00:16:59.460 --> 00:17:03.360
+is that if it fails,
+it fails in 20 seconds.
+
+00:17:03.360 --> 00:17:06.030
+And so, it doesn't take
+three minutes to attempt
+
+00:17:06.030 --> 00:17:07.560
+and then realize you didn't get it.
+
+00:17:07.560 --> 00:17:08.790
+I think something really nice about that
+
+00:17:08.790 --> 00:17:10.680
+is that it is so rapid and easy
+
+00:17:10.680 --> 00:17:13.350
+that even if it does fail,
+you get another shot.
+
+00:17:13.350 --> 00:17:15.210
+- Yeah, I mean, that one
+seems like it's so close
+
+00:17:15.210 --> 00:17:19.200
+to actually having a big
+real world application.
+
+00:17:19.200 --> 00:17:21.210
+I mean, how common are intubations?
+
+00:17:21.210 --> 00:17:24.270
+- So intubations in the OR,
+
+00:17:24.270 --> 00:17:25.882
+so operating room are quite common.
+
+00:17:25.882 --> 00:17:27.570
+I think like 15 million a year.
+
+00:17:27.570 --> 00:17:29.070
+That's probably not our initial target
+
+00:17:29.070 --> 00:17:31.860
+'cause those are very
+reliable, like 99% plus.
+
+00:17:31.860 --> 00:17:34.710
+The fundamental problem is
+that the tools are designed
+
+00:17:34.710 --> 00:17:37.410
+for those doctors in those scenarios.
+
+00:17:37.410 --> 00:17:39.180
+And what happens is those similar tools
+
+00:17:39.180 --> 00:17:43.350
+get put out into the
+field for an ambulance
+
+00:17:43.350 --> 00:17:45.450
+and a paramedic is trying
+to do an intubation,
+
+00:17:45.450 --> 00:17:47.160
+but they're doing it maybe in the dark,
+
+00:17:47.160 --> 00:17:49.110
+with someone in a poor body position,
+
+00:17:49.110 --> 00:17:51.150
+where there's blood in the mouth.
+
+00:17:51.150 --> 00:17:54.240
+So our device takes
+that required skill out
+
+00:17:54.240 --> 00:17:55.770
+and basically lets the vine robot
+
+00:17:55.770 --> 00:17:58.050
+find the way into the trachea.
+
+00:17:58.050 --> 00:17:58.883
+And so, pre-hospital,
+
+00:17:58.883 --> 00:18:01.350
+there's around a million
+intubations a year.
+
+00:18:01.350 --> 00:18:06.090
+And we think many intubations
+that aren't even attempted
+
+00:18:06.090 --> 00:18:09.900
+because the tools just aren't there.
+
+00:18:09.900 --> 00:18:13.620
+And then our kind of
+long shot is eventually,
+
+00:18:13.620 --> 00:18:16.950
+there's AEDs, the
+defibrillators everywhere.
+
+00:18:16.950 --> 00:18:19.020
+One issue there is there's not a way
+
+00:18:19.020 --> 00:18:20.610
+to help the person breathe.
+
+00:18:20.610 --> 00:18:22.980
+Possibly if we can make
+this thing so simple,
+
+00:18:22.980 --> 00:18:25.200
+it could basically be packaged with a AED,
+
+00:18:25.200 --> 00:18:27.450
+where you could both get the heart going,
+
+00:18:27.450 --> 00:18:30.420
+and you could intubate
+and get the oxygen in.
+
+00:18:30.420 --> 00:18:31.719
+But I think we're close.
+
+00:18:31.719 --> 00:18:33.240
+It's pretty easy.
+
+00:18:33.240 --> 00:18:34.830
+You'll have to come back
+and get another video.
+
+00:18:34.830 --> 00:18:36.780
+We'll let you intubate a cadaver.
+
+00:18:36.780 --> 00:18:37.620
+That'll be fun.
+
+00:18:37.620 --> 00:18:40.170
+- So we've kind of answered this question,
+
+00:18:40.170 --> 00:18:43.500
+but are these robots, vine
+robots still being worked on?
+
+00:18:43.500 --> 00:18:46.140
+- We have a project
+right now on anchoring,
+
+00:18:46.140 --> 00:18:47.250
+especially we're interested in.
+
+00:18:47.250 --> 00:18:49.830
+So if you think of a plant root.
+
+00:18:49.830 --> 00:18:51.420
+If you ever try to pull out, I don't know,
+
+00:18:51.420 --> 00:18:53.460
+like a small shrub or something,
+
+00:18:53.460 --> 00:18:54.540
+it's incredibly hard, right?
+
+00:18:54.540 --> 00:18:55.373
+Like you're looking at this,
+
+00:18:55.373 --> 00:18:57.737
+it's got like a half an inch stem
+
+00:18:57.737 --> 00:18:58.623
+and you're pulling on
+it and pulling on it,
+
+00:18:58.623 --> 00:19:00.342
+it's like hundreds of pounds of force.
+
+00:19:00.342 --> 00:19:02.100
+So you're like how is this possible?
+
+00:19:02.100 --> 00:19:03.270
+And I think one of the coolest things
+
+00:19:03.270 --> 00:19:06.420
+is that a hundred pounds
+of anchoring force
+
+00:19:06.420 --> 00:19:09.270
+was created with almost no
+reaction force initially.
+
+00:19:09.270 --> 00:19:12.960
+There was like a seed that
+slowly grew down into the ground.
+
+00:19:12.960 --> 00:19:14.850
+- It's like all these little tendrils,
+
+00:19:14.850 --> 00:19:18.870
+and I'm imagining the friction
+sums over all of those.
+
+00:19:18.870 --> 00:19:22.380
+- So basically, when you're
+trying to go into the soil,
+
+00:19:22.380 --> 00:19:25.710
+the thing resisting you is
+the surface area of the tip.
+
+00:19:25.710 --> 00:19:27.390
+That's what you're pushing in.
+
+00:19:27.390 --> 00:19:29.790
+And then what's giving
+you the anchoring force
+
+00:19:29.790 --> 00:19:31.497
+is the surface area on the sides.
+
+00:19:31.497 --> 00:19:34.020
+And so, you can imagine, if
+you clump 'em all together,
+
+00:19:34.020 --> 00:19:36.387
+the area in the tips doesn't change,
+
+00:19:36.387 --> 00:19:38.400
+but the surface area
+of the sides went down.
+
+00:19:38.400 --> 00:19:40.530
+So you basically wanna split 'em up
+
+00:19:40.530 --> 00:19:43.410
+into as many, practically.
+
+00:19:43.410 --> 00:19:45.300
+So anyway, we're using that concept now
+
+00:19:45.300 --> 00:19:47.310
+to make these anchors,
+
+00:19:47.310 --> 00:19:49.050
+and we're working with
+NASA now one as well.
+
+00:19:49.050 --> 00:19:51.960
+And so, it's like this deployable anchor,
+
+00:19:51.960 --> 00:19:53.250
+it's very light.
+
+00:19:53.250 --> 00:19:55.620
+You could throw it
+somewhere, or just drop it,
+
+00:19:55.620 --> 00:19:58.380
+and then the roots grow down,
+
+00:19:58.380 --> 00:20:00.990
+there's four roots that
+grow down into the ground,
+
+00:20:00.990 --> 00:20:02.640
+and it was something like
+a hundred Newtons of force
+
+00:20:02.640 --> 00:20:03.473
+to pull it out.
+
+00:20:03.473 --> 00:20:06.000
+- Yeah, it sounds like a
+very sci-fi type thing,
+
+00:20:06.000 --> 00:20:08.070
+where you could like
+throw the root pack down
+
+00:20:08.070 --> 00:20:10.663
+and it just like phmf, and
+then the roots roots grow out
+
+00:20:10.663 --> 00:20:14.046
+and you're like, oh yeah,
+the anchor is locked in.
+
+00:20:14.046 --> 00:20:16.050
+- Yep, absolutely, absolutely.
+
+00:20:16.050 --> 00:20:17.200
+- Yeah, that's amazing.
+
+00:20:18.300 --> 00:20:20.460
+After seeing the unstoppable robot,
+
+00:20:20.460 --> 00:20:23.100
+we returned to Elliot's lab a
+few years later to see a robot
+
+00:20:23.100 --> 00:20:25.890
+that has conquered a
+totally different specialty,
+
+00:20:25.890 --> 00:20:28.320
+the art of jumping.
+
+00:20:28.320 --> 00:20:31.140
+This tiny robot weighs
+less than a tennis ball,
+
+00:20:31.140 --> 00:20:34.113
+and can jump higher than
+anything in the world.
+
+00:20:37.440 --> 00:20:39.600
+In the competitive
+world of jumping robots,
+
+00:20:39.600 --> 00:20:42.510
+the previous record was 3.7 meters,
+
+00:20:42.510 --> 00:20:45.120
+enough to leap a single story building.
+
+00:20:45.120 --> 00:20:47.730
+This jumper can reach 31 meters,
+
+00:20:47.730 --> 00:20:49.983
+higher than a 10-story building.
+
+00:20:52.080 --> 00:20:54.960
+It could jump all the way from
+the Statue of Liberty's feet
+
+00:20:54.960 --> 00:20:56.253
+up to eye level.
+
+00:20:58.980 --> 00:21:01.080
+For something to count as a jump,
+
+00:21:01.080 --> 00:21:03.480
+it must satisfy two criteria.
+
+00:21:03.480 --> 00:21:06.540
+First, motion must be created
+by pushing off the ground.
+
+00:21:06.540 --> 00:21:08.790
+So a quadcopter doesn't count,
+
+00:21:08.790 --> 00:21:11.490
+because it pushes off the air.
+
+00:21:11.490 --> 00:21:14.190
+And second, no mass can be lost.
+
+00:21:14.190 --> 00:21:19.050
+So rockets constantly ejecting
+burnt fuel are not jumping,
+
+00:21:19.050 --> 00:21:21.660
+and neither is an arrow
+launched from a bow.
+
+00:21:21.660 --> 00:21:23.670
+The bow would have to come with the arrow
+
+00:21:23.670 --> 00:21:25.173
+for it to count as a jump.
+
+00:21:26.130 --> 00:21:27.660
+Many animals jump,
+
+00:21:27.660 --> 00:21:31.170
+from sand fleas, to
+grasshoppers, to kangaroos,
+
+00:21:31.170 --> 00:21:33.420
+and they launch their bodies into the air
+
+00:21:33.420 --> 00:21:36.840
+with a single stroke of their muscles.
+
+00:21:36.840 --> 00:21:39.630
+The amount of energy delivered
+in that single stroke
+
+00:21:39.630 --> 00:21:41.580
+determines the jump height.
+
+00:21:41.580 --> 00:21:42.720
+So if you wanna jump higher,
+
+00:21:42.720 --> 00:21:45.840
+you have to maximize the
+strength of the muscle.
+
+00:21:45.840 --> 00:21:47.910
+The best jumper in the animal kingdom
+
+00:21:47.910 --> 00:21:50.103
+is the galago, or bush baby,
+
+00:21:51.990 --> 00:21:54.690
+and that's because 30% of
+their entire muscle mass
+
+00:21:54.690 --> 00:21:56.760
+is dedicated to jumping.
+
+00:21:56.760 --> 00:21:59.670
+This allows the squirrel-sized primate
+
+00:21:59.670 --> 00:22:02.850
+to jump over two meters from a standstill.
+
+00:22:02.850 --> 00:22:06.000
+- It has like very small
+arms and upper body,
+
+00:22:06.000 --> 00:22:08.190
+and has just like huge jumping legs.
+
+00:22:08.190 --> 00:22:09.320
+It doesn't have better
+muscles or anything,
+
+00:22:09.320 --> 00:22:10.570
+it just has more of them.
+
+00:22:14.378 --> 00:22:17.181
+- [Derek] There are some
+clever jumping toys.
+
+00:22:17.181 --> 00:22:19.650
+- I feel like, there we go. Oh!
+
+00:22:19.650 --> 00:22:22.140
+- I used to play with
+these poppers as a kid.
+
+00:22:22.140 --> 00:22:23.790
+And when you deform a popper,
+
+00:22:23.790 --> 00:22:27.060
+you store energy in its deformed shape.
+
+00:22:27.060 --> 00:22:29.190
+Effectively it becomes a spring.
+
+00:22:29.190 --> 00:22:30.660
+And then, just like an animal,
+
+00:22:30.660 --> 00:22:34.050
+in one stroke, it applies a
+large force to the ground,
+
+00:22:34.050 --> 00:22:36.243
+launching itself into the air.
+
+00:22:40.650 --> 00:22:43.200
+All elastic jumpers
+follow the same principle
+
+00:22:43.200 --> 00:22:45.210
+of storing energy in a spring
+
+00:22:45.210 --> 00:22:48.513
+and releasing that energy
+in a single stroke to jump.
+
+00:22:49.620 --> 00:22:51.270
+But none of the jumping toys we had
+
+00:22:51.270 --> 00:22:54.093
+could compare to this tiny robot.
+
+00:22:56.010 --> 00:22:58.950
+Of all the things that I
+have ever tried to film,
+
+00:22:58.950 --> 00:23:01.890
+this is the most challenging.
+
+00:23:01.890 --> 00:23:05.010
+Because it's so small,
+it accelerates rapidly
+
+00:23:05.010 --> 00:23:08.133
+and travels a huge distance on each jump.
+
+00:23:09.120 --> 00:23:12.783
+Each takeoff happened faster
+than we could even register.
+
+00:23:16.500 --> 00:23:19.170
+Now, jumping might sound
+like a niche skill,
+
+00:23:19.170 --> 00:23:21.360
+but engineered jumpers would be perfect
+
+00:23:21.360 --> 00:23:23.010
+for exploring other worlds,
+
+00:23:23.010 --> 00:23:26.490
+particularly where the atmosphere
+is thin or non-existent.
+
+00:23:26.490 --> 00:23:29.100
+On the moon, with one
+sixth the gravity of earth,
+
+00:23:29.100 --> 00:23:32.670
+this robot would be able
+to leap 125 meters high
+
+00:23:32.670 --> 00:23:35.340
+and half a kilometer forward.
+
+00:23:35.340 --> 00:23:39.180
+Rovers may struggle with
+steep cliffs and deep craters,
+
+00:23:39.180 --> 00:23:42.000
+but jumpers could hop in and out,
+
+00:23:42.000 --> 00:23:44.430
+fetching samples to
+bring back to the rover.
+
+00:23:44.430 --> 00:23:46.800
+And you don't lose much
+energy when jumping.
+
+00:23:46.800 --> 00:23:48.750
+So if you could store the kinetic energy
+
+00:23:48.750 --> 00:23:50.610
+back in the spring on landing,
+
+00:23:50.610 --> 00:23:53.253
+the efficiency could be near perfect.
+
+00:23:54.810 --> 00:23:56.370
+The team has already started to build
+
+00:23:56.370 --> 00:23:58.710
+an entire fleet of jumping robots.
+
+00:23:58.710 --> 00:24:01.320
+Some of them can right
+themselves after landing,
+
+00:24:01.320 --> 00:24:03.603
+so they can take off again right away.
+
+00:24:04.920 --> 00:24:06.630
+Others are steerable.
+
+00:24:06.630 --> 00:24:08.370
+They have three adjustable legs
+
+00:24:08.370 --> 00:24:11.190
+that allow the jumper to
+launch in any direction.
+
+00:24:11.190 --> 00:24:12.030
+- Essentially what we've done
+
+00:24:12.030 --> 00:24:15.180
+is we've added three additional
+legs that don't store energy
+
+00:24:15.180 --> 00:24:17.580
+but rather, allow it to
+form a tripod sort of
+
+00:24:17.580 --> 00:24:18.930
+that allows it to point a direction
+
+00:24:18.930 --> 00:24:20.523
+and launch in that direction.
+
+00:24:22.380 --> 00:24:25.470
+- [Derek] But how does this
+jumping mechanism work?
+
+00:24:25.470 --> 00:24:26.820
+Well, the main structure consists
+
+00:24:26.820 --> 00:24:28.680
+of four pieces of carbon fiber,
+
+00:24:28.680 --> 00:24:31.080
+bound together by elastic bands.
+
+00:24:31.080 --> 00:24:33.120
+Together, they create a spring
+
+00:24:33.120 --> 00:24:36.330
+that stores all the energy
+needed for the jump.
+
+00:24:36.330 --> 00:24:38.880
+At the top of the robot is a small motor.
+
+00:24:38.880 --> 00:24:40.590
+A string wrapped around the axle
+
+00:24:40.590 --> 00:24:42.960
+is connected to the bottom of the robot.
+
+00:24:42.960 --> 00:24:44.820
+So when the motor is turned on,
+
+00:24:44.820 --> 00:24:48.150
+it winds up the string,
+compressing the robot,
+
+00:24:48.150 --> 00:24:52.710
+and this stores energy in the
+carbon fiber and rubber bands.
+
+00:24:52.710 --> 00:24:54.450
+After about a minute and a half,
+
+00:24:54.450 --> 00:24:57.510
+the structure reaches maximum compression.
+
+00:24:57.510 --> 00:24:59.310
+How do you know when to put it down?
+
+00:24:59.310 --> 00:25:00.840
+- Basically once the bottom there
+
+00:25:00.840 --> 00:25:02.280
+sticks inward and it can stand up,
+
+00:25:02.280 --> 00:25:04.170
+right now it would roll over,
+
+00:25:04.170 --> 00:25:05.490
+then you can put it down.
+- Got it.
+
+00:25:05.490 --> 00:25:07.380
+- So as soon as you can.
+
+00:25:07.380 --> 00:25:10.410
+- [Derek] And at this point,
+a trigger releases the latch
+
+00:25:10.410 --> 00:25:13.200
+that's holding the string on the axle.
+
+00:25:13.200 --> 00:25:15.780
+So all the string unspools all at once,
+
+00:25:15.780 --> 00:25:18.513
+and the energy stored in
+the spring is released.
+
+00:25:21.570 --> 00:25:22.403
+- Yeah.
+
+00:25:24.060 --> 00:25:26.040
+- [Derek] The jumper
+goes from a standstill
+
+00:25:26.040 --> 00:25:28.470
+to over a hundred kilometers an hour
+
+00:25:28.470 --> 00:25:30.843
+in only nine milliseconds.
+
+00:25:40.320 --> 00:25:43.713
+That gives an acceleration of over 300 Gs.
+
+00:25:45.480 --> 00:25:48.873
+That would be enough to kill
+basically any living creature.
+
+00:25:50.605 --> 00:25:52.920
+- Watch out, watch out, watch out.
+
+00:25:52.920 --> 00:25:54.300
+- But how does it jump
+
+00:25:54.300 --> 00:25:56.280
+so much higher than everything else,
+
+00:25:56.280 --> 00:25:59.970
+nearly 10 times higher than
+the previous record holder?
+
+00:25:59.970 --> 00:26:03.480
+Well, this jumper has three
+special design features.
+
+00:26:03.480 --> 00:26:07.350
+First, the jumper is incredibly
+light, at just 30 grams.
+
+00:26:07.350 --> 00:26:08.910
+It achieves this weight by employing
+
+00:26:08.910 --> 00:26:10.890
+a tiny motor and battery.
+
+00:26:10.890 --> 00:26:12.990
+Plus, its entire structure,
+
+00:26:12.990 --> 00:26:15.180
+made of lightweight
+carbon fiber and rubber,
+
+00:26:15.180 --> 00:26:17.070
+doubles as the spring.
+
+00:26:17.070 --> 00:26:20.640
+Per unit mass, natural latex
+rubber can store more energy
+
+00:26:20.640 --> 00:26:23.160
+than nearly any other elastic material,
+
+00:26:23.160 --> 00:26:25.503
+7,000 joules per kilogram.
+
+00:26:30.810 --> 00:26:34.350
+And the design of the spring
+makes it ideal for its purpose.
+
+00:26:34.350 --> 00:26:36.600
+Initially they tried
+using only rubber bands
+
+00:26:36.600 --> 00:26:39.210
+connected to hinged aluminum rods.
+
+00:26:39.210 --> 00:26:41.550
+But with this design, when compressing it,
+
+00:26:41.550 --> 00:26:44.910
+the force rises to a
+peak and then decreases.
+
+00:26:44.910 --> 00:26:46.320
+Just feels like it all of a sudden
+
+00:26:46.320 --> 00:26:48.003
+got a lot easier to pull.
+
+00:26:48.840 --> 00:26:51.390
+Another design with
+only carbon fiber slats
+
+00:26:51.390 --> 00:26:53.760
+requires a lot of force to get started,
+
+00:26:53.760 --> 00:26:56.100
+and then it increases linearly after that.
+
+00:26:56.100 --> 00:26:59.040
+There is more and more
+force required to do this.
+
+00:26:59.040 --> 00:27:02.010
+The ultimate design is a
+hybrid of these two approaches.
+
+00:27:02.010 --> 00:27:04.980
+The benefit being, its
+force profile is almost flat
+
+00:27:04.980 --> 00:27:07.507
+over the entire range of compression.
+
+00:27:07.507 --> 00:27:09.180
+It feels like that needs a lot of force.
+
+00:27:09.180 --> 00:27:11.850
+And now it feels pretty steady
+
+00:27:11.850 --> 00:27:14.040
+with the amount of force
+that I need to apply.
+
+00:27:14.040 --> 00:27:16.620
+Therefore, it provides
+double the energy storage
+
+00:27:16.620 --> 00:27:17.790
+of a typical spring,
+
+00:27:17.790 --> 00:27:20.400
+where force is proportional
+to displacement.
+
+00:27:20.400 --> 00:27:21.390
+The researchers argue
+
+00:27:21.390 --> 00:27:25.113
+this is the most efficient
+spring ever made.
+
+00:27:26.700 --> 00:27:27.750
+- Sometimes a string'll snap.
+
+00:27:27.750 --> 00:27:29.070
+It's not always consistent
+
+00:27:29.070 --> 00:27:31.233
+that it releases when it's supposed to.
+
+00:27:32.280 --> 00:27:34.350
+- Oof!
+
+00:27:34.350 --> 00:27:36.523
+- The string cut it. Lemme go restring it.
+
+00:27:37.657 --> 00:27:38.737
+I'll be right back.
+
+00:27:38.737 --> 00:27:39.570
+- [Derek] All right.
+
+00:27:39.570 --> 00:27:40.800
+You'd probably expect that lighter
+
+00:27:40.800 --> 00:27:42.570
+would always be better with a jumper,
+
+00:27:42.570 --> 00:27:45.000
+especially if the added
+weight is simply dead weight
+
+00:27:45.000 --> 00:27:47.640
+rather than anything useful,
+like a spring or a motor.
+
+00:27:47.640 --> 00:27:51.540
+- So we're adding basically a
+chunk of steel to our jumper
+
+00:27:51.540 --> 00:27:53.010
+and it's gonna jump higher,
+
+00:27:53.010 --> 00:27:55.710
+and the key is that we're
+adding it to the top.
+
+00:27:55.710 --> 00:27:58.320
+You want your body,
+the part that's moving,
+
+00:27:58.320 --> 00:28:00.540
+to weigh at least as much as the foot.
+
+00:28:00.540 --> 00:28:02.820
+When your body's lighter,
+it's basically just collision,
+
+00:28:02.820 --> 00:28:04.620
+this energy transfer is very inefficient
+
+00:28:04.620 --> 00:28:06.070
+and you don't jump very high.
+
+00:28:07.380 --> 00:28:08.850
+- But the real secret to how this jumper
+
+00:28:08.850 --> 00:28:10.920
+can achieve such heights
+is through something
+
+00:28:10.920 --> 00:28:13.650
+the researchers call work multiplication.
+
+00:28:13.650 --> 00:28:15.480
+Unlike an animal, which can only jump
+
+00:28:15.480 --> 00:28:17.490
+using a single stroke of its muscle,
+
+00:28:17.490 --> 00:28:19.800
+an engineered jumper
+can store up the energy
+
+00:28:19.800 --> 00:28:21.150
+from many strokes,
+
+00:28:21.150 --> 00:28:24.240
+or in this case, many
+revolutions of its motor,
+
+00:28:24.240 --> 00:28:26.700
+and that's how the motor can be so small.
+
+00:28:26.700 --> 00:28:29.490
+It doesn't have to deliver
+the energy all at once.
+
+00:28:29.490 --> 00:28:32.280
+It builds it up gradually
+over a few minutes.
+
+00:28:32.280 --> 00:28:36.390
+So the trade-off is kind
+of like time for energy.
+
+00:28:36.390 --> 00:28:37.230
+- [Elliot] Exactly.
+
+00:28:37.230 --> 00:28:38.130
+- [Derek] And this is possible
+
+00:28:38.130 --> 00:28:40.380
+because there is a latch under tension
+
+00:28:40.380 --> 00:28:42.240
+preventing the spring from unspooling
+
+00:28:42.240 --> 00:28:44.970
+until the robot is fully compressed.
+
+00:28:44.970 --> 00:28:49.320
+Interestingly, biological
+organisms do use latches.
+
+00:28:49.320 --> 00:28:51.000
+For example, the sand flea,
+
+00:28:51.000 --> 00:28:54.540
+which can jump incredibly
+high for its body size.
+
+00:28:54.540 --> 00:28:59.010
+- It has a muscle that is
+attached, let's say, right here,
+
+00:28:59.010 --> 00:29:01.860
+is right inside of the pivot point.
+
+00:29:01.860 --> 00:29:03.300
+So as it contracts that muscle,
+
+00:29:03.300 --> 00:29:04.920
+the leg doesn't extend, right?
+
+00:29:04.920 --> 00:29:07.470
+It's actually closing it more.
+
+00:29:07.470 --> 00:29:11.130
+But then it has a second
+muscle that pulls it out.
+
+00:29:11.130 --> 00:29:13.470
+It's going to shift this muscle
+
+00:29:13.470 --> 00:29:17.220
+ever so slightly outside the pivot point.
+
+00:29:17.220 --> 00:29:18.053
+- That's wild.
+
+00:29:18.053 --> 00:29:20.130
+So there's these two
+muscles that are working.
+
+00:29:20.130 --> 00:29:21.870
+- So here's your big power muscle.
+
+00:29:21.870 --> 00:29:23.250
+Here's your trigger muscle.
+
+00:29:23.250 --> 00:29:24.960
+It's a torque reversal mechanism.
+
+00:29:24.960 --> 00:29:27.360
+And then all of a sudden, it shoots.
+
+00:29:27.360 --> 00:29:30.210
+- [Derek] But even though the
+biological world has latches,
+
+00:29:30.210 --> 00:29:32.760
+no organism has developed
+work multiplication
+
+00:29:32.760 --> 00:29:36.663
+for a jump from standstill,
+at least not internally.
+
+00:29:37.500 --> 00:29:39.150
+Spider monkeys have been observed
+
+00:29:39.150 --> 00:29:41.250
+pulling back a branch hand over hand
+
+00:29:41.250 --> 00:29:43.500
+using multiple muscle strokes
+
+00:29:43.500 --> 00:29:45.570
+stored in the bend of the branch
+
+00:29:45.570 --> 00:29:48.390
+to catapult themselves forward.
+
+00:29:48.390 --> 00:29:51.000
+There's a spider that
+shoots out a silky string,
+
+00:29:51.000 --> 00:29:52.680
+which they pull back multiple times
+
+00:29:52.680 --> 00:29:55.713
+in order to slingshot
+themselves to another location.
+
+00:29:56.560 --> 00:29:57.818
+So it's like slingshotting itself?
+
+00:29:57.818 --> 00:29:59.843
+- Yes, they're called
+the slingshot spider.
+
+00:30:02.302 --> 00:30:04.350
+- Now, I tried jumping in moon boots
+
+00:30:04.350 --> 00:30:06.239
+to see if they would help me go higher.
+
+00:30:06.239 --> 00:30:10.560
+(remarks drowned out by background noise)
+
+00:30:10.560 --> 00:30:12.423
+Okay. Oof.
+
+00:30:14.370 --> 00:30:16.890
+And it certainly felt like they did,
+
+00:30:16.890 --> 00:30:19.830
+but Elliot pointed out
+that from a standing start,
+
+00:30:19.830 --> 00:30:21.300
+they don't actually help much.
+
+00:30:21.300 --> 00:30:23.580
+- Kind of build it, build
+it, build it, and then go.
+
+00:30:23.580 --> 00:30:24.450
+- Okay.
+
+00:30:24.450 --> 00:30:27.510
+Only if you jump a few times
+before can you store up
+
+00:30:27.510 --> 00:30:30.780
+some of the previous jumps
+energy in the elastic bands,
+
+00:30:30.780 --> 00:30:32.910
+and then that energy helps launch you
+
+00:30:32.910 --> 00:30:34.653
+higher on the following jump.
+
+00:30:37.530 --> 00:30:39.840
+For years, engineered
+jumping was developed
+
+00:30:39.840 --> 00:30:41.700
+to mimic biological jumping.
+
+00:30:41.700 --> 00:30:45.060
+But with work multiplication,
+it gained an advantage.
+
+00:30:45.060 --> 00:30:47.220
+If you can generate a
+large burst of energy
+
+00:30:47.220 --> 00:30:49.740
+simply by running a motor for a long time,
+
+00:30:49.740 --> 00:30:52.770
+the power of the motor is no
+longer the limiting factor,
+
+00:30:52.770 --> 00:30:53.970
+the spring is.
+
+00:30:53.970 --> 00:30:55.560
+So you can focus on making
+
+00:30:55.560 --> 00:30:58.080
+the most powerful spring possible.
+
+00:30:58.080 --> 00:31:00.240
+This jumper has nearly maximized
+
+00:31:00.240 --> 00:31:02.400
+the achievable height with this spring.
+
+00:31:02.400 --> 00:31:04.140
+Assuming an infinitely light motor
+
+00:31:04.140 --> 00:31:06.180
+with infinite time to wind up,
+
+00:31:06.180 --> 00:31:08.880
+the highest possible jump
+with this compression spring
+
+00:31:08.880 --> 00:31:12.750
+is only around 19% higher
+than what they've achieved.
+
+00:31:12.750 --> 00:31:14.880
+If you want to incorporate air resistance
+
+00:31:14.880 --> 00:31:16.320
+and play with aerodynamics,
+
+00:31:16.320 --> 00:31:18.090
+another way to send the jumper higher
+
+00:31:18.090 --> 00:31:21.060
+is to make it 10 times
+isometrically larger,
+
+00:31:21.060 --> 00:31:23.970
+leading to a 15 to 20% higher jump.
+
+00:31:23.970 --> 00:31:25.920
+- So we're in kind of
+an intermediate scale
+
+00:31:25.920 --> 00:31:27.600
+where we still are
+getting hit by air drag,
+
+00:31:27.600 --> 00:31:29.580
+but it's not as bad as the flea.
+
+00:31:29.580 --> 00:31:30.930
+If we went 10 times bigger,
+
+00:31:30.930 --> 00:31:33.870
+we could actually avoid
+air drag completely.
+
+00:31:33.870 --> 00:31:36.000
+- This works since if
+the jumper is scaled up
+
+00:31:36.000 --> 00:31:37.650
+10 times on all sides,
+
+00:31:37.650 --> 00:31:40.470
+the cross-sectional area
+increases by a hundred,
+
+00:31:40.470 --> 00:31:42.540
+which increases the drag force,
+
+00:31:42.540 --> 00:31:46.020
+but the jumper's mass
+increases by a thousand.
+
+00:31:46.020 --> 00:31:48.090
+So it has way more inertia,
+
+00:31:48.090 --> 00:31:50.763
+meaning the drag force affects it less.
+
+00:31:53.370 --> 00:31:55.740
+The entire concept of work multiplication
+
+00:31:55.740 --> 00:31:58.290
+could bring robots to the next level.
+
+00:31:58.290 --> 00:32:01.320
+Currently, motors and robots
+have to be relatively small
+
+00:32:01.320 --> 00:32:03.030
+so they remain portable.
+
+00:32:03.030 --> 00:32:05.130
+But the simple principle
+of building up the energy
+
+00:32:05.130 --> 00:32:07.440
+from multiple turns of a motor over time
+
+00:32:07.440 --> 00:32:10.560
+would allow robots to
+store and then release
+
+00:32:10.560 --> 00:32:12.270
+huge amounts of energy,
+
+00:32:12.270 --> 00:32:14.913
+and set some world records in the process.
+
+00:32:16.860 --> 00:32:19.980
+When we visited you, we
+were looking at 110 feet
+
+00:32:19.980 --> 00:32:21.780
+and it was the record holder.
+
+00:32:21.780 --> 00:32:25.114
+My question, is that still
+the record as far as you know?
+
+00:32:25.114 --> 00:32:26.760
+- It is.
+
+00:32:26.760 --> 00:32:28.890
+I also challenge all
+the viewers to beat it,
+
+00:32:28.890 --> 00:32:30.455
+because it is beatable.
+
+00:32:30.455 --> 00:32:33.780
+So I hope someone in the
+next few years will beat it,
+
+00:32:33.780 --> 00:32:35.310
+and if not, we'll beat our own record,
+
+00:32:35.310 --> 00:32:37.440
+because it's beatable.
+
+00:32:37.440 --> 00:32:38.400
+I will say that much.
+
+00:32:38.400 --> 00:32:41.483
+- Are there more happening
+with the jumping robots?
+
+00:32:41.483 --> 00:32:44.760
+- We have a whole nother
+project on jumping,
+
+00:32:44.760 --> 00:32:47.128
+which we also think will beat it,
+
+00:32:47.128 --> 00:32:48.270
+and it doesn't even use spring.
+
+00:32:48.270 --> 00:32:51.960
+So I won't give away our secrets yet.
+
+00:32:51.960 --> 00:32:53.940
+But keep an eye out for that one too,
+
+00:32:53.940 --> 00:32:54.870
+'cause that's gonna be fun.
+
+00:32:54.870 --> 00:32:56.970
+- So you have another jumping robot,
+
+00:32:56.970 --> 00:32:59.700
+which has a totally novel design?
+
+00:32:59.700 --> 00:33:00.870
+- Yep.
+
+00:33:00.870 --> 00:33:02.040
+- And you think it's gonna be better
+
+00:33:02.040 --> 00:33:04.140
+than the one that you had before?
+
+00:33:04.140 --> 00:33:06.720
+- Correct.
+- Wow, that's extreme.
+
+00:33:06.720 --> 00:33:10.410
+And in terms of making
+these things applicable?
+
+00:33:10.410 --> 00:33:12.810
+- Yeah, so I mean, we do
+have a project with NASA.
+
+00:33:12.810 --> 00:33:15.900
+I will say, our stuff with
+NASA moves pretty slow,
+
+00:33:15.900 --> 00:33:19.470
+just in terms of what
+they really care about
+
+00:33:19.470 --> 00:33:21.870
+is getting something
+really, really reliable.
+
+00:33:21.870 --> 00:33:24.810
+If they're gonna send it to
+the moon, it can't mess up.
+
+00:33:24.810 --> 00:33:27.450
+And so, that's a slow going process.
+
+00:33:27.450 --> 00:33:29.280
+But I just think that's still a goal,
+
+00:33:29.280 --> 00:33:31.530
+is to get it to the moon.
+
+00:33:31.530 --> 00:33:34.890
+- It would be like the next
+Mars helicopter or something.
+
+00:33:34.890 --> 00:33:36.060
+- I think that's a really good analogy.
+
+00:33:36.060 --> 00:33:39.540
+So the Mars helicopter has
+just been doing awesome,
+
+00:33:39.540 --> 00:33:40.740
+basically being this little scout
+
+00:33:40.740 --> 00:33:44.070
+that can just go out
+and get some nice views
+
+00:33:44.070 --> 00:33:45.360
+of where the rover might need to go,
+
+00:33:45.360 --> 00:33:47.670
+or maybe getting some samples.
+
+00:33:47.670 --> 00:33:50.610
+You can't have a helicopter
+on the moon, but you can jump.
+
+00:33:50.610 --> 00:33:54.990
+And we think we can get
+pretty similar performance
+
+00:33:54.990 --> 00:33:56.910
+in terms of height and stuff like that
+
+00:33:56.910 --> 00:33:59.220
+with jumping on the moon
+compared to the helicopter.
+
+00:33:59.220 --> 00:34:00.990
+So yeah, no, that's a great analogy.
+
+00:34:00.990 --> 00:34:02.520
+- Are there any interesting emails
+
+00:34:02.520 --> 00:34:05.190
+that came about from
+the jumping robot video?
+
+00:34:05.190 --> 00:34:06.990
+- So a lot of people want to make one,
+
+00:34:06.990 --> 00:34:09.510
+and I will say, it's really hard,
+
+00:34:09.510 --> 00:34:11.100
+and I keep writing that it's really hard.
+
+00:34:11.100 --> 00:34:15.090
+Every piece in that robot was...
+
+00:34:15.090 --> 00:34:17.130
+They talk about safety
+factors in engineering
+
+00:34:17.130 --> 00:34:18.510
+where you're supposed to
+have a good safety factor,
+
+00:34:18.510 --> 00:34:20.490
+and we had no safety factors in anything.
+
+00:34:20.490 --> 00:34:23.790
+And so, pretty much everything
+was near its failure limit.
+
+00:34:23.790 --> 00:34:25.890
+And so, that just made it incredibly hard.
+
+00:34:25.890 --> 00:34:28.590
+But what we're trying
+to do actually right now
+
+00:34:28.590 --> 00:34:31.890
+is put together a tutorial to make like a,
+
+00:34:31.890 --> 00:34:33.150
+you know, it's not gonna
+jump a hundred feet,
+
+00:34:33.150 --> 00:34:35.280
+but it'll jump maybe 20 or 30 feet.
+
+00:34:35.280 --> 00:34:36.137
+Stay tuned for that,
+
+00:34:36.137 --> 00:34:38.190
+'cause I think that would
+be a fun way to get people
+
+00:34:38.190 --> 00:34:41.610
+to build one themselves and try it out.
+
+00:34:41.610 --> 00:34:44.430
+I will say though that if
+you really push the limits,
+
+00:34:44.430 --> 00:34:46.170
+what we're trying to do,
+
+00:34:46.170 --> 00:34:48.950
+wear your safety glasses and
+your gloves, and all of that.
+
+00:34:48.950 --> 00:34:51.600
+Because the number of
+shards of carbon fiber
+
+00:34:51.600 --> 00:34:52.987
+I've gotten into my fingers.
+
+00:34:52.987 --> 00:34:56.460
+- Oh, no. Brutal.
+
+00:34:56.460 --> 00:34:58.740
+What is the biggest thing you learned
+
+00:34:58.740 --> 00:35:00.600
+building the jumping robot?
+
+00:35:00.600 --> 00:35:03.060
+- How many things can go wrong
+
+00:35:03.060 --> 00:35:04.847
+when you're trying to build
+something really cool.
+
+00:35:04.847 --> 00:35:07.950
+'Cause this was years
+and years of failing,
+
+00:35:07.950 --> 00:35:09.690
+over and over, and over and over again.
+
+00:35:09.690 --> 00:35:12.480
+So I think something that sticks out to me
+
+00:35:12.480 --> 00:35:15.480
+is that it takes a lot of failure
+
+00:35:15.480 --> 00:35:17.313
+to get a success like that.
+
+00:35:18.360 --> 00:35:20.490
+- Would anyone ever say to you,
+
+00:35:20.490 --> 00:35:23.220
+well, why did it take that many years?
+
+00:35:23.220 --> 00:35:27.480
+Could you not have
+modeled out the springs,
+
+00:35:27.480 --> 00:35:29.730
+like done some simulations of it
+
+00:35:29.730 --> 00:35:31.410
+before you actually build the thing?
+
+00:35:31.410 --> 00:35:32.670
+- Well, no, and I should mention too
+
+00:35:32.670 --> 00:35:35.340
+that it's not like we didn't
+do any modeling or simulation.
+
+00:35:35.340 --> 00:35:37.380
+That's all part of our cycle too.
+
+00:35:37.380 --> 00:35:39.960
+But the problem is, I mean, we
+didn't even know what shape.
+
+00:35:39.960 --> 00:35:42.990
+We went through so many different
+configurations of robots.
+
+00:35:42.990 --> 00:35:44.970
+Like some were kind of this ball shape,
+
+00:35:44.970 --> 00:35:47.550
+but we had other robots
+that were more stick like,
+
+00:35:47.550 --> 00:35:49.020
+rubber band based.
+
+00:35:49.020 --> 00:35:52.440
+It's like this crazy
+search over a huge space,
+
+00:35:52.440 --> 00:35:55.053
+and comparing all kinds
+of different trade offs.
+
+00:35:56.130 --> 00:35:57.510
+I think that's a reasonable amount of time
+
+00:35:57.510 --> 00:35:59.763
+to make a world record,
+but that's just me.
+
+00:36:01.765 --> 00:36:03.780
+- The jumper robot can jump so high
+
+00:36:03.780 --> 00:36:06.840
+precisely because it's built
+of rubber and carbon fiber,
+
+00:36:06.840 --> 00:36:09.330
+with a tiny body and massive legs.
+
+00:36:09.330 --> 00:36:12.990
+Its whole body is designed
+for one physical purpose.
+
+00:36:12.990 --> 00:36:14.610
+The specialization of robots
+
+00:36:14.610 --> 00:36:16.560
+is also natural in academic research,
+
+00:36:16.560 --> 00:36:18.480
+since it's easier for
+scientists to isolate
+
+00:36:18.480 --> 00:36:20.460
+and understand one ability.
+
+00:36:20.460 --> 00:36:21.720
+These may later be included
+
+00:36:21.720 --> 00:36:24.300
+into a single more complex robot.
+
+00:36:24.300 --> 00:36:27.510
+People expect sort of the Boston Dynamics,
+
+00:36:27.510 --> 00:36:29.670
+humanoid type robots.
+
+00:36:29.670 --> 00:36:33.090
+Why have you investigated
+these sort of other
+
+00:36:33.090 --> 00:36:36.210
+very strange looking type robots?
+
+00:36:36.210 --> 00:36:40.980
+- The thing that maybe
+unifies all of them is,
+
+00:36:40.980 --> 00:36:43.290
+they're mostly about
+mechanical design, my robots,
+
+00:36:43.290 --> 00:36:46.020
+and less so about controls, and vision,
+
+00:36:46.020 --> 00:36:47.430
+and AI, and that side.
+
+00:36:47.430 --> 00:36:49.740
+And so, often we think of what we do
+
+00:36:49.740 --> 00:36:52.590
+are kind of adjacent to core robots.
+
+00:36:52.590 --> 00:36:55.290
+But our lab isn't as focused
+on traditional robotics
+
+00:36:55.290 --> 00:36:59.400
+just because I find more joy
+myself in mechanical design.
+
+00:36:59.400 --> 00:37:00.540
+So that's what I like to do.
+
+00:37:00.540 --> 00:37:03.123
+- Do you have a personal favorite robot?
+
+00:37:05.580 --> 00:37:07.110
+- I can't play favorites with my robots.
+
+00:37:07.110 --> 00:37:08.970
+- I know, it's like picking
+amongst your children.
+
+00:37:08.970 --> 00:37:09.930
+Like it's just impossible.
+
+00:37:09.930 --> 00:37:12.180
+- I love all my robots.
+I love all my robots.
+
+00:37:14.263 --> 00:37:17.670
+I will say though that the
+jumper, there was a certain,
+
+00:37:17.670 --> 00:37:20.593
+it took a lot of learning
+from our failures
+
+00:37:20.593 --> 00:37:22.260
+and revising it.
+
+00:37:22.260 --> 00:37:25.320
+And so, when we finally
+got that one working,
+
+00:37:25.320 --> 00:37:27.070
+I think that was really satisfying.
+
+00:37:27.930 --> 00:37:30.690
+- From your perspective,
+how did our collaboration
+
+00:37:30.690 --> 00:37:32.910
+come to be in the first place?
+
+00:37:32.910 --> 00:37:34.680
+- Oh, wow.
+
+00:37:34.680 --> 00:37:36.120
+Okay. That's a fun story.
+
+00:37:36.120 --> 00:37:39.123
+So you sent me an email, I
+don't know how many years ago,
+
+00:37:40.500 --> 00:37:43.980
+maybe five years ago, something
+like this, and I ignored it.
+
+00:37:43.980 --> 00:37:48.120
+And I went into lab one day, I
+just mentioned to my student,
+
+00:37:48.120 --> 00:37:51.367
+I was like, oh, some guy
+emailed about making a video.
+
+00:37:51.367 --> 00:37:53.166
+And he is like, "Yeah, who was it?
+
+00:37:53.166 --> 00:37:55.290
+Maybe I could help out or something."
+
+00:37:55.290 --> 00:37:56.257
+So I forwarded it to him, he's like,
+
+00:37:56.257 --> 00:37:57.557
+"Do you know who this is?"
+
+00:37:59.340 --> 00:38:00.780
+So then we responded.
+
+00:38:00.780 --> 00:38:03.450
+And we appreciated the effort you put in
+
+00:38:03.450 --> 00:38:05.760
+to the details in getting the story right.
+
+00:38:05.760 --> 00:38:07.110
+I forget how long we had this call.
+
+00:38:07.110 --> 00:38:08.850
+I had this call with Emily,
+
+00:38:08.850 --> 00:38:10.170
+it was maybe four hours or something.
+
+00:38:10.170 --> 00:38:12.510
+We went through the
+details of jumping theory.
+
+00:38:12.510 --> 00:38:13.860
+'Cause she wanna get everything just right
+
+00:38:13.860 --> 00:38:14.760
+for that jumping video.
+
+00:38:14.760 --> 00:38:16.470
+As an academic, we care about that stuff
+
+00:38:16.470 --> 00:38:18.213
+and we want it to be right.
+
+00:38:20.610 --> 00:38:22.650
+- But the most specialized perfected match
+
+00:38:22.650 --> 00:38:24.690
+between a robot's build in its abilities
+
+00:38:24.690 --> 00:38:27.510
+comes from one competition
+that's been refining this
+
+00:38:27.510 --> 00:38:29.610
+for nearly 50 years.
+
+00:38:29.610 --> 00:38:32.850
+Micromouse is the oldest robotics
+competition in the world.
+
+00:38:32.850 --> 00:38:35.640
+It's like the Formula 1 of robotics,
+
+00:38:35.640 --> 00:38:38.370
+but you have to see their
+speed to believe it.
+
+00:38:38.370 --> 00:38:41.280
+This tiny robot mouse can finish this maze
+
+00:38:41.280 --> 00:38:42.993
+in just six seconds.
+
+00:38:44.685 --> 00:38:47.352
+(rousing music)
+
+00:38:50.040 --> 00:38:51.600
+Every year around the world,
+
+00:38:51.600 --> 00:38:54.450
+people compete in the
+oldest robotics race.
+
+00:38:54.450 --> 00:38:55.860
+The goal is simple:
+
+00:38:55.860 --> 00:38:58.260
+get to the end of the
+maze as fast as possible.
+
+00:38:58.260 --> 00:38:59.860
+- Person who came second
+
+00:39:00.726 --> 00:39:02.130
+(spectators cheering)
+
+00:39:02.130 --> 00:39:04.200
+lost by 20 milliseconds.
+
+00:39:04.200 --> 00:39:06.693
+- [Derek] But competition
+has grown fierce.
+
+00:39:07.890 --> 00:39:11.013
+- When somebody saw my design,
+they said, you're crazy.
+
+00:39:13.110 --> 00:39:14.220
+- [Derek] Why is there so much tension?
+
+00:39:14.220 --> 00:39:16.089
+What's riding on it?
+
+00:39:16.089 --> 00:39:18.431
+Honor?
+- Honor.
+
+00:39:18.431 --> 00:39:21.764
+(spectators applauding)
+
+00:39:25.380 --> 00:39:27.960
+- [Derek] In 1952,
+mathematician Claude Shannon
+
+00:39:27.960 --> 00:39:30.990
+constructed an electronic
+mouse named Theseus
+
+00:39:30.990 --> 00:39:33.060
+that could solve a maze.
+
+00:39:33.060 --> 00:39:35.670
+The trick to making the mouse intelligent
+
+00:39:35.670 --> 00:39:39.240
+was hidden in a computer
+built into the maze itself,
+
+00:39:39.240 --> 00:39:41.790
+made of telephone relay switches.
+
+00:39:41.790 --> 00:39:45.000
+The mouse was just a magnet
+on wheels essentially,
+
+00:39:45.000 --> 00:39:46.350
+following an electromagnet
+
+00:39:46.350 --> 00:39:48.854
+controlled by the position
+of the relay switches.
+
+00:39:48.854 --> 00:39:50.750
+- [Claude] He is now exploring the maze
+
+00:39:50.750 --> 00:39:53.800
+using a rather involved
+strategy of trial and error.
+
+00:39:53.800 --> 00:39:55.590
+As he finds the correct path,
+
+00:39:55.590 --> 00:39:58.320
+he registers the
+information in his memory.
+
+00:39:58.320 --> 00:40:00.510
+Later, I can put him down
+in any part of the maze
+
+00:40:00.510 --> 00:40:02.190
+that he's already explored
+
+00:40:02.190 --> 00:40:04.080
+and he'll be able to
+go directly to the goal
+
+00:40:04.080 --> 00:40:06.390
+without making a single false turn.
+
+00:40:06.390 --> 00:40:08.130
+- Theseus is often referred to
+
+00:40:08.130 --> 00:40:10.980
+as one of the first examples
+of machine learning.
+
+00:40:10.980 --> 00:40:12.750
+A director at Google recently said
+
+00:40:12.750 --> 00:40:16.023
+that it inspired the whole field of AI.
+
+00:40:16.890 --> 00:40:20.070
+25 years later, editors at
+the Institute of Electrical
+
+00:40:20.070 --> 00:40:22.650
+and Electronics Engineers, or IEEE,
+
+00:40:22.650 --> 00:40:25.410
+caught wind of a contest
+for electronic mice,
+
+00:40:25.410 --> 00:40:28.440
+or le mouse electronique,
+as they had heard.
+
+00:40:28.440 --> 00:40:29.850
+They were ecstatic.
+
+00:40:29.850 --> 00:40:32.520
+Were these the successors Theseus?
+
+00:40:32.520 --> 00:40:34.860
+But something had been
+lost in translation.
+
+00:40:34.860 --> 00:40:37.950
+These mice were just batteries in cases,
+
+00:40:37.950 --> 00:40:41.070
+not robots capable of
+intelligent behavior.
+
+00:40:41.070 --> 00:40:44.100
+But the misunderstanding stuck
+with them, and they wondered,
+
+00:40:44.100 --> 00:40:47.850
+why couldn't we hold that
+competition ourselves?
+
+00:40:47.850 --> 00:40:51.060
+In 1977, the announcement for IEEE's
+
+00:40:51.060 --> 00:40:53.160
+amazing Micromouse Maze Contest
+
+00:40:53.160 --> 00:40:55.950
+attracted over 6,000 entrants.
+
+00:40:55.950 --> 00:40:59.550
+But the number of successful
+competitors dwindled rapidly.
+
+00:40:59.550 --> 00:41:04.550
+Eventually, just 15 entrants
+reached the finals in 1979.
+
+00:41:04.770 --> 00:41:06.870
+But by this point, the
+contest had garnered
+
+00:41:06.870 --> 00:41:08.820
+enough public interest to be broadcast
+
+00:41:08.820 --> 00:41:11.460
+nationwide on the evening news.
+
+00:41:11.460 --> 00:41:14.280
+And just like the rumor that
+inspired the competition,
+
+00:41:14.280 --> 00:41:17.733
+Micromouse began to
+spread across the world.
+
+00:41:17.733 --> 00:41:21.036
+♪ Micromouse for the taking ♪
+
+00:41:21.036 --> 00:41:24.563
+♪ Micromouse, it's here and now ♪
+
+00:41:24.563 --> 00:41:29.563
+♪ Take a chance and start creating ♪
+
+00:41:32.789 --> 00:41:34.206
+- The Micromouse.
+
+00:41:35.265 --> 00:41:37.172
+- [All] Micromouse!
+
+00:41:37.172 --> 00:41:39.755
+(upbeat music)
+
+00:42:08.820 --> 00:42:11.310
+- Even people in the top two or three,
+
+00:42:11.310 --> 00:42:13.287
+you can see them trying
+to set their mice up,
+
+00:42:13.287 --> 00:42:15.570
+and they can barely find
+the buttons to press
+
+00:42:15.570 --> 00:42:17.553
+because it's absolutely nerve wracking.
+
+00:42:19.311 --> 00:42:22.311
+(suspenseful music)
+
+00:42:24.090 --> 00:42:25.080
+It doesn't matter what it was.
+
+00:42:25.080 --> 00:42:26.940
+It could be horse racing,
+it could be motor racing,
+
+00:42:26.940 --> 00:42:28.190
+it could be mouse racing.
+
+00:42:31.874 --> 00:42:33.730
+If you have a shred of
+competitiveness in you,
+
+00:42:33.730 --> 00:42:35.480
+you wanna win, right?
+
+00:42:39.937 --> 00:42:41.563
+- [Derek] Just like a real mouse,
+
+00:42:41.563 --> 00:42:44.010
+a micromouse has to be fully autonomous,
+
+00:42:44.010 --> 00:42:47.400
+no internet connection,
+no GPS or remote control,
+
+00:42:47.400 --> 00:42:50.250
+and no nudging it to help it get unstuck.
+
+00:42:50.250 --> 00:42:52.800
+It has to fit all its computing, motors,
+
+00:42:52.800 --> 00:42:54.180
+sensors, and power supply
+
+00:42:54.180 --> 00:42:58.860
+in a frame no longer or
+wider than 25 centimeters.
+
+00:42:58.860 --> 00:43:01.230
+There isn't a limit on
+the height of the mouse,
+
+00:43:01.230 --> 00:43:03.690
+but the rules don't
+allow climbing, flight,
+
+00:43:03.690 --> 00:43:06.030
+or any forms of combustion.
+
+00:43:06.030 --> 00:43:09.517
+So rocket propulsion for
+example, is out of the equation.
+
+00:43:11.714 --> 00:43:14.881
+(whistle being blown)
+
+00:43:18.071 --> 00:43:21.630
+The maze itself is a square
+about three meters on each side,
+
+00:43:21.630 --> 00:43:23.070
+subdivided by walls
+
+00:43:23.070 --> 00:43:26.370
+into corridors only 18 centimeters across.
+
+00:43:26.370 --> 00:43:27.690
+And in 2009,
+
+00:43:27.690 --> 00:43:30.270
+the half-size Micromouse
+category was introduced,
+
+00:43:30.270 --> 00:43:33.300
+with mice smaller than 12 and
+a half centimeters per side,
+
+00:43:33.300 --> 00:43:36.570
+and paths just nine centimeters across.
+
+00:43:36.570 --> 00:43:39.120
+The final layout of the
+maze is only revealed
+
+00:43:39.120 --> 00:43:41.130
+at the start of each competition,
+
+00:43:41.130 --> 00:43:43.080
+after which competitors are not allowed
+
+00:43:43.080 --> 00:43:45.830
+to change the code in their mice.
+
+00:43:54.039 --> 00:43:57.636
+(spectators applauding)
+
+00:43:57.636 --> 00:44:00.720
+The big three competitions,
+all Japan, Taiwan,
+
+00:44:00.720 --> 00:44:04.980
+and USA's APEC, usually limit
+the time mice get in the maze
+
+00:44:04.980 --> 00:44:06.810
+to seven or 10 minutes,
+
+00:44:06.810 --> 00:44:08.970
+and mice are only allowed five runs
+
+00:44:08.970 --> 00:44:10.260
+from the start to the goal.
+
+00:44:10.260 --> 00:44:14.103
+- So if you spend a lot of time
+searching, that's a penalty.
+
+00:44:15.060 --> 00:44:16.710
+- Makes sense.
+
+00:44:16.710 --> 00:44:18.900
+So the strategy for most micromice
+
+00:44:18.900 --> 00:44:21.990
+is to spend their first run
+carefully learning the maze
+
+00:44:21.990 --> 00:44:24.030
+and looking for the best path to the goal,
+
+00:44:24.030 --> 00:44:26.220
+while not wasting too much time.
+
+00:44:26.220 --> 00:44:28.110
+Then they use their remaining tries
+
+00:44:28.110 --> 00:44:31.563
+to sprint down that path for
+the fastest runtime possible.
+
+00:44:34.462 --> 00:44:37.290
+(spectators applauding)
+
+00:44:37.290 --> 00:44:39.450
+Solving a maze may sound simple enough,
+
+00:44:39.450 --> 00:44:40.710
+though it's important to remember
+
+00:44:40.710 --> 00:44:43.590
+that with only a few
+infrared sensors for eyes,
+
+00:44:43.590 --> 00:44:46.140
+the view from inside the
+maze is a lot less clear
+
+00:44:46.140 --> 00:44:48.000
+than what we see from above.
+
+00:44:48.000 --> 00:44:51.000
+Still, you can solve a
+maze with your eyes closed.
+
+00:44:51.000 --> 00:44:53.280
+If you just put one hand along one wall,
+
+00:44:53.280 --> 00:44:56.940
+you will eventually reach
+the end of most common mazes,
+
+00:44:56.940 --> 00:44:58.950
+and that's exactly what some initial
+
+00:44:58.950 --> 00:45:01.320
+Micromouse competitors realized too.
+
+00:45:01.320 --> 00:45:03.420
+And after a simple wall following mouse
+
+00:45:03.420 --> 00:45:05.580
+took home gold in the first finals,
+
+00:45:05.580 --> 00:45:08.160
+the goal of the maze was
+moved away from the edges
+
+00:45:08.160 --> 00:45:10.530
+and freestanding walls were added,
+
+00:45:10.530 --> 00:45:13.050
+which would leave a simple
+wall following mouse
+
+00:45:13.050 --> 00:45:14.343
+searching forever.
+
+00:45:16.830 --> 00:45:18.960
+Your next instinct might
+be to run through the maze
+
+00:45:18.960 --> 00:45:21.360
+taking note of every fork in the road.
+
+00:45:21.360 --> 00:45:23.400
+Whenever you reach a dead end or a loop,
+
+00:45:23.400 --> 00:45:25.170
+you can go back to the last intersection
+
+00:45:25.170 --> 00:45:26.970
+and try a different path.
+
+00:45:26.970 --> 00:45:28.860
+If your last left turn got you nowhere,
+
+00:45:28.860 --> 00:45:32.310
+you'd come back to that
+intersection and go right instead.
+
+00:45:32.310 --> 00:45:33.630
+You can think of this strategy
+
+00:45:33.630 --> 00:45:36.060
+as the one a headstrong mouse might use,
+
+00:45:36.060 --> 00:45:38.160
+running as deep into the maze as it can
+
+00:45:38.160 --> 00:45:41.340
+and turning back only when
+it can't go any further.
+
+00:45:41.340 --> 00:45:44.400
+This search strategy, known
+as depth-first search,
+
+00:45:44.400 --> 00:45:46.950
+will eventually get the mouse to the goal.
+
+00:45:46.950 --> 00:45:50.100
+The problem is, it might
+not be the shortest route,
+
+00:45:50.100 --> 00:45:52.830
+because the mouse only
+turns back when it needs to,
+
+00:45:52.830 --> 00:45:55.803
+so it may have missed a
+shortcut that it never tried.
+
+00:45:56.760 --> 00:46:00.390
+The sibling to this search
+algorithm, breath-first search,
+
+00:46:00.390 --> 00:46:02.340
+would find the shortest path.
+
+00:46:02.340 --> 00:46:04.860
+With this strategy, the
+mouse runs down one branch
+
+00:46:04.860 --> 00:46:07.170
+of an intersection until
+it reaches the next one,
+
+00:46:07.170 --> 00:46:09.660
+and then it goes back to
+check the path it skipped
+
+00:46:09.660 --> 00:46:12.450
+before moving on to the
+next layer of intersections.
+
+00:46:12.450 --> 00:46:15.090
+So the mouse checks
+every option it reaches,
+
+00:46:15.090 --> 00:46:16.530
+but all that backtracking
+
+00:46:16.530 --> 00:46:20.040
+means that it's rerunning
+paths dozens of times.
+
+00:46:20.040 --> 00:46:22.260
+At this point, even
+searching the whole maze
+
+00:46:22.260 --> 00:46:24.300
+often takes less time.
+
+00:46:24.300 --> 00:46:26.130
+So why not just do that?
+
+00:46:26.130 --> 00:46:30.180
+A meticulous mouse could search
+all 256 cells of the maze,
+
+00:46:30.180 --> 00:46:31.800
+testing every turn and corner
+
+00:46:31.800 --> 00:46:35.610
+to ensure it has definitely
+found the shortest path.
+
+00:46:35.610 --> 00:46:38.733
+But searching so thoroughly
+isn't necessary either.
+
+00:46:40.470 --> 00:46:42.810
+Instead, the most popular
+Micromouse strategy
+
+00:46:42.810 --> 00:46:45.180
+is different from all of these techniques.
+
+00:46:45.180 --> 00:46:48.450
+It's a search algorithm
+known as flood-fill.
+
+00:46:48.450 --> 00:46:51.240
+This mouse's plan is to
+make optimistic journeys
+
+00:46:51.240 --> 00:46:53.820
+through the maze, so optimistic in fact,
+
+00:46:53.820 --> 00:46:55.920
+that on their first journey
+their map of the maze
+
+00:46:55.920 --> 00:46:58.110
+doesn't have any walls at all.
+
+00:46:58.110 --> 00:47:02.070
+They simply draw the shortest
+path to the goal and go.
+
+00:47:02.070 --> 00:47:04.560
+When their optimistic plan
+inevitably hits a wall
+
+00:47:04.560 --> 00:47:07.260
+that wasn't on their map,
+they simply mark it down
+
+00:47:07.260 --> 00:47:10.470
+and update their new
+shortest path to the goal.
+
+00:47:10.470 --> 00:47:12.270
+Running, updating,
+
+00:47:12.270 --> 00:47:14.100
+running, updating,
+
+00:47:14.100 --> 00:47:16.470
+always bee lining for the goal.
+
+00:47:16.470 --> 00:47:17.850
+Under the hood of the algorithm,
+
+00:47:17.850 --> 00:47:19.920
+what the micromouse is
+marking on their map
+
+00:47:19.920 --> 00:47:23.370
+is the distance from every
+square in the maze to the goal.
+
+00:47:23.370 --> 00:47:26.460
+To travel optimistically,
+the mouse follows the trail
+
+00:47:26.460 --> 00:47:28.830
+of decreasing numbers down to zero.
+
+00:47:28.830 --> 00:47:30.060
+Whenever they hit a wall,
+
+00:47:30.060 --> 00:47:31.770
+they update the numbers on their map
+
+00:47:31.770 --> 00:47:35.280
+to reflect the new shortest
+distance to the goal.
+
+00:47:35.280 --> 00:47:37.830
+This strategy of following
+the numerical path
+
+00:47:37.830 --> 00:47:41.700
+of lease resistance gives the
+flood-fill algorithm its name.
+
+00:47:41.700 --> 00:47:44.130
+The process resembles
+flooding the maze with water
+
+00:47:44.130 --> 00:47:46.863
+and updating values based on the flow.
+
+00:47:47.850 --> 00:47:49.590
+Once the mouse reaches the goal,
+
+00:47:49.590 --> 00:47:51.450
+it can smooth out the path it took
+
+00:47:51.450 --> 00:47:53.490
+and get a solution to the maze.
+
+00:47:53.490 --> 00:47:55.920
+However, it may look back and imagine
+
+00:47:55.920 --> 00:47:59.310
+an even shorter uncharted
+path it could've taken.
+
+00:47:59.310 --> 00:48:00.930
+The mouse might not be satisfied
+
+00:48:00.930 --> 00:48:03.510
+that it's found the
+shortest path just yet.
+
+00:48:03.510 --> 00:48:05.190
+While this algorithm isn't guaranteed
+
+00:48:05.190 --> 00:48:07.680
+to find the best path on first pass,
+
+00:48:07.680 --> 00:48:09.900
+it takes advantage of
+the fact that micromice
+
+00:48:09.900 --> 00:48:12.810
+need to return to the start
+to begin their next run.
+
+00:48:12.810 --> 00:48:16.080
+So if the mouse treats its
+return as a new journey,
+
+00:48:16.080 --> 00:48:20.310
+it can use the return trip
+to search the maze as well.
+
+00:48:20.310 --> 00:48:22.620
+Between these two attempts, both optimized
+
+00:48:22.620 --> 00:48:24.810
+to find the shortest path
+from start to finish,
+
+00:48:24.810 --> 00:48:27.780
+it's extremely likely that
+the mouse will discover it,
+
+00:48:27.780 --> 00:48:29.880
+and the mouse will have
+done it efficiently,
+
+00:48:29.880 --> 00:48:31.920
+often leaving irrelevant areas of the maze
+
+00:48:31.920 --> 00:48:33.870
+entirely untouched.
+
+00:48:33.870 --> 00:48:37.137
+Flood-fill offers both an
+intelligent and practical way
+
+00:48:37.137 --> 00:48:41.130
+for micromice to find the
+shortest path through the maze.
+
+00:48:41.130 --> 00:48:43.890
+Once there was a clear strategy
+to find the shortest path,
+
+00:48:43.890 --> 00:48:45.073
+and once the microcontrollers
+
+00:48:45.073 --> 00:48:48.180
+and sensors required to
+implement it became common,
+
+00:48:48.180 --> 00:48:51.300
+some people believed
+Micromouse had run its course.
+
+00:48:51.300 --> 00:48:53.377
+As a paper published in IEEE put it,
+
+00:48:53.377 --> 00:48:54.990
+"At the end of the 1980s,
+
+00:48:54.990 --> 00:48:57.750
+the Micromouse Contest
+had outlived itself.
+
+00:48:57.750 --> 00:48:58.950
+The problem was solved
+
+00:48:58.950 --> 00:49:02.283
+and did not provide any new challenges."
+
+00:49:04.830 --> 00:49:07.980
+In the 2017 all-Japan
+Micromouse competition,
+
+00:49:07.980 --> 00:49:10.350
+both the bronze and silver placing mice
+
+00:49:10.350 --> 00:49:12.240
+found the shortest path to the goal.
+
+00:49:12.240 --> 00:49:14.310
+And once they did, they
+were able to zip along it
+
+00:49:14.310 --> 00:49:17.400
+as quick as 7.4 seconds.
+
+00:49:17.400 --> 00:49:18.690
+(spectators applauding)
+
+00:49:18.690 --> 00:49:21.960
+But Masakazu Utsunomiya's
+winning mouse, Red Comet,
+
+00:49:21.960 --> 00:49:24.450
+did something entirely different.
+
+00:49:24.450 --> 00:49:26.580
+This is the shortest path to the goal,
+
+00:49:26.580 --> 00:49:28.380
+the one that everyone took.
+
+00:49:28.380 --> 00:49:31.200
+This is the path that Red Comet took.
+
+00:49:31.200 --> 00:49:34.380
+It's a full five and a half meters longer.
+
+00:49:34.380 --> 00:49:36.210
+That's because micromice aren't actually
+
+00:49:36.210 --> 00:49:37.740
+searching for the shortest path,
+
+00:49:37.740 --> 00:49:39.990
+they're searching for the fastest path,
+
+00:49:39.990 --> 00:49:42.180
+and Red Comet's search
+algorithm figured out
+
+00:49:42.180 --> 00:49:45.060
+that this path had fewer
+turns to slow it down.
+
+00:49:45.060 --> 00:49:47.310
+So even though the path was longer,
+
+00:49:47.310 --> 00:49:49.590
+it could end up being faster.
+
+00:49:49.590 --> 00:49:51.685
+So it took that risk.
+
+00:49:57.918 --> 00:50:00.870
+(spectators applauding)
+
+00:50:00.870 --> 00:50:04.563
+It won by 131 milliseconds.
+
+00:50:06.900 --> 00:50:08.220
+Differing routes at competition
+
+00:50:08.220 --> 00:50:10.050
+are now more common than not,
+
+00:50:10.050 --> 00:50:12.900
+and even just getting to
+the goal remains difficult,
+
+00:50:12.900 --> 00:50:14.820
+whether due to a mysterious algorithm
+
+00:50:14.820 --> 00:50:16.623
+or a quirk of the physical maze.
+
+00:50:17.771 --> 00:50:22.771
+- [Announcer] On the corner,
+it's a little bit like a, whoa.
+
+00:50:25.650 --> 00:50:30.317
+- [Derek] Micromice don't
+always behave as you'd expect.
+
+00:50:43.440 --> 00:50:45.300
+Micromouse is far from solved,
+
+00:50:45.300 --> 00:50:47.280
+because it's not just a software problem
+
+00:50:47.280 --> 00:50:51.750
+or a hardware problem, it's
+both, it's a robotics problem.
+
+00:50:51.750 --> 00:50:52.890
+Red Comet didn't win
+
+00:50:52.890 --> 00:50:54.480
+because it had a better search algorithm,
+
+00:50:54.480 --> 00:50:56.430
+or because it had faster motors.
+
+00:50:56.430 --> 00:50:58.350
+It's cleverness came from how the brains
+
+00:50:58.350 --> 00:51:00.980
+and body of the mouse interacted together.
+
+00:51:00.980 --> 00:51:03.540
+- So it turns out solving
+the maze is not the problem,
+
+00:51:03.540 --> 00:51:05.040
+it never was the problem, right?
+
+00:51:05.040 --> 00:51:06.780
+But it's actually about navigation,
+
+00:51:06.780 --> 00:51:08.460
+and it's about going fast.
+
+00:51:08.460 --> 00:51:11.880
+- Every year, the robots get
+smaller, faster, lighter.
+
+00:51:11.880 --> 00:51:14.790
+There is still plenty of innovation left.
+
+00:51:14.790 --> 00:51:18.540
+And there's a small group
+of devotees in Japan
+
+00:51:18.540 --> 00:51:20.880
+busy building quarter-sized micromouse,
+
+00:51:20.880 --> 00:51:23.213
+which would sit on a quarter
+
+00:51:27.660 --> 00:51:29.160
+- [Derek] Nearly 50 years on,
+
+00:51:29.160 --> 00:51:31.743
+Micromouse is bigger than ever.
+
+00:51:37.749 --> 00:51:41.082
+(spectators applauding)
+
+00:51:43.440 --> 00:51:46.800
+Competitions have appeared
+solved at first glance before.
+
+00:51:46.800 --> 00:51:49.680
+The high jump was an
+Olympic sport since 1896,
+
+00:51:49.680 --> 00:51:51.480
+with competitors refining their jumps
+
+00:51:51.480 --> 00:51:54.450
+using variations like the
+scissor, the western roll,
+
+00:51:54.450 --> 00:51:57.780
+and the straddle over the
+decades with diminishing returns.
+
+00:51:57.780 --> 00:52:01.080
+But once foam padding became
+standard in competition,
+
+00:52:01.080 --> 00:52:03.930
+Dick Fosbury rewrote the sport in 1968
+
+00:52:03.930 --> 00:52:05.580
+by becoming the first Olympian
+
+00:52:05.580 --> 00:52:08.130
+to jump over the pole backwards.
+
+00:52:08.130 --> 00:52:09.930
+Now almost every high jumper
+
+00:52:09.930 --> 00:52:12.363
+does what's known as the Fosbury Flop.
+
+00:52:13.320 --> 00:52:16.170
+If Micromouse had indeed
+stopped in the 1980s,
+
+00:52:16.170 --> 00:52:19.350
+the competition would've
+missed its own Fosbury flops,
+
+00:52:19.350 --> 00:52:23.310
+two innovations that completely
+changed how micromice ran.
+
+00:52:23.310 --> 00:52:25.170
+After all, a lot can change in a sport
+
+00:52:25.170 --> 00:52:26.820
+where competitors can solder on
+
+00:52:26.820 --> 00:52:28.443
+any upgrade they can imagine.
+
+00:52:30.000 --> 00:52:31.290
+The first Fosbury flop
+
+00:52:31.290 --> 00:52:33.870
+was one of the earliest
+innovations in Micromouse,
+
+00:52:33.870 --> 00:52:36.420
+and had nothing to do with technology.
+
+00:52:36.420 --> 00:52:39.150
+It was simply a way of
+thinking outside the box,
+
+00:52:39.150 --> 00:52:41.610
+or rather, cutting through the box.
+
+00:52:41.610 --> 00:52:45.093
+Every mouse used to
+turn corners like this.
+
+00:52:47.280 --> 00:52:50.162
+But everything changed
+with the mouse, Mitee 3.
+
+00:52:50.162 --> 00:52:51.420
+- The Mitee mouse three
+
+00:52:51.420 --> 00:52:53.523
+implemented diagonals for the first time.
+
+00:52:55.863 --> 00:52:59.030
+(spectators cheering)
+
+00:53:00.117 --> 00:53:02.340
+And that turned out to
+be a much better idea
+
+00:53:02.340 --> 00:53:03.630
+than we really thought.
+
+00:53:03.630 --> 00:53:06.720
+And because it's cool, maze designers
+
+00:53:06.720 --> 00:53:08.850
+often put diagonals into the maze now.
+
+00:53:08.850 --> 00:53:12.300
+So, you know, you could end
+up with a maze where it never
+
+00:53:12.300 --> 00:53:15.030
+comes up, but most of the
+time, it's actually a benefit.
+
+00:53:15.030 --> 00:53:16.920
+- [Derek] In order to pull off diagonals,
+
+00:53:16.920 --> 00:53:18.870
+the chassis of the mouse had to be reduced
+
+00:53:18.870 --> 00:53:21.150
+to less than 11 centimeters wide,
+
+00:53:21.150 --> 00:53:23.940
+or just five centimeters
+for half-size Micromouse.
+
+00:53:23.940 --> 00:53:26.880
+The sensors and software of
+the mouse had to change too.
+
+00:53:26.880 --> 00:53:28.710
+When you're running
+between parallel walls,
+
+00:53:28.710 --> 00:53:30.930
+all you have to do is
+maintain an equal distance
+
+00:53:30.930 --> 00:53:33.570
+between your left and
+right infrared readings.
+
+00:53:33.570 --> 00:53:37.050
+But a diagonal requires
+an entirely new algorithm,
+
+00:53:37.050 --> 00:53:38.880
+one that essentially guides the mouse
+
+00:53:38.880 --> 00:53:40.710
+as if it had blinders on.
+
+00:53:40.710 --> 00:53:42.960
+- Normally if you're going
+along the side of a wall
+
+00:53:42.960 --> 00:53:44.100
+or something like that,
+
+00:53:44.100 --> 00:53:46.587
+most of the time, you can
+see the wall all the time.
+
+00:53:46.587 --> 00:53:49.860
+And so, that helps you to guide yourself,
+
+00:53:49.860 --> 00:53:51.480
+and you know when you're getting off.
+
+00:53:51.480 --> 00:53:53.430
+But in the diagonal situation,
+
+00:53:53.430 --> 00:53:55.590
+you just see these walls coming at you.
+
+00:53:55.590 --> 00:53:58.530
+- [Derek] And if you veer
+even a tiny bit off course,
+
+00:53:58.530 --> 00:54:00.600
+snagging a corner is a lot less forgiving
+
+00:54:00.600 --> 00:54:02.490
+than sliding against a wall.
+
+00:54:02.490 --> 00:54:05.310
+Diagonals are still one of
+the biggest sources of crashes
+
+00:54:05.310 --> 00:54:06.603
+in competition today.
+
+00:54:07.950 --> 00:54:10.470
+But in exchange, a jagged path of turns
+
+00:54:10.470 --> 00:54:13.368
+transforms into one narrow straightaway.
+
+00:54:13.368 --> 00:54:14.558
+- Whoa, whoa!
+
+00:54:14.558 --> 00:54:16.374
+(spectators applauding)
+
+00:54:16.374 --> 00:54:19.465
+(spectators applauding)
+
+00:54:19.465 --> 00:54:21.450
+(spectators cheering)
+
+00:54:21.450 --> 00:54:24.000
+- [Derek] These days, nearly
+every competitive micromouse
+
+00:54:24.000 --> 00:54:26.013
+is designed to take this risk.
+
+00:54:27.510 --> 00:54:30.870
+Cutting diagonals opened up
+room for even more ideas.
+
+00:54:30.870 --> 00:54:31.950
+Around the same time,
+
+00:54:31.950 --> 00:54:35.010
+mice were applying similar
+strategies to turning.
+
+00:54:35.010 --> 00:54:38.070
+Instead of stopping and pivoting
+through two right turns,
+
+00:54:38.070 --> 00:54:41.310
+a mouse could sweep around
+in a single U-turn motion.
+
+00:54:41.310 --> 00:54:43.710
+And once the possibility
+of diagonals were added,
+
+00:54:43.710 --> 00:54:47.700
+the total number of possible
+turns opened up exponentially.
+
+00:54:47.700 --> 00:54:51.390
+The maze was no longer just
+a grid of square hallways.
+
+00:54:51.390 --> 00:54:53.820
+With so many more options to weigh,
+
+00:54:53.820 --> 00:54:57.540
+figuring out the best path
+became more complex than ever.
+
+00:54:57.540 --> 00:54:59.550
+But the payoff was dramatic.
+
+00:54:59.550 --> 00:55:01.650
+What was once a series of stops and starts
+
+00:55:01.650 --> 00:55:04.440
+could now be a single
+fluid snaking motion.
+
+00:55:04.440 --> 00:55:07.050
+How micromice imagined
+and moved through the maze
+
+00:55:07.050 --> 00:55:08.738
+had changed completely.
+
+00:55:08.738 --> 00:55:12.071
+(spectators applauding)
+
+00:55:13.050 --> 00:55:14.940
+Available technology was getting upgrades
+
+00:55:14.940 --> 00:55:16.560
+over the years as well.
+
+00:55:16.560 --> 00:55:19.590
+Tall and unwieldy arms that
+were used to find walls
+
+00:55:19.590 --> 00:55:21.450
+were replaced by a smaller array
+
+00:55:21.450 --> 00:55:24.120
+of infrared sensors onboard the mouse.
+
+00:55:24.120 --> 00:55:25.890
+Precise stepper motors were traded in
+
+00:55:25.890 --> 00:55:28.590
+for continuous DC motors and encoders.
+
+00:55:28.590 --> 00:55:30.360
+- The DC motors give you more power
+
+00:55:30.360 --> 00:55:31.830
+for less size and weight.
+
+00:55:31.830 --> 00:55:33.480
+And so, we were interested in doing that.
+
+00:55:33.480 --> 00:55:35.310
+So then you have to have a servo,
+
+00:55:35.310 --> 00:55:37.680
+you have to actually have
+feedback on the motor
+
+00:55:37.680 --> 00:55:39.180
+to make it do the right thing.
+
+00:55:39.180 --> 00:55:42.213
+- [Derek] Gyroscopes added an
+extra sense of orientation.
+
+00:55:43.710 --> 00:55:45.540
+It's like a compass.
+- Absolutely.
+
+00:55:45.540 --> 00:55:46.710
+- You had this thing with you.
+
+00:55:46.710 --> 00:55:48.947
+- They came about 'cause
+of mobile phones, really.
+
+00:55:48.947 --> 00:55:51.060
+So the technology provides people
+
+00:55:51.060 --> 00:55:52.710
+with things which weren't there before.
+
+00:55:52.710 --> 00:55:56.010
+All of the turning is
+done based off the gyro,
+
+00:55:56.010 --> 00:55:58.680
+rather than counting
+pulses off the wheels,
+
+00:55:58.680 --> 00:56:00.240
+'cause it's much more reliable.
+
+00:56:00.240 --> 00:56:02.370
+- [Derek] But even with all
+the mechanical upgrades,
+
+00:56:02.370 --> 00:56:04.230
+the biggest physical issue for micromice
+
+00:56:04.230 --> 00:56:06.420
+went unaddressed for decades.
+
+00:56:06.420 --> 00:56:08.910
+One thing you'll see almost
+every competitor holding
+
+00:56:08.910 --> 00:56:10.710
+is a roll of tape.
+
+00:56:10.710 --> 00:56:13.410
+Once you know to look for
+it, you'll see it everywhere.
+
+00:56:13.410 --> 00:56:17.250
+This tape isn't for repairs
+or reattaching fallen parts.
+
+00:56:17.250 --> 00:56:20.010
+It's to gather specks
+of dust off the wheels
+
+00:56:20.010 --> 00:56:21.570
+in between rounds.
+
+00:56:21.570 --> 00:56:24.270
+At the speed and precision
+these robots are operating,
+
+00:56:24.270 --> 00:56:28.233
+that tiny change in friction
+is enough to ruin a run.
+
+00:56:30.450 --> 00:56:32.640
+If you wanna turn while driving fast,
+
+00:56:32.640 --> 00:56:36.390
+you need centripetal force to
+accelerate you into the turn.
+
+00:56:36.390 --> 00:56:37.710
+And the faster you're moving,
+
+00:56:37.710 --> 00:56:40.920
+the more force you need
+to keep you on the track.
+
+00:56:40.920 --> 00:56:44.190
+The only centripetal force for
+a car turning on flat ground
+
+00:56:44.190 --> 00:56:47.310
+is friction, which is
+determined by two things,
+
+00:56:47.310 --> 00:56:49.530
+the road pushing up the weight of the car,
+
+00:56:49.530 --> 00:56:50.760
+or the normal force,
+
+00:56:50.760 --> 00:56:53.220
+multiplied by the static
+coefficient of friction,
+
+00:56:53.220 --> 00:56:54.870
+which is the friction of the interface
+
+00:56:54.870 --> 00:56:57.120
+between the tire and road surface.
+
+00:56:57.120 --> 00:56:59.910
+This is why racetracks have banked turns.
+
+00:56:59.910 --> 00:57:03.120
+The steep angles help cars
+turn with less friction,
+
+00:57:03.120 --> 00:57:06.480
+because part of the normal
+force itself now points in
+
+00:57:06.480 --> 00:57:09.330
+to contribute to the
+centripetal force required.
+
+00:57:09.330 --> 00:57:10.920
+If the bank turn is steep enough,
+
+00:57:10.920 --> 00:57:14.430
+cars can actually make the turn
+without any friction at all.
+
+00:57:14.430 --> 00:57:16.650
+The inward component of
+the normal force alone
+
+00:57:16.650 --> 00:57:18.480
+is enough to provide the centripetal force
+
+00:57:18.480 --> 00:57:20.073
+required to stay on track.
+
+00:57:22.020 --> 00:57:23.640
+Micromice are no different,
+
+00:57:23.640 --> 00:57:26.340
+and they don't have banked turns to help.
+
+00:57:26.340 --> 00:57:29.370
+As they got faster and
+faster, by the early 2000s,
+
+00:57:29.370 --> 00:57:31.830
+their limiting factor was no longer speed,
+
+00:57:31.830 --> 00:57:33.990
+but control of that speed.
+
+00:57:33.990 --> 00:57:36.480
+They had to set their
+center of gravity low
+
+00:57:36.480 --> 00:57:38.070
+and slow down during turns
+
+00:57:38.070 --> 00:57:41.490
+to avoid slipping into
+a wall or flipping over.
+
+00:57:41.490 --> 00:57:44.040
+But unlike race cars, there
+wasn't anything in the rules
+
+00:57:44.040 --> 00:57:47.010
+to stop Micromouse competitors
+from solving this problem
+
+00:57:47.010 --> 00:57:49.863
+by engineering an entirely new mechanism.
+
+00:57:52.020 --> 00:57:53.910
+Micromouse's second Fosbury flop
+
+00:57:53.910 --> 00:57:55.470
+was almost considered a gimmick
+
+00:57:55.470 --> 00:57:59.310
+when the mouse Mokomo08
+first used it in competition.
+
+00:57:59.310 --> 00:58:01.710
+You might be staring at
+the video to try to see it,
+
+00:58:01.710 --> 00:58:02.820
+but you won't.
+
+00:58:02.820 --> 00:58:04.893
+Instead, it's something you'll hear.
+
+00:58:08.100 --> 00:58:09.990
+That isn't the mouse revving its engines.
+
+00:58:09.990 --> 00:58:12.330
+It's spinning up a propeller.
+
+00:58:12.330 --> 00:58:15.420
+And while flying over the
+walls is against the rules,
+
+00:58:15.420 --> 00:58:17.070
+there's nothing in the
+rules against a mouse
+
+00:58:17.070 --> 00:58:19.860
+vacuuming itself to the
+ground to prevent slipping.
+
+00:58:19.860 --> 00:58:21.990
+- Dave Otten was the first person
+
+00:58:21.990 --> 00:58:25.980
+I saw put a fan on a mouse,
+but he used a ducted fan,
+
+00:58:25.980 --> 00:58:29.190
+and I think he was really looking
+at kind of reaction force,
+
+00:58:29.190 --> 00:58:30.290
+blowing the thing down.
+
+00:58:30.290 --> 00:58:35.290
+He had a skirt around, but it
+was not terribly effective.
+
+00:58:35.580 --> 00:58:37.260
+He'll forgive for saying so.
+
+00:58:37.260 --> 00:58:41.730
+The idea is to let as
+little air in as possible.
+
+00:58:41.730 --> 00:58:42.960
+And like your vacuum cleaner,
+
+00:58:42.960 --> 00:58:44.640
+when you block your vacuum cleaner,
+
+00:58:44.640 --> 00:58:48.510
+the motor unloads and speeds
+up, and so the current drops.
+
+00:58:48.510 --> 00:58:51.630
+But if you let too much air
+in, the current's very high.
+
+00:58:51.630 --> 00:58:53.978
+And these are just quadcopter motors,
+
+00:58:53.978 --> 00:58:55.382
+and they draw a lot of current.
+
+00:58:55.382 --> 00:58:57.030
+- [Derek] At the scale of Micromouse,
+
+00:58:57.030 --> 00:59:01.200
+a vacuum fan, often just built
+from handheld drone parts,
+
+00:59:01.200 --> 00:59:03.450
+is enough to generate a downward force
+
+00:59:03.450 --> 00:59:05.643
+five times the mouse's weight.
+
+00:59:06.810 --> 00:59:10.080
+Wow, okay. That's impressive.
+
+00:59:10.080 --> 00:59:12.090
+So how much does the car actually weigh?
+
+00:59:12.090 --> 00:59:13.980
+- About 130 grams.
+
+00:59:13.980 --> 00:59:15.120
+And if you listen,
+
+00:59:15.120 --> 00:59:18.008
+I dunno if you'll get it
+on your microphone, but.
+
+00:59:18.008 --> 00:59:20.433
+- Oh, yeah.
+- You hear the motors
+
+00:59:20.433 --> 00:59:22.500
+slow down, loads up.
+
+00:59:22.500 --> 00:59:24.090
+- [Derek] With that much friction,
+
+00:59:24.090 --> 00:59:25.950
+micromice today can turn corners
+
+00:59:25.950 --> 00:59:29.610
+with a centripetal
+acceleration approaching 6 Gs.
+
+00:59:29.610 --> 00:59:32.463
+That's the same as F1 cars.
+
+00:59:35.280 --> 00:59:37.620
+Once nearly everyone equipped fans,
+
+00:59:37.620 --> 00:59:39.420
+the added control allowed builders
+
+00:59:39.420 --> 00:59:41.580
+to push the speed limit on micromice.
+
+00:59:41.580 --> 00:59:42.780
+- When it's allowed to,
+
+00:59:42.780 --> 00:59:45.390
+it will out accelerate a Tesla Roadster,
+
+00:59:45.390 --> 00:59:46.443
+but not for very far.
+
+00:59:47.610 --> 00:59:48.750
+- [Derek] And they can zip along
+
+00:59:48.750 --> 00:59:50.820
+at up to seven meters per second,
+
+00:59:50.820 --> 00:59:52.734
+faster than most people can run.
+
+00:59:52.734 --> 00:59:56.067
+(spectators applauding)
+
+01:00:07.028 --> 01:00:07.861
+(spectators cheering)
+
+01:00:07.861 --> 01:00:11.194
+(spectators applauding)
+
+01:00:13.200 --> 01:00:14.970
+Every one of the features now standard
+
+01:00:14.970 --> 01:00:17.790
+on the modern micromouse
+was once an experiment,
+
+01:00:17.790 --> 01:00:20.940
+and the next Fosbury flop
+might not be far off.
+
+01:00:20.940 --> 01:00:22.740
+The first four-wheeled micromouse
+
+01:00:22.740 --> 01:00:26.850
+to win the all-Japan
+competition did so in 1988,
+
+01:00:26.850 --> 01:00:28.800
+but it would take another 22 years
+
+01:00:28.800 --> 01:00:31.470
+of the winning mouse growing
+and losing appendages
+
+01:00:31.470 --> 01:00:34.560
+before four wheeled mice became the norm.
+
+01:00:34.560 --> 01:00:36.600
+With micromice still experimenting
+
+01:00:36.600 --> 01:00:39.750
+in six and eight wheeled designs,
+omnidirectional movement,
+
+01:00:39.750 --> 01:00:41.370
+and even computer vision,
+
+01:00:41.370 --> 01:00:44.010
+who knows what the next
+paradigm shift will be.
+
+01:00:44.010 --> 01:00:46.170
+- [Announcer] Your time on
+the maze actually begins
+
+01:00:46.170 --> 01:00:48.960
+only when you leave the start square.
+
+01:00:48.960 --> 01:00:51.723
+So he's not penalized
+for any of this time.
+
+01:00:54.810 --> 01:00:56.730
+- But if you wanna get
+started with Micromouse,
+
+01:00:56.730 --> 01:00:58.530
+you don't need to worry about wheel count,
+
+01:00:58.530 --> 01:01:01.350
+or vacuum fans, or even diagonals.
+
+01:01:01.350 --> 01:01:03.900
+- It is to my mind,
+the perfect combination
+
+01:01:03.900 --> 01:01:08.700
+of all the major disciplines
+that you need for robotics,
+
+01:01:08.700 --> 01:01:12.810
+and engineering, and
+programming, embedded systems,
+
+01:01:12.810 --> 01:01:15.390
+all wrapped up in one accessible bundle
+
+01:01:15.390 --> 01:01:17.190
+that you can do in your living room,
+
+01:01:17.190 --> 01:01:19.290
+and you don't need a laboratory to run it.
+
+01:01:22.860 --> 01:01:25.293
+You come along because you're curious.
+
+01:01:25.293 --> 01:01:27.906
+And then you think, I could do that,
+
+01:01:27.906 --> 01:01:29.100
+that doesn't look so hard.
+
+01:01:29.100 --> 01:01:31.200
+And then you're doomed, really.
+
+01:01:31.200 --> 01:01:35.533
+If it sucks you in, it turns
+into quite the journey.
+
+01:01:45.153 --> 01:01:48.320
+(spectators cheering)
+
+01:01:49.633 --> 01:01:51.690
+(spectators applauding)
+
+01:01:51.690 --> 01:01:54.540
+- At its core, Micromouse
+is just about a mouse
+
+01:01:54.540 --> 01:01:56.700
+trying to solve a maze.
+
+01:01:56.700 --> 01:01:58.170
+Though nearly 50 years later,
+
+01:01:58.170 --> 01:02:00.930
+it's a simple problem
+that's a good reminder,
+
+01:02:00.930 --> 01:02:03.753
+there is no such thing
+as a simple problem.
+
+01:02:05.437 --> 01:02:08.388
+♪ Micromouse for the taking ♪
+
+01:02:08.388 --> 01:02:11.896
+♪ Micromouse, it's here and now ♪
+
+01:02:11.896 --> 01:02:15.368
+♪ Take a chance, start creating ♪
+
+01:02:15.368 --> 01:02:19.260
+♪ Micromouse will show you how ♪
+
+01:02:19.260 --> 01:02:20.370
+- A humanoid robot
+
+01:02:20.370 --> 01:02:22.770
+built for all the same tasks a human does
+
+01:02:22.770 --> 01:02:25.320
+sacrifices specialization in any one skill
+
+01:02:25.320 --> 01:02:26.940
+in order to be a generalist.
+
+01:02:26.940 --> 01:02:29.040
+But if it does all tasks semi well
+
+01:02:29.040 --> 01:02:31.440
+and these tasks are what
+humans are already doing,
+
+01:02:31.440 --> 01:02:33.810
+well, then those robots are
+just overlapping with us,
+
+01:02:33.810 --> 01:02:36.810
+copying our capacities
+rather than expanding them.
+
+01:02:36.810 --> 01:02:39.330
+So robots are perhaps
+likely to enter our lives
+
+01:02:39.330 --> 01:02:41.130
+not as multipurpose humanoids,
+
+01:02:41.130 --> 01:02:44.370
+but rather as precise tools
+we can pick and choose.
+
+01:02:44.370 --> 01:02:46.350
+Instead of one Swiss army knife robot,
+
+01:02:46.350 --> 01:02:49.290
+you'd end up with something
+like a personalized toolbox
+
+01:02:49.290 --> 01:02:51.120
+of specialized robots.
+
+01:02:51.120 --> 01:02:52.500
+Big futuristic questions
+
+01:02:52.500 --> 01:02:54.300
+like how to bring robots
+into our daily lives
+
+01:02:54.300 --> 01:02:57.150
+requires all sorts of
+practical and creative skills.
+
+01:02:57.150 --> 01:02:58.440
+But perhaps the most important one
+
+01:02:58.440 --> 01:03:00.840
+is actually something
+that anyone can build,
+
+01:03:00.840 --> 01:03:02.040
+problem solving.
+
+01:03:02.040 --> 01:03:04.530
+If you wanna hone your own
+ability to problem solve,
+
+01:03:04.530 --> 01:03:06.720
+you can get started on
+that right now, for free,
+
+01:03:06.720 --> 01:03:08.490
+with today's sponsor, Brilliant.
+
+01:03:08.490 --> 01:03:10.800
+Brilliant will make you a
+better critical thinker,
+
+01:03:10.800 --> 01:03:12.300
+while helping you build real skills
+
+01:03:12.300 --> 01:03:14.310
+in everything from
+technology and programming
+
+01:03:14.310 --> 01:03:15.750
+to math, data science,
+
+01:03:15.750 --> 01:03:17.700
+and whatever you're curious about.
+
+01:03:17.700 --> 01:03:19.770
+On Brilliant, you'll
+learn through discovery
+
+01:03:19.770 --> 01:03:21.450
+by trying things yourself.
+
+01:03:21.450 --> 01:03:23.790
+And you'll not only gain
+knowledge of key concepts,
+
+01:03:23.790 --> 01:03:26.550
+but learn to apply them
+to real world situations,
+
+01:03:26.550 --> 01:03:28.620
+all while building your intuition.
+
+01:03:28.620 --> 01:03:29.820
+This gives you the tools
+
+01:03:29.820 --> 01:03:32.580
+to solve whatever problems come your way.
+
+01:03:32.580 --> 01:03:34.740
+You know, we've been partnering
+with Brilliant for years,
+
+01:03:34.740 --> 01:03:37.740
+and I still find new things
+to learn all the time,
+
+01:03:37.740 --> 01:03:39.660
+like this course on how to maximize
+
+01:03:39.660 --> 01:03:41.820
+the value of an electric car.
+
+01:03:41.820 --> 01:03:44.400
+Brilliant has thousands
+of interactive lessons,
+
+01:03:44.400 --> 01:03:46.380
+and because each one is bite-sized,
+
+01:03:46.380 --> 01:03:48.240
+you can do it in just minutes.
+
+01:03:48.240 --> 01:03:49.950
+So no matter where you are,
+
+01:03:49.950 --> 01:03:52.800
+you can always be building
+a quicker, sharper mind
+
+01:03:52.800 --> 01:03:54.600
+right on your phone.
+
+01:03:54.600 --> 01:03:56.160
+To try everything Brilliant has to offer
+
+01:03:56.160 --> 01:03:59.310
+for free for 30 days, visit
+brilliant.org/veritasium,
+
+01:03:59.310 --> 01:04:01.620
+or you can scan this QR code,
+
+01:04:01.620 --> 01:04:04.170
+or click that link down
+in the description.
+
+01:04:04.170 --> 01:04:07.650
+You'll also get 20% off an
+annual premium subscription.
+
+01:04:07.650 --> 01:04:08.700
+So I wanna thank Brilliant
+
+01:04:08.700 --> 01:04:10.320
+for sponsoring this part of the video,
+
+01:04:10.320 --> 01:04:12.510
+and now, dive into a surprising trait
+
+01:04:12.510 --> 01:04:15.450
+we're starting to build into robots.
+
+01:04:15.450 --> 01:04:17.340
+Elliot's vine robot and jumping robot
+
+01:04:17.340 --> 01:04:19.170
+are just two cases where the robots
+
+01:04:19.170 --> 01:04:21.660
+that might save our lives
+or explore new planets
+
+01:04:21.660 --> 01:04:24.210
+don't look much like
+traditional robots at all.
+
+01:04:24.210 --> 01:04:28.170
+But soft robots in particular
+are an entire field of study.
+
+01:04:28.170 --> 01:04:30.540
+So why are so many
+researchers trying to build
+
+01:04:30.540 --> 01:04:33.780
+the robots of the future
+with soft materials?
+
+01:04:33.780 --> 01:04:36.420
+For one, trading out
+fragmented metal frames
+
+01:04:36.420 --> 01:04:38.670
+for single flexible bodies
+
+01:04:38.670 --> 01:04:42.120
+might be how we make robots
+more reliable and precise.
+
+01:04:42.120 --> 01:04:44.310
+These bendy gear boards are so predictable
+
+01:04:44.310 --> 01:04:46.260
+that they were commissioned
+by the US government
+
+01:04:46.260 --> 01:04:48.390
+to secure nuclear weapons,
+
+01:04:48.390 --> 01:04:50.040
+ensuring that no random motions
+
+01:04:50.040 --> 01:04:51.930
+could accidentally set them off.
+
+01:04:51.930 --> 01:04:54.750
+But predictability is
+just one of eight reasons
+
+01:04:54.750 --> 01:04:57.033
+that machines that bend are better.
+
+01:04:57.930 --> 01:05:01.170
+What do this satellite
+thruster, plastic tool,
+
+01:05:01.170 --> 01:05:04.440
+and micro mechanical
+switch have in common?
+
+01:05:04.440 --> 01:05:06.930
+Well, they all contain
+components that bend,
+
+01:05:06.930 --> 01:05:09.120
+so-called compliant mechanisms.
+
+01:05:09.120 --> 01:05:11.880
+- So it's always been considered to be bad
+
+01:05:11.880 --> 01:05:14.430
+to have flexibility in your machines.
+
+01:05:14.430 --> 01:05:17.760
+Well, we've tried to take that
+thing that everybody hates
+
+01:05:17.760 --> 01:05:20.040
+and is trying to avoid and say,
+
+01:05:20.040 --> 01:05:23.610
+how can we use flexibility
+to our advantage,
+
+01:05:23.610 --> 01:05:25.620
+how can we use that to do cool stuff?
+
+01:05:25.620 --> 01:05:27.930
+- [Derek] Now, Professor
+Howell literally wrote the book
+
+01:05:27.930 --> 01:05:29.190
+on compliant mechanisms.
+
+01:05:29.190 --> 01:05:31.440
+- That's the most cited book in--
+
+01:05:31.440 --> 01:05:33.840
+- [Derek] But he's pretty
+nonchalant about his work.
+
+01:05:33.840 --> 01:05:36.570
+Just watch how he introduces
+this mechanism he developed
+
+01:05:36.570 --> 01:05:39.870
+to prevent nuclear weapons
+from going off accidentally.
+
+01:05:39.870 --> 01:05:42.470
+- Actually the safing and
+arming of nuclear weapons.
+
+01:05:43.350 --> 01:05:44.183
+- [Derek] What?
+
+01:05:44.183 --> 01:05:45.016
+- And so, yeah, if you want.
+
+01:05:45.016 --> 01:05:46.140
+- [Derek] Hang on, hang on.
+
+01:05:46.140 --> 01:05:47.610
+Hang on, hang on.
+
+01:05:47.610 --> 01:05:49.410
+What in nuclear weapons?
+
+01:05:49.410 --> 01:05:50.593
+- Safing and arming.
+
+01:05:50.593 --> 01:05:52.410
+- Safing and arming.
+- Yeah.
+
+01:05:52.410 --> 01:05:55.350
+So if there's anything in the world
+
+01:05:55.350 --> 01:05:56.790
+that you want to be safe,
+
+01:05:56.790 --> 01:05:59.340
+that is not going to accidentally go off.
+
+01:05:59.340 --> 01:06:01.800
+- I feel like this is, it
+doesn't even need saying.
+
+01:06:01.800 --> 01:06:03.300
+But yes, nuclear weapons,
+
+01:06:03.300 --> 01:06:05.400
+obviously you don't want them to go off.
+
+01:06:05.400 --> 01:06:06.960
+Well, I don't understand how this
+
+01:06:06.960 --> 01:06:09.030
+is gonna keep nuclear weapons safe.
+
+01:06:09.030 --> 01:06:10.800
+Now, I wanna come back to this device
+
+01:06:10.800 --> 01:06:12.270
+and explain how it works.
+
+01:06:12.270 --> 01:06:14.640
+Once we understand why
+compliant mechanisms
+
+01:06:14.640 --> 01:06:16.560
+are best suited to this task.
+
+01:06:16.560 --> 01:06:17.393
+That's cool.
+
+01:06:17.393 --> 01:06:18.810
+So let's start with something basic.
+
+01:06:18.810 --> 01:06:21.991
+- Probably the first compliant
+mechanism I ever designed
+
+01:06:21.991 --> 01:06:23.910
+was this thing.
+
+01:06:23.910 --> 01:06:28.770
+What it is, is a compliant
+mechanism that is a gripper.
+
+01:06:28.770 --> 01:06:30.420
+So you can put something in there
+
+01:06:30.420 --> 01:06:32.700
+and it'll get actually
+a really high force.
+
+01:06:32.700 --> 01:06:37.680
+I can put that in there
+and it breaks the chalk.
+
+01:06:37.680 --> 01:06:38.620
+- [Derek] What if you
+put your finger in there
+
+01:06:38.620 --> 01:06:39.687
+and squeeze it?
+
+01:06:39.687 --> 01:06:41.310
+- You would scream in pain.
+
+01:06:41.310 --> 01:06:42.143
+Would you like to try?
+
+01:06:42.143 --> 01:06:42.976
+- I would.
+- Okay.
+
+01:06:42.976 --> 01:06:44.999
+- [Derek] Like I would actually
+like to feel the force.
+
+01:06:44.999 --> 01:06:45.832
+- Okay.
+
+01:06:45.832 --> 01:06:48.330
+You need to squeeze it yourself though.
+
+01:06:48.330 --> 01:06:49.163
+- Really?
+
+01:06:49.163 --> 01:06:50.578
+- Well, all right, I'll squeeze
+'til you scream in pain.
+
+01:06:50.578 --> 01:06:53.024
+- But like don't, don't, don't.
+
+01:06:53.024 --> 01:06:54.690
+(Derek screaming in pain)
+
+01:06:54.690 --> 01:06:57.420
+That very quickly got incredibly painful.
+
+01:06:57.420 --> 01:07:02.040
+It felt like having my
+finger like in a vice.
+
+01:07:02.040 --> 01:07:06.570
+- That looks suspiciously like vice grips,
+
+01:07:06.570 --> 01:07:10.828
+but now with these flexible
+components where the hinges are.
+
+01:07:10.828 --> 01:07:11.661
+- Hmm.
+
+01:07:11.661 --> 01:07:13.440
+What I learned in my visit
+with Professor Howell
+
+01:07:13.440 --> 01:07:16.410
+is that compliant mechanisms
+have a number of advantages
+
+01:07:16.410 --> 01:07:18.150
+over traditional mechanisms.
+
+01:07:18.150 --> 01:07:20.700
+But I thought he needed kind of a clever,
+
+01:07:20.700 --> 01:07:23.520
+pithy way to remember
+all of these advantages.
+
+01:07:23.520 --> 01:07:27.660
+So I came up with the eight
+P's of compliant mechanisms,
+
+01:07:27.660 --> 01:07:30.570
+and the first of those is part count.
+
+01:07:30.570 --> 01:07:33.300
+Compliant mechanisms
+have reduced part count,
+
+01:07:33.300 --> 01:07:35.520
+because they have these bendy parts
+
+01:07:35.520 --> 01:07:37.830
+instead of having things like hinges,
+
+01:07:37.830 --> 01:07:40.050
+and bearings, and separate springs.
+
+01:07:40.050 --> 01:07:43.110
+This gripper is just a
+single piece of plastic,
+
+01:07:43.110 --> 01:07:44.820
+but achieves a similar result
+
+01:07:44.820 --> 01:07:47.160
+to the much more complicated vice grips.
+
+01:07:47.160 --> 01:07:49.350
+Like how much does it amplify the force?
+
+01:07:49.350 --> 01:07:51.420
+- This will get about 30 to 1.
+
+01:07:51.420 --> 01:07:55.530
+So I could get, for 1 pound
+force in, get 30 pounds out.
+
+01:07:55.530 --> 01:07:56.363
+- [Derek] That's pretty good.
+
+01:07:56.363 --> 01:07:58.830
+It seems like that would be super cheap.
+
+01:07:58.830 --> 01:08:00.060
+- And really inexpensive.
+
+01:08:00.060 --> 01:08:02.640
+So this we just made here in our shop,
+
+01:08:02.640 --> 01:08:05.190
+but you can imagine also
+injection molding now.
+
+01:08:05.190 --> 01:08:06.510
+- [Derek] That would cost like cents.
+
+01:08:06.510 --> 01:08:07.740
+- Yep, this would cost cents.
+
+01:08:07.740 --> 01:08:09.780
+The other thing is, because of its shape,
+
+01:08:09.780 --> 01:08:12.870
+you could extrude it and
+then just chop 'em off.
+
+01:08:12.870 --> 01:08:14.180
+- Hmm.
+- And that would be cool.
+
+01:08:14.180 --> 01:08:16.380
+- So the simple allows different
+
+01:08:16.380 --> 01:08:20.670
+production processes to be
+used, which lowers the price.
+
+01:08:20.670 --> 01:08:22.260
+These switches, for example,
+
+01:08:22.260 --> 01:08:23.700
+achieve in one piece of plastic
+
+01:08:23.700 --> 01:08:25.920
+what is normally done
+with springs, hinges,
+
+01:08:25.920 --> 01:08:27.870
+and many rigid plastic pieces.
+
+01:08:27.870 --> 01:08:29.820
+- Also a good fidget device.
+
+01:08:29.820 --> 01:08:31.500
+- How long can these last?
+
+01:08:31.500 --> 01:08:34.620
+- We've had these in our
+fatigue testing machine,
+
+01:08:34.620 --> 01:08:36.540
+and we've been able to go
+
+01:08:36.540 --> 01:08:38.790
+over a million cycles without failure.
+
+01:08:38.790 --> 01:08:39.623
+- What do we got there?
+
+01:08:39.623 --> 01:08:40.740
+- All right, Derek, I've got a quiz.
+
+01:08:40.740 --> 01:08:44.070
+- Uh-oh.
+- A quiz for you, okay?
+
+01:08:44.070 --> 01:08:45.660
+- Elephant.
+
+01:08:45.660 --> 01:08:46.920
+- Very good.
+
+01:08:46.920 --> 01:08:50.700
+Okay, I'm gonna push on the
+elephant's rump, this direction.
+
+01:08:50.700 --> 01:08:51.533
+I'm gonna hold this.
+
+01:08:51.533 --> 01:08:53.430
+So that little dot right there,
+
+01:08:53.430 --> 01:08:55.350
+is that dot, when I push on it,
+
+01:08:55.350 --> 01:08:58.083
+is it gonna go left, right, up, or down?
+
+01:09:00.807 --> 01:09:01.920
+(Derek laughing)
+
+01:09:01.920 --> 01:09:03.210
+- I just, you know what,
+
+01:09:03.210 --> 01:09:05.248
+I wanted to guess without
+even thinking about it.
+
+01:09:05.248 --> 01:09:06.450
+- Yeah, please do.
+
+01:09:06.450 --> 01:09:07.989
+- I'm gonna say like up and in.
+
+01:09:07.989 --> 01:09:08.822
+- Okay. Up and in.
+
+01:09:08.822 --> 01:09:10.290
+- And I kind of feel like that
+
+01:09:10.290 --> 01:09:12.300
+because like that would be a logical way
+
+01:09:12.300 --> 01:09:14.403
+for an elephant to hold its trunk.
+
+01:09:15.240 --> 01:09:17.507
+But also because like if
+this is all going over,
+
+01:09:17.507 --> 01:09:20.070
+I feel like this is gonna
+kind of extend there
+
+01:09:20.070 --> 01:09:21.251
+and that's gonna get pushed up in there.
+
+01:09:21.251 --> 01:09:22.830
+- Ah, ah, good thinking.
+
+01:09:22.830 --> 01:09:24.870
+- Well, I don't know,
+is that good thinking?
+
+01:09:24.870 --> 01:09:26.370
+- Well, it's thinking at least.
+
+01:09:26.370 --> 01:09:29.520
+So this is designed so
+that when you push on that,
+
+01:09:29.520 --> 01:09:33.210
+it actually just rotates in
+space, it doesn't move at all.
+
+01:09:33.210 --> 01:09:34.980
+- I knew you were gonna pull some sort of
+
+01:09:34.980 --> 01:09:36.540
+trick question on me.
+- It's a trick question.
+
+01:09:36.540 --> 01:09:37.980
+- [Derek] Now, since I was fooled by it,
+
+01:09:37.980 --> 01:09:40.560
+I had to try it out on my
+friend, The Physics Girl.
+
+01:09:40.560 --> 01:09:42.333
+- That's so trippy.
+
+01:09:43.907 --> 01:09:45.242
+That is so cool.
+
+01:09:45.242 --> 01:09:46.890
+I don't understand, what?
+
+01:09:46.890 --> 01:09:50.310
+- It's modeled after the
+mechanisms you use in wind tunnels
+
+01:09:50.310 --> 01:09:54.930
+where you want to have, say,
+a model that's attached here,
+
+01:09:54.930 --> 01:09:56.752
+but then you move it
+and all you want to do
+
+01:09:56.752 --> 01:09:59.700
+is control, its its angle
+
+01:09:59.700 --> 01:10:01.920
+and not move it around in the wind tunnel.
+
+01:10:01.920 --> 01:10:05.700
+- Don't displace it, but be
+able to change the angle.
+
+01:10:05.700 --> 01:10:08.640
+Devices like this demonstrate
+that compliant mechanisms
+
+01:10:08.640 --> 01:10:11.880
+are capable of producing
+very precise motion,
+
+01:10:11.880 --> 01:10:14.430
+which I personally found
+pretty counterintuitive
+
+01:10:14.430 --> 01:10:17.400
+because these objects are
+made up of flexible parts.
+
+01:10:17.400 --> 01:10:19.860
+But maybe that shouldn't be surprising,
+
+01:10:19.860 --> 01:10:21.510
+because compliant mechanisms
+
+01:10:21.510 --> 01:10:23.970
+don't suffer from backlash, for one thing.
+
+01:10:23.970 --> 01:10:26.190
+So backlash occurs when you have a hinge,
+
+01:10:26.190 --> 01:10:28.470
+which is basically just a pin in a hole,
+
+01:10:28.470 --> 01:10:31.080
+and it's moving in one direction.
+
+01:10:31.080 --> 01:10:34.050
+And now, if at some point
+the motion reverses,
+
+01:10:34.050 --> 01:10:35.910
+it doesn't happen instantaneously
+
+01:10:35.910 --> 01:10:38.490
+because there's some give in the hinge.
+
+01:10:38.490 --> 01:10:41.580
+This also causes wear,
+and requires lubricant.
+
+01:10:41.580 --> 01:10:44.580
+And that is why compliant mechanisms
+
+01:10:44.580 --> 01:10:48.240
+have better performance than
+their traditional counterparts.
+
+01:10:48.240 --> 01:10:50.580
+- This one though is my favorite.
+
+01:10:50.580 --> 01:10:52.800
+- That is one of my favorites too.
+
+01:10:52.800 --> 01:10:56.688
+It's just so pleasing, right?
+
+01:10:56.688 --> 01:10:59.430
+- Oh, that sound is so satisfying.
+
+01:10:59.430 --> 01:11:02.070
+- This actually, believe
+it or not, was inspired
+
+01:11:02.070 --> 01:11:04.380
+when we were doing things
+at the microscopic level,
+
+01:11:04.380 --> 01:11:07.680
+where we were building
+compliant mechanisms on chips.
+
+01:11:07.680 --> 01:11:11.670
+We had to be able to make
+these compliant mechanisms
+
+01:11:11.670 --> 01:11:15.810
+out of silicon, which
+is as brittle as glass.
+
+01:11:15.810 --> 01:11:18.300
+And if you're trying to
+make something like this
+
+01:11:18.300 --> 01:11:22.020
+out of glass, it's crazy hard.
+
+01:11:22.020 --> 01:11:24.270
+But that also means, once
+we figured out the design,
+
+01:11:24.270 --> 01:11:27.390
+we could make it in a
+material even like PLA,
+
+01:11:27.390 --> 01:11:31.560
+which is also not the ideal
+compliant mechanism material.
+
+01:11:31.560 --> 01:11:34.170
+So you can get on our website
+
+01:11:34.170 --> 01:11:38.190
+and get the files to make this yourself.
+
+01:11:38.190 --> 01:11:39.960
+- [Derek] I'll put a
+link in the description.
+
+01:11:39.960 --> 01:11:42.720
+- Yeah, that also has a nice
+feel, and a nice snap to it.
+
+01:11:42.720 --> 01:11:43.980
+- It has a really nice snap.
+
+01:11:43.980 --> 01:11:47.250
+I like when it comes out, it's like gunk.
+
+01:11:47.250 --> 01:11:49.320
+Like there's something
+about that that's really,
+
+01:11:49.320 --> 01:11:50.460
+it's very pleasing.
+
+01:11:50.460 --> 01:11:52.170
+So these things actually move?
+
+01:11:52.170 --> 01:11:54.120
+- Oh yeah, yeah, yeah.
+
+01:11:54.120 --> 01:11:54.990
+- [Derek] I need to see this.
+
+01:11:54.990 --> 01:11:56.580
+- Okay, all right, we'll do it.
+
+01:11:56.580 --> 01:11:57.810
+- [Derek] Were those etched on there?
+
+01:11:57.810 --> 01:11:59.400
+- Yeah, those are etched.
+
+01:11:59.400 --> 01:12:02.580
+And so, just using the same processes
+
+01:12:02.580 --> 01:12:04.260
+used to make computer chips.
+
+01:12:04.260 --> 01:12:06.540
+- [Derek] So another advantage
+of compliant mechanisms
+
+01:12:06.540 --> 01:12:07.470
+is that they can be made
+
+01:12:07.470 --> 01:12:10.140
+with significantly smaller proportions,
+
+01:12:10.140 --> 01:12:11.220
+because they take advantage
+
+01:12:11.220 --> 01:12:13.860
+of production processes
+like photolithography.
+
+01:12:13.860 --> 01:12:15.980
+- [Larry] And we have motion that we want
+
+01:12:15.980 --> 01:12:17.430
+at the microscopic level.
+
+01:12:17.430 --> 01:12:18.300
+- That's brilliant.
+
+01:12:18.300 --> 01:12:20.820
+Plus, since they simplify design,
+
+01:12:20.820 --> 01:12:23.490
+compliant mechanisms
+are much more portable,
+
+01:12:23.490 --> 01:12:24.600
+meaning lightweight,
+
+01:12:24.600 --> 01:12:27.450
+which makes them perfect
+for space applications.
+
+01:12:27.450 --> 01:12:30.510
+- This here is something we did with NASA,
+
+01:12:30.510 --> 01:12:33.180
+making a hinge that could replace bearings
+
+01:12:33.180 --> 01:12:35.310
+for, say, deploying solar panels.
+
+01:12:35.310 --> 01:12:37.980
+This is titanium, 3D-printed titanium.
+
+01:12:37.980 --> 01:12:39.263
+But what's freaky about it is,
+
+01:12:39.263 --> 01:12:42.360
+you get that motion, which people expect,
+
+01:12:42.360 --> 01:12:46.170
+but here's a piece of
+titanium that can bend
+
+01:12:46.170 --> 01:12:49.380
+plus-minus 90 degrees,
+180 degree deflection.
+
+01:12:49.380 --> 01:12:52.350
+- [Derek] That is solid titanium?
+
+01:12:52.350 --> 01:12:57.350
+- That is one piece of
+titanium that is 3D printed.
+
+01:12:58.530 --> 01:13:01.290
+- [Derek] There's no alloy,
+nothing to make it flexible?
+
+01:13:01.290 --> 01:13:03.390
+- Yep, this is, yep.
+
+01:13:03.390 --> 01:13:05.910
+And even freakier than this
+
+01:13:05.910 --> 01:13:10.710
+is this guy right there.
+
+01:13:10.710 --> 01:13:12.900
+So that looks like a crazy beast,
+
+01:13:12.900 --> 01:13:16.590
+but every part in there has a purpose.
+
+01:13:16.590 --> 01:13:18.900
+All these flexible beams.
+
+01:13:18.900 --> 01:13:20.940
+Here are the two inputs.
+
+01:13:20.940 --> 01:13:24.870
+And again, we did this with
+NASA for a thruster application,
+
+01:13:24.870 --> 01:13:27.120
+where we can put a thruster right there,
+
+01:13:27.120 --> 01:13:29.430
+and now, with our two motor inputs,
+
+01:13:29.430 --> 01:13:32.400
+we can direct that
+thruster in any direction.
+
+01:13:32.400 --> 01:13:34.827
+That titanium device moves out,
+
+01:13:34.827 --> 01:13:37.500
+and you notice, it's just all bending.
+
+01:13:37.500 --> 01:13:40.830
+And then, there's no pinch
+points for the fuel lines,
+
+01:13:40.830 --> 01:13:42.483
+or electrical lines coming in.
+
+01:13:44.520 --> 01:13:46.560
+- Here, this single piece of titanium
+
+01:13:46.560 --> 01:13:49.383
+allows you to use one
+thruster in place of two.
+
+01:13:51.330 --> 01:13:52.950
+Okay, that is a clutch.
+- Okay.
+
+01:13:52.950 --> 01:13:57.950
+- So the idea is, if you
+spin it up really fast,
+
+01:13:58.110 --> 01:13:59.100
+because it's flexible,
+
+01:13:59.100 --> 01:14:02.670
+this outer part will actually
+start coming outwards.
+
+01:14:02.670 --> 01:14:04.350
+And then, if there's a drum around it,
+
+01:14:04.350 --> 01:14:07.770
+it'll contact with that
+drum and spin that thing.
+
+01:14:07.770 --> 01:14:09.210
+- Oh, so this like kind of,
+
+01:14:09.210 --> 01:14:12.333
+oh, that kind of comes out like so.
+
+01:14:12.333 --> 01:14:13.830
+- Then it gets spinning really fast,
+
+01:14:13.830 --> 01:14:17.790
+and then you essentially
+engage this outer drum.
+
+01:14:17.790 --> 01:14:19.950
+So this is like the way
+that a chainsaw would work,
+
+01:14:19.950 --> 01:14:20.783
+or something like that,
+
+01:14:20.783 --> 01:14:22.650
+because you get it spinning fast enough
+
+01:14:22.650 --> 01:14:25.200
+and then it engages the chain,
+and then it turns it over
+
+01:14:25.200 --> 01:14:26.033
+and then, yeah.
+- The centripetal force.
+
+01:14:26.033 --> 01:14:27.780
+Yeah. Wow, that's cool.
+
+01:14:27.780 --> 01:14:31.980
+- So here, this is made in
+plastic so that you can see it.
+
+01:14:31.980 --> 01:14:34.560
+But in reality, it's
+gotta be a lot stiffer.
+
+01:14:34.560 --> 01:14:36.810
+So here it is made in steel.
+- What?
+
+01:14:36.810 --> 01:14:39.780
+So hang on, you're saying that that thing,
+
+01:14:39.780 --> 01:14:42.030
+which is made of steel,
+- Yep.
+
+01:14:42.030 --> 01:14:44.400
+- you spin it up to a certain speed,
+
+01:14:44.400 --> 01:14:47.613
+and then it expands and engages
+a drum that's around it?
+
+01:14:47.613 --> 01:14:48.483
+- Yep, yep.
+
+01:14:49.530 --> 01:14:52.350
+So it'll idle with no motion,
+
+01:14:52.350 --> 01:14:55.410
+but then at a certain speed,
+what we designed it for,
+
+01:14:55.410 --> 01:14:57.270
+it'll speed up to that RPM.
+
+01:14:57.270 --> 01:14:58.620
+- You speed it up and it engage?
+
+01:14:58.620 --> 01:14:59.790
+- Yep.
+
+01:14:59.790 --> 01:15:00.990
+- I had no idea.
+
+01:15:00.990 --> 01:15:02.940
+Like I have learned something today.
+
+01:15:02.940 --> 01:15:05.340
+So let's come back to the
+safing and arming device
+
+01:15:05.340 --> 01:15:06.750
+for nuclear weapons.
+
+01:15:06.750 --> 01:15:09.810
+Its purpose is to ensure
+that no random vibrations,
+
+01:15:09.810 --> 01:15:11.310
+say, from an earthquake,
+
+01:15:11.310 --> 01:15:15.480
+inadvertently disable safeties
+and arm the nuclear weapon.
+
+01:15:15.480 --> 01:15:17.730
+Now, one of the requirements
+was that this device
+
+01:15:17.730 --> 01:15:19.710
+be made as small as possible.
+
+01:15:19.710 --> 01:15:23.040
+- They made those as small
+as they possibly could
+
+01:15:23.040 --> 01:15:25.830
+using traditional
+methods, even using things
+
+01:15:25.830 --> 01:15:29.010
+like what the Swiss watch
+manufacturers were using.
+
+01:15:29.010 --> 01:15:30.390
+- With compliant mechanisms,
+
+01:15:30.390 --> 01:15:33.630
+they produced a device out
+of hardened stainless steel
+
+01:15:33.630 --> 01:15:36.600
+where some components were
+the size of a human hair.
+
+01:15:36.600 --> 01:15:38.610
+This is high speed video.
+
+01:15:38.610 --> 01:15:41.550
+Here, the device is operating at 72 hertz,
+
+01:15:41.550 --> 01:15:42.690
+meaning this little hole
+
+01:15:42.690 --> 01:15:45.870
+makes two complete
+revolutions each second.
+
+01:15:45.870 --> 01:15:48.000
+The way it's meant to
+work is an arming laser
+
+01:15:48.000 --> 01:15:49.410
+shines on the rotor wheel,
+
+01:15:49.410 --> 01:15:51.780
+and when the proper input
+is given to the system,
+
+01:15:51.780 --> 01:15:53.760
+the wheel rotates a notch.
+
+01:15:53.760 --> 01:15:55.860
+If all the proper inputs are given,
+
+01:15:55.860 --> 01:15:58.200
+then the hole lines up with a laser beam
+
+01:15:58.200 --> 01:16:00.870
+and crazy things happen from there.
+
+01:16:00.870 --> 01:16:04.350
+So it is essential that
+this device's performance
+
+01:16:04.350 --> 01:16:06.990
+is perfectly predictable,
+
+01:16:06.990 --> 01:16:10.620
+even if it sits unused
+in a silo for decades.
+
+01:16:10.620 --> 01:16:14.040
+- So are these now being
+used on nuclear weapons?
+
+01:16:14.040 --> 01:16:16.050
+- You know, it turns
+out they don't tell us
+
+01:16:16.050 --> 01:16:17.730
+what they do with their nuclear weapons.
+
+01:16:17.730 --> 01:16:19.890
+And so, we designed
+them, we made prototypes,
+
+01:16:19.890 --> 01:16:21.000
+we tested them,
+
+01:16:21.000 --> 01:16:23.999
+and then it goes what
+they call behind the fence
+
+01:16:23.999 --> 01:16:26.460
+where it's all classified,
+
+01:16:26.460 --> 01:16:29.373
+and you know, we don't
+know what happens, so.
+
+01:16:30.690 --> 01:16:32.490
+- But these soft components by themselves
+
+01:16:32.490 --> 01:16:34.110
+aren't truly robots.
+
+01:16:34.110 --> 01:16:36.930
+It's only once you combine
+them with computers
+
+01:16:36.930 --> 01:16:39.300
+that you get robots which
+can autonomously form
+
+01:16:39.300 --> 01:16:41.340
+crazy shapes or new styles of movement,
+
+01:16:41.340 --> 01:16:43.860
+all because they bend.
+
+01:16:43.860 --> 01:16:45.690
+But how do they work,
+
+01:16:45.690 --> 01:16:49.413
+and why would you want a soft
+robot in the first place?
+
+01:16:52.680 --> 01:16:55.590
+So I came up to Stanford
+to meet Zach Hammond
+
+01:16:55.590 --> 01:16:57.030
+and his soft robot.
+
+01:16:57.030 --> 01:16:58.647
+- Hey, Derek.
+- How's it going?
+
+01:16:58.647 --> 01:17:00.547
+- [Derek] All right, you wanna tip it?
+
+01:17:03.930 --> 01:17:07.890
+So is the idea that the
+robot could walk this way?
+
+01:17:07.890 --> 01:17:08.723
+- Totally, yeah.
+
+01:17:08.723 --> 01:17:11.700
+So you can kinda chain
+these roles together
+
+01:17:11.700 --> 01:17:14.520
+to kind of roll around in any environment.
+
+01:17:14.520 --> 01:17:16.980
+They call this punctuated
+rolling locomotion,
+
+01:17:16.980 --> 01:17:19.080
+wherein it's kind of stuck on a face
+
+01:17:19.080 --> 01:17:21.090
+until it tips over, and
+now it's on a new face,
+
+01:17:21.090 --> 01:17:24.360
+and it can then continue to
+move its center of gravity.
+
+01:17:24.360 --> 01:17:27.450
+Once that center of gravity
+exits the support polygon
+
+01:17:27.450 --> 01:17:31.893
+or the base, then it tips over
+one of the edges of the face.
+
+01:17:33.000 --> 01:17:35.070
+- [Derek] This is a different soft robot
+
+01:17:35.070 --> 01:17:37.050
+made out of flexible tubing.
+
+01:17:37.050 --> 01:17:40.740
+It was designed to mimic
+the way a turtle walks,
+
+01:17:40.740 --> 01:17:44.070
+where diagonally opposite
+legs move together.
+
+01:17:44.070 --> 01:17:47.400
+It's powered entirely by compressed air,
+
+01:17:47.400 --> 01:17:51.990
+and perhaps most impressive,
+it requires no electronics.
+
+01:17:51.990 --> 01:17:54.810
+All of the circuitry is pneumatic.
+
+01:17:54.810 --> 01:17:58.350
+And this means the robot can
+be used in places like mines,
+
+01:17:58.350 --> 01:18:01.050
+where electronics could spark explosions,
+
+01:18:01.050 --> 01:18:05.460
+or in the strong magnetic
+fields around MRI machines.
+
+01:18:05.460 --> 01:18:08.820
+But why would you want a soft
+robot in the first place?
+
+01:18:08.820 --> 01:18:09.740
+- One of the things that I like to do
+
+01:18:09.740 --> 01:18:11.010
+is just to take the robot
+
+01:18:11.010 --> 01:18:13.590
+and kind of like beat it up a little bit,
+
+01:18:13.590 --> 01:18:16.561
+show how it's compliant and compressive.
+
+01:18:16.561 --> 01:18:18.180
+- [Derek] Well, because they're safer.
+
+01:18:18.180 --> 01:18:20.580
+- If you'd like to take
+a whack at it, feel free.
+
+01:18:20.580 --> 01:18:22.230
+- But this is your work.
+
+01:18:22.230 --> 01:18:23.063
+I don't wanna break it obviously.
+
+01:18:23.063 --> 01:18:24.450
+- No, feel free. Go for it.
+
+01:18:24.450 --> 01:18:26.100
+- For operation around humans,
+
+01:18:26.100 --> 01:18:28.953
+there's not much damage a
+soft robot can do to you.
+
+01:18:31.110 --> 01:18:32.160
+I can stand on these?
+
+01:18:32.160 --> 01:18:33.690
+- Yep.
+
+01:18:33.690 --> 01:18:36.720
+- This is a pretty crazy compliant robot.
+
+01:18:36.720 --> 01:18:39.120
+- Because the fundamental structure
+
+01:18:39.120 --> 01:18:40.980
+of this robot is compliant,
+
+01:18:40.980 --> 01:18:43.560
+there's only some maximum force
+
+01:18:43.560 --> 01:18:45.200
+that it could ever exert on me.
+
+01:18:45.200 --> 01:18:48.423
+So it's inherently safe to
+be operating around people.
+
+01:18:51.240 --> 01:18:54.780
+- [Derek] Could we make it
+fall and have me be inside it?
+
+01:18:54.780 --> 01:18:57.000
+- Yeah, yeah, we could do that for sure.
+
+01:18:57.000 --> 01:18:58.200
+Just watch your head.
+
+01:18:58.200 --> 01:18:59.370
+- Yep. If I go over here.
+
+01:18:59.370 --> 01:19:01.260
+- If you're there, yeah, we can do that.
+
+01:19:01.260 --> 01:19:02.560
+- All right, let's try it.
+
+01:19:05.310 --> 01:19:06.213
+Here it comes.
+
+01:19:08.670 --> 01:19:10.110
+Well, that's not bad at all, is it?
+
+01:19:10.110 --> 01:19:11.880
+- [Zach] I can try another shape
+
+01:19:11.880 --> 01:19:13.680
+that's supposed to open
+up one of the faces
+
+01:19:13.680 --> 01:19:15.450
+so you can jump out of it quickly.
+
+01:19:15.450 --> 01:19:16.283
+- Okay.
+
+01:19:16.283 --> 01:19:17.160
+- [Zach] I haven't tested
+it in a little while,
+
+01:19:17.160 --> 01:19:20.550
+so I dunno how it's gonna
+go, but let's try this.
+
+01:19:20.550 --> 01:19:21.383
+There you go, that's it.
+
+01:19:21.383 --> 01:19:22.620
+Face right there to your right,
+
+01:19:22.620 --> 01:19:25.260
+and you can exit the truss from that face.
+
+01:19:25.260 --> 01:19:28.230
+- Boom, just that easy.
+- Perfect.
+
+01:19:28.230 --> 01:19:30.420
+- [Derek] Did you build this by yourself?
+
+01:19:30.420 --> 01:19:32.520
+- Me and one other grad student
+
+01:19:32.520 --> 01:19:34.800
+built this entire thing
+ourselves basically.
+
+01:19:34.800 --> 01:19:35.880
+- [Derek] And how long did it take?
+
+01:19:35.880 --> 01:19:38.370
+- [Zach] We did it in about
+a month, I want to say,
+
+01:19:38.370 --> 01:19:40.020
+like actually constructing everything.
+
+01:19:40.020 --> 01:19:40.853
+- [Derek] And was it tricky?
+
+01:19:40.853 --> 01:19:42.210
+I mean, were you sewing that stuff?
+
+01:19:42.210 --> 01:19:44.160
+- Yep, we sewed this all ourselves.
+
+01:19:44.160 --> 01:19:46.590
+- [Derek] The main structural
+members of this robot
+
+01:19:46.590 --> 01:19:49.920
+are fabric tubes inflated with air.
+
+01:19:49.920 --> 01:19:53.910
+- Yeah. So these red
+tubes are a nylon fabric,
+
+01:19:53.910 --> 01:19:56.820
+and then internally there
+is a polyethylene tube
+
+01:19:56.820 --> 01:19:59.190
+that provides the air tightness.
+
+01:19:59.190 --> 01:20:00.090
+- [Derek] The tubes are inflated
+
+01:20:00.090 --> 01:20:03.420
+to about six PSI above atmospheric.
+
+01:20:03.420 --> 01:20:06.720
+So it's almost one and a half atmospheres.
+
+01:20:06.720 --> 01:20:09.300
+Each tube passes through pairs of rollers
+
+01:20:09.300 --> 01:20:10.770
+connected to a motor.
+
+01:20:10.770 --> 01:20:13.080
+The rollers pinch the tube so it bends
+
+01:20:13.080 --> 01:20:15.570
+kinda like a pinched straw.
+
+01:20:15.570 --> 01:20:16.403
+- Have the rods,
+
+01:20:16.403 --> 01:20:18.150
+and then we have this like
+high friction material
+
+01:20:18.150 --> 01:20:19.230
+wrapped around the rods.
+
+01:20:19.230 --> 01:20:20.640
+And then that coupled with the fact
+
+01:20:20.640 --> 01:20:23.310
+that we have this pressurized
+tube that's kinda pushing
+
+01:20:23.310 --> 01:20:25.500
+the membrane of the tube into the rollers
+
+01:20:25.500 --> 01:20:26.820
+prevents us from slipping.
+
+01:20:26.820 --> 01:20:28.020
+- [Derek] By driving the motor,
+
+01:20:28.020 --> 01:20:30.840
+it changes the lengths of the tubes.
+
+01:20:30.840 --> 01:20:34.530
+- Kind of like when a clown
+creates a twist in a balloon
+
+01:20:34.530 --> 01:20:37.800
+and then folds that balloon
+into a balloon animal.
+
+01:20:37.800 --> 01:20:40.050
+The difference between what
+the clown does and what we do
+
+01:20:40.050 --> 01:20:41.940
+is that there's some passage of air
+
+01:20:41.940 --> 01:20:44.160
+between adjacent segments of the tube,
+
+01:20:44.160 --> 01:20:46.350
+so that as the robot drives around,
+
+01:20:46.350 --> 01:20:49.140
+we're not pressurizing
+the segments of the tube.
+
+01:20:49.140 --> 01:20:52.050
+- [Derek] This robot is
+made of four inflated tubes,
+
+01:20:52.050 --> 01:20:54.150
+each one connected to a pair of motors,
+
+01:20:54.150 --> 01:20:56.010
+forming triangular sides.
+
+01:20:56.010 --> 01:20:58.710
+- We also think that they kind
+of look like sausage links
+
+01:20:58.710 --> 01:21:01.980
+when put together, which is
+why we've named these robots
+
+01:21:01.980 --> 01:21:03.150
+after different sausages.
+
+01:21:03.150 --> 01:21:04.830
+So this one's called Polish.
+
+01:21:04.830 --> 01:21:06.450
+That one over there is Chorizo.
+
+01:21:06.450 --> 01:21:09.930
+There's a Linguica, and a
+Kielbasa over there somewhere.
+
+01:21:09.930 --> 01:21:11.400
+- [Derek] So what shape
+is the overall thing?
+
+01:21:11.400 --> 01:21:12.510
+It's an octahedron?
+
+01:21:12.510 --> 01:21:13.740
+- Yeah, we call it an octahedron,
+
+01:21:13.740 --> 01:21:15.420
+because if you drew lines
+
+01:21:15.420 --> 01:21:19.140
+between these kind of
+kinematic joints here,
+
+01:21:19.140 --> 01:21:21.600
+it would create an octahedron shape.
+
+01:21:21.600 --> 01:21:23.790
+- Driving the motors
+together allows the robot
+
+01:21:23.790 --> 01:21:25.710
+to dramatically change shape.
+
+01:21:25.710 --> 01:21:30.600
+It can get very tall, or short and squat.
+
+01:21:30.600 --> 01:21:33.480
+But since the tubes themselves
+don't change in length,
+
+01:21:33.480 --> 01:21:35.370
+the overall perimeter of the robot,
+
+01:21:35.370 --> 01:21:38.760
+the length of all the edges
+combined, doesn't change.
+
+01:21:38.760 --> 01:21:42.153
+So the robot is considered isoperimetric.
+
+01:21:44.040 --> 01:21:47.340
+How do you feel when you watch
+those Boston Dynamics videos?
+
+01:21:47.340 --> 01:21:49.020
+- Oh, I love those
+videos. They're so cool.
+
+01:21:49.020 --> 01:21:51.510
+- The Boston Dynamics robots
+are kind of terrifying.
+
+01:21:51.510 --> 01:21:53.190
+Like isn't the idea with soft robots
+
+01:21:53.190 --> 01:21:55.740
+to like convince people that
+robots are good, and soft,
+
+01:21:55.740 --> 01:21:56.597
+and kind, and friendly, and safe?
+
+01:21:56.597 --> 01:21:58.740
+- That's that's definitely true, yeah.
+
+01:21:58.740 --> 01:22:01.710
+There are some things that
+you can do to rigid systems
+
+01:22:01.710 --> 01:22:03.870
+to make them feel like compliant systems
+
+01:22:03.870 --> 01:22:05.970
+based on how you're
+controlling the motors.
+
+01:22:05.970 --> 01:22:08.880
+But yeah, they're
+definitely heavy, expensive,
+
+01:22:08.880 --> 01:22:12.720
+and can be dangerous if
+they're not used correctly.
+
+01:22:12.720 --> 01:22:14.370
+- [Derek] The hard robots we're used to
+
+01:22:14.370 --> 01:22:16.710
+are strong and precise.
+
+01:22:16.710 --> 01:22:19.620
+Their actions are accurate and repeatable,
+
+01:22:19.620 --> 01:22:21.540
+but they are also heavy,
+
+01:22:21.540 --> 01:22:25.080
+and they can't really change
+their volume as dramatically.
+
+01:22:25.080 --> 01:22:29.220
+But this robot is still capable
+of carrying a heavy load.
+
+01:22:29.220 --> 01:22:31.410
+- So I have a GUI in MATLAB
+- Oh, nice.
+
+01:22:31.410 --> 01:22:33.540
+- that enables me to just put in
+
+01:22:33.540 --> 01:22:36.540
+the positions that I want
+the robots to move in inches
+
+01:22:36.540 --> 01:22:37.440
+and then send them out.
+
+01:22:37.440 --> 01:22:38.580
+There's some other functionality.
+
+01:22:38.580 --> 01:22:42.060
+I have some stored configurations
+to send to the robots.
+
+01:22:42.060 --> 01:22:43.980
+- [Derek] Soft robots
+also have the advantage
+
+01:22:43.980 --> 01:22:45.780
+of shape changing.
+
+01:22:45.780 --> 01:22:48.450
+They can become tall to go over obstacles,
+
+01:22:48.450 --> 01:22:51.150
+or short to fit under obstructions.
+
+01:22:51.150 --> 01:22:54.060
+- So if there's some
+rock that it didn't see,
+
+01:22:54.060 --> 01:22:56.667
+or that it wanted to roll
+over, it could simply do that,
+
+01:22:56.667 --> 01:22:58.710
+and the compliance of the tubes
+
+01:22:58.710 --> 01:23:01.740
+would simply just bend
+around that disturbance.
+
+01:23:01.740 --> 01:23:05.460
+- Do you imagine robots like
+this doing work in space?
+
+01:23:05.460 --> 01:23:06.600
+- Oh yeah, definitely.
+
+01:23:06.600 --> 01:23:09.540
+So one of the nice things
+about these types of structures
+
+01:23:09.540 --> 01:23:13.050
+is that they can shrink down
+their volume very drastically.
+
+01:23:13.050 --> 01:23:17.640
+And because volume on rockets
+is such an expensive premium,
+
+01:23:17.640 --> 01:23:18.780
+being able to have a robot
+
+01:23:18.780 --> 01:23:21.810
+that can pack down small for
+transport is very valuable.
+
+01:23:21.810 --> 01:23:25.170
+So NASA was at one point
+looking into trust robots
+
+01:23:25.170 --> 01:23:26.670
+for exactly that reason.
+
+01:23:26.670 --> 01:23:28.800
+And they've contacted us
+since we've made this robot
+
+01:23:28.800 --> 01:23:33.060
+to explore different ideas for
+space exploration projects.
+
+01:23:33.060 --> 01:23:34.740
+So one of the things that
+they're thinking about doing
+
+01:23:34.740 --> 01:23:37.740
+is deploying robots
+underneath a sheet of ice.
+
+01:23:37.740 --> 01:23:39.780
+So they're gonna drill
+through this sheet of ice
+
+01:23:39.780 --> 01:23:41.640
+and then deposit a robot
+
+01:23:41.640 --> 01:23:44.820
+through what is kind of
+a small diameter hole.
+
+01:23:44.820 --> 01:23:46.200
+And so, if you can have a robot
+
+01:23:46.200 --> 01:23:48.330
+that can change its
+volume very drastically,
+
+01:23:48.330 --> 01:23:51.240
+or be disassembled and then reassembled
+
+01:23:51.240 --> 01:23:53.640
+to form a much larger structure,
+
+01:23:53.640 --> 01:23:55.563
+then you can have large robots
+
+01:23:55.563 --> 01:23:57.930
+that are able to fit
+through these tight spaces
+
+01:23:57.930 --> 01:24:01.140
+and be deployed in
+difficult to access areas.
+
+01:24:01.140 --> 01:24:03.270
+- Is this a little bit like an octopus?
+
+01:24:03.270 --> 01:24:04.740
+Is that how you can think of it?
+
+01:24:04.740 --> 01:24:06.060
+- There is some connection there,
+
+01:24:06.060 --> 01:24:08.250
+because they use their
+shape changing ability
+
+01:24:08.250 --> 01:24:11.280
+and their compliance to squeeze
+through tight passageways,
+
+01:24:11.280 --> 01:24:14.520
+and then also to wrap
+their body around objects.
+
+01:24:14.520 --> 01:24:17.310
+So for example, they can open
+jars with their tentacles.
+
+01:24:17.310 --> 01:24:19.740
+And one of the things that
+we want to use this robot for
+
+01:24:19.740 --> 01:24:22.020
+is grasping and manipulating objects.
+
+01:24:22.020 --> 01:24:23.790
+- [Derek] This robot is even capable
+
+01:24:23.790 --> 01:24:26.433
+of picking objects up off the ground.
+
+01:24:29.130 --> 01:24:31.293
+- We'll try that and
+see if it can grab it.
+
+01:24:34.650 --> 01:24:37.230
+Because of the compliance of the tubes,
+
+01:24:37.230 --> 01:24:39.930
+it has a natural ability to
+grasp and manipulate objects,
+
+01:24:39.930 --> 01:24:43.200
+because as it does so, the
+tubes bend ever so slightly,
+
+01:24:43.200 --> 01:24:45.630
+which increases the contact area
+
+01:24:45.630 --> 01:24:47.760
+and distributes evenly the forces
+
+01:24:47.760 --> 01:24:49.800
+that are exerted on that object.
+
+01:24:49.800 --> 01:24:53.790
+- [Derek] So I mean, is the
+biggest risk if it pops?
+
+01:24:53.790 --> 01:24:55.260
+- Yeah, that's a big risk.
+
+01:24:55.260 --> 01:24:58.560
+I mean, you obviously
+need the compressed air
+
+01:24:58.560 --> 01:24:59.460
+for your structure.
+
+01:24:59.460 --> 01:25:00.783
+And so, if you have a leak.
+
+01:25:00.783 --> 01:25:02.130
+(air whooshing)
+
+01:25:02.130 --> 01:25:02.963
+Oh.
+
+01:25:06.900 --> 01:25:08.650
+Then you don't have a robot, right?
+
+01:25:09.930 --> 01:25:12.870
+- [Derek] It's a pretty big
+drawback of soft robots.
+
+01:25:12.870 --> 01:25:14.550
+- Some things that you
+could do to mitigate that
+
+01:25:14.550 --> 01:25:17.250
+would be to have onboard
+a small compressor,
+
+01:25:17.250 --> 01:25:20.370
+which isn't there to
+provide power to the robot,
+
+01:25:20.370 --> 01:25:22.740
+but would help you maintain pressure
+
+01:25:22.740 --> 01:25:24.330
+if there were any small leaks.
+
+01:25:24.330 --> 01:25:26.070
+- [Derek] When you tell someone
+you're working on a robot
+
+01:25:26.070 --> 01:25:28.860
+and they see this, does
+it defy expectations?
+
+01:25:28.860 --> 01:25:29.760
+- Totally.
+
+01:25:29.760 --> 01:25:31.560
+They have no idea what
+it is I'm talking about
+
+01:25:31.560 --> 01:25:34.200
+until I show them like
+a video or a picture.
+
+01:25:34.200 --> 01:25:38.070
+I think most people's
+conception of soft robots
+
+01:25:38.070 --> 01:25:40.950
+was really expanded by
+the movie "Big Hero 6."
+
+01:25:40.950 --> 01:25:42.270
+And I think they did a great job
+
+01:25:42.270 --> 01:25:45.210
+in kind of showcasing
+what a soft robot can do
+
+01:25:45.210 --> 01:25:46.440
+and why they're useful,
+
+01:25:46.440 --> 01:25:48.360
+and kind of just popularizing the notion.
+
+01:25:48.360 --> 01:25:50.430
+It's really great to have compliance
+
+01:25:50.430 --> 01:25:52.530
+built into any mechanical system,
+
+01:25:52.530 --> 01:25:54.090
+especially as we want robots
+
+01:25:54.090 --> 01:25:56.070
+to work closer and closer with humans.
+
+01:25:56.070 --> 01:25:57.660
+So I think we'll definitely see more
+
+01:25:57.660 --> 01:25:59.013
+soft robots in the future.
+
+01:26:00.180 --> 01:26:02.520
+- So maybe robots will
+enter our daily lives
+
+01:26:02.520 --> 01:26:03.600
+sooner than we think,
+
+01:26:03.600 --> 01:26:06.510
+just not in multipurpose humanoid form.
+
+01:26:06.510 --> 01:26:09.900
+In fact, one specialty robot
+is already becoming widespread,
+
+01:26:09.900 --> 01:26:13.890
+the glorious Roomba, built
+for maximum vacuuming.
+
+01:26:13.890 --> 01:26:15.540
+Do you think the way that robots
+
+01:26:15.540 --> 01:26:17.760
+integrate themselves into our lives
+
+01:26:17.760 --> 01:26:21.390
+will be like a humanoid
+robot in your house,
+
+01:26:21.390 --> 01:26:26.070
+or will it be specialized little things
+
+01:26:26.070 --> 01:26:28.650
+that we don't even think of
+as robots but they sort of?
+
+01:26:28.650 --> 01:26:30.300
+- Slowly infiltrate, yeah.
+
+01:26:30.300 --> 01:26:33.060
+I think probably the latter
+is gonna happen first,
+
+01:26:33.060 --> 01:26:34.110
+would be my guess.
+
+01:26:34.110 --> 01:26:37.380
+I mean, little things like, yeah,
+
+01:26:37.380 --> 01:26:39.090
+like things just start getting smarter,
+
+01:26:39.090 --> 01:26:42.450
+whether it's your shoes,
+your watch, or your car,
+
+01:26:42.450 --> 01:26:44.760
+your thermostat, all those things,
+
+01:26:44.760 --> 01:26:49.140
+and then before like your
+maid shows up as a robot.
+
+01:26:49.140 --> 01:26:50.940
+- By dropping the human model of a robot,
+
+01:26:50.940 --> 01:26:52.980
+instead we can choose
+the best possible shapes
+
+01:26:52.980 --> 01:26:55.560
+and materials that maximize
+specific abilities.
+
+01:26:55.560 --> 01:26:57.510
+And with this method,
+we've already built robots
+
+01:26:57.510 --> 01:26:59.130
+that can save your life,
+
+01:26:59.130 --> 01:27:01.380
+leap tall buildings in a single bound,
+
+01:27:01.380 --> 01:27:04.560
+move with super speed,
+protect your valuables,
+
+01:27:04.560 --> 01:27:06.690
+and shapeshift.
+
+01:27:06.690 --> 01:27:07.770
+You know, come to think of it,
+
+01:27:07.770 --> 01:27:09.820
+they'd make a pretty good superhero team.
+

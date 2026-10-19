@@ -1,0 +1,3112 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.300 --> 00:00:02.580
+- Imagine you are in empty space
+
+00:00:02.580 --> 00:00:05.160
+and you fire off a stream of electrons.
+
+00:00:05.160 --> 00:00:07.230
+Well then, according to
+most physics textbooks,
+
+00:00:07.230 --> 00:00:08.310
+the only way to change
+
+00:00:08.310 --> 00:00:10.680
+how those electrons behave is by applying
+
+00:00:10.680 --> 00:00:14.310
+an electric or magnetic or
+gravitational force to them.
+
+00:00:14.310 --> 00:00:17.370
+But most physics textbooks are wrong.
+
+00:00:17.370 --> 00:00:18.480
+In the 1950s,
+
+00:00:18.480 --> 00:00:21.030
+two physicists came up
+with a clever experiment.
+
+00:00:21.030 --> 00:00:23.400
+You could have electrons
+travel through a region
+
+00:00:23.400 --> 00:00:26.700
+with no electric or
+magnetic fields whatsoever,
+
+00:00:26.700 --> 00:00:28.680
+and yet by flipping a switch,
+
+00:00:28.680 --> 00:00:30.900
+you could change their behavior.
+
+00:00:30.900 --> 00:00:33.510
+- The magnetic field could be just zero,
+
+00:00:33.510 --> 00:00:36.840
+and yet the presence of some quantity
+
+00:00:36.840 --> 00:00:39.300
+could actually lead to observable effects.
+
+00:00:39.300 --> 00:00:41.310
+That wasn't supposed to happen, right?
+
+00:00:41.310 --> 00:00:44.700
+- This experiment split the
+physics community in two.
+
+00:00:44.700 --> 00:00:47.850
+It made them question whether
+fields are fundamental
+
+00:00:47.850 --> 00:00:50.520
+or whether something
+that was supposed to be
+
+00:00:50.520 --> 00:00:53.130
+just an abstract mathematical tool
+
+00:00:53.130 --> 00:00:56.250
+was actually more core to reality.
+
+00:00:56.250 --> 00:00:59.520
+This tool was first introduced
+in an attempt to solve
+
+00:00:59.520 --> 00:01:02.430
+one of the hardest unsolved
+problems in physics,
+
+00:01:02.430 --> 00:01:03.963
+the three-body problem.
+
+00:01:05.400 --> 00:01:07.260
+That is if you have three bodies
+
+00:01:07.260 --> 00:01:09.840
+and you know their initial
+positions and velocities,
+
+00:01:09.840 --> 00:01:10.920
+how will they move
+
+00:01:10.920 --> 00:01:13.380
+under the influence of
+each other's gravity?
+
+00:01:13.380 --> 00:01:15.090
+- It's a juicy, juicy problem,
+
+00:01:15.090 --> 00:01:17.670
+which occupied literally generations,
+
+00:01:17.670 --> 00:01:19.320
+hundreds and hundreds of years of
+
+00:01:19.320 --> 00:01:22.440
+incredibly ambitious,
+talented mathematicians,
+
+00:01:22.440 --> 00:01:25.620
+physicists, and astronomers, and beyond.
+
+00:01:25.620 --> 00:01:28.260
+- The fact that this problem
+is so difficult to solve
+
+00:01:28.260 --> 00:01:30.450
+should at least be a little surprising
+
+00:01:30.450 --> 00:01:32.460
+because if you have just two bodies,
+
+00:01:32.460 --> 00:01:34.710
+then the solution is easy to find.
+
+00:01:34.710 --> 00:01:36.600
+In fact, the general
+case was already solved
+
+00:01:36.600 --> 00:01:40.560
+over 300 years ago by Newton himself.
+
+00:01:40.560 --> 00:01:42.780
+- But when Newton added a third body,
+
+00:01:42.780 --> 00:01:45.093
+well, that's when everything fell apart.
+
+00:01:46.020 --> 00:01:48.900
+In the two body case, the
+forces behaved predictably,
+
+00:01:48.900 --> 00:01:52.320
+always pointing where the
+system's shared center of mass.
+
+00:01:52.320 --> 00:01:55.710
+But with three bodies,
+this is no longer the case.
+
+00:01:55.710 --> 00:01:57.210
+When you try to calculate the forces,
+
+00:01:57.210 --> 00:01:59.670
+they end up being extremely dynamic.
+
+00:01:59.670 --> 00:02:01.890
+In addition to worrying about
+the magnitude of the forces,
+
+00:02:01.890 --> 00:02:04.170
+you also have to worry
+about their direction.
+
+00:02:04.170 --> 00:02:07.173
+So you end up with this
+chaotic mess of vectors.
+
+00:02:08.040 --> 00:02:09.480
+For the next hundred years,
+
+00:02:09.480 --> 00:02:12.690
+everyone who tried to
+solve this problem failed.
+
+00:02:12.690 --> 00:02:16.170
+But what if there was some
+other way to approach it,
+
+00:02:16.170 --> 00:02:17.580
+a way to simplify the math
+
+00:02:17.580 --> 00:02:21.390
+and not have to worry about
+these three-dimensional vectors?
+
+00:02:21.390 --> 00:02:24.513
+Well, that's where
+Joseph-Louis Lagrange comes in.
+
+00:02:24.513 --> 00:02:25.710
+In the 1770s,
+
+00:02:25.710 --> 00:02:28.470
+he was also trying to solve
+the three-body problem,
+
+00:02:28.470 --> 00:02:30.870
+and he came up with a new approach.
+
+00:02:30.870 --> 00:02:32.523
+It works something like this.
+
+00:02:33.420 --> 00:02:36.090
+Say you've got a single mass like a star,
+
+00:02:36.090 --> 00:02:38.040
+Lagrange imagined assigning a value
+
+00:02:38.040 --> 00:02:40.290
+to each point in space around the star.
+
+00:02:40.290 --> 00:02:42.390
+The value is determined by the star's mass
+
+00:02:42.390 --> 00:02:44.520
+and the distance from the star.
+
+00:02:44.520 --> 00:02:47.040
+You can think of each value as a height,
+
+00:02:47.040 --> 00:02:49.650
+and if we then turn this
+into an altitude map,
+
+00:02:49.650 --> 00:02:52.290
+you can see how the star
+creates this sort of well.
+
+00:02:52.290 --> 00:02:54.270
+What Lagrange had developed was
+
+00:02:54.270 --> 00:02:56.310
+the gravitational potential V.
+
+00:02:56.310 --> 00:02:59.370
+And what's important to
+note is that V is a scalar,
+
+00:02:59.370 --> 00:03:01.713
+it has a magnitude but no direction.
+
+00:03:02.820 --> 00:03:06.210
+So the genius in Lagrange's idea is this.
+
+00:03:06.210 --> 00:03:07.170
+At any given point,
+
+00:03:07.170 --> 00:03:09.960
+we can draw an arrow
+pointing directly downhill
+
+00:03:09.960 --> 00:03:11.610
+where the size of the arrow corresponds
+
+00:03:11.610 --> 00:03:14.040
+to the steepness of
+the hill at that point.
+
+00:03:14.040 --> 00:03:16.050
+We can repeat this process at every point,
+
+00:03:16.050 --> 00:03:18.870
+and if we then shift our
+perspective to two dimensions,
+
+00:03:18.870 --> 00:03:22.740
+look, what we've got is the
+gravitational field of the star.
+
+00:03:22.740 --> 00:03:25.320
+Mathematically, we say that
+the gravitational field G
+
+00:03:25.320 --> 00:03:29.040
+is equal to the negative gradient of V.
+
+00:03:29.040 --> 00:03:30.420
+- So Lagrange had found a way
+
+00:03:30.420 --> 00:03:32.100
+to switch the problem back and forth
+
+00:03:32.100 --> 00:03:34.650
+between one of vectors and one of scalars.
+
+00:03:34.650 --> 00:03:36.960
+And while adding up vectors is hard,
+
+00:03:36.960 --> 00:03:39.480
+adding scalars is a piece of cake.
+
+00:03:39.480 --> 00:03:41.520
+To find the combined potential landscape
+
+00:03:41.520 --> 00:03:42.870
+of any number of bodies,
+
+00:03:42.870 --> 00:03:45.270
+you just add up their
+individual potentials.
+
+00:03:45.270 --> 00:03:46.770
+And then you can always use that
+
+00:03:46.770 --> 00:03:49.260
+to get back to forces if you want.
+
+00:03:49.260 --> 00:03:51.180
+For a simple two body system
+
+00:03:51.180 --> 00:03:53.190
+like the Earth orbiting the sun,
+
+00:03:53.190 --> 00:03:56.160
+that combined potential
+look something like this.
+
+00:03:56.160 --> 00:03:57.180
+If you look closely,
+
+00:03:57.180 --> 00:03:58.660
+you see that there are five points
+
+00:03:58.660 --> 00:04:00.570
+where the gradient is zero.
+
+00:04:00.570 --> 00:04:04.320
+And so Lagrange realized the
+forces there are also zero,
+
+00:04:04.320 --> 00:04:06.630
+which means that at each of these points,
+
+00:04:06.630 --> 00:04:08.700
+you could place a tiny third body
+
+00:04:08.700 --> 00:04:11.310
+and it would maintain a
+perfectly stable orbit.
+
+00:04:11.310 --> 00:04:13.380
+That is if it isn't disturbed.
+
+00:04:13.380 --> 00:04:16.230
+These points are now known
+as the Lagrange Points.
+
+00:04:16.230 --> 00:04:19.620
+And while they didn't help
+solve the three-body problem,
+
+00:04:19.620 --> 00:04:22.680
+Lagrange was developing
+more sophisticated tools.
+
+00:04:22.680 --> 00:04:23.513
+In fact,
+
+00:04:23.513 --> 00:04:26.400
+he developed an entirely
+new way of doing mechanics.
+
+00:04:26.400 --> 00:04:27.780
+But for that to work,
+
+00:04:27.780 --> 00:04:29.370
+he didn't just need the potential,
+
+00:04:29.370 --> 00:04:33.660
+he needed the potential energy
+and the kinetic energy too.
+
+00:04:33.660 --> 00:04:35.790
+I think when people hear potential,
+
+00:04:35.790 --> 00:04:38.010
+they think potential energy.
+
+00:04:38.010 --> 00:04:39.930
+And while they're very similar,
+
+00:04:39.930 --> 00:04:41.700
+there is a subtle difference.
+
+00:04:41.700 --> 00:04:43.230
+If you have the potential
+
+00:04:43.230 --> 00:04:47.460
+that's basically the field
+corresponding to a single body,
+
+00:04:47.460 --> 00:04:50.220
+then it will have some
+potential field around it,
+
+00:04:50.220 --> 00:04:55.220
+which is described as V
+equals minus G M over r,
+
+00:04:56.070 --> 00:04:58.380
+where this is the mass of the sun.
+
+00:04:58.380 --> 00:05:00.000
+But to get the potential energy,
+
+00:05:00.000 --> 00:05:01.920
+we need to add in a second body.
+
+00:05:01.920 --> 00:05:04.350
+So let's say that's the Earth.
+
+00:05:04.350 --> 00:05:07.350
+The potential energy, let's call it U,
+
+00:05:07.350 --> 00:05:09.420
+is basically just the potential
+
+00:05:09.420 --> 00:05:11.010
+times the mass of the second body.
+
+00:05:11.010 --> 00:05:14.400
+So they're very similar, but
+they're slightly different.
+
+00:05:14.400 --> 00:05:16.860
+And the kinetic energy
+of the Earth is simple.
+
+00:05:16.860 --> 00:05:20.220
+That's of course 1/2 mv squared.
+
+00:05:20.220 --> 00:05:23.160
+So now we have everything we
+need to try this new method.
+
+00:05:23.160 --> 00:05:26.130
+In fact, we made a whole
+video on this over a year ago,
+
+00:05:26.130 --> 00:05:27.930
+but for now, all we need to know is that
+
+00:05:27.930 --> 00:05:30.240
+we can write down the kinetic
+minus potential energy
+
+00:05:30.240 --> 00:05:32.640
+to find what's known as the Lagrangian.
+
+00:05:32.640 --> 00:05:33.710
+Then you sub that in
+
+00:05:33.710 --> 00:05:35.970
+to the so-called Euler-Lagrange Equation,
+
+00:05:35.970 --> 00:05:38.310
+and out comes your solution.
+
+00:05:38.310 --> 00:05:41.430
+For example, predicting the
+motion of a double pendulum
+
+00:05:41.430 --> 00:05:45.180
+by using this standard forces
+approach is infamously hard.
+
+00:05:45.180 --> 00:05:47.370
+- Because as one pendulum is swinging,
+
+00:05:47.370 --> 00:05:48.930
+it provides the attachment point
+
+00:05:48.930 --> 00:05:50.550
+for the pendulum hanging below it.
+
+00:05:50.550 --> 00:05:51.540
+And so that pendulum is
+
+00:05:51.540 --> 00:05:54.390
+in this moving reference
+frame as it's swinging.
+
+00:05:54.390 --> 00:05:56.790
+- [Casper] But if you pluck the
+kinetic and potential energy
+
+00:05:56.790 --> 00:05:58.920
+into the Euler-Lagrange Equation,
+
+00:05:58.920 --> 00:06:02.160
+then you can quickly get to a
+solution at least numerically.
+
+00:06:02.160 --> 00:06:05.160
+That's actually how we
+made this simulation.
+
+00:06:05.160 --> 00:06:06.240
+- I remember thinking,
+
+00:06:06.240 --> 00:06:08.880
+man, force is like hard
+to get the right answer.
+
+00:06:08.880 --> 00:06:10.290
+You can do it if you're good,
+
+00:06:10.290 --> 00:06:12.630
+and people who are good
+at mechanics can do it.
+
+00:06:12.630 --> 00:06:14.550
+But with the Lagrangian approach,
+
+00:06:14.550 --> 00:06:15.990
+you could just write down the energy,
+
+00:06:15.990 --> 00:06:17.760
+which is a scalar not a vector,
+
+00:06:17.760 --> 00:06:19.887
+plug it into the Euler-Lagrange Equation,
+
+00:06:19.887 --> 00:06:21.840
+and you get the right equation to motion
+
+00:06:21.840 --> 00:06:23.850
+and you don't have to be a good physicist.
+
+00:06:23.850 --> 00:06:25.680
+- But for all its usefulness,
+
+00:06:25.680 --> 00:06:27.330
+the potential wasn't enough
+
+00:06:27.330 --> 00:06:29.670
+to help Lagrange solve
+the three-body problem.
+
+00:06:29.670 --> 00:06:34.140
+In 1887, mathematician
+Heinrich Bruns finally proved
+
+00:06:34.140 --> 00:06:37.830
+that the three-body problem is unsolvable.
+
+00:06:37.830 --> 00:06:39.780
+There are simply too many unknowns
+
+00:06:39.780 --> 00:06:42.390
+and no way to simplify the
+problem to reduce them.
+
+00:06:42.390 --> 00:06:44.370
+So the best we've got
+are computer simulations,
+
+00:06:44.370 --> 00:06:46.410
+which compute the potentials
+from moment to moment,
+
+00:06:46.410 --> 00:06:49.983
+and use that to predict how
+the system will evolve in time.
+
+00:06:51.240 --> 00:06:53.640
+- And so that's where we come to realize
+
+00:06:53.640 --> 00:06:55.560
+that the three-body problem is beautiful
+
+00:06:55.560 --> 00:06:57.090
+for what it's taught us.
+
+00:06:57.090 --> 00:06:59.010
+Even though we now recognize
+
+00:06:59.010 --> 00:07:01.200
+that we can't actually
+solve for this exact problem
+
+00:07:01.200 --> 00:07:03.030
+as many folks had hoped to do.
+
+00:07:03.030 --> 00:07:03.930
+And in doing that,
+
+00:07:03.930 --> 00:07:05.820
+they merely gave us the machinery of
+
+00:07:05.820 --> 00:07:07.050
+modern mathematical physics.
+
+00:07:07.050 --> 00:07:09.420
+So I'm pretty happy they tried.
+
+00:07:09.420 --> 00:07:13.080
+- The potential helped simplify
+a wide array of problems.
+
+00:07:13.080 --> 00:07:14.090
+For many physicists,
+
+00:07:14.090 --> 00:07:17.310
+it even replaced forces
+as their primary tool.
+
+00:07:17.310 --> 00:07:19.980
+It became so useful that
+people started to wonder
+
+00:07:19.980 --> 00:07:21.870
+if other forces in nature might have
+
+00:07:21.870 --> 00:07:23.520
+a corresponding potential,
+
+00:07:23.520 --> 00:07:26.190
+starting with the electric force.
+
+00:07:26.190 --> 00:07:28.800
+- If you look at the formula
+for the electric force,
+
+00:07:28.800 --> 00:07:32.490
+you notice that it's remarkably
+similar to that for gravity,
+
+00:07:32.490 --> 00:07:35.220
+just with masses and charges swapped.
+
+00:07:35.220 --> 00:07:37.727
+In the 1810s, Simeon Denis Poisson,
+
+00:07:37.727 --> 00:07:41.250
+one of Lagrange's students
+also noticed the similarity.
+
+00:07:41.250 --> 00:07:43.260
+And he realized that you can define
+
+00:07:43.260 --> 00:07:46.590
+an electric potential phi
+in a very similar way.
+
+00:07:46.590 --> 00:07:49.230
+But there is one important difference.
+
+00:07:49.230 --> 00:07:52.020
+And that is while two
+masses can only attract,
+
+00:07:52.020 --> 00:07:55.290
+two charges can attract or repel.
+
+00:07:55.290 --> 00:07:58.440
+So now, with the potential
+you don't only get pits,
+
+00:07:58.440 --> 00:08:01.080
+you also get hills.
+
+00:08:01.080 --> 00:08:04.440
+But one force was much trickier
+to find the potential for,
+
+00:08:04.440 --> 00:08:06.360
+and that was the magnetic force.
+
+00:08:06.360 --> 00:08:07.920
+And that's because magnetism is
+
+00:08:07.920 --> 00:08:09.750
+a fundamentally different beast
+
+00:08:09.750 --> 00:08:12.600
+from the gravitational and electric force.
+
+00:08:12.600 --> 00:08:13.920
+Take a bar magnet,
+
+00:08:13.920 --> 00:08:16.140
+we can draw the magnetic
+field it produces.
+
+00:08:16.140 --> 00:08:17.670
+It looks something like this.
+
+00:08:17.670 --> 00:08:18.930
+Now at first glance,
+
+00:08:18.930 --> 00:08:21.720
+this looks very similar
+to the electric scenario
+
+00:08:21.720 --> 00:08:24.300
+where we have a positive
+and negative charge,
+
+00:08:24.300 --> 00:08:26.430
+but this picture doesn't
+look at what's going on
+
+00:08:26.430 --> 00:08:27.450
+inside the magnet.
+
+00:08:27.450 --> 00:08:29.490
+So if we reveal what's inside
+
+00:08:29.490 --> 00:08:31.740
+and you see that these
+lines actually continue,
+
+00:08:31.740 --> 00:08:34.110
+but now they point from south to north.
+
+00:08:34.110 --> 00:08:36.450
+So magnetic field lines
+are actually loops,
+
+00:08:36.450 --> 00:08:39.090
+they don't have an origin or endpoint.
+
+00:08:39.090 --> 00:08:41.250
+And that fundamentally changes things.
+
+00:08:41.250 --> 00:08:43.230
+So physicists needed a new way
+
+00:08:43.230 --> 00:08:45.420
+to describe the magnetic potential.
+
+00:08:45.420 --> 00:08:47.550
+- [Derek] The breakthrough
+came in the 1840s
+
+00:08:47.550 --> 00:08:50.400
+from an undergraduate student
+named William Thomson.
+
+00:08:50.400 --> 00:08:52.920
+- His day job as an
+undergraduate was to learn
+
+00:08:52.920 --> 00:08:54.390
+as much fancy calculus as possible.
+
+00:08:54.390 --> 00:08:56.700
+And then when he learned
+that he invented more.
+
+00:08:56.700 --> 00:08:58.410
+- Thomson found that the
+mathematics of his day
+
+00:08:58.410 --> 00:09:00.450
+was unable to describe the relationship
+
+00:09:00.450 --> 00:09:03.570
+between a magnetic field and
+its associated potential.
+
+00:09:03.570 --> 00:09:07.890
+So he came up with an entirely
+new function, the curl.
+
+00:09:07.890 --> 00:09:09.060
+To see how this works,
+
+00:09:09.060 --> 00:09:11.070
+imagine the arrows of
+this vector field are like
+
+00:09:11.070 --> 00:09:12.390
+currents in a liquid.
+
+00:09:12.390 --> 00:09:14.430
+If we were to place a
+paddle wheel right here,
+
+00:09:14.430 --> 00:09:17.460
+it would start to rotate
+rapidly counterclockwise.
+
+00:09:17.460 --> 00:09:20.970
+As Thomson defined it, this
+spot has high positive curl.
+
+00:09:20.970 --> 00:09:21.840
+At this spot,
+
+00:09:21.840 --> 00:09:24.480
+it would rotate clockwise
+but not as rapidly,
+
+00:09:24.480 --> 00:09:26.760
+so it has lower negative curl.
+
+00:09:26.760 --> 00:09:27.593
+And here,
+
+00:09:27.593 --> 00:09:30.210
+the current pushes on it
+equally in both directions,
+
+00:09:30.210 --> 00:09:32.040
+so it wouldn't rotate at all.
+
+00:09:32.040 --> 00:09:34.350
+This spot has zero curl.
+
+00:09:34.350 --> 00:09:36.990
+But Thomson realized that
+the magnetic vector field B
+
+00:09:36.990 --> 00:09:39.750
+could be defined as the curl
+of some other vector field,
+
+00:09:39.750 --> 00:09:42.810
+the magnetic vector potential A.
+
+00:09:42.810 --> 00:09:44.610
+Now even though they're
+both vector fields,
+
+00:09:44.610 --> 00:09:47.520
+it turns out that A is often
+much easier to work with
+
+00:09:47.520 --> 00:09:49.590
+than the magnetic field itself,
+
+00:09:49.590 --> 00:09:52.740
+much like the other potentials V and phi,
+
+00:09:52.740 --> 00:09:54.510
+- Thomson was showing there was a kind of
+
+00:09:54.510 --> 00:09:57.480
+underlying mathematical
+structure one could use
+
+00:09:57.480 --> 00:09:59.910
+that would streamline the calculations.
+
+00:09:59.910 --> 00:10:02.670
+But even Thomson thought
+this was a kind of device,
+
+00:10:02.670 --> 00:10:03.780
+a helpful device,
+
+00:10:03.780 --> 00:10:08.100
+and not a substitute for
+like the real physics.
+
+00:10:08.100 --> 00:10:08.933
+- [Derek] Decades later,
+
+00:10:08.933 --> 00:10:10.710
+Thomson was elevated to the House of Lords
+
+00:10:10.710 --> 00:10:12.120
+for his contributions to science
+
+00:10:12.120 --> 00:10:15.270
+where he received a
+new title, Lord Kelvin.
+
+00:10:15.270 --> 00:10:16.980
+With Kelvin's latest edition,
+
+00:10:16.980 --> 00:10:18.960
+there were now three fundamental equations
+
+00:10:18.960 --> 00:10:22.110
+relating the potentials to
+their respective fields.
+
+00:10:22.110 --> 00:10:23.700
+- Thanks to each of these,
+
+00:10:23.700 --> 00:10:26.253
+you could now solve problems much easier.
+
+00:10:27.090 --> 00:10:28.410
+And so ever since,
+
+00:10:28.410 --> 00:10:30.810
+professional physicists
+often use potentials
+
+00:10:30.810 --> 00:10:32.910
+instead of forces or fields
+
+00:10:32.910 --> 00:10:34.980
+to solve the problems they're working on.
+
+00:10:34.980 --> 00:10:36.240
+Potentials even show up
+
+00:10:36.240 --> 00:10:39.930
+in some of our best physical
+theories of the universe.
+
+00:10:39.930 --> 00:10:42.030
+But that raises an important question.
+
+00:10:42.030 --> 00:10:44.430
+If potentials pop up everywhere,
+
+00:10:44.430 --> 00:10:47.340
+then do they actually
+represent anything physical,
+
+00:10:47.340 --> 00:10:50.670
+that is, can they have a
+direct influence on reality?
+
+00:10:50.670 --> 00:10:54.870
+Well, to most physicists, the
+answer was a resounding no.
+
+00:10:54.870 --> 00:10:57.690
+Take the gravitational
+potential of a single star
+
+00:10:57.690 --> 00:10:58.650
+for example,
+
+00:10:58.650 --> 00:11:01.740
+well, we could just add 10 to
+each value of the potential,
+
+00:11:01.740 --> 00:11:04.110
+and this would shift
+the overall landscape.
+
+00:11:04.110 --> 00:11:07.110
+But the change in landscape
+from one point to the next
+
+00:11:07.110 --> 00:11:09.030
+remains the exact same.
+
+00:11:09.030 --> 00:11:12.240
+So the field is the same
+as the one we had before
+
+00:11:12.240 --> 00:11:15.120
+and the force an object
+would experience at any point
+
+00:11:15.120 --> 00:11:17.130
+would remain unchanged.
+
+00:11:17.130 --> 00:11:19.320
+In fact, we can add any constant,
+
+00:11:19.320 --> 00:11:23.970
+10, a hundred, a million,
+and the field doesn't change.
+
+00:11:23.970 --> 00:11:27.210
+And so the forces an object
+would experience going around it
+
+00:11:27.210 --> 00:11:28.890
+also don't change.
+
+00:11:28.890 --> 00:11:30.960
+There are an infinite number of ways
+
+00:11:30.960 --> 00:11:33.090
+we could write the gravitational potential
+
+00:11:33.090 --> 00:11:35.040
+for any gravitational field
+
+00:11:35.040 --> 00:11:38.490
+and get the system to
+evolve in the same way.
+
+00:11:38.490 --> 00:11:41.520
+And the same is true for
+electricity and magnetism.
+
+00:11:41.520 --> 00:11:45.060
+The value of the field and
+thus the force is fixed,
+
+00:11:45.060 --> 00:11:47.610
+but the value of the
+potential is arbitrary.
+
+00:11:47.610 --> 00:11:50.220
+So from this, most
+physicists concluded that
+
+00:11:50.220 --> 00:11:53.190
+potentials can't possibly have
+any physical significance.
+
+00:11:53.190 --> 00:11:56.550
+It must just be a trick
+that makes the math easier.
+
+00:11:56.550 --> 00:11:59.400
+But most physicists might be wrong.
+
+00:11:59.400 --> 00:12:03.090
+- [Derek] In 1942, 23-year-old
+David Bohm was hard at work
+
+00:12:03.090 --> 00:12:04.890
+on his thesis in particle physics
+
+00:12:04.890 --> 00:12:07.950
+when one day he received
+an unexpected visit.
+
+00:12:07.950 --> 00:12:08.783
+- [David] Robert Oppenheimer,
+
+00:12:08.783 --> 00:12:11.160
+who was David Bohm's PhD advisor,
+
+00:12:11.160 --> 00:12:12.480
+wanted to bring him squarely onto
+
+00:12:12.480 --> 00:12:14.730
+the new Manhattan Project efforts.
+
+00:12:14.730 --> 00:12:16.890
+- [Derek] This was a
+life-changing opportunity.
+
+00:12:16.890 --> 00:12:18.540
+Bohm would be working side by side
+
+00:12:18.540 --> 00:12:20.880
+with some of the top minds in physics.
+
+00:12:20.880 --> 00:12:22.410
+But there was a problem.
+
+00:12:22.410 --> 00:12:25.080
+The project's military
+director General Leslie Groves
+
+00:12:25.080 --> 00:12:27.270
+had to approve Oppenheimer's recruits.
+
+00:12:27.270 --> 00:12:29.220
+And when he ran a
+background check on Bohm,
+
+00:12:29.220 --> 00:12:31.290
+he didn't like what he saw.
+
+00:12:31.290 --> 00:12:32.610
+- He briefly joined
+
+00:12:32.610 --> 00:12:34.650
+the American branch of the Communist Party
+
+00:12:34.650 --> 00:12:35.730
+when he was in California.
+
+00:12:35.730 --> 00:12:37.290
+By his own recollections,
+
+00:12:37.290 --> 00:12:38.880
+he quit pretty quickly
+'cause he got bored.
+
+00:12:38.880 --> 00:12:40.290
+He said, these people just
+sit around talking all day
+
+00:12:40.290 --> 00:12:41.400
+and don't do anything.
+
+00:12:41.400 --> 00:12:44.010
+- [Derek] Even so, Groves
+deemed Bohm a security risk
+
+00:12:44.010 --> 00:12:46.650
+and banned him from working
+on the Manhattan Project.
+
+00:12:46.650 --> 00:12:48.810
+But things got even worse.
+
+00:12:48.810 --> 00:12:50.070
+- Just as he was about to finish
+
+00:12:50.070 --> 00:12:51.630
+his dissertation in Berkeley,
+
+00:12:51.630 --> 00:12:53.700
+the topic was then classified.
+
+00:12:53.700 --> 00:12:55.440
+He did not have clearance,
+
+00:12:55.440 --> 00:12:57.270
+so he couldn't even
+work on or even write up
+
+00:12:57.270 --> 00:12:58.740
+his own dissertation.
+
+00:12:58.740 --> 00:13:02.100
+So Oppenheimer had to certify
+that Bohm had done good work.
+
+00:13:02.100 --> 00:13:04.140
+And in 1943 in wartime,
+
+00:13:04.140 --> 00:13:07.410
+that was sufficient for
+Bohm to actually get a PhD.
+
+00:13:07.410 --> 00:13:08.243
+- [Derek] After the war,
+
+00:13:08.243 --> 00:13:11.400
+Bohm became an assistant
+professor at Princeton University.
+
+00:13:11.400 --> 00:13:13.410
+But fear surrounding
+his communist sympathies
+
+00:13:13.410 --> 00:13:15.720
+followed him wherever he went.
+
+00:13:15.720 --> 00:13:17.460
+In 1949, he was brought before
+
+00:13:17.460 --> 00:13:20.760
+the House Un-American Activities
+Committee for questioning.
+
+00:13:20.760 --> 00:13:22.590
+While Bohm was under investigation,
+
+00:13:22.590 --> 00:13:24.870
+Princeton let his professorship lapse.
+
+00:13:24.870 --> 00:13:26.340
+And even after he was acquitted,
+
+00:13:26.340 --> 00:13:28.710
+the university refused to reinstate him.
+
+00:13:28.710 --> 00:13:32.940
+It seemed that Bohm was
+destined for obscurity.
+
+00:13:32.940 --> 00:13:35.940
+And so Oppenheimer gave
+him a firm recommendation,
+
+00:13:35.940 --> 00:13:38.580
+leave the country and
+start fresh somewhere else.
+
+00:13:38.580 --> 00:13:41.220
+Oppenheimer was no stranger
+to political persecution,
+
+00:13:41.220 --> 00:13:44.100
+and he didn't want Bohm
+to suffer the same fate.
+
+00:13:44.100 --> 00:13:46.170
+So Bohm took the advice.
+
+00:13:46.170 --> 00:13:49.680
+His journeys brought him
+to Brazil and then Israel.
+
+00:13:49.680 --> 00:13:50.513
+And though he was free
+
+00:13:50.513 --> 00:13:52.650
+from the political pressures
+he had felt in America,
+
+00:13:52.650 --> 00:13:54.960
+he still found himself an outcast.
+
+00:13:54.960 --> 00:13:56.550
+Many of Bohm's academic peers
+
+00:13:56.550 --> 00:13:59.220
+were put off by his more unorthodox ideas,
+
+00:13:59.220 --> 00:14:01.860
+including his radical
+interpretation of quantum mechanics
+
+00:14:01.860 --> 00:14:04.113
+and his new theory of human consciousness.
+
+00:14:05.100 --> 00:14:06.180
+But there was one student
+
+00:14:06.180 --> 00:14:08.580
+who was enthralled by Bohm's approach,
+
+00:14:08.580 --> 00:14:11.010
+and that was Yakir Aharonov.
+
+00:14:11.010 --> 00:14:13.086
+- He was, first of all,
+
+00:14:13.086 --> 00:14:14.607
+extremely, extremely bright,
+
+00:14:14.607 --> 00:14:19.050
+and also had a very nice personality.
+
+00:14:19.050 --> 00:14:23.460
+So it was beautiful to interact with him.
+
+00:14:23.460 --> 00:14:25.590
+- When Bohm relocated once more,
+
+00:14:25.590 --> 00:14:28.440
+this time moving to the
+University of Bristol in England,
+
+00:14:28.440 --> 00:14:30.510
+Aharonov chose to come with him.
+
+00:14:30.510 --> 00:14:32.508
+And it was there in Bristol in the 1950s
+
+00:14:32.508 --> 00:14:37.050
+that Aharonov and Bohm
+stumbled upon something huge.
+
+00:14:37.050 --> 00:14:40.590
+- For a long time, I was
+thinking more and more
+
+00:14:40.590 --> 00:14:44.160
+deeply about the interpretation
+of quantum mechanics.
+
+00:14:44.160 --> 00:14:48.450
+It wasn't to solve any
+problem, it was just curiosity.
+
+00:14:48.450 --> 00:14:50.040
+- According to quantum mechanics,
+
+00:14:50.040 --> 00:14:53.400
+at the smallest scale,
+particles behave like waves.
+
+00:14:53.400 --> 00:14:57.030
+And this behavior is governed
+by the Schrodinger equation.
+
+00:14:57.030 --> 00:14:59.280
+The solution to this equation is called
+
+00:14:59.280 --> 00:15:01.020
+the wave function psi.
+
+00:15:01.020 --> 00:15:02.940
+If you take its modulus squared,
+
+00:15:02.940 --> 00:15:06.150
+you get the probability
+density of finding a particle
+
+00:15:06.150 --> 00:15:08.820
+at a given point, at a given time.
+
+00:15:08.820 --> 00:15:10.620
+The left side of this equation
+
+00:15:10.620 --> 00:15:14.490
+tells you how the wave function
+changes over time and space.
+
+00:15:14.490 --> 00:15:15.990
+And the right side tells you
+
+00:15:15.990 --> 00:15:18.240
+that this change depends on H,
+
+00:15:18.240 --> 00:15:19.740
+what is known as the Hamiltonian.
+
+00:15:19.740 --> 00:15:22.770
+It's basically just the
+total energy of the system.
+
+00:15:22.770 --> 00:15:24.060
+In the case where we have both
+
+00:15:24.060 --> 00:15:25.950
+an electric and magnetic potential,
+
+00:15:25.950 --> 00:15:27.600
+the solution to the Schrodinger equation
+
+00:15:27.600 --> 00:15:29.160
+looks something like this.
+
+00:15:29.160 --> 00:15:31.230
+Where this is just a constant.
+
+00:15:31.230 --> 00:15:34.050
+And this term describes the complex phase.
+
+00:15:34.050 --> 00:15:35.220
+It looks complicated,
+
+00:15:35.220 --> 00:15:37.680
+but it's actually quite
+easy to get a feel for it.
+
+00:15:37.680 --> 00:15:39.780
+So let's plot it in two dimensions
+
+00:15:39.780 --> 00:15:42.300
+for an electron moving to the right.
+
+00:15:42.300 --> 00:15:45.450
+The different colors here
+represent the different phases.
+
+00:15:45.450 --> 00:15:49.440
+And you can see how the phase
+evolves over time and space.
+
+00:15:49.440 --> 00:15:52.920
+Thank you to Richard Behiel
+for inspiring this approach.
+
+00:15:52.920 --> 00:15:55.680
+Now, if you look closely
+at the original phase term,
+
+00:15:55.680 --> 00:15:57.660
+you see A and phi,
+
+00:15:57.660 --> 00:16:00.120
+the magnetic and electric potentials.
+
+00:16:00.120 --> 00:16:03.270
+So watch what happens if we
+add a magnetic vector potential
+
+00:16:03.270 --> 00:16:04.980
+that points in the same direction
+
+00:16:04.980 --> 00:16:06.900
+as the electron is traveling.
+
+00:16:06.900 --> 00:16:09.030
+You can see that the wave stretches out.
+
+00:16:09.030 --> 00:16:12.090
+So now the phase changes
+more slowly over space
+
+00:16:12.090 --> 00:16:13.470
+than it did before.
+
+00:16:13.470 --> 00:16:15.480
+And if the potential points the other way,
+
+00:16:15.480 --> 00:16:17.610
+then now the wave gets more compressed
+
+00:16:17.610 --> 00:16:20.700
+and its phase changes faster over space.
+
+00:16:20.700 --> 00:16:22.170
+And a similar thing would happen
+
+00:16:22.170 --> 00:16:25.020
+if you change the electric potential phi.
+
+00:16:25.020 --> 00:16:26.040
+Now, this by itself,
+
+00:16:26.040 --> 00:16:28.200
+I think wasn't shocking
+to most physicists.
+
+00:16:28.200 --> 00:16:30.450
+Just as you would always
+use the potentials
+
+00:16:30.450 --> 00:16:31.500
+to make the math easier,
+
+00:16:31.500 --> 00:16:33.960
+that's also why you use it
+in the Schrodinger equation.
+
+00:16:33.960 --> 00:16:36.240
+But really what's responsible for these,
+
+00:16:36.240 --> 00:16:39.210
+you know, even phase changes
+were still the fields.
+
+00:16:39.210 --> 00:16:41.670
+But you spoke to Aharonov.
+- Yeah.
+
+00:16:41.670 --> 00:16:43.290
+- And that wasn't his take.
+
+00:16:43.290 --> 00:16:44.160
+- No.
+
+00:16:44.160 --> 00:16:46.560
+If you look at the Schrodinger equation,
+
+00:16:46.560 --> 00:16:48.750
+you can't just replace the potential phi
+
+00:16:48.750 --> 00:16:50.310
+with the electric field E.
+
+00:16:50.310 --> 00:16:51.360
+- Why not?
+
+00:16:51.360 --> 00:16:52.710
+- 'Cause you're losing information.
+
+00:16:52.710 --> 00:16:54.150
+- Okay.
+- Because remember,
+
+00:16:54.150 --> 00:16:57.780
+you can define any number of potentials
+
+00:16:57.780 --> 00:16:59.730
+for a specific electric field
+
+00:16:59.730 --> 00:17:01.890
+because you can pick an arbitrary height,
+
+00:17:01.890 --> 00:17:03.540
+but that information is lost
+
+00:17:03.540 --> 00:17:06.570
+when you go and swap it
+out for the electric field.
+
+00:17:06.570 --> 00:17:07.403
+There's another way
+
+00:17:07.403 --> 00:17:08.236
+to think about it.
+- Okay, okay.
+
+00:17:08.236 --> 00:17:09.069
+It's getting real.
+
+00:17:09.069 --> 00:17:12.180
+- So if you have an expression
+like 5x squared plus 5,
+
+00:17:12.180 --> 00:17:13.770
+you think you could just write this as
+
+00:17:13.770 --> 00:17:16.710
+the integral of 10x dx, right?
+
+00:17:16.710 --> 00:17:20.550
+Because the integral is 5x squared plus.
+
+00:17:20.550 --> 00:17:22.050
+- C.
+- C.
+
+00:17:22.050 --> 00:17:23.400
+- Right.
+- C is a constant.
+
+00:17:23.400 --> 00:17:26.340
+So it includes 5, but it also
+includes any other number.
+
+00:17:26.340 --> 00:17:30.570
+But importantly, C is not 5,
+
+00:17:30.570 --> 00:17:32.010
+or at least not in every case.
+
+00:17:32.010 --> 00:17:33.720
+So you lose this specificity
+
+00:17:33.720 --> 00:17:36.300
+when you grow from a potential
+to an electric field.
+
+00:17:36.300 --> 00:17:38.970
+And Aharonov wasn't comfortable with that.
+
+00:17:38.970 --> 00:17:42.300
+So he thought, what if
+every quantum system
+
+00:17:42.300 --> 00:17:44.130
+was actually influenced by the potential
+
+00:17:44.130 --> 00:17:45.870
+and not by the field.
+- Right.
+
+00:17:45.870 --> 00:17:47.460
+- So it's the potential that shows up
+
+00:17:47.460 --> 00:17:48.510
+in the Schrodinger equation.
+
+00:17:48.510 --> 00:17:50.850
+So it is what influences wave functions.
+
+00:17:50.850 --> 00:17:54.360
+He had to find a way to prove
+that what we're observing is
+
+00:17:54.360 --> 00:17:57.780
+always because of a potential
+and not because of the field.
+
+00:17:57.780 --> 00:17:59.220
+- How do you do that?
+
+00:17:59.220 --> 00:18:00.690
+- Complicated.
+
+00:18:00.690 --> 00:18:03.060
+See, Aharonov had to design an experiment
+
+00:18:03.060 --> 00:18:05.250
+that would send a
+particle through a region
+
+00:18:05.250 --> 00:18:08.280
+where there's no electric
+or magnetic field,
+
+00:18:08.280 --> 00:18:10.200
+but there is a potential.
+
+00:18:10.200 --> 00:18:11.400
+In such a setup,
+
+00:18:11.400 --> 00:18:13.410
+if the phase of the
+particle's wave function
+
+00:18:13.410 --> 00:18:16.290
+started changing slower or faster,
+
+00:18:16.290 --> 00:18:19.860
+that had to be the direct
+result of the potential itself
+
+00:18:19.860 --> 00:18:21.453
+because there are no fields.
+
+00:18:22.680 --> 00:18:24.840
+- But that's where you run into a problem
+
+00:18:24.840 --> 00:18:27.210
+because there's no way to directly measure
+
+00:18:27.210 --> 00:18:29.340
+the phase of a particle's wave function.
+
+00:18:29.340 --> 00:18:31.320
+So how do you devise an experiment
+
+00:18:31.320 --> 00:18:33.930
+that can yield a measurable result?
+
+00:18:33.930 --> 00:18:36.915
+Well, Aharonov enlisted the
+help of his mentor Bohm,
+
+00:18:36.915 --> 00:18:38.250
+and together they came up
+
+00:18:38.250 --> 00:18:41.100
+with the following theoretical experiment.
+
+00:18:41.100 --> 00:18:44.460
+It starts with a beam of
+electrons, which is split into two.
+
+00:18:44.460 --> 00:18:45.840
+In the middle of these two beams
+
+00:18:45.840 --> 00:18:48.840
+is a tightly coiled wire
+known as a solenoid.
+
+00:18:48.840 --> 00:18:51.000
+Now, solenoids have an
+interesting property.
+
+00:18:51.000 --> 00:18:52.590
+When you run a current through one,
+
+00:18:52.590 --> 00:18:55.290
+it produces a strong magnetic
+field inside the coil
+
+00:18:55.290 --> 00:18:57.750
+and a very weak field outside the coil.
+
+00:18:57.750 --> 00:18:58.740
+The longer the solenoid,
+
+00:18:58.740 --> 00:19:00.960
+the weaker the field in
+the surrounding space.
+
+00:19:00.960 --> 00:19:01.980
+For simplicity,
+
+00:19:01.980 --> 00:19:03.570
+Aharonov and Bohm imagined a setup
+
+00:19:03.570 --> 00:19:06.420
+with an ideal, infinitely long solenoid,
+
+00:19:06.420 --> 00:19:08.250
+one where the magnetic
+field outside the coil
+
+00:19:08.250 --> 00:19:10.080
+is exactly zero.
+
+00:19:10.080 --> 00:19:12.180
+After traveling on opposite
+sides of the solenoid,
+
+00:19:12.180 --> 00:19:14.880
+the electron beams are redirected
+back towards each other
+
+00:19:14.880 --> 00:19:16.140
+by the researchers.
+
+00:19:16.140 --> 00:19:19.350
+And here at this point, they intersect.
+
+00:19:19.350 --> 00:19:21.450
+Now since electrons behave as waves,
+
+00:19:21.450 --> 00:19:23.760
+the waves from the
+intersecting beams overlap
+
+00:19:23.760 --> 00:19:25.740
+and produce an interference pattern,
+
+00:19:25.740 --> 00:19:28.050
+bright fringes with gaps in between them.
+
+00:19:28.050 --> 00:19:29.700
+The exact pattern depends on
+
+00:19:29.700 --> 00:19:31.680
+the phase of each of these waves.
+
+00:19:31.680 --> 00:19:33.060
+When the solenoid is off,
+
+00:19:33.060 --> 00:19:34.220
+there is no magnetic field
+
+00:19:34.220 --> 00:19:36.480
+in the region the electrons
+are traveling through,
+
+00:19:36.480 --> 00:19:38.640
+and there is no magnetic potential.
+
+00:19:38.640 --> 00:19:40.560
+The phase of the electrons changes
+
+00:19:40.560 --> 00:19:42.300
+in the same way across both beams,
+
+00:19:42.300 --> 00:19:45.660
+regardless of whether they pass
+above or below the solenoid.
+
+00:19:45.660 --> 00:19:49.350
+And so you get an interference
+pattern that looks like this.
+
+00:19:49.350 --> 00:19:51.300
+But when the solenoid is turned on,
+
+00:19:51.300 --> 00:19:53.970
+well, there is still no magnetic field
+
+00:19:53.970 --> 00:19:56.430
+because it's confined
+entirely within the coil,
+
+00:19:56.430 --> 00:19:59.250
+but there is a magnetic potential.
+
+00:19:59.250 --> 00:20:01.170
+That may sound strange, but remember,
+
+00:20:01.170 --> 00:20:04.710
+the magnetic field is the curl
+of the magnetic potential.
+
+00:20:04.710 --> 00:20:07.680
+The curl of the potential
+can be zero in some region,
+
+00:20:07.680 --> 00:20:10.380
+even when the potential itself is not.
+
+00:20:10.380 --> 00:20:12.543
+And that's exactly what's happening here.
+
+00:20:13.440 --> 00:20:16.380
+Now take a closer look
+at the vector potential.
+
+00:20:16.380 --> 00:20:18.810
+In the space the upper
+beam passes through,
+
+00:20:18.810 --> 00:20:21.840
+the potential points in the
+opposite direction as the beam.
+
+00:20:21.840 --> 00:20:24.240
+So here the phase changes faster.
+
+00:20:24.240 --> 00:20:25.350
+But below the solenoid,
+
+00:20:25.350 --> 00:20:27.450
+it points in the same
+direction as the beam.
+
+00:20:27.450 --> 00:20:29.370
+So the phase changes slower.
+
+00:20:29.370 --> 00:20:31.920
+If the phase truly depends
+on the potential alone
+
+00:20:31.920 --> 00:20:33.120
+and not the field,
+
+00:20:33.120 --> 00:20:36.480
+then the phases of the two
+beams should evolve differently.
+
+00:20:36.480 --> 00:20:39.390
+So as a result, the interference
+pattern should shift
+
+00:20:39.390 --> 00:20:42.990
+when the solenoid is on
+versus when it's off.
+
+00:20:42.990 --> 00:20:45.660
+- The magnetic field could be just zero,
+
+00:20:45.660 --> 00:20:50.040
+and yet the presence of
+some vector potential
+
+00:20:50.040 --> 00:20:52.530
+could actually lead to observable effects.
+
+00:20:52.530 --> 00:20:54.570
+That wasn't supposed to happen, right?
+
+00:20:54.570 --> 00:20:57.390
+- What I love about this story
+is that it reminds me that
+
+00:20:57.390 --> 00:21:00.570
+individual people can
+challenge entire paradigms.
+
+00:21:00.570 --> 00:21:02.100
+For nearly 200 years,
+
+00:21:02.100 --> 00:21:04.410
+many of the smartest minds in history
+
+00:21:04.410 --> 00:21:05.910
+all believed that potentials
+
+00:21:05.910 --> 00:21:08.010
+were nothing more than mathematical tools.
+
+00:21:08.010 --> 00:21:10.920
+But then two outsider
+physicists came along
+
+00:21:10.920 --> 00:21:13.380
+and defied that interpretation.
+
+00:21:13.380 --> 00:21:15.090
+Confident in their approach,
+
+00:21:15.090 --> 00:21:18.450
+they took on the entire
+scientific establishment.
+
+00:21:18.450 --> 00:21:21.360
+That same belief in the
+power of the individual is
+
+00:21:21.360 --> 00:21:24.570
+what motivated me to
+partner with Planet Wild.
+
+00:21:24.570 --> 00:21:26.100
+Many of us can feel helpless
+
+00:21:26.100 --> 00:21:29.520
+when we look at the huge
+problems facing the Earth today.
+
+00:21:29.520 --> 00:21:31.740
+Deforestation, plastic pollution,
+
+00:21:31.740 --> 00:21:34.740
+and the extinction of entire species.
+
+00:21:34.740 --> 00:21:37.320
+The easy solution is just to wait around
+
+00:21:37.320 --> 00:21:40.050
+and hope someone else will
+do something about it.
+
+00:21:40.050 --> 00:21:42.060
+Planet Wild gets boots on the ground
+
+00:21:42.060 --> 00:21:43.920
+to actually protect our planet,
+
+00:21:43.920 --> 00:21:46.590
+and they make it easy for
+anyone to join the cause,
+
+00:21:46.590 --> 00:21:49.590
+which is one of the
+reasons I became a member.
+
+00:21:49.590 --> 00:21:51.540
+Another reason is that every month
+
+00:21:51.540 --> 00:21:53.820
+we as a community fund new projects
+
+00:21:53.820 --> 00:21:56.250
+to clean up oceans, rewild forests,
+
+00:21:56.250 --> 00:21:59.190
+protect endangered species
+and raise awareness.
+
+00:21:59.190 --> 00:22:03.030
+You can think of Planet Wild
+as crowdfunding for nature.
+
+00:22:03.030 --> 00:22:04.020
+My favorite part,
+
+00:22:04.020 --> 00:22:06.120
+I get to see the impact
+of my contributions
+
+00:22:06.120 --> 00:22:07.950
+through outstanding monthly videos,
+
+00:22:07.950 --> 00:22:10.110
+which are published right here on YouTube.
+
+00:22:10.110 --> 00:22:11.520
+Take this for instance.
+
+00:22:11.520 --> 00:22:14.130
+This is a Planet Wild mission in Mumbai.
+
+00:22:14.130 --> 00:22:17.430
+It's a scalable technology that
+stops plastic at the source,
+
+00:22:17.430 --> 00:22:21.120
+preventing 10 tons from
+reaching the ocean every month.
+
+00:22:21.120 --> 00:22:24.450
+Planet Wild invested
+over $100,000 in this,
+
+00:22:24.450 --> 00:22:27.960
+and that money didn't come from
+governments or corporations,
+
+00:22:27.960 --> 00:22:31.590
+it came from ordinary
+people like you and me.
+
+00:22:31.590 --> 00:22:34.320
+You can sign up for whatever
+amount feels right for you
+
+00:22:34.320 --> 00:22:36.300
+and cancel any time.
+
+00:22:36.300 --> 00:22:40.620
+The first 150 people to sign
+up using my code VERITASIUM1
+
+00:22:40.620 --> 00:22:43.740
+will get their first month paid for by me.
+
+00:22:43.740 --> 00:22:47.430
+Just scan this QR code or click
+the link in the description.
+
+00:22:47.430 --> 00:22:50.040
+If you're interested in the
+science behind their projects,
+
+00:22:50.040 --> 00:22:52.020
+then go check out their YouTube channel.
+
+00:22:52.020 --> 00:22:54.810
+I'm leaving the link to
+the plastic cleanup mission
+
+00:22:54.810 --> 00:22:56.340
+in the description.
+
+00:22:56.340 --> 00:22:59.133
+And now back to the
+mystery of the potential.
+
+00:23:00.306 --> 00:23:03.570
+Aharonov and Bohm published
+their findings in 1959
+
+00:23:03.570 --> 00:23:06.120
+and the reception was mixed.
+
+00:23:06.120 --> 00:23:07.740
+- Certainly in the beginning,
+
+00:23:07.740 --> 00:23:10.530
+many people thought that it can't be true.
+
+00:23:10.530 --> 00:23:12.540
+So there were many people
+
+00:23:12.540 --> 00:23:16.140
+that tried to write articles against it.
+
+00:23:16.140 --> 00:23:17.220
+- Even Niels Bohr,
+
+00:23:17.220 --> 00:23:19.080
+one of the founding fathers
+of quantum mechanics,
+
+00:23:19.080 --> 00:23:20.730
+found it impossible to accept
+
+00:23:20.730 --> 00:23:22.890
+that a particle could be
+influenced by a potential
+
+00:23:22.890 --> 00:23:24.780
+in the absence of any force.
+
+00:23:24.780 --> 00:23:27.900
+But some physicists
+supported Aharonov and Bohm.
+
+00:23:27.900 --> 00:23:28.927
+Richard Feynman wrote,
+
+00:23:28.927 --> 00:23:30.750
+"The fact that the
+vector potential appears
+
+00:23:30.750 --> 00:23:32.400
+in the wave equation of quantum mechanics
+
+00:23:32.400 --> 00:23:34.200
+was obvious from the day it was written.
+
+00:23:34.200 --> 00:23:35.640
+It seems strange in retrospect that
+
+00:23:35.640 --> 00:23:38.450
+no one thought of discussing
+this experiment until 1959,
+
+00:23:38.450 --> 00:23:40.800
+when Bohm and Aharonov first suggested it
+
+00:23:40.800 --> 00:23:43.620
+and made the whole
+question crystal clear."
+
+00:23:43.620 --> 00:23:46.050
+Feynman included himself that statement.
+
+00:23:46.050 --> 00:23:49.410
+He later wondered why he had
+never noticed the effect.
+
+00:23:49.410 --> 00:23:52.147
+Physicist Victor Weisskopf
+had a similar response.
+
+00:23:52.147 --> 00:23:54.720
+"The first reaction to this
+work is that it's wrong.
+
+00:23:54.720 --> 00:23:57.480
+The second is that it's obvious."
+
+00:23:57.480 --> 00:24:00.930
+Ultimately, there was only
+one way to settle the debate.
+
+00:24:00.930 --> 00:24:03.900
+Someone had to actually do the experiment.
+
+00:24:03.900 --> 00:24:07.080
+The first to try was a
+colleague of Aharonov and Bohm's
+
+00:24:07.080 --> 00:24:08.580
+at the University of Bristol,
+
+00:24:08.580 --> 00:24:10.440
+Robert Chambers.
+
+00:24:10.440 --> 00:24:12.060
+Chambers experiment largely followed
+
+00:24:12.060 --> 00:24:14.040
+the setup Aharonov and Bohm proposed
+
+00:24:14.040 --> 00:24:16.110
+with one notable exception.
+
+00:24:16.110 --> 00:24:18.690
+An ideal solenoid would
+have to be infinitely long,
+
+00:24:18.690 --> 00:24:20.430
+which is physically impossible.
+
+00:24:20.430 --> 00:24:24.030
+So instead, Chambers used a
+tiny needle-like piece of iron,
+
+00:24:24.030 --> 00:24:28.290
+about a millionth of a meter
+thick and 500 times as long.
+
+00:24:28.290 --> 00:24:30.660
+When this iron whisker was magnetized,
+
+00:24:30.660 --> 00:24:32.010
+it produced a magnetic field
+
+00:24:32.010 --> 00:24:33.750
+that was strong within the metal itself,
+
+00:24:33.750 --> 00:24:35.730
+but negligible outside of it,
+
+00:24:35.730 --> 00:24:37.290
+as well as a magnetic potential
+
+00:24:37.290 --> 00:24:39.510
+in the surrounding region of space.
+
+00:24:39.510 --> 00:24:41.490
+To get a baseline interference pattern,
+
+00:24:41.490 --> 00:24:43.350
+Chambers fired two beams of electrons
+
+00:24:43.350 --> 00:24:45.690
+around an empty region of space.
+
+00:24:45.690 --> 00:24:48.540
+And then he added the magnetic whisker.
+
+00:24:48.540 --> 00:24:50.130
+When he fired the beams again,
+
+00:24:50.130 --> 00:24:52.110
+the interference pattern shifted.
+
+00:24:52.110 --> 00:24:54.753
+It seemed that Aharonov
+and Bohm were right.
+
+00:24:55.800 --> 00:24:58.590
+But critics were unconvinced.
+
+00:24:58.590 --> 00:25:01.800
+- People objected to it because
+
+00:25:01.800 --> 00:25:04.170
+since the whisker is finite,
+
+00:25:04.170 --> 00:25:07.427
+there is always some magnetic
+field that will go out.
+
+00:25:08.730 --> 00:25:11.850
+- Maybe a stray field was
+responsible for the effect,
+
+00:25:11.850 --> 00:25:13.440
+not the potential.
+
+00:25:13.440 --> 00:25:14.370
+- And that's showing,
+
+00:25:14.370 --> 00:25:15.900
+throwing no shade on their colleague
+
+00:25:15.900 --> 00:25:17.010
+who did these cool experiments.
+
+00:25:17.010 --> 00:25:18.000
+It's like it's hard, right?
+
+00:25:18.000 --> 00:25:19.110
+It's really hard.
+
+00:25:19.110 --> 00:25:21.540
+- And so it went for several decades.
+
+00:25:21.540 --> 00:25:25.110
+Experimentalists repeatedly
+tested the Aharonov-Bohm effect,
+
+00:25:25.110 --> 00:25:27.240
+but each trial had flaws
+
+00:25:27.240 --> 00:25:29.133
+that left the result open to debate.
+
+00:25:30.240 --> 00:25:31.950
+- Until in 1986,
+
+00:25:31.950 --> 00:25:35.190
+a team of Japanese researchers
+led by Akira Tonomura
+
+00:25:35.190 --> 00:25:37.890
+came up with a new way
+to do the experiment.
+
+00:25:37.890 --> 00:25:40.710
+See, they used a tiny donut-shaped magnet
+
+00:25:40.710 --> 00:25:42.540
+to make their magnetic field.
+
+00:25:42.540 --> 00:25:43.560
+With a perfect torus,
+
+00:25:43.560 --> 00:25:46.560
+all the magnetic field is
+contained within the loop.
+
+00:25:46.560 --> 00:25:49.140
+Outside it, it's absolutely zero.
+
+00:25:49.140 --> 00:25:51.300
+And as an added layer of protection,
+
+00:25:51.300 --> 00:25:53.460
+the team also coated the entire magnet
+
+00:25:53.460 --> 00:25:55.800
+in a layer of superconducting niobium,
+
+00:25:55.800 --> 00:25:58.890
+which would block out any leaking fields.
+
+00:25:58.890 --> 00:26:00.600
+Now, previous experiments relied on
+
+00:26:00.600 --> 00:26:03.090
+turning a magnetic field on or off,
+
+00:26:03.090 --> 00:26:05.640
+but Tonomura's team took
+on a different approach.
+
+00:26:05.640 --> 00:26:08.220
+In their case, the magnet is always on,
+
+00:26:08.220 --> 00:26:09.780
+but because of its unique shape,
+
+00:26:09.780 --> 00:26:12.090
+the potential outside
+the torus is different
+
+00:26:12.090 --> 00:26:13.590
+from the one in the center.
+
+00:26:13.590 --> 00:26:15.660
+It points towards us on the outside
+
+00:26:15.660 --> 00:26:18.240
+and away from us on the inside.
+
+00:26:18.240 --> 00:26:21.270
+And the team realized they
+could take advantage of this.
+
+00:26:21.270 --> 00:26:23.700
+They started by firing
+off an electron beam,
+
+00:26:23.700 --> 00:26:25.740
+which was actually wide
+enough to be treated
+
+00:26:25.740 --> 00:26:27.480
+as two separate beams.
+
+00:26:27.480 --> 00:26:29.850
+Part of it traveled
+along through empty space
+
+00:26:29.850 --> 00:26:31.680
+and functioned as the control,
+
+00:26:31.680 --> 00:26:35.340
+whereas the other part
+washed over the entire torus.
+
+00:26:35.340 --> 00:26:37.590
+And what's important here is
+that the beam is wide enough
+
+00:26:37.590 --> 00:26:39.870
+so that part of it passes around the torus
+
+00:26:39.870 --> 00:26:41.640
+and part of it passes through.
+
+00:26:41.640 --> 00:26:42.570
+Then at the end,
+
+00:26:42.570 --> 00:26:46.260
+a biprism deflects the electron
+beams toward each other,
+
+00:26:46.260 --> 00:26:47.340
+they intersect,
+
+00:26:47.340 --> 00:26:50.520
+and this is where they create
+an interference pattern.
+
+00:26:50.520 --> 00:26:51.660
+Now think about
+
+00:26:51.660 --> 00:26:54.120
+what this interference
+pattern should look like.
+
+00:26:54.120 --> 00:26:55.080
+Well, for starters,
+
+00:26:55.080 --> 00:26:56.730
+there should be a shadow of the torus,
+
+00:26:56.730 --> 00:26:58.410
+so we can fill that in.
+
+00:26:58.410 --> 00:26:59.460
+But the rest,
+
+00:26:59.460 --> 00:27:01.140
+well, it depends on whether
+
+00:27:01.140 --> 00:27:03.690
+the Aharonov-Bohm effect is real or not.
+
+00:27:03.690 --> 00:27:04.590
+If it's not real,
+
+00:27:04.590 --> 00:27:06.390
+we'd expect to see an interference pattern
+
+00:27:06.390 --> 00:27:08.190
+that looks something like this,
+
+00:27:08.190 --> 00:27:09.720
+where the pattern outside the torus
+
+00:27:09.720 --> 00:27:11.700
+and in the center match up.
+
+00:27:11.700 --> 00:27:13.290
+But if it is real,
+
+00:27:13.290 --> 00:27:15.600
+then the electrons that
+traveled through the center
+
+00:27:15.600 --> 00:27:18.030
+would've experienced
+a different potential,
+
+00:27:18.030 --> 00:27:21.090
+which would've shifted their
+pattern by half a phase.
+
+00:27:21.090 --> 00:27:24.330
+So that should look something like this.
+
+00:27:24.330 --> 00:27:27.630
+Now here are the results
+from Tonomura's experiment.
+
+00:27:27.630 --> 00:27:29.790
+You see these are the interference fringes
+
+00:27:29.790 --> 00:27:31.050
+inside and outside the magnet.
+
+00:27:31.050 --> 00:27:34.140
+And then if you follow what
+is a peak outside the torus
+
+00:27:34.140 --> 00:27:35.070
+it lines up with,
+
+00:27:35.070 --> 00:27:36.600
+- Right.
+- a trough inside the middle.
+
+00:27:36.600 --> 00:27:37.433
+And then it's a peak
+- Yeah.
+
+00:27:37.433 --> 00:27:38.266
+- outside again.
+
+00:27:38.266 --> 00:27:39.300
+- And that's exactly what they predicted.
+
+00:27:39.300 --> 00:27:40.860
+- This is exactly what they predicted.
+
+00:27:40.860 --> 00:27:41.880
+- So it's real?
+
+00:27:41.880 --> 00:27:42.870
+- It's real
+
+00:27:42.870 --> 00:27:45.960
+- Only the Tonomura experiment was
+
+00:27:45.960 --> 00:27:49.260
+really the final proof, experimentally.
+
+00:27:50.310 --> 00:27:53.220
+- And yet, soon a new debate emerged.
+
+00:27:53.220 --> 00:27:56.730
+The effect is real, sure, but
+how should we interpret it?
+
+00:27:56.730 --> 00:27:58.230
+What is it really telling us
+
+00:27:58.230 --> 00:28:00.213
+about the nature of the universe?
+
+00:28:01.140 --> 00:28:04.440
+Today, physicists largely
+fall into one of two camps.
+
+00:28:04.440 --> 00:28:05.670
+The first camp claims that
+
+00:28:05.670 --> 00:28:08.070
+potentials aren't just
+mathematical conveniences,
+
+00:28:08.070 --> 00:28:10.320
+they can influence physical reality.
+
+00:28:10.320 --> 00:28:12.000
+This is the perspective initially favored
+
+00:28:12.000 --> 00:28:13.410
+by Aharonov and Bohm.
+
+00:28:13.410 --> 00:28:15.517
+As they wrote in the
+abstract of their paper,
+
+00:28:15.517 --> 00:28:17.820
+"contrary to the conclusions
+of classical mechanics,
+
+00:28:17.820 --> 00:28:20.970
+there exist effects of
+potentials on charged particles,
+
+00:28:20.970 --> 00:28:24.120
+even in the region where
+all fields vanish."
+
+00:28:24.120 --> 00:28:26.670
+Some take this position a step further,
+
+00:28:26.670 --> 00:28:29.250
+since the potentials show up
+in the Schrodinger equation
+
+00:28:29.250 --> 00:28:30.780
+and the fields do not,
+
+00:28:30.780 --> 00:28:32.610
+well, they argue that the potentials are
+
+00:28:32.610 --> 00:28:35.970
+more fundamental to
+physics than fields are.
+
+00:28:35.970 --> 00:28:38.347
+Richard Feynman supported
+this idea, he wrote,
+
+00:28:38.347 --> 00:28:40.320
+"A is as real as B,
+
+00:28:40.320 --> 00:28:42.237
+realer, whatever that means."
+
+00:28:43.170 --> 00:28:45.030
+- I mean, I kind of like
+that interpretation,
+
+00:28:45.030 --> 00:28:47.460
+but something about the
+potential bothers me.
+
+00:28:47.460 --> 00:28:49.410
+And that's the fact that
+
+00:28:49.410 --> 00:28:52.230
+you can set the potential
+at any arbitrary height.
+
+00:28:52.230 --> 00:28:53.280
+It can be plus infinity.
+
+00:28:53.280 --> 00:28:54.330
+It can be minus infinity.
+
+00:28:54.330 --> 00:28:55.740
+Anything in between.
+
+00:28:55.740 --> 00:28:57.390
+So wouldn't that change, you know,
+
+00:28:57.390 --> 00:28:59.880
+how the potential actually
+influences the wave function?
+
+00:28:59.880 --> 00:29:00.900
+- This bothered me too.
+
+00:29:00.900 --> 00:29:02.490
+So much so that I actually ended up
+
+00:29:02.490 --> 00:29:04.530
+asking a professor about this,
+
+00:29:04.530 --> 00:29:06.390
+but it turns out it can't.
+
+00:29:06.390 --> 00:29:08.220
+- It knows it's not just the potential
+
+00:29:08.220 --> 00:29:09.660
+that's entering the observable,
+
+00:29:09.660 --> 00:29:11.310
+it's the line integral.
+
+00:29:11.310 --> 00:29:14.460
+So it's only A that enters,
+it's not the magnetic field.
+
+00:29:14.460 --> 00:29:18.270
+B vanishes, it's only
+A, but it's not A alone.
+
+00:29:18.270 --> 00:29:19.740
+- It gets a little technical here,
+
+00:29:19.740 --> 00:29:21.000
+but you know,
+
+00:29:21.000 --> 00:29:24.390
+if I pull up, you know.
+
+00:29:24.390 --> 00:29:25.231
+- As one does.
+
+00:29:25.231 --> 00:29:27.990
+- As one does, a flip chart.
+
+00:29:27.990 --> 00:29:29.850
+Now we can actually run this.
+
+00:29:29.850 --> 00:29:33.480
+So if you look at how
+the potential shows up,
+
+00:29:33.480 --> 00:29:36.330
+then what's measurable is
+not the phase directly,
+
+00:29:36.330 --> 00:29:37.530
+but it's the phase shift.
+
+00:29:37.530 --> 00:29:39.900
+Call it delta theta.
+
+00:29:39.900 --> 00:29:43.110
+Then the phase shift is line
+integral of A over the path
+
+00:29:43.110 --> 00:29:44.670
+or dotted with the path.
+
+00:29:44.670 --> 00:29:45.750
+So you get this.
+
+00:29:45.750 --> 00:29:48.780
+Now you can imagine, okay,
+let's add a constant to this.
+
+00:29:48.780 --> 00:29:53.070
+And if our setup is roughly,
+you know, we start here,
+
+00:29:53.070 --> 00:29:55.140
+one electron beam goes like this,
+
+00:29:55.140 --> 00:29:57.630
+and the other one goes like this,
+
+00:29:57.630 --> 00:29:58.800
+and these are symmetric,
+
+00:29:58.800 --> 00:30:01.290
+then the potential here will point
+
+00:30:01.290 --> 00:30:03.510
+let's say in this direction.
+
+00:30:03.510 --> 00:30:05.820
+But here, it will point in that direction.
+
+00:30:05.820 --> 00:30:10.170
+Let's say instead of A, we
+do A plus C, some constant.
+
+00:30:10.170 --> 00:30:13.200
+Then when we're taking the path this way,
+
+00:30:13.200 --> 00:30:16.440
+we'll be adding that C and
+we'll be dotting it with dx.
+
+00:30:16.440 --> 00:30:18.900
+But because that path is the exact same
+
+00:30:18.900 --> 00:30:21.990
+when we go this way, which is subtracted.
+
+00:30:21.990 --> 00:30:23.550
+- Mm-hmm.
+- So it cancels out.
+
+00:30:23.550 --> 00:30:26.310
+So the potential, yeah, it does show up,
+
+00:30:26.310 --> 00:30:27.480
+but in such a way that
+
+00:30:27.480 --> 00:30:30.330
+all the arbitrariness of the potential,
+
+00:30:30.330 --> 00:30:31.650
+it cancels out perfectly.
+
+00:30:31.650 --> 00:30:32.483
+- Okay.
+
+00:30:32.483 --> 00:30:35.520
+- It's a geometrical quantity solving A
+
+00:30:35.520 --> 00:30:37.410
+that has taken care of
+
+00:30:37.410 --> 00:30:39.030
+for which all that residual ambiguity
+
+00:30:39.030 --> 00:30:41.190
+has literally canceled out.
+
+00:30:41.190 --> 00:30:44.280
+- The potentials being
+physical might sound strange,
+
+00:30:44.280 --> 00:30:48.120
+but the second interpretation
+is even stranger.
+
+00:30:48.120 --> 00:30:50.520
+Physicists in camp two
+maintain that potentials
+
+00:30:50.520 --> 00:30:52.770
+really are just mathematical objects
+
+00:30:52.770 --> 00:30:55.500
+and the fields are
+responsible for the effect.
+
+00:30:55.500 --> 00:30:57.090
+But in Tonomura's experiment,
+
+00:30:57.090 --> 00:30:59.250
+the magnetic field was completely confined
+
+00:30:59.250 --> 00:31:00.780
+within the solenoid.
+
+00:31:00.780 --> 00:31:02.220
+For this interpretation to be true,
+
+00:31:02.220 --> 00:31:03.930
+its supporters are forced to assert that
+
+00:31:03.930 --> 00:31:05.910
+fields can act non-locally.
+
+00:31:05.910 --> 00:31:07.860
+That is a field can influence things
+
+00:31:07.860 --> 00:31:11.430
+outside the region of space
+where the field itself exists.
+
+00:31:11.430 --> 00:31:14.610
+Many physicists find this
+idea difficult to swallow.
+
+00:31:14.610 --> 00:31:15.720
+- I think the idea of saying that
+
+00:31:15.720 --> 00:31:17.760
+these fields act non-locally
+
+00:31:17.760 --> 00:31:20.460
+undoes the reason why we
+have field theory, right?
+
+00:31:20.460 --> 00:31:22.080
+The great triad of a field theory,
+
+00:31:22.080 --> 00:31:24.990
+which has served us so well
+for more than 100 years,
+
+00:31:24.990 --> 00:31:25.920
+is this notion,
+
+00:31:25.920 --> 00:31:29.430
+stubborn notion that local
+causes yield only local effects.
+
+00:31:29.430 --> 00:31:31.680
+- [Derek] And yet Aharonov's
+own perspective has shifted
+
+00:31:31.680 --> 00:31:33.510
+from camp one to camp two.
+
+00:31:33.510 --> 00:31:35.880
+- When we publish the article,
+
+00:31:35.880 --> 00:31:38.220
+we called it the effects of potentials.
+
+00:31:38.220 --> 00:31:41.730
+When you use local potential
+
+00:31:41.730 --> 00:31:44.250
+and use the Schrodinger representation,
+
+00:31:44.250 --> 00:31:46.140
+it looks as if everything is local.
+
+00:31:46.140 --> 00:31:48.660
+But it's misleading because
+
+00:31:48.660 --> 00:31:51.170
+that local potential
+
+00:31:51.170 --> 00:31:52.560
+is really not physical.
+
+00:31:52.560 --> 00:31:55.680
+Later, I decided that it should be called
+
+00:31:55.680 --> 00:31:58.830
+a non-local effects of the
+
+00:31:58.830 --> 00:32:01.265
+electric or magnetic field.
+
+00:32:01.265 --> 00:32:04.710
+The electron can feel
+the effect of a field
+
+00:32:04.710 --> 00:32:07.080
+that is not where it is.
+
+00:32:07.080 --> 00:32:09.840
+- While non-locality remains
+a controversial idea,
+
+00:32:09.840 --> 00:32:14.010
+a sizable portion of physicists
+do side with Aharonov.
+
+00:32:14.010 --> 00:32:16.953
+And the debate continues to this day.
+
+00:32:17.850 --> 00:32:20.100
+- I maybe have a third interpretation.
+
+00:32:20.100 --> 00:32:20.933
+- Good.
+
+00:32:20.933 --> 00:32:22.380
+- And I would love to get your thoughts.
+
+00:32:22.380 --> 00:32:24.780
+And if it's bad, please tell me honestly.
+
+00:32:24.780 --> 00:32:25.613
+- Okay.
+
+00:32:25.613 --> 00:32:28.980
+- So we did this other video
+about particles essentially
+
+00:32:28.980 --> 00:32:32.010
+exploring all possible paths all at once.
+
+00:32:32.010 --> 00:32:33.090
+And so right now we're saying
+
+00:32:33.090 --> 00:32:35.550
+either the potentials are real
+
+00:32:35.550 --> 00:32:38.490
+or fields are acting non-locally.
+
+00:32:38.490 --> 00:32:40.140
+But what if there's a third option
+
+00:32:40.140 --> 00:32:42.360
+where the fields are still local
+
+00:32:42.360 --> 00:32:45.180
+and it is the fields that
+are affecting the change,
+
+00:32:45.180 --> 00:32:46.680
+but rather it's the particles
+
+00:32:46.680 --> 00:32:49.350
+that are exploring all
+possible paths all at once.
+
+00:32:49.350 --> 00:32:50.490
+You could potentially even have
+
+00:32:50.490 --> 00:32:53.700
+some quantum tunneling
+effects going inside an area
+
+00:32:53.700 --> 00:32:55.110
+where there are fields,
+
+00:32:55.110 --> 00:32:57.300
+you know, as the electron or
+the wave function at least
+
+00:32:57.300 --> 00:32:59.370
+explores all possible paths,
+
+00:32:59.370 --> 00:33:01.530
+gets influenced by those slight bits
+
+00:33:01.530 --> 00:33:04.530
+where the wave function
+is inside the field.
+
+00:33:04.530 --> 00:33:06.420
+- I actually don't think
+that's ridiculous, Casper.
+
+00:33:06.420 --> 00:33:08.550
+That's for a strong ringing endorsement.
+
+00:33:08.550 --> 00:33:10.680
+I think there's a lot to that.
+- Okay.
+
+00:33:10.680 --> 00:33:12.870
+- If we could think about these things as
+
+00:33:12.870 --> 00:33:14.520
+it is indeed the quantum phase
+
+00:33:14.520 --> 00:33:16.470
+that's being affected,
+- Yeah.
+
+00:33:16.470 --> 00:33:18.390
+- we can describe that phase in terms of
+
+00:33:18.390 --> 00:33:19.950
+quantum mechanical path integrals,
+
+00:33:19.950 --> 00:33:23.640
+I think that's a perfectly
+reasonable way to to frame it.
+
+00:33:23.640 --> 00:33:25.770
+So, yeah, I'd buy that.
+
+00:33:25.770 --> 00:33:26.603
+- That's awesome.
+
+00:33:26.603 --> 00:33:29.040
+I'm pretty sure this
+isn't the complete answer,
+
+00:33:29.040 --> 00:33:30.840
+but one thing which would be cool is
+
+00:33:30.840 --> 00:33:33.270
+if someone else takes this idea, you know,
+
+00:33:33.270 --> 00:33:35.100
+or maybe it gets inspired
+by it and they're like,
+
+00:33:35.100 --> 00:33:36.630
+actually that doesn't work,
+
+00:33:36.630 --> 00:33:39.570
+but here is how it does
+work and now we're closer.
+
+00:33:39.570 --> 00:33:41.400
+- That's right, that would
+be the best possible outcome.
+
+00:33:41.400 --> 00:33:43.077
+Well, the best possible
+outcome is you're just right.
+
+00:33:43.077 --> 00:33:45.270
+But the second best
+possible outcome is that
+
+00:33:45.270 --> 00:33:47.994
+that nudges the community more broadly
+
+00:33:47.994 --> 00:33:50.700
+to ask new questions of familiar material.
+
+00:33:50.700 --> 00:33:52.080
+That's right.
+
+00:33:52.080 --> 00:33:54.210
+- One new question the
+community asked was,
+
+00:33:54.210 --> 00:33:56.700
+is there also a gravitational version?
+
+00:33:56.700 --> 00:34:00.390
+In 2022, researchers at
+Stanford tested this.
+
+00:34:00.390 --> 00:34:02.430
+A simplified version of their experiment
+
+00:34:02.430 --> 00:34:04.230
+works something like this.
+
+00:34:04.230 --> 00:34:06.420
+They shot up ultracold rubidium atoms
+
+00:34:06.420 --> 00:34:08.670
+into a tube-shaped vacuum chamber,
+
+00:34:08.670 --> 00:34:11.580
+at the top of which was a tungsten mass.
+
+00:34:11.580 --> 00:34:13.440
+Now atoms like electrons are
+
+00:34:13.440 --> 00:34:15.540
+also governed by a wave function.
+
+00:34:15.540 --> 00:34:18.270
+So they split each rubidium
+atoms wave function
+
+00:34:18.270 --> 00:34:19.920
+into two distinct packets,
+
+00:34:19.920 --> 00:34:22.140
+and they launched them
+to different heights.
+
+00:34:22.140 --> 00:34:24.930
+One was sent really high
+and got close to the mass,
+
+00:34:24.930 --> 00:34:26.340
+whereas the other didn't.
+
+00:34:26.340 --> 00:34:28.320
+And then when the two
+collided at the bottom,
+
+00:34:28.320 --> 00:34:30.780
+this created an interference pattern.
+
+00:34:30.780 --> 00:34:32.130
+And when they let this interfere
+
+00:34:32.130 --> 00:34:34.080
+and accounted for all other effects,
+
+00:34:34.080 --> 00:34:36.390
+they could clearly see the phase shift
+
+00:34:36.390 --> 00:34:38.250
+as predicted by Aharonov and Bohm.
+
+00:34:38.250 --> 00:34:39.083
+So it seems like
+
+00:34:39.083 --> 00:34:42.600
+the gravitational Aharonov
+and Bohm effect is real.
+
+00:34:42.600 --> 00:34:44.610
+If the results hold up the scrutiny,
+
+00:34:44.610 --> 00:34:46.200
+this is a huge finding.
+
+00:34:46.200 --> 00:34:47.520
+Because it suggests that
+
+00:34:47.520 --> 00:34:50.310
+the electromagnetic and
+gravitational potentials
+
+00:34:50.310 --> 00:34:53.820
+can influence reality at
+the most fundamental skill,
+
+00:34:53.820 --> 00:34:56.880
+even when all the fields are exactly zero.
+
+00:34:56.880 --> 00:35:00.330
+So does that mean that most
+physics textbooks are wrong
+
+00:35:00.330 --> 00:35:01.890
+or need updating?
+
+00:35:01.890 --> 00:35:03.420
+- Don't throw out all the textbooks.
+
+00:35:03.420 --> 00:35:04.253
+They're beautiful.
+
+00:35:04.253 --> 00:35:05.220
+We learn a lot.
+
+00:35:05.220 --> 00:35:06.960
+But that doesn't mean we're done.
+
+00:35:06.960 --> 00:35:08.790
+And we should be open to surprise.
+
+00:35:08.790 --> 00:35:10.320
+And just because things haven't changed
+
+00:35:10.320 --> 00:35:11.730
+in let's say 200 years,
+
+00:35:11.730 --> 00:35:14.310
+roughly between say
+Lagrange and Aharonov-Bohm,
+
+00:35:14.310 --> 00:35:15.960
+they still could change, right?
+
+00:35:15.960 --> 00:35:17.400
+And they can sometimes change
+
+00:35:17.400 --> 00:35:21.060
+in beautiful and surprising
+and very powerful ways.
+
+00:35:21.060 --> 00:35:22.440
+- I read somewhere that
+
+00:35:22.440 --> 00:35:27.330
+the reason you decided
+to do the AB effect was
+
+00:35:27.330 --> 00:35:30.450
+that you didn't really
+think potentials were
+
+00:35:30.450 --> 00:35:32.700
+something that was just
+a mathematical tool
+
+00:35:32.700 --> 00:35:34.896
+like most scientists believe.
+
+00:35:34.896 --> 00:35:36.090
+- That is correct.
+
+00:35:36.090 --> 00:35:38.527
+I was very ignorant, luckily.
+
+00:35:38.527 --> 00:35:41.133
+Sometimes it's good not to know too much.
+
+00:35:42.403 --> 00:35:44.986
+(gentle music)
+

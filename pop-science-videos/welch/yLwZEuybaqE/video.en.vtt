@@ -1,0 +1,244 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:04.110
+Last time we decided that to learn from Data. We need to make some assumptions.
+
+00:00:05.319 --> 00:00:09.569
+Specifically before we begin learning we need to assume that our solution is simple.
+
+00:00:10.420 --> 00:00:15.449
+This assumption have the all-important effect of limiting the number of rules we tried out on our data.
+
+00:00:15.969 --> 00:00:20.368
+Reducing the probability of our learning algorithm performing artificially well by chance.
+
+00:00:21.820 --> 00:00:24.180
+Let's try out these new [ideas] on some real data.
+
+00:00:25.630 --> 00:00:29.939
+So far we tried a few different approaches unsuccessfully on our finger dataset.
+
+00:00:31.090 --> 00:00:38.849
+Before we craft a new approach let's consider two of our existing approaches through the lens of what we learned about computational learning theory last time.
+
+00:00:40.120 --> 00:00:46.410
+We know that our memorization approach failed to generalize, and we now have a new tool to help us understand, 'Why'?
+
+00:00:47.770 --> 00:00:53.789
+Last time we considered a rule g4 that was chosen from an enormous class of rules that covered all
+
+00:00:53.980 --> 00:00:55.980
+possible 2 to the 16th or
+
+00:00:57.250 --> 00:00:59.399
+65,536 Truth Table combinations.
+
+00:01:00.879 --> 00:01:08.249
+Since this class of rules covers any possible data set we could ever see it actually works in the same way as our memorization approach.
+
+00:01:09.909 --> 00:01:18.600
+One way to think of our memorization strategy is as choosing from a huge set of rules that has a rule that exactly matches any possible set of Training Data.
+
+00:01:19.240 --> 00:01:26.189
+Of course there is one big difference here as we saw with our grains of sand question on our real 9x9 data.
+
+00:01:26.200 --> 00:01:30.299
+There are way more possible examples than the 16 of our toy data set.
+
+00:01:31.299 --> 00:01:37.319
+To have one rule match each possible data set we need an absolutely astronomical number of rules.
+
+00:01:37.810 --> 00:01:45.299
+Again guaranteeing the rule we end up choosing will simply get lucky and fail to generalize exactly as we saw on our toy data set.
+
+00:01:46.630 --> 00:01:51.689
+Now let's have a quick look at our baseline strategy sure it's not really much of a strategy.
+
+00:01:51.689 --> 00:01:54.989
+But it does actually do one important thing surprisingly well
+
+00:01:55.869 --> 00:01:57.369
+generalize.
+
+00:01:57.369 --> 00:02:00.148
+Why is our baseline strategy so good at generalizing?
+
+00:02:01.659 --> 00:02:09.628
+Last time we found strong statistical evidence that simple rules will generalize well because there are fewer simple rules to consider when learning.
+
+00:02:10.759 --> 00:02:14.499
+In many ways, our baseline strategy is the ultimate simple rule
+
+00:02:15.050 --> 00:02:18.789
+When choosing this rule, We really only considered two possible rules.
+
+00:02:19.310 --> 00:02:22.690
+Either all examples are fingers or all examples are not fingers  .
+
+00:02:23.630 --> 00:02:31.389
+only choosing between two rules means that the probability of our rule getting lucky is very low and our rule should generalize well
+
+00:02:31.640 --> 00:02:33.640
+and It does.
+
+00:02:33.860 --> 00:02:37.149
+Now that we have a deeper understanding of where these approaches went wrong
+
+00:02:37.310 --> 00:02:42.880
+Let's consider how this understanding might help us develop a better strategy for learning to recognize fingers on one
+
+00:02:44.540 --> 00:02:50.500
+On one hand, we have our baseline approach which doesn't perform well on training data but does generalize well.
+
+00:02:50.900 --> 00:02:56.139
+On the other hand, we have our memorization approach which performs flawlessly on our training data
+
+00:02:56.140 --> 00:02:58.140
+but generalizes terribly.
+
+00:02:59.290 --> 00:03:03.030
+Whatever strategy we adopt next, we would really like it to do both.
+
+00:03:03.790 --> 00:03:08.010
+We want good performance on our training data and of course it must generalize.
+
+00:03:09.459 --> 00:03:12.000
+This brings us to our third big point.
+
+00:03:12.300 --> 00:03:16.240
+There are not one, but two goals in learning from Data.
+
+00:03:16.240 --> 00:03:22.379
+Training set performance and generalization and more importantly these goals are fundamentally opposed.
+
+00:03:23.980 --> 00:03:28.590
+To improve training set performance we must increase the expressiveness of our rules
+
+00:03:29.020 --> 00:03:34.709
+meaning that we have more rule to try and a greater chance of our rule getting lucky and failing to generalize.
+
+00:03:36.670 --> 00:03:44.009
+To improve our rules ability to generalize, we must reduce the probability of a single rule getting lucky by considering fewer and
+
+00:03:44.290 --> 00:03:46.290
+necessarily less Expressive rules.
+
+00:03:47.110 --> 00:03:54.089
+So our memorization and baseline strategies are not two separate bad attempts at learning, but two ends of a single spectrum.
+
+00:03:55.480 --> 00:04:00.929
+By putting too much emphasis on other one of our two goals training set performance or generalization,
+
+00:04:00.970 --> 00:04:03.989
+we end up with lopsided solutions that fail to learn.
+
+00:04:05.320 --> 00:04:12.689
+Since good machine learning algorithms must both perform well in our training set and generalize they must exist between these two extremes.
+
+00:04:13.900 --> 00:04:18.510
+If we want to find an algorithm that will actually learn this is where we should look
+
+00:04:20.890 --> 00:04:25.739
+Each solution along our spectrum represents a specific trade-off between our two goals.
+
+00:04:26.260 --> 00:04:31.619
+As we move to the left we encounter less and less complex Rules and better and better generalization.
+
+00:04:32.620 --> 00:04:37.829
+These types of solutions make more assumptions about our final result.  Specifically that it will be simple.
+
+00:04:38.560 --> 00:04:40.589
+This assumption is often called bias.
+
+00:04:41.800 --> 00:04:47.220
+More biased solutions make more assumptions result in simpler Rules and are better generalizers.
+
+00:04:48.460 --> 00:04:55.440
+As we move to the right our rules become more complex and less biased this complexity is often called Variance.
+
+00:04:56.500 --> 00:05:02.789
+The Variance of our solution increases as we move to the right reaching a maximum with our memorization strategy.
+
+00:05:03.789 --> 00:05:11.069
+Since the strategy can model any possible data set, it has the most complex set of rules possible and makes absolutely no
+
+00:05:11.260 --> 00:05:15.899
+assumptions about the form of our solution so no bias but very high Variance.
+
+00:05:17.020 --> 00:05:22.619
+When building machine learning algorithms, it's critical that we pay attention to this trade-off between bias and Variance.
+
+00:05:24.640 --> 00:05:28.229
+Choosing where to live on the spectrum is key if we're really going to learn from Data.
+
+00:05:29.380 --> 00:05:37.260
+If our solution is too biased we risk underfitting finding too simple a solution that doesn't actually fit the underlying patterns or looking for.
+
+00:05:38.560 --> 00:05:46.049
+Alternatively if our solution has too much variance we risk overfitting matching patterns by chance that don't actually exist in our data.
+
+00:05:47.950 --> 00:05:53.080
+Now that we understand a bit more about what to pay attention to let's try a new machine learning strategy.
+
+00:05:53.780 --> 00:05:58.030
+We know we want to live somewhere on our bias-Variance spectrum, but where?
+
+00:05:58.970 --> 00:06:02.470
+Let's start on the high bias low variance side and experiment.
+
+00:06:03.680 --> 00:06:08.529
+Our baseline strategy is clearly too simple. How can we make it a little more complex?
+
+00:06:09.740 --> 00:06:15.759
+One option is to use our approach from last time and search for rules that use just one pixel while ignoring the rest.
+
+00:06:17.150 --> 00:06:21.969
+This class of rules is probably still too simple, but we can crank up the variance later.
+
+00:06:23.200 --> 00:06:27.700
+There are 162 different single Pixel Rules for our 9 by 9 data.
+
+00:06:28.070 --> 00:06:30.820
+We can quickly search through of these with a python loop.
+
+00:06:30.820 --> 00:06:34.300
+And we'll pick out the rule that makes the fewest errors on our training data.
+
+00:06:35.690 --> 00:06:41.110
+Just as with our toy data. Let's give every pixel in number in this case from x 0 to x 80
+
+00:06:42.020 --> 00:06:46.990
+Our winning rule classifies examples with a 1 in the x 40 position as fingers.
+
+00:06:48.290 --> 00:06:50.980
+As expected, the performance of our winning rule is not great.
+
+00:06:51.200 --> 00:06:56.680
+But we do achieve higher precision and recall than our baseline approach and are still generalizing.
+
+00:06:56.680 --> 00:06:59.349
+Well which hopefully means we're headed in the right direction.
+
+00:07:01.100 --> 00:07:06.550
+Next time we'll move further across our spectrum by increasing the number of pixels in her rules one by one.
+
+00:07:07.700 --> 00:07:10.900
+Now how complexity rule do you think we'll need you?
+
+00:07:11.750 --> 00:07:16.809
+How many of our 81 pixels are necessary to make a rule that reliably finds fingers and images?
+
+00:07:17.870 --> 00:07:24.340
+Our recall and precision numbers on testing Data has been pretty dismal so far. How many of our 81 pixels
+
+00:07:24.340 --> 00:07:27.939
+Do you think we need to boost these numbers to let's say 65 percent?
+
+00:07:28.490 --> 00:07:35.319
+That is we catch [65%] or more of all fingers in our testings and 65% or more of our finger predictions are correct
+
+00:07:37.070 --> 00:07:41.980
+Next time we'll figure out how complex of a rule we need to really start learning what fingers look like.
+

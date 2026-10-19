@@ -73,6 +73,9 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
   const [libraryError, setLibraryError] = useState('');
   const [loadingLibrary, setLoadingLibrary] = useState(true);
   const [direction, setDirection] = useUIState(doc.id, 'produce-direction', '');
+  // Each scene drawn from the board's stills, on the look's own style, with no visual director.
+  const stilled = Object.keys(doc.stills?.scenes ?? {}).length > 0;
+  const [fromStills, setFromStills] = useUIState(doc.id, 'produce-from-stills', false);
   const [error, setError] = useState('');
   const picks = doc.lookPicks ?? [], tries = doc.looks2d ?? [];
   const own = !!(doc.look?.notes.trim() || doc.look?.refs.length || doc.look?.spec);
@@ -124,7 +127,9 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
     const source = kind === 'pick' && pick ? { library: { look: pick.look, version: pick.version } } : kind === 'lib' && lib ? { library: { look: lib.id, version: lib.version } } : undefined;
     const ids = doc.scenes.map(s => s.id);
     try {
-      await start({ produce: true, scenes: ids, ...engineOf(choice), models, ...(tried ? { look: tried.id, ...framesFor(doc, tried.staging, ids) } : source ? { source } : {}), ...(direction.trim() && { direction }) });
+      const stills = fromStills && stilled && !tried?.graph;
+      await start({ produce: true, scenes: ids, ...engineOf(choice), models, ...(tried ? { look: tried.id, ...(!stills && framesFor(doc, tried, ids)) } : source ? { source } : {}),
+        ...(stills && { fromStills: true, ...(!tried && { staging: 'keep' as const }) }), ...(direction.trim() && { direction }) });
     } catch (e) { setError((e as Error).message); }
   };
   return <div className="produce">
@@ -132,13 +137,15 @@ function ProduceVideo({ doc, run, label = 'Visual style', excluding }: { doc: St
     {loadingLibrary && <p className="hint" role="status">{tr('Loading visual styles…')}</p>}
     {libraryError && <p className="error" role="alert">{tr('Could not load the style library.')} <button className="quiet" onClick={loadLibrary}>{tr('Retry')}</button></p>}
     {!!offered.length && <LookChoice items={shown ? [{ ...item(shown), badge: tr('Selected · not in the video yet') }] : []} label={label} empty={tr('No look selected: click to choose')} disabled={!!job} playing={!job} onOpen={() => setPicking(true)} />}
-    {planning && shown && <ProduceModal doc={doc} name={shown.label} {...(tried && { look: tried })} onProduce={go} onClose={() => setPlanning(false)} />}
+    {planning && shown && <ProduceModal doc={doc} name={shown.label} {...(tried && { look: tried })} fromStills={fromStills && stilled && !tried?.graph} onProduce={go} onClose={() => setPlanning(false)} />}
     {picking && <LookPickerModal title={tr('Choose the look to produce the video in')} hint={tr('A try keeps the scenes it drew: only the rest are drawn')}
       sections={sections} chosen={[chosen]} chosenLabel={tr('Selected')} onToggle={setSource} onClose={() => setPicking(false)} />}
     {!loadingLibrary && !libraryError && !offered.length && <p className="hint">{tr('No styles available yet.')} <a href="/looks.html">{tr('Add a style to the library')}</a> {tr('or write an art direction in Look & style.')}</p>}
     <div className="field-label"><Tip label="What to ask of the whole video" tip="Optional. Read by the director and every scene drawn." /></div>
     <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('What to ask of the whole video')}
       placeholder={tr('Optional. e.g. Make RAM a real desk seen from above; keep the warehouse far in the background.')} />
+    {stilled && <label className="check" title={tr('Each scene is drawn from this storyboard\'s stills: their layout, things and labels are its design, drawn in the look\'s own style and colours. No visual director and no cut joining. A look drawn another way switches to this and draws every scene again.')}>
+      <input type="checkbox" checked={fromStills} disabled={!!job} onChange={e => setFromStills(e.target.checked)} /> {tr('Compose from the stills')}</label>}
     <EngineNote choice={choice} />
     <div className="actions">
       <button className="go" disabled={!!job || !choice.ready || !chosen} onClick={() => setPlanning(true)}>{tr('Produce the whole video in')} {shown?.label ?? tr('2D')}…</button>
@@ -242,6 +249,32 @@ export function NoVideoLook({ onOpen }: { onOpen(): void }) {
  * The scenes left to draw in the look the 2D is produced in: never drawn in it, or changed since. A scene in a look of
  * its own is not that look's to draw: it is drawn from its Build scene panel (`own` lists those left in theirs).
  */
+/**
+ * Draw one chapter in the video's look: its scenes left to draw, or all of them again when none is left; from the
+ * stills where the look is (Look2D.fromStills). The scenes in a look of their own are drawn there.
+ */
+export function ChapterBuild({ doc, chapter, run }: { doc: StoryboardDoc; chapter: string; run: Look2DRun }) {
+  const choice = useEngine({ tools: false });
+  const look = doc.looks2d?.find(l => l.id === doc.look2d);
+  if (!look) return null;
+  const name = doc.chapters.find(c => c.id === chapter)?.title ?? chapter;
+  const mine = doc.scenes.filter(s => s.chapter === chapter && !hasOwnLook(doc, s.id)).map(s => s.id);
+  if (!mine.length) return null;
+  const left = mine.filter(id => scenesLeft(doc).includes(id));
+  const busy = run.jobs.some(j => j.look === look.id || (j.kind !== 'try' && j.kind !== 'draw'));
+  const ids = left.length ? left : mine;
+  const what = look.fromStills ? tr('from the stills') : tr('from the director\'s staging');
+  const label = left.length ? `${tr('Draw the')} ${left.length} ${tr('scenes left in')} ${name} ${what}` : `${tr('Draw')} ${name} ${tr('again')} ${what} (${mine.length} ${tr('scenes')})`;
+  const go = async () => {
+    if (!left.length && !confirm(`${label}? ${tr('Each scene costs a model call; the drawings now can be put back scene by scene.')}`)) return;
+    try {
+      await run.start({ look: look.id, scenes: ids, ...framesFor(doc, look, ids), engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
+    } catch (e) { alert((e as Error).message); }
+  };
+  return <button type="button" className="scene-chapter-action" disabled={busy || !choice.ready} title={busy ? tr('The look is being drawn: wait for that run') : label} aria-label={label}
+    onClick={go}><Hammer className="glyph" /></button>;
+}
+
 export function scenesLeft(doc: StoryboardDoc, o: { own?: boolean } = {}) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return [];
@@ -266,6 +299,12 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
   const now = useNow(job?.id);
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
+  const stilled = Object.keys(doc.stills?.scenes ?? {}).length > 0 && !look.graph;
+  /** Draw the look's scenes from the board's stills from now on, or from its director's staging again: saved on the look. */
+  const setFromStills = async (on: boolean) => {
+    setError('');
+    try { await look2dApi.fromStills(doc.id, look.id, on); onRefresh(); } catch (e) { setError((e as Error).message); }
+  };
 
   const remaining = scenesLeft(doc), ownLeft = scenesLeft(doc, { own: true });
   // The scenes this look draws: every scene but those in a look of their own.
@@ -286,10 +325,10 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
     setError('');
     try { await start(request); } catch (e) { setError((e as Error).message); }
   };
-  const draw = (ids: string[]) => run2d({ look: look.id, scenes: ids, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) });
+  const draw = (ids: string[]) => run2d({ look: look.id, scenes: ids, ...framesFor(doc, look, ids), ...engine, ...(direction.trim() && { direction }) });
   /** The rest of the video in one run: every scene left, then the cuts. */
   const [planning, setPlanning] = useState(false);
-  const buildRest = (models: NonNullable<Parameters<Look2DRun['start']>[0]['models']>) => { setPlanning(false); const ids = doc.scenes.map(s => s.id); return run2d({ look: look.id, produce: true, scenes: ids, models, ...framesFor(doc, look.staging, ids), ...engine, ...(direction.trim() && { direction }) }); };
+  const buildRest = (models: NonNullable<Parameters<Look2DRun['start']>[0]['models']>) => { setPlanning(false); const ids = doc.scenes.map(s => s.id); return run2d({ look: look.id, produce: true, scenes: ids, models, ...framesFor(doc, look, ids), ...engine, ...(direction.trim() && { direction }) }); };
   const connect = (ids: string[]) => run2d({ look: look.id, scenes: ids, connect: true, frames: cutFrames(doc, look, ids), ...engine });
   // The timeline's open notes, and what fixing each redraws: the scenes they lie in, the cuts they span.
   const notes = openNotes(doc).map(n => ({ n, ...noteWork(doc, n) }));
@@ -302,13 +341,15 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
       : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
     {error && <p className="error">{error}</p>}
-    {planning && <ProduceModal doc={doc} name={`${look.name}${look.library ? ` ${look.library.version}` : ''}`} look={look} onProduce={buildRest} onClose={() => setPlanning(false)} />}
+    {planning && <ProduceModal doc={doc} name={`${look.name}${look.library ? ` ${look.library.version}` : ''}`} look={look} fromStills={!!look.fromStills} onProduce={buildRest} onClose={() => setPlanning(false)} />}
     <div className="points-grid one">
       <Cell label="The whole sequence" tip="Optional instructions, sent with every scene these buttons draw">
         <textarea rows={2} value={direction} onChange={e => setDirection(e.target.value)} disabled={!!job} aria-label={tr('Instructions for the whole sequence')} placeholder={tr('Optional. e.g. Keep the same paper texture and slower entrances throughout.')} />
+        {stilled && <label className="check" title={tr('Saved on the look: every scene drawn from now on, here or with a chapter\'s build button, is drawn from this storyboard\'s stills: their layout, things and labels are its design, in the look\'s own style and colours. No visual director and no cut joining. Scenes drawn already stay until drawn again.')}>
+          <input type="checkbox" checked={!!look.fromStills} disabled={!!job} onChange={e => void setFromStills(e.target.checked)} /> {tr('Compose from the stills')}</label>}
         <EngineNote choice={choice} />
         <div className="actions">
-          {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {tr('left, then the cuts')}</button>
+          {remaining.length ? <button className="go" disabled={!!job || !choice.ready} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {look.fromStills ? tr('left') : tr('left, then the cuts')}</button>
             : <span className="hint">{tr('Every scene is drawn and up to date.')}</span>}
           <button className="quiet" disabled={!!job || !choice.ready} onClick={() => { if (confirm(`Draw all ${mine.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(mine); }}>{tr('Draw every scene again')}</button>
           {!!connectable.length && <button className="quiet" disabled={!!job || !choice.ready} title={tr('Redraws scene openings so shared objects continue from the scene before')}
@@ -425,7 +466,7 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
     setError('');
     try { await work(); } catch (e) { setError((e as Error).message); }
   };
-  const draw = () => run2d(() => start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look.staging, [scene.id]), ...engineOf(choice), ...(direction.trim() && { direction }) }));
+  const draw = () => run2d(() => start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look, [scene.id]), ...engineOf(choice), ...(direction.trim() && { direction }) }));
   const connect = () => run2d(() => start({ look: look.id, scenes: [scene.id], connect: true, frames: cutFrames(doc, look, [scene.id]), ...engineOf(choice) }));
   const restore = () => run2d(async () => { await look2dApi.restore(doc.id, look.id, scene.id, back); setPutBack(0); onRefresh(); });
   const cleared = look.cleared?.[scene.id];
@@ -509,8 +550,10 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
  * its own or all together, edited, marked done or deleted. A comment the last run did not apply says why: the run's
  * own words, and what the scene must keep that a comment most often runs into.
  */
-export function SceneComments({ doc, index, run, onPatch, onSeek }: {
+export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
   doc: StoryboardDoc; index: number; run: Look2DRun; onPatch(patch: StoryboardPatch): unknown;
+  /** The storyboard after a plan edit made here (a must-keep line dropped for a comment). */
+  onReplace?(doc: StoryboardDoc): void;
   /** Show a comment's moment in the scene's player. */
   onSeek?(note: EditNote): void;
 }) {
@@ -536,6 +579,17 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return null;
   const scene = doc.scenes[index], notes = sceneNotes(doc, index);
+  const [dropping, setDropping] = useState<number | null>(null);
+  // A must-keep line a comment collides with, dropped from the plan (a revision of it), so the comment can apply.
+  const dropKeep = async (n: EditNote, k: number) => {
+    const line = scene.keep![k];
+    setDropping(k); setError('');
+    try {
+      const result = await planApi.edit(doc.id, { revision: doc.review?.revision ?? 0, scene: scene.id, edit: { keep: scene.keep!.filter((_, i) => i !== k) }, author: 'creator',
+        note: `Dropped from what the scene must keep, for comment ${n.n}: ${line}`.slice(0, 2000) });
+      onReplace?.(result.doc);
+    } catch (e) { setError((e as Error).message); } finally { setDropping(null); }
+  };
   const open = notes.filter(n => !n.done);
   const at = (n: EditNote) => `${Math.max(0, n.start - scene.start).toFixed(1)} s`;
   const apply = async (items: EditNote[]) => {
@@ -773,7 +827,11 @@ export function SceneComments({ doc, index, run, onPatch, onSeek }: {
             <button type="button" className="quiet" disabled={!!job} onClick={() => setAddState({ thing: lookChange(n)!.thing, means: n.text })} title={tr('Show it this way only where a scene asks for it: a new state, every other scene unchanged')}>{tr('Add as a new state…')}</button>
           </div>}
           <p className="scene-subtle">{tr('A comment is followed over what the scene must keep, but never changes its beats, their times or the words on screen. Reword it to work with them, or change the scene in the Plan tab first, then apply it again.')}</p>
-          {!!scene.keep?.length && <details><summary>{tr('This scene must keep')} ({scene.keep.length})</summary><ul>{scene.keep.map((k, i) => <li key={i}><Colored text={k} /></li>)}</ul></details>}
+          {!!scene.keep?.length && <details open={!!onReplace}><summary>{tr('This scene must keep')} ({scene.keep.length})</summary><ul className="keep-lines">{scene.keep.map((k, i) => <li key={`${i}-${k}`}>
+            <span><Colored text={k} /></span>
+            {onReplace && <button type="button" className="icon quiet" disabled={!!job || dropping !== null} onClick={() => void dropKeep(n, i)}
+              title={tr('Remove this line from what the scene must keep (a plan edit), then apply the comment again')} aria-label={tr('Remove this must-keep line')}>{dropping === i ? <span className="scene-spinner" /> : <X className="glyph" />}</button>}
+          </li>)}</ul></details>}
         </div>}
         {state === 'done' && n.done!.reply && <p className="note-reply"><b>{tr('What changed')}:</b> {n.done!.reply}</p>}
         <div className="actions">
@@ -1013,7 +1071,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
   const redraw = async (quick: boolean) => {
     if (!look) return;
     setError('');
-    try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look.staging, [scene.id]), ...engineOf(choice), ...(quick && { quick: true }) }); } catch (e) { setError((e as Error).message); }
+    try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look, [scene.id]), ...engineOf(choice), ...(quick && { quick: true }) }); } catch (e) { setError((e as Error).message); }
   };
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
@@ -1145,7 +1203,7 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
             onRender={async () => {
               if (!look) return;
               setError('');
-              try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look.staging, [scene.id]), ...engineOf(choice) }); } catch (e) { setError((e as Error).message); }
+              try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look, [scene.id]), ...engineOf(choice) }); } catch (e) { setError((e as Error).message); }
             }} />}
         {error && <p className="error" role="alert">{error}</p>}
         {failed && <p className="error">{failed}</p>}
@@ -1382,7 +1440,7 @@ function TryLookPanel({ doc, index, run, onReplace }: { doc: StoryboardDoc; inde
       let next = doc;
       for (const id of ids) next = await look2dApi.sceneLook(doc.id, id, l.id);
       onReplace(next);
-      if (todo.length) await start({ look: l.id, scenes: todo, ...framesFor(doc, l.staging, todo), ...engineOf(choice), quick: true });
+      if (todo.length) await start({ look: l.id, scenes: todo, ...framesFor(doc, l, todo), ...engineOf(choice), quick: true });
     } catch (e) { setError((e as Error).message); }
   };
   return <div className="try-look" id="try-look">

@@ -1,0 +1,143 @@
+{
+ "id": "pNp8Qf20-sA",
+ "channel": "welch",
+ "title": "Imaginary Numbers Are Real [Part 10: Complex Functions]",
+ "premise": "Because complex functions require four dimensions to represent both a two-dimensional input and a two-dimensional output, we can visualize them by mapping pixels from an input plane onto a separate output plane to watch how shapes warp.",
+ "central_question": "How can we visually graph a function of complex numbers when we only have three spatial dimensions to work with?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator points to a mysterious 3D shape shown back in Episode 1 and jokes that viewers probably thought it was fake sci-fi eye candy before promising to finally explain where it comes from.",
+  "seconds_to_central_question": 158,
+  "why_it_works": "It cashes in on a ten-episode-old visual mystery while playfully validating the viewer's skepticism that the graphic was just clickbait."
+ },
+ "beats": [
+  {
+   "start": "00:08",
+   "role": "hook",
+   "summary": "Calls back to an unexplained 3D graphic from the series premiere and reminds the viewer of the foundational equation x^2 + 1 = 0, which they now know how to solve algebraically.",
+   "technique": "Acknowledges a long-standing unresolved visual tease and contrasts easy algebraic closure with deeper visual understanding."
+  },
+  {
+   "start": "00:50",
+   "role": "setup",
+   "summary": "Breaks down why standard real-number functions are easy to graph: a one-dimensional input line and a one-dimensional output line can be crossed on a flat sheet of paper.",
+   "technique": "Deconstructs a familiar tool (the 2D graph) from first principles so the viewer will understand exactly where and why it breaks later."
+  },
+  {
+   "start": "01:23",
+   "role": "history",
+   "summary": "Introduces the Cartesian coordinate system via Descartes watching flies, highlighting how it united algebra and geometry by turning abstract equations into intuitive shapes.",
+   "technique": "Uses a quick historical anecdote to establish the philosophical value of visualization before introducing the obstacle."
+  },
+  {
+   "start": "01:59",
+   "role": "complication",
+   "summary": "Points out that the Cartesian grid is strictly limited to two dimensions, which fails for complex functions because both the input and the output are two-dimensional complex numbers.",
+   "technique": "Pivots from praising a tool to exposing its fatal flaw using a 'disclaimer' framing."
+  },
+  {
+   "start": "02:30",
+   "role": "question",
+   "summary": "Poses the core dilemma: since we need two 2D planes (four dimensions total) and our universe only has three spatial dimensions, how can we see the input-output relationship at once?",
+   "technique": "Escalates a math problem into a physical constraint of human perception and the universe itself, then promises clever workarounds."
+  },
+  {
+   "start": "03:33",
+   "role": "mechanism",
+   "summary": "Sets up a side-by-side input/output plane approach for f(z) = z^2 + 1, relabeling the input as z = x + iy and the output as w = u + iv, and building a four-column value table.",
+   "technique": "Bridges from high-school tables of values to four-variable complex notation by explicitly naming every component step by step."
+  },
+  {
+   "start": "04:36",
+   "role": "demonstration",
+   "summary": "Plots z = 1 + i mapping to w = 1 + 2i, then tests several points along a straight line in the input plane to reveal that they bend into a curve in the output plane.",
+   "technique": "Moves from a single concrete calculation to a small batch of points to uncover a surprising geometric transformation."
+  },
+  {
+   "start": "04:55",
+   "role": "analogy",
+   "summary": "Replaces tedious manual point-plotting with a Python program that treats the video frame itself as a grid of pixels on the input plane and relocates each pixel to its calculated output coordinate.",
+   "technique": "Turns the medium of the video itself (a grid of coloured pixels) into the mathematical visualization tool."
+  },
+  {
+   "start": "06:15",
+   "role": "payoff",
+   "summary": "Draws straight lines live in the input video space—first along the real axis, then the imaginary axis, then a full grid—watching them rotate and warp into a family of parabolic curves in the output plane.",
+   "technique": "Builds visual excitement through live experimentation, starting with simple axis lines before revealing the full warped grid pattern."
+  },
+  {
+   "start": "06:38",
+   "role": "outro",
+   "summary": "Asks why z^2 + 1 produces this specific curved pattern and invites viewers to imagine what other shapes they would draw in the input space to test the mapping next time.",
+   "technique": "Ends on a cliffhanger by turning the newly built visualization tool over to the viewer's imagination."
+  }
+ ],
+ "curiosity_gaps": [
+  "What is the mysterious 3D shape shown in Part 1, and how does it relate to x^2 + 1 = 0? (Planted at 00:08; partially advanced by setting up complex function mappings, but deferred beyond this episode.)",
+  "How can our three-dimensional brains visualize a four-dimensional complex function? (Planted at 02:30; partially answered at 03:20 and 05:10 by using side-by-side input/output planes and pixel-mapping code.)",
+  "What happens when we draw whole shapes and lines on the input plane and run them through z^2 + 1? (Planted at 05:57; paid off at 06:15–06:38.)",
+  "Why does z^2 + 1 turn a grid of straight lines into that specific family of curves, and what other input shapes would reveal more? (Planted at 06:38; left open as a cliffhanger for Part 11.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Continuous domain-to-range mapping on the complex plane",
+   "analogy": "Relocating every pixel of a live video feed from its original grid coordinate to a newly calculated coordinate",
+   "how_it_is_used": "Introduced after manual point-by-point plotting becomes too tedious, serving as both a conceptual bridge from discrete points to continuous regions and the literal visual engine for the final demonstration."
+  }
+ ],
+ "misconceptions": [
+  "The 3D shape from Episode 1 was just flashy sci-fi CGI meant to dress up boring algebra—confronted in the opening line by promising to build the exact mathematical machinery that generates it.",
+  "We can just attach the input axis and output axis perpendicular to each other like we always do for y = f(x)—confronted at 02:05 by counting dimensions (2D input + 2D output = 4D) and showing we physically run out of spatial dimensions."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Self-aware meta-joke",
+   "how": "Opens by admitting the channel showed a cool graphic ten episodes ago and completely ignored it, disarming viewer impatience."
+  },
+  {
+   "move": "Familiar-to-broken progression",
+   "how": "Spends over a minute re-explaining basic 1D number lines and 2D Cartesian grids so the dimensional wall of 4D complex functions feels concrete rather than abstract."
+  },
+  {
+   "move": "Tedium-driven escalation",
+   "how": "Plots one point by hand, then a handful of points, then complains that doing it manually is tedious to naturally motivate writing a Python script to map every pixel at once."
+  },
+  {
+   "move": "Medium-as-manipulable",
+   "how": "Points out that the video the viewer is currently watching is already a grid of pixels, then feeds live drawings on that video grid directly through the math function."
+  }
+ ],
+ "voice": {
+  "person": "Inclusive first-person plural ('we', 'let's', 'our brains') paired with conversational second-person ('you')",
+  "tone": "Warm, enthusiastic, patient, lightly self-deprecating",
+  "sentence_style": "Medium-length conversational sentences punctuated by casual transitions ('So that's cool, but...', 'All right, ready?'), short celebratory interjections ('done', 'interesting', 'Cool! Right?'), and guiding questions.",
+  "humor": "light, consisting of gentle self-deprecation about series pacing, jokes about 'boring algebra', and dryly noting Descartes invented coordinates by watching flies crawl around",
+  "signature_habits": [
+   "Pivoting from a completed step to the next complication with casual dismissive praise ('So that's cool, but...', 'So that's all fun and wonderful, but...')",
+   "Narrating mathematical setup as a collaborative workshop using 'let's' ('let's make a quick variable change', 'let's go one step further')",
+   "Checking in with the viewer right before or after a visual payoff ('All right, ready?', 'Cool! Right?')"
+  ]
+ },
+ "visual_dependence": "high; the script relies heavily on synchronized animations—starting with pointing directly at an unnamed shape ('So what is this?'), showing number lines rotating into a grid, cross-referencing a four-column table with dual planes, and culminating in a live pixel-warping demonstration where the narration acts as play-by-play commentary ('This line appears to have been rotated').",
+ "numbers_and_evidence": "Uses concrete, low-arithmetic test numbers (solving x^2 + 1 = 0, plugging z = 1 + i into z^2 + 1 to get w = 1 + 2i), brief historical attribution (Descartes in the 16th century, Newton), and custom Python code moving video pixels as empirical visual proof.",
+ "ending": {
+  "type": "open_question",
+  "description": "After celebrating the warped grid pattern, the narrator fires off four rapid-fire questions asking why the algebra creates that geometry and what shapes the viewer would draw next, ending with a brief tease for the next episode."
+ },
+ "transferable_lessons": [
+  "Re-explain the familiar version of a tool from first principles (like why a 2D graph needs two 1D lines) right before showing why a harder problem breaks it.",
+  "When introducing a new computational or visual tool, first do one or two iterations by hand until the process feels noticeably tedious, then introduce automation as a relief.",
+  "Turn the medium itself into the explanation—if you are explaining coordinate mappings in a video, use the video's own pixel grid as the mathematical space being transformed.",
+  "Verify that your automated visualization matches your manual math by tracking a single already-calculated test point (like the blue pixel at 1 + i moving to 1 + 2i) before transforming the whole scene.",
+  "End a tool-building episode by handing the tool to the audience: ask them what input they would feed into the new machine next."
+ ],
+ "weaknesses": [
+  "The opening hooks the viewer with the mysterious 3D shape from Part 1, but the episode never actually returns to explain that specific 3D shape, serving instead as foundational setup for complex mappings.",
+  "The variable relabeling beat (03:33–04:15) introduces six symbols in quick succession (x, z, w, x, y, u, v, reusing 'x' and 'y' with new meanings after just using them for real functions), which can briefly muddle listeners following by ear."
+ ],
+ "key_lines": [
+  "So what is this? We solve this shape back in part one",
+  "we simply run out of dimensions.",
+  "Our family of straight lines is turned into a family of curved"
+ ]
+}

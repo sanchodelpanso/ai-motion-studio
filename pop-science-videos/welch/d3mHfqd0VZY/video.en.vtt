@@ -1,0 +1,94 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.020 --> 00:00:02.260
+Let's say we want to make some music
+
+00:00:02.260 --> 00:00:04.540
+first we need some kind of instrument
+
+00:00:04.540 --> 00:00:05.940
+For quite some time now
+
+00:00:05.940 --> 00:00:09.840
+We humans have known that one way to make some nice musical sounds is to take a string
+
+00:00:10.060 --> 00:00:12.700
+Fix it between two points and add some tension
+
+00:00:13.900 --> 00:00:17.880
+now rocking out on one string can get kinda boring
+
+00:00:19.300 --> 00:00:24.540
+And early musicians quickly figured out that to make things more interesting. They could add more strings to their instruments
+
+00:00:25.240 --> 00:00:29.099
+However, just adding more strings does not always make things sound better
+
+00:00:30.540 --> 00:00:33.380
+We have to make sure that our strings sound good together
+
+00:00:33.900 --> 00:00:39.540
+we can change the sound each string mix individually by changing that's length or tension
+
+00:00:40.600 --> 00:00:46.379
+and after a little experimentation it quickly becomes clear that the vast majority of combinations sound terrible
+
+00:00:47.710 --> 00:00:54.719
+However every now and then for a specific combination of string lengths and tensions something kind of magical happens
+
+00:00:55.750 --> 00:00:59.520
+All of a sudden the sound of our strings together just makes sense
+
+00:01:03.220 --> 00:01:05.940
+So if we want to make a music that sounds any good
+
+00:01:05.940 --> 00:01:11.740
+It's probably a good idea to first tune our instrument in such a way that our strings sound good together
+
+00:01:12.540 --> 00:01:15.540
+Early instrument makers and musicians solved this problem
+
+00:01:15.540 --> 00:01:20.820
+Just like we did by guessing and checking until a couple thousand years ago when the Greek mathematician
+
+00:01:20.980 --> 00:01:23.360
+Pythagoras discovered something remarkable
+
+00:01:24.729 --> 00:01:32.159
+Pythagoras found a hidden mathematical relationship between the length of each string the tension in each string and the sound the strings made together
+
+00:01:33.820 --> 00:01:37.500
+Let's see if we can find this hidden mathematical relationship
+
+00:01:37.660 --> 00:01:40.380
+We can start by making some observations
+
+00:01:41.140 --> 00:01:47.940
+First I'll make the tensions in each string and as we change the length of each string. We'll note which combinations sound good together
+
+00:02:02.880 --> 00:02:07.560
+Next we'll make the links of our two strings equal and as we change the tension of each string
+
+00:02:07.700 --> 00:02:10.600
+We'll note which of these combinations sound good together
+
+00:02:18.560 --> 00:02:21.380
+Now that we have some data, I'm turning it over to you
+
+00:02:21.920 --> 00:02:24.140
+Can you see what Pythagoras did?
+
+00:02:24.760 --> 00:02:29.340
+What is the hidden mathematical connection between the lengths of strings that sound good together?
+
+00:02:30.400 --> 00:02:34.480
+What is the hidden mathematical connection between the tensions of strings that sound good together?
+
+00:02:35.140 --> 00:02:40.240
+For a closer look at our data and some other cool stuff check out the PDF linked in the description below
+
+00:02:40.540 --> 00:02:42.540
+Good luck, and thanks for watching
+

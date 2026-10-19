@@ -1,0 +1,185 @@
+{
+ "id": "zTDFhWWPZ4Q",
+ "channel": "veritasium",
+ "title": "What Actually Happened To Amelia Earhart?",
+ "premise": "Amelia Earhart's disappearance was not an inevitable tragedy of early aviation, but a preventable disaster caused by a chain of communication failures, a misunderstanding of radio wave physics, and a diffusion of responsibility.",
+ "central_question": "Why did Amelia Earhart disappear, and what was the single switch she could have flipped to save her life?",
+ "hook": {
+  "type": "cold_open_scene",
+  "description": "The video opens in medias res at dawn on July 2, 1937, quoting Earhart's desperate final radio call as she flies low on fuel over open ocean, before claiming that better physics knowledge—or flipping a single switch—would have saved her.",
+  "seconds_to_central_question": 38,
+  "why_it_works": "It pairs high-stakes survival drama with an extraordinarily specific counterfactual ('one switch she could have flipped'), transforming a famous historical cold case into a solvable technical puzzle."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Places the viewer in Earhart's cockpit during her final desperate moments over the Pacific, then claims that physics knowledge or flipping a single switch could have saved her.",
+   "technique": "Starts at the chronological climax and plants a hyper-specific curiosity gap ('one switch') before resetting to the beginning."
+  },
+  {
+   "start": "00:48",
+   "role": "setup",
+   "summary": "Establishes the scale of Earhart's equatorial world flight and the extreme modifications made to turn her Lockheed Electra into a stripped-down flying fuel tank for the New Guinea-to-Hawaii leg.",
+   "technique": "Uses concrete physical details (ripping out insulation, communicating via written notes due to engine roar) to make the mechanical constraints visceral."
+  },
+  {
+   "start": "02:56",
+   "role": "history",
+   "summary": "Introduces minuscule Howland Island as the required refueling stop and flashes back to Earhart's 1928 and 1932 transatlantic flights to show how she gained the political clout with the Roosevelts to get a runway built there.",
+   "technique": "Answers a logistical puzzle ('how did an uninhabited rock get a runway?') by weaving in character biography and archival clips."
+  },
+  {
+   "start": "05:38",
+   "role": "mechanism",
+   "summary": "Explains the two primary navigation methods used by navigator Fred Noonan—dead reckoning (including intentional offset aiming) and celestial navigation via star angles and intersecting circles—while noting how unreported headwinds and small errors still left them vulnerable.",
+   "technique": "Builds a hierarchy of redundancy: explains Method A, shows how it fails, introduces Method B as the backup, and shows its limits to justify the need for Method C (radio)."
+  },
+  {
+   "start": "09:11",
+   "role": "mechanism",
+   "summary": "Steps back to Heinrich Hertz's 1880s spark-gap experiments to explain radio waves as transverse electromagnetic waves, then details Earhart's five onboard antennas, antenna wavelength math, and how high-frequency waves 'skip' off the ionosphere.",
+   "technique": "Anchors abstract electromagnetic theory in a historical laboratory experiment that directly foreshadows the loop-antenna geometry Earhart will later rely on."
+  },
+  {
+   "start": "13:07",
+   "role": "complication",
+   "summary": "Tracks the first nine hours of the flight as Earhart fails to hear headwind warnings from Lae—likely due to a broken belly receiving antenna—and misses a crucial radio rendezvous with the warship Ontario.",
+   "technique": "Intercuts the technical capabilities just explained with the real-time degradation of her safety net as each backup fails in sequence."
+  },
+  {
+   "start": "15:11",
+   "role": "demonstration",
+   "summary": "The host blindfolds himself in a field and uses a handheld loop antenna and sense antenna to track down a hidden 3.6 MHz transmitter by listening for the directional 'null' where magnetic flux drops to zero.",
+   "technique": "Shifts from archival documentary to live physical demonstration, letting the viewer hear the signal drop-out and experience the disorientation of 180-degree ambiguity firsthand."
+  },
+  {
+   "start": "20:08",
+   "role": "history",
+   "summary": "Reveals why the Ontario stayed silent, then flashes back three months to Earhart's crashed first attempt in Hawaii, which caused her skilled radio operator, Captain Harry Manning, to leave the crew.",
+   "technique": "Uses a flashback at the midpoint crisis (deciding whether to turn back at night) to explain why neither person left in the cockpit truly understood the radio gear."
+  },
+  {
+   "start": "23:17",
+   "role": "complication",
+   "summary": "Details the morning chaos as Earhart arrives near Howland Island: her 3105 kHz voice signal scatters off the ionosphere so the Itasca cannot take a bearing, while three mismatched time zones cause the plane and ship to talk over each other.",
+   "technique": "Applies the previously taught physics of ionospheric skipping to show why Earhart's requests were physically impossible for the ship to fulfill."
+  },
+  {
+   "start": "26:58",
+   "role": "reveal",
+   "summary": "Reveals two fatal pre-flight blunders: Earhart had removed her 500 kHz trailing antenna after Manning left, and she had confused wavelength (750 meters) with frequency (7,500 kHz), asking the Itasca to broadcast on a high frequency that skipped and yielded no directional null.",
+   "technique": "Delivers the technical smoking gun—a classic unit-conversion error (meters vs. kilohertz) that rendered her working loop antenna useless at the decisive moment."
+  },
+  {
+   "start": "30:22",
+   "role": "complication",
+   "summary": "Investigates why Commander Thompson on the Itasca never corrected Earhart's frequency request despite knowing her loop antenna's limits, showing how he rebuffed Coast Guard superiors and deferred to Earhart before her final desperate transmission at 9:00 a.m.",
+   "technique": "Pivots from physical mechanics to organizational psychology and human error, deepening the tragedy before the final crash."
+  },
+  {
+   "start": "32:43",
+   "role": "payoff",
+   "summary": "Answers the opening 'one switch' hook: had Earhart switched her radio receiver to use the loop antenna for all incoming communications instead of the broken belly antenna, she would have heard the Itasca's voice instructions to switch to a lower frequency.",
+   "technique": "Resolves the 33-minute curiosity gap from the cold open with a concrete hardware fix."
+  },
+  {
+   "start": "33:28",
+   "role": "generalization",
+   "summary": "Reflects on how his own expectations changed during research and distills the disaster into a universal lesson: complex endeavors fail when the person with the knowledge (Thompson) refuses to take responsibility, and the person with the responsibility (Earhart) lacks the knowledge.",
+   "technique": "Synthesizes a sprawling historical and technical investigation into a memorable two-word thematic thesis ('knowledge and responsibility')."
+  },
+  {
+   "start": "34:35",
+   "role": "sponsor",
+   "summary": "Pitches KiwiCo by showing the host building a radio-controlled delivery bot with his young children, explicitly echoing the video's themes of radio transmitters, technical knowledge, and responsibility.",
+   "technique": "Thematically bridges the thesis statement ('knowledge and responsibility') directly into the sponsor read."
+  }
+ ],
+ "curiosity_gaps": [
+  "What was the 'one switch' Earhart could have flipped to save her life? (Planted at 00:34, paid off at 33:12)",
+  "How did an tiny, uninhabited guano island in the middle of the Pacific get three runways built just for her? (Planted at 03:27, paid off at 05:13)",
+  "Why wouldn't a navigator aim straight at the island they are trying to find? (Planted at 06:08, paid off immediately at 06:12 with intentional offset navigation)",
+  "How can a simple loop of wire tell a pilot what direction a ship is in—and why do you look for where the signal disappears rather than where it's loudest? (Planted at 14:48, paid off across 16:28–20:05)",
+  "Why didn't Earhart or Noonan know Morse code or radio operation well, and why was her low-frequency trailing antenna missing? (Planted at 13:55 and 23:30, paid off via the Captain Manning flashback at 21:05 and antenna removal reveal at 27:05)",
+  "Why did the Itasca send a 7,500 kHz signal that couldn't be used for direction finding when they knew her equipment's limits? (Planted at 29:25, paid off at 27:45 with the 750m/7500kHz unit mix-up and at 30:22 with Commander Thompson's passivity)"
+ ],
+ "analogies": [
+  {
+   "concept": "Lockheed Electra modified with extra internal fuel tanks",
+   "analogy": "A flying gas can",
+   "how_it_is_used": "Used briefly during the setup to emphasize the extreme weight-to-fuel tradeoff."
+  },
+  {
+   "concept": "76-meter trailing wire antenna for 400–500 kHz Morse code",
+   "analogy": "A fishing line reeled in and out behind the plane",
+   "how_it_is_used": "Used when introducing the plane's five antennas to help the viewer visualize how a massive wire could be deployed mid-flight."
+  },
+  {
+   "concept": "Ionospheric reflection ('skipping') of high-frequency radio waves",
+   "analogy": "Bouncing off a big wobbly mirror in the sky",
+   "how_it_is_used": "Introduced right after the formal physics explanation of solar ionization to make the scattering and multi-hop behavior intuitive."
+  }
+ ],
+ "misconceptions": [
+  "When navigating by dead reckoning toward a small target, you should aim directly at it (confronted by showing that if you miss it, you won't know whether to turn left or right, so navigators intentionally aim to one side).",
+  "To find the direction of a radio transmitter, you should point your antenna where the signal is loudest (confronted during the field test by showing the peak is broad and imprecise, whereas the 'null' dropout point is razor-sharp).",
+  "Amelia Earhart died because early aviation technology simply wasn't capable of navigating the Pacific (confronted in the conclusion by showing the tech worked well and at least half a dozen preventable human/communication errors caused the crash)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Counterfactual Hook",
+   "how": "Opens at the moment of doom and asserts that a single physical action ('one switch she could have flipped') would have changed history, turning a tragic biography into a forensic engineering mystery."
+  },
+  {
+   "move": "Fail-Safe Peeling (Swiss Cheese Model)",
+   "how": "Structures the entire narrative around Earhart's layers of navigational redundancy (dead reckoning -> celestial navigation -> smoke signals -> voice radio -> low-frequency loop homing) and systematically strips away each layer through physics and human error."
+  },
+  {
+   "move": "First-Principles Historical Detour",
+   "how": "Pauses the 1937 flight narrative to go back to Heinrich Hertz's 1880s darkroom spark loop, using the discovery of radio waves to teach the exact magnetic-flux geometry needed to understand Earhart's loop antenna 10 minutes later."
+  },
+  {
+   "move": "Embodied Field Demonstration",
+   "how": "Steps out of the historical narrative into a park where the host gets spun around blindfolded with a real loop antenna, turning an abstract electromagnetic concept (null vs. maximum and 180-degree ambiguity) into a physical game."
+  },
+  {
+   "move": "Delayed Flashback Reveal",
+   "how": "Withholds Earhart's failed first attempt in March 1937 until the midpoint of her July flight, using it right at the point of no return to explain both why she refused to turn back and why her radio specialist (Manning) wasn't on the plane."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person historical narrator, shifting to conversational second-person ('if you look at the globe', 'if you go past it') during explanations, and first-person ('I', 'we') during the outdoor antenna experiment and the final philosophical reflection.",
+  "tone": "Forensic, empathetic, clear, and quietly suspenseful.",
+  "sentence_style": "Clean, medium-length declarative sentences driving a tight cause-and-effect chain ('But...', 'So...', 'And because of that...'), punctuated by short dramatic fragments ('Nothing.', 'No response.') during radio exchanges.",
+  "humor": "Light; limited to self-deprecating physical comedy during the blindfolded field demonstration (getting dizzy, walking the wrong way while his assistant laughs) and brief ironic quotes from historical figures.",
+  "signature_habits": [
+   "Chaining sentences together with 'But' and 'So' to maintain relentless causal momentum across 35 minutes",
+   "Interrupting historical tension to teach the exact underlying physics from first principles before delivering the plot payoff",
+   "Ending a technical breakdown by admitting what his own initial assumption was before research disproved it"
+  ]
+ },
+ "visual_dependence": "Medium. Most of the historical narrative and physics explanations are self-sufficient in audio, though clearly designed to pair with globe animations and electromagnetic field diagrams; however, the 5-minute outdoor blindfold experiment ([15:11]–[20:05]) relies heavily on seeing the host's orientation and hearing live audio from the antenna.",
+ "numbers_and_evidence": "Weaves exact technical specs (frequencies in kilohertz, wavelengths in meters, ranges in kilometers, time zones to the half-hour) directly into the suspense narrative, backed by primary-source quotes from Earhart's letters, telegrams, and radio logs, plus archival newsreel clips.",
+ "ending": {
+  "type": "big_picture",
+  "description": "After resolving the 'one switch' hook, the narrator shares how researching the video reversed his belief that her death was inevitable, distilling the disaster into a universal warning about pairing technical knowledge with personal responsibility."
+ },
+ "transferable_lessons": [
+  "Anchor a sprawling historical mystery with a single, hyper-specific counterfactual in the opening minute ('one switch she could have flipped') to give the audience a concrete puzzle to track.",
+  "Structure disaster narratives around the 'Swiss cheese model' of failure: introduce each backup system as a logical solution to the previous system's flaw, then show how each backup failed in real time.",
+  "Teach the physics before the plot twist depends on it: explain ionospheric skipping and magnetic loop nulls in the first half so the climax (when 7,500 kHz fails to produce a null) lands as dramatic irony rather than a technical info-dump.",
+  "When an invisible physical mechanism (like finding a radio null or resolving a 180-degree directional ambiguity) is central to the story, step into the real world and demonstrate it physically under constraints (like a blindfold).",
+  "Use unit-conversion or communication mismatches (like 750 meters vs. 7,500 kHz, or three conflicting time zones) to show how mundane technical misunderstandings create life-or-death stakes.",
+  "Close a technical investigation by contrasting your own pre-research assumption with what the evidence actually showed, extracting a memorable two-word human principle ('knowledge and responsibility')."
+ ],
+ "weaknesses": [
+  "The 5-minute blindfolded field test ([15:11]–[20:05]), while engaging, interrupts the high-tension flight narrative right as Earhart is nine hours over the Pacific and takes a bit too long to wander toward the hidden transmitter.",
+  "The timeline jumps backward several times (from July 1937 to 1928/1932, then to 1880s Hertz, then back to March 1937 in Hawaii), which requires careful attention to keep the two 1937 flights and their different crews straight."
+ ],
+ "key_lines": [
+  "We must be on you but cannot see you.",
+  "One switch she could have flipped that would likely have saved her",
+  "So to me, this story comes down to two things."
+ ]
+}

@@ -1,0 +1,532 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:16.540
+[Submit subtitle corrections at criblate.com]
+
+00:00:16.540 --> 00:00:20.183
+Hey folks, where we left off I was talking about how to compute
+
+00:00:20.183 --> 00:00:24.000
+a three-dimensional cross product between two vectors, v cross w.
+
+00:00:25.280 --> 00:00:29.468
+It's this funny thing where you write a matrix whose second column has the
+
+00:00:29.468 --> 00:00:33.034
+coordinates of v, whose third column has the coordinates of w,
+
+00:00:33.034 --> 00:00:37.393
+but the entries of that first column, weirdly, are the symbols i-hat, j-hat,
+
+00:00:37.393 --> 00:00:41.638
+and k-hat, where you just pretend like those guys are numbers for the sake
+
+00:00:41.638 --> 00:00:42.600
+of computations.
+
+00:00:43.780 --> 00:00:47.460
+Then with that funky matrix in hand, you compute its determinant.
+
+00:00:48.080 --> 00:00:52.073
+If you just chug along with those computations, ignoring the weirdness,
+
+00:00:52.073 --> 00:00:55.840
+you get some constant times i-hat, plus some constant times j-hat,
+
+00:00:55.840 --> 00:00:57.640
+plus some constant times k-hat.
+
+00:00:59.800 --> 00:01:04.300
+How specifically you think about computing that determinant is kind of beside the point.
+
+00:01:04.820 --> 00:01:07.983
+All that really matters here is that you'll end up with three different
+
+00:01:07.983 --> 00:01:11.280
+numbers that are interpreted as the coordinates of some resulting vector.
+
+00:01:13.760 --> 00:01:16.848
+From here, students are typically told to just believe that
+
+00:01:16.848 --> 00:01:20.040
+the resulting vector has the following geometric properties.
+
+00:01:20.040 --> 00:01:24.760
+Its length equals the area of the parallelogram defined by v and w.
+
+00:01:25.640 --> 00:01:28.729
+It points in a direction perpendicular to both v and w,
+
+00:01:28.729 --> 00:01:31.312
+and this direction obeys the right-hand rule,
+
+00:01:31.312 --> 00:01:36.199
+in the sense that if you point your forefinger along v and your middle finger along w,
+
+00:01:36.199 --> 00:01:40.860
+then when you stick up your thumb, it'll point in the direction of the new vector.
+
+00:01:43.660 --> 00:01:47.422
+There are some brute force computations that you could do to confirm these facts,
+
+00:01:47.422 --> 00:01:50.440
+but I want to share with you a really elegant line of reasoning.
+
+00:01:51.120 --> 00:01:54.196
+It leverages a bit of background, though, so for this video
+
+00:01:54.196 --> 00:01:58.575
+I'm assuming that everybody has watched chapter 5 on the determinant and chapter 7,
+
+00:01:58.575 --> 00:02:00.660
+where I introduced the idea of duality.
+
+00:02:04.580 --> 00:02:08.518
+As a quick reminder, the idea of duality is that any time you have a
+
+00:02:08.518 --> 00:02:11.877
+linear transformation from some space to the number line,
+
+00:02:11.877 --> 00:02:14.888
+it's associated with a unique vector in that space,
+
+00:02:14.888 --> 00:02:18.942
+in the sense that performing the linear transformation is the same as
+
+00:02:18.942 --> 00:02:21.200
+taking a dot product with that vector.
+
+00:02:22.080 --> 00:02:27.059
+Numerically, this is because one of those transformations is described by a matrix with
+
+00:02:27.059 --> 00:02:31.980
+just one row, where each column tells you the number that each basis vector lands on.
+
+00:02:35.240 --> 00:02:40.062
+And multiplying this matrix by some vector v is computationally identical to taking
+
+00:02:40.062 --> 00:02:45.000
+the dot product between v and the vector you get by turning that matrix on its side.
+
+00:02:46.580 --> 00:02:50.779
+The takeaway is that whenever you're out in the mathematical wild and you find a
+
+00:02:50.779 --> 00:02:55.345
+linear transformation to the number line, you will be able to match it to some vector,
+
+00:02:55.345 --> 00:02:58.284
+which is called the dual vector of that transformation,
+
+00:02:58.284 --> 00:03:02.535
+so that performing the linear transformation is the same as taking a dot product
+
+00:03:02.535 --> 00:03:03.480
+with that vector.
+
+00:03:06.360 --> 00:03:10.040
+The cross product gives us a really slick example of this process in action.
+
+00:03:10.360 --> 00:03:13.040
+It takes some effort, but it's definitely worth it.
+
+00:03:13.640 --> 00:03:18.099
+What I'm going to do is define a certain linear transformation from three dimensions
+
+00:03:18.099 --> 00:03:22.240
+to the number line, and it'll be defined in terms of the two vectors v and w.
+
+00:03:23.140 --> 00:03:28.328
+Then when we associate that transformation with its dual vector in 3D space,
+
+00:03:28.328 --> 00:03:32.560
+that dual vector is going to be the cross product of v and w.
+
+00:03:33.220 --> 00:03:37.774
+The reason for doing this will be that understanding that transformation is going to
+
+00:03:37.774 --> 00:03:42.600
+make clear the connection between the computation and the geometry of the cross product.
+
+00:03:44.720 --> 00:03:47.485
+So to back up a bit, remember in two dimensions what it
+
+00:03:47.485 --> 00:03:50.200
+meant to compute the 2D version of the cross product?
+
+00:03:50.820 --> 00:03:55.074
+When you have two vectors v and w, you put the coordinates of v as the first
+
+00:03:55.074 --> 00:03:59.440
+column of a matrix and the coordinates of w as the second column of a matrix.
+
+00:03:59.720 --> 00:04:01.300
+Then you just compute the determinant.
+
+00:04:01.680 --> 00:04:05.593
+There's no nonsense with basis vectors stuck in a matrix or anything like that,
+
+00:04:05.593 --> 00:04:08.020
+just an ordinary determinant returning a number.
+
+00:04:09.380 --> 00:04:13.765
+Geometrically, this gives us the area of a parallelogram spanned out by those two
+
+00:04:13.765 --> 00:04:18.313
+vectors, with the possibility of being negative depending on the orientation of the
+
+00:04:18.313 --> 00:04:18.800
+vectors.
+
+00:04:19.780 --> 00:04:25.356
+Now, if you didn't already know the 3D cross product and you're trying to extrapolate,
+
+00:04:25.356 --> 00:04:29.829
+you might imagine that it involves taking three separate 3D vectors,
+
+00:04:29.829 --> 00:04:34.433
+u, v, and w, and making their coordinates the columns of a 3x3 matrix,
+
+00:04:34.433 --> 00:04:37.480
+then computing the determinant of that matrix.
+
+00:04:38.840 --> 00:04:43.306
+And as you know from chapter 5, geometrically this would give you the volume
+
+00:04:43.306 --> 00:04:46.597
+of a parallelepiped spanned out by those three vectors,
+
+00:04:46.597 --> 00:04:50.946
+with a plus or minus sign depending on the right hand rule orientation of
+
+00:04:50.946 --> 00:04:52.180
+those three vectors.
+
+00:04:53.060 --> 00:04:55.920
+Of course, you all know that this is not the 3D cross product.
+
+00:04:56.920 --> 00:05:01.100
+The actual 3D cross product takes in two vectors and spits out a vector.
+
+00:05:02.640 --> 00:05:05.060
+It doesn't take in three vectors and spit out a number.
+
+00:05:05.660 --> 00:05:09.640
+But this idea actually gets us really close to what the real cross product is.
+
+00:05:10.900 --> 00:05:14.092
+Consider that first vector u to be a variable,
+
+00:05:14.092 --> 00:05:18.740
+say with variable entries x, y, and z, while v and w remain fixed.
+
+00:05:22.760 --> 00:05:26.600
+What we have then is a function from three dimensions to the number line.
+
+00:05:27.180 --> 00:05:31.569
+You input some vector (x, y, z) and you get out a number by taking the
+
+00:05:31.569 --> 00:05:34.893
+determinant of a matrix whose first column is (x, y,
+
+00:05:34.893 --> 00:05:40.160
+z) and whose other two columns are the coordinates of the constant vectors v and w.
+
+00:05:40.920 --> 00:05:45.985
+Geometrically, the meaning of this function is that for any input vector x,
+
+00:05:45.985 --> 00:05:50.780
+y, z, you consider the parallelepiped defined by this vector, v and w.
+
+00:05:51.420 --> 00:05:55.380
+Then you return its volume with a plus or minus sign depending on orientation.
+
+00:05:57.500 --> 00:05:59.740
+Now, this might feel like kind of a random thing to do.
+
+00:06:00.160 --> 00:06:01.700
+I mean, where does this function come from?
+
+00:06:01.760 --> 00:06:03.040
+Why are we defining it this way?
+
+00:06:03.860 --> 00:06:06.680
+And I'll admit, at this stage it might kind of feel like it's coming out of the blue.
+
+00:06:06.980 --> 00:06:10.368
+But if you're willing to go along with it and play around with the properties
+
+00:06:10.368 --> 00:06:13.360
+that this guy has, it's the key to understanding the cross product.
+
+00:06:15.340 --> 00:06:19.160
+One really important fact about this function is that it's linear.
+
+00:06:20.020 --> 00:06:22.563
+I'll actually leave it to you to work through the details
+
+00:06:22.563 --> 00:06:25.240
+of why this is true based on properties of the determinant.
+
+00:06:26.380 --> 00:06:30.780
+But once you know that it's linear, we can start bringing in the idea of duality.
+
+00:06:35.060 --> 00:06:37.950
+Once you know that it's linear, you know that there's some
+
+00:06:37.950 --> 00:06:40.740
+way to describe this function as matrix multiplication.
+
+00:06:41.320 --> 00:06:46.036
+Specifically, since it's a function that goes from three dimensions to one dimension,
+
+00:06:46.036 --> 00:06:49.920
+there will be a one by three matrix that encodes this transformation.
+
+00:06:53.360 --> 00:06:57.612
+And the whole idea of duality is that the special thing about transformations from
+
+00:06:57.612 --> 00:07:02.020
+several dimensions to one dimension is that you can turn that matrix on its side and
+
+00:07:02.020 --> 00:07:06.480
+instead interpret the entire transformation as the dot product with a certain vector.
+
+00:07:07.900 --> 00:07:13.070
+What we're looking for is the special 3D vector that I'll call p such that taking
+
+00:07:13.070 --> 00:07:16.516
+the dot product between p and any other vector (x, y,
+
+00:07:16.516 --> 00:07:19.452
+z) gives the same result as plugging in x, y,
+
+00:07:19.452 --> 00:07:24.431
+z as the first column of a three by three matrix whose other two columns have
+
+00:07:24.431 --> 00:07:28.260
+the coordinates of v and w, then computing the determinant.
+
+00:07:29.160 --> 00:07:31.382
+I'll get to the geometry of this in just a moment,
+
+00:07:31.382 --> 00:07:34.760
+but right now let's dig in and think about what this means computationally.
+
+00:07:35.780 --> 00:07:41.150
+Taking the dot product between p and (x, y, z) will give us something times x plus
+
+00:07:41.150 --> 00:07:46.847
+something times y plus something times z, where those "somethings" are the coordinates
+
+00:07:46.847 --> 00:07:47.240
+of p.
+
+00:07:47.980 --> 00:07:51.650
+But on the right side here, when you compute the determinant,
+
+00:07:51.650 --> 00:07:56.583
+you can organize it to look like some constant times x plus some constant times y
+
+00:07:56.583 --> 00:08:01.516
+plus some constant times z, where those constants involve certain combinations of
+
+00:08:01.516 --> 00:08:03.140
+the components of v and w.
+
+00:08:03.880 --> 00:08:08.357
+So those constants, those particular combinations of the coordinates of v
+
+00:08:08.357 --> 00:08:13.140
+and w are going to be the coordinates of the vector p that we're looking for.
+
+00:08:18.260 --> 00:08:21.420
+But what's going on on the right here should feel very familiar to
+
+00:08:21.420 --> 00:08:24.580
+anyone who's actually worked through a cross product computation.
+
+00:08:25.900 --> 00:08:29.287
+Collecting the constant terms that are multiplied by x, y,
+
+00:08:29.287 --> 00:08:33.841
+and by z like this is no different from plugging in the symbols i-hat, j-hat,
+
+00:08:33.841 --> 00:08:38.512
+and k-hat to that first column, and seeing which coefficients aggregate on each
+
+00:08:38.512 --> 00:08:39.680
+one of those terms.
+
+00:08:40.960 --> 00:08:44.998
+It's just that plugging in i-hat, j-hat, and k-hat is a way of signaling
+
+00:08:44.998 --> 00:08:49.260
+that we should interpret those coefficients as the coordinates of a vector.
+
+00:08:51.280 --> 00:08:54.245
+So what all of this is saying is that this funky computation
+
+00:08:54.245 --> 00:08:57.260
+can be thought of as a way to answer the following question.
+
+00:08:57.740 --> 00:09:02.183
+What vector p has the special property that when you take a dot product
+
+00:09:02.183 --> 00:09:07.252
+between p and some vector (x, y, z), it gives the same result as plugging in (x,
+
+00:09:07.252 --> 00:09:11.445
+y, z) to the first column of a matrix whose other two columns have
+
+00:09:11.445 --> 00:09:15.200
+the coordinates of v and w, then computing the determinant.
+
+00:09:15.960 --> 00:09:19.780
+That's a bit of a mouthful, but it's an important question to digest for this video.
+
+00:09:21.220 --> 00:09:24.507
+Now for the cool part, which ties all this together with the geometric
+
+00:09:24.507 --> 00:09:27.560
+understanding of the cross product that I introduced last video.
+
+00:09:28.920 --> 00:09:31.804
+I'm going to ask the same question again, but this time we're
+
+00:09:31.804 --> 00:09:35.020
+going to try to answer it geometrically instead of computationally.
+
+00:09:36.420 --> 00:09:42.279
+What 3D vector p has the special property that when you take a dot product between
+
+00:09:42.279 --> 00:09:47.924
+p and some other vector (x, y, z), it gives the same result as if you took the
+
+00:09:47.924 --> 00:09:54.140
+signed volume of a parallelepiped defined by this vector (x, y, z) along with v and w.
+
+00:09:57.140 --> 00:10:01.418
+Remember, the geometric interpretation of a dot product between a
+
+00:10:01.418 --> 00:10:06.091
+vector p and some other vector is to project that other vector onto p,
+
+00:10:06.091 --> 00:10:10.500
+then to multiply the length of that projection by the length of p.
+
+00:10:13.460 --> 00:10:16.290
+With that in mind, let me show a certain way to think
+
+00:10:16.290 --> 00:10:19.440
+about the volume of the parallelepiped that we care about.
+
+00:10:20.240 --> 00:10:24.479
+Start by taking the area of the parallelogram defined by v and w,
+
+00:10:24.479 --> 00:10:29.500
+then multiply it not by the length of (x, y, z), but by the component of (x,
+
+00:10:29.500 --> 00:10:32.760
+y, z) that's perpendicular to that parallelogram.
+
+00:10:34.280 --> 00:10:39.560
+In other words, the way our linear function works on a given vector is to project
+
+00:10:39.560 --> 00:10:43.601
+that vector onto a line that's perpendicular to both v and w,
+
+00:10:43.601 --> 00:10:48.816
+then to multiply the length of that projection by the area of the parallelogram
+
+00:10:48.816 --> 00:10:50.120
+spanned by v and w.
+
+00:10:51.560 --> 00:10:55.568
+But this is the same thing as taking a dot product between (x, y,
+
+00:10:55.568 --> 00:11:00.687
+z) and a vector that's perpendicular to v and w with a length equal to the area of
+
+00:11:00.687 --> 00:11:01.920
+that parallelogram.
+
+00:11:03.200 --> 00:11:07.001
+What's more, if you choose the appropriate direction for that vector,
+
+00:11:07.001 --> 00:11:10.968
+the cases where the dot product is negative will line up with the cases
+
+00:11:10.968 --> 00:11:15.320
+where the right hand rule for the orientation of x, y, z, v and w is negative.
+
+00:11:19.600 --> 00:11:24.697
+This means that we just found a vector p so that taking a dot product between
+
+00:11:24.697 --> 00:11:29.728
+p and some vector (x, y, z) is the same thing as computing that determinant
+
+00:11:29.728 --> 00:11:34.560
+of a 3x3 matrix whose columns are (x, y, z), the coordinates of v and w.
+
+00:11:35.480 --> 00:11:39.032
+So the answer that we found earlier computationally using that
+
+00:11:39.032 --> 00:11:43.100
+special notational trick must correspond geometrically to this vector.
+
+00:11:43.900 --> 00:11:47.073
+This is the fundamental reason why the computation and the
+
+00:11:47.073 --> 00:11:50.300
+geometric interpretation of the cross product are related.
+
+00:11:52.640 --> 00:11:57.648
+Just to sum up what happened here, I started by defining a linear transformation from
+
+00:11:57.648 --> 00:12:02.420
+3D space to the number line, and it was defined in terms of the vectors v and w.
+
+00:12:03.280 --> 00:12:06.913
+Then I went through two separate ways to think about the dual vector
+
+00:12:06.913 --> 00:12:10.814
+of this transformation, the vector such that applying the transformation
+
+00:12:10.814 --> 00:12:14.020
+is the same thing as taking a dot product with that vector.
+
+00:12:14.860 --> 00:12:17.945
+On the one hand, a computational approach will lead you to
+
+00:12:17.945 --> 00:12:20.657
+the trick of plugging in the symbols i-hat, j-hat,
+
+00:12:20.657 --> 00:12:24.540
+and k-hat to the first column of a matrix and computing the determinant.
+
+00:12:26.020 --> 00:12:29.814
+But thinking geometrically, we can deduce that this dual vector
+
+00:12:29.814 --> 00:12:33.427
+must be perpendicular to v and w with a length equal to the
+
+00:12:33.427 --> 00:12:37.040
+area of the parallelogram spanned out by those two vectors.
+
+00:12:39.100 --> 00:12:43.405
+Since both of these approaches give us a dual vector to the same transformation,
+
+00:12:43.405 --> 00:12:45.020
+they must be the same vector.
+
+00:12:47.400 --> 00:12:49.885
+So that wraps up dot products and cross products,
+
+00:12:49.885 --> 00:12:53.638
+and the next video will be a really important concept for linear algebra,
+
+00:12:53.638 --> 00:12:54.500
+change of basis.
+

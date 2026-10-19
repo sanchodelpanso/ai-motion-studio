@@ -30,25 +30,30 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 const isField = (el: EventTarget | null): el is Field =>
   el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && (el.type === 'text' || el.type === 'search' || el.type === ''));
 
-let options: Promise<RefOption[]> | null = null;
-/** The library's references, fetched once a page and again after a while (looks are added as the page is open). */
-function loadOptions(): Promise<RefOption[]> {
-  if (!options) {
-    options = fetch('/api/library/refs').then(r => (r.ok ? r.json() as Promise<RefOption[]> : [])).catch(() => []);
-    setTimeout(() => { options = null; }, 60_000);
+/** What a field completes: the look library's references, or, in the chat's field, everything the chat can point at. */
+type Option = Omit<RefOption, 'kind'> & { kind: string };
+const options = new Map<string, Promise<Option[]>>();
+/** Fetched once a page and again after a while (looks and storyboards are added as the page is open). */
+function loadOptions(chat: boolean): Promise<Option[]> {
+  const url = chat ? '/api/chat/refs' : '/api/library/refs';
+  if (!options.has(url)) {
+    options.set(url, fetch(url).then(r => (r.ok ? r.json() as Promise<Option[]> : [])).catch(() => []));
+    setTimeout(() => { options.delete(url); }, 60_000);
   }
-  return options;
+  return options.get(url)!;
 }
 
 const MAX_SHOWN = 8;
+/** The order kinds are offered in: what is named most first. */
+const KINDS = ['board', 'scene', 'asset', 'look', 'version', 'example', 'assets', 'machine'];
 
-function matches(all: RefOption[], query: string): RefOption[] {
+function matches(all: Option[], query: string, chat: boolean): Option[] {
   const q = query.replace(/^@/, '');
-  if (!q) return all.filter(o => o.kind === 'look').slice(0, MAX_SHOWN);
-  const words = q.split(/[\s/-]+/).filter(Boolean);
-  const hit = (o: RefOption) => { const hay = `${o.ref} ${o.label}`.toLowerCase(); return words.every(w => hay.includes(w)); };
-  // Exact prefixes of the reference first, then the rest by kind: looks, versions, examples.
-  const rank = (o: RefOption) => (o.ref.startsWith(`@${q}`) ? 0 : 3) + (o.kind === 'look' ? 0 : o.kind === 'version' ? 1 : 2);
+  if (!q) return all.filter(o => o.kind === (chat ? 'board' : 'look')).slice(0, MAX_SHOWN);
+  const words = q.split(/[\s/:-]+/).filter(Boolean);
+  const hit = (o: Option) => { const hay = `${o.ref} ${o.label}`.toLowerCase(); return words.every(w => hay.includes(w)); };
+  // Exact prefixes of the reference first, then the rest by kind.
+  const rank = (o: Option) => (o.ref.startsWith(`@${q}`) ? 0 : 10) + Math.max(0, KINDS.indexOf(o.kind));
   return all.filter(hit).sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SHOWN);
 }
 
@@ -65,7 +70,7 @@ function setFieldValue(el: Field, value: string, caret: number) {
  * move, Enter or Tab takes one, Escape closes.
  */
 export function RefAutocomplete() {
-  const [state, setState] = useState<{ el: Field; start: number; list: RefOption[]; at: number; rect: DOMRect } | null>(null);
+  const [state, setState] = useState<{ el: Field; start: number; list: Option[]; at: number; rect: DOMRect } | null>(null);
   const live = useRef(state);
   live.current = state;
 
@@ -73,13 +78,13 @@ export function RefAutocomplete() {
     const update = async (el: Field) => {
       const caret = el.selectionStart ?? el.value.length, found = refAtCaret(el.value, caret);
       if (!found) return setState(null);
-      const list = matches(await loadOptions(), found.query);
+      const chat = el.dataset.refs === 'chat', list = matches(await loadOptions(chat), found.query, chat);
       // The field may have changed while the list loaded.
       if (document.activeElement !== el || refAtCaret(el.value, el.selectionStart ?? el.value.length)?.start !== found.start) return;
       setState(list.length ? { el, start: found.start, list, at: 0, rect: el.getBoundingClientRect() } : null);
     };
     const onInput = (e: Event) => { if (isField(e.target)) void update(e.target); };
-    const take = (s: NonNullable<typeof state>, o: RefOption) => {
+    const take = (s: NonNullable<typeof state>, o: Option) => {
       const caret = s.el.selectionStart ?? s.el.value.length, before = s.el.value.slice(0, s.start), after = s.el.value.slice(caret);
       const inserted = `${o.ref}${after.startsWith(' ') ? '' : ' '}`;
       setFieldValue(s.el, before + inserted + after, before.length + inserted.length);
@@ -95,7 +100,7 @@ export function RefAutocomplete() {
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setState(null); }
     };
     const onBlur = (e: FocusEvent) => { if (live.current && e.target === live.current.el) setTimeout(() => setState(null), 120); };
-    const onPick = (e: Event) => { const s = live.current, o = (e as CustomEvent<RefOption>).detail; if (s) take(s, o); };
+    const onPick = (e: Event) => { const s = live.current, o = (e as CustomEvent<Option>).detail; if (s) take(s, o); };
     document.addEventListener('input', onInput, true);
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('blur', onBlur, true);
@@ -111,7 +116,7 @@ export function RefAutocomplete() {
   if (!state) return null;
   const below = state.rect.bottom + 4, room = window.innerHeight - below;
   const style: React.CSSProperties = { left: Math.max(8, Math.min(state.rect.left, window.innerWidth - 420)), ...(room > 240 ? { top: below } : { bottom: window.innerHeight - state.rect.top + 4 }) };
-  return createPortal(<ul className="ref-complete" role="listbox" aria-label={tr('Look library references')} style={style}>
+  return createPortal(<ul className="ref-complete" role="listbox" aria-label={tr('References')} style={style}>
     {state.list.map((o, i) => <li key={o.ref} role="option" aria-selected={i === state.at}
       onMouseDown={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent('cs-motion:ref-pick', { detail: o })); }}>
       <span className="mono">{o.ref}</span><span className="hint">{o.label}</span>

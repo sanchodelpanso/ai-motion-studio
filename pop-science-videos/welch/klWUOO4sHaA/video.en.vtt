@@ -1,0 +1,382 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:01.880
+Last time, we left off with a question:
+
+00:00:02.740 --> 00:00:05.400
+how many distinct rules fit our training examples?
+
+00:00:06.620 --> 00:00:09.160
+To answer this question, we first need to think about
+
+00:00:09.160 --> 00:00:11.680
+logical connectives and Boolean variables.
+
+00:00:12.720 --> 00:00:14.960
+Our variables are Boolean because they can each
+
+00:00:14.960 --> 00:00:16.760
+take on two possible values:
+
+00:00:17.220 --> 00:00:18.200
+one or zero.
+
+00:00:18.560 --> 00:00:19.520
+True or false.
+
+00:00:20.420 --> 00:00:22.520
+Logical connectives give us a simple way of
+
+00:00:22.520 --> 00:00:24.780
+writing rules using Boolean variables.
+
+00:00:26.220 --> 00:00:28.140
+There are quite a few connectives out there,
+
+00:00:28.140 --> 00:00:29.820
+but we're only going to use three:
+
+00:00:30.140 --> 00:00:31.940
+AND, OR, and NOT.
+
+00:00:33.480 --> 00:00:35.160
+We can explore how these connectives work
+
+00:00:35.160 --> 00:00:36.300
+using truth tables.
+
+00:00:37.320 --> 00:00:40.160
+Just as we can plot functions of continuous variables
+
+00:00:40.160 --> 00:00:41.660
+on the Cartesian coordinate system
+
+00:00:41.660 --> 00:00:44.040
+to see how they behave across their various inputs,
+
+00:00:44.420 --> 00:00:49.100
+truth tables allow us to see how Boolean functions behave across their various inputs.
+
+00:00:50.560 --> 00:00:52.740
+Since our logical connectives AND and OR
+
+00:00:52.740 --> 00:00:54.700
+connect two Boolean variables,
+
+00:00:55.140 --> 00:00:57.240
+there are only four possible combinations of
+
+00:00:57.240 --> 00:00:59.160
+input values for each connective.
+
+00:01:00.280 --> 00:01:02.940
+AND returns true when both of its inputs are true
+
+00:01:02.940 --> 00:01:06.220
+while OR returns TRUE when either one of its inputs are true.
+
+00:01:06.840 --> 00:01:10.460
+Finally, NOT only applies to one Boolean variable at a time
+
+00:01:10.800 --> 00:01:12.180
+and does what you might expect—
+
+00:01:12.520 --> 00:01:14.960
+NOT one is zero; NOT zero is one.
+
+00:01:16.500 --> 00:01:17.680
+Now we're getting somewhere.
+
+00:01:17.680 --> 00:01:20.060
+We can make our question far more specific.
+
+00:01:21.020 --> 00:01:23.120
+How many distinct Boolean functions
+
+00:01:23.120 --> 00:01:25.400
+using combinations of ANDs, ORs, and NOTs
+
+00:01:25.400 --> 00:01:29.080
+of our four input variables, perfectly fit our training data?
+
+00:01:30.600 --> 00:01:33.100
+It may seem limiting to only use three connectives.
+
+00:01:33.900 --> 00:01:36.340
+Fortunately, they form a functionally complete set,
+
+00:01:36.340 --> 00:01:40.600
+which means that these connectives can express any possible Boolean function.
+
+00:01:41.420 --> 00:01:44.400
+To help us organize things, let's build another truth table
+
+00:01:44.400 --> 00:01:46.580
+but this time for our whole function.
+
+00:01:47.500 --> 00:01:49.680
+We have four Boolean input variables,
+
+00:01:49.680 --> 00:01:52.660
+which means there are sixteen unique possible inputs.
+
+00:01:53.560 --> 00:01:57.340
+Of these sixteen possible examples, five are our training examples.
+
+00:01:58.480 --> 00:02:02.820
+Next, let's assume that there is some ideal function out there that we're trying to find.
+
+00:02:03.160 --> 00:02:03.900
+We'll call it f.
+
+00:02:05.040 --> 00:02:07.560
+We want f to match our training examples,
+
+00:02:07.560 --> 00:02:10.180
+but we don't know what f should return in other cases.
+
+00:02:11.520 --> 00:02:13.640
+Last time, we talked about two functions—
+
+00:02:13.640 --> 00:02:15.280
+we called them g1 and g2—
+
+00:02:15.280 --> 00:02:17.220
+that perfectly fit our training data.
+
+00:02:18.200 --> 00:02:23.000
+We can apply these functions across all the inputs in our truth table to see how they behave.
+
+00:02:23.320 --> 00:02:26.440
+As we know, they perfectly match our training examples.
+
+00:02:30.280 --> 00:02:32.400
+We can now really dig into our question:
+
+00:02:33.040 --> 00:02:36.480
+how many distinct Boolean functions perfectly match our data?
+
+00:02:37.940 --> 00:02:39.560
+Let's approach it backwards.
+
+00:02:40.160 --> 00:02:43.200
+I'll give you some truth table values, and you find a rule that
+
+00:02:43.200 --> 00:02:46.720
+matches these values using only ANDs, ORs, and NOTs.
+
+00:02:47.260 --> 00:02:47.760
+Ready?
+
+00:03:16.740 --> 00:03:20.480
+One answer is (x1 ∨ x2) ∧ (x3 ∨ x4).
+
+00:03:21.380 --> 00:03:23.860
+So we have at least three functions that work.
+
+00:03:24.640 --> 00:03:27.460
+Let's consider one more set of truth table values.
+
+00:03:28.080 --> 00:03:31.160
+Can you find some function g4 that matches these?
+
+00:03:32.480 --> 00:03:36.180
+Notice that this function only matches our three positive cases.
+
+00:03:36.900 --> 00:03:38.840
+It there a way to tailor our function
+
+00:03:38.840 --> 00:03:41.100
+to exactly match these examples alone?
+
+00:03:43.340 --> 00:03:44.780
+It turns out there is.
+
+00:03:45.220 --> 00:03:47.740
+It's not pretty, but it's a well-defined rule that
+
+00:03:47.740 --> 00:03:50.080
+perfectly matches only these examples.
+
+00:03:50.940 --> 00:03:52.700
+Notice how g4 works.
+
+00:03:53.160 --> 00:03:55.540
+We made a rule that exactly matches each case
+
+00:03:55.820 --> 00:03:57.600
+and then just ORed them together.
+
+00:03:58.800 --> 00:04:02.540
+Importantly, g4 shows us that using simple logical connectives,
+
+00:04:02.540 --> 00:04:04.640
+we can generate a function that matches any
+
+00:04:04.640 --> 00:04:07.140
+arbitrary collection of truth table values.
+
+00:04:08.760 --> 00:04:10.980
+Since we can make a function that matches any
+
+00:04:10.980 --> 00:04:13.040
+combination of values in our truth table,
+
+00:04:13.320 --> 00:04:15.840
+to figure out how many functions match our training data,
+
+00:04:16.040 --> 00:04:19.100
+instead of writing down and counting up all possible Boolean functions,
+
+00:04:19.420 --> 00:04:21.660
+we can instead just count up the number of possible
+
+00:04:21.660 --> 00:04:23.600
+combinations that fill our truth table.
+
+00:04:24.120 --> 00:04:27.120
+After all, for whatever combination of ones and zeros
+
+00:04:27.120 --> 00:04:28.840
+we come up with, we know that we'll
+
+00:04:28.840 --> 00:04:30.940
+be able to find a function to match.
+
+00:04:31.920 --> 00:04:34.700
+Five of our sixteen values on our table are fixed
+
+00:04:34.700 --> 00:04:38.360
+because we want our function to perfectly match our training examples,
+
+00:04:38.740 --> 00:04:41.620
+but the other eleven are free to be positive or negative.
+
+00:04:42.400 --> 00:04:45.660
+Since each of our eleven slots has two possible values,
+
+00:04:45.900 --> 00:04:49.760
+that means there are 2^11, or 2,048, possible rules
+
+00:04:49.760 --> 00:04:51.520
+that perfectly fit our examples.
+
+00:04:52.540 --> 00:04:54.400
+So it's even worse than we thought.
+
+00:04:54.940 --> 00:04:58.140
+With 2,048 perfectly good rules to choose from,
+
+00:04:58.140 --> 00:05:00.280
+how can we possibly decide which ones are good
+
+00:05:00.280 --> 00:05:01.580
+and which ones are bad?
+
+00:05:03.100 --> 00:05:06.400
+Remember that the central idea to our machine learning approach
+
+00:05:06.400 --> 00:05:09.200
+is that we would like to take some labeled training examples,
+
+00:05:09.200 --> 00:05:12.560
+learn a rule or function f, and use this rule to make
+
+00:05:12.560 --> 00:05:14.920
+predictions about unlabeled testing examples.
+
+00:05:16.880 --> 00:05:22.480
+Our simple toy example has led us to 2,048 rules that perfectly fit our data.
+
+00:05:22.880 --> 00:05:25.960
+So each rule is as good as the other as far as we know.
+
+00:05:27.080 --> 00:05:29.660
+One possible solution to having too many rules
+
+00:05:29.660 --> 00:05:31.740
+is to allow all of our rules to vote.
+
+00:05:32.640 --> 00:05:36.140
+We have 2,048 rules, so let's allow the majority
+
+00:05:36.140 --> 00:05:38.600
+to decide how to classify new examples.
+
+00:05:39.800 --> 00:05:42.740
+Unfortunately, this strategy falls apart pretty quickly.
+
+00:05:43.260 --> 00:05:46.500
+We know that our 2,048 rules cover all possible
+
+00:05:46.500 --> 00:05:49.800
+classifications for our eleven unknown examples.
+
+00:05:50.300 --> 00:05:53.180
+So this means that for each example we haven't seen,
+
+00:05:53.180 --> 00:05:55.900
+exactly half of our rules will label it positive,
+
+00:05:55.900 --> 00:05:57.960
+and half of our rules will label it negative.
+
+00:05:59.560 --> 00:06:01.100
+Our vote is dead even.
+
+00:06:01.420 --> 00:06:04.180
+One thousand twenty-four to 1,024.
+
+00:06:05.620 --> 00:06:08.860
+This result forces us to admit our second big point.
+
+00:06:09.940 --> 00:06:13.140
+Machine learning is fundamentally ill-posed.
+
+00:06:13.760 --> 00:06:15.060
+There is no f.
+
+00:06:16.520 --> 00:06:20.480
+Our data alone is not enough to uniquely determine an answer.
+
+00:06:21.440 --> 00:06:24.040
+There are many, many correct answers, and we have
+
+00:06:24.040 --> 00:06:26.860
+no rational basis to choose between them.
+
+00:06:29.280 --> 00:06:30.720
+So what are we to do, then?
+
+00:06:31.360 --> 00:06:32.840
+How are we going to learn from data?
+
+00:06:34.520 --> 00:06:36.720
+The answer is both beatiful and messy.
+
+00:06:38.380 --> 00:06:41.100
+We must leave our neat and tidy world of theory
+
+00:06:41.100 --> 00:06:44.020
+and do something that makes good scientists uncomfortable.
+
+00:06:45.240 --> 00:06:47.420
+We have to make assumptions.
+
+00:06:49.560 --> 00:06:53.120
+And it's not that making assumptions makes our problem simpler or easier;
+
+00:06:53.740 --> 00:06:56.600
+these assumptions are at the very core of machine learning.
+
+00:06:58.460 --> 00:07:01.640
+If we don't make assumptions, we can't make machines learn.
+
+00:07:03.440 --> 00:07:06.540
+This idea is called the Futility of Bias-Free Learning.
+
+00:07:07.840 --> 00:07:10.580
+Next time, we'll try to figure out what assumptions to make.
+

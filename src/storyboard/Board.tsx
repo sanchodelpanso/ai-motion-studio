@@ -7,6 +7,7 @@ import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './Specialists.tsx';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
 import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { trackVersion, voiceUrl } from '../voice/api.ts';
@@ -19,7 +20,7 @@ import StillsPanel, { stillAt, stillsSceneStatuses, useStills } from './StillsPa
 import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
-import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
+import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
@@ -558,6 +559,31 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const goTo = (i: number) => seekTo(doc.scenes[i].start);
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
   const pick = (i: number) => seek(doc.scenes[i].start);
+  // The chat is told where the creator is as a message is sent, and goes to a scene or moment a reference in it names
+  // (here, or from another page through ?scene= and ?t=).
+  const where = useRef({ index, seekTo, pick, openWorkspace });
+  where.current = { index, seekTo, pick, openWorkspace };
+  useEffect(() => providePageContext(() => ({ page: 'storyboard', board: doc.id, scene: live.current.doc.scenes[where.current.index]?.id, time: Math.round(T.current * 10) / 10, workspace })), [doc.id, workspace]);
+  useEffect(() => {
+    const go = (g: { scene?: string; time?: number; asset?: string }) => {
+      if (g.asset) {
+        where.current.openWorkspace('assets');
+        // Once the Assets tab has drawn its cards.
+        setTimeout(() => { document.getElementById(`asset-${g.asset}`)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); openAsset(g.asset!); }, 150);
+        return;
+      }
+      const i = g.scene ? live.current.doc.scenes.findIndex(x => x.id === g.scene) : -1, t = g.time ?? (i >= 0 ? live.current.doc.scenes[i].start : undefined);
+      if (t === undefined) return;
+      try { where.current.seekTo(t); } catch { if (i >= 0) where.current.pick(i); }
+    };
+    const url = new URL(location.href), scene = url.searchParams.get('scene') ?? undefined, t = url.searchParams.has('t') ? Number(url.searchParams.get('t')) : undefined, asset = url.searchParams.get('asset') ?? undefined;
+    if (scene || asset || (t !== undefined && Number.isFinite(t))) {
+      url.searchParams.delete('scene'); url.searchParams.delete('t'); url.searchParams.delete('asset');
+      history.replaceState(history.state, '', url);
+      requestAnimationFrame(() => go({ scene, asset, ...(t !== undefined && Number.isFinite(t) && { time: t }) }));
+    }
+    return onChatGoto(g => { if (g.board === doc.id) go(g); });
+  }, [doc.id]);
   const openAnimaticScene = (i: number) => {
     if (!doc.scenes[i]) return;
     pick(i);
@@ -829,8 +855,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
         <SceneStrip doc={doc} index={index} onSelect={pick} statuses={animaticStatuses}
           chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
-          chapterTools={chapter => drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
-            onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}
+          chapterTools={chapter => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
+            onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>}
           marks={doc.scenes.map(x => hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : undefined)} />
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         <AnimaticScene doc={doc} index={index} run={look2d} voiceSrc={trackUrl} onPatch={onPatch} seekTo={playerSeek}
@@ -839,7 +865,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
           onSelect={pick} takes={drafted} onTake={playChapter}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
+            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
           </SidePanel>
           <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
             <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />

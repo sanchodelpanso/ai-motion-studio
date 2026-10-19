@@ -1,0 +1,277 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.030 --> 00:00:02.600
+Last time we left off with a mystery
+
+00:00:02.600 --> 00:00:07.689
+what is the mathematical connection between the links and tensions of strings that sound good together?
+
+00:00:07.689 --> 00:00:09.689
+Let's start with length
+
+00:00:09.820 --> 00:00:13.840
+The simplest pattern I see is that strings with the same length sound good together
+
+00:00:14.520 --> 00:00:19.280
+This is not too surprising since these strings are at the same tension and have the same length
+
+00:00:19.400 --> 00:00:21.520
+They should make pretty much the same sound
+
+00:00:21.820 --> 00:00:24.820
+Now what about our other pairs of strings that sound good together?
+
+00:00:25.140 --> 00:00:31.600
+if we look at the third row of our table we see that our second string is fixed to a length of 60 centimeters
+
+00:00:31.960 --> 00:00:38.000
+And the lengths of our first string that sound good with our second are 60 45 40 30 and 20 centimeters
+
+00:00:39.040 --> 00:00:41.240
+Now what do these numbers have in common?
+
+00:00:41.880 --> 00:00:46.180
+Well if we divide the length of our first string by the length of our second string
+
+00:00:46.180 --> 00:00:49.980
+we see that the strings that sound good together do have something interesting in common
+
+00:00:50.820 --> 00:00:53.960
+The ratio of their links all reduced to simple fractions
+
+00:00:53.960 --> 00:00:59.240
+while the ratios of the lengths of strings that do not sound good together do not reduce to simple fractions
+
+00:00:59.940 --> 00:01:02.300
+This was the first discovery of Pythagoras
+
+00:01:03.190 --> 00:01:06.720
+String sound good together when the ratio of their lengths is simple
+
+00:01:08.600 --> 00:01:13.280
+Now let's have a look at tension, maybe the same simple ratio rule applies
+
+00:01:14.000 --> 00:01:17.160
+If we divide the tensions of our first string by our second
+
+00:01:17.160 --> 00:01:22.100
+We see that the tensions that sound good together do result in relatively simple ratios
+
+00:01:22.110 --> 00:01:29.480
+However some string tensions that don't sound good together such as three point six and one point eight kilograms also reduced to very simple ratios
+
+00:01:30.320 --> 00:01:32.480
+So it seems that the hidden mathematical
+
+00:01:32.540 --> 00:01:36.080
+relationship between string tension and sound must be a bit deeper
+
+00:01:36.680 --> 00:01:42.680
+If we have a closer look at the tensions of strings. That sound good together. We may see a hint of a deeper pattern
+
+00:01:43.860 --> 00:01:49.840
+Notice that quite a few of our good sounding tension ratios are exactly equal to the ratios of perfect squares
+
+00:01:51.080 --> 00:01:54.640
+Following this hunch let's take the square root of our tension ratios
+
+00:01:55.560 --> 00:01:59.860
+remarkably this simple transformation snaps our problem into focus
+
+00:02:00.360 --> 00:02:05.100
+Our new square roots of ratios are simple when our string combination sound good together
+
+00:02:05.180 --> 00:02:08.720
+and complex when our strings don't sound good together
+
+00:02:08.720 --> 00:02:12.040
+This was Pythagoras is second remarkable discovery
+
+00:02:12.220 --> 00:02:17.120
+string sound good together when the square root of the ratio of their tensions is simple
+
+00:02:17.920 --> 00:02:21.200
+This information was helpful for early instrument makers,
+
+00:02:21.340 --> 00:02:27.160
+but what's really interesting here is how these discoveries change the way we humans think about the universe we live in
+
+00:02:27.640 --> 00:02:35.520
+These discoveries along with another interesting Pythagorean discovery involving right triangles really got Pythagoras and his followers thinking
+
+00:02:35.780 --> 00:02:40.620
+Why is it that mathematics is able to predict what we observe in the world around us?
+
+00:02:41.560 --> 00:02:46.320
+Division square roots fractions, and even numbers kind of seem like human inventions
+
+00:02:46.740 --> 00:02:50.480
+Why are they showing up so clearly in triangles and vibrating strings?
+
+00:02:51.620 --> 00:02:57.420
+These mysteries were compelling enough to convince the pythagoreans of something that might sound a little far-fetched today
+
+00:02:57.760 --> 00:03:00.820
+That our world is literally built from mathematics
+
+00:03:01.720 --> 00:03:08.340
+This may sound ridiculous, but we don't actually have to look very far to find very bright modern day physicists who believe this
+
+00:03:09.020 --> 00:03:13.400
+Now whether or not our universe is built from math is still open for debate
+
+00:03:13.560 --> 00:03:17.800
+But what I think is really interesting here is what we do with this mystery
+
+00:03:18.640 --> 00:03:21.180
+For the pythagoreans this was basically it
+
+00:03:21.320 --> 00:03:24.780
+Why does mathematics show up in vibrating strings and triangles
+
+00:03:24.960 --> 00:03:28.520
+because the universe is built from math mystery solved?
+
+00:03:28.840 --> 00:03:35.260
+It would take a couple thousand more years for us humans to really start probing what I think is the more interesting question
+
+00:03:35.720 --> 00:03:39.740
+How deep does the connection between mathematics and our universe go
+
+00:03:40.100 --> 00:03:44.740
+If we can predict when two strings sound good together? What else can we predict?
+
+00:03:44.980 --> 00:03:50.420
+In the case of our vibrating strings, what actually makes our strings sound good or bad together?
+
+00:03:51.100 --> 00:03:55.200
+Can we use math to really understand what happens when a string vibrates?
+
+00:03:56.440 --> 00:04:03.200
+Answering questions like this required one more piece of the scientific puzzle that the pythagoreans never really committed to
+
+00:04:03.540 --> 00:04:05.180
+experimentation
+
+00:04:05.480 --> 00:04:07.920
+It may seem obvious to us now,
+
+00:04:08.160 --> 00:04:14.000
+but it took quite some time for us humans to accept what is perhaps the most important idea in all of science
+
+00:04:14.120 --> 00:04:16.560
+if it disagrees with experiment?
+
+00:04:17.880 --> 00:04:19.880
+It's wrong!
+
+00:04:20.220 --> 00:04:22.180
+In that simple statement
+
+00:04:22.180 --> 00:04:23.600
+is the key to science
+
+00:04:23.600 --> 00:04:27.480
+It doesn't make a difference how beautiful your guest is it doesn't make any difference how smart you are
+
+00:04:27.500 --> 00:04:30.320
+who made a guess or what his name is
+
+00:04:30.320 --> 00:04:32.540
+If it disagrees with experiment
+
+00:04:32.920 --> 00:04:35.200
+Wrong. That's all there is to it.
+
+00:04:35.740 --> 00:04:39.320
+When this idea finally started to catch on in 16th century Europe
+
+00:04:39.700 --> 00:04:44.440
+Scientists were finally able to dig into all kinds of mysteries including the vibrating string
+
+00:04:45.480 --> 00:04:51.500
+The first real progress came in the form of an educated guess from the Italian scientist Geum Battista benedetti
+
+00:04:52.000 --> 00:04:57.320
+Benedetti suggested that musical sounds travel through the air as a series of rapid pulses
+
+00:04:57.600 --> 00:05:05.580
+and how high or low a note sounds to us. It's pitch is a direct result of how frequently these pulses arrive
+
+00:05:06.100 --> 00:05:11.980
+So if Benedetti suggestion is true then the sound we hear from a vibrating string is a direct result
+
+00:05:12.100 --> 00:05:14.240
+of how frequently the string moves back and forth
+
+00:05:14.320 --> 00:05:17.240
+Also known as it's frequency of vibration
+
+00:05:17.600 --> 00:05:20.240
+This idea raised all kinds of new questions
+
+00:05:20.520 --> 00:05:24.820
+How is the strings frequency of vibration connected to its length and tension
+
+00:05:24.820 --> 00:05:28.700
+does anything other than length and tension affect a strings frequency?
+
+00:05:29.400 --> 00:05:35.180
+How can we measure the frequency of real strings when they vibrate back and forth way too quickly for us to see?
+
+00:05:35.440 --> 00:05:41.580
+The late 1500s around 50 years after Benedetti guessed that pitch was a direct result of frequency
+
+00:05:41.580 --> 00:05:46.820
+the great Italian scientist Galileo Galilei turned his attention to these questions
+
+00:05:47.600 --> 00:05:49.980
+guided by the work of his father Vincenzo
+
+00:05:50.220 --> 00:05:55.700
+Galileo made some well-informed guesses at our first two questions. That would ultimately turn out to be correct
+
+00:05:56.320 --> 00:06:00.960
+However, Galileo also claimed that since strings vibrate too fast for us to see
+
+00:06:00.960 --> 00:06:04.000
+actually measuring their frequency was impossible
+
+00:06:04.200 --> 00:06:07.560
+Meaning that he had no experimental means to test his guesses
+
+00:06:08.020 --> 00:06:11.520
+but fortunately for us Galileo was wrong
+
+00:06:12.000 --> 00:06:19.620
+within 30 years of Galileo's work the French priest and scientist Myron Marcin did measure the frequency of vibrating strings
+
+00:06:19.800 --> 00:06:23.420
+and was able to experimentally confirm Galileo's guesses
+
+00:06:23.960 --> 00:06:30.260
+Marcin was even able to use his methods to compute the frequency of pipe organ notes with around 90% accuracy
+
+00:06:31.120 --> 00:06:34.920
+So how did mersin do what Galileo said was impossible?
+
+00:06:35.520 --> 00:06:37.230
+What do you think?
+
+00:06:37.230 --> 00:06:44.660
+Given the technology available in the early 1600s. How would you try to figure out how the rate of vibration of a string its frequency?
+
+00:06:44.880 --> 00:06:47.000
+depends on its length and tension
+
+00:06:47.480 --> 00:06:49.680
+How would you prove Galileo wrong?
+
+00:06:50.420 --> 00:06:55.020
+For a small hint and some other cool stuff check out the PDF linked in the description below
+
+00:06:55.500 --> 00:06:57.500
+Good luck, and thanks for watching
+

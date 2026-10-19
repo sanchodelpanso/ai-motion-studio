@@ -1,0 +1,151 @@
+{
+  "id": "PKjbBQ0PBCQ",
+  "title": "What Is The Most Complicated Lock Pattern?",
+  "webpage_url": "https://www.youtube.com/watch?v=PKjbBQ0PBCQ",
+  "thumbnail": "https://i.ytimg.com/vi/PKjbBQ0PBCQ/hqdefault.jpg",
+  "description": "A journey through patterns, logic and intuition with a mad patternologist.\nAn entry to #SoME1.\n\n\n● 𝗔𝗱𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗰𝗼𝗻𝘁𝗲𝗻𝘁\n· Python code that counts max-complexity patterns:\n  https://github.com/zyeworld/youtube/blob/main/2021/01_patterns/count_maxcomp_patterns.py\n· Full process of finding all max-complexity patterns in a 3×3 grid:\n  https://drive.google.com/drive/folders/1oHTxjipJ-VdSXGqzaZXxvgR7LRXxRlHi?usp=sharing\n\n● 𝗥𝗲𝗳𝗲𝗿𝗲𝗻𝗰𝗲\n· 3Blue1Brown, 𝘞𝘩𝘺 𝘪𝘴 𝘱𝘪 𝘩𝘦𝘳𝘦? 𝘈𝘯𝘥 𝘸𝘩𝘺 𝘪𝘴 𝘪𝘵 𝘴𝘲𝘶𝘢𝘳𝘦𝘥? 𝘈 𝘨𝘦𝘰𝘮𝘦𝘵𝘳𝘪𝘤 𝘢𝘯𝘴𝘸𝘦𝘳 𝘵𝘰 𝘵𝘩𝘦 𝘉𝘢𝘴𝘦𝘭 𝘱𝘳𝘰𝘣𝘭𝘦𝘮,\n  https://youtu.be/d-o3eB9sfls/\n· Mathologer, 𝘌𝘶𝘭𝘦𝘳’𝘴 𝘗𝘪 𝘗𝘳𝘪𝘮𝘦 𝘗𝘳𝘰𝘥𝘶𝘤𝘵 𝘢𝘯𝘥 𝘙𝘪𝘦𝘮𝘢𝘯𝘯’𝘴 𝘡𝘦𝘵𝘢 𝘍𝘶𝘯𝘤𝘵𝘪𝘰𝘯,\n  https://youtu.be/LFwSIdLSosI/\n· Paulo Coelho, 𝘛𝘩𝘦 𝘈𝘭𝘤𝘩𝘦𝘮𝘪𝘴𝘵\n· Zoltan Puskas(sinustrom), 𝘈𝘯𝘥𝘳𝘰𝘪𝘥 𝘶𝘯𝘭𝘰𝘤𝘬 𝘱𝘢𝘵𝘵𝘦𝘳𝘯 𝘴𝘦𝘤𝘶𝘳𝘪𝘵𝘺 𝘢𝘯𝘢𝘭𝘺𝘴𝘪𝘴,\n  https://sinustrom.info/2012/05/21/android-unlock-pattern-security-analysis/\n· Summoning Salt's videos, https://www.youtube.com/c/SummoningSalt\n· jan Misali's videos, https://www.youtube.com/user/HBMmaster8472\n· The patterns of this video were animated with Manim! It's a python library for math animations. Check it on https://www.manim.community/\n\n● 𝗠𝘂𝘀𝗶𝗰\n(𝗦𝗼𝗿𝘁𝗲𝗱 𝗯𝘆 𝘁𝗵𝗲 𝗳𝗶𝗿𝘀𝘁 𝗮𝗽𝗽𝗲𝗮𝗿𝗮𝗻𝗰𝗲 𝗼𝗳 𝗲𝗮𝗰𝗵 𝗺𝘂𝘀𝗶𝗰 𝗶𝗻 𝘁𝗵𝗲 𝘃𝗶𝗱𝗲𝗼)\nHome - We're Finally Landing (00:00)\nAsher Fulero - Lukewarm Hazy (00:57)\nHome - Pyxis (01:27)\nToby Fox - Can You Really Call This A Hotel, I Didn't Receive A Mint On My Pillow Or Anything (02:35)\nToby Fox - Hotel (04:06 and all the Try It Yourselfs)\nHome - Nosebleed (05:22)\nC418 - Beton (06:57)\nToby Fox - Snowdin Town (08:46)\nCheel - Soft Feeling (18:49)\nHome - Before The Night (20:44)\nC418 - AMS (21:58)\n\n● Try It Yourself! #3 HINT : sǝɯıɹdoɔ\n\n● There was a mistake in 2:53, the written definition only applies to 3x3 patterns because it only checks if there exists a dot in the 'middle' of the current dot and the next dot. The correct way would be to check if there are any dots in the line segment of the current dot and the next dot.\n\n● 𝗧𝗶𝗺𝗲𝗹𝗶𝗻𝗲\n00:00 - Intro\n01:22 - 1. Define\n02:58 - 2. Find It\n06:07 - 3. Find All\n09:23 - 4. Generalize\n15:17 - 5. Number Theory\n20:41 - 6. Find Everywhere",
+  "duration": 1649,
+  "upload_date": "20210823",
+  "view_count": 2189390,
+  "like_count": 101642,
+  "comment_count": 4700,
+  "channel": "Dr. Zye",
+  "channel_id": "UCLNGY9N9Xmnc2kUpHoSJ5ng",
+  "channel_url": "https://www.youtube.com/channel/UCLNGY9N9Xmnc2kUpHoSJ5ng",
+  "uploader_id": "@DrZye",
+  "channel_follower_count": 195000,
+  "channel_is_verified": true,
+  "tags": [],
+  "categories": [
+    "Science & Technology"
+  ],
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 82
+    },
+    {
+      "start_time": 82,
+      "title": "1. Define",
+      "end_time": 178
+    },
+    {
+      "start_time": 178,
+      "title": "2. Find It",
+      "end_time": 367
+    },
+    {
+      "start_time": 367,
+      "title": "3. Find All",
+      "end_time": 563
+    },
+    {
+      "start_time": 563,
+      "title": "4. Generalize",
+      "end_time": 917
+    },
+    {
+      "start_time": 917,
+      "title": "5. Number Theory",
+      "end_time": 1241
+    },
+    {
+      "start_time": 1241,
+      "title": "6. Find Everywhere",
+      "end_time": 1649
+    }
+  ],
+  "is_live": false,
+  "was_live": false,
+  "availability": "public",
+  "age_limit": 0,
+  "subtitles": [
+    {
+      "code": "en",
+      "name": "English"
+    },
+    {
+      "code": "ko",
+      "name": "Korean"
+    }
+  ],
+  "automatic_captions": [
+    {
+      "code": "en",
+      "name": "en"
+    },
+    {
+      "code": "ko",
+      "name": "ko"
+    }
+  ],
+  "source": "https://www.youtube.com/watch?v=PKjbBQ0PBCQ",
+  "options": {
+    "folder": "3b1b",
+    "cookiesBrowser": null,
+    "rateLimit": true,
+    "rateLimitDelay": 7,
+    "quality": "none",
+    "thumbnail": true,
+    "subtitles": [
+      "en",
+      "en-orig",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "autoCaptions": [
+      "en-orig",
+      "en",
+      "en-US",
+      "en-GB",
+      "en.*"
+    ],
+    "captionFallback": true,
+    "comments": false,
+    "maxComments": 200,
+    "commentReplies": false,
+    "commentSort": "top",
+    "channel": true,
+    "visual": false,
+    "visualOptions": {
+      "model": "",
+      "detail": "normal",
+      "instructions": "",
+      "useSpeech": true,
+      "useContext": true,
+      "reuseFrames": false,
+      "narrative": true,
+      "narrativeModel": "",
+      "narrativeInstructions": "",
+      "frames": {
+        "mode": "scene",
+        "threshold": 0.3,
+        "minInterval": 1,
+        "maxGap": 10,
+        "everySeconds": 5,
+        "everyFrames": 100,
+        "maxFrames": 300,
+        "width": "640",
+        "includeFirst": true,
+        "skipBlank": true,
+        "blankTolerance": 20,
+        "keepTextCards": true,
+        "skipSimilar": true,
+        "minChangedArea": 10
+      }
+    },
+    "summary": false,
+    "summaryOptions": {
+      "model": "nemotron-3-ultra:cloud",
+      "instructions": "",
+      "includeNarration": true,
+      "includeVisualDesign": true,
+      "includeComments": true
+    }
+  },
+  "folder": "3b1b",
+  "downloadedAt": "2026-10-17T19:05:23.559Z",
+  "downloadedComments": 0
+}

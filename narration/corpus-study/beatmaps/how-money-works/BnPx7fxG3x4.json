@@ -1,0 +1,161 @@
+{
+ "id": "BnPx7fxG3x4",
+ "channel": "how-money-works",
+ "title": "50 Year Mortgages Are Actually Even Dumber Than You Think",
+ "premise": "A proposed 50-year mortgage is not a genuine attempt to make housing affordable for everyday buyers, but a disguised bailout designed to stimulate home sales for builders and help overleveraged institutional investors offload bad real estate bets without crashing the financial system.",
+ "central_question": "If 50-year mortgages are so obviously terrible for home buyers, who actually stands to profit from pushing them through?",
+ "hook": {
+  "type": "question",
+  "description": "The narrator rapidly reels off all the obvious, widely discussed reasons why a newly proposed 50-year mortgage is disastrous—including the grim statistic that average first-time buyers would still owe money a decade after dying—then pivots by validating that the viewer already knows all this, asking instead why 30 years became the norm and who profits from pushing such an obviously terrible idea.",
+  "seconds_to_central_question": 62,
+  "why_it_works": "By immediately conceding the surface-level critique that everyone else is making, the narrator flatters the viewer's intelligence and renders standard commentary obsolete, creating an urgent conspiracy-adjacent curiosity gap around hidden motives ('cui bono?')."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Lists the immediate, surface-level disasters of a 50-year mortgage, notes that average buyers would still be paying 11 years past their life expectancy, and pivots to asking who actually profits from such a terrible idea.",
+   "technique": "Exhausts the conventional wisdom in under a minute so the viewer feels the real story hasn't even started yet."
+  },
+  {
+   "start": "01:05",
+   "role": "setup",
+   "summary": "Plays a brief news clip showing the political pitch for 50-year mortgages as an affordability measure, then walks through the basic arithmetic on a $400,000 home to show that adding 20 years of debt only saves $235 a month.",
+   "technique": "Grounds an abstract policy proposal in concrete household math to visually and numerically deflate its core promise."
+  },
+  {
+   "start": "02:32",
+   "role": "misconception",
+   "summary": "Steelmans the proposal by calculating how investing that $235 monthly savings into the stock market over 50 years could theoretically yield $3.7 million, before dismantling it as a cynical sales pitch that ignores human behavior.",
+   "technique": "Builds the strongest possible mathematical defense of the opposing view only to reframe that exact defense as the predatory marketing pitch banks will use on consumers."
+  },
+  {
+   "start": "04:11",
+   "role": "analogy",
+   "summary": "Compares 50-year mortgages to extended auto loans, student loans, buy-now-pay-later credit, and Japan's 1980s multi-generational mortgages to show that easier credit always inflates asset prices rather than helping buyers.",
+   "technique": "Stacks three familiar domestic credit traps alongside one catastrophic historical precedent to prove a universal economic law."
+  },
+  {
+   "start": "05:01",
+   "role": "complication",
+   "summary": "Adds that fixed housing costs like taxes and insurance, plus higher interest rates demanded by lenders for 50-year risk, will wipe out the meager monthly savings anyway, before teasing the two real reasons the policy has traction.",
+   "technique": "Piles on secondary practical friction to seal the coffin on the consumer-benefit argument right before transitioning into the sponsor break with a cliffhanger."
+  },
+  {
+   "start": "05:53",
+   "role": "sponsor",
+   "summary": "Pitches the Comet browser by Perplexity as an AI-assisted research and ad-blocking tool for creators and students.",
+   "technique": "Bridges from the channel's signature catchphrase into behind-the-scenes video research workflow."
+  },
+  {
+   "start": "07:13",
+   "role": "mechanism",
+   "summary": "Explains why banks don't currently offer 50-year mortgages: Fannie Mae and Freddie Mac won't buy them, and the CFPB doesn't grant them 'qualified mortgage' legal safe harbor against predatory lending lawsuits.",
+   "technique": "Demystifies regulatory plumbing by framing rules as two concrete legal barriers that currently protect banks from their own greed—and showing how both are actively being removed."
+  },
+  {
+   "start": "09:19",
+   "role": "reveal",
+   "summary": "Reveals that the FHFA director proposing 50-year mortgages is an heir to America's third-largest homebuilder and founder of a construction-focused private equity firm, both of which are suffering from frozen home sales.",
+   "technique": "Uses deadpan, mock-innocent transitions ('on a completely unrelated note') to deliver the investigative 'follow the money' payoff."
+  },
+  {
+   "start": "10:42",
+   "role": "complication",
+   "summary": "Shows how 50-year mortgages would slow equity accumulation to a crawl, locking future generations into market rigidity, while revealing that lenders are already quietly practicing 'extend and pretend' loan modifications to hide current defaults.",
+   "technique": "Reframes the proposed policy not as a new idea, but as an official, market-wide legalization of a desperate shadow practice already underway."
+  },
+  {
+   "start": "12:12",
+   "role": "generalization",
+   "summary": "Zooms out to argue that modern homes are treated as tax-advantaged financial assets first and shelter second, citing Swedish and BIS studies showing that stricter, shorter loans (like 15-year mortgages) are what actually lower house prices.",
+   "technique": "Inverts the policy premise with empirical counter-evidence: proving that restricting credit lowers prices, which reveals that policymakers actively avoid affordability because lower prices mean an asset crash."
+  },
+  {
+   "start": "13:37",
+   "role": "payoff",
+   "summary": "Synthesizes the true macro motive: institutional investors who bought up Sun Belt homes need looser credit rules so mid-tier 'Airbnb bros' can qualify for massive loans to buy their failing portfolios, making everyday buyers the ultimate bag-holders.",
+   "technique": "Connects political cronyism to a systemic 'too big to fail' exit liquidity scheme, answering the opening question at both the personal and macroeconomic levels."
+  },
+  {
+   "start": "14:51",
+   "role": "outro",
+   "summary": "Directs viewers to another video about the 'everything bubble' and asks for likes and subscriptions using the channel's signature sign-off.",
+   "technique": "Links the specific housing trap directly into a broader thematic sequel to retain viewership."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why did we decide 30 years was the ideal mortgage length in the first place? (Planted at 00:52; partially addressed via post-2008 qualified mortgage rules and amortization dynamics around 07:35–10:55, though the historical origin of 30 years is left somewhat implicit.)",
+  "If 50-year mortgages are so obviously dumb, who stands to profit the most from making them happen? (Planted at 00:57, re-teased at 05:40; paid off in two stages: first at 09:50 with the FHFA director's family homebuilding empire, and second at 13:37 with institutional investors needing exit liquidity.)",
+  "Why would 15-year mortgages actually do more good for housing affordability than 50-year mortgages? (Planted at 05:01; paid off at 12:38 with Swedish and BIS studies showing that restricting borrowing capacity forces property prices down.)",
+  "How are you going to be left holding the bag on these mortgages even if you never take one out? (Planted at 05:45; paid off at 04:11 and 13:37–14:50 by showing that longer loans inflate market-wide home prices and prop up overleveraged institutional portfolios at the expense of unleveraged buyers.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Longer mortgage terms inflating housing prices instead of improving affordability",
+   "analogy": "Extended auto loans, federal student loans, and consumer buy-now-pay-later credit",
+   "how_it_is_used": "Introduced after the mortgage math to show a familiar pattern across everyday purchases where looser financing directly caused 400%+ price inflation."
+  },
+  {
+   "concept": "Institutional real estate prioritization",
+   "analogy": "Modern homes as financial assets first with a 'side hustle in accommodating humans'",
+   "how_it_is_used": "Used as a punchy metaphorical reframe late in the video to explain why regulators view falling home prices as a threat rather than a success."
+  }
+ ],
+ "misconceptions": [
+  "Misconception: Spreading a loan over 50 years instead of 30 years will significantly lower monthly payments. Confronted by running the exact amortization math on a $320,000 loan at 6% to show it only saves $235 a month before higher interest rates and fixed ownership costs wipe even that out.",
+  "Misconception: Savvy borrowers can take a 50-year mortgage, invest the $235 monthly savings in the S&P 500, and build $3.7 million in wealth. Confronted by acknowledging the math works in a vacuum, then calling out that zero cash-strapped buyers have that discipline and exposing this exact argument as the predatory sales pitch banks will use.",
+  "Misconception: Private banks are currently banned by law from offering 50-year mortgages. Confronted by explaining that any bank can legally write one today, but they choose not to because Fannie/Freddie won't buy them and the CFPB strips them of legal safe harbor against predatory lending lawsuits."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Pre-emptive Devil's Advocate",
+   "how": "Takes the strongest mathematical counterargument from internet pedants (investing the monthly difference into stocks for compound returns), calculates the $3.7M upside for them, breaks the fourth wall to address reaction streamers directly, and reveals that this exact counterargument is the wall-street marketing script."
+  },
+  {
+   "move": "Sarcastic Praeteritio ('Unrelated Note')",
+   "how": "Feigns ignorance about why a post-2008 safety regulator would push risky loans ('Well, we may never know'), then immediately drops the biographical bombshell about the regulator's massive family homebuilding and private equity fortune ('But on a completely unrelated note...')."
+  },
+  {
+   "move": "Counter-Policy Inversion",
+   "how": "Proves the bad faith of a 'pro-affordability' policy by introducing the exact opposite policy (15-year mortgages) and showing with international data that shrinking loan terms is what actually lowers prices—proving that price reduction was never the goal."
+  },
+  {
+   "move": "Channel Title Drop as Structural Pivot",
+   "how": "Uses the channel name ('it's time to learn how money works') right before the mid-roll sponsor break to signal the transition from surface-level consumer math to deep institutional mechanics."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'we' for societal predicaments and shared exploration, direct 'you' when walking through household math or warning the viewer, and occasional 'I' when commenting on his own rhetorical choices or referencing other creators.",
+  "tone": "Cynical, dryly sardonic, world-weary, and forensically matter-of-fact.",
+  "sentence_style": "Medium-to-long analytical sentences that build chains of cause and effect, regularly punctured by short, deadpan ironic punchlines.",
+  "humor": "Frequent dry, fatalistic sarcasm and ironic understatement (e.g., praising Japan's 1989 housing bubble crash as having 'ended super well for them', or saying 'screw those guys' about unborn generations).",
+  "signature_habits": [
+   "Using deadpan ironic reversals where he states the exact opposite of a historical disaster as if everything went great",
+   "Calling out audience subcultures directly (such as live streamers and their chatters) before they can voice an objection",
+   "Dropping the channel name ('learn how money works') at both the mid-point cliffhanger and the final sign-off",
+   "Using faux-naive disclaimers ('on a completely unrelated note', 'please don't try this just because someone on the internet said...') to highlight absurd legal or political realities"
+  ]
+ },
+ "visual_dependence": "Low. Aside from a brief five-second news clip in the intro, the narration is completely self-sufficient; numbers, institutional relationships, and arguments are fully spelled out verbally without relying on 'look at this chart' cues.",
+ "numbers_and_evidence": "Numbers are deployed in tight, concrete scenarios rather than abstract macro aggregates: he builds a specific case study ($400k house, $320k loan, 6% interest, $1,919 vs. $1,685 monthly payment, $235 difference compounded to $3.7M) to anchor the first act. Later evidence relies on institutional mechanics (Fannie Mae, Freddie Mac, CFPB qualified mortgage rules), corporate biographies (PulteGroup, Pulte Capital Partners), empirical research (a Swedish regulatory study and a Bank for International Settlements global study), and a shout-out to an interview with housing expert Melody Wright.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Zooms out to frame the housing market as 'too big to fail,' concluding bleakly that because genuine affordability would trigger a systemic crash, the system is engineered to force everyday unleveraged buyers to absorb the pain—before plugging a follow-up video on the 'everything bubble.'"
+ },
+ "transferable_lessons": [
+  "Clear the obvious takes in the first 60 seconds: summarize the surface-level criticisms your audience has already heard, validate that they know them, and immediately pivot to a deeper 'who profits?' question.",
+  "Turn the strongest counterargument into part of the indictment: steelman the opposing math generously, then reveal how that exact idealized scenario is used as a marketing trap to exploit human psychology.",
+  "Explain dry regulatory agencies through the lens of incentives and legal liability: instead of reciting rules, show what stops a bank from doing something greedy today and who is removing that obstacle.",
+  "Use deadpan irony to deliver conflict-of-interest reveals: pretend to be baffled by a regulator's irrational decision, then introduce their personal financial holdings as a 'completely unrelated' fact.",
+  "Prove a policy's hidden motive by introducing its inverse: show empirical proof of the opposite policy achieving the stated goal to expose that policymakers actually fear the goal they claim to want."
+ ],
+ "weaknesses": [
+  "Plants an explicit question in the hook ('how exactly did we decide that 30 years was the ideal?') that is never directly answered with the actual 1930s FHA/New Deal history, leaving one of the two opening setup questions hanging.",
+  "The final revelation about institutional investors dumping properties onto 'Airbnb bros' is rushed and relies heavily on summarizing another creator's interview rather than primary evidence."
+ ],
+ "key_lines": [
+  "You aren't signing yourself up for multi-generational debt.",
+  "One man's affordable home is another man's crippling market crash."
+ ]
+}

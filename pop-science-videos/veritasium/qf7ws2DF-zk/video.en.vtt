@@ -1,0 +1,1803 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.150 --> 00:00:02.825
+- Democracy might be
+mathematically impossible.
+
+00:00:02.825 --> 00:00:04.050
+(serious music)
+
+00:00:04.050 --> 00:00:08.190
+This isn't a value judgment,
+a comment about human nature,
+
+00:00:08.190 --> 00:00:09.720
+nor a statement about how rare
+
+00:00:09.720 --> 00:00:11.880
+and unstable democratic
+societies have been
+
+00:00:11.880 --> 00:00:13.430
+in the history of civilization.
+
+00:00:14.430 --> 00:00:16.470
+Our current attempt at democracy,
+
+00:00:16.470 --> 00:00:19.380
+the methods we're using
+to elect our leaders,
+
+00:00:19.380 --> 00:00:21.600
+are fundamentally irrational.
+
+00:00:21.600 --> 00:00:25.113
+And this is a well-established
+mathematical fact.
+
+00:00:27.030 --> 00:00:28.740
+This is a video about the math
+
+00:00:28.740 --> 00:00:32.190
+that proved that fact
+and led to a Nobel Prize.
+
+00:00:32.190 --> 00:00:35.040
+It's a video about how groups
+of people make decisions
+
+00:00:35.040 --> 00:00:37.590
+and the pitfalls that our
+voting systems fall into.
+
+00:00:39.814 --> 00:00:41.250
+(subdued music)
+
+00:00:41.250 --> 00:00:43.440
+One of the simplest
+ways to hold an election
+
+00:00:43.440 --> 00:00:45.870
+is to ask the voters to mark one candidate
+
+00:00:45.870 --> 00:00:47.880
+as their favorite on a ballot.
+
+00:00:47.880 --> 00:00:49.200
+And when the votes are counted,
+
+00:00:49.200 --> 00:00:52.590
+the candidate with the most
+votes wins the election.
+
+00:00:52.590 --> 00:00:56.160
+This is known as "first
+past the post" voting.
+
+00:00:56.160 --> 00:00:58.020
+The name is kind of a misnomer though.
+
+00:00:58.020 --> 00:00:59.280
+There is no post
+
+00:00:59.280 --> 00:01:01.770
+that any of the candidates
+need to get past.
+
+00:01:01.770 --> 00:01:04.953
+The winner is just the
+candidate with the most votes.
+
+00:01:06.090 --> 00:01:08.730
+This method likely goes back to antiquity.
+
+00:01:08.730 --> 00:01:10.380
+It has been used to elect members
+
+00:01:10.380 --> 00:01:13.440
+of the House of Commons in
+England since the 14th century,
+
+00:01:13.440 --> 00:01:15.690
+and it's still a common voting system
+
+00:01:15.690 --> 00:01:18.210
+with 44 countries in the world using it
+
+00:01:18.210 --> 00:01:19.620
+to elect its leaders.
+
+00:01:19.620 --> 00:01:22.623
+30 of these countries were
+former British colonies.
+
+00:01:23.790 --> 00:01:25.920
+The US, being a former British colony,
+
+00:01:25.920 --> 00:01:28.770
+still uses first past the
+post in most of its states
+
+00:01:28.770 --> 00:01:32.400
+to elect their representatives
+to the electoral college.
+
+00:01:32.400 --> 00:01:34.863
+But first past the post has problems.
+
+00:01:36.060 --> 00:01:38.850
+If you are selecting
+representatives in a parliament,
+
+00:01:38.850 --> 00:01:40.530
+you can, and frequently do,
+
+00:01:40.530 --> 00:01:42.840
+get situations where the
+majority of the country
+
+00:01:42.840 --> 00:01:46.173
+did not vote for the party
+that ends up holding the power.
+
+00:01:48.210 --> 00:01:49.770
+In the last a hundred years,
+
+00:01:49.770 --> 00:01:52.320
+there were 21 times a single party held
+
+00:01:52.320 --> 00:01:54.750
+a majority of the seats
+in the British Parliament,
+
+00:01:54.750 --> 00:01:58.440
+but only two of those times
+did the majority of the voters
+
+00:01:58.440 --> 00:02:00.393
+actually vote for that party.
+
+00:02:01.500 --> 00:02:04.710
+So a party, which only a
+minority of the people voted for,
+
+00:02:04.710 --> 00:02:07.413
+ends up holding all of
+the power in government.
+
+00:02:08.520 --> 00:02:10.920
+Another thing that happens
+because of first past the post
+
+00:02:10.920 --> 00:02:13.470
+is that similar parties
+end up stealing votes
+
+00:02:13.470 --> 00:02:14.313
+from each other.
+
+00:02:15.420 --> 00:02:18.090
+- The 2000 US presidential election,
+
+00:02:18.090 --> 00:02:20.040
+which was an election essentially
+
+00:02:20.040 --> 00:02:23.400
+between Al Gore and George W. Bush.
+
+00:02:23.400 --> 00:02:25.320
+At that point, every state in the nation
+
+00:02:25.320 --> 00:02:27.120
+used first past the post
+
+00:02:27.120 --> 00:02:28.980
+to determine the outcome of the election.
+
+00:02:28.980 --> 00:02:31.560
+Bush had more votes in Florida,
+
+00:02:31.560 --> 00:02:34.410
+but by a ridiculously slim margin.
+
+00:02:34.410 --> 00:02:36.780
+It was fewer than 600 votes.
+
+00:02:36.780 --> 00:02:41.160
+But there was another candidate
+on the ballot, Ralph Nader.
+
+00:02:41.160 --> 00:02:43.440
+Nader was a Green candidate.
+
+00:02:43.440 --> 00:02:48.120
+He was certainly to the
+left of either Gore or Bush.
+
+00:02:48.120 --> 00:02:50.280
+- And what we need is the upsurge
+
+00:02:50.280 --> 00:02:52.860
+of citizen concern, people concern,
+
+00:02:52.860 --> 00:02:54.510
+poor, rich, or middle class,
+
+00:02:54.510 --> 00:02:57.510
+to counteract the power
+of the special interests.
+
+00:02:57.510 --> 00:03:00.960
+- And he got almost a hundred
+thousand votes in Florida.
+
+00:03:00.960 --> 00:03:03.240
+- I just don't know if I
+can, with a conscience,
+
+00:03:03.240 --> 00:03:05.280
+vote for Bush or Gore.
+
+00:03:05.280 --> 00:03:07.080
+- I will vote for Ralph Nader.
+
+00:03:07.080 --> 00:03:11.610
+- Most of those voters were devastated
+
+00:03:11.610 --> 00:03:14.220
+that by voting for Nader rather than Gore,
+
+00:03:14.220 --> 00:03:16.440
+they ended up electing Bush.
+
+00:03:16.440 --> 00:03:19.140
+This is what is called a spoiler effect.
+
+00:03:19.140 --> 00:03:23.310
+Almost all Nader voters
+preferred Gore to Bush,
+
+00:03:23.310 --> 00:03:25.380
+but in a first past the post system,
+
+00:03:25.380 --> 00:03:28.780
+they had no way of
+expressing that preference
+
+00:03:30.450 --> 00:03:33.066
+because you could only
+vote for one candidate.
+
+00:03:33.066 --> 00:03:34.560
+(inquisitive music)
+
+00:03:34.560 --> 00:03:37.260
+- So first past the
+post incentivizes voters
+
+00:03:37.260 --> 00:03:39.330
+to vote strategically.
+
+00:03:39.330 --> 00:03:41.370
+Say there are five parties,
+
+00:03:41.370 --> 00:03:45.630
+one of them will be the smallest
+one, and so they won't win.
+
+00:03:45.630 --> 00:03:47.400
+Why would you vote for them?
+
+00:03:47.400 --> 00:03:51.900
+This is also true if you have
+four parties or three parties.
+
+00:03:51.900 --> 00:03:54.420
+This winner-takes-all voting system leads
+
+00:03:54.420 --> 00:03:57.750
+to a concentration of
+power in larger parties,
+
+00:03:57.750 --> 00:04:00.633
+eventually, leading to a two-party system.
+
+00:04:01.620 --> 00:04:03.120
+This effect is common enough
+
+00:04:03.120 --> 00:04:06.363
+that it has a name: Duverger's Law.
+
+00:04:08.880 --> 00:04:11.640
+So first past the post
+isn't a great option.
+
+00:04:11.640 --> 00:04:13.707
+So what else could we do?
+
+00:04:13.707 --> 00:04:15.030
+(subdued music)
+
+00:04:15.030 --> 00:04:17.970
+Well, we can say that a candidate
+can only win an election
+
+00:04:17.970 --> 00:04:22.770
+if they get a majority, at
+least 50% plus one of the vote.
+
+00:04:22.770 --> 00:04:26.520
+But what if we hold an election
+and no one gets a majority?
+
+00:04:26.520 --> 00:04:28.260
+We could go to the people
+who voted for the candidate
+
+00:04:28.260 --> 00:04:31.080
+with the fewest votes and
+ask them to vote again,
+
+00:04:31.080 --> 00:04:33.090
+but choose a different candidate
+
+00:04:33.090 --> 00:04:36.330
+and we could repeat this
+process over and over
+
+00:04:36.330 --> 00:04:38.340
+eliminating the smallest candidate
+
+00:04:38.340 --> 00:04:40.833
+until one candidate reaches a majority.
+
+00:04:41.790 --> 00:04:44.430
+But holding many elections is a big hassle
+
+00:04:44.430 --> 00:04:46.980
+so instead we could just ask voters
+
+00:04:46.980 --> 00:04:48.630
+to rank their preferences
+
+00:04:48.630 --> 00:04:50.910
+from their favorite to
+their least favorite.
+
+00:04:50.910 --> 00:04:52.920
+And if their favorite
+candidate gets eliminated,
+
+00:04:52.920 --> 00:04:55.290
+we go to their second preferences.
+
+00:04:55.290 --> 00:04:58.890
+When the polls close, you count
+the voters' first choices.
+
+00:04:58.890 --> 00:05:01.170
+If any candidate has a
+majority of the votes,
+
+00:05:01.170 --> 00:05:02.430
+then they're the winner.
+
+00:05:02.430 --> 00:05:04.470
+But if no candidate has a majority,
+
+00:05:04.470 --> 00:05:06.870
+the candidate with the
+fewest votes gets eliminated
+
+00:05:06.870 --> 00:05:08.250
+and their ballots are distributed
+
+00:05:08.250 --> 00:05:10.350
+to those voters' second preferences,
+
+00:05:10.350 --> 00:05:11.820
+and this keeps happening
+
+00:05:11.820 --> 00:05:15.720
+until one candidate has
+a majority of the votes.
+
+00:05:15.720 --> 00:05:17.460
+This is mathematically identical
+
+00:05:17.460 --> 00:05:19.290
+to holding repeated elections,
+
+00:05:19.290 --> 00:05:21.030
+it just saves the time and hassle
+
+00:05:21.030 --> 00:05:24.390
+so it's referred to as instant runoff,
+
+00:05:24.390 --> 00:05:25.830
+but the system is also known
+
+00:05:25.830 --> 00:05:29.670
+as preferential voting
+or ranked-choice voting.
+
+00:05:29.670 --> 00:05:32.580
+An instant runoff doesn't
+just affect the voters,
+
+00:05:32.580 --> 00:05:36.390
+it affects how the candidates
+behave towards each other.
+
+00:05:36.390 --> 00:05:39.390
+- It was the Minneapolis
+mayor's race, 2013,
+
+00:05:39.390 --> 00:05:41.400
+they were using ranked-choice voting.
+
+00:05:41.400 --> 00:05:44.370
+The incumbent mayor had stepped down
+
+00:05:44.370 --> 00:05:46.830
+and there were all of these people
+
+00:05:46.830 --> 00:05:48.090
+came out from the woodwork
+wanting to be mayor.
+
+00:05:48.090 --> 00:05:50.670
+There're 35 candidates.
+
+00:05:50.670 --> 00:05:53.220
+And so you would think
+if there's 35 candidates
+
+00:05:53.220 --> 00:05:54.960
+you'd want to dunk on someone,
+
+00:05:54.960 --> 00:05:58.320
+you'd wanna like kind of elbow
+yourself into the spotlight.
+
+00:05:58.320 --> 00:05:59.760
+That's not what happened.
+
+00:05:59.760 --> 00:06:00.840
+These 35 candidates,
+
+00:06:00.840 --> 00:06:03.810
+all of them were really
+nice to each other.
+
+00:06:03.810 --> 00:06:07.230
+They were all super cordial, super polite,
+
+00:06:07.230 --> 00:06:12.230
+to the degree that at the end
+of the final mayoral debate,
+
+00:06:13.650 --> 00:06:18.650
+they all came together and
+they sang "Kumbaya" together.
+
+00:06:19.791 --> 00:06:24.791
+♪ Kumbaya, my Lord, kumbaya ♪
+
+00:06:24.797 --> 00:06:27.797
+♪ Oh, Lord, kumbaya ♪
+
+00:06:30.030 --> 00:06:32.400
+- The amount of vitriol and anger
+
+00:06:32.400 --> 00:06:36.000
+and partisan, you know,
+mudslinging that we're all used to,
+
+00:06:36.000 --> 00:06:40.020
+to see this vision of an actual "Kumbaya."
+
+00:06:40.020 --> 00:06:41.400
+It's not even a joke.
+
+00:06:41.400 --> 00:06:43.020
+All of these people getting along
+
+00:06:43.020 --> 00:06:45.240
+so desperate for second and third choices
+
+00:06:45.240 --> 00:06:46.477
+from other people that they're like,
+
+00:06:46.477 --> 00:06:48.540
+"I'm gonna be the picture-perfect,
+
+00:06:48.540 --> 00:06:50.997
+kindest candidate possible."
+
+00:06:52.170 --> 00:06:55.170
+- But there's also a
+problem with instant runoff.
+
+00:06:55.170 --> 00:06:58.530
+There can be cases where
+a candidate doing worse
+
+00:06:58.530 --> 00:07:00.813
+can actually help get them elected.
+
+00:07:02.100 --> 00:07:04.200
+Let's say we have three candidates:
+
+00:07:04.200 --> 00:07:06.660
+Einstein, Curie, and Bohr.
+
+00:07:06.660 --> 00:07:10.290
+Now, Einstein and Bohr
+have very conflicting views
+
+00:07:10.290 --> 00:07:13.770
+while Curie is
+ideologically in the center.
+
+00:07:13.770 --> 00:07:16.740
+So let's say Einstein
+gets 25% of the vote,
+
+00:07:16.740 --> 00:07:19.620
+Curie gets 30, and Bohr gets 45.
+
+00:07:19.620 --> 00:07:21.090
+No one got a majority.
+
+00:07:21.090 --> 00:07:22.830
+So it goes to the second round
+
+00:07:22.830 --> 00:07:24.780
+with Einstein being eliminated
+
+00:07:24.780 --> 00:07:27.060
+and because people who voted for Einstein
+
+00:07:27.060 --> 00:07:29.340
+put down Curie as their second choice,
+
+00:07:29.340 --> 00:07:31.833
+well, Curie ultimately gets elected.
+
+00:07:32.760 --> 00:07:36.510
+But now imagine that Bohr has
+a terrible campaign speech
+
+00:07:36.510 --> 00:07:39.360
+or proposes a very unpopular policy
+
+00:07:39.360 --> 00:07:41.550
+so bad that some of his voters
+
+00:07:41.550 --> 00:07:44.370
+actually switch over to Einstein's side.
+
+00:07:44.370 --> 00:07:47.940
+Well now it's Curie that gets eliminated
+
+00:07:47.940 --> 00:07:49.860
+and because she's more moderate,
+
+00:07:49.860 --> 00:07:51.990
+half of her voters select Einstein
+
+00:07:51.990 --> 00:07:54.570
+and the other half select
+Bohr in the second round,
+
+00:07:54.570 --> 00:07:57.810
+and this leads to Bohr winning.
+
+00:07:57.810 --> 00:08:00.960
+So Bohr doing worse in the first round
+
+00:08:00.960 --> 00:08:04.380
+actually leads to him
+winning the election.
+
+00:08:04.380 --> 00:08:05.850
+Clearly, this isn't something
+
+00:08:05.850 --> 00:08:08.259
+that we want in a voting system.
+
+00:08:08.259 --> 00:08:09.330
+(serious music)
+This is what
+
+00:08:09.330 --> 00:08:12.690
+the French mathematician
+Condorcet also thought.
+
+00:08:12.690 --> 00:08:15.330
+Condorcet was one of the
+first people applying logic
+
+00:08:15.330 --> 00:08:18.600
+and mathematics to rigorously
+study voting systems
+
+00:08:18.600 --> 00:08:20.070
+making him one of the founders
+
+00:08:20.070 --> 00:08:23.403
+of a branch of mathematics
+known as social choice theory.
+
+00:08:24.600 --> 00:08:26.940
+He was working during the
+time of the French Revolution,
+
+00:08:26.940 --> 00:08:29.220
+so fairly determining
+the will of the people
+
+00:08:29.220 --> 00:08:31.893
+was having a cultural moment right then.
+
+00:08:34.740 --> 00:08:37.500
+In 1784, Condorcet's contemporary
+
+00:08:37.500 --> 00:08:39.660
+at the French Royal Society of Science,
+
+00:08:39.660 --> 00:08:43.203
+Jean-Charles de Borda,
+proposed a voting method.
+
+00:08:44.730 --> 00:08:47.100
+You ask the voters to rank the candidates.
+
+00:08:47.100 --> 00:08:48.540
+If there are five candidates,
+
+00:08:48.540 --> 00:08:51.720
+ranking someone first gives
+that candidate four points,
+
+00:08:51.720 --> 00:08:54.720
+ranking them second would
+give them three, and so on,
+
+00:08:54.720 --> 00:08:57.783
+with zero points being
+awarded for last place.
+
+00:08:59.070 --> 00:09:01.260
+But the Borda count has a problem
+
+00:09:01.260 --> 00:09:03.810
+because the number of points
+given to each candidate
+
+00:09:03.810 --> 00:09:06.960
+is dependent on the total
+number of candidates.
+
+00:09:06.960 --> 00:09:09.780
+Adding extra people that
+have no chance of winning
+
+00:09:09.780 --> 00:09:11.850
+can affect the winner.
+
+00:09:11.850 --> 00:09:14.820
+Because of this, Condorcet
+hated Borda's idea.
+
+00:09:14.820 --> 00:09:17.130
+He wrote that it was
+"bound to lead to error
+
+00:09:17.130 --> 00:09:20.457
+because it relies on irrelevant
+factors for its judgments."
+
+00:09:21.420 --> 00:09:24.450
+So in 1785, Condorcet published an essay
+
+00:09:24.450 --> 00:09:27.090
+in which he proposed a new voting system,
+
+00:09:27.090 --> 00:09:29.800
+one he thought was the most fair.
+
+00:09:29.800 --> 00:09:30.633
+(soft music)
+
+00:09:30.633 --> 00:09:31.620
+Basically the winner needs
+
+00:09:31.620 --> 00:09:35.520
+to beat every other candidate
+in a head-to-head election.
+
+00:09:35.520 --> 00:09:37.260
+But with more than two candidates,
+
+00:09:37.260 --> 00:09:38.880
+do you need to hold a large number
+
+00:09:38.880 --> 00:09:41.400
+of head-to-head elections
+to pick the winner?
+
+00:09:41.400 --> 00:09:42.330
+Well, no.
+
+00:09:42.330 --> 00:09:44.640
+Just ask the voters to
+rank their preferences
+
+00:09:44.640 --> 00:09:46.110
+just like in instant runoff
+
+00:09:46.110 --> 00:09:49.470
+and then count how many voters
+rank each candidate higher
+
+00:09:49.470 --> 00:09:51.150
+than each other candidate.
+
+00:09:51.150 --> 00:09:53.463
+This feels like the
+most fair voting method.
+
+00:09:56.790 --> 00:09:58.650
+This voting system was actually discovered
+
+00:09:58.650 --> 00:10:01.380
+450 years earlier by Ramon Llull,
+
+00:10:01.380 --> 00:10:04.560
+a monk who was looking at how
+church leaders were chosen,
+
+00:10:04.560 --> 00:10:06.630
+but Llull's ideas didn't make an impact
+
+00:10:06.630 --> 00:10:10.650
+because his book, "Ars
+eleccionis," the art of elections,
+
+00:10:10.650 --> 00:10:13.980
+was lost and only rediscovered in 2001.
+
+00:10:13.980 --> 00:10:18.841
+So the voting system is named
+after Condorcet and not Llull.
+
+00:10:18.841 --> 00:10:19.674
+(gentle music)
+
+00:10:19.674 --> 00:10:22.860
+But will there always
+be a winner in this way?
+
+00:10:22.860 --> 00:10:25.080
+Let's try Condorcet's
+method for choosing dinner
+
+00:10:25.080 --> 00:10:27.150
+between you and two friends.
+
+00:10:27.150 --> 00:10:30.990
+There are three options:
+burgers, pizza or sushi.
+
+00:10:30.990 --> 00:10:33.870
+You really like burgers, so
+that's your first preference,
+
+00:10:33.870 --> 00:10:37.290
+your second choice is pizza,
+and you put sushi last.
+
+00:10:37.290 --> 00:10:40.890
+Your friend prefers pizza,
+then sushi, then burgers,
+
+00:10:40.890 --> 00:10:42.660
+and your other friend prefers sushi,
+
+00:10:42.660 --> 00:10:44.700
+then burgers, then pizza.
+
+00:10:44.700 --> 00:10:47.340
+Now if you choose
+burgers, it can be argued
+
+00:10:47.340 --> 00:10:49.410
+that sushi should have won instead
+
+00:10:49.410 --> 00:10:52.230
+since two of you prefer sushi over burgers
+
+00:10:52.230 --> 00:10:55.200
+and only one prefers burgers to sushi.
+
+00:10:55.200 --> 00:10:58.800
+However, by the same argument,
+pizza is preferred to sushi
+
+00:10:58.800 --> 00:11:01.080
+and burgers are preferred to pizza
+
+00:11:01.080 --> 00:11:03.960
+by a margin of two-to-one
+on each occasion.
+
+00:11:03.960 --> 00:11:07.530
+So it seems like you and your
+friends are stuck in a loop.
+
+00:11:07.530 --> 00:11:10.050
+Burgers are preferred to pizza,
+which is preferred to sushi,
+
+00:11:10.050 --> 00:11:12.723
+which is preferred to burgers and so on.
+
+00:11:14.910 --> 00:11:18.513
+This situation is known
+as Condorcet's paradox.
+
+00:11:20.400 --> 00:11:22.470
+Condorcet died before he could resolve
+
+00:11:22.470 --> 00:11:24.360
+this problem with his voting system.
+
+00:11:24.360 --> 00:11:26.730
+He was politically active
+during the French Revolution
+
+00:11:26.730 --> 00:11:28.983
+writing a draft of France's constitution.
+
+00:11:30.630 --> 00:11:32.910
+In 1793 during the Reign of Terror
+
+00:11:32.910 --> 00:11:35.400
+when La Montagne came to power,
+
+00:11:35.400 --> 00:11:37.920
+he was deemed a traitor
+for criticizing the regime,
+
+00:11:37.920 --> 00:11:40.440
+specifically their new constitution.
+
+00:11:40.440 --> 00:11:43.503
+In the next year, he was
+arrested and died in jail.
+
+00:11:45.209 --> 00:11:46.290
+(gentle music)
+
+00:11:46.290 --> 00:11:49.770
+Over the next 150 years,
+dozens of mathematicians
+
+00:11:49.770 --> 00:11:51.960
+were proposing their own voting systems
+
+00:11:51.960 --> 00:11:56.490
+or modifications to
+Condorcet's or Borda's ideas.
+
+00:11:56.490 --> 00:11:59.070
+One of those mathematicians
+was Charles Dodgson,
+
+00:11:59.070 --> 00:12:01.320
+better known as Lewis Carroll.
+
+00:12:01.320 --> 00:12:03.450
+When he wasn't writing
+"Alice in Wonderland,"
+
+00:12:03.450 --> 00:12:07.263
+he was trying to find a
+system to hold fair elections.
+
+00:12:08.370 --> 00:12:11.100
+But every voting system had
+similar kinds of problems,
+
+00:12:11.100 --> 00:12:13.080
+You'd either get Condorcet loops
+
+00:12:13.080 --> 00:12:16.050
+or other candidates that
+had no chance of winning
+
+00:12:16.050 --> 00:12:18.748
+would affect the outcome of the election.
+
+00:12:18.748 --> 00:12:20.520
+(lively jazz music)
+
+00:12:20.520 --> 00:12:24.600
+In 1951, Kenneth Arrow
+published his PhD thesis
+
+00:12:24.600 --> 00:12:27.420
+and in it he outlined five very obvious
+
+00:12:27.420 --> 00:12:28.710
+and reasonable conditions
+
+00:12:28.710 --> 00:12:31.320
+that a rational voting system should have.
+
+00:12:31.320 --> 00:12:32.460
+Condition number one:
+
+00:12:32.460 --> 00:12:35.700
+if everyone in the group
+chooses one option over another,
+
+00:12:35.700 --> 00:12:37.650
+the outcome should reflect that.
+
+00:12:37.650 --> 00:12:39.120
+If every individual in the group
+
+00:12:39.120 --> 00:12:41.280
+prefers to eat sushi over pizza,
+
+00:12:41.280 --> 00:12:44.790
+then the group as a whole
+should prefer sushi over pizza.
+
+00:12:44.790 --> 00:12:47.730
+This is known as unanimity.
+
+00:12:47.730 --> 00:12:50.130
+Condition two: no single person's vote
+
+00:12:50.130 --> 00:12:52.770
+should override the
+preferences of everyone else.
+
+00:12:52.770 --> 00:12:54.360
+If everyone votes for pizza
+
+00:12:54.360 --> 00:12:56.610
+except one person who votes for sushi,
+
+00:12:56.610 --> 00:12:59.190
+the group should obviously choose pizza.
+
+00:12:59.190 --> 00:13:02.700
+If a single vote is decisive,
+that's not a democracy,
+
+00:13:02.700 --> 00:13:03.933
+that's a dictatorship.
+
+00:13:04.800 --> 00:13:07.050
+Condition three: everyone should be able
+
+00:13:07.050 --> 00:13:08.610
+to vote however they want
+
+00:13:08.610 --> 00:13:11.880
+and the voting system must
+produce a conclusion for society
+
+00:13:11.880 --> 00:13:14.580
+based on all the ballots, every time.
+
+00:13:14.580 --> 00:13:16.410
+It can't avoid problematic ballots
+
+00:13:16.410 --> 00:13:18.870
+or candidates by simply ignoring them
+
+00:13:18.870 --> 00:13:22.590
+or just guessing randomly,
+it must reach the same answer
+
+00:13:22.590 --> 00:13:25.350
+for the same set of ballots every time.
+
+00:13:25.350 --> 00:13:28.590
+This is called unrestricted domain.
+
+00:13:28.590 --> 00:13:31.830
+Condition four: the voting
+system should be transitive.
+
+00:13:31.830 --> 00:13:33.810
+If a group prefers burgers over pizza
+
+00:13:33.810 --> 00:13:35.340
+and pizza over sushi,
+
+00:13:35.340 --> 00:13:38.220
+then they should also
+prefer burgers over sushi.
+
+00:13:38.220 --> 00:13:40.830
+This is known as transitivity.
+
+00:13:40.830 --> 00:13:43.230
+Condition five: if the
+preference of the group
+
+00:13:43.230 --> 00:13:44.700
+is sushi over pizza,
+
+00:13:44.700 --> 00:13:47.250
+the introduction of another
+option, like burgers,
+
+00:13:47.250 --> 00:13:49.560
+should not change that preference.
+
+00:13:49.560 --> 00:13:52.710
+Sure, the group might collectively
+rank burgers above both
+
+00:13:52.710 --> 00:13:54.660
+or in the middle or at the bottom,
+
+00:13:54.660 --> 00:13:56.610
+but the ranking of sushi over pizza
+
+00:13:56.610 --> 00:13:59.490
+should not be affected by the new option.
+
+00:13:59.490 --> 00:14:03.093
+This is called the independence
+of irrelevant alternatives.
+
+00:14:04.320 --> 00:14:07.800
+But here's the thing, Arrow
+proved that satisfying all five
+
+00:14:07.800 --> 00:14:09.780
+of these conditions in
+a ranked voting system
+
+00:14:09.780 --> 00:14:12.870
+with three or more
+candidates is impossible.
+
+00:14:12.870 --> 00:14:15.180
+This is Arrow's Impossibility Theorem,
+
+00:14:15.180 --> 00:14:16.710
+and it was so groundbreaking
+
+00:14:16.710 --> 00:14:20.910
+that Arrow was awarded the Nobel
+Prize in Economics in 1972.
+
+00:14:20.910 --> 00:14:23.040
+So I wanna go through
+a version of his proof
+
+00:14:23.040 --> 00:14:25.503
+based on a formulation by Geanakoplos.
+
+00:14:26.430 --> 00:14:27.630
+So let's say there are
+
+00:14:27.630 --> 00:14:30.210
+three candidates running for election:
+
+00:14:30.210 --> 00:14:33.300
+Aristotle, Bohr, and Curie,
+
+00:14:33.300 --> 00:14:36.630
+but we'll refer to them as A, B, and C,
+
+00:14:36.630 --> 00:14:38.310
+and we have a collection of voters
+
+00:14:38.310 --> 00:14:39.720
+that we'll line up in order.
+
+00:14:39.720 --> 00:14:44.640
+So we have voter 1, 2, 3, and
+so on all the way up to N.
+
+00:14:44.640 --> 00:14:45.510
+Each of these voters
+
+00:14:45.510 --> 00:14:48.630
+is free to rank A, B
+and C however they like.
+
+00:14:48.630 --> 00:14:50.640
+I'll even allow ties.
+
+00:14:50.640 --> 00:14:53.190
+And the first we wanna show
+is that if everyone ranks
+
+00:14:53.190 --> 00:14:55.680
+a particular candidate first or last,
+
+00:14:55.680 --> 00:14:57.360
+then society as a whole
+
+00:14:57.360 --> 00:15:00.960
+must also rank that
+candidate first or last.
+
+00:15:00.960 --> 00:15:03.540
+Let's arbitrarily pick candidate B.
+
+00:15:03.540 --> 00:15:06.000
+If say half of the voters rank B first
+
+00:15:06.000 --> 00:15:08.910
+and half rank B last, then the claim is
+
+00:15:08.910 --> 00:15:13.530
+our voting system must
+put B either first or last
+
+00:15:13.530 --> 00:15:16.260
+and we'll prove it by contradiction.
+
+00:15:16.260 --> 00:15:19.320
+So say this is how everyone voted.
+
+00:15:19.320 --> 00:15:22.500
+If our system does not
+put B first or last,
+
+00:15:22.500 --> 00:15:25.710
+but rather in the middle,
+say A is ranked above B,
+
+00:15:25.710 --> 00:15:29.490
+which is above C, then
+we'll get a contradiction.
+
+00:15:29.490 --> 00:15:33.720
+Because if each of our
+voters moved C above A,
+
+00:15:33.720 --> 00:15:38.190
+then by unanimity, C
+must be ranked above A.
+
+00:15:38.190 --> 00:15:40.530
+However, because we
+didn't change the position
+
+00:15:40.530 --> 00:15:43.110
+of any A relative to B,
+
+00:15:43.110 --> 00:15:46.140
+A must still be ranked above B
+
+00:15:46.140 --> 00:15:48.030
+and because we didn't change the position
+
+00:15:48.030 --> 00:15:52.830
+of any C relative to B, C
+must still be ranked below B,
+
+00:15:52.830 --> 00:15:54.150
+and by transitivity,
+
+00:15:54.150 --> 00:15:57.720
+if A is preferred to B
+and B is preferred to C,
+
+00:15:57.720 --> 00:16:00.690
+then A must be ranked above C.
+
+00:16:00.690 --> 00:16:03.480
+But this contradicts
+the result by unanimity
+
+00:16:03.480 --> 00:16:05.670
+and that proves that if everyone ranks
+
+00:16:05.670 --> 00:16:07.590
+a candidate first or last,
+
+00:16:07.590 --> 00:16:11.643
+then society must also
+rank them first or last.
+
+00:16:13.200 --> 00:16:14.640
+Now let's do a thought experiment
+
+00:16:14.640 --> 00:16:18.270
+where every voter puts B at
+the bottom of their ranking,
+
+00:16:18.270 --> 00:16:21.690
+we'll leave the ranking
+of A and C arbitrary.
+
+00:16:21.690 --> 00:16:23.190
+Well then, by unanimity,
+
+00:16:23.190 --> 00:16:27.087
+we know that B must be at the
+bottom of society's ranking
+
+00:16:27.087 --> 00:16:29.643
+and we'll call this setup Profile 0.
+
+00:16:30.540 --> 00:16:34.260
+Now we'll create Profile 1
+which is identical to Profile 0
+
+00:16:34.260 --> 00:16:38.640
+except the first voter moves
+B from the bottom to the top.
+
+00:16:38.640 --> 00:16:40.950
+This, of course, doesn't
+affect the outcome,
+
+00:16:40.950 --> 00:16:42.240
+but we can keep doing this
+
+00:16:42.240 --> 00:16:45.690
+creating Profiles 2, 3, 4, and so on
+
+00:16:45.690 --> 00:16:47.520
+with one more voter flipping B
+
+00:16:47.520 --> 00:16:49.890
+from the bottom to the top each time.
+
+00:16:49.890 --> 00:16:53.220
+If we keep doing this, there
+will eventually come a voter
+
+00:16:53.220 --> 00:16:56.640
+whose change from having B
+at the bottom to B at the top
+
+00:16:56.640 --> 00:17:01.530
+will first flip society's
+ranking, moving B to the top.
+
+00:17:01.530 --> 00:17:03.870
+Let's call this voter the pivotal voter
+
+00:17:03.870 --> 00:17:05.523
+and we'll label the Profile p.
+
+00:17:06.877 --> 00:17:08.670
+Profile o is then the profile
+
+00:17:08.670 --> 00:17:11.280
+right before the pivotal change happens.
+
+00:17:11.280 --> 00:17:15.210
+Let's now create a Profile
+q, which is the same as p,
+
+00:17:15.210 --> 00:17:19.920
+except the pivotal voter moves A above B.
+
+00:17:19.920 --> 00:17:22.320
+By independence of
+irrelevant alternatives,
+
+00:17:22.320 --> 00:17:26.070
+the social rank must also put A above B.
+
+00:17:26.070 --> 00:17:28.050
+Since for all of our voters,
+
+00:17:28.050 --> 00:17:30.180
+the relative position of A and B
+
+00:17:30.180 --> 00:17:33.330
+is the same as it was in Profile o,
+
+00:17:33.330 --> 00:17:36.660
+and B must be ranked above C
+
+00:17:36.660 --> 00:17:40.260
+because the relative positions
+of B and C are the same
+
+00:17:40.260 --> 00:17:42.750
+as they were in Profile p,
+
+00:17:42.750 --> 00:17:45.930
+where our pivotal voter
+moved B to the top.
+
+00:17:45.930 --> 00:17:49.620
+By transitivity A must be ranked above C
+
+00:17:49.620 --> 00:17:51.210
+in the social ranking.
+
+00:17:51.210 --> 00:17:52.830
+This is true regardless
+
+00:17:52.830 --> 00:17:55.890
+of how any of the
+non-pivotal voters rearrange
+
+00:17:55.890 --> 00:17:58.110
+their positions of A and C,
+
+00:17:58.110 --> 00:18:00.750
+because these rearrangements don't change
+
+00:18:00.750 --> 00:18:04.893
+the position of A relative
+to B or C relative to B.
+
+00:18:06.420 --> 00:18:09.570
+This means the pivotal
+voter is actually a dictator
+
+00:18:09.570 --> 00:18:13.350
+for determining society's
+preference of A over C.
+
+00:18:13.350 --> 00:18:16.200
+The social rank will always
+agree with the pivotal voter
+
+00:18:16.200 --> 00:18:18.663
+regardless of what the other voters do.
+
+00:18:19.860 --> 00:18:21.960
+We can run a similar thought experiment
+
+00:18:21.960 --> 00:18:23.760
+where we put C at the bottom
+
+00:18:23.760 --> 00:18:26.310
+and prove that there is again, a dictator,
+
+00:18:26.310 --> 00:18:28.200
+who in this case determines
+
+00:18:28.200 --> 00:18:30.483
+the social preference of A over B.
+
+00:18:31.380 --> 00:18:33.840
+And it turns out this
+voter is the same one
+
+00:18:33.840 --> 00:18:36.813
+who determines the social
+preference for A over C.
+
+00:18:38.910 --> 00:18:42.909
+The pivotal voter is
+therefore a complete dictator.
+
+00:18:42.909 --> 00:18:44.190
+(dark music)
+
+00:18:44.190 --> 00:18:46.380
+So is democracy doomed?
+
+00:18:46.380 --> 00:18:49.440
+Well, Arrow's impossibility
+theorem seems to say so.
+
+00:18:49.440 --> 00:18:52.200
+If there are three or more
+candidates to choose from,
+
+00:18:52.200 --> 00:18:54.300
+there is no ranked-choice method
+
+00:18:54.300 --> 00:18:56.820
+to rationally aggregate voter preferences.
+
+00:18:56.820 --> 00:19:00.093
+You always need to give something up.
+
+00:19:02.597 --> 00:19:03.430
+(hopeful music)
+
+00:19:03.430 --> 00:19:05.310
+But the mathematician, Duncan Black,
+
+00:19:05.310 --> 00:19:07.350
+found a much more optimistic theorem
+
+00:19:07.350 --> 00:19:10.023
+which might actually
+represent reality better.
+
+00:19:11.010 --> 00:19:13.350
+If voters and candidates
+are naturally spread
+
+00:19:13.350 --> 00:19:14.910
+along a single dimension,
+
+00:19:14.910 --> 00:19:16.920
+say ranging from liberal on the left
+
+00:19:16.920 --> 00:19:18.600
+to conservative on the right,
+
+00:19:18.600 --> 00:19:21.720
+but this could apply to any
+other political dimension.
+
+00:19:21.720 --> 00:19:24.600
+Well, then Black showed
+that the preference
+
+00:19:24.600 --> 00:19:28.560
+of the median voter will
+reflect the majority decision.
+
+00:19:28.560 --> 00:19:30.060
+The median voter's choice
+
+00:19:30.060 --> 00:19:32.850
+will often determine the
+outcome of the election,
+
+00:19:32.850 --> 00:19:35.700
+a result that aligns with
+the majority of voters,
+
+00:19:35.700 --> 00:19:36.900
+avoiding the paradoxes
+
+00:19:36.900 --> 00:19:40.140
+and inconsistencies highlighted by Arrow.
+
+00:19:40.140 --> 00:19:42.090
+And there's more good news.
+
+00:19:42.090 --> 00:19:44.310
+Arrow's Impossibility Theorem only applies
+
+00:19:44.310 --> 00:19:45.990
+to ordinal voting systems,
+
+00:19:45.990 --> 00:19:49.830
+ones in which the voters
+rank candidates over others.
+
+00:19:49.830 --> 00:19:53.520
+There is another way:
+rated voting systems.
+
+00:19:53.520 --> 00:19:56.220
+The simplest version is
+known as approval voting
+
+00:19:56.220 --> 00:19:58.230
+where instead of ranking the candidates,
+
+00:19:58.230 --> 00:20:01.680
+the voters just tick the
+candidates they approve of.
+
+00:20:01.680 --> 00:20:03.720
+There are also versions
+where you could indicate
+
+00:20:03.720 --> 00:20:05.940
+how strongly you like each candidate,
+
+00:20:05.940 --> 00:20:08.700
+say from -10, strongly disapprove of,
+
+00:20:08.700 --> 00:20:11.850
+to +10, strongly approve.
+
+00:20:11.850 --> 00:20:12.870
+Research has found
+
+00:20:12.870 --> 00:20:15.330
+that approval voting
+increases voter turnout,
+
+00:20:15.330 --> 00:20:17.190
+decreases negative campaigning
+
+00:20:17.190 --> 00:20:19.530
+and prevents the spoiler effect.
+
+00:20:19.530 --> 00:20:21.810
+Voters could express their
+approval for a candidate
+
+00:20:21.810 --> 00:20:23.280
+without worrying about the size
+
+00:20:23.280 --> 00:20:25.230
+of the party they're voting for.
+
+00:20:25.230 --> 00:20:27.030
+It's also simple to tally,
+
+00:20:27.030 --> 00:20:29.070
+just count up what
+percentage of the voters
+
+00:20:29.070 --> 00:20:30.450
+approve of each candidate
+
+00:20:30.450 --> 00:20:33.660
+and the one with the
+highest approval wins.
+
+00:20:33.660 --> 00:20:35.850
+Kenneth Arrow was initially skeptical
+
+00:20:35.850 --> 00:20:37.410
+of rated-voting systems,
+
+00:20:37.410 --> 00:20:38.670
+but toward the end of his life,
+
+00:20:38.670 --> 00:20:41.940
+he agreed that they were
+likely the best method.
+
+00:20:41.940 --> 00:20:43.860
+Approval voting is not new.
+
+00:20:43.860 --> 00:20:45.810
+It was used by priests in the Vatican
+
+00:20:45.810 --> 00:20:49.560
+to elect the Pope between 1294 and 1621.
+
+00:20:49.560 --> 00:20:51.060
+It's also used to elect
+
+00:20:51.060 --> 00:20:53.730
+the Secretary General
+of the United Nations,
+
+00:20:53.730 --> 00:20:57.150
+but it hasn't been widely
+used in large-scale elections.
+
+00:20:57.150 --> 00:21:01.098
+And so more real-world
+testing is likely required.
+
+00:21:01.098 --> 00:21:02.070
+(mellow music)
+
+00:21:02.070 --> 00:21:04.980
+So is democracy mathematically impossible?
+
+00:21:04.980 --> 00:21:07.830
+Well, yes, if we use ranked
+choice methods of voting,
+
+00:21:07.830 --> 00:21:10.020
+which is what most
+countries in the world use
+
+00:21:10.020 --> 00:21:11.400
+to elect their leaders.
+
+00:21:11.400 --> 00:21:13.440
+And some methods are clearly better
+
+00:21:13.440 --> 00:21:15.810
+at aggregating the people's
+preferences than others,
+
+00:21:15.810 --> 00:21:18.090
+the use of first past the post voting
+
+00:21:18.090 --> 00:21:20.100
+feels quite frankly ridiculous to me,
+
+00:21:20.100 --> 00:21:21.690
+given all of its flaws.
+
+00:21:21.690 --> 00:21:23.640
+But just because things aren't perfect
+
+00:21:23.640 --> 00:21:25.590
+doesn't mean we shouldn't try.
+
+00:21:25.590 --> 00:21:27.270
+Being interested in the world around us,
+
+00:21:27.270 --> 00:21:28.590
+caring about issues,
+
+00:21:28.590 --> 00:21:31.590
+and being politically
+engaged is important.
+
+00:21:31.590 --> 00:21:33.210
+It might be one of the few ways
+
+00:21:33.210 --> 00:21:35.580
+we can make a real
+difference in the world.
+
+00:21:35.580 --> 00:21:36.787
+Like Winston Churchill said,
+
+00:21:36.787 --> 00:21:40.200
+"Democracy is the worst form of government
+
+00:21:40.200 --> 00:21:43.500
+except for all the other
+forms that have been tried."
+
+00:21:43.500 --> 00:21:47.100
+Democracy is not perfect, but
+it's the best thing we've got.
+
+00:21:47.100 --> 00:21:50.720
+The game might be crooked, but
+it's the only game in town.
+
+00:21:50.720 --> 00:21:54.303
+(static buzzes and whines)
+
+00:21:55.620 --> 00:21:57.480
+The world is changing.
+
+00:21:57.480 --> 00:21:59.310
+How it works today is no guarantee
+
+00:21:59.310 --> 00:22:00.600
+of how it'll work tomorrow
+
+00:22:00.600 --> 00:22:03.870
+from how we elect presidents
+to how we do our jobs.
+
+00:22:03.870 --> 00:22:05.790
+Luckily, there's an easy way to be ready
+
+00:22:05.790 --> 00:22:09.000
+for whatever the future holds
+by expanding your knowledge
+
+00:22:09.000 --> 00:22:11.910
+and critical thinking skills
+a little bit every day.
+
+00:22:11.910 --> 00:22:14.490
+And you can get started
+doing that right now for free
+
+00:22:14.490 --> 00:22:16.230
+with today's sponsor: Brilliant.
+
+00:22:16.230 --> 00:22:19.170
+Brilliant will make you a better
+thinker and problem solver
+
+00:22:19.170 --> 00:22:21.090
+while helping you build real skills
+
+00:22:21.090 --> 00:22:23.280
+in everything from math and data analysis
+
+00:22:23.280 --> 00:22:25.650
+to programming and AI,
+
+00:22:25.650 --> 00:22:27.870
+whatever it is that you're curious about.
+
+00:22:27.870 --> 00:22:29.820
+On Brilliant you'll
+learn through discovery
+
+00:22:29.820 --> 00:22:31.380
+by trying things out for yourself,
+
+00:22:31.380 --> 00:22:34.380
+and you'll not only gain
+knowledge of key concepts,
+
+00:22:34.380 --> 00:22:37.710
+you'll learn to apply them
+to real-world situations.
+
+00:22:37.710 --> 00:22:39.240
+Learning a little every day
+
+00:22:39.240 --> 00:22:41.820
+is one of the most
+important things you can do,
+
+00:22:41.820 --> 00:22:44.250
+and Brilliant is the perfect way to do it
+
+00:22:44.250 --> 00:22:48.660
+with thousands of bite-sized
+lessons that take just minutes.
+
+00:22:48.660 --> 00:22:51.090
+Now, thinking about
+elections for this video
+
+00:22:51.090 --> 00:22:53.190
+led me to revisit some of their courses
+
+00:22:53.190 --> 00:22:55.440
+on probability and statistics.
+
+00:22:55.440 --> 00:22:57.240
+They're a great on-ramp to learning
+
+00:22:57.240 --> 00:22:59.130
+how we use data to make predictions.
+
+00:22:59.130 --> 00:23:01.470
+Plus, they get you hands-on with real data
+
+00:23:01.470 --> 00:23:03.060
+and even let you run simulations
+
+00:23:03.060 --> 00:23:05.370
+for things like who
+will win the World Cup.
+
+00:23:05.370 --> 00:23:07.140
+And the best part about Brilliant is
+
+00:23:07.140 --> 00:23:10.320
+you can learn from anywhere
+right on your phone.
+
+00:23:10.320 --> 00:23:12.210
+So whenever you have a few minutes,
+
+00:23:12.210 --> 00:23:15.270
+you can be building a
+quicker, sharper mind.
+
+00:23:15.270 --> 00:23:17.070
+To try everything Brilliant has to offer
+
+00:23:17.070 --> 00:23:18.330
+for free for 30 days,
+
+00:23:18.330 --> 00:23:21.210
+visit brilliant.org/veritasium
+
+00:23:21.210 --> 00:23:22.770
+or scan this QR code
+
+00:23:22.770 --> 00:23:24.930
+or click that link down
+in the description.
+
+00:23:24.930 --> 00:23:28.380
+You will also get 20% off an
+annual Premium subscription.
+
+00:23:28.380 --> 00:23:30.780
+So I want to thank Brilliant
+for supporting the show
+
+00:23:30.780 --> 00:23:32.943
+and I want to thank you for watching.
+
