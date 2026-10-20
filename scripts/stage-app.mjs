@@ -25,9 +25,12 @@ const out = path.join(ROOT, 'electron', 'stage', `${os}-${arch}`);
 const studio = path.join(out, 'studio'), seed = path.join(out, 'seed'), binOut = path.join(out, 'bin');
 const voiceOut = path.join(out, 'voice'), browsersOut = path.join(out, 'browsers');
 
-/** The code and pages. Tests come along with their folders; nothing reads them. */
+/**
+ * The code and pages: every page at the root, as vite.config.ts builds them (a listed one went missing: sg-render.html,
+ * which every sketch and still renders through). Tests come along with their folders; nothing reads them.
+ */
 const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'vite.config.ts', 'tsconfig.json', 'package-lock.json',
-  'dev.html', 'index.html', 'storyboard.html', 'new-storyboard.html', 'looks.html', 'look-lab.html', 'render.html', 'array-2d.html'];
+  ...readdirSync(ROOT).filter(f => f.endsWith('.html'))];
 /** The look library and what it shows, plus the scenes the 3D tools start from. */
 const SEED = ['library/looks', 'library/learning', 'renders/library', 'blender/looks', 'scenes'];
 /**
