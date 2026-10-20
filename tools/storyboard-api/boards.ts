@@ -1,0 +1,97 @@
+// Storyboards themselves: the list, one storyboard, importing a newer cut of one, changing it, and deleting it with
+// everything made for it.
+import { visualReviewStatus } from '../animatic-review.ts';
+import { animaticJobStatus } from '../animatic-job.ts';
+import { removeStoryboard } from '../storyboard-delete.ts';
+import { webglBusyUnder } from '../webgl-job.ts';
+import { voiceJobStatus } from '../voice.ts';
+import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, mergeStoryboard, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
+import { mockJobStatus } from '../mock-job.ts';
+import { stillsJobStatus } from '../stills-job.ts';
+import { assetJobStatus } from '../asset-job.ts';
+import { look2DJobStatus } from '../look2d-job.ts';
+import { importCut } from '../plan-review.ts';
+import { upgradeStoryboard } from '../../src/storyboard/upgrade.ts';
+import { takeRenderStatus } from '../blender-shot-render.ts';
+import { variantsJobStatus } from '../look-variants-job.ts';
+import { runningShotJob } from '../shot-job.ts';
+import { listStoryboards, readStoryboard, updateStoryboard } from '../storyboard-store.ts';
+import { previewOf } from '../../src/storyboard/board-preview.ts';
+import { fail, readBody, reply, type Routes } from '../http.ts';
+
+/** A note change the page sends: new notes inside the video with something to say, changes to notes that exist. */
+function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: StoryboardDoc) {
+  const ids = new Set((doc.sequence?.notes ?? []).map(n => n.id));
+  for (const a of notes.add ?? []) {
+    if (!a || typeof a.id !== 'string' || !NOTE_ID.test(a.id)) throw fail(400, 'A new note needs an id of 4 to 24 lowercase letters and digits.');
+    if (typeof a.start !== 'number' || typeof a.end !== 'number' || !(a.start >= 0 && a.end > a.start && a.end <= doc.duration + 0.5)) throw fail(400, `A note's range must lie inside the video (0–${doc.duration} s), its end after its start.`);
+    if (typeof a.text !== 'string' || !a.text.trim() || a.text.length > MAX_NOTE_CHARS) throw fail(400, `Say what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (a.image !== undefined && typeof a.image !== 'string') throw fail(400, 'A note image must be a string path or URL.');
+    if (typeof a.at !== 'number') throw fail(400, 'A new note needs the time it was written.');
+  }
+  const unknown = [...Object.keys(notes.change ?? {}), ...(notes.remove ?? [])].filter(id => !ids.has(id));
+  if (unknown.length) throw Object.assign(new Error(`No note ${unknown.map(id => `"${id}"`).join(', ')} in "${doc.id}".`), { status: 404 });
+  for (const c of Object.values(notes.change ?? {})) {
+    if (c.text !== undefined && (typeof c.text !== 'string' || !c.text.trim() || c.text.length > MAX_NOTE_CHARS)) throw fail(400, `A note says what to change, in at most ${MAX_NOTE_CHARS} characters.`);
+    if (c.image !== undefined && c.image !== null && typeof c.image !== 'string') throw fail(400, 'A note image must be a string path or URL.');
+  }
+}
+
+/**
+ *   GET   /api/storyboards               every storyboard in storyboards/
+ *   GET   /api/storyboards/<name>        one storyboard
+ *   PUT   /api/storyboards/<name>        import a (newer cut of a) storyboard; production state carries over
+ *   PATCH /api/storyboards/<name>        {look?, voice?, shots?: {<scene id>: {...}}, narration?: {<scene id>: [...]}}
+ *                                        change the look, the voice-over, a shot or a scene's narration
+ *   DELETE /api/storyboards/<name>       delete it and everything made for it (not while anything runs on it)
+ */
+export const boardRoutes: Routes = async (req, res, url, query) => {
+  if (url === '/api/storyboards' && req.method === 'GET') return reply(res, 200, await listStoryboards());
+  const preview = /^\/api\/storyboards\/([^/]+)\/preview$/.exec(url);
+  if (preview && req.method === 'GET') return reply(res, 200, previewOf(await readStoryboard(decodeURIComponent(preview[1]))));
+
+  const board = /^\/api\/storyboards\/([^/]+)$/.exec(url);
+  if (board) {
+    const name = decodeURIComponent(board[1]);
+    if (req.method === 'GET') return reply(res, 200, await readStoryboard(name));
+    if (req.method === 'DELETE') {
+      // Nothing may be writing into its files while they go.
+      const busy = [
+        runningShotJob()?.board === name && 'A run is working on one of its shots',
+        takeRenderStatus().job?.board === name && 'Its shots are rendering',
+        voiceJobStatus().job?.board === name && 'Its voice-over is being spoken',
+        variantsJobStatus().job?.board === name && 'Art directions are being written for it',
+        animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
+        mockJobStatus(name).job && 'Its sketch is being drawn',
+        stillsJobStatus(name).job && 'Its stills are being drawn',
+        look2DJobStatus(name).job && 'It is being drawn in a look',
+        (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
+        webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',
+        assetJobStatus(name).job && 'Pictures are being found for its assets',
+      ].find(Boolean);
+      if (busy) return reply(res, 409, { error: `${busy}. Stop that first, then delete it.` });
+      return reply(res, 200, { removed: await removeStoryboard(name) });
+    }
+    if (req.method === 'PUT') {
+      const { doc, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await readBody(req))));
+      if (!doc) return reply(res, 422, { error: errors.join(' ') });
+      // A planned board's revision log records what the new cut changed.
+      return reply(res, 200, await importCut(name, doc));
+    }
+    if (req.method === 'PATCH') {
+      const patch = JSON.parse(await readBody(req)) as StoryboardPatch;
+      const saved = await updateStoryboard(name, doc => {
+        if (!doc) throw Object.assign(new Error(`No storyboard "${name}".`), { status: 404 });
+        const unknown = [...Object.keys(patch.shots ?? {}), ...Object.keys(patch.narration ?? {})].filter(id => !doc.scenes.some(s => s.id === id));
+        if (unknown.length) throw Object.assign(new Error(`No scene ${unknown.map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
+        if (patch.narration && doc.brief) throw Object.assign(new Error('A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.'), { status: 409 });
+        if (patch.notes) checkNotes(patch.notes, doc);
+        if (patch.title !== undefined && (typeof patch.title !== 'string' || !patch.title.trim() || patch.title.trim().length > MAX_BOARD_TITLE))
+          throw Object.assign(new Error(`A title is 1 to ${MAX_BOARD_TITLE} characters.`), { status: 400 });
+        return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
+      });
+      return reply(res, 200, saved.doc);
+    }
+  }
+  return false;
+};

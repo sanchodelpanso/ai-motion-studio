@@ -1,0 +1,62 @@
+// Assets: real-world pictures proposed from the script, found among free sources and kept with the project.
+import type { ShotEngine } from '../../src/storyboard/api.ts';
+import { ASSET_ID } from '../../src/storyboard/types.ts';
+import { during } from '../activity.ts';
+import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } from '../../src/storyboard/assets.ts';
+import { assetJobStatus, cancelAssetJob, changeAssets, copyAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from '../asset-job.ts';
+import { readBinaryBody, readBody, reply, type Routes } from '../http.ts';
+import { ENGINES } from './common.ts';
+
+/**
+ *   POST  /api/storyboards/<name>/assets/propose  {engine, model, effort?, ask?}: propose the real-world pictures the script needs
+ *   POST  …/assets/change  AssetChange {add?, change?, remove?}: add, accept, reject, edit or remove assets
+ *   POST  …/assets/copy    {from, assets: [{id, scenes?}]}: copy assets of another storyboard, files and credits, onto these scenes
+ *   POST  …/assets/find    AssetFindRequest {assets?, engine, model, effort?, vision, web?}: find pictures for accepted assets (202)
+ *   POST  …/assets/vector  {asset, engine, model, effort?}: redraw an asset's picture as an SVG (202)
+ *   GET   …/assets/status, POST …/assets/cancel: the find or redraw running, and how the last one ended
+ *   POST  …/assets/pick {asset, candidate} · …/assets/use {asset, src}: keep a search result, or an earlier file, instead
+ *   POST  …/assets/file?asset=<id>&how=upload|transparent  (a PNG, JPEG, WebP or SVG body): a picture of the creator's
+ */
+export const assetRoutes: Routes = async (req, res, url, query) => {
+  const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|copy|find|cancel|pick|use|file|vector))?$/.exec(url);
+  if (assets) {
+    const name = decodeURIComponent(assets[1]), what = assets[2];
+    if (what === 'status' && req.method === 'GET') return reply(res, 200, assetJobStatus(name));
+    if (req.method !== 'POST' || !what) return reply(res, 405, { error: 'Use POST.' });
+    if (what === 'cancel') return reply(res, 200, { ok: cancelAssetJob(name) });
+    if (what === 'file') {
+      const params = new URLSearchParams(query ?? ''), asset = params.get('asset') ?? '', how = params.get('how') ?? 'upload';
+      if (!ASSET_ID.test(asset)) return reply(res, 400, { error: 'Say which asset.' });
+      if (how !== 'upload' && how !== 'transparent') return reply(res, 400, { error: 'how is upload or transparent.' });
+      return reply(res, 200, await uploadAssetFile(name, asset, await readBinaryBody(req, MAX_ASSET_BYTES), how));
+    }
+    const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
+    if (what === 'change') return reply(res, 200, await changeAssets(name, body as AssetChange));
+    if (what === 'copy') {
+      if (typeof body.from !== 'string' || !Array.isArray(body.assets) || !body.assets.every(a => a && typeof (a as { id?: unknown }).id === 'string' && ((a as { scenes?: unknown }).scenes === undefined || (Array.isArray((a as { scenes?: unknown }).scenes) && ((a as { scenes: unknown[] }).scenes).every(x => typeof x === 'string'))))) return reply(res, 400, { error: 'A copy is {from, assets: [{id, scenes?}]}.' });
+      return reply(res, 200, await copyAssets(name, body.from, body.assets as { id: string; scenes?: string[] }[]));
+    }
+    if (typeof body.asset !== 'string' && (what === 'pick' || what === 'use' || what === 'vector')) return reply(res, 400, { error: 'Say which asset.' });
+    if (what === 'pick') {
+      if (typeof body.candidate !== 'string') return reply(res, 400, { error: 'Say which picture.' });
+      return reply(res, 200, await pickCandidate(name, body.asset as string, body.candidate));
+    }
+    if (what === 'use') {
+      if (typeof body.src !== 'string') return reply(res, 400, { error: 'Say which file.' });
+      return reply(res, 200, await useEarlierFile(name, body.asset as string, body.src));
+    }
+    if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
+    if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+    const engine = { engine: body.engine as ShotEngine, model: body.model, ...(typeof body.effort === 'string' && { effort: body.effort }) };
+    if (what === 'propose') {
+      if (body.ask !== undefined && (typeof body.ask !== 'string' || body.ask.length > MAX_ASSET_ASK)) return reply(res, 400, { error: `Say what to look for in at most ${MAX_ASSET_ASK} characters.` });
+      return reply(res, 200, await during(name, 'Proposing assets', () => proposeAssets(name, { ...engine, ...(typeof body.ask === 'string' && { ask: body.ask }) })));
+    }
+    if (what === 'find') {
+      if (body.assets !== undefined && !(Array.isArray(body.assets) && body.assets.every(a => typeof a === 'string'))) return reply(res, 400, { error: 'assets is a list of asset ids.' });
+      return reply(res, 202, await startAssetFind(name, { ...engine, vision: body.vision === true, web: body.web === true, ...(Array.isArray(body.assets) && { assets: body.assets as string[] }) }));
+    }
+    if (what === 'vector') return reply(res, 202, await startAssetVector(name, { ...engine, asset: body.asset as string }));
+  }
+  return false;
+};

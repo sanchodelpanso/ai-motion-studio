@@ -1,0 +1,150 @@
+// The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
+import { LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
+import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
+import { sketchCode } from '../chat/index.ts';
+import { recordOutcome } from '../training-log.ts';
+import { readStoryboard } from '../storyboard-store.ts';
+import { readBody, reply, type Routes } from '../http.ts';
+import { ENGINES, PICTURE } from './common.ts';
+
+/**
+ *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
+ *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
+ *   POST  /api/storyboards/<name>/look2d/pause    the calls in hand finish, nothing new starts; …/look2d/resume
+ *                                            {engine?, model?, effort?} carries on the run that ended with work left
+ *                                            (paused, stopped, out of allowance, cut off); …/look2d/discard forgets it
+ *   POST  /api/storyboards/<name>/look2d/use      {look}: produce the video in that 2D look ({} for none)
+ *   POST  /api/storyboards/<name>/look2d/scene-look {scene, look}: draw, play and export a scene in another 2D look (null: the video's)
+ *   POST  /api/storyboards/<name>/look2d/compose  {roles: {ground, things, type, motion}}: combine 2D looks by role into a new one
+ *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
+ *                                                 earlier drawings (0: the newest)
+ *   POST  /api/storyboards/<name>/look2d/from-sketch {look, scene, asset}: a sketch the chat drew (an asset) becomes the
+ *                                                 scene's drawing as it is, its code unchanged; the one it replaces is kept
+ *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
+ */
+export const look2dRoutes: Routes = async (req, res, url, query) => {
+  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch))?$/.exec(url);
+  if (in2d) {
+    const name = decodeURIComponent(in2d[1]), what = in2d[2];
+    if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    if (what === 'cancel') {
+      // One run by its id (tries go side by side), or every run on the storyboard.
+      const { id } = JSON.parse((await readBody(req)) || '{}') as { id?: unknown };
+      return reply(res, 200, { ok: cancelLook2DJob(name, typeof id === 'string' ? id : undefined) });
+    }
+    if (what === 'pause') return reply(res, 200, { ok: pauseLook2DJob(name) });
+    if (what === 'discard') return reply(res, 200, { ok: await discardLook2DRun(name) });
+    if (what === 'resume') {
+      // Carried on with the engine it had, or the one chosen on the page now (another, when its limit is why it paused).
+      const with_ = JSON.parse((await readBody(req)) || '{}') as { engine?: unknown; model?: unknown; effort?: unknown };
+      const chosen = ENGINES.includes(with_.engine as ShotEngine) && typeof with_.model === 'string' && with_.model
+        ? { engine: with_.engine as ShotEngine, model: with_.model, ...(typeof with_.effort === 'string' && { effort: with_.effort }) } : undefined;
+      return reply(res, 202, await resumeLook2DJob(name, chosen));
+    }
+    const body = JSON.parse(await readBody(req)) as Partial<Look2DRequest> & { scene?: unknown };
+    if (what === 'use') return reply(res, 200, await useLook2D(name, typeof body.look === 'string' ? body.look : null));
+    if (what === 'scene-look') {
+      const { scene, look } = body as { scene?: unknown; look?: unknown };
+      if (typeof scene !== 'string' || (look !== null && look !== undefined && typeof look !== 'string')) return reply(res, 400, { error: '{scene, look}: a scene id, and a 2D look id or null for the video\'s look.' });
+      return reply(res, 200, await setSceneLook(name, scene, (look as string | null | undefined) ?? null));
+    }
+    if (what === 'compose') {
+      const roles = (body as { roles?: unknown }).roles;
+      if (!roles || typeof roles !== 'object' || Array.isArray(roles) || !Object.values(roles).every(v => typeof v === 'string')) return reply(res, 400, { error: 'roles is {ground, things, type, motion}: a 2D look of this storyboard for each.' });
+      return reply(res, 200, await composeLook2D(name, roles as Record<string, string>));
+    }
+    if (typeof body.look !== 'string' && what) return reply(res, 400, { error: 'Say which look.' });
+    if (what === 'delete') return reply(res, 200, await deleteLook2D(name, body.look!));
+    if (what === 'restore-style') {
+      const index = (body as { index?: unknown }).index;
+      return reply(res, 200, await restoreLook2DStyle(name, body.look!, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
+    }
+    if (what === 'clear') {
+      const ids = (body as { scenes?: unknown }).scenes;
+      if (!Array.isArray(ids) || !ids.length || !ids.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
+      return reply(res, 200, await clearLook2DScenes(name, body.look!, ids as string[]));
+    }
+    if (what === 'from-stills') return reply(res, 200, await setLook2DFromStills(name, body.look!, (body as { on?: unknown }).on === true));
+    if (what === 'put-back-cleared') {
+      if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
+      return reply(res, 200, await putBackClearedScene(name, body.look!, body.scene));
+    }
+    if (what === 'from-sketch') {
+      const { scene, asset } = body as { scene?: unknown; asset?: unknown };
+      if (typeof scene !== 'string' || typeof asset !== 'string') return reply(res, 400, { error: 'Say which scene, and which sketch (its asset id).' });
+      const code = await sketchCode(name, asset);
+      if (!code) return reply(res, 404, { error: `No sketch code for asset "${asset}": only sketches the chat drew have it.` });
+      // The two lines the chat heads a sketch's file with (its title, the moment it was drawn at) are not the scene's.
+      const own = code.replace(/^\/\/ [^\n]*\n\/\/ Drawn in [^\n]*\n/, ''), doc = await useSketchForScene(name, body.look!, scene, own);
+      void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, asset, scene, look: body.look! });
+      return reply(res, 200, doc);
+    }
+    if (what === 'restore') {
+      if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
+      const index = (body as { index?: unknown }).index;
+      return reply(res, 200, await restoreLook2DScene(name, body.look!, body.scene, Number.isInteger(index) && (index as number) >= 0 ? index as number : 0));
+    }
+    if (!ENGINES.includes(body.engine as ShotEngine)) return reply(res, 400, { error: 'Choose an engine: ollama, claude, codex or gemini.' });
+    if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
+    const doc = await readStoryboard(name), scenes = body.scenes ?? [], restyle = body.restyle;
+    if (restyle !== undefined && !(restyle && typeof restyle.thing === 'string' && typeof restyle.change === 'string' && restyle.change.trim() && restyle.change.length <= 4000
+      && (restyle.from === undefined || (typeof restyle.from === 'string' && doc.scenes.some(s => s.id === restyle.from)))
+      && (restyle.image === undefined || (typeof restyle.image === 'string' && restyle.image.length <= 500)))) {
+      return reply(res, 400, { error: 'restyle is {thing, change (at most 4000 characters), from?: a scene id, image?: a reference path}.' });
+    }
+    if (restyle && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || body.next?.length)) return reply(res, 400, { error: 'A thing is changed in a look drawn already, on its own.' });
+    // A fix run finds its scenes from its notes, so it may name none.
+    if (!Array.isArray(scenes) || (!scenes.length && !restyle && !body.notes?.length) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
+    if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to change in at most 4000 characters.' });
+    if (body.staging !== undefined && body.staging !== 'free' && body.staging !== 'keep') return reply(res, 400, { error: 'staging is "free" or "keep".' });
+    const lib = body.source?.library;
+    if (lib !== undefined && !(lib && typeof lib.look === 'string' && typeof lib.version === 'string')) return reply(res, 400, { error: 'A library look is {look, version}.' });
+    const next = body.next ?? [];
+    if (!Array.isArray(next) || next.length > MAX_LOOK_PICKS || !next.every(l => l && typeof l.look === 'string' && typeof l.version === 'string')) return reply(res, 400, { error: `next is at most ${MAX_LOOK_PICKS} library looks ({look, version}) to try after this one.` });
+    if (next.length && (typeof body.look === 'string' || body.connect || body.produce)) return reply(res, 400, { error: 'Only a new try can have looks queued after it.' });
+    if (body.produce && body.connect) return reply(res, 400, { error: 'Producing connects the cuts itself.' });
+    if (body.quick !== undefined && (body.quick !== true || !(lib || typeof body.look === 'string') || body.graph === true || body.produce || body.connect || body.notes?.length || body.restage || body.restyle))
+      return reply(res, 400, { error: 'quick is a new try of a library look, or a redraw in a look drawn already, drawn as canvas code.' });
+    if (body.forScene !== undefined && (typeof body.forScene !== 'string' || !scenes.includes(body.forScene) || !lib || typeof body.look === 'string' || next.length || body.produce))
+      return reply(res, 400, { error: 'forScene is a new try of a library look, made for the scenes it draws (one of them named).' });
+    const restage = body.restage;
+    if (restage !== undefined && !(restage && typeof restage === 'object' && (restage.note === undefined || (typeof restage.note === 'string' && restage.note.length <= 4000)) && (restage.draw === undefined || (Array.isArray(restage.draw) && restage.draw.every((id: unknown) => typeof id === 'string' && scenes.includes(id)))) && (restage.revise === undefined || typeof restage.revise === 'boolean'))) return reply(res, 400, { error: 'restage is {note?: at most 4000 characters, draw?: some of the scenes}.' });
+    if (restage && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || restyle || next.length)) return reply(res, 400, { error: 'Scenes are staged anew in a look drawn already, on their own.' });
+    // A model for each part of the run, where one is given.
+    const models = body.models ?? {};
+    if (!models || typeof models !== 'object' || Array.isArray(models) || !Object.entries(models).every(([part, m]) => (LOOK2D_PARTS as readonly string[]).includes(part)
+      && !!m && ENGINES.includes(m.engine as ShotEngine) && typeof m.model === 'string' && !!m.model && (m.effort === undefined || typeof m.effort === 'string'))) {
+      return reply(res, 400, { error: `models maps ${LOOK2D_PARTS.join(', ')} to {engine, model, effort?}.` });
+    }
+    const notes = body.notes ?? [];
+    if (!Array.isArray(notes) || !notes.every(id => typeof id === 'string' && doc.sequence?.notes?.some(n => n.id === id))) return reply(res, 400, { error: 'notes must be ids of this storyboard\'s timeline notes.' });
+    if (notes.length && (typeof body.look !== 'string' || body.produce || body.connect || next.length)) return reply(res, 400, { error: 'Notes are fixed in a look drawn already, on their own.' });
+    const frames = body.frames ?? {};
+    if (!frames || typeof frames !== 'object' || Array.isArray(frames) || !Object.entries(frames).every(([id, f]) => doc.scenes.some(s => s.id === id)
+      && !!f && Array.isArray(f.at) && f.at.length <= MAX_LOOK2D_FRAMES && f.at.every(t => typeof t === 'number' && t >= 0)
+      && Array.isArray(f.frames) && f.frames.length === f.at.length && f.frames.every(x => typeof x === 'string' && PICTURE.test(x) && x.length <= MAX_SEQUENCE_FRAME_CHARS))) {
+      return reply(res, 400, { error: `frames must map scene ids to at most ${MAX_LOOK2D_FRAMES} frames each ({at: seconds, frames: PNG or JPEG data URLs}).` });
+    }
+    return reply(res, 202, await startLook2DJob({
+      doc, scenes, engine: body.engine as ShotEngine, model: body.model, frames,
+      ...(typeof body.effort === 'string' && { effort: body.effort }),
+      ...(typeof body.look === 'string' && { look: body.look }),
+      ...(lib && { source: { library: { look: lib.look, version: lib.version } } }),
+      ...(lib && body.graph === true && { graph: true }),
+      ...(next.length && { next: next.map(l => ({ look: l.look, version: l.version })) }),
+      ...(body.connect === true && { connect: true }),
+      ...(body.produce === true && { produce: true }),
+      ...(Object.keys(models).length && { models: Object.fromEntries(Object.entries(models).map(([part, m]) => [part, { engine: m!.engine, model: m!.model, ...(m!.effort && { effort: m!.effort }) }])) }),
+      ...(notes.length && { notes }),
+      ...(restyle && { restyle: { thing: restyle.thing, change: restyle.change.trim(), ...(restyle.from && { from: restyle.from }), ...(restyle.image && { image: restyle.image }) } }),
+      ...(body.staging && { staging: body.staging }),
+      ...(typeof body.forScene === 'string' && { forScene: body.forScene }),
+      ...(body.quick === true && { quick: true }),
+      ...(restage && { restage: { ...(restage.note?.trim() && { note: restage.note.trim() }), ...(restage.draw && { draw: restage.draw }), ...(restage.revise && { revise: true }) } }),
+      ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
+    }));
+  }
+  return false;
+};

@@ -197,7 +197,7 @@ Claude Code reaches the same tools through the `cs-motion-blender` MCP server in
 | `src/mesh/` | The mesh library's `MeshFile` type and reading a GLB's bounds, triangle count and clips without decoding it |
 | `tools/claude-cli.ts`, `tools/vite-claude.ts` | Runs `claude -p` isolated and streams it to the page (`/api/claude/*`) |
 | `tools/codex-cli.ts`, `tools/vite-codex.ts` | Runs `codex exec` isolated with structured output and streams it to the page (`/api/codex/*`) |
-| `tools/` | The API process (`api-server.ts`) and its routes (`vite-*.ts`), the jobs that run agents, Blender and renders, and the dev server's own plugins (`vite-api.ts`, `vite-studio.ts`) |
+| `tools/` | The API process (`api-server.ts`) and its routes (`vite-*.ts`; the storyboard API's in groups in `storyboard-api/`), the jobs that run agents, Blender and renders, and the dev server's own plugins (`vite-api.ts`, `vite-studio.ts`) |
 | `src/voice/script.ts`, `src/voice/engines.ts`, `tools/voice.ts`, `tools/voice/kokoro.py` | Voice-over: parsing a clip script, running Kokoro or Qwen in `../voice-tts`, and the Python side that speaks and mixes |
 | `scripts/voice.ts`, `setup-voice.sh` | `npm run voice` and `npm run voice:setup` |
 | `src/storyboard/LookTestPanel.tsx`, `tools/look-test.ts`, `mcp/blender-look-guide.md`, `src/storyboard/look-variants.ts`, `tools/look-variants-job.ts` | Testing the art direction as stills: the panel, the run and its brief (`lookTestBrief` in `prompt.ts`), the render of the stills, writing other art directions to try, and the server routes (`/api/looks/*`) |

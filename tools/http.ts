@@ -18,6 +18,9 @@ export function reply(res: ServerResponse, status: number, body: unknown): true 
 /** An error the API answers with this status. */
 export const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
+/** A group of routes: it answers a request it has a route for and returns true, or returns false for the next group. */
+export type Routes = (req: IncomingMessage, res: ServerResponse, url: string, query: string | undefined) => Promise<boolean>;
+
 export function readBody(req: IncomingMessage, maxBody = MAX_BODY): Promise<string> {
   const context = modelContext.getStore();
   return new Promise((resolve, reject) => {

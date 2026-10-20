@@ -1,14 +1,17 @@
 // The app's API as its own documentation says it, for the chat (docs/chat-plan.md): the header comments of the
-// routes in tools/vite-*.ts, and the patterns of the paths they name, so a request the chat puts to the creator is
-// one the app has.
+// routes in tools/vite-*.ts and in the route groups of tools/*-api/, and the patterns of the paths they name, so a
+// request the chat puts to the creator is one the app has.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from '../paths.ts';
 
-/** The route lines of each tools/vite-*.ts header, with the lines that continue them. */
+/** The route lines of each route module's header, with the lines that continue them. */
 export async function routeDocs(): Promise<{ file: string; lines: string[] }[]> {
   const dir = path.join(ROOT, 'tools'), out = [];
-  for (const f of (await readdir(dir)).filter(f => /^vite-.*\.ts$/.test(f)).sort()) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const groups = await Promise.all(entries.filter(e => e.isDirectory() && e.name.endsWith('-api'))
+    .map(async e => (await readdir(path.join(dir, e.name))).filter(f => f.endsWith('.ts')).map(f => `${e.name}/${f}`)));
+  for (const f of [...entries.filter(e => e.isFile() && /^vite-.*\.ts$/.test(e.name)).map(e => e.name), ...groups.flat()].sort()) {
     const lines = (await readFile(path.join(dir, f), 'utf8')).split('\n'), kept: string[] = [];
     let open = false;
     for (const l of lines) {
