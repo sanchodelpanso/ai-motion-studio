@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { listModelHistory, MODEL_HISTORY_DIR, persistModelRun } from './model-history.ts';
+import { recordTraining } from './training-log.ts';
 import { sameOrigin } from './vite-claude.ts';
 
 const LIMIT = 64_000, KEEP = 30;
@@ -30,12 +31,15 @@ export class ModelMonitor {
     const at = Date.now();
     const run: ModelRun = { id: randomUUID(), revision: 0, engine, model, ...context, started: at, updated: at, state: 'running', phase: 'starting', input: bounded(monitorText(input)), thinking: '', output: '', logs: '' };
     this.runs.set(run.id, run);
+    // A durable monitor also keeps every call whole, for training (tools/training-log.ts).
+    const record = this.durable ? recordTraining(run.id, engine, model, input, context) : undefined;
     const prune = () => {
       const finished = [...this.runs.values()].filter(r => r.state !== 'running');
       for (const old of finished.slice(0, Math.max(0, finished.length - KEEP))) this.runs.delete(old.id);
     };
     const append = (field: 'thinking' | 'output' | 'logs', text: string) => {
       if (run.finished) return;
+      record?.append(field, text);
       run[field] = bounded(run[field] + text); run.updated = Date.now(); run.revision++;
     };
     prune();
@@ -44,6 +48,7 @@ export class ModelMonitor {
       append,
       finish: (result, error) => {
         if (run.finished) return;
+        record?.finish(result, error);
         if (result !== undefined) append('logs', `Result\n${monitorText(result)}\n`);
         run.state = error ? (error instanceof Error && error.name === 'AbortError' ? 'stopped' : 'failed') : 'completed';
         run.phase = run.state;
