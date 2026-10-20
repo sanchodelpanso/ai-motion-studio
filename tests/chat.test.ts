@@ -4,6 +4,7 @@
 // steps, pictures, changes and requests.
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import JSZip from 'jszip';
 import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,6 +20,7 @@ const { copyAssets } = await import('../tools/asset-job.ts');
 const { describeRef, search, catalog, refOptions } = await import('../tools/chat/index.ts');
 const { runTurn, labelOf } = await import('../tools/chat/turn.ts');
 const { addEffect, readChat, readTurn, writeChat } = await import('../tools/chat/store.ts');
+const { readAttached } = await import('../tools/chat/files.ts');
 const { undo } = await import('../tools/vite-chat.ts');
 const { editPlan } = await import('../tools/plan-review.ts');
 const { readStoryboard } = await import('../tools/storyboard-store.ts');
@@ -288,4 +290,36 @@ test('a chat set to run by itself: told so, woken by a run ending with what happ
   await runTurn({ scope: 'dst-board', chat: 'test-chat-1', turn: 'turn-3', run: async ({ system, prompt }) => { seen = { system, prompt }; return { text: 'Hello.' }; } });
   assert.doesNotMatch(seen.system, /THIS CHAT RUNS BY ITSELF/);
   assert.match(seen.prompt, /## The creator says now\nHi/);
+});
+
+test('a file attached to a message: named in the prompt, and read as its words, sheets or what it is', async () => {
+  const dir = path.join(tmp, 'attached');
+  await mkdir(dir, { recursive: true });
+  const put = async (name: string, bytes: Buffer | string) => { await writeFile(path.join(dir, name), bytes); return path.join(dir, name); };
+  const notes = await readAttached(await put('notes.md', '# Beats\nThe gate opens.'), 'notes.md', 'text/markdown');
+  assert.equal(notes.about, 'notes.md, text, 23 B');
+  assert.equal(notes.text, '# Beats\nThe gate opens.');
+  // An extension it does not know still reads as text when it is text.
+  assert.equal((await readAttached(await put('cue.xyz', 'fade in'), 'cue.xyz', '')).text, 'fade in');
+  const docx = new JSZip();
+  docx.file('word/document.xml', '<w:document><w:body><w:p><w:r><w:t>Scene one</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Tom &amp; Jerry</w:t></w:r></w:p></w:body></w:document>');
+  assert.equal((await readAttached(await put('brief.docx', await docx.generateAsync({ type: 'nodebuffer' })), 'brief.docx', '')).text, 'Scene one\nTom & Jerry');
+  const xlsx = new JSZip();
+  xlsx.file('xl/workbook.xml', '<workbook><sheets><sheet name="Shots" sheetId="1" r:id="rId1"/></sheets></workbook>');
+  xlsx.file('xl/_rels/workbook.xml.rels', '<Relationships><Relationship Id="rId1" Type="worksheet" Target="worksheets/sheet1.xml"/></Relationships>');
+  xlsx.file('xl/sharedStrings.xml', '<sst><si><t>Scene</t></si><si><t>Seconds</t></si><si><t>Intro</t></si></sst>');
+  xlsx.file('xl/worksheets/sheet1.xml', '<worksheet><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="s"><v>2</v></c><c r="C2"><v>12.5</v></c></row></sheetData></worksheet>');
+  assert.equal((await readAttached(await put('shots.xlsx', await xlsx.generateAsync({ type: 'nodebuffer' })), 'shots.xlsx', '')).text, '## Sheet "Shots" (2 rows)\nScene\tSeconds\nIntro\t\t12.5');
+  const blob = await readAttached(await put('model.bin', Buffer.from([0, 1, 2, 255, 0])), 'model.bin', 'application/octet-stream');
+  assert.equal(blob.text, undefined);
+  assert.match(blob.unread ?? '', /not text/);
+
+  const at = Date.now();
+  await writeChat({ id: 'test-files-1', scope: 'dst-board', title: 'Files', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0,
+    messages: [{ id: 'u1', role: 'user', at, text: '', files: [{ id: 'file-abc1-0001', file: 'file-abc1-0001.pdf', mime: 'application/pdf', name: 'brief.pdf', bytes: 2_100_000 }] }] });
+  let prompt = '';
+  await runTurn({ scope: 'dst-board', chat: 'test-files-1', turn: 'turn-f', run: async o => { prompt = o.prompt; return { text: 'Read it.' }; } });
+  assert.match(prompt, /## The creator says now\n\(only files\)/);
+  assert.match(prompt, /## The files with it\nThey attached 1 file: file-abc1-0001 \(brief\.pdf, 2\.1 MB\)\. Read each with attachment/);
+  assert.equal(labelOf('attachment', { id: 'file-abc1-0001', from: 40000 }), 'read file file-abc1-0001 from 40000');
 });

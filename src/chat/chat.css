@@ -175,3 +175,12 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-pic button svg { width: 11px; height: 11px; }
 .chat-composer.dragging { outline: 2px dashed color-mix(in oklab, var(--c-cyan) 60%, transparent); outline-offset: -4px; }
 .chat-welcome .chat-inline-icon { width: 13px; height: 13px; vertical-align: -2px; }
+.chat-files { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.chat-files.pending { justify-content: flex-start; }
+.chat-file { position: relative; display: inline-flex; align-items: center; gap: 6px; max-width: 240px; padding: 5px 9px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-ground); color: var(--c-text); font-size: 12px; text-decoration: none; }
+a.chat-file:hover { background: var(--c-panel2); }
+.chat-file svg { flex: none; width: 14px; height: 14px; color: var(--c-muted); }
+.chat-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-file-size { flex: none; color: var(--c-muted); }
+.chat-file button { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--c-line); background: var(--c-ground); color: var(--c-muted); cursor: pointer; }
+.chat-file button svg { width: 11px; height: 11px; }

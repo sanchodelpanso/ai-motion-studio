@@ -20,7 +20,8 @@ import { boardRef, findChatRefs } from '../src/chat/refs.ts';
 import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
-import { addEffect, chatDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
+import { attachedFile, readAttached } from '../tools/chat/files.ts';
+import { addEffect, chatDir, filesDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/render-service.ts';
@@ -58,6 +59,9 @@ async function notePicture(doc: StoryboardDoc, image: string): Promise<string> {
   }
   throw new Error(`"${image}" is neither an asset of ${boardRef(doc.id)} nor a picture pasted in this chat (img-…).`);
 }
+
+/** How much of an attached file's words one read hands out. */
+const FILE_WINDOW = 40_000;
 
 const change = (boardId: string, what: string, undo: ChatUndo) =>
   effect({ type: 'change', change: { id: newId(), turn: TURN, at: Date.now(), board: boardId, what, undo } satisfies ChatChange });
@@ -218,15 +222,30 @@ function createServer() {
   });
 
   server.registerTool('attachment', {
-    title: 'A picture the creator pasted',
-    description: 'See a picture the creator pasted or dropped into a message of this chat, by its id (img-…, named with their message). asset: {name, about, board?, scenes?} also saves it as an illustration asset of a storyboard (this chat\'s, or board), meant for those scenes: then set_stills can show it in a scene\'s Images view, a scene can draw it with pic(), and a look can take it as a reference picture. Saving it is a change the creator can take back.',
+    title: 'A picture or file the creator attached',
+    description: `See a picture the creator pasted or dropped into a message of this chat, or read a file they attached, by its id (img-… or file-…, named with their message). A file reads as its words (text and code, PDF, Word, PowerPoint, Excel, RTF…), ${FILE_WINDOW} characters at a time from from (0 when left out: the answer says where the next window starts); a video as frames through it; anything else as what it is. asset: {name, about, board?, scenes?} also saves a picture as an illustration asset of a storyboard (this chat\'s, or board), meant for those scenes: then set_stills can show it in a scene\'s Images view, a scene can draw it with pic(), and a look can take it as a reference picture. Saving it is a change the creator can take back.`,
     inputSchema: z.object({
-      id: z.string().regex(/^img-[a-z0-9-]{4,40}$/),
+      id: z.string().regex(/^(?:img|file)-[a-z0-9-]{4,40}$/),
+      from: z.number().int().min(0).optional(),
       asset: z.object({ name: z.string().min(1).max(80), about: z.string().min(1).max(600), board: boardArg.optional(), scenes: z.array(sceneArg).max(30).optional() }).optional(),
     }),
-  }, async ({ id, asset }) => {
+  }, async ({ id, from = 0, asset }) => {
     try {
-      if (!CHAT) return fail('This is not a chat: it has no pictures.');
+      if (!CHAT) return fail('This is not a chat: it has nothing attached.');
+      if (id.startsWith('file-')) {
+        if (asset) return fail('Only a picture (img-…) can be saved as an asset.');
+        const found = (await readChat(SCOPE, CHAT)).messages.flatMap(m => m.files ?? []).find(f => f.id === id), file = await attachedFile(filesDir(SCOPE, CHAT), id);
+        if (!found || !file) return fail(`This chat has no file ${id}.`);
+        const r = await readAttached(path.join(filesDir(SCOPE, CHAT), file), found.name, found.mime);
+        const out: Content[] = [text(`File ${id}: ${r.about}.${r.unread ? ` ${r.unread}` : ''}`)];
+        if (r.text !== undefined) {
+          const window = r.text.slice(from, from + FILE_WINDOW), next = from + window.length;
+          out.push(text(!r.text.trim() ? '(It has no words in it.)' : from >= r.text.length ? `(It is ${r.text.length} characters long: nothing from ${from}.)`
+            : `${from || next < r.text.length ? `Characters ${from}–${next} of ${r.text.length}:\n` : ''}${window}${next < r.text.length ? `\n…(read on with from: ${next})` : ''}`));
+        }
+        for (const p of r.pictures ?? []) out.push(text(p.caption), { type: 'image', data: p.data, mimeType: p.mime });
+        return done(...out);
+      }
       const dir = imagesDir(SCOPE, CHAT), file = (await readdir(dir).catch(() => [] as string[])).find(f => f.startsWith(`${id}.`));
       if (!file) return fail(`This chat has no picture ${id}.`);
       const bytes = await readFile(path.join(dir, file)), ext = file.split('.').pop()!;

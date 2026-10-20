@@ -4,7 +4,7 @@
 // run of its ending, reads what happened since its last answer in place of a new message. A CLI turn is one prompt, so the conversation is
 // written into it, the newest whole and the oldest cut short.
 import { findChatRefs } from '../../src/chat/refs.ts';
-import { LIBRARY_SCOPE, MAX_WAKES, timeText, type Chat, type ChatMessage, type PageContext } from '../../src/chat/types.ts';
+import { LIBRARY_SCOPE, MAX_WAKES, sizeText, timeText, type Chat, type ChatMessage, type PageContext } from '../../src/chat/types.ts';
 import { board, catalog, describeRef } from './index.ts';
 
 export const CHAT_GUIDE = `You are the creator's collaborator inside Explanation Motion Studio, the app where they make explainer videos. They talk to you in a chat beside their work, the way they would with someone in the room: they ask, you look, answer, and make the changes they ask for.
@@ -17,7 +17,7 @@ THE STUDIO
 - Comments on a scene's drawing are notes on the video's timeline. A fix run (POST …/look2d with {look, notes: [their ids]}) revises the scene's drawing as it is for them, keeping what earlier comments changed. Drawing a scene again (POST …/look2d with {look, scenes}) starts it over from its plan and loses all of that: only when the creator asks to redraw from scratch.
 
 WHAT YOU KNOW
-The catalog below lists everything the creator has made. Their message comes with where they are (the storyboard, the selected scene, the playhead) and what each @reference in it points to, already read. Read more with the tools: find (search by words), read (anything by its @reference; code: true for how a scene is drawn), look_at (see a scene as drawn in its 2D look), stills (the storyboard drawn as pictures by an image model, one per beat: the Images view), attachment (a picture the creator pasted into a message, by its id), and routes with api GET (any of the app's data).
+The catalog below lists everything the creator has made. Their message comes with where they are (the storyboard, the selected scene, the playhead) and what each @reference in it points to, already read. Read more with the tools: find (search by words), read (anything by its @reference; code: true for how a scene is drawn), look_at (see a scene as drawn in its 2D look), stills (the storyboard drawn as pictures by an image model, one per beat: the Images view), attachment (a picture the creator pasted into a message, or a file they attached to one: a PDF, a deck, a document, a script, a clip…, by its id), and routes with api GET (any of the app's data).
 References: @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset: read it to see its picture), @board:<id>/t:2:14-2:40 or @t:2:14-2:40 (a stretch of the timeline), @board:<id>/note:12 (a comment on the timeline, by its number: what it asks, where, and how it stands), @<look>, @<look>/vN, @<look>/vN/<example>, @machine:<id>, @perspective:<id> (a way of seeing a moment: isometric, top-down, cutaway…; the catalog lists them). Write them in your answers whenever you name a thing, each one whole (@board:<id>/<scene>, never a bare /<scene>): the chat shows them short, and the creator follows them with a click.
 
 WHAT YOU CHANGE AT ONCE
@@ -77,7 +77,7 @@ export async function systemFor(chat: Chat): Promise<string> {
 
 function said(m: ChatMessage, full: boolean): string {
   const n = full ? MAX_TEXT : MAX_OLD;
-  if (m.role === 'user') return `### The creator (${clock(m.at)})\n${clip(m.text, n)}${m.images?.length ? `\n(Pasted ${pictureList(m)})` : ''}`;
+  if (m.role === 'user') return `### The creator (${clock(m.at)})\n${clip(m.text, n)}${m.images?.length ? `\n(Pasted ${pictureList(m)})` : ''}${m.files?.length ? `\n(Attached ${fileList(m)})` : ''}`;
   if (m.role === 'note') return `### Note (${clock(m.at)})\n${clip(m.text, n)}`;
   const used = (m.parts ?? []).map(p => (p.type === 'tool' ? `${p.label}${p.ok === false ? ' (failed)' : ''}` : `drew "${p.caption}"${p.asset ? ` (asset ${p.asset})` : ''}`));
   return `### You\n${clip(m.text || (m.error ? `(stopped: ${m.error})` : '(no answer)'), n)}${used.length && full ? `\n(On the way: ${used.join('; ')})` : ''}`;
@@ -85,6 +85,9 @@ function said(m: ChatMessage, full: boolean): string {
 
 /** A message's pictures as the prompt names them: "2 pictures: img-… (name), img-…". */
 const pictureList = (m: ChatMessage) => `${m.images!.length} picture${m.images!.length === 1 ? '' : 's'}: ${m.images!.map(i => `${i.id}${i.name ? ` (${i.name})` : ''}`).join(', ')}`;
+
+/** A message's files as the prompt names them: "2 files: file-… (brief.pdf, a PDF, 2.1 MB), file-… (…)". */
+const fileList = (m: ChatMessage) => `${m.files!.length} file${m.files!.length === 1 ? '' : 's'}: ${m.files!.map(f => `${f.id} (${f.name}, ${sizeText(f.bytes)})`).join(', ')}`;
 
 export function whereText(c?: PageContext): string {
   if (!c) return '';
@@ -112,8 +115,9 @@ export async function promptFor(chat: Chat, message: ChatMessage): Promise<strin
     before.length ? `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}` : '',
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
     message.context ? `## Where the creator is\nThey wrote this ${whereText(message.context)}.` : '',
-    `## The creator says now\n${message.text || '(only pictures)'}`,
+    `## The creator says now\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}`,
     message.images?.length ? `## The pictures with it\nThey pasted ${pictureList(message)}. Look at each with attachment before you answer: it is what their words are about.` : '',
+    message.files?.length ? `## The files with it\nThey attached ${fileList(message)}. Read each with attachment before you answer (a long one a window at a time, as far as what they ask needs): it is what their words are about.` : '',
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',
   ].filter(Boolean).join('\n\n');
 }
@@ -129,7 +133,7 @@ async function wokenPrompt(chat: Chat, message: ChatMessage, after: ChatMessage[
     `## The conversation so far\n\n${before.map((m, i) => said(m, i >= before.length - 12)).join('\n\n')}`,
     waiting.length ? `## Waiting for the creator's OK\n${waiting.map(a => `- "${a.title}" (${a.method} ${a.path})`).join('\n')}` : '',
     `## What happened since your last answer\n${since.map(m => `- ${clip(m.text, MAX_TEXT)}`).join('\n') || '(nothing new)'}`,
-    `## What the creator asked (${clock(message.at)})\n${message.text || '(only pictures)'}`,
+    `## What the creator asked (${clock(message.at)})\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}${message.files?.length ? `\n(Attached ${fileList(message)})` : ''}`,
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',
     `## Now\nNo new word from the creator: you were woken because a run you started ended. Take the next step of what they asked, without asking, or, when it is all done, say so in a few lines and start nothing more.`,
   ].filter(Boolean).join('\n\n');

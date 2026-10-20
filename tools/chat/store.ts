@@ -19,6 +19,8 @@ export const chatFile = (scope: string, id: string) => { if (!CHAT_ID.test(id)) 
 export const chatDir = (scope: string, id: string) => chatFile(scope, id).replace(/\.json$/, '');
 /** The pictures the creator put in the chat's messages. */
 export const imagesDir = (scope: string, id: string) => path.join(chatDir(scope, id), 'images');
+/** The other files the creator attached to them. */
+export const filesDir = (scope: string, id: string) => path.join(chatDir(scope, id), 'files');
 export const turnFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'turn.json');
 export const runsFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'runs.json');
 export const effectsFile = (scope: string, id: string, turn: string) => path.join(chatDir(scope, id), `effects-${turn.replace(/[^a-z0-9-]/g, '')}.jsonl`);

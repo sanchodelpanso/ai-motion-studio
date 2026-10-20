@@ -2,9 +2,11 @@
 // started here and followed through the chat's turn file, so it carries on through the API's restarts.
 //   GET  /api/chat/refs                        what the chat's field completes an @reference to
 //   GET  /api/chat/<scope>                     the chats of a storyboard (its id) or of the library (_library), newest first
-//   POST /api/chat/<scope>/send                {chat?, text, context?, engine?, auto?, images?}: a message (a new chat without chat), and its answer started;
-//                                              images: [{data (a data: URL of a PNG, JPEG, WebP or GIF), name?}], pasted or dropped
+//   POST /api/chat/<scope>/send                {chat?, text, context?, engine?, auto?, images?, files?}: a message (a new chat without chat), and its answer started;
+//                                              images: [{data (a data: URL of a PNG, JPEG, WebP or GIF), name?}], pasted or dropped;
+//                                              files: [{data (a data: URL of any file), name}], attached
 //   GET  /api/chat/<scope>/<chat>/images/<file> a picture the creator put in a message
+//   GET  /api/chat/<scope>/<chat>/files/<file>  a file the creator attached to a message
 //   GET  /api/chat/<scope>/<chat>              the chat, and the answer being written ({chat, turn, live})
 //   POST /api/chat/<scope>/<chat>/stop         stop the answer being written (what it did stays)
 //   POST /api/chat/<scope>/<chat>/engine       {engine: {engine, model, effort?}}: who answers this chat from now on
@@ -21,7 +23,7 @@ import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -29,7 +31,7 @@ import { setSceneStills } from './stills-job.ts';
 import { restoreLook2DScene } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
-import { CHATS, chatDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, runsFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
+import { CHATS, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, runsFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
 import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './scene-store.ts';
@@ -119,6 +121,33 @@ async function savePictures(scope: string, chat: string, raw: unknown): Promise<
     return { id, file, mime, ...(name && { name }) };
   }));
 }
+
+/** A message's files, written to the chat's files folder under their own extension: checked before anything is written. */
+async function saveFiles(scope: string, chat: string, raw: unknown): Promise<ChatFile[]> {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw)) throw fail(400, 'files is a list of {data, name}.');
+  if (raw.length > MAX_FILES) throw fail(400, `At most ${MAX_FILES} files a message.`);
+  const decoded = raw.map(f => {
+    const data = String((f as { data?: unknown })?.data ?? ''), comma = data.indexOf(',');
+    const head = /^data:([\w.+-]+\/[\w.+-]+)?(?:;[^,;]*)*;base64$/.exec(data.slice(0, comma));
+    if (comma < 0 || !head) throw fail(400, 'A file is sent as a base64 data: URL.');
+    const bytes = Buffer.from(data.slice(comma + 1), 'base64');
+    if (bytes.length > MAX_FILE_BYTES) throw fail(400, `A file is at most ${Math.round(MAX_FILE_BYTES / 1_000_000)} MB.`);
+    // The name as the creator's file had it, any script, less what could make it a path.
+    const name = String((f as { name?: unknown }).name ?? '').replace(/[\u0000-\u001f\u007f/\\]/g, '').trim().slice(0, 160) || 'file';
+    const ext = path.extname(name).slice(1).toLowerCase();
+    return { bytes, name, mime: head[1]?.toLowerCase() ?? 'application/octet-stream', ext: /^[a-z0-9]{1,10}$/.test(ext) ? ext : '' };
+  });
+  const dir = filesDir(scope, chat);
+  await mkdir(dir, { recursive: true });
+  return Promise.all(decoded.map(async ({ bytes, name, mime, ext }) => {
+    const id = `file-${newId()}`, file = `${id}${ext && `.${ext}`}`;
+    await writeFile(path.join(dir, file), bytes);
+    return { id, file, mime, name, bytes: bytes.length };
+  }));
+}
+/** What a file is served as: what the browser shows by itself (a PDF, a clip, a sound, plain text) opens in a tab; anything else, a page or a picture that could run script among them, downloads. */
+const SHOWN: Record<string, string> = { pdf: 'application/pdf', mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', ogg: 'audio/ogg', txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', csv: 'text/plain; charset=utf-8', json: 'text/plain; charset=utf-8' };
 
 const note = (text: string) => ({ id: newId(), role: 'note' as const, at: Date.now(), text });
 
@@ -295,15 +324,27 @@ export function chatApi(): Plugin {
             res.statusCode = 200; res.setHeader('Content-Type', MIME_OF[pic[3].split('.').pop()!]); res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
             return res.end(await readFile(file));
           }
+          const att = /^\/api\/chat\/([^/]+)\/([^/]+)\/files\/([^/]+)$/.exec(url);
+          if (att && req.method === 'GET') {
+            if (!SCOPE.test(att[1]) || !CHAT_ID.test(att[2]) || !ATTACHED_FILE.test(att[3])) throw fail(400, 'Invalid file.');
+            const file = path.join(filesDir(att[1], att[2]), att[3]), shown = SHOWN[path.extname(att[3]).slice(1)];
+            if (!existsSync(file)) throw fail(404, 'No such file.');
+            const name = await readChat(att[1], att[2]).then(c => c.messages.flatMap(x => x.files ?? []).find(f => f.file === att[3])?.name, () => undefined);
+            res.statusCode = 200; res.setHeader('Content-Type', shown ?? 'application/octet-stream'); res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.setHeader('Content-Disposition', `${shown ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(name ?? att[3])}`);
+            res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+            return res.end(await readFile(file));
+          }
           const m = /^\/api\/chat\/([^/]+)(?:\/([^/]+))?(?:\/([a-z]+))?$/.exec(url);
           if (!m || !SCOPE.test(m[1])) return next();
           const scope = m[1];
           if (scope !== LIBRARY_SCOPE && !existsSync(storyboardPath(scope))) throw fail(404, `No storyboard "${scope}".`);
           if (!m[2] && req.method === 'GET') return reply(res, 200, await listChats(scope));
           if (m[2] === 'send' && !m[3] && req.method === 'POST') {
-            const b = JSON.parse((await readBody(req)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown };
-            const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0;
-            if (!text && !pictures) throw fail(400, 'Say something.');
+            // Room for every picture and file a message may carry, as base64.
+            const b = JSON.parse((await readBody(req, Math.ceil((MAX_IMAGES * MAX_IMAGE_BYTES + MAX_FILES * MAX_FILE_BYTES) * 1.37) + 1_000_000)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown; files?: unknown };
+            const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0, attached = Array.isArray(b.files) ? b.files.length : 0;
+            if (!text && !pictures && !attached) throw fail(400, 'Say something.');
             if (text.length > MAX_MESSAGE) throw fail(400, `Keep a message under ${MAX_MESSAGE} characters.`);
             const given = engineOf(b.engine), engine = given && usable(given), context = contextOf(b.context), at = Date.now();
             let chat: Chat;
@@ -311,11 +352,11 @@ export function chatApi(): Plugin {
               if (!CHAT_ID.test(b.chat)) throw fail(400, 'Invalid chat.');
               if (turnRunning(await liveTurn(scope, b.chat))) throw fail(409, 'An answer is being written: wait for it, or stop it.');
               if (!engine) usable((await readChat(scope, b.chat)).engine);
-              const images = await savePictures(scope, b.chat, b.images);
-              chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }) }] }));
+              const images = await savePictures(scope, b.chat, b.images), files = await saveFiles(scope, b.chat, b.files);
+              chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }] }));
             } else {
-              const id = newId(), images = await savePictures(scope, id, b.images);
-              chat = { id, scope, title: text ? titleOf(text) : 'Pictures', at, updated: at, engine: engine ?? DEFAULT_ENGINE, messages: [{ id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }) }], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
+              const id = newId(), images = await savePictures(scope, id, b.images), files = await saveFiles(scope, id, b.files);
+              chat = { id, scope, title: text ? titleOf(text) : files.length ? clip(files.map(f => f.name).join(', '), 60) : 'Pictures', at, updated: at, engine: engine ?? DEFAULT_ENGINE, messages: [{ id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }) }], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
               await writeChat(chat);
             }
             return reply(res, 200, { chat, turn: await startTurn(scope, chat.id) });

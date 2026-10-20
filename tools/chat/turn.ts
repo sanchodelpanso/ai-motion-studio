@@ -31,7 +31,7 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'look_at': return `look at ${scene(a.board, a.scene)}`;
     case 'stills': return `look at the stills of ${Array.isArray(a.scenes) && a.scenes.length ? (a.scenes as unknown[]).map(x => scene(a.board, x)).join(', ') : scene(a.board, '')}`;
     case 'canvas_guide': return 'read the canvas guide';
-    case 'attachment': return a.asset ? `save picture ${str(a.id)} as asset "${str((a.asset as { name?: unknown }).name)}"` : `look at picture ${str(a.id)}`;
+    case 'attachment': return a.asset ? `save picture ${str(a.id)} as asset "${str((a.asset as { name?: unknown }).name)}"` : str(a.id).startsWith('file-') ? `read file ${str(a.id)}${a.from ? ` from ${String(a.from)}` : ''}` : `look at picture ${str(a.id)}`;
     case 'sketch': return `sketch "${str(a.title)}"`;
     case 'set_stills': return `${a.clear ? 'clear the stills of' : 'set the stills of'} ${scene(a.board, a.scene)}${a.asset ? ` to asset ${str(a.asset)}` : a.code ? ' from sketch code' : ''}`;
     case 'edit_scene': return `edit ${scene(a.board, a.scene)} (${Object.keys((a.edit as object) ?? {}).join(', ')})`;

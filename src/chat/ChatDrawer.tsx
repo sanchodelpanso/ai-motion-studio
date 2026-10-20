@@ -5,7 +5,7 @@
 // was last dragged to. Mounted once per page by the top bar.
 import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Aperture, Check, Clock, Crosshair, History, ImagePlus, Loader2, MessageSquare, Plus, Square, Trash2, Undo2, X } from 'lucide-react';
+import { Aperture, Check, Clock, Crosshair, FileText, History, Loader2, Paperclip, MessageSquare, Plus, Square, Trash2, Undo2, X } from 'lucide-react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS } from '../agents/claude.ts';
 import { CODEX_EFFORTS } from '../agents/codex.ts';
 import { ENGINE_IDS, type EngineId } from '../agents/engines.ts';
@@ -17,7 +17,7 @@ import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, parseTime, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, parseTime, sizeText, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
 import { RunUse } from '../storyboard/meters.tsx';
 
@@ -214,9 +214,10 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
   const failed = state?.turn?.phase === 'failed';
   useEffect(() => { onStatus({ title, running, waiting, failed }); }, [title, running, waiting, failed]);
 
-  const send = async (text: string, images: Picture[]) => {
+  const send = async (text: string, images: Picture[], files: Attached[]) => {
     const context = pageContext() ?? { page: scope === LIBRARY_SCOPE ? 'other' as const : 'storyboard' as const, ...(scope !== LIBRARY_SCOPE && { board: scope }) };
-    const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(!state && draftAuto && { auto: true }), ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }) });
+    const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(!state && draftAuto && { auto: true }), ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }),
+      ...(files.length && { files: files.map(({ data, name }) => ({ data, name })) }) });
     setDraftEngine(null); setDraftAuto(false);
     setState({ chat: r.chat, turn: r.turn, live: { approvals: [], changes: [] } });
     if (r.chat.id !== id) onMade(r.chat.id);
@@ -311,7 +312,7 @@ function Conversation({ scope, active, state, onChanged, onError }: { scope: str
   const act = async (work: () => Promise<ChatState['chat']>) => { try { onChanged(await work()); } catch (e) { onError((e as Error).message); } };
   const running = !!turn && ['starting', 'working'].includes(turn.phase);
   return <div className="chat-scroll" ref={box} onCopy={copyWithRefs}>
-    {chat.messages.map(m => <Message key={m.id} m={m} here={here} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`}
+    {chat.messages.map(m => <Message key={m.id} m={m} here={here} pictures={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/images/`} files={`/api/chat/${encodeURIComponent(scope)}/${chat.id}/files/`}
       approvals={m.role === 'assistant' ? chat.approvals.filter(a => a.turn === m.turn) : []}
       changes={m.role === 'assistant' ? chat.changes.filter(c => c.turn === m.turn) : []}
       onApprove={(a, ok) => act(() => chatApi.approve(scope, chat.id, a.id, ok))}
@@ -330,13 +331,15 @@ function Welcome({ scope }: { scope: string }) {
   </div>;
 }
 
-function Message({ m, here, pictures, approvals, changes, onApprove, onUndo }: {
-  m: ChatMessage; here?: string; pictures: string; approvals: ChatApproval[]; changes: ChatChange[]; onApprove(a: ChatApproval, ok: boolean): void; onUndo(c: ChatChange): void;
+function Message({ m, here, pictures, files, approvals, changes, onApprove, onUndo }: {
+  m: ChatMessage; here?: string; pictures: string; files: string; approvals: ChatApproval[]; changes: ChatChange[]; onApprove(a: ChatApproval, ok: boolean): void; onUndo(c: ChatChange): void;
 }) {
   if (m.role === 'note') return <p className="chat-note">{inline(m.text, here)}</p>;
   if (m.role === 'user') return <div className="chat-msg chat-user">
     {!!m.images?.length && <div className="chat-pics">{m.images.map(p => <a key={p.id} href={pictures + p.file} target="_blank" rel="noreferrer" title={p.name ?? p.id}>
       <img src={pictures + p.file} alt={p.name ?? 'Pasted picture'} loading="lazy" /></a>)}</div>}
+    {!!m.files?.length && <div className="chat-files">{m.files.map(f => <a key={f.id} className="chat-file" href={files + f.file} target="_blank" rel="noreferrer" title={`${f.name} · ${sizeText(f.bytes)}`}>
+      <FileText /><span className="chat-file-name">{f.name}</span><span className="chat-file-size">{sizeText(f.bytes)}</span></a>)}</div>}
     {m.text && <div className="chat-bubble">{m.text.split('\n').map((l, i) => <p key={i}>{inline(l, here)}</p>)}</div>}
     {m.context && <ContextLine c={m.context} />}
   </div>;
@@ -421,6 +424,9 @@ function Elapsed({ since }: { since: number }) {
 
 /** A picture waiting in the composer: a data: URL, at most MAX_IMAGE_BYTES once sent. */
 interface Picture { key: string; data: string; name?: string }
+/** Any other file waiting in the composer, as it is: a data: URL of at most MAX_FILE_BYTES. */
+interface Attached { key: string; data: string; name: string; bytes: number }
+const keyOf = () => `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 const readData = (blob: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 /** A pasted or dropped picture as it is sent: as it is when small enough, else made at most 2000 px wide or tall, as a JPEG. */
@@ -436,25 +442,34 @@ async function asPicture(blob: Blob): Promise<string> {
   return c.toDataURL('image/jpeg', 0.88);
 }
 
-function Composer({ scope, active, running, ready, onSend, onStop }: { scope: string; active: boolean; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[]): Promise<void>; onStop(): void }) {
+function Composer({ scope, active, running, ready, onSend, onStop }: { scope: string; active: boolean; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[], files: Attached[]): Promise<void>; onStop(): void }) {
   const [text, setText] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
-  const [pictures, setPictures] = useState<Picture[]>([]), [dragging, setDragging] = useState(false);
+  const [pictures, setPictures] = useState<Picture[]>([]), [attached, setAttached] = useState<Attached[]>([]), [dragging, setDragging] = useState(false);
   const addPicture = (data: string, name?: string) => setPictures(ps => ps.length >= MAX_IMAGES ? (setError(`At most ${MAX_IMAGES} pictures a message.`), ps)
-    : [...ps, { key: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, data, ...(name && { name }) }]);
+    : [...ps, { key: keyOf(), data, ...(name && { name }) }]);
+  const attach = async (f: File) => {
+    if (f.size > MAX_FILE_BYTES) return setError(`${f.name} is ${sizeText(f.size)}: a file is at most ${sizeText(MAX_FILE_BYTES)}.`);
+    const data = await readData(f);
+    setAttached(fs => fs.length >= MAX_FILES ? (setError(`At most ${MAX_FILES} files a message.`), fs) : [...fs, { key: keyOf(), data, name: f.name || 'file', bytes: f.size }]);
+  };
+  // A picture the page can draw goes as a picture the model sees; any other file (a HEIC it cannot draw among them) as a file it reads.
   const addFiles = async (files: File[]) => {
-    for (const f of files.filter(f => f.type.startsWith('image/'))) {
-      try { addPicture(await asPicture(f), f.name && !/^image\.\w+$/.test(f.name) ? f.name : undefined); } catch (e) { setError((e as Error).message); }
+    for (const f of files) {
+      try {
+        if (!f.type.startsWith('image/') || f.type === 'image/svg+xml') { await attach(f); continue; }
+        try { addPicture(await asPicture(f), f.name && !/^image\.\w+$/.test(f.name) ? f.name : undefined); } catch { await attach(f); }
+      } catch (e) { setError((e as Error).message); }
     }
   };
   const onPaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
-    const files = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'));
+    const files = [...e.clipboardData.files];
     if (!files.length) return;
-    // A picture alone is taken as a picture; text pasted with it still goes into the field.
+    // A file alone is taken as a file; text pasted with it still goes into the field.
     if (!e.clipboardData.getData('text/plain')) e.preventDefault();
     void addFiles(files);
   };
   const onDrop = (e: DragEvent<HTMLFormElement>) => {
-    const files = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/'));
+    const files = [...e.dataTransfer.files];
     setDragging(false);
     if (!files.length) return;
     e.preventDefault();
@@ -486,9 +501,9 @@ function Composer({ scope, active, running, ready, onSend, onStop }: { scope: st
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
     const t = text.trim();
-    if ((!t && !pictures.length) || busy || running) return;
+    if ((!t && !pictures.length && !attached.length) || busy || running) return;
     setBusy(true); setError('');
-    try { await onSend(t, pictures); setText(''); setPictures([]); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
+    try { await onSend(t, pictures, attached); setText(''); setPictures([]); setAttached([]); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   };
   // The references written so far: one still being typed at the end is left out until it is finished.
   const written = useMemo(() => findChatRefs(/\s$/.test(text) ? text : text.replace(/@\S*$/, '')), [text]);
@@ -520,16 +535,20 @@ function Composer({ scope, active, running, ready, onSend, onStop }: { scope: st
       <img src={p.data} alt={p.name ?? 'Picture to send'} />
       <button type="button" onClick={() => setPictures(ps => ps.filter(x => x.key !== p.key))} title="Leave this picture out" aria-label="Remove picture"><X /></button>
     </span>)}</div>}
+    {!!attached.length && <div className="chat-files pending">{attached.map(f => <span key={f.key} className="chat-file" title={`${f.name} · ${sizeText(f.bytes)}`}>
+      <FileText /><span className="chat-file-name">{f.name}</span><span className="chat-file-size">{sizeText(f.bytes)}</span>
+      <button type="button" onClick={() => setAttached(fs => fs.filter(x => x.key !== f.key))} title="Leave this file out" aria-label="Remove file"><X /></button>
+    </span>)}</div>}
     <textarea ref={field} data-refs="chat" rows={3} value={text} maxLength={MAX_MESSAGE} onChange={e => setText(e.target.value)} onKeyDown={onKey} onPaste={onPaste}
       placeholder={running ? 'Answering… you can write the next message.' : 'Ask for a change, or how to show something. @ points at a storyboard, scene, look…'} aria-label="Message" />
     <div className="chat-send">
-      <button type="button" className="chat-icon" onClick={() => choose.current?.click()} disabled={pictures.length >= MAX_IMAGES} title="Add a picture (or paste one, or drop it here)"><ImagePlus /></button>
+      <button type="button" className="chat-icon" onClick={() => choose.current?.click()} disabled={pictures.length >= MAX_IMAGES && attached.length >= MAX_FILES} title="Attach a picture or any file (or paste it, or drop it here)"><Paperclip /></button>
       <button type="button" className="chat-icon" onClick={() => openPerspectives()} title="Perspectives: every way of seeing a moment, to put one in the message"><Aperture /></button>
-      <input ref={choose} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden onChange={e => { void addFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
-      <span className="chat-hint">{written.length ? written.map(r => <RefChip key={r.raw} r={r} here={board} />) : 'Enter sends · paste or drop a picture'}</span>
+      <input ref={choose} type="file" multiple hidden onChange={e => { void addFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
+      <span className="chat-hint">{written.length ? written.map(r => <RefChip key={r.raw} r={r} here={board} />) : 'Enter sends · paste or drop a picture or file'}</span>
       {running
         ? <button type="button" className="chat-stop" onClick={onStop}><Square />Stop</button>
-        : <button type="submit" className="go" disabled={(!text.trim() && !pictures.length) || busy || !ready}>{busy ? 'Sending…' : 'Send'}</button>}
+        : <button type="submit" className="go" disabled={(!text.trim() && !pictures.length && !attached.length) || busy || !ready}>{busy ? 'Sending…' : 'Send'}</button>}
     </div>
     {error && <p className="chat-error">{error}</p>}
   </form>;

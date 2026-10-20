@@ -96,5 +96,8 @@ the creator's last message.
   limited to the chat's tools.
 - Codex and Ollama answer through the same code paths as the other agent runs, but no chat turn has run on them yet.
 - No streaming of the answer's words: the page shows each step as it happens, and the text when a block is done.
-- Attaching pictures to a message (paste a reference image).
+- Attached files (any kind, at most 6 of 25 MB each, kept in the chat's `files/` folder) are read only: the
+  `attachment` tool gives their words (text and code, PDF, Word, PowerPoint, Excel, RTF), a clip's frames, or what
+  they are. Speech in a sound or clip is not transcribed, a file larger than 25 MB is refused (it is sent as base64
+  in the message's JSON), and an attached deck or document cannot yet become a storyboard's source.
 - Sketches are single stills. A sketch can be redrawn (`replace`), but a moving sketch is not made yet.

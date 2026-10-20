@@ -21,6 +21,18 @@ export const IMAGE_FILE = /^img-[a-z0-9-]{4,40}\.(png|jpg|webp|gif)$/;
 /** A picture the creator pasted or dropped into a message, kept in the chat's folder (images/<file>). */
 export interface ChatImage { id: string; file: string; mime: string; name?: string }
 
+/** Files of any other kind one message can carry (a PDF, a deck, a script, a clip), and how big each may be. */
+export const MAX_FILES = 6;
+export const MAX_FILE_BYTES = 25_000_000;
+/** A file's name in the chat's files folder: "file-<id>.<ext>", its extension as the creator's file had it. */
+export const ATTACHED_FILE = /^file-[a-z0-9-]{4,40}(?:\.[a-z0-9]{1,10})?$/;
+
+/** A file the creator attached to a message, kept in the chat's folder (files/<file>) under the name it had. */
+export interface ChatFile { id: string; file: string; mime: string; name: string; bytes: number }
+
+/** "820 KB", "3.4 MB": a file's size as the chat shows it. */
+export const sizeText = (bytes: number) => bytes < 1000 ? `${bytes} B` : bytes < 1_000_000 ? `${Math.round(bytes / 1000)} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;
+
 /** Who answers a chat: remembered per chat, so switching chats switches the model with it. */
 export interface ChatEngine { engine: EngineId; model: string; effort?: string }
 
@@ -47,9 +59,10 @@ export interface ChatMessage {
   at: number;
   text: string;
   parts?: ChatPart[];
-  /** A message of the creator's: the page it was written on, and the pictures it carries. */
+  /** A message of the creator's: the page it was written on, and the pictures and files it carries. */
   context?: PageContext;
   images?: ChatImage[];
+  files?: ChatFile[];
   /** An answer: the turn that wrote it, who wrote it, what it cost and how long it took. */
   turn?: string;
   engine?: ChatEngine;
