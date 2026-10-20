@@ -156,10 +156,18 @@ if (os === 'mac' && arch === 'arm64') {
     run(path.join(python, 'bin', 'hf'), ['download', repo, '--revision', rev, ...include.flatMap(i => ['--include', i])],
       { env: { ...process.env, HF_HOME: hfCache }, stdio: ['ignore', 'ignore', 'inherit'] });
     const name = `models--${repo.replace('/', '--')}`;
-    cpSync(path.join(hfCache, 'hub', name, 'snapshots', rev), path.join(hub, name, 'snapshots', rev), { recursive: true, dereference: true });
+    // The cache's files are links into blobs/. cpSync's dereference only follows the top folder and re-points the links
+    // inside it at this Mac's cache, which works here and nowhere else; cp -L copies the files themselves.
+    const snapshot = path.join(hub, name, 'snapshots', rev);
+    rmSync(snapshot, { recursive: true, force: true });
+    mkdirSync(path.dirname(snapshot), { recursive: true });
+    run('cp', ['-RL', path.join(hfCache, 'hub', name, 'snapshots', rev), snapshot]);
     mkdirSync(path.join(hub, name, 'refs'), { recursive: true });
     writeFileSync(path.join(hub, name, 'refs', 'main'), rev);
   }
+
+  const linked = readdirSync(hub, { recursive: true, withFileTypes: true }).filter(e => e.isSymbolicLink());
+  if (linked.length) throw new Error(`Links left in the staged voice weights: ${linked.map(e => path.join(e.parentPath, e.name)).join(', ')}`);
 
   // Installed with the pinned set but never imported speaking English offline (scipy, transformers and their kin), or
   // only used to download (hf-xet, pip). The check below speaks with what is left.
