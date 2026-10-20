@@ -12,7 +12,7 @@ import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import type { ChatClient, ToolCall } from '../src/agents/ollama.ts';
 import { BLENDER_SHOT_SYSTEM, animaticCaption, blenderShotBrief } from '../src/storyboard/prompt.ts';
-import { activeTake, beatsOf, blenderFrames, checkStoryboard, keyMoments, takeFrame, takeUrl, type BlenderTake, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { activeTake, beatsOf, blenderFrames, checkStoryboard, keyMoments, takeFrame, takeUrl, type BlenderTake, type Shot, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { BLENDER_SHOT_MCP } from '../tools/blender-shot-agent.ts';
 import { renderSetup, startTakeRender, takeRenderStatus } from '../tools/blender-shot-render.ts';
 import { BLENDER_SHOTS_DIR, SHOT_ENV, TAKES_DIR, deleteVersion, ensureVersion, restoreVersion, saveVersion, shotFile, shotSetup, shotVersions } from '../tools/blender-shot-store.ts';
@@ -163,7 +163,7 @@ test('every state of a shot worth going back to is a version, and any version ca
   await rm(path.join(BLENDER_SHOTS_DIR, NAME), { recursive: true, force: true });
 });
 
-test('the storyboard plays the newest take, at the frame for the moment, unless it is set to the CS Motion scene', () => {
+test('the storyboard plays the newest take, at the frame for the moment', () => {
   const take = (quality: 'draft' | 'final', at: number): BlenderTake => ({ quality, at, fps: 30, frames: 90, width: 960, height: 540, ext: 'jpg', engine: 'BLENDER_EEVEE', seconds: 1, source: 0 });
   const takes = [take('final', 2), take('draft', 1)];
   assert.equal(activeTake({ blender: { takes } })?.quality, 'final');
@@ -172,14 +172,15 @@ test('the storyboard plays the newest take, at the frame for the moment, unless 
   const kept = { ...take('draft', 3), id: 'draft-abc', version: 'v2' };
   assert.equal(takeUrl('shot-a', kept, 'preview.mp4'), '/api/blender-shots/shot-a/takes/draft-abc/preview.mp4?v=3');
   assert.equal(takeUrl('shot-a', takes[1], 'preview.mp4'), '/api/blender-shots/shot-a/draft/preview.mp4?v=1', 'a take from before ids keeps its folder');
-  assert.equal(activeTake({ blender: { takes }, use: 'scene' }), null);
+  // A shot once set to play its CS Motion scene plays its Blender render: there is no other 3D to play.
+  assert.equal(activeTake({ blender: { takes }, use: 'scene' } as Shot)?.quality, 'final');
   assert.equal(activeTake({ scene: 'x' }), null);
   assert.equal(takeFrame(takes[0], 0), 1);
   assert.equal(takeFrame(takes[0], 1), 31);
   assert.equal(takeFrame(takes[0], 99), 90, 'past the end it holds the last frame');
 
   const withTakes = structuredClone(doc);
-  withTakes.scenes[INDEX].shot = { use: 'blender', blender: { takes } };
+  withTakes.scenes[INDEX].shot = { blender: { takes } };
   assert.deepEqual(checkStoryboard(withTakes).errors, []);
   withTakes.scenes[INDEX].shot = { blender: { takes: [{ ...takes[0], ext: 'gif' as 'jpg' }] } };
   assert.match(checkStoryboard(withTakes).errors.join(' '), /takes must be rendered takes/);
@@ -210,8 +211,7 @@ test('a Blender run is recorded on the shot and leaves a draft render the storyb
     { toolCalls: [{ name: 'blender_script', arguments: { code: 'build()' } }] },
     { content: 'Two clay cells on a dark stage; the cyan pulse jumps to slot 4.' },
   ]);
-  const job = startShotJob({ doc, index: INDEX, engine: 'ollama', model: 'scripted', direction: 'Build it.', fresh: false, target: 'blender', blocking: [], client });
-  assert.equal(job.target, 'blender');
+  const job = startShotJob({ doc, index: INDEX, engine: 'ollama', model: 'scripted', direction: 'Build it.', fresh: false, blocking: [], client });
   const done = await until(() => { const s = shotJobStatus(); return s.last?.id === job.id ? s.last : null; }, 'the run');
   assert.equal(done.error, undefined);
   assert.equal(done.ok, true);

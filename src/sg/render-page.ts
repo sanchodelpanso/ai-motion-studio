@@ -9,7 +9,7 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource/roboto-condensed/700.css';
-import { loadFonts } from '../render/text.ts';
+import { loadFonts } from '../fonts.ts';
 import { evaluate } from './evaluate.ts';
 import { loadLookFaces } from './fonts.ts';
 import { measureIn, paintFrame } from './paint.ts';

@@ -8,15 +8,11 @@ import { narrationClipId } from './narration.ts';
 import { activeTake, isPause, type StoryboardDoc } from './types.ts';
 import { clipMatches } from './voice-timing.ts';
 
-/** Built as a CS Motion scene, rendered in Blender, or still to build. */
-export function shotSceneStatuses(doc: StoryboardDoc, built: boolean[]): SceneStatus[] {
-  return doc.scenes.map((scene, i) => {
-    const take = activeTake(scene.shot), gaps = scene.shot?.gaps?.length ?? 0;
-    const label = take ? tr('Rendered') : built[i] ? tr('Built') : tr('Not built');
-    const detail = [take ? tr('plays its Blender render') : built[i] ? tr('a CS Motion scene') : tr('plays the 2D until it is built'),
-      gaps ? `${gaps} ${tr(gaps === 1 ? 'renderer gap' : 'renderer gaps')}` : ''].filter(Boolean).join(' · ');
-    return { label, detail, tone: take || built[i] ? gaps ? 'warning' : 'ready' : 'muted' };
-  });
+/** Rendered in Blender, or still to build. */
+export function shotSceneStatuses(doc: StoryboardDoc): SceneStatus[] {
+  return doc.scenes.map(scene => activeTake(scene.shot)
+    ? { label: tr('Rendered'), detail: tr('plays its Blender render'), tone: 'ready' }
+    : { label: tr('Not built'), detail: tr('plays the 2D until it is built'), tone: 'muted' });
 }
 
 /** How many of a scene's spoken parts have audio that still matches their words, voice and speed. */

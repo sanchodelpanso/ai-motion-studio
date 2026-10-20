@@ -1,6 +1,6 @@
 import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, type VoiceEngine } from '../voice/engines.ts';
 // A storyboard: the plan for a whole video, scene by scene, imported from a storyboard artifact. Each of its
-// scenes can be built as a 3D shot, which is an ordinary CS Motion scene file in scenes/. The storyboard file
+// scenes can be built as a 3D shot in Blender (blender/shots/<shot>/shot.blend). The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
 import type { MeasuredTiming, VisualClock } from './voice-timing.ts';
 import type { Direction, SceneDirection } from './direction.ts';
@@ -47,7 +47,7 @@ export interface ShotRun {
   steps?: string[];
   /** The `at` of the stopped run this one continued. */
   continues?: number;
-  /** What the run built: the CS Motion scene (left out) or the Blender shot. */
+  /** What the run built: the Blender shot. Left out on runs from before shots were built in Blender alone. */
   target?: ShotTarget;
   /** The version of the Blender shot the run left behind. */
   version?: string;
@@ -58,8 +58,8 @@ export interface ShotRun {
 }
 
 /**
- * The two ways to build a shot: a CS Motion scene the page renders live, or a Blender project the dev server
- * renders to frames (lighting, VFX and physics the web renderer cannot do), which the page plays as video.
+ * What a run built: a Blender project the API process renders to frames, which the page plays as video. 'scene'
+ * (a CS Motion scene the page rendered live) is only in the record of runs from before.
  */
 export type ShotTarget = 'scene' | 'blender';
 export type TakeQuality = 'draft' | 'final';
@@ -98,19 +98,15 @@ export interface BlenderShot {
   take?: string;
 }
 
-/** A scene's 3D shot: which scene file it is, what it should look like, and what the renderer lacked. */
+/** A scene's 3D shot: what it should look like, its runs, and its Blender project. */
 export interface Shot {
-  /** The CS Motion scene, once one has been built. */
+  /** The name of the CS Motion scene it was first built as, from before shots were built in Blender alone: its files keep it (shotName). */
   scene?: string;
   /** Style references for this shot alone, as paths under scenes/ ("refs/<file>"). */
   refs?: string[];
-  /** Renderer features the last run needed and could not express. */
-  gaps?: string[];
   runs?: ShotRun[];
   /** The Blender project of this shot (blender/shots/<shot>/shot.blend) and its renders. */
   blender?: BlenderShot;
-  /** Which build the storyboard plays when there are both. Left out: the Blender render once there is one. */
-  use?: ShotTarget;
 }
 
 export interface StoryScene {
@@ -1182,7 +1178,7 @@ export function sceneAt(doc: StoryboardDoc, t: number) {
   return 0;
 }
 
-/** The scene file a shot is written to: the one it already has, or `<board>-<nn>-<scene>`. */
+/** The name a shot's files go by: the one it already has, or `<board>-<nn>-<scene>`. */
 export function shotName(doc: StoryboardDoc, index: number) {
   const scene = doc.scenes[index];
   return scene.shot?.scene ?? `${doc.id}-${pad2(index + 1)}-${scene.id}`.slice(0, 64).replace(/-+$/, '');
@@ -1325,9 +1321,9 @@ export function parseDecided(text: string): { summary: string; decided: string[]
 /** A take's name among its shot's takes: its id, or its quality for a take from before ids. */
 export const takeKey = (take: BlenderTake) => take.id ?? take.quality;
 
-/** The take the storyboard plays for a scene: the one picked, else the newest, unless the shot plays its CS Motion scene. */
+/** The take the storyboard plays for a scene: the one picked, else the newest. */
 export function activeTake(shot: Shot | undefined): BlenderTake | null {
-  if (!shot || shot.use === 'scene') return null;
+  if (!shot) return null;
   const takes = shot.blender?.takes ?? [];
   return takes.find(t => takeKey(t) === shot.blender?.take) ?? takes[0] ?? null;
 }
@@ -1459,22 +1455,6 @@ export const wordCount = (doc: StoryboardDoc) => doc.scenes.reduce((sum, s) => s
 /** Where a chapter starts: its first scene. */
 export const chapterStart = (doc: StoryboardDoc, chapter: string) => doc.scenes.find(s => s.chapter === chapter)?.start ?? 0;
 export const chapterEnd = (doc: StoryboardDoc, chapter: string) => doc.scenes.findLast(s => s.chapter === chapter)?.end ?? 0;
-
-/**
- * The renderer features a run reported missing: the "- feature: why" lines after "Missing:" in its answer.
- * "Missing: none" is an empty list.
- */
-export function parseGaps(text: string): { summary: string; gaps: string[] } {
-  // The heading as models write it: "Missing:", "**Missing:**" or "**Missing**:".
-  const heading = /^\s*\**missing\**\s*:\**/im;
-  const at = text.search(heading);
-  if (at < 0) return { summary: text.trim(), gaps: [] };
-  const summary = text.slice(0, at).trim();
-  const rest = text.slice(at).replace(heading, '');
-  const gaps = rest.split('\n').map(line => line.replace(/^\s*[-*•]\s*/, '').replace(/\*\*/g, '').trim())
-    .filter(line => line && !/^none\.?$/i.test(line));
-  return { summary, gaps };
-}
 
 const strings = (v: unknown) => Array.isArray(v) && v.every(x => typeof x === 'string');
 export const PART_ID = /^[mp][a-z0-9]{1,12}$/;
@@ -1681,8 +1661,6 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     if (s.shot) {
       if (s.shot.scene !== undefined && (typeof s.shot.scene !== 'string' || !SCENE_NAME.test(s.shot.scene))) errors.push(`${at}.shot.scene is not a scene name.`);
       if (s.shot.refs !== undefined && (!strings(s.shot.refs) || !s.shot.refs.every(r => REF_PATH.test(r)))) errors.push(`${at}.shot.refs must be paths like "refs/<file>.png".`);
-      if (s.shot.gaps !== undefined && !strings(s.shot.gaps)) errors.push(`${at}.shot.gaps must be a list of text.`);
-      if (s.shot.use !== undefined && s.shot.use !== 'scene' && s.shot.use !== 'blender') errors.push(`${at}.shot.use must be "scene" or "blender".`);
       const takes = s.shot.blender?.takes;
       if (takes !== undefined && (!Array.isArray(takes) || !takes.every(isTake))) errors.push(`${at}.shot.blender.takes must be rendered takes ({quality, at, fps, frames, width, height, ext, engine, seconds, source}).`);
     }

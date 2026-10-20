@@ -20,7 +20,7 @@ import type { Look2DClaim } from './look-claims.ts';
 /** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
 export type ReviewStatus = SpecialistStatus & RegenerationStatus;
 export interface RegenerateRequest { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
-import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, ShotTarget, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
+import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 export type { PresentationAttachment, PresentationSlide };
 
 export type ShotEngine = import('../agents/engines.ts').EngineId;
@@ -45,8 +45,6 @@ export interface ShotRequest {
   direction: string;
   /** Build it again from scratch instead of revising the existing shot. */
   fresh: boolean;
-  /** A CS Motion scene (the default) or a Blender shot. */
-  target?: ShotTarget;
   /** The animatic at `blockingAt` (BLOCKING_AT when left out), as PNG data URLs. */
   blocking: string[];
   /** The fractions of the scene the blocking frames were drawn at. */
@@ -63,12 +61,11 @@ export interface ShotJob {
   board: string;
   /** The scene it builds; empty for a run on the whole video. */
   scene: string;
-  /** The scene file it writes. */
+  /** The Blender project it writes: the shot's, or the storyboard's for the whole video; a look test's id. */
   name: string;
   engine: ShotEngine;
   model: string;
   direction: string;
-  target?: ShotTarget;
   /** A run on the whole video, as one Blender sequence, and the scenes it works on (left out: all). */
   sequence?: boolean;
   shots?: string[];
@@ -89,14 +86,12 @@ export interface ShotDone {
   name: string;
   finished: number;
   ok: boolean;
-  /** Whether the scene file changed. */
+  /** Whether the Blender file changed. */
   written: boolean;
   summary: string;
-  gaps: string[];
   error?: string;
   seconds: number;
   cost?: number;
-  target?: ShotTarget;
   /** A run on the whole video. */
   sequence?: boolean;
   /** A look test (its id is `name`). */

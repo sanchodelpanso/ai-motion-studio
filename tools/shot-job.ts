@@ -1,19 +1,16 @@
-// One shot build at a time, held in the dev server so it survives the page being closed or reloaded, the
-// same shape as a Blender build. When it ends, the run is recorded in the storyboard: which scene file the
-// shot is, what the agent said, and the renderer features it reported missing.
+// One Blender build at a time, held in the API process so it survives the page being closed or reloaded. When it
+// ends, the run is recorded in the storyboard: what the agent said and did, and the version of the file it left.
 //
-// A run on the whole video (every scene in one Blender sequence) takes the same one place: the two would
-// fight over the same Blender and the same shots.
+// A run on the whole video (every scene in one Blender sequence), a look test and a library look's showcase take
+// the same one place: they would fight over the same Blender and the same shots.
 import { stat } from 'node:fs/promises';
 import { scriptHeadline, viewedAt, type AgentEvent, type AgentProgress } from '../src/agents/agent-events.ts';
 import type { ShotDone, ShotJob, ShotStatus } from '../src/storyboard/api.ts';
-import { parseNoteReplies, shotName, type LookTest, type ShotRun, type ShotTarget, type StoryboardDoc } from '../src/storyboard/types.ts';
-import { runBlenderSequenceBuild, runBlenderShotBuild, type SequenceOptions } from './blender-shot-agent.ts';
+import { parseNoteReplies, shotName, type LookTest, type ShotRun, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { runBlenderSequenceBuild, runBlenderShotBuild, type SequenceOptions, type ShotOptions, type ShotResult } from './blender-shot-agent.ts';
 import { startSequenceRender, startTakeRender } from './blender-shot-render.ts';
 import { ensureVersion, saveVersion, shotFileInfo, type BlenderProject } from './blender-shot-store.ts';
 import { lookFile, lookRefs, removeLookTest, runLookTest, type LookOptions } from './look-test.ts';
-import { runShotBuild, type ShotOptions, type ShotResult } from './shot-agent.ts';
-import { scenePath } from './scene-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { showcaseDoc, type LookBlender } from '../src/looks/library.ts';
 import { runShowcaseBuild, type ShowcaseOptions } from './look-library-3d.ts';
@@ -33,22 +30,19 @@ let job: Live | null = null;
 let last: ShotDone | null = null;
 
 const publicJob = (j: Live, since: number): ShotJob => ({
-  id: j.id, board: j.board, scene: j.scene, name: j.name, engine: j.engine, model: j.model, direction: j.direction, ...(j.target && { target: j.target }),
+  id: j.id, board: j.board, scene: j.scene, name: j.name, engine: j.engine, model: j.model, direction: j.direction,
   ...(j.sequence && { sequence: true }), ...(j.shots && { shots: j.shots }), ...(j.look && { look: true }), ...(j.variant && { variant: j.variant }),
   ...(j.batch && { batch: j.batch }), started: j.started,
   events: j.events.slice(Math.max(0, since)), ...(j.activity && { activity: j.activity }),
 });
 
-/** A run's tool calls as one line each ("patch_scene · 148 changes", "write_scene refused: …"), the newest last. */
+/** A run's tool calls as one line each ("blender_script · Build the shelf", "source_edit refused: …"), the newest last. */
 export function stepsOf(events: AgentEvent[], max = 40): string[] {
   const lines: string[] = [];
   const open: number[] = [];
   for (const e of events) {
     if (e.type === 'tool') {
-      const a = e.arguments;
-      const detail = Array.isArray(a.changes) ? `${a.changes.length} change${a.changes.length === 1 ? '' : 's'}`
-        : Array.isArray(a.ids) ? `${a.ids.length} objects` : a.scene !== undefined ? 'the whole scene'
-          : typeof a.code === 'string' ? scriptHeadline(a.code) : viewedAt(a);
+      const a = e.arguments, detail = typeof a.code === 'string' ? scriptHeadline(a.code) : viewedAt(a);
       open.push(lines.push(`${e.name}${detail ? ` · ${detail}` : ''}`) - 1);
     } else if (e.type === 'result') {
       const i = open.findLastIndex(k => lines[k].startsWith(e.name));
@@ -62,15 +56,7 @@ export function stepsOf(events: AgentEvent[], max = 40): string[] {
   return lines.length > max ? [`… ${lines.length - max} earlier steps`, ...lines.slice(-max)] : lines;
 }
 
-/** Whether the run tried to save the scene and every attempt was refused (by validation, the lock or its CLI). */
-export function refusedWrites(events: AgentEvent[]) {
-  const writes = events.filter(e => e.type === 'result' && (e.name === 'write_scene' || e.name === 'patch_scene')) as Extract<AgentEvent, { type: 'result' }>[];
-  return writes.length > 0 && writes.every(e => !e.ok);
-}
-
 export interface ShotJobInput extends Omit<ShotOptions, 'signal' | 'onEvent' | 'onProgress'> {
-  /** Build a CS Motion scene (left out) or the Blender shot. */
-  target?: ShotTarget;
   /** The stopped run this one continues, recorded with the new run. */
   continues?: number;
   /** Told when the storyboard file has recorded the run. */
@@ -85,10 +71,9 @@ interface JobSpec {
   doc: StoryboardDoc;
   /** The scene it builds, or '' for the whole video. */
   scene: string;
-  /** The scene file or Blender project it writes. */
+  /** The Blender project it writes. */
   name: string;
   input: Pick<ShotJobInput, 'engine' | 'model' | 'direction' | 'fresh' | 'continuing' | 'continues' | 'onRecorded'>;
-  target?: ShotTarget;
   /** The whole video, the scenes it was asked to work on (empty for all), and the edit notes it addresses. */
   sequence?: { shots: string[]; notes: string[] };
   /** The scenes a run that is not the whole video builds, when not all of them: a showcase's applications. */
@@ -117,11 +102,11 @@ function launch(spec: JobSpec): ShotJob {
   // The job stays after it ends, with its events, and `last` keeps the newest result even as the next job starts:
   // a page polling a moment late still sees how its run ended when another one (the next of a batch) has begun.
   if (running()) throw Object.assign(new Error('A shot is already being built. Wait for it or stop it.'), { status: 409 });
-  const { doc, input } = spec, blender = !!spec.project;
+  const { doc, input } = spec;
   const current: Live = {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     board: doc.id, scene: spec.scene, name: spec.name, engine: input.engine, model: input.model, direction: input.direction,
-    ...(spec.target && { target: spec.target }), ...(spec.sequence && { sequence: true, ...(spec.sequence.shots.length && { shots: spec.sequence.shots }) }),
+    ...(spec.sequence && { sequence: true, ...(spec.sequence.shots.length && { shots: spec.sequence.shots }) }),
     ...(spec.shots?.length && { shots: spec.shots }),
     ...(spec.look && { look: true }), ...(spec.variant && { variant: spec.variant }), ...(spec.batch && { batch: spec.batch }),
     started: Date.now(), events: [], controller: new AbortController(),
@@ -133,7 +118,7 @@ function launch(spec: JobSpec): ShotJob {
     const same = current.activity && current.activity.phase === p.phase && current.activity.tool === p.tool && p.chars >= current.activity.chars;
     current.activity = { ...p, since: same ? current.activity!.since : Date.now() };
   };
-  const tags = { ...(spec.target && { target: spec.target }), ...(spec.sequence && { sequence: true as const }), ...(spec.look && { look: true as const }) };
+  const tags = { ...(spec.sequence && { sequence: true as const }), ...(spec.look && { look: true as const }) };
 
   /** What a Blender run left behind, kept as a version to come back to, named for what the run did. */
   const keep = async (done: ShotDone) => {
@@ -151,7 +136,8 @@ function launch(spec: JobSpec): ShotJob {
       at: current.started, engine: current.engine, model: current.model, fresh: input.fresh,
       direction: input.continuing ? [input.continuing.direction.trim(), current.direction.trim()].filter(Boolean).join('\n\n') : current.direction,
       ok: done.ok, summary: done.summary, ...(done.error && { error: done.error }), seconds: Math.round(done.seconds), ...(done.cost !== undefined && { cost: done.cost }),
-      ...(steps.length && { steps }), ...(input.continues !== undefined && { continues: input.continues }), ...(spec.target === 'blender' && { target: 'blender' as const }),
+      // Marked as Blender's: a storyboard's older runs built CS Motion scenes, and are told apart by having no target.
+      ...(steps.length && { steps }), ...(input.continues !== undefined && { continues: input.continues }), target: 'blender',
       ...(version && { version }), ...(spec.sequence?.shots.length && { shots: spec.sequence.shots }),
       ...(spec.sequence?.notes.length && { notes: spec.sequence.notes }),
     };
@@ -172,12 +158,9 @@ function launch(spec: JobSpec): ShotJob {
   // A Blender run changes the project's file: whatever is in it now (edits made by hand in Blender) is kept first.
   hold((spec.project ? ensureVersion(spec.project, 'Before a run: edits made outside a run').then(() => spec.run(options)) : spec.run(options)).then(
     async r => {
-      // An answer is not a finished shot when every save was refused: the agent gave up on writing, or was not
-      // allowed to. That run stopped short, so it can be continued.
-      const refused = !blender && !r.written && refusedWrites(current.events);
       const done: ShotDone = {
-        id: current.id, board: doc.id, scene: spec.scene, name: r.name, finished: Date.now(), ok: !refused, written: r.written, summary: r.summary, gaps: r.gaps, seconds: r.seconds,
-        ...(refused && { error: 'It could not save the scene: every write it tried was refused.' }), ...(r.cost !== undefined && { cost: r.cost }), ...tags,
+        id: current.id, board: doc.id, scene: spec.scene, name: r.name, finished: Date.now(), ok: true, written: r.written, summary: r.summary, seconds: r.seconds,
+        ...(r.cost !== undefined && { cost: r.cost }), ...tags,
       };
       await record(done, await keep(done));
       if (spec.draft && r.written && await draft()) done.rendering = true;
@@ -190,7 +173,7 @@ function launch(spec: JobSpec): ShotJob {
       // A run stopped or failed after a write still leaves a shot behind.
       const written = await spec.savedSince(current.started);
       const done: ShotDone = {
-        id: current.id, board: doc.id, scene: spec.scene, name: current.name, finished: Date.now(), ok: false, written, summary: '', gaps: [],
+        id: current.id, board: doc.id, scene: spec.scene, name: current.name, finished: Date.now(), ok: false, written, summary: '',
         error: stopped ? 'Stopped.' : (e as Error).message, seconds: (Date.now() - current.started) / 1000, ...tags,
       };
       await record(done, await keep(done));
@@ -202,29 +185,16 @@ function launch(spec: JobSpec): ShotJob {
 }
 
 export function startShotJob(input: ShotJobInput): ShotJob {
-  const { doc, index } = input, scene = doc.scenes[index], blender = input.target === 'blender', name = shotName(doc, index);
+  const { doc, index } = input, scene = doc.scenes[index], name = shotName(doc, index);
   return launch({
-    doc, scene: scene.id, name, input, ...(blender && { target: 'blender' as const, project: name }),
-    run: o => blender ? runBlenderShotBuild({ ...input, ...o }) : runShotBuild({ ...input, ...o }),
-    /** Whether the run saved its shot: the scene file, or the Blender project. */
-    savedSince: since => blender
-      ? shotFileInfo(name).then(f => (f.modified ?? 0) > since)
-      : stat(scenePath(name)).then(s => s.mtimeMs > since, () => false),
-    record: (board, run, done) => ({
+    doc, scene: scene.id, name, input, project: name,
+    run: o => runBlenderShotBuild({ ...input, ...o }),
+    savedSince: since => shotFileInfo(name).then(f => (f.modified ?? 0) > since),
+    record: (board, run) => ({
       ...board,
-      scenes: board.scenes.map(s => s.id !== scene.id ? s : {
-        ...s,
-        shot: {
-          ...s.shot,
-          // The shot is its scene file once one has been written; a failed first run leaves it unbuilt.
-          ...(!blender && done.written && { scene: done.name }),
-          // Only an answered run knows what was missing; a stopped or failed one keeps the last list.
-          ...(!blender && done.ok && { gaps: done.gaps }),
-          runs: [run, ...(s.shot?.runs ?? [])].slice(0, KEEP_RUNS),
-        },
-      }),
+      scenes: board.scenes.map(s => s.id !== scene.id ? s : { ...s, shot: { ...s.shot, runs: [run, ...(s.shot?.runs ?? [])].slice(0, KEEP_RUNS) } }),
     }),
-    ...(blender && { draft: () => startTakeRender({ doc, index, quality: 'draft', onRecorded: input.onRecorded }) }),
+    draft: () => startTakeRender({ doc, index, quality: 'draft', onRecorded: input.onRecorded }),
   });
 }
 
@@ -242,7 +212,7 @@ export interface SequenceJobInput extends Omit<SequenceOptions, 'signal' | 'onEv
 export function startSequenceJob(input: SequenceJobInput): ShotJob {
   const { doc } = input, project = { sequence: doc.id }, notes = input.notes ?? [];
   return launch({
-    doc, scene: '', name: doc.id, input, target: 'blender', sequence: { shots: input.focus, notes: notes.map(n => n.id) }, project,
+    doc, scene: '', name: doc.id, input, sequence: { shots: input.focus, notes: notes.map(n => n.id) }, project,
     run: o => runBlenderSequenceBuild({ ...input, ...o }),
     savedSince: since => shotFileInfo(project).then(f => (f.modified ?? 0) > since),
     record: (board, run, done) => {
@@ -283,7 +253,7 @@ export function startLookJob(input: LookJobInput): ShotJob {
   const { doc, from } = input;
   let stills = 0, decided: string[] = [], review: LookTest['review'], kit: LookTest['kit'];
   return launch({
-    doc, scene: '', name: input.id, input: { ...input, direction: '', fresh: !from }, target: 'blender', look: true,
+    doc, scene: '', name: input.id, input: { ...input, direction: '', fresh: !from }, look: true,
     ...(input.variant && { variant: input.variant }), ...(input.batch && { batch: input.batch }), ...(input.after && { after: input.after }),
     run: async o => {
       const r = await runLookTest({ ...input, ...o, ...(from && { from: { id: from.id, notes: from.notes } }), onStills: n => { stills = n; } });
@@ -342,7 +312,7 @@ export function startShowcaseJob(input: ShowcaseJobInput): ShotJob {
   let unbuilt: string[] = [];
   const keep = (blender: LookBlender) => updateLibraryLook(look.id, l => ({ ...l, versions: l.versions.map(x => x.id === v.id ? { ...x, blender } : x) }));
   return launch({
-    doc, scene: '', name: `${look.name} ${v.id}`, target: 'blender', ...(input.only?.length && { shots: input.only }),
+    doc, scene: '', name: `${look.name} ${v.id}`, ...(input.only?.length && { shots: input.only }),
     input: { engine: input.engine, model: input.model, direction: input.ask ?? '', fresh: false },
     run: async o => {
       const r = await runShowcaseBuild({ ...input, ...o, onRendered: x => { rendered = x; } });

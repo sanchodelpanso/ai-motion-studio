@@ -1,9 +1,7 @@
 // Renders a storyboard to video, frame by frame rather than in real time: each frame is the shot's Blender render
-// where it has one, its 3D scene where one is built, or else the 2D animatic, encoded to H.264 on the GPU with WebCodecs and streamed to the dev server, which
+// where it has one, or else the 2D animatic, encoded to H.264 on the GPU with WebCodecs and streamed to the dev server, which
 // muxes it with the voice-over into an MP4. Nothing drops, and the tab can sit in the background meanwhile.
 import { loadAssetImages } from './asset-images.ts';
-import { sample, type Compiled } from '../engine/index.ts';
-import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
@@ -15,11 +13,9 @@ const BPP: Record<VideoQuality, number> = { draft: 0.05, standard: 0.1, high: 0.
 
 export interface ExportSettings extends Omit<VideoRequest, 'board'> {
   quality: VideoQuality;
-  /** Use the built 3D shots; the animatic fills in where a scene has none. Off: the animatic throughout. */
+  /** Use the Blender renders of the shots; the animatic fills in where a scene has none. Off: the animatic throughout. */
   shots3d: boolean;
-  /** Draw each shot's own captions into the picture. */
-  captions: boolean;
-  /** Blur what moves, as a film camera's shutter does: the 2D and the 3D scenes (a Blender render keeps its own). */
+  /** Blur what moves, as a film camera's shutter does (a Blender render keeps its own). */
   motionBlur?: boolean;
   /** A copy to review: the scene, its title and the time on every frame, and the narration burned in. */
   review?: boolean;
@@ -139,8 +135,8 @@ export async function encoderConfig(width: number, height: number, fps: number, 
 /** Yield to the event loop without timers, which background tabs throttle to once a second. */
 export const yieldTask = () => new Promise<void>(resolve => { const ch = new MessageChannel(); ch.port1.onmessage = () => resolve(); ch.port2.postMessage(0); });
 
-export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null)[], settings: ExportSettings, { signal, onProgress }: { signal?: AbortSignal; onProgress?(p: ExportProgress): void } = {}): Promise<VideoFile> {
-  const { width, height, fps, from, to, quality, shots3d, captions } = settings;
+export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, { signal, onProgress }: { signal?: AbortSignal; onProgress?(p: ExportProgress): void } = {}): Promise<VideoFile> {
+  const { width, height, fps, from, to, quality, shots3d } = settings;
   const config = await encoderConfig(width, height, fps, Math.round(width * height * fps * BPP[quality]));
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
   // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
@@ -153,8 +149,6 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
 
   const sketchCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const sketch = sketchCanvas.getContext('2d')!;
-  const glCanvas = document.createElement('canvas');
-  let renderer: SceneRenderer | null = null, loaded: Compiled | null = null;
   const takeCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const takePainter = takeCanvas.getContext('2d')!;
   const takeFrames = new TakeFrames();
@@ -165,24 +159,14 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
   const heldPainter = heldCanvas.getContext('2d')!;
   let held = -1, last: { scene: number; source: HTMLCanvasElement } | null = null;
 
-  /** Scene `i` at `local` seconds into it: its Blender take, its 3D scene, or its 2D. */
+  /** Scene `i` at `local` seconds into it: its Blender take, or its 2D. */
   const render = async (i: number, local: number): Promise<HTMLCanvasElement> => {
-    const scene = doc.scenes[i], take = shots3d ? activeTake(scene.shot) : null, c = shots3d && !take ? compiled[i] : null;
+    const scene = doc.scenes[i], take = shots3d ? activeTake(scene.shot) : null;
     if (take) {
       const image = await takeFrames.get(shotName(doc, i), take, takeFrame(take, local));
       takePainter.imageSmoothingQuality = 'high';
       takePainter.drawImage(image, 0, 0, width, height);
       return takeCanvas;
-    }
-    if (c) {
-      if (!renderer) {
-        renderer = new SceneRenderer(glCanvas, { preserveDrawingBuffer: true });
-        renderer.setSize(width, height, 1);
-      }
-      if (c !== loaded) { renderer.load(c); loaded = c; renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true }); await renderer.whenLoaded(); }
-      renderer.apply(sample(c, Math.min(local, c.duration)), { sceneCamera: true });
-      renderer.render(undefined, { captions });
-      return glCanvas;
     }
     drawSketch(sketch, doc, i, local / durationOf(scene), false, undefined, held === i ? heldCanvas : false);
     return sketchCanvas;
@@ -257,8 +241,6 @@ export async function exportVideo(doc: StoryboardDoc, compiled: (Compiled | null
     throw e;
   } finally {
     if (encoder.state !== 'closed') encoder.close();
-    // Made inside render(), which the compiler does not follow.
-    (renderer as SceneRenderer | null)?.dispose();
     takeFrames.dispose();
   }
 }

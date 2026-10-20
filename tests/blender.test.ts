@@ -134,7 +134,7 @@ test('exporting files the model in the library with its clips, and a long label 
     const said = textOf(await client.callTool({ name: 'blender_export', arguments: { label } }) as { content: Content[] });
     assert.match(said, /Exported models\/.+\.glb/);
     assert.match(said, /It carries 1 clip\(s\): "Spin" \(2 s\)/);
-    assert.match(said, /"do": "play"/);
+    assert.match(said, /gets each one back as an action/);
     const fresh = (await listMeshes()).filter(m => !before.has(m.name));
     assert.equal(fresh.length, 1);
     made = fresh[0].name;

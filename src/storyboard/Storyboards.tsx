@@ -11,10 +11,9 @@ import { show3d } from './features.ts';
 import { WORKSPACES } from './Navigation.tsx';
 import { useBoardJob } from './NewStoryboard.tsx';
 import { forgetBoard, recentBoards } from './recent.ts';
-import { api } from './scenes-api.ts';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { compileThumbnail } from './thumbnail.ts';
-import { checkStoryboard, shotName, type StoryboardDoc } from './types.ts';
+import { checkStoryboard, type StoryboardDoc } from './types.ts';
 import { readUI } from './ui-state.tsx';
 import { upgradeStoryboard } from './upgrade.ts';
 
@@ -122,13 +121,9 @@ function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSum
 
 /** Deleting takes what was made for the storyboard with it, so the question says what that is. */
 async function confirmDelete(doc: StoryboardDoc): Promise<boolean> {
-  const files = new Set((await api.list().catch(() => [])).map(s => s.name));
-  const own = doc.scenes.map((_, i) => shotName(doc, i)).filter(n => n.startsWith(`${doc.id}-`));
   const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
-  const built = own.filter(n => files.has(n)).length;
   const blender = doc.scenes.filter(s => s.shot?.blender || s.shot?.runs?.some(r => r.target === 'blender')).length;
   const made = [
-    built && `${plural(built, 'built shot')} (scene files)`,
     blender && `the Blender projects and renders of ${plural(blender, 'shot')}`,
     doc.lookTests?.length && plural(doc.lookTests.length, 'look test'),
     doc.sequence?.runs?.length && 'the whole-video Blender sequence',

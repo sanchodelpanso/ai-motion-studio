@@ -23,10 +23,12 @@ import { listSkills } from './skills.ts';
 import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
 import { DATA_ROOT, SCENES_DIR } from './scene-store.ts';
-import { EXT, readRef, writeShotReferences, type ShotOptions, type ShotResult } from './shot-agent.ts';
-import { RESTYLE_LAYERS, animaticCaption, blenderSequenceBrief, blenderSequenceSystem, blenderShotBrief, blenderShotSystem, blenderSourceSystem, noteSpan, sequenceCaption, sourceRestyleBrief, sourceSetupBrief, sourceShotBrief, type SourceKind } from '../src/storyboard/prompt.ts';
+import { EXT, readRef } from './image-store.ts';
+import type { AgentEvent, AgentProgress } from '../src/agents/agent-events.ts';
+import type { ChatClient } from '../src/agents/ollama.ts';
+import { RESTYLE_LAYERS, animaticCaption, blenderSequenceBrief, blenderSequenceSystem, blenderShotBrief, blenderShotSystem, blenderSourceSystem, noteSpan, referenceCaptions, sequenceCaption, sourceRestyleBrief, sourceSetupBrief, sourceShotBrief, type ShotReferences, type SourceKind } from '../src/storyboard/prompt.ts';
 import { sourceReference } from '../mcp/blender-guides.ts';
-import { BLENDER_SHOT_BUDGET_USD, sequenceBudget } from '../src/storyboard/api.ts';
+import { BLENDER_SHOT_BUDGET_USD, sequenceBudget, type ShotEngine } from '../src/storyboard/api.ts';
 import { familyOf, pad2, shotName, type EditNote, type RestyleLayer, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { lookKit } from './look-kit.ts';
 
@@ -34,7 +36,63 @@ import { lookKit } from './look-kit.ts';
 export const BLENDER_SHOT_TOOLS = ['blender_reference', 'blender_references', 'blender_reset', 'blender_open', 'blender_script', 'blender_help', 'blender_scene', 'blender_render', 'blender_view', 'blender_bake', 'source_read', 'source_write', 'source_edit', 'source_build', 'skill_read'];
 export const BLENDER_SHOT_MCP: McpServerSpec = { ...BLENDER_MCP, tools: BLENDER_SHOT_TOOLS };
 
+export interface ShotOptions {
+  doc: StoryboardDoc;
+  index: number;
+  engine: ShotEngine;
+  /** Ollama model name, Claude model id, or a Codex model. */
+  model: string;
+  effort?: string;
+  direction: string;
+  fresh: boolean;
+  /** A stopped run this one picks up. */
+  continuing?: { direction: string; error: string; steps: string[] };
+  /** The animatic drawn at these fractions of the scene, as PNG bytes. */
+  blocking: { at: number; image: Buffer }[];
+  /** Show renders to a local model. Only for one that can see. */
+  vision?: boolean;
+  numCtx?: number;
+  maxSteps?: number;
+  /** The Ollama chat, replaceable by a scripted one in tests. */
+  client?: ChatClient;
+  signal?: AbortSignal;
+  onEvent?(e: AgentEvent): void;
+  /** What the model is thinking or writing between events (Claude only). */
+  onProgress?(p: AgentProgress): void;
+}
+
+export interface ShotResult {
+  name: string;
+  written: boolean;
+  text: string;
+  summary: string;
+  calls: { name: string; ok: boolean }[];
+  seconds: number;
+  cost?: number;
+}
+
 export interface BlenderShotResult extends ShotResult { transport: BuildTransport }
+
+/**
+ * The pictures for a shot run, as files with a manifest of captions in a folder of their own, so every engine
+ * sees them the same way: as what blender_references returns. The caller removes `dir`.
+ */
+async function writeShotReferences(doc: StoryboardDoc, index: number, blocking: ShotOptions['blocking'], also: string, caption?: (f: number, i: number, n: number) => string): Promise<{ dir: string; refs: ShotReferences }> {
+  const scene = doc.scenes[index];
+  const look = (await Promise.all((doc.look?.refs ?? []).map(readRef))).filter(r => r !== null);
+  const own = (await Promise.all((scene.shot?.refs ?? []).map(readRef))).filter(r => r !== null);
+  const refs = { blocking: blocking.map(b => b.at), look: look.map(r => r.src), shot: own.map(r => r.src) };
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'cs-motion-shot-'));
+  const files = [
+    ...blocking.map((b, i) => ({ file: `blocking-${i + 1}.png`, bytes: b.image })),
+    ...look.map((r, i) => ({ file: `look-${i + 1}.${r.ext}`, bytes: r.bytes })),
+    ...own.map((r, i) => ({ file: `shot-${i + 1}.${r.ext}`, bytes: r.bytes })),
+  ];
+  const captions = referenceCaptions(doc, index, refs, also, caption);
+  await Promise.all(files.map(f => writeFile(path.join(dir, f.file), f.bytes)));
+  await writeFile(path.join(dir, 'references.json'), JSON.stringify(files.map((f, i) => ({ file: f.file, caption: captions[i].caption }))));
+  return { dir, refs };
+}
 
 
 const same = (a: string, b: string) => {
@@ -132,7 +190,7 @@ export async function runBlenderShotBuild(o: ShotOptions): Promise<BlenderShotRe
     if (!result.calls.length) throw new Error(`${o.model} made no tool calls at all: the Blender tools never reached it.`);
     const after = await shotFileInfo(setup.name);
     return {
-      name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: result.text, summary: result.text.trim(), gaps: [],
+      name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: result.text, summary: result.text.trim(),
       calls: result.calls, seconds: (performance.now() - started) / 1000, cost: result.cost, transport,
     };
   } finally {
@@ -219,7 +277,7 @@ export async function runBlenderSequenceBuild(o: SequenceOptions): Promise<Blend
     if (!result.calls.length) throw new Error(`${o.model} made no tool calls at all: the Blender tools never reached it.`);
     const after = await shotFileInfo(project);
     return {
-      name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: result.text, summary: result.text.trim(), gaps: [],
+      name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: result.text, summary: result.text.trim(),
       calls: result.calls, seconds: (performance.now() - started) / 1000, cost: result.cost, transport,
     };
   } finally {
@@ -379,7 +437,7 @@ async function runBlenderSourceBuild(o: SequenceOptions, before: { exists: boole
   const r = await runSourceSessions(o, { src, setup, own: blendOf(doc) }, plan);
   const after = await shotFileInfo({ sequence: board });
   return {
-    name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: r.text, summary: r.text.trim(), gaps: [],
+    name: setup.name, written: after.exists && (after.modified ?? 0) > (before.modified ?? 0), text: r.text, summary: r.text.trim(),
     calls: r.calls, seconds: (performance.now() - started) / 1000, cost: r.cost, transport: r.transport,
   };
 }

@@ -93,7 +93,7 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *                                        change the look, the voice-over, a shot or a scene's narration
  *   DELETE /api/storyboards/<name>       delete it and everything made for it (not while anything runs on it)
  *   GET   /api/shots/status?since=N      the running shot build and its events after N, and the last result
- *   POST  /api/shots/build               ShotRequest: build or revise one scene's shot
+ *   POST  /api/shots/build               ShotRequest: build or revise one scene's shot in Blender
  *   POST  /api/shots/sequence            SequenceRequest: build or revise the whole video as one Blender sequence
  *   POST  /api/shots/cancel              stop the running build
  *   POST  /api/looks/test                LookTestRequest: test the art direction as stills (followed like a build)
@@ -1003,8 +1003,6 @@ export function storyboardApi(): Plugin {
             if (!Array.isArray(blocking) || blocking.length > at.length || !blocking.every(b => typeof b === 'string' && b.startsWith('data:image/png;base64,') && b.length <= MAX_BLOCKING_CHARS)) {
               return reply(res, 400, { error: `Send at most ${at.length} blocking frames, as PNG data URLs.` });
             }
-            // The studio this request came through, which the run renders its scene in.
-            const studioUrl = req.headers.host ? `http://${req.headers.host}` : undefined;
             const stopped = typeof body.continues === 'number' ? doc.scenes[index].shot?.runs?.find(r => r.at === body.continues) : undefined;
             if (body.continues !== undefined && !stopped) return reply(res, 404, { error: 'That run is not in this shot\'s history.' });
             return reply(res, 202, startShotJob({
@@ -1012,12 +1010,10 @@ export function storyboardApi(): Plugin {
               ...(typeof body.effort === 'string' && { effort: body.effort }),
               direction: typeof body.direction === 'string' ? body.direction.slice(0, 4000) : '',
               fresh: body.fresh === true,
-              ...(body.target === 'blender' && { target: 'blender' as const }),
               ...(stopped && { continues: stopped.at, continuing: { direction: stopped.direction, error: stopped.error ?? '', steps: stopped.steps ?? [] } }),
               blocking: blocking.map((b, i) => ({ at: at[i], image: png(b) })),
               ...(typeof body.vision === 'boolean' && { vision: body.vision }),
               ...(typeof body.numCtx === 'number' && { numCtx: body.numCtx }),
-              ...(studioUrl && { studioUrl }),
             }));
           }
           reply(res, 404, { error: 'Not found' });

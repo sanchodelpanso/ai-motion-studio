@@ -16,8 +16,8 @@ out({ type: 'init', session_id: 's', model: 'auto' });
 out({ type: 'message', role: 'user', content: input });
 if (mode === 'tool') {
   out({ type: 'message', role: 'assistant', content: 'Building.', delta: true });
-  out({ type: 'tool_use', tool_name: 'mcp_cs-motion_write_scene', tool_id: 't1', parameters: { name: 'shot' } });
-  out({ type: 'tool_result', tool_id: 't1', status: 'success', output: 'Saved scenes/shot.json.\nWarnings: none' });
+  out({ type: 'tool_use', tool_name: 'mcp_blender_blender_script', tool_id: 't1', parameters: { code: 'build()' } });
+  out({ type: 'tool_result', tool_id: 't1', status: 'success', output: 'Ran the script.\nNothing printed.' });
 }
 for (const part of ['Done', ' now.']) out({ type: 'message', role: 'assistant', content: part, delta: true });
 out(mode === 'error'

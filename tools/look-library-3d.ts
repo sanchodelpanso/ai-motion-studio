@@ -11,13 +11,12 @@ import { TAKE_PRESETS } from '../src/storyboard/api.ts';
 import { RESTYLE_LAYERS } from '../src/storyboard/prompt.ts';
 import { BLENDER_FPS, familyEngine, pad2, sequenceFrames, sequenceShots, shotCues, type LookFamily, type RestyleLayer } from '../src/storyboard/types.ts';
 import { showcaseDoc, type LibraryLook } from '../src/looks/library.ts';
-import { runSourceSessions, type SessionOptions, type SourceStep } from './blender-shot-agent.ts';
+import { runSourceSessions, type SessionOptions, type ShotResult, type SourceStep } from './blender-shot-agent.ts';
 import { encodePreview, renderBlend, renderSetup } from './blender-shot-render.ts';
 import { cutSession, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
 import { showcaseFile, showcaseRenders, showcaseSource, versionOf } from './look-library-store.ts';
 import { DATA_ROOT } from './scene-store.ts';
-import type { ShotResult } from './shot-agent.ts';
 
 /** Told to a session that takes over applications a session cut off part way had started. */
 const CUT = 'A session building this was cut off before it finished (its run was stopped, or the process running it): its file is as far as it got. Read it, finish it, and check it through the camera.';
@@ -92,7 +91,7 @@ export async function runShowcaseBuild(o: ShowcaseOptions): Promise<ShowcaseResu
   const rendered = apps.length ? await renderShowcase(o, setup, apps, family) : { stills: {}, loops: {} };
   return {
     unbuilt,
-    name: setup.name, written: await exists(file), text, summary: text.trim() || `Rendered ${Object.keys(rendered.stills).length} stills and ${Object.keys(rendered.loops).length} loops.`, gaps: [],
+    name: setup.name, written: await exists(file), text, summary: text.trim() || `Rendered ${Object.keys(rendered.stills).length} stills and ${Object.keys(rendered.loops).length} loops.`,
     calls, seconds: (performance.now() - started) / 1000, cost, ...rendered,
   };
 

@@ -8,7 +8,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
-import { loadFonts } from '../render/text.ts';
+import { loadFonts } from '../fonts.ts';
 import { loadLookFaces } from '../sg/fonts.ts';
 import '../app.css';
 import '../storyboard/storyboard.css';

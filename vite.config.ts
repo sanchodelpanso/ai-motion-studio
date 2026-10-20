@@ -3,7 +3,7 @@ import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { apiProcess, storyboardChanges } from './tools/vite-api.ts';
-import { dataFiles, scenesApi } from './tools/vite-scenes.ts';
+import { dataFiles, studioApi } from './tools/vite-studio.ts';
 import { shareGate } from './tools/share-gate.ts';
 
 /** Ollama's own OLLAMA_HOST convention allows "host:port" without a scheme, and 0.0.0.0 for "all interfaces". */
@@ -37,8 +37,9 @@ export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // The share gate goes first: a request from elsewhere (a tunnel, another machine) gets in only with the owner's key
   // or an invite (tools/share-gate.ts). The API that runs agents and Blender lives in a process of its own
-  // (tools/api-server.ts), so its runs outlive this server; the scenes API answers every other /api/ path itself.
-  plugins: [shareGate(), react(), apiProcess(), storyboardChanges(), dataFiles(), scenesApi()],
+  // (tools/api-server.ts), so its runs outlive this server; the dev server's own API (tools/vite-studio.ts) answers
+  // every other /api/ path itself.
+  plugins: [shareGate(), react(), apiProcess(), storyboardChanges(), dataFiles(), studioApi()],
   server: {
     // Reached through a Cloudflare quick tunnel (and any host named in CS_MOTION_HOSTS): the share gate decides who gets in.
     allowedHosts: ['.trycloudflare.com', ...(process.env.CS_MOTION_HOSTS ?? '').split(',').map(h => h.trim()).filter(Boolean)],
@@ -53,7 +54,7 @@ export default defineConfig(({ command }) => ({
     // three.js alone is ~620 kB minified; the studio is a desktop authoring tool.
     chunkSizeWarningLimit: 800,
     rolldownOptions: {
-      input: { dev: 'dev.html', index: 'index.html', storyboard: 'storyboard.html', review: 'review.html', newStoryboard: 'new-storyboard.html', looks: 'looks.html', lookLab: 'look-lab.html', render: 'render.html', array2d: 'array-2d.html', scene2dStudio: 'scene2d-studio.html', sgRender: 'sg-render.html' },
+      input: { dev: 'dev.html', index: 'index.html', storyboard: 'storyboard.html', review: 'review.html', newStoryboard: 'new-storyboard.html', looks: 'looks.html', lookLab: 'look-lab.html', array2d: 'array-2d.html', scene2dStudio: 'scene2d-studio.html', sgRender: 'sg-render.html' },
     },
   },
 }));

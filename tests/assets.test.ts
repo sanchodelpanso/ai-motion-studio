@@ -10,6 +10,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import type { ChatClient, ChatRequest, ChatResult } from '../src/agents/ollama.ts';
 import type { StoryAsset, StoryboardDoc, StoryScene } from '../src/storyboard/types.ts';
+import { QUADRANTS } from './support/png.ts';
 
 let data: string;
 let job: typeof import('../tools/asset-job.ts'), sources: typeof import('../tools/asset-sources.ts'), store: typeof import('../tools/storyboard-store.ts');
@@ -292,4 +293,14 @@ test('a logo is finished once it is a vector or see-through; a photo never needs
   assert.equal(assets.needsFinish(logo({ mime: 'image/svg+xml' })), null);
   assert.equal(assets.needsFinish({ format: 'png', file: file({ mime: 'image/jpeg' }) } as unknown as StoryAsset), 'transparent');
   assert.equal(assets.needsFinish({ format: 'jpg', file: file({ mime: 'image/jpeg' }) } as unknown as StoryAsset), null);
+});
+
+test('picture sizes are read from PNG, JPEG and WebP headers', async () => {
+  const { imageSize } = await import('../tools/image-store.ts');
+  assert.deepEqual(imageSize(QUADRANTS), { width: 2, height: 2 });
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 17, 8, 0x01, 0xe0, 0x02, 0x80, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(imageSize(jpeg), { width: 640, height: 480 });
+  const webp = Buffer.alloc(32); webp.write('RIFF', 0); webp.write('WEBPVP8X', 8); webp.writeUIntLE(1919, 24, 3); webp.writeUIntLE(1079, 27, 3);
+  assert.deepEqual(imageSize(webp), { width: 1920, height: 1080 });
+  assert.equal(imageSize(Buffer.from('not a picture at all, just text here')), null);
 });

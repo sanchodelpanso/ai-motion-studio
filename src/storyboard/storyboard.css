@@ -69,14 +69,10 @@ body.sb-body #root { height: auto; min-height: 100%; }
 @media (max-width: 1000px) { .sb .stage { grid-template-columns: minmax(0, 1fr); } }
 .sb .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; overflow: hidden; background: #0B0C0E; box-shadow: 0 0 0 1px var(--line); }
 .sb .frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.sb .frame canvas.gl { visibility: hidden; }
 .sb .frame canvas.guides { pointer-events: none; }
-.sb .frame.show-3d canvas.gl { visibility: visible; }
 .sb .frame.show-3d:not(.compare) canvas.sketch { visibility: hidden; }
-.sb .frame.compare canvas.gl { clip-path: inset(0 0 0 var(--wipe)); }
 .sb .frame video.take { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #0B0C0E; visibility: hidden; }
-.sb .frame.show-take video.take { visibility: visible; }
-.sb .frame.show-take canvas.gl { visibility: hidden; }
+.sb .frame.show-3d video.take { visibility: visible; }
 .sb .frame.compare video.take { clip-path: inset(0 0 0 var(--wipe)); }
 .sb .wipe { position: absolute; top: 0; bottom: 0; left: var(--wipe); width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: none; display: none; }
 .sb .frame.compare.show-3d .wipe { display: block; }
@@ -2696,7 +2692,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .production-notes .chaps button.tcode:hover, .sb .production-notes .chaps button.tcode:focus-visible { text-decoration: underline; outline: none; }
 .sb .production-notes .prod-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: #C9CDD2; }
 .sb .production-notes .prod-list b { color: var(--text); font-weight: 600; }
-.sb .production-notes .backlog-list .chip { display: flex; gap: 8px; align-items: baseline; }
 .sb .view-toolbar.bare { margin-bottom: 10px; }
 .sb .production-notes .field-label > span { text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .sb .voice-timing .hint { margin: 0; }

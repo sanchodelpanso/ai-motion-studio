@@ -4,7 +4,7 @@
 // to anything but the scope.
 // Each distinct source is compiled once to a closure.
 
-import { SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from '../engine/spring.ts';
+import { SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from './spring.ts';
 
 export type Value = number | Value[] | string | boolean | undefined;
 export type Scope = Record<string, unknown>;

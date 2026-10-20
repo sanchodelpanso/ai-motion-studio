@@ -11,6 +11,7 @@ import { DATA_ROOT } from './scene-store.ts';
 export const STORYBOARDS_DIR = path.join(DATA_ROOT, 'storyboards');
 
 export interface StoryboardSummary {
+  /** shots: how many of its scenes have a Blender render. */
   name: string; title: string; scenes: number; shots: number; error?: string;
   /** When its file last changed; how long the video runs, in seconds; what it is about in a line. */
   updated?: number; duration?: number; kicker?: string;
@@ -33,7 +34,7 @@ export async function listStoryboards(): Promise<StoryboardSummary[]> {
       let preview: string | undefined;
       try { const p = previewOf(doc); if (p) preview = previewKey(p); } catch { /* A board too old to have one shows without. */ }
       return {
-        name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.scene).length ?? 0,
+        name, title: String(doc.title ?? name), scenes: doc.scenes?.length ?? 0, shots: doc.scenes?.filter(s => s.shot?.blender?.takes?.length).length ?? 0,
         updated: info.mtimeMs, ...(typeof doc.duration === 'number' && { duration: doc.duration }), ...(typeof doc.kicker === 'string' && doc.kicker && { kicker: doc.kicker }), ...(preview && { preview }),
       };
     } catch (e) { return { name, title: name, scenes: 0, shots: 0, error: (e as Error).message }; }

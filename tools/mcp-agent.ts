@@ -1,32 +1,15 @@
-// Authoring agent for local models. It connects a tool-calling model in Ollama (GLM-4.7-Flash, Qwen3-Coder…)
-// to this project's own MCP server, so it can write, render and fix scenes the way Claude Code does.
-import { Client } from '@modelcontextprotocol/client';
-import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
+// The agent loop for local models. It connects a tool-calling model in Ollama (GLM-4.7-Flash, Qwen3-Coder…) to
+// one MCP server (Blender's, the chat's), so it can build, look and fix the way Claude Code does.
+import type { Client } from '@modelcontextprotocol/client';
 import type { AgentEvent } from '../src/agents/agent-events.ts';
 import { OllamaClient, type ChatClient, type ChatMessage, type ToolSpec } from '../src/agents/ollama.ts';
-import { ROOT } from './scene-store.ts';
-
-export const AGENT_SYSTEM = `You are a CS Motion author. You build short 3D animations that teach computer-science ideas, by calling tools.
-
-HOW TO WORK
-1. Call scene_reference first, once. It is the complete scene format and authoring guide: every primitive, property, verb and timing rule. Follow it exactly.
-2. Plan the beats in two or three sentences: the one idea to teach, the everyday analogy, then 3-6 beats (set up, act, hold, name it).
-3. Call write_scene with the finished scene. Use a lowercase-with-dashes name. It validates first and saves nothing if the scene is invalid.
-4. If write_scene reports errors, fix exactly those and call write_scene again with the complete scene.
-5. Then stop: answer in one or two sentences, naming the scene. Do not call any more tools.
-
-RULES
-- One tool call per turn, and never the same call twice in a row.
-- write_scene replaces the file, so always send the whole scene, not a fragment.
-- Keep it small and readable: 6-20 objects, 6-16 steps, captions that name what is happening.
-- Use only the primitives, properties and verbs from scene_reference. Never invent names.`;
 
 export type { AgentEvent } from '../src/agents/agent-events.ts';
 
 export interface AgentOptions {
   model: string;
   prompt: string;
-  /** Show rendered storyboards to the model. Only for models that can see images. */
+  /** Show the server's pictures to the model. Only for models that can see images. */
   vision?: boolean;
   maxSteps?: number;
   numCtx?: number;
@@ -34,10 +17,10 @@ export interface AgentOptions {
   client?: ChatClient;
   signal?: AbortSignal;
   onEvent?(e: AgentEvent): void;
-  /** Replaces the scene-authoring instructions, for a loop driving another MCP server. */
-  system?: string;
-  /** Replaces the scene tools; anything speaking MCP over stdio works (see tools/blender-agent.ts). */
-  connect?(): { client: Client; connected: Promise<unknown> };
+  /** What the model is told it is and how to work. */
+  system: string;
+  /** The tools: anything speaking MCP over stdio works (see tools/blender-agent.ts). */
+  connect(): { client: Client; connected: Promise<unknown> };
   /** Every finished tool call, so a caller can pick the result it cares about out of the run. */
   onCall?(call: { name: string; arguments: Record<string, unknown>; ok: boolean; text: string }): void;
 }
@@ -47,13 +30,11 @@ export interface AgentResult {
   reason: 'answered' | 'out-of-steps' | 'stopped';
   steps: number;
   calls: { name: string; ok: boolean }[];
-  /** Scenes the agent wrote, in order. */
-  scenes: string[];
 }
 
 /**
- * Every rejected scene leaves a full copy of its JSON in the history. After a few tries that crowds out
- * the authoring guide, and the model starts repeating the mistake it can no longer read the rules for.
+ * Every refused attempt (a long script, a file written out whole) leaves a full copy in the history. After a few
+ * tries that crowds out the guide, and the model starts repeating the mistake it can no longer read the rules for.
  * Superseded attempts are dead weight: keep the newest calls whole and elide the older, bulky ones.
  */
 const BULKY = 1200;
@@ -75,7 +56,7 @@ export function pruneHistory(messages: ChatMessage[], keepFull = 2): ChatMessage
 
 /**
  * A local server drops the odd connection (loading a 20 GB model, evicting another one), and losing a
- * whole authoring run to that would be silly. Only connection failures are retried, never a refusal.
+ * whole run to that would be silly. Only connection failures are retried, never a refusal.
  */
 async function chatWithRetry(chat: ChatClient, request: Parameters<ChatClient['chat']>[0], o: AgentOptions) {
   for (let attempt = 1; ; attempt++) {
@@ -91,41 +72,26 @@ async function chatWithRetry(chat: ChatClient, request: Parameters<ChatClient['c
   }
 }
 
-/** Tool output is fed back as text; the reference alone is ~25k characters, so leave it room but cap it. */
+/** Tool output is fed back as text; a reference alone can run to ~25k characters, so leave it room but cap it. */
 const MAX_RESULT = 30_000;
 const trim = (s: string) => s.length > MAX_RESULT ? `${s.slice(0, MAX_RESULT)}\n…(cut)` : s;
 
-/** `env` configures the server for one run, such as the reference pictures a shot build hands it. */
-export function connectSceneTools(env: Record<string, string> = {}) {
-  const client = new Client({ name: 'cs-motion-agent', version: '0.1.0' });
-  const transport = new StdioClientTransport({
-    command: process.execPath, args: ['--import', 'tsx', 'mcp/server.ts'], cwd: ROOT, stderr: 'ignore',
-    // The whole environment: the SDK's default passes on only a few variables, and so would lose the data folder.
-    env: { ...process.env, ...env } as Record<string, string>,
-  });
-  return { client, connected: client.connect(transport) };
-}
-
 interface McpContent { type: string; text?: string; data?: string; mimeType?: string }
 
-/** The scene-authoring loop: a local model driving this project's own MCP server, as Claude Code does. */
-export const runAuthoringAgent = (o: AgentOptions) => runToolAgent(o);
-
 /**
- * One tool-calling model, one MCP server, until it answers without asking for a tool. The scene author and
- * the Blender builder are the same loop with different instructions and a different server.
+ * One tool-calling model, one MCP server, until it answers without asking for a tool. The Blender builder and the
+ * chat are the same loop with different instructions and a different server.
  */
 export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
   const maxSteps = Math.max(1, o.maxSteps ?? 14);
   const chat = o.client ?? new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-  const { client: mcp, connected } = (o.connect ?? connectSceneTools)();
+  const { client: mcp, connected } = o.connect();
   await connected;
   try {
     const { tools } = await mcp.listTools();
     const specs: ToolSpec[] = tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description ?? '', parameters: t.inputSchema as object } }));
-    const messages: ChatMessage[] = [{ role: 'system', content: o.system ?? AGENT_SYSTEM }, { role: 'user', content: o.prompt }];
+    const messages: ChatMessage[] = [{ role: 'system', content: o.system }, { role: 'user', content: o.prompt }];
     const calls: AgentResult['calls'] = [];
-    const scenes: string[] = [];
     let last = '';
 
     for (let step = 1; step <= maxSteps; step++) {
@@ -144,7 +110,7 @@ export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
       });
       if (!asked.length) {
         o.onEvent?.({ type: 'done', reason: 'answered', text: last });
-        return { text: last, reason: 'answered', steps: step, calls, scenes };
+        return { text: last, reason: 'answered', steps: step, calls };
       }
 
       for (const call of asked) {
@@ -160,7 +126,6 @@ export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
         }
         const text = content.filter(c => c.type === 'text').map(c => c.text ?? '').join('\n');
         const images = content.filter(c => c.type === 'image' && c.data);
-        if (ok && call.name === 'write_scene' && typeof call.arguments.name === 'string') scenes.push(call.arguments.name);
         calls.push({ name: call.name, ok });
         o.onCall?.({ name: call.name, arguments: call.arguments, ok, text });
         const [headline, ...rest] = text.split('\n');
@@ -171,12 +136,12 @@ export async function runToolAgent(o: AgentOptions): Promise<AgentResult> {
           const references = call.name.endsWith('_references');
           messages.push(o.vision
             ? { role: 'user', content: references ? 'These are the reference pictures, in the order of the captions above.' : 'This is what you just rendered. Check it: overlapping or off-frame objects, unreadable text, captions covering something, wrong order.', images: images.map(i => i.data!) }
-            : { role: 'user', content: `${images.length} image(s) were rendered and saved. You cannot see images, so judge the scene from the timing outline and the validation instead.` });
+            : { role: 'user', content: `${images.length} image(s) were rendered and saved. You cannot see images, so judge your work from what the tools said instead.` });
         }
       }
     }
     o.onEvent?.({ type: 'done', reason: o.signal?.aborted ? 'stopped' : 'out-of-steps', text: last });
-    return { text: last, reason: o.signal?.aborted ? 'stopped' : 'out-of-steps', steps: maxSteps, calls, scenes };
+    return { text: last, reason: o.signal?.aborted ? 'stopped' : 'out-of-steps', steps: maxSteps, calls };
   } finally {
     await mcp.close().catch(() => undefined);
   }

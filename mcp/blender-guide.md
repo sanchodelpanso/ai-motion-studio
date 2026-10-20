@@ -1,8 +1,8 @@
 # Building models in Blender for CS Motion
 
 You are modeling in a headless Blender that stays open between calls. Everything you build lands in one
-`.blend` in memory; `blender_export` bakes it to a GLB in the mesh library, and a CS Motion scene then
-places that file as a `model` object and animates it.
+`.blend` in memory; `blender_export` bakes it to a GLB in the mesh library, and a Blender shot then brings
+that file in (`blender_open`) with its parts, materials and clips.
 
 ## The loop
 
@@ -19,7 +19,7 @@ file. Use it when you need numbers rather than a picture.
 
 ## World and units
 
-- Blender is **Z-up**, metres. The exporter converts to the Y-up world CS Motion renders in.
+- Blender is **Z-up**, metres. The exporter converts to glTF's Y-up world.
 - Build the model **facing -Y** in Blender. That becomes +Z after export, which is the viewer.
 - So in Blender: +X is the model's left, -Y is its front, +Z is up.
 - Keep the model roughly **1-2 m** on its longest side and standing on **Z = 0**. The scene rescales it,
@@ -85,8 +85,8 @@ mid-tone pick around 0.2-0.6.
 
 ## Animation: the reason to build here
 
-A TRELLIS mesh is one rigid lump, so a scene can only shove it around from outside. A Blender model can
-carry its **own** motion, and the CS Motion `play` verb runs it. This is what you are here for.
+A TRELLIS mesh is one rigid lump, so a shot can only shove it around from outside. A Blender model can
+carry its **own** motion, which comes back as actions in every shot that brings it in. This is what you are here for.
 
 **Every action in the file becomes a glTF clip, named after the action.** Name actions for what they do:
 `Walk`, `LidOpen`, `RotorSpin`.
@@ -180,7 +180,7 @@ Make a looping cycle **identical at the first and last frame**, so `play` with `
 Every request starts from a cleared workspace, so a change to a model built earlier starts with `blender_open`, which
 imports its GLB. What comes in:
 
-- The parts as they were exported, with their names. Groups from a CS Motion scene arrive as **empties**
+- The parts as they were exported, with their names. Groups arrive as **empties**
   named after the group, at the group's pivot: rotate the empty to turn everything inside it.
 - glTF is Y-up; the importer converts it, so the model stands on Z = 0 facing -Y as usual.
 - Its clips come back as actions. Keep them, unless you are asked to change them, so they export again.

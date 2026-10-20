@@ -1,7 +1,6 @@
 import { tr } from '../i18n/index.ts';
 import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
-import type { Compiled } from '../engine/index.ts';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
 import { currentSoundEffects, type SoundStatus } from '../sound/api.ts';
 import { exportVideo, type ExportProgress, type VideoQuality } from './export-video.ts';
@@ -24,7 +23,7 @@ type Mode = '2d' | '3d';
 type Named = Mode | 'mixed';
 const SECTION: Record<Mode, { title: string; button: string; about: string }> = {
   '2d': { title: '2D video', button: '2D', about: 'The flat picture only: the 2D animatic, or the 2D in its look where a scene is drawn in it. No 3D shots.' },
-  '3d': { title: '3D video', button: '3D', about: "Each scene's built 3D shot, where there is one: a Blender render or a 3D scene. Scenes not built yet use the 2D picture." },
+  '3d': { title: '3D video', button: '3D', about: "Each scene's Blender render, where there is one. Scenes not built yet use the 2D picture." },
 };
 /** The mode an export was made in, read from its file name (exports made before the mode was named have none). */
 const modeTag = (name: string): Named | null => /-(2d|3d|mixed)-\d{8}-/.exec(name)?.[1] as Named | null;
@@ -37,7 +36,6 @@ interface Settings {
   quality: VideoQuality;
   /** The 2D in its look where a scene is drawn in it, the mock elsewhere; off, the mock throughout. */
   look2d: boolean;
-  captions: boolean;
   voice: boolean;
   subtitles: boolean;
   music: boolean;
@@ -48,7 +46,7 @@ interface Settings {
   /** A copy to share for review: scene, title, time and narration drawn on every frame. */
   review: boolean;
 }
-const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, captions: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false };
+const DEFAULTS: Settings = { size: '1080p', fps: 30, quality: 'standard', look2d: true, voice: true, subtitles: true, music: true, effects: true, range: 'all', motionBlur: false, review: false };
 const KEY = 'cs-motion.storyboard.export';
 // The mode is not a setting: each section sends its own. Settings saved before the sections existed may still hold shots3d; it is ignored.
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return DEFAULTS; } };
@@ -58,13 +56,12 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`
 
 interface Props {
   doc: StoryboardDoc;
-  compiled: (Compiled | null)[];
   index: number;
   voice: VoiceStatus | null;
   sound: SoundStatus | null;
 }
 
-export default function ExportPanel({ doc, compiled, index, voice, sound }: Props) {
+export default function ExportPanel({ doc, index, voice, sound }: Props) {
   const [settings, setSettings] = useState<Settings>(load);
   const [running, setRunning] = useState<{ mode: Mode; progress: ExportProgress | null } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Mode, string>>>({});
@@ -88,7 +85,7 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
   const effectCount = currentSoundEffects(doc, sound?.manifest).filter(e => e.at >= from && e.at < to).length;
   const withMusic = settings.music && hasMusic, withEffects = settings.effects && effectCount > 0;
   const takes = doc.scenes.map(s => activeTake(s.shot));
-  const built = compiled.filter((c, i) => c || takes[i]).length;
+  const built = takes.filter(Boolean).length;
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
   const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? 192_000 : 0)) / 8 * (to - from);
@@ -103,9 +100,9 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
       // The 2D comes from the look the video is produced in, when it has one and it is wanted.
       const flat = settings.look2d && produced ? drawnInLook(doc, produced, { video: true }) : doc;
       const named: Named = mode === '2d' ? '2d' : built === doc.scenes.length ? '3d' : 'mixed';
-      const file = await exportVideo(flat, compiled, {
+      const file = await exportVideo(flat, {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
-        shots3d: mode === '3d', captions: settings.captions, subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
+        shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
         label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}${settings.review ? '-review' : ''}-${named}`,
         ...(withVoice && { volume: 1 }),
@@ -247,7 +244,6 @@ export default function ExportPanel({ doc, compiled, index, voice, sound }: Prop
           <p className="hint"><strong>{built} {tr('of')} {doc.scenes.length} {tr('scenes built in 3D.')}</strong>{' '}
             {built === doc.scenes.length ? tr('The whole video is 3D.') : built === 0 ? tr('Nothing is built in 3D yet, so this would be a 2D video: build a scene or render the sequence first.') : `${doc.scenes.length - built} scene${doc.scenes.length - built === 1 ? ' is' : 's are'} still 2D.`}</p>
           {built < doc.scenes.length && lookCheck}
-          <label className="check"><input type="checkbox" checked={settings.captions} disabled={busy} onChange={e => set({ captions: e.target.checked })} /> {tr('The shots\' own captions')}</label>
           {drafts > 0 && <p className="hint">{drafts} {tr('Blender render')}{drafts === 1 ? tr(' is') : tr('s are')} {tr('smaller than')} {size.id}{tr(', and will be scaled up: render')} {drafts === 1 ? tr('it') : tr('them')} {tr('final for a sharp export.')}</p>}
           {exportButton('3d', built === 0)}
           <div className="blender-renders">

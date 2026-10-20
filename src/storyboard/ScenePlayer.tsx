@@ -10,7 +10,7 @@ import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } fr
 import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, type StoryScene, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { Colored } from './Sections.tsx';
 import { useUIState } from './ui-state.tsx';
-import { api } from './scenes-api.ts';
+import { api } from './dev-server.ts';
 
 type Box = [number, number, number, number];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));

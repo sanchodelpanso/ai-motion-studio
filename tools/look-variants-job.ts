@@ -12,7 +12,7 @@ import type { CodexEffort } from '../src/agents/codex.ts';
 import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
-import { readRef } from './shot-agent.ts';
+import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
 

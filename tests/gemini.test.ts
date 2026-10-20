@@ -6,9 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toGeminiTurn } from '../src/agents/gemini.ts';
-import { runGeminiAgent } from '../tools/cli-agent.ts';
+import { BLENDER_MCP, runGeminiAgent } from '../tools/cli-agent.ts';
 import { NodeGeminiClient, runGemini } from '../tools/gemini-cli.ts';
-import { SCENE_MCP } from '../tools/shot-agent.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-gemini.mjs', import.meta.url));
 let dir = '', log = '', usage = '';
@@ -64,17 +63,17 @@ test('limits count Gemini tokens apart from Claude, per job', async () => {
 test('the agent gets only its server, trusted and narrowed to its tools, and its calls are reported', async () => {
   process.env.FAKE_GEMINI_MODE = 'tool';
   const events: { type: string; name?: string; summary?: string }[] = [];
-  const result = await runGeminiAgent({ server: SCENE_MCP, system: 'SYS', prompt: 'PROMPT', model: 'default', effort: 'low', onEvent: e => events.push(e as never) });
+  const result = await runGeminiAgent({ server: BLENDER_MCP, system: 'SYS', prompt: 'PROMPT', model: 'default', effort: 'low', onEvent: e => events.push(e as never) });
   const [call] = await calls();
-  assert.deepEqual(Object.keys(call.settings.mcpServers), [SCENE_MCP.name]);
-  assert.equal(call.settings.mcpServers[SCENE_MCP.name].trust, true);
-  assert.deepEqual(call.settings.mcpServers[SCENE_MCP.name].includeTools, SCENE_MCP.tools);
-  assert.equal(call.argv[call.argv.indexOf('--allowed-mcp-server-names') + 1], SCENE_MCP.name);
+  assert.deepEqual(Object.keys(call.settings.mcpServers), [BLENDER_MCP.name]);
+  assert.equal(call.settings.mcpServers[BLENDER_MCP.name].trust, true);
+  assert.deepEqual(call.settings.mcpServers[BLENDER_MCP.name].includeTools, BLENDER_MCP.tools);
+  assert.equal(call.argv[call.argv.indexOf('--allowed-mcp-server-names') + 1], BLENDER_MCP.name);
   assert.match(call.input, /^SYS[\s\S]*TOOL NAMES[\s\S]*---\n\nPROMPT$/);
   assert.deepEqual(events.map(e => e.type), ['text', 'tool', 'result', 'done']);
-  assert.equal(events[1].name, 'write_scene', 'the tool is named without its mcp_<server>_ prefix');
-  assert.equal(events[2].summary, 'Saved scenes/shot.json.');
+  assert.equal(events[1].name, 'blender_script', 'the tool is named without its mcp_<server>_ prefix');
+  assert.equal(events[2].summary, 'Ran the script.');
   assert.equal(result.text, 'Done now.');
-  assert.deepEqual(result.calls, [{ name: 'write_scene', ok: true }]);
+  assert.deepEqual(result.calls, [{ name: 'blender_script', ok: true }]);
   assert.deepEqual(result.usage, { input: 60, cached: 40, output: 30 });
 });

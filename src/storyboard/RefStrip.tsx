@@ -1,7 +1,7 @@
 import { tr } from '../i18n/index.ts';
 import { X } from 'lucide-react';
 import { useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
-import { api } from './scenes-api.ts';
+import { api } from './dev-server.ts';
 
 /** Pictures an agent can look at; GIFs upload fine for the studio, but a model is never shown one. */
 const PICTURE = /^image\/(png|jpeg|webp)$/;

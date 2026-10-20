@@ -1,5 +1,5 @@
 // Explanation Motion Studio: the studio as a desktop app. It is a window around the same dev server `npm run dev`
-// starts, so the pages, the scenes API, the API process and its runs, and the agents, Blender and ffmpeg they start all
+// starts, so the pages, the dev server's own API, the API process and its runs, and the agents, Blender and ffmpeg they start all
 // work as they do in a browser.
 //
 // Packaged, the code (and its node_modules) is inside the app, read-only, and runs on Electron's own Node. The work
@@ -14,7 +14,7 @@ import net from 'node:net';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, Menu, Notification, shell, type MenuItemConstructorOptions } from 'electron';
 
-/** What the scenes API says it is (tools/vite-scenes.ts). */
+/** What the dev server says it is (/api/health, tools/vite-studio.ts). */
 const APP_ID = 'cs-motion-studio';
 /**
  * The port tools look for a studio on first (5173, npm run dev's); with a data folder of its own the app keeps off

@@ -31,7 +31,7 @@ const voiceOut = path.join(out, 'voice'), browsersOut = path.join(out, 'browsers
  */
 const CODE = ['tools', 'src', 'mcp', 'public', 'library/skills', 'vite.config.ts', 'tsconfig.json', 'package-lock.json',
   ...readdirSync(ROOT).filter(f => f.endsWith('.html'))];
-/** The look library and what it shows, plus the scenes the 3D tools start from. */
+/** The look library and what it shows, with the reference pictures its looks name (scenes/refs/). */
 const SEED = ['library/looks', 'library/learning', 'renders/library', 'blender/looks', 'scenes'];
 /**
  * Of scenes/, not what belongs to storyboards (none ship): their logos and photos (assets/) and the pictures given as

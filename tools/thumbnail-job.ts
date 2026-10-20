@@ -14,7 +14,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
-import { readRef } from './shot-agent.ts';
+import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 
 const REPAIRS = 2;

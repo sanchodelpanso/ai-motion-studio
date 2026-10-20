@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // CS Motion Blender MCP server: a model builds a 3D model in a headless Blender, looks at renders of it,
-// and exports it into the mesh library, where an ordinary CS Motion scene can place and animate it.
+// and exports it into the mesh library, where a Blender shot can bring it in with its clips.
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
 import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -40,7 +40,7 @@ const LIVE_RULES = `## This Blender is the user's own, already open
 const INSTRUCTIONS = `Build 3D models in Blender and file them in the CS Motion mesh library.
 
 The model you build here can carry its own baked animation — a rigged walk, a lid opening, gears turning —
-which a CS Motion scene runs with a "play" step. That is the point of building here rather than generating
+which comes back as actions in every shot that brings it in. That is the point of building here rather than generating
 a mesh from a picture: TRELLIS.2 produces one rigid lump, Blender produces a model with moving parts.
 
 Workflow:
@@ -495,7 +495,7 @@ function createServer() {
   if (SHOT?.src && SHOTS) registerSourceTools(server, SHOT.src, SHOTS);
   else server.registerTool('blender_export', {
     title: 'Export to the mesh library',
-    description: 'Export the model as a GLB into scenes/models/, where a CS Motion scene can place it as a "model" object. Every action in the file becomes a clip a scene plays with a "play" step. Returns the file name, its size, triangle count and clip names.',
+    description: 'Export the model as a GLB into scenes/models/, the mesh library, where a Blender shot can bring it in (blender_open). Every action in the file becomes a clip, which comes back as an action in the shot. Returns the file name, its size, triangle count and clip names.',
     inputSchema: z.object({
       label: z.string().min(1).max(200).describe('What the model is, in a few words: "a toy robot", "a treasure chest". Long labels are shortened, never refused.'),
       animation: z.boolean().default(true).describe('Bake the actions into the GLB. False exports static geometry only.'),
@@ -510,8 +510,8 @@ function createServer() {
       const bytes = await readFile(file);
       const mesh = await saveMesh({ glb: new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength), label, source: 'blender' });
       const clips = mesh.clips.length
-        ? `It carries ${mesh.clips.length} clip(s): ${mesh.clips.map(c => `"${c.name}" (${c.duration} s)`).join(', ')}. A scene runs one with {"do": "play", "target": <the model's id>, "clip": "<name>", "duration": <the clip's seconds>}.`
-        : 'It carries no clips, so a scene animates it as one rigid piece through its groups.';
+        ? `It carries ${mesh.clips.length} clip(s): ${mesh.clips.map(c => `"${c.name}" (${c.duration} s)`).join(', ')}. A shot that brings it in gets each one back as an action.`
+        : 'It carries no clips, so a shot that brings it in moves it as one rigid piece.';
       return {
         content: [text([
           `Exported ${mesh.src} — "${mesh.label}".`,

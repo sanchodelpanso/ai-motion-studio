@@ -25,7 +25,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { createLibraryLook, deleteLibraryLook, readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
-import { readRef } from './shot-agent.ts';
+import { readRef } from './image-store.ts';
 import { hold } from './busy.ts';
 import { deckLookRefs } from './slide-pictures.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';

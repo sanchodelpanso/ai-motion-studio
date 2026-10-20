@@ -326,7 +326,7 @@ export async function runCodexAgent(o: CliAgentOptions): Promise<CliAgentResult>
         '-c', `mcp_servers.${o.server.name}.args=${JSON.stringify(o.server.args)}`,
         ...Object.entries(o.server.env ?? {}).flatMap(([k, v]) => ['-c', `mcp_servers.${o.server.name}.env.${k}=${JSON.stringify(v)}`]),
         // The run is non-interactive (approval_policy never), so a tool that needs approval is refused, and Codex
-        // counts any tool that changes something as needing it: write_scene, patch_scene, blender_script. This
+        // counts any tool that changes something as needing it: blender_script, source_write, source_edit. This
         // server's tools are the whole job, so they are approved up front; Codex's own shell stays read-only.
         '-c', `mcp_servers.${o.server.name}.default_tools_approval_mode="approve"`,
         // --ignore-user-config leaves Codex's own features on: each adds tools to every turn's context, and the

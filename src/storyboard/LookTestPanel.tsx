@@ -11,7 +11,7 @@ import { Check, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api } from './scenes-api.ts';
+import { api } from './dev-server.ts';
 import { LOOK_PRESETS, lookApi, lookBudget, shotApi, variantsApi, type ShotEngine, type VariantsDone, type VariantsJob } from './api.ts';
 import { MAX_VARIANT_REFS, VARIANT_COUNTS } from './look-variants.ts';
 import RefStrip from './RefStrip.tsx';

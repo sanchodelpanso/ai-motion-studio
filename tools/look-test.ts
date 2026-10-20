@@ -15,7 +15,7 @@ import { LOOK_PRESETS, lookBudget } from '../src/storyboard/api.ts';
 import { blenderLookSystem, lookCaption, lookFixBrief, lookTestBrief, stillId } from '../src/storyboard/prompt.ts';
 import { BLENDER_FPS, BOARD_NAME, LOOK_ID, familyEngine, parseDecided, type LookKitInfo, type LookMoment, type LookRender, type LookReview, type LookSpec, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { connectBlenderTools } from './blender-agent.ts';
-import { BLENDER_SHOT_MCP } from './blender-shot-agent.ts';
+import { BLENDER_SHOT_MCP, type ShotOptions, type ShotResult } from './blender-shot-agent.ts';
 import { renderBlend, renderSetup } from './blender-shot-render.ts';
 import { SHOT_ENV, type ShotSetup } from './blender-shot-store.ts';
 import { agentRunner } from './cli-agent.ts';
@@ -24,7 +24,7 @@ import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
 import { exportKit, lookFile } from './look-kit.ts';
 import { RENDERS_DIR, SCENES_DIR } from './scene-store.ts';
-import { EXT, readRef, type ShotOptions, type ShotResult } from './shot-agent.ts';
+import { EXT, readRef } from './image-store.ts';
 
 export { LOOKS_DIR, exportKit, kitFile, lookFile, lookKit } from './look-kit.ts';
 export const LOOK_RENDERS_DIR = path.join(RENDERS_DIR, 'looks');
@@ -196,7 +196,7 @@ export async function runLookTest(o: LookOptions): Promise<LookResult> {
     // The kit: written whenever there are stills, so the test can be applied straight away.
     const kit = stills ? await exportKit(o.doc.id, o.id).catch(e => { o.onEvent?.({ type: 'text', text: (e as Error).message }); return undefined; }) : undefined;
     return {
-      name: o.id, written: changed, text, summary, gaps: [], decided, stills, calls, seconds: (performance.now() - started) / 1000,
+      name: o.id, written: changed, text, summary, decided, stills, calls, seconds: (performance.now() - started) / 1000,
       cost: cost === undefined && !reviewCost ? undefined : (cost ?? 0) + reviewCost,
       ...(found && { review: { ...found, passes, ...(passes && first !== undefined && { first }), ...(reviewCost && { cost: reviewCost }) } }), ...(kit && { kit }),
     };

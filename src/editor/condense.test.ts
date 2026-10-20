@@ -5,7 +5,7 @@ import { solveScene } from './condense.ts';
 import { layoutCut } from './layout.ts';
 import { layoutSilences } from './cut.ts';
 import { resolveProgram } from './program.ts';
-import { applyMeasuredVoice, shotClock, takeClock, visualTime, voiceTrackMatches } from '../storyboard/voice-timing.ts';
+import { applyMeasuredVoice, takeClock, visualTime, voiceTrackMatches } from '../storyboard/voice-timing.ts';
 import { changedSinceDrawn } from '../storyboard/staleness.ts';
 import { contentHash } from '../storyboard/mock-plan.ts';
 import { narrationScript } from '../storyboard/narration.ts';
@@ -84,17 +84,17 @@ test('part of a scene given a length is solved from its own silences; spoken aga
 
 test('a picture made before its scene was fitted plays through a clock and is not out of date; an edit to the scene is', () => {
   const { doc, voice } = voiced();
-  // A 2D drawing made for the voiced timing, a 3D shot built then, and a Blender take rendered then.
+  // A 2D drawing made for the voiced timing, and a Blender take rendered then.
   const take = { id: 't1', quality: 'preview' as const, at: 5, fps: 24, frames: 150, width: 1280, height: 720, ext: 'jpg' as const };
   const drawn = { ...doc, animatic: { compiled: true, scenes: { s: 'draw(c, t) {}' } }, mockPlan: { scenes: { s: { plan: {}, hash: contentHash(doc.scenes[0]), at: 1 } } },
-    scenes: [{ ...doc.scenes[0], shot: { scene: 'condense-test-s', runs: [{ at: 9, engine: 'x', model: 'y', direction: '', fresh: true, ok: true, summary: '', seconds: 1 }], blender: { takes: [take] } } }] } as unknown as StoryboardDoc;
+    scenes: [{ ...doc.scenes[0], shot: { blender: { takes: [take] } } }] } as unknown as StoryboardDoc;
   const fitted = layoutCut(asking(drawn, { duration: 5 }), voice).doc, scene = fitted.scenes[0];
   assert.equal(changedSinceDrawn(scene, contentHash(doc.scenes[0]), 'draw(c, t) {}'), false, 'only retimed: the drawing plays through its clock');
-  assert.equal(scene.visualClocks?.length, 3, 'the drawing, the 3D shot and the take each have a clock');
+  assert.equal(scene.visualClocks?.length, 2, 'the drawing and the take each have a clock');
   // m3 started at 2.7 s; fitted, it starts at 1.867 s, and the picture made for 2.7 s is shown then.
   const m3 = scene.voiceTiming!.parts.find(p => p.id === 'm3')!.start;
   assert.equal(m3, 1.867);
-  for (const code of ['draw(c, t) {}', shotClock(scene), takeClock(take)]) assert.ok(Math.abs(visualTime(scene, code, m3).seconds - 2.7) < 1e-6, code);
+  for (const code of ['draw(c, t) {}', takeClock(take)]) assert.ok(Math.abs(visualTime(scene, code, m3).seconds - 2.7) < 1e-6, code);
   const reworded = { ...scene, narration: scene.narration.map(n => n.id === 'm1' ? { ...n, say: 'An order arrives.' } : n) };
   assert.equal(changedSinceDrawn(reworded, contentHash(doc.scenes[0]), 'draw(c, t) {}'), true, 'edited: it needs drawing again');
   // Slowed evenly rather than held before beats.

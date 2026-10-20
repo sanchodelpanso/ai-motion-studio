@@ -1,7 +1,11 @@
-// Reads what the generator needs from a GLB without decoding it: the bounding box (accessor min/max of
+// Reads what the mesh library needs from a GLB without decoding it: the bounding box (accessor min/max of
 // every mesh position, placed by the node transforms) and the triangle count. Works in the browser and Node.
 import * as THREE from 'three';
-import { round, type Vec3 } from '../engine/index.ts';
+
+/** A point or a size, in the file's own units. */
+export type Vec3 = [number, number, number];
+
+const round = (n: number, digits: number) => Math.round(n * 10 ** digits) / 10 ** digits;
 
 /** A baked animation the file carries: Blender's actions arrive here as glTF clips. */
 export interface GlbClip { name: string; duration: number }
@@ -82,11 +86,4 @@ function clipsOf(gltf: Gltf): GlbClip[] {
     }, 0);
     return { name: animation.name || `clip${i}`, duration: round(end, 3) };
   });
-}
-
-/** A model's size in world units with its proportions kept, scaled so its longest side is `longest`. */
-export function fitSize(native: Vec3, longest: number): Vec3 {
-  const max = Math.max(...native);
-  if (!(max > 0)) return [longest, longest, longest];
-  return native.map(v => round(Math.max(v / max * longest, longest * 0.01), 3)) as Vec3;
 }

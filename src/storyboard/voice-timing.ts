@@ -36,12 +36,11 @@ export function mapTime(t: number, points: [number, number][]): number {
 }
 
 /**
- * What else a scene's picture is made of, besides its drawings, by identity: its CS Motion 3D shot (by the run that
- * built it) and each Blender take (by when it was rendered). Each gets a clock when the scene is retimed after it.
+ * What else a scene's picture is made of, besides its drawings, by identity: each Blender take (by when it was
+ * rendered). Each gets a clock when the scene is retimed after it.
  */
-export const shotClock = (scene: StoryScene) => { const run = [...(scene.shot?.runs ?? [])].reverse().find(r => r.ok); return scene.shot?.scene && run ? `shot:${run.at}` : ''; };
 export const takeClock = (take: { id?: string; quality: string; at: number }) => `take:${take.id ?? take.quality}@${take.at}`;
-const pictureCodes = (scene: StoryScene) => [shotClock(scene), ...(scene.shot?.blender?.takes ?? []).map(takeClock)].filter(Boolean);
+const pictureCodes = (scene: StoryScene) => (scene.shot?.blender?.takes ?? []).map(takeClock);
 
 export function visualTime(scene: StoryScene, code: string, seconds: number) {
   const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;

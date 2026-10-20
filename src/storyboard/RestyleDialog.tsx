@@ -8,7 +8,7 @@ import { useEngine } from './engine.tsx';
 import { helperOf, helperUse } from './look-helpers.ts';
 import type { Look2DRun } from './Look2D.tsx';
 import { noteImageUrl } from './ScenePlayer.tsx';
-import { api } from './scenes-api.ts';
+import { api } from './dev-server.ts';
 import { pad2, type Look2D, type StoryboardDoc } from './types.ts';
 
 export interface RestyleAsk { thing: string; change?: string; from?: string; image?: string }

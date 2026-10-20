@@ -1,33 +1,12 @@
-// What a storyboard scene becomes when an agent builds it as a 3D shot: the instructions, and the scene written
-// out as a brief. The agent drives this project's own MCP server (scene_reference, write_scene, render_scene…).
+// What a storyboard scene becomes when an agent builds it as a 3D shot in Blender: the instructions, and the scene
+// written out as a brief. The agent drives the Blender MCP server (blender_reference, blender_script, blender_render…).
 import { colourLanguage, specLines } from './look-spec.ts';
 import { BLENDER_FPS, FAMILY_LABEL, RESTYLE_LABEL, type RestyleLayer, animaticMuted, beatAt, beatsOf, blenderFrames, durationOf, familyOf, narrationParts, pad2, scenesIn, sequenceFrames, sequenceShots, shotName, timecode, timecodeTenths, videoFrame, type Cue, type EditNote, type LookFamily, type LookKitInfo, type LookMoment, type LookReview, type LookSpec, type StoryboardDoc } from './types.ts';
-
-export const SHOT_SYSTEM = `You are a motion designer who authors CS Motion scenes. You turn one shot of an educational video's storyboard into a finished 3D shot, by calling tools.
-
-HOW TO WORK
-1. Call scene_reference first, once. It is the scene format (every primitive, property, verb and timing rule) and the authoring guide. Follow the format exactly.
-2. Call scene_references to see the pictures for this shot: blocking frames drawn from the 2D animatic (composition and timing), and style references (the look to aim for).
-3. When the brief says the shot already exists, read_scene it first and change it; do not start over unless the brief says to.
-4. Plan in a few lines: the objects, the look (materials, colours, lighting, camera), and the beats with their times, matched to the narration timing in the brief.
-5. Call write_scene with the scene name the brief gives. Study the storyboard it returns against the blocking frames and the style references: composition and focus point, what the eye reads first, timing against the narration, text legibility, captions covering objects, the colour language. Use render_scene with layout "frames" at a key moment to compare closely.
-6. Revise until it reads as a finished motion-design shot rather than a diagram: considered materials, depth, lighting, camera and easing. Make fixes and revisions with patch_scene, which changes values by path: when validation refuses a write, patch exactly the paths it names. Writing a large scene out in full takes minutes, so use write_scene again only to start over.
-7. Then stop and answer: two or three sentences on what you built, then a line "Missing:" followed by every renderer feature this shot's look needed that the scene format could not express, one per line as "- <feature>: <what it would add to this shot>". Write "Missing: none" when nothing was missing.
-
-RULES
-- Write only the scene named in the brief. Never write any other scene.
-- Never add temporary markers, probes or helper objects to the scene to find your way: read_scene gives a large scene as a map with every object's position, and a render shows where things land.
-- The shot lasts exactly as long as the brief says: set the scene's "duration" to it, and fit the beats inside it.
-- The brief's colour language and look replace the authoring guide's default palette.
-- Blocking frames are flat 2D sketches: match their composition, framing and timing, never their flat drawing style.
-- Use the brief's on-screen text verbatim, as captions or text objects, at the moments the narration reaches it.
-- When the look asks for something the format cannot do (a shader, a post effect, a material, a kind of motion), approximate it simply and name it under Missing. Never fake it with clutter.
-- One tool call per turn.`;
 
 export interface ShotReferences {
   /** Fractions of the scene at which blocking frames were drawn from the animatic. */
   blocking: number[];
-  /** The look (storyboard-wide) and shot style references, as their paths in scenes/, which a scene can also show. */
+  /** The look (storyboard-wide) and shot style references, as their paths in scenes/, which a shot can also use. */
   look: string[];
   shot: string[];
 }
@@ -39,8 +18,6 @@ export interface ShotBrief {
   direction: string;
   /** Replace the shot instead of revising it. */
   fresh: boolean;
-  /** Which scene files exist, to say whether this shot and its neighbours are built. */
-  built: (name: string) => boolean;
   references: ShotReferences;
   /** A run on this shot that stopped before it finished, which this one picks up. */
   continuing?: { direction: string; error: string; steps: string[] };
@@ -48,7 +25,7 @@ export interface ShotBrief {
 
 const list = (items: string[]) => items.map(v => `- ${v}`).join('\n');
 
-/** What differs between a brief for a CS Motion scene and one for a Blender shot. */
+/** What a brief says in the terms of the thing it builds. */
 interface BriefKind {
   /** The lines after the shot's heading: what to build, and whether it exists. */
   task: string[];
@@ -149,27 +126,6 @@ function brief(b: ShotBrief, kind: BriefKind): string {
     ].join('\n\n') : '',
     `### Direction for this run\n${b.direction.trim() || (b.continuing ? 'Finish what the stopped run was asked.' : 'Nothing beyond the storyboard: make it the best shot it can be.')}`,
   ].filter(Boolean).join('\n\n');
-}
-
-/** The scene as a brief for the agent. */
-export function shotBrief(b: ShotBrief): string {
-  const name = shotName(b.doc, b.index), dur = durationOf(b.doc.scenes[b.index]);
-  return brief(b, {
-    task: [
-      `Scene to write: "${name}". Duration: ${dur} seconds.`,
-      b.built(name)
-        ? b.fresh ? `The shot exists as scene "${name}", but build it again from scratch: the new version replaces it.` : `The shot exists as scene "${name}". Read it first and revise it; keep what already works.`
-        : `The shot has not been built yet: build it from scratch.`,
-    ],
-    span: (a, z) => `${a.toFixed(1)}–${z.toFixed(1)} s`,
-    neighbour: i => {
-      const file = shotName(b.doc, i);
-      return b.built(file) ? ` It is built as scene "${file}": read_scene it and carry its objects, materials, camera and palette across wherever this shot continues it.` : '';
-    },
-    pictures: 'scene_references',
-    placeable: files => `The style references are files in scenes/, so the scene can also show them: as an "image" (a photo or painting on a plane), a part's "texture", or a "mosaic" that turns the picture into tiles, each with "crop" to use part of it. ${files.map(p => `"${p}"`).join(', ')}. list_images gives their pixel sizes.`,
-    halfDone: 'Every change it saved is in the scene now, so the scene may be half-done: a timeline cleared but not yet rebuilt, objects added but not yet animated. Read the scene, compare it with what the run was asked, and finish that work. Keep what it already did right; do not start over.',
-  });
 }
 
 /** What the Blender system prompts say that depends on the look's family. */
@@ -327,8 +283,8 @@ export function blenderShotBrief(b: BlenderShotBrief): string {
   });
 }
 
-/** The captions scene_references shows with each picture, in the order the files are numbered. */
-export function referenceCaptions(doc: StoryboardDoc, index: number, refs: ShotReferences, also = 'which the scene can also show', blocking?: (f: number, i: number, n: number) => string) {
+/** The captions blender_references shows with each picture, in the order the files are numbered. */
+export function referenceCaptions(doc: StoryboardDoc, index: number, refs: ShotReferences, also: string, blocking?: (f: number, i: number, n: number) => string) {
   const s = doc.scenes[index], dur = durationOf(s);
   return [
     ...refs.blocking.map((f, i) => ({ role: 'blocking', caption: blocking?.(f, i, refs.blocking.length) ?? `Blocking frame ${i + 1} of ${refs.blocking.length}, at ${(f * dur).toFixed(1)} s of ${dur} s: composition and timing only, drawn flat.` })),

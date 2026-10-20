@@ -3,7 +3,7 @@
 // sees. What it may reach is the server's to decide (tools/share-gate.ts); this page only shows what it got.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { onServerEvent } from '../storyboard/scenes-api.ts';
+import { onServerEvent } from '../storyboard/dev-server.ts';
 import { GUEST_NAME_KEY, MAX_GUEST_NAME, commentsOf, shareApi, type ShareMe, type ShareView } from '../storyboard/share.ts';
 import ReviewPlayer from './ReviewPlayer.tsx';
 import ScriptPanel, { type Target } from './ScriptPanel.tsx';

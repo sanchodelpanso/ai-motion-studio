@@ -7,7 +7,7 @@ import { spendLine } from '../agents/spend.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { boardApi, type Activity, type ActivityStatus } from './api.ts';
 import { took, usd } from './run-state.tsx';
-import { onServerEvent } from './scenes-api.ts';
+import { onServerEvent } from './dev-server.ts';
 import { pad2, type StoryboardDoc } from './types.ts';
 import { RunUse } from './meters.tsx';
 

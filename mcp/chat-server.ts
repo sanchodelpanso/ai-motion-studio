@@ -25,7 +25,7 @@ import { attachedFile, readAttached } from '../tools/chat/files.ts';
 import { addEffect, chatDir, filesDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
-import { ensureStudio } from '../tools/render-service.ts';
+import { ensureStudio } from '../tools/studio-server.ts';
 import { DATA_ROOT } from '../tools/scene-store.ts';
 import { closeFrames, renderStill, shrinkPictures } from '../tools/sg/frames.ts';
 

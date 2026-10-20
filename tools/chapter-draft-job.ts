@@ -24,7 +24,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { RENDERS_DIR } from './scene-store.ts';
-import { readRef } from './shot-agent.ts';
+import { readRef } from './image-store.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];

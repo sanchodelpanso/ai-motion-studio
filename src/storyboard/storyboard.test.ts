@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SHOT_SYSTEM, referenceCaptions, shotBrief } from './prompt.ts';
+import { blenderShotBrief, referenceCaptions, type BlenderShotBrief } from './prompt.ts';
 import { draw } from './sketches/arrays.ts';
 import { draw as drawMotion } from './sketches/arrays-motion.ts';
 import { boardVoiceScript, narrationClipId, narrationScript, narrationText, parseNarrationText, voiceSource } from './narration.ts';
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, parseGaps, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
+import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -59,19 +59,11 @@ test('a shot is its recorded scene file, or one named after the storyboard and s
   assert.ok(shotName(long, 0).length <= 64);
 });
 
-test('the renderer gaps are read from the "Missing:" list of an answer', () => {
-  assert.deepEqual(parseGaps('Built the shelf.\n\nMissing: none'), { summary: 'Built the shelf.', gaps: [] });
-  assert.deepEqual(parseGaps('Done.\n**Missing:**\n- depth of field: soft background\n* bloom: the cyan pulse glows\n'), {
-    summary: 'Done.', gaps: ['depth of field: soft background', 'bloom: the cyan pulse glows'],
-  });
-  assert.deepEqual(parseGaps('No list at all.'), { summary: 'No list at all.', gaps: [] });
-});
-
 test('patches change the look and one shot, and an import keeps both', () => {
-  const patched = mergeStoryboard(arrays, { look: { notes: 'matte clay' }, shots: { 'bookshelf': { refs: ['refs/wood.png'], gaps: ['bloom'] } } });
+  const patched = mergeStoryboard(arrays, { look: { notes: 'matte clay' }, shots: { 'bookshelf': { refs: ['refs/wood.png'] } } });
   assert.equal(patched.look!.notes, 'matte clay');
   assert.deepEqual(patched.look!.refs, []);
-  assert.deepEqual(patched.scenes[1].shot, { refs: ['refs/wood.png'], gaps: ['bloom'] });
+  assert.deepEqual(patched.scenes[1].shot, { refs: ['refs/wood.png'] });
   assert.equal(patched.scenes[0].shot, undefined);
   assert.equal(arrays.scenes[1].shot, undefined, 'the original is untouched');
 
@@ -82,35 +74,34 @@ test('patches change the look and one shot, and an import keeps both', () => {
   assert.equal(carried.scenes.length, 19);
 });
 
+/** A Blender brief for a shot not built yet, its .blend at /x. */
+const shotOf = (b: Pick<BlenderShotBrief, 'doc' | 'index' | 'direction'> & Partial<BlenderShotBrief>) => blenderShotBrief({
+  fresh: false, built: () => false, references: { blocking: [], look: [], shot: [] }, exists: false, file: '/x/shot.blend', blendOf: () => null, scenesDir: '/x', ...b,
+});
+
 test('the brief carries the beat, its timing, its neighbours and the direction', () => {
   const doc = mergeStoryboard(arrays, { look: { notes: 'Matte clay on near black.' } });
-  const brief = shotBrief({ doc, index: 2, direction: 'Slower cyan jump.', fresh: false, built: n => n === 'arrays-02-bookshelf', references: { blocking: [0.1, 0.5], look: ['refs/look.png'], shot: [] } });
+  const brief = shotOf({ doc, index: 2, direction: 'Slower cyan jump.', references: { blocking: [0.1, 0.5], look: ['refs/look.png'], shot: [] }, blendOf: i => i === 1 ? '/x/bookshelf.blend' : null });
   assert.match(brief, /Shot 03 of 20: Direct access/);
-  assert.match(brief, /Scene to write: "arrays-03-direct-access"\. Duration: 22 seconds\./);
   assert.match(brief, /has not been built yet/);
-  assert.match(brief, /- 0\.0–\d+\.\d s “Say you want the item in slot 4\./);
+  assert.match(brief, /- 0\.0–\d+\.\d s \(frames 1–\d+\) “Say you want the item in slot 4\./);
   assert.match(brief, /“go straight to it”/);
   assert.match(brief, /Focus point: 64% across, 42% down/);
   assert.match(brief, /Matte clay on near black\./);
   assert.match(brief, /#52D4E4 Cyan: access/);
   assert.match(brief, /Values stay 12, 5, 9, 3, 7, 1/);
-  assert.match(brief, /built as scene "arrays-02-bookshelf": read_scene it/);
+  assert.match(brief, /It is built in Blender \(\/x\/bookshelf\.blend\)/);
   assert.match(brief, /2 blocking frames from the 2D animatic, at 2\.2 s, 11\.0 s; 1 look reference shared/);
-  assert.match(brief, /so the scene can also show them: as an "image".*"refs\/look\.png"/);
+  assert.match(brief, /so the shot can also use them.*"\/x\/refs\/look\.png"/);
   assert.match(brief, /Slower cyan jump\./);
-
-  const revise = shotBrief({ doc, index: 2, direction: '', fresh: false, built: () => true, references: { blocking: [], look: [], shot: [] } });
-  assert.match(revise, /exists as scene "arrays-03-direct-access"\. Read it first and revise it/);
-  assert.match(revise, /None were attached/);
-  assert.match(shotBrief({ doc, index: 2, direction: '', fresh: true, built: () => true, references: { blocking: [], look: [], shot: [] } }), /build it again from scratch/);
-  assert.match(SHOT_SYSTEM, /Missing:/);
+  assert.match(shotOf({ doc, index: 2, direction: '' }), /None were attached/);
 });
 
 test('reference captions follow the order the pictures are numbered in', () => {
-  const captions = referenceCaptions(arrays, 0, { blocking: [0.1, 0.9], look: ['refs/look.png'], shot: ['refs/a.png', 'refs/b.png'] });
+  const captions = referenceCaptions(arrays, 0, { blocking: [0.1, 0.9], look: ['refs/look.png'], shot: ['refs/a.png', 'refs/b.png'] }, 'a picture file the shot can also use');
   assert.deepEqual(captions.map(c => c.role), ['blocking', 'blocking', 'look', 'shot', 'shot']);
   assert.match(captions[1].caption, /at 14\.4 s of 16 s/);
-  assert.match(captions[3].caption, /Style reference 1 of 2, for this shot: "refs\/a\.png", which the scene can also show/);
+  assert.match(captions[3].caption, /Style reference 1 of 2, for this shot: "refs\/a\.png", a picture file the shot can also use/);
 });
 
 /** A 2D context that accepts every call, so the animatic can be run without a browser. */
@@ -191,14 +182,14 @@ test('a patch replaces one scene\'s narration and leaves the rest', () => {
 });
 
 test('a continued run is told what the stopped one was asked, why it stopped and how far it got', () => {
-  const continuing = { direction: 'Twice denser grid.', error: "You've hit your session limit", steps: ['read_scene', 'patch_scene · 148 changes · unfinished'] };
-  const brief = shotBrief({ doc: arrays, index: 0, direction: '', fresh: false, built: () => true, references: { blocking: [], look: [], shot: [] }, continuing });
+  const continuing = { direction: 'Twice denser grid.', error: "You've hit your session limit", steps: ['blender_scene', 'blender_script · Lay out the grid · unfinished'] };
+  const brief = shotOf({ doc: arrays, index: 0, direction: '', exists: true, built: () => true, continuing });
   assert.match(brief, /### Picking up a run that stopped/);
   assert.match(brief, /stopped before it finished \(You've hit your session limit\)\. It was asked: “Twice denser grid\.”/);
-  assert.match(brief, /- patch_scene · 148 changes · unfinished/);
+  assert.match(brief, /- blender_script · Lay out the grid · unfinished/);
   assert.match(brief, /may be half-done/);
   assert.match(brief, /### Direction for this run\nFinish what the stopped run was asked\./);
-  assert.match(shotBrief({ doc: arrays, index: 0, direction: '', fresh: false, built: () => true, references: { blocking: [], look: [], shot: [] }, continuing: { ...continuing, steps: [] } }), /Its steps were not recorded\./);
+  assert.match(shotOf({ doc: arrays, index: 0, direction: '', exists: true, built: () => true, continuing: { ...continuing, steps: [] } }), /Its steps were not recorded\./);
 });
 
 test('a creator can request a whole-plan change without educator notes', async () => {

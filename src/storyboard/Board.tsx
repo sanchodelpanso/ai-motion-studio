@@ -2,15 +2,13 @@ import { DevMonitor } from './DevMonitor.tsx';
 import { Aperture, BookOpen, History, Maximize, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
-import { shotClock, takeClock, visualTime, voiceTrackMatches } from './voice-timing.ts';
+import { takeClock, visualTime, voiceTrackMatches } from './voice-timing.ts';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './Specialists.tsx';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
-import { compile, sample, type Compiled, type SceneDoc } from '../engine/index.ts';
-import { SceneRenderer } from '../render/SceneRenderer.ts';
 import { trackVersion, voiceUrl } from '../voice/api.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
@@ -95,7 +93,7 @@ const AUDIO_TRACKS: { id: AudioTrack; label: string }[] = [{ id: 'voice', label:
 const ALL_VIEWS: { id: View; label: string; title: string }[] = [
   { id: 'sketch', label: tr('Sketch'), title: 'The sketch: the mock every look is drawn from' },
   { id: 'look', label: '2D', title: 'The 2D in the look it is produced in; scenes not drawn in it yet play their sketch' },
-  { id: '3d', label: '3D', title: 'The built 3D shot, where there is one' },
+  { id: '3d', label: '3D', title: 'The Blender render of the shot, where there is one' },
   { id: 'compare', label: tr('Compare'), title: '2D on the left, 3D on the right: drag the divider' },
 ];
 const VIEWS = ALL_VIEWS.filter(v => ON_3D || (v.id !== '3d' && v.id !== 'compare'));
@@ -132,15 +130,13 @@ const Play = ({ playing }: { playing: boolean }) => playing ? <Pause className="
 
 interface Props {
   doc: StoryboardDoc;
-  /** The shots that are built, by scene file name. */
-  shots: Record<string, SceneDoc>;
   onPatch(patch: StoryboardPatch): Promise<void>;
   onRefresh(): void;
   /** The board as the server saved it, after an edit made elsewhere than a patch (the Editor's). */
   onReplace(doc: StoryboardDoc): void;
 }
 
-export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Props) {
+export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', 'editor', v => shownWorkspaces().some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
@@ -286,7 +282,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   audio.current ??= new ProgramPlayer();
   const frame = useRef<HTMLDivElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
-  const glCanvas = useRef<HTMLCanvasElement>(null);
   const takeVideo = useRef<HTMLVideoElement>(null);
   const guideCanvas = useRef<HTMLCanvasElement>(null);
   const editorPlayhead = useRef<HTMLDivElement>(null);
@@ -295,14 +290,10 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   const editorMeter = useRef<HTMLElement>(null);
   const meterLevel = useRef(0);
 
-  const compiled = useMemo(() => doc.scenes.map((_, i) => {
-    const scene = shots[shotName(doc, i)];
-    try { return scene ? compile(scene) : null; } catch { return null; }
-  }), [doc, shots]);
-  // A shot rendered in Blender plays as video, in place of its CS Motion scene unless the shot says otherwise.
+  // A shot rendered in Blender plays as video.
   const takes = useMemo(() => doc.scenes.map(s => activeTake(s.shot)), [doc]);
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
-  const shotStatuses = useMemo(() => shotSceneStatuses(doc, compiled.map((c, i) => !!c || !!takes[i])), [doc, compiled, takes]);
+  const shotStatuses = useMemo(() => shotSceneStatuses(doc), [doc]);
   const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, !!voice.status?.job && voice.status.job.kind !== 'preview'), [doc, voice.status]);
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
   // What the audio holds (waveform, pauses, words, loudness), worked out on the server once the Editor is opened.
@@ -329,16 +320,16 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   }, [editing, cut.undo, cut.redo]);
 
   // The loop reads the latest of everything through this, so it never has to restart.
-  const live = useRef({ doc, lookDoc, compiled, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true });
-  live.current = { ...live.current, doc, lookDoc, compiled, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea };
+  const live = useRef({ doc, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, treeKey: '', dirty: true });
+  live.current = { ...live.current, doc, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea };
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
-  // while the storyboard plays. A paused page costs nothing, 3D shot and finish included.
+  // while the storyboard plays. A paused page costs nothing.
   const wake = useRef<() => void>(() => undefined);
   // The video's assets, loaded for pic(): a frame drawn before one arrived is drawn again once it has.
   const assetGeneration = useAssetImages(doc);
   useEffect(() => { live.current.dirty = true; wake.current(); }, [assetGeneration]);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
-  useEffect(invalidate, [doc, lookDoc, compiled, takes, guides, view, playing, voiceOn, soundOn, invalidate]);
+  useEffect(invalidate, [doc, lookDoc, takes, guides, view, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
   useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
 
@@ -367,8 +358,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
   useEffect(() => {
     const sketch = sketchCanvas.current!.getContext('2d')!, overlay = guideCanvas.current!.getContext('2d')!;
-    const renderer = new SceneRenderer(glCanvas.current!);
-    let loaded: Compiled | null = null, raf = 0, last = 0, disposed = false;
+    let raf = 0, last = 0, disposed = false;
     wake.current = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
     const fit = () => {
       if (disposed || !frame.current) return;
@@ -376,7 +366,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       if (!r.width) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(w * 9 / 16);
       for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
-      renderer.setSize(Math.round(r.width), Math.round(r.width * 9 / 16), dpr);
       live.current.dirty = true;
       wake.current();
     };
@@ -400,11 +389,10 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         L.dirty = true;
       }
       audio.current!.sync(T.current, L.playing, L.speed);
-      const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s), c = L.compiled[i];
-      // The Look view without a look chosen is the mock; 3D and Compare show what is built in 3D.
+      const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s);
+      // The Look view without a look chosen is the mock; 3D and Compare show the Blender render.
       const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
       const take = wants3d ? L.takes[i] : null;
-      const show3d = wants3d && !!c && !take;
       const video = takeVideo.current!;
       if (take) {
         // The video keeps its own clock while it plays and is pulled back when it drifts; paused, it seeks. A take
@@ -424,21 +412,12 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
           if (Math.abs(video.currentTime - at) > 0.5 / take.fps) video.currentTime = at;
         }
       } else if (!video.paused) video.pause();
-      if (show3d && c) {
-        const fresh = c !== loaded;
-        if (fresh) { renderer.load(c); loaded = c; }
-        // A 3D shot built before the scene was retimed plays through the scene's clock.
-        renderer.apply(sample(c, Math.min(visualTime(s, shotClock(s), local).seconds, c.duration)), { sceneCamera: true });
-        renderer.render();
-        // Model files load in the background: draw again when they have arrived.
-        if (fresh) renderer.whenLoaded().then(() => { live.current.dirty = true; wake.current(); });
-      }
       {
         // Inspect lists what the paused frame drew; the list changes only when the frame does.
         const inspecting = L.selectArea && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
         // A scene's transition in shows the scene before it, when that one is in 2D here too.
-        const joined = i > 0 && (!wants3d || view === 'compare' || (!L.takes[i - 1] && !L.compiled[i - 1]));
-        if ((!show3d && !take) || view === 'compare') drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree, joined);
+        const joined = i > 0 && (!wants3d || view === 'compare' || !L.takes[i - 1]);
+        if (!take || view === 'compare') drawSketch(sketch, (view === 'look' || view === 'compare') && L.lookDoc ? L.lookDoc : d, i, f, false, tree, joined);
         const treeKey = inspecting ? `${i}:${f}:${view}:${L.lookDoc === null}` : '';
         if (tree && treeKey !== L.treeKey) setFrameObjects(tree);
         L.treeKey = treeKey;
@@ -464,7 +443,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     };
     fit();
     wake.current();
-    return () => { disposed = true; cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); };
+    return () => { disposed = true; cancelAnimationFrame(raf); ro.disconnect(); };
   }, []);
 
   // Space plays; the arrows step through scenes, as in the storyboard it came from.
@@ -621,8 +600,8 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   // Images mode shows the scene's still for the beat at the playhead over the sketch; a scene without one plays its mock.
   const still = sketchMode === 'images' && (view === 'sketch' || (view === 'look' && !lookDoc)) ? stillAt(doc, s, T.current - s.start) : undefined;
   const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
-  const c = compiled[index], take = takes[index], showTake = wants3d && !!take, show3d = wants3d && (!!c || !!take), dur = durationOf(s);
-  const builtCount = compiled.filter((x, i) => x || takes[i]).length;
+  const take = takes[index], show3d = wants3d && !!take;
+  const builtCount = takes.filter(Boolean).length;
   // Progress in what the video is made in: its 2D look once one is chosen, 3D once a shot is built, else the sketch.
   const readyOf = (list?: { tone: string }[]) => list?.filter(x => x.tone === 'ready').length ?? 0;
   const progress: { label: string; done: number; open: Workspace }[] = [
@@ -630,7 +609,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
     ...(builtCount && ON_3D ? [{ label: tr('3D'), done: builtCount, open: 'sequence' as const }] : []),
   ];
   if (!progress.length) progress.push({ label: tr('Sketch'), done: readyOf(sketchStatuses), open: 'sketch' });
-  const backlog = doc.scenes.flatMap((scene, i) => (scene.shot?.gaps ?? []).map(gap => ({ i, gap })));
   // A scene the sketch has not reached shows as a text card, and one edited since it was sketched shows its old
   // sketch: say which, and where to look.
   // Producing a plan with open problems is allowed, but said: the explanation may still change.
@@ -698,7 +676,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         <div id="workspace-panel-editor" role="tabpanel" aria-labelledby="workspace-tab-editor" hidden={workspace !== 'editor'} className="review-workspace editor-workspace" ref={stage}>
       <section className="stage">
         <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
-          <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${showTake ? ' show-take' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
+          <div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
             onPointerDown={e => {
               if (!selectArea) return;
               e.preventDefault();
@@ -725,7 +703,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
             }}
           >
             <canvas ref={sketchCanvas} className="sketch" aria-label={tr('Animatic preview of the current scene')} />
-            <canvas ref={glCanvas} className="gl" aria-label={tr('3D shot of the current scene')} />
             <video ref={takeVideo} className="take" muted playsInline preload="auto" aria-label={tr('Blender render of the current scene')} onSeeked={invalidate} onLoadedData={invalidate} />
             {still && <img className="still" src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${pad2(index + 1)}`} />}
             <canvas ref={guideCanvas} className="guides" aria-hidden="true" />
@@ -733,11 +710,10 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
               onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); dragWipe(e); }}
               onPointerMove={e => { if (e.currentTarget.hasPointerCapture(e.pointerId)) dragWipe(e); }}
               onKeyDown={e => { if (e.key === 'ArrowLeft') setWipe(w => clamp(w - 0.05, 0.02, 0.98)); else if (e.key === 'ArrowRight') setWipe(w => clamp(w + 0.05, 0.02, 0.98)); }} />
-            <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && showTake ? ` · BLENDER ${take.quality.toUpperCase()}` : shownView === '3d' && show3d ? ' · 3D' : shownView === 'look' ? (inLook ? ' · 2D' : tr(' · SKETCH')) : shownView === 'sketch' || !show3d ? tr(' · SKETCH') : ''}</div>
+            <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{shownView === '3d' && show3d ? ` · BLENDER ${take!.quality.toUpperCase()}` : shownView === 'look' ? (inLook ? ' · 2D' : tr(' · SKETCH')) : shownView === 'sketch' || !show3d ? tr(' · SKETCH') : ''}</div>
             {wants3d && !show3d && <div className="frame-tag right">{tr('No 3D shot yet')}</div>}
             {shownView === 'look' && !inLook && <div className="frame-tag right">{tr('Not drawn in the look yet')}</div>}
             {!show3d && !still && mockTag && <div className={`frame-tag sides${(ml && !ml.ok && !mj) || outdated ? ' warn' : ''}`} role="status">{mockTag}</div>}
-            {show3d && !showTake && c && Math.abs(c.duration - dur) > 0.5 && <div className="frame-tag right warn">{tr('3D runs')} {c.duration.toFixed(1)} {tr('s of')} {dur} s</div>}
             {show3d && view === 'compare' && <><div className="frame-tag sides">2D</div><div className="frame-tag sides right">3D</div></>}
 
             {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
@@ -893,11 +869,11 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       {ON_3D && <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
       <ViewToolbar<SequenceView> tabs={{ id: 'sequence-view', label: tr('3D sequence views'), items: SEQUENCE_VIEWS, value: sequenceView, onChange: setSequenceView }}
         helpLabel={tr('About the 3D sequence workspace')}
-        help={tr('Selected scene builds one scene as a 3D shot, as a CS Motion scene or in Blender, and renders it. Whole video in Blender puts every scene in one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.')} />
+        help={tr('Selected scene builds one scene as a 3D shot in Blender, and renders it. Whole video in Blender puts every scene in one .blend, on one timeline: one world, shared materials, cameras that cut or travel from shot to shot.')} />
       {planWarning}
       <div id="sequence-view-panel-scene" role="tabpanel" aria-labelledby="sequence-view-tab-scene" hidden={sequenceView !== 'scene'}>
         {workspace === 'sequence' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={shotStatuses} />}
-        <ShotPanel doc={doc} index={index} compiled={c} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} />
+        <ShotPanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} />
       </div>
       <div id="sequence-view-panel-blender" role="tabpanel" aria-labelledby="sequence-view-tab-blender" hidden={sequenceView !== 'blender'}>
         <SequencePanel doc={doc} index={index} onPatch={onPatch} onRefresh={onRefresh} onSeek={goTo} onSeekTime={seekTo} selectedNote={selectedNote} onSelectNote={setSelectedNote} />
@@ -967,7 +943,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
       <ViewToolbar helpLabel={tr('About the Export workspace')}
         help={ON_3D ? tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.') : tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4.')} />
-      <ExportPanel doc={doc} compiled={compiled} index={index} voice={voice.status} sound={sound.status} />
+      <ExportPanel doc={doc} index={index} voice={voice.status} sound={sound.status} />
       </div>
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
@@ -1001,7 +977,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
 
       <div id="workspace-panel-production" role="tabpanel" aria-labelledby="workspace-tab-production" hidden={workspace !== 'production'}>
       <ViewToolbar helpLabel={tr('About the Production notes workspace')}
-        help={tr('What the plan says about making the video: its chapters, the shots that matter most, the rules every scene keeps, what is still open, and the renderer features the built shots asked for.')} />
+        help={tr('What the plan says about making the video: its chapters, the shots that matter most, the rules every scene keeps, and what is still open.')} />
       <div className="new-main sections production-notes">
         <Section n={1} title="Chapter markers" count={doc.chapters.length}>
           <ul className="chaps">{doc.chapters.map(h => <li key={h.id}><button type="button" className="tcode" title={tr('Go to this moment')} onClick={() => seekTo(chapterStart(doc, h.id))}>{timecode(chapterStart(doc, h.id))}</button><span>{h.title}</span></li>)}</ul>
@@ -1014,11 +990,6 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         </Section>
         <Section n={3} title="Open questions" count={doc.production?.openQuestions?.length ?? 0}>
           {doc.production?.openQuestions?.length ? <Chips items={doc.production.openQuestions} label="Open questions" /> : <p className="brief-empty">{tr('Nothing open')}</p>}
-        </Section>
-        <Section n={4} title="Renderer backlog" count={backlog.length} tip="Features the shots need and the renderer lacks collect here as shots are built: each run lists what its look asked for and the scene format could not express.">
-          {backlog.length
-            ? <ul className="chips backlog-list">{backlog.map(({ i, gap }) => <li key={`${i}:${gap}`} className="chip"><button type="button" className="link" onClick={() => goTo(i)}>{tr('SC')} {pad2(i + 1)}</button> <span className="chip-text">{gap}</span></li>)}</ul>
-            : <p className="brief-empty">{tr('No gaps yet: they collect here as shots are built.')}</p>}
         </Section>
       </div>
       </div>

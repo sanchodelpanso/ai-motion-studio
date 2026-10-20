@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EASING } from '../engine/math.ts';
-import { SPRING_DEFAULT, SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from '../engine/spring.ts';
+import { SPRING_DEFAULT, SPRING_PRESETS, springAt, springConfig, springEase, springSettle } from '../sg/spring.ts';
 import { compile } from '../sg/expr.ts';
 import { animaticSource, transitionOf, type AnimaticScene, type Transition } from './animatic.ts';
 import type { StoryScene } from './types.ts';
@@ -40,14 +39,15 @@ test('spring configs fall back to the default for what is missing or unusable', 
 });
 
 test('spring eases land on 1 as the span ends: smooth never overshoots, bouncy does', () => {
-  for (const name of ['springSmooth', 'springSnappy', 'springBouncy'] as const) {
-    assert.equal(EASING[name](0), 0);
-    assert.equal(EASING[name](1), 1);
-    assert.ok(Math.abs(EASING[name](0.999) - 1) < 0.01, `${name} has all but settled by the end`);
+  for (const name of ['smooth', 'snappy', 'bouncy'] as const) {
+    const ease = (p: number) => springEase(p, SPRING_PRESETS[name]);
+    assert.equal(ease(0), 0);
+    assert.equal(ease(1), 1);
+    assert.ok(Math.abs(ease(0.999) - 1) < 0.01, `${name} has all but settled by the end`);
   }
   const smooth = Array.from({ length: 101 }, (_, k) => springEase(k / 100, SPRING_PRESETS.smooth));
   smooth.slice(1).forEach((v, k) => assert.ok(v >= smooth[k] && v <= 1, 'smooth only closes in'));
-  assert.ok(Math.max(...Array.from({ length: 101 }, (_, k) => EASING.springBouncy(k / 100))) > 1.1);
+  assert.ok(Math.max(...Array.from({ length: 101 }, (_, k) => springEase(k / 100, SPRING_PRESETS.bouncy))) > 1.1);
 });
 
 test('scene graph expressions have the spring and its eases', () => {

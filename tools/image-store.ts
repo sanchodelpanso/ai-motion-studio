@@ -1,14 +1,18 @@
-// Pictures a scene can show, as the MCP tools describe them: where they are and how large, so an agent can
-// size an image plane or a mosaic to the picture's own proportions.
-import { readFile, readdir, stat } from 'node:fs/promises';
+// Pictures under scenes/ that runs read: a style reference (refs/<file>, uploaded through /api/assets/reference) as
+// bytes an agent can be shown, and a picture's size from its header.
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { IMAGE_SRC, type SceneDoc } from '../src/engine/index.ts';
+import { imageType } from './mesh-store.ts';
 import { SCENES_DIR } from './scene-store.ts';
 
-/** Where pictures live inside scenes/: uploaded references, placed images, and the pictures meshes were built from (and assets/<board>/, listed below). */
-const FOLDERS = ['refs', 'images', 'models'];
+export const EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 
-export interface ImageFile { src: string; width: number; height: number; bytes: number }
+/** A style reference from scenes/refs/, or null when it is gone or not a picture an agent can read. */
+export async function readRef(src: string) {
+  const bytes = await readFile(path.join(SCENES_DIR, src)).catch(() => null);
+  const type = bytes && imageType(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+  return bytes && type ? { src, bytes, ext: EXT[type] } : null;
+}
 
 /** Width and height from a PNG, JPEG or WebP header, without decoding the picture. */
 export function imageSize(b: Buffer): { width: number; height: number } | null {
@@ -30,36 +34,4 @@ export function imageSize(b: Buffer): { width: number; height: number } | null {
     if (chunk === 'VP8X') return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
   }
   return null;
-}
-
-export async function listImages(): Promise<ImageFile[]> {
-  const out: ImageFile[] = [];
-  // A storyboard's assets (logos, photos) are in a folder of their own: assets/<board>/.
-  const boards = (await readdir(path.join(SCENES_DIR, 'assets'), { withFileTypes: true }).catch(() => [])).filter(d => d.isDirectory()).map(d => `assets/${d.name}`);
-  for (const folder of [...FOLDERS, ...boards.sort()]) {
-    const files = await readdir(path.join(SCENES_DIR, folder)).catch(() => [] as string[]);
-    for (const file of files.sort()) {
-      const src = `${folder}/${file}`;
-      if (!IMAGE_SRC.test(src)) continue;
-      const full = path.join(SCENES_DIR, src);
-      const [bytes, head] = await Promise.all([stat(full).then(s => s.size), readFile(full).then(b => b.subarray(0, 256 * 1024))]);
-      const size = imageSize(head);
-      if (size) out.push({ src, ...size, bytes });
-    }
-  }
-  return out;
-}
-
-/** The pictures a scene names (images, mosaics, part textures) that are not in scenes/. */
-export async function missingImages(doc: SceneDoc): Promise<string[]> {
-  const named = new Set<string>();
-  for (const o of Array.isArray(doc.objects) ? doc.objects : []) {
-    for (const key of ['src', 'texture']) {
-      const v = (o as Record<string, unknown>)[key];
-      if (typeof v === 'string' && IMAGE_SRC.test(v)) named.add(v);
-    }
-  }
-  const missing: string[] = [];
-  for (const src of named) if (!(await stat(path.join(SCENES_DIR, src)).then(() => true, () => false))) missing.push(src);
-  return missing;
 }

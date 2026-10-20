@@ -1,6 +1,6 @@
 # CS Motion
 
-A system for turning computer-science ideas into explainer videos: a storyboard and 2D animatic first, then each shot built in 2D or 3D (scene JSON or Blender).
+A system for turning computer-science ideas into explainer videos: a storyboard and 2D animatic first, then each shot built in 2D, or in 3D in Blender.
 
 ## Run it
 
@@ -11,66 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 (it opens the storyboard). Four example scenes are included: `memory-block`, `array-insertion`, `locker-analogy` and `linked-list-insert`.
-
-## Create animations with Claude
-
-The project ships an MCP server (`.mcp.json` → `cs-motion`) and a Claude Code skill (`.claude/skills/cs-motion`).
-
-**Claude Code:** start Claude Code in this folder and approve the `cs-motion` server when prompted. Then ask, for example:
-
-- "Animate why a stack is last-in, first-out, using plates."
-- "Recreate this image as a scene and animate the insertion." (attach a picture)
-- "In `array-insertion`, slow the shifting down and add index labels."
-
-Claude reads the format reference, plans the beats, writes the scene, looks at a rendered storyboard, and fixes what reads badly. The prompt `/mcp__cs-motion__animate` runs the same workflow.
-
-**Claude Desktop or other MCP clients:** use absolute paths, which work from any working directory:
-
-```json
-{ "mcpServers": { "cs-motion": { "command": "/path/to/ds-learning/node_modules/.bin/tsx", "args": ["/path/to/ds-learning/mcp/server.ts"] } } }
-```
-
-| Tool | What it does |
-| --- | --- |
-| `scene_reference` | Authoring guide (layout math, visual language, pedagogy, reference matching) and the full scene format |
-| `list_scenes`, `read_scene` | Scene files, and the timing outline of when each step runs |
-| `validate_scene` | Errors with JSON paths and "did you mean" suggestions, without saving |
-| `write_scene` | Validates, backs up the previous version to `scenes/.history/`, saves, and returns a storyboard image |
-| `render_scene` | Storyboard or full frames at chosen times, for a saved scene or an unsaved draft |
-
-Rendering uses headless Chrome through Playwright. It uses a running dev server if it finds one; otherwise it starts its own on port 5199.
-
-**Without MCP**, the skill falls back to the CLI:
-
-```sh
-npm run scene -- validate array-insertion
-npm run scene -- render array-insertion              # renders/array-insertion/storyboard.jpg
-npm run scene -- render array-insertion --frames --times 2.5,4
-npm run scene -- open array-insertion
-npm run scene -- reference                           # full format reference
-```
-
-## Author scenes with a local model
-
-The MCP tools are not only for Claude. `npm run author` connects a tool-calling model in Ollama to this project's own MCP server, so the authoring loop runs on your machine for free:
-
-```sh
-ollama pull glm-4.7-flash    # 19 GB. GLM-4.7-Flash is 30B with 3B active, MIT-licensed and tool-capable
-npm run author -- "Animate why a stack is last-in, first-out, using a pile of plates"
-```
-
-The model calls the same tools Claude does: it reads `scene_reference`, plans the beats, calls `write_scene`, fixes whatever the validator rejects. Every step is printed as it happens, including the validation errors behind a refused scene.
-
-| Flag | |
-| --- | --- |
-| `--model` | Any Ollama model that reports `tools`; a GLM is chosen by default, otherwise the first tool-capable one |
-| `--steps` | How many turns before it gives up (default 14) |
-| `--vision` | Show the rendered storyboards to the model. Only worth it for a model that can see, such as `qwen3-vl` |
-| `--ctx` | Context window (default 32768) |
-| `--temperature` | Sampling temperature (default 0.3) |
-
-What to expect: a 30B local model takes a few minutes and usually needs a validation round or two, and unless it is a vision model it judges its work from the timing outline and the validator rather than the storyboard. Claude Code is still the better author; this is the free, offline one. Every rejected attempt is dropped from the history once a newer one exists, so a long repair loop cannot push the authoring guide out of the context window.
+Open http://127.0.0.1:5173 (it opens the storyboard).
 
 ## Storyboard: plan a video, then build it shot by shot
 
@@ -88,19 +29,18 @@ As soon as it is saved, its mock is **sketched**: a cheap model (Claude Sonnet a
 
 **A new look from the plan.** Under **Look & style**, **Make a look from this storyboard's plan** writes a new look for the library made for this video: one text call reads what it explains and to whom, the things it talks about, its scenes (what happens in each and what each must keep true) and what its colours mean, and writes the look's name, art direction, parts and five applications taken from the video's scenes. Say in the box beside it what colours and style you would like (*warm pastels with one coral accent; chalk on a dark board*): the look is built on them, keeping every meaning of the colour language, and your words stay at the top of the art direction every drawing reads. Leave it empty and the model chooses for the subject and audience. The look becomes this storyboard's look as soon as it is written; open it in the library to draw its showcase in 2D or 3D like any look, or change it first. The **Looks** page makes one for any storyboard (**Make a look from a storyboard's plan…**), and any look's showcase can be proposed from a storyboard's scenes. A run that fails or is stopped takes the look back (`src/looks/BoardLook.tsx`, `boardSystem` in `src/looks/propose.ts`, `startBoardLook` in `tools/look-library-job.ts`).
 
-The motion kit can draw in any look a style sets, for producing the 2D in an art direction: `LOOK` sets drop shadows (soft, none, or a hard offset like a misregistered ink), corner radius, an ink outline on every shape and the faces (Archivo, DM Sans, Source Serif 4, Roboto Condensed, JetBrains Mono, DM Mono); `overlay(c, s)` paints a finish over every frame; `texture()` gives grain, halftone and hatch patterns to fill shapes with, and `grain()` boils grain over the whole frame. The animatic job can already restyle in the art direction and keep the blocking (`AnimaticRequest.restyle`: the style alone, checked to still run every scene, or the style and every scene revised from its code; a hand-made `sketch` is restyled from frames the page sends). Its motion: `spring(s, t, o)` is a physical spring (damping, stiffness and mass, or the presets `smooth`, `snappy`, `bouncy`, `heavy`), the same as Remotion's, that can be fitted to land exactly by a time so a hold stays still; scene graph expressions and the 3D eases (`springSmooth`, `springSnappy`, `springBouncy`) have it too (`src/engine/spring.ts`). A scene's transition in (camera notes saying cut, fade, dissolve, slide, clock wipe, wipe, iris, whip or punch-in) plays on from the scene before: the player and the export show the previous scene's last frame where the new one has not arrived yet, so a dissolve mixes the two and a slide pushes one out with the other.
+The motion kit can draw in any look a style sets, for producing the 2D in an art direction: `LOOK` sets drop shadows (soft, none, or a hard offset like a misregistered ink), corner radius, an ink outline on every shape and the faces (Archivo, DM Sans, Source Serif 4, Roboto Condensed, JetBrains Mono, DM Mono); `overlay(c, s)` paints a finish over every frame; `texture()` gives grain, halftone and hatch patterns to fill shapes with, and `grain()` boils grain over the whole frame. The animatic job can already restyle in the art direction and keep the blocking (`AnimaticRequest.restyle`: the style alone, checked to still run every scene, or the style and every scene revised from its code; a hand-made `sketch` is restyled from frames the page sends). Its motion: `spring(s, t, o)` is a physical spring (damping, stiffness and mass, or the presets `smooth`, `snappy`, `bouncy`, `heavy`), the same as Remotion's, that can be fitted to land exactly by a time so a hold stays still; scene graph expressions have it too (`src/sg/spring.ts`). A scene's transition in (camera notes saying cut, fade, dissolve, slide, clock wipe, wipe, iris, whip or punch-in) plays on from the scene before: the player and the export show the previous scene's last frame where the new one has not arrived yet, so a dissolve mixes the two and a slide pushes one out with the other.
 
-**Delete storyboard…** removes a storyboard and everything made for it: the shots named after it (scene files, Blender projects, renders), its look tests, voice-over and Blender sequence. Exported videos in `renders/video` and scene backups in `scenes/.history` stay. It refuses while a run, render or voice-over is working on that storyboard.
+**Delete storyboard…** removes a storyboard and everything made for it: the shots named after it (Blender projects and renders), its look tests, voice-over and Blender sequence. Exported videos in `renders/video` stay. It refuses while a run, render or voice-over is working on that storyboard.
 
-Each scene can then be built as a **3D shot**: an ordinary scene file (`scenes/arrays-03-direct-access.json`) you can open and hand-edit.
+Each scene can then be built as a **3D shot** in Blender: a project of its own, `blender/shots/<board>-<nn>-<scene>/shot.blend`, which you can also open in Blender and edit by hand.
 
 1. **Look.** Write the art direction every shot shares and add up to six look references (pick, drop or paste pictures). Every run reads them.
-2. **Build a shot.** Pick a scene, optionally add direction and style references for that shot alone, choose the engine (Claude, Codex or a tool-calling Ollama model), and **Build shot**. The agent drives this project's MCP server the way Claude Code does: it reads the format, looks at the pictures, writes the scene, studies the rendered storyboard against the blocking frames and the look, and revises. Its brief is the storyboard scene itself: duration, camera, narration timed sentence by sentence, visuals, motion, on-screen text, composition and focus point, colour language, continuity rules, and the neighbouring shots (a built neighbour is read so the look carries across). The pictures are four blocking frames drawn from the animatic plus the look and shot references. The run may only write its own scene file.
-3. **Compare.** The player's **2D / 3D / Compare** switch shows the animatic, the shot, or both split by a divider you drag, on the storyboard's own clock; **Guides** lays the thirds, title safe and the scene's focus point over either. Scenes without a shot keep showing their sketch, so the video upgrades from 2D to 3D one scene at a time.
-4. **Revise.** With a shot built, say what should change and **Revise shot**; tick **Start over** to rebuild it instead. Every run is listed with its direction, engine, time and cost.
-5. **Renderer backlog.** Each run ends by naming the renderer features its look needed and the scene format could not express. They show on the shot and collect under **Production notes → Renderer backlog**: the list of what to add to the renderer next.
+2. **Build a shot.** In **3D sequence → Selected scene**, pick a scene, optionally add direction and style references for that shot alone, and **Build shot in Blender** with the engine chosen in the top bar (Claude, Codex, Gemini or a tool-calling Ollama model). The agent drives the Blender MCP server: it reads the guide, looks at the pictures, builds the shot in Python, looks through the shot camera, and revises. Its brief is the storyboard scene itself: its frames, camera, narration timed sentence by sentence, beats, sound cues and type timed in frames, visuals, motion, composition and focus point, colour language, continuity rules, and the neighbouring shots (a built neighbour's file is named, so its objects and materials can be brought across). The pictures are the animatic at every beat plus the look and shot references. When the run has changed the shot, a draft renders.
+3. **Compare.** The player's **2D / 3D / Compare** switch shows the animatic, the shot's Blender render, or both split by a divider you drag, on the storyboard's own clock; **Guides** lays the thirds, title safe and the scene's focus point over either. Scenes without a render keep showing their sketch, so the video upgrades from 2D to 3D one scene at a time.
+4. **Revise.** With a shot built, say what should change and **Revise shot in Blender**; tick **Start over** to rebuild it instead. Every run leaves a version of the file to go back to, and is listed with its direction, engine and time.
 
-A run happens in the dev server, so it keeps going if the page is closed; one runs at a time. Its outcome is recorded in the storyboard file (`shot.scene`, `shot.gaps`, `shot.runs`), next to the plan.
+A run happens in the API process, so it keeps going if the page is closed; one runs at a time. Its outcome is recorded in the storyboard file (`shot.runs`, and the renders in `shot.blender`), next to the plan.
 
 ### Testing the look
 
@@ -138,34 +78,7 @@ Some things a video names should be shown as they really are: a company's logo, 
 2. **Find the pictures.** For every accepted asset the free sources that suit it are searched at once, without keys: Simple Icons (brand marks as one-colour SVGs, kept in the brand's colour), Wikipedia's page image (a company's logo, a person's portrait), Wikimedia Commons and Openverse (openly licensed photos). With Claude, the web is searched too when asked (or when the sources found nothing). The model chosen in the top bar looks at what came back and keeps the one picture that is exactly the asset, or none when none is right; a model that cannot see pictures keeps the likeliest by source and format. The others stay as candidates to pick instead, each with its source and licence, and a picture can be uploaded. Every file keeps where it came from for the credits.
 3. **Finish and use.** A logo found as a picture on a background is finished here: **Cut out background** clears the background's colour from the edges in (or everywhere, for the inside of letters) and trims it, on the page; **Redraw as SVG** has a model trace it as a vector. Files are kept in `scenes/assets/<board>/` (SVGs made safe: no scripts, handlers or outside references), the replaced ones a few deep to go back to, and are removed with their asset or storyboard.
 
-Ready assets are what the 2D drawings show where the video names their subject: the motion kit's `pic(c, id, x, y, w, h, {fit, tint, r, a, sc})` draws one fitted in a box (a one-colour logo in any colour of the palette), and every scene and thumbnail drawn from then on is told which pictures the video has and which are meant for that scene. The page loads them before it draws and the export waits for them; where one is missing, a labelled frame stands in. 3D shot agents find them with `list_images` (`src/storyboard/assets.ts`, `AssetsPanel.tsx`, `tools/asset-job.ts`, `tools/asset-sources.ts`).
-
-## Pictures: photos, textures and mosaics
-
-A scene can show pictures from `scenes/` (PNG, JPEG or WebP). References uploaded on the storyboard page land in `scenes/refs/`, so a shot can use the very photo it was given.
-
-| Object or property | What it does |
-| --- | --- |
-| `image` | The picture on a plane, sized from its own proportions. `lit: false` shows its exact colors (a photo backdrop, a screen); `fit` decides how it fills a plane of a given size. |
-| `texture` (on shapes, extrudes, lathes, tubes) | The picture wrapped onto a part, repeated by `textureRepeat`. |
-| `mosaic` | The picture sampled into `cols` × `rows` tiles colored like its pixels: an image as the grid of numbers a computer stores. `pixelate` animates from the smooth picture to raised tiles, `tone: "grey"` and `values` print each pixel's brightness, `hidden` leaves cells empty for blocks to lift out, `dim` pushes it back. |
-| `crop` (on image and mosaic) | The part of the picture to use, so a mosaic can turn just the painting in a gallery photo into tiles, exactly in place. |
-
-Agents find the pictures with `list_images`, a scene naming a missing one is warned about when it is written, and the shot brief lists the attached references by path.
-
-## The finish: depth of field, occlusion, soft shadows
-
-What turns a clean diagram into a filmed-looking shot, all off by default and each 0-1:
-
-| Setting | What it does |
-| --- | --- |
-| `camera.aperture` | Depth of field. `camera.focus` is what stays sharp: a point, or an object id it follows as that moves (the lookAt point when left out). The `camera` step animates both, so a focus pull is one step. |
-| `stage.ao` | Ambient occlusion: surfaces darken where they meet, and things sit on what is under them. |
-| `stage.shadowSoftness` | Blurs cast shadows, as from a large soft light. Point lights cast no shadow while it is on. |
-| `stage.vignette`, `stage.grain` | Darkened frame edges and film grain. |
-
-They are set under `finish` in the scene JSON, documented in the scene reference and authoring guide agents read, and rendered the same everywhere: the storyboard page, the storyboards agents review, and video export.
-
+Ready assets are what the 2D drawings show where the video names their subject: the motion kit's `pic(c, id, x, y, w, h, {fit, tint, r, a, sc})` draws one fitted in a box (a one-colour logo in any colour of the palette), and every scene and thumbnail drawn from then on is told which pictures the video has and which are meant for that scene. The page loads them before it draws and the export waits for them; where one is missing, a labelled frame stands in (`src/storyboard/assets.ts`, `AssetsPanel.tsx`, `tools/asset-job.ts`, `tools/asset-sources.ts`).
 
 ## Voice-over (Kokoro and Qwen3-TTS)
 
@@ -185,7 +98,7 @@ Install Qwen locally with `npm run voice:setup:qwen`. This uses the MLX 6-bit Qw
 
 Alternatively choose **A script** to paste or load TTS clip blocks (`--- CLIP 01 · Cold open · starts at 00:00.0 ---`) or a timestamped script. This mode retains manually authored start times and the optional speed-up-to-fit setting. **Copy into a script…** exports narration timings at millisecond precision. Changing the storyboard does not replace an already exported MP4; export a new video after regenerating its audio.
 
-**Export video** renders the storyboard frame by frame in the page: the 3D shot where a scene has one, the animatic elsewhere. Frames are encoded to H.264 on the GPU (WebCodecs, so Chrome or Edge) and streamed to the dev server, where ffmpeg (`brew install ffmpeg`) mixes the voice-over, background music and timed effects as AAC, adds the script as a subtitle track, and writes `renders/video/<board>-<date>.mp4` with an `.srt` next to it. Pick size (720p to 4K), frame rate, quality, the whole video or the current scene, shot captions, sound tracks, and **motion blur**: each frame averages 8 moments over a 180° shutter, so fast moves smear as on film (the 2D and the 3D scenes; Blender renders keep their own), at about 8× the export time. Nothing plays in real time, so nothing drops: the eight-minute arrays board takes under a minute at 1080p30.
+**Export video** renders the storyboard frame by frame in the page: the shot's Blender render where a scene has one, the animatic elsewhere. Frames are encoded to H.264 on the GPU (WebCodecs, so Chrome or Edge) and streamed to the dev server, where ffmpeg (`brew install ffmpeg`) mixes the voice-over, background music and timed effects as AAC, adds the script as a subtitle track, and writes `renders/video/<board>-<date>.mp4` with an `.srt` next to it. Pick size (720p to 4K), frame rate, quality, the whole video or the current scene, sound tracks, and **motion blur**: each frame averages 8 moments over a 180° shutter, so fast moves smear as on film (Blender renders keep their own), at about 8× the export time. Nothing plays in real time, so nothing drops: the eight-minute arrays board takes under a minute at 1080p30.
 
 ### From the terminal
 
@@ -219,7 +132,8 @@ Write numbers the way they should be spoken where it matters: Kokoro reads "1000
 
 Blender builds a model with **moving parts**: jointed limbs,
 turning wheels, a lid that opens. The model you pick in the top bar drives a Blender through MCP tools —
-it writes Python, looks at renders of what it built, fixes what reads badly, and exports a GLB.
+it writes Python, looks at renders of what it built, fixes what reads badly, and exports a GLB into the mesh library,
+where a Blender shot can bring it in.
 
 ```sh
 brew install --cask blender     # Blender 4.0+; 5.2 LTS is what this was built against
@@ -266,64 +180,24 @@ npm run model -- "a desk lamp that swings its arm down" --live     # your own op
 
 Set `BLENDER_BIN` if Blender is not in `/Applications` or on your `PATH`.
 
-### Animation the scene can play
+### Animation a shot can bring in
 
-A GLB built here carries its own animation. Every Blender **action** becomes a glTF **clip**, and a scene
-runs one with a `play` step:
-
-```json
-{ "do": "play", "target": "windmill", "clip": "RotorSpin", "duration": 2, "repeat": 4 }
-```
-
-`duration` is how long the clip runs in scene seconds — give it the clip's own length for natural speed —
-and `repeat` loops it. The clip is posed from `clipTime` alone, so scrubbing backward is
-exact, and a clip can run *while* the model travels or turns by giving the later step `"at": "<"`.
-
-The animator is told which clips a file has and can only name one that exists; leaving them unplayed is a
-quality problem worth another turn. A file with no clips is animated the old way, as one rigid piece on the
-three-pivot rig. The turntable preview plays the first clip, so a dead or misnamed one is obvious at once.
+A GLB built here carries its own animation. Every Blender **action** becomes a glTF **clip**, and a shot that
+brings the model in (`blender_open`) gets each clip back as an action, to play on its own timeline. The turntable
+preview plays the first clip, so a dead or misnamed one is obvious at once.
 
 Claude Code reaches the same tools through the `cs-motion-blender` MCP server in `.mcp.json`.
 
-
-## Scene format
-
-A scene lists `objects` (teaching primitives block, locker, frame, text, code, arrow, bracket, pointer, node; modeling parts shape, extrude, lathe, tube, mesh; and group) and a `timeline` of steps (to, by, set, move, swap, appear, disappear, highlight, unhighlight, pulse, shake, flip, open, close, draw, play, camera, orbit, caption, wait, label).
-
-```json
-{
-  "$schema": "./scene.schema.json",
-  "version": 1,
-  "title": "Swap two values",
-  "camera": { "position": [0, 1.5, 9], "lookAt": [0, 0, 0] },
-  "objects": [
-    { "id": "a", "type": "block", "text": "7", "position": [-0.6, 0, 0] },
-    { "id": "b", "type": "block", "text": "3", "position": [0.6, 0, 0] }
-  ],
-  "timeline": [
-    { "do": "appear", "target": ["a", "b"], "stagger": 0.1 },
-    { "do": "caption", "text": "Swap them." },
-    { "do": "swap", "target": ["a", "b"] }
-  ]
-}
-```
-
-Steps run one after another unless `at` says otherwise (`"<"` = with the previous step, `">+0.3"` = after a pause, `3.2` = absolute time, `"label+0.5"`). Every frame is computed from time alone, so scrubbing backward always shows the right state. The complete reference is in `.claude/skills/cs-motion/reference.md`. Editors that support JSON Schema validate and autocomplete scene files through `scenes/scene.schema.json`.
 
 ## How it fits together
 
 | Path | Role |
 | --- | --- |
-| `src/engine/registry.ts` | Single source of truth: primitives, properties, verbs. Validation, inspector fields, JSON Schema and docs are generated from it |
-| `src/engine/timeline.ts` | Compiles a timeline into per-property segments; `sample(t)` returns the exact frame at any time |
-| `src/engine/validate.ts` | Errors and warnings with paths and suggestions |
-| `src/render/` | Three.js renderer, primitive library, caption layer, and the headless render page |
 | `src/agents/` | Engine clients shared by every agent run: Ollama, Claude CLI and Codex CLI chat clients, agent progress events, Blender build types |
 | `src/mesh/` | The mesh library's `MeshFile` type and reading a GLB's bounds, triangle count and clips without decoding it |
-| `src/render/model.ts` | The `model` primitive: loads a GLB, fits it to its `size` box, tints it, plays its baked clips, and reports when it is ready to capture |
 | `tools/claude-cli.ts`, `tools/vite-claude.ts` | Runs `claude -p` isolated and streams it to the page (`/api/claude/*`) |
 | `tools/codex-cli.ts`, `tools/vite-codex.ts` | Runs `codex exec` isolated with structured output and streams it to the page (`/api/codex/*`) |
-| `tools/` | Scene files on disk, the dev-server API plugins, the headless render service, shared authoring helpers |
+| `tools/` | The API process (`api-server.ts`) and its routes (`vite-*.ts`), the jobs that run agents, Blender and renders, and the dev server's own plugins (`vite-api.ts`, `vite-studio.ts`) |
 | `src/voice/script.ts`, `src/voice/engines.ts`, `tools/voice.ts`, `tools/voice/kokoro.py` | Voice-over: parsing a clip script, running Kokoro or Qwen in `../voice-tts`, and the Python side that speaks and mixes |
 | `scripts/voice.ts`, `setup-voice.sh` | `npm run voice` and `npm run voice:setup` |
 | `src/storyboard/LookTestPanel.tsx`, `tools/look-test.ts`, `mcp/blender-look-guide.md`, `src/storyboard/look-variants.ts`, `tools/look-variants-job.ts` | Testing the art direction as stills: the panel, the run and its brief (`lookTestBrief` in `prompt.ts`), the render of the stills, writing other art directions to try, and the server routes (`/api/looks/*`) |
@@ -336,27 +210,23 @@ Steps run one after another unless `at` says otherwise (`"<"` = with the previou
 | `src/storyboard/VoicePanel.tsx`, `narration.ts`, `voice-state.ts`, `tools/vite-voice.ts` | The storyboard's voice-over: its clips from the scenes' narration or a script, the settings, the job in the dev server (`/api/voice/*`), and playing it with the board |
 | `src/storyboard/ExportPanel.tsx`, `export-video.ts`, `tools/video-export.ts`, `vite-video.ts` | Exporting a storyboard: frames rendered and H.264-encoded in the page, muxed by ffmpeg with the voice-over and subtitles (`/api/video/*`) |
 | `tools/mesh-store.ts` | The mesh library in `scenes/models/` |
-| `mcp/` | MCP servers and their authoring guides (`guide.md`, `blender-guide.md`) |
+| `mcp/` | MCP servers and their guides: Blender's (`blender-server.ts`, `blender-*guide.md`) and the chat's (`chat-server.ts`) |
 | `mcp/blender-server.ts` | The Blender MCP tools: reference, reset, script, scene, render, export |
 | `tools/blender.ts`, `tools/blender/bridge.py` | One headless Blender held open, and the script that serves requests inside it |
 | `tools/blender-agent.ts`, `cli-agent.ts` | A prompt built into a model: the tool loop for Ollama, and Claude/Codex holding their own with one MCP server |
 | `scripts/model.ts` | `npm run model`: the same build from the terminal |
-| `tools/mcp-agent.ts`, `scripts/author.ts` | `npm run author`: a local model drives the MCP tools (tool loop, history pruning, retries) |
-| `scripts/scene.ts` | CLI; `npm run gen` regenerates the schema and the skill reference |
-| `scenes/` | Scene files: the shared source of truth |
+| `tools/mcp-agent.ts` | The tool loop a local model in Ollama runs against one MCP server: history pruning, retries |
+| `scenes/` | Pictures the work uses: reference pictures (`refs/`), storyboards' assets (`assets/<board>/`) and the mesh library (`models/`) |
 | `src/array2d/`, `array-2d.html` | The earlier 2D SVG array lesson, now at `/array-2d.html` |
-
-To add a primitive, add its properties to `PRIMITIVES` in `registry.ts` and a class to `src/render/primitives.ts`. To add a verb, add it to `VERBS` and expand it into property operations in `compile()`. Then run `npm run gen`.
 
 ## Checks
 
 ```sh
-npm test               # engine, Claude/Codex CLI runners (fake CLI), MCP server over stdio (renders with Chrome), 2D model
+npm test               # storyboard and editor logic, agent runners against fake CLIs, the agent loop against a test MCP server, jobs with fake models and Blender
 npm run test:browser   # storyboard, idle drawing, pictures and 2D app in Chrome
 npm run build
 ```
 
-Set `CS_MOTION_SKIP_RENDER=1` to skip the render test where Chrome is not available.
 
 ### Session 0 review integrity
 

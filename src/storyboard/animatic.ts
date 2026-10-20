@@ -62,7 +62,7 @@ const fade = (s, t, d = .3) => 1 - seg(s, t, t + d);
 const land = (s, t, k = .2) => s < t ? 0 : k * Math.exp(-(s - t) * 9) * Math.cos((s - t) * 24);
 const shake = (s, t, amp = 14, d = .3) => s < t || s > t + d ? 0 : amp * (1 - (s - t) / d) * Math.sin((s - t) * 70);
 const count = (s, t0, t1, from, to) => Math.round(lerp(from, to, eio(seg(s, t0, t1))));
-// A physical spring (src/engine/spring.ts has the same formulas). Declared as functions, so a style's own
+// A physical spring (src/sg/spring.ts has the same formulas). Declared as functions, so a style's own
 // function of the same name replaces them instead of failing to compile.
 const __SPRINGS = { smooth: { damping: 200 }, snappy: { damping: 20, stiffness: 200 }, bouncy: { damping: 8 }, heavy: { damping: 15, stiffness: 80, mass: 2 } };
 function __spr(o) {

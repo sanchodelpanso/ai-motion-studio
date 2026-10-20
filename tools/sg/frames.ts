@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import type { Browser, Page } from 'playwright';
 import type { Kit, SceneDoc, Theme } from '../../src/sg/types.ts';
 import type { StoryAsset } from '../../src/storyboard/types.ts';
-import { ensureStudio } from '../render-service.ts';
+import { ensureStudio } from '../studio-server.ts';
 
 const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let browser: Browser | undefined, page: Promise<Page> | undefined;

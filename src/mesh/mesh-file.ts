@@ -1,11 +1,10 @@
 // The mesh library: GLBs in scenes/models/, built in Blender or imported.
-import type { Vec3 } from '../engine/index.ts';
-import type { GlbClip } from './glb.ts';
+import type { GlbClip, Vec3 } from './glb.ts';
 
 /** A GLB in the mesh library. */
 export interface MeshFile {
   name: string;
-  /** Path inside scenes/, as a model object's `src`: "models/<name>.glb". */
+  /** Path inside scenes/: "models/<name>.glb". */
   src: string;
   label: string;
   /** The picture it was built from, inside scenes/. */

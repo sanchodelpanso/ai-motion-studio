@@ -4,7 +4,7 @@ import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TAKE_PRESETS, blenderShotApi, type BlenderShotStatus, type TakeDone, type TakeJob } from './api.ts';
 import ShotVersions from './ShotVersions.tsx';
-import { activeTake, pad2, shotName, type StoryboardDoc, type StoryboardPatch, type TakeQuality } from './types.ts';
+import { activeTake, pad2, shotName, type StoryboardDoc, type TakeQuality } from './types.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${pad2(Math.floor(s % 3600 / 60))}m` : `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
@@ -13,19 +13,16 @@ const mb = (bytes: number) => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
 interface Props {
   doc: StoryboardDoc;
   index: number;
-  /** The shot also has a CS Motion scene, so the storyboard could play either. */
-  hasScene: boolean;
   /** Changes whenever an agent run on any shot ends: the file, and a draft render it started, are worth a fresh look. */
   refreshKey: unknown;
   /** A run is building this shot. */
   busy: boolean;
-  onPatch(patch: StoryboardPatch): Promise<void>;
   onSeek(index: number): void;
   /** Tells the shot panel whether the shot has a .blend, which decides "Build" or "Revise". */
   onStatus(status: BlenderShotStatus | null): void;
 }
 
-export default function BlenderShot({ doc, index, hasScene, refreshKey, busy, onPatch, onSeek, onStatus }: Props) {
+export default function BlenderShot({ doc, index, refreshKey, busy, onSeek, onStatus }: Props) {
   const scene = doc.scenes[index], name = shotName(doc, index), shot = scene.shot ?? {};
   const [status, setStatus] = useState<BlenderShotStatus | null>(null);
   const [render, setRender] = useState<TakeJob | null>(null);
@@ -131,15 +128,6 @@ export default function BlenderShot({ doc, index, hasScene, refreshKey, busy, on
 
       <ShotVersions board={doc.id} scene={scene.id} name={name} shot={shot} status={status} busy={!!renderHere || busy} onChanged={refresh} onError={setError} />
 
-      {hasScene && !!takes.length && (
-        <div className="engine">
-          <span className="field-label" style={{ margin: 0 }}>{tr('Storyboard plays')}</span>
-          <div className="seg-btns" role="radiogroup" aria-label={tr('Storyboard plays')}>
-            <button role="radio" aria-checked={shot.use !== 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'blender' } } })}>{tr('Blender render')}</button>
-            <button role="radio" aria-checked={shot.use === 'scene'} onClick={() => onPatch({ shots: { [scene.id]: { use: 'scene' } } })}>{tr('CS Motion scene')}</button>
-          </div>
-        </div>
-      )}
       {error && <p className="error">{error}</p>}
     </div>
   );

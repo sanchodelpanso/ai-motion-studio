@@ -40,7 +40,7 @@ import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, 
 import { noteRef } from '../chat/refs.ts';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
-import { api } from './scenes-api.ts';
+import { api } from './dev-server.ts';
 import WebglPanel from './WebglPanel.tsx';
 import type { ChapterPlay, ChapterTake, ChapterTakes } from './chapter-draft.ts';
 import { RunUse } from './meters.tsx';
