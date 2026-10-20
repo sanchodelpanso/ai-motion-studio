@@ -516,7 +516,8 @@ export function storyboardApi(): Plugin {
               return reply(res, 400, { error: 'restyle is {thing, change (at most 4000 characters), from?: a scene id, image?: a reference path}.' });
             }
             if (restyle && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || body.next?.length)) return reply(res, 400, { error: 'A thing is changed in a look drawn already, on its own.' });
-            if (!Array.isArray(scenes) || (!scenes.length && !restyle) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
+            // A fix run finds its scenes from its notes, so it may name none.
+            if (!Array.isArray(scenes) || (!scenes.length && !restyle && !body.notes?.length) || !scenes.every(id => typeof id === 'string' && doc.scenes.some(s => s.id === id))) return reply(res, 400, { error: 'scenes must be scene ids of this storyboard.' });
             if (body.direction !== undefined && (typeof body.direction !== 'string' || body.direction.length > 4000)) return reply(res, 400, { error: 'Say what to change in at most 4000 characters.' });
             if (body.staging !== undefined && body.staging !== 'free' && body.staging !== 'keep') return reply(res, 400, { error: 'staging is "free" or "keep".' });
             const lib = body.source?.library;
