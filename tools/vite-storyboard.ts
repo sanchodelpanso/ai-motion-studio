@@ -618,10 +618,12 @@ export function storyboardApi(): Plugin {
             if (!(scenes as string[]).length && !f && doc.stills && stillsCount(doc.stills).frames && !shownVersion(doc.stills, doc.stillsVersions)) {
               await saveStillsVersion(name, `Before the run of ${new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`);
             }
-            return reply(res, 202, startStillsJob({ doc: await readStoryboard(name), model: body.model as never, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(body.match === false && { match: false }),
+            return reply(res, 202, startStillsJob({
+              doc: await readStoryboard(name), model: body.model as never, ...(scenes.length && { scenes: scenes as string[] }), ...(body.stale === true && { stale: true }), ...(body.match === false && { match: false }),
               ...(w && { writer: { engine: w.engine as ShotEngine, model: w.model as string, ...(typeof w.effort === 'string' && w.effort && { effort: w.effort }) } }),
               ...(typeof body.variants === 'number' && { variants: body.variants }), ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
-              ...(f && { frame: { k: f.k as number, brief: f.brief as string } }) }));
+              ...(f && { frame: { k: f.k as number, brief: f.brief as string } })
+            }));
           }
 
           // Reviewing a planned storyboard, and its sketch mock.
