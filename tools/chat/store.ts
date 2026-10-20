@@ -9,10 +9,10 @@ import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'nod
 import path from 'node:path';
 import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatSummary, type ChatTurn } from '../../src/chat/types.ts';
 import { RENDERS_DIR } from '../paths.ts';
+import { fail } from '../http.ts';
 
 export const CHATS = process.env.CS_MOTION_CHATS ? path.resolve(process.env.CS_MOTION_CHATS) : path.join(RENDERS_DIR, 'chats');
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const scopeDir = (scope: string) => { if (!SCOPE.test(scope)) throw fail(400, `Invalid chat scope "${scope}".`); return path.join(CHATS, scope); };
 export const chatFile = (scope: string, id: string) => { if (!CHAT_ID.test(id)) throw fail(400, `Invalid chat id "${id}".`); return path.join(scopeDir(scope), `${id}.json`); };
 /** The chat's own folder: its turn, its effects, its sketches' code. */

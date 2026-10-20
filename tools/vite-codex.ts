@@ -1,14 +1,7 @@
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { CODEX_EFFORTS, type CodexEffort, type CodexTurn } from '../src/agents/codex.ts';
 import { codexStatus, runCodex } from './codex-cli.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
-};
+import { readBody, reply, sameOrigin } from './http.ts';
 
 function isTurn(prompt: unknown, images: unknown): prompt is string {
   return typeof prompt === 'string' && prompt.length > 0 && Array.isArray(images) && images.every(image => image && typeof image === 'object'

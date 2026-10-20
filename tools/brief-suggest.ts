@@ -15,6 +15,7 @@ import { earlierVideos } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { hold } from './busy.ts';
 import { slidePictureKey, slidePictures } from './slide-pictures.ts';
+import { fail } from './http.ts';
 
 /** Suggesting is a short reply: a fast model, so the form fills in while the creator is still on it. */
 export const SUGGEST_ENGINE = { engine: 'claude', model: 'sonnet', effort: 'low' } as const;
@@ -104,7 +105,6 @@ export function suggestedPoints(raw: unknown, current: BriefPoints): BriefPoints
   };
 }
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const strings = (v: unknown) => Array.isArray(v) && v.every(x => typeof x === 'string' && x.length <= MAX_BRIEF_CHARS);
 
 /** What is wrong with a request to fill in a brief, in words; none when it can be sent. */

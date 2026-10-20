@@ -16,6 +16,7 @@ import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 const REPAIRS = 2;
 
@@ -24,7 +25,6 @@ const jobs = new Map<string, Live>();
 const lasts = new Map<string, ThumbnailDone>();
 
 const publicJob = ({ controller: _, cost: __, ...j }: Live): ThumbnailJob => ({ ...j, failed: [...j.failed] });
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient {

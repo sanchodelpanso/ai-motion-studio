@@ -9,6 +9,7 @@ import path from 'node:path';
 import { BOARD_NAME, type PresentationAttachment } from '../src/storyboard/types.ts';
 import { DATA_ROOT } from './paths.ts';
 import { STORYBOARDS_DIR } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 export const SOURCES_DIR = path.join(STORYBOARDS_DIR, 'sources');
 const DRAFTS = '_drafts';
@@ -16,7 +17,6 @@ const DRAFT_DAYS = 7;
 /** A source picture as a board or a draft names it, relative to the project's data. */
 const SOURCE = /^storyboards\/sources\/(?:_drafts\/[a-f0-9]{16}|[a-z0-9][a-z0-9_-]{0,47})\/[a-z0-9-]+\.(?:png|jpg|gif|webp)$/;
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const rel = (file: string) => path.relative(DATA_ROOT, file).split(path.sep).join('/');
 const fileOf = (src: string) => {
   if (!SOURCE.test(src)) throw fail(400, `Not a storyboard source picture: "${src}".`);

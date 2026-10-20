@@ -24,12 +24,9 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import type { Entity, Material, Prefab, Theme } from '../src/sg/types.ts';
 import { DATA_ROOT, ROOT } from './paths.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 
 const SG = path.join(ROOT, 'library', 'sg', 'looks'), RENDERS = path.join(ROOT, 'renders', 'sg'), JOBS = path.join(DATA_ROOT, 'renders', 'sg-jobs');
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body));
-};
 const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 const json = async <T>(file: string, fallback: T): Promise<T> => JSON.parse(await readFile(file, 'utf8').catch(() => 'null')) ?? fallback;
 

@@ -1,7 +1,6 @@
 import { existsSync, realpathSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import type { BlenderShotStatus } from '../src/storyboard/api.ts';
 import { TAKE_ID, VERSION_ID, shotName, takeKey, type StoryboardDoc, type TakeQuality } from '../src/storyboard/types.ts';
@@ -12,14 +11,7 @@ import { blenderStatus, liveOpenFile, liveRevert, liveSave, type BlenderStatus }
 import { serveFile } from './serve-file.ts';
 import { runningShotJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
+import { readBody, reply, sameOrigin } from './http.ts';
 
 const QUALITIES: TakeQuality[] = ['draft', 'final'];
 const TAKE_FILE = /^(preview\.mp4|\d{4}\.(jpg|png))$/;

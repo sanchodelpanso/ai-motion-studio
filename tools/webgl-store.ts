@@ -8,8 +8,8 @@ import { sourceKey, type WebglRender, type WebglSource } from '../src/look-rende
 import { BOARD_NAME, LOOK_ID } from '../src/storyboard/types.ts';
 import { LIBRARY_DIR } from './look-library-store.ts';
 import { STORYBOARDS_DIR } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const RENDER_ID = /^w[a-z0-9]{4,24}$/;
 
 /** A board's rerenders, every 2D look's. */

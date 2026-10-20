@@ -19,6 +19,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 /** What sketches when the page names no engine: fast and cheap, since a scene is sketched again whenever the creator asks. */
 export const MOCK_ENGINE = { engine: 'claude' as ShotEngine, model: 'sonnet', effort: 'low' };
@@ -39,7 +40,6 @@ const lasts = new Map<string, MockDone>();
 
 const publicJob = ({ controller: _, cost: __, ...j }: Live): MockJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort);

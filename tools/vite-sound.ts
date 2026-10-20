@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { IncomingMessage } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import type { SoundProvider } from '../src/sound/api.ts';
@@ -9,14 +9,11 @@ import { hold } from './busy.ts';
 import { boardSoundDir, EFFECTS_MODEL, ELEVEN_EFFECTS_MODEL, ELEVEN_MUSIC_MODEL, generateEffect, generateMusic, MUSIC_MODEL, readSoundManifest, removeSound, saveSoundSettings, soundProblems, uploadSound, useMusic } from './sound.ts';
 import { serveFile } from './serve-file.ts';
 import { readStoryboard } from './storyboard-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const AUDIO = /^(music\.(?:mp3|wav|m4a|aac|ogg|flac)|(?:music|effects)\/[a-z0-9_-]+\.(?:mp3|wav|m4a|aac|ogg|flac))$/i;
 const TYPES: Record<string, string> = { mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', flac: 'audio/flac' };
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body));
-};
 const bodyBytes = async (req: IncomingMessage) => {
   const chunks: Buffer[] = []; let size = 0;
   for await (const part of req as AsyncIterable<Buffer>) { size += part.length; if (size > 100 * 1024 * 1024) throw Object.assign(new Error('Audio upload is larger than 100 MB.'), { status: 413 }); chunks.push(part); }

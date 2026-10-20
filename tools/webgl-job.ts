@@ -24,6 +24,7 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { findingLines, recipePrompt, repairPrompt, scenePrompt, webglSystem, type WebglDrawing, type WebglMaterial } from './webgl-prompts.ts';
 import { listRenders, newRenderId, readRender, writeRender } from './webgl-store.ts';
+import { fail } from './http.ts';
 
 /** Replies sent back with their findings before a piece is given up on. */
 const REPAIRS = 3;
@@ -34,7 +35,6 @@ const RECIPE_PICTURES = 3;
 interface Live { job: WebglJob; render: WebglRender; controller: AbortController; started: number }
 const jobs = new Map<string, Live>();
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const publicJob = ({ job }: Live): WebglJob => ({ ...job, todo: [...job.todo], drawing: [...job.drawing], done: [...job.done], failed: [...job.failed] });
 const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/, '');
 

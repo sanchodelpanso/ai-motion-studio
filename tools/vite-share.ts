@@ -10,7 +10,6 @@
 //   POST /api/share/comment              ShareComment: a comment on a scene's narration or visuals, with its writer's name
 //   POST /api/share/reply                ShareReply: a reply to a comment
 import { existsSync } from 'node:fs';
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { GUEST_SECTIONS, MAX_GUEST_NAME, MAX_INVITE_LABEL, commentsOf, type InviteView, type ShareComment, type ShareReply, type ShareView } from '../src/storyboard/share.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -19,16 +18,9 @@ import { accessOf, type Access } from './share-gate.ts';
 import { changeShares, ensureShares, newToken } from './share-store.ts';
 import { readSoundManifest } from './sound.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { fail, readBody, reply, sameOrigin } from './http.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
 
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const text = (v: unknown, max: number) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
 /** The storyboard a request is about: a guest's invite decides it; the owner names it. */

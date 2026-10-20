@@ -23,8 +23,8 @@ import { append, clientFor, readRevisions, serially, startRevisions } from './pl
 import { RENDERS_DIR } from './paths.ts';
 import { changeReviews, readSpecialistReviews } from './specialist-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 export { MAX_EXTRA_CHARS };
 
 function regenerationsPath(board: string) {

@@ -26,6 +26,7 @@ import { look2DJobStatus } from './look2d-job.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readRef } from './image-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
 /** Sends back a drawing that does not run, at most this many times. */
@@ -39,7 +40,6 @@ const KEPT = 30;
 
 const jobs = new Map<string, { job: ExploreJob; abort: AbortController }>();
 const lasts = new Map<string, ExploreStatus['last']>();
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);

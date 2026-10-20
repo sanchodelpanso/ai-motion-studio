@@ -43,7 +43,6 @@
 //   GET  /api/library/export/file/<id>/<path>  a file of an export
 // sketch and build3d take rebuild: true for a new version made from one, its 2D or 3D made from nothing; the version it
 // was made from keeps its own, as every run leaves what was made before it.
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -56,19 +55,11 @@ import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { fail, readBody, reply, sameOrigin } from './http.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
 import { serveFile } from './serve-file.ts';
 import { webglBusy, webglBusyUnder } from './webgl-job.ts';
 import { deleteRenders } from './webgl-store.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 const ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
 const PICTURE = /^data:image\/(png|jpeg);base64,/;

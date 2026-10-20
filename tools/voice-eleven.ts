@@ -12,6 +12,7 @@ import { shiftAlignment, type CharacterAlignment } from '../src/voice/alignment.
 import type { ElevenQuota, ElevenVoice } from '../src/voice/api.ts';
 import { apiKey } from './api-keys.ts';
 import { decodeWav, encodeWav, fromPcm16, trimEdges } from './wav.ts';
+import { fail } from './http.ts';
 
 const API = 'https://api.elevenlabs.io';
 export const elevenProblems = () => apiKey('elevenlabs') ? [] : [{ message: 'Add your ElevenLabs API key in Settings (⚙) to voice with ElevenLabs.' }];
@@ -20,8 +21,6 @@ export const elevenProblems = () => apiKey('elevenlabs') ? [] : [{ message: 'Add
 let http: (url: string, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init);
 let pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 export function setElevenTransport(transport: typeof http, wait?: typeof pause) { http = transport; if (wait) pause = wait; }
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 /** One API call. A 429 or a server error is tried again, up to four times, waiting longer each time. */
 async function call(pathname: string, init: RequestInit = {}, signal?: AbortSignal): Promise<Response> {

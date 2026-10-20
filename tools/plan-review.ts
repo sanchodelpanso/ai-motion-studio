@@ -23,10 +23,9 @@ import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts
 import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 export const REVISIONS_DIR = path.join(STORYBOARDS_DIR, 'revisions');
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 export function revisionsPath(board: string) {
   if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);

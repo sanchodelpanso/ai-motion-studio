@@ -16,10 +16,10 @@ import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { hold } from './busy.ts';
 import { during } from './activity.ts';
+import { fail } from './http.ts';
 
 const jobs = new Map<string, { job: VisualReviewJob; abort: AbortController }>();
 const lasts = new Map<string, VisualReviewJob>();
-const bad = (message: string, status = 400) => Object.assign(new Error(message), { status });
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
 const ENGINE_NAME: Record<ShotEngine, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini', ollama: 'Ollama' };
 
@@ -41,25 +41,25 @@ export async function visualReviewStatus(board: string) {
 export function cancelVisualReview(board: string) { jobs.get(board)?.abort.abort(); return { ok: true }; }
 
 export async function startVisualReview(board: string, raw: unknown) {
-  if (jobs.has(board)) throw bad('A visual review is already running for this storyboard.', 409);
+  if (jobs.has(board)) throw fail(409, 'A visual review is already running for this storyboard.');
   const input = raw as VisualReviewRun;
   if (!input || typeof input.look !== 'string' || !ENGINES.includes(input.engine) || typeof input.model !== 'string' || !input.model || input.model.length > 80
     || (input.effort !== undefined && (typeof input.effort !== 'string' || input.effort.length > 20))
-    || !Array.isArray(input.scenes) || !input.scenes.length || input.scenes.length > 100) throw bad('Choose a look, an engine and model, and rendered scenes.');
+    || !Array.isArray(input.scenes) || !input.scenes.length || input.scenes.length > 100) throw fail(400, 'Choose a look, an engine and model, and rendered scenes.');
   const doc = await readStoryboard(board), seen = new Set<string>();
   const sources = input.scenes.map(s => {
-    if (!s || typeof s.id !== 'string' || seen.has(s.id)) throw bad('Scene ids must be unique.');
+    if (!s || typeof s.id !== 'string' || seen.has(s.id)) throw fail(400, 'Scene ids must be unique.');
     seen.add(s.id);
     // Each scene in the look it is drawn in: its own, or the video's.
-    if (s.look !== undefined && typeof s.look !== 'string') throw bad('A scene\'s look is a 2D look id.');
+    if (s.look !== undefined && typeof s.look !== 'string') throw fail(400, 'A scene\'s look is a 2D look id.');
     const source = visualSource(doc, s.look ?? input.look, s.id), duration = durationOf(source.scene);
-    if (s.hash !== source.hash) throw bad('The drawing or plan changed. Refresh before reviewing it.', 409);
+    if (s.hash !== source.hash) throw fail(409, 'The drawing or plan changed. Refresh before reviewing it.');
     if (!Array.isArray(s.at) || !Array.isArray(s.frames) || s.at.length !== s.frames.length || s.at.length < 2 || s.at.length > 12
       || s.at.some(t => !Number.isFinite(t) || t < 0 || t >= duration)
-      || s.frames.some(f => typeof f !== 'string' || f.length > 2_000_000 || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(f))) throw bad('Send 2–12 timestamped JPEG or PNG frames per scene.');
+      || s.frames.some(f => typeof f !== 'string' || f.length > 2_000_000 || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(f))) throw fail(400, 'Send 2–12 timestamped JPEG or PNG frames per scene.');
     return source;
   });
-  if (jobs.has(board)) throw bad('A visual review is already running for this storyboard.', 409);
+  if (jobs.has(board)) throw fail(409, 'A visual review is already running for this storyboard.');
   const abort = new AbortController();
   const job: VisualReviewJob = { look: input.look, started: Date.now(), total: sources.length, done: 0, phase: 'Starting', updated: Date.now(), failed: [], engine: input.engine, model: input.model };
   jobs.set(board, { job, abort });

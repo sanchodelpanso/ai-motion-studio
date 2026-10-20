@@ -25,8 +25,7 @@ import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { addVersions } from '../src/storyboard/versions.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+import { fail } from './http.ts';
 
 function reviewsPath(board: string) {
   if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);

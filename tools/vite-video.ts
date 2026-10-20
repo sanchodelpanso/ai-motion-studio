@@ -1,19 +1,11 @@
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import type { VideoRequest } from '../src/voice/api.ts';
 import { serveFile } from './serve-file.ts';
 import { appendVideo, cancelVideo, finishVideo, listVideos, startVideo, VIDEO_DIR } from './video-export.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
+import { readBody, reply, sameOrigin } from './http.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const FILE = /^[a-z0-9][a-z0-9_.-]{0,120}\.(mp4|srt)$/;

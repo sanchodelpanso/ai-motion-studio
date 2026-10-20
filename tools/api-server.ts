@@ -24,7 +24,8 @@ import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
 import { DATA_ROOT, ROOT } from './paths.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
-import { claudeApi, sameOrigin } from './vite-claude.ts';
+import { claudeApi } from './vite-claude.ts';
+import { reply, sameOrigin } from './http.ts';
 import { codexApi } from './vite-codex.ts';
 import { geminiApi } from './vite-gemini.ts';
 import { providersApi } from './vite-providers.ts';
@@ -69,14 +70,6 @@ enableModelMonitor();
 setRequestExpander(expandLookRefs);
 const started = Date.now();
 let inFlight = 0, lastRequest = started, stale: string | undefined;
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  if (res.headersSent) return void res.end();
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 const boardNames = async () => (await readdir(STORYBOARDS_DIR).catch(() => [] as string[])).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
 /** Every job that has ended and is still remembered by its own status: written down for the Dev page before it is forgotten. */

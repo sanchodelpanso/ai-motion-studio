@@ -1,10 +1,9 @@
-import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { analyseBoard } from './audio-analysis.ts';
 import { commitCut, takeOf, touchesVoice } from './edit-commit.ts';
 import { serveFile } from './serve-file.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
 import { clipTakes, starTake, takeFiles } from './voice-eleven.ts';
 import { applyEditOps, type EditOp } from '../src/editor/ops.ts';
@@ -14,12 +13,6 @@ import { readEditHistory, recordEdit } from './edit-history.ts';
 import type { StoryEdit } from '../src/storyboard/types.ts';
 import { existsSync } from 'node:fs';
 
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const CLIP = /^[a-z0-9][a-z0-9_-]{0,150}$/i;
 

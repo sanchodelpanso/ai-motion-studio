@@ -25,8 +25,8 @@ import { imageSize } from './image-store.ts';
 import { explainFailure } from './limits.ts';
 import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 /** A picture a model reads: larger ones are left out of what it is shown. */
 const MAX_SHOWN_BYTES = 4_000_000;

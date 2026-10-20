@@ -4,7 +4,7 @@ import http from 'node:http';
 import { once } from 'node:events';
 import { ModelMonitor, modelMonitor, streamModels } from '../tools/dev-monitor.ts';
 import { modelContext, requestModelContext } from '../tools/model-context.ts';
-import { readBody } from '../tools/vite-claude.ts';
+import { readBody } from '../tools/http.ts';
 import { observedChat, setModelObserver } from '../src/agents/telemetry.ts';
 import type { ChatResult } from '../src/agents/ollama.ts';
 

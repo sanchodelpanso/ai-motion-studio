@@ -19,7 +19,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
@@ -39,12 +38,8 @@ import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-s
 import { mergeStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { Regeneration, RegenerationStatus } from '../src/storyboard/regenerate.ts';
 import type { Look2DPaused } from '../src/storyboard/api.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { fail, readBody, reply, sameOrigin } from './http.ts';
 
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body));
-};
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const MODEL = /^[A-Za-z0-9][\w.:/[\]-]{0,119}$/;
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 export const DEFAULT_ENGINE: ChatEngine = { engine: 'claude', model: 'opus', effort: 'medium' };

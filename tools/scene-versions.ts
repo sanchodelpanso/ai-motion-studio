@@ -18,8 +18,7 @@ import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+import { fail } from './http.ts';
 
 const running = new Set<string>();
 const failed = new Map<string, { at: number; error: string }>();

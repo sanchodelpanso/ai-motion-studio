@@ -18,6 +18,7 @@ import { ensureVersion, sequenceFile, shotFile, takeFolder } from './blender-sho
 import { blenderBin, liveOpenFile, liveSave } from './blender.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
+import { fail } from './http.ts';
 
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
 /** What the render setup prints, and exits on, when the shot has nothing to render. */
@@ -35,7 +36,6 @@ let last: TakeDone | null = null;
 
 const publicJob = ({ child: _, cancelled: __, before, ...j }: Live): TakeJob =>
   j.sequence ? { ...j, sequence: { ...j.sequence, frame: before + j.frame } } : j;
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 /**
  * The Python Blender runs before rendering: the storyboard's frame range and rate, the quality's engine and

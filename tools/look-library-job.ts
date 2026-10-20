@@ -31,6 +31,7 @@ import { deckLookRefs } from './slide-pictures.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { DATA_ROOT, RENDERS_DIR, SCENES_DIR } from './paths.ts';
 import { copyFile, mkdir } from 'node:fs/promises';
+import { fail } from './http.ts';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
@@ -81,7 +82,6 @@ const clearLast = (look: string) => {
 };
 
 const publicJob = ({ controller: _, cost: __, ...j }: Live): LookJob => ({ ...j, todo: [...j.todo], drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 /** The chat client for an engine; Codex answers JSON when asked to, and code in a fenced block otherwise. */
 function clientFor(r: LookRunRequest, json: boolean): ChatClient {

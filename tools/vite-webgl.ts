@@ -3,24 +3,15 @@
 //   POST /api/webgl/render  WebglRequest: rerender drawings with the WebGL renderer, as a new record
 //   POST /api/webgl/cancel  {source}
 //   POST /api/webgl/delete  {source, id}: the creator deleting one rerender
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { MAX_WEBGL_ASK, MAX_WEBGL_DRAWINGS, MAX_WEBGL_FRAMES, type WebglRequest } from '../src/look-renderer/renders.ts';
 import { cancelWebgl, runningRender, startWebgl, webglStatus } from './webgl-job.ts';
 import { deleteRender, parseSource, sourceOf } from './webgl-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { fail, readBody, reply, sameOrigin } from './http.ts';
 
 const ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
 const PICTURE = /^data:image\/(png|jpeg);base64,/;
 const MAX_FRAME_CHARS = 1_000_000;
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 function requestOf(b: Record<string, unknown>): WebglRequest {
   if (!ENGINES.includes(b.engine as string)) throw fail(400, 'Choose an engine: claude, codex, gemini or ollama.');

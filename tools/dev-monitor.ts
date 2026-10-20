@@ -8,7 +8,7 @@ import { readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { listModelHistory, MODEL_HISTORY_DIR, persistModelRun } from './model-history.ts';
 import { recordTraining } from './training-log.ts';
-import { sameOrigin } from './vite-claude.ts';
+import { sameOrigin } from './http.ts';
 
 const LIMIT = 64_000, KEEP = 30;
 const bounded = (s: string) => s.length > LIMIT ? `[… earlier text trimmed …]\n${s.slice(-LIMIT)}` : s;

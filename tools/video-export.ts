@@ -20,6 +20,7 @@ import { readStoryboard } from './storyboard-store.ts';
 import { boardSoundDir } from './sound.ts';
 import { boardVoiceDir } from './voice.ts';
 import { encodeWavFloat } from './wav.ts';
+import { fail } from './http.ts';
 
 export const VIDEO_DIR = path.join(RENDERS_DIR, 'video');
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
@@ -42,7 +43,6 @@ interface Session {
 }
 
 const sessions = new Map<string, Session>();
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 async function drop(session: Session) {
   sessions.delete(session.id);

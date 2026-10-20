@@ -17,8 +17,7 @@ import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { boardVoiceDir, readVoiceManifest, voiceJobStatus } from './voice.ts';
 import { takeFiles, type TakeOf } from './voice-eleven.ts';
 import { decodeWav, encodeWav } from './wav.ts';
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+import { fail } from './http.ts';
 
 /** Whether edits can move or change the voice: anything but the music, the effects and their levels. */
 export const touchesVoice = (ops: EditOp[]) => ops.some(o => ['clip', 'gap', 'scene', 'sceneGap', 'set'].includes(o.op) || (o.op === 'bus' && (o.bus === 'voice' || o.bus === 'master')));

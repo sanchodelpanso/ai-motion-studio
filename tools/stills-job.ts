@@ -22,6 +22,7 @@ import { geminiDraw, geminiKey } from './gemini-image.ts';
 import { readLibraryLook } from './look-library-store.ts';
 import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 export const STILLS_DIR = path.join(DATA_ROOT, 'renders', 'stills');
 const WORKER = path.join(import.meta.dirname, 'stills', 'worker.py');
@@ -33,7 +34,6 @@ const readable = (e: string) => {
   const repo = /GatedRepoError[\s\S]*?huggingface\.co\/([\w.-]+\/[\w.-]+)\/resolve/.exec(e)?.[1];
   return repo ? `${repo} needs its licence accepted: open https://huggingface.co/${repo} with the Hugging Face account this Mac is logged in with, accept it, and draw again.` : e;
 };
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 /** Whether the image models can run here, and why not. */
 export const stillsAvailable = () => existsSync(python()) ? { ok: true as const } : { ok: false as const, why: `No image model Python at ${python()}: uv venv ~/.local/imagegen/.venv && uv pip install --python ~/.local/imagegen/.venv/bin/python "mflux @ git+https://github.com/mflux-community/mflux.git@main"` };

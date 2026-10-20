@@ -1,18 +1,12 @@
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { KEY_IDS, keyStatus, saveApiKey } from './api-keys.ts';
 import { cancelAuthSession, getAuthSession, sendAuthSessionInput, startAuthSession, type ProviderId } from './auth-session.ts';
 import { PROVIDER_IDS, openLogin, providerStatuses } from './providers.ts';
 import { probeLimits } from './claude-cli.ts';
 import { readMeters } from './claude-meters.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 import { forgetElevenVoices } from './voice-eleven.ts';
 
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
-};
 const IDS = PROVIDER_IDS;
 // The meters come free with every Claude call; with none for this long, one tiny call reads them (no more often).
 const STALE_MS = 10 * 60_000;

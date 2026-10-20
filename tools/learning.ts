@@ -9,6 +9,7 @@ import { SPECIALIST_SKILL, SPECIALIST_VERSION, specialistSystem, type Specialist
 import { MAX_BRIEF_CHARS, briefErrors, type AudienceProfile, type ExplanationBrief } from '../src/storyboard/types.ts';
 import { DATA_ROOT } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 export const LEARNING_DIR = path.join(DATA_ROOT, 'library', 'learning');
 const PRINCIPLES_DIR = path.join(LEARNING_DIR, 'principles');
@@ -17,8 +18,6 @@ export const PLANNING_SKILL = 'explanation-planning-book';
 const AUDIENCES_DIR = path.join(LEARNING_DIR, 'audiences');
 const BRIEFS_DIR = path.join(LEARNING_DIR, 'briefs');
 export const PROFILE_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 interface Card { id: string; version: number; title: string; status: 'active' | 'deferred'; rule: string; boundary: string }
 

@@ -34,6 +34,7 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { callsHelper } from '../src/storyboard/look-helpers.ts';
 import { helperNameFor, helperPrompt, lookThings, placeHelper, removeHelpers, stateSpecimen, statePrompt, thingSpecimen, type LookThing } from '../src/storyboard/look-things.ts';
 import { callLines } from '../src/storyboard/look-helpers.ts';
+import { fail } from './http.ts';
 
 export const OBJECTS_DIR = path.join(DATA_ROOT, 'library', 'objects');
 /** Replies sent back with what failed before a piece is given up on. */
@@ -43,7 +44,6 @@ const FIND_BATCH = 150_000;
 const AT_ONCE = 3;
 const LOG_LINES = 60;
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const LOOK_NAME = /^[a-z0-9][a-z0-9-]{0,80}$/;
 

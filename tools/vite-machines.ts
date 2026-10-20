@@ -12,19 +12,14 @@
 import { spawn } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { MAX_NOTE, MAX_REQUEST, RUN_CAP, type MachineRequest, type MachineRun, type MachineSummary } from '../src/machine/run.ts';
 import type { Machine, MachineVersion } from '../src/machine/types.ts';
 import { MACHINES, RUNS, machineFile, readMachine, runFile, writeMachine } from './machine/run.ts';
 import { ROOT } from './paths.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { fail, readBody, reply, sameOrigin } from './http.ts';
 
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body));
-};
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const ID = /^[a-z0-9][a-z0-9-]{1,63}$/, ENGINES = ['claude', 'codex', 'gemini', 'ollama'];
 const ENDED = new Set(['choosing', 'done', 'failed', 'stopped']);
 const alive = (pid?: number) => { if (!pid) return false; try { process.kill(pid, 0); return true; } catch { return false; } };

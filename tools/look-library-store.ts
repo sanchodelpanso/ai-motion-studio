@@ -5,11 +5,10 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import path from 'node:path';
 import { LIBRARY_LOOK_ID, LOOK_VERSION_ID, type LibraryLook, type LibraryLookSummary, type LookVersion } from '../src/looks/library.ts';
 import { DATA_ROOT } from './paths.ts';
+import { fail } from './http.ts';
 
 export const LIBRARY_DIR = path.join(DATA_ROOT, 'library', 'looks');
 export const LIBRARY_RENDERS_DIR = path.join(DATA_ROOT, 'renders', 'library');
-
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 export function libraryLookPath(id: string) {
   if (!LIBRARY_LOOK_ID.test(id)) throw fail(400, `Invalid look "${id}".`);

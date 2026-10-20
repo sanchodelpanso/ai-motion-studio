@@ -26,6 +26,7 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readRef } from './image-store.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
+import { fail } from './http.ts';
 
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
 /** Sends back a chapter that does not run, at most this many times. */
@@ -37,7 +38,6 @@ const KEPT = 20;
 
 const jobs = new Map<string, { job: ChapterDraftJob; abort: AbortController }>();
 const lasts = new Map<string, ChapterDraftStatus['last']>();
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 
 function clientFor(engine: ShotEngine, effort?: string): ChatClient {
   if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);

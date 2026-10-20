@@ -1,7 +1,6 @@
 import { spawn } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
-import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { extractCode, styleUseWarnings, type Transition } from '../src/storyboard/animatic.ts';
@@ -9,16 +8,9 @@ import type { DistillProbe, DistillRun, DistillStatus, EvalCompare } from '../sr
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { API_LOG } from './api-process.ts';
 import { DATA_ROOT, ROOT } from './paths.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 
 const DISTILL = path.join(DATA_ROOT, 'renders', 'distill');
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 const alive = (pid: number) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 const exports = async () => (await readdir(DISTILL).catch(() => [])).filter(d => /^\d{4}-/.test(d)).sort();

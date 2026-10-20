@@ -1,7 +1,6 @@
 import { startVisualReview, visualReviewStatus, cancelVisualReview } from './animatic-review.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { VARIANT_COUNTS, MAX_ASK_CHARS, MAX_VARIANT_REFS } from '../src/storyboard/look-variants.ts';
 import { BLOCKING_AT, LOOK2D_PARTS, LOOK_PRESETS, MAX_ANIMATIC_FRAMES, MAX_BLOCKING_CHARS, MAX_KEY_FRAMES, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type AnimaticRequest, type BoardJobRequest, type BriefSuggestRequest, type HookSuggestRequest, type Look2DRequest, type LookTestRequest, type VariantsJobRequest, type SequenceRequest, type ShotEngine, type ShotRequest } from '../src/storyboard/api.ts';
@@ -36,7 +35,7 @@ import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVe
 import { ALL_SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
-import { readBinaryBody, readBody, sameOrigin } from './vite-claude.ts';
+import { readBinaryBody, readBody, reply, sameOrigin } from './http.ts';
 import { generateVideoTags, scoreVideoTag, tagGenerateErrors, tagScoreErrors } from './tag-explorer.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { exportKit, lookFile, lookStillsDir, removeLookTest } from './look-test.ts';
@@ -70,13 +69,6 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
     if (c.image !== undefined && c.image !== null && typeof c.image !== 'string') throw bad('A note image must be a string path or URL.');
   }
 }
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 const png = (dataUrl: string) => Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ''), 'base64');
 const PICTURE = /^data:image\/(png|jpeg);base64,/;

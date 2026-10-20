@@ -4,7 +4,6 @@ import { elevenQuota, elevenVoices } from './voice-eleven.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import type { VoiceStatus } from '../src/voice/api.ts';
 import { measuredVoiceRun } from './voice-timing.ts';
@@ -13,15 +12,8 @@ import { boardVoiceScript, narrationClipId, voiceSource } from '../src/storyboar
 import { pickClips } from '../src/voice/script.ts';
 import { serveFile } from './serve-file.ts';
 import { readStoryboard } from './storyboard-store.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 import { DEFAULT_VOICE, boardVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir } from './voice.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const AUDIO = /^[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;

@@ -60,6 +60,7 @@ const waitFor = (ms: number, signal: AbortSignal) => new Promise<void>((resolve,
   signal.addEventListener('abort', () => { clearTimeout(t); reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' })); }, { once: true });
 });
 import { deleteRenders } from './webgl-store.ts';
+import { fail } from './http.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
@@ -130,7 +131,6 @@ function pausedOf(board: string): Look2DPaused | null {
   const { status, pid: _, ...rest } = r;
   return status === 'running' ? { ...rest, why: 'interrupted', reason: 'The API process stopped while it ran (it was killed or crashed). What it had saved is kept.' } : rest;
 }
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 /** A quick try's examples from the look's showcase: at most this many, each at most this long (as the look library's). */
 const QUICK_EXAMPLES = 2;
 const QUICK_EXAMPLE_MAX = 9000;

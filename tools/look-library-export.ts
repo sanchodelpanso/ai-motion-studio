@@ -19,6 +19,7 @@ import { TOPICS } from '../src/looks/topics.ts';
 import { ffmpegMissing } from './video-export.ts';
 import { readLibraryLook, listLibraryLooks } from './look-library-store.ts';
 import { RENDERS_DIR } from './paths.ts';
+import { fail } from './http.ts';
 
 export const EXPORT_DIR = path.join(RENDERS_DIR, 'looks-export');
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';
@@ -37,7 +38,6 @@ const EFFORT = 4;
 /** Clips converted at once: each ffmpeg is one core, and the page draws the next clips meanwhile. */
 const AT_ONCE = Math.max(2, Math.floor(os.availableParallelism() / 2));
 
-const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
 const stamp = () => new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-');
 
 export interface ExportStart { width: number; height: number; fps: number; look?: string; version?: string }

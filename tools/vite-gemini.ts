@@ -1,14 +1,7 @@
-import type { ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
 import { geminiStatus, runGemini } from './gemini-cli.ts';
-import { readBody, sameOrigin } from './vite-claude.ts';
+import { readBody, reply, sameOrigin } from './http.ts';
 import type { GeminiTurn } from '../src/agents/gemini.ts';
-
-const reply = (res: ServerResponse, status: number, body: unknown) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
-};
 
 /** /api/gemini/status and /api/gemini/chat, backed by the user's local Gemini CLI sign-in. */
 export function geminiApi(): Plugin {
