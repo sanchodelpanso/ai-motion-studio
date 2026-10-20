@@ -373,6 +373,24 @@ test('a try whose setup failed sets up again on the library look\'s style when c
   await job.discardLook2DRun(BOARD).catch(() => undefined);
 });
 
+test('drawing scenes in a look whose style was never written writes it first, rather than refusing', async () => {
+  const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes;
+  // A produce run cut off after its direction: the look is on the board with no style.
+  const cut = { id: 'nostyle01', name: 'Paper Test', library: { look: 'paper-test', version: 'v1' }, notes: 'Ink on paper.', refs: [], staging: 'free' as const, style: '', scenes: {}, at: 0, engine: 'ollama', model: 'fake' };
+  await store.updateStoryboard(BOARD, b => ({ ...b!, looks2d: [...(b!.looks2d ?? []).filter(l => l.id !== cut.id), cut] }));
+  const hung: ChatClient = { chat: req => new Promise((_, reject) => {
+    const stop = () => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }));
+    if (req.signal?.aborted) stop(); else req.signal?.addEventListener('abort', stop);
+  }) };
+  const started = await job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: cut.id, scenes: [first.id, second.id], thenConnect: true, engine: 'ollama', model: 'fake', client: hung });
+  assert.deepEqual(started.plan, ['direction', 'style', 'scenes', 'connect']);
+  job.cancelLook2DJob(BOARD);
+  await ended();
+  await job.discardLook2DRun(BOARD).catch(() => undefined);
+  // Connecting still needs drawn scenes, so it still asks for one first.
+  await assert.rejects(job.startLook2DJob({ doc: await store.readStoryboard(BOARD), look: cut.id, scenes: [second.id], connect: true, engine: 'ollama', model: 'fake', client: hung }), /no style yet/);
+});
+
 test('each part of a run goes to its own model', async () => {
   const { beatsOf } = await import('../src/storyboard/types.ts');
   const fresh = await store.readStoryboard(BOARD), [, , third] = fresh.scenes;

@@ -33,6 +33,7 @@ import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './scene-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { mergeStoryboard } from '../src/storyboard/types.ts';
+import type { Look2DPaused } from '../src/storyboard/api.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {
@@ -138,7 +139,7 @@ async function runApproved(a: ChatApproval): Promise<{ ok: boolean; result: stri
  * creator need not ask "is it done?". Followed in this process only: a restart of the API ends the run as well.
  */
 function followRun(scope: string, chat: string, a: ChatApproval, answered: string) {
-  const m = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/look2d$/.exec(a.path.split('?')[0]);
+  const m = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/look2d(?:\/resume)?$/.exec(a.path.split('?')[0]);
   if (!m) return;
   // The answer is cut short; the job's id opens it.
   const job = /^\d+: \{"id":"([^"]+)"/.exec(answered)?.[1];
@@ -147,7 +148,7 @@ function followRun(scope: string, chat: string, a: ChatApproval, answered: strin
   const notes = Array.isArray((a.body as { notes?: unknown })?.notes) ? (a.body as { notes: string[] }).notes : [];
   const tick = async (): Promise<void> => {
     if (Date.now() - started > 6 * 3600_000) return;
-    const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null }>).catch(() => null);
+    const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
     if (!s || s.job?.id === job || s.jobs?.some(j => j.id === job)) { setTimeout(() => void tick(), 10_000); return; }
     const done = (await listJobHistory(board, 30).catch(() => [])).find(h => h.id === job) as { ok?: boolean; summary?: string; error?: string; failed?: { scene: string; error: string }[]; cost?: number; seconds?: number } | undefined;
     const errors = s.last?.id === job ? (s.last.log ?? []).filter(l => l.tone === 'error').slice(-3).map(l => l.text) : [];
@@ -157,7 +158,9 @@ function followRun(scope: string, chat: string, a: ChatApproval, answered: strin
       return n ? [`comment ${n.n}: ${n.done ? `done (${n.done.reply ?? 'marked done'})` : n.declined ? `declined: ${n.declined.reason}` : 'still open'}`] : [];
     });
     const how = !done ? 'ended (it left no record: it may have been stopped by a restart)' : done.ok === false ? `failed${done.error ? `: ${clip(done.error, 300)}` : ''}` : 'finished';
-    const text = [`The run "${a.title}" ${how}.`, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(f => `${f.scene} (${clip(f.error, 160)})`).join('; ')}.` : '',
+    // Ended with work left: carried on from where it stopped, never started anew.
+    const left = s.paused?.id === job ? `It ended with work left (${s.paused.why}${s.paused.reason ? `: ${clip(s.paused.reason, 200)}` : ''}), ${s.paused.done.length} of ${s.paused.scenes.length} scenes drawn; what it saved is kept. Offer to carry it on: POST /api/storyboards/${m[1]}/look2d/resume with this chat's engine.` : '';
+    const text = [`The run "${a.title}" ${how}.`, left, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(f => `${f.scene} (${clip(f.error, 160)})`).join('; ')}.` : '',
       fate.length ? `${fate.join('; ')}.` : '', errors.length ? `Errors: ${errors.map(e => clip(e, 200)).join(' · ')}` : '',
       done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : ''].filter(Boolean).join(' ');
     await updateChat(scope, chat, c => ({ ...c, updated: Date.now(), messages: [...c.messages, note(text)] })).catch(() => undefined);

@@ -18,6 +18,7 @@ import { durationOf, MAX_NOTE_CHARS, sceneLookOf, type SceneStills, type StillFr
 import { currentVersion } from '../src/looks/library.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
 import type { ChatApproval, ChatChange, ChatEffect, ChatUndo } from '../src/chat/types.ts';
+import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
 import { addEffect, chatDir, imagesDir, newId } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
@@ -75,6 +76,19 @@ async function api<T = unknown>(method: string, p: string, body?: unknown, type 
   return (json ?? raw) as T;
 }
 const boardPath = (b: string) => `/api/storyboards/${encodeURIComponent(b)}`;
+const WHY: Record<Look2DPaused['why'], string> = { paused: 'was paused', stopped: 'was stopped', limit: 'hit a usage limit', failed: 'failed', interrupted: 'was cut off when the app\'s server stopped' };
+/** A run that ended with work left, and how to carry it on rather than start anew. */
+const pausedText = (b: string, p: Look2DPaused) =>
+  `The ${p.kind === 'produce' ? 'whole-video' : p.kind} run in ${p.name} (${p.look}) ${WHY[p.why]}${p.reason && p.why !== 'interrupted' ? ` (${clip(p.reason, 200)})` : ''} at its ${p.phase} step, with ${p.done.length} of ${p.scenes.length} scenes drawn; what it saved is kept. `
+  + `Carry it on where it stopped: POST ${boardPath(b)}/look2d/resume {"engine", "model", "effort"} with this chat's engine. Any other 2D run started on this storyboard drops it: only if the creator wants it dropped, POST ${boardPath(b)}/look2d/discard first.`;
+/** The 2D runs on a storyboard: those going, and one that ended with work left. */
+async function runsText(b: string): Promise<string> {
+  const s = await api<Look2DStatus>('GET', `${boardPath(b)}/look2d/status`).catch(() => null);
+  if (!s) return '';
+  const going = s.jobs ?? (s.job ? [s.job] : []);
+  return [going.length ? `2D runs going: ${going.map(j => `${j.kind} in ${j.name} (${j.look}), ${j.phase} step, ${j.done.length} of ${j.scenes.length} scenes drawn`).join('; ')}.` : '',
+    s.paused ? pausedText(b, s.paused) : ''].filter(Boolean).join('\n');
+}
 /**
  * A run's engine as the routes read it, top-level fields engine, model, effort: one written as an object
  * ({engine: {engine, model, effort}}) is spread out, so the request is not refused after the creator's OK.
@@ -153,6 +167,7 @@ function createServer() {
     try {
       const parts = [await describeRef(refs[0], HERE)];
       const r = refs[0];
+      if (r.kind === 'board') { const runs = await runsText(r.board); if (runs) parts.push(runs); }
       if (code && r.kind === 'scene') {
         const doc = await board(r.board), look = sceneLookOf(doc, r.scene), drawn = look?.scenes[r.scene]?.code ?? doc.animatic?.scenes[r.scene];
         if (!drawn) parts.push('It is not drawn yet.');
@@ -512,6 +527,11 @@ function createServer() {
         const found = sketched.filter((x): x is readonly [string, string] => !!x);
         if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has your sketch ${a}`).join('; ')}. To make the scene the sketch as drawn, use its code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>} for each (at once, nothing spent), then the connect run for the cut into it. A drawing run starts from the plan and only comes close to the sketch: send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
       } catch (e) { return fail((e as Error).message); }
+    }
+    // A run that ended with work left is carried on, not started over: a new run would drop its record.
+    if (draw) {
+      const paused = await api<Look2DStatus>('GET', `${boardPath(decodeURIComponent(draw[1]))}/look2d/status`).then(s => s.paused, () => null);
+      if (paused) return fail(pausedText(decodeURIComponent(draw[1]), paused));
     }
     if (draw && !fromScratch && typeof req.look === 'string' && Array.isArray(req.scenes) && !req.notes && !req.restyle && !req.restage && !req.resume) {
       try {

@@ -194,7 +194,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
       look = { ...look, staging: 'keep', fromStills: true };
       toStills = true;
     }
-    // A library look with no style yet (its setup did not finish) is set up again on the library's own style.
+    // A library look with no style yet (its setup did not finish) gets one written on the library's own style.
     if (look.library && !look.style && !look.graph) reference = await readLibraryLook(look.library.look).then(lib => versionOf(lib, look.library!.version).sketch?.style, () => undefined);
   } else if (input.source?.library) {
     const lib = await readLibraryLook(input.source.library.look), v = versionOf(lib, input.source.library.version);
@@ -221,7 +221,8 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     if (!own?.notes.trim() && !own?.refs.length && !own?.spec) throw fail(400, 'Write an art direction or add look references first, or pick a look from the library.');
     look = { id: newId(), name: 'Art direction', notes: own.notes, refs: [...own.refs], ...(own.spec && { spec: own.spec }), staging: input.staging ?? 'free', style: '', scenes: {}, at: Date.now(), engine: input.engine, model: input.model };
   }
-  if ((kind === 'draw' || kind === 'connect' || kind === 'fix' || kind === 'restyle') && !look.style && !look.graph) throw fail(409, 'This look has no style yet: try it first.');
+  // Drawing in a look whose style was never written (its setup was cut off) writes it first, as producing does.
+  if ((kind === 'connect' || kind === 'fix' || kind === 'restyle') && !look.style && !look.graph) throw fail(409, 'This look has no style yet: draw a scene in it first.');
   if (kind === 'connect' && look.graph) throw fail(400, 'Connecting cuts is not there yet for a scene graph look: each scene opens on its own transition.');
   // A look of the video (the one it is produced in, or one a scene has of its own) draws only its own scenes, and a
   // cut from a scene in another look reads that scene as that look draws it.
@@ -297,7 +298,7 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   // A thing the style has no helper for: one it did not make, and with no "// Depicts:" line (a style made elsewhere says so for its own).
   const unmade = (style: string, t: string) => !look.made?.includes(t) && !depictsLine(style, doc.entities?.find(e => e.id === t)?.name ?? t);
   const extendStyle = !quick && !look.graph && !!look.style && (kind === 'draw' || kind === 'produce') && thingsIn(doc, ids, look.direction).some(t => unmade(look.style, t));
-  const needsStyle = !setup && !quick && !look.graph && !(look.fromStills && look.style) && ((kind === 'try' && !(input.resume && look.style)) || (kind === 'produce' && !look.style) || extendStyle);
+  const needsStyle = !setup && !quick && !look.graph && !(look.fromStills && look.style) && ((kind === 'try' && !(input.resume && look.style)) || ((kind === 'produce' || kind === 'draw') && !look.style) || extendStyle);
   const needsObjects = !!look.graph && (kind === 'try' || kind === 'produce') && !Object.keys(look.graph.objects).length && (needsDirection || !!look.direction);
   const plan: Look2DJob['phase'][] = [
     ...(setup ? ['setup' as const] : []), ...(needsDirection ? ['direction' as const] : []), ...(needsStyle || kind === 'restyle' ? ['style' as const] : []), ...(needsObjects ? ['objects' as const] : []),
