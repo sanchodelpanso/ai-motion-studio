@@ -20,7 +20,9 @@ import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
 import { CopyRef } from './RefUI.tsx';
 import { refText } from './refs.ts';
-import { DOMAINS, PERSPECTIVES } from './propose.ts';
+import { DOMAINS } from './propose.ts';
+import PerspectivePicker from './PerspectivePicker.tsx';
+import { perspectivesUsed } from './perspectives.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
 import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd, useShotRun } from '../storyboard/run-state.tsx';
@@ -188,10 +190,7 @@ function AddApp({ v, draft, busy, ready, job, last, now, onAdd }: {
           <option value={OWN}>{tr('Other…')}</option>
         </select>
         {pick === OWN && <input value={own} onChange={e => setOwn(e.target.value)} disabled={busy} placeholder={tr('The domain, e.g. astronomy')} aria-label={tr('Your own domain')} />}
-        <select aria-label={tr('Perspective')} value={perspective} disabled={busy} onChange={e => setPerspective(e.target.value)}>
-          <option value="">{tr('Any unused perspective')}</option>
-          {PERSPECTIVES.map(p => <option key={p} value={p}>{p}</option>)}
-        </select>
+        <PerspectivePicker value={perspective} disabled={busy} used={perspectivesUsed(v.applications)} onChange={setPerspective} />
       </div>
       <div className="looks-add-row">
         <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what it should show, e.g. a packet crossing routers.')} aria-label={tr('What the application should show')} />

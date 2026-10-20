@@ -137,19 +137,19 @@ function createServer() {
 
   server.registerTool('find', {
     title: 'Search everything',
-    description: 'Search everything the creator has made by words: storyboards, scenes (their titles, narration, beats and type), assets, library looks, their versions and showcase examples, machines and objects. Returns references to read.',
-    inputSchema: z.object({ query: z.string().min(1).max(300), kinds: z.array(z.enum(['board', 'scene', 'assets', 'asset', 'look', 'version', 'example', 'machine', 'object'])).optional() }),
+    description: 'Search everything the creator has made by words: storyboards, scenes (their titles, narration, beats and type), assets, library looks, their versions and showcase examples, machines, perspectives (ways of seeing) and objects. Returns references to read.',
+    inputSchema: z.object({ query: z.string().min(1).max(300), kinds: z.array(z.enum(['board', 'scene', 'assets', 'asset', 'look', 'version', 'example', 'machine', 'perspective', 'object'])).optional() }),
     annotations: { readOnlyHint: true },
   }, async ({ query, kinds }) => done(text(await search(query, kinds))));
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: 'Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>. code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers.',
+    description: 'Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers.',
     inputSchema: z.object({ ref: z.string().min(2).max(200), code: z.boolean().optional() }),
     annotations: { readOnlyHint: true },
   }, async ({ ref, code }) => {
     const refs = findChatRefs(ref.startsWith('@') ? ref : `@${ref}`);
-    if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @<look>[/vN[/example]] or @machine:<id>.`);
+    if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @board:<id>/note:<n>, @<look>[/vN[/example]], @machine:<id> or @perspective:<id>.`);
     try {
       const parts = [await describeRef(refs[0], HERE)];
       const r = refs[0];
@@ -170,6 +170,12 @@ function createServer() {
           const [picture] = await shrinkPictures([`/${a.file.src}`]);
           return done(text(parts.join('\n\n')), ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []));
         }
+      }
+      // A comment: the picture it was left with, to look at.
+      if (r.kind === 'note') {
+        const image = (await board(r.board)).sequence?.notes?.find(n => n.n === r.note)?.image;
+        const [picture] = image ? await shrinkPictures([/^(https?:|data:|\/)/.test(image) ? image : `/scenes/${image}`]) : [];
+        if (picture) return done(text(parts.join('\n\n')), { type: 'image' as const, data: picture, mimeType: 'image/jpeg' });
       }
       return done(text(parts.join('\n\n')));
     } catch (e) { return fail((e as Error).message); }

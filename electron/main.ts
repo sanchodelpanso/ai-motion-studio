@@ -344,12 +344,15 @@ async function start() {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
+  // macOS can send these while the app is still starting (opened from the Finder, its Dock icon clicked), before a
+  // window may be made; start() opens the first one then.
   app.on('second-instance', () => {
+    if (!app.isReady()) return;
     const win = BrowserWindow.getAllWindows()[0];
     if (win) { if (win.isMinimized()) win.restore(); win.focus(); } else openWindow();
   });
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) openWindow(); });
+  app.on('activate', () => { if (app.isReady() && !BrowserWindow.getAllWindows().length) openWindow(); });
   app.on('before-quit', () => { quitting = true; jobWatch?.close(); stopStudio(); });
   void app.whenReady().then(start);
 }

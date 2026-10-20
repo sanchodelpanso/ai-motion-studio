@@ -198,7 +198,7 @@ test('a scene cleared from the look is left to draw from scratch; its drawing is
   await assert.rejects(job.putBackClearedScene(BOARD, look.id, scene), /no cleared drawing/);
 });
 
-test('tries run side by side: another starts while one goes, any other run waits, and each stops on its own', async () => {
+test('runs go side by side on other looks or scenes: one meeting a run waits, and each stops on its own', async () => {
   const fresh = await store.readStoryboard(BOARD), [first, second] = fresh.scenes.map(s => s.id);
   const hung: ChatClient = { chat: req => new Promise((_, reject) => {
     const stop = () => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }));
@@ -212,14 +212,20 @@ test('tries run side by side: another starts while one goes, any other run waits
   const both = job.look2DJobStatus(BOARD);
   assert.deepEqual(both.jobs.map(j => j.id), [a.id, b.id]);
   assert.equal(both.job?.id, a.id);
-  await assert.rejects(job.startLook2DJob({ doc: fresh, look: lookId, produce: true, scenes: [first], engine: 'ollama', model: 'fake', client: hung }), /produced, fixed or connected|already being drawn/, 'producing waits for the tries');
-  await assert.rejects(job.startLook2DJob({ doc: fresh, look: a.look, scenes: [second], engine: 'ollama', model: 'fake', client: hung }), /being drawn already/, 'a look being drawn is not drawn twice at once');
-  // Drawing more scenes in another look goes beside the tries.
+  await assert.rejects(job.startLook2DJob({ doc: fresh, look: a.look, scenes: [second], engine: 'ollama', model: 'fake', client: hung }), /being drawn as a whole/, 'a try holds its whole look');
+  // Drawing a scene in another look goes beside the tries; another run on that scene waits, one on another scene does not.
   const c = await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [first], engine: 'ollama', model: 'fake', client: hung });
   assert.equal(c.kind, 'draw');
-  assert.ok(job.cancelLook2DJob(BOARD, c.id));
+  assert.deepEqual(c.claim, { look: lookId, whole: false, scenes: [first] });
+  await assert.rejects(job.startLook2DJob({ doc: fresh, look: lookId, scenes: [first], engine: 'ollama', model: 'fake', client: hung }), /SC 01 is being drawn/, 'a scene is drawn by one run at a time');
+  await assert.rejects(job.startLook2DJob({ doc: fresh, look: lookId, produce: true, scenes: [first], engine: 'ollama', model: 'fake', client: hung }), /whole look/, 'producing waits for every run on its look');
+  const d = await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [second], engine: 'ollama', model: 'fake', client: hung });
+  assert.ok(!d.resumable, 'a run started beside others is stopped, not paused');
+  assert.ok(job.cancelLook2DJob(BOARD, c.id) && job.cancelLook2DJob(BOARD, d.id));
   await until(() => job.look2DJobStatus(BOARD).jobs.length === 2);
-  assert.throws(() => job.pauseLook2DJob(BOARD), /side by side cannot be paused/, 'side by side, every run is stopped alike');
+  assert.ok(job.pauseLook2DJob(BOARD));
+  const paused = job.look2DJobStatus(BOARD).jobs;
+  assert.ok(paused.find(j => j.id === a.id)?.pausing && !paused.find(j => j.id === b.id)?.pausing, 'pausing takes the run started alone, not the one beside it');
 
   assert.ok(job.cancelLook2DJob(BOARD, b.id));
   await until(() => job.look2DJobStatus(BOARD).jobs.length === 1);

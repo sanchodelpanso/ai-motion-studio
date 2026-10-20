@@ -45,15 +45,18 @@ function loadOptions(chat: boolean): Promise<Option[]> {
 
 const MAX_SHOWN = 8;
 /** The order kinds are offered in: what is named most first. */
-const KINDS = ['board', 'scene', 'asset', 'look', 'version', 'example', 'assets', 'machine'];
+const KINDS = ['board', 'scene', 'asset', 'look', 'perspective', 'version', 'example', 'assets', 'machine'];
 
 function matches(all: Option[], query: string, chat: boolean): Option[] {
   const q = query.replace(/^@/, '');
   if (!q) return all.filter(o => o.kind === (chat ? 'board' : 'look')).slice(0, MAX_SHOWN);
   const words = q.split(/[\s/:-]+/).filter(Boolean);
-  const hit = (o: Option) => { const hay = `${o.ref} ${o.label}`.toLowerCase(); return words.every(w => hay.includes(w)); };
-  // Exact prefixes of the reference first, then the rest by kind.
-  const rank = (o: Option) => (o.ref.startsWith(`@${q}`) ? 0 : 10) + Math.max(0, KINDS.indexOf(o.kind));
+  const hay = (o: Option) => `${o.ref} ${o.label}`.toLowerCase();
+  const hit = (o: Option) => words.every(w => hay(o).includes(w));
+  // Where every word starts a word ("iso" in "isometric", not in "riso").
+  const starts = words.map(w => new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  // Exact prefixes of the reference first, then words matched from their start, then the rest; each by kind.
+  const rank = (o: Option) => (o.ref.startsWith(`@${q}`) ? 0 : starts.every(r => r.test(hay(o))) ? 10 : 20) + Math.max(0, KINDS.indexOf(o.kind));
   return all.filter(hit).sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SHOWN);
 }
 

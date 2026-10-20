@@ -23,6 +23,7 @@ import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
 import { compositionErrors, composeLook, type Composition } from '../src/storyboard/look-compose.ts';
 import { changedSinceDrawn } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, earlierDrawings, noteWork, openNotes, pad2, sceneLookOf, scenesPointedTo, type Entity, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { clashText, clashingRun, withCutsBefore, type Look2DClaim } from '../src/storyboard/look-claims.ts';
 import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { OllamaClient } from '../src/agents/ollama.ts';
@@ -164,10 +165,14 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
   const { doc } = input;
   // A try carried on is still a try, though its look is on the storyboard by now.
   const kind: Look2DJob['kind'] = input.resume?.kind ?? (input.restyle ? 'restyle' : input.produce ? 'produce' : input.notes?.length ? 'fix' : input.connect ? 'connect' : input.look ? 'draw' : 'try');
-  const others = onBoard(doc.id), beside = (k: Look2DJob['kind']) => k === 'try' || k === 'draw';
-  if (others.length && (!beside(kind) || input.resume || others.some(j => !beside(j.kind))))
-    throw fail(409, beside(kind) && !input.resume ? 'A look is being produced, fixed or connected on this storyboard: wait for it or stop it.' : 'A look is already being drawn for this storyboard. Wait for it or stop it.');
-  if (input.look && others.some(j => j.look === input.look)) throw fail(409, 'That look is being drawn already. Wait for it or stop it.');
+  // Runs go side by side on other scenes or other looks: what this one holds is checked once its work is known.
+  // One carried on reads the storyboard's one record of a run, so it goes alone.
+  const others = onBoard(doc.id);
+  if (input.resume && others.length) throw fail(409, 'A look is already being drawn for this storyboard. Wait for it or stop it.');
+  // The scenes asked for, at least, in a look being drawn: told before the look is looked up (a try's is not saved yet).
+  const wanted: Look2DClaim | undefined = input.look ? { look: input.look, whole: !!(input.produce || input.restyle), scenes: input.scenes } : undefined;
+  const early = wanted && clashingRun(others, wanted);
+  if (early) throw fail(409, clashText(doc, early, wanted!));
   // The same try twice at once is one too many: the same library version, on the same engine and model.
   const lib = input.source?.library, same = lib && others.find(j => j.kind === 'try' && j.library?.look === lib.look && j.library.version === lib.version && j.engine === input.engine && j.model === input.model);
   if (same) throw fail(409, `“${same.name}” is being tried with ${input.engine} ${input.model} already.`);
@@ -299,12 +304,21 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     ...(kind !== 'connect' && !(kind === 'restyle' && !ids.length) ? ['scenes' as const] : []),
     ...(kind === 'connect' || (kind === 'draw' && input.thenConnect && !look.graph) || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || ((kind === 'produce' || restaging) && !look.graph && staging === 'free') ? ['connect' as const] : []),
   ];
+  // What it holds (src/storyboard/look-claims.ts): the scenes it draws, and the scene before each cut it connects; the
+  // whole look when it writes the look's direction, style or objects, or produces the video. Checked against the runs
+  // going now, with no wait between this and joining them.
+  const claim: Look2DClaim = {
+    look: look.id, whole: kind === 'produce' || kind === 'restyle' || plan.some(p => p !== 'scenes' && p !== 'connect'),
+    scenes: plan.includes('connect') ? withCutsBefore(doc, ids, kind === 'fix' ? ids.filter(id => cutFor[id]) : ids) : [...ids],
+  };
+  const clashing = clashingRun(onBoard(doc.id), claim);
+  if (clashing) throw fail(409, clashText(doc, clashing, claim));
   // Carried on, it shows the scenes drawn before it stopped as done, and draws the rest.
   const before = input.resume ? doc.scenes.filter(s => input.resume!.done.includes(s.id) && !ids.includes(s.id) && look.scenes[s.id]).map(s => s.id) : [];
   const current: Live = {
     id: newId(), board: doc.id, look: look.id, name: look.name, ...(look.library && { library: look.library }), kind, engine: input.engine, model: input.model, started: Date.now(),
     phase: plan[0], scenes: doc.scenes.filter(s => before.includes(s.id) || ids.includes(s.id)).map(s => s.id), drawing: [], done: before, failed: [], repairs: 0,
-    plan, live: {}, log: [...(input.resume?.log ?? [])], resumable: !others.length && (kind === 'try' || kind === 'produce' || kind === 'draw'),
+    plan, live: {}, log: [...(input.resume?.log ?? [])], resumable: !others.length && (kind === 'try' || kind === 'produce' || kind === 'draw'), claim,
     controller: new AbortController(), cost: 0, before: input.resume?.cost ?? 0, ...(input.resume?.usage && { spentBefore: input.resume.usage }),
     ...(kind === 'try' && input.next?.length && { queued: input.next.length }),
   };
@@ -910,6 +924,12 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
 
 const PHASE_NAME: Record<Look2DJob['phase'], string> = { setup: 'the setup (direction and helpers, one call)', direction: 'the direction', style: 'the style', objects: 'the video\'s objects', scenes: 'the scenes', connect: 'the cuts' };
 
+/** A change to these scenes of a look waits for a run drawing any of them; runs on its other scenes go on. */
+async function sceneFree(board: string, look: string, scenes: string[]) {
+  const claim = { look, whole: false, scenes }, clashing = clashingRun(onBoard(board), claim);
+  if (clashing) throw fail(409, clashText(await readStoryboard(board), clashing, claim));
+}
+
 /** Stop one run on the storyboard by its id, or every run on it. */
 export function cancelLook2DJob(board: string, id?: string) {
   const stopping = onBoard(board).filter(j => !id || j.id === id);
@@ -919,10 +939,10 @@ export function cancelLook2DJob(board: string, id?: string) {
 
 /** Pause the run: the calls in hand finish and are saved, nothing new starts, and it can be carried on. */
 export function pauseLook2DJob(board: string) {
-  const going = onBoard(board), job = going[0];
+  // Only the run started alone keeps a record to carry it on: the others beside it are stopped instead.
+  const going = onBoard(board), job = going.find(j => j.resumable) ?? going[0];
   if (!job) return false;
-  if (going.length > 1) throw fail(400, 'Tries running side by side cannot be paused: stop one, or wait for it.');
-  if (!job.resumable) throw fail(400, 'This run is short and cannot be paused: stop it, and run it again.');
+  if (!job.resumable) throw fail(400, going.length > 1 ? 'Runs started beside another cannot be paused: stop one, or wait for it.' : 'This run is short and cannot be paused: stop it, and run it again.');
   if (!job.pausing) {
     job.pausing = true;
     job.log.push({ at: Date.now(), text: job.drawing.length ? `Pause asked for: finishing the ${job.drawing.length} scene${job.drawing.length === 1 ? '' : 's'} in hand, then stopping.` : 'Pause asked for: stopping when the call in hand ends.', tone: 'warn' });
@@ -1054,7 +1074,7 @@ export async function restoreLook2DStyle(board: string, id: string, index = 0): 
  * scene counts as left to draw. Nothing is lost: drawn again, it is kept with the earlier drawings; until then, put back.
  */
 export async function clearLook2DScenes(board: string, id: string, scenes: string[]): Promise<StoryboardDoc> {
-  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  await sceneFree(board, id, scenes);
   return (await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const looks2d = (doc.looks2d ?? []).map(l => {
@@ -1099,7 +1119,7 @@ export async function setLook2DFromStills(board: string, id: string, on: boolean
 
 /** Put a cleared scene's drawing back in its look, as it was. */
 export async function putBackClearedScene(board: string, id: string, scene: string): Promise<StoryboardDoc> {
-  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  await sceneFree(board, id, [scene]);
   return (await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const looks2d = (doc.looks2d ?? []).map(l => {
@@ -1115,7 +1135,7 @@ export async function putBackClearedScene(board: string, id: string, scene: stri
 }
 
 export async function restoreLook2DScene(board: string, id: string, scene: string, index = 0): Promise<StoryboardDoc> {
-  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  await sceneFree(board, id, [scene]);
   return (await updateStoryboard(board, doc => {
     if (!doc) throw fail(404, `No storyboard "${board}".`);
     const looks2d = (doc.looks2d ?? []).map(l => {

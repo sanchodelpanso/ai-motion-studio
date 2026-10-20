@@ -14,8 +14,8 @@ export function providePageContext(read: () => PageContext): () => void {
 export const pageContext = (): PageContext | undefined => { try { return source?.(); } catch { return undefined; } };
 export const onPageContext = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
-/** Where a followed reference goes on the open storyboard: a scene, a moment of the video, or an asset's card. */
-export interface ChatGoto { board: string; scene?: string; time?: number; asset?: string }
+/** Where a followed reference goes on the open storyboard: a scene, a moment of the video, a comment's moment, or an asset's card. */
+export interface ChatGoto { board: string; scene?: string; time?: number; asset?: string; note?: number }
 const GOTO = 'cs-motion:chat-goto';
 export const chatGoto = (g: ChatGoto) => window.dispatchEvent(new CustomEvent<ChatGoto>(GOTO, { detail: g }));
 export function onChatGoto(handle: (g: ChatGoto) => void): () => void {
@@ -54,22 +54,4 @@ export function onOpenAsset(handle: (asset: string) => void): () => void {
   const l = (e: Event) => handle((e as CustomEvent<string>).detail);
   window.addEventListener(ASSET_OPEN, l);
   return () => window.removeEventListener(ASSET_OPEN, l);
-}
-
-/**
- * A picture for the chat's message from elsewhere on the page (a stretch of the player selected), with text to put
- * in the field: the drawer opens as for text, and the composer takes it when it is there.
- */
-export interface ChatPicture { data: string; name?: string; text?: string }
-let pictures: ChatPicture[] = [];
-export function chatInsertPicture(p: ChatPicture) {
-  pictures.push(p);
-  window.dispatchEvent(new Event(INSERT));
-}
-/** Take the pictures to go into the message: what waits now, and what comes after. */
-export function onChatPicture(take: (p: ChatPicture) => void): () => void {
-  const drain = () => { const waiting = pictures; pictures = []; waiting.forEach(take); };
-  drain();
-  window.addEventListener(INSERT, drain);
-  return () => window.removeEventListener(INSERT, drain);
 }

@@ -3,8 +3,7 @@
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
 import { tr } from '../i18n/index.ts';
-import { Copy, ImagePlus, Maximize, MessageSquare, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
-import { chatInsertPicture } from '../chat/context.ts';
+import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { durationOf, type EditNote, type Look2D, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -253,15 +252,6 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     const ref = `@board:${doc.id}/${s.id} at ${at} s in ${look.name}, the area x ${px}–${px + pw}%, y ${py}–${py + ph}% of the frame${parts.length ? ` (it covers ${parts.join(', ')})` : ''}:${text.trim() ? ` ${text.trim()}` : ''}`;
     return { whole, crop, name, ref };
   };
-  /** The area put in this page's chat: the outlined frame and the close-up, the reference in its field. */
-  const askChat = () => {
-    const shot = areaShot();
-    if (!shot) return;
-    chatInsertPicture({ data: shot.whole.toDataURL('image/png'), name: `${shot.name}, area outlined` });
-    chatInsertPicture({ data: shot.crop.toDataURL('image/png'), name: `${shot.name}, the area`, text: shot.ref });
-    cancelArea();
-    setCommenting(false);
-  };
   /**
    * The area copied, to paste in any chat (another storyboard's): one picture, the outlined frame with the close-up
    * beside it, and the reference as text with it. Pasted into a chat, the picture is attached and the text written.
@@ -390,8 +380,6 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
           {copied && <span className="hint" role="status">{copied}</span>}
           <button className="quiet" disabled={uploadingImage} onClick={() => void copyArea()} title={tr('Copy this area (the frame with it outlined, the area up close, and its reference) to paste into another storyboard\'s chat')}>
             <Copy className="glyph" /> {tr('Copy')}</button>
-          <button className="quiet" disabled={uploadingImage} onClick={askChat} title={tr('Put this area in the chat: the frame with it outlined, the area up close, and a reference to the scene and moment, with what you wrote')}>
-            <MessageSquare className="glyph" /> {tr('Ask in chat')}</button>
           <button className="go" disabled={(!text.trim() && !attachedImage) || uploadingImage} onClick={save}>{tr('Add comment')}</button>
         </div>
       </div>}
@@ -410,7 +398,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         title={voiceSrc ? tr('Voice-over') : tr('No voice-over that matches the narration: generate it in Voice-over')} aria-label={tr('Voice-over')}>
         {voiceOn && voiceSrc ? <Volume2 /> : <VolumeX />}
       </button>
-      <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Select an area of the frame: comment on it, or ask the chat about it')} aria-label={tr('Comment on an area')}>
+      <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Select an area of the frame and comment on it: its card then copies a reference to paste in the chat')} aria-label={tr('Comment on an area')}>
         <SquareDashed />
       </button>
       <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen') : tr('Full screen')} aria-label={full ? tr('Exit full screen') : tr('Full screen')}

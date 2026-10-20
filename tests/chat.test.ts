@@ -100,6 +100,20 @@ test('the index: a catalog of everything, search by words, and each thing read b
   assert.equal(labelOf('edit_scene', { board: 'b', scene: 's', edit: { title: 'x', narration: [] } }), 'edit @board:b/s (title, narration)');
 });
 
+test('a perspective by reference: parsed apart from looks, read with how canvas code draws it, listed, offered and searched', async () => {
+  const refs = findChatRefs('Redraw it as @perspective:x-ray, then try @perspective:isometric.');
+  assert.deepEqual(refs, [{ kind: 'perspective', raw: '@perspective:x-ray', perspective: 'x-ray' }, { kind: 'perspective', raw: '@perspective:isometric', perspective: 'isometric' }]);
+  assert.equal(titleOf('Show @perspective:top-down here'), 'Show top-down here');
+  const read = await describeRef(refs[0]);
+  assert.match(read, /"x-ray see-through"/);
+  assert.match(read, /In 2D canvas code: /);
+  assert.match(read, /"perspective": "x-ray see-through"/);
+  assert.match(await describeRef(findChatRefs('@perspective:fisheye')[0]), /no such perspective\. The perspectives are isometric, /);
+  assert.match(await catalog(), /PERSPECTIVES.*\n- camera: isometric \(isometric diorama\)/);
+  assert.ok((await refOptions()).some(o => o.ref === '@perspective:cutaway' && o.kind === 'perspective'));
+  assert.match(await search('exploded'), /@perspective:exploded \(perspective\)/);
+});
+
 test('a turn ends in the chat as one answer, with its steps, pictures, changes and requests', async () => {
   const at = Date.now();
   await writeChat({ id: 'test-chat-1', scope: 'dst-board', title: 'Test', at, updated: at, engine: { engine: 'claude', model: 'opus', effort: 'medium' }, approvals: [], changes: [], cost: 0.5,
@@ -234,4 +248,16 @@ test('a look made from a storyboard\'s pictures: its assets copied as the look\'
   await assert.rejects(refsFromAssets(withSketch, ['nope']), /has no asset "nope"/);
   assert.match(boardPrompt({ doc, pictures: 2 }), /## The look's pictures\nThe 2 pictures with this message are the look[\s\S]*Copy them exactly/);
   assert.doesNotMatch(boardPrompt({ doc }), /The look's pictures/);
+});
+
+test('a comment on the timeline by its number: described with its scene and moment, gone ones said so', async () => {
+  assert.deepEqual(findChatRefs('fix @board:dst-board/note:12, then @board:dst-board/notes.').map(r => [r.kind, (r as { note?: number }).note]), [['note', 12], ['scene', undefined]]);
+  const s = (real.scenes as { id: string; start: number }[])[1], at = s.start + 1.5;
+  const note = { id: 'mvnote12', n: 12, start: at, end: at + 1, text: 'Make the arrow red\n[Area: x 10–30%, y 20–40% of the frame]', at: 1 };
+  await writeFile(path.join(tmp, 'storyboards', 'note-board.json'), JSON.stringify({ ...real, id: 'note-board', title: 'Note board', sequence: { ...real.sequence, notes: [note] } }));
+  const read = await describeRef(findChatRefs('@board:note-board/note:12')[0]);
+  assert.match(read, new RegExp(`^## @board:note-board/note:12: a comment on @board:note-board/${s.id} "[^"]+", 1.5 s into it`));
+  assert.match(read, /Comment 12 \(id mvnote12, .*\): Make the arrow red \[Area: x 10–30%/);
+  assert.match(read, new RegExp(`look_at \\{board: "note-board", scene: "${s.id}", times: \\[1.5\\]\\}`));
+  assert.match(await describeRef(findChatRefs('@board:note-board/note:3')[0]), /has no comment 3 on its timeline/);
 });

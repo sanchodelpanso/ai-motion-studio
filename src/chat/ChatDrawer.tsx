@@ -1,24 +1,26 @@
 // The studio's chat (docs/chat-plan.md): a drawer on every page, its chats kept per storyboard (or the library on
 // pages without one), each with its own model and its history. It answers the way a collaborator would: reading
 // what the creator made, changing small things at once (each with Take back), and asking before anything that
-// spends or deletes. Mounted once per page by the top bar.
-import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent } from 'react';
+// spends or deletes. Several chats stay open at once, as tabs, each answering on its own; the drawer is as wide as it
+// was last dragged to. Mounted once per page by the top bar.
+import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronDown, Clock, Crosshair, History, ImagePlus, Loader2, MessageSquare, Plus, Square, Trash2, Undo2, X } from 'lucide-react';
+import { Aperture, Check, Clock, Crosshair, History, ImagePlus, Loader2, MessageSquare, Plus, Square, Trash2, Undo2, X } from 'lucide-react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS } from '../agents/claude.ts';
 import { CODEX_EFFORTS } from '../agents/codex.ts';
 import { ENGINE_IDS, type EngineId } from '../agents/engines.ts';
 import { GEMINI_MODELS } from '../agents/gemini.ts';
 import { showDollars, usd } from '../agents/spend.ts';
 import { ENGINE_LABEL, useEngine, type EngineChoice } from '../storyboard/engine.tsx';
+import { PerspectivesHost, openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { chatApi, type ChatState } from './api.ts';
-import { onChatInsert, onChatInsertAsked, onChatPicture, onPageContext, pageContext } from './context.ts';
+import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
 import { LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, parseTime, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
 
-const KEY = { open: 'cs-motion.chat.open', chat: (scope: string) => `cs-motion.chat.current.${scope}` };
+const KEY = { open: 'cs-motion.chat.open', width: 'cs-motion.chat.width', chat: (scope: string) => `cs-motion.chat.current.${scope}`, tabs: (scope: string) => `cs-motion.chat.tabs.${scope}` };
 const store = {
   get: (k: string) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } },
   set: (k: string, v: string) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* a convenience */ } },
@@ -42,6 +44,7 @@ export function ChatDock() {
       <MessageSquare /><span>Chat</span>
     </button>
     {open && createPortal(<ChatDrawer scope={scope} onClose={() => setOpen(false)} />, document.body)}
+    <PerspectivesHost />
   </>;
 }
 
@@ -53,7 +56,8 @@ function useChatState(scope: string, id: string) {
     if (!id) return setState(null);
     try { setState(await chatApi.read(scope, id)); setError(''); } catch (e) { setError((e as Error).message); }
   }, [scope, id]);
-  useEffect(() => { setState(null); void load(); }, [load]);
+  // A new chat's first answer is shown as it was sent, not blanked while it is read again under its id.
+  useEffect(() => { setState(s => (s?.chat.id === id ? s : null)); void load(); }, [load]);
   const running = !!state?.turn && ['starting', 'working'].includes(state.turn.phase);
   useEffect(() => {
     if (!running) return;
@@ -66,10 +70,128 @@ function useChatState(scope: string, id: string) {
 
 const engineFrom = (c: EngineChoice): ChatEngine => ({ engine: c.engine, model: c.model || 'opus', ...(c.effort && { effort: c.effort }) });
 
+/** The most chats open as tabs: opening one more lets go of the oldest tab not in view. */
+const MAX_TABS = 8;
+/** How wide the drawer can be dragged: the default, and the least and most. */
+const WIDTH = { start: 440, least: 340, most: 1200 };
+const widthOf = (w: number) => Math.round(Math.min(Math.max(WIDTH.least, w), Math.min(WIDTH.most, window.innerWidth * 0.8)));
+const setWidth = (w: number) => document.documentElement.style.setProperty('--chat-chosen-width', `${w}px`);
+
+/** A tab: the chat it shows ('' for a new one not sent yet), under a key of its own that stays as that chat is made. */
+interface Tab { key: string; id: string }
+/** How a tab's chat stands, for its dot: answering, waiting for an OK, or answered while another tab was in view. */
+interface TabStatus { title: string; running: boolean; waiting: number; failed: boolean }
+let tabKeys = 0;
+const tab = (id: string): Tab => ({ key: `tab-${++tabKeys}`, id });
+
+function readTabs(scope: string): { tabs: Tab[]; current: string } {
+  let ids: string[] = [];
+  try { const v = JSON.parse(store.get(KEY.tabs(scope)) || '[]') as unknown; if (Array.isArray(v)) ids = v.filter((x): x is string => typeof x === 'string'); } catch { /* none kept */ }
+  const current = store.get(KEY.chat(scope));
+  if (!ids.includes(current)) ids.push(current);
+  const tabs = [...new Set(ids)].slice(-MAX_TABS).map(tab);
+  return { tabs, current: tabs.find(t => t.id === current)!.key };
+}
+
 function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
-  const [id, setIdState] = useState(() => store.get(KEY.chat(scope)));
-  const setId = (v: string) => { store.set(KEY.chat(scope), v); setIdState(v); };
+  const [{ tabs, current }, setTabs] = useState(() => readTabs(scope));
+  useEffect(() => {
+    store.set(KEY.tabs(scope), JSON.stringify(tabs.map(t => t.id)));
+    store.set(KEY.chat(scope), tabs.find(t => t.key === current)?.id ?? '');
+  }, [scope, tabs, current]);
   const [view, setView] = useState<'chat' | 'history'>('chat');
+  const [status, setStatus] = useState<Record<string, TabStatus>>({});
+  /** Tabs whose answer ended while another was in view, until they are looked at. */
+  const [unseen, setUnseen] = useState<string[]>([]);
+  const select = (key: string) => { setTabs(t => ({ ...t, current: key })); setUnseen(u => u.filter(k => k !== key)); setView('chat'); };
+  /** Open a chat in its tab, or in a new one: a new chat (id '') reuses the new chat's tab when there is one. */
+  const open = (id: string) => {
+    setView('chat');
+    setTabs(({ tabs }) => {
+      const there = tabs.find(t => t.id === id);
+      if (there) return { tabs, current: there.key };
+      const added = tab(id);
+      let next = [...tabs, added];
+      while (next.length > MAX_TABS) { const drop = next.find(t => t.key !== added.key && !status[t.key]?.running) ?? next[0]; next = next.filter(t => t !== drop); }
+      return { tabs: next, current: added.key };
+    });
+  };
+  const close = (key: string) => setTabs(({ tabs, current }) => {
+    const at = tabs.findIndex(t => t.key === key), rest = tabs.filter(t => t.key !== key);
+    if (!rest.length) { const fresh = tab(''); return { tabs: [fresh], current: fresh.key }; }
+    return { tabs: rest, current: current === key ? rest[Math.min(at, rest.length - 1)].key : current };
+  });
+  /** A tab's new chat was made by its first message: the tab is that chat's now. */
+  const made = (key: string, id: string) => setTabs(t => ({ ...t, tabs: t.tabs.map(x => (x.key === key ? { ...x, id } : x)) }));
+  const shown = useRef(current), known = useRef(status);
+  shown.current = current;
+  const report = useCallback((key: string, s: TabStatus) => {
+    const before = known.current[key];
+    if (before && before.title === s.title && before.running === s.running && before.waiting === s.waiting && before.failed === s.failed) return;
+    if (before?.running && !s.running && shown.current !== key) setUnseen(u => (u.includes(key) ? u : [...u, key]));
+    known.current = { ...known.current, [key]: s };
+    setStatus(known.current);
+  }, []);
+  // Something put into the chat from the page shows the conversation, where the field is.
+  useEffect(() => onChatInsertAsked(() => setView('chat')), []);
+
+  // The drawer's width, dragged from its left edge; a double click puts it back.
+  useEffect(() => { const w = Number(store.get(KEY.width)); setWidth(w ? widthOf(w) : WIDTH.start); }, []);
+  const resize = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const from = e.clientX, start = (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect().width;
+    let w = start;
+    const move = (m: PointerEvent) => { w = widthOf(start + from - m.clientX); setWidth(w); };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      document.body.classList.remove('chat-resizing');
+      store.set(KEY.width, String(w));
+    };
+    document.body.classList.add('chat-resizing');
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  const resetWidth = () => { store.set(KEY.width, ''); setWidth(WIDTH.start); };
+
+  const dot = (key: string) => {
+    const s = status[key];
+    return s?.running ? { cls: 'running', title: 'Answering…' } : s?.waiting ? { cls: 'waiting', title: `${s.waiting} to approve` }
+      : unseen.includes(key) ? { cls: s?.failed ? 'failed' : 'unseen', title: s?.failed ? 'The answer failed' : 'Answered' } : null;
+  };
+  const currentId = tabs.find(t => t.key === current)?.id ?? '';
+
+  return <aside className="chat-drawer" aria-label="Chat">
+    <div className="chat-resize" role="separator" aria-orientation="vertical" aria-label="Resize the chat" title="Drag to resize · double-click for the usual width"
+      onPointerDown={resize} onDoubleClick={resetWidth} />
+    <header className="chat-head">
+      <div className="chat-tabs" role="tablist" aria-label="Open chats">
+        {tabs.map(t => {
+          const d = dot(t.key), title = status[t.key]?.title ?? (t.id ? '…' : 'New chat'), on = t.key === current && view === 'chat';
+          return <div key={t.key} className={`chat-tab${on ? ' on' : ''}`}>
+            <button type="button" role="tab" aria-selected={on} onClick={() => select(t.key)} title={d ? `${title} · ${d.title}` : title}>
+              {d && <span className={`chat-tab-dot ${d.cls}`} aria-label={d.title} />}<span className="chat-tab-name">{title}</span>
+            </button>
+            <button type="button" className="chat-tab-close" onClick={() => close(t.key)} title="Close this tab (the chat is kept, and goes on answering)" aria-label={`Close ${title}`}><X /></button>
+          </div>;
+        })}
+      </div>
+      <button type="button" className="chat-icon" onClick={() => open('')} title="New chat"><Plus /></button>
+      <button type="button" className={`chat-icon${view === 'history' ? ' on' : ''}`} onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} title="Chats on this storyboard"><History /></button>
+      <button type="button" className="chat-icon" onClick={onClose} title="Close the chat"><X /></button>
+    </header>
+    {view === 'history' && <HistoryList scope={scope} current={currentId} open={tabs.map(t => t.id)} onOpen={open}
+      onRemoved={c => { const t = tabs.find(x => x.id === c); if (t) close(t.key); }} />}
+    {tabs.map(t => <ChatPane key={t.key} scope={scope} id={t.id} active={view === 'chat' && t.key === current}
+      onMade={id => made(t.key, id)} onGone={() => close(t.key)} onStatus={s => report(t.key, s)} />)}
+  </aside>;
+}
+
+/** One chat in its tab: its model, the conversation and the field. Kept while another tab is in view, still answering. */
+function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
+  scope: string; id: string; active: boolean; onMade(id: string): void; onGone(): void; onStatus(s: TabStatus): void;
+}) {
   const { state, setState, error, setError, load, running } = useChatState(scope, id);
   const choice = useEngine({ tools: true });
   // A new chat's model: the app's choice, until it is changed here.
@@ -79,37 +201,27 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
     if (!state) return setDraftEngine(e);
     try { const chat = await chatApi.engine(scope, state.chat.id, e); setState(s => (s ? { ...s, chat } : s)); } catch (err) { setError((err as Error).message); }
   };
-  // Something put into the chat from the page shows the conversation, where the field is.
-  useEffect(() => onChatInsertAsked(() => setView('chat')), []);
-  // A chat that is gone (deleted elsewhere) is forgotten.
-  useEffect(() => { if (error === 'No such chat.') { setId(''); setError(''); } }, [error]);
+  // A chat that is gone (deleted elsewhere) closes its tab.
+  useEffect(() => { if (error === 'No such chat.') { setError(''); onGone(); } }, [error]);
+  const title = state?.chat.title ?? (id ? '…' : 'New chat'), waiting = state?.chat.approvals.filter(a => a.status === 'waiting').length ?? 0;
+  const failed = state?.turn?.phase === 'failed';
+  useEffect(() => { onStatus({ title, running, waiting, failed }); }, [title, running, waiting, failed]);
 
   const send = async (text: string, images: Picture[]) => {
     const context = pageContext() ?? { page: scope === LIBRARY_SCOPE ? 'other' as const : 'storyboard' as const, ...(scope !== LIBRARY_SCOPE && { board: scope }) };
     const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }) });
     setDraftEngine(null);
-    if (r.chat.id !== id) setId(r.chat.id);
     setState({ chat: r.chat, turn: r.turn, live: { approvals: [], changes: [] } });
+    if (r.chat.id !== id) onMade(r.chat.id);
   };
 
-  return <aside className="chat-drawer" aria-label="Chat">
-    <header className="chat-head">
-      <button type="button" className="chat-title" onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} title="Chats on this storyboard">
-        <History /><span>{view === 'history' ? 'Chats' : state?.chat.title ?? 'New chat'}</span><ChevronDown />
-      </button>
-      <button type="button" className="chat-icon" onClick={() => { setId(''); setState(null); setView('chat'); }} title="New chat"><Plus /></button>
-      <button type="button" className="chat-icon" onClick={onClose} title="Close the chat"><X /></button>
-    </header>
+  return <div className="chat-pane" hidden={!active}>
     <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} />
-    {view === 'history'
-      ? <HistoryList scope={scope} current={id} onOpen={c => { setId(c); setView('chat'); }} onRemoved={c => { if (c === id) { setId(''); setState(null); } }} />
-      : <>
-        <Conversation scope={scope} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} />
-        {error && <p className="chat-error" role="alert">{error}</p>}
-        <Composer scope={scope} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
-          onSend={send} onStop={() => { if (state) void chatApi.stop(scope, state.chat.id).then(load); }} />
-      </>}
-  </aside>;
+    <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} />
+    {error && <p className="chat-error" role="alert">{error}</p>}
+    <Composer scope={scope} active={active} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
+      onSend={send} onStop={() => { if (state) void chatApi.stop(scope, state.chat.id).then(load); }} />
+  </div>;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -141,7 +253,7 @@ function ModelPicker({ value, choice, onChange, disabled }: { value: ChatEngine;
   </div>;
 }
 
-function HistoryList({ scope, current, onOpen, onRemoved }: { scope: string; current: string; onOpen(id: string): void; onRemoved(id: string): void }) {
+function HistoryList({ scope, current, open, onOpen, onRemoved }: { scope: string; current: string; open: string[]; onOpen(id: string): void; onRemoved(id: string): void }) {
   const [list, setList] = useState<ChatSummary[] | null>(null), [error, setError] = useState('');
   const load = useCallback(() => chatApi.list(scope).then(setList, e => setError((e as Error).message)), [scope]);
   useEffect(() => { void load(); const t = setInterval(() => { void load(); }, 5000); return () => clearInterval(t); }, [load]);
@@ -153,9 +265,9 @@ function HistoryList({ scope, current, onOpen, onRemoved }: { scope: string; cur
     <p className="chat-hint">{scope === LIBRARY_SCOPE ? 'Chats on the library' : <>Chats on {inline(boardRef(scope))}</>}</p>
     {error && <p className="chat-error">{error}</p>}
     {list && !list.length && <p className="chat-hint">No chats yet: ask something below.</p>}
-    <ul>{list?.map(c => <li key={c.id} className={c.id === current ? 'current' : ''}>
+    <ul>{list?.map(c => <li key={c.id} className={c.id === current ? 'current' : open.includes(c.id) ? 'open' : ''}>
       <button type="button" className="chat-history-open" onClick={() => onOpen(c.id)}>
-        <strong>{c.title}</strong>
+        <strong>{c.running && <span className="chat-tab-dot running" aria-label="Answering" />}{c.title}</strong>
         <span>{ago(c.updated)} · {c.messages} messages · {ENGINE_LABEL[c.engine.engine]} {c.engine.model}{c.running ? ' · answering' : ''}{c.waiting ? ` · ${c.waiting} to approve` : ''}</span>
       </button>
       <button type="button" className="chat-icon" onClick={() => void remove(c)} title="Delete this chat"><Trash2 /></button>
@@ -173,7 +285,7 @@ function ago(at: number): string {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-function Conversation({ scope, state, onChanged, onError }: { scope: string; state: ChatState | null; onChanged(c: ChatState['chat']): void; onError(e: string): void }) {
+function Conversation({ scope, active, state, onChanged, onError }: { scope: string; active: boolean; state: ChatState | null; onChanged(c: ChatState['chat']): void; onError(e: string): void }) {
   const end = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null);
   const here = scope === LIBRARY_SCOPE ? undefined : scope;
   const count = (state?.chat.messages.length ?? 0) + (state?.turn?.parts.length ?? 0) + (state?.turn?.text.length ?? 0);
@@ -182,7 +294,8 @@ function Conversation({ scope, state, onChanged, onError }: { scope: string; sta
     const b = box.current;
     if (b && b.scrollHeight - b.scrollTop - b.clientHeight < 240) end.current?.scrollIntoView({ block: 'end' });
   }, [count]);
-  useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [state?.chat.id]);
+  // A tab coming into view shows its latest, as does a chat opened.
+  useEffect(() => { if (active) end.current?.scrollIntoView({ block: 'end' }); }, [state?.chat.id, active]);
   if (!state) return <div className="chat-scroll" ref={box}><Welcome scope={scope} /></div>;
   const { chat, turn, live } = state;
   const act = async (work: () => Promise<ChatState['chat']>) => { try { onChanged(await work()); } catch (e) { onError((e as Error).message); } };
@@ -202,7 +315,7 @@ function Conversation({ scope, state, onChanged, onError }: { scope: string; sta
 function Welcome({ scope }: { scope: string }) {
   return <div className="chat-welcome">
     <p>Ask for a change the way you would ask a person: <em>“tighten the narration of this scene”</em>, <em>“bring the logos from @board:… into this video”</em>, <em>“how could we show attention?”</em> (it draws a sketch and saves it as an asset).</p>
-    <p>Point at anything with <kbd>@</kbd>: storyboards, their scenes, a stretch of the timeline, looks and their showcase examples, machines.{scope !== LIBRARY_SCOPE && ' The scene you have selected and the playhead go with each message.'}</p>
+    <p>Point at anything with <kbd>@</kbd>: storyboards, their scenes, a stretch of the timeline, looks and their showcase examples, machines, and ways of seeing with <kbd>@perspective:</kbd> (see them all under <Aperture className="chat-inline-icon" aria-label="Perspectives" /> below).{scope !== LIBRARY_SCOPE && ' The scene you have selected and the playhead go with each message.'}</p>
     <p>Small changes happen at once and can be taken back here; runs that spend or delete wait for your OK.</p>
   </div>;
 }
@@ -313,7 +426,7 @@ async function asPicture(blob: Blob): Promise<string> {
   return c.toDataURL('image/jpeg', 0.88);
 }
 
-function Composer({ scope, running, ready, onSend, onStop }: { scope: string; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[]): Promise<void>; onStop(): void }) {
+function Composer({ scope, active, running, ready, onSend, onStop }: { scope: string; active: boolean; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[]): Promise<void>; onStop(): void }) {
   const [text, setText] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]), [dragging, setDragging] = useState(false);
   const addPicture = (data: string, name?: string) => setPictures(ps => ps.length >= MAX_IMAGES ? (setError(`At most ${MAX_IMAGES} pictures a message.`), ps)
@@ -354,17 +467,12 @@ function Composer({ scope, running, ready, onSend, onStop }: { scope: string; ru
     setText(before + piece + after);
     requestAnimationFrame(() => { el?.focus(); const c = before.length + piece.length; el?.setSelectionRange(c, c); });
   };
-  // What the page puts in (an asset's Ask in chat) goes at the end of what is written.
-  useEffect(() => onChatInsert(ref => {
+  // What the page puts in (an asset's Ask in chat) goes at the end of what is written. Only the tab in view listens:
+  // a hidden tab taking it would lose it, and what waits (the history in view as it came) is taken once a tab shows.
+  useEffect(() => active ? onChatInsert(ref => {
     setText(t => `${t}${t && !/\s$/.test(t) ? ' ' : ''}${ref} `);
     requestAnimationFrame(() => { const el = field.current; if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
-  }), []);
-  // A picture from the page (a stretch of the player selected), with what it points at for the field.
-  useEffect(() => onChatPicture(p => {
-    addPicture(p.data, p.name);
-    if (p.text) setText(t => `${t}${t && !/\s$/.test(t) ? ' ' : ''}${p.text} `);
-    requestAnimationFrame(() => { const el = field.current; if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
-  }), []);
+  }) : undefined, [active]);
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
     const t = text.trim();
@@ -406,6 +514,7 @@ function Composer({ scope, running, ready, onSend, onStop }: { scope: string; ru
       placeholder={running ? 'Answering… you can write the next message.' : 'Ask for a change, or how to show something. @ points at a storyboard, scene, look…'} aria-label="Message" />
     <div className="chat-send">
       <button type="button" className="chat-icon" onClick={() => choose.current?.click()} disabled={pictures.length >= MAX_IMAGES} title="Add a picture (or paste one, or drop it here)"><ImagePlus /></button>
+      <button type="button" className="chat-icon" onClick={() => openPerspectives()} title="Perspectives: every way of seeing a moment, to put one in the message"><Aperture /></button>
       <input ref={choose} type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden onChange={e => { void addFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
       <span className="chat-hint">{written.length ? written.map(r => <RefChip key={r.raw} r={r} here={board} />) : 'Enter sends · paste or drop a picture'}</span>
       {running

@@ -7181,6 +7181,610 @@
           ]
         }
       ]
+    },
+    {
+      "n": 29,
+      "parent": 28,
+      "at": 1792444452842,
+      "author": "creator",
+      "note": "From the chat: Creator wants scenes 4–7 in a high-angle semi-3D perspective instead of isometric; the drawing came out flat.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end",
+            "3.6s Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed",
+            "8.8s 'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+          ],
+          "after": [
+            "0.0s Same high-angle floor as scene 4: the five token blocks lie in a row leading out of the GPT stack; the camera glides so the row runs into depth toward the stack, and an empty dashed slot footprint opens at its near end",
+            "3.6s Candidate blocks rise from the stack's top slab, each standing on a 3D bar column on the floor as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed",
+            "8.8s 'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "composition",
+          "before": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 4, the camera only glides and zooms in the same 30° view, still between moves. The GPT model is scene 3's engineCard 'isoStack', never the flat dot card. Tokens are small thick white blocks with mono words on their top faces; scores are isometric bar columns standing on the floor, black for the winner, soft grey for the rest. Chapter label top-left ('05 · NEXT TOKEN'); no prompt bar.",
+          "after": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 4: the camera only dollies and glides over the same floor (0.8–1.4 s moves, still between), never flattening to front-on. The model is scene 3's GPT stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a white 'GPT' pill on its front), never the flat dot card. Tokens are thick white blocks with mono words on their top faces; scores are 3D bar columns standing on the floor, black for the winner, soft grey for the rest, with mono % labels. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's."
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Same iso floor: the five token blocks lie in a row leading out of the GPT isoStack; the camera glides so the row runs diagonally, and an empty dashed slot footprint opens at its end"
+            ],
+            [
+              3.6,
+              "Candidate blocks rise from the top slab, each on an iso bar column as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
+            ],
+            [
+              8.8,
+              "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Same high-angle floor as scene 4: the five token blocks lie in a row leading out of the GPT stack; the camera glides so the row runs into depth toward the stack, and an empty dashed slot footprint opens at its near end"
+            ],
+            [
+              3.6,
+              "Candidate blocks rise from the stack's top slab, each standing on a 3D bar column on the floor as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
+            ],
+            [
+              8.8,
+              "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "parent": 29,
+      "at": 1792444458548,
+      "author": "creator",
+      "note": "From the chat: Creator wants scenes 4–7 in a high-angle semi-3D perspective instead of isometric; the drawing came out flat.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab",
+            "1.6s The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
+          ],
+          "after": [
+            "0.0s The camera pulls back over the floor: the GPT stack sits on a row of thick Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in along the floor from the left into its top slab",
+            "1.6s The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own floor shadow and stays beside the stack with a 'weights .bin' pill"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "composition",
+          "before": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 5 in the same 30° view: one pull-back at the start, a short glide to the weights at 12.9 s, still between. The model is scene 3's engineCard 'isoStack'; its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package drawn as thick isometric blocks on the floor; documents are thin stacked sheet blocks. Chapter label top-left ('06 · WEIGHTS'); no prompt bar.",
+          "after": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 5: one pull-back at the start, a short glide to the weights at 12.9 s, still between; never flattening to front-on. The model is scene 3's GPT stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a white 'GPT' pill on its front); its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package as thick blocks on the floor; documents are thin stacked sheet blocks. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's."
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The camera pulls back: the GPT isoStack sits on a row of thick iso Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in from the left into its top slab"
+            ],
+            [
+              1.6,
+              "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own shadow and stays beside the stack with a 'weights .bin' pill"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The camera pulls back over the floor: the GPT stack sits on a row of thick Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in along the floor from the left into its top slab"
+            ],
+            [
+              1.6,
+              "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own floor shadow and stays beside the stack with a 'weights .bin' pill"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "parent": 30,
+      "at": 1792444472512,
+      "author": "creator",
+      "note": "From the chat: Creator wants scenes 4–7 in a high-angle semi-3D perspective instead of isometric; the drawing came out flat.",
+      "scenes": [
+        "tokens"
+      ],
+      "changes": [
+        {
+          "scene": "tokens",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab",
+            "2.1s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab",
+            "9.4s A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'",
+            "9.6s Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ],
+          "after": [
+            "0.0s Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab",
+            "2.1s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): thick white blocks, word on the top face, a small grey number on the front. They part; the row lies in front of the stack with a dashed floor path into its top slab",
+            "9.4s Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'",
+            "9.6s Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ]
+        },
+        {
+          "scene": "tokens",
+          "field": "composition",
+          "before": "The whole chapter 'What a model actually does' lives on scene 3's isometric workshop floor (the faint grid from workshopGrid at full tilt) as one continuous 3D set, overriding the look's flat front-on rule for these scenes. No cut from scene 3: the camera stays in the same 30° isometric view and only glides and zooms (0.8–1.4 s moves, still between them), never flattening to front-on. Everything is a solid object on the floor: tokens are small thick blocks, cards stand upright or lie flat, labels are pills with hairline leaders. The model is always scene 3's GPT model, engineCard in its 'isoStack' state (white node-network top slab, thin weights layer, black base with the GPT pill), never the flat dot card, and it anchors every frame. Chapter label top-left as in scene 3 ('04 · TOKENS'); no prompt bar. Palette, type, hairlines and soft shadows stay the look's.",
+          "after": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). The camera only dollies and glides over the same floor (0.8–1.4 s moves, still between), never flattening to front-on. The model is scene 3's GPT stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a white 'GPT' pill on its front), never the flat dot card. Tokens are thick white blocks with mono words on their top faces and grey ids on their fronts; cards stand upright on the floor; soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's. This scene: stack back-left, the five-token row mid-floor in front of it, 'token | ization' front-left, the ¾-word card front-right."
+        },
+        {
+          "scene": "tokens",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 3's last frame. ChatGPT handset and Copilot laptop fold down and slide out; the camera glides in on the GPT isoStack, which settles left of centre. 'The capital of France is' slides along the floor toward its top slab as one long soft slab"
+            ],
+            [
+              2.1,
+              "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): small white iso blocks, word on the top face, a small grey number on the front. They part, then the row slides up to the stack's top slab"
+            ],
+            [
+              9.4,
+              "A 'tokenization' block arrives in front and the blade splits it into 'token' and 'ization'"
+            ],
+            [
+              9.6,
+              "Beside it a paragraph lies on the floor as rows of tiny token blocks, with an upright card: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab"
+            ],
+            [
+              2.1,
+              "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): thick white blocks, word on the top face, a small grey number on the front. They part; the row lies in front of the stack with a dashed floor path into its top slab"
+            ],
+            [
+              9.4,
+              "Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'"
+            ],
+            [
+              9.6,
+              "Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "parent": 31,
+      "at": 1792444478305,
+      "author": "creator",
+      "note": "From the chat: Creator wants scenes 4–7 in a high-angle semi-3D perspective instead of isometric; the drawing came out flat.",
+      "scenes": [
+        "raw-to-chat"
+      ],
+      "changes": [
+        {
+          "scene": "raw-to-chat",
+          "field": "visuals",
+          "before": [
+            "0.0s The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'",
+            "7.3s Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model",
+            "11.3s Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
+          ],
+          "after": [
+            "0.0s The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' slides in along the floor; out come two grey upright cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'",
+            "7.3s Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model",
+            "11.3s Pull-out, the camera rising: three apps opened in layers like scene 3 (ChatGPT handset, Claude laptop, Gemini tablet) on the floor, different tool chips outside (search, files, images), the same stack core in each bay, all cores on one thin amber floor line"
+          ]
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "composition",
+          "before": "Part of the chapter's one isometric 3D set on scene 3's workshop grid (overrides the look's flat rule here); continuous from scene 6 in the same 30° view, still while the cards play, then one slow pull-out at 11.3 s. The model is scene 3's engineCard 'isoStack' in every app; the apps reuse scene 3's appWindow 'isoBlocks' (handset) and 'isoLaptop' with the model in the floor bay, and differ only outside. Prompt and answer cards stand upright on the floor. The amber line runs off frame left and is the only colour. Chapter label top-left ('07 · RAW TO CHAT'); no prompt bar.",
+          "after": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 6, still while the cards play, then one slow pull-out at 11.3 s; never flattening to front-on. The model is scene 3's stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a name pill on its front) in every app; the apps are scene 3's layered handset and laptop rebuilt in the same perspective, the model in a floor bay, differing only outside. Prompt and answer cards stand upright on the floor. The amber line runs into the distance and is the only colour. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's."
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' goes in; out come two grey cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
+            ],
+            [
+              7.3,
+              "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
+            ],
+            [
+              11.3,
+              "Pull-out: three apps in scene 3's exploded iso style (ChatGPT handset, Claude laptop, Gemini tablet), different tool chips outside (search, files, images), the same isoStack core in each bay, all three cores on one thin amber floor line"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' slides in along the floor; out come two grey upright cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
+            ],
+            [
+              7.3,
+              "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
+            ],
+            [
+              11.3,
+              "Pull-out, the camera rising: three apps opened in layers like scene 3 (ChatGPT handset, Claude laptop, Gemini tablet) on the floor, different tool chips outside (search, files, images), the same stack core in each bay, all cores on one thin amber floor line"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "parent": 32,
+      "at": 1792492471666,
+      "author": "creator",
+      "note": "From the chat: Creator keeps scenes 5–7 flat as drawn (the 3D view was too busy); scene 5 drops the tokenization and 1-token cards repeated from scene 4.",
+      "scenes": [
+        "next-token"
+      ],
+      "changes": [
+        {
+          "scene": "next-token",
+          "field": "visuals",
+          "before": [
+            "0.0s Same high-angle floor as scene 4: the five token blocks lie in a row leading out of the GPT stack; the camera glides so the row runs into depth toward the stack, and an empty dashed slot footprint opens at its near end",
+            "3.6s Candidate blocks rise from the stack's top slab, each standing on a 3D bar column on the floor as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed",
+            "8.8s 'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+          ],
+          "after": [
+            "0.0s The GPT card and the five token pills 'The capital of France is' in one row; an empty dashed slot opens after 'is'",
+            "1.7s The score card rises below the row: candidates Paris, a, the, Lyon, located, each with a bar; Paris's bar is longest, solid black and ringed",
+            "7.5s 'Paris' lifts from its row into the slot as a solid ink token; a new slot opens and fills with '.', then one more with the stop square, one at a time"
+          ]
+        },
+        {
+          "scene": "next-token",
+          "field": "composition",
+          "before": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 4: the camera only dollies and glides over the same floor (0.8–1.4 s moves, still between), never flattening to front-on. The model is scene 3's GPT stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a white 'GPT' pill on its front), never the flat dot card. Tokens are thick white blocks with mono words on their top faces; scores are 3D bar columns standing on the floor, black for the winner, soft grey for the rest, with mono % labels. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's.",
+          "after": "Flat and front-on, as the look draws it (no 3D floor). One row along the top: the GPT engine card, then the five token pills and the slots after them. The score card sits below the row, the only card under it: the 'tokenization' split card and the '1 token ≈ ¾ word' card from scene 4 are NOT carried into this scene. Wide paper gaps; chapter label top-left via chrome()."
+        },
+        {
+          "scene": "next-token",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Same high-angle floor as scene 4: the five token blocks lie in a row leading out of the GPT stack; the camera glides so the row runs into depth toward the stack, and an empty dashed slot footprint opens at its near end"
+            ],
+            [
+              3.6,
+              "Candidate blocks rise from the stack's top slab, each standing on a 3D bar column on the floor as tall as its score (Paris, Lyon, a, the, located); 'Paris' has by far the tallest, which turns solid black and is ringed"
+            ],
+            [
+              8.8,
+              "'Paris' drops into the slot as a solid black block; a hairline arrow carries the row back into the top slab, a new slot opens and fills ('.'), then another, one at a time"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The GPT card and the five token pills 'The capital of France is' in one row; an empty dashed slot opens after 'is'"
+            ],
+            [
+              1.7,
+              "The score card rises below the row: candidates Paris, a, the, Lyon, located, each with a bar; Paris's bar is longest, solid black and ringed"
+            ],
+            [
+              7.5,
+              "'Paris' lifts from its row into the slot as a solid ink token; a new slot opens and fills with '.', then one more with the stop square, one at a time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "parent": 33,
+      "at": 1792492475163,
+      "author": "creator",
+      "note": "From the chat: Creator keeps scene 6 flat as drawn; the high-angle plan is dropped so it matches the drawing.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s The camera pulls back over the floor: the GPT stack sits on a row of thick Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in along the floor from the left into its top slab",
+            "1.6s The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own floor shadow and stays beside the stack with a 'weights .bin' pill"
+          ],
+          "after": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card, a grid of numbers; a row of AI chips beneath fills ink in sequence with traces up into it",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune; a score card 'next after France is' shows Paris climbing past Lyon. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "composition",
+          "before": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 5: one pull-back at the start, a short glide to the weights at 12.9 s, still between; never flattening to front-on. The model is scene 3's GPT stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a white 'GPT' pill on its front); its middle layer IS the weights, so they lift out of it as the object later locked in vaults or downloaded. Chips are the look's chip package as thick blocks on the floor; documents are thin stacked sheet blocks. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's.",
+          "after": "Flat and front-on, as the look draws it (no 3D floor): the MODEL card with its number grid centre-left, document cards to its left, the chip row beneath it, the score card and the weights .bin card to its right; prompt bar and chapter label via chrome()."
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The camera pulls back over the floor: the GPT stack sits on a row of thick Nvidia chip blocks, dies filling ink in sequence with hairline traces up into its base; stacks of document sheets slide in along the floor from the left into its top slab"
+            ],
+            [
+              1.6,
+              "The stack's thin middle layer (the weights) is ringed and its links darken and lighten as they tune; beside it scene 5's score columns return and 'Paris' climbs to the top. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the middle weights layer slides out sideways as one thick slab, lifts on its own floor shadow and stays beside the stack with a 'weights .bin' pill"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card, a grid of numbers; a row of AI chips beneath fills ink in sequence with traces up into it"
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune; a score card 'next after France is' shows Paris climbing past Lyon. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "parent": 34,
+      "at": 1792492478354,
+      "author": "creator",
+      "note": "From the chat: Creator keeps scene 7 flat as drawn; the high-angle plan is dropped so it matches the drawing.",
+      "scenes": [
+        "raw-to-chat"
+      ],
+      "changes": [
+        {
+          "scene": "raw-to-chat",
+          "field": "visuals",
+          "before": [
+            "0.0s The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' slides in along the floor; out come two grey upright cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'",
+            "7.3s Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model",
+            "11.3s Pull-out, the camera rising: three apps opened in layers like scene 3 (ChatGPT handset, Claude laptop, Gemini tablet) on the floor, different tool chips outside (search, files, images), the same stack core in each bay, all cores on one thin amber floor line"
+          ],
+          "after": [
+            "0.0s The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'",
+            "7.3s Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model",
+            "11.3s Three app cards with different tool pills outside, each holding the same black core, all on one thin amber 2017 line"
+          ]
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "composition",
+          "before": "HIGH-ANGLE CHAPTER SET (overrides the look's flat rule for scenes 4–7): the chapter plays on one 3D floor seen from a drone camera tilted about 43° down, in true perspective with the vanishing point above the frame: floor grid lines converge upward and fade with distance; near things sit lower and larger, far things higher and smaller. Not isometric. Draw far to near with a small project(x, y, z) helper, as in the asset high-angle-chapter-view-scene-4 (its code is the reference for camera, floor grid, blocks, faces and shadows). Continuous from scene 6, still while the cards play, then one slow pull-out at 11.3 s; never flattening to front-on. The model is scene 3's stack rebuilt in this perspective (white top slab with an ink node-and-link network on its top face, a thin weights layer of fine links, a black base with dot vents and a name pill on its front) in every app; the apps are scene 3's layered handset and laptop rebuilt in the same perspective, the model in a floor bay, differing only outside. Prompt and answer cards stand upright on the floor. The amber line runs into the distance and is the only colour. Soft floor shadows. Paper repainted over the prompt bar (no prompt bar); chapter label top-left via chrome(); palette and type stay the look's.",
+          "after": "Flat and front-on, as the look draws it (no 3D floor): raw and chat cards side by side across the top with the training cards between them, the three app cards in a row below on the amber line; prompt bar and chapter label via chrome()."
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The weights slab slides back into the stack, now labelled 'raw'. An upright prompt card 'How do I fix a leaky tap?' slides in along the floor; out come two grey upright cards: 'How do I fix a leaky pipe?' 'How do I unblock a drain?'"
+            ],
+            [
+              7.3,
+              "Q&A card pairs slide into the top slab; a small chat-bubble block sets on top of the stack. The same prompt returns an ink card: 'Turn off the water supply first.' The raw output stays beside it as a hairline outline. Raw model → chat model"
+            ],
+            [
+              11.3,
+              "Pull-out, the camera rising: three apps opened in layers like scene 3 (ChatGPT handset, Claude laptop, Gemini tablet) on the floor, different tool chips outside (search, files, images), the same stack core in each bay, all cores on one thin amber floor line"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'"
+            ],
+            [
+              7.3,
+              "Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model"
+            ],
+            [
+              11.3,
+              "Three app cards with different tool pills outside, each holding the same black core, all on one thin amber 2017 line"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "parent": 35,
+      "at": 1792493591037,
+      "author": "creator",
+      "note": "From the chat: Creator wants the chips recognisable without the 'thousands of AI chips' caption, and their true scale shown.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card, a grid of numbers; a row of AI chips beneath fills ink in sequence with traces up into it",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune; a score card 'next after France is' shows Paris climbing past Lyon. Pill with a leader: Weights: billions of internal numbers",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ],
+          "after": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five real AI accelerator packages (big die, three HBM stacks a side, small Nvidia logo) light in sequence with traces up, the same chip in miniature running on to both frame edges. No caption.",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.6s On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "5.2s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card, a grid of numbers; a row of AI chips beneath fills ink in sequence with traces up into it"
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune; a score card 'next after France is' shows Paris climbing past Lyon. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five real AI accelerator packages (big die, three HBM stacks a side, small Nvidia logo) light in sequence with traces up, the same chip in miniature running on to both frame edges. No caption."
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.6,
+              "On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              5.2,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "parent": 36,
+      "at": 1792494302697,
+      "author": "creator",
+      "note": "From the chat: The creator wants scene 6's five chips drawn like the Nvidia chip in scene 2.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five real AI accelerator packages (big die, three HBM stacks a side, small Nvidia logo) light in sequence with traces up, the same chip in miniature running on to both frame edges. No caption.",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.6s On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "5.2s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ],
+          "after": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence with traces up, mini chips running on to both frame edges. No caption.",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.6s On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "5.2s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five real AI accelerator packages (big die, three HBM stacks a side, small Nvidia logo) light in sequence with traces up, the same chip in miniature running on to both frame edges. No caption."
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.6,
+              "On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              5.2,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence with traces up, mini chips running on to both frame edges. No caption."
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.6,
+              "On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              5.2,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

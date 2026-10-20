@@ -1,5 +1,6 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { BookOpen, History, Maximize, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
+import { Aperture, BookOpen, History, Maximize, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
+import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { shotClock, takeClock, visualTime, voiceTrackMatches } from './voice-timing.ts';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
@@ -560,27 +561,29 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
   const pick = (i: number) => seek(doc.scenes[i].start);
   // The chat is told where the creator is as a message is sent, and goes to a scene or moment a reference in it names
-  // (here, or from another page through ?scene= and ?t=).
+  // (here, or from another page through ?scene=, ?t= and ?note=).
   const where = useRef({ index, seekTo, pick, openWorkspace });
   where.current = { index, seekTo, pick, openWorkspace };
   useEffect(() => providePageContext(() => ({ page: 'storyboard', board: doc.id, scene: live.current.doc.scenes[where.current.index]?.id, time: Math.round(T.current * 10) / 10, workspace })), [doc.id, workspace]);
   useEffect(() => {
-    const go = (g: { scene?: string; time?: number; asset?: string }) => {
+    const go = (g: { scene?: string; time?: number; asset?: string; note?: number }) => {
       if (g.asset) {
         where.current.openWorkspace('assets');
         // Once the Assets tab has drawn its cards.
         setTimeout(() => { document.getElementById(`asset-${g.asset}`)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); openAsset(g.asset!); }, 150);
         return;
       }
-      const i = g.scene ? live.current.doc.scenes.findIndex(x => x.id === g.scene) : -1, t = g.time ?? (i >= 0 ? live.current.doc.scenes[i].start : undefined);
+      const note = g.note ? live.current.doc.sequence?.notes?.find(n => n.n === g.note) : undefined;
+      const i = g.scene ? live.current.doc.scenes.findIndex(x => x.id === g.scene) : -1, t = g.time ?? note?.start ?? (i >= 0 ? live.current.doc.scenes[i].start : undefined);
       if (t === undefined) return;
       try { where.current.seekTo(t); } catch { if (i >= 0) where.current.pick(i); }
     };
     const url = new URL(location.href), scene = url.searchParams.get('scene') ?? undefined, t = url.searchParams.has('t') ? Number(url.searchParams.get('t')) : undefined, asset = url.searchParams.get('asset') ?? undefined;
-    if (scene || asset || (t !== undefined && Number.isFinite(t))) {
-      url.searchParams.delete('scene'); url.searchParams.delete('t'); url.searchParams.delete('asset');
+    const note = Number(url.searchParams.get('note')) || undefined;
+    if (scene || asset || note || (t !== undefined && Number.isFinite(t))) {
+      url.searchParams.delete('scene'); url.searchParams.delete('t'); url.searchParams.delete('asset'); url.searchParams.delete('note');
       history.replaceState(history.state, '', url);
-      requestAnimationFrame(() => go({ scene, asset, ...(t !== undefined && Number.isFinite(t) && { time: t }) }));
+      requestAnimationFrame(() => go({ scene, asset, note, ...(t !== undefined && Number.isFinite(t) && { time: t }) }));
     }
     return onChatGoto(g => { if (g.board === doc.id) go(g); });
   }, [doc.id]);
@@ -659,6 +662,7 @@ export default function Board({ doc, shots, onPatch, onRefresh, onReplace }: Pro
         {!!doc.look2d && <PanelToggle iconOnly panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Review')}
           icon={<SearchCheck />}
           busy={visualReview.running} busyTitle={tr('Reviewing…')} count={visualReview.issues} countTitle={tr('Issues in the latest reviews')} />}
+          <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
           <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic shows one scene at a time: the scene navigator, the scene in its look with its visual direction around the player, and its beats under it. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}
       </header>

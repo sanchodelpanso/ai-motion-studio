@@ -15,6 +15,7 @@ import type { Preparation } from './prepare.ts';
 import type { RegenerationStatus } from './regenerate.ts';
 import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './specialists.ts';
 import type { VersionsRun, VersionsStatus } from './versions.ts';
+import type { Look2DClaim } from './look-claims.ts';
 
 /** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
 export type ReviewStatus = SpecialistStatus & RegenerationStatus;
@@ -909,6 +910,8 @@ export interface Look2DJob {
   pausing?: boolean;
   /** Whether it can be paused and continued (a try, more scenes, the whole video; not a note fix or connecting cuts). */
   resumable: boolean;
+  /** What it holds while it goes: another run on other scenes goes beside it (src/storyboard/look-claims.ts). */
+  claim?: Look2DClaim;
   /** Spent so far, at API prices; and the tokens and the plan's meters. */
   cost?: number;
   usage?: Spend;

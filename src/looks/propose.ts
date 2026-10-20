@@ -5,13 +5,10 @@ import { SPEC_SHAPE } from '../storyboard/look-spec.ts';
 import { beatsOf, durationOf, pad2, timecode, type StoryboardDoc } from '../storyboard/types.ts';
 import { BOARD_APPLICATIONS, DECK_APPLICATIONS, MAX_DECK_TEXT, SHOWCASE_SIZE, type LibraryLook, type LookApplication } from './library.ts';
 import { TOPICS } from './topics.ts';
+import { PERSPECTIVES } from './perspectives.ts';
 
-/** The ways of seeing a showcase spreads over: no two applications share one while there are unused ones. */
-export const PERSPECTIVES = [
-  'isometric diorama', 'flat front-on 2D', 'top-down plan', '3D perspective at eye level', 'low-angle hero close-up',
-  'wide establishing shot', 'cutaway or cross-section', 'macro detail', 'screen or interface', 'typography-led title card',
-  'character moment', 'chart or data graphic',
-];
+/** The ways of seeing a showcase spreads over (./perspectives.ts): no two applications share one while there are unused ones. */
+export { PERSPECTIVES };
 
 /** Subjects a showcase spreads over, beyond the one the look was made for. */
 export const DOMAINS = [

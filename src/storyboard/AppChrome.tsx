@@ -1,26 +1,31 @@
 // What every page's top bar shares: the burger menu of the studio's sections, its name, and its settings.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Menu, Settings } from 'lucide-react';
+import { Aperture, Menu, Settings } from 'lucide-react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { locked3d, setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 import { ChatDock } from '../chat/ChatDrawer.tsx';
+import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { APP_ICON, APP_NAME, sections, type Section } from './nav.ts';
 
 
 /** The studio's icon and name; it goes to the storyboards. */
 export const Brand = () => <a className="brand" href="/storyboard.html" title={tr('All storyboards')}><img className="brand-icon" src={APP_ICON} alt="" />{APP_NAME}</a>;
 
-/** The burger menu: the studio's sections, the one this page is marked. */
+/** The burger menu: the studio's sections, the one this page is marked; then references open over any page. */
 export function AppMenu({ current }: { current?: Section }) {
-  return <details className="dropdown app-menu">
+  const menu = useRef<HTMLDetailsElement>(null);
+  return <details className="dropdown app-menu" ref={menu}>
     <summary className="app-menu-btn" aria-label={tr('Menu')} title={tr('Menu')}>
       <Menu />
     </summary>
     <nav className="app-menu-panel" aria-label={tr('Sections')}>
       {sections().map(s => <a key={s.id} href={s.href} aria-current={s.id === current ? 'page' : undefined}>{tr(s.label)}</a>)}
+      <hr className="app-menu-sep" />
+      <button type="button" className="app-menu-item" onClick={() => { menu.current?.removeAttribute('open'); openPerspectives(); }}
+        title={tr('Every way of seeing a moment, with its @reference for the chat')}><Aperture aria-hidden="true" />{tr('Perspectives')}</button>
     </nav>
   </details>;
 }

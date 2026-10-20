@@ -4,19 +4,24 @@ import type { ReactNode } from 'react';
 import { findChatRefs, type ChatRef } from './refs.ts';
 import { chatGoto } from './context.ts';
 import { timeText } from './types.ts';
+import { perspectiveOf } from '../looks/perspectives.ts';
+import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 
-/** Where a reference goes: on the storyboard open, to its scene or moment; anywhere else, to its page. */
+/** Where a reference goes: on the storyboard open, to its scene or moment; anywhere else, to its page. A perspective opens the overview of them all, at it. */
 export function follow(ref: ChatRef, here?: string) {
+  if (ref.kind === 'perspective') return openPerspectives(ref.perspective);
   if (ref.kind === 'look') return void (location.href = `/looks.html?look=${encodeURIComponent(ref.look)}`);
   if (ref.kind === 'machine') return void (location.href = `/looks.html#machines`);
   const board = ref.kind === 'range' || ref.kind === 'asset' ? ref.board ?? here : ref.board;
   if (!board) return;
   const scene = ref.kind === 'scene' ? ref.scene : undefined, time = ref.kind === 'range' ? ref.from : undefined, asset = ref.kind === 'asset' ? ref.asset : undefined;
-  if (board === here && (scene || time !== undefined || asset)) return chatGoto({ board, ...(scene && { scene }), ...(time !== undefined && { time }), ...(asset && { asset }) });
+  const note = ref.kind === 'note' ? ref.note : undefined;
+  if (board === here && (scene || time !== undefined || asset || note)) return chatGoto({ board, ...(scene && { scene }), ...(time !== undefined && { time }), ...(asset && { asset }), ...(note && { note }) });
   const url = new URL('/storyboard.html', location.origin);
   url.searchParams.set('board', board);
   if (scene) url.searchParams.set('scene', scene);
   if (time !== undefined) url.searchParams.set('t', String(time));
+  if (note) url.searchParams.set('note', String(note));
   if (asset) { url.searchParams.set('tab', 'assets'); url.searchParams.set('asset', asset); }
   location.href = url.toString();
 }
@@ -28,8 +33,10 @@ function chipText(r: ChatRef, here?: string): string {
   if (r.kind === 'board') return r.board;
   if (r.kind === 'assets') return `${of(r.board)}assets`;
   if (r.kind === 'asset') return `${of(r.board)}${r.asset}`;
+  if (r.kind === 'note') return `${of(r.board)}note ${r.note}`;
   if (r.kind === 'range') return `${of(r.board)}${timeText(r.from)}${r.to > r.from ? `–${timeText(r.to)}` : ''}`;
   if (r.kind === 'machine') return r.machine;
+  if (r.kind === 'perspective') return perspectiveOf(r.perspective)?.name ?? r.perspective;
   return r.raw.slice(1);
 }
 

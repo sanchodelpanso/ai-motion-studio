@@ -762,6 +762,10 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .points-grid.one { grid-template-columns: minmax(0, 1fr); }
 .sb .build-panel .points .actions { margin-top: 10px; }
 .sb .build-panel textarea { min-height: 0; }
+/* Re-stage's perspective: the picker on a line under its label, as wide as the panel lets it. */
+.sb .build-panel .restage-seen { display: grid; gap: 4px; margin-bottom: 8px; min-width: 0; }
+.sb .build-panel .restage-seen .pp { width: 100%; }
+.sb .build-panel .restage-seen .pp-button { flex: 1; min-width: 0; }
 
 /* The 2D scene player: the Review page's player for one scene, with comments on areas of a frame. */
 .sb .scene-player .frame { cursor: pointer; }
@@ -828,6 +832,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .stage-aside-head .field-label { margin: 0; overflow: visible; }
 .sb .stage-aside h3 { margin: 0; font-size: 15px; line-height: 1.4; color: var(--text); }
 .sb .aside-lead { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+/* A view that is one of the perspectives, drawn above its name: opens the overview of them all. */
+.sb .view-perspective { display: block; width: 100%; max-width: 220px; margin: 0 0 8px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--ground); cursor: pointer; }
+.sb .view-perspective:hover, .sb .view-perspective:focus-visible { border-color: var(--cyan); outline: none; }
+.sb .view-perspective svg { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; }
 .sb .aside-text { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--soft); }
 .sb .stage-aside .field-label { margin: 6px 0 0; }
 .sb .beat-plan-list { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.55; color: var(--soft); }
@@ -2907,6 +2915,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .app-menu-panel a { padding: 8px 12px; border-radius: 7px; color: var(--soft); text-decoration: none; font-size: 14px; }
 .sb .app-menu-panel a:hover, .sb .app-menu-panel a:focus-visible { color: var(--text); background: var(--panel2); outline: none; }
 .sb .app-menu-panel a[aria-current="page"] { color: var(--text); background: var(--panel2); box-shadow: inset 2px 0 var(--cyan); }
+.sb .app-menu-sep { margin: 4px 6px; border: 0; border-top: 1px solid var(--line); }
+.sb .app-menu-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 7px; background: none; color: var(--soft); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.sb .app-menu-item svg { width: 15px; height: 15px; color: var(--cyan); flex: none; }
+.sb .app-menu-item:hover, .sb .app-menu-item:focus-visible { color: var(--text); background: var(--panel2); outline: none; }
 .sb .crumbs { display: flex; align-items: center; gap: 8px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--line); color: var(--faint); }
 .sb .crumbs a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .sb .crumbs a:hover { color: var(--text); }

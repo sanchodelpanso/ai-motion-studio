@@ -158,7 +158,7 @@ export interface ChatSend { text: string; context?: PageContext; engine?: ChatEn
 
 /** A chat's title from its first message: its first line, cut at a word. */
 export function titleOf(text: string): string {
-  const line = text.replace(/@[^\s]+/g, m => m.replace(/^@(board:|machine:|t:|asset:)?/, '').split('/').pop() ?? m).split('\n').find(l => l.trim())?.trim() ?? 'New chat';
+  const line = text.replace(/@[^\s]+/g, m => m.replace(/^@(board:|machine:|t:|asset:|perspective:)?/, '').split('/').pop() ?? m).split('\n').find(l => l.trim())?.trim() ?? 'New chat';
   if (line.length <= 60) return line;
   const cut = line.slice(0, 60), space = cut.lastIndexOf(' ');
   return `${(space > 30 ? cut.slice(0, space) : cut).trim()}…`;

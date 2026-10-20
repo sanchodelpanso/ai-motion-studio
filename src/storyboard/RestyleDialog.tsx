@@ -30,7 +30,7 @@ export function RestyleDialog({ doc, look, run, ask, onClose }: { doc: Storyboar
   const depiction = look.direction?.vocabulary.find(v => v.entity === ask.thing)?.depiction;
   const blocked = !entity ? tr('This thing is not one of the video’s.')
     : !helper ? tr('The look’s style has no helper that draws it, so there is no one place to change it.')
-    : run.jobs.length ? tr('A 2D run is going: wait for it to end.')
+    : run.jobs.some(j => j.look === look.id) ? tr('This look is being drawn: wait for that run to end.')
     : !choice.ready ? tr('No engine is ready: pick one in the 2D animatic.') : '';
   // The scene it is taken from is brought onto the helper too, so it stops drawing its own.
   const scenes = [...new Set([...picked, ...(from && use.own.some(o => o.scene === from) ? [from] : [])])];

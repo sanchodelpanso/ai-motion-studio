@@ -7,8 +7,9 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { currentVersion, type LibraryLook } from '../../src/looks/library.ts';
 import { refText } from '../../src/looks/refs.ts';
+import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspective } from '../../src/looks/perspectives.ts';
 import type { Machine } from '../../src/machine/types.ts';
-import { assetRef, boardRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
+import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
 import { beatsOf, isPause, partText, sceneLookOf, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
@@ -93,6 +94,8 @@ export async function catalog(): Promise<string> {
     out.push('', `MACHINES (${ms.length}; @machine:<id>)`);
     for (const m of ms) { const v = m.versions.find(x => x.id === m.current) ?? m.versions[m.versions.length - 1]; out.push(`- @machine:${m.id} "${m.name}": ${clip(line(v?.explains ?? ''), 120)}`); }
   }
+  out.push('', `PERSPECTIVES, the ways of seeing a moment (${PERSPECTIVE_LIST.length}; @perspective:<id>)`);
+  for (const g of GROUPS) out.push(`- ${g.label.toLowerCase()}: ${PERSPECTIVE_LIST.filter(p => p.group === g.id).map(p => `${p.id} (${p.name})`).join(', ')}`);
   const objs = await objects();
   if (objs.length) {
     out.push('', 'OBJECTS lifted into the look library (functions a look\'s scenes call)');
@@ -163,6 +166,14 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
 /** A timeline comment as the chat reads it: its number, id, where it lies, what it asks, and how it stands. */
 const noteLine = (n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]) =>
   `- Comment ${n.n} (id ${n.id}, ${timeText(n.start)}–${timeText(n.end)}${n.image ? `, with the picture ${n.image}` : ''}): ${clip(line(n.text), 600)}\n  ${n.done ? `Done: ${n.done.reply ?? 'marked done'}` : n.declined ? `Declined by the last fix run (still open): ${n.declined.reason}` : 'Open: no fix run has addressed it yet.'}`;
+
+/** A timeline comment by its number: what it asks and how it stands, the scene it is on and the moment in it to look at. */
+function describeNote(doc: StoryboardDoc, n: NonNullable<NonNullable<StoryboardDoc['sequence']>['notes']>[number]): string {
+  const s = doc.scenes.find(x => n.start >= x.start && n.start < x.end) ?? doc.scenes.find(x => n.start < x.end && n.end > x.start);
+  const into = s ? Math.round((n.start - s.start) * 10) / 10 : 0;
+  return [`## ${noteRef(doc.id, n.n)}: a comment on ${s ? `${boardRef(doc.id, s.id)} "${s.title}", ${into} s into it` : `"${doc.title}"`}`, noteLine(n),
+    s ? `To see that moment as drawn: look_at {board: "${doc.id}", scene: "${s.id}", times: [${into}]}. The [Area: …] at the end of its words is the part of the frame it is about.` : ''].filter(Boolean).join('\n');
+}
 
 /** The comments on the video's timeline over a scene and the cut into it, newest last, with what fix runs made of them. */
 function timelineComments(doc: StoryboardDoc, s: StoryScene): string {
@@ -251,9 +262,28 @@ function describeMachine(m: Machine): string {
   ].filter(Boolean).join('\n');
 }
 
+/** A way of seeing: what it shows, how it is drawn in canvas code, and the library's examples drawn that way. */
+async function describePerspective(p: Perspective): Promise<string> {
+  const seen: string[] = [];
+  for (const l of await looks()) for (const v of l.versions) for (const a of v.applications) {
+    if (v.sketch?.scenes[a.id] && perspectiveOf(a.perspective)?.id === p.id) seen.push(`- ${refText(l.id, v.id, a.id)}: "${a.title}" (${a.domain})`);
+  }
+  return [
+    `## ${perspectiveRef(p.id)}: "${p.name}", a way of seeing (${GROUPS.find(g => g.id === p.group)?.hint.toLowerCase() ?? p.group})`,
+    `What it shows: ${p.meaning}`,
+    `In 2D canvas code: ${p.canvas}`,
+    `A showcase application seen this way has "perspective": "${p.name}" (also when adding one: POST /api/library/looks/<look>/add {…, "perspective": "${p.name}"}). A storyboard scene is seen this way through its camera (shot and angle) and composition.`,
+    seen.length ? `Drawn this way in the look library (read one with code: true to see how):\n${seen.slice(0, 8).join('\n')}${seen.length > 8 ? `\n…and ${seen.length - 8} more` : ''}` : 'Nothing in the look library is drawn this way yet.',
+  ].join('\n\n');
+}
+
 /** What a reference points to, for a model; `here` is the storyboard a bare @t: range is on. */
 export async function describeRef(ref: ChatRef, here?: string): Promise<string> {
   if (ref.kind === 'look') return describeLookRef(ref, await looks()) ?? `${ref.raw}: no such look in the library.`;
+  if (ref.kind === 'perspective') {
+    const p = perspectiveOf(ref.perspective);
+    return p ? describePerspective(p) : `${ref.raw}: no such perspective. The perspectives are ${PERSPECTIVE_LIST.map(x => x.id).join(', ')}.`;
+  }
   if (ref.kind === 'machine') {
     const m = (await machines()).find(x => x.id === ref.machine);
     return m ? describeMachine(m) : `${ref.raw}: no such machine. The machines are ${(await machines()).map(x => x.id).join(', ') || 'none yet'}.`;
@@ -267,6 +297,10 @@ export async function describeRef(ref: ChatRef, here?: string): Promise<string> 
   if (ref.kind === 'asset') {
     const a = doc.assets?.find(x => x.id === ref.asset);
     return a ? describeAsset(doc, a) : `${ref.raw}: "${doc.title}" has no asset "${ref.asset}". Its assets: ${(doc.assets ?? []).map(x => x.id).join(', ') || 'none'}.`;
+  }
+  if (ref.kind === 'note') {
+    const n = doc.sequence?.notes?.find(x => x.n === ref.note);
+    return n ? describeNote(doc, n) : `${ref.raw}: "${doc.title}" has no comment ${ref.note} on its timeline (it may have been deleted).`;
   }
   const s = doc.scenes.find(x => x.id === ref.scene);
   return s ? describeScene(doc, s) : `${ref.raw}: "${doc.title}" has no scene "${ref.scene}". Its scenes are ${doc.scenes.map(x => x.id).join(', ')}.`;
@@ -298,6 +332,7 @@ async function entries(): Promise<Entry[]> {
     }
   }
   for (const m of await machines()) out.push({ ref: `@machine:${m.id}`, kind: 'machine', label: m.name, text: `${m.name} ${m.versions.map(v => v.explains).join(' ')}` });
+  for (const p of PERSPECTIVE_LIST) out.push({ ref: perspectiveRef(p.id), kind: 'perspective', label: `${p.name} · ${p.meaning}`, text: `${p.name} ${p.meaning} ${p.canvas}` });
   for (const o of await objects()) for (const x of o.objects) out.push({ ref: `@${o.look}`, kind: 'object', label: `object ${x.name} of ${o.look}`, text: `${x.name} ${x.means}` });
   return out;
 }
@@ -316,7 +351,7 @@ export async function search(query: string, kinds?: string[], limit = 25): Promi
   return scored.map(({ e }) => `- ${e.ref} (${e.kind}) ${e.label}${e.kind === 'scene' || e.kind === 'asset' || e.kind === 'example' ? `: ${clip(line(e.text), 140)}` : ''}`).join('\n');
 }
 
-/** Every reference the chat's field completes: storyboards, their scenes and assets (all and each), looks, versions, examples, machines. */
+/** Every reference the chat's field completes: storyboards, their scenes and assets (all and each), looks, versions, examples, machines, perspectives. */
 export async function refOptions(): Promise<ChatRefOption[]> {
   return (await entries()).filter((e): e is Entry & { kind: ChatRefOption['kind'] } => e.kind !== 'object').map(e => ({ ref: e.ref, label: e.label, kind: e.kind }));
 }

@@ -45,7 +45,12 @@ def short_espeak_data():
 
 
 short_espeak_data()
+import mlx.core as mx  # noqa: E402
 from mlx_audio.tts.utils import load_model  # noqa: E402
+
+# MLX keeps freed buffers for reuse, and the cache grows with each clip: three 50-second clips peaked at 7.6 GB, too
+# much for an 8 GB Mac. Capped, they peak at 3.7 GB and speak as fast.
+mx.set_cache_limit(256 * 1024 * 1024)
 
 
 def emit(**event):

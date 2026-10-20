@@ -92,9 +92,8 @@ interface Props {
 /** The look runs on this storyboard: each going (tries side by side), or the one stopped with work left. Nothing when there is neither. */
 export function LookRunPanel({ doc, run, engine, look }: Props) {
   const going = run.jobs.filter(j => !look || j.look === look);
-  // Side by side, every run is stopped alike: pausing (to carry on later) is for a run going alone.
-  const alone = run.jobs.length === 1;
-  if (going.length) return <>{going.map(job => <RunningPanel key={job.id} doc={doc} run={run} job={job} pausable={alone && job.resumable} />)}</>;
+  // Pausing (to carry on later) is for the run that started alone: one started beside it is stopped instead.
+  if (going.length) return <>{going.map(job => <RunningPanel key={job.id} doc={doc} run={run} job={job} pausable={job.resumable} />)}</>;
   return <HeldPanel doc={doc} run={run} engine={engine} look={look} />;
 }
 

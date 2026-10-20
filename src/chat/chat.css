@@ -5,9 +5,9 @@
   --c-muted: #8c939c; --c-faint: #5e656e; --c-cyan: #52d4e4; --c-amber: #f2a33c; --c-err: #ff8f7a; --c-ok: #7cc79d;
   --c-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
-:root { --chat-width: 440px; }
+:root { --chat-width: var(--chat-chosen-width, 440px); }
 body.chat-open #root { margin-right: var(--chat-width); }
-@media (max-width: 900px) { body.chat-open #root { margin-right: 0; } :root { --chat-width: 100vw; } }
+@media (max-width: 900px) { body.chat-open #root { margin-right: 0; } :root { --chat-width: 100vw; } .chat-resize { display: none; } }
 
 .chat-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--c-line); background: transparent; color: var(--c-soft); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .chat-toggle svg { width: 15px; height: 15px; }
@@ -19,12 +19,41 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-drawer button { font: inherit; cursor: pointer; }
 .chat-drawer button:disabled { cursor: default; opacity: .55; }
 
-.chat-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 6px 10px; border-bottom: 1px solid var(--c-line); }
-.chat-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; padding: 5px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--c-text); text-align: left; }
-.chat-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
-.chat-title:hover, .chat-icon:hover { background: var(--c-panel2); }
-.chat-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--c-muted); }
-.chat-icon:hover { color: var(--c-text); }
+/* Dragged from its left edge: the width is kept (ChatDrawer.tsx sets --chat-chosen-width). */
+.chat-resize { position: absolute; z-index: 2; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; touch-action: none; }
+.chat-resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background .12s; }
+.chat-resize:hover::after, body.chat-resizing .chat-resize::after { background: var(--c-cyan); }
+body.chat-resizing { cursor: col-resize; -webkit-user-select: none; user-select: none; }
+body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
+
+.chat-head { display: flex; align-items: center; gap: 2px; padding: 6px 6px 6px 8px; border-bottom: 1px solid var(--c-line); }
+.chat-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--c-muted); }
+.chat-icon:hover, .chat-icon.on { background: var(--c-panel2); color: var(--c-text); }
+
+/* The chats open as tabs, each with a dot while it answers, waits for an OK, or has an answer not looked at yet. */
+.chat-tabs { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.chat-tabs::-webkit-scrollbar { display: none; }
+.chat-tab { flex: 0 1 auto; min-width: 72px; max-width: 190px; display: flex; align-items: center; border-radius: 7px; color: var(--c-muted); }
+.chat-tab:hover { background: color-mix(in oklab, var(--c-panel2) 70%, transparent); color: var(--c-soft); }
+.chat-tab.on { background: var(--c-panel2); color: var(--c-text); }
+.chat-tab > button[role="tab"] { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 2px 5px 9px; border: 0; background: transparent; color: inherit; font-size: 12.5px; text-align: left; }
+.chat-tab.on > button[role="tab"] { font-weight: 600; }
+.chat-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-tab-close { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-right: 3px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--c-faint); opacity: 0; }
+.chat-tab:hover .chat-tab-close, .chat-tab.on .chat-tab-close, .chat-tab-close:focus-visible { opacity: 1; }
+.chat-tab-close:hover { color: var(--c-text); background: var(--c-line); }
+.chat-drawer .chat-tab-close svg { width: 12px; height: 12px; }
+.chat-tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--c-faint); }
+.chat-tab-dot.running { background: var(--c-cyan); animation: chat-pulse 1.2s ease-in-out infinite; }
+.chat-tab-dot.waiting { background: var(--c-amber); }
+.chat-tab-dot.unseen { background: var(--c-ok); }
+.chat-tab-dot.failed { background: var(--c-err); }
+@keyframes chat-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .chat-tab-dot.running { animation: none; } }
+
+/* One per tab, kept while another is in view so its answer and its field carry on. */
+.chat-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.chat-pane[hidden] { display: none; }
 
 .chat-model { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--c-line); font-size: 12.5px; }
 .chat-model select { min-width: 0; max-width: 46%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
@@ -64,6 +93,7 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-ref:hover { background: color-mix(in oklab, var(--c-cyan) 26%, transparent); }
 .chat-ref-look, .chat-ref-machine { color: var(--c-amber); background: color-mix(in oklab, var(--c-amber) 14%, transparent); }
 .chat-ref-range { color: #b79cf2; background: color-mix(in oklab, #b79cf2 14%, transparent); }
+.chat-ref-perspective { color: var(--c-ok); background: color-mix(in oklab, var(--c-ok) 14%, transparent); }
 
 .chat-steps { font-size: 12.5px; color: var(--c-muted); }
 .chat-steps summary { cursor: pointer; width: max-content; }
@@ -110,6 +140,8 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-history ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .chat-history li { display: flex; align-items: center; gap: 4px; border-radius: 8px; }
 .chat-history li.current { background: var(--c-panel2); }
+.chat-history li.open .chat-history-open strong { color: var(--c-cyan); }
+.chat-history-open strong .chat-tab-dot { margin-right: 6px; vertical-align: 1px; }
 .chat-history-open { flex: 1; min-width: 0; display: grid; gap: 1px; text-align: left; padding: 7px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--c-text); }
 .chat-history-open:hover { background: var(--c-panel2); }
 .chat-history-open strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -139,3 +171,4 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-pic button { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--c-line); background: var(--c-ground); color: var(--c-muted); cursor: pointer; }
 .chat-pic button svg { width: 11px; height: 11px; }
 .chat-composer.dragging { outline: 2px dashed color-mix(in oklab, var(--c-cyan) 60%, transparent); outline-offset: -4px; }
+.chat-welcome .chat-inline-icon { width: 13px; height: 13px; vertical-align: -2px; }
