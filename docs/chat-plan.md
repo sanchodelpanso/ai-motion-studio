@@ -47,6 +47,15 @@ things, get it done. Built on 17 October 2026.
 Every small change is listed under its answer with **Take back**. Each request waiting for an OK is a card with
 **Approve** and **Decline**.
 
+**Run by itself** (the checkbox beside the model, kept per chat) skips the OK: the tool server sends each request
+to `POST /api/chat/<scope>/<chat>/run`, which runs it at once in the API process; only deleting (`DELETE`, or a
+route ending in `/delete` or `/remove`) still waits. A 2D run a request starts, approved or run by itself, is
+followed to its end from the chat's `runs.json`, so a restarted API follows it on, and its end is noted in the
+chat once no answer is being written. In a chat that runs by itself, that note also wakes a new answer, which reads
+what happened since its last one and takes the next step: asked for a whole chapter, it draws the chapter's scenes
+in one run, then connects the cuts, then reports. It stops when it starts nothing more, or after 12 answers since
+the creator's last message.
+
 ## How a turn runs
 
 1. `POST /api/chat/<scope>/send` (`tools/vite-chat.ts`) adds the message and starts `tools/chat/turn.ts` as a

@@ -261,3 +261,31 @@ test('a comment on the timeline by its number: described with its scene and mome
   assert.match(read, new RegExp(`look_at \\{board: "note-board", scene: "${s.id}", times: \\[1.5\\]\\}`));
   assert.match(await describeRef(findChatRefs('@board:note-board/note:3')[0]), /has no comment 3 on its timeline/);
 });
+
+test('a chat set to run by itself: told so, woken by a run ending with what happened since, and still asking before deleting', async () => {
+  const { alwaysAsks } = await import('../src/chat/types.ts');
+  assert.ok(alwaysAsks('DELETE', '/api/storyboards/b'));
+  assert.ok(alwaysAsks('POST', '/api/storyboards/b/look2d/delete?x=1'));
+  assert.ok(!alwaysAsks('POST', '/api/storyboards/b/look2d'));
+  const at = Date.now();
+  await writeChat({ id: 'test-auto-1', scope: 'dst-board', title: 'Auto', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0, auto: true,
+    messages: [
+      { id: 'u1', role: 'user', at, text: 'Draw the whole first chapter' },
+      { id: 'a1', role: 'assistant', at: at + 1, text: 'Started the run for its 6 scenes.', turn: 't1' },
+      { id: 'n1', role: 'note', at: at + 2, text: 'The run "Draw chapter 1" finished. 6 scenes drawn. It cost $1.20.' },
+    ] });
+  let seen = { system: '', prompt: '' };
+  await runTurn({ scope: 'dst-board', chat: 'test-auto-1', turn: 'turn-w', run: async ({ system, prompt }) => { seen = { system, prompt }; return { text: 'Now the connect run.' }; } });
+  assert.match(seen.system, /THIS CHAT RUNS BY ITSELF/);
+  assert.match(seen.prompt, /### You\nStarted the run/);
+  assert.match(seen.prompt, /## What happened since your last answer\n- The run "Draw chapter 1" finished/);
+  assert.match(seen.prompt, /## What the creator asked \([^)]+\)\nDraw the whole first chapter/);
+  assert.match(seen.prompt, /## Now\nNo new word from the creator/);
+  assert.doesNotMatch(seen.prompt, /## The creator says now/);
+  // A chat that asks first is not told it runs by itself.
+  const plain = await readChat('dst-board', 'test-chat-1');
+  await writeChat({ ...plain, messages: [...plain.messages, { id: 'm3', role: 'user', at: Date.now(), text: 'Hi' }] });
+  await runTurn({ scope: 'dst-board', chat: 'test-chat-1', turn: 'turn-3', run: async ({ system, prompt }) => { seen = { system, prompt }; return { text: 'Hello.' }; } });
+  assert.doesNotMatch(seen.system, /THIS CHAT RUNS BY ITSELF/);
+  assert.match(seen.prompt, /## The creator says now\nHi/);
+});

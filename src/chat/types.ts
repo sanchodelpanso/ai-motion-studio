@@ -1,7 +1,7 @@
 // The studio's chat (docs/chat-plan.md): a conversation with a model that can read everything the creator has made
 // (storyboards, their scenes, assets and timeline, the look library and its showcases, machines) and change it the
 // way the creator would. Small changes it makes at once, each with how to take it back; anything that spends money
-// or deletes waits for the creator's OK. Kept in src/ so the page and the server read the same shapes.
+// or deletes waits for the creator's OK, unless the chat is set to run by itself (then only deleting waits). Kept in src/ so the page and the server read the same shapes.
 import type { EngineId } from '../agents/engines.ts';
 import type { EditNote, SceneStills, StoryScene } from '../storyboard/types.ts';
 
@@ -70,6 +70,8 @@ export interface ChatApproval {
   path: string;
   body?: unknown;
   status: 'waiting' | 'running' | 'done' | 'failed' | 'declined';
+  /** Ran without asking: the chat was set to run its requests by itself. */
+  auto?: boolean;
   /** What the app answered, in short. */
   result?: string;
   decided?: number;
@@ -119,7 +121,17 @@ export interface Chat {
   changes: ChatChange[];
   /** What its answers cost together, in US dollars (an estimate on a subscription). */
   cost: number;
+  /**
+   * Runs its requests without asking (deleting still waits for the OK), and carries on by itself when a run it
+   * started ends, up to MAX_WAKES answers after the creator's last message.
+   */
+  auto?: boolean;
 }
+
+/** The most answers an auto chat writes by itself, woken by its runs ending, before it waits for the creator again. */
+export const MAX_WAKES = 12;
+/** A request an auto chat still puts to the creator: anything that deletes. */
+export const alwaysAsks = (method: string, path: string) => method === 'DELETE' || /\/(delete|remove)$/.test(path.split('?')[0]);
 
 export interface ChatSummary {
   id: string;
@@ -132,6 +144,7 @@ export interface ChatSummary {
   running: boolean;
   /** Approvals waiting for the creator. */
   waiting: number;
+  auto?: boolean;
 }
 
 /** The answer being written now, as the page follows it. */
@@ -156,7 +169,7 @@ export type ChatEffect =
   | { type: 'approval'; approval: ChatApproval }
   | { type: 'change'; change: ChatChange };
 
-export interface ChatSend { text: string; context?: PageContext; engine?: ChatEngine }
+export interface ChatSend { text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean }
 
 /** A chat's title from its first message: its first line, cut at a word. */
 export function titleOf(text: string): string {

@@ -14,10 +14,11 @@ export interface ChatState { chat: Chat; turn: ChatTurn | null; live: { approval
 export const chatApi = {
   list: (scope: string) => fetch(at(scope)).then(r => json<ChatSummary[]>(r)),
   read: (scope: string, chat: string) => fetch(at(scope, chat)).then(r => json<ChatState>(r)),
-  send: (scope: string, o: { chat?: string; text: string; context?: PageContext; engine?: ChatEngine; images?: { data: string; name?: string }[] }) => post<{ chat: Chat; turn: ChatTurn }>(at(scope, 'send'), o),
+  send: (scope: string, o: { chat?: string; text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean; images?: { data: string; name?: string }[] }) => post<{ chat: Chat; turn: ChatTurn }>(at(scope, 'send'), o),
   stop: (scope: string, chat: string) => post(at(scope, chat, 'stop')),
   engine: (scope: string, chat: string, engine: ChatEngine) => post<Chat>(at(scope, chat, 'engine'), { engine }),
   rename: (scope: string, chat: string, title: string) => post<Chat>(at(scope, chat, 'rename'), { title }),
+  auto: (scope: string, chat: string, on: boolean) => post<Chat>(at(scope, chat, 'auto'), { on }),
   approve: (scope: string, chat: string, approval: string, ok: boolean) => post<Chat>(at(scope, chat, 'approve'), { approval, ok }),
   undo: (scope: string, chat: string, change: string) => post<Chat>(at(scope, chat, 'undo'), { change }),
   remove: (scope: string, chat: string) => post(at(scope, chat, 'delete')),

@@ -57,6 +57,9 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 
 .chat-model { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--c-line); font-size: 12.5px; }
 .chat-model select { min-width: 0; max-width: 46%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
+.chat-auto { margin-left: auto; display: flex; align-items: center; gap: 5px; color: var(--c-muted); white-space: nowrap; cursor: pointer; }
+.chat-auto input { margin: 0; accent-color: var(--c-amber); }
+.chat-auto.on { color: var(--c-amber); }
 .chat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-faint); flex: none; }
 .chat-dot.ok { background: var(--c-ok); } .chat-dot.down, .chat-dot.missing, .chat-dot.login, .chat-dot.limited { background: var(--c-err); }
 

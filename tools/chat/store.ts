@@ -1,6 +1,7 @@
 // Where the chats are kept: renders/chats/<scope>/<chat>.json, a scope being a storyboard's id or _library. Beside
 // each, a folder of its own holds the answer being written (turn.json, written by its turn process alone) and what
-// the chat's tools did during each turn (effects-<turn>.jsonl, appended by its tool server alone), so no two
+// the chat's tools did during each turn (effects-<turn>.jsonl, appended by its tool server alone) and the runs its
+// requests started that the API follows to their end (runs.json, written by the API process alone), so no two
 // processes write one file. The chat file itself is written by the API process, and by a turn as it ends.
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -19,6 +20,7 @@ export const chatDir = (scope: string, id: string) => chatFile(scope, id).replac
 /** The pictures the creator put in the chat's messages. */
 export const imagesDir = (scope: string, id: string) => path.join(chatDir(scope, id), 'images');
 export const turnFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'turn.json');
+export const runsFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'runs.json');
 export const effectsFile = (scope: string, id: string, turn: string) => path.join(chatDir(scope, id), `effects-${turn.replace(/[^a-z0-9-]/g, '')}.jsonl`);
 
 /** A short id that sorts by time: "mvd3k2-a8f1". */
@@ -82,7 +84,7 @@ export async function listChats(scope: string): Promise<ChatSummary[]> {
     try {
       const c = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as Chat;
       out.push({ id: c.id, scope: c.scope, title: c.title, at: c.at, updated: c.updated, messages: c.messages.length, engine: c.engine,
-        running: turnRunning(await liveTurn(scope, c.id)), waiting: c.approvals.filter(a => a.status === 'waiting').length });
+        running: turnRunning(await liveTurn(scope, c.id)), waiting: c.approvals.filter(a => a.status === 'waiting').length, ...(c.auto && { auto: true }) });
     } catch { /* a half-written or foreign file is not a chat */ }
   }
   return out.sort((a, b) => b.updated - a.updated);

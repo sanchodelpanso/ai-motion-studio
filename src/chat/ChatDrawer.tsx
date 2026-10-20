@@ -60,11 +60,13 @@ function useChatState(scope: string, id: string) {
   // A new chat's first answer is shown as it was sent, not blanked while it is read again under its id.
   useEffect(() => { setState(s => (s?.chat.id === id ? s : null)); void load(); }, [load]);
   const running = !!state?.turn && ['starting', 'working'].includes(state.turn.phase);
+  // A chat that runs by itself answers again when a run of its ends, with no message sent from here.
+  const auto = !!state?.chat.auto;
   useEffect(() => {
-    if (!running) return;
-    const t = setInterval(() => { void load(); }, 900);
+    if (!running && !auto) return;
+    const t = setInterval(() => { void load(); }, running ? 900 : 4000);
     return () => clearInterval(t);
-  }, [running, load]);
+  }, [running, auto, load]);
   useEffect(() => { const f = () => { void load(); }; window.addEventListener('focus', f); return () => window.removeEventListener('focus', f); }, [load]);
   return { state, setState, error, setError, load, running };
 }
@@ -196,8 +198,12 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
   const { state, setState, error, setError, load, running } = useChatState(scope, id);
   const choice = useEngine({ tools: true });
   // A new chat's model: the app's choice, until it is changed here.
-  const [draftEngine, setDraftEngine] = useState<ChatEngine | null>(null);
-  const engine = state?.chat.engine ?? draftEngine ?? engineFrom(choice);
+  const [draftEngine, setDraftEngine] = useState<ChatEngine | null>(null), [draftAuto, setDraftAuto] = useState(false);
+  const engine = state?.chat.engine ?? draftEngine ?? engineFrom(choice), auto = state ? !!state.chat.auto : draftAuto;
+  const setAuto = async (on: boolean) => {
+    if (!state) return setDraftAuto(on);
+    try { const chat = await chatApi.auto(scope, state.chat.id, on); setState(s => (s ? { ...s, chat } : s)); } catch (err) { setError((err as Error).message); }
+  };
   const setEngine = async (e: ChatEngine) => {
     if (!state) return setDraftEngine(e);
     try { const chat = await chatApi.engine(scope, state.chat.id, e); setState(s => (s ? { ...s, chat } : s)); } catch (err) { setError((err as Error).message); }
@@ -210,14 +216,14 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
 
   const send = async (text: string, images: Picture[]) => {
     const context = pageContext() ?? { page: scope === LIBRARY_SCOPE ? 'other' as const : 'storyboard' as const, ...(scope !== LIBRARY_SCOPE && { board: scope }) };
-    const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }) });
-    setDraftEngine(null);
+    const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(!state && draftAuto && { auto: true }), ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }) });
+    setDraftEngine(null); setDraftAuto(false);
     setState({ chat: r.chat, turn: r.turn, live: { approvals: [], changes: [] } });
     if (r.chat.id !== id) onMade(r.chat.id);
   };
 
   return <div className="chat-pane" hidden={!active}>
-    <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} />
+    <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} auto={auto} onAuto={on => void setAuto(on)} />
     <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} />
     {error && <p className="chat-error" role="alert">{error}</p>}
     <Composer scope={scope} active={active} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
@@ -227,7 +233,7 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-function ModelPicker({ value, choice, onChange, disabled }: { value: ChatEngine; choice: EngineChoice; onChange(e: ChatEngine): void; disabled?: boolean }) {
+function ModelPicker({ value, choice, onChange, disabled, auto, onAuto }: { value: ChatEngine; choice: EngineChoice; onChange(e: ChatEngine): void; disabled?: boolean; auto: boolean; onAuto(on: boolean): void }) {
   const p = choice.picker;
   const models: { id: string; label: string }[] = value.engine === 'claude' ? CLAUDE_MODELS.map(m => ({ id: m.id, label: m.label }))
     : value.engine === 'codex' ? p.codexModels.map(m => ({ id: m.id, label: m.label }))
@@ -251,6 +257,9 @@ function ModelPicker({ value, choice, onChange, disabled }: { value: ChatEngine;
     {!!efforts.length && <select aria-label="Effort" value={value.effort ?? 'medium'} disabled={disabled} onChange={e => onChange({ ...value, effort: e.target.value })}>
       {efforts.map(x => <option key={x} value={x}>{x}</option>)}
     </select>}
+    <label className={`chat-auto${auto ? ' on' : ''}`} title="Run its requests without asking for your OK (deleting still asks), and carry on by itself when a run it started ends: ask for a whole chapter and it draws, connects and reports back">
+      <input type="checkbox" checked={auto} onChange={e => onAuto(e.target.checked)} />Run by itself
+    </label>
   </div>;
 }
 
@@ -269,7 +278,7 @@ function HistoryList({ scope, current, open, onOpen, onRemoved }: { scope: strin
     <ul>{list?.map(c => <li key={c.id} className={c.id === current ? 'current' : open.includes(c.id) ? 'open' : ''}>
       <button type="button" className="chat-history-open" onClick={() => onOpen(c.id)}>
         <strong>{c.running && <span className="chat-tab-dot running" aria-label="Answering" />}{c.title}</strong>
-        <span>{ago(c.updated)} · {c.messages} messages · {ENGINE_LABEL[c.engine.engine]} {c.engine.model}{c.running ? ' · answering' : ''}{c.waiting ? ` · ${c.waiting} to approve` : ''}</span>
+        <span>{ago(c.updated)} · {c.messages} messages · {ENGINE_LABEL[c.engine.engine]} {c.engine.model}{c.auto ? ' · runs by itself' : ''}{c.running ? ' · answering' : ''}{c.waiting ? ` · ${c.waiting} to approve` : ''}</span>
       </button>
       <button type="button" className="chat-icon" onClick={() => void remove(c)} title="Delete this chat"><Trash2 /></button>
     </li>)}</ul>
@@ -368,7 +377,7 @@ function ApprovalCard({ a, onApprove }: { a: ChatApproval; onApprove(ok: boolean
   const [busy, setBusy] = useState(false);
   const go = async (ok: boolean) => { setBusy(true); try { await onApprove(ok); } finally { setBusy(false); } };
   return <div className={`chat-approval ${a.status}`}>
-    <div className="chat-approval-head"><strong>{a.title}</strong><span className="chat-status">{a.status === 'waiting' ? 'needs your OK' : a.status}</span></div>
+    <div className="chat-approval-head"><strong>{a.title}</strong><span className="chat-status">{a.status === 'waiting' ? 'needs your OK' : a.auto ? `${a.status} · without asking` : a.status}</span></div>
     {a.why && <p>{a.why}</p>}
     <details><summary><code>{a.method} {a.path}</code></summary>{a.body !== undefined && <pre>{JSON.stringify(a.body, null, 1)}</pre>}</details>
     {a.result && <p className="chat-hint">{a.result}</p>}
@@ -394,7 +403,7 @@ function Live({ turn, live, here }: { turn: ChatTurn; live: ChatState['live']; h
   return <div className="chat-msg chat-assistant chat-live">
     <Steps parts={turn.parts} here={here} open />
     {turn.text && <Markdown text={turn.text} here={here} />}
-    {live.approvals.map(a => <div key={a.id} className="chat-approval waiting"><div className="chat-approval-head"><strong>{a.title}</strong><span className="chat-status">will need your OK</span></div></div>)}
+    {live.approvals.map(a => <div key={a.id} className={`chat-approval ${a.auto ? a.status : 'waiting'}`}><div className="chat-approval-head"><strong>{a.title}</strong><span className="chat-status">{a.auto ? (a.status === 'failed' ? 'failed' : 'ran without asking') : 'will need your OK'}</span></div></div>)}
     {!!live.changes.length && <div className="chat-changes"><p className="chat-changes-head">Changed so far</p><ul>{live.changes.map(c => <li key={c.id}><span>{inline(c.what, here)}</span></li>)}</ul></div>}
     <p className="chat-doing"><Loader2 className="spin" />{turn.doing ?? 'Working'}… <Elapsed since={turn.started} /></p>
   </div>;

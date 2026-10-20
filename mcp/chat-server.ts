@@ -2,7 +2,7 @@
 // The chat's tools (docs/chat-plan.md): reading everything the creator has made, looking at scenes as drawn, drawing
 // concept sketches, and changing things. A small change (a scene's plan, a comment, assets copied, a sketch) is made
 // at once through the app's own API, with how to take it back; any other change to the app is asked for, and waits
-// for the creator's OK in the chat. Started by a CLI for one turn of one chat (CS_MOTION_CHAT = scope/chat/turn).
+// for the creator's OK in the chat, or, in a chat set to run by itself, runs at once (deleting still waits). Started by a CLI for one turn of one chat (CS_MOTION_CHAT = scope/chat/turn).
 // Speaks JSON-RPC on stdout, so nothing else may be printed there.
 import { copyFile, readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -17,10 +17,10 @@ import { ENGINE_IDS } from '../src/agents/engines.ts';
 import { durationOf, MAX_NOTE_CHARS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import { currentVersion } from '../src/looks/library.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
-import type { ChatApproval, ChatChange, ChatEffect, ChatUndo } from '../src/chat/types.ts';
+import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
-import { addEffect, chatDir, imagesDir, newId } from '../tools/chat/store.ts';
+import { addEffect, chatDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/render-service.ts';
@@ -477,7 +477,7 @@ function createServer() {
 
   server.registerTool('api', {
     title: 'Call the app\'s API',
-    description: 'Call any route of the app (read routes first). GET runs at once and returns what the app answers, and so does stopping a run (a POST to a route ending in /cancel, /stop or /pause). Any other POST, PUT, PATCH or DELETE never runs from here: each is put to the creator to approve in the chat, with your title (what it will do, in their words) and why, and runs when they approve it. Use it for anything the other tools do not do: starting runs (drawing or connecting scenes, voice, finding assets, regenerating the plan, export), using a look, deleting.',
+    description: 'Call any route of the app (read routes first). GET runs at once and returns what the app answers, and so does stopping a run (a POST to a route ending in /cancel, /stop or /pause). Any other POST, PUT, PATCH or DELETE is put to the creator to approve in the chat, with your title (what it will do, in their words) and why, and runs when they approve it; in a chat set to run by itself it runs at once, and only deleting waits. Use it for anything the other tools do not do: starting runs (drawing or connecting scenes, voice, finding assets, regenerating the plan, export), using a look, deleting.',
     inputSchema: z.object({
       method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']), path: z.string().regex(/^\/api\/[\w\-./%?=&:@,]+$/).max(400), body: z.unknown().optional(),
       title: z.string().max(120).optional(), why: z.string().max(600).optional(),
@@ -493,6 +493,7 @@ function createServer() {
       } catch (e) { return fail((e as Error).message); }
     }
     const bare = p.split('?')[0];
+    if (bare.startsWith('/api/chat/')) return fail('The chat\'s own settings are the creator\'s to change, in the chat.');
     if (!routePatterns(await routeDocs()).some(r => r.test(bare))) return fail(`No route of the app is ${method} ${bare}. Read routes (with a filter) and use one of them exactly.`);
     // Stopping a run spends nothing and loses only what it had not drawn yet; saving the stills as a version, and
     // adding pictures to a draft look's references, only add: they happen at once.
@@ -541,6 +542,15 @@ function createServer() {
       } catch (e) { return fail((e as Error).message); }
     }
     const approval: ChatApproval = { id: newId(), turn: TURN, at: Date.now(), title, ...(why && { why }), method, path: p, ...(body !== undefined && { body }), status: 'waiting' };
+    // A chat set to run by itself: the API runs it now and follows a 2D run it starts to its end.
+    if (!alwaysAsks(method, p) && (await readChat(SCOPE, CHAT).catch(() => null))?.auto) {
+      const ran: ChatApproval = { ...approval, status: 'running', auto: true };
+      const r = await api<{ ok: boolean; result: string }>('POST', `/api/chat/${SCOPE}/${CHAT}/run`, { approval: ran }).catch(e => ({ ok: false, result: (e as Error).message }));
+      await effect({ type: 'approval', approval: { ...ran, status: r.ok ? 'done' : 'failed', result: r.result, decided: Date.now() } });
+      if (!r.ok) return fail(`"${title}" failed: ${r.result}`);
+      const run = method === 'POST' && /\/look2d(?:\/resume)?$/.test(bare);
+      return done(text(`Ran at once (this chat runs without asking): "${title}". The app answered ${r.result}${run ? '\nThe run is followed: when it ends, a note says how it went, and you carry on in a new answer. End this answer now unless there is other work that does not wait on it: say what you started and what comes after it.' : ''}`));
+    }
     await effect({ type: 'approval', approval });
     return done(text(`Waiting for the creator's OK: "${title}" (${method} ${p}). It runs when they approve it in the chat; tell them what it will do. Do not say it ran.`));
   });

@@ -2,7 +2,7 @@
 // started here and followed through the chat's turn file, so it carries on through the API's restarts.
 //   GET  /api/chat/refs                        what the chat's field completes an @reference to
 //   GET  /api/chat/<scope>                     the chats of a storyboard (its id) or of the library (_library), newest first
-//   POST /api/chat/<scope>/send                {chat?, text, context?, engine?, images?}: a message (a new chat without chat), and its answer started;
+//   POST /api/chat/<scope>/send                {chat?, text, context?, engine?, auto?, images?}: a message (a new chat without chat), and its answer started;
 //                                              images: [{data (a data: URL of a PNG, JPEG, WebP or GIF), name?}], pasted or dropped
 //   GET  /api/chat/<scope>/<chat>/images/<file> a picture the creator put in a message
 //   GET  /api/chat/<scope>/<chat>              the chat, and the answer being written ({chat, turn, live})
@@ -10,16 +10,18 @@
 //   POST /api/chat/<scope>/<chat>/engine       {engine: {engine, model, effort?}}: who answers this chat from now on
 //   POST /api/chat/<scope>/<chat>/rename       {title}
 //   POST /api/chat/<scope>/<chat>/approve      {approval, ok}: run a request the chat put to the creator, or decline it
+//   POST /api/chat/<scope>/<chat>/auto         {on}: the chat runs its requests without asking (deleting still waits), and carries
+//                                              on by itself when a run it started ends
 //   POST /api/chat/<scope>/<chat>/undo         {change}: take back a change the chat made
 //   POST /api/chat/<scope>/<chat>/delete       the chat and its folder (what it changed stays)
 import { spawn } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import type { ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, SCOPE, titleOf, type Chat, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
+import { CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -27,7 +29,7 @@ import { setSceneStills } from './stills-job.ts';
 import { restoreLook2DScene } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
-import { chatDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
+import { CHATS, chatDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, runsFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
 import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './scene-store.ts';
@@ -133,40 +135,100 @@ async function runApproved(a: ChatApproval): Promise<{ ok: boolean; result: stri
   } catch (e) { return { ok: false, result: (e as Error).message }; }
 }
 
+/** One thing after another for each key, in this process: a chat's runs file, or its waking. */
+const queues = new Map<string, Promise<unknown>>();
+function serial<T>(key: string, f: () => Promise<T>): Promise<T> {
+  const run = (queues.get(key) ?? Promise.resolve()).catch(() => undefined).then(f);
+  queues.set(key, run);
+  return run;
+}
+
+/** A 2D run an approved request started, followed to its end: kept in the chat's runs.json, so a restarted API follows it on. */
+interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number }
+
+const changeRuns = (scope: string, chat: string, change: (runs: Followed[]) => Followed[]) => serial(`runs ${scope}/${chat}`, async () => {
+  const file = runsFile(scope, chat), next = change(JSON.parse(await readFile(file, 'utf8').catch(() => '[]')) as Followed[]);
+  if (!next.length) return void await rm(file, { force: true });
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(next));
+});
+
 /**
  * An approved request that started a 2D run (POST …/look2d) is followed until the run ends, then the chat gets a
  * note of how it went: scenes drawn or failed, what became of each comment it was for, and what it cost. The
- * creator need not ask "is it done?". Followed in this process only: a restart of the API ends the run as well.
+ * creator need not ask "is it done?". A chat set to run by itself then carries on with a new answer.
  */
-function followRun(scope: string, chat: string, a: ChatApproval, answered: string) {
+async function followRun(scope: string, chat: string, a: ChatApproval, answered: string) {
   const m = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/look2d(?:\/resume)?$/.exec(a.path.split('?')[0]);
   if (!m) return;
   // The answer is cut short; the job's id opens it.
   const job = /^\d+: \{"id":"([^"]+)"/.exec(answered)?.[1];
   if (!job) return;
-  const board = decodeURIComponent(m[1]), status = `http://127.0.0.1:${API_PORT}/api/storyboards/${m[1]}/look2d/status`, started = Date.now();
   const notes = Array.isArray((a.body as { notes?: unknown })?.notes) ? (a.body as { notes: string[] }).notes : [];
+  const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(m[1]), job, notes, started: Date.now() };
+  await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== job), f]);
+  watch(scope, chat, f);
+}
+
+const watching = new Set<string>();
+function watch(scope: string, chat: string, f: Followed) {
+  const key = `${scope}/${chat}/${f.job}`;
+  if (watching.has(key)) return;
+  watching.add(key);
+  const board = encodeURIComponent(f.board), status = `http://127.0.0.1:${API_PORT}/api/storyboards/${board}/look2d/status`;
+  const forget = () => { watching.delete(key); return changeRuns(scope, chat, runs => runs.filter(r => r.job !== f.job)).catch(() => undefined); };
   const tick = async (): Promise<void> => {
-    if (Date.now() - started > 6 * 3600_000) return;
+    if (Date.now() - f.started > 6 * 3600_000) return void await forget();
     const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
-    if (!s || s.job?.id === job || s.jobs?.some(j => j.id === job)) { setTimeout(() => void tick(), 10_000); return; }
-    const done = (await listJobHistory(board, 30).catch(() => [])).find(h => h.id === job) as { ok?: boolean; summary?: string; error?: string; failed?: { scene: string; error: string }[]; cost?: number; seconds?: number } | undefined;
-    const errors = s.last?.id === job ? (s.last.log ?? []).filter(l => l.tone === 'error').slice(-3).map(l => l.text) : [];
-    const doc = notes.length ? await readStoryboard(board).catch(() => null) : null;
-    const fate = notes.flatMap(id => {
+    if (!s || s.job?.id === f.job || s.jobs?.some(j => j.id === f.job)) { setTimeout(() => void tick(), 10_000); return; }
+    // While the chat answers, the note waits: the answer's own write of the chat as it ends would drop it, and the next answer reads it.
+    if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void tick(), 5000); return; }
+    const done = (await listJobHistory(f.board, 30).catch(() => [])).find(h => h.id === f.job) as { ok?: boolean; summary?: string; error?: string; failed?: { scene: string; error: string }[]; cost?: number; seconds?: number } | undefined;
+    const errors = s.last?.id === f.job ? (s.last.log ?? []).filter(l => l.tone === 'error').slice(-3).map(l => l.text) : [];
+    const doc = f.notes.length ? await readStoryboard(f.board).catch(() => null) : null;
+    const fate = f.notes.flatMap(id => {
       const n = doc?.sequence?.notes?.find(x => x.id === id);
       return n ? [`comment ${n.n}: ${n.done ? `done (${n.done.reply ?? 'marked done'})` : n.declined ? `declined: ${n.declined.reason}` : 'still open'}`] : [];
     });
     const how = !done ? 'ended (it left no record: it may have been stopped by a restart)' : done.ok === false ? `failed${done.error ? `: ${clip(done.error, 300)}` : ''}` : 'finished';
     // Ended with work left: carried on from where it stopped, never started anew.
-    const left = s.paused?.id === job ? `It ended with work left (${s.paused.why}${s.paused.reason ? `: ${clip(s.paused.reason, 200)}` : ''}), ${s.paused.done.length} of ${s.paused.scenes.length} scenes drawn; what it saved is kept. Offer to carry it on: POST /api/storyboards/${m[1]}/look2d/resume with this chat's engine.` : '';
-    const text = [`The run "${a.title}" ${how}.`, left, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(f => `${f.scene} (${clip(f.error, 160)})`).join('; ')}.` : '',
+    const left = s.paused?.id === f.job ? `It ended with work left (${s.paused.why}${s.paused.reason ? `: ${clip(s.paused.reason, 200)}` : ''}), ${s.paused.done.length} of ${s.paused.scenes.length} scenes drawn; what it saved is kept. Offer to carry it on: POST /api/storyboards/${board}/look2d/resume with this chat's engine.` : '';
+    const text = [`The run "${f.title}" ${how}.`, left, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(x => `${x.scene} (${clip(x.error, 160)})`).join('; ')}.` : '',
       fate.length ? `${fate.join('; ')}.` : '', errors.length ? `Errors: ${errors.map(e => clip(e, 200)).join(' · ')}` : '',
       done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : ''].filter(Boolean).join(' ');
-    await updateChat(scope, chat, c => ({ ...c, updated: Date.now(), messages: [...c.messages, note(text)] })).catch(() => undefined);
+    const c = await updateChat(scope, chat, x => ({ ...x, updated: Date.now(), messages: [...x.messages, note(text)] })).catch(() => null);
+    await forget();
+    if (c?.auto) await wake(scope, chat).catch(e => updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Could not carry on by itself: ${(e as Error).message}`)] })).catch(() => undefined));
   };
   setTimeout(() => void tick(), 10_000);
 }
+
+/** The runs this process was following when it last stopped, followed on. */
+async function followOn() {
+  for (const scope of (await readdir(CHATS).catch(() => [] as string[])).filter(x => SCOPE.test(x))) {
+    for (const chat of (await readdir(path.join(CHATS, scope)).catch(() => [] as string[])).filter(x => CHAT_ID.test(x))) {
+      const runs = JSON.parse(await readFile(runsFile(scope, chat), 'utf8').catch(() => '[]')) as Followed[];
+      for (const f of runs) watch(scope, chat, f);
+    }
+  }
+}
+
+/**
+ * A chat set to run by itself carries on when a run it started ends: a new answer that reads the note of how it went
+ * and takes the next step of what the creator asked. At most MAX_WAKES answers after the creator's last message.
+ */
+const wake = (scope: string, chat: string) => serial(`wake ${scope}/${chat}`, async () => {
+  const c = await readChat(scope, chat);
+  if (!c.auto) return;
+  if (turnRunning(await liveTurn(scope, chat))) return void setTimeout(() => void wake(scope, chat).catch(() => undefined), 5000);
+  const since = c.messages.slice(c.messages.findLastIndex(m => m.role === 'user') + 1).filter(m => m.role === 'assistant').length;
+  if (since >= MAX_WAKES) {
+    await updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Carried on by itself ${since} times since your last message, so it waits for you now: say "go on" to carry on.`)] }));
+    return;
+  }
+  usable(c.engine);
+  await startTurn(scope, chat);
+});
 
 /** Two values alike whatever order their keys were written in. */
 const sorted = (v: unknown): unknown => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sorted(x)])) : v);
@@ -218,6 +280,7 @@ export function chatApi(): Plugin {
   return {
     name: 'cs-motion-chat',
     configureServer(server) {
+      void followOn();
       server.middlewares.use(async (req, res, next) => {
         const url = (req.url ?? '').split('?')[0];
         if (!url.startsWith('/api/chat/')) return next();
@@ -238,7 +301,7 @@ export function chatApi(): Plugin {
           if (scope !== LIBRARY_SCOPE && !existsSync(storyboardPath(scope))) throw fail(404, `No storyboard "${scope}".`);
           if (!m[2] && req.method === 'GET') return reply(res, 200, await listChats(scope));
           if (m[2] === 'send' && !m[3] && req.method === 'POST') {
-            const b = JSON.parse((await readBody(req)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; images?: unknown };
+            const b = JSON.parse((await readBody(req)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown };
             const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0;
             if (!text && !pictures) throw fail(400, 'Say something.');
             if (text.length > MAX_MESSAGE) throw fail(400, `Keep a message under ${MAX_MESSAGE} characters.`);
@@ -252,7 +315,7 @@ export function chatApi(): Plugin {
               chat = await updateChat(scope, b.chat, c => ({ ...c, updated: at, ...(engine && { engine }), messages: [...c.messages, { id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }) }] }));
             } else {
               const id = newId(), images = await savePictures(scope, id, b.images);
-              chat = { id, scope, title: text ? titleOf(text) : 'Pictures', at, updated: at, engine: engine ?? DEFAULT_ENGINE, messages: [{ id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }) }], approvals: [], changes: [], cost: 0 };
+              chat = { id, scope, title: text ? titleOf(text) : 'Pictures', at, updated: at, engine: engine ?? DEFAULT_ENGINE, messages: [{ id: newId(), role: 'user', at, text, ...(context && { context }), ...(images.length && { images }) }], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
               await writeChat(chat);
             }
             return reply(res, 200, { chat, turn: await startTurn(scope, chat.id) });
@@ -278,6 +341,20 @@ export function chatApi(): Plugin {
             if (!title) throw fail(400, 'Give it a title.');
             return reply(res, 200, await updateChat(scope, id, c => ({ ...c, title })));
           }
+          if (action === 'auto') {
+            const on = b.on === true;
+            return reply(res, 200, await updateChat(scope, id, c => ({ ...c, updated: Date.now(), auto: on, messages: [...c.messages, note(on ? 'The creator set this chat to run its requests without asking (deleting still waits for their OK), and to carry on by itself when a run it started ends.' : 'The creator set this chat to ask for their OK again before each request.')] })));
+          }
+          // A request of a chat set to run by itself, from its tool server as it answers: run now, and followed.
+          if (action === 'run') {
+            const chat = await readChat(scope, id), a = b.approval as ChatApproval | undefined;
+            if (!chat.auto) throw fail(409, 'This chat asks for the creator\'s OK.');
+            if (!a || typeof a.id !== 'string' || typeof a.title !== 'string' || !['POST', 'PUT', 'PATCH'].includes(a.method) || typeof a.path !== 'string' || !a.path.startsWith('/api/') || a.path.startsWith('/api/chat/')) throw fail(400, 'An approval is {id, title, method, path, body?}.');
+            if (alwaysAsks(a.method, a.path)) throw fail(409, 'Deleting waits for the creator\'s OK.');
+            const r = await runApproved(a);
+            if (r.ok) await followRun(scope, id, a, r.result);
+            return reply(res, 200, r);
+          }
           if (action === 'approve') {
             const chat = await readChat(scope, id), a = chat.approvals.find(x => x.id === b.approval);
             if (!a) throw fail(404, 'No such request: if its answer is still being written, wait for it.');
@@ -285,7 +362,7 @@ export function chatApi(): Plugin {
             if (b.ok !== true) return reply(res, 200, await updateChat(scope, id, c => ({ ...c, updated: Date.now(), approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: 'declined', decided: Date.now() } : x)), messages: [...c.messages, note(`The creator declined "${a.title}" (${a.method} ${a.path}).`)] })));
             await updateChat(scope, id, c => ({ ...c, approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: 'running', decided: Date.now() } : x)) }));
             const r = await runApproved(a);
-            if (r.ok) followRun(scope, id, a, r.result);
+            if (r.ok) await followRun(scope, id, a, r.result);
             return reply(res, 200, await updateChat(scope, id, c => ({
               ...c, updated: Date.now(), approvals: c.approvals.map(x => (x.id === a.id ? { ...x, status: r.ok ? 'done' : 'failed', result: r.result } : x)),
               messages: [...c.messages, note(`The creator approved "${a.title}" (${a.method} ${a.path}). The app answered ${r.result}`)],
