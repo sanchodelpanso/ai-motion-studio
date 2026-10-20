@@ -62,8 +62,10 @@ test('a pause lets the scene in hand finish, the record survives, and carrying o
   const drawn = (await store.readStoryboard(BOARD)).looks2d!.find(l => l.id === lookId)!;
   assert.ok(drawn.scenes[left[0]], 'the scene in hand was saved');
   assert.ok(!drawn.scenes[left[1]], 'nothing new was started');
-  const onDisk = JSON.parse(await readFile(path.join(data, 'renders', 'look2d-runs', `${BOARD}.state.json`), 'utf8'));
-  assert.equal(onDisk.status, 'ended');
+  // The record is written in the background, one write after another: the last one says it ended.
+  const onDisk = async () => JSON.parse(await readFile(path.join(data, 'renders', 'look2d-runs', `${BOARD}.state.json`), 'utf8')).status;
+  for (let k = 0; k < 300 && await onDisk() !== 'ended'; k++) await new Promise(r => setTimeout(r, 10));
+  assert.equal(await onDisk(), 'ended');
 
   const before = calls;
   const carried = await job.resumeLook2DJob(BOARD, undefined, slow);
