@@ -57,8 +57,11 @@ mkdirSync(binOut, { recursive: true });
 for (const p of CODE) cpSync(path.join(ROOT, p), path.join(studio, p), { recursive: true, filter: s => !skip(s) });
 for (const p of SEED) if (existsSync(path.join(ROOT, p))) cpSync(path.join(ROOT, p), path.join(seed, p), { recursive: true, filter: s => !skip(s) && seedOnly(s) });
 
-// Stage bundled CLI binaries (claude, codex, agy) so users do not need to install anything else
-const BINS = ['claude', 'codex', 'agy'];
+// Stage bundled CLI binaries (claude, codex, agy) so users do not need to install anything else. They are this machine's
+// own, so only for a build of its own platform: Apple Silicon ones in the Intel app do not start, where none leaves the
+// app to find what the user installed (tools/cli-binaries.ts).
+const BINS = NPM_OS === process.platform && arch === process.arch ? ['claude', 'codex', 'agy'] : [];
+if (!BINS.length) console.log(`Not staging claude, codex or agy: this machine's would not run on ${os} ${arch}.`);
 for (const b of BINS) {
   const local = path.join(ROOT, 'bin', b);
   const localExe = path.join(ROOT, 'bin', `${b}.exe`);
@@ -80,6 +83,10 @@ const runtime = {
   dependencies: { ...pkg.dependencies, ...Object.fromEntries(RUNTIME_DEV.map(n => [n, installed(n)])) },
 };
 writeFileSync(path.join(studio, 'package.json'), `${JSON.stringify(runtime, null, 2)}\n`);
+// electron-builder names the build, and the app versions its look library copy (electron/main.ts seedData), by
+// electron/app/package.json: the version npm version bumps here is carried over.
+const appPkgFile = path.join(ROOT, 'electron', 'app', 'package.json'), appPkg = JSON.parse(readFileSync(appPkgFile, 'utf8'));
+if (appPkg.version !== pkg.version) writeFileSync(appPkgFile, `${JSON.stringify({ ...appPkg, version: pkg.version }, null, 2)}\n`);
 
 // Platform packages (rolldown's, esbuild's) are optional dependencies picked by --os and --cpu.
 console.log(`Installing the studio's packages for ${NPM_OS}-${arch}…`);

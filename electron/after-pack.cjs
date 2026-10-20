@@ -1,5 +1,6 @@
 // electron-builder leaves node_modules out of extraResources whatever the filter says, so the studio's (installed
 // for the target by scripts/stage-app.mjs) is copied in here, after packing and before signing.
+const { execFileSync } = require('node:child_process');
 const { cpSync, existsSync, readdirSync, chmodSync } = require('node:fs');
 const path = require('node:path');
 const { Arch } = require('builder-util');
@@ -18,5 +19,16 @@ exports.default = async function afterPack(context) {
     for (const file of readdirSync(binDir)) {
       try { chmodSync(path.join(binDir, file), 0o755); } catch { /* ignore */ }
     }
+  }
+
+  // Without a Developer ID electron-builder signs nothing, and Electron's own signature no longer matches the renamed
+  // bundle: macOS calls a downloaded copy "damaged" and offers only the Trash. Signed ad hoc the bundle is whole, and
+  // opens from System Settings > Privacy & Security > Open Anyway. --deep signs Electron's frameworks and helpers; what
+  // Resources holds (claude, Python, Chromium) is sealed as it is, keeping the signatures it came with, claude's
+  // Keychain sign-in among them. electron-builder signs over this when it finds an identity.
+  if (context.electronPlatformName === 'darwin') {
+    const app = path.join(resources, '..', '..');
+    execFileSync('codesign', ['--force', '--deep', '--sign', '-', app], { stdio: 'inherit' });
+    execFileSync('codesign', ['--verify', '--deep', '--strict', app], { stdio: 'inherit' });
   }
 };
