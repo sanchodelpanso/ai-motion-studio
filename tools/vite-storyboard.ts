@@ -128,9 +128,11 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *                                                   · …/version: try an opening or closing rewrite as a version of its scene
  *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: a review note
  *   POST  /api/storyboards/<name>/specialists/misconceptions  {review}: the educator's word on each misconception, as findings
- *   POST  /api/storyboards/<name>/regenerate        {engine?, model?, effort?, extra?}: regenerate the plan from the
- *                                                   accepted notes (202; saved as a proposal) · …/regenerate/keep
- *                                                   {proposal, revision}: keep it as one revision · …/regenerate/discard {proposal}
+ *   POST  /api/storyboards/<name>/regenerate        RegenerateRun {engine?, model?, effort?, extra?, notes?}: regenerate the
+ *                                                   plan from the accepted notes and extra (notes: false, from extra alone:
+ *                                                   scenes or chapters split, merged, added, dropped or moved) (202; saved
+ *                                                   as a proposal) · …/regenerate/keep {proposal, revision}: keep it as one
+ *                                                   revision · …/regenerate/discard {proposal}
  *   GET   /api/storyboards/<name>/versions          whether versions of a stretch are being written, and how the last run ended
  *   POST  /api/storyboards/<name>/versions/write    VersionsRun {from, to, directions, title?, engine?, model?, effort?}:
  *                                                   write one version of the stretch per direction (202; the page polls)
@@ -698,8 +700,9 @@ export function storyboardApi(): Plugin {
               if (body.engine !== undefined && !engine) return reply(res, 400, { error: 'Regenerate on claude or codex.' });
               if ([body.model, body.effort, body.extra].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model, effort and extra are strings.' });
               if (typeof body.extra === 'string' && body.extra.length > MAX_EXTRA_CHARS) return reply(res, 400, { error: `Say what else to change in at most ${MAX_EXTRA_CHARS} characters.` });
+              if (body.notes !== undefined && typeof body.notes !== 'boolean') return reply(res, 400, { error: 'notes is true or false.' });
               storyboardPath(name);
-              await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }) });
+              await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }), ...(body.notes === false && { notes: false }) });
               return reply(res, 202, { started: true });
             }
             if (what === 'versions/write') {

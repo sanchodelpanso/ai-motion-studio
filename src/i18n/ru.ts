@@ -744,6 +744,7 @@ export const RU: Record<string, string> = {
   "Retry": "Повторить",
   "Returns suggested wording for this section. Review it, then save and generate its audio.": "Возвращает предложенную формулировку для раздела. Проверьте её, затем сохраните и сгенерируйте аудио.",
   "Reuse prompt": "Повторить запрос",
+  "Revised from your instructions": "Изменено по вашим указаниям",
   "Review": "Ревью",
   "Review 2D animatics with Codex": "Ревью 2D-аниматиков с Codex",
   "Review again": "Проверить снова",

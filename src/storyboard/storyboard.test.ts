@@ -216,6 +216,38 @@ test('a creator can request a whole-plan change without educator notes', async (
   assert.deepEqual(result.plan?.scenes.map(s => s.narration), current.scenes.map(s => s.narration));
 });
 
+test('a chapter split moves its kept scenes by id alone, and a dropped scene goes; a chapter that is gone is refused', async () => {
+  const { regeneratePrompt, readRegeneration } = await import('./regenerate.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const upgraded = upgradeStoryboard(arrays) as StoryboardDoc;
+  const current: StoryboardDoc = { ...upgraded, entities: [{ id: 'array', name: 'Array', means: 'An ordered collection' }], scenes: upgraded.scenes.map(s => ({ ...s, purpose: 'Explain this step.', establishes: ['Arrays keep items in order.'], link: 'Continue to the next step.', beats: [[0, 'Show the array.']] })) };
+  const prompt = regeneratePrompt({ prompt: current.title, minutes: 5 }, current, [], 'Split a chapter after its second scene.');
+  assert.doesNotMatch(prompt, /THE REVIEW NOTES TO APPLY/);
+  assert.match(prompt, /\{"id": "<scene id>", "chapter": "<chapter id>"\} for a scene you leave exactly as it is in another chapter/);
+
+  const k = current.chapters.findIndex(c => current.scenes.filter(s => s.chapter === c.id).length >= 3), first = current.chapters[k];
+  const ofFirst = current.scenes.filter(s => s.chapter === first.id);
+  const moved = new Set(ofFirst.slice(2).map(s => s.id)), dropped = current.scenes.at(-1)!.id;
+  const chapters = [...current.chapters.slice(0, k + 1), { id: 'second-half', name: 'Second half', title: 'The second half' }, ...current.chapters.slice(k + 1)];
+  const result = readRegeneration({
+    chapters, applied: [],
+    scenes: current.scenes.filter(s => s.id !== dropped).map(s => (moved.has(s.id) ? { id: s.id, chapter: 'second-half' } : { id: s.id })),
+  }, current, 0);
+  assert.deepEqual(result.errors, []);
+  const plan = result.plan!;
+  assert.deepEqual(plan.chapters.map(c => c.id).slice(k, k + 2), [first.id, 'second-half']);
+  assert.deepEqual(plan.scenes.filter(s => s.chapter === 'second-half').map(s => s.id), [...moved]);
+  assert.equal(plan.scenes.some(s => s.id === dropped), false);
+  // A moved scene is the scene as it was, in its new chapter.
+  const was = current.scenes.find(s => moved.has(s.id))!, now = plan.scenes.find(s => s.id === was.id)!;
+  assert.deepEqual({ ...now, chapter: was.chapter, start: was.start, end: was.end }, was);
+  assert.ok(result.changes.some(c => c.scene === was.id && c.field === 'chapter'));
+
+  // Chapters sent without the one a kept scene is in: the scene is not slipped into another.
+  const lost = readRegeneration({ chapters: current.chapters.filter(c => c.id !== first.id), applied: [], scenes: current.scenes.map(s => ({ id: s.id })) }, current, 0);
+  assert.match(lost.errors.join(' '), new RegExp(`Scene "${ofFirst[0].id}" is in chapter "${first.id}", which "chapters" does not have`));
+});
+
 test('the closing specialist rewrites only the last scene, and the last join is its, not the connections specialist\'s', async () => {
   const { readSpecialistReply, specialistPrompt } = await import('./specialists.ts');
   const { upgradeStoryboard } = await import('./upgrade.ts');

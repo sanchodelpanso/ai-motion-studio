@@ -4,7 +4,7 @@
 // id alone is taken from the plan as it is, so a scene no note touches cannot drift. Nothing on the board changes
 // until the creator has looked at the regenerated plan and kept it, as one revision.
 import { planChanges, retime, spokenSeconds } from './edit.ts';
-import { boardPrompt, lengthCeiling, lengthOf, normalizeBoard, sceneForPrompt, type BoardRequest } from './generate.ts';
+import { boardPrompt, lengthCeiling, lengthOf, normalizeBoard, sceneForPrompt, slug, type BoardRequest } from './generate.ts';
 import type { ReviewNote } from './specialists.ts';
 import { anchoredTimes, durationOf, timecode, type GuidanceStamp, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
@@ -63,17 +63,18 @@ export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, note
   return [
     boardPrompt(request),
     `THE PLAN AS IT IS (in your own form; scene ids and narration part ids are kept from it)\n${JSON.stringify(planForPrompt(doc))}`,
-    `THE REVIEW NOTES TO APPLY (the creator accepted each one)\n${notes.map((n, k) => [
+    notes.length ? `THE REVIEW NOTES TO APPLY (the creator accepted each one)\n${notes.map((n, k) => [
       `${k + 1}. [${n.kind} · ${n.severity}]${n.scenes.length ? ` scenes ${n.scenes.map(name).join(', ')}` : ' the whole plan'}`,
       `   Problem: ${n.problem}`,
       `   Fix: ${n.fix}`,
-    ].join('\n')).join('\n')}`,
+    ].join('\n')).join('\n')}` : '',
     extra?.trim() ? `INSTRUCTIONS FROM THE CREATOR\n${extra.trim()}` : '',
     `REVISE THE PLAN
 Apply the creator instructions and every accepted note above, and change nothing else. Creator instructions can be used without review notes; in that case return "applied": []. Reply with one JSON object, nothing else:
 {
   "scenes": [ every scene of the revised plan, in order:
     {"id": "<scene id>"} for a scene you leave exactly as it is,
+    {"id": "<scene id>", "chapter": "<chapter id>"} for a scene you leave exactly as it is in another chapter,
     a whole scene object in the planner's form for a scene you change (its id kept) or add (a new id) ],
   "applied": [{"note": 1, "done": true, "how": "what you changed for it, in one sentence"}, … one per note, in order],
   and, only where a note or creator instruction needs it changed, the whole new value of any of ${PLAN_FIELDS.map(f => `"${f}"`).join(', ')}
@@ -81,6 +82,8 @@ Apply the creator instructions and every accepted note above, and change nothing
 - A scene left out of "scenes" is dropped: drop, split or move a scene only where a note or creator instruction asks for it.
 - In a scene you change, keep the id of every narration part you keep or reword ({"id": "m3", "say": "…"}); a new sentence is a plain string. "says" in beats and type is a part id, or the index of a new item in the scene's narration list.
 - A new scene is written in full in the planner's form, with an id no scene has; give it a chapter from "chapters" and entities from "entities" (send either whole if you add to it).
+- A scene split in two: the first part keeps the scene's id, the second has a new one, and its narration goes between them, split where the idea turns. Two scenes merged into one keep the first one's id. Where a scene is dropped, split or merged, the scenes around it still join: the one before leads into what now follows, and nothing the rest of the plan relies on is lost.
+- Chapters: to add, split, merge, rename or reorder them, send "chapters" whole, in the order they play, and give every scene one of them (a scene that only moves is named by id and chapter). A chapter left with no scene is dropped. A new chapter opens on its own question or turn, not a summary of the last.
 - Every number and fact stays correct and agrees with the brief: work out any arithmetic you touch, and keep values the same where scenes show the same example.
 - When a note cannot be applied as written, apply its intent as far as the brief allows, or leave it and say why in "applied" with "done": false.${fits}`,
   ].filter(Boolean).join('\n\n');
@@ -115,28 +118,34 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
   if (!items.length) return { applied, changes: [], errors: [...errors, '"scenes" lists every scene of the revised plan.'] };
 
   // Which scenes are kept as they are, changed or new; the whole plan in the planner's form for the planner's check.
-  const kept = new Set<string>(), seen = new Set<string>();
+  // A kept scene may name the chapter it moves to, and nothing else.
+  const kept = new Map<string, string>(), seen = new Set<string>();
   const scenes = items.map((item, i) => {
-    const id = text(item?.id), alone = !!item && typeof item === 'object' && Object.keys(item).every(k => k === 'id');
+    const id = text(item?.id), alone = !!item && typeof item === 'object' && Object.keys(item).every(k => k === 'id' || k === 'chapter');
     if (id && seen.has(id)) errors.push(`Scene "${id}" is listed twice.`);
     if (id) seen.add(id);
     if (alone) {
       const was = current.get(id);
       if (!was) { errors.push(`Scene ${i + 1} is named only by "${id}", which is not a scene of the plan: write it out in full.`); return item; }
-      kept.add(id);
-      return sceneForPrompt(was);
+      const chapter = slug(text(item.chapter)) || was.chapter;
+      kept.set(id, chapter);
+      return { ...sceneForPrompt(was), chapter };
     }
     return item;
   });
   const board = { ...planForPrompt(doc), ...Object.fromEntries(PLAN_FIELDS.flatMap(f => r[f] === undefined ? [] : [[f, r[f]]])), scenes };
   const { doc: made, errors: wrong } = normalizeBoard(board, doc.id, undefined, undefined, doc.scenes);
   if (!made) return { applied, changes: [], errors: [...errors, ...wrong] };
+  // The planner's check puts a scene of a chapter it does not know in the last one: a kept scene is never moved so.
+  for (const s of made.scenes) {
+    if (kept.has(s.id) && s.chapter !== kept.get(s.id)) errors.push(`Scene "${s.id}" is in chapter "${kept.get(s.id)}", which "chapters" does not have: name its chapter ({"id": "${s.id}", "chapter": "<chapter id>"}).`);
+  }
   if (errors.length) return { applied, changes: [], errors };
 
   const laid = made.scenes.map((s): StoryScene => {
     const was = current.get(s.id);
     if (!was) return s;
-    if (kept.has(s.id)) return { ...was, start: s.start, end: s.start + durationOf(was) };
+    if (kept.has(s.id)) return { ...was, chapter: s.chapter, start: s.start, end: s.start + durationOf(was) };
     // A changed scene keeps the time it had beyond its words, and the frame it was pictured by.
     const extra = Math.max(0, durationOf(was) - spokenSeconds(was.narration));
     const d = round(Math.min(120, Math.max(4, spokenSeconds(s.narration) + extra)));

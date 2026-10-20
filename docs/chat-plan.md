@@ -44,6 +44,18 @@ things, get it done. Built on 17 October 2026.
 | `api` POST to a route ending in `/cancel`, `/stop` or `/pause` | at once | stopping a run: it spends nothing |
 | `api` POST/PUT/PATCH/DELETE | **waits for the creator's OK** | anything else: runs that spend (drawing, connecting, voice, asset search, regeneration, export) and deletes. The request must be a route the docs name. Approving it runs it in the API process, and what came back is noted in the chat |
 
+**Scenes and chapters** (splitting, merging, adding, dropping or moving scenes; adding, splitting, merging, renaming or
+reordering chapters) are the planner's work, not `edit_scene`'s. The chat writes the planner a brief and asks for
+`POST …/regenerate {extra: <the brief>, notes: false}`. `notes: false` leaves the review notes the creator accepted
+out of it. The planner, the model that wrote the plan with its own instructions, replies with every scene in order:
+`{id}` for a scene kept word for word, `{id, chapter}` for one kept but moved to another chapter, and a whole scene
+for one it splits, merges, changes or adds. It sends `chapters` whole when they change
+(`src/storyboard/regenerate.ts`). The reply waits as a proposal, and the plan changes only when it is kept
+(`…/regenerate/keep`), as one revision. The chat follows the run (`runs.json`, kind `plan`). When the proposal is
+ready, a note tells the chat what it adds, drops and changes, how long it runs, and how to keep it; a chat that runs
+by itself is woken to keep it if it does what was asked. The creator can also keep or discard it in the Plan tab,
+under *Regenerate the plan*.
+
 Every small change is listed under its answer with **Take back**. Each request waiting for an OK is a card with
 **Approve** and **Decline**.
 
@@ -71,7 +83,9 @@ the creator's last message.
 
 ## Tested
 
-- `tests/chat.test.ts` (10 tests) covers:
+- `src/storyboard/storyboard.test.ts`: a chapter split by the planner, with kept scenes moved by id, a dropped scene, and
+  a reply whose `chapters` leaves a kept scene without its chapter (refused).
+- `tests/chat.test.ts` covers:
   - parsing references, one asset's among them;
   - checking a route against the docs, and the request shapes that come with them;
   - copying assets, with files and credits;
@@ -100,4 +114,6 @@ the creator's last message.
   `attachment` tool gives their words (text and code, PDF, Word, PowerPoint, Excel, RTF), a clip's frames, or what
   they are. Speech in a sound or clip is not transcribed, a file larger than 25 MB is refused (it is sent as base64
   in the message's JSON), and an attached deck or document cannot yet become a storyboard's source.
+- A kept change of the plan's shape cannot be taken back from the chat: the revision log has the plan as it was, but
+  nothing puts it back whole yet.
 - Sketches are single stills. A sketch can be redrawn (`replace`), but a moving sketch is not made yet.

@@ -36,7 +36,8 @@ import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './scene-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
-import { mergeStoryboard } from '../src/storyboard/types.ts';
+import { mergeStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
+import type { Regeneration, RegenerationStatus } from '../src/storyboard/regenerate.ts';
 import type { Look2DPaused } from '../src/storyboard/api.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
@@ -172,8 +173,11 @@ function serial<T>(key: string, f: () => Promise<T>): Promise<T> {
   return run;
 }
 
-/** A 2D run an approved request started, followed to its end: kept in the chat's runs.json, so a restarted API follows it on. */
-interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number }
+/**
+ * A 2D run an approved request started, or a revision of the plan it asked the planner for (kind "plan"), followed
+ * to its end: kept in the chat's runs.json, so a restarted API follows it on.
+ */
+interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number; kind?: 'plan' }
 
 const changeRuns = (scope: string, chat: string, change: (runs: Followed[]) => Followed[]) => serial(`runs ${scope}/${chat}`, async () => {
   const file = runsFile(scope, chat), next = change(JSON.parse(await readFile(file, 'utf8').catch(() => '[]')) as Followed[]);
@@ -184,10 +188,18 @@ const changeRuns = (scope: string, chat: string, change: (runs: Followed[]) => F
 
 /**
  * An approved request that started a 2D run (POST …/look2d) is followed until the run ends, then the chat gets a
- * note of how it went: scenes drawn or failed, what became of each comment it was for, and what it cost. The
- * creator need not ask "is it done?". A chat set to run by itself then carries on with a new answer.
+ * note of how it went: scenes drawn or failed, what became of each comment it was for, and what it cost. One that
+ * asked the planner to revise the plan (POST …/regenerate) is followed until its proposal is ready, and the note
+ * says what it changes and how to keep it. The creator need not ask "is it done?". A chat set to run by itself then
+ * carries on with a new answer.
  */
 async function followRun(scope: string, chat: string, a: ChatApproval, answered: string) {
+  const plan = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/regenerate$/.exec(a.path.split('?')[0]);
+  if (plan) {
+    const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(plan[1]), job: `plan-${a.id}`, notes: [], started: Date.now(), kind: 'plan' };
+    await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== f.job), f]);
+    return watch(scope, chat, f);
+  }
   const m = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/look2d(?:\/resume)?$/.exec(a.path.split('?')[0]);
   if (!m) return;
   // The answer is cut short; the job's id opens it.
@@ -206,6 +218,25 @@ function watch(scope: string, chat: string, f: Followed) {
   watching.add(key);
   const board = encodeURIComponent(f.board), status = `http://127.0.0.1:${API_PORT}/api/storyboards/${board}/look2d/status`;
   const forget = () => { watching.delete(key); return changeRuns(scope, chat, runs => runs.filter(r => r.job !== f.job)).catch(() => undefined); };
+  // The note goes into the chat, and a chat set to run by itself carries on with a new answer.
+  const tell = async (text: string) => {
+    const c = await updateChat(scope, chat, x => ({ ...x, updated: Date.now(), messages: [...x.messages, note(text)] })).catch(() => null);
+    await forget();
+    if (c?.auto) await wake(scope, chat).catch(e => updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Could not carry on by itself: ${(e as Error).message}`)] })).catch(() => undefined));
+  };
+  if (f.kind === 'plan') {
+    const planTick = async (): Promise<void> => {
+      if (Date.now() - f.started > 2 * 3600_000) return void await forget();
+      const s = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${board}/specialists`).then(r => r.json() as Promise<RegenerationStatus>).catch(() => null);
+      if (!s || s.regenerating) { setTimeout(() => void planTick(), 10_000); return; }
+      if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void planTick(), 5000); return; }
+      const made = s.regenerations?.find(r => r.at >= f.started), failed = s.regenerateFailed && s.regenerateFailed.at >= f.started ? s.regenerateFailed : null;
+      const doc = made ? await readStoryboard(f.board).catch(() => null) : null;
+      await tell(made && doc ? planNote(f, doc, made) : failed ? `The plan revision "${f.title}" failed: ${clip(failed.error, 400)}` : `The plan revision "${f.title}" ended without a proposal (it may have been stopped by a restart).`);
+    };
+    setTimeout(() => void planTick(), 10_000);
+    return;
+  }
   const tick = async (): Promise<void> => {
     if (Date.now() - f.started > 6 * 3600_000) return void await forget();
     const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
@@ -225,11 +256,28 @@ function watch(scope: string, chat: string, f: Followed) {
     const text = [`The run "${f.title}" ${how}.`, left, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(x => `${x.scene} (${clip(x.error, 160)})`).join('; ')}.` : '',
       fate.length ? `${fate.join('; ')}.` : '', errors.length ? `Errors: ${errors.map(e => clip(e, 200)).join(' · ')}` : '',
       done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : ''].filter(Boolean).join(' ');
-    const c = await updateChat(scope, chat, x => ({ ...x, updated: Date.now(), messages: [...x.messages, note(text)] })).catch(() => null);
-    await forget();
-    if (c?.auto) await wake(scope, chat).catch(e => updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Could not carry on by itself: ${(e as Error).message}`)] })).catch(() => undefined));
+    await tell(text);
   };
   setTimeout(() => void tick(), 10_000);
+}
+
+/** A plan revision the planner proposed, as the chat is told of it: what it changes, and how to keep it. */
+function planNote(f: Followed, doc: StoryboardDoc, r: Regeneration): string {
+  const at = (id: string) => { const now = doc.scenes.findIndex(s => s.id === id), then = r.plan.scenes.findIndex(s => s.id === id); return `"${id}" (${now >= 0 ? `SC ${now + 1}` : `new SC ${then + 1}`})`; };
+  const scenes = [...new Set(r.changes.filter(c => c.scene !== '$board').map(c => c.scene))];
+  const added = scenes.filter(id => !doc.scenes.some(s => s.id === id)), dropped = scenes.filter(id => !r.plan.scenes.some(s => s.id === id));
+  const changed = scenes.filter(id => !added.includes(id) && !dropped.includes(id));
+  const chapters = r.changes.some(c => c.scene === '$board' && c.field === 'chapters') ? `Its chapters: ${r.plan.chapters.map(c => `"${c.id}" ${c.title} (${r.plan.scenes.filter(s => s.chapter === c.id).length} scenes)`).join(', ')}.` : '';
+  const length = (t: number) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
+  const board = encodeURIComponent(f.board), revision = doc.review?.revision ?? 0;
+  return [
+    `The planner's proposal for "${f.title}" is ready (proposal ${r.id}, made on revision ${r.revision}).`,
+    added.length ? `It adds ${added.map(at).join(', ')}.` : '', dropped.length ? `It drops ${dropped.map(at).join(', ')}.` : '',
+    changed.length ? `It changes ${changed.map(at).join(', ')}.` : '', chapters,
+    `It runs ${length(r.plan.duration)} (now ${length(doc.duration)})${r.cost ? `, and cost $${r.cost.toFixed(2)}` : ''}.`,
+    r.revision !== revision ? `The plan has moved on to revision ${revision} since, so it cannot be kept: ask for it again.`
+      : `Nothing has changed yet. Read it whole with api GET /api/storyboards/${board}/specialists (regenerations[0]) and tell the creator what it does. Keeping it is POST /api/storyboards/${board}/regenerate/keep {"proposal": "${r.id}", "revision": ${revision}}; the creator can also keep or discard it in the Plan tab, under Regenerate the plan.`,
+  ].filter(Boolean).join(' ');
 }
 
 /** The runs this process was following when it last stopped, followed on. */

@@ -234,7 +234,7 @@ function RegenerationView({ doc, r, busy, onKeep, onDiscard }: { doc: Storyboard
   return (
     <div className={`proposal${r.kept || r.discarded ? ' settled' : ''}`}>
       <div className="field-label">
-        <span className="proposal-where">{tr('Regenerated from')} {r.notes.length} {tr('note')}{r.notes.length === 1 ? '' : 's'} · {when(r.at)} · {r.guidance.engine} {r.guidance.model}{andSpend(r.cost)}</span>
+        <span className="proposal-where">{r.notes.length ? <>{tr('Regenerated from')} {r.notes.length} {tr('note')}{r.notes.length === 1 ? '' : 's'}</> : tr('Revised from your instructions')} · {when(r.at)} · {r.guidance.engine} {r.guidance.model}{andSpend(r.cost)}</span>
         {state && <span>{state}</span>}
       </div>
       <ul className="checks">{r.notes.map((n, k) => (

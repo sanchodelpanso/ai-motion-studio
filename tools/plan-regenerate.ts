@@ -66,7 +66,11 @@ async function readyNotes(board: string): Promise<SentNote[]> {
     notes.map(n => ({ review: review.id, note: n.id, kind: n.kind, severity: n.severity, scenes: n.scenes, problem: n.problem, fix: n.fix })));
 }
 
-export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
+/**
+ * notes: false sends the creator's instructions alone, the accepted review notes left for a later regeneration: a
+ * change of the plan's shape asked for in the chat (scenes or chapters split, merged, added, dropped or moved).
+ */
+export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string; notes?: boolean }
 
 /** The engine it runs on: the one asked for, else the one that planned the board, as it planned it. */
 function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine; model: string; effort: string } {
@@ -85,12 +89,12 @@ function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine
  */
 export async function startRegeneration(board: string, run: RegenerateRun = {}): Promise<void> {
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
-  const notes = await readyNotes(board);
-  if (!notes.length && !run.extra?.trim()) throw fail(400, 'Describe a change or accept at least one review note first.');
+  const notes = run.notes === false ? [] : await readyNotes(board);
+  if (!notes.length && !run.extra?.trim()) throw fail(400, run.notes === false ? 'Describe the change.' : 'Describe a change or accept at least one review note first.');
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
   running.add(board);
   failed.delete(board);
-  hold(during(board, 'Regenerating the plan from review notes', async () => {
+  hold(during(board, notes.length ? 'Regenerating the plan from review notes' : 'Revising the plan from the creator\'s instructions', async () => {
     const doc = await readStoryboard(board);
     const { system, hash, cards, prompt } = await loadGuidance();
     const { engine, model, effort } = engineFor(doc, run);

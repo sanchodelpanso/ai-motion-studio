@@ -56,7 +56,7 @@ test('references: storyboards, scenes, assets, stretches of the timeline, machin
 
 test('a request put to the creator must be a route the app documents', async () => {
   const routes = routePatterns(await routeDocs()), has = (p: string) => routes.some(r => r.test(p));
-  for (const p of ['/api/storyboards/b/look2d', '/api/storyboards/b/look2d/delete', '/api/storyboards/b/assets/change', '/api/storyboards/b/assets/copy', '/api/storyboards/b/thumbnails/delete', '/api/animatics/start', '/api/library/machines/m/revise']) assert.ok(has(p), p);
+  for (const p of ['/api/storyboards/b/look2d', '/api/storyboards/b/look2d/delete', '/api/storyboards/b/assets/change', '/api/storyboards/b/assets/copy', '/api/storyboards/b/thumbnails/delete', '/api/animatics/start', '/api/library/machines/m/revise', '/api/storyboards/b/regenerate', '/api/storyboards/b/regenerate/keep']) assert.ok(has(p), p);
   for (const p of ['/api/board/b/looks/x', '/api/storyboards/b/look2d/redraw-everything', '/api/nothing']) assert.ok(!has(p), p);
 });
 
@@ -67,6 +67,10 @@ test('the routes a request names come with the request\'s shape, as the code def
   assert.match(def, /^\/\/ src\/storyboard\/api\.ts\nexport interface StillsRequest \{/);
   assert.match(def, /model: ImageModelId;[\s\S]*stale\?: boolean;[\s\S]*\n\}$/);
   assert.deepEqual(await typeDefs(['NoSuchRequest']), []);
+  // A change of the plan's shape: the planner's run, with notes: false for the creator's instructions alone.
+  const plan = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/regenerate'));
+  assert.ok(requestTypes(plan).includes('RegenerateRun'));
+  assert.match((await typeDefs(['RegenerateRun']))[0], /extra\?: string; notes\?: boolean/);
 });
 
 test('assets are copied with their files and credits, onto the scenes of the other storyboard', async () => {
