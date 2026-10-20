@@ -3,7 +3,7 @@
 // one the app has.
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 
 /** The route lines of each tools/vite-*.ts header, with the lines that continue them. */
 export async function routeDocs(): Promise<{ file: string; lines: string[] }[]> {

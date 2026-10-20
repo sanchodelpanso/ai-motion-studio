@@ -18,7 +18,7 @@ import type { Plugin } from 'vite';
 import { MAX_NOTE, MAX_REQUEST, RUN_CAP, type MachineRequest, type MachineRun, type MachineSummary } from '../src/machine/run.ts';
 import type { Machine, MachineVersion } from '../src/machine/types.ts';
 import { MACHINES, RUNS, machineFile, readMachine, runFile, writeMachine } from './machine/run.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
 const reply = (res: ServerResponse, status: number, body: unknown) => {

@@ -12,7 +12,7 @@ import path from 'node:path';
 import type { LibraryLook } from '../../src/looks/library.ts';
 import { API_LOG } from '../api-process.ts';
 import { probeLimits } from '../claude-cli.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 
 const args = process.argv.slice(2), opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const BUDGET = Number(opt('budget') ?? Infinity), WEEK_CAP = Number(opt('week-cap') ?? 100) / 100, pass = ['model', 'effort'].flatMap(k => (opt(k) ? [`--${k}`, opt(k)!] : []));

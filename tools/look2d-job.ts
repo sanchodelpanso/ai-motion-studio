@@ -37,7 +37,7 @@ import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure, isLimit, limitResets } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './image-store.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { webglBusy } from './webgl-job.ts';
 import { renamed } from './sg/format.ts';

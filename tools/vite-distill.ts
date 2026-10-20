@@ -8,7 +8,7 @@ import { extractCode, styleUseWarnings, type Transition } from '../src/storyboar
 import type { DistillProbe, DistillRun, DistillStatus, EvalCompare } from '../src/storyboard/distill.ts';
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { API_LOG } from './api-process.ts';
-import { DATA_ROOT, ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './paths.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
 const DISTILL = path.join(DATA_ROOT, 'renders', 'distill');

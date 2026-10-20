@@ -20,7 +20,7 @@ import { hold } from './busy.ts';
 import { agyAvailable, agyDraw } from './agy-image.ts';
 import { geminiDraw, geminiKey } from './gemini-image.ts';
 import { readLibraryLook } from './look-library-store.ts';
-import { DATA_ROOT, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 export const STILLS_DIR = path.join(DATA_ROOT, 'renders', 'stills');

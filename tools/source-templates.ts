@@ -6,7 +6,7 @@
 import { readFile, stat, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { familyOf, type StoryboardDoc } from '../src/storyboard/types.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 const TEMPLATES = path.join(ROOT, 'tools', 'blender', 'templates');
 export const LAYER_TEMPLATES = ['surface.py', 'form.py', 'motion.py', 'lib.py', 'world.py'] as const;

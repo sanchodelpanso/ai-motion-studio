@@ -34,7 +34,7 @@ import { refOptions } from './chat/index.ts';
 import { CHATS, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, runsFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
 import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { mergeStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { Regeneration, RegenerationStatus } from '../src/storyboard/regenerate.ts';

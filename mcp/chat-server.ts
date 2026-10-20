@@ -26,7 +26,7 @@ import { addEffect, chatDir, filesDir, imagesDir, newId, readChat } from '../too
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
-import { DATA_ROOT } from '../tools/scene-store.ts';
+import { DATA_ROOT } from '../tools/paths.ts';
 import { closeFrames, renderStill, shrinkPictures } from '../tools/sg/frames.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');

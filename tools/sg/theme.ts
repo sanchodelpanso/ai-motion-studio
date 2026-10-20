@@ -15,7 +15,7 @@ import { animaticSource } from '../../src/storyboard/animatic.ts';
 import { API_LOG } from '../api-process.ts';
 import { NodeClaudeClient, probeLimits } from '../claude-cli.ts';
 import { enableDetachedMonitor } from '../dev-monitor.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { changed, closeFrames, renderOriginal, renderRewrite, sheet } from './frames.ts';
 
 const args = process.argv.slice(2), opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };

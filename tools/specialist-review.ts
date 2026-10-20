@@ -21,7 +21,7 @@ import { hold } from './busy.ts';
 import { earlierVideos, loadSpecialistGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { append, changeFindings, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { addVersions } from '../src/storyboard/versions.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';

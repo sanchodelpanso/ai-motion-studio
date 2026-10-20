@@ -9,7 +9,7 @@ import { sketchCode } from '../tools/chat/index.ts';
 import { readStoryboard } from '../tools/storyboard-store.ts';
 import { codeSamples } from '../tools/training-export.ts';
 import { codeHash, OUTCOMES_FILE, TRAINING_DIR, type TrainingOutcome, type TrainingRecord } from '../tools/training-log.ts';
-import { DATA_ROOT } from '../tools/scene-store.ts';
+import { DATA_ROOT } from '../tools/paths.ts';
 
 const lines = async (file: string) => (await readFile(file, 'utf8').catch(() => '')).split('\n').slice(0, -1).flatMap(l => { try { return [JSON.parse(l)]; } catch { return []; } });
 const records: TrainingRecord[] = [];

@@ -23,7 +23,7 @@ import { graphLooks } from './sg/produce.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import type { Entity, Material, Prefab, Theme } from '../src/sg/types.ts';
-import { DATA_ROOT, ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './paths.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 
 const SG = path.join(ROOT, 'library', 'sg', 'looks'), RENDERS = path.join(ROOT, 'renders', 'sg'), JOBS = path.join(DATA_ROOT, 'renders', 'sg-jobs');

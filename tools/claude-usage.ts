@@ -2,7 +2,7 @@
 // questions (which hour, which weekday, which job) can be answered by summing the file.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 
 export interface UsageEntry {
   ts: number; hour: number; dow: number; account: string; /** Which CLI; rows from before this field are Claude. */ engine?: string; model: string; effort: string; job: string;

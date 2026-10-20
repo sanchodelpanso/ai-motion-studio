@@ -7,7 +7,7 @@ import type { SoundProvider } from '../src/sound/api.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 import { apiKey } from './api-keys.ts';
 import { elevenDetail } from './voice-eleven.ts';
-import { RENDERS_DIR, ROOT } from './scene-store.ts';
+import { RENDERS_DIR, ROOT } from './paths.ts';
 
 export const MUSIC_MODEL = 'Stable Audio 3 Medium';
 export const EFFECTS_MODEL = 'Stable Audio 3 Small SFX';

@@ -16,7 +16,7 @@ import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
 import { readLibraryLooks } from '../look-library-store.ts';
 import { describeLookRef } from '../look-refs.ts';
-import { DATA_ROOT } from '../scene-store.ts';
+import { DATA_ROOT } from '../paths.ts';
 import { CHATS } from './store.ts';
 import { STORYBOARDS_DIR, listStoryboards, readStoryboard } from '../storyboard-store.ts';
 

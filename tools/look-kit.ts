@@ -7,7 +7,7 @@ import path from 'node:path';
 import { BOARD_NAME, LOOK_ID, type LookKitInfo, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 export const LOOKS_DIR = path.join(DATA_ROOT, 'blender', 'looks');
 

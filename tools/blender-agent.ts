@@ -13,7 +13,7 @@ import type { MeshFile } from '../src/mesh/mesh-file.ts';
 import { BLENDER_MCP, LIVE_BLENDER_MCP, agentRunner, type McpServerSpec } from './cli-agent.ts';
 import { imageType, listMeshes } from './mesh-store.ts';
 import { runToolAgent, type AgentEvent } from './mcp-agent.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 export type BuildEngine = import('../src/agents/engines.ts').EngineId;
 

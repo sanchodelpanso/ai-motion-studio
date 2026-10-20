@@ -2,7 +2,7 @@
 // servers that start it (tools/vite-api.ts), which import nothing else of it.
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 /**
  * A port of this checkout's own, worked out from where its data is: two checkouts each get their own API process,

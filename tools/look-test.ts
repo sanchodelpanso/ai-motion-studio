@@ -23,7 +23,7 @@ import { reviewLook } from './look-review.ts';
 import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
 import { exportKit, lookFile } from './look-kit.ts';
-import { RENDERS_DIR, SCENES_DIR } from './scene-store.ts';
+import { RENDERS_DIR, SCENES_DIR } from './paths.ts';
 import { EXT, readRef } from './image-store.ts';
 
 export { LOOKS_DIR, exportKit, kitFile, lookFile, lookKit } from './look-kit.ts';

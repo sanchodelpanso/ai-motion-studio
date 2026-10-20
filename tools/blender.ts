@@ -9,7 +9,7 @@ import { execFile, spawn, type ChildProcessWithoutNullStreams } from 'node:child
 import { existsSync, readFileSync } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 export const BRIDGE = path.join(ROOT, 'tools', 'blender', 'bridge.py');
 

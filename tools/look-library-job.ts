@@ -29,7 +29,7 @@ import { readRef } from './image-store.ts';
 import { hold } from './busy.ts';
 import { deckLookRefs } from './slide-pictures.ts';
 import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
-import { DATA_ROOT, RENDERS_DIR, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, RENDERS_DIR, SCENES_DIR } from './paths.ts';
 import { copyFile, mkdir } from 'node:fs/promises';
 
 /** Replies sent back with what failed before an application is given up on. */

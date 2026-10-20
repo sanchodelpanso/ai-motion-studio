@@ -23,7 +23,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { imageSize } from './image-store.ts';
 import { explainFailure } from './limits.ts';
-import { DATA_ROOT, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });

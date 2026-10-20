@@ -8,7 +8,7 @@ import path from 'node:path';
 import type { PresentationAttachment } from '../src/storyboard/types.ts';
 import { readSource } from './board-sources.ts';
 import { imageType } from './mesh-store.ts';
-import { SCENES_DIR } from './scene-store.ts';
+import { SCENES_DIR } from './paths.ts';
 
 /** As many as one request carries comfortably. */
 export const MAX_SLIDE_PICTURES = 16;

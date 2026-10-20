@@ -4,7 +4,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import path from 'node:path';
 import type { ModelRun, ModelRunSummary } from '../src/agents/telemetry.ts';
 import { TRACE_DIR } from './agent-trace.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 export const MODEL_HISTORY_DIR = path.join(DATA_ROOT, 'renders', 'model-runs');
 const KEEP = 100;

@@ -4,7 +4,7 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin, ViteDevServer } from 'vite';
 import { serveFile } from './serve-file.ts';
-import { DATA_ROOT, ROOT, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, ROOT, SCENES_DIR } from './paths.ts';
 
 export const APP_ID = 'cs-motion-studio';
 

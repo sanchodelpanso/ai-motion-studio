@@ -7,7 +7,7 @@ import path from 'node:path';
 import { PLANNING_VERSION, planningSystem, slug, type PlanningGuidance } from '../src/storyboard/generate.ts';
 import { SPECIALIST_SKILL, SPECIALIST_VERSION, specialistSystem, type SpecialistKind } from '../src/storyboard/specialists.ts';
 import { MAX_BRIEF_CHARS, briefErrors, type AudienceProfile, type ExplanationBrief } from '../src/storyboard/types.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
 
 export const LEARNING_DIR = path.join(DATA_ROOT, 'library', 'learning');

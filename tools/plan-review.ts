@@ -5,7 +5,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { applyPreparation, preparePrompt, readPreparation, type Preparation } from '../src/storyboard/prepare.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';

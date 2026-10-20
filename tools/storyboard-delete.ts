@@ -7,7 +7,7 @@ import path from 'node:path';
 import { shotName } from '../src/storyboard/types.ts';
 import { TAKES_DIR, sequenceDir, shotDir } from './blender-shot-store.ts';
 import { LOOKS_DIR, LOOK_RENDERS_DIR } from './look-test.ts';
-import { RENDERS_DIR, DATA_ROOT } from './scene-store.ts';
+import { RENDERS_DIR, DATA_ROOT } from './paths.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 import { revisionsPath } from './plan-review.ts';
 import { boardVoiceDir } from './voice.ts';

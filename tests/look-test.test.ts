@@ -16,7 +16,7 @@ import { checkStoryboard, defaultMoments, durationOf, parseDecided, sameMoments,
 import { SHOT_ENV } from '../tools/blender-shot-store.ts';
 import { LOOKS_DIR, LOOK_RENDERS_DIR, lookFile, lookSetup, lookStillsDir } from '../tools/look-test.ts';
 import { startVariantsJob, variantsJobStatus } from '../tools/look-variants-job.ts';
-import { ROOT, SCENES_DIR } from '../tools/scene-store.ts';
+import { ROOT, SCENES_DIR } from '../tools/paths.ts';
 import { shotJobStatus, startLookBatch, startLookJob } from '../tools/shot-job.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from '../tools/storyboard-store.ts';
 

@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { imageType } from './mesh-store.ts';
-import { SCENES_DIR } from './scene-store.ts';
+import { SCENES_DIR } from './paths.ts';
 
 export const EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 

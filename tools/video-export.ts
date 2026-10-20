@@ -15,7 +15,7 @@ import { subtitleCues, toSrt, type Cue } from '../src/voice/subtitles.ts';
 import { analyseBoard } from './audio-analysis.ts';
 import { currentProgram } from './cut-program.ts';
 import { mixProgram } from './mixdown.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { boardSoundDir } from './sound.ts';
 import { boardVoiceDir } from './voice.ts';

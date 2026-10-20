@@ -10,7 +10,7 @@ import type { ChatClient, ChatMessage } from '../../src/agents/ollama.ts';
 import type { Kit, Material, Prefab, SceneDoc, Theme } from '../../src/sg/types.ts';
 import type { GraphLook } from '../../src/storyboard/types.ts';
 import { subjectSection } from '../../src/storyboard/animatic.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { card, compact, formatGuide, lean, patched, problemsIn, REPLY_GUIDE, take, withAdditions } from './format.ts';
 
 const SG = path.join(ROOT, 'library', 'sg');

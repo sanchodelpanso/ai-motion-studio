@@ -25,7 +25,7 @@ import type { Machine, MachineProposal, MachineVersion, Part, TruthTest } from '
 import { boundsOf, evaluate, type V3 } from '../../src/sg/evaluate.ts';
 import { runModel, stateAt } from '../../src/sg/model.ts';
 import type { Drive, Kit, PrefabModel, SceneDoc, Theme } from '../../src/sg/types.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { applyPatch, blocksOf, buildPrompt, exampleMachine, inventPrompt, lookPrompt, MACHINE_GUIDE, repairPrompt, revisePrompt, scenesContext, truthOnlyPrompt, truthRepairPrompt } from './prompts.ts';
 
 // Where machines and their runs are kept (tests point these elsewhere).

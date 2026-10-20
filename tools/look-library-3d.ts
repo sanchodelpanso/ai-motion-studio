@@ -16,7 +16,7 @@ import { encodePreview, renderBlend, renderSetup } from './blender-shot-render.t
 import { cutSession, srcHasWorld, srcShots, type ShotSetup } from './blender-shot-store.ts';
 import { BlenderSession } from './blender.ts';
 import { showcaseFile, showcaseRenders, showcaseSource, versionOf } from './look-library-store.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 /** Told to a session that takes over applications a session cut off part way had started. */
 const CUT = 'A session building this was cut off before it finished (its run was stopped, or the process running it): its file is as far as it got. Read it, finish it, and check it through the camera.';

@@ -2,7 +2,7 @@
 // render page, the chat's tools): one already running, or one started in this process.
 import path from 'node:path';
 import type { ViteDevServer } from 'vite';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 import { APP_ID } from './vite-studio.ts';
 
 const CANDIDATE_URLS = [process.env.CS_MOTION_URL, 'http://127.0.0.1:5173', 'http://localhost:5173', 'http://127.0.0.1:5199'].filter(Boolean) as string[];

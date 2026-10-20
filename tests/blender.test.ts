@@ -13,7 +13,7 @@ import { LIVE_SYSTEM } from '../tools/blender-agent.ts';
 import { BLENDER_MCP, LIVE_BLENDER_MCP } from '../tools/cli-agent.ts';
 import { listMeshes } from '../tools/mesh-store.ts';
 import { MODELS_DIR } from '../tools/mesh-store.ts';
-import { ROOT } from '../tools/scene-store.ts';
+import { ROOT } from '../tools/paths.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-blender.mjs', import.meta.url));
 let log = '';

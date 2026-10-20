@@ -7,7 +7,7 @@ import http, { type IncomingMessage, type OutgoingHttpHeaders, type ServerRespon
 import path from 'node:path';
 import type { Logger, Plugin } from 'vite';
 import { API_HEALTH, API_LOG, API_PORT, apiRoute, type ApiHealth } from './api-process.ts';
-import { DATA_ROOT, ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './paths.ts';
 import { STORYBOARDS_DIR } from './storyboard-store.ts';
 
 /** Its log starts afresh past this size, the last one kept beside it. */

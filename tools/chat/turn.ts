@@ -10,7 +10,7 @@ import type { AgentEvent, AgentProgress } from '../../src/agents/agent-events.ts
 import type { ChatApproval, ChatChange, ChatPart, ChatTurn } from '../../src/chat/types.ts';
 import { agentRunner, tsServer, type McpServerSpec } from '../cli-agent.ts';
 import { runToolAgent } from '../mcp-agent.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 

@@ -4,7 +4,7 @@
 // agent CLIs' own skills (the user's, in ~/.claude or ~/.agents) are kept out of runs: these take their place.
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 export const SKILLS_DIR = path.join(ROOT, 'library', 'skills');
 

@@ -22,7 +22,7 @@ import { readModelHistory } from './model-history.ts';
 import { listJobHistory, noteFinished } from './job-history.ts';
 import { busy } from './busy.ts';
 import { ensureMlxServer } from './mlx-server.ts';
-import { DATA_ROOT, ROOT } from './scene-store.ts';
+import { DATA_ROOT, ROOT } from './paths.ts';
 import { blenderShotsApi } from './vite-blender-shots.ts';
 import { claudeApi, sameOrigin } from './vite-claude.ts';
 import { codexApi } from './vite-codex.ts';

@@ -6,7 +6,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 
 export interface Invite {
   id: string;

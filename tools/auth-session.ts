@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { claudeBin } from './claude-cli.ts';
 import { codexBin } from './codex-cli.ts';
 import { geminiBin, geminiEnv } from './gemini-cli.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 import { getAppAuthDir } from './cli-binaries.ts';
 

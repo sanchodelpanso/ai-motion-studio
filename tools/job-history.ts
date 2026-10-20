@@ -4,7 +4,7 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Activity } from '../src/storyboard/api.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 export const JOB_HISTORY = path.join(DATA_ROOT, 'renders', 'job-history.json');
 /** Ended jobs kept: older ones go as new ones end. */

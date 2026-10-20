@@ -22,7 +22,7 @@ import { animaticSource, transitionOf } from '../../src/storyboard/animatic.ts';
 import { API_LOG } from '../api-process.ts';
 import { NodeClaudeClient, probeLimits } from '../claude-cli.ts';
 import { enableDetachedMonitor } from '../dev-monitor.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { closeFrames, diff, renderOriginal, renderRewrite, sheet } from './frames.ts';
 import { card, compact, formatGuide, lean, patched, take, withAdditions } from './format.ts';
 

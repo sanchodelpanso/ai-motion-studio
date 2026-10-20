@@ -18,7 +18,7 @@ import { DOMAINS } from '../src/looks/propose.ts';
 import { TOPICS } from '../src/looks/topics.ts';
 import { ffmpegMissing } from './video-export.ts';
 import { readLibraryLook, listLibraryLooks } from './look-library-store.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 
 export const EXPORT_DIR = path.join(RENDERS_DIR, 'looks-export');
 const FFMPEG = () => process.env.FFMPEG_PATH || 'ffmpeg';

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { ANIMATIC_KIT } from '../src/storyboard/animatic.ts';
 import type { Cue, LookSpec } from '../src/storyboard/types.ts';
 import type { Finding } from '../src/look-renderer/validate.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 const read = (p: string) => readFile(path.join(ROOT, p), 'utf8').catch(() => '');
 /** A JSON file without its whitespace: the same document in fewer tokens. */

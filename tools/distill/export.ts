@@ -25,7 +25,7 @@ import { ANIMATIC_SYSTEM, scenePrompt, transitionOf } from '../../src/storyboard
 import { showcaseDoc, type LibraryLook } from '../../src/looks/library.ts';
 import { beatsOf, durationOf, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { checkAnimaticCode, probeTimes } from '../animatic-check.ts';
-import { RENDERS_DIR, ROOT } from '../scene-store.ts';
+import { RENDERS_DIR, ROOT } from '../paths.ts';
 
 const args = process.argv.slice(2);
 const MAX_TOKENS = Number(args[args.indexOf('--max-tokens') + 1]) || 16_000;

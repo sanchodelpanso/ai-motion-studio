@@ -13,7 +13,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import { hold } from './busy.ts';
 import { during } from './activity.ts';
 

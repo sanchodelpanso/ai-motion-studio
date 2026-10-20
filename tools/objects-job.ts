@@ -28,7 +28,7 @@ import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { look2DJobStatus } from './look2d-job.ts';
-import { DATA_ROOT, RENDERS_DIR } from './scene-store.ts';
+import { DATA_ROOT, RENDERS_DIR } from './paths.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { callsHelper } from '../src/storyboard/look-helpers.ts';

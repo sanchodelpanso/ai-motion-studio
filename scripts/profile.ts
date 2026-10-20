@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { TRACE_DIR } from '../tools/agent-trace.ts';
-import { ROOT } from '../tools/scene-store.ts';
+import { ROOT } from '../tools/paths.ts';
 
 // ---- reading a trace ----
 

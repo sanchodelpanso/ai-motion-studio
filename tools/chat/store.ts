@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatSummary, type ChatTurn } from '../../src/chat/types.ts';
-import { RENDERS_DIR } from '../scene-store.ts';
+import { RENDERS_DIR } from '../paths.ts';
 
 export const CHATS = process.env.CS_MOTION_CHATS ? path.resolve(process.env.CS_MOTION_CHATS) : path.join(RENDERS_DIR, 'chats');
 

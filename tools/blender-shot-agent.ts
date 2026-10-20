@@ -22,7 +22,7 @@ import { seedSource } from './source-templates.ts';
 import { listSkills } from './skills.ts';
 import { imageType } from './mesh-store.ts';
 import { runToolAgent } from './mcp-agent.ts';
-import { DATA_ROOT, SCENES_DIR } from './scene-store.ts';
+import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { EXT, readRef } from './image-store.ts';
 import type { AgentEvent, AgentProgress } from '../src/agents/agent-events.ts';
 import type { ChatClient } from '../src/agents/ollama.ts';

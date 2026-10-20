@@ -5,7 +5,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 const url = new URL(process.env.MLX_URL ?? 'http://127.0.0.1:8090');
 const python = process.env.MLX_PYTHON ?? path.join(os.homedir(), '.local', 'mlx', '.venv', 'bin', 'python');

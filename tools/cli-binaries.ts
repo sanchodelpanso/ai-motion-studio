@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 
 export type CliName = 'claude' | 'codex' | 'gemini' | 'agy';
 

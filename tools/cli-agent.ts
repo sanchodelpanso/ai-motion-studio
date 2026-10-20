@@ -22,7 +22,7 @@ import { followGeminiThinking, geminiArgs, geminiBin, geminiEnv, isAgyBin, write
 import type { AgentProgress } from '../src/agents/agent-events.ts';
 import type { AgentEvent } from './mcp-agent.ts';
 import { SessionTrace, type TraceTarget } from './agent-trace.ts';
-import { ROOT, runtimeEnv } from './scene-store.ts';
+import { ROOT, runtimeEnv } from './paths.ts';
 
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** Optional per-run spending cap handed to the Claude CLI when explicitly set. Unset means no limit. */

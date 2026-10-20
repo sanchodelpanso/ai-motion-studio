@@ -20,7 +20,7 @@ import { hold } from './busy.ts';
 import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import { changeReviews, readSpecialistReviews } from './specialist-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 

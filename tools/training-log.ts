@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ModelObserver } from '../src/agents/telemetry.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 
 export const TRAINING_DIR = process.env.CS_MOTION_TRAINING ? path.resolve(process.env.CS_MOTION_TRAINING) : path.join(RENDERS_DIR, 'training');
 export const trainingFile = (at: number) => path.join(TRAINING_DIR, `${new Date(at).toISOString().slice(0, 7)}.jsonl`);

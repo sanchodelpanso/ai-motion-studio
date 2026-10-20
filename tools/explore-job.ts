@@ -23,7 +23,7 @@ import { NodeClaudeClient } from './claude-cli.ts';
 import { NodeCodexClient } from './codex-cli.ts';
 import { NodeGeminiClient } from './gemini-cli.ts';
 import { look2DJobStatus } from './look2d-job.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 import { readRef } from './image-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 

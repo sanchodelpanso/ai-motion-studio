@@ -79,7 +79,7 @@ test('a background review saves findings, preserves the storyboard, and rejects 
   const { NodeCodexClient } = await import('../tools/codex-cli.ts');
   const { NodeClaudeClient } = await import('../tools/claude-cli.ts');
   const { writeFile, readFile, rm } = await import('node:fs/promises');
-  const { RENDERS_DIR } = await import('../tools/scene-store.ts');
+  const { RENDERS_DIR } = await import('../tools/paths.ts');
   const board = `visual-review-test-${Date.now()}`;
   const fixture = await readStoryboard('arrays');
   fixture.id = board;

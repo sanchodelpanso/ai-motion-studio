@@ -6,7 +6,7 @@ import path from 'node:path';
 import { previewKey, previewOf } from '../src/storyboard/board-preview.ts';
 import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 
 export const STORYBOARDS_DIR = path.join(DATA_ROOT, 'storyboards');
 

@@ -4,7 +4,7 @@ import { mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path';
 import { glbInfo } from '../src/mesh/glb.ts';
 import type { MeshFile } from '../src/mesh/mesh-file.ts';
-import { SCENES_DIR } from './scene-store.ts';
+import { SCENES_DIR } from './paths.ts';
 
 export const MODELS_DIR = path.join(SCENES_DIR, 'models');
 const NAME = /^[a-z0-9][a-z0-9_-]{0,79}$/;

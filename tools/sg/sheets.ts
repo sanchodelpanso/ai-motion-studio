@@ -6,7 +6,7 @@ import path from 'node:path';
 import { showcaseDoc, type LibraryLook } from '../../src/looks/library.ts';
 import type { Kit, SceneDoc, Theme } from '../../src/sg/types.ts';
 import { animaticSource, transitionOf } from '../../src/storyboard/animatic.ts';
-import { ROOT } from '../scene-store.ts';
+import { ROOT } from '../paths.ts';
 import { closeFrames, renderOriginal, renderRewrite, sheet } from './frames.ts';
 
 const [lookId, version, ...only] = process.argv.slice(2);

@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } from '../src/voice/api.ts';
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
-import { DATA_ROOT, RENDERS_DIR, ROOT } from './scene-store.ts';
+import { DATA_ROOT, RENDERS_DIR, ROOT } from './paths.ts';
 import { hold } from './busy.ts';
 
 export type { SpokenClip, VoiceManifest };

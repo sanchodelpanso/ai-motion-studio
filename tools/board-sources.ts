@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BOARD_NAME, type PresentationAttachment } from '../src/storyboard/types.ts';
-import { DATA_ROOT } from './scene-store.ts';
+import { DATA_ROOT } from './paths.ts';
 import { STORYBOARDS_DIR } from './storyboard-store.ts';
 
 export const SOURCES_DIR = path.join(STORYBOARDS_DIR, 'sources');

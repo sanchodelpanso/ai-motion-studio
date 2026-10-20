@@ -6,7 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { formatTimecode, parseTimecode, parseVoiceScript, pickClips, wordsPerMinute } from '../src/voice/script.ts';
-import { ROOT } from '../tools/scene-store.ts';
+import { ROOT } from '../tools/paths.ts';
 import { DEFAULT_VOICE, listVoices, runVoice, voiceProblems, type SpokenClip } from '../tools/voice.ts';
 
 const args = process.argv.slice(2);

@@ -11,7 +11,7 @@ import { claudeBin, claudeStatus, probeLimits } from './claude-cli.ts';
 import { codexBin, codexStatus } from './codex-cli.ts';
 import { geminiBin, geminiStatus } from './gemini-cli.ts';
 import { limitedNow } from './provider-health.ts';
-import { ROOT } from './scene-store.ts';
+import { ROOT } from './paths.ts';
 import { getAppAuthDir } from './cli-binaries.ts';
 
 type Id = ProviderStatus['id'];

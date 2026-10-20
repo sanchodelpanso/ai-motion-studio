@@ -16,7 +16,7 @@ import { activeTake, beatsOf, blenderFrames, checkStoryboard, keyMoments, takeFr
 import { BLENDER_SHOT_MCP } from '../tools/blender-shot-agent.ts';
 import { renderSetup, startTakeRender, takeRenderStatus } from '../tools/blender-shot-render.ts';
 import { BLENDER_SHOTS_DIR, SHOT_ENV, TAKES_DIR, deleteVersion, ensureVersion, restoreVersion, saveVersion, shotFile, shotSetup, shotVersions } from '../tools/blender-shot-store.ts';
-import { ROOT } from '../tools/scene-store.ts';
+import { ROOT } from '../tools/paths.ts';
 import { shotJobStatus, startShotJob, stepsOf } from '../tools/shot-job.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from '../tools/storyboard-store.ts';
 

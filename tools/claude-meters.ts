@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFil
 import path from 'node:path';
 import type { ClaudeLimits } from '../src/agents/claude.ts';
 import type { MeterReading } from '../src/agents/meters.ts';
-import { RENDERS_DIR } from './scene-store.ts';
+import { RENDERS_DIR } from './paths.ts';
 
 export const metersFile = () => process.env.CLAUDE_METERS_LOG || path.join(RENDERS_DIR, 'claude-meters.jsonl');
 const KEEP_MS = 8 * 864e5, COMPACT_BYTES = 1_000_000, HEARTBEAT_MS = 10 * 60_000;

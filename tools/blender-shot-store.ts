@@ -11,7 +11,7 @@ import { copyFile, cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } f
 import path from 'node:path';
 import type { ShotVersion } from '../src/storyboard/api.ts';
 import { BLENDER_FPS, BOARD_NAME, TAKE_ID, VERSION_ID, blenderFrames, sequenceFrames, sequenceShots, shotCues, shotName, type BlenderTake, type LookFamily, type LookKitInfo, type SequenceShot, type ShotCues, type StoryboardDoc, type TakeQuality } from '../src/storyboard/types.ts';
-import { RENDERS_DIR, DATA_ROOT } from './scene-store.ts';
+import { RENDERS_DIR, DATA_ROOT } from './paths.ts';
 
 export const BLENDER_SHOTS_DIR = path.join(DATA_ROOT, 'blender', 'shots');
 export const BLENDER_SEQUENCES_DIR = path.join(DATA_ROOT, 'blender', 'sequences');
