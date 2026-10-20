@@ -267,7 +267,9 @@ test('SVGs are kept safe and sized, and the drawings are told which pictures the
   } as unknown as StoryboardDoc;
   const section = assets.assetSection(doc, 'a');
   assert.match(section, /Meant for this scene[^\n]*\n- pic\(c, 'openai-logo', …\): OpenAI logo \(logo, transparent background, 3:1 wide\): The knot/);
-  assert.match(section, /Also in the video[^\n]*\n- pic\(c, 'dario', …\): Dario Amodei \(photo, a rectangular photo, 1:1\.3 tall\)/);
+  assert.match(section, /Also in the video \(use one here only where this scene names its subject\): dario \(Dario Amodei, 1:1\.3 tall\)\./);
+  assert.doesNotMatch(section, /A portrait/);
+  assert.match(assets.assetSection(doc), /- pic\(c, 'dario', …\): Dario Amodei \(photo, a rectangular photo, 1:1\.3 tall\): A portrait/);
   assert.doesNotMatch(section, /later|Rejected/);
   assert.equal(assets.assetSection({ scenes: [], assets: [] }), '');
 });

@@ -8,7 +8,7 @@ import path from 'node:path';
 import type { EngineId } from '../src/agents/engines.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import {
-  ASSET_PICK_SYSTEM, ASSET_PROPOSE_SYSTEM, ASSET_VECTOR_SYSTEM, MAX_ASSETS, MAX_EARLIER, assetFolder, assetId, assetPickPrompt, assetProposePrompt,
+  ASSET_PICK_SYSTEM, ASSET_PROPOSE_SYSTEM, ASSET_VECTOR_SYSTEM, MAX_EARLIER, assetFolder, assetId, assetPickPrompt, assetProposePrompt,
   assetVectorPrompt, colourSvg, defaultFormat, extractSvg, rankCandidates, readPick, readProposals, sanitizeSvg,
   type AssetChange, type AssetDone, type AssetEngine, type AssetFindRequest, type AssetJob, type AssetJobKind, type AssetProposeRequest, type AssetStatus, type AssetVectorRequest,
 } from '../src/storyboard/assets.ts';
@@ -149,7 +149,6 @@ export async function changeAssets(board: string, change: AssetChange): Promise<
       const r = change.add, name = clip(r.name, 80);
       if (!name) throw fail(400, 'An asset needs a name.');
       if (!ASSET_KINDS.includes(r.kind)) throw fail(400, `kind is one of ${ASSET_KINDS.join(', ')}.`);
-      if (assets.length >= MAX_ASSETS) throw fail(409, `A storyboard keeps at most ${MAX_ASSETS} assets: remove some first.`);
       const subject = clip(r.subject, 120), website = clip(r.website, 120);
       assets.push({
         id: assetId(name, new Set(assets.map(a => a.id))), name, kind: r.kind, description: clip(r.description, 400) || name,
@@ -191,7 +190,6 @@ export async function copyAssets(board: string, from: string, list: { id: string
         const a = source.assets?.find(x => x.id === want.id);
         if (!a) { skipped.push(`${want.id}: "${source.title}" has no such asset`); continue; }
         if (assets.some(x => x.id === a.id || x.name.toLowerCase() === a.name.toLowerCase())) { skipped.push(`${a.id}: this storyboard has it already`); continue; }
-        if (assets.length >= MAX_ASSETS) { skipped.push(`${a.id}: a storyboard keeps at most ${MAX_ASSETS} assets`); continue; }
         const { earlier: _e, candidates: _c, searched: _s, note: _n, file: _f, ...rest } = a;
         const file = files.get(a.id);
         assets.push({ ...rest, scenes: [...new Set((want.scenes ?? []).filter(s => scenes.has(s)))], ...(file && { file }), at: Date.now() });
@@ -238,7 +236,6 @@ export async function pickCandidate(board: string, id: string, candidate: string
 export async function proposeAssets(board: string, request: AssetProposeRequest): Promise<{ doc: StoryboardDoc; added: number; cost?: number }> {
   return hold((async () => {
     const doc = await readStoryboard(board);
-    if ((doc.assets?.length ?? 0) >= MAX_ASSETS) throw fail(409, `This storyboard has ${MAX_ASSETS} assets already: remove some first.`);
     const client = assetDeps.client(request.engine, request.effort, true);
     let messages: ChatMessage[] = [{ role: 'system', content: ASSET_PROPOSE_SYSTEM }, { role: 'user', content: assetProposePrompt(doc, request.ask) }];
     let cost = 0, proposed: StoryAsset[] | null = null;

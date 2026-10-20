@@ -7,8 +7,8 @@
 import { extractJson, slug } from './generate.ts';
 import { ASSET_FORMATS, ASSET_KINDS, narrationLine, pad2, type AssetCandidate, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
 
-/** How many assets a storyboard keeps, proposed, accepted and rejected together. */
-export const MAX_ASSETS = 80;
+/** How many assets one proposal run adds at most: a guard on a model's runaway list, not on the storyboard. */
+export const MAX_PROPOSED = 80;
 /** How many pictures a search keeps for an asset, and shows a model at once. */
 export const MAX_CANDIDATES = 10;
 /** Files an asset keeps besides the one in use, to go back to. */
@@ -178,7 +178,7 @@ export function normalizeProposals(raw: unknown, doc: Pick<StoryboardDoc, 'scene
       ...(str(r.why, 300) && { why: str(r.why, 300) }),
       status: 'proposed', by: 'model', at,
     });
-    if (listed.length + out.length >= MAX_ASSETS) break;
+    if (out.length >= MAX_PROPOSED) break;
   }
   return out;
 }
@@ -332,17 +332,20 @@ const ratio = (f: AssetFile) => { const r = f.width / f.height; return r >= 1 ? 
 
 /**
  * The ready assets as a section of a drawing prompt: each by its id for pic(), what it is, its shape, and whether
- * it is meant for this scene. Empty when the video has none.
+ * it is meant for this scene. For a scene, the others are named in short: every scene's prompt carries them, and
+ * they grow with the video. Empty when the video has none.
  */
 export function assetSection(doc: Pick<StoryboardDoc, 'assets' | 'scenes'>, sceneId?: string): string {
   const ready = readyAssets(doc);
   if (!ready.length) return '';
   const here = sceneId ? ready.filter(a => a.scenes.includes(sceneId)) : [];
   const line = (a: StoryAsset & { file: AssetFile }) => `- pic(c, '${a.id}', …): ${a.name} (${a.kind}, ${isTransparent(a.file) ? 'transparent background' : a.kind === 'photo' ? 'a rectangular photo' : 'a rectangular picture on its own background'}, ${ratio(a.file)}): ${a.description}`;
+  const brief = (a: StoryAsset & { file: AssetFile }) => `${a.id} (${a.name}, ${ratio(a.file)})`;
   const others = ready.filter(a => !here.includes(a));
   return [
     `## The video's pictures (real logos and photos, drawn with pic())`,
     here.length ? `Meant for this scene: show each where the scene names its subject, instead of a box or a label standing in for it.\n${here.map(line).join('\n')}` : '',
-    others.length ? `${here.length ? 'Also in the video (use one here only where this scene names its subject):' : 'Use one where the scene names its subject, instead of a box or a label standing in for it:'}\n${others.map(line).join('\n')}` : '',
+    others.length && sceneId ? `${here.length ? 'Also in the video (use one here only where this scene names its subject)' : 'Also in the video (use one where this scene names its subject, instead of a box or a label standing in for it)'}: ${others.map(brief).join('; ')}.` : '',
+    others.length && !sceneId ? `Use one where the video names its subject, instead of a box or a label standing in for it:\n${others.map(line).join('\n')}` : '',
   ].filter(Boolean).join('\n');
 }
