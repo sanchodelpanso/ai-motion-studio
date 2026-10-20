@@ -12,7 +12,7 @@ import { isClaude } from '../src/agents/engines.ts';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson, planTokens } from '../src/storyboard/generate.ts';
-import { readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
+import { MAX_EXTRA_CHARS, readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
 import { readyNotes as readyNotesOf } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { during } from './activity.ts';
@@ -25,8 +25,7 @@ import { changeReviews, readSpecialistReviews } from './specialist-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 
 const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
-/** At most this many characters of what the creator asks besides the notes. */
-export const MAX_EXTRA_CHARS = 2000;
+export { MAX_EXTRA_CHARS };
 
 function regenerationsPath(board: string) {
   if (!BOARD_NAME.test(board)) throw fail(400, `Invalid storyboard name "${board}".`);

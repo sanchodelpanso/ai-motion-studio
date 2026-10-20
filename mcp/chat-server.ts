@@ -16,6 +16,7 @@ import { IMAGE_MODELS, stillMoments } from '../src/storyboard/image-models.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
 import { durationOf, MAX_NOTE_CHARS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import { currentVersion } from '../src/looks/library.ts';
+import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
 import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
@@ -534,6 +535,11 @@ function createServer() {
       } catch (e) { return fail((e as Error).message); }
     }
     if (!title) return fail('Give the request a title: what it will do, in the creator\'s words.');
+    // A brief for the planner too long to run is sent back now, not after the creator has approved it.
+    const extra = (body as { extra?: unknown } | undefined)?.extra;
+    if (method === 'POST' && /^\/api\/storyboards\/[^/]+\/regenerate$/.test(bare) && typeof extra === 'string' && extra.length > MAX_EXTRA_CHARS) {
+      return fail(`The brief is ${extra.length} characters; the planner takes at most ${MAX_EXTRA_CHARS}. Shorten it (say each change once, name scenes by id, leave out what the planner can read in the plan) and ask again.`);
+    }
     // Drawing scenes a look has drawn already starts them again from the plan: every comment fixed on them is lost.
     const draw = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d$/.exec(bare), req = (body ?? {}) as Record<string, unknown>;
     // A scene with a sketch of the chat's drawn for it: the creator liked that picture, and a run drawing from the plan only comes close to it.

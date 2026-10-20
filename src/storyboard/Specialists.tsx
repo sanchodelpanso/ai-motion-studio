@@ -15,7 +15,7 @@ import { planApi, type ReviewStatus } from './api.ts';
 import { Change } from './ChangeView.tsx';
 import { sceneChanges } from './edit.ts';
 import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine.tsx';
-import type { Regeneration } from './regenerate.ts';
+import { MAX_EXTRA_CHARS, type Regeneration } from './regenerate.ts';
 import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
 import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
@@ -281,7 +281,7 @@ function Regenerate({ doc, status, choice, busy, onRun, onKeep, onDiscard, initi
         <span className="hint">{count ? `${count} accepted note${count === 1 ? '' : 's'} to apply` : tr('Describe a change below; no review required')}</span>
       </div>
       <p className="hint">{tr('Describe a change across the storyboard, such as replacing an example company. Your instructions and any accepted review notes are applied together; unrelated scenes stay the same. The regenerated plan waits here until you keep it.')}</p>
-      <textarea rows={2} value={extra} onChange={e => setExtra(e.target.value)} disabled={status.regenerating} aria-label={tr('What to change across the storyboard')} maxLength={2000}
+      <textarea rows={2} value={extra} onChange={e => setExtra(e.target.value)} disabled={status.regenerating} aria-label={tr('What to change across the storyboard')} maxLength={MAX_EXTRA_CHARS}
         placeholder={tr('For example: Replace ACME with Apple (AAPL) throughout narration and visuals. Keep prices clearly labeled as illustrative.')} />
       <div className="actions">
         <button className="go" disabled={!usable || (!count && !extra.trim()) || status.regenerating || busy} onClick={() => onRun(extra)}>

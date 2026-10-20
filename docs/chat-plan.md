@@ -47,7 +47,8 @@ things, get it done. Built on 17 October 2026.
 **Scenes and chapters** (splitting, merging, adding, dropping or moving scenes; adding, splitting, merging, renaming or
 reordering chapters) are the planner's work, not `edit_scene`'s. The chat writes the planner a brief and asks for
 `POST …/regenerate {extra: <the brief>, notes: false}`. `notes: false` leaves the review notes the creator accepted
-out of it. The planner, the model that wrote the plan with its own instructions, replies with every scene in order:
+out of it. The brief may run to 6000 characters (`MAX_EXTRA_CHARS`); the tool server sends a longer one back to the
+chat to shorten before it is put to the creator, so an approved request cannot fail on its length. The planner, the model that wrote the plan with its own instructions, replies with every scene in order:
 `{id}` for a scene kept word for word, `{id, chapter}` for one kept but moved to another chapter, and a whole scene
 for one it splits, merges, changes or adds. It sends `chapters` whole when they change
 (`src/storyboard/regenerate.ts`). The reply waits as a proposal, and the plan changes only when it is kept

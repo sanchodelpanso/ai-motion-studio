@@ -71,6 +71,10 @@ test('the routes a request names come with the request\'s shape, as the code def
   const plan = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/regenerate'));
   assert.ok(requestTypes(plan).includes('RegenerateRun'));
   assert.match((await typeDefs(['RegenerateRun']))[0], /extra\?: string; notes\?: boolean/);
+  // The brief's limit, as the chat is told it, is the one the app holds it to.
+  const { CHAT_GUIDE } = await import('../tools/chat/prompt.ts'), { MAX_EXTRA_CHARS } = await import('../src/storyboard/regenerate.ts');
+  assert.ok(MAX_EXTRA_CHARS >= 6000);
+  assert.match(CHAT_GUIDE, new RegExp(`The brief \\(at most ${MAX_EXTRA_CHARS} characters`));
 });
 
 test('assets are copied with their files and credits, onto the scenes of the other storyboard', async () => {

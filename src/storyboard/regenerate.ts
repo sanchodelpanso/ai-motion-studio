@@ -10,6 +10,11 @@ import { anchoredTimes, durationOf, timecode, type GuidanceStamp, type SceneChan
 
 /** The parts of a board a regeneration may change: the plan itself, none of what was produced from it. */
 export const PLAN_FIELDS = ['title', 'kicker', 'lede', 'legend', 'categories', 'chapters', 'entities', 'production'] as const;
+/**
+ * The longest the creator's instructions may be: a brief the chat writes for a change of the plan's shape names
+ * chapters, scenes by id and what each new one must do, and can carry ideas from a file the creator attached.
+ */
+export const MAX_EXTRA_CHARS = 6000;
 export type PlanPart = Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] | 'scenes' | 'duration'>;
 
 /** A note as it was sent: which review and note it came from, and its words then. */
