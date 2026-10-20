@@ -756,9 +756,10 @@ export interface Animatic {
 export interface StillFrame { t: number; file: string; prompt: string; options?: string[] }
 /**
  * A scene's stills, and what they were drawn from (contentHash of the scene), to tell when it changed since; the
- * direction they explored, and who wrote their briefs ('plan': from the plan's words, without a model).
+ * direction they explored, and who wrote their briefs ('plan': from the plan's words, without a model). `code`: the
+ * file (beside the pictures) of the chat's draw(c, s, d) they were drawn from, which can be the scene's drawing as it is.
  */
-export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string }
+export interface SceneStills { frames: StillFrame[]; hash: string; at: number; model: string; direction?: string; writer?: string; code?: string }
 export interface StoryStills { model: string; at: number; scenes: Record<string, SceneStills> }
 /**
  * A set of the storyboard's stills saved to go back to: a copy of them as they were, its pictures copies of their own
@@ -1607,8 +1608,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     errors.push('thumbnails must be {id, prompt, look, lookName, style, code, at, engine, model}.');
   }
   if (d.stills !== undefined && !(d.stills && typeof d.stills.model === 'string' && typeof d.stills.at === 'number' && d.stills.scenes && typeof d.stills.scenes === 'object'
-    && Object.values(d.stills.scenes).every(v => !!v && typeof v.hash === 'string' && Array.isArray(v.frames) && v.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string')))) {
-    errors.push('stills must be {model, at, scenes: {<scene id>: {frames: [{t, file, prompt}], hash, at, model}}}.');
+    && Object.values(d.stills.scenes).every(v => !!v && typeof v.hash === 'string' && Array.isArray(v.frames) && v.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string')
+      && (v.code === undefined || typeof v.code === 'string')))) {
+    errors.push('stills must be {model, at, scenes: {<scene id>: {frames: [{t, file, prompt}], hash, at, model, code?}}}.');
   }
   if (d.stillsVersions !== undefined && !(Array.isArray(d.stillsVersions) && d.stillsVersions.every(v => !!v && text(v.id) && text(v.name) && typeof v.at === 'number'
     && !!v.stills && typeof v.stills.model === 'string' && !!v.stills.scenes && typeof v.stills.scenes === 'object'

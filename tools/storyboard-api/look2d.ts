@@ -3,6 +3,7 @@ import { LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DR
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
 import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
+import { stillsCode } from '../stills-job.ts';
 import { recordOutcome } from '../training-log.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { readBody, reply, type Routes } from '../http.ts';
@@ -19,8 +20,10 @@ import { ENGINES, PICTURE } from './common.ts';
  *   POST  /api/storyboards/<name>/look2d/compose  {roles: {ground, things, type, motion}}: combine 2D looks by role into a new one
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
- *   POST  /api/storyboards/<name>/look2d/from-sketch {look, scene, asset}: a sketch the chat drew (an asset) becomes the
- *                                                 scene's drawing as it is, its code unchanged; the one it replaces is kept
+ *   POST  /api/storyboards/<name>/look2d/from-sketch {look, scene, asset} or {look, scene, stills: true}: a sketch the
+ *                                                 chat drew (an asset), or the code the chat drew the scene's stills
+ *                                                 from, becomes the scene's drawing as it is, its code unchanged; the
+ *                                                 one it replaces is kept
  *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
  */
 export const look2dRoutes: Routes = async (req, res, url, query) => {
@@ -72,13 +75,13 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       return reply(res, 200, await putBackClearedScene(name, body.look!, body.scene));
     }
     if (what === 'from-sketch') {
-      const { scene, asset } = body as { scene?: unknown; asset?: unknown };
-      if (typeof scene !== 'string' || typeof asset !== 'string') return reply(res, 400, { error: 'Say which scene, and which sketch (its asset id).' });
-      const code = await sketchCode(name, asset);
-      if (!code) return reply(res, 404, { error: `No sketch code for asset "${asset}": only sketches the chat drew have it.` });
+      const { scene, asset, stills } = body as { scene?: unknown; asset?: unknown; stills?: unknown };
+      if (typeof scene !== 'string' || (typeof asset === 'string') === (stills === true)) return reply(res, 400, { error: 'Say which scene, and which sketch: its asset id, or stills: true for the code the scene\'s stills were drawn from.' });
+      const code = typeof asset === 'string' ? await sketchCode(name, asset) : await stillsCode(name, scene);
+      if (!code) return reply(res, 404, { error: typeof asset === 'string' ? `No sketch code for asset "${asset}": only sketches the chat drew have it.` : `The stills of "${scene}" were not drawn from the chat's code: only stills drawn with set_stills code have it.` });
       // The two lines the chat heads a sketch's file with (its title, the moment it was drawn at) are not the scene's.
       const own = code.replace(/^\/\/ [^\n]*\n\/\/ Drawn in [^\n]*\n/, ''), doc = await useSketchForScene(name, body.look!, scene, own);
-      void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, asset, scene, look: body.look! });
+      void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, ...(typeof asset === 'string' && { asset }), scene, look: body.look! });
       return reply(res, 200, doc);
     }
     if (what === 'restore') {

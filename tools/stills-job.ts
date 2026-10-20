@@ -3,7 +3,7 @@
 // the worker is shared and draws one frame at a time, since the GPU is. Each scene is saved as soon as its frames land.
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
@@ -228,17 +228,18 @@ export function startStillsJob(input: StillsJobInput): StillsJob {
         continue;
       }
       const hash = contentHash(scene);
-      let replaced: StillFrame[] = [];
+      let replaced: string[] = [];
       await updateStoryboard(doc.id, board => {
         if (!board) throw new Error(`The storyboard "${doc.id}" is gone.`);
         const before = board.stills?.scenes[id], now = Date.now();
-        // One beat drawn again joins the scene's other beats as they are; a whole scene replaces them all.
+        // One beat drawn again joins the scene's other beats as they are; a whole scene replaces them all. Either way
+        // the stills are no longer what the chat's code drew, and its code goes with the pictures it replaces.
         const frames = one && before ? before.frames.map((f, k) => made[k] ?? f) : moments.map((_, k) => made[k]);
-        replaced = one && before ? before.frames.filter((_, k) => made[k]) : before?.frames ?? [];
+        replaced = [...(one && before ? before.frames.filter((_, k) => made[k]) : before?.frames ?? []).flatMap(f => f.options ?? [f.file]), ...(before?.code ? [before.code] : [])];
         const entry: SceneStills = { frames, hash: one && before ? before.hash : hash, at: now, model, ...(direction && { direction }), ...(!direction && one && before?.direction && { direction: before.direction }), writer: one ? before?.writer ?? by : by };
         return { ...board, stills: { model, at: now, scenes: { ...board.stills?.scenes, [id]: entry } } };
       });
-      await Promise.all(replaced.flatMap(f => f.options ?? [f.file]).map(f => rm(path.join(dir, f), { force: true })));
+      await Promise.all(replaced.map(f => rm(path.join(dir, f), { force: true })));
       current.done.push(id);
       input.onSaved?.(doc.id);
     }
@@ -268,8 +269,8 @@ export async function pickStill(board: string, scene: string, k: number, file: s
 export async function setSceneStills(board: string, scene: string, next: SceneStills | null): Promise<{ doc: StoryboardDoc; was: SceneStills | null }> {
   if (jobs.has(board)) throw fail(409, 'Its stills are being drawn. Wait for them or stop them.');
   const dir = path.join(STILLS_DIR, board);
-  for (const f of next?.frames ?? []) {
-    if (path.basename(f.file) !== f.file || !existsSync(path.join(dir, f.file))) throw fail(400, `No still "${f.file}" in this storyboard's stills.`);
+  for (const file of [...(next?.frames ?? []).map(f => f.file), ...(next?.code ? [next.code] : [])]) {
+    if (path.basename(file) !== file || !existsSync(path.join(dir, file))) throw fail(400, `No still "${file}" in this storyboard's stills.`);
   }
   let was: SceneStills | null = null;
   const saved = await updateStoryboard(board, doc => {
@@ -281,6 +282,12 @@ export async function setSceneStills(board: string, scene: string, next: SceneSt
     return { ...doc, stills: { model: doc.stills?.model ?? next?.model ?? 'chat', at: Date.now(), scenes } };
   });
   return { doc: saved.doc, was };
+}
+
+/** The code a scene's stills were drawn from by the chat, if they were: draw(c, s, d) over the whole scene. */
+export async function stillsCode(board: string, scene: string): Promise<string | null> {
+  const file = (await readStoryboard(board)).stills?.scenes[scene]?.code;
+  return file ? readFile(path.join(STILLS_DIR, board, file), 'utf8').catch(() => null) : null;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -308,7 +315,7 @@ async function copySet(board: string, stills: StoryStills, tag: string): Promise
         const k = f.options?.indexOf(f.file) ?? -1;
         frames.push({ ...f, file: options && k >= 0 ? options[k] : await copy(f.file), ...(options && { options }) });
       }
-      scenes[id] = { ...scene, frames };
+      scenes[id] = { ...scene, frames, ...(scene.code && { code: await copy(scene.code) }) };
     }
   } catch (e) {
     await Promise.all(files.map(f => rm(path.join(dir, f), { force: true })));
@@ -373,7 +380,7 @@ export async function removeStillsVersion(board: string, id: string): Promise<St
     if (!d || !gone) throw fail(404, 'No such version of the stills.');
     return { ...d, stillsVersions: d.stillsVersions!.filter(v => v.id !== id) };
   });
-  const files = Object.values(gone!.stills.scenes).flatMap(s => s.frames.flatMap(f => f.options ?? [f.file])).filter(f => f.includes(`__v${id}.`));
+  const files = Object.values(gone!.stills.scenes).flatMap(s => [...s.frames.flatMap(f => f.options ?? [f.file]), ...(s.code ? [s.code] : [])]).filter(f => f.includes(`__v${id}.`));
   await Promise.all(files.map(f => rm(path.join(STILLS_DIR, board, f), { force: true })));
   return saved.doc;
 }

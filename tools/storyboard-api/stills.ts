@@ -16,7 +16,8 @@ import { ENGINES } from './common.ts';
  *   POST  …/stills/versions/use {version}: show a version's stills again (those shown before are saved first unless saved)
  *   POST  …/stills/versions/rename {version, name} · …/stills/versions/remove {version}: rename or delete a version
  *   POST  …/stills/place  {scene, stills: SceneStills | null}: show pictures already in the board's stills folder as a scene's
- *                         stills (null: none); answers {doc, was}, what the scene had, to put back
+ *                         stills (null: none), with the code they were drawn from (code: its file there); answers
+ *                         {doc, was}, what the scene had, to put back
  */
 export const stillsRoutes: Routes = async (req, res, url, query) => {
   const stills = /^\/api\/storyboards\/([^/]+)\/stills(?:\/(status|cancel|guide|pick|place|versions\/save|versions\/use|versions\/rename|versions\/remove|file\/([^/]+)))?$/.exec(url);
@@ -49,8 +50,8 @@ export const stillsRoutes: Routes = async (req, res, url, query) => {
     if (what === 'place') {
       const st = body.stills as SceneStills | null | undefined;
       const ok = st === null || (!!st && typeof st.hash === 'string' && typeof st.at === 'number' && typeof st.model === 'string' && Array.isArray(st.frames) && st.frames.length > 0
-        && st.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string' && typeof f.prompt === 'string'));
-      if (typeof body.scene !== 'string' || !ok) return reply(res, 400, { error: 'A place is {scene, stills: {frames: [{t, file, prompt}], hash, at, model} | null}.' });
+        && st.frames.every(f => typeof f?.t === 'number' && typeof f.file === 'string' && typeof f.prompt === 'string') && (st.code === undefined || typeof st.code === 'string'));
+      if (typeof body.scene !== 'string' || !ok) return reply(res, 400, { error: 'A place is {scene, stills: {frames: [{t, file, prompt}], hash, at, model, code?} | null}.' });
       return reply(res, 200, await setSceneStills(name, body.scene, st ?? null));
     }
     if (what === 'pick') {

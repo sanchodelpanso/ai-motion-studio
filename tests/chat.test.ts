@@ -245,6 +245,25 @@ test('stills saved as a version, shown again later, the set shown before kept; a
   await setSceneStills('dst-board', s0.id, null);
 });
 
+test('stills drawn from the chat\'s code keep it, to be the scene\'s drawing: read back, copied with a version, deleted with it', async () => {
+  const { setSceneStills, stillsCode, saveStillsVersion, removeStillsVersion } = await import('../tools/stills-job.ts');
+  const dir = path.join(tmp, 'renders', 'stills', 'dst-board'), has = (f: string) => existsSync(path.join(dir, f)), code = 'function draw(c, s, d) {}';
+  await writeFile(path.join(dir, 'c.jpg'), 'C'); await writeFile(path.join(dir, 'c.js'), code);
+  const drawn = { frames: [{ t: 0, file: 'c.jpg', prompt: 'Set C' }], hash: 'h', at: 3, model: 'chat', code: 'c.js' };
+  await assert.rejects(setSceneStills('dst-board', s0.id, { ...drawn, code: 'nope.js' }), /No still "nope.js"/);
+  await setSceneStills('dst-board', s0.id, drawn);
+  assert.equal(await stillsCode('dst-board', s0.id), code);
+  assert.equal(await stillsCode('dst-board', s1.id), null);
+  assert.match(await describeRef(findChatRefs(`@board:dst-board/${s0.id}`)[0]), /look2d\/from-sketch \{"look": <look>, "scene": "[^"]+", "stills": true\}/);
+  const { version } = await saveStillsVersion('dst-board', 'Set C');
+  const kept = version.stills.scenes[s0.id].code!;
+  assert.match(kept, /^c__v[a-z0-9]+\.js$/);
+  assert.equal(await readFile(path.join(dir, kept), 'utf8'), code);
+  await removeStillsVersion('dst-board', version.id);
+  assert.ok(!has(kept) && has('c.js'));
+  await setSceneStills('dst-board', s0.id, null);
+});
+
 test('a look made from a storyboard\'s pictures: its assets copied as the look\'s references, and the writer told to copy them', async () => {
   const { refsFromAssets } = await import('../tools/look-library-job.ts');
   const { boardPrompt } = await import('../src/looks/propose.ts');
