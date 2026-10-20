@@ -7,6 +7,8 @@ import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
 import { providersApi, type ApiKeyStatus, type ProviderStatus } from '../agents/providers.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
 import { ChatDock } from '../chat/ChatDrawer.tsx';
+import { QuotaMeter } from './meters.tsx';
+import { EngineMenu } from './engine.tsx';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { APP_ICON, APP_NAME, sections, type Section } from './nav.ts';
 
@@ -30,9 +32,10 @@ export function AppMenu({ current }: { current?: Section }) {
   </details>;
 }
 
-/** Every page's top bar: the burger menu and the brand first, then what the page puts there, and the chat last. */
-export function TopBar({ section, children }: { section?: Section; children?: ReactNode }) {
-  return <header className="topbar"><AppMenu current={section} /><Brand />{children}<ChatDock /></header>;
+/** Every page's top bar: the burger menu and the brand first, then what the page puts there, Claude's meters, and the chat last. */
+/** engine: the page's runs use the engine picked here, which then opens from the plan meter. */
+export function TopBar({ section, engine, children }: { section?: Section; engine?: boolean; children?: ReactNode }) {
+  return <header className="topbar"><AppMenu current={section} /><Brand />{children}{engine ? <EngineMenu /> : <QuotaMeter />}<ChatDock /></header>;
 }
 
 const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {

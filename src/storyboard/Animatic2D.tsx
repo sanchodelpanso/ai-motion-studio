@@ -43,6 +43,7 @@ import { useUIState } from './ui-state.tsx';
 import { api } from './scenes-api.ts';
 import WebglPanel from './WebglPanel.tsx';
 import type { ChapterPlay, ChapterTake, ChapterTakes } from './chapter-draft.ts';
+import { RunUse } from './meters.tsx';
 
 /** The hammer on both Build buttons: the whole sequence's in the toolbar, a scene's in its header. */
 export const BUILD_ICON = <Hammer />;
@@ -350,7 +351,7 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
   return <div className="build-panel sections">
     <p className="hint">{tr('Each scene drawn or cut connected is a model call; a drawing replaced is kept to put back, scene by scene.')}</p>
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
-      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
+      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
     {error && <p className="error">{error}</p>}
     {planning && <ProduceModal doc={doc} name={`${look.name}${look.library ? ` ${look.library.version}` : ''}`} look={look} fromStills={!!look.fromStills} onProduce={buildRest} onClose={() => setPlanning(false)} />}
     <div className="points-grid one">
@@ -507,7 +508,7 @@ export function SceneBuildPanel({ doc, index, run, onRefresh }: { doc: Storyboar
   return <div className="build-panel sections">
     <p className="hint">{tr('Only this scene changes; a drawing replaced is kept to put back.')}</p>
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
-      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
+      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
     {error && <p className="error">{error}</p>}
     {held && <p className="hint" role="status">{held}</p>}
     <div className="points-grid one">
@@ -803,7 +804,7 @@ export function SceneComments({ doc, index, run, onPatch, onReplace, onSeek }: {
     )}
 
     {job || run.paused ? <LookRunPanel doc={doc} run={run} engine={{ ...engineOf(choice), ready: choice.ready }} />
-      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}</p>}
+      : last && last.look === look.id && <p className={last.ok ? 'run-line' : 'run-line error'}>{lastLine(doc, last)}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></p>}
     {error && <p className="error">{error}</p>}
     {!notes.length && !composerOpen && <p className="brief-empty">{tr('No comments on this scene yet.')}</p>}
     {notes.map(n => {
@@ -1250,10 +1251,9 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')} onPointerDown={resize} />}{asidePanel}{dock}</>}
             onEnd={() => {
-              // On into the next scene drawn (or playing a take), past the ones not drawn yet; the video's end stops it.
-              const next = shown.scenes.findIndex((x, i) => i > index && !!sceneLookOf(shown, x.id)?.scenes[x.id]);
-              if (next < 0 || !onSelect) return false;
-              onSelect(next);
+              // On into the next scene, drawn or not (one not drawn plays its plan); the video's end stops it.
+              if (index + 1 >= shown.scenes.length || !onSelect) return false;
+              onSelect(index + 1);
               return true;
             }}
             rendering={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}

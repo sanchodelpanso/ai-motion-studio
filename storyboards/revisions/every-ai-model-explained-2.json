@@ -7785,6 +7785,1290 @@
           ]
         }
       ]
+    },
+    {
+      "n": 38,
+      "parent": 37,
+      "at": 1792513635897,
+      "author": "creator",
+      "note": "From the chat: Bring the beats in line with the approved PP 08 sketch (paper stack, Google wordmark, one Transformer layer bottom-up) so the drawing run builds it.",
+      "scenes": [
+        "transformer"
+      ],
+      "changes": [
+        {
+          "scene": "transformer",
+          "field": "visuals",
+          "before": [
+            "0.0s The 2017 paper is planted as the source of the amber line",
+            "6.6s The paper is named the Transformer",
+            "8.4s Attention lines reach back from the empty slot to every token, strongest to 'capital' and 'France'"
+          ],
+          "after": [
+            "0.0s A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills east from the stack's foot.",
+            "6.6s A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+            "8.4s An 'Inside the Transformer' card opens on the prompt, read bottom-up: The · capital · of · France · is · [next slot]. Faint attention lines show every word looking back at the words before it.",
+            "10.5s The lines into the next slot are weighted: thickest from 'capital' (38%) and 'France' (43%), which turn black; the others stay thin and grey",
+            "13.0s A small feed-forward box rises above each word ('weights work on each word'); the next slot's box turns black",
+            "14.8s Two copies of the layer stack up behind it with a '×96 layers' bracket, and 'Paris' comes out the top at 71%"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "onScreen",
+          "before": [
+            "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+            "The Transformer"
+          ],
+          "after": [
+            "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+            "The Transformer",
+            "Inside the Transformer",
+            "weights work on each word",
+            "×96 layers · Paris 71%"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The 2017 paper is planted as the source of the amber line",
+              {
+                "part": "p56a2f0",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              6.591,
+              "The paper is named the Transformer",
+              {
+                "part": "p9ck7k1",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              8.384,
+              "Attention lines reach back from the empty slot to every token, strongest to 'capital' and 'France'",
+              {
+                "part": "p0y8piz",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills east from the stack's foot."
+            ],
+            [
+              6.6,
+              "A 'The Transformer' chip pins to the foot of the paper, where the amber line starts"
+            ],
+            [
+              8.4,
+              "An 'Inside the Transformer' card opens on the prompt, read bottom-up: The · capital · of · France · is · [next slot]. Faint attention lines show every word looking back at the words before it."
+            ],
+            [
+              10.5,
+              "The lines into the next slot are weighted: thickest from 'capital' (38%) and 'France' (43%), which turn black; the others stay thin and grey"
+            ],
+            [
+              13,
+              "A small feed-forward box rises above each word ('weights work on each word'); the next slot's box turns black"
+            ],
+            [
+              14.8,
+              "Two copies of the layer stack up behind it with a '×96 layers' bracket, and 'Paris' comes out the top at 71%"
+            ]
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+              {
+                "part": "p56a2f0"
+              }
+            ],
+            [
+              6.591,
+              "The Transformer",
+              {
+                "part": "p9ck7k1"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2017 · 'Attention Is All You Need' · Vaswani et al., Google"
+            ],
+            [
+              6.6,
+              "The Transformer"
+            ],
+            [
+              8.4,
+              "Inside the Transformer"
+            ],
+            [
+              13,
+              "weights work on each word"
+            ],
+            [
+              14.8,
+              "×96 layers · Paris 71%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "parent": 38,
+      "at": 1792517408292,
+      "author": "creator",
+      "note": "From the chat: Match the beats to the Prompt Paper concept stills the creator approved, so the drawing run builds them.",
+      "scenes": [
+        "openai-first"
+      ],
+      "changes": [
+        {
+          "scene": "openai-first",
+          "field": "visuals",
+          "before": [
+            "0.0s The amber line grows from the 2017 paper into OpenAI's new territory",
+            "8.7s GPT expands into its three words; Transformer joins the amber line",
+            "13.3s ChatGPT appears on OpenAI's territory, dated November 2022",
+            "18.8s OpenAI's question is stamped on its territory"
+          ],
+          "after": [
+            "0.0s Scene 8's paper stack (Google wordmark) sits on the left; the prompt bar types 'Who built the hit on it?'; the amber line grows from the paper's foot into OpenAI's new territory card: real OpenAI logo, 'founded 2015 · San Francisco'",
+            "8.7s Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+            "13.3s A ChatGPT window lands on OpenAI's territory with a black 'Nov 2022' chip and two chat bubbles",
+            "18.8s 'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "keep",
+          "before": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "The question is stamped on OpenAI's territory"
+          ],
+          "after": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "The question is stamped on OpenAI's territory",
+            "No lock on the territory yet: it arrives in the rented scene"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The amber line grows from the 2017 paper into OpenAI's new territory",
+              {
+                "part": "peilnbu",
+                "attend": "territory"
+              }
+            ],
+            [
+              8.736,
+              "GPT expands into its three words; Transformer joins the amber line",
+              {
+                "part": "po7ldsl",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              13.276,
+              "ChatGPT appears on OpenAI's territory, dated November 2022",
+              {
+                "part": "pox5aa3",
+                "attend": "app"
+              }
+            ],
+            [
+              18.845,
+              "OpenAI's question is stamped on its territory",
+              {
+                "part": "pqs6upm",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 8's paper stack (Google wordmark) sits on the left; the prompt bar types 'Who built the hit on it?'; the amber line grows from the paper's foot into OpenAI's new territory card: real OpenAI logo, 'founded 2015 · San Francisco'"
+            ],
+            [
+              8.7,
+              "Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black"
+            ],
+            [
+              13.3,
+              "A ChatGPT window lands on OpenAI's territory with a black 'Nov 2022' chip and two chat bubbles"
+            ],
+            [
+              18.8,
+              "'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "parent": 39,
+      "at": 1792518342790,
+      "author": "creator",
+      "note": "From the chat: Craft review n3: the close asks the opening question in the same words.",
+      "scenes": [
+        "close"
+      ],
+      "changes": [
+        {
+          "scene": "close",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p4owbfr",
+              "say": "So how did one free model knock 590 billion dollars off Nvidia?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking and Mixture of Experts let an open-weight model rival the best on a bill that looked tiny, so investors doubted how many chips AI would need."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "The names on this map will keep changing, but the three questions won't."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the complete map, the lit amber line and the three questions held with the discussion prompt",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p4owbfr",
+              "say": "So why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking and Mixture of Experts let an open-weight model rival the best on a bill that looked tiny, so investors doubted how many chips AI would need."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "The names on this map will keep changing, but the three questions won't."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the complete map, the lit amber line and the three questions held with the discussion prompt",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "parent": 40,
+      "at": 1792518348471,
+      "author": "creator",
+      "note": "From the chat: Craft review n2, middle ground: keep the drawn map and cards, but DeepSeek's card becomes the unnamed lit outline, and the spoken plant goes at the end of scene 2.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia sells the chips most of the world's AI is trained on."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "A free model should mean more AI, running on more of those chips."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "So why did it cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of the whole field, starting with what a model actually is."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdtarlw",
+              "say": "Nvidia sells the chips most of the world's AI is trained on."
+            },
+            {
+              "id": "pg9jvcz",
+              "say": "A free model should mean more AI, running on more of those chips."
+            },
+            {
+              "id": "pjw33yp",
+              "say": "So why did it cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "psv1tzd",
+              "say": "Answering that takes a map of the whole field, starting with what a model actually is."
+            },
+            {
+              "id": "pq2plnt",
+              "say": "Keep an eye on that lab. Its name comes later."
+            }
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each lab rises as a logo card",
+            "3.8s On the question, every lab except DeepSeek mutes to grey; DeepSeek stays in full ink. The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\"",
+            "5.2s Hold: DeepSeek lit among the muted labs, the question resting in the prompt bar"
+          ],
+          "after": [
+            "0.0s The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each named lab rises as a logo card; the Chinese lab's site rises as a blank dashed outline with no logo and no name",
+            "3.8s On the question, every named lab mutes to grey; the blank outline takes a red ring and soft halo (the lit, unnamed lab from scene 1). The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\"",
+            "5.2s Hold: the unnamed lit outline among the muted labs, the question resting in the prompt bar",
+            "16.3s On 'Keep an eye on that lab', the red ring pulses once more; hold"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each lab rises as a logo card"
+            ],
+            [
+              3.776,
+              "On the question, every lab except DeepSeek mutes to grey; DeepSeek stays in full ink. The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\""
+            ],
+            [
+              5.191,
+              "Hold: DeepSeek lit among the muted labs, the question resting in the prompt bar"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The map animates in around Nvidia's chip: the dot world map reveals, lines run from the chip to the labs' cities, each named lab rises as a logo card; the Chinese lab's site rises as a blank dashed outline with no logo and no name"
+            ],
+            [
+              3.8,
+              "On the question, every named lab mutes to grey; the blank outline takes a red ring and soft halo (the lit, unnamed lab from scene 1). The prompt bar slides up from below and the question types in: \"How could one free model knock that much off?\""
+            ],
+            [
+              5.2,
+              "Hold: the unnamed lit outline among the muted labs, the question resting in the prompt bar"
+            ],
+            [
+              16.3,
+              "On 'Keep an eye on that lab', the red ring pulses once more; hold"
+            ]
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [],
+          "after": [
+            "The Chinese lab stays a blank lit outline with a red ring: no logo, no name until deepseek-named"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "duration",
+          "before": 16.3,
+          "after": 19.3
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "parent": 41,
+      "at": 1792518352317,
+      "author": "creator",
+      "note": "From the chat: Craft review n3: the return restates the opening question in nearly scene 2's words.",
+      "scenes": [
+        "thinking"
+      ],
+      "changes": [
+        {
+          "scene": "thinking",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppipq25",
+              "say": "Now back to that Chinese lab, whose model combined two breakthroughs."
+            },
+            {
+              "id": "pmddxau",
+              "say": "The first is models that pause to think."
+            },
+            {
+              "id": "p6tk35r",
+              "say": "A regular model starts its answer with the very first token."
+            },
+            {
+              "id": "pomzgbx",
+              "say": "A thinking model, like OpenAI's o-series, first writes out working steps in tokens and checks them."
+            },
+            {
+              "id": "phiqwcw",
+              "say": "Those extra tokens cost time, but make it much better at maths, code and logic."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppipq25",
+              "say": "Back to the question we started with. Why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "pthlab2",
+              "say": "The unnamed lab built on two breakthroughs."
+            },
+            {
+              "id": "pmddxau",
+              "say": "The first is models that pause to think."
+            },
+            {
+              "id": "p6tk35r",
+              "say": "A regular model starts its answer with the very first token."
+            },
+            {
+              "id": "pomzgbx",
+              "say": "A thinking model, like OpenAI's o-series, first writes out working steps in tokens and checks them."
+            },
+            {
+              "id": "phiqwcw",
+              "say": "Those extra tokens cost time, but make it much better at maths, code and logic."
+            }
+          ]
+        },
+        {
+          "scene": "thinking",
+          "field": "visuals",
+          "before": [
+            "0.0s The unnamed lit territory glows again",
+            "4.0s Two models receive the same multi-step question",
+            "6.4s The regular model answers at once and falls into the question's trap",
+            "10.2s The thinking model writes dimmed working steps, revises one, then gives the right answer",
+            "16.4s A token count beside the thinking model reads much higher"
+          ],
+          "after": [
+            "0.0s Nvidia's dropped value returns beside the unnamed lit territory, which glows again as the question is asked",
+            "7.0s Two models receive the same multi-step question",
+            "9.4s The regular model answers at once and falls into the question's trap",
+            "13.2s The thinking model writes dimmed working steps, revises one, then gives the right answer",
+            "19.4s A token count beside the thinking model reads much higher"
+          ]
+        },
+        {
+          "scene": "thinking",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The unnamed lit territory glows again",
+              {
+                "part": "ppipq25",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              3.988,
+              "Two models receive the same multi-step question",
+              {
+                "part": "pmddxau",
+                "attend": "model"
+              }
+            ],
+            [
+              6.446,
+              "The regular model answers at once and falls into the question's trap",
+              {
+                "part": "p6tk35r",
+                "attend": "model"
+              }
+            ],
+            [
+              10.217,
+              "The thinking model writes dimmed working steps, revises one, then gives the right answer",
+              {
+                "part": "pomzgbx",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              16.438,
+              "A token count beside the thinking model reads much higher",
+              {
+                "part": "phiqwcw",
+                "attend": "thinking-steps"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's dropped value returns beside the unnamed lit territory, which glows again as the question is asked"
+            ],
+            [
+              7,
+              "Two models receive the same multi-step question"
+            ],
+            [
+              9.4,
+              "The regular model answers at once and falls into the question's trap"
+            ],
+            [
+              13.2,
+              "The thinking model writes dimmed working steps, revises one, then gives the right answer"
+            ],
+            [
+              19.4,
+              "A token count beside the thinking model reads much higher"
+            ]
+          ]
+        },
+        {
+          "scene": "thinking",
+          "field": "type",
+          "before": [
+            [
+              6.446,
+              "Regular model",
+              {
+                "part": "p6tk35r"
+              }
+            ],
+            [
+              10.217,
+              "Thinking model",
+              {
+                "part": "pomzgbx"
+              }
+            ]
+          ],
+          "after": [
+            [
+              9.4,
+              "Regular model"
+            ],
+            [
+              13.2,
+              "Thinking model"
+            ]
+          ]
+        },
+        {
+          "scene": "thinking",
+          "field": "duration",
+          "before": 21.5,
+          "after": 24.5
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "parent": 42,
+      "at": 1792518356021,
+      "author": "creator",
+      "note": "From the chat: Craft review n4: the halfway callback — the unnamed lit lab lands on the owned side.",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pimxxdt",
+              "say": "Every flagship so far keeps its weights locked away, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            }
+          ],
+          "after": [
+            {
+              "id": "pimxxdt",
+              "say": "Every flagship so far keeps its weights locked away, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            },
+            {
+              "id": "pbrdlit",
+              "say": "And the lit territory from the very first scene? It sits over here, on the owned side."
+            }
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "visuals",
+          "before": [
+            "0.0s The border draws through the map; every territory so far lies on one side",
+            "5.4s A document travels from a user out into a maker's vault",
+            "8.6s Weights download onto the user's own machine; its internet line is cut and the documents stay inside",
+            "14.4s The owned side is labelled open-weight"
+          ],
+          "after": [
+            "0.0s The border draws through the map; every named territory so far lies on one side",
+            "5.4s A document travels from a user out into a maker's vault",
+            "8.6s Weights download onto the user's own machine; its internet line is cut and the documents stay inside",
+            "14.4s The owned side is labelled open-weight",
+            "16.5s The unnamed lit territory glows on the owned side, its red ring pulsing; still no name"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "keep",
+          "before": [
+            "Both data flows stay in view together for comparison",
+            "Every territory placed so far is on the rented side",
+            "The weights are the same object as before"
+          ],
+          "after": [
+            "Both data flows stay in view together for comparison",
+            "Every named territory so far is on the rented side; the lit, unnamed one is on the owned side",
+            "The weights are the same object as before"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The border draws through the map; every territory so far lies on one side",
+              {
+                "part": "pimxxdt",
+                "attend": "border"
+              }
+            ],
+            [
+              5.432,
+              "A document travels from a user out into a maker's vault",
+              {
+                "part": "p6ekqwq",
+                "attend": "rented-vault"
+              }
+            ],
+            [
+              8.636,
+              "Weights download onto the user's own machine; its internet line is cut and the documents stay inside",
+              {
+                "part": "p427e1y",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              14.374,
+              "The owned side is labelled open-weight",
+              {
+                "part": "prrh95o",
+                "attend": "border"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The border draws through the map; every named territory so far lies on one side"
+            ],
+            [
+              5.4,
+              "A document travels from a user out into a maker's vault"
+            ],
+            [
+              8.6,
+              "Weights download onto the user's own machine; its internet line is cut and the documents stay inside"
+            ],
+            [
+              14.4,
+              "The owned side is labelled open-weight"
+            ],
+            [
+              16.5,
+              "The unnamed lit territory glows on the owned side, its red ring pulsing; still no name"
+            ]
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Rented",
+              {
+                "part": "pimxxdt"
+              }
+            ],
+            [
+              14.374,
+              "Open-weight (owned)",
+              {
+                "part": "prrh95o"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Rented",
+              {
+                "part": "pimxxdt"
+              }
+            ],
+            [
+              14.1,
+              "Open-weight (owned)",
+              {
+                "part": "prrh95o"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "duration",
+          "before": 16.5,
+          "after": 20.5
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "parent": 43,
+      "at": 1792518359726,
+      "author": "creator",
+      "note": "From the chat: Craft review n5: open the second question as the first closes.",
+      "scenes": [
+        "whole-map"
+      ],
+      "changes": [
+        {
+          "scene": "whole-map",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete map held, the amber line glowing under every territory",
+              "reason": "observe",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete map held, the amber line glowing under every territory",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "pwmjob2",
+              "say": "With a real job in front of you, which one do you reach for?"
+            }
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "visuals",
+          "before": [
+            "0.0s Every territory in view at once on both sides of the border",
+            "2.4s Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI",
+            "11.7s The amber line pulses from the 2017 paper through each territory, lighting each question in turn",
+            "18.9s The complete map holds still"
+          ],
+          "after": [
+            "0.0s Every territory in view at once on both sides of the border",
+            "2.4s Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI",
+            "11.7s The amber line pulses from the 2017 paper through each territory, lighting each question in turn",
+            "18.9s The complete map holds still",
+            "21.4s On the question, the prompt bar slides up beneath the map, cursor blinking"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Every territory in view at once on both sides of the border",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              2.416,
+              "Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI",
+              {
+                "part": "pzzxu4t",
+                "attend": "territory"
+              }
+            ],
+            [
+              11.661,
+              "The amber line pulses from the 2017 paper through each territory, lighting each question in turn",
+              {
+                "part": "pmfn3j8",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              18.893,
+              "The complete map holds still",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Every territory in view at once on both sides of the border"
+            ],
+            [
+              2.4,
+              "Outposts light near the border: Gemma by Google, gpt-oss by OpenAI, older Grok weights by xAI"
+            ],
+            [
+              11.7,
+              "The amber line pulses from the 2017 paper through each territory, lighting each question in turn"
+            ],
+            [
+              18.9,
+              "The complete map holds still"
+            ],
+            [
+              21.4,
+              "On the question, the prompt bar slides up beneath the map, cursor blinking"
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "type",
+          "before": [
+            [
+              2.416,
+              "Outposts: Gemma · gpt-oss · older Grok weights",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              11.661,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3.1,
+              "Outposts: Gemma · gpt-oss · older Grok weights",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              11.5,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "duration",
+          "before": 21.4,
+          "after": 24.4
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "parent": 44,
+      "at": 1792518362352,
+      "author": "creator",
+      "note": "From the chat: Craft review n5: the router answers the question whole-map now asks.",
+      "scenes": [
+        "router-q1"
+      ],
+      "changes": [
+        {
+          "scene": "router-q1",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pgfsij4",
+              "say": "To pick one for a job, ask three questions in order."
+            },
+            {
+              "id": "pkhyosr",
+              "say": "A law firm wants 300 pages of confidential contracts summarised, and the files must never leave its computers."
+            },
+            {
+              "id": "pqzh0p7",
+              "say": "Claude is the contract specialist, so is Claude the answer?"
+            },
+            {
+              "id": "p7bht6e",
+              "pause": "Claude held beside the unlit first gate, contracts waiting",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pksusfw",
+              "say": "No, because the first question is whether your data must stay in-house, and rented Claude would send it out."
+            },
+            {
+              "id": "pzab9q4",
+              "say": "The firm needs an open-weight model like Llama, Mistral, DeepSeek or Qwen on its own hardware, license checked."
+            }
+          ],
+          "after": [
+            {
+              "id": "pgfsij4",
+              "say": "Ask three questions, in order."
+            },
+            {
+              "id": "pkhyosr",
+              "say": "A law firm wants 300 pages of confidential contracts summarised, and the files must never leave its computers."
+            },
+            {
+              "id": "pqzh0p7",
+              "say": "Claude is the contract specialist, so is Claude the answer?"
+            },
+            {
+              "id": "p7bht6e",
+              "pause": "Claude held beside the unlit first gate, contracts waiting",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pksusfw",
+              "say": "No, because the first question is whether your data must stay in-house, and rented Claude would send it out."
+            },
+            {
+              "id": "pzab9q4",
+              "say": "The firm needs an open-weight model like Llama, Mistral, DeepSeek or Qwen on its own hardware, license checked."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "parent": 45,
+      "at": 1792518365804,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"strength is… catch is…\" shape; badges unchanged.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p39o0d5",
+              "say": "Claude's strength is careful writing and code, and many writers and programmers choose it on purpose."
+            },
+            {
+              "id": "poteakp",
+              "say": "Its catch is fewer extras, and no image generation."
+            }
+          ],
+          "after": [
+            {
+              "id": "p39o0d5",
+              "say": "Writers and programmers often pick Claude on purpose, for careful writing and code."
+            },
+            {
+              "id": "poteakp",
+              "say": "What you give up is extras: Claude makes no images."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "parent": 46,
+      "at": 1792518367591,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"strength is… catch is…\" shape; badges unchanged.",
+      "scenes": [
+        "copilot-badges"
+      ],
+      "changes": [
+        {
+          "scene": "copilot-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p3zgc4q",
+              "say": "Copilot's strength is working across your company's emails, files and meetings."
+            },
+            {
+              "id": "pksjkh5",
+              "say": "Its catch is a name Microsoft puts on so many products that two people saying it may mean different tools."
+            }
+          ],
+          "after": [
+            {
+              "id": "p3zgc4q",
+              "say": "Copilot shines when the job lives in your company's emails, files and meetings."
+            },
+            {
+              "id": "pksjkh5",
+              "say": "The trouble is the name: Microsoft puts it on so many products that two people saying it may mean different tools."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "parent": 47,
+      "at": 1792518369563,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"asked what if…\" shape; the stamped question stays.",
+      "scenes": [
+        "grok"
+      ],
+      "changes": [
+        {
+          "scene": "grok",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pl54r6s",
+              "say": "Grok, from Elon Musk's xAI, is the contrarian."
+            },
+            {
+              "id": "pb253u0",
+              "say": "Built into X, it asked what if a chatbot read the live feed and filtered far less?"
+            },
+            {
+              "id": "pgzl8ax",
+              "say": "Underneath, it still runs on the 2017 design."
+            }
+          ],
+          "after": [
+            {
+              "id": "pl54r6s",
+              "say": "Grok, from Elon Musk's xAI, is the contrarian."
+            },
+            {
+              "id": "pb253u0",
+              "say": "Built into X, it bets on a chatbot that reads the live feed and filters far less."
+            },
+            {
+              "id": "pgzl8ax",
+              "say": "Underneath, it still runs on the 2017 design."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "parent": 48,
+      "at": 1792518371201,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"strength is… catch is…\" shape; badges unchanged.",
+      "scenes": [
+        "grok-badges"
+      ],
+      "changes": [
+        {
+          "scene": "grok-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pa5wvny",
+              "say": "Grok's strength is what people on X are saying right now."
+            },
+            {
+              "id": "pxylfr5",
+              "say": "Its catch is that record, so check what it tells you somewhere else."
+            }
+          ],
+          "after": [
+            {
+              "id": "pa5wvny",
+              "say": "Want what people on X are saying right now? That's where Grok wins."
+            },
+            {
+              "id": "pxylfr5",
+              "say": "But with that record, check what it tells you somewhere else."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "parent": 49,
+      "at": 1792518372798,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"asked what if…\" shape; the stamped question stays.",
+      "scenes": [
+        "llama"
+      ],
+      "changes": [
+        {
+          "scene": "llama",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pox1l47",
+              "say": "Meta made owning a model mainstream from 2023 with Llama."
+            },
+            {
+              "id": "pp019ym",
+              "say": "It asked what if anyone could download a strong model and build on it, without paying per request?"
+            }
+          ],
+          "after": [
+            {
+              "id": "pox1l47",
+              "say": "Meta made owning a model mainstream from 2023 with Llama."
+            },
+            {
+              "id": "pp019ym",
+              "say": "The idea: anyone could download a strong model and build on it, without paying per request."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "parent": 50,
+      "at": 1792518374731,
+      "author": "creator",
+      "note": "From the chat: Craft review n7: vary the repeated \"strength is… catch is…\" shape; badges unchanged.",
+      "scenes": [
+        "mistral-border"
+      ],
+      "changes": [
+        {
+          "scene": "mistral-border",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pbu7t4m",
+              "say": "Mistral straddles the border, renting some top models while releasing others under Apache 2.0, a true open-source license."
+            },
+            {
+              "id": "pf86f2c",
+              "say": "The smallest of those run on a single laptop."
+            },
+            {
+              "id": "p3mfs3a",
+              "say": "Its strength is European control and compact models."
+            },
+            {
+              "id": "p2o5k8d",
+              "say": "Its catch is scale, with far less computing power than the US or Chinese giants."
+            }
+          ],
+          "after": [
+            {
+              "id": "pbu7t4m",
+              "say": "Mistral straddles the border, renting some top models while releasing others under Apache 2.0, a true open-source license."
+            },
+            {
+              "id": "pf86f2c",
+              "say": "The smallest of those run on a single laptop."
+            },
+            {
+              "id": "p3mfs3a",
+              "say": "That buys European control and compact models."
+            },
+            {
+              "id": "p2o5k8d",
+              "say": "The price is scale: far less computing power than the US or Chinese giants."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

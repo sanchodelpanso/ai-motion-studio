@@ -5,6 +5,7 @@ import type { Activity } from './api.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { DistillPanel, EvalComparePanel } from './DistillPanel.tsx';
 import './dev-monitor.css';
+import { RunUse } from './meters.tsx';
 
 type Feed = { runs: ModelRun[]; jobs: Activity[]; history: ModelRunSummary[]; past: Activity[] };
 const NO_FEED: Feed = { runs: [], jobs: [], history: [], past: [] };
@@ -87,7 +88,7 @@ export function DevMonitor({ board }: { board?: string }) {
           <b>{job.title}</b><span className="badge">Running</span>{!!going.length && <span className="dev-state running">{going.length} model call{going.length === 1 ? '' : 's'} going</span>}
           <span className="dev-job-more">{feed.jobs.length === 1 ? '' : open ? 'Hide details' : 'Details'}</span>
         </button>
-        <p>{[job.board, job.phase, job.started && seconds(job.started, now), spendLine(job.cost, job.usage)].filter(Boolean).join(' · ')}</p>
+        <p>{[job.board, job.phase, job.started && seconds(job.started, now), spendLine(job.cost, job.usage)].filter(Boolean).join(' · ')}<RunUse from={job.started} /></p>
         {job.progress && <p>{job.progress.done}{job.progress.of ? ` / ${job.progress.of}` : ''} {job.progress.unit}</p>}
         {!!job.scenes?.length && <p>{job.done?.length ?? 0} / {job.scenes.length} scenes{job.drawing?.length ? ` · ${job.drawing.length} in hand` : ''} · {job.failed?.length ?? 0} failed</p>}
         {shareOf(job) !== null && <div className="dev-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shareOf(job)! * 100)}><i style={{ width: `${Math.min(100, shareOf(job)! * 100)}%` }} /></div>}
@@ -96,8 +97,8 @@ export function DevMonitor({ board }: { board?: string }) {
           {job.log?.length ? <ol className="dev-job-log">{job.log.map((line, i) => <li key={i}>{line}</li>)}</ol> : <p>It has not reported a step yet.</p>}
           <h4>Its model calls</h4>
           {going.length || ended.length ? <div className="dev-job-calls">
-            {going.map(r => <button key={r.id} type="button" className={selectedKey === `live:${r.id}` ? 'selected' : ''} onClick={() => show(`live:${r.id}`)}><span className="dev-state running">{r.phase}</span> {r.model} · {seconds(r.started, now)} · {r.thinking.length.toLocaleString()} chars thought, {r.output.length.toLocaleString()} written</button>)}
-            {ended.map(({ key, r }) => <button key={key} type="button" className={selectedKey === key ? 'selected' : ''} onClick={() => show(key)}><span className={`dev-state ${r.state}`}>{r.state}</span> {r.model} · {seconds(r.started, r.finished ?? r.updated)} · {new Date(r.started).toLocaleTimeString()}</button>)}
+            {going.map(r => <button key={r.id} type="button" className={selectedKey === `live:${r.id}` ? 'selected' : ''} onClick={() => show(`live:${r.id}`)}><span className="dev-state running">{r.phase}</span> {r.model} · {seconds(r.started, now)} · {r.thinking.length.toLocaleString()} chars thought, {r.output.length.toLocaleString()} written{r.engine === 'claude' && <RunUse from={r.started} />}</button>)}
+            {ended.map(({ key, r }) => <button key={key} type="button" className={selectedKey === key ? 'selected' : ''} onClick={() => show(key)}><span className={`dev-state ${r.state}`}>{r.state}</span> {r.model} · {seconds(r.started, r.finished ?? r.updated)} · {new Date(r.started).toLocaleTimeString()}{r.engine === 'claude' && <RunUse from={r.started} to={r.finished ?? r.updated} />}</button>)}
           </div> : <p>{job.calls ? 'None seen yet. A call shows here while it runs, with its input, thinking and output below. (A rewrite started before this was added reports only the lines above.)' : 'None going right now.'}</p>}
         </div>}
       </article>; }) : <p className="hint">No active jobs{board ? ' for this storyboard' : ''}.</p>}
@@ -110,7 +111,7 @@ export function DevMonitor({ board }: { board?: string }) {
           <span className={`dev-state ${endOf(a)}`}>{END_LABEL[endOf(a)]}</span>
           <b>{a.title}</b>
           <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage),
-            a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} / ${a.scenes.length} scenes`].filter(Boolean).join(' · ')}</small>
+            a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} / ${a.scenes.length} scenes`].filter(Boolean).join(' · ')}<RunUse from={a.started} to={a.finished} /></small>
           {(a.error || a.summary) && <p className={a.error ? 'error' : ''}>{a.error ?? a.summary}</p>}
           {!!a.failed?.length && <p>{a.failed.slice(0, 4).map(f => `${f.scene}: ${f.error}`).join(' · ')}{a.failed.length > 4 ? ` · +${a.failed.length - 4} more` : ''}</p>}
         </li>)}

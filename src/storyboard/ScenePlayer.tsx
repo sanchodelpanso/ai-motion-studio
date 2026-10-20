@@ -1,12 +1,14 @@
 // The Review page's player for one scene, in the 2D animatic: play it in its 2D look with the voice-over, scrub it,
-// and comment on an area of a frame. A scene not drawn in the look yet shows only a button to render it. A comment is an edit note at that moment (the notes the
+// and comment on an area of a frame. A scene not drawn in the look yet plays its plan instead, beat by beat with the
+// voice-over, under a button to render it, so the video plays through it. A comment is an edit note at that moment (the notes the
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
 import { tr } from '../i18n/index.ts';
 import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
-import { durationOf, type EditNote, type Look2D, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, type StoryScene, type StoryboardDoc, type StoryboardPatch } from './types.ts';
+import { Colored } from './Sections.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './scenes-api.ts';
 
@@ -117,8 +119,6 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   };
   // Another scene starts from its beginning, with nothing selected.
   useEffect(() => { time.current = 0; setT(0); cancelArea(); }, [s.id]);
-  // A scene not drawn has nothing to play.
-  useEffect(() => { if (!drawn) setPlaying(false); }, [drawn]);
 
   // The voice-over: the whole track, kept at the scene's moment while it plays.
   useEffect(() => {
@@ -134,14 +134,15 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     a.currentTime = s.start + time.current;
     if (play) a.play().catch(() => undefined); else a.pause();
   }, [s.start]);
-  useEffect(() => { syncAudio(playing && drawn); }, [playing, voiceOn, voiceSrc, syncAudio, drawn]);
+  useEffect(() => { syncAudio(playing); }, [playing, voiceOn, voiceSrc, syncAudio]);
 
+  // A scene not drawn has no picture: its clock still runs, for its plan and the voice-over.
   const draw = useCallback((sec: number, tree?: FrameNode[]) => {
     const c = canvas.current?.getContext('2d');
-    if (c) drawSketch(c, shown, index, sec / d, false, tree);
-  }, [shown, index, d]);
+    if (c && drawn) drawSketch(c, shown, index, sec / d, false, tree);
+  }, [shown, index, d, drawn]);
   useEffect(() => {
-    if (!drawn) { const c = canvas.current?.getContext('2d'); c?.clearRect(0, 0, c.canvas.width, c.canvas.height); return; }
+    if (!drawn) { const c = canvas.current?.getContext('2d'); c?.clearRect(0, 0, c.canvas.width, c.canvas.height); }
     if (!playing) {
       // Paused while commenting: what the frame drew, to name what an area covers.
       const tree: FrameNode[] | undefined = commenting ? [] : undefined;
@@ -284,7 +285,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   // can take it as a click.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey || !drawn) return;
+      if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (typing(e.target) || !player.current?.checkVisibility()) return;
       e.preventDefault();
       e.stopPropagation();
@@ -292,7 +293,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [drawn]);
+  }, []);
   const beatAt = beats ? beats.reduce((k, b, i) => b.at <= t + 0.01 ? i : k, -1) : -1;
   // Comments whose moment this is: their areas, marked by how they stand.
   const now = s.start + t;
@@ -321,11 +322,14 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       onClick={() => { if (!commenting && drawn) setPlaying(p => !p); }}>
       <canvas ref={canvas} width={1280} height={720} className="sketch" aria-label={tr('This scene, playing')} />
       <div className="frame-tag">{`${look.name}${look.library ? ` ${look.library.version}` : ''}`.toUpperCase()}</div>
-      {!drawn && <div className="frame-render" onClick={e => e.stopPropagation()}>
-        {rendering ? <p role="status"><span className="scene-spinner" /> {tr('Rendering scene')} {String(index + 1).padStart(2, '0')}…</p> : <>
-          <button type="button" className="go" disabled={!!renderBlocked} title={renderBlocked} onClick={onRender}>{tr('Render scene')} {String(index + 1).padStart(2, '0')}</button>
-          <p>{renderBlocked ?? `${tr('Draws it in')} ${look.name} · ${tr('one model call')}`}</p>
-        </>}
+      {!drawn && <div className="frame-render frame-plan" onClick={e => e.stopPropagation()}>
+        <PlanCard scene={s} t={t} />
+        <div className="frame-plan-render">
+          {rendering ? <p role="status"><span className="scene-spinner" /> {tr('Rendering scene')} {String(index + 1).padStart(2, '0')}…</p> : <>
+            <button type="button" className="go" disabled={!!renderBlocked} title={renderBlocked} onClick={onRender}>{tr('Render scene')} {String(index + 1).padStart(2, '0')}</button>
+            <p>{renderBlocked ?? `${tr('Draws it in')} ${look.name} · ${tr('one model call')}`}</p>
+          </>}
+        </div>
       </div>}
       {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{tr('Note')} {n.n}</span></div>)}
       {commenting && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
@@ -385,12 +389,12 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       </div>}
     </div></div>{aside}</div>
     <div className="controls">
-      <button className="primary" disabled={!drawn} aria-label={playing ? tr('Pause') : tr('Play')} onClick={() => setPlaying(p => !p)}>
+      <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={() => setPlaying(p => !p)}>
         {playing ? <Pause className="filled" /> : <Play className="filled" />}
       </button>
       <span className="tc">{seconds(t)} / {seconds(d)}</span>
       <div className="scene-scrub">
-        <input type="range" min={0} max={d} step={0.01} value={t} disabled={!drawn} aria-label={tr('Time in this scene')} onChange={e => { setPlaying(false); seek(Number(e.target.value)); }} />
+        <input type="range" min={0} max={d} step={0.01} value={t} aria-label={tr('Time in this scene')} onChange={e => { setPlaying(false); seek(Number(e.target.value)); }} />
         {notes.map(n => <button key={n.id} type="button" className={`scrub-note ${noteState(n)}`} style={{ left: `${clamp((n.start - s.start) / d) * 100}%` }}
           title={`${tr('Note')} ${n.n}: ${noteWords(n.text)}`} aria-label={`${tr('Note')} ${n.n}`} onClick={() => { setPlaying(false); seek(n.start - s.start); }} />)}
       </div>
@@ -406,7 +410,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         {full ? <Minimize /> : <Maximize />}
       </button>
     </div>
-    {!!beats?.length && drawn && <div className="beat-lane" role="group" aria-label={tr('Beats')}>
+    {!!beats?.length && <div className="beat-lane" role="group" aria-label={tr('Beats')}>
       {beats.map((b, k) => {
         const end = beats[k + 1]?.at ?? d;
         return <button key={k} type="button" className={`beat${k === beatAt ? ' now' : ''}${k === selectedBeat ? ' on' : ''}`} style={{ flexGrow: Math.max(0.4, end - b.at) }}
@@ -415,6 +419,30 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         </button>;
       })}
     </div>}
+  </div>;
+}
+
+/**
+ * A scene not drawn yet, as the plan has it, in its frame: the beat at this moment and what is said then, then what the
+ * scene is for, what viewers see, the words on screen and what any picture of it must keep.
+ */
+function PlanCard({ scene, t }: { scene: StoryScene; t: number }) {
+  const cues = beatsOf(scene), k = cues.reduce((k, [at], i) => at <= t + 0.01 ? i : k, -1), cue = cues[k];
+  // What is said now: the part the voice is measured to be in, else the one the beat lands with.
+  const part = scene.voiceTiming?.parts.find(p => t >= p.start && t < p.end)?.id ?? cue?.[2]?.part;
+  const said = scene.narration.find(n => n.id === part);
+  const sees = scene.visuals.map(v => visualLine(v).text).filter(Boolean);
+  const list = (items: string[]) => <ul>{items.map((v, i) => <li key={i}><Colored text={v} /></li>)}</ul>;
+  return <div className="frame-plan-card">
+    <p className="frame-plan-tag">{tr('Not rendered yet')} · {cue ? `${tr('Beat')} ${String(k + 1).padStart(2, '0')} ${tr('of')} ${cues.length}` : tr('The plan')}</p>
+    <h3>{cue?.[1] ?? scene.title}</h3>
+    {said && <p className="frame-plan-say">{isPause(said) ? <em>{tr('Pause')}: {said.pause}</em> : `“${said.say}”`}</p>}
+    <div className="frame-plan-grid">
+      {scene.purpose && <section><h4>{tr('What the scene is for')}</h4><p>{scene.purpose}</p></section>}
+      {!!sees.length && <section><h4>{tr('What viewers see')}</h4>{list(sees)}</section>}
+      {!!scene.onScreen.length && <section><h4>{tr('On-screen text')}</h4>{list(scene.onScreen)}</section>}
+      {!!scene.keep?.length && <section><h4>{tr('Must preserve')}</h4>{list(scene.keep)}</section>}
+    </div>
   </div>;
 }
 

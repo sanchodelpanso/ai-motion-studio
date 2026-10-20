@@ -3,6 +3,8 @@ import type { Plugin } from 'vite';
 import { KEY_IDS, keyStatus, saveApiKey } from './api-keys.ts';
 import { cancelAuthSession, getAuthSession, sendAuthSessionInput, startAuthSession, type ProviderId } from './auth-session.ts';
 import { PROVIDER_IDS, openLogin, providerStatuses } from './providers.ts';
+import { probeLimits } from './claude-cli.ts';
+import { readMeters } from './claude-meters.ts';
 import { readBody, sameOrigin } from './vite-claude.ts';
 import { forgetElevenVoices } from './voice-eleven.ts';
 
@@ -12,8 +14,14 @@ const reply = (res: ServerResponse, status: number, body: unknown) => {
   res.end(JSON.stringify(body));
 };
 const IDS = PROVIDER_IDS;
+// The meters come free with every Claude call; with none for this long, one tiny call reads them (no more often).
+const STALE_MS = 10 * 60_000;
+let probed = 0;
 
-/** /api/providers/status and /api/providers/login: the picker's sign-in and allowance state for each CLI; /api/providers/keys: API keys set in Settings. */
+/**
+ * /api/providers/status and /api/providers/login: the picker's sign-in and allowance state for each CLI; /api/providers/keys: API keys set in Settings;
+ * /api/providers/meters: Claude's plan meters as calls read them, the last eight days (src/agents/meters.ts).
+ */
 export function providersApi(): Plugin {
   return {
     name: 'cs-motion-providers',
@@ -27,6 +35,12 @@ export function providersApi(): Plugin {
 
         if (pathname === '/api/providers/status' && req.method === 'GET') {
           return reply(res, 200, await providerStatuses(rawQuery.includes('fresh=1')));
+        }
+
+        if (pathname === '/api/providers/meters' && req.method === 'GET') {
+          const readings = readMeters(), now = Date.now();
+          if (now - (readings.at(-1)?.at ?? 0) > STALE_MS && now - probed > STALE_MS) { probed = now; void probeLimits().catch(() => null); }
+          return reply(res, 200, { readings });
         }
 
         // API keys: the page sends a key in and learns only whether one is set, never the key itself.

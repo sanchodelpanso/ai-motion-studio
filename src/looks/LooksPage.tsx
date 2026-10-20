@@ -24,7 +24,7 @@ import { DOMAINS } from './propose.ts';
 import PerspectivePicker from './PerspectivePicker.tsx';
 import { perspectivesUsed } from './perspectives.ts';
 import { exportLibrary, type LibraryExportProgress, type LibraryExportResult } from './export-library.ts';
-import { EngineMenu, EngineNote, store, useEngine } from '../storyboard/engine.tsx';
+import { EngineNote, store, useEngine } from '../storyboard/engine.tsx';
 import { took, usd, useShotRun } from '../storyboard/run-state.tsx';
 import { boardApi, type ShotJob, type StoryboardSummary } from '../storyboard/api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from '../storyboard/Activity.tsx';
@@ -538,9 +538,8 @@ export default function LooksPage() {
 
   return (
     <div className="sb looks">
-      <TopBar section="looks">
+      <TopBar section="looks" engine>
         <div className="spacer" />
-        <EngineMenu />
         <SettingsMenu />
         <ActivityButton state={activity} doc={null} scope={tr('the look library')} />
       </TopBar>

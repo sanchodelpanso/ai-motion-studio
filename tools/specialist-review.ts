@@ -90,10 +90,10 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
     const request = doc.brief
       ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
       : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
-    // The educator and the story editor judge length against the voice as it is read: measured where the voice-over
-    // matches the words.
+    // The educator, the story editor and the craft reviewer judge length against the voice as it is read: measured
+    // where the voice-over matches the words.
     let voice: VoiceTiming | undefined;
-    if (kind === 'educator' || kind === 'story') {
+    if (kind === 'educator' || kind === 'story' || kind === 'craft') {
       const manifest = await readVoiceManifest(boardVoiceDir(board)).catch(() => null);
       voice = { speed: doc.voice?.speed ?? 1, measured: manifest ? measuredVoice(doc, manifest.clips) : {} };
     }

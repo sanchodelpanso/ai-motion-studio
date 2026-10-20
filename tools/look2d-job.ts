@@ -1134,6 +1134,38 @@ export async function putBackClearedScene(board: string, id: string, scene: stri
   })).doc;
 }
 
+/**
+ * A sketch the creator liked becomes a scene's drawing as it is: its code is already draw(c, s, d) on the look's
+ * style, and drawing the scene again from the plan would only come close to it. Checked as a drawn scene is; the
+ * drawing it replaces is kept to put back. The cut into it is not connected: a connect run does that.
+ */
+export async function useSketchForScene(board: string, id: string, scene: string, code: string): Promise<StoryboardDoc> {
+  await sceneFree(board, id, [scene]);
+  const before = await readStoryboard(board), l = before.looks2d?.find(x => x.id === id), s = before.scenes.find(x => x.id === scene);
+  if (!l) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+  if (!s) throw fail(404, 'That scene is gone from this storyboard. Reload the page.');
+  if (l.graph || !l.style.trim()) throw fail(400, 'A sketch is canvas code: it can be the drawing of a look drawn as canvas code, with a style.');
+  const d = durationOf(s), shot = l.staging === 'free' ? l.direction?.scenes[scene] : undefined;
+  const checked = checkAnimaticCode(l.style, code, transitionOf(s, shot), d, probeTimes(d, beatsOf(s).map(([t]) => t)));
+  if (checked.errors.length) throw fail(422, `The sketch does not run as the scene: ${checked.errors[0]}`);
+  return (await updateStoryboard(board, doc => {
+    if (!doc) throw fail(404, `No storyboard "${board}".`);
+    const now = doc.scenes.find(x => x.id === scene);
+    if (!now) throw fail(404, 'That scene is gone from this storyboard. Reload the page.');
+    const looks2d = (doc.looks2d ?? []).map(look => {
+      if (look.id !== id) return look;
+      const was = look.scenes[scene] ?? look.cleared?.[scene];
+      const { [scene]: _, ...cleared } = look.cleared ?? {};
+      const next: Look2DScene = {
+        code, hash: contentHash(now), drawnFor: contentParts(now), at: Date.now(),
+        ...(was && { earlier: [{ code: was.code, at: was.at, hash: was.hash, ...(was.run && { run: was.run }), ...(was.shot && { shot: was.shot }) }, ...earlierDrawings(was)] }),
+      };
+      return { ...look, scenes: { ...look.scenes, [scene]: next }, cleared: Object.keys(cleared).length ? cleared : undefined };
+    });
+    return { ...doc, looks2d };
+  })).doc;
+}
+
 export async function restoreLook2DScene(board: string, id: string, scene: string, index = 0): Promise<StoryboardDoc> {
   await sceneFree(board, id, [scene]);
   return (await updateStoryboard(board, doc => {

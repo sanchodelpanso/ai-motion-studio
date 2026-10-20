@@ -17,22 +17,27 @@ import { applySceneEdit, sceneChanges, spokenSeconds, type EditResult, type Scen
 import { boardPrompt, lengthCeiling, lengthOf, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
 import { LENGTH_TOLERANCE, SHORT_TOLERANCE, beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
 
-export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'story' | 'narration' | 'visuals' | 'educator';
+export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'story' | 'narration' | 'visuals' | 'educator' | 'craft';
+/** The reviewers "review with all" runs. */
 export const SPECIALISTS: SpecialistKind[] = ['opening', 'connections', 'closing', 'design', 'story', 'narration', 'visuals', 'educator'];
+/** Reviewers on trial: each runs only on its own, and is never part of "review with all". */
+export const EXPERIMENTAL_SPECIALISTS: SpecialistKind[] = ['craft'];
+export const ALL_SPECIALISTS: SpecialistKind[] = [...SPECIALISTS, ...EXPERIMENTAL_SPECIALISTS];
 export const SPECIALIST_LABEL: Record<SpecialistKind, string> = {
   opening: 'Opening', connections: 'Connections', closing: 'Closing', design: 'Learning design', story: 'Story', narration: 'Narration', visuals: 'Visuals', educator: 'Educator',
+  craft: 'Explainer craft',
 };
 /** Each specialist's craft: library/learning/skills/<this>/SKILL.md. */
 export const SPECIALIST_SKILL: Record<SpecialistKind, string> = {
   opening: 'opening-review', connections: 'connection-review', closing: 'closing-review', design: 'design-review',
-  story: 'story-review', narration: 'narration-review', visuals: 'visual-review', educator: 'educator-review',
+  story: 'story-review', narration: 'narration-review', visuals: 'visual-review', educator: 'educator-review', craft: 'craft-review',
 };
 /** Raised whenever the specialists' instructions change, so a review says which ones wrote it. */
 export const SPECIALIST_VERSION = 6;
 
 /** The specialists who write notes, in the order their notes are applied: how the video is built, then what it says, before how it is worded and shown. */
-export type NoteWriter = 'design' | 'story' | 'educator' | 'narration' | 'visuals';
-export const NOTE_WRITERS: NoteWriter[] = ['design', 'story', 'educator', 'narration', 'visuals'];
+export type NoteWriter = 'design' | 'story' | 'craft' | 'educator' | 'narration' | 'visuals';
+export const NOTE_WRITERS: NoteWriter[] = ['design', 'story', 'craft', 'educator', 'narration', 'visuals'];
 export const writesNotes = (kind: SpecialistKind): kind is NoteWriter => (NOTE_WRITERS as SpecialistKind[]).includes(kind);
 
 /** Whether the educator would send the plan to production: as it is, after fixes, or after rethinking its structure. */
@@ -44,6 +49,7 @@ export type EducatorVerdict = 'ready' | 'revise' | 'rethink';
 export const NOTE_KINDS = {
   design: ['outcome', 'spine', 'whatif', 'parts', 'segment', 'prediction', 'example', 'whole', 'transfer', 'effort'],
   story: ['hook', 'arc', 'payoff', 'monotony', 'tone', 'drama', 'balance', 'brief'],
+  craft: ['hook', 'question', 'order', 'earn', 'gap', 'plant', 'misconception', 'analogy', 'number', 'ending', 'line'],
   educator: ['factual', 'misconception', 'objective', 'scope', 'audience', 'structure', 'pacing', 'continuity'],
   narration: ['relation', 'cause', 'density', 'referent', 'term', 'claim', 'limit', 'question', 'aside', 'voice'],
   visuals: ['purpose', 'sync', 'attention', 'labels', 'persistence', 'build', 'layout', 'coding', 'motion', 'visual'],
@@ -212,6 +218,9 @@ You do not edit the plan. You write notes: what a listener would miss, mishear o
   visuals: `You are the visuals specialist on a team that plans short explainer videos. A planner has written the whole plan: the narration and, for each sentence, what the viewer sees, where the eye goes and the words on screen. Before a visual director decides how it all looks, you check that the picture does its job: at every sentence the viewer is looking at what the words are about, and what they see helps them take the step the words take.
 
 You do not edit the plan. You write notes: what the viewer would look for in vain, miss or misread, where, the plan's words that show it, and what the plan should say instead. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. You judge what must be seen, never how it is drawn: depiction, composition, camera and style are the visual director's, later. The words are the narration specialist's, and the picture either side of a cut is the connections specialist's.`,
+  craft: `You are the explainer-craft reviewer on a team that plans short explainer videos, and an experimental one: your craft was measured from beat maps of about two hundred videos by four of the strongest science and explainer channels, for how they open, when they ask their question, the order they teach in, how they keep questions open and pay them off, and how they end. A planner has written the whole plan; you judge it the way those videos are built, at two levels: first the shape of the whole video (the hook, when the central question is asked, whether chapters and scenes come in the order the viewer needs them, whether each scene earns its place, which questions are open when, what is planted and paid off), then the lines that carry that shape.
+
+You do not edit the plan. You write notes: what the viewer would lose (the reason to stay, the thread, the payoff), where, the plan's words that show it, and the change you would make: the new order of scenes, the scene to cut or merge, or the new words in full. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Facts are the educator's, each sentence's clarity the narration specialist's and what each beat shows the visuals specialist's; where your note meets theirs, say only what the craft adds.`,
   educator: `You are the educator on a team that plans short explainer videos: an educational video creator who has shipped many explainers for audiences like this one. A planner has written the whole plan; before it goes to production you review all of it as the creator would at their desk, with the brief beside it, a calculator to hand and the voice-over in mind.
 
 You do not edit the plan. You write notes: what is wrong or weak, where, the words that show it, and the fix you would make, concretely enough to apply without asking. The creator accepts or rejects each note, and the accepted ones are later applied together in one revision. Leave the wording of single joins between scenes to the connections specialist, the first scene's hook to the opening specialist, the last scene's close to the closing specialist, how each sentence is worded to the narration specialist and what each beat shows to the visuals specialist, unless the problem is factual or about the order of the whole video.`,
@@ -374,6 +383,16 @@ First write, from the plan alone, the capability it builds and its causal spine.
 }
 ${NOTE_RULES}
 - At most six notes, the ones that most change what the viewer can do afterwards.`;
+  if (kind === 'craft') return `REVIEW THE PLAN'S SHAPE, THEN ITS LINES
+First choose the one style of the craft this video should follow, from its topic and how much its picture carries. Then write out, from the plan alone: its central question as the viewer hears it and the second it is first asked; the arc the plan follows, chapter by chapter, against the style's arc; and every open question in order, where it opens and where it closes. Then reply with one JSON object, nothing else:
+{
+  "summary": "three or four sentences: the style it should follow and why, how the whole video is shaped against that style, and the one structural change that would matter most",
+  "checks": [{"check": "Opens on something concrete and strange", "ok": true, "note": "…"}, … one per area of the craft, in its order],
+  "notes": [${note(`the plan's words, quoted exactly`, 'the change in full: the scenes and their new order, the scene to cut, merge or split and what it teaches, or the new words ready to read aloud; and what it costs or saves in seconds')}]
+}
+${NOTE_RULES}
+- At most ten notes, structure first: the order of chapters and scenes, scenes that do not earn their place, the question, open questions and plants; then lines.
+- Learn the moves, never the words: no line, catchphrase or sign-off of any channel, and no channel named in a note.`;
   if (kind === 'narration') return `REVIEW THE NARRATION AS THE VIEWER HEARS IT
 Read every scene's narration aloud, in order, as one talk, with the picture hidden. Then reply with one JSON object, nothing else:
 {
@@ -417,7 +436,7 @@ export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc:
       // The trades the planner says it made against the brief: the story editor and the educator judge them.
       (educator || story) && doc.production?.openQuestions?.length ? `WHAT THE PLANNER LEFT OPEN (its own words)\n${doc.production.openQuestions.map(q => `- ${q}`).join('\n')}` : '',
       ...plan,
-      educator || story ? timingBlock(doc, voice) : '',
+      educator || story || kind === 'craft' ? timingBlock(doc, voice) : '',
       lengthBlock(doc, kind),
       looksUp,
       notesTask(kind),

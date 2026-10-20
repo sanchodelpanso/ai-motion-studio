@@ -12,7 +12,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
-import { childEnv, claudeCommand, THINKING_SHOWN, usageAccount } from './claude-cli.ts';
+import { childEnv, claudeCommand, limitsOf, THINKING_SHOWN, usageAccount, type RateLimitInfo } from './claude-cli.ts';
+import { noteMeters } from './claude-meters.ts';
 import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { codexBin } from './codex-cli.ts';
@@ -156,6 +157,8 @@ async function drive(bin: string, cwd: string, o: CliAgentOptions, started: numb
       if (live) {
         try {
           const event = JSON.parse(line);
+          // Whole events only: the partial ones (a few per token) add up to the message that follows them.
+          if (event.type !== 'stream_event') live.event?.(event);
           const delta = event.event?.delta;
           const block = event.event?.content_block;
           if (block?.type === 'thinking' || event.type === 'turn.started') live.phase('thinking');
@@ -255,10 +258,11 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         let e: {
           type?: string; subtype?: string; is_error?: boolean; result?: string; total_cost_usd?: number;
           usage?: { input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number; output_tokens?: number };
-          event?: StreamEvent;
+          event?: StreamEvent; rate_limit_info?: RateLimitInfo;
           message?: { content?: { type?: string; text?: string; name?: string; id?: string; input?: Record<string, unknown>; tool_use_id?: string; is_error?: boolean; content?: unknown }[] };
         };
         try { e = JSON.parse(line); } catch { return; }
+        if (e.type === 'rate_limit_event' && e.rate_limit_info) return noteMeters(limitsOf(e.rate_limit_info));
         if (e.type === 'stream_event' && e.event) return progress(e.event);
         for (const block of e.message?.content ?? []) {
           if (block.type === 'text' && block.text?.trim()) { text = block.text.trim(); o.onEvent?.({ type: 'text', text }); }

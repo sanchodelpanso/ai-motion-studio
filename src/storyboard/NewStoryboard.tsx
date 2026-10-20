@@ -15,7 +15,7 @@ import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import DeckLook from '../looks/DeckLook.tsx';
 import LookPreview from '../looks/LookPreview.tsx';
 import { boardApi, newBoardApi, type BoardDone, type BoardJob, type BriefPoints, type BriefSuggestion, type HookSuggestion, type PresentationAttachment, type StoryboardSummary } from './api.ts';
-import { ENGINE_LABEL, EngineMenu, EngineNote, store, useEngine } from './engine.tsx';
+import { ENGINE_LABEL, EngineNote, store, useEngine } from './engine.tsx';
 import { BOARD_MINUTES } from './generate.ts';
 import { took, usd } from './run-state.tsx';
 import { MAX_HOOK_ALTERNATIVES, MAX_LOOK_PICKS, MAX_TOPIC_CHARS, pad2, pointsOf, type AudienceProfile, type ExplanationBrief, type HookMode, type ProductionTarget } from './types.ts';
@@ -571,14 +571,13 @@ export default function NewStoryboardPage() {
 
   return (
     <div className="sb new-page">
-      <TopBar section="storyboards">
+      <TopBar section="storyboards" engine>
         <nav className="crumbs" aria-label={tr('Where you are')}>
           <a href="/storyboard.html">{tr('Storyboards')}</a>
           <span aria-hidden="true">/</span>
           <span className="crumb-here" aria-current="page">{tr('New storyboard')}</span>
         </nav>
         <div className="spacer" />
-        <EngineMenu />
         <SettingsMenu />
       </TopBar>
 

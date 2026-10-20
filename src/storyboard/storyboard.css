@@ -773,6 +773,16 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .frame-render { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 10px; background: #0B0C0E; cursor: default; }
 .sb .frame-render p { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .sb .frame-render .go { font-size: 15px; padding: 10px 18px; }
+.sb .frame-render.frame-plan { place-content: stretch; justify-items: stretch; grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+.sb .frame-plan-card { min-height: 0; overflow: auto; padding: 4% 5% 2%; display: flex; flex-direction: column; gap: 8px; }
+.sb .frame-plan-card .frame-plan-tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cat, var(--cyan)); }
+.sb .frame-plan-card h3 { margin: 0; font-size: 20px; line-height: 1.25; color: var(--text); }
+.sb .frame-plan-card .frame-plan-say { display: block; font-size: 14px; line-height: 1.45; color: var(--text); opacity: .85; }
+.sb .frame-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin-top: 6px; }
+.sb .frame-plan-grid h4 { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.sb .frame-plan-grid p, .sb .frame-plan-grid ul { display: block; margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sb .frame-plan-grid ul { padding-left: 16px; }
+.sb .frame-plan-render { display: flex; align-items: center; gap: 12px; padding: 10px 5% 4%; border-top: 1px solid rgba(255, 255, 255, .06); }
 .sb .scene-player.full { display: grid; align-content: center; gap: 10px; padding: 16px; background: #000; }
 .sb .scene-scrub { position: relative; flex: 1 1 200px; min-width: 140px; display: flex; align-items: center; height: 36px; }
 .sb .scene-scrub input[type="range"] { width: 100%; accent-color: var(--cyan); }
@@ -1454,11 +1464,13 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .section-rewrite textarea { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
 
 /* The engine every run uses, picked once in the top bar. */
-.engine-menu { position: relative; }
-.engine-menu > summary { cursor: pointer; list-style: none; font-size: 12px; padding: 5px 12px; border: 1px solid var(--line, #2A2F35); background: var(--panel, #181B1F); color: var(--soft, #C4C9CF); border-radius: 999px; opacity: .88; white-space: nowrap; transition: all .15s ease; user-select: none; }
-.engine-menu > summary:hover { opacity: 1; border-color: var(--cyan, #52D4E4); color: var(--text, #E6E8EB); }
+/* Its name is on Claude's plan meter, which opens the picker. */
+.engine-menu { position: relative; margin-left: auto; }
+.engine-menu > summary { cursor: pointer; list-style: none; user-select: none; }
 .engine-menu > summary::-webkit-details-marker { display: none; }
-.engine-menu[open] > summary { opacity: 1; border-color: var(--cyan, #52D4E4); color: var(--text, #E6E8EB); background: var(--panel2, #1F2328); }
+.engine-menu > summary .quota { margin-left: 0; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.engine-menu > summary:hover .quota, .engine-menu[open] > summary .quota { border-color: var(--cyan, #52D4E4); }
+.engine-menu[open] > summary .quota { background: var(--panel2, #1F2328); }
 
 .engine-menu-panel {
   position: absolute;

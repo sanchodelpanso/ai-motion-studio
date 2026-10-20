@@ -34,7 +34,6 @@ export function mergeSpend(a: Spend | undefined, b: Spend | undefined): Spend | 
 }
 
 const kilo = (n: number) => n >= 1_000_000 ? `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M` : n >= 1000 ? `${(n / 1000).toFixed(n >= 100_000 ? 0 : 1)}k` : String(n);
-const pct = (share: number) => `${Math.round(share * 100)}%`;
 export const usd = (n: number) => n < 0.01 ? `$${n.toFixed(4)}` : `$${n.toFixed(2)}`;
 
 const DOLLARS_KEY = 'cs-motion.show-dollars', CHANGED = 'cs-motion:show-dollars';
@@ -52,18 +51,13 @@ export function onShowDollars(changed: () => void) {
 }
 
 /**
- * What a run used, in a few words; '' when there is nothing to say. Tokens and the plan's limits by default
- * ("412k tokens, 38k written · 3% of the session · session 41% used, week 12%"); with dollar estimates turned on,
- * the CLI's figure too ("≈ $1.84 at API prices").
+ * What a run used, in a few words; '' when there is nothing to say. Tokens by default ("412k tokens, 38k written");
+ * with dollar estimates turned on, the CLI's figure too ("≈ $1.84 at API prices"). The plan's meters are the top
+ * bar's, and what a run used of them is measured from them (runUse in src/storyboard/meters.tsx).
  */
 export function spendLine(cost: number | undefined | null, spend?: Spend | null, dollars = showDollars()): string {
   const parts: string[] = [];
-  if (spend?.tokens) {
-    parts.push(`${kilo(spend.tokens)} tokens${spend.output ? `, ${kilo(spend.output)} written` : ''}`);
-    const share = spend.session !== undefined && spend.sessionAtStart !== undefined ? spend.session - spend.sessionAtStart : 0;
-    if (share >= 0.005) parts.push(`${pct(share)} of the session`);
-    if (spend.session !== undefined) parts.push(`session ${pct(spend.session)} used${spend.week !== undefined ? `, week ${pct(spend.week)}` : ''}`);
-  }
+  if (spend?.tokens) parts.push(`${kilo(spend.tokens)} tokens${spend.output ? `, ${kilo(spend.output)} written` : ''}`);
   if (dollars && cost) parts.push(`≈ ${usd(cost)} at API prices`);
   return parts.join(' · ');
 }

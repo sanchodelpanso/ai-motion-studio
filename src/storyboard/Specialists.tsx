@@ -18,7 +18,7 @@ import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine
 import type { Regeneration } from './regenerate.ts';
 import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
-import { SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
+import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -38,10 +38,13 @@ const NOTE_KIND_LABEL: Record<ReviewNoteKind, string> = {
   limit: 'Model limit', question: 'Question', aside: 'Aside', voice: 'Voice',
   purpose: 'Purpose', sync: 'Sync', attention: 'Attention', labels: 'Labels', persistence: 'Persistence', build: 'Build',
   layout: 'Layout', coding: 'Coding', motion: 'Motion', visual: 'Visual',
+  order: 'Order', earn: 'Earns its place', gap: 'Open question', plant: 'Plant and payoff', analogy: 'Analogy', number: 'Number',
+  ending: 'Ending', line: 'Line',
 };
 const NO_NOTES: Record<NoteWriter, string> = {
   design: 'No notes: the plan is built so a viewer can use the idea, not only repeat it.',
   story: 'No notes: a viewer of this audience would stay to the end and trust it.',
+  craft: 'No notes: the video is shaped the way the strongest explainers are.',
   educator: 'No notes: the educator would send it to production as it is.',
   narration: 'No notes: every sentence says what it means.',
   visuals: 'No notes: at every sentence the picture shows what the words are about.',
@@ -399,10 +402,10 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
 
   const latest = (kind: SpecialistKind) => status?.reviews.find(r => r.kind === kind);
   const also = alsoRaised(status?.reviews ?? []);
-  const waiting = SPECIALISTS.reduce((n, k) => n + (latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)).length ?? 0)
+  const waiting = ALL_SPECIALISTS.reduce((n, k) => n + (latest(k)?.proposals.filter(p => !p.kept && !p.discarded && baseHolds(doc, p)).length ?? 0)
     + (latest(k)?.notes?.filter(noteOpen).length ?? 0), 0);
 
-  const noteReviews = SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
+  const noteReviews = ALL_SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
   const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(noteOpen).length ?? 0), 0);
   // Accepted is not applied: until the plan is regenerated from them, accepted notes change nothing, voice included.
   const unapplied = status ? readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0) : 0;
@@ -417,7 +420,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       <p className="hint">{tr('Eight reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Five read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the story editor (whether a viewer stays and trusts it: the hook, the build and its payoff, a voice that sounds like a person, fairness, the brief\'s shape), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it: accepted notes change nothing until then. Their craft is in library/learning/skills.')}</p>
       <EngineNote choice={choice} engines={ENGINES} />
       <div className="actions">
-        <button className="go" disabled={!usable || running.length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all eight again') : tr('Review with all eight')}</button>
+        <button className="go" disabled={!usable || running.filter(k => SPECIALISTS.includes(k)).length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all eight again') : tr('Review with all eight')}</button>
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
         {choice.engine === 'claude' && <label className="check" title={tr('The educator and the story editor search and read sources for every fact that can change or be disputed, and cite them in their notes. Slower, and a little more expensive.')}>
           <input type="checkbox" checked={research} onChange={e => setResearch(e.target.checked)} /> {tr('Check facts on the web')}</label>}
@@ -426,7 +429,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       </div>
       {unapplied > 0 && <p className="hint changed">{tr('{n} accepted notes are not in the plan yet: they change nothing, the voice-over included, until the plan is regenerated from them (Regenerate the plan, below) and the result is kept.', { n: unapplied })}</p>}
 
-      {SPECIALISTS.map(kind => {
+      {ALL_SPECIALISTS.map(kind => {
         const review = latest(kind), earlier = status?.reviews.filter(r => r.kind === kind).slice(1) ?? [], fail = status?.failed[kind];
         const counts = (review?.joins ?? []).reduce((n, j) => ({ ...n, [j.rating]: (n[j.rating] ?? 0) + 1 }), {} as Partial<Record<JoinRating, number>>);
         const rough = (review?.joins ?? []).filter(j => j.rating !== 'smooth');
@@ -434,6 +437,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
           <div className="specialist" key={kind}>
             <div className="specialist-head">
               <b>{SPECIALIST_LABEL[kind]}</b>
+              {EXPERIMENTAL_SPECIALISTS.includes(kind) && <span className="badge" title={tr('On trial: run on its own, never part of "Review with all eight". Its craft is measured from about 225 analysed pop-science videos (library/learning/skills/craft-review).')}>{tr('experimental')}</span>}
               {review?.rating && <span className={`badge ${RATING_BADGE[review.rating]}`}>{review.rating}</span>}
               {review?.verdict && <span className={`badge ${VERDICT_BADGE[review.verdict]}`}>{review.verdict}</span>}
               {review?.notes && <span className="hint">{review.notes.length} {tr('note')}{review.notes.length === 1 ? '' : 's'}{review.notes.some(n => n.severity === 'must') ? ` · ${review.notes.filter(n => n.severity === 'must').length} must` : ''}{review.notes.some(n => n.accepted) ? ` · ${review.notes.filter(n => n.accepted).length} accepted` : ''}</span>}
@@ -443,7 +447,9 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
             </div>
             {running.includes(kind) && <p className="hint">{tr('Reading the whole plan')}{review ? tr('; the review below is the last one') : ''}.</p>}
             {fail && !running.includes(kind) && (!review || fail.at > review.at) && <p className="error">{tr('The last review failed:')} {fail.error}</p>}
-            {!review && !running.includes(kind) && !fail && <p className="hint">{tr('Not reviewed yet.')}</p>}
+            {!review && !running.includes(kind) && !fail && <p className="hint">{kind === 'craft'
+              ? tr('Not reviewed yet. Judges the whole video the way the strongest pop-science explainers are built: the hook, when the question is asked, the order of chapters and scenes, whether each scene earns its place, open questions and payoffs, then the lines.')
+              : tr('Not reviewed yet.')}</p>}
             {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} also={also} name={name} onSeek={seek} busy={!!busy}
               onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
               onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)}

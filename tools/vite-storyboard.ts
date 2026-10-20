@@ -27,11 +27,13 @@ import { MAX_ASK_CHARS as MAX_ASSET_ASK, MAX_ASSET_BYTES, type AssetChange } fro
 import { assetJobStatus, cancelAssetJob, changeAssets, copyAssets, pickCandidate, proposeAssets, startAssetFind, startAssetVector, uploadAssetFile, useEarlierFile } from './asset-job.ts';
 import { cancelExplore, exploreStatus, pickExploreOption, startExplore } from './explore-job.ts';
 import { cancelChapterDraft, chapterDraftStatus, deleteChapterDraft, startChapterDraft } from './chapter-draft-job.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D } from './look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from './look2d-job.ts';
+import { sketchCode } from './chat/index.ts';
+import { recordOutcome } from './training-log.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from './specialist-review.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from './plan-regenerate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from './scene-versions.ts';
-import { SPECIALISTS } from '../src/storyboard/specialists.ts';
+import { ALL_SPECIALISTS } from '../src/storyboard/specialists.ts';
 import { acceptPreparation, changeFindings, discardPreparation, editPlan, importCut, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from './plan-review.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { readBinaryBody, readBody, sameOrigin } from './vite-claude.ts';
@@ -169,6 +171,8 @@ const picture = (dataUrl: string) => Buffer.from(dataUrl.replace(PICTURE, ''), '
  *   POST  /api/storyboards/<name>/look2d/compose  {roles: {ground, things, type, motion}}: combine 2D looks by role into a new one
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
+ *   POST  /api/storyboards/<name>/look2d/from-sketch {look, scene, asset}: a sketch the chat drew (an asset) becomes the
+ *                                                 scene's drawing as it is, its code unchanged; the one it replaces is kept
  *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
  *   POST  /api/animatics/start           AnimaticRequest: draw a storyboard's 2D animatic, some of its scenes again, or redo its look
  *   GET   /api/animatics/<board>/status  the animatic being drawn, and the last result
@@ -441,7 +445,7 @@ export function storyboardApi(): Plugin {
             return reply(res, 202, await startChapterDraft(name, body));
           }
           // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills))?$/.exec(url);
+          const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch))?$/.exec(url);
           if (in2d) {
             const name = decodeURIComponent(in2d[1]), what = in2d[2];
             if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
@@ -487,6 +491,16 @@ export function storyboardApi(): Plugin {
             if (what === 'put-back-cleared') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
               return reply(res, 200, await putBackClearedScene(name, body.look!, body.scene));
+            }
+            if (what === 'from-sketch') {
+              const { scene, asset } = body as { scene?: unknown; asset?: unknown };
+              if (typeof scene !== 'string' || typeof asset !== 'string') return reply(res, 400, { error: 'Say which scene, and which sketch (its asset id).' });
+              const code = await sketchCode(name, asset);
+              if (!code) return reply(res, 404, { error: `No sketch code for asset "${asset}": only sketches the chat drew have it.` });
+              // The two lines the chat heads a sketch's file with (its title, the moment it was drawn at) are not the scene's.
+              const own = code.replace(/^\/\/ [^\n]*\n\/\/ Drawn in [^\n]*\n/, ''), doc = await useSketchForScene(name, body.look!, scene, own);
+              void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, asset, scene, look: body.look! });
+              return reply(res, 200, doc);
             }
             if (what === 'restore') {
               if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
@@ -661,9 +675,9 @@ export function storyboardApi(): Plugin {
             }
             if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
             if (what === 'specialists/run') {
-              const kind = body.kind === undefined ? undefined : SPECIALISTS.find(k => k === body.kind);
+              const kind = body.kind === undefined ? undefined : ALL_SPECIALISTS.find(k => k === body.kind);
               const engine = body.engine === undefined ? undefined : (['claude', 'codex', 'gemini'] as const).find(e => e === body.engine);
-              if ((body.kind !== undefined && !kind) || (body.engine !== undefined && !engine)) return reply(res, 400, { error: `Run ${SPECIALISTS.join(' or ')}, on claude or codex.` });
+              if ((body.kind !== undefined && !kind) || (body.engine !== undefined && !engine)) return reply(res, 400, { error: `Run ${ALL_SPECIALISTS.join(' or ')}, on claude or codex.` });
               if ([body.model, body.effort].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model and effort are strings.' });
               storyboardPath(name);
               if (body.research !== undefined && typeof body.research !== 'boolean') return reply(res, 400, { error: 'research is true or false.' });

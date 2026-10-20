@@ -9,6 +9,8 @@ export type ModelRunSummary = Omit<ModelRun, 'input' | 'thinking' | 'output' | '
 export interface ModelObserver {
   phase(value: string): void;
   append(field: 'thinking' | 'output' | 'logs', text: string): void;
+  /** An agent's event as the CLI sent it (its tool calls and their results, pictures and all): for the training log. */
+  event?(value: unknown): void;
   finish(result?: unknown, error?: unknown): void;
 }
 let observe: ((engine: string, model: string, input: unknown) => ModelObserver) | undefined;

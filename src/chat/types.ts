@@ -86,6 +86,8 @@ export type ChatUndo =
   /** A scene's stills as they were (null: it had none). */
   | { kind: 'stills'; scene: string; was: SceneStills | null }
   | { kind: 'finding'; remove: string }
+  /** A sketch made a scene's drawing in a look (code): the drawing before it put back, or none if it had none. */
+  | { kind: 'drawing'; look: string; scene: string; code: string; had: boolean }
   /** A comment left on the video's timeline (an edit note), by id. */
   | { kind: 'note'; remove: string }
   /** A timeline comment changed: its words, picture and done as they were. */

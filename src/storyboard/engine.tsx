@@ -12,6 +12,7 @@ import { GEMINI_DEFAULT_MODEL, GEMINI_MODELS, GeminiCliClient } from '../agents/
 import { OllamaClient, pickDefaultModel, type OllamaModel } from '../agents/ollama.ts';
 import type { ShotEngine } from './api.ts';
 import { ProviderAuthModal } from './ProviderAuthModal.tsx';
+import { QuotaMeter } from './meters.tsx';
 
 interface Connection {
   state: 'checking' | 'ok' | 'down' | 'login' | 'limited' | 'missing';
@@ -326,11 +327,12 @@ export function EnginePicker({ choice, disabled, engines = ENGINE_IDS }: { choic
 const describe = (c: EngineChoice) => `${ENGINE_LABEL[c.engine]} · ${c.model || 'no model'}${c.effort ? ` · ${c.effort}` : ''}`;
 
 /** The top bar's one picker: the engine, model and effort every run on every page uses. */
+/** The engine every run uses, picked in the top bar: its name on Claude's plan meter, which opens the picker. */
 export function EngineMenu() {
   const choice = useEngine({ tools: false });
   return (
     <details className="dropdown engine-menu">
-      <summary title={tr('The engine every run uses')}>{describe(choice)}</summary>
+      <summary><QuotaMeter name={describe(choice)} hint={tr('The engine every run uses: click to change it.')} /></summary>
       <div className="engine-menu-panel"><EnginePicker choice={choice} /></div>
     </details>
   );

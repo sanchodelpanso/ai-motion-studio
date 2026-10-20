@@ -19,6 +19,7 @@ import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
 import { LIBRARY_SCOPE, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, parseTime, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
+import { RunUse } from '../storyboard/meters.tsx';
 
 const KEY = { open: 'cs-motion.chat.open', width: 'cs-motion.chat.width', chat: (scope: string) => `cs-motion.chat.current.${scope}`, tabs: (scope: string) => `cs-motion.chat.tabs.${scope}` };
 const store = {
@@ -337,7 +338,7 @@ function Message({ m, here, pictures, approvals, changes, onApprove, onUndo }: {
     {m.error && <p className="chat-error">{m.error}</p>}
     {approvals.map(a => <ApprovalCard key={a.id} a={a} onApprove={ok => onApprove(a, ok)} />)}
     {!!changes.length && <Changes changes={changes} here={here} onUndo={onUndo} />}
-    <p className="chat-meta">{m.engine ? `${ENGINE_LABEL[m.engine.engine]} ${m.engine.model}` : ''}{m.seconds ? ` · ${m.seconds} s` : ''}{dollars && m.cost ? ` · ≈ ${usd(m.cost)}` : ''}</p>
+    <p className="chat-meta">{m.engine ? `${ENGINE_LABEL[m.engine.engine]} ${m.engine.model}` : ''}{m.seconds ? ` · ${m.seconds} s` : ''}{m.engine?.engine === 'claude' && m.seconds ? <RunUse from={m.at - m.seconds * 1000} to={m.at} /> : null}{dollars && m.cost ? ` · ≈ ${usd(m.cost)}` : ''}</p>
   </div>;
 }
 

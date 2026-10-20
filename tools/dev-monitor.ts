@@ -46,6 +46,7 @@ export class ModelMonitor {
     return {
       phase: value => { if (!run.finished && run.phase !== value) { run.phase = value; run.updated = Date.now(); run.revision++; } },
       append,
+      event: value => { if (!run.finished) record?.event?.(value); },
       finish: (result, error) => {
         if (run.finished) return;
         record?.finish(result, error);

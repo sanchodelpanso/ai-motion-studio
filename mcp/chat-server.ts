@@ -467,8 +467,9 @@ function createServer() {
       method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']), path: z.string().regex(/^\/api\/[\w\-./%?=&:@,]+$/).max(400), body: z.unknown().optional(),
       title: z.string().max(120).optional(), why: z.string().max(600).optional(),
       fromScratch: z.boolean().optional().describe('Only when the creator asked for scenes drawn already in a look to be redrawn from scratch: their comment fixes are lost.'),
+      fromPlan: z.boolean().optional().describe('Only when the creator wants a scene you sketched drawn anew from its plan rather than as the sketch (look2d/from-sketch).'),
     }),
-  }, async ({ method, path: p, body: given, title, why, fromScratch }) => {
+  }, async ({ method, path: p, body: given, title, why, fromScratch, fromPlan }) => {
     const body = flatEngine(given);
     if (method === 'GET') {
       try {
@@ -484,9 +485,34 @@ function createServer() {
       try { const r = await api('POST', p, body ?? {}); return done(text(`Done at once (stopping needs no OK): ${clip(typeof r === 'string' ? r : JSON.stringify(r), 2000)}`)); }
       catch (e) { return fail((e as Error).message); }
     }
+    // A sketch made a scene's drawing spends nothing, and the drawing before it is kept: it happens at once, to take back.
+    const fromSketch = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d\/from-sketch$/.exec(bare);
+    if (fromSketch) {
+      try {
+        const b = decodeURIComponent(fromSketch[1]), req = (body ?? {}) as { look?: string; scene?: string; asset?: string };
+        const had = !!(await api<StoryboardDoc>('GET', boardPath(b))).looks2d?.find(l => l.id === req.look)?.scenes[req.scene ?? ''];
+        const doc = await api<StoryboardDoc>('POST', p, body ?? {}), look = doc.looks2d?.find(l => l.id === req.look), drawn = look?.scenes[req.scene ?? ''];
+        if (!look || !drawn) return fail('The sketch was not made the scene\'s drawing.');
+        await change(b, `${boardRef(b, req.scene!)} drawn in ${look.name} from the sketch ${req.asset}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had });
+        const prev = doc.scenes[doc.scenes.findIndex(s => s.id === req.scene) - 1];
+        return done(text(`Done at once: ${boardRef(b, req.scene!)} is drawn in ${look.name} with the sketch's own code${had ? '; the drawing before it is kept, to put back' : ''}.${prev && look.scenes[prev.id] ? ` The cut into it from ${boardRef(b, prev.id)} is not connected yet: offer the connect run (POST ${boardPath(b)}/look2d {"look": "${look.id}", "scenes": ["${req.scene}"], "connect": true, with this chat's engine}).` : ''}`));
+      } catch (e) { return fail((e as Error).message); }
+    }
     if (!title) return fail('Give the request a title: what it will do, in the creator\'s words.');
     // Drawing scenes a look has drawn already starts them again from the plan: every comment fixed on them is lost.
     const draw = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d$/.exec(bare), req = (body ?? {}) as Record<string, unknown>;
+    // A scene with a sketch of the chat's drawn for it: the creator liked that picture, and a run drawing from the plan only comes close to it.
+    if (draw && !fromPlan && typeof req.look === 'string' && Array.isArray(req.scenes) && !req.notes && !req.connect) {
+      try {
+        const b = decodeURIComponent(draw[1]), doc = await api<StoryboardDoc>('GET', boardPath(b));
+        const sketched = await Promise.all((req.scenes as unknown[]).filter((id): id is string => typeof id === 'string').map(async id => {
+          for (const a of (doc.assets ?? []).filter(a => a.scenes.includes(id))) if (await sketchCode(b, a.id)) return [id, a.id] as const;
+          return null;
+        }));
+        const found = sketched.filter((x): x is readonly [string, string] => !!x);
+        if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has your sketch ${a}`).join('; ')}. To make the scene the sketch as drawn, use its code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>} for each (at once, nothing spent), then the connect run for the cut into it. A drawing run starts from the plan and only comes close to the sketch: send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
+      } catch (e) { return fail((e as Error).message); }
+    }
     if (draw && !fromScratch && typeof req.look === 'string' && Array.isArray(req.scenes) && !req.notes && !req.restyle && !req.restage && !req.resume) {
       try {
         const doc = await api<StoryboardDoc>('GET', boardPath(decodeURIComponent(draw[1]))), look = doc.looks2d?.find(l => l.id === req.look);

@@ -9,6 +9,7 @@ import { boardApi, type Activity, type ActivityStatus } from './api.ts';
 import { took, usd } from './run-state.tsx';
 import { onServerEvent } from './scenes-api.ts';
 import { pad2, type StoryboardDoc } from './types.ts';
+import { RunUse } from './meters.tsx';
 
 type Tone = 'info' | 'ok' | 'warn' | 'error';
 interface Note { key: string; at: number; tone: Tone; activity: Activity }
@@ -140,12 +141,15 @@ function Failures({ a, doc, max = 8 }: { a: Activity; doc: StoryboardDoc | null;
   </ul>;
 }
 
+// Work that never calls Claude (a video rendered, a voice, stills from an image model) shows no use of its window.
+const claudeKind = (a: Activity) => a.kind !== 'render' && a.kind !== 'voice' && a.kind !== 'stills';
+
 function Running({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now: number }) {
   const part = share(a), line = progressLine(a, doc);
   const done = new Set(a.done), drawing = new Set(a.drawing), failed = new Set(a.failed?.map(f => f.scene));
   return <li className="activity-item running">
     <div className="activity-head"><i className="dot" aria-hidden="true" /><b>{a.title}</b><span className="mono">{a.started ? took((now - a.started) / 1000) : ''}</span></div>
-    {(a.phase || line) && <p className="hint">{[a.phase, line].filter(Boolean).join(' · ')}</p>}
+    {(a.phase || line) && <p className="hint">{[a.phase, line].filter(Boolean).join(' · ')}{claudeKind(a) && <RunUse from={a.started} />}</p>}
     {part !== null && <div className="activity-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)}><i style={{ width: `${Math.min(100, part * 100)}%` }} /></div>}
     {a.scenes && a.scenes.length > 1 && <ol className="activity-scenes" aria-label={tr('Its scenes')}>
       {a.scenes.map(id => {
@@ -162,7 +166,7 @@ function Finished({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now
   const tone = toneOf(a), line = [a.summary?.replace(/\.$/, ''), a.ok && progressLine(a, doc), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage)].filter(Boolean).join(' · ');
   return <li className={`activity-item ${tone}`}>
     <div className="activity-head"><i className="mark" aria-hidden="true">{a.paused ? <Pause className="glyph" /> : tone === 'ok' ? <Check className="glyph" /> : tone === 'warn' ? <TriangleAlert className="glyph" /> : <X className="glyph" />}</i><b>{a.title}</b><span className="mono">{a.finished ? ago(now - a.finished) : ''}</span></div>
-    {line && <p className="hint">{line}</p>}
+    {line && <p className="hint">{line}{claudeKind(a) && <RunUse from={a.started} to={a.finished} />}</p>}
     {a.error && <p className="error">{a.error}</p>}
     <Failures a={a} doc={doc} />
   </li>;

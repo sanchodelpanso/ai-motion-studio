@@ -7,7 +7,6 @@ import { Ellipsis } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { boardApi, type StoryboardSummary } from './api.ts';
-import { EngineMenu } from './engine.tsx';
 import { show3d } from './features.ts';
 import { WORKSPACES } from './Navigation.tsx';
 import { useBoardJob } from './NewStoryboard.tsx';
@@ -183,9 +182,8 @@ export default function StoryboardsPage() {
   };
 
   return <div className="sb">
-    <TopBar section="storyboards">
+    <TopBar section="storyboards" engine>
       <div className="spacer" />
-      <EngineMenu />
       <SettingsMenu />
     </TopBar>
     <main className="wrap boards-page">

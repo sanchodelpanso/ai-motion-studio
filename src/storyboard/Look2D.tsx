@@ -23,6 +23,7 @@ import { took, usd } from './run-state.tsx';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook, videoInLook } from './sketches/index.ts';
 import { transitionOf } from './animatic.ts';
 import { defaultMoments, durationOf, earlierDrawings, keyMoments, pad2, sceneLookOf, type Look2D, type Staging, type StoryboardDoc } from './types.ts';
+import { RunUse } from './meters.tsx';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -514,7 +515,7 @@ export function Look2DTries({ doc, index, run, onRefresh, onSeek, onUseForVideo 
       })()}
       <EngineNote choice={choice} quiet />
       <div className="actions">
-        {!running.length && last && <span className={last.ok ? 'hint' : 'error'}>{last.ok ? `${last.kind === 'connect' ? 'Connected' : 'Drew'} ${last.drawn} scene${last.drawn === 1 ? '' : 's'} in ${doc.looks2d?.find(l => l.id === last.look)?.name ?? 'a look'} in ${took(last.seconds)}${andSpend(last.cost, last.usage)}.` : last.error}</span>}
+        {!running.length && last && <span className={last.ok ? 'hint' : 'error'}>{last.ok ? `${last.kind === 'connect' ? 'Connected' : 'Drew'} ${last.drawn} scene${last.drawn === 1 ? '' : 's'} in ${doc.looks2d?.find(l => l.id === last.look)?.name ?? 'a look'} in ${took(last.seconds)}${andSpend(last.cost, last.usage)}.` : last.error}<RunUse from={last.finished - last.seconds * 1000} to={last.finished} /></span>}
       </div>
       {error && <p className="error">{error}</p>}
       <LookRunPanel doc={doc} run={run} engine={{ ...engine, ready: choice.ready }} />

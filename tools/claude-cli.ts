@@ -1,6 +1,7 @@
 import { observedChat } from '../src/agents/telemetry.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
 import { tracked } from './provider-health.ts';
+import { noteMeters } from './claude-meters.ts';
 // Runs the local Claude Code CLI (`claude -p`) as a plain text generator: no tools (only web search and reading a
 // page, for a run asked to research), no MCP servers, no skills, no saved session, in an empty working directory so
 // no project instructions are loaded.
@@ -76,8 +77,8 @@ export function claudeArgs(turn: ClaudeTurn, model: string, effort: ClaudeEffort
 
 type Done = Extract<ClaudeStreamEvent, { type: 'done' }>;
 
-interface RateLimitInfo { status?: string; unifiedWindows?: Record<string, { utilization?: number; resetsAt?: number }> }
-const limitsOf = (r: RateLimitInfo): ClaudeLimits => ({
+export interface RateLimitInfo { status?: string; unifiedWindows?: Record<string, { utilization?: number; resetsAt?: number }> }
+export const limitsOf = (r: RateLimitInfo): ClaudeLimits => ({
   session: r.unifiedWindows?.five_hour?.utilization ?? 0, week: r.unifiedWindows?.seven_day?.utilization ?? 0,
   sessionResets: r.unifiedWindows?.five_hour?.resetsAt ?? 0, weekResets: r.unifiedWindows?.seven_day?.resetsAt ?? 0, status: r.status ?? '',
 });
@@ -99,7 +100,7 @@ export async function probeLimits(): Promise<ClaudeLimits | null> {
       let nl: number;
       while ((nl = buffer.indexOf('\n')) >= 0) {
         const line = buffer.slice(0, nl); buffer = buffer.slice(nl + 1);
-        try { const e = JSON.parse(line); if (e.type === 'rate_limit_event' && e.rate_limit_info) { clearTimeout(timer); end(limitsOf(e.rate_limit_info)); } } catch { /* not a whole event */ }
+        try { const e = JSON.parse(line); if (e.type === 'rate_limit_event' && e.rate_limit_info) { clearTimeout(timer); const l = limitsOf(e.rate_limit_info); noteMeters(l); end(l); } } catch { /* not a whole event */ }
       }
     });
     child.on('error', () => end(null)); child.on('close', () => { clearTimeout(timer); end(null); });
@@ -125,7 +126,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     const handle = (line: string) => {
       let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number; input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number; rate_limit_info?: RateLimitInfo };
       try { e = JSON.parse(line); } catch { return; }
-      if (e.type === 'rate_limit_event' && e.rate_limit_info) limits = limitsOf(e.rate_limit_info);
+      if (e.type === 'rate_limit_event' && e.rate_limit_info) { limits = limitsOf(e.rate_limit_info); noteMeters(limits); }
       if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
         const delta = e.event.delta;
         if (delta?.type === 'text_delta' && delta.text) opts.onEvent?.({ type: 'text', text: delta.text });

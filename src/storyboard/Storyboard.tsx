@@ -8,7 +8,6 @@ import { api, onServerEvent } from './scenes-api.ts';
 import { boardApi } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
 import Board from './Board.tsx';
-import { EngineMenu } from './engine.tsx';
 import { shownWorkspaces } from './Navigation.tsx';
 import { APP_NAME } from './nav.ts';
 import { rememberOpened } from './recent.ts';
@@ -60,14 +59,13 @@ function BoardPage({ name }: { name: string }) {
 
   return (
     <div className="sb">
-      <TopBar section="storyboards">
+      <TopBar section="storyboards" engine>
         <nav className="crumbs" aria-label={tr('Where you are')}>
           <a href="/storyboard.html">{tr('Storyboards')}</a>
           <span aria-hidden="true">/</span>
           <span className="crumb-here" aria-current="page" title={doc?.title}>{doc?.title ?? name}</span>
         </nav>
         <div className="spacer" />
-        <EngineMenu />
         <SettingsMenu />
         <ActivityButton state={activity} doc={doc} />
         {doc && <ShareButton key={doc.id} doc={doc} />}

@@ -10,6 +10,7 @@ import type { Look2DJob, Look2DLive, Look2DPaused, ShotEngine } from './api.ts';
 import type { Look2DRun } from './Look2D.tsx';
 import { took, usd } from './run-state.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
+import { RunUse } from './meters.tsx';
 
 type Phase = Look2DJob['phase'];
 const STEP: Record<Phase, string> = { setup: 'Setup', direction: 'Direction', style: 'Style', objects: 'Objects', scenes: 'Scenes', connect: 'Cuts' };
@@ -124,7 +125,7 @@ function RunningPanel({ doc, run, job, pausable }: { doc: StoryboardDoc; run: Lo
         <i className="dot" aria-hidden="true" />
         <b>{runTitle(job.kind, job.name)}</b>
         <span className="badge">{job.pausing ? tr('Pausing…') : tr('Running')}</span>
-        <span className="mono run-meta" role="status">{Math.round(part * 100)}% · {took((now - job.started) / 1000)} · {engineName(job.engine)} {job.model}{andSpend(job.cost, job.usage)}{job.repairs ? ` · ${job.repairs} ${tr('sent back to fix')}` : ''}</span>
+        <span className="mono run-meta" role="status">{Math.round(part * 100)}% · {took((now - job.started) / 1000)} · {engineName(job.engine)} {job.model}{andSpend(job.cost, job.usage)}<RunUse from={job.started} />{job.repairs ? ` · ${job.repairs} ${tr('sent back to fix')}` : ''}</span>
         <span className="run-buttons">
           <DevLink />
           {pausable && <button className="quiet" disabled={!!job.pausing || !!asking} onClick={() => act('pause', run.pause)}
