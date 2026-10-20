@@ -5,18 +5,13 @@ import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt } from '../src/storyboar
 import { THUMBNAIL_SECONDS, thumbnailPrompt, type ThumbnailDone, type ThumbnailJob, type ThumbnailRequest } from '../src/storyboard/thumbnail.ts';
 import type { StoryboardDoc, Thumbnail } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { checkAnimaticCode } from './animatic-check.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 const REPAIRS = 2;
 
@@ -27,12 +22,7 @@ const lasts = new Map<string, ThumbnailDone>();
 const publicJob = ({ controller: _, cost: __, ...j }: Live): ThumbnailJob => ({ ...j, failed: [...j.failed] });
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
-  if (engine === 'gemini') return new NodeGeminiClient(false);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(engine: ThumbnailRequest['engine'], effort?: string): ChatClient { return engineClient(engine, { effort, json: false }); }
 
 export async function startThumbnailJob(doc: StoryboardDoc, input: ThumbnailRequest): Promise<ThumbnailJob> {
   if (jobs.has(doc.id)) throw fail(409, 'Thumbnails are already being drawn for this storyboard. Wait for them or stop it.');

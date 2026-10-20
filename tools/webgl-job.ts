@@ -6,9 +6,6 @@
 // A rerender is a new record every time: the Canvas drawings and earlier rerenders are never changed or removed.
 // One run per source at a time.
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { SCHEMA_VERSION } from '../src/look-renderer/registry.ts';
 import { codeHash, sourceKey, withAdditions, type WebglJob, type WebglRecipeAdditions, type WebglRender, type WebglRequest, type WebglScene, type WebglSource, type WebglStatus } from '../src/look-renderer/renders.ts';
 import { validateLook, validateScene } from '../src/look-renderer/validate.ts';
@@ -16,15 +13,13 @@ import { transitionOf } from '../src/storyboard/animatic.ts';
 import { extractJson, slug } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf } from '../src/storyboard/types.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { findingLines, recipePrompt, repairPrompt, scenePrompt, webglSystem, type WebglDrawing, type WebglMaterial } from './webgl-prompts.ts';
 import { listRenders, newRenderId, readRender, writeRender } from './webgl-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 /** Replies sent back with their findings before a piece is given up on. */
 const REPAIRS = 3;
@@ -38,12 +33,7 @@ const jobs = new Map<string, Live>();
 const publicJob = ({ job }: Live): WebglJob => ({ ...job, todo: [...job.todo], drawing: [...job.drawing], done: [...job.done], failed: [...job.failed] });
 const picture = (dataUrl: string) => dataUrl.replace(/^data:image\/\w+;base64,/, '');
 
-function clientFor(engine: string, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, true);
-  if (engine === 'gemini') return new NodeGeminiClient(true);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(engine: string, effort?: string): ChatClient { return engineClient(engine, { effort }); }
 
 /** What a source's drawings are: a look version's showcase applications, or a 2D look's scenes on its board. */
 async function materialOf(s: WebglSource): Promise<WebglMaterial> {

@@ -10,9 +10,6 @@
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { ANIMATIC_KIT, extractCode, transitionOf } from '../src/storyboard/animatic.ts';
 import {
   MAX_OBJECT_CODE, OBJECTS_SYSTEM, analyzePrompt, objectCodeProblem, functionSource, stylePrompt, topLevel, videoHelpers, applyEdits, rewriteRepairPrompt, definedIn, paramsOf, pieceOf, placementProblem, readCandidates, readFound, revisePrompt, rewritePrompt, specimenCode, withObjects, withoutObjects, writePrompt,
@@ -23,9 +20,6 @@ import { beatsOf, durationOf, earlierDrawings, type Look2DScene, type Storyboard
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { look2DJobStatus } from './look2d-job.ts';
 import { DATA_ROOT, RENDERS_DIR } from './paths.ts';
@@ -35,6 +29,7 @@ import { callsHelper } from '../src/storyboard/look-helpers.ts';
 import { helperNameFor, helperPrompt, lookThings, placeHelper, removeHelpers, stateSpecimen, statePrompt, thingSpecimen, type LookThing } from '../src/storyboard/look-things.ts';
 import { callLines } from '../src/storyboard/look-helpers.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 export const OBJECTS_DIR = path.join(DATA_ROOT, 'library', 'objects');
 /** Replies sent back with what failed before a piece is given up on. */
@@ -47,12 +42,7 @@ const LOG_LINES = 60;
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 const LOOK_NAME = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
-function clientFor(engine: ObjectsRequest['engine'], effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
-  if (engine === 'gemini') return new NodeGeminiClient(false);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(engine: ObjectsRequest['engine'], effort?: string): ChatClient { return engineClient(engine, { effort, json: false }); }
 
 // The library: one file per library look, written whole, one write at a time.
 const libraryFile = (look: string) => {

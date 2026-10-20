@@ -14,16 +14,10 @@ import path from 'node:path';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { beatsOf, durationOf } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { BOARD_APPLICATIONS, DECK_APPLICATIONS, DECK_LOOK_PICTURES, MAX_DECK_TEXT, MAX_LOOK_PREFS, normalizeApplications, showcaseDoc, specOf, type LibraryLook, type LookApplication, type LookBoard, type LookDeck, type LookJob, type LookJobDone, type LookJobStatus, type LookRunRequest, type LookSketch, type LookVersion } from '../src/looks/library.ts';
 import { addPrompt, addSystem, boardPrompt, boardSystem, compactReasoning, deckPrompt, deckSystem, mixPrompt, mixSystem, proposeCount, proposePrompt, proposeSystem, showcaseIndex } from '../src/looks/propose.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { createLibraryLook, deleteLibraryLook, readLibraryLooks, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './image-store.ts';
 import { hold } from './busy.ts';
@@ -32,6 +26,7 @@ import type { Activity, ActivityStatus } from '../src/storyboard/api.ts';
 import { DATA_ROOT, RENDERS_DIR, SCENES_DIR } from './paths.ts';
 import { copyFile, mkdir } from 'node:fs/promises';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 /** Replies sent back with what failed before an application is given up on. */
 const REPAIRS = 2;
@@ -84,12 +79,7 @@ const clearLast = (look: string) => {
 const publicJob = ({ controller: _, cost: __, ...j }: Live): LookJob => ({ ...j, todo: [...j.todo], drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 
 /** The chat client for an engine; Codex answers JSON when asked to, and code in a fenced block otherwise. */
-function clientFor(r: LookRunRequest, json: boolean): ChatClient {
-  if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort, json);
-  if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'medium') as CodexEffort, json);
-  if (r.engine === 'gemini') return new NodeGeminiClient(json);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(r: LookRunRequest, json: boolean): ChatClient { return engineClient(r.engine, { effort: r.effort, json }); }
 
 function begin(look: LibraryLook, version: string, kind: LookJob['kind'], r: LookRunRequest): Live {
   if (jobs.has(look.id)) throw fail(409, `"${look.name}" is already being worked on. Wait for it or stop it.`);

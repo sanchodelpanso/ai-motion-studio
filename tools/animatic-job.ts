@@ -11,16 +11,11 @@ import type { AnimaticDone, AnimaticJob, AnimaticRequest, AnimaticStatus, ShotEn
 import { ANIMATIC_SYSTEM, extractCode, lookStamp, repairCodePrompt, scenePrompt, stylePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { animaticMuted, beatsOf, durationOf, type Animatic, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { checkAnimaticCode, probeTimes, type CodeCheck } from './animatic-check.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
+import { engineClient } from './engine-client.ts';
 
 /** Replies sent back with what failed before a piece is given up on. */
 const REPAIRS = 2;
@@ -37,13 +32,8 @@ const lasts = new Map<string, AnimaticDone>();
 const publicJob = ({ controller: _, cost: __, ...j }: Live): AnimaticJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
 
-function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
-  // Code comes back in a fenced block, not as JSON.
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
-  if (engine === 'gemini') return new NodeGeminiClient(false);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+// Code comes back in fenced blocks, not as JSON.
+function clientFor(engine: ShotEngine, effort?: string): ChatClient { return engineClient(engine, { effort, json: false }); }
 
 export interface AnimaticJobInput extends Omit<AnimaticRequest, 'board'> {
   doc: StoryboardDoc;

@@ -12,18 +12,13 @@ import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } fro
 import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
 import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
 import type { GuidanceStamp, RewriteOrigin } from '../src/storyboard/types.ts';
 import { explainFailure } from './limits.ts';
 import { STORYBOARDS_DIR, readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 export const REVISIONS_DIR = path.join(STORYBOARDS_DIR, 'revisions');
 
@@ -172,12 +167,7 @@ export function importCut(board: string, doc: StoryboardDoc) {
   });
 }
 
-export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort);
-  if (engine === 'gemini') return new NodeGeminiClient();
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+export function clientFor(engine: ShotEngine, effort?: string): ChatClient { return engineClient(engine, { effort }); }
 
 /** A rewritten scene as the edit that would make it, for the creator to look at before keeping it. */
 export interface Rewrite extends RewriteOrigin { edit: Required<SceneEdit>; cost?: number }

@@ -9,17 +9,12 @@ import { MOCK_STYLE, MOCK_SYSTEM, checkMockScene, compileMockScene, contentHash,
 import { staleScenes } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, type Animatic, type MockDraft, type MockPlanEntry, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { explainFailure } from './limits.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 /** What sketches when the page names no engine: fast and cheap, since a scene is sketched again whenever the creator asks. */
 export const MOCK_ENGINE = { engine: 'claude' as ShotEngine, model: 'sonnet', effort: 'low' };
@@ -41,12 +36,7 @@ const lasts = new Map<string, MockDone>();
 const publicJob = ({ controller: _, cost: __, ...j }: Live): MockJob => ({ ...j, drawing: [...j.drawing], done: [...j.done], failed: [...j.failed] });
 const strip = ({ previous: _, ...a }: Animatic): Omit<Animatic, 'previous'> => a;
 
-export function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'low') as ClaudeEffort);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'low') as CodexEffort);
-  if (engine === 'gemini') return new NodeGeminiClient();
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+export function clientFor(engine: ShotEngine, effort?: string): ChatClient { return engineClient(engine, { effort, fallback: 'low' }); }
 
 /** Whether a board's animatic can take sketched scenes: it has none, or it is a sketch itself. */
 const sketchable = (doc: StoryboardDoc) => !doc.animatic?.style || !!doc.animatic.compiled;

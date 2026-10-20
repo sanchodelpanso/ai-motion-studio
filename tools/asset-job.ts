@@ -5,10 +5,8 @@
 // Files live in scenes/assets/<board>/, named after their asset; an asset keeps a few earlier files to go back to.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import type { EngineId } from '../src/agents/engines.ts';
-import { OllamaClient, type ChatClient, type ChatMessage } from '../src/agents/ollama.ts';
+import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import {
   ASSET_PICK_SYSTEM, ASSET_PROPOSE_SYSTEM, ASSET_VECTOR_SYSTEM, MAX_ASSETS, MAX_EARLIER, assetFolder, assetId, assetPickPrompt, assetProposePrompt,
   assetVectorPrompt, colourSvg, defaultFormat, extractSvg, rankCandidates, readPick, readProposals, sanitizeSvg,
@@ -18,14 +16,12 @@ import { extractJson } from '../src/storyboard/generate.ts';
 import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, type AssetCandidate, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { fetchPicture, hasAlpha, pictureType, searchCandidates, webCandidates, type Fetcher } from './asset-sources.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { imageSize } from './image-store.ts';
 import { explainFailure } from './limits.ts';
 import { DATA_ROOT, SCENES_DIR } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 /** A picture a model reads: larger ones are left out of what it is shown. */
@@ -33,12 +29,7 @@ const MAX_SHOWN_BYTES = 4_000_000;
 /** Assets searched at once. */
 const AT_ONCE = 3;
 
-function clientFor(engine: EngineId, effort: string | undefined, json: boolean): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, json);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, json);
-  if (engine === 'gemini') return new NodeGeminiClient(json);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(engine: EngineId, effort: string | undefined, json: boolean): ChatClient { return engineClient(engine, { effort, json }); }
 
 /** What the work reaches out with: the models and the web. Tests replace them. */
 export const assetDeps: { client: typeof clientFor; fetch: Fetcher } = { client: clientFor, fetch: (url, init) => fetch(url, init) };

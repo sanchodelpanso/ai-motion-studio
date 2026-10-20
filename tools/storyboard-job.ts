@@ -10,12 +10,6 @@ import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/s
 import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, lengthRepair, normalizeBoard, planTokens, repairPrompt } from '../src/storyboard/generate.ts';
 import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { earlierVideos, loadGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { startRevisions } from './plan-review.ts';
@@ -25,6 +19,7 @@ import { slidePictureKey, slidePictures } from './slide-pictures.ts';
 import { adoptSources } from './board-sources.ts';
 import { startVersions } from './scene-versions.ts';
 import { openingStretch } from '../src/storyboard/versions.ts';
+import { engineClient } from './engine-client.ts';
 
 /** Replies sent back with what was wrong before the run gives up. */
 const REPAIRS = 2;
@@ -36,12 +31,7 @@ let last: BoardDone | null = null;
 
 const publicJob = ({ controller: _, ...j }: Live): BoardJob => j;
 
-function clientFor(r: BoardJobRequest): ChatClient {
-  if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'medium') as ClaudeEffort);
-  if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'medium') as CodexEffort);
-  if (r.engine === 'gemini') return new NodeGeminiClient();
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(r: BoardJobRequest): ChatClient { return engineClient(r.engine, { effort: r.effort }); }
 
 export interface BoardJobInput extends Omit<BoardJobRequest, 'looks'> {
   /** The library looks picked to try it in first, with their names: kept on the board for Look & style. */

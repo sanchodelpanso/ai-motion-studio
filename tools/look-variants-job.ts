@@ -6,15 +6,10 @@ import { extractJson } from '../src/storyboard/generate.ts';
 import { LOOK_VARIANTS_SYSTEM, normalizeVariants, variantsPrompt } from '../src/storyboard/look-variants.ts';
 import type { LookVariant, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { readRef } from './image-store.ts';
 import { updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
+import { engineClient } from './engine-client.ts';
 
 /** Variants kept per storyboard. */
 export const KEEP_VARIANTS = 24;
@@ -27,12 +22,7 @@ let last: VariantsDone | null = null;
 const publicJob = ({ controller: _, ...j }: Live): VariantsJob => j;
 
 /** The chat client for an engine: the CLI's for Claude and Codex, the local server's for Ollama. */
-export function clientFor(r: Pick<VariantsJobRequest, 'engine' | 'effort'>): ChatClient {
-  if (r.engine === 'claude') return new NodeClaudeClient((r.effort ?? 'low') as ClaudeEffort);
-  if (r.engine === 'codex') return new NodeCodexClient((r.effort ?? 'low') as CodexEffort);
-  if (r.engine === 'gemini') return new NodeGeminiClient();
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+export function clientFor(r: Pick<VariantsJobRequest, 'engine' | 'effort'>): ChatClient { return engineClient(r.engine, { effort: r.effort, fallback: 'low' }); }
 
 export interface VariantsJobInput extends Omit<VariantsJobRequest, 'board'> {
   doc: StoryboardDoc;

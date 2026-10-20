@@ -5,9 +5,6 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { OllamaClient } from '../src/agents/ollama.ts';
-import type { ClaudeEffort } from '../src/agents/claude.ts';
-import type { CodexEffort } from '../src/agents/codex.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { ANIMATIC_SYSTEM, extractCode, repairCodePrompt, scenePrompt, transitionOf } from '../src/storyboard/animatic.ts';
 import { EXPLORE_COUNT, MAX_EXPLORE_ASK, drawIdeaDirection, helperSignature, readIdeas, sceneIdeasPrompt, splitThingCode, thingIdeasPrompt,
@@ -19,14 +16,12 @@ import { beatsOf, durationOf, earlierDrawings, type Look2D, type StoryboardDoc }
 import { checkAnimaticCode, probeTimes } from './animatic-check.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
-import { NodeClaudeClient } from './claude-cli.ts';
-import { NodeCodexClient } from './codex-cli.ts';
-import { NodeGeminiClient } from './gemini-cli.ts';
 import { look2DJobStatus } from './look2d-job.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readRef } from './image-store.ts';
 import { readStoryboard, storyboardPath, updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
+import { engineClient } from './engine-client.ts';
 
 const ENGINES: ShotEngine[] = ['claude', 'codex', 'gemini', 'ollama'];
 /** Sends back a drawing that does not run, at most this many times. */
@@ -41,12 +36,7 @@ const KEPT = 30;
 const jobs = new Map<string, { job: ExploreJob; abort: AbortController }>();
 const lasts = new Map<string, ExploreStatus['last']>();
 
-function clientFor(engine: ShotEngine, effort?: string): ChatClient {
-  if (engine === 'claude') return new NodeClaudeClient((effort ?? 'medium') as ClaudeEffort, false);
-  if (engine === 'codex') return new NodeCodexClient((effort ?? 'medium') as CodexEffort, false);
-  if (engine === 'gemini') return new NodeGeminiClient(false);
-  return new OllamaClient(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434');
-}
+function clientFor(engine: ShotEngine, effort?: string): ChatClient { return engineClient(engine, { effort, json: false }); }
 
 function file(board: string) { storyboardPath(board); return path.join(RENDERS_DIR, 'explore', board, 'explorations.json'); }
 export async function readExplorations(board: string): Promise<Exploration[]> {
