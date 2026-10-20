@@ -1,6 +1,6 @@
 # CS Motion
 
-A system for turning computer-science ideas into explainer videos: a storyboard and 2D animatic first, then each shot built in 2D or 3D (scene JSON or Blender). The old Studio editor and the Generate page are in [archive/](archive/README.md).
+A system for turning computer-science ideas into explainer videos: a storyboard and 2D animatic first, then each shot built in 2D or 3D (scene JSON or Blender).
 
 ## Run it
 
