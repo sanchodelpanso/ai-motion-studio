@@ -381,7 +381,7 @@ test('what the newest review of each specialist suggests is counted by scene, a 
     { ...base, id: 'n1', kind: 'narration', proposals: [], notes: [note('old', ['c'])] },
     { ...base, id: 'c1', kind: 'connections', joins: [join], proposals: [proposal('p', ['b'], { join: ['b', 'c'], kept: { at: 1, revision: 2 } }), proposal('q', ['d'])] },
   ];
-  const counts = suggestionsByScene(reviews);
+  const counts = suggestionsByScene({ scenes: [] } as unknown as StoryboardDoc, reviews);
   assert.deepEqual(counts.get('a'), { all: 2, open: 1 });
   assert.deepEqual(counts.get('b'), { all: 2, open: 0 }, 'a proposal editing the scene and the cut out of it counts once');
   assert.deepEqual(counts.get('c'), { all: 1, open: 0 }, 'the cut into it');

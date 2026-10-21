@@ -29,7 +29,7 @@ import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import PlanPanel from './PlanPanel.tsx';
 import SelectedScenePlan from './SelectedScenePlan.tsx';
-import Specialists from './Specialists.tsx';
+import Specialists, { SELECTED, type SpecialistsStatus } from './Specialists.tsx';
 import RefStrip from './RefStrip.tsx';
 import SequencePanel from './SequencePanel.tsx';
 import ShotPanel from './ShotPanel.tsx';
@@ -163,7 +163,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [timingOpen, setTimingOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [specialistsOpen, setSpecialistsOpen] = useState(false);
-  const [specialists, setSpecialists] = useState({ running: 0, waiting: 0 });
+  const [specialists, setSpecialists] = useState<SpecialistsStatus>({ running: 0, waiting: 0, perScene: {} });
+  /** What Specialist review shows: the selected scene's suggestions, as the scene strip picks it, unless another is chosen. */
+  const [reviewFocus, setReviewFocus] = useState(SELECTED);
   /** The Regenerate panel: what asks for the plan to be regenerated, and whether it is being. */
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const [regenerate, setRegenerate] = useState({ waiting: 0, running: false });
@@ -783,24 +785,31 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}
-        help={tr('Storyboard overview contains the brief and its explanation. Specialist review, on the right, runs the reviewers and Regenerate the plan for changes across the storyboard. Selected scene contains the scene navigator, narration, visuals, and scene comments.')}>
-        {doc.brief && <PanelToggle panel="specialists-panel" open={specialistsOpen} onToggle={() => { setRegenerateOpen(false); setSpecialistsOpen(open => !open); }} label={tr('Specialist review')}
+        help={tr('Storyboard overview contains the brief and its explanation. Specialist review, on the left, runs the reviewers and shows what they suggest about the selected scene; the count on a scene in the strip is what waits for you there. Regenerate the plan makes changes across the storyboard. Selected scene contains the scene navigator, narration, visuals, and scene comments.')}>
+        {doc.brief && <PanelToggle panel="specialists-panel" open={specialistsOpen} onToggle={() => setSpecialistsOpen(open => !open)} label={tr('Specialist review')}
           icon={<Users />}
           busy={!!specialists.running} busyTitle={tr('Reviewing…')} count={specialists.waiting} countTitle={tr('Waiting for you')} />}
-        {doc.brief && <PanelToggle panel="regenerate-panel" open={regenerateOpen} onToggle={() => { setSpecialistsOpen(false); setRegenerateOpen(open => !open); }} label={tr('Regenerate')}
+        {doc.brief && <PanelToggle panel="regenerate-panel" open={regenerateOpen} onToggle={() => setRegenerateOpen(open => !open)} label={tr('Regenerate')}
           icon={BUILD_ICON} busy={regenerate.running} busyTitle={tr('Regenerating…')} count={regenerate.waiting} countTitle={tr('Accepted notes, versions playing or a regenerated plan waiting')} />}
       </ViewToolbar>
+      {/* Specialist review sits on the left of the plan, in the layout rather than over it. */}
+      <div className={`plan-layout${doc.brief && specialistsOpen ? ' with-review' : ''}`}>
+      {/* Kept mounted in the Plan workspace so running reviews keep being followed while the panel is closed. */}
+      {workspace === 'plan' && doc.brief && <SidePanel id="specialists-panel" kicker={tr('Plan')} title={tr('Specialist review')} docked open={specialistsOpen} onClose={() => setSpecialistsOpen(false)} closeLabel={tr('Close specialist review')}>
+        <Specialists doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} selected={s?.id} focus={reviewFocus} onFocus={setReviewFocus} onStatus={setSpecialists} />
+      </SidePanel>}
+      <div className="plan-main">
       <div id="plan-view-panel-overview" role="tabpanel" aria-labelledby="plan-view-tab-overview" hidden={planView !== 'overview'}>
         {workspace === 'plan' && <PlanPanel doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} />}
       </div>
       <div id="plan-view-panel-scene" role="tabpanel" aria-labelledby="plan-view-tab-scene" hidden={planView !== 'scene'}>
-        {workspace === 'plan' && <SceneStrip doc={doc} index={index} onSelect={pick} />}
+        {workspace === 'plan' && <SceneStrip doc={doc} index={index} onSelect={pick}
+          counts={doc.brief ? doc.scenes.map(x => { const n = specialists.perScene[x.id]; return n ? { n, label: n === 1 ? tr('1 review suggestion waiting') : tr('{n} review suggestions waiting', { n }) } : undefined; }) : undefined}
+          onCount={i => { pick(i); setReviewFocus(SELECTED); setSpecialistsOpen(true); }} />}
         <SelectedScenePlan doc={doc} index={index} active={workspace === 'plan' && planView === 'scene'} voice={voice.status} voiceError={voice.error} onVoiceRefresh={voice.refresh} onRefresh={onRefresh} onSeek={seekTo} onCue={seek} />
       </div>
-      {/* Kept mounted in the Plan workspace so running reviews keep being followed while the panel is closed. */}
-      {workspace === 'plan' && doc.brief && <SidePanel id="specialists-panel" kicker={tr('Plan')} title={tr('Specialist review')} open={specialistsOpen} onClose={() => setSpecialistsOpen(false)} closeLabel={tr('Close specialist review')}>
-        <Specialists doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} selected={s?.id} onStatus={setSpecialists} />
-      </SidePanel>}
+      </div>
+      </div>
       {workspace === 'plan' && doc.brief && <SidePanel id="regenerate-panel" kicker={tr('Plan')} title={tr('Regenerate the plan')} open={regenerateOpen} onClose={() => setRegenerateOpen(false)} closeLabel={tr('Close Regenerate')}>
         <RegeneratePanel doc={doc} onRefresh={onRefresh} onStatus={(waiting, running) => setRegenerate({ waiting, running })} />
       </SidePanel>}

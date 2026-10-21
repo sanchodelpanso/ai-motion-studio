@@ -135,9 +135,9 @@ export const joinAbout = (j: Join, id: string) => j.from === id || j.to === id;
 
 /**
  * What the newest review of each specialist suggests about each scene, by scene id: its notes and its proposals,
- * all of them and those still waiting for the creator (a note not decided, a proposal neither kept nor discarded).
+ * all of them and those still waiting for the creator (a note not decided, a proposal that can still be kept).
  */
-export function suggestionsByScene(reviews: SpecialistReview[]): Map<string, { all: number; open: number }> {
+export function suggestionsByScene(doc: StoryboardDoc, reviews: SpecialistReview[]): Map<string, { all: number; open: number }> {
   const out = new Map<string, { all: number; open: number }>();
   const add = (ids: string[], open: boolean) => {
     for (const id of new Set(ids)) { const c = out.get(id) ?? { all: 0, open: 0 }; out.set(id, { all: c.all + 1, open: c.open + (open ? 1 : 0) }); }
@@ -146,7 +146,7 @@ export function suggestionsByScene(reviews: SpecialistReview[]): Map<string, { a
     const review = reviews.find(r => r.kind === kind);
     if (!review) continue;
     for (const n of review.notes ?? []) add(n.scenes, noteOpen(n));
-    for (const p of review.proposals) add([...p.scenes, ...p.join ?? []], !p.kept && !p.discarded);
+    for (const p of review.proposals) add([...p.scenes, ...p.join ?? []], proposalOpen(doc, p));
   }
   return out;
 }

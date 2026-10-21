@@ -180,12 +180,16 @@ export type SceneStatus = { label: string; detail: string; tone: string };
  * The scenes as a strip of chips above the workspace, each with what it says about the scene in this workspace
  * and a coloured line for its tone. The chips run in one row by chapter.
  */
-export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterAction, chapterTools }: {
+export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCount, chapterAction, chapterTools }: {
   doc: StoryboardDoc; index: number; onSelect(index: number): void;
   /** What each scene is in this workspace; left out (for all or for one), a chip says its time and length. */
   statuses?: (SceneStatus | undefined)[];
   /** Per scene, a short mark on its chip and why (a scene in a look of its own); none where left out. */
   marks?: (string | undefined)[];
+  /** Per scene, a count on its chip and what it counts (review suggestions waiting); none where left out. */
+  counts?: ({ n: number; label: string } | undefined)[];
+  /** A click on a chip's count rather than the rest of it: the scene is selected and what it counts shown. */
+  onCount?(index: number): void;
   /** A small icon on each chapter's name, and what it does: drawing the chapter freestyle, in the 2D animatic. */
   chapterAction?: { label: string; onClick(chapter: string): void };
   /** More on a chapter's name, before that icon: the chapter's draft and how it plays, in the 2D animatic. */
@@ -275,11 +279,13 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, chapterActio
               const more = st?.detail.split(' · ').filter(x => x && !st.label.split(' · ').includes(x)) ?? [];
               return <button key={scene.id} type="button" className={`chip${st ? ` ${st.tone}` : ''}`} aria-pressed={i === index}
                 aria-describedby={`scene-tip-${scene.id}`} style={{ '--cat': doc.categories[scene.category]?.color } as CSSProperties}
-                onMouseEnter={flipTip} onFocus={flipTip} onClick={() => onSelect(i)}>
+                onMouseEnter={flipTip} onFocus={flipTip} onClick={e => onCount && counts?.[i] && (e.target as HTMLElement).closest('.chip-count') ? onCount(i) : onSelect(i)}>
                 <span className="n">{pad2(i + 1)}</span>{scene.short || scene.title}{marks?.[i] && <span className="chip-mark" aria-hidden="true"><Diamond className="glyph filled" /></span>}
+                {counts?.[i] && <span className="chip-count" aria-hidden="true">{counts[i].n}</span>}
                 <span className="chip-tip" role="tooltip" id={`scene-tip-${scene.id}`}>
                   <strong>{pad2(i + 1)} {scene.title}</strong>
                   {marks?.[i] && <span>{marks[i]}</span>}
+                  {counts?.[i] && <span>{counts[i].label}</span>}
                   {st && <span className={`chip-status ${st.tone}`}>{st.label}</span>}
                   {more.map(x => <span key={x}>{x}</span>)}
                   <span className="when">{timecode(scene.start)}–{timecode(scene.end)} · {durationOf(scene).toFixed(1)}s{scene.hero ? tr(' · Hero') : ''}</span>
