@@ -1,6 +1,6 @@
 :root {
-  --bg: #16181c; --panel: #1c1f24; --panel-2: #23272d; --raised: #2a2f36; --line: #30353d; --line-soft: #262a30;
-  --ink: #e9eaec; --muted: #9aa2ad; --faint: #6d7580;
+  --bg: #16181c; --panel: #1c1f24; --panel-2: #23272d; --raised: #2a2f36; --line: #30353d; --line-soft: #262a30; --control-line: #6a7079;
+  --ink: #e9eaec; --muted: #9aa2ad; --faint: #868e99;
   --accent: #e8603c; --accent-ink: #fff6f1; --accent-soft: #f0a58a; --accent-bg: #3a2620;
   --ok: #7cc79d; --warn: #e8c35a; --err: #ff8f7a;
   --motion: #5b9bd5; --reveal: #5fb38a; --emphasis: #e8603c; --camera: #a58bd8; --caption: #c9ccd1; --wait: #59606b; --label: #e8c35a;
@@ -23,7 +23,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 button:disabled { cursor: default; opacity: .4; }
 :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
-input, select, textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; min-width: 0; }
+input, select, textarea { background: var(--bg); border: 1px solid var(--control-line); border-radius: 6px; padding: 5px 7px; min-width: 0; }
 /* Text fields show focus with their border; checkboxes, sliders and pickers keep the ring above. */
 input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]):focus, select:focus, textarea:focus { border-color: var(--accent-soft); outline: none; }
 input.invalid { border-color: var(--err); }

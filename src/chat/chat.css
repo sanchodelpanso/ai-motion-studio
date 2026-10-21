@@ -1,8 +1,8 @@
 /* The studio's chat: a drawer on the right of every page, under the top bar. Its own tokens, so it reads the same
    on the storyboard, the library and the studio pages. */
 .chat-drawer, .chat-toggle {
-  --c-ground: #111316; --c-panel: #181b1f; --c-panel2: #1f2328; --c-line: #2a2f35; --c-text: #e6e8eb; --c-soft: #c4c9cf;
-  --c-muted: #8c939c; --c-faint: #5e656e; --c-cyan: #52d4e4; --c-amber: #f2a33c; --c-err: #ff8f7a; --c-ok: #7cc79d;
+  --c-ground: #111316; --c-panel: #181b1f; --c-panel2: #1f2328; --c-line: #2a2f35; --c-control-line: #676d74; --c-text: #e6e8eb; --c-soft: #c4c9cf;
+  --c-muted: #8c939c; --c-faint: #828a93; --c-cyan: #52d4e4; --c-amber: #f2a33c; --c-err: #ff8f7a; --c-ok: #7cc79d;
   --c-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 :root { --chat-width: var(--chat-chosen-width, 440px); }
@@ -60,7 +60,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-pane[hidden] { display: none; }
 
 .chat-model { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--c-line); font-size: 12.5px; }
-.chat-model select { min-width: 0; max-width: 46%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
+.chat-model select { min-width: 0; max-width: 46%; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--c-control-line); background: var(--c-panel2); color: var(--c-text); font: inherit; }
 .chat-auto { margin-left: auto; display: flex; align-items: center; gap: 5px; color: var(--c-muted); white-space: nowrap; cursor: pointer; }
 .chat-auto input { margin: 0; accent-color: var(--c-amber); }
 .chat-auto.on { color: var(--c-amber); }
@@ -160,9 +160,9 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-where > button:hover { color: var(--c-text); border-color: var(--c-faint); }
 .chat-where svg { width: 12px; height: 12px; }
 .chat-range { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--c-muted); }
-.chat-range input { width: 58px; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--c-line); background: var(--c-panel2); color: var(--c-text); font-family: var(--c-mono); font-size: 12px; }
+.chat-range input { width: 58px; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--c-control-line); background: var(--c-panel2); color: var(--c-text); font-family: var(--c-mono); font-size: 12px; }
 .chat-range button { font-size: 12px !important; padding: 2px 8px !important; }
-.chat-composer textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px; max-height: 40vh; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--c-line); background: var(--c-ground); color: var(--c-text); font: inherit; line-height: 1.45; }
+.chat-composer textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px; max-height: 40vh; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--c-control-line); background: var(--c-ground); color: var(--c-text); font: inherit; line-height: 1.45; }
 .chat-composer textarea:focus { outline: none; border-color: color-mix(in oklab, var(--c-cyan) 55%, var(--c-line)); }
 .chat-send { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .chat-send .chat-hint { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; font-size: 11.5px; }
@@ -210,7 +210,7 @@ a.chat-file:hover { background: var(--c-panel2); }
 .chat-sched-presets button { padding: 6px 8px; border: 1px solid var(--c-line); background: var(--c-panel2); border-radius: 6px; color: var(--c-text); font-size: 11.5px; cursor: pointer; text-align: center; }
 .chat-sched-presets button:hover { background: var(--c-line); }
 .chat-sched-custom { display: flex; gap: 6px; align-items: center; }
-.chat-sched-custom input { flex: 1; min-width: 0; background: var(--c-ground); border: 1px solid var(--c-line); border-radius: 6px; padding: 5px 8px; color: var(--c-text); font: inherit; font-size: 11.5px; }
+.chat-sched-custom input { flex: 1; min-width: 0; background: var(--c-ground); border: 1px solid var(--c-control-line); border-radius: 6px; padding: 5px 8px; color: var(--c-text); font: inherit; font-size: 11.5px; }
 .chat-sched-custom button { background: transparent; border: 1px solid var(--c-line); border-radius: 6px; padding: 5px 10px; color: var(--c-soft); font-weight: 500; cursor: pointer; font-size: 11.5px; white-space: nowrap; }
 .chat-sched-custom button:hover:not(:disabled) { background: var(--c-text); color: var(--c-ground); border-color: var(--c-text); }
 .chat-sched-auto-toggle { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border-radius: 6px; background: color-mix(in oklab, var(--c-panel2) 60%, transparent); color: var(--c-muted); font-size: 11.5px; cursor: pointer; line-height: 1.35; }
