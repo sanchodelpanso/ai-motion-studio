@@ -19016,6 +19016,112 @@
           ]
         }
       ]
+    },
+    {
+      "n": 98,
+      "parent": 97,
+      "at": 1792577113492,
+      "author": "creator",
+      "note": "From the chat: The creator added 12 more trend pictures to the wall; the keep still said 19 pictures, which would contradict comment 83.",
+      "scenes": [
+        "ghibli-trend"
+      ],
+      "changes": [
+        {
+          "scene": "ghibli-trend",
+          "field": "keep",
+          "before": [
+            "The feed grid uses the real trend images saved as assets ghibli-trend-* (19 pictures), each shown whole in a white framed card; no frames from actual Studio Ghibli films",
+            "The chip glowing hot is the same kind of chip as in training",
+            "The weights stay on OpenAI's territory, with no user holding a copy",
+            "No lock or rented label on the territory: closed weights are named later, in the border scene"
+          ],
+          "after": [
+            "The feed grid uses the real trend images saved as assets ghibli-trend-* (the 19 first pictures plus ghibli-trend-picture-21 to -32, about 31 in all; the corgi family picture only in the tweet), each shown whole in a white framed card; no frames from actual Studio Ghibli films",
+            "The chip glowing hot is the same kind of chip as in training",
+            "The weights stay on OpenAI's territory, with no user holding a copy",
+            "No lock or rented label on the territory: closed weights are named later, in the border scene"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 99,
+      "parent": 98,
+      "at": 1792577413605,
+      "author": "creator",
+      "note": "Comment 84 drawn: the beats say what the scene draws now.",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence with traces up, mini chips running on to both frame edges. No caption.",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.6s On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "5.2s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ],
+          "after": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence, sitting under the card unconnected, mini chips running on to both frame edges. No caption.",
+            "1.6s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.6s On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "5.2s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "12.9s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence with traces up, mini chips running on to both frame edges. No caption."
+            ],
+            [
+              1.599,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.599,
+              "On 'thousands of chips' the camera eases back: the five packages become one ringed patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              5.199,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              12.899,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence, sitting under the card unconnected, mini chips running on to both frame edges. No caption."
+            ],
+            [
+              1.6,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.6,
+              "On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              5.2,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              12.9,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
