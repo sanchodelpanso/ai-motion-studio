@@ -103,7 +103,7 @@ const listed = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
 const unresolved = new Set();
 for (const file of ['tools', 'src', 'mcp'].flatMap(d => listed(path.join(studio, d)))) {
   const text = readFileSync(file, 'utf8');
-  for (const [, spec] of text.matchAll(/^\s*(?:import|export)(?!\s+type\s)[^'"\n;]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/gm).map(m => [m[0], m[1] ?? m[2] ?? m[3]])) {
+  for (const [, spec] of text.matchAll(/^\s*(?:import|export)(?!\s+type\s)[^'"\n;]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]|(?<![.\w$])import\(\s*['"]([^'"]+)['"]\s*\)/gm).map(m => [m[0], m[1] ?? m[2] ?? m[3]])) {
     if (/^[./]|^node:|^virtual:|^\/@/.test(spec) || builtinModules.includes(spec.split('/')[0])) continue;
     const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
     if (!existsSync(path.join(studio, 'node_modules', name))) unresolved.add(`${name} (${path.relative(studio, file)})`);
