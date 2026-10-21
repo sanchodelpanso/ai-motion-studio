@@ -19122,6 +19122,124 @@
           ]
         }
       ]
+    },
+    {
+      "n": 100,
+      "parent": 99,
+      "at": 1792578048036,
+      "author": "creator",
+      "note": "Comment 88 drawn: the beats say what the scene draws now.",
+      "scenes": [
+        "ghibli-trend"
+      ],
+      "changes": [
+        {
+          "scene": "ghibli-trend",
+          "field": "visuals",
+          "before": [
+            "0.0s The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb",
+            "1.2s 'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right",
+            "5.2s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them",
+            "11.1s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "12.9s The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right",
+            "13.6s The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line",
+            "14.6s Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines; the middle die drips",
+            "15.2s Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter",
+            "16.5s A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ],
+          "after": [
+            "0.0s The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb",
+            "1.2s 'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right",
+            "5.2s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them",
+            "11.1s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "12.9s The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right",
+            "13.6s The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line",
+            "14.6s Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines",
+            "15.2s Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter",
+            "16.5s A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb"
+            ],
+            [
+              1.2,
+              "'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right"
+            ],
+            [
+              5.2,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them"
+            ],
+            [
+              11.1,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images"
+            ],
+            [
+              12.9,
+              "The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right"
+            ],
+            [
+              13.6,
+              "The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line"
+            ],
+            [
+              14.6,
+              "Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines; the middle die drips"
+            ],
+            [
+              15.2,
+              "Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter"
+            ],
+            [
+              16.521,
+              "A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb"
+            ],
+            [
+              1.2,
+              "'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right"
+            ],
+            [
+              5.2,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them"
+            ],
+            [
+              11.1,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images"
+            ],
+            [
+              12.9,
+              "The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right"
+            ],
+            [
+              13.6,
+              "The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line"
+            ],
+            [
+              14.6,
+              "Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines"
+            ],
+            [
+              15.2,
+              "Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter"
+            ],
+            [
+              16.5,
+              "A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
