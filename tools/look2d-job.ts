@@ -20,7 +20,7 @@ import { extractJson } from '../src/storyboard/generate.ts';
 import { keepObjects } from '../src/storyboard/canvas-objects.ts';
 import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
 import { changedSinceDrawn } from '../src/storyboard/staleness.ts';
-import { beatsOf, durationOf, earlierDrawings, pad2, sceneLookOf, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { beatsOf, durationOf, earlierDrawings, pad2, sceneLookOf, type Cue, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { clashText, clashingRun } from '../src/storyboard/look-claims.ts';
 import type { LookApplication } from '../src/looks/library.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
@@ -31,6 +31,7 @@ import { readLibraryLook, versionOf } from './look-library-store.ts';
 import { readRef } from './image-store.ts';
 import { DATA_ROOT } from './paths.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
+import { editPlan } from './plan-review.ts';
 import { renamed } from './sg/format.ts';
 import { drawGraphObjects, drawGraphScene, graphSystem } from './sg/produce.ts';
 import type { SceneDoc } from '../src/sg/types.ts';
@@ -472,6 +473,43 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
     const asked: { n: number; helper: string; name: string; means: string }[] = [];
     /** Notes made by adding a state: what was added. */
     const stated = new Map<number, string>();
+    /** What a revision made untrue in its scene's plan, by beat index: the beat's words and its staging as drawn now. */
+    const replanned = new Map<string, { beats: Map<number, string>; staged: Map<number, string> }>();
+    /** Scenes whose plan was brought up to their drawing. */
+    const planned = new Set<string>();
+    /**
+     * The beats a fix run made untrue, rewritten in the plan (a revision of it) and in the look's direction, so a run
+     * that later draws the scene from them (connecting a cut, another fix) does not bring back what a note took away.
+     * The drawing stays current: it is the drawing of the new words.
+     */
+    const replan = async () => {
+      for (const [id, p] of replanned) {
+        const fresh = await readStoryboard(doc.id), scene = fresh.scenes.find(s => s.id === id);
+        if (!scene) continue;
+        const notes = fixing.filter(w => w.revise.some(r => r.scene === id)).map(w => w.note.n);
+        try {
+          const was = contentHash(scene);
+          let now = scene;
+          if (p.beats.size) {
+            const beats = beatsOf(scene).map((c, k): Cue => p.beats.has(k) ? (c[2] ? [c[0], p.beats.get(k)!, c[2]] : [c[0], p.beats.get(k)!]) : c);
+            const r = await editPlan(doc.id, { parent: fresh.review?.revision ?? 0, scene: id, edit: { beats }, author: 'creator',
+              note: `${notes.length === 1 ? 'Comment' : 'Comments'} ${notes.join(', ')} drawn: the beats say what the scene draws now.` });
+            now = r.doc.scenes.find(s => s.id === id) ?? scene;
+          }
+          await save(l => {
+            const sc = l.scenes[id], shot = l.direction?.scenes[id];
+            return { ...l,
+              ...(sc && sc.hash === was && { scenes: { ...l.scenes, [id]: { ...sc, hash: contentHash(now), drawnFor: contentParts(now) } } }),
+              ...(l.direction && shot && p.staged.size && { direction: { ...l.direction, scenes: { ...l.direction.scenes, [id]: { ...shot, beats: shot.beats.map((b, k) => p.staged.get(k) ?? b) } } } }),
+            };
+          });
+          planned.add(id);
+          say(`${scn(id)}: its plan now says what ${notes.length === 1 ? 'comment' : 'comments'} ${notes.join(', ')} changed (${p.beats.size + p.staged.size} line${p.beats.size + p.staged.size === 1 ? '' : 's'}).`, 'ok');
+        } catch (e) {
+          say(`${scn(id)}: its plan could not be brought up to the drawing (${explainFailure((e as Error).message).slice(0, 160)}): a run drawing it from its plan may undo ${notes.length === 1 ? 'comment' : 'comments'} ${notes.join(', ')}.`, 'warn');
+        }
+      }
+    };
     /**
      * The states revisions asked for, added to their helpers (the library object or the style) on the look as it is
      * now, the note's picture showing what is meant. A state that cannot be added declines its note as a look change.
@@ -595,7 +633,9 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           const lookChangeRule = look.library && !look.graph
             ? 'If a note asks to change how such a thing itself looks, beyond what its helper\'s options do, do not draw it yourself: its helper gets a new state for it, written after you reply, which only the scenes asking for it show. Ask for it on a first line `// New state for note <n>: <helper>, "<state name>": <how the thing looks in it, from the note and any picture attached, in one to three sentences>` with a short state name the helper has not got, and call the helper with state: \'<state name>\' wherever the note wants the thing shown that way. Make the note\'s other changes as usual.'
             : 'If a note asks to change how such a thing itself looks, beyond what its helper\'s options do, that is a change to the look, not to this scene: decline it with `// Declined note <n>: This changes how the look draws <thing>: apply it to the look.`';
-          const fix = kind === 'fix' ? `What the creator said about this scene, watching the video. It wins over the defaults above, the colour language and this scene's Must keep: where a note contradicts a Must keep line, follow the note and change only what it asks. It never changes the beats, their times or the words on screen. A thing the style has a helper for (its "// Depicts:" lines) is drawn with that helper here as in every scene, never with a drawing of this scene's own, even where a note or another scene draws it otherwise: change it through the helper's options (state, label, size). ${lookChangeRule} If you still cannot make a note's change, keep the code otherwise as it is and put a first line \`// Declined note <n>: <one plain sentence why>\`, one such line per note you declined:\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}${pointed(id)}`
+          // Later runs draw the scene from its beats: one still saying what a note took away would bring it back.
+          const replanRule = `Runs after this one (connecting a cut, another note) draw the scene from its beats${directed ? ' and their staging' : ''}, and would bring back whatever a beat still says. Where your change makes a beat above say what the scene no longer draws, put a first line \`// Plan beat <its seconds>: <the beat in its own words, changed only so it says what the scene draws now>\`${directed ? `, and where its "staged:" line no longer holds, \`// Staged beat <its seconds>: <that line, changed the same way>\`` : ''}, one per line that changes. Only what the notes changed: the plan stays the plan.`;
+          const fix = kind === 'fix' ? `What the creator said about this scene, watching the video. It wins over the defaults above, the colour language and this scene's Must keep: where a note contradicts a Must keep line, follow the note and change only what it asks. It never moves a beat or changes the words on screen. A thing the style has a helper for (its "// Depicts:" lines) is drawn with that helper here as in every scene, never with a drawing of this scene's own, even where a note or another scene draws it otherwise: change it through the helper's options (state, label, size). ${lookChangeRule} If you still cannot make a note's change, keep the code otherwise as it is and put a first line \`// Declined note <n>: <one plain sentence why>\`, one such line per note you declined. ${replanRule}\n${reviseFor[id].join('\n')}${direction ? `\n\n${direction}` : ''}${pointed(id)}`
             : restyle ? `${convergeChange({ thing: restyle.entity.name, helper: restyle.helper, functions: topFunctions(codes[id].code).map(f => f.name).filter(n => n !== 'draw') })}${direction ? `\n\n${direction}` : ''}` : '';
           // Staged anew to change only what the note asks: a drawn scene is revised from its code to its new staging.
           const revise = restaging && input.restage!.revise && codes[id] ? `The creator asked for this change, and the scene's staging above was revised for it:\n${input.restage!.note?.trim() || 'Follow the staging above.'}\nChange only what this asks; keep everything else as it is drawn: what is where, every beat at its time, the camera and the type.` : '';
@@ -619,6 +659,17 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           for (const m of code.matchAll(/^\s*\/\/\s*Declined note (\d+):\s*(.+)$/gm)) declined.set(Number(m[1]), m[2].trim());
           if (kind === 'fix') for (const m of code.matchAll(/^\s*\/\/\s*New state for note (\d+):\s*([A-Za-z_$][\w$]*)\(?\)?,\s*"([^"]{1,60})":\s*(.+)$/gm)) {
             if (!asked.some(a => a.n === Number(m[1]) && a.helper === m[2] && a.name === m[3])) asked.push({ n: Number(m[1]), helper: m[2], name: m[3].trim(), means: m[4].trim() });
+          }
+          // The beats it made untrue, by the seconds the prompt showed them at (to a tenth).
+          if (kind === 'fix') {
+            const beats = beatsOf(doc.scenes[index]), p = { beats: new Map<number, string>(), staged: new Map<number, string>() };
+            for (const m of code.matchAll(/^\s*\/\/\s*(Plan|Staged) beat (\d+(?:\.\d+)?)\s*s?:\s*(.+)$/gm)) {
+              const k = beats.findIndex(([t]) => Math.abs(t - Number(m[2])) < 0.06), words = m[3].trim().slice(0, 600);
+              // A line carried over from an earlier fix, saying what the plan says already, changes nothing.
+              if (k < 0 || !words || words === (m[1] === 'Plan' ? beats[k][1] : shots?.[id]?.beats[k])) continue;
+              (m[1] === 'Plan' ? p.beats : p.staged).set(k, words);
+            }
+            if (p.beats.size || p.staged.size) replanned.set(id, p);
           }
         } catch (e) { await failed(id, e); }
         finally { current.drawing = current.drawing.filter(x => x !== id); delete current.live[id]; }
@@ -646,10 +697,11 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
         const cuts = look.graph ? [] : ids.filter(id => cutFor[id]);
         if (cuts.length) { enter('connect'); await connectAll(cuts, true); }
         if (asked.length) await addStates();
+        if (replanned.size) await replan();
         // A note is addressed once everything it touched was redrawn; it says what was done, and can be reopened.
         const failed = new Set(current.failed.map(f => f.scene)), sc = (id: string) => `SC ${pad2(doc.scenes.findIndex(s => s.id === id) + 1)}`;
         const fixed = new Map(fixing.filter(w => !declined.has(w.note.n) && [...w.revise.map(r => r.scene), ...w.cuts].every(id => !failed.has(id))).map(w => [w.note.id,
-          `In 2D, ${look.name}: ${[...(stated.has(w.note.n) ? [stated.get(w.note.n)!] : []), ...w.revise.map(r => `revised ${sc(r.scene)} at ${r.from.toFixed(1)}–${r.to.toFixed(1)} s`), ...w.cuts.map(c => `connected ${sc(c)} to the scene before`)].join('; ')}.`]));
+          `In 2D, ${look.name}: ${[...(stated.has(w.note.n) ? [stated.get(w.note.n)!] : []), ...w.revise.map(r => `revised ${sc(r.scene)} at ${r.from.toFixed(1)}–${r.to.toFixed(1)} s${planned.has(r.scene) ? ' and its plan to match' : ''}`), ...w.cuts.map(c => `connected ${sc(c)} to the scene before`)].join('; ')}.`]));
         if (fixed.size || declined.size) await updateStoryboard(doc.id, b => {
           if (!b?.sequence?.notes) return b!;
           const at = Date.now();

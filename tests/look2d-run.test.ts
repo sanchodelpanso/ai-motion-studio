@@ -581,3 +581,34 @@ test('a comment asking a thing to look otherwise adds a state to its helper, whi
   assert.ok(done.done && !done.declined, 'the note is done');
   assert.match(done.done!.reply!, /added the state "dial" to Widget/);
 });
+
+test('a comment that makes a beat untrue rewrites it in the plan, so a run drawing the scene from it keeps the change', async () => {
+  const { contentHash } = await import('../src/storyboard/mock-plan.ts');
+  const { beatsOf } = await import('../src/storyboard/types.ts');
+  const { readRevisions } = await import('../tools/plan-review.ts');
+  const scene = 'two-lookups';
+  await store.updateStoryboard(BOARD, d => {
+    const withNote = mergeStoryboard(d!, { notes: { add: [{ id: 'tracenote', start: 2, end: 3, text: 'Remove the arrows into the array.', at: 2 }] } });
+    // Drawn for the plan as it is now, so it stays current after the plan changes for the comment.
+    const s = withNote.scenes.find(x => x.id === scene)!;
+    return { ...withNote, looks2d: withNote.looks2d!.map(l => l.id !== lookId ? l : { ...l, scenes: { ...l.scenes, [scene]: { ...l.scenes[scene], hash: contentHash(s) } } }) };
+  });
+  const fresh = await store.readStoryboard(BOARD), [t, words] = beatsOf(fresh.scenes.find(s => s.id === scene)!)[0];
+  const own = fresh.looks2d!.find(l => l.id === lookId)!.scenes[scene].code, revisions = (await readRevisions(BOARD)).revisions.length;
+  const prompts: string[] = [];
+  const fake: ChatClient = { chat: async (req: ChatRequest) => {
+    prompts.push(String(req.messages.at(-1)!.content));
+    return reply(`\`\`\`js\n// Plan beat ${t.toFixed(1)}: ${words} No arrows.\n${own}\n\`\`\``);
+  } };
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [], notes: ['tracenote'], engine: 'ollama', model: 'fake', client: fake });
+  await ended();
+  assert.equal(job.look2DJobStatus(BOARD).last?.ok, true, job.look2DJobStatus(BOARD).last?.error ?? '');
+  assert.match(prompts[0], /\/\/ Plan beat <its seconds>/, 'the revision is asked for the beats it makes untrue');
+  const after = await store.readStoryboard(BOARD), now = after.scenes.find(s => s.id === scene)!;
+  assert.equal(beatsOf(now)[0][1], `${words} No arrows.`, 'the beat says what the scene draws now');
+  assert.equal(beatsOf(now)[0][0], t, 'at its time');
+  const log = (await readRevisions(BOARD)).revisions;
+  assert.ok(log.length > revisions && log.at(-1)!.scenes.includes(scene), 'saved as a revision of the plan');
+  assert.equal(after.looks2d!.find(l => l.id === lookId)!.scenes[scene].hash, contentHash(now), 'the drawing is still current');
+  assert.match(after.sequence!.notes!.find(n => n.id === 'tracenote')!.done!.reply!, /and its plan to match/);
+});
