@@ -4,7 +4,7 @@
 import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { previewKey, previewOf } from '../src/storyboard/board-preview.ts';
-import { BOARD_NAME, checkStoryboard, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { BOARD_NAME, checkStoryboard, notesFollowScenes, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { upgradeStoryboard } from '../src/storyboard/upgrade.ts';
 import { DATA_ROOT } from './paths.ts';
 
@@ -70,7 +70,8 @@ const queues = new Map<string, Promise<unknown>>();
 export function updateStoryboard(name: string, change: (doc: StoryboardDoc | null) => StoryboardDoc): Promise<{ doc: StoryboardDoc; text: string }> {
   const run = (queues.get(name) ?? Promise.resolve()).catch(() => undefined).then(async () => {
     const current = await readStoryboard(name).catch(e => { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null; throw e; });
-    const next = change(current);
+    // Whatever moves or retimes the scenes, the notes on the timeline stay on the scenes they were left on.
+    const next = current ? notesFollowScenes(current, change(current)) : change(current);
     const { doc, errors } = checkStoryboard(next);
     if (!doc) throw Object.assign(new Error(errors.join(' ')), { status: 422 });
     if (doc.id !== name) throw Object.assign(new Error(`The storyboard's id is "${doc.id}", but it is being saved as "${name}".`), { status: 422 });

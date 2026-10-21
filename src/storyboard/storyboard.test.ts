@@ -9,7 +9,7 @@ import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
 import type { SpecialistReview } from './specialists.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
+import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, notesFollowScenes, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -592,4 +592,32 @@ test('a scene revised for a note is shown in full only the helpers it reaches', 
   assert.ok(shown.includes('// chart(c, x, y, o): a bar chart; o.values\nfunction chart(c, x, y, o = { values: [] }) { /* body left out'));
   assert.ok(shown.length < style.length);
   assert.doesNotThrow(() => new Function(shown));
+});
+
+test('notes on the timeline stay on the scenes they were left on when the scenes move or are retimed', () => {
+  const at = (ids: [string, number][]) => { let t = 0; return ids.map(([id, d]) => ({ id, start: t, end: (t += d) }) as StoryScene); };
+  const before = {
+    scenes: at([['a', 10], ['b', 10], ['c', 10]]),
+    sequence: { notes: [
+      { id: 'on-b', n: 1, start: 12, end: 14, text: 'Inside b.', at: 1 },
+      { id: 'cut-c', n: 2, start: 19.5, end: 20.5, text: 'The cut into c.', at: 2 },
+      { id: 'all-c', n: 3, start: 20, end: 30, text: 'All of c.', at: 3, done: { at: 4 } },
+    ] },
+  } as unknown as StoryboardDoc;
+  const where = (doc: StoryboardDoc) => doc.sequence!.notes!.map(n => [n.id, n.start, n.end]);
+
+  // a runs 15 s: what follows moves with it; c, twice as long, stretches its notes with it.
+  const longer = notesFollowScenes(before, { ...before, scenes: at([['a', 15], ['b', 10], ['c', 20]]) });
+  assert.deepEqual(where(longer), [['on-b', 17, 19], ['cut-c', 24.5, 26], ['all-c', 25, 45]]);
+  // Reordered: each note goes where its scene went; a cut whose two scenes no longer meet keeps its length.
+  const reordered = notesFollowScenes(before, { ...before, scenes: at([['c', 10], ['a', 10], ['b', 10]]) });
+  assert.deepEqual(where(reordered), [['on-b', 22, 24], ['cut-c', 29.5, 30.5], ['all-c', 0, 10]]);
+  // Nothing moved: the very same doc comes back.
+  const same = { ...before, scenes: at([['a', 10], ['b', 10], ['c', 10]]) };
+  assert.equal(notesFollowScenes(before, same), same);
+  // A scene that is gone leaves its notes where they were; a note the change itself moves is kept as set.
+  const gone = notesFollowScenes(before, { ...before, scenes: at([['a', 5], ['c', 10]]) });
+  assert.deepEqual(where(gone)[0], ['on-b', 12, 14]);
+  const set = { ...before, scenes: at([['a', 15], ['b', 10], ['c', 10]]), sequence: { notes: [{ ...before.sequence!.notes![0], start: 1, end: 2 }] } } as StoryboardDoc;
+  assert.deepEqual(where(notesFollowScenes(before, set)), [['on-b', 1, 2]]);
 });

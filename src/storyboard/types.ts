@@ -1292,6 +1292,36 @@ export function noteWork(doc: StoryboardDoc, note: Pick<EditNote, 'start' | 'end
   return { revise, cuts };
 }
 
+/**
+ * The timeline's notes moved with the scenes they were left on, when a change of the plan or the voice moves or
+ * retimes those scenes: each end keeps its place in its scene, as a share of the scene's length, so a fix run still
+ * revises the scene the note was written about. A note whose scene is gone stays where it was; a note the change
+ * itself adds or moves is kept as it is set.
+ */
+export function notesFollowScenes(before: StoryboardDoc, after: StoryboardDoc): StoryboardDoc {
+  const notes = after.sequence?.notes;
+  if (!notes?.length || !before.scenes.length) return after;
+  const was = new Map((before.sequence?.notes ?? []).map(n => [n.id, n])), placed = new Map(after.scenes.map(s => [s.id, s]));
+  const follow = (t: number, end: boolean) => {
+    const s = before.scenes[sceneAt(before, end ? t - 1e-3 : t)], now = placed.get(s.id);
+    if (!now) return undefined;
+    if (now.start === s.start && now.end === s.end) return t;
+    const share = Math.min(1, Math.max(0, (t - s.start) / (durationOf(s) || 1)));
+    return Math.round((now.start + share * durationOf(now)) * 100) / 100;
+  };
+  let moved = false;
+  const next = notes.map(n => {
+    const old = was.get(n.id);
+    if (!old || old.start !== n.start || old.end !== n.end) return n;
+    const start = follow(n.start, false), end = follow(n.end, true);
+    if (start === undefined || end === undefined || (start === n.start && end === n.end)) return n;
+    moved = true;
+    // Ends that land apart in the wrong order (a cut whose two scenes no longer meet) keep the note's length.
+    return { ...n, start, end: end > start ? end : Math.round((start + n.end - n.start) * 100) / 100 };
+  });
+  return moved ? { ...after, sequence: { ...after.sequence, notes: next } } : after;
+}
+
 const COUNTS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
 /**
  * Other scenes a note points to, from the scene at `index` it lies in: by number ("SC 03", "scene 3"), or by where they
