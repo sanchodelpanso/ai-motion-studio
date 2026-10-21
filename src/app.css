@@ -287,7 +287,7 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.
 .export-grid label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
 .export-progress { color: var(--accent-soft); margin-right: auto; font-family: var(--mono); }
 .storyboard { width: min(1180px, 96vw); }
-.storyboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; overflow: auto; }
+.storyboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; overflow: auto; }
 .storyboard article { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
 .storyboard article.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .story-preview { width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: #0e1012; color: var(--faint); }

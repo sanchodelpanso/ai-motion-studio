@@ -65,7 +65,7 @@
 .s2 .s2-look-select .field-label { margin: 0; }
 
 /* Objects drawn in their states. */
-.s2 .s2-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.s2 .s2-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
 .s2 .s2-states figure { margin: 0; display: grid; gap: 6px; }
 .s2 .s2-states canvas { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); display: block; }
 .s2 .s2-states a:focus-visible canvas { outline: 2px solid var(--cyan); outline-offset: 2px; }
@@ -101,7 +101,7 @@
 .s2 .s2-write > .hint, .s2 .s2-write > .s2-warn, .s2 .s2-write > .error { grid-column: 1 / -1; margin: 0; font-size: 12.5px; }
 @media (max-width: 900px) { .s2 .s2-write, .s2 .s2-write:not(:has(.grow)) { grid-template-columns: minmax(0, 1fr); } }
 
-.s2 .s2-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.s2 .s2-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
 .s2 .s2-card { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
 .s2 .s2-card header { display: flex; align-items: baseline; gap: 8px; }
 .s2 .s2-card header a { color: var(--text); text-decoration: none; font-size: 15px; }
