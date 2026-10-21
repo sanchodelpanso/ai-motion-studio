@@ -10,7 +10,7 @@
 // scene, or for one: its notes, the edits proposed to it and the cuts either side, the selected scene followed as
 // the creator steps through the plan.
 import { tr } from '../i18n/index.ts';
-import { Check, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
@@ -20,7 +20,7 @@ import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine
 import { MAX_EXTRA_CHARS, type Regeneration } from './regenerate.ts';
 import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
-import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, joinAbout, noteAbout, proposalAbout, proposalOpen, specialistsFor, noteOpen, readyNotes, suggestionsByScene, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
+import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, joinAbout, noteAbout, proposalAbout, proposalOpen, specialistsFor, noteOpen, noteReady, readyNotes, suggestionsByScene, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -85,8 +85,10 @@ function fieldLine(field: string, before: unknown, after: unknown): string {
   return `${field}: “${String(before ?? '—')}” → “${String(after ?? '—')}”`;
 }
 
-function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard, onVersion }: {
+function Proposal({ doc, review, p, by, name, onSeek, busy, onKeep, onDiscard, onVersion }: {
   doc: StoryboardDoc; review: SpecialistReview; p: SpecialistProposal; name(id: string): string; onSeek(id: string): void;
+  /** The reviewer it is from, named on it where it is listed apart from their review. */
+  by?: SpecialistKind;
   busy: boolean; onKeep(): void; onDiscard(): void;
   /** Opening and closing: try it as a version of its scene, to play in the whole video before keeping one. */
   onVersion?(): void;
@@ -124,6 +126,7 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard, onVer
     <div className={`proposal${p.kept || p.discarded ? ' settled' : ''}`}>
       <div className="field-label">
         <span className="proposal-where">
+          {by && <span className="by">{tr(SPECIALIST_LABEL[by])}</span>}
           {p.join ? <><button className="link" onClick={() => onSeek(p.join![0])}>{name(p.join[0])}</button> → <button className="link" onClick={() => onSeek(p.join![1])}>{name(p.join[1])}</button></>
             : <button className="link" onClick={() => onSeek(p.scenes[0])}>{name(p.scenes[0])}</button>}
           {p.approach && <> · {p.approach}</>}
@@ -150,14 +153,15 @@ function Proposal({ doc, review, p, name, onSeek, busy, onKeep, onDiscard, onVer
 }
 
 /** One note: what is wrong, the words that show it, the fix, and the creator's decision. */
-function Note({ n, also, name, onSeek, busy, onDecide }: {
-  n: ReviewNote; also?: { kind: NoteWriter; severity: NoteSeverity }[]; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
+function Note({ n, by, also, name, onSeek, busy, onDecide }: {
+  n: ReviewNote; by?: NoteWriter; also?: { kind: NoteWriter; severity: NoteSeverity }[]; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
 }) {
   const state = n.applied ? `applied in revision ${n.applied.revision}` : n.accepted ? `accepted${n.accepted.finding ? ' · opened a factual finding' : ''}` : n.rejected ? 'rejected' : '';
   return (
     <div className={`proposal${n.rejected || n.applied ? ' settled' : ''}`}>
       <div className="field-label">
         <span className="proposal-where">
+          {by && <span className="by">{tr(SPECIALIST_LABEL[by])}</span>}
           <span className={`badge ${SEVERITY_BADGE[n.severity]}`}>{n.severity}</span> {NOTE_KIND_LABEL[n.kind]}
           {n.scenes.length ? <> · {n.scenes.map((id, k) => <span key={id}>{k ? ', ' : ''}<button className="link" onClick={() => onSeek(id)}>{name(id)}</button></span>)}</> : tr(' · the whole plan')}
         </span>
@@ -181,24 +185,20 @@ function Note({ n, also, name, onSeek, busy, onDecide }: {
   );
 }
 
-/**
- * A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes.
- * About one scene, only the notes shown for it.
- */
-function NotesReview({ doc, review, writer, about, shown, empty, also, name, onSeek, busy, onDecide, onRecord, onAcceptAll, accepting }: {
-  doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; about?: string; shown(n: ReviewNote): boolean; empty: string;
-  also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
+/** A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes. */
+function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, onRecord, onAcceptAll, accepting }: {
+  doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
   onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void; onAcceptAll(): void; accepting: boolean;
 }) {
   const findings = doc.review?.findings ?? [], misconceptions = doc.brief?.misconceptions ?? [];
   const unrecorded = (review.misconceptions ?? []).filter(m => !findings.some(f => f.kind === 'misconception' && f.misconception === m.misconception));
-  const notes = (review.notes ?? []).filter(shown).sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
+  const notes = [...review.notes ?? []].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
   return <>
-    {!about && <p>{review.summary}</p>}
-    {!about && !!review.checks?.length && (
+    <p>{review.summary}</p>
+    {!!review.checks?.length && (
       <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
     )}
-    {!about && !!review.misconceptions?.length && <>
+    {!!review.misconceptions?.length && <>
       <div className="field-label">{tr('Misconceptions')}<span>{review.misconceptions.filter(m => m.addressed).length} {tr('of')} {review.misconceptions.length} {tr('addressed')}</span></div>
       <ul className="checks">{review.misconceptions.map(m => (
         <li key={m.misconception} className={m.addressed ? 'ok' : 'no'}>
@@ -218,8 +218,100 @@ function NotesReview({ doc, review, writer, about, shown, empty, also, name, onS
       </div>
     )}
     {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
-    {!notes.length && <p className="hint">{about ? empty : tr(NO_NOTES[writer])}</p>}
+    {!notes.length && <p className="hint">{tr(NO_NOTES[writer])}</p>}
   </>;
+}
+
+/**
+ * The selected scene's review: what the reviewers suggest about it as one list to work through, by what the creator
+ * does with each (edits to keep, notes to accept, cuts as they rate), each named for its reviewer; what still waits,
+ * unless they ask for all. The scenes before and after it with something waiting are a click away.
+ */
+function SceneReview({ doc, id, reviews, also, waiting, busy, name, onSeek, onWhole, onDecide, onSettle, onVersion, onAcceptAll }: {
+  doc: StoryboardDoc; id: string;
+  /** The newest review of each specialist. */
+  reviews: SpecialistReview[];
+  also: ReturnType<typeof alsoRaised>;
+  /** What waits for the creator about each scene, by its id. */
+  waiting: Record<string, number>;
+  busy: string; name(id: string): string; onSeek(id: string): void;
+  /** Show the whole plan's review, where the reviewers are run. */
+  onWhole(): void;
+  onDecide(review: SpecialistReview, n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void;
+  onSettle(review: SpecialistReview, p: SpecialistProposal, keep: boolean): void;
+  onVersion(review: SpecialistReview, p: SpecialistProposal): void;
+  onAcceptAll(notes: [SpecialistReview, ReviewNote][]): void;
+}) {
+  const [all, setAll] = useState(false);
+  const index = doc.scenes.findIndex(s => s.id === id), scene = doc.scenes[index], revision = doc.review?.revision ?? 0;
+  const edits = reviews.filter(r => !writesNotes(r.kind)).flatMap(r => r.proposals.filter(p => proposalAbout(p, id)).map(p => ({ r, p, open: proposalOpen(doc, p) })));
+  const notes = reviews.filter(r => writesNotes(r.kind)).flatMap(r => (r.notes ?? []).filter(n => noteAbout(n, id)).map(n => ({ r, n, open: noteOpen(n) })))
+    .sort((a, b) => Number(b.open) - Number(a.open) || SEVERITY_ORDER.indexOf(a.n.severity) - SEVERITY_ORDER.indexOf(b.n.severity));
+  const cuts = reviews.flatMap(r => (r.joins ?? []).filter(j => joinAbout(j, id))).sort((a, b) => Number(b.to === id) - Number(a.to === id));
+  const open = edits.filter(e => e.open).length + notes.filter(n => n.open).length, total = edits.length + notes.length;
+  const shownEdits = edits.filter(e => all || e.open), shownNotes = notes.filter(n => all || n.open);
+  const openNotes = notes.filter(n => n.open).map(({ r, n }) => [r, n] as [SpecialistReview, ReviewNote]);
+  const accepted = notes.filter(({ n }) => noteReady(n)).length;
+  // Read on an older plan: a proposal whose scenes changed since cannot be kept, and a note may no longer hold.
+  const older = [...new Set([...shownEdits, ...shownNotes].map(x => x.r.revision).filter(v => v !== revision))].sort((a, b) => a - b);
+  const waitingAt = (i: number) => (waiting[doc.scenes[i]?.id] ?? 0) > 0;
+  const prev = doc.scenes.findLastIndex((_, i) => i < index && waitingAt(i)), next = doc.scenes.findIndex((_, i) => i > index && waitingAt(i));
+  const step = (i: number, label: string) => i < 0
+    ? <button type="button" className="icon-btn" disabled aria-label={tr(label)}>{label === 'Previous' ? <ChevronLeft className="glyph" /> : <ChevronRight className="glyph" />}</button>
+    : <button type="button" className="icon-btn" onClick={() => onSeek(doc.scenes[i].id)} aria-label={`${tr(label)}: ${name(doc.scenes[i].id)}`}
+      title={tr('{scene}: {n} waiting', { scene: `${name(doc.scenes[i].id)} ${doc.scenes[i].title}`, n: waiting[doc.scenes[i].id] })}>{label === 'Previous' ? <ChevronLeft className="glyph" /> : <ChevronRight className="glyph" />}</button>;
+  if (!scene) return null;
+  return (
+    <div className="spec-scene">
+      <div className="spec-scene-head">
+        {step(prev, 'Previous')}
+        <div>
+          <p className="scene-block-label">{name(id)} · {open ? tr('{n} waiting', { n: open }) : tr('nothing waiting')}</p>
+          <h3>{scene.title}</h3>
+        </div>
+        {step(next, 'Next')}
+      </div>
+      {!reviews.length ? (
+        <div className="spec-empty">
+          <p>{tr('Not reviewed yet.')}</p>
+          <button type="button" className="quiet" onClick={onWhole}>{tr('Run the reviewers')}</button>
+        </div>
+      ) : <>
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Which suggestions')}>
+          <button type="button" role="radio" aria-checked={!all} onClick={() => setAll(false)}>{tr('Waiting')} <span className="count">{open}</span></button>
+          <button type="button" role="radio" aria-checked={all} onClick={() => setAll(true)}>{tr('All')} <span className="count">{total}</span></button>
+        </div>
+        {!!shownEdits.length && <section className="spec-group" aria-label={tr('Edits proposed')}>
+          <div className="spec-group-head"><h4>{tr('Edits proposed')}</h4><span className="hint">{tr('kept as a revision of the plan')}</span></div>
+          {shownEdits.map(({ r, p }) => <Proposal key={`${r.id}/${p.id}`} doc={doc} review={r} p={p} by={r.kind} name={name} onSeek={onSeek} busy={!!busy}
+            onKeep={() => onSettle(r, p, true)} onDiscard={() => onSettle(r, p, false)} {...((r.kind === 'opening' || r.kind === 'closing') && { onVersion: () => onVersion(r, p) })} />)}
+        </section>}
+        {!!shownNotes.length && <section className="spec-group" aria-label={tr('Notes')}>
+          <div className="spec-group-head"><h4>{tr('Notes')}</h4><span className="hint">{tr('applied when the plan is regenerated')}</span>
+            {openNotes.length > 1 && <button type="button" className="quiet" disabled={!!busy} onClick={() => onAcceptAll(openNotes)}>{busy === 'accept-scene' ? tr('Accepting…') : tr('Accept all {n}', { n: openNotes.length })}</button>}</div>
+          {shownNotes.map(({ r, n }) => <Note key={`${r.id}/${n.id}`} n={n} by={r.kind as NoteWriter} also={also.get(`${r.id}/${n.id}`)} name={name} onSeek={onSeek} busy={!!busy} onDecide={d => onDecide(r, n, d)} />)}
+        </section>}
+        {!shownEdits.length && !shownNotes.length && (
+          <div className="spec-empty">
+            <p>{all || !total ? tr('The reviewers suggest nothing about this scene.') : tr('Nothing waits on this scene.')}</p>
+            {!all && total > 0 && <button type="button" className="link" onClick={() => setAll(true)}>{tr('Show the {n} settled', { n: total })}</button>}
+            {next >= 0 && <button type="button" className="quiet" onClick={() => onSeek(doc.scenes[next].id)}>{tr('Next with suggestions: {scene}', { scene: name(doc.scenes[next].id) })} <ChevronRight className="glyph" /></button>}
+          </div>
+        )}
+        {!!cuts.length && <section className="spec-group" aria-label={tr('Cuts')}>
+          <div className="spec-group-head"><h4>{tr('Cuts')}</h4><span className="hint">{tr('how the narration moves in and out')}</span></div>
+          <ul className="joins">{cuts.map(j => (
+            <li key={`${j.from}>${j.to}`} className={j.rating}>
+              {j.to === id ? <>{tr('In from')} <button type="button" className="link" onClick={() => onSeek(j.from)}>{name(j.from)}</button></> : <>{tr('Out to')} <button type="button" className="link" onClick={() => onSeek(j.to)}>{name(j.to)}</button></>}
+              {' '}<span className={`badge ${RATING_BADGE[j.rating]}`}>{j.rating}</span>{j.note && j.rating !== 'smooth' && <span className="hint"> {j.note}</span>}
+            </li>
+          ))}</ul>
+        </section>}
+        {accepted > 0 && <p className="hint changed">{tr('{n} accepted here: they change nothing until the plan is regenerated (Regenerate, in the toolbar).', { n: accepted })}</p>}
+        {!!older.length && <p className="hint">{tr('Made on revision {old}; the plan is at {now}. An edit whose scenes changed since cannot be kept: run the reviewers again from Whole plan.', { old: older.join(', '), now: revision })}</p>}
+      </>}
+    </div>
+  );
 }
 
 /** A regenerated plan: what each note became, what changes, and keeping it or not. */
@@ -379,13 +471,8 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
   const chapterName = (id: string) => { const k = doc.chapters.findIndex(c => c.id === id); return k < 0 ? id : `${tr('chapter')} ${k + 1}: ${doc.chapters[k].title}`; };
   // The opening reviews only the first scene and the closing only the last: a chapter without it has nothing for them.
   const outside = (kind: SpecialistKind) => !!scope && !all.includes(kind) && !EXPERIMENTAL_SPECIALISTS.includes(kind);
-  // What the reviews are shown for: every scene, the scene selected in the Plan (followed as it changes), or one scene.
-  // It only narrows what is shown; what a run reviews is the whole video or the chapter above. For one scene, only
-  // what still waits for the creator, unless they ask for what is settled too.
-  const about = focus === SELECTED ? selected : doc.scenes.some(s => s.id === focus) ? focus : undefined;
-  const [waitingOnly, setWaitingOnly] = useState(true);
-  const showNote = (n: ReviewNote) => !about || (noteAbout(n, about) && (!waitingOnly || noteOpen(n)));
-  const showProposal = (p: SpecialistProposal) => !about || (proposalAbout(p, about) && (!waitingOnly || proposalOpen(doc, p)));
+  // Shown for the scene selected in the Plan (followed as it changes), or for the whole plan, where reviewers are run.
+  const sceneMode = focus === SELECTED && !!selected && doc.scenes.some(s => s.id === selected);
 
   const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
   useEffect(() => { load(); }, [load, revision]);
@@ -399,7 +486,6 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
 
   const name = (id: string) => { const i = doc.scenes.findIndex(s => s.id === id); return i < 0 ? id : `SC ${pad2(i + 1)}`; };
   const seek = (id: string) => { const i = doc.scenes.findIndex(s => s.id === id); if (i >= 0) onSeek(i); };
-  const nothing = !about ? '' : waitingOnly ? tr('Nothing waiting about {scene}.', { scene: name(about) }) : tr('Nothing about {scene}.', { scene: name(about) });
   const usable = ENGINES.includes(choice.engine as typeof ENGINES[number]) && choice.ready;
   const run = async (kind?: SpecialistKind) => {
     setError('');
@@ -426,11 +512,11 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
     setBusy(key); setError('');
     try { await work(); if (refresh) onRefresh(); } catch (e) { setError((e as Error).message); } finally { await load(); setBusy(''); }
   };
-  /** Every open note of these reviews (about the scene shown, when one is) accepted, one after another: each accept writes the board. */
-  const acceptAll = (key: string, reviews: SpecialistReview[]) => {
-    const open = reviews.flatMap(r => (r.notes ?? []).filter(n => noteOpen(n) && (!about || noteAbout(n, about))).map(n => [r, n] as const));
-    return act(key, async () => { for (const [r, n] of open) await planApi.decideNote(doc.id, r.id, n.id, 'accept'); }, open.some(([, n]) => n.kind === 'factual'));
-  };
+  /** These notes accepted, one after another: each accept writes the board. */
+  const acceptNotes = (key: string, open: (readonly [SpecialistReview, ReviewNote])[]) =>
+    act(key, async () => { for (const [r, n] of open) await planApi.decideNote(doc.id, r.id, n.id, 'accept'); }, open.some(([, n]) => n.kind === 'factual'));
+  /** Every open note of these reviews accepted. */
+  const acceptAll = (key: string, reviews: SpecialistReview[]) => acceptNotes(key, reviews.flatMap(r => (r.notes ?? []).filter(noteOpen).map(n => [r, n] as const)));
   const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
 
   const latest = (kind: SpecialistKind) => status?.reviews.find(r => r.kind === kind);
@@ -439,15 +525,10 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
     + (latest(k)?.notes?.filter(noteOpen).length ?? 0), 0);
 
   const noteReviews = ALL_SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
-  const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(x => noteOpen(x) && (!about || noteAbout(x, about))).length ?? 0), 0);
+  const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(noteOpen).length ?? 0), 0);
   const perScene = suggestionsByScene(doc, status?.reviews ?? []);
   const waitingAbout = Object.fromEntries([...perScene].flatMap(([id, c]) => c.open ? [[id, c.open]] : []));
-  const waitingKey = JSON.stringify(waitingAbout);
-  /** A scene in the filter: its number and title, and what the reviews suggest about it. */
-  const sceneOption = (id: string) => {
-    const s = doc.scenes.find(x => x.id === id), c = perScene.get(id);
-    return `${name(id)} ${s?.title ?? ''}${c ? ` (${c.all}${c.open && c.open < c.all ? tr(', {n} waiting', { n: c.open }) : ''})` : ''}`;
-  };
+  const waitingKey = JSON.stringify(waitingAbout), here = selected ? waitingAbout[selected] ?? 0 : 0;
   // Accepted is not applied: until the plan is regenerated from them, accepted notes change nothing, voice included.
   const unapplied = status ? readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0) : 0;
 
@@ -455,8 +536,21 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
 
   return (
     <div className="specialists">
+      <div className="specialists-top">
+        <div className="seg-btns" role="radiogroup" aria-label={tr('Review of')}>
+          <button type="button" role="radio" aria-checked={sceneMode} disabled={!selected} onClick={() => onFocus(SELECTED)}
+            title={tr('What the reviewers suggest about the scene selected in the Plan: click a scene in the strip to see its own')}>{tr('This scene')}{!!here && <span className="count">{here}</span>}</button>
+          <button type="button" role="radio" aria-checked={!sceneMode} onClick={() => onFocus('')}
+            title={tr('Every review in full, and where the reviewers are run')}>{tr('Whole plan')}{!!waiting && <span className="count">{waiting}</span>}</button>
+        </div>
+        {!!running.length && <span className="state">{tr('{who} reviewing…', { who: running.map(k => tr(SPECIALIST_LABEL[k])).join(', ') })}</span>}
+      </div>
+      {sceneMode ? <SceneReview doc={doc} id={selected!} reviews={ALL_SPECIALISTS.flatMap(k => latest(k) ?? [])} also={also} waiting={waitingAbout} busy={busy} name={name} onSeek={seek}
+        onWhole={() => onFocus('')}
+        onDecide={(r, n, decision) => act(`${r.id}/${n.id}`, () => planApi.decideNote(doc.id, r.id, n.id, decision), n.kind === 'factual')}
+        onSettle={settle} onVersion={tryAsVersion} onAcceptAll={notes => acceptNotes('accept-scene', notes)} /> : <>
       <div className="specialists-state">
-        <span className="state">{running.length ? `${running.map(k => SPECIALIST_LABEL[k]).join(' and ')} reviewing…` : waiting ? `${waiting} waiting for you` : status?.reviews.length ? tr('Nothing waiting') : tr('Not reviewed yet')}</span>
+        <span className="state">{waiting ? `${waiting} waiting for you` : status?.reviews.length ? tr('Nothing waiting') : tr('Not reviewed yet')}</span>
       </div>
       <details><summary className="hint">{tr('About the reviewers')}</summary><p className="hint">{tr('Eight reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Five read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the story editor (whether a viewer stays and trusts it: the hook, the build and its payoff, a voice that sounds like a person, fairness, the brief\'s shape), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it: accepted notes change nothing until then. Their craft is in library/learning/skills.')}</p></details>
       <EngineNote choice={choice} engines={ENGINES} />
@@ -473,27 +567,14 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
           <input type="checkbox" checked={research} onChange={e => setResearch(e.target.checked)} /> {tr('Check facts on the web')}</label>}
       </div>
       {unapplied > 0 && <p className="hint changed">{tr('{n} accepted notes are not in the plan yet: they change nothing, the voice-over included, until the plan is regenerated from them (Regenerate the plan, below) and the result is kept.', { n: unapplied })}</p>}
-      {!!status?.reviews.length && (
-        <div className="actions">
-          <label className="scene-filter">{tr('Show')} <select value={focus} onChange={e => onFocus(e.target.value)} title={tr('Show what the reviewers suggest about every scene, or about one: its notes, the edits proposed to it, and the cuts into and out of it')}>
-            <option value="">{tr('All scenes')}</option>
-            {selected && <option value={SELECTED}>{tr('Selected scene:')} {sceneOption(selected)}</option>}
-            {doc.scenes.map(s => <option key={s.id} value={s.id}>{sceneOption(s.id)}</option>)}
-          </select></label>
-          {about && <label className="check" title={tr('Only the notes no one has decided on and the edits that can still be kept; untick to see what is settled too')}>
-            <input type="checkbox" checked={waitingOnly} onChange={e => setWaitingOnly(e.target.checked)} /> {tr('Waiting only')}</label>}
-          {about && <span className="hint">{tr('Only what the reviewers suggest about {scene}; notes on the plan as a whole are left out.', { scene: name(about) })}</span>}
-          {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
-            title={about ? tr('Accept every note about this scene no one has decided on yet, from the latest review of each reviewer') : tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>
-            {busy === 'accept-all' ? tr('Accepting…') : about ? tr('Accept all {n} open notes about {scene}', { n: openNotes, scene: name(about) }) : tr('Accept all {n} open notes', { n: openNotes })}</button>}
-        </div>
-      )}
+      {openNotes > 0 && <div className="actions"><button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
+        title={tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>{busy === 'accept-all' ? tr('Accepting…') : tr('Accept all {n} open notes', { n: openNotes })}</button></div>}
 
       {ALL_SPECIALISTS.map(kind => {
         const review = latest(kind), earlier = status?.reviews.filter(r => r.kind === kind).slice(1) ?? [], fail = status?.failed[kind];
         const counts = (review?.joins ?? []).reduce((n, j) => ({ ...n, [j.rating]: (n[j.rating] ?? 0) + 1 }), {} as Partial<Record<JoinRating, number>>);
-        const rough = (review?.joins ?? []).filter(j => j.rating !== 'smooth' && (!about || joinAbout(j, about)));
-        const proposals = (review?.proposals ?? []).filter(showProposal);
+        const rough = (review?.joins ?? []).filter(j => j.rating !== 'smooth');
+        const proposals = review?.proposals ?? [];
         return (
           <div className="specialist" key={kind}>
             <div className="specialist-head">
@@ -513,16 +594,16 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
             {!review && !running.includes(kind) && !fail && <p className="hint">{kind === 'craft'
               ? tr('Not reviewed yet. Judges the whole video the way the strongest pop-science explainers are built: the hook, when the question is asked, the order of chapters and scenes, whether each scene earns its place, open questions and payoffs, then the lines.')
               : tr('Not reviewed yet.')}</p>}
-            {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} about={about} shown={showNote} empty={nothing} also={also} name={name} onSeek={seek} busy={!!busy}
+            {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} also={also} name={name} onSeek={seek} busy={!!busy}
               onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
               onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)}
               onAcceptAll={() => acceptAll(`${review.id}/all`, [review])} accepting={busy === `${review.id}/all`} />}
             {review && writesNotes(kind) && review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. Review again to judge the plan as it is now.')}</p>}
             {review && writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.verdict ? `${r.verdict}, ` : ''}${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
             {review && !writesNotes(kind) && <>
-              {!about && <p>{review.summary}</p>}
+              <p>{review.summary}</p>
               {review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. A proposal whose scenes changed since cannot be kept.')}</p>}
-              {!about && !!review.checks?.length && (
+              {!!review.checks?.length && (
                 <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
               )}
               {!!rough.length && (
@@ -538,9 +619,7 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
                   onKeep={() => settle(review, p, true)} onDiscard={() => settle(review, p, false)}
                   {...((review.kind === 'opening' || review.kind === 'closing') && { onVersion: () => tryAsVersion(review, p) })} />
               ))}
-              {!proposals.length && (about
-                ? !rough.length && <p className="hint">{nothing}</p>
-                : <p className="hint">{tr('No changes proposed.')}</p>)}
+              {!proposals.length && <p className="hint">{tr('No changes proposed.')}</p>}
               {!!review.unusable?.length && <details><summary className="hint">{review.unusable.length} {tr('thing')}{review.unusable.length === 1 ? '' : 's'} {tr('it proposed could not be used')}</summary><ul className="hint">{review.unusable.map(u => <li key={u}>{u}</li>)}</ul></details>}
             </>}
             {!writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}
@@ -553,6 +632,7 @@ export default function Specialists({ doc, onRefresh, onSeek, selected, focus, o
           onKeep={r => act(r.id, () => planApi.keepRegeneration(doc.id, r.id, revision), true)}
           onDiscard={r => act(r.id, () => planApi.discardRegeneration(doc.id, r.id))} />
       )}
+      </>}
       {error && <p className="error" role="alert">{error}</p>}
     </div>
   );

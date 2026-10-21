@@ -947,9 +947,24 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
   .sb .plan-layout.with-review { grid-template-columns: minmax(0, 1fr); }
   .sb .plan-layout > .dock-panel { position: static; max-height: 70vh; }
 }
-/* Its scene filter takes the row: a scene's title is long, and a select is as wide as its longest option. */
-.sb .tool-panel .scene-filter { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; min-width: 0; }
-.sb .tool-panel .scene-filter select { flex: 1; width: 0; }
+/* This scene or the whole plan, with what waits in each; who is reviewing beside it. */
+.sb .specialists-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sb .specialists .seg-btns .count { margin-left: 6px; font: 700 10px var(--mono); color: var(--amber); }
+/* The selected scene's review: the scene, stepping to the next with something waiting, then its suggestions by kind. */
+.sb .spec-scene { display: grid; gap: 14px; min-width: 0; }
+.sb .spec-scene > .seg-btns { justify-self: start; }
+.sb .spec-scene-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
+.sb .spec-scene-head h3 { margin: 3px 0 0; font-size: 15px; line-height: 1.35; color: var(--text); }
+.sb .spec-scene-head .icon-btn { margin: 0; width: 30px; height: 30px; display: inline-grid; place-items: center; }
+.sb .spec-group { display: grid; gap: 8px; margin: 0; }
+.sb .spec-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sb .spec-group-head h4 { margin: 0; font: 600 10.5px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--soft); }
+.sb .spec-group-head .quiet { margin-left: auto; }
+.sb .spec-empty { display: grid; justify-items: start; gap: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 8px; }
+.sb .spec-empty p { margin: 0; color: var(--soft); }
+.sb .spec-empty .quiet { display: inline-flex; align-items: center; gap: 4px; }
+/* A suggestion listed apart from its review names the reviewer first. */
+.sb .proposal-where .by { margin-right: 8px; font: 600 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
 .sb .view-help { position: relative; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--muted); cursor: help; }
 .sb .view-help svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .sb .view-help:hover, .sb .view-help:focus-visible { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); outline: none; }
