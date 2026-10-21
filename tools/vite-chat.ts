@@ -30,7 +30,7 @@ import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
-import { setSceneStills } from './stills-job.ts';
+import { setSceneStills } from './stills-store.ts';
 import { restoreLook2DScene } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';

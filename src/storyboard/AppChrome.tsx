@@ -206,7 +206,6 @@ export function SettingsMenu() {
           </div>
           <div className="settings-providers-list">
             <ApiKeyRow name="ElevenLabs" status={keys.elevenlabs} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
-            <ApiKeyRow name="Gemini (images)" status={keys.gemini} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
           </div>
           <small className="settings-key-note">{tr('Stored on this computer in the app\'s data folder, never in the project.')}</small>
         </div>

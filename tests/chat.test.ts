@@ -61,11 +61,11 @@ test('a request put to the creator must be a route the app documents', async () 
 });
 
 test('the routes a request names come with the request\'s shape, as the code defines it', async () => {
-  const lines = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/stills'));
-  assert.ok(requestTypes(lines).includes('StillsRequest'));
-  const [def] = await typeDefs(['StillsRequest']);
-  assert.match(def, /^\/\/ src\/storyboard\/api\.ts\nexport interface StillsRequest \{/);
-  assert.match(def, /model: ImageModelId;[\s\S]*stale\?: boolean;[\s\S]*\n\}$/);
+  const lines = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/look2d'));
+  assert.ok(requestTypes(lines).includes('Look2DRequest'));
+  const [def] = await typeDefs(['Look2DRequest']);
+  assert.match(def, /^\/\/ src\/storyboard\/api\.ts\nexport interface Look2DRequest \{/);
+  assert.match(def, /look\?: string;[\s\S]*staging\?: 'free' \| 'keep';[\s\S]*scenes: string\[\];/);
   assert.deepEqual(await typeDefs(['NoSuchRequest']), []);
   // A change of the plan's shape: the planner's run, with notes: false for the creator's instructions alone.
   const plan = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/regenerate'));
@@ -184,7 +184,7 @@ test('taking back a scene edit puts the scene back exactly, cue times and the sc
 });
 
 test('the chat\'s pictures shown as a scene\'s stills, and taken back to what the scene had', async () => {
-  const { setSceneStills } = await import('../tools/stills-job.ts');
+  const { setSceneStills } = await import('../tools/stills-store.ts');
   const dir = path.join(tmp, 'renders', 'stills', 'dst-board');
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, `${s0.id}-chat-0-x.jpg`), 'jpeg');
@@ -210,7 +210,7 @@ test('one asset by reference: on the storyboard the chat is on, or another\'s; d
 });
 
 test('stills saved as a version, shown again later, the set shown before kept; a version deleted takes only its own copies', async () => {
-  const { setSceneStills, saveStillsVersion, useStillsVersion, renameStillsVersion, removeStillsVersion } = await import('../tools/stills-job.ts');
+  const { setSceneStills, saveStillsVersion, useStillsVersion, renameStillsVersion, removeStillsVersion } = await import('../tools/stills-store.ts');
   const { shownVersion } = await import('../src/storyboard/stills-versions.ts');
   const dir = path.join(tmp, 'renders', 'stills', 'dst-board'), has = (f: string) => existsSync(path.join(dir, f));
   await writeFile(path.join(dir, 'a.jpg'), 'A'); await writeFile(path.join(dir, 'b.jpg'), 'B');
@@ -246,7 +246,7 @@ test('stills saved as a version, shown again later, the set shown before kept; a
 });
 
 test('stills drawn from the chat\'s code keep it, to be the scene\'s drawing: read back, copied with a version, deleted with it', async () => {
-  const { setSceneStills, stillsCode, saveStillsVersion, removeStillsVersion } = await import('../tools/stills-job.ts');
+  const { setSceneStills, stillsCode, saveStillsVersion, removeStillsVersion } = await import('../tools/stills-store.ts');
   const dir = path.join(tmp, 'renders', 'stills', 'dst-board'), has = (f: string) => existsSync(path.join(dir, f)), code = 'function draw(c, s, d) {}';
   await writeFile(path.join(dir, 'c.jpg'), 'C'); await writeFile(path.join(dir, 'c.js'), code);
   const drawn = { frames: [{ t: 0, file: 'c.jpg', prompt: 'Set C' }], hash: 'h', at: 3, model: 'chat', code: 'c.js' };

@@ -19240,6 +19240,3661 @@
           ]
         }
       ]
+    },
+    {
+      "n": 101,
+      "parent": 100,
+      "at": 1792579641879,
+      "author": "review",
+      "note": "Opening specialist: The opening gives the market's stakes but never the viewer's own, never says they will be able to tell the names apart and pick one, and its pie-chart beat shows a number the words never say.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "And the trigger wasn't a scandal or a bad quarter."
+            },
+            {
+              "id": "pn1trg2",
+              "say": "It was a free AI model, from a Chinese lab most people had never heard of."
+            }
+          ],
+          "after": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger wasn't a scandal or a bad quarter."
+            },
+            {
+              "id": "pn1trg2",
+              "say": "It was a free AI model, from a Chinese lab most people had never heard of."
+            },
+            {
+              "id": "pk85dbv",
+              "say": "Working out why will untangle the AI names you keep hearing, and show you which one to reach for."
+            },
+            {
+              "id": "pzj5ehc",
+              "say": "The clue is in what Nvidia sells."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "8.9s The value after is held beside the value before, the gap labelled",
+            "11.0s The chart slides left and a card sits beside it: a flat US flag and a pie of all US stocks (≈ $60T) with a thin red ≈1% slice for Nvidia's one-day loss",
+            "15.3s One small territory lights up on its own, with no name"
+          ],
+          "after": [
+            "0.0s Nvidia's market value stands tall, then drops, dated 27 January 2025",
+            "7.9s The value after is held beside the value before, the gap labelled",
+            "9.4s A record stamp lands across the gap: the largest one-day loss on the US stock market",
+            "19.4s One small territory lights up on its own beside the chart, with no name",
+            "26.1s Loose name tags drift in and tangle beside the lit outline: ChatGPT, Gemini, Copilot, Claude, Llama",
+            "34.0s The tags fade; an Nvidia chip settles beneath the dropped value, the lit outline still glowing beside it"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data",
+            "all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+          ],
+          "after": [
+            "27 Jan 2025",
+            "Nvidia −$590B in one day · Source: market close data",
+            "Largest one-day loss in US market history"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "establishes",
+          "before": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars of market value in one day",
+            "the trigger was a free model from a little-known Chinese lab"
+          ],
+          "after": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars of market value in one day, a US record",
+            "the trigger was a free model from a little-known Chinese lab",
+            "working out why will sort out the AI names the viewer hears and which one to use"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "link",
+          "before": "Why a free model would hurt a chip maker is the question the next scene asks.",
+          "after": "Ending on what Nvidia sells, the next scene opens on Nvidia's chip and asks why a free model would hurt it."
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025"
+            ],
+            [
+              8.9,
+              "The value after is held beside the value before, the gap labelled"
+            ],
+            [
+              11,
+              "The chart slides left and a card sits beside it: a flat US flag and a pie of all US stocks (≈ $60T) with a thin red ≈1% slice for Nvidia's one-day loss"
+            ],
+            [
+              15.325,
+              "One small territory lights up on its own, with no name"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Nvidia's market value stands tall, then drops, dated 27 January 2025",
+              {
+                "part": "pw9daua",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              7.9,
+              "The value after is held beside the value before, the gap labelled",
+              {
+                "part": "pu7vstf",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              9.4,
+              "A record stamp lands across the gap: the largest one-day loss on the US stock market",
+              {
+                "part": "p7813al",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              19.4,
+              "One small territory lights up on its own beside the chart, with no name",
+              {
+                "part": "pn1trg2",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              26.1,
+              "Loose name tags drift in and tangle beside the lit outline: ChatGPT, Gemini, Copilot, Claude, Llama",
+              {
+                "part": "pk85dbv",
+                "attend": "app"
+              }
+            ],
+            [
+              34,
+              "The tags fade; an Nvidia chip settles beneath the dropped value, the lit outline still glowing beside it",
+              {
+                "part": "pzj5ehc",
+                "attend": "chips"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "27 Jan 2025"
+            ],
+            [
+              8.9,
+              "Nvidia −$590B in one day · Source: market close data"
+            ],
+            [
+              11,
+              "all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "27 Jan 2025",
+              {
+                "part": "pw9daua"
+              }
+            ],
+            [
+              7.9,
+              "Nvidia −$590B in one day · Source: market close data",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              9.4,
+              "Largest one-day loss in US market history",
+              {
+                "part": "p7813al"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "duration",
+          "before": 22.8,
+          "after": 36.9
+        }
+      ],
+      "guidance": {
+        "prompt": 6,
+        "hash": "a96449e002af",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1792534903111,
+        "cost": 0.689432
+      }
+    },
+    {
+      "n": 102,
+      "parent": 101,
+      "at": 1792581165733,
+      "author": "review",
+      "note": "Regenerated from 23 of 35 review notes; also: Change only chapter spark (\"The 2017 spark and ChatGPT\", scenes transformer, openai-first, early-mistakes, chatgpt-users, everyday-friend, ghibli-trend, thinking-intro, chatgpt-badges, version-myth) and the scene anthropic, as below, plus the review notes the creator accepted on chapter spark. Leave every other scene and chapter word for word.\n\n1. DROP the scene version-myth (\"Today's ChatGPT: the GPT-6 family\") entirely. Nothing later depends on the GPT-6 tiers it named (Luna, Sol, 6.1 Sol, Astra, Thinking as a picker choice); do not move that lineup into any other scene. Chapter spark now ends on chatgpt-badges.\n\n2. chatgpt-badges becomes the chapter's last scene and hands off to anthropic:\n- Keep its strength narration and badge as they are (\"Strength: all-rounder\").\n- Keep the catch as a pricing point (\"Catch: best models are paid\"), but it no longer sets up a later scene: remove the keep line \"The picker is left open at the end, for the next scene to push into\", and name no model tier aloud. If a picker still shows, it can only mark Free vs paid; apply the accepted educator note on the Free/Go/paid contradiction if it still applies.\n- Add the closing line from version-myth, as its own last part: \"That's OpenAI's corner of the map: the app that started the race.\" On it, the camera pulls back so OpenAI's territory sits complete with its question, strength and catch, and the next territory's faint dashed outline waits beside it on the map.\n- Its link into anthropic: from the app that started the race to the OpenAI staff who left to start a rival; the faint outline becomes Anthropic's territory along a path from OpenAI.\n- Duration about 16 s (it was 12.4 s).\n\n3. Remove the rented idea from chapter spark. Rented vs owned (who holds the weights, the vault, the lock) is taught for the first time in the border chapter (scene border, \"Rented versus owned\"), which already introduces it from scratch. In chapter spark:\n- OpenAI",
+      "scenes": [
+        "transformer",
+        "openai-first",
+        "early-mistakes",
+        "chatgpt-users",
+        "everyday-friend",
+        "ghibli-trend",
+        "thinking-intro",
+        "chatgpt-badges",
+        "anthropic",
+        "version-myth"
+      ],
+      "changes": [
+        {
+          "scene": "transformer",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p56a2f0",
+              "say": "That paper came out of Google, with eight authors and the title 'Attention Is All You Need'."
+            },
+            {
+              "id": "p9ck7k1",
+              "say": "It introduced the Transformer."
+            },
+            {
+              "id": "p0y8piz",
+              "say": "Its key trick, attention, lets the model weigh which earlier words matter, so after 'is' it leans hardest on 'capital' and 'France'."
+            }
+          ],
+          "after": [
+            {
+              "id": "p56a2f0",
+              "say": "That paper came out of Google, with eight authors and the title 'Attention Is All You Need'."
+            },
+            {
+              "id": "p9ck7k1",
+              "say": "The design it introduced is called the Transformer."
+            },
+            {
+              "id": "p0y8piz",
+              "say": "Its key trick, attention, weighs which earlier words matter, so to finish 'The capital of France is', it leans hardest on 'capital' and 'France'."
+            }
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "visuals",
+          "before": [
+            "0.0s A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills east from the stack's foot.",
+            "5.2s A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+            "7.0s An 'Inside the Transformer' card opens on the prompt, read bottom-up: The · capital · of · France · is · [next slot]. Faint attention lines show every word looking back at the words before it.",
+            "8.9s The lines into the next slot are weighted by thickness only, no percentages: thickest from 'capital' and 'France', which turn black; the others stay thin and grey",
+            "11.1s A small feed-forward box rises above each word ('weights work on each word'); the next slot's box turns black",
+            "12.8s Two copies of the layer stack up behind it with a 'many layers (×6 in 2017)' bracket, and 'Paris' comes out the top as the predicted token, with no percentage"
+          ],
+          "after": [
+            "0.0s A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills from the stack's foot.",
+            "7.5s A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+            "11.0s An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+            "11.0s The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+            "21.0s 'Paris' fills the next slot, and the weighted lines hold still"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "onScreen",
+          "before": [
+            "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+            "The Transformer",
+            "Inside the Transformer",
+            "weights work on each word",
+            "many layers (×6 in 2017) · Paris"
+          ],
+          "after": [
+            "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+            "The Transformer",
+            "Inside the Transformer"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "establishes",
+          "before": [
+            "a 2017 Google paper, 'Attention Is All You Need', introduced the Transformer",
+            "attention lets the model weigh which earlier words matter"
+          ],
+          "after": [
+            "a 2017 Google paper, 'Attention Is All You Need', introduced the design called the Transformer",
+            "attention weighs which earlier words matter, so to finish 'The capital of France is' it leans hardest on 'capital' and 'France'"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "keep",
+          "before": [
+            "The amber line visibly starts at the 2017 paper",
+            "The amber line is the same one the three app cores sat on in the scene before; the paper lands at its start",
+            "Attention is strongest on 'capital' and 'France'",
+            "The same France example as before"
+          ],
+          "after": [
+            "The amber line visibly starts at the 2017 paper, and it is the same line the three app cores sat on in the scene before",
+            "While 'capital' and 'France' are said, the weighted lines are the only thing changing: strongest from 'capital' and 'France', faint from the rest",
+            "'Paris' fills the slot only after 'France' is said",
+            "The same France example as before"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills east from the stack's foot."
+            ],
+            [
+              5.171,
+              "A 'The Transformer' chip pins to the foot of the paper, where the amber line starts"
+            ],
+            [
+              6.969,
+              "An 'Inside the Transformer' card opens on the prompt, read bottom-up: The · capital · of · France · is · [next slot]. Faint attention lines show every word looking back at the words before it."
+            ],
+            [
+              8.872,
+              "The lines into the next slot are weighted by thickness only, no percentages: thickest from 'capital' and 'France', which turn black; the others stay thin and grey"
+            ],
+            [
+              11.138,
+              "A small feed-forward box rises above each word ('weights work on each word'); the next slot's box turns black"
+            ],
+            [
+              12.769,
+              "Two copies of the layer stack up behind it with a 'many layers (×6 in 2017)' bracket, and 'Paris' comes out the top as the predicted token, with no percentage"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills from the stack's foot.",
+              {
+                "part": "p56a2f0",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7.1,
+              "A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+              {
+                "part": "p9ck7k1",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              10.4,
+              "An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+              {
+                "part": "p9ck7k1",
+                "at": "end",
+                "attend": "token"
+              }
+            ],
+            [
+              10.4,
+              "The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+              {
+                "part": "p0y8piz",
+                "attend": "token"
+              }
+            ],
+            [
+              19.9,
+              "'Paris' fills the next slot, and the weighted lines hold still",
+              {
+                "part": "p0y8piz",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "2017 · 'Attention Is All You Need' · Vaswani et al., Google"
+            ],
+            [
+              5.171,
+              "The Transformer"
+            ],
+            [
+              6.969,
+              "Inside the Transformer"
+            ],
+            [
+              11.138,
+              "weights work on each word"
+            ],
+            [
+              12.769,
+              "many layers (×6 in 2017) · Paris"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2017 · 'Attention Is All You Need' · Vaswani et al., Google",
+              {
+                "part": "p56a2f0"
+              }
+            ],
+            [
+              7.1,
+              "The Transformer",
+              {
+                "part": "p9ck7k1"
+              }
+            ],
+            [
+              8.7,
+              "Inside the Transformer",
+              {
+                "part": "p9ck7k1"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"p56a2f0\",\"say\":\"That paper came out of Google, with eight authors and the title 'Attention Is All You Need'.\"},{\"id\":\"p9ck7k1\",\"say\":\"It introduced the Transformer.\"},{\"id\":\"p0y8piz\",\"say\":\"Its key trick, attention, lets the model weigh which earlier words matter, so after 'is' it leans hardest on 'capital' and 'France'.\"}]",
+            "duration": 15.579,
+            "parts": [
+              {
+                "id": "p56a2f0",
+                "start": 0,
+                "end": 4.982
+              },
+              {
+                "id": "p9ck7k1",
+                "start": 5.162,
+                "end": 6.775
+              },
+              {
+                "id": "p0y8piz",
+                "start": 6.955,
+                "end": 15.229
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "transformer",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "1rxsuk2",
+              "duration": 17.007999999999996,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.591,
+                  5.162
+                ],
+                [
+                  8.384,
+                  6.955
+                ],
+                [
+                  17.007999999999996,
+                  14.77
+                ]
+              ]
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "transformer",
+          "field": "duration",
+          "before": 15.6,
+          "after": 20.4
+        },
+        {
+          "scene": "openai-first",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 8's paper stack (Google wordmark) sits on the left; the prompt bar types 'Who built the hit on it?'; the amber line grows from the paper's foot into OpenAI's new territory card: real OpenAI logo, 'founded 2015 · San Francisco'",
+            "8.7s Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+            "13.3s A ChatGPT window lands on OpenAI's territory with a black 'Nov 2022' chip and two chat bubbles",
+            "18.8s 'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+          ],
+          "after": [
+            "0.0s The previous scene's paper stack (Google wordmark) stays in view, and the amber line grows from its foot into OpenAI's new territory card: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+            "8.6s Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+            "12.5s A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, the T still on the amber line, with a black 'Nov 2022' chip and two chat bubbles.",
+            "16.8s 'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "keep",
+          "before": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "The question is stamped on OpenAI's territory",
+            "No lock on the territory yet: it arrives in the rented scene"
+          ],
+          "after": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "GPT stays inside the ChatGPT window, as the engine sat inside the app in 'app-not-model'",
+            "The question is stamped on OpenAI's territory",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 8's paper stack (Google wordmark) sits on the left; the prompt bar types 'Who built the hit on it?'; the amber line grows from the paper's foot into OpenAI's new territory card: real OpenAI logo, 'founded 2015 · San Francisco'",
+              {
+                "part": "peilnbu"
+              }
+            ],
+            [
+              8.734,
+              "Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+              {
+                "part": "po7ldsl"
+              }
+            ],
+            [
+              13.274,
+              "A ChatGPT window lands on OpenAI's territory with a black 'Nov 2022' chip and two chat bubbles",
+              {
+                "part": "pox5aa3"
+              }
+            ],
+            [
+              18.842,
+              "'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory",
+              {
+                "part": "pqs6upm"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The previous scene's paper stack (Google wordmark) stays in view, and the amber line grows from its foot into OpenAI's new territory card: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+              {
+                "part": "peilnbu",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              8.7,
+              "Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+              {
+                "part": "po7ldsl",
+                "attend": "model"
+              }
+            ],
+            [
+              12.6,
+              "A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, the T still on the amber line, with a black 'Nov 2022' chip and two chat bubbles.",
+              {
+                "part": "pox5aa3",
+                "attend": "app"
+              }
+            ],
+            [
+              17,
+              "'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory",
+              {
+                "part": "pqs6upm",
+                "attend": "territory"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "OpenAI · founded 2015",
+              {
+                "part": "peilnbu"
+              }
+            ],
+            [
+              8.734,
+              "Generative · Pre-trained · Transformer",
+              {
+                "part": "po7ldsl"
+              }
+            ],
+            [
+              18.842,
+              "Anyone can chat? · Nov 2022",
+              {
+                "part": "pqs6upm"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "OpenAI · founded 2015",
+              {
+                "part": "peilnbu"
+              }
+            ],
+            [
+              8.7,
+              "Generative · Pre-trained · Transformer",
+              {
+                "part": "po7ldsl"
+              }
+            ],
+            [
+              17,
+              "Anyone can chat? · Nov 2022",
+              {
+                "part": "pqs6upm"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"peilnbu\",\"say\":\"Google invented the Transformer, but OpenAI, a San Francisco lab founded in 2015, built the hit chatbot on it first.\"},{\"id\":\"po7ldsl\",\"say\":\"Its engine, GPT, is short for Generative Pre-trained Transformer.\"},{\"id\":\"pox5aa3\",\"say\":\"In November 2022, OpenAI launched ChatGPT on a simple question.\"},{\"id\":\"pqs6upm\",\"say\":\"What if anyone could just chat with one of these models?\"}]",
+            "duration": 21.769,
+            "parts": [
+              {
+                "id": "peilnbu",
+                "start": 0,
+                "end": 8.554
+              },
+              {
+                "id": "po7ldsl",
+                "start": 8.734,
+                "end": 13.094
+              },
+              {
+                "id": "pox5aa3",
+                "start": 13.274,
+                "end": 18.662
+              },
+              {
+                "id": "pqs6upm",
+                "start": 18.842,
+                "end": 21.419
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "openai-first",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "1juqayi",
+              "duration": 21.80000000000001,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  8.7,
+                  8.734
+                ],
+                [
+                  12.6,
+                  13.274
+                ],
+                [
+                  17,
+                  18.842
+                ],
+                [
+                  21.80000000000001,
+                  21.769
+                ]
+              ]
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "category",
+          "before": "numbers",
+          "after": "mechanism"
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pi49bhf",
+              "say": "Anyone could, but early ChatGPT answered everything confidently, and was often wrong."
+            },
+            {
+              "id": "pd4baqt",
+              "say": "It could cite sources that didn't exist, or fumble a simple sum."
+            },
+            {
+              "id": "p2j2c9s",
+              "say": "In 2023, two New York lawyers were fined for citing court cases ChatGPT had invented."
+            },
+            {
+              "id": "ppcuujk",
+              "say": "People used it anyway."
+            }
+          ],
+          "after": [
+            {
+              "id": "pi49bhf",
+              "say": "Anyone could, but early ChatGPT sounded sure, and was often wrong."
+            },
+            {
+              "id": "pd4baqt",
+              "say": "It could cite sources that didn't exist."
+            },
+            {
+              "id": "p6hk1y4",
+              "say": "It was predicting likely next tokens, not looking anything up."
+            },
+            {
+              "id": "prjjudv",
+              "say": "A made-up source that fits the pattern can score as high as a real one, so it comes out just as sure."
+            },
+            {
+              "id": "ppcuujk",
+              "say": "People used it anyway."
+            }
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "visuals",
+          "before": [
+            "0.0s On OpenAI's territory, a ChatGPT bubble writes a long, fluent, sure-sounding answer",
+            "5.9s The answer's citation cards stamp one by one 'does not exist'; beside it, a simple sum gets a wrong answer, marked as an example",
+            "9.8s A court record card lands beside the bubble: New York, 2023, lawyers fined, the made-up cases struck through",
+            "17.9s New chat bubbles keep arriving at the ChatGPT window regardless"
+          ],
+          "after": [
+            "0.0s On OpenAI's territory, a ChatGPT bubble writes a long, fluent, sure-sounding answer that ends in a cited source",
+            "4.8s The cited source is ringed, still unchecked",
+            "7.8s The source rewinds and writes itself again token by token. Each token is picked from a score card like the one that picked 'Paris'.",
+            "12.2s On the source's title, the invented title's bar wins the card the way 'Paris' did, and a real title's bar beside it is no taller",
+            "21.8s The finished source stamps 'Does not exist'",
+            "23.0s New chat bubbles keep arriving at the ChatGPT window regardless"
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "onScreen",
+          "before": [
+            "Does not exist",
+            "Example",
+            "June 2023 · New York · lawyers fined $5,000 for citing invented cases · Source: court order, Mata v. Avianca"
+          ],
+          "after": [
+            "Does not exist"
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "purpose",
+          "before": "Show that early ChatGPT sounded sure even when it was wrong, with a documented real-world cost",
+          "after": "Show that early ChatGPT sounded sure even when it was wrong, and why: it predicted likely next tokens instead of looking anything up"
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "assumes",
+          "before": [
+            "ChatGPT launched in November 2022 on OpenAI's territory",
+            "a model writes by guessing the next token, not by looking answers up"
+          ],
+          "after": [
+            "ChatGPT launched in November 2022 on OpenAI's territory",
+            "a model writes by scoring possible next tokens and picking a likely one, the way 'Paris' was picked"
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "establishes",
+          "before": [
+            "early ChatGPT answered confidently and was often wrong, including citing sources that did not exist",
+            "in 2023 two New York lawyers were fined for filing court cases ChatGPT had invented",
+            "people used it anyway"
+          ],
+          "after": [
+            "early ChatGPT sounded sure and was often wrong, citing sources that did not exist",
+            "it predicted likely next tokens without looking anything up, so an invented source that fits the pattern could score as high as a real one",
+            "people used it anyway"
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "keep",
+          "before": [
+            "The answer reads fluent and sure while its citations are marked as not existing",
+            "The wrong sum is labelled as an example, not a quoted transcript",
+            "Everything sits on OpenAI's territory; no lock yet"
+          ],
+          "after": [
+            "The answer reads fluent and sure until its source is stamped as not existing",
+            "The source is written token by token from score bars like the ones that picked 'Paris', with the invented title winning before the stamp",
+            "Everything sits on OpenAI's territory",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On OpenAI's territory, a ChatGPT bubble writes a long, fluent, sure-sounding answer",
+              {
+                "part": "pi49bhf",
+                "attend": "app"
+              }
+            ],
+            [
+              5.901,
+              "The answer's citation cards stamp one by one 'does not exist'; beside it, a simple sum gets a wrong answer, marked as an example",
+              {
+                "part": "pd4baqt",
+                "attend": "app"
+              }
+            ],
+            [
+              9.768,
+              "A court record card lands beside the bubble: New York, 2023, lawyers fined, the made-up cases struck through",
+              {
+                "part": "p2j2c9s",
+                "attend": "app"
+              }
+            ],
+            [
+              17.927,
+              "New chat bubbles keep arriving at the ChatGPT window regardless",
+              {
+                "part": "ppcuujk",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On OpenAI's territory, a ChatGPT bubble writes a long, fluent, sure-sounding answer that ends in a cited source",
+              {
+                "part": "pi49bhf",
+                "attend": "app"
+              }
+            ],
+            [
+              4.7,
+              "The cited source is ringed, still unchecked",
+              {
+                "part": "pd4baqt",
+                "attend": "app"
+              }
+            ],
+            [
+              7.6,
+              "The source rewinds and writes itself again token by token. Each token is picked from a score card like the one that picked 'Paris'.",
+              {
+                "part": "p6hk1y4",
+                "attend": "token"
+              }
+            ],
+            [
+              11.9,
+              "On the source's title, the invented title's bar wins the card the way 'Paris' did, and a real title's bar beside it is no taller",
+              {
+                "part": "prjjudv",
+                "attend": "token"
+              }
+            ],
+            [
+              21.2,
+              "The finished source stamps 'Does not exist'",
+              {
+                "part": "prjjudv",
+                "at": "end",
+                "attend": "app"
+              }
+            ],
+            [
+              22.4,
+              "New chat bubbles keep arriving at the ChatGPT window regardless",
+              {
+                "part": "ppcuujk",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "type",
+          "before": [
+            [
+              5.901,
+              "Does not exist",
+              {
+                "part": "pd4baqt"
+              }
+            ],
+            [
+              7.745,
+              "Example",
+              {
+                "part": "pd4baqt"
+              }
+            ],
+            [
+              9.768,
+              "June 2023 · New York · lawyers fined $5,000 for citing invented cases · Source: court order, Mata v. Avianca",
+              {
+                "part": "p2j2c9s"
+              }
+            ]
+          ],
+          "after": [
+            [
+              11.9,
+              "Does not exist",
+              {
+                "part": "prjjudv"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pi49bhf\",\"say\":\"Anyone could, but early ChatGPT answered everything confidently, and was often wrong.\"},{\"id\":\"pd4baqt\",\"say\":\"It could cite sources that didn't exist, or fumble a simple sum.\"},{\"id\":\"p2j2c9s\",\"say\":\"In 2023, two New York lawyers were fined for citing court cases ChatGPT had invented.\"},{\"id\":\"ppcuujk\",\"say\":\"People used it anyway.\"}]",
+            "duration": 18.277,
+            "parts": [
+              {
+                "id": "pi49bhf",
+                "start": 0,
+                "end": 5.721
+              },
+              {
+                "id": "pd4baqt",
+                "start": 5.901,
+                "end": 9.588
+              },
+              {
+                "id": "p2j2c9s",
+                "start": 9.768,
+                "end": 16.435
+              },
+              {
+                "id": "ppcuujk",
+                "start": 16.615,
+                "end": 17.927
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "early-mistakes",
+          "field": "duration",
+          "before": 18.3,
+          "after": 22.9
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "visuals",
+          "before": [
+            "0.0s A user counter rolls up over OpenAI's territory from zero to about 100 million, with a span marked about two months from the November 2022 launch",
+            "5.6s Chat bubbles multiply all around OpenAI's territory, each one linked to the ChatGPT window there"
+          ],
+          "after": [
+            "0.0s A user counter rolls up over OpenAI's territory from zero to about 100 million, with a span marked about two months from the November 2022 launch",
+            "5.9s Chat bubbles multiply around OpenAI's territory, each linked through the ChatGPT window to the GPT model inside it. The weights block from the training scene sits in view on OpenAI's territory, and no copy goes out to any user."
+          ]
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "purpose",
+          "before": "Show how fast ChatGPT spread",
+          "after": "Show how fast ChatGPT spread, and that every user was talking to OpenAI's models"
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "establishes",
+          "before": [
+            "ChatGPT reached an estimated 100 million users in about two months"
+          ],
+          "after": [
+            "ChatGPT reached an estimated 100 million users in about two months",
+            "every one of them was chatting with OpenAI's models"
+          ]
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "link",
+          "before": "And while they used it, ChatGPT got better fast, which the next scene shows.",
+          "after": "And while they used it, those models got better fast, which the next scene shows."
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "keep",
+          "before": [
+            "The counter ends at about 100 million, over about two months",
+            "No lock on the territory yet: it arrives in the rented scene"
+          ],
+          "after": [
+            "The counter ends at about 100 million, over about two months",
+            "The bubbles link through the window to the model inside it",
+            "From here to the end of the chapter, the weights stay in view on OpenAI's territory, never with a user",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A user counter rolls up over OpenAI's territory from zero to about 100 million, with a span marked about two months from the November 2022 launch",
+              {
+                "part": "pioewio",
+                "attend": "territory"
+              }
+            ],
+            [
+              5.602,
+              "Chat bubbles multiply all around OpenAI's territory, each one linked to the ChatGPT window there",
+              {
+                "part": "psg7uzn",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A user counter rolls up over OpenAI's territory from zero to about 100 million, with a span marked about two months from the November 2022 launch",
+              {
+                "part": "pioewio",
+                "attend": "territory"
+              }
+            ],
+            [
+              5.4,
+              "Chat bubbles multiply around OpenAI's territory, each linked through the ChatGPT window to the GPT model inside it. The weights block from the training scene sits in view on OpenAI's territory, and no copy goes out to any user.",
+              {
+                "part": "psg7uzn",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pioewio\",\"say\":\"Within about two months of launch, ChatGPT had an estimated 100 million users.\"},{\"id\":\"psg7uzn\",\"say\":\"Every one of them was chatting with OpenAI's models.\"}]",
+            "duration": 8.956,
+            "parts": [
+              {
+                "id": "pioewio",
+                "start": 0,
+                "end": 5.422
+              },
+              {
+                "id": "psg7uzn",
+                "start": 5.602,
+                "end": 8.606
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "chatgpt-users",
+          "field": "duration",
+          "before": 9,
+          "after": 9.2
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pd8ckw1",
+              "say": "Those models got better fast."
+            },
+            {
+              "id": "pk1j55u",
+              "say": "In March 2023, OpenAI reported that GPT-4 scored around the top ten percent of test takers on a simulated bar exam."
+            },
+            {
+              "id": "p27jkn8",
+              "say": "Soon people asked it about everything, from dinner to awkward emails."
+            },
+            {
+              "id": "prmzqv3",
+              "say": "By 2025, OpenAI put its weekly users in the hundreds of millions."
+            }
+          ],
+          "after": [
+            {
+              "id": "pd8ckw1",
+              "say": "Those models got better fast."
+            },
+            {
+              "id": "pk1j55u",
+              "say": "In March 2023, OpenAI reported that GPT-4 scored around the top ten percent of test takers on a simulated bar exam."
+            },
+            {
+              "id": "pb1om8e",
+              "say": "Two New York lawyers were fined that June for citing court cases ChatGPT had invented."
+            },
+            {
+              "id": "p27jkn8",
+              "say": "Soon people asked it about everything, from dinner to awkward emails."
+            },
+            {
+              "id": "prmzqv3",
+              "say": "By 2025, OpenAI put its weekly users in the hundreds of millions."
+            }
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "visuals",
+          "before": [
+            "0.0s The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+            "2.0s A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+            "11.4s Question bubbles fly out of phones toward the window, and each opens into a tiny worked answer: a fridge photo becomes a recipe, a homework step is explained, an awkward email is rewritten, a trip is planned, a confusing letter is explained",
+            "20.5s A weekly-user counter over OpenAI's territory climbs into the hundreds of millions"
+          ],
+          "after": [
+            "0.0s The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+            "2.1s A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+            "11.2s A court record card lands beside the bar-exam card, with the invented cases struck through",
+            "17.6s Many question bubbles arrive at the window and only two open. As 'dinner' is said, a fridge photo becomes a dinner recipe. As 'awkward emails' is said, an awkward email is rewritten.",
+            "27.0s A weekly-user counter over OpenAI's territory climbs into the hundreds of millions"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "onScreen",
+          "before": [
+            "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+            "Weekly users: hundreds of millions (2025) · Source: OpenAI figures"
+          ],
+          "after": [
+            "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+            "Mata v. Avianca · June 2023 · fined $5,000 · Source: court order",
+            "Weekly users: hundreds of millions (2025) · Source: OpenAI figures"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "purpose",
+          "before": "Show how quickly ChatGPT improved and became something people asked about ordinary life",
+          "after": "Show how quickly ChatGPT's engine improved, set the lawyers' fine against it, and show it becoming something people asked about ordinary life"
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "assumes",
+          "before": [
+            "ChatGPT reached an estimated 100 million users",
+            "early ChatGPT was often wrong"
+          ],
+          "after": [
+            "ChatGPT reached an estimated 100 million users",
+            "early ChatGPT predicted likely tokens and could invent sources"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "establishes",
+          "before": [
+            "in March 2023 OpenAI reported GPT-4 scored around the top 10% on a simulated bar exam",
+            "people came to ask it about everyday tasks",
+            "by 2025 its weekly users were in the hundreds of millions, by OpenAI's figures"
+          ],
+          "after": [
+            "in March 2023 OpenAI reported GPT-4 scored around the top 10% on a simulated bar exam",
+            "in June 2023 two New York lawyers were fined for citing court cases ChatGPT had invented",
+            "people came to ask it about everyday tasks",
+            "by 2025 its weekly users were in the hundreds of millions, by OpenAI's figures"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "keep",
+          "before": [
+            "The bar exam figure is labelled as OpenAI's own",
+            "The five everyday questions each open into a small answer",
+            "No lock on the territory yet: it arrives in the rented scene"
+          ],
+          "after": [
+            "The bar exam figure is labelled as OpenAI's own",
+            "The court card sits beside the bar-exam card, dated June 2023, and names ChatGPT, not GPT-4",
+            "The two named questions, dinner and an awkward email, each open into a readable answer; the other bubbles stay closed",
+            "The weights stay in view on OpenAI's territory, never with a user",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+              {
+                "part": "pd8ckw1",
+                "attend": "app"
+              }
+            ],
+            [
+              1.956,
+              "A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+              {
+                "part": "pk1j55u",
+                "attend": "model"
+              }
+            ],
+            [
+              11.411,
+              "Question bubbles fly out of phones toward the window, and each opens into a tiny worked answer: a fridge photo becomes a recipe, a homework step is explained, an awkward email is rewritten, a trip is planned, a confusing letter is explained",
+              {
+                "part": "p27jkn8",
+                "attend": "app"
+              }
+            ],
+            [
+              20.541,
+              "A weekly-user counter over OpenAI's territory climbs into the hundreds of millions",
+              {
+                "part": "prmzqv3",
+                "at": "end",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+              {
+                "part": "pd8ckw1",
+                "attend": "app"
+              }
+            ],
+            [
+              2.1,
+              "A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+              {
+                "part": "pk1j55u",
+                "attend": "model"
+              }
+            ],
+            [
+              11,
+              "A court record card lands beside the bar-exam card, with the invented cases struck through",
+              {
+                "part": "pb1om8e",
+                "attend": "app"
+              }
+            ],
+            [
+              17.4,
+              "Many question bubbles arrive at the window and only two open. As 'dinner' is said, a fridge photo becomes a dinner recipe. As 'awkward emails' is said, an awkward email is rewritten.",
+              {
+                "part": "p27jkn8",
+                "attend": "app"
+              }
+            ],
+            [
+              26.6,
+              "A weekly-user counter over OpenAI's territory climbs into the hundreds of millions",
+              {
+                "part": "prmzqv3",
+                "at": "end",
+                "attend": "territory"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "type",
+          "before": [
+            [
+              1.956,
+              "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+              {
+                "part": "pk1j55u"
+              }
+            ],
+            [
+              15.423,
+              "Weekly users: hundreds of millions (2025) · Source: OpenAI figures",
+              {
+                "part": "prmzqv3"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.1,
+              "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+              {
+                "part": "pk1j55u"
+              }
+            ],
+            [
+              11,
+              "Mata v. Avianca · June 2023 · fined $5,000 · Source: court order",
+              {
+                "part": "pb1om8e"
+              }
+            ],
+            [
+              22,
+              "Weekly users: hundreds of millions (2025) · Source: OpenAI figures",
+              {
+                "part": "prmzqv3"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pd8ckw1\",\"say\":\"Those models got better fast.\"},{\"id\":\"pk1j55u\",\"say\":\"In March 2023, OpenAI reported that GPT-4 scored around the top ten percent of test takers on a simulated bar exam.\"},{\"id\":\"p27jkn8\",\"say\":\"Soon people asked it about everything, from dinner to awkward emails.\"},{\"id\":\"prmzqv3\",\"say\":\"By 2025, OpenAI put its weekly users in the hundreds of millions.\"}]",
+            "duration": 20.891,
+            "parts": [
+              {
+                "id": "pd8ckw1",
+                "start": 0,
+                "end": 1.776
+              },
+              {
+                "id": "pk1j55u",
+                "start": 1.956,
+                "end": 11.231
+              },
+              {
+                "id": "p27jkn8",
+                "start": 11.411,
+                "end": 15.243
+              },
+              {
+                "id": "prmzqv3",
+                "start": 15.423,
+                "end": 20.541
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "duration",
+          "before": 20.9,
+          "after": 27.1
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p9gjevr",
+              "say": "In March 2025, a new image feature in ChatGPT set off a craze."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into soft, hand-painted scenes in the style of Studio Ghibli, Hayao Miyazaki's studio."
+            },
+            {
+              "id": "pp10687",
+              "say": "Sam Altman, OpenAI's boss, posted that its chips were melting."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ],
+          "after": [
+            {
+              "id": "p9gjevr",
+              "say": "ChatGPT's new image feature set off a craze in March 2025."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into hand-painted scenes in the style of Studio Ghibli."
+            },
+            {
+              "id": "pp10687",
+              "say": "Each image took time on OpenAI's chips, and Sam Altman, OpenAI's boss, posted that they were melting."
+            },
+            {
+              "id": "pc68f5f",
+              "say": "Chips like those are Nvidia's business."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "visuals",
+          "before": [
+            "0.0s The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb",
+            "1.2s 'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right",
+            "5.2s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them",
+            "11.1s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "12.9s The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right",
+            "13.6s The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line",
+            "14.6s Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines",
+            "15.2s Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter",
+            "16.5s A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ],
+          "after": [
+            "0.0s The original X post fills the frame alone as an X post page, tall enough that the portrait corgi family picture shows whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row). The heart fills and the counts climb.",
+            "1.6s 'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+            "3.2s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+            "4.8s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "10.4s The wall washes back and the counter shrinks to a top strip. An 'OpenAI's GPUs' card rises: the training scene's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them one at a time, and a DEMAND meter beside them.",
+            "14.1s The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+            "17.8s A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+            "17.8s The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+            "20.4s '+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "purpose",
+          "before": "Show the image craze that strained OpenAI's chips, and set up that no user holds the weights",
+          "after": "Show the image craze that strained OpenAI's chips, tie that demand to Nvidia's business, and set up that no user holds the weights"
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "establishes",
+          "before": [
+            "in March 2025 ChatGPT's new image feature set off a trend of photos repainted in the style of Studio Ghibli",
+            "Sam Altman posted that OpenAI's GPUs were melting",
+            "then came action-figure boxes of yourself",
+            "none of those users holds the weights"
+          ],
+          "after": [
+            "in March 2025 ChatGPT's new image feature set off a trend of photos repainted in the style of Studio Ghibli",
+            "each image took time on OpenAI's chips, and Sam Altman posted that they were melting",
+            "chips like those are Nvidia's business",
+            "at one point a million new users signed up in an hour",
+            "none of those users holds the weights"
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "keep",
+          "before": [
+            "The feed grid uses the real trend images saved as assets ghibli-trend-* (the 19 first pictures plus ghibli-trend-picture-21 to -32, about 31 in all; the corgi family picture only in the tweet), each shown whole in a white framed card; no frames from actual Studio Ghibli films",
+            "The chip glowing hot is the same kind of chip as in training",
+            "The weights stay on OpenAI's territory, with no user holding a copy",
+            "No lock or rented label on the territory: closed weights are named later, in the border scene"
+          ],
+          "after": [
+            "The feed grid uses the real trend images saved as assets ghibli-trend-* (the 19 first pictures plus ghibli-trend-picture-21 to -32, about 31 in all; the corgi family picture only in the tweet), each shown whole in a white framed card; no frames from actual Studio Ghibli films",
+            "The chips glowing hot are the same kind as in training and carry Nvidia's mark, as the chip under Nvidia's dropped value did at the start",
+            "The weights stay on OpenAI's territory, with no user holding a copy",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The original X post fills the frame alone as an X post page, taller now so the portrait corgi family picture shows whole, uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row); the heart fills and the counts climb"
+            ],
+            [
+              1.2,
+              "'the post that started it' pops in at its left, 'Mar 2025 · ChatGPT images' at its right"
+            ],
+            [
+              5.2,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touch, always at least one other picture between them"
+            ],
+            [
+              11.1,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images"
+            ],
+            [
+              12.9,
+              "The wall washes back; the counter shrinks to a top strip; an 'OpenAI's GPUs' card rises: scene 6's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them, a DEMAND meter at right"
+            ],
+            [
+              13.6,
+              "The chips work; the queue piles up faster; the demand bar climbs to the dashed capacity line"
+            ],
+            [
+              14.6,
+              "Demand passes capacity, the bar above it turns red, 'OVER CAPACITY' top right; from the middle package outward the dies turn red, jitter and give off heat lines"
+            ],
+            [
+              15.2,
+              "Quote card rises below: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025; '+1,000,000 users · in one hour' under the meter"
+            ],
+            [
+              16.5,
+              "A red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The original X post fills the frame alone as an X post page, tall enough that the portrait corgi family picture shows whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row). The heart fills and the counts climb.",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              1.5,
+              "'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              3.1,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              4.6,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+              {
+                "part": "pymn4xw"
+              }
+            ],
+            [
+              10,
+              "The wall washes back and the counter shrinks to a top strip. An 'OpenAI's GPUs' card rises: the training scene's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them one at a time, and a DEMAND meter beside them.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              13.5,
+              "The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              17.1,
+              "A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+              {
+                "part": "pp10687",
+                "at": "end",
+                "attend": "chips"
+              }
+            ],
+            [
+              17.1,
+              "The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+              {
+                "part": "pc68f5f",
+                "attend": "chips"
+              }
+            ],
+            [
+              19.6,
+              "'+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field",
+              {
+                "part": "pmnlykw",
+                "attend": "chips"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "type",
+          "before": [
+            [
+              1.2,
+              "the post that started it · Grant Slatton on X"
+            ],
+            [
+              2.2,
+              "Mar 2025 · ChatGPT images"
+            ],
+            [
+              11.4,
+              "700,000,000+ images made in ChatGPT's first week · OpenAI, Apr 2025"
+            ],
+            [
+              12.9,
+              "OpenAI's GPUs · March 2025 · requests waiting · demand · capacity"
+            ],
+            [
+              14.6,
+              "OVER CAPACITY"
+            ],
+            [
+              15.2,
+              "\"Our GPUs are melting\" · Sam Altman on X, 27 Mar 2025"
+            ],
+            [
+              15.4,
+              "+1,000,000 users · in one hour · Altman, 31 Mar 2025"
+            ],
+            [
+              16.521,
+              "temporary rate limits"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "the post that started it · Grant Slatton on X",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              2.3,
+              "Mar 2025 · ChatGPT images",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              4.6,
+              "700,000,000+ images made in ChatGPT's first week · OpenAI, Apr 2025",
+              {
+                "part": "pymn4xw"
+              }
+            ],
+            [
+              10,
+              "OpenAI's GPUs · March 2025 · requests waiting · demand · capacity",
+              {
+                "part": "pp10687"
+              }
+            ],
+            [
+              12.4,
+              "OVER CAPACITY",
+              {
+                "part": "pp10687"
+              }
+            ],
+            [
+              14.7,
+              "\"Our GPUs are melting\" · Sam Altman on X, 27 Mar 2025",
+              {
+                "part": "pp10687"
+              }
+            ],
+            [
+              19.6,
+              "+1,000,000 users · in one hour · Altman, 31 Mar 2025",
+              {
+                "part": "pmnlykw"
+              }
+            ],
+            [
+              22.3,
+              "temporary rate limits",
+              {
+                "part": "pmnlykw"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"p9gjevr\",\"say\":\"In March 2025, a new image feature in ChatGPT set off a craze.\"},{\"id\":\"pymn4xw\",\"say\":\"People turned their photos into soft, hand-painted scenes in the style of Studio Ghibli, Hayao Miyazaki's studio.\"},{\"id\":\"pp10687\",\"say\":\"Sam Altman, OpenAI's boss, posted that its chips were melting.\"},{\"id\":\"pmnlykw\",\"say\":\"At one point, a million new users signed up in a single hour.\"}]",
+            "duration": 20.348,
+            "parts": [
+              {
+                "id": "p9gjevr",
+                "start": 0,
+                "end": 5.435
+              },
+              {
+                "id": "pymn4xw",
+                "start": 5.615,
+                "end": 12.192
+              },
+              {
+                "id": "pp10687",
+                "start": 12.372,
+                "end": 16.147
+              },
+              {
+                "id": "pmnlykw",
+                "start": 16.327,
+                "end": 19.998
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "kmn356",
+              "duration": 22,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5.615,
+                  5.615
+                ],
+                [
+                  12.372,
+                  12.372
+                ],
+                [
+                  16.327,
+                  16.327
+                ],
+                [
+                  22,
+                  20.348
+                ]
+              ]
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "duration",
+          "before": 20.3,
+          "after": 25
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "narration",
+          "before": [
+            {
+              "id": "puistwt",
+              "say": "Why does ChatGPT sometimes answer at once, and sometimes think for a minute?"
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "An instant answer begins with its very first token."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "A thinking answer writes working steps as extra tokens, checks them, and fixes one before answering."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "That's slower and costlier, but better at maths, code and planning, and the deepest setting thinks longest."
+            },
+            {
+              "id": "pj5m3wn",
+              "say": "Thinking is just one of the things packed into the app."
+            }
+          ],
+          "after": [
+            {
+              "id": "puistwt",
+              "say": "Why does ChatGPT sometimes answer at once, and sometimes think for a minute?"
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "Answering at once, it writes the answer from its first token."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "Thinking first, it writes working steps as extra tokens, checks them, fixes mistakes it finds, then answers."
+            },
+            {
+              "id": "p5khap4",
+              "say": "Each new token leans on everything already written, so the steps steady the answer."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "Those extra tokens make it slower and costlier, but better at maths, code and planning."
+            },
+            {
+              "id": "pj5m3wn",
+              "say": "Thinking is just one of the things packed into the app."
+            }
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "visuals",
+          "before": [
+            "0.0s On OpenAI's territory, the same model gets the same multi-step question twice, side by side, each answer with its own timer",
+            "4.8s The instant side: the first answer token appears at once, its timer barely moved",
+            "8.2s The thinking side: dimmed working-step tokens write out, each is ticked, one is struck and rewritten, then the answer tokens appear, its timer running far longer",
+            "14.6s A token count beside the thinking answer reads much higher than the instant one; a depth setting turns up and the deepest setting's timer runs longest",
+            "20.7s The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory"
+          ],
+          "after": [
+            "0.0s On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?', labelled Example",
+            "5.5s The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+            "10.2s The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+            "17.5s Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+            "23.4s The thinking side's token count reads far higher than the instant side's",
+            "29.8s The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+            "29.8s The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "onScreen",
+          "before": [
+            "Instant",
+            "Thinking",
+            "Extra tokens"
+          ],
+          "after": [
+            "Example",
+            "Instant",
+            "Thinking",
+            "Extra tokens"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "purpose",
+          "before": "Introduce thinking as extra tokens written before the answer, using ChatGPT's two ways of answering",
+          "after": "Introduce thinking as extra tokens written before the answer, and show why writing steps first can make the answer right"
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "assumes",
+          "before": [
+            "a model writes its answer one token at a time",
+            "ChatGPT sits on OpenAI's territory"
+          ],
+          "after": [
+            "a model writes its answer one token at a time",
+            "attention lets each new token weigh the words before it",
+            "ChatGPT sits on OpenAI's territory"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "establishes",
+          "before": [
+            "an instant answer writes its first token straight away",
+            "a thinking answer first writes working steps as extra tokens, checks them and fixes one, then answers",
+            "more thinking means more tokens: slower and costlier, but better at maths, code and planning",
+            "the deepest setting thinks longest"
+          ],
+          "after": [
+            "answering at once, the model writes the answer from its first token",
+            "thinking first, it writes working steps as extra tokens, checks them, fixes mistakes it finds, then answers",
+            "each new token leans on everything already written, so written-out steps steady the answer",
+            "the extra tokens make it slower and costlier, but better at maths, code and planning"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "keep",
+          "before": [
+            "Same model, same question: the two answers sit side by side, each with a timer",
+            "The working steps are shown as tokens written before the answer, one of them fixed",
+            "The thinking side's token count and timer are visibly larger",
+            "No model names appear, and nothing marks rented or owned"
+          ],
+          "after": [
+            "Same model, same question: the two answers sit side by side, each with its timer and token count",
+            "The question is labelled Example, and the step the instant answer gets wrong is the step the thinking side strikes and rewrites",
+            "Each answer's mark, wrong or right, stays in view beside its timer and token count once it lands",
+            "The lines back to the steps look like the attention lines from the Transformer scene",
+            "No model names appear and nothing marks who holds the weights; the weights stay on OpenAI's territory"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On OpenAI's territory, the same model gets the same multi-step question twice, side by side, each answer with its own timer",
+              {
+                "part": "puistwt",
+                "attend": "app"
+              }
+            ],
+            [
+              4.76,
+              "The instant side: the first answer token appears at once, its timer barely moved",
+              {
+                "part": "pn6xi2b",
+                "attend": "token"
+              }
+            ],
+            [
+              8.173,
+              "The thinking side: dimmed working-step tokens write out, each is ticked, one is struck and rewritten, then the answer tokens appear, its timer running far longer",
+              {
+                "part": "pwibwtr",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              14.569,
+              "A token count beside the thinking answer reads much higher than the instant one; a depth setting turns up and the deepest setting's timer runs longest",
+              {
+                "part": "pa2xcwj",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              20.656,
+              "The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory",
+              {
+                "part": "pj5m3wn",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?', labelled Example",
+              {
+                "part": "puistwt",
+                "attend": "app"
+              }
+            ],
+            [
+              5.4,
+              "The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+              {
+                "part": "pn6xi2b",
+                "attend": "token"
+              }
+            ],
+            [
+              10,
+              "The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+              {
+                "part": "pwibwtr",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              17.1,
+              "Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+              {
+                "part": "p5khap4",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              23,
+              "The thinking side's token count reads far higher than the instant side's",
+              {
+                "part": "pa2xcwj",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              29.2,
+              "The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+              {
+                "part": "pa2xcwj",
+                "at": "end",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              29.2,
+              "The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there",
+              {
+                "part": "pj5m3wn",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "type",
+          "before": [
+            [
+              4.76,
+              "Instant",
+              {
+                "part": "pn6xi2b"
+              }
+            ],
+            [
+              8.173,
+              "Thinking",
+              {
+                "part": "pwibwtr"
+              }
+            ],
+            [
+              14.569,
+              "Extra tokens",
+              {
+                "part": "pa2xcwj"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Example",
+              {
+                "part": "puistwt"
+              }
+            ],
+            [
+              5.4,
+              "Instant",
+              {
+                "part": "pn6xi2b"
+              }
+            ],
+            [
+              10,
+              "Thinking",
+              {
+                "part": "pwibwtr"
+              }
+            ],
+            [
+              23,
+              "Extra tokens",
+              {
+                "part": "pa2xcwj"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"puistwt\",\"say\":\"Why does ChatGPT sometimes answer at once, and sometimes think for a minute?\"},{\"id\":\"pn6xi2b\",\"say\":\"An instant answer begins with its very first token.\"},{\"id\":\"pwibwtr\",\"say\":\"A thinking answer writes working steps as extra tokens, checks them, and fixes one before answering.\"},{\"id\":\"pa2xcwj\",\"say\":\"That's slower and costlier, but better at maths, code and planning, and the deepest setting thinks longest.\"},{\"id\":\"pj5m3wn\",\"say\":\"Thinking is just one of the things packed into the app.\"}]",
+            "duration": 23.822,
+            "parts": [
+              {
+                "id": "puistwt",
+                "start": 0,
+                "end": 4.58
+              },
+              {
+                "id": "pn6xi2b",
+                "start": 4.76,
+                "end": 7.993
+              },
+              {
+                "id": "pwibwtr",
+                "start": 8.173,
+                "end": 14.389
+              },
+              {
+                "id": "pa2xcwj",
+                "start": 14.569,
+                "end": 20.476
+              },
+              {
+                "id": "pj5m3wn",
+                "start": 20.656,
+                "end": 23.472
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "duration",
+          "before": 23.8,
+          "after": 33.8
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch: the strongest models sit behind paid plans."
+            }
+          ],
+          "after": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is that the strongest models sit behind paid plans."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            }
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory",
+            "10.0s A catch badge stamps beside it as the model picker drops open under a GPT-6 header: Luna marked Free, Sol and Astra marked with a small paid-plan lock"
+          ],
+          "after": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+            "8.8s A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names.",
+            "13.7s The picker closes into the window and the camera pulls back. OpenAI's territory sits complete with its question, strength and catch, the weights still on it, and beside it on the map the next territory's faint dashed outline waits."
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "purpose",
+          "before": "Stamp ChatGPT's strength and catch on OpenAI's territory",
+          "after": "Stamp ChatGPT's strength and catch on OpenAI's territory and close the chapter on OpenAI's finished corner of the map"
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "assumes",
+          "before": [
+            "ChatGPT is OpenAI's app"
+          ],
+          "after": [
+            "ChatGPT is OpenAI's app",
+            "ChatGPT can answer at once or think first"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "establishes",
+          "before": [
+            "strength: the broadest all-rounder",
+            "catch: a fast-changing model lineup"
+          ],
+          "after": [
+            "strength: the broadest all-rounder",
+            "catch: the strongest models sit behind paid plans",
+            "OpenAI's territory is complete, with its question, strength and catch"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "link",
+          "before": "Ends on the catch with the picker dropped open, its tiers labelled but not yet named aloud. The idea continues: the next scene asks which model you actually get and answers tier by tier. The camera pushes into the same open picker.",
+          "after": "From the app that started the race, the next scene turns to the OpenAI staff who left to start a rival; the faint outline becomes Anthropic's territory along a path from OpenAI."
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "keep",
+          "before": [
+            "Both badges sit on OpenAI's territory",
+            "The picker shows the GPT-6 family (Luna, Sol, Astra) under a GPT-6 header, never retired names like GPT-4o, GPT-4.5, GPT-5 or GPT-5.5",
+            "The picker is left open at the end, for the next scene to push into"
+          ],
+          "after": [
+            "The question, the strength and the catch all sit on OpenAI's territory",
+            "The picker marks only Free and Paid, as word tags: no model or plan names, no version numbers",
+            "No padlock anywhere on OpenAI's territory; from the border scene on, a lock means the weights stay with the maker, never a paid plan",
+            "The weights stay on OpenAI's territory, never with a user",
+            "The scene ends pulled back on OpenAI's complete territory with the next territory's faint outline beside it"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory"
+            ],
+            [
+              9.96,
+              "A catch badge stamps beside it as the model picker drops open under a GPT-6 header: Luna marked Free, Sol and Astra marked with a small paid-plan lock"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+              {
+                "part": "pf1lkoz",
+                "attend": "territory"
+              }
+            ],
+            [
+              8.5,
+              "A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names.",
+              {
+                "part": "plnd4w4",
+                "attend": "app"
+              }
+            ],
+            [
+              13.1,
+              "The picker closes into the window and the camera pulls back. OpenAI's territory sits complete with its question, strength and catch, the weights still on it, and beside it on the map the next territory's faint dashed outline waits.",
+              {
+                "part": "p1n5m5y",
+                "attend": "territory"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Strength: all-rounder"
+            ],
+            [
+              9.96,
+              "Catch: best models are paid"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Strength: all-rounder",
+              {
+                "part": "pf1lkoz"
+              }
+            ],
+            [
+              8.5,
+              "Catch: best models are paid",
+              {
+                "part": "plnd4w4"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pf1lkoz\",\"say\":\"ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default.\"},{\"id\":\"plnd4w4\",\"say\":\"Its catch: the strongest models sit behind paid plans.\"}]",
+            "duration": 12.399,
+            "parts": [
+              {
+                "id": "pf1lkoz",
+                "start": 0,
+                "end": 8.581
+              },
+              {
+                "id": "plnd4w4",
+                "start": 8.761,
+                "end": 12.049
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "1sp5p5y",
+              "duration": 15.000000000000028,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6.647,
+                  8.761
+                ],
+                [
+                  15.000000000000028,
+                  12.399
+                ]
+              ]
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "duration",
+          "before": 12.4,
+          "after": 18.2
+        },
+        {
+          "scene": "anthropic",
+          "field": "visuals",
+          "before": [
+            "0.0s A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it",
+            "7.8s Anthropic's question is stamped on its territory",
+            "12.4s A Claude app window settles onto Anthropic's territory; no vault, no lock"
+          ],
+          "after": [
+            "0.0s A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it",
+            "6.5s Anthropic's question is stamped on its territory",
+            "13.1s A Claude app window settles onto Anthropic's territory; no vault, no lock"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "assumes",
+          "before": [
+            "OpenAI's territory and the rented vault"
+          ],
+          "after": [
+            "OpenAI's territory, complete, with a faint outline beside it"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "establishes",
+          "before": [
+            "in 2021 former OpenAI staff led by Dario and Daniela Amodei founded Anthropic",
+            "its question: what if safety came first, in a model built for careful work",
+            "Claude is both app and model, and rented"
+          ],
+          "after": [
+            "in 2021 former OpenAI staff led by Dario and Daniela Amodei founded Anthropic",
+            "its question: what if safety came first, in a model built for careful work",
+            "Claude is both app and model"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "keep",
+          "before": [
+            "The founders' path from OpenAI is distinct from the amber line under both",
+            "Anthropic's vault matches OpenAI's"
+          ],
+          "after": [
+            "The founders' path from OpenAI is distinct from the amber line under both",
+            "No vault or lock on Anthropic's territory"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it"
+            ],
+            [
+              7.8,
+              "Anthropic's question is stamped on its territory"
+            ],
+            [
+              12.4,
+              "A Claude app window settles onto Anthropic's territory; no vault, no lock"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A path leads from OpenAI to Anthropic's new territory; the amber line branches beneath it",
+              {
+                "part": "p44tbfq"
+              }
+            ],
+            [
+              6.3,
+              "Anthropic's question is stamped on its territory",
+              {
+                "part": "p8ng82m"
+              }
+            ],
+            [
+              12.5,
+              "A Claude app window settles onto Anthropic's territory; no vault, no lock",
+              {
+                "part": "pzolh3r"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Anthropic · founded 2021"
+            ],
+            [
+              7.8,
+              "Safety first, careful work?"
+            ],
+            [
+              12.4,
+              "Claude · model and app"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Anthropic · founded 2021",
+              {
+                "part": "p44tbfq"
+              }
+            ],
+            [
+              6.3,
+              "Safety first, careful work?",
+              {
+                "part": "p8ng82m"
+              }
+            ],
+            [
+              12.5,
+              "Claude · model and app",
+              {
+                "part": "pzolh3r"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"p44tbfq\",\"say\":\"In 2021, former OpenAI staff led by the siblings Dario and Daniela Amodei started Anthropic.\"},{\"id\":\"p8ng82m\",\"say\":\"They asked what if safety came first, in a model built for long, careful work?\"},{\"id\":\"pzolh3r\",\"say\":\"Their model and their app are both called Claude.\"}]",
+            "duration": 15.097,
+            "parts": [
+              {
+                "id": "p44tbfq",
+                "start": 0,
+                "end": 7.656
+              },
+              {
+                "id": "p8ng82m",
+                "start": 7.836,
+                "end": 12.253
+              },
+              {
+                "id": "pzolh3r",
+                "start": 12.433,
+                "end": 14.747
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "anthropic",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "1hen4r4",
+              "duration": 16.608000000000004,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  7.836,
+                  7.836
+                ],
+                [
+                  12.433,
+                  12.433
+                ],
+                [
+                  16.608000000000004,
+                  15.097
+                ]
+              ]
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "anthropic",
+          "field": "duration",
+          "before": 15.1,
+          "after": 16.3
+        },
+        {
+          "scene": "version-myth",
+          "field": "scene",
+          "before": {
+            "id": "version-myth",
+            "title": "Today's ChatGPT: the GPT-6 family",
+            "short": "Versions",
+            "category": "myth",
+            "chapter": "spark",
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pwaegj6",
+                "say": "So which ChatGPT do you actually get this October?"
+              },
+              {
+                "id": "paduji8",
+                "say": "One family, GPT-6, out since October the seventh, in three tiers."
+              },
+              {
+                "id": "plln42f",
+                "say": "Free users get Luna, the lightest."
+              },
+              {
+                "id": "pnf14bu",
+                "say": "Paid plans get Sol, the everyday flagship, plus a newer 6.1 Sol tuned for coding and professional work."
+              },
+              {
+                "id": "pmode01",
+                "say": "Pick Thinking, and it works the problem through before it answers."
+              },
+              {
+                "id": "pmode02",
+                "say": "And Pro runs on Astra, which thinks longest, for the hardest problems."
+              },
+              {
+                "id": "p7koo77",
+                "say": "That's OpenAI's corner of the map: the app that started the race."
+              }
+            ],
+            "visuals": [
+              "0.0s The camera pushes into the open model picker from the scene before; its header reads GPT-6",
+              "3.5s Three tier rows settle in the picker: Luna (Free & Go), Sol (paid plans), Astra (Pro)",
+              "8.1s Luna lights with a small Free tag; a short answer pops back",
+              "10.3s Sol lights with a paid-plan tag; a 6.1 Sol card slides out beside it with a { } code glyph",
+              "17.5s A Thinking switch flips on: a few thinking steps write themselves and get ticked before the answer appears, the timer running longer",
+              "20.9s Astra lights under Pro: the longest timer and a deeper stack of steps",
+              "25.2s The camera pulls back: the picker shrinks onto OpenAI's territory, now complete with its strength and catch, as the next territory's faint outline waits on the map"
+            ],
+            "motion": [],
+            "onScreen": [
+              "GPT-6 · Luna · Sol · Astra",
+              "Source: OpenAI release notes, Oct 2026"
+            ],
+            "composition": "",
+            "purpose": "Make the picker's names readable by walking through today's ChatGPT lineup, the GPT-6 family, tier by tier",
+            "assumes": [
+              "the model picker is open under a GPT-6 header",
+              "a thinking answer writes working steps as extra tokens before it answers: slower, but better on hard problems",
+              "ChatGPT has free and paid plans"
+            ],
+            "establishes": [
+              "today's ChatGPT runs one family, GPT-6, out since 7 October 2026, in three tiers",
+              "Luna, the lightest, serves Free and Go",
+              "Sol, the everyday flagship, serves paid plans, with 6.1 Sol tuned for coding and professional work",
+              "Thinking is a choice: pick it and the model works the problem through before answering",
+              "Astra, on Pro, thinks longest, for the hardest problems"
+            ],
+            "link": "Ends pulled back on 'OpenAI's corner of the map': the finished territory with a faint outline beside it. The words turn from the app that started the race to the OpenAI staff who left to start a rival. The picture carries across as that outline becomes Anthropic's territory along a path from OpenAI.",
+            "keep": [
+              "The picker's header is GPT-6, with Luna for Free & Go, Sol for paid plans and Astra for Pro, in that order",
+              "6.1 Sol is shown as Sol's newer coding and professional-work variant",
+              "No retired model names (GPT-4o, GPT-4.5, GPT-5, GPT-5.5) appear",
+              "The thinking timer runs longer than a plain answer, and Astra's longest",
+              "The scene ends pulled back on OpenAI's territory on the map"
+            ],
+            "thumb": 0.6170212765957447,
+            "beats": [
+              [
+                0,
+                "The camera pushes into the open model picker from the scene before; its header reads GPT-6",
+                {
+                  "part": "pwaegj6",
+                  "attend": "app"
+                }
+              ],
+              [
+                3.471,
+                "Three tier rows settle in the picker: Luna (Free & Go), Sol (paid plans), Astra (Pro)",
+                {
+                  "part": "paduji8",
+                  "attend": "model"
+                }
+              ],
+              [
+                8.149,
+                "Luna lights with a small Free tag; a short answer pops back",
+                {
+                  "part": "plln42f",
+                  "attend": "model"
+                }
+              ],
+              [
+                10.306,
+                "Sol lights with a paid-plan tag; a 6.1 Sol card slides out beside it with a { } code glyph",
+                {
+                  "part": "pnf14bu",
+                  "attend": "model"
+                }
+              ],
+              [
+                17.463,
+                "A Thinking switch flips on: a few thinking steps write themselves and get ticked before the answer appears, the timer running longer",
+                {
+                  "part": "pmode01",
+                  "attend": "thinking-steps"
+                }
+              ],
+              [
+                20.935,
+                "Astra lights under Pro: the longest timer and a deeper stack of steps",
+                {
+                  "part": "pmode02",
+                  "attend": "model"
+                }
+              ],
+              [
+                25.218,
+                "The camera pulls back: the picker shrinks onto OpenAI's territory, now complete with its strength and catch, as the next territory's faint outline waits on the map",
+                {
+                  "part": "p7koo77",
+                  "attend": "territory"
+                }
+              ]
+            ],
+            "type": [
+              [
+                3.471,
+                "GPT-6 · Luna · Sol · Astra",
+                {
+                  "part": "paduji8"
+                }
+              ],
+              [
+                20.935,
+                "Source: OpenAI release notes, Oct 2026",
+                {
+                  "part": "pmode02"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pwaegj6\",\"say\":\"So which ChatGPT do you actually get this October?\"},{\"id\":\"paduji8\",\"say\":\"One family, GPT-6, out since October the seventh, in three tiers.\"},{\"id\":\"plln42f\",\"say\":\"Free users get Luna, the lightest.\"},{\"id\":\"pnf14bu\",\"say\":\"Paid plans get Sol, the everyday flagship, plus a newer 6.1 Sol tuned for coding and professional work.\"},{\"id\":\"pmode01\",\"say\":\"Pick Thinking, and it works the problem through before it answers.\"},{\"id\":\"pmode02\",\"say\":\"And Pro runs on Astra, which thinks longest, for the hardest problems.\"},{\"id\":\"p7koo77\",\"say\":\"That's OpenAI's corner of the map: the app that started the race.\"}]",
+              "duration": 29.181,
+              "parts": [
+                {
+                  "id": "pwaegj6",
+                  "start": 0,
+                  "end": 3.291
+                },
+                {
+                  "id": "paduji8",
+                  "start": 3.471,
+                  "end": 7.969
+                },
+                {
+                  "id": "plln42f",
+                  "start": 8.149,
+                  "end": 10.126
+                },
+                {
+                  "id": "pnf14bu",
+                  "start": 10.306,
+                  "end": 17.283
+                },
+                {
+                  "id": "pmode01",
+                  "start": 17.463,
+                  "end": 20.755
+                },
+                {
+                  "id": "pmode02",
+                  "start": 20.935,
+                  "end": 25.038
+                },
+                {
+                  "id": "p7koo77",
+                  "start": 25.218,
+                  "end": 28.831
+                }
+              ]
+            },
+            "visualClocks": [
+              {
+                "code": "1bs30ut",
+                "duration": 33,
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.8,
+                    3.214
+                  ],
+                  [
+                    8.4,
+                    7.964
+                  ],
+                  [
+                    10.9,
+                    9.861
+                  ],
+                  [
+                    18.4,
+                    16.648
+                  ],
+                  [
+                    23,
+                    19.447
+                  ],
+                  [
+                    27.987341772151897,
+                    22.921
+                  ],
+                  [
+                    33,
+                    26.235
+                  ]
+                ]
+              }
+            ],
+            "sfx": [],
+            "duration": 29.2
+          },
+          "after": null
+        },
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "ghibli-trend",
+            "thinking-intro",
+            "chatgpt-badges",
+            "version-myth",
+            "anthropic",
+            "rule-book",
+            "claude-badges",
+            "code-red",
+            "gemini",
+            "context-window",
+            "million-tokens",
+            "gemini-badges",
+            "copilot",
+            "copilot-badges",
+            "grok",
+            "grok-record",
+            "grok-badges",
+            "border",
+            "llama",
+            "open-myth",
+            "free-to-run",
+            "mistral",
+            "mistral-border",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "blind-spot",
+            "perplexity",
+            "beyond-text",
+            "whole-map",
+            "router-q1",
+            "router-q2-q3",
+            "built-on-llama",
+            "close"
+          ],
+          "after": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "ghibli-trend",
+            "thinking-intro",
+            "chatgpt-badges",
+            "anthropic",
+            "rule-book",
+            "claude-badges",
+            "code-red",
+            "gemini",
+            "context-window",
+            "million-tokens",
+            "gemini-badges",
+            "copilot",
+            "copilot-badges",
+            "grok",
+            "grok-record",
+            "grok-badges",
+            "border",
+            "llama",
+            "open-myth",
+            "free-to-run",
+            "mistral",
+            "mistral-border",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "blind-spot",
+            "perplexity",
+            "beyond-text",
+            "whole-map",
+            "router-q1",
+            "router-q2-q3",
+            "built-on-llama",
+            "close"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              36.9
+            ],
+            [
+              "the-question",
+              36.9,
+              56.144
+            ],
+            [
+              "app-not-model",
+              56.144,
+              74.3
+            ],
+            [
+              "tokens",
+              74.3,
+              87.046
+            ],
+            [
+              "next-token",
+              87.046,
+              100.208
+            ],
+            [
+              "weights",
+              100.208,
+              115.639
+            ],
+            [
+              "raw-to-chat",
+              115.639,
+              132.873
+            ],
+            [
+              "transformer",
+              132.873,
+              148.452
+            ],
+            [
+              "openai-first",
+              148.452,
+              170.221
+            ],
+            [
+              "early-mistakes",
+              170.221,
+              188.498
+            ],
+            [
+              "chatgpt-users",
+              188.498,
+              197.454
+            ],
+            [
+              "everyday-friend",
+              197.454,
+              218.345
+            ],
+            [
+              "ghibli-trend",
+              218.345,
+              238.693
+            ],
+            [
+              "thinking-intro",
+              238.693,
+              262.515
+            ],
+            [
+              "chatgpt-badges",
+              262.515,
+              274.914
+            ],
+            [
+              "version-myth",
+              274.914,
+              304.095
+            ],
+            [
+              "anthropic",
+              304.095,
+              319.192
+            ],
+            [
+              "rule-book",
+              319.192,
+              337.787
+            ],
+            [
+              "claude-badges",
+              337.787,
+              346.931
+            ],
+            [
+              "code-red",
+              346.931,
+              367.924
+            ],
+            [
+              "gemini",
+              367.924,
+              377.36
+            ],
+            [
+              "context-window",
+              377.36,
+              393.548
+            ],
+            [
+              "million-tokens",
+              393.548,
+              406.214
+            ],
+            [
+              "gemini-badges",
+              406.214,
+              415.081
+            ],
+            [
+              "copilot",
+              415.081,
+              434.993
+            ],
+            [
+              "copilot-badges",
+              434.993,
+              446.603
+            ],
+            [
+              "grok",
+              446.603,
+              460.301
+            ],
+            [
+              "grok-record",
+              460.301,
+              483.944
+            ],
+            [
+              "grok-badges",
+              483.944,
+              490.942
+            ],
+            [
+              "border",
+              490.942,
+              517.63
+            ],
+            [
+              "llama",
+              517.63,
+              535.369
+            ],
+            [
+              "open-myth",
+              535.369,
+              555.321
+            ],
+            [
+              "free-to-run",
+              555.321,
+              572.773
+            ],
+            [
+              "mistral",
+              572.773,
+              586.391
+            ],
+            [
+              "mistral-border",
+              586.391,
+              604.699
+            ],
+            [
+              "thinking",
+              604.699,
+              632.949
+            ],
+            [
+              "dense-cost",
+              632.949,
+              642.172
+            ],
+            [
+              "moe",
+              642.172,
+              657.876
+            ],
+            [
+              "deepseek-named",
+              657.876,
+              668.843
+            ],
+            [
+              "eighteen-tiles",
+              668.843,
+              693.253
+            ],
+            [
+              "r1",
+              693.253,
+              707.154
+            ],
+            [
+              "why-nvidia",
+              707.154,
+              730.728
+            ],
+            [
+              "receipt",
+              730.728,
+              753.489
+            ],
+            [
+              "deepseek-badges",
+              753.489,
+              766.089
+            ],
+            [
+              "chinese-wave",
+              766.089,
+              783.271
+            ],
+            [
+              "blind-spot",
+              783.271,
+              795.487
+            ],
+            [
+              "perplexity",
+              795.487,
+              820.729
+            ],
+            [
+              "beyond-text",
+              820.729,
+              853.392
+            ],
+            [
+              "whole-map",
+              853.392,
+              878.032
+            ],
+            [
+              "router-q1",
+              878.032,
+              905.024
+            ],
+            [
+              "router-q2-q3",
+              905.024,
+              932.287
+            ],
+            [
+              "built-on-llama",
+              932.287,
+              953.545
+            ],
+            [
+              "close",
+              953.545,
+              973.781
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              36.9
+            ],
+            [
+              "the-question",
+              36.9,
+              56.144
+            ],
+            [
+              "app-not-model",
+              56.144,
+              74.3
+            ],
+            [
+              "tokens",
+              74.3,
+              87.046
+            ],
+            [
+              "next-token",
+              87.046,
+              100.208
+            ],
+            [
+              "weights",
+              100.208,
+              115.639
+            ],
+            [
+              "raw-to-chat",
+              115.639,
+              132.873
+            ],
+            [
+              "transformer",
+              132.873,
+              153.273
+            ],
+            [
+              "openai-first",
+              153.273,
+              175.073
+            ],
+            [
+              "early-mistakes",
+              175.073,
+              197.973
+            ],
+            [
+              "chatgpt-users",
+              197.973,
+              207.173
+            ],
+            [
+              "everyday-friend",
+              207.173,
+              234.273
+            ],
+            [
+              "ghibli-trend",
+              234.273,
+              259.273
+            ],
+            [
+              "thinking-intro",
+              259.273,
+              293.073
+            ],
+            [
+              "chatgpt-badges",
+              293.073,
+              311.273
+            ],
+            [
+              "anthropic",
+              311.273,
+              327.573
+            ],
+            [
+              "rule-book",
+              327.573,
+              346.168
+            ],
+            [
+              "claude-badges",
+              346.168,
+              355.312
+            ],
+            [
+              "code-red",
+              355.312,
+              376.305
+            ],
+            [
+              "gemini",
+              376.305,
+              385.741
+            ],
+            [
+              "context-window",
+              385.741,
+              401.929
+            ],
+            [
+              "million-tokens",
+              401.929,
+              414.595
+            ],
+            [
+              "gemini-badges",
+              414.595,
+              423.462
+            ],
+            [
+              "copilot",
+              423.462,
+              443.374
+            ],
+            [
+              "copilot-badges",
+              443.374,
+              454.984
+            ],
+            [
+              "grok",
+              454.984,
+              468.682
+            ],
+            [
+              "grok-record",
+              468.682,
+              492.325
+            ],
+            [
+              "grok-badges",
+              492.325,
+              499.323
+            ],
+            [
+              "border",
+              499.323,
+              526.011
+            ],
+            [
+              "llama",
+              526.011,
+              543.75
+            ],
+            [
+              "open-myth",
+              543.75,
+              563.702
+            ],
+            [
+              "free-to-run",
+              563.702,
+              581.154
+            ],
+            [
+              "mistral",
+              581.154,
+              594.772
+            ],
+            [
+              "mistral-border",
+              594.772,
+              613.08
+            ],
+            [
+              "thinking",
+              613.08,
+              641.33
+            ],
+            [
+              "dense-cost",
+              641.33,
+              650.553
+            ],
+            [
+              "moe",
+              650.553,
+              666.257
+            ],
+            [
+              "deepseek-named",
+              666.257,
+              677.224
+            ],
+            [
+              "eighteen-tiles",
+              677.224,
+              701.634
+            ],
+            [
+              "r1",
+              701.634,
+              715.535
+            ],
+            [
+              "why-nvidia",
+              715.535,
+              739.109
+            ],
+            [
+              "receipt",
+              739.109,
+              761.87
+            ],
+            [
+              "deepseek-badges",
+              761.87,
+              774.47
+            ],
+            [
+              "chinese-wave",
+              774.47,
+              791.652
+            ],
+            [
+              "blind-spot",
+              791.652,
+              803.868
+            ],
+            [
+              "perplexity",
+              803.868,
+              829.11
+            ],
+            [
+              "beyond-text",
+              829.11,
+              861.773
+            ],
+            [
+              "whole-map",
+              861.773,
+              886.413
+            ],
+            [
+              "router-q1",
+              886.413,
+              913.405
+            ],
+            [
+              "router-q2-q3",
+              913.405,
+              940.668
+            ],
+            [
+              "built-on-llama",
+              940.668,
+              961.926
+            ],
+            [
+              "close",
+              961.926,
+              982.162
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "production",
+          "before": {
+            "heroShots": [
+              {
+                "title": "The 590 billion dollar day",
+                "text": "Nvidia's value drops and holds beside its level before → one unnamed territory lights → the question sits between them"
+              },
+              {
+                "title": "One tile in eighteen",
+                "text": "18 dim tiles → viewer guesses → one tile lights green → memory 671B beside work per token 37B"
+              },
+              {
+                "title": "The whole map",
+                "text": "every territory in view → outposts near the border → the 2017 root line pulses through each territory and its question"
+              },
+              {
+                "title": "The router",
+                "text": "three gates → contracts blocked from rented Claude at gate 1 → search gate → task rows → full router held"
+              },
+              {
+                "title": "Built on Llama",
+                "text": "startup page → viewer guesses → page turns see-through: Meta's weights on the startup's servers, your text travelling out"
+              }
+            ],
+            "continuity": [
+              "Creator's direction: the whole video plays out on one continuous canvas, the map, with no hard break between scenes; the director chooses how to move across it and when to switch between flat and isometric views. Each diagram stays where it was made on the canvas so later scenes can return to it.",
+              "Amber always means the 2017 Transformer line; it reaches every territory as that territory is placed.",
+              "Green is always the weights; a vault on a territory means rented, weights on your own hardware mean owned. The weights object from the training scene is the one that recurs.",
+              "The running example 'The capital of France is' → 'Paris' recurs in tokens, prediction and attention.",
+              "The territory that lights unnamed in the first scene is the same one named DeepSeek later; Nvidia's value bar returns in the cost scene and the close.",
+              "Google's falling market-value card in the code-red scene uses the same card form as Nvidia's in the first scene; if both are in view together, they share one scale.",
+              "Every maker's territory receives, in the same order, its question, then its strength, then its catch; the narration words each one differently.",
+              "The car picture is used only in the app scene. The router uses family names only, no version numbers.",
+              "The spark chapter's ChatGPT story (mistakes, users, everyday use, the image craze, answering instantly or thinking first) all plays out on OpenAI's territory, with no vault on it; the rented side is first explained in the border scene. The painted cards in the image-craze scene are drawn in-house: no real Studio Ghibli characters or frames.",
+              "The instant-versus-thinking picture from the spark chapter (two answers, two timers, working steps as tokens) is the one the thinking breakthrough scene calls back to."
+            ],
+            "openQuestions": [
+              "Timing: with the rented scene dropped and the thinking intro added, the plan runs about 16 and a quarter minutes at 2.4 words a second, over the 15-minute target; if it must come down, trim the Chinese wave or the Copilot path contrast first.",
+              "Left out to fit the length: the Transformer's parallel training point, Mixtral's role in popularising Mixture of Experts, the user-count-versus-preference line, Mistral's banks-and-governments line, and the brief's claim that the narrator's voice is ElevenLabs (keep it only if the voice really is ElevenLabs).",
+              "With the rented scene gone, scenes kept word for word still use 'rented' and vaults before the border scene explains them: the anthropic narration ('its weights are rented too') and its keep ('Anthropic's vault matches OpenAI's', though OpenAI now has no vault), gemini ('rented as well'), gemini-badges ('each with its vault'), copilot ('OpenAI's vault'), grok's 'rented' label, and the keep lines in openai-first, early-mistakes, chatgpt-users, everyday-friend and ghibli-trend that point to 'the rented scene'. Decide whether to reword these, or to let the vault appear unexplained until the border.",
+              "Geography is the director's call: the brief places rented on the left and owned on the right; the narration only says 'rented side' and 'owned side'.",
+              "Check on the day the video is made: the GPT-6 lineup and its dates (Luna, Sol, 6.1 Sol, Astra, the 7 October release, which plans get which tier); that Claude still has no image generation; Gemini's context window size; that Copilot still runs largely on GPT (Microsoft also uses other models in some Copilot features); ChatGPT's feature list; Qwen's popularity as a base model; Kimi's and GLM's positioning; which models Perplexity runs; which Grok weights xAI has released; Gemma and gpt-oss names; that Nvidia's 27 January 2025 loss is still the largest one-day loss in US market history; current Llama license terms; which Mistral models are Apache 2.0.",
+              "The Nvidia figure is reported between 589 and 593 billion dollars depending on source; 'about 590 billion' is used throughout. Confirm the exact source lines to show on screen.",
+              "Confirm rights for the Veo and Suno clips, and that 'AcmeChat' is not a real product.",
+              "New scenes, check the record: ChatGPT's 100 million users in about two months is a UBS estimate (Similarweb data, reported by Reuters, February 2023), so it is said as an estimate; Google's 'code red' was reported by The New York Times in December 2022, so it is said as reported; Alphabet's roughly 100 billion dollar fall was on 8 February 2023, and reports tied it to Bard's wrong Webb telescope answer, though Microsoft's Bing event came the same week, so the narration says the fall came after the wrong answer rather than that the answer alone caused it; Bard was renamed Gemini in February 2024.",
+              "Constitutional AI: the narration says Claude checks its own answers against the constitution in training, which is how Anthropic describes the method; confirm Anthropic still uses the word 'constitution' on the day. Opus, Sonnet and Haiku are Claude's current family names; the professor, engineer and quick-assistant roles are the creator's analogy for largest, middle and smallest, not Anthropic's labels.",
+              "Spark chapter additions, check the record: the lawyers' case is Mata v. Avianca (Southern District of New York, June 2023), where two lawyers and their firm were sanctioned 5,000 dollars for citing cases ChatGPT invented; confirm the source line. The wrong sum in the early-mistakes scene is an illustrative example, labelled as such, not a quoted transcript.",
+              "GPT-4's 'around the top 10%' on a simulated bar exam is OpenAI's own figure from its March 2023 technical report; later independent research argued the percentile was lower, so the narration says 'OpenAI reported'. Weekly users in the hundreds of millions in 2025 come from OpenAI's own statements; confirm the figure and wording on the day.",
+              "Image craze: ChatGPT's built-in image generation launched in late March 2025; Sam Altman's post read in part 'our GPUs are melting' (on X, March 2025), confirm the exact date for the source line. The action-figure box trend followed in April 2025. Studio Ghibli is shown only by name, never with its characters or frames; the narration's 'Hayao Miyazaki's studio' is shorthand, since he co-founded it.",
+              "Thinking intro: 'think for a minute' describes how long a thinking answer can take in ChatGPT; confirm typical thinking times on the day so the line is not overstated."
+            ]
+          },
+          "after": {
+            "heroShots": [
+              {
+                "title": "The 590 billion dollar day",
+                "text": "Nvidia's value drops and holds beside its level before → one unnamed territory lights → the question sits between them"
+              },
+              {
+                "title": "One tile in eighteen",
+                "text": "18 dim tiles → viewer guesses → one tile lights green → memory 671B beside work per token 37B"
+              },
+              {
+                "title": "The whole map",
+                "text": "every territory in view → outposts near the border → the 2017 root line pulses through each territory and its question"
+              },
+              {
+                "title": "The router",
+                "text": "three gates → contracts blocked from rented Claude at gate 1 → search gate → task rows → full router held"
+              },
+              {
+                "title": "Built on Llama",
+                "text": "startup page → viewer guesses → page turns see-through: Meta's weights on the startup's servers, your text travelling out"
+              }
+            ],
+            "continuity": [
+              "Creator's direction: the whole video plays out on one continuous canvas, the map, with no hard break between scenes; the director chooses how to move across it and when to switch between flat and isometric views. Each diagram stays where it was made on the canvas so later scenes can return to it.",
+              "Amber always means the 2017 Transformer line; it reaches every territory as that territory is placed.",
+              "Green is always the weights; a vault on a territory means rented, weights on your own hardware mean owned. The weights object from the training scene is the one that recurs. In the spark chapter it sits on OpenAI's territory from chatgpt-users on, never with a user and never locked. No padlock appears before the border scene; from there a lock means the weights stay with the maker, never a paid plan.",
+              "The running example 'The capital of France is' → 'Paris' recurs in tokens, prediction and attention. Its score bars return in the early-mistakes scene, picking an invented source the way they picked 'Paris'.",
+              "The territory that lights unnamed in the first scene is the same one named DeepSeek later; Nvidia's value bar returns in the cost scene and the close. The Nvidia mark on the hot chips in the image-craze scene is the same mark as on the chip under Nvidia's dropped value.",
+              "Google's falling market-value card in the code-red scene uses the same card form as Nvidia's in the first scene; if both are in view together, they share one scale.",
+              "Every maker's territory receives, in the same order, its question, then its strength, then its catch; the narration words each one differently.",
+              "The car picture is used only in the app scene. The router uses family names only, no version numbers.",
+              "The spark chapter's ChatGPT story (mistakes, users, everyday use, the image craze, answering instantly or thinking first, the strength and catch) all plays out on OpenAI's territory, with no vault, lock or 'rented' label; who holds the weights is first explained in the border scene. The painted cards in the image-craze scene are drawn in-house: no real Studio Ghibli characters or frames.",
+              "The instant-versus-thinking picture from the spark chapter (two answers, two timers, working steps as tokens, the instant answer marked wrong and the thinking one right, the question labelled Example) is the one the thinking breakthrough scene calls back to. Its lines from the answer back to the steps reuse the Transformer scene's attention lines.",
+              "Chapter spark ends on chatgpt-badges, pulled back on OpenAI's complete territory with the next territory's faint dashed outline beside it; that outline becomes Anthropic's territory."
+            ],
+            "openQuestions": [
+              "Timing: by the planner's timing the plan now runs about 16 minutes. Dropping version-myth saved about 34 seconds and the spark notes added about 28 back, so it is still over the 15-minute target. One review retimed it to the voice at about 13 minutes instead, so settle the timing with the real voice. If it must come down, trim the Chinese wave or the Copilot path contrast first. If it runs short, review note 8's router-cases scene and Mixtral plant are ready to add.",
+              "chatgpt-badges runs about 19 seconds with the strength line kept word for word and the closing line added, against the 16 seconds asked.",
+              "With version-myth dropped, the audience's version-number mix-up (a bigger number means a newer model), which the brief names, is no longer corrected anywhere. Review note 1 proposed a scene on GPT-4.5 (February 2025) coming before GPT-4.1 (April 2025), if the creator wants the correction back.",
+              "Kept at the creator's request against review notes 4, 10, 11 and 22. The strength line still names 'GPT Image 2' and 'GPT-Live': these are product names a beginner hasn't met, they will date fastest, and the voice may say 'two' like 'to'; 'chat, images, voice and search' would avoid all three. The catch 'best models are paid' is also true of Claude and Gemini, so model trackers may read it as soft beside Grok's record and DeepSeek's app; the reviewers' alternative was the fast-changing lineup.",
+              "Not applied, because they fall outside chapter spark: note 7's reorder (blind-spot, perplexity and beyond-text before the breakthroughs chapter, which would answer the opening question later and closer to the router), note 8's additions, and note 3's suggestion that the later 'models that think first' scene recall thinking in one line, since thinking-intro now teaches why it helps.",
+              "Left out to fit the length: the Transformer's parallel training point, Mixtral's role in popularising Mixture of Experts, the user-count-versus-preference line, Mistral's banks-and-governments line, and the brief's claim that the narrator's voice is ElevenLabs (keep it only if the voice really is ElevenLabs).",
+              "Chapter spark now has no vault, lock or 'rented' word. Scenes outside it, left word for word, still use them before the border scene explains them: anthropic's purpose ('on the rented side'), rule-book's assumes ('and rented'), gemini's establishes ('rented'), gemini-badges' beat and keep ('each with its vault', 'their vaults'), copilot's beat and keep ('OpenAI's vault'), and grok's 'rented' label and vault. Decide whether to reword these, or to let the vault appear unexplained until the border.",
+              "Geography is the director's call: the brief places rented on the left and owned on the right; the narration only says 'rented side' and 'owned side'.",
+              "Check on the day the video is made: that 'GPT Image 2' and 'GPT-Live' are still ChatGPT's names for its image and voice features (ChatGPT release notes), and that the strongest models still sit behind paid plans (openai.com/chatgpt/pricing). Also check that Claude still has no image generation; Gemini's context window size; that Copilot still runs largely on GPT (Microsoft also uses other models in some Copilot features); ChatGPT's feature list; Qwen's popularity as a base model; Kimi's and GLM's positioning; which models Perplexity runs; which Grok weights xAI has released; the Gemma and gpt-oss names; that Nvidia's 27 January 2025 loss is still the largest one-day loss in US market history; current Llama license terms; and which Mistral models are Apache 2.0.",
+              "The Nvidia figure is reported between 589 and 593 billion dollars depending on source; 'about 590 billion' is used throughout. Confirm the exact source lines to show on screen.",
+              "Confirm rights for the Veo and Suno clips, and that 'AcmeChat' is not a real product.",
+              "New scenes, check the record. ChatGPT's 100 million users in about two months is a UBS estimate (Similarweb data, reported by Reuters, February 2023), so it is said as an estimate. Google's 'code red' was reported by The New York Times in December 2022, so it is said as reported. Alphabet's roughly 100 billion dollar fall was on 8 February 2023, and reports tied it to Bard's wrong Webb telescope answer; Microsoft's Bing event came the same week, so the narration says the fall came after the wrong answer rather than that the answer alone caused it. Bard was renamed Gemini in February 2024.",
+              "Constitutional AI: the narration says Claude checks its own answers against the constitution in training, which is how Anthropic describes the method; confirm Anthropic still uses the word 'constitution' on the day. Opus, Sonnet and Haiku are Claude's current family names; the professor, engineer and quick-assistant roles are the creator's analogy for largest, middle and smallest, not Anthropic's labels.",
+              "Spark chapter, check the record. The lawyers' case is Mata v. Avianca (Southern District of New York, June 2023), where two lawyers and their firm were sanctioned 5,000 dollars for citing cases ChatGPT invented. Its card now sits in everyday-friend beside the bar-exam card, and the line names ChatGPT, not GPT-4, so nothing suggests GPT-4 wrote the fake cases; the educator should confirm that wording. The bat-and-ball question in thinking-intro is an illustrative example, labelled as such, not a transcript; current models may answer it correctly without thinking.",
+              "GPT-4's 'around the top 10%' on a simulated bar exam is OpenAI's own figure from its March 2023 technical report; later independent research argued the percentile was lower, so the narration says 'OpenAI reported'. Weekly users in the hundreds of millions in 2025 come from OpenAI's own statements; confirm the figure and wording on the day.",
+              "Image craze: ChatGPT's built-in image generation launched in late March 2025. Sam Altman's post read in part 'our GPUs are melting' (on X, 27 March 2025), and his post about a million users in the last hour was on 31 March 2025; confirm both dates for the source lines. 'Chips like those are Nvidia's business' rests on OpenAI's GPUs being largely Nvidia's; confirm. Studio Ghibli is shown only by name, never with its characters or frames.",
+              "Thinking intro: 'think for a minute' describes how long a thinking answer can take in ChatGPT; confirm typical thinking times on the day so the line is not overstated."
+            ]
+          }
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 973.781,
+          "after": 982.162
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "xhigh",
+        "at": 1792581112823,
+        "cost": 2.9802218
+      }
     }
   ]
 }

@@ -226,7 +226,7 @@ export interface StoryboardDoc {
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
   thumbnails?: Thumbnail[];
-  /** The sketch as still pictures in its look, one per beat, drawn by a local image model (tools/stills-job.ts). */
+  /** The sketch as still pictures in its look, one per beat, placed by the chat (set_stills; tools/stills-store.ts). */
   stills?: StoryStills;
   /** Sets of stills saved to go back to, newest first (src/storyboard/stills-versions.ts). */
   stillsVersions?: StillsVersion[];

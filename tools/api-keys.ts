@@ -5,10 +5,9 @@ import { chmodSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node
 import path from 'node:path';
 import { getAppAuthDir } from './cli-binaries.ts';
 
-export const KEY_IDS = ['elevenlabs', 'gemini'] as const;
+export const KEY_IDS = ['elevenlabs'] as const;
 export type KeyId = typeof KEY_IDS[number];
-// Gemini's key draws stills only; the Gemini CLI keeps its own sign-in (a saved key is never put in its environment).
-const ENV: Record<KeyId, string> = { elevenlabs: 'ELEVENLABS_API_KEY', gemini: 'GEMINI_API_KEY' };
+const ENV: Record<KeyId, string> = { elevenlabs: 'ELEVENLABS_API_KEY' };
 
 export interface KeyStatus { id: KeyId; set: boolean; source?: 'env' | 'settings'; env: string; last4?: string }
 

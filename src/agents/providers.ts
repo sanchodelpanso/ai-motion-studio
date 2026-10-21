@@ -39,7 +39,7 @@ export interface AuthSessionState {
 }
 
 /** An API key set in Settings or the server's environment. The key itself never reaches the page. */
-export interface ApiKeyStatus { id: 'elevenlabs' | 'gemini'; set: boolean; source?: 'env' | 'settings'; env: string; last4?: string }
+export interface ApiKeyStatus { id: 'elevenlabs'; set: boolean; source?: 'env' | 'settings'; env: string; last4?: string }
 
 export const providersApi = {
   async keys(): Promise<ApiKeyStatus[]> {

@@ -1,5 +1,5 @@
 // Versions of a storyboard's stills (the Images view): a set the creator is happy with, saved before trying another,
-// to go back to. Shared by the stills store (tools/stills-job.ts) and the Images panel.
+// to go back to. Shared by the stills store (tools/stills-store.ts) and the Images panel.
 import type { StillsVersion, StoryStills } from './types.ts';
 
 /**

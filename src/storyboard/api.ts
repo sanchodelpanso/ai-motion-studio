@@ -1,4 +1,3 @@
-import type { ImageModelId } from './image-models.ts';
 import type { BoardPreview } from './board-preview.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
@@ -686,33 +685,10 @@ export const mockApi = {
   savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
 };
 
-/** The sketch as stills: every scene, some, or the ones changed since, in a local image model. */
-export interface StillsRequest {
-  model: ImageModelId;
-  scenes?: string[];
-  stale?: boolean;
-  /** Match the look's reference pictures and the board's first frame (the default, for models that take pictures). */
-  match?: boolean;
-  /** Who writes each beat's brief from the plan; left out, the plan's own words are the brief. */
-  writer?: { engine: ShotEngine; model: string; effort?: string };
-  /** Variations drawn of each beat (1 to 4), to pick from. */
-  variants?: number;
-  /** An idea to explore, given to the brief writer for every scene drawn. */
-  direction?: string;
-  /** Draw one beat of the one scene in `scenes` again, from this brief (as rewritten by the creator). */
-  frame?: { k: number; brief: string };
-}
-export interface StillsJob { id: string; board: string; model: string; started: number; phase: string; cost: number; scenes: string[]; drawing: string[]; done: string[]; failed: AnimaticFailure[]; frames: number; drawn: number }
-export interface StillsDone { id: string; board: string; model: string; scenes: string[]; cost?: number; finished: number; seconds: number; ok: boolean; drawn: number; failed: AnimaticFailure[]; error?: string }
-/** `available`: the local image models; `gemini`: whether a Gemini key is set; `agy`: whether the Antigravity CLI is installed. */
-export interface StillsStatus { job: StillsJob | null; last: StillsDone | null; available: { ok: boolean; why?: string }; gemini?: boolean; agy?: boolean }
+/** The sketch as stills, placed by the chat: a beat's variation picked, and the versions kept to go back to. */
 export const stillsApi = {
-  start: (name: string, request: StillsRequest) => fetch(board(name, 'stills'), send('POST', request)).then(r => json<StillsJob>(r)),
-  status: (name: string) => fetch(board(name, 'stills/status')).then(r => json<StillsStatus>(r)),
-  cancel: (name: string) => fetch(board(name, 'stills/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Pick which variation of a beat the scene shows. */
   pick: (name: string, scene: string, k: number, file: string) => fetch(board(name, 'stills/pick'), send('POST', { scene, k, file })).then(r => json<StoryboardDoc>(r)),
-  guide: (name: string, file: string, jpeg: Blob) => fetch(`${board(name, 'stills/guide')}?name=${encodeURIComponent(file)}`, { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } }).then(r => json<{ ok: boolean }>(r)),
   url: (name: string, file: string) => `/api/storyboards/${encodeURIComponent(name)}/stills/file/${encodeURIComponent(file)}`,
   /** Versions: the stills shown now saved to go back to, one shown again, renamed or deleted. */
   saveVersion: (name: string, title?: string) => fetch(board(name, 'stills/versions/save'), send('POST', { ...(title && { name: title }) })).then(r => json<{ doc: StoryboardDoc }>(r)),

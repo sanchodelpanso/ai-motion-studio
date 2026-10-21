@@ -15,7 +15,7 @@ import { Cell, Chips, Section } from './Sections.tsx';
 import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceRail, WORKSPACES, shownWorkspaces, type Workspace } from './Navigation.tsx';
 import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
-import StillsPanel, { stillAt, stillsSceneStatuses, useStills } from './StillsPanel.tsx';
+import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
@@ -240,11 +240,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const voice = useVoiceStatus(doc.id);
   const sound = useSoundStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
-  const stills = useStills(doc.id, doc.review?.revision ?? 0);
   // The sketch is the animated mock or stills in the look, one per beat: the creator picks which to work with.
   const [sketchMode, setSketchMode] = useUIState<'mock' | 'images'>(doc.id, 'sketch-mode', 'mock', v => v === 'mock' || v === 'images');
   const mockStatuses = useMemo(() => sketchSceneStatuses(doc, sketch), [doc, sketch.job, sketch.last]);
-  const imageStatuses = useMemo(() => stillsSceneStatuses(doc, stills), [doc, stills.job, stills.last]);
+  const imageStatuses = useMemo(() => stillsSceneStatuses(doc), [doc]);
   const sketchStatuses = sketchMode === 'images' ? imageStatuses : mockStatuses;
   const look2d = useLook2D(doc.id, doc.looks2d);
   const lookStatuses = useMemo(() => lookSceneStatuses(doc, look2d), [doc, look2d.job]);
@@ -817,7 +816,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-sketch" role="tabpanel" aria-labelledby="workspace-tab-sketch" hidden={workspace !== 'sketch'}>
       <ViewToolbar helpLabel={tr('About the Sketch workspace')}
-        help={tr('Review layout and timing in a simple 2D draft: an animated mock, or stills in the look drawn on this Mac, one per beat. Produce the styled version in 2D animatic.')} />
+        help={tr('Review layout and timing in a simple 2D draft: an animated mock, or stills the chat drew in the look, one per beat. Produce the styled version in 2D animatic.')} />
       <div className="views sketch-mode"><span>{tr('Sketch as')}</span>
         <span className="seg" role="radiogroup" aria-label={tr('Sketch as')}>
           <button role="radio" aria-checked={sketchMode === 'mock'} onClick={() => setSketchMode('mock')}>{tr('Animated mock')}</button>
@@ -827,13 +826,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       {workspace === 'sketch' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={sketchStatuses} />}
         <Disclosure board={doc.id} name="sketch-sequence" title={tr('Whole sequence')} defaultOpen className="animatic-scope sequence-scope">
           <div role="region" aria-label={tr('Whole sequence')}>
-          {sketchMode === 'images' ? <StillsPanel scope="sequence" doc={doc} index={index} run={stills} shown={lookDoc ?? doc} inLook={Object.keys(produced?.scenes ?? {}).filter(id => doc.scenes.some(s => s.id === id))} />
+          {sketchMode === 'images' ? <StillsPanel scope="sequence" doc={doc} index={index} />
             : <AnimaticPanel scope="sequence" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />}
           </div>
         </Disclosure>
         <Disclosure board={doc.id} name="sketch-scene" title={`${tr('Selected scene')} · ${pad2(index + 1)} ${s.title}`} defaultOpen className="animatic-scope selected-scope">
           <div role="region" aria-label={tr('Selected scene')}>
-          {sketchMode === 'images' ? <StillsPanel scope="scene" doc={doc} index={index} run={stills} shown={lookDoc ?? doc} inLook={Object.keys(produced?.scenes ?? {}).filter(id => doc.scenes.some(s => s.id === id))} />
+          {sketchMode === 'images' ? <StillsPanel scope="scene" doc={doc} index={index} />
             : <AnimaticPanel scope="scene" doc={doc} index={index} run={sketch} onRefresh={onRefresh} onWatch={() => { setView('sketch'); goTo(index); }} />}
           </div>
         </Disclosure>

@@ -7,7 +7,6 @@ import { webglBusyUnder } from '../webgl-job.ts';
 import { voiceJobStatus } from '../voice.ts';
 import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, mergeStoryboard, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
 import { mockJobStatus } from '../mock-job.ts';
-import { stillsJobStatus } from '../stills-job.ts';
 import { assetJobStatus } from '../asset-job.ts';
 import { look2DJobStatus } from '../look2d-job.ts';
 import { importCut } from '../plan-review.ts';
@@ -63,7 +62,6 @@ export const boardRoutes: Routes = async (req, res, url, query) => {
         variantsJobStatus().job?.board === name && 'Art directions are being written for it',
         animaticJobStatus(name).job && 'Its 2D animatic is being drawn',
         mockJobStatus(name).job && 'Its sketch is being drawn',
-        stillsJobStatus(name).job && 'Its stills are being drawn',
         look2DJobStatus(name).job && 'It is being drawn in a look',
         (await visualReviewStatus(name)).job && 'Its 2D animatics are being reviewed',
         webglBusyUnder({ board: name }) && 'It is being rerendered with WebGL',

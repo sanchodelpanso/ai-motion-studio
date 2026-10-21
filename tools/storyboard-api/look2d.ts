@@ -3,7 +3,7 @@ import { LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DR
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
 import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
-import { stillsCode } from '../stills-job.ts';
+import { stillsCode } from '../stills-store.ts';
 import { recordOutcome } from '../training-log.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { readBody, reply, type Routes } from '../http.ts';
