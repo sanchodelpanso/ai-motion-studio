@@ -10,7 +10,7 @@
 // scene, or for one: its notes, the edits proposed to it and the cuts either side, the selected scene followed as
 // the creator steps through the plan.
 import { lang, tr } from '../i18n/index.ts';
-import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, History, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useState } from 'react';
 import { planApi, type ReviewStatus } from './api.ts';
@@ -152,11 +152,16 @@ function Proposal({ doc, review, p, by, name, onSeek, busy, onKeep, onDiscard, o
   );
 }
 
-/** One note: what is wrong, the words that show it, the fix, and the creator's decision. */
-function Note({ n, by, also, name, onSeek, busy, onDecide }: {
+/**
+ * One note: what is wrong, the words that show it, the fix, and the creator's decision. Written on an older revision
+ * (`made`, the plan now at `now`) and still to be decided or applied, it is marked: its scenes may have changed since.
+ */
+function Note({ n, by, also, name, onSeek, busy, onDecide, made, now }: {
   n: ReviewNote; by?: NoteWriter; also?: { kind: NoteWriter; severity: NoteSeverity }[]; name(id: string): string; onSeek(id: string): void; busy: boolean; onDecide(decision: 'accept' | 'reject' | 'reopen'): void;
+  made?: number; now?: number;
 }) {
   const state = n.applied ? `applied in revision ${n.applied.revision}` : n.accepted ? `accepted${n.accepted.finding ? ' · opened a factual finding' : ''}` : n.rejected ? 'rejected' : '';
+  const older = made !== undefined && now !== undefined && made !== now && !n.applied && !n.rejected;
   return (
     <div className={`proposal${n.rejected || n.applied ? ' settled' : ''}`}>
       <div className="field-label">
@@ -164,6 +169,9 @@ function Note({ n, by, also, name, onSeek, busy, onDecide }: {
           {by && <span className="by">{tr(SPECIALIST_LABEL[by])}</span>}
           <span className={`badge ${SEVERITY_BADGE[n.severity]}`}>{n.severity}</span> {NOTE_KIND_LABEL[n.kind]}
           {n.scenes.length ? <> · {n.scenes.map((id, k) => <span key={id}>{k ? ', ' : ''}<button className="link" onClick={() => onSeek(id)}>{name(id)}</button></span>)}</> : tr(' · the whole plan')}
+          {older && <span className="older-note" title={tr('Written on revision {old}; the plan is at {now}. Its scenes may have changed since: check it against the scene as it is now, or run the reviewer again.', { old: made, now })}>
+            <History className="glyph" aria-hidden="true" />{tr('rev {n}', { n: made })}
+          </span>}
         </span>
         {state && <span>{state}</span>}
       </div>
@@ -217,7 +225,7 @@ function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, 
         <button className="quiet" disabled={busy} onClick={onAcceptAll}>{accepting ? tr('Accepting…') : tr('Accept all {n}', { n: notes.filter(noteOpen).length })}</button>
       </div>
     )}
-    {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
+    {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} made={review.revision} now={doc.review?.revision ?? 0} />)}
     {!notes.length && <p className="hint">{tr(NO_NOTES[writer])}</p>}
   </>;
 }
@@ -289,7 +297,7 @@ function SceneReview({ doc, id, reviews, also, waiting, busy, name, onSeek, onWh
         {!!shownNotes.length && <section className="spec-group" aria-label={tr('Notes')}>
           <div className="spec-group-head"><h4>{tr('Notes')}</h4><span className="hint">{tr('applied when the plan is regenerated')}</span>
             {openNotes.length > 1 && <button type="button" className="quiet" disabled={!!busy} onClick={() => onAcceptAll(openNotes)}>{busy === 'accept-scene' ? tr('Accepting…') : tr('Accept all {n}', { n: openNotes.length })}</button>}</div>
-          {shownNotes.map(({ r, n }) => <Note key={`${r.id}/${n.id}`} n={n} by={r.kind as NoteWriter} also={also.get(`${r.id}/${n.id}`)} name={name} onSeek={onSeek} busy={!!busy} onDecide={d => onDecide(r, n, d)} />)}
+          {shownNotes.map(({ r, n }) => <Note key={`${r.id}/${n.id}`} n={n} by={r.kind as NoteWriter} also={also.get(`${r.id}/${n.id}`)} name={name} onSeek={onSeek} busy={!!busy} onDecide={d => onDecide(r, n, d)} made={r.revision} now={revision} />)}
         </section>}
         {!shownEdits.length && !shownNotes.length && (
           <div className="spec-empty">

@@ -1448,6 +1448,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .proposal p { margin: 0; }
 .sb .proposal.settled { opacity: .6; }
 .sb .proposal .proposal-where { text-transform: none; letter-spacing: 0; color: var(--muted); }
+.sb .proposal-where .older-note { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: var(--warning); white-space: nowrap; }
+.sb .proposal-where .older-note .glyph { width: 1em; height: 1em; }
 .sb .heard { padding: 8px 10px; border-radius: 6px; font-size: var(--text-ui); line-height: 1.5; display: grid; gap: 4px; max-height: 280px; overflow: auto; }
 .sb .heard p { margin: 0; }
 .sb .heard.before { background: var(--ground); color: var(--muted); border: 1px solid var(--line); }

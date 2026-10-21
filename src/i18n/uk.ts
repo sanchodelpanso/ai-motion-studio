@@ -416,4 +416,6 @@ export const UK: Record<string, string> = {
   "Delete asset": "Видалити асет",
   "Resize the panel": "Змінити ширину панелі",
   "just now": "щойно",
+  "Written on revision {old}; the plan is at {now}. Its scenes may have changed since: check it against the scene as it is now, or run the reviewer again.": "Написано на редакції {old}; план зараз на {now}. Її сцени могли змінитися відтоді: звірте її зі сценою як вона є зараз або запустіть рецензента знову.",
+  "rev {n}": "ред. {n}",
 };

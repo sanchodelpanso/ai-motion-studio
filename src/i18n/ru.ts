@@ -2307,4 +2307,6 @@ export const RU: Record<string, string> = {
   "Delete effect": "Удалить эффект",
   "Delete asset": "Удалить ассет",
   "Attach PowerPoint (.pptx) or Markdown (.md)": "Прикрепить PowerPoint (.pptx) или Markdown (.md)",
+  "Written on revision {old}; the plan is at {now}. Its scenes may have changed since: check it against the scene as it is now, or run the reviewer again.": "Написано на редакции {old}; план сейчас на {now}. Её сцены могли измениться с тех пор: сверьте её со сценой как она есть сейчас или запустите рецензента заново.",
+  "rev {n}": "ред. {n}",
 };
