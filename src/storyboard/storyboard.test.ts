@@ -516,6 +516,22 @@ test('the brief\'s length is the first plan\'s target: after it, no fix, revisio
   assert.deepEqual(planProblems({ ...plan, brief: briefFor(2) }), []);
 });
 
+test('a reviewer\'s fix keeps the cues it does not give on the parts they land with', async () => {
+  const { normalizeBoard } = await import('./generate.ts');
+  const { readSpecialistReply } = await import('./specialists.ts');
+  const plan = normalizeBoard(sized(20), 'zz-sized').doc!, last = plan.scenes[2], first = last.narration[0];
+  const fix = (edit: Record<string, unknown>) => readSpecialistReply('closing', {
+    rating: 'weak', summary: 'It stops.', checks: [{ check: 'Answers the opening\'s question', ok: false, note: '' }],
+    proposals: [{ approach: 'answer it', problem: 'It never answers.', evidence: [], why: 'The viewer leaves with it.', edits: { s3: edit } }],
+  }, plan).review.proposals[0].edits.s3;
+  // A new closing sentence and the one beat that lands with it: the beat already on the first sentence stays.
+  const added = fix({ narration: [{ id: first.id, say: 'say' in first ? first.say : '' }, 'So that is the whole answer.'], beats: [{ says: 1, shows: 'The answer lands' }] });
+  assert.deepEqual(added.beats!.map(c => [c[1], c[2]?.part === first.id]), [['It happens', true], ['The answer lands', false]]);
+  // A beat given for a part replaces the one there; a part dropped takes its beats with it.
+  assert.deepEqual(fix({ beats: [{ says: first.id, shows: 'It happens, slower' }] }).beats!.map(c => c[1]), ['It happens, slower']);
+  assert.deepEqual(fix({ narration: ['A sentence in its place.'], beats: [{ says: 0, shows: 'Something new' }] }).beats!.map(c => c[1]), ['Something new']);
+});
+
 test('a beat dragged on the timeline lands with another part\'s start or end, between its neighbours, its eye kept', () => {
   const scene = {
     ...arrays.scenes[0],

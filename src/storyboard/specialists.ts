@@ -574,7 +574,17 @@ function readEdit(doc: StoryboardDoc, id: string, raw: unknown, where: string, e
   const given = raw as Record<string, unknown>, fields = EDITABLE.filter(k => given[k] !== undefined);
   if (!fields.length) { errors.push(`${where}: the edit of "${id}" changes none of ${EDITABLE.join(', ')}.`); return null; }
   // The scene as the planner writes it, with the given fields over it: cues left as they were still have to find their parts.
-  const merged = { ...sceneForPrompt(was), ...Object.fromEntries(fields.map(k => [k, given[k]])) };
+  const planned = sceneForPrompt(was), merged: Record<string, unknown> = { ...planned, ...Object.fromEntries(fields.map(k => [k, given[k]])) };
+  // As the form says, cues the edit does not give stay with the parts they land with: a list given for beats, type or
+  // sfx replaces the cues on the parts it names, not the whole field. Cues on parts the edit drops go with them.
+  const narration = (Array.isArray(given.narration) ? given.narration : planned.narration) as unknown[];
+  const partId = (n: unknown) => (n && typeof n === 'object' && typeof (n as { id?: unknown }).id === 'string' ? (n as { id: string }).id : undefined);
+  const parts = new Set(narration.map(partId).filter(Boolean));
+  for (const k of ['beats', 'type', 'sfx'] as const) {
+    if (!Array.isArray(given[k])) continue;
+    const named = new Set((given[k] as Record<string, unknown>[]).map(c => (typeof c?.says === 'number' ? partId(narration[c.says]) : c?.says)));
+    merged[k] = [...given[k] as unknown[], ...planned[k].filter(c => parts.has(c.says) && !named.has(c.says))];
+  }
   const { scene, errors: wrong } = normalizeScene(merged, doc, index);
   if (!scene) { errors.push(...wrong.map(e => `${where}: ${e}`)); return null; }
   const edit: SceneEdit = {};
