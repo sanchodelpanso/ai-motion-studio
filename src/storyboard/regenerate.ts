@@ -106,8 +106,7 @@ export function planPart(doc: Pick<StoryboardDoc, (typeof PLAN_FIELDS)[number] |
 /**
  * The reply as a revised plan of `doc`: scenes named by id alone are taken as they are; changed ones keep the time
  * they had beyond their words, with their cues laid on the parts they land with; new ones are timed by their
- * words. What cannot be used is listed, for one more try; a revision that only runs too long comes with its plan,
- * so the second try is not lost over it.
+ * words. What cannot be used is listed, for one more try. Its length is never a reason to send it back.
  */
 export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number): { plan?: PlanPart; applied: Regeneration['applied']; changes: SceneChange[]; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
