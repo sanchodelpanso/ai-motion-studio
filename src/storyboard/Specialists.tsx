@@ -6,7 +6,9 @@
 // before production). None runs until the creator asks, here, on Claude or Codex. Proposals are shown as the viewer
 // hears the words now and as they would be; keeping one is one revision of the plan, refused once a scene it edits
 // has changed since. Notes are accepted or rejected one by one; the creator then regenerates the plan from the
-// accepted ones and keeps the result, or not, once they have seen what it changes.
+// accepted ones and keeps the result, or not, once they have seen what it changes. The reviews are shown for every
+// scene, or for one: its notes, the edits proposed to it and the cuts either side, the selected scene followed as
+// the creator steps through the plan.
 import { tr } from '../i18n/index.ts';
 import { Check, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
@@ -18,7 +20,7 @@ import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine
 import { MAX_EXTRA_CHARS, type Regeneration } from './regenerate.ts';
 import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
-import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, specialistsFor, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
+import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, joinAbout, noteAbout, proposalAbout, specialistsFor, noteOpen, readyNotes, suggestionsByScene, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -179,20 +181,23 @@ function Note({ n, also, name, onSeek, busy, onDecide }: {
   );
 }
 
-/** A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes. */
-function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, onRecord, onAcceptAll, accepting }: {
-  doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
+/**
+ * A note writer's review: the craft checked area by area, the educator's word on each misconception, and the notes.
+ * About one scene, only the notes that name it.
+ */
+function NotesReview({ doc, review, writer, about, also, name, onSeek, busy, onDecide, onRecord, onAcceptAll, accepting }: {
+  doc: StoryboardDoc; review: SpecialistReview; writer: NoteWriter; about?: string; also: ReturnType<typeof alsoRaised>; name(id: string): string; onSeek(id: string): void; busy: boolean;
   onDecide(n: ReviewNote, decision: 'accept' | 'reject' | 'reopen'): void; onRecord(): void; onAcceptAll(): void; accepting: boolean;
 }) {
   const findings = doc.review?.findings ?? [], misconceptions = doc.brief?.misconceptions ?? [];
   const unrecorded = (review.misconceptions ?? []).filter(m => !findings.some(f => f.kind === 'misconception' && f.misconception === m.misconception));
-  const notes = [...review.notes ?? []].sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
+  const notes = (review.notes ?? []).filter(n => !about || noteAbout(n, about)).sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity));
   return <>
-    <p>{review.summary}</p>
-    {!!review.checks?.length && (
+    {!about && <p>{review.summary}</p>}
+    {!about && !!review.checks?.length && (
       <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
     )}
-    {!!review.misconceptions?.length && <>
+    {!about && !!review.misconceptions?.length && <>
       <div className="field-label">{tr('Misconceptions')}<span>{review.misconceptions.filter(m => m.addressed).length} {tr('of')} {review.misconceptions.length} {tr('addressed')}</span></div>
       <ul className="checks">{review.misconceptions.map(m => (
         <li key={m.misconception} className={m.addressed ? 'ok' : 'no'}>
@@ -212,7 +217,7 @@ function NotesReview({ doc, review, writer, also, name, onSeek, busy, onDecide, 
       </div>
     )}
     {notes.map(n => <Note key={n.id} n={n} also={also.get(`${review.id}/${n.id}`)} name={name} onSeek={onSeek} busy={busy} onDecide={d => onDecide(n, d)} />)}
-    {!notes.length && <p className="hint">{tr(NO_NOTES[writer])}</p>}
+    {!notes.length && <p className="hint">{about ? tr('Nothing about {scene}.', { scene: name(about) }) : tr(NO_NOTES[writer])}</p>}
   </>;
 }
 
@@ -342,11 +347,16 @@ interface Props {
   doc: StoryboardDoc;
   onRefresh(): void;
   onSeek(index: number): void;
+  /** The scene selected in the Plan, which the panel's "Selected scene" follows. */
+  selected?: string;
   /** What the panel's toggle shows while it is closed: reviewers at work and items waiting for the creator. */
   onStatus?(status: { running: number; waiting: number }): void;
 }
 
-export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props) {
+/** The scene filter's value that follows the scene selected in the Plan. */
+const SELECTED = '$selected';
+
+export default function Specialists({ doc, onRefresh, onSeek, selected, onStatus }: Props) {
   const revision = doc.review?.revision ?? 0;
   const [status, setStatus] = useState<ReviewStatus | null>(null);
   const [busy, setBusy] = useState('');
@@ -360,6 +370,10 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const chapterName = (id: string) => { const k = doc.chapters.findIndex(c => c.id === id); return k < 0 ? id : `${tr('chapter')} ${k + 1}: ${doc.chapters[k].title}`; };
   // The opening reviews only the first scene and the closing only the last: a chapter without it has nothing for them.
   const outside = (kind: SpecialistKind) => !!scope && !all.includes(kind) && !EXPERIMENTAL_SPECIALISTS.includes(kind);
+  // What the reviews are shown for: every scene, the scene selected in the Plan (followed as it changes), or one scene.
+  // It only narrows what is shown; what a run reviews is the whole video or the chapter above.
+  const [focus, setFocus] = useState('');
+  const about = focus === SELECTED ? selected : doc.scenes.some(s => s.id === focus) ? focus : undefined;
 
   const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
   useEffect(() => { load(); }, [load, revision]);
@@ -399,9 +413,9 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
     setBusy(key); setError('');
     try { await work(); if (refresh) onRefresh(); } catch (e) { setError((e as Error).message); } finally { await load(); setBusy(''); }
   };
-  /** Every open note of these reviews accepted, one after another: each accept writes the board. */
+  /** Every open note of these reviews (about the scene shown, when one is) accepted, one after another: each accept writes the board. */
   const acceptAll = (key: string, reviews: SpecialistReview[]) => {
-    const open = reviews.flatMap(r => (r.notes ?? []).filter(noteOpen).map(n => [r, n] as const));
+    const open = reviews.flatMap(r => (r.notes ?? []).filter(n => noteOpen(n) && (!about || noteAbout(n, about))).map(n => [r, n] as const));
     return act(key, async () => { for (const [r, n] of open) await planApi.decideNote(doc.id, r.id, n.id, 'accept'); }, open.some(([, n]) => n.kind === 'factual'));
   };
   const engine = () => ({ engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }) });
@@ -412,7 +426,13 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
     + (latest(k)?.notes?.filter(noteOpen).length ?? 0), 0);
 
   const noteReviews = ALL_SPECIALISTS.filter(writesNotes).flatMap(k => latest(k) ?? []);
-  const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(noteOpen).length ?? 0), 0);
+  const openNotes = noteReviews.reduce((n, r) => n + (r.notes?.filter(x => noteOpen(x) && (!about || noteAbout(x, about))).length ?? 0), 0);
+  const perScene = suggestionsByScene(status?.reviews ?? []);
+  /** A scene in the filter: its number and title, and what the reviews suggest about it. */
+  const sceneOption = (id: string) => {
+    const s = doc.scenes.find(x => x.id === id), c = perScene.get(id);
+    return `${name(id)} ${s?.title ?? ''}${c ? ` (${c.all}${c.open && c.open < c.all ? tr(', {n} waiting', { n: c.open }) : ''})` : ''}`;
+  };
   // Accepted is not applied: until the plan is regenerated from them, accepted notes change nothing, voice included.
   const unapplied = status ? readyNotes(status.reviews).reduce((n, ready) => n + ready.notes.length, 0) : 0;
 
@@ -436,15 +456,27 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
         <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; ${scope ? tr('each reads the chapter, the rest of the plan in outline') : tr('each reads the whole plan')}, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
         {choice.engine === 'claude' && <label className="check" title={tr('The educator and the story editor search and read sources for every fact that can change or be disputed, and cite them in their notes. Slower, and a little more expensive.')}>
           <input type="checkbox" checked={research} onChange={e => setResearch(e.target.checked)} /> {tr('Check facts on the web')}</label>}
-        {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
-          title={tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>{busy === 'accept-all' ? tr('Accepting…') : tr('Accept all {n} open notes', { n: openNotes })}</button>}
       </div>
       {unapplied > 0 && <p className="hint changed">{tr('{n} accepted notes are not in the plan yet: they change nothing, the voice-over included, until the plan is regenerated from them (Regenerate the plan, below) and the result is kept.', { n: unapplied })}</p>}
+      {!!status?.reviews.length && (
+        <div className="actions">
+          <label className="scene-filter">{tr('Show')} <select value={focus} onChange={e => setFocus(e.target.value)} title={tr('Show what the reviewers suggest about every scene, or about one: its notes, the edits proposed to it, and the cuts into and out of it')}>
+            <option value="">{tr('All scenes')}</option>
+            {selected && <option value={SELECTED}>{tr('Selected scene:')} {sceneOption(selected)}</option>}
+            {doc.scenes.map(s => <option key={s.id} value={s.id}>{sceneOption(s.id)}</option>)}
+          </select></label>
+          {about && <span className="hint">{tr('Only what the reviewers suggest about {scene}; notes on the plan as a whole are left out.', { scene: name(about) })}</span>}
+          {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
+            title={about ? tr('Accept every note about this scene no one has decided on yet, from the latest review of each reviewer') : tr('Accept every note no one has decided on yet, from the latest review of each reviewer')}>
+            {busy === 'accept-all' ? tr('Accepting…') : about ? tr('Accept all {n} open notes about {scene}', { n: openNotes, scene: name(about) }) : tr('Accept all {n} open notes', { n: openNotes })}</button>}
+        </div>
+      )}
 
       {ALL_SPECIALISTS.map(kind => {
         const review = latest(kind), earlier = status?.reviews.filter(r => r.kind === kind).slice(1) ?? [], fail = status?.failed[kind];
         const counts = (review?.joins ?? []).reduce((n, j) => ({ ...n, [j.rating]: (n[j.rating] ?? 0) + 1 }), {} as Partial<Record<JoinRating, number>>);
-        const rough = (review?.joins ?? []).filter(j => j.rating !== 'smooth');
+        const rough = (review?.joins ?? []).filter(j => j.rating !== 'smooth' && (!about || joinAbout(j, about)));
+        const proposals = (review?.proposals ?? []).filter(p => !about || proposalAbout(p, about));
         return (
           <div className="specialist" key={kind}>
             <div className="specialist-head">
@@ -464,16 +496,16 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
             {!review && !running.includes(kind) && !fail && <p className="hint">{kind === 'craft'
               ? tr('Not reviewed yet. Judges the whole video the way the strongest pop-science explainers are built: the hook, when the question is asked, the order of chapters and scenes, whether each scene earns its place, open questions and payoffs, then the lines.')
               : tr('Not reviewed yet.')}</p>}
-            {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} also={also} name={name} onSeek={seek} busy={!!busy}
+            {review && writesNotes(kind) && <NotesReview doc={doc} review={review} writer={kind} about={about} also={also} name={name} onSeek={seek} busy={!!busy}
               onDecide={(n, decision) => act(`${review.id}/${n.id}`, () => planApi.decideNote(doc.id, review.id, n.id, decision), n.kind === 'factual')}
               onRecord={() => act(review.id, () => planApi.recordMisconceptions(doc.id, review.id), true)}
               onAcceptAll={() => acceptAll(`${review.id}/all`, [review])} accepting={busy === `${review.id}/all`} />}
             {review && writesNotes(kind) && review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. Review again to judge the plan as it is now.')}</p>}
             {review && writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.verdict ? `${r.verdict}, ` : ''}${r.notes?.filter(n => n.applied).length ?? 0} of ${r.notes?.length ?? 0} applied)`).join(' · ')}</p>}
             {review && !writesNotes(kind) && <>
-              <p>{review.summary}</p>
+              {!about && <p>{review.summary}</p>}
               {review.revision !== revision && <p className="hint">{tr('It read revision')} {review.revision}{tr('; the plan is at')} {revision}{tr('. A proposal whose scenes changed since cannot be kept.')}</p>}
-              {!!review.checks?.length && (
+              {!about && !!review.checks?.length && (
                 <ul className="checks">{review.checks.map(c => <li key={c.check} className={c.ok ? 'ok' : 'no'}>{c.ok ? <Check className="glyph" /> : <X className="glyph" />} {c.check}{c.note && <span className="hint"> · {c.note}</span>}</li>)}</ul>
               )}
               {!!rough.length && (
@@ -484,12 +516,14 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
                   </li>
                 ))}</ul>
               )}
-              {review.proposals.map(p => (
+              {proposals.map(p => (
                 <Proposal key={p.id} doc={doc} review={review} p={p} name={name} onSeek={seek} busy={!!busy}
                   onKeep={() => settle(review, p, true)} onDiscard={() => settle(review, p, false)}
                   {...((review.kind === 'opening' || review.kind === 'closing') && { onVersion: () => tryAsVersion(review, p) })} />
               ))}
-              {!review.proposals.length && <p className="hint">{tr('No changes proposed.')}</p>}
+              {!proposals.length && (about
+                ? !rough.length && <p className="hint">{tr('Nothing about {scene}.', { scene: name(about) })}</p>
+                : <p className="hint">{tr('No changes proposed.')}</p>)}
               {!!review.unusable?.length && <details><summary className="hint">{review.unusable.length} {tr('thing')}{review.unusable.length === 1 ? '' : 's'} {tr('it proposed could not be used')}</summary><ul className="hint">{review.unusable.map(u => <li key={u}>{u}</li>)}</ul></details>}
             </>}
             {!writesNotes(kind) && !!earlier.length && <p className="hint">{tr('Earlier:')} {earlier.map(r => `${when(r.at)} (${r.proposals.filter(p => p.kept).length} of ${r.proposals.length} kept)`).join(' · ')}</p>}

@@ -799,7 +799,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>
       {/* Kept mounted in the Plan workspace so running reviews keep being followed while the panel is closed. */}
       {workspace === 'plan' && doc.brief && <SidePanel id="specialists-panel" kicker={tr('Plan')} title={tr('Specialist review')} open={specialistsOpen} onClose={() => setSpecialistsOpen(false)} closeLabel={tr('Close specialist review')}>
-        <Specialists doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} onStatus={setSpecialists} />
+        <Specialists doc={doc} onRefresh={onRefresh} onSeek={openPlanScene} selected={s?.id} onStatus={setSpecialists} />
       </SidePanel>}
       {workspace === 'plan' && doc.brief && <SidePanel id="regenerate-panel" kicker={tr('Plan')} title={tr('Regenerate the plan')} open={regenerateOpen} onClose={() => setRegenerateOpen(false)} closeLabel={tr('Close Regenerate')}>
         <RegeneratePanel doc={doc} onRefresh={onRefresh} onStatus={(waiting, running) => setRegenerate({ waiting, running })} />

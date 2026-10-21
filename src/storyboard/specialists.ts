@@ -126,6 +126,31 @@ export function alsoRaised(reviews: SpecialistReview[]): Map<string, { kind: Not
   return out;
 }
 
+/** Whether a note names scene `id`. A note on the plan as a whole names none. */
+export const noteAbout = (n: ReviewNote, id: string) => n.scenes.includes(id);
+/** Whether a proposal edits scene `id`, or the cut into or out of it. */
+export const proposalAbout = (p: SpecialistProposal, id: string) => p.scenes.includes(id) || !!p.join?.includes(id);
+/** Whether a join is the cut into or out of scene `id`. */
+export const joinAbout = (j: Join, id: string) => j.from === id || j.to === id;
+
+/**
+ * What the newest review of each specialist suggests about each scene, by scene id: its notes and its proposals,
+ * all of them and those still waiting for the creator (a note not decided, a proposal neither kept nor discarded).
+ */
+export function suggestionsByScene(reviews: SpecialistReview[]): Map<string, { all: number; open: number }> {
+  const out = new Map<string, { all: number; open: number }>();
+  const add = (ids: string[], open: boolean) => {
+    for (const id of new Set(ids)) { const c = out.get(id) ?? { all: 0, open: 0 }; out.set(id, { all: c.all + 1, open: c.open + (open ? 1 : 0) }); }
+  };
+  for (const kind of ALL_SPECIALISTS) {
+    const review = reviews.find(r => r.kind === kind);
+    if (!review) continue;
+    for (const n of review.notes ?? []) add(n.scenes, noteOpen(n));
+    for (const p of review.proposals) add([...p.scenes, ...p.join ?? []], !p.kept && !p.discarded);
+  }
+  return out;
+}
+
 /** How the opening or the closing reads now. */
 export type EndRating = 'strong' | 'adequate' | 'weak';
 export type JoinRating = 'smooth' | 'weak' | 'broken';

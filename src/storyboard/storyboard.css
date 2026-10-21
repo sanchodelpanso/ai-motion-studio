@@ -938,6 +938,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .panel-toggle-busy { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: sb-pulse 1s ease-in-out infinite; }
 .sb .tool-panel { z-index: 19; width: min(520px, calc(100vw - 36px)); }
 .sb .tool-panel .specialists { display: grid; gap: 12px; min-width: 0; }
+/* Its scene filter takes the row: a scene's title is long, and a select is as wide as its longest option. */
+.sb .tool-panel .scene-filter { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; min-width: 0; }
+.sb .tool-panel .scene-filter select { flex: 1; width: 0; }
 .sb .view-help { position: relative; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--muted); cursor: help; }
 .sb .view-help svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .sb .view-help:hover, .sb .view-help:focus-visible { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); outline: none; }

@@ -8,6 +8,7 @@ import { boardVoiceScript, narrationClipId, narrationScript, narrationText, pars
 import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
+import type { SpecialistReview } from './specialists.ts';
 import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
@@ -365,6 +366,29 @@ test('notes from two note writers about the same problem are labelled as one, an
   assert.match(specialistPrompt('educator', request, doc), /Write no pacing note about the time after the voice/);
   assert.doesNotMatch(specialistPrompt('educator', request, doc, { speed: 1, measured: { [doc.scenes[0].id]: 12 } }), /Write no pacing note/);
   assert.match(specialistPrompt('visuals', request, { ...doc, scenes: doc.scenes.map(s => ({ ...s, keep: ['both values stay in view'] })) }), /Keep \(what any picture of the scene must keep true\):\n {2}- both values stay in view/);
+});
+
+test('what the newest review of each specialist suggests is counted by scene, a proposal for the cuts either side included', async () => {
+  const { joinAbout, noteAbout, proposalAbout, suggestionsByScene } = await import('./specialists.ts');
+  const guidance = { prompt: 4, hash: 'abcdefabcdef', cards: [], engine: 'claude', model: 'opus', at: 0 };
+  const note = (id: string, scenes: string[], decided?: object) => ({ id, kind: 'claim' as const, severity: 'should' as const, scenes, problem: id, evidence: [], fix: id, ...decided });
+  const proposal = (id: string, scenes: string[], more?: object) => ({ id, scenes, problem: id, evidence: [], why: '', edits: {}, before: {}, ...more });
+  const base = { board: 'b', revision: 0, at: 0, summary: '', guidance };
+  const join = { from: 'b', to: 'c', rating: 'weak' as const, note: '' };
+  const reviews: SpecialistReview[] = [
+    { ...base, id: 'n2', kind: 'narration', proposals: [], notes: [note('x', ['a']), note('y', ['a', 'b'], { rejected: 1 }), note('z', [])] },
+    // An older review of the same specialist is not counted.
+    { ...base, id: 'n1', kind: 'narration', proposals: [], notes: [note('old', ['c'])] },
+    { ...base, id: 'c1', kind: 'connections', joins: [join], proposals: [proposal('p', ['b'], { join: ['b', 'c'], kept: { at: 1, revision: 2 } }), proposal('q', ['d'])] },
+  ];
+  const counts = suggestionsByScene(reviews);
+  assert.deepEqual(counts.get('a'), { all: 2, open: 1 });
+  assert.deepEqual(counts.get('b'), { all: 2, open: 0 }, 'a proposal editing the scene and the cut out of it counts once');
+  assert.deepEqual(counts.get('c'), { all: 1, open: 0 }, 'the cut into it');
+  assert.deepEqual(counts.get('d'), { all: 1, open: 1 });
+  assert.equal(counts.size, 4, 'a note on the plan as a whole is about no scene');
+  assert.ok(proposalAbout(reviews[2].proposals[0], 'c') && joinAbout(join, 'c') && !joinAbout(join, 'a'));
+  assert.ok(noteAbout(reviews[0].notes![1], 'b') && !noteAbout(reviews[0].notes![0], 'b'));
 });
 
 // A plan small enough to count by hand: `words` spoken words a scene, in the planner's own form.
