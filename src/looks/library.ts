@@ -10,6 +10,7 @@ import { normalizeSpec } from '../storyboard/look-spec.ts';
 import { show3d } from '../storyboard/features.ts';
 import type { ActivityStatus, ShotJob } from '../storyboard/api.ts';
 import type { Cue, LookSpec, RestyleLayer, StoryboardDoc, StoryScene } from '../storyboard/types.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 
 export const LIBRARY_LOOK_ID = /^[a-z0-9][a-z0-9-]{1,47}$/;
 export const LOOK_VERSION_ID = /^v\d{1,4}$/;
@@ -276,68 +277,68 @@ export const MIX_LOOKS = { min: 2, max: 3 };
 
 const json = async <T>(r: Response): Promise<T> => {
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((body as { error?: string }).error ?? `${r.status} ${r.statusText}`);
+  if (!r.ok) throw new Error((body as { error?: string }).error ?? serverError(r));
   return body as T;
 };
 const post = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const base = (id: string) => `/api/library/looks/${encodeURIComponent(id)}`;
 
 export const libraryApi = {
-  list: () => fetch('/api/library/looks').then(r => json<LibraryLookSummary[]>(r)),
-  get: (id: string) => fetch(base(id)).then(r => json<LibraryLook>(r)),
-  create: (b: { name: string; notes: string; refs: string[] }) => fetch('/api/library/looks', post(b)).then(r => json<LibraryLook>(r)),
+  list: () => apiFetch('/api/library/looks').then(r => json<LibraryLookSummary[]>(r)),
+  get: (id: string) => apiFetch(base(id)).then(r => json<LibraryLook>(r)),
+  create: (b: { name: string; notes: string; refs: string[] }) => apiFetch('/api/library/looks', post(b)).then(r => json<LibraryLook>(r)),
   /** A new look mixed from two or three others (each at the version given): made at once, its words and parts written by a run. */
-  mix: (b: LookRunRequest & { looks: { look: string; version: string }[]; ask?: string }) => fetch('/api/library/looks', post({ ...b, mix: b.looks })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)),
+  mix: (b: LookRunRequest & { looks: { look: string; version: string }[]; ask?: string }) => apiFetch('/api/library/looks', post({ ...b, mix: b.looks })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)),
   /**
    * A new look read from a presentation's pictures (as the deck keeps them: storyboards/sources/…): made at once with
    * a few of them as its own, its words, parts and first applications (moments of the deck's content, `text`: its
    * slides' words) written by a run. A run that fails or is stopped takes the look back.
    */
-  fromDeck: (b: LookRunRequest & { filename: string; pictures: string[]; text?: string; slides?: number }) => { const { filename, pictures, text, slides, ...run } = b; return fetch('/api/library/looks', post({ ...run, deck: { filename, pictures, ...(text && { text }), ...(slides && { slides }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
+  fromDeck: (b: LookRunRequest & { filename: string; pictures: string[]; text?: string; slides?: number }) => { const { filename, pictures, text, slides, ...run } = b; return apiFetch('/api/library/looks', post({ ...run, deck: { filename, pictures, ...(text && { text }), ...(slides && { slides }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
   /**
    * A new look made for a storyboard from its plan (its subject, audience, scenes and colour language), steered by
    * the creator's words on colours and style (prefs): made at once, its name, words, parts and first applications
    * (moments of the storyboard's scenes) written by a run. A run that fails or is stopped takes the look back.
    */
-  fromBoard: (b: LookRunRequest & { board: string; prefs?: string }) => { const { board, prefs, ...run } = b; return fetch('/api/library/looks', post({ ...run, board: { id: board, ...(prefs?.trim() && { prefs: prefs.trim() }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
-  rename: (id: string, name: string) => fetch(`${base(id)}/rename`, post({ name })).then(r => json<LibraryLook>(r)),
-  remove: (id: string) => fetch(`${base(id)}/delete`, post({})).then(r => json<{ ok: boolean }>(r)),
+  fromBoard: (b: LookRunRequest & { board: string; prefs?: string }) => { const { board, prefs, ...run } = b; return apiFetch('/api/library/looks', post({ ...run, board: { id: board, ...(prefs?.trim() && { prefs: prefs.trim() }) } })).then(r => json<{ look: LibraryLook; job: LookJob }>(r)); },
+  rename: (id: string, name: string) => apiFetch(`${base(id)}/rename`, post({ name })).then(r => json<LibraryLook>(r)),
+  remove: (id: string) => apiFetch(`${base(id)}/delete`, post({})).then(r => json<{ ok: boolean }>(r)),
   /** Change a draft version in place. */
-  edit: (id: string, b: { version: string; notes?: string; refs?: string[]; applications?: LookApplication[] }) => fetch(`${base(id)}/edit`, post(b)).then(r => json<LibraryLook>(r)),
+  edit: (id: string, b: { version: string; notes?: string; refs?: string[]; applications?: LookApplication[] }) => apiFetch(`${base(id)}/edit`, post(b)).then(r => json<LibraryLook>(r)),
   /** A new draft made from a version, to change its words, pictures or applications. */
-  branch: (id: string, from: string) => fetch(`${base(id)}/branch`, post({ from })).then(r => json<LibraryLook>(r)),
-  setCurrent: (id: string, version: string) => fetch(`${base(id)}/current`, post({ version })).then(r => json<LibraryLook>(r)),
-  removeVersion: (id: string, version: string) => fetch(`${base(id)}/version-delete`, post({ version })).then(r => json<LibraryLook>(r)),
+  branch: (id: string, from: string) => apiFetch(`${base(id)}/branch`, post({ from })).then(r => json<LibraryLook>(r)),
+  setCurrent: (id: string, version: string) => apiFetch(`${base(id)}/current`, post({ version })).then(r => json<LibraryLook>(r)),
+  removeVersion: (id: string, version: string) => apiFetch(`${base(id)}/version-delete`, post({ version })).then(r => json<LibraryLook>(r)),
   /**
    * With deck, every application is a moment of that presentation (pictures: its slides' pictures, as it keeps them);
    * with board, a moment of that storyboard's scenes.
    */
-  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string; deck?: LookDeck; board?: string }) => fetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
+  propose: (id: string, b: LookRunRequest & { version: string; ask?: string; keep?: string[]; topics?: boolean; domain?: string; deck?: LookDeck; board?: string }) => apiFetch(`${base(id)}/propose`, post(b)).then(r => json<LookJob>(r)),
   /**
    * Plan one more application from a domain. On a draft it is added in place; on a drawn version, to the next
    * version made from it, which then draws just that one (the version it lands in is returned). With app, that
    * application is added as it is; with suggest, it is only planned, and handed back as the run's suggestion.
    */
-  add: (id: string, b: LookRunRequest & { version: string; domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean }) => fetch(`${base(id)}/add`, post(b)).then(r => json<LookJob>(r)),
+  add: (id: string, b: LookRunRequest & { version: string; domain: string; perspective?: string; ask?: string; app?: LookApplication; suggest?: boolean }) => apiFetch(`${base(id)}/add`, post(b)).then(r => json<LookJob>(r)),
   /** Draw a draft; on a drawn version, make the next version from it with this feedback and these notes. */
-  sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean; redraw?: boolean }) => fetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
+  sketch: (id: string, b: LookRunRequest & { version: string; feedback?: string; notes?: Record<string, string>; rebuild?: boolean; redraw?: boolean }) => apiFetch(`${base(id)}/sketch`, post(b)).then(r => json<LookJob>(r)),
   /** Every run going now across looks, and how each look's last one ended. */
-  activity: () => fetch('/api/library/jobs').then(r => json<ActivityStatus>(r)),
+  activity: () => apiFetch('/api/library/jobs').then(r => json<ActivityStatus>(r)),
   /** Extend a drawn version's style with the look's manner, as the next version: its scenes kept as they are. */
-  teach: (id: string, b: LookRunRequest & { version: string }) => fetch(`${base(id)}/teach`, post(b)).then(r => json<LookJob>(r)),
+  teach: (id: string, b: LookRunRequest & { version: string }) => apiFetch(`${base(id)}/teach`, post(b)).then(r => json<LookJob>(r)),
   /** Propose other palettes for a drawn version: kept on it, newest first. */
-  palettes: (id: string, b: LookRunRequest & { version: string; ask?: string }) => fetch(`${base(id)}/palettes`, post(b)).then(r => json<LookJob>(r)),
+  palettes: (id: string, b: LookRunRequest & { version: string; ask?: string }) => apiFetch(`${base(id)}/palettes`, post(b)).then(r => json<LookJob>(r)),
   /** Keep a drawn version in a palette as the next version: its drawing recoloured, nothing drawn again. */
-  keepPalette: (id: string, b: { version: string; palette: LookPalette }) => fetch(`${base(id)}/palette-keep`, post(b)).then(r => json<LibraryLook>(r)),
-  status: (id: string) => fetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),
+  keepPalette: (id: string, b: { version: string; palette: LookPalette }) => apiFetch(`${base(id)}/palette-keep`, post(b)).then(r => json<LibraryLook>(r)),
+  status: (id: string) => apiFetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),
   /**
    * Build a version's showcase in 3D (the shot-job runs it: one Blender at a time). On a version built already:
    * with a layer, an ask or notes, the next version made from it; with renderOnly, its stills and loops again.
    */
   build3d: (id: string, b: LookRunRequest & { version: string; blocking: Record<string, { at: number[]; frames: string[] }>; loops: string[]; layer?: RestyleLayer; ask?: string; notes?: Record<string, string>; renderOnly?: boolean; rebuild?: boolean; only?: string[] }) =>
-    fetch(`${base(id)}/build3d`, post(b)).then(r => json<ShotJob & { version: string }>(r)),
+    apiFetch(`${base(id)}/build3d`, post(b)).then(r => json<ShotJob & { version: string }>(r)),
   /** Make a version a storyboard's look: its words, pictures and parts, and its 3D layers for a sequence not built yet. */
   /** With the 3D features off, the storyboard takes the look's words and pictures only: no 3D layers are copied into its sequence. */
-  apply: (id: string, b: { version: string; board: string }) => fetch(`${base(id)}/apply`, post({ ...b, ...(!show3d() && { no3d: true }) })).then(r => json<{ ok: boolean; seeded: string[] }>(r)),
-  cancel: (id: string) => fetch(`${base(id)}/cancel`, post({})).then(r => json<{ ok: boolean }>(r)),
+  apply: (id: string, b: { version: string; board: string }) => apiFetch(`${base(id)}/apply`, post({ ...b, ...(!show3d() && { no3d: true }) })).then(r => json<{ ok: boolean; seeded: string[] }>(r)),
+  cancel: (id: string) => apiFetch(`${base(id)}/cancel`, post({})).then(r => json<{ ok: boolean }>(r)),
 };

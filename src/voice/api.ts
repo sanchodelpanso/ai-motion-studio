@@ -2,6 +2,7 @@ import type { ElevenSettings, VoiceEngine, VoiceIdentity } from './engines.ts';
 import type { NarrationItem } from '../storyboard/types.ts';
 import type { Silence } from '../editor/analysis.ts';
 import type { Cue } from './subtitles.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
 
@@ -92,7 +93,7 @@ export interface VideoRequest {
 export interface VideoFile { name: string; url: string; bytes: number; created: number; subtitles?: string }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? serverError(res));
   return res.json() as Promise<T>;
 }
 const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -101,25 +102,25 @@ const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'a
 export const voiceUrl = (board: string, file: string, built?: number) => `/api/voice/${encodeURIComponent(board)}/${encodeURIComponent(file)}${built ? `?v=${built}` : ''}`;
 
 export const voiceApi = {
-  preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => fetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
-  cancelPreview: () => fetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  rewrite: (board: string, scene: string, prompt: string) => fetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
-  status: (board: string) => fetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
+  preview: (settings: VoiceIdentity & { speed: number }, signal?: AbortSignal) => apiFetch('/api/voice/preview', { ...send(settings), signal }).then(r => json<VoicePreview>(r)),
+  cancelPreview: () => apiFetch('/api/voice/preview/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  rewrite: (board: string, scene: string, prompt: string) => apiFetch('/api/voice/rewrite', send({ board, scene, prompt })).then(r => json<{ narration: NarrationItem[]; revision: number }>(r)),
+  status: (board: string) => apiFetch(`/api/voice/status?board=${encodeURIComponent(board)}`).then(r => json<VoiceStatus>(r)),
   /** Speak the board's saved script: every clip, or only these. */
-  generate: (board: string, only?: string[], options: GenerateOptions = {}) => fetch('/api/voice/generate', send({ board, ...(only && { only }), ...options })).then(r => json<VoiceJob>(r)),
-  generateSection: (board: string, scene: string, options: GenerateOptions = {}) => fetch('/api/voice/generate', send({ board, scene, ...options })).then(r => json<VoiceJob>(r)),
-  elevenVoices: () => fetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
-  elevenQuota: () => fetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
-  cancel: () => fetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  generate: (board: string, only?: string[], options: GenerateOptions = {}) => apiFetch('/api/voice/generate', send({ board, ...(only && { only }), ...options })).then(r => json<VoiceJob>(r)),
+  generateSection: (board: string, scene: string, options: GenerateOptions = {}) => apiFetch('/api/voice/generate', send({ board, scene, ...options })).then(r => json<VoiceJob>(r)),
+  elevenVoices: () => apiFetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
+  elevenQuota: () => apiFetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
+  cancel: () => apiFetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 
 export const videoApi = {
-  start: (request: VideoRequest) => fetch('/api/video/start', send(request)).then(r => json<{ id: string; cues?: Cue[] }>(r)),
+  start: (request: VideoRequest) => apiFetch('/api/video/start', send(request)).then(r => json<{ id: string; cues?: Cue[] }>(r)),
   /** Append encoded H.264 (Annex B) to the session, in order. */
-  chunk: (id: string, bytes: Uint8Array<ArrayBuffer>) => fetch(`/api/video/${id}/chunk`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes }).then(r => json<{ bytes: number }>(r)),
-  finish: (id: string) => fetch(`/api/video/${id}/finish`, { method: 'POST' }).then(r => json<VideoFile>(r)),
-  cancel: (id: string) => fetch(`/api/video/${id}/cancel`, { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  list: (board: string) => fetch(`/api/video/files?board=${encodeURIComponent(board)}`).then(r => json<VideoFile[]>(r)),
+  chunk: (id: string, bytes: Uint8Array<ArrayBuffer>) => apiFetch(`/api/video/${id}/chunk`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes }).then(r => json<{ bytes: number }>(r)),
+  finish: (id: string) => apiFetch(`/api/video/${id}/finish`, { method: 'POST' }).then(r => json<VideoFile>(r)),
+  cancel: (id: string) => apiFetch(`/api/video/${id}/cancel`, { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  list: (board: string) => apiFetch(`/api/video/files?board=${encodeURIComponent(board)}`).then(r => json<VideoFile[]>(r)),
   /** Delete an exported video and its subtitles. */
-  remove: (name: string) => fetch(`/api/video/file/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ ok: boolean }>(r)),
+  remove: (name: string) => apiFetch(`/api/video/file/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ ok: boolean }>(r)),
 };

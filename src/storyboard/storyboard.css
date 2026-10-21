@@ -2980,6 +2980,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .boards-head h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); }
 .sb .boards-head .go { text-decoration: none; color: var(--ground); }
 .sb .boards-search { height: 36px; min-width: 0; width: min(320px, 100%); padding: 0 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--ground); color: var(--text); font: 14px var(--display); }
+.sb .boards-section .hint .link { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 .sb .boards-section { display: grid; gap: 14px; }
 .sb .boards-section h2 { margin: 0; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .sb .boards-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }

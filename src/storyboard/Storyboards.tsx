@@ -4,7 +4,7 @@
 import TitleEditor from './TitleEditor.tsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Ellipsis } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr, trn } from '../i18n/index.ts';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { boardApi, type StoryboardSummary } from './api.ts';
 import { show3d } from './features.ts';
@@ -21,13 +21,15 @@ import { upgradeStoryboard } from './upgrade.ts';
 const RECENT = 4;
 const boardUrl = (name: string) => `/storyboard.html?board=${encodeURIComponent(name)}`;
 
+// How long ago, in the interface language (not the system's): "5 min. ago", "5 мин. назад".
+const relative = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' });
 const ago = (at: number) => {
   const s = (Date.now() - at) / 1000;
   if (s < 60) return tr('just now');
-  if (s < 3600) return `${Math.round(s / 60)} ${tr('min ago')}`;
-  if (s < 86400) return `${Math.round(s / 3600)} ${tr('h ago')}`;
-  if (s < 86400 * 30) return `${Math.round(s / 86400)} ${tr('d ago')}`;
-  return new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  if (s < 3600) return relative.format(-Math.round(s / 60), 'minute');
+  if (s < 86400) return relative.format(-Math.round(s / 3600), 'hour');
+  if (s < 86400 * 30) return relative.format(-Math.round(s / 86400), 'day');
+  return new Date(at).toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric' });
 };
 const length = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 
@@ -86,9 +88,9 @@ function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSum
   const [renaming, setRenaming] = useState(false);
   const tab = opened ? lastTab(board.name) : undefined;
   const meta = [
-    `${board.scenes} ${board.scenes === 1 ? tr('scene') : tr('scenes')}`,
+    trn(board.scenes, '{n} scene', '{n} scenes'),
     board.duration ? length(board.duration) : '',
-    opened ? `${tr('opened')} ${ago(opened)}` : board.updated ? `${tr('edited')} ${ago(board.updated)}` : '',
+    opened ? tr('opened {when}', { when: ago(opened) }) : board.updated ? tr('edited {when}', { when: ago(board.updated) }) : '',
   ].filter(Boolean).join(' · ');
   return <li className="board-card">
     {(() => {
@@ -119,18 +121,9 @@ function BoardCard({ board, opened, onDelete, onRename }: { board: StoryboardSum
   </li>;
 }
 
-/** Deleting takes what was made for the storyboard with it, so the question says what that is. */
+/** Deleting takes what was made for the storyboard with it (tools/storyboard-delete.ts), so the question says what that is. */
 async function confirmDelete(doc: StoryboardDoc): Promise<boolean> {
-  const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
-  const blender = doc.scenes.filter(s => s.shot?.blender || s.shot?.runs?.some(r => r.target === 'blender')).length;
-  const made = [
-    blender && `the Blender projects and renders of ${plural(blender, 'shot')}`,
-    doc.lookTests?.length && plural(doc.lookTests.length, 'look test'),
-    doc.sequence?.runs?.length && 'the whole-video Blender sequence',
-    doc.voice && 'the voice-over audio',
-  ].filter(Boolean);
-  const also = made.length ? `This also deletes what was made for it: ${made.join(', ')}. Exported videos in renders/video stay.\n\n` : '';
-  return confirm(`Delete “${doc.title}”?\n\n${also}This cannot be undone.`);
+  return confirm(tr('Delete “{title}”?\n\nThis permanently deletes the storyboard and everything made for it on this computer: its drawings, voice-over, music and sound effects, asset pictures, source files, look tests, WebGL rerenders, Blender projects and renders, and its plan history. Exported videos in renders/video stay. You can’t undo this.', { title: doc.title }));
 }
 
 export default function StoryboardsPage() {
@@ -170,7 +163,7 @@ export default function StoryboardsPage() {
       // Match the server import path: old narration strings become stable parts before validation.
       const { doc: next, errors } = checkStoryboard(upgradeStoryboard(JSON.parse(await f.text())));
       if (!next) throw new Error(`Not a storyboard: ${errors.slice(0, 4).join(' ')}`);
-      if (boards?.some(b => b.name === next.id) && !confirm(`Replace “${next.title}” with this cut? The look and the shots of scenes that are still in it carry over.`)) return;
+      if (boards?.some(b => b.name === next.id) && !confirm(tr('Replace “{title}” with the imported file? The look and the shots of scenes that are still in it carry over.', { title: next.title }))) return;
       await boardApi.import(next);
       location.href = boardUrl(next.id);
     } catch (e) { setError((e as Error).message); }
@@ -191,7 +184,7 @@ export default function StoryboardsPage() {
       </div>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) importFile(f); e.target.value = ''; }} />
       {error && <p className="error" role="alert">{error}</p>}
-      {!boards ? <p className="hint">{tr('Loading…')}</p>
+      {!boards ? (error ? null : <p className="hint">{tr('Loading…')}</p>)
         : !boards.length ? <div className="empty">
           <h2>{tr('No storyboard yet')}</h2>
           <p>{show3d() ? tr('Write one from a description of the video, or import a storyboard JSON file: the plan for a video, scene by scene, with timing, narration, camera, visuals and motion. Each scene can then be built as a 3D shot.')
@@ -203,9 +196,9 @@ export default function StoryboardsPage() {
             <ul className="boards-grid recent">{recent.map(r => <BoardCard key={r.board.name} board={r.board} opened={r.at} onDelete={() => remove(r.board)} onRename={title => rename(r.board, title)} />)}</ul>
           </section>}
           <section className="boards-section" aria-labelledby="all-h">
-            <h2 id="all-h">{query ? `${tr('Found')} ${shown.length}` : `${tr('All storyboards')} · ${boards.length}`}</h2>
+            <h2 id="all-h">{query ? tr('Found {n}', { n: shown.length }) : `${tr('All storyboards')} · ${boards.length}`}</h2>
             {shown.length ? <ul className="boards-grid">{shown.map(b => <BoardCard key={b.name} board={b} onDelete={() => remove(b)} onRename={title => rename(b, title)} />)}</ul>
-              : <p className="hint">{tr('No storyboard matches.')}</p>}
+              : <p className="hint">{tr('No storyboard matches “{query}”.', { query: query.trim() })} <button type="button" className="link" onClick={() => setQuery('')}>{tr('Clear search')}</button></p>}
           </section>
         </>}
     </main>

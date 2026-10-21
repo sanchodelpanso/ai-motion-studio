@@ -148,7 +148,7 @@ export default function AnimaticPanel({ doc, index, run, onRefresh, onWatch, sco
         {scope === 'sequence' && <div className="actions">
           {!job && sketched && !!stale.length && <button className="quiet" disabled={!choice.ready} onClick={() => draw({ stale: true })}>{tr('Sketch the')} {stale.length} {stale.every(s => plans[s.id]) ? tr('changed') : stale.some(s => plans[s.id]) ? tr('missing or changed') : tr('missing')} {tr('scene')}{stale.length === 1 ? '' : 's'}</button>}
           {!job && !!crowded.size && <button className="quiet" disabled={!choice.ready} onClick={() => draw({ scenes: [...crowded.keys()] })} title={tr('Sketched again with what overlaps sent back to be fixed')}>{tr('Sketch the')} {crowded.size} {tr('scene')}{crowded.size === 1 ? '' : 's'} {tr('with overlaps again')}</button>}
-          {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>{tr('Restore previous sketch')}</button>}
+          {!job && a?.previous && <button className="quiet" onClick={restore} title={`Drawn ${when(a.previous.at)} by ${a.previous.model}`}>{tr('Put back the previous sketch')}</button>}
         </div>}
         <div className="actions">
           {scope === 'sequence' && job && <span className="hint" role="status">{progress} · {ENGINE_LABEL[job.engine]} {job.model} · {took((now - job.started) / 1000)}</span>}

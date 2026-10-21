@@ -4,6 +4,7 @@
 import type { SoundManifest } from '../sound/api.ts';
 import type { VoiceManifest } from '../voice/api.ts';
 import type { Finding, StoryboardDoc } from './types.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 
 export const MAX_GUEST_NAME = 60;
 export const MAX_INVITE_LABEL = 60;
@@ -45,7 +46,7 @@ export const commentsOf = (doc: Pick<StoryboardDoc, 'review'>): Finding[] => (do
 export const authorOf = (f: { by?: string }) => f.by ?? 'Creator';
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? serverError(res));
   return res.json() as Promise<T>;
 }
 const send = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -53,13 +54,13 @@ const q = (board?: string) => board ? `?board=${encodeURIComponent(board)}` : ''
 
 export const shareApi = {
   /** The owner's: the board's invites, the address links are made with, and the owner's key. */
-  status: (board: string) => fetch(`/api/share/invites${q(board)}`).then(r => json<ShareStatus>(r)),
-  create: (board: string, label: string) => fetch('/api/share/invites', send({ board, label })).then(r => json<InviteView>(r)),
-  revoke: (id: string) => fetch('/api/share/revoke', send({ id })).then(r => json<{ ok: boolean }>(r)),
-  setBase: (base: string) => fetch('/api/share/base', send({ base })).then(r => json<{ base?: string }>(r)),
+  status: (board: string) => apiFetch(`/api/share/invites${q(board)}`).then(r => json<ShareStatus>(r)),
+  create: (board: string, label: string) => apiFetch('/api/share/invites', send({ board, label })).then(r => json<InviteView>(r)),
+  revoke: (id: string) => apiFetch('/api/share/revoke', send({ id })).then(r => json<{ ok: boolean }>(r)),
+  setBase: (base: string) => apiFetch('/api/share/base', send({ base })).then(r => json<{ base?: string }>(r)),
   /** The review page's: who it is for, what it shows, and comments and replies (`board` only when the owner previews). */
-  me: (board?: string) => fetch(`/api/share/me${q(board)}`).then(r => json<ShareMe>(r)),
-  view: (board?: string) => fetch(`/api/share/view${q(board)}`).then(r => json<ShareView>(r)),
-  comment: (comment: ShareComment) => fetch('/api/share/comment', send(comment)).then(r => json<ShareView>(r)),
-  reply: (reply: ShareReply) => fetch('/api/share/reply', send(reply)).then(r => json<ShareView>(r)),
+  me: (board?: string) => apiFetch(`/api/share/me${q(board)}`).then(r => json<ShareMe>(r)),
+  view: (board?: string) => apiFetch(`/api/share/view${q(board)}`).then(r => json<ShareView>(r)),
+  comment: (comment: ShareComment) => apiFetch('/api/share/comment', send(comment)).then(r => json<ShareView>(r)),
+  reply: (reply: ShareReply) => apiFetch('/api/share/reply', send(reply)).then(r => json<ShareView>(r)),
 };

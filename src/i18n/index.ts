@@ -33,6 +33,18 @@ export function tr(en: string, vars?: Record<string, string | number>): string {
   return vars ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : text;
 }
 
+/**
+ * A count in a whole sentence, in the plural form the language takes: trn(n, '{n} scene', '{n} scenes'). English picks
+ * one or the other; a dictionary gives each form as its own entry, the English plural followed by #one, #few, #many
+ * or #other (Intl.PluralRules), and falls back to the English plural's own entry.
+ */
+export function trn(n: number, one: string, other: string, vars: Record<string, string | number> = {}): string {
+  const form = new Intl.PluralRules(lang).select(n), dict = DICTS[lang];
+  const text = dict?.[`${other}#${form}`] ?? dict?.[other] ?? (n === 1 ? one : other);
+  const all: Record<string, string | number> = { n, ...vars };
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => (k in all ? String(all[k]) : m));
+}
+
 export function setLang(next: Lang) {
   if (next === lang) return;
   try { localStorage.setItem(KEY, next); } catch { /* kept for this page only */ }

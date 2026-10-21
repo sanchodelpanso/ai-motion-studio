@@ -25,6 +25,7 @@ export type { PresentationAttachment, PresentationSlide };
 export type ShotEngine = import('../agents/engines.ts').EngineId;
 
 import type { StoryboardSummary } from '../../tools/storyboard-store.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 export type { StoryboardSummary };
 
 /** Fractions of a scene at which its blocking frames are drawn for the agent. */
@@ -143,64 +144,64 @@ export interface Activity {
 export interface ActivityStatus { running: Activity[]; finished: Activity[] }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? serverError(res));
   return res.json() as Promise<T>;
 }
 const send = (method: string, body: unknown) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 export const boardApi = {
-  list: () => fetch('/api/storyboards').then(r => json<StoryboardSummary[]>(r)),
+  list: () => apiFetch('/api/storyboards').then(r => json<StoryboardSummary[]>(r)),
   /** The still its card shows (board-preview.ts), or null. */
-  preview: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}/preview`).then(r => json<BoardPreview | null>(r)),
-  read: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`).then(r => json<StoryboardDoc>(r)),
+  preview: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/preview`).then(r => json<BoardPreview | null>(r)),
+  read: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`).then(r => json<StoryboardDoc>(r)),
   /** Replace a storyboard with a newer cut; the look and each surviving scene's shot carry over. */
-  import: (doc: StoryboardDoc) => fetch(`/api/storyboards/${encodeURIComponent(doc.id)}`, send('PUT', doc)).then(r => json<StoryboardDoc>(r)),
-  patch: (name: string, patch: StoryboardPatch) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, send('PATCH', patch)).then(r => json<StoryboardDoc>(r)),
+  import: (doc: StoryboardDoc) => apiFetch(`/api/storyboards/${encodeURIComponent(doc.id)}`, send('PUT', doc)).then(r => json<StoryboardDoc>(r)),
+  patch: (name: string, patch: StoryboardPatch) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, send('PATCH', patch)).then(r => json<StoryboardDoc>(r)),
   /** Delete a storyboard and everything made for it; says which files went. */
-  remove: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
+  remove: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
-  activity: (name: string) => fetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+  activity: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */
 /** Objects lifted out of a canvas look's scenes into the look library, and copied into a board look. */
 export const objectsApi = {
-  status: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
-  library: (board: string, libraryLook: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
+  status: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
+  library: (board: string, libraryLook: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
   /** Step one: a model names the objects the scenes draw and the code that draws each. */
-  analyze: (board: string, request: ObjectsRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/analyze`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  analyze: (board: string, request: ObjectsRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/analyze`, send('POST', request)).then(r => json<ObjectsJob>(r)),
   /** Step two: the approved candidates become library objects, and the scenes call them. */
-  extract: (board: string, request: ExtractRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  extract: (board: string, request: ExtractRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/extract`, send('POST', request)).then(r => json<ObjectsJob>(r)),
   /** The candidates of the last analysis of a look, null when there are none. */
-  review: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review?look=${encodeURIComponent(look)}`).then(r => json<{ review: ObjectReview | null }>(r)).then(r => r.review),
+  review: (board: string, look: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review?look=${encodeURIComponent(look)}`).then(r => json<{ review: ObjectReview | null }>(r)).then(r => r.review),
   /** The creator's review and the page's measure of the candidates; the review as it is now. */
-  patchReview: (board: string, look: string, candidates: CandidatePatch[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, candidates })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
+  patchReview: (board: string, look: string, candidates: CandidatePatch[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, candidates })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
   /** Delete things' helpers from the look's style (with what only they used). */
-  removeThings: (board: string, look: string, things: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-remove`, send('POST', { look, things })).then(r => json<StoryboardDoc>(r)),
+  removeThings: (board: string, look: string, things: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-remove`, send('POST', { look, things })).then(r => json<StoryboardDoc>(r)),
   /** Write things' helpers from their depictions: a run, followed through status. */
-  writeThings: (board: string, request: HelpersRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-write`, send('POST', request)).then(r => json<ObjectsJob>(r)),
+  writeThings: (board: string, request: HelpersRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/things-write`, send('POST', request)).then(r => json<ObjectsJob>(r)),
   /** Merge candidates into the first: pieces of one thing in its scene, the same object in others. */
-  mergeCandidates: (board: string, look: string, into: string, from: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, merge: { into, from } })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
-  clearReview: (board: string, look: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, clear: true })).then(r => json<unknown>(r)),
-  cancel: (board: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  mergeCandidates: (board: string, look: string, into: string, from: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, merge: { into, from } })).then(r => json<{ review: ObjectReview }>(r)).then(r => r.review),
+  clearReview: (board: string, look: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/review`, send('POST', { look, clear: true })).then(r => json<unknown>(r)),
+  cancel: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/cancel`, send('POST', {})).then(r => json<{ ok: boolean }>(r)),
   /** One object revised from a note: proposed, not kept. */
-  revise: (board: string, request: ReviseRequest) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/revise`, send('POST', request)).then(r => json<ObjectProposal>(r)),
-  keep: (board: string, look: string, p: Pick<ObjectProposal, 'name' | 'code' | 'note'>) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/keep`, send('POST', { look, ...p })).then(r => json<StoryboardDoc>(r)),
-  putBack: (board: string, look: string, name: string) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/put-back`, send('POST', { look, name })).then(r => json<StoryboardDoc>(r)),
-  sync: (board: string, look: string, names?: string[]) => fetch(`/api/storyboards/${encodeURIComponent(board)}/objects/sync`, send('POST', { look, ...(names && { names }) })).then(r => json<StoryboardDoc>(r)),
+  revise: (board: string, request: ReviseRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/revise`, send('POST', request)).then(r => json<ObjectProposal>(r)),
+  keep: (board: string, look: string, p: Pick<ObjectProposal, 'name' | 'code' | 'note'>) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/keep`, send('POST', { look, ...p })).then(r => json<StoryboardDoc>(r)),
+  putBack: (board: string, look: string, name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/put-back`, send('POST', { look, name })).then(r => json<StoryboardDoc>(r)),
+  sync: (board: string, look: string, names?: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/sync`, send('POST', { look, ...(names && { names }) })).then(r => json<StoryboardDoc>(r)),
 };
 
 export const tagExplorerApi = {
-  generate: (name: string, request: TagGenerateRequest) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/generate`, send('POST', request)).then(r => json<TagGeneration>(r)),
-  score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => fetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),
+  generate: (name: string, request: TagGenerateRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/tags/generate`, send('POST', request)).then(r => json<TagGeneration>(r)),
+  score: (name: string, request: TagScoreRequest, signal?: AbortSignal) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/tags/score`, { ...send('POST', request), signal }).then(r => json<TagScore>(r)),
 };
 
 export const shotApi = {
-  status: (since = 0) => fetch(`/api/shots/status?since=${since}`).then(r => json<ShotStatus>(r)),
-  build: (request: ShotRequest) => fetch('/api/shots/build', send('POST', request)).then(r => json<ShotJob>(r)),
+  status: (since = 0) => apiFetch(`/api/shots/status?since=${since}`).then(r => json<ShotStatus>(r)),
+  build: (request: ShotRequest) => apiFetch('/api/shots/build', send('POST', request)).then(r => json<ShotJob>(r)),
   /** Build or revise the whole video as one Blender sequence. Followed through `status`, like a shot run. */
-  buildSequence: (request: SequenceRequest) => fetch('/api/shots/sequence', send('POST', request)).then(r => json<ShotJob>(r)),
-  cancel: () => fetch('/api/shots/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  buildSequence: (request: SequenceRequest) => apiFetch('/api/shots/sequence', send('POST', request)).then(r => json<ShotJob>(r)),
+  cancel: () => apiFetch('/api/shots/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 
 /**
@@ -245,10 +246,10 @@ export interface LookTestRequest {
 
 export const lookApi = {
   /** Start a look test. Followed through shotApi.status, like a shot run: it takes the same one place. */
-  test: (request: LookTestRequest) => fetch('/api/looks/test', send('POST', request)).then(r => json<ShotJob>(r)),
+  test: (request: LookTestRequest) => apiFetch('/api/looks/test', send('POST', request)).then(r => json<ShotJob>(r)),
   /** Make a test's look the one every run reads: its words and parts, and its kit for every shot to load. */
-  apply: (board: string, test: string) => fetch('/api/looks/apply', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
-  remove: (board: string, test: string) => fetch('/api/looks/delete', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
+  apply: (board: string, test: string) => apiFetch('/api/looks/apply', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
+  remove: (board: string, test: string) => apiFetch('/api/looks/delete', send('POST', { board, test })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Writing art directions to try. */
@@ -293,10 +294,10 @@ export interface VariantsDone {
 export interface VariantsStatus { job: VariantsJob | null; last: VariantsDone | null }
 
 export const variantsApi = {
-  start: (request: VariantsJobRequest) => fetch('/api/looks/variants/start', send('POST', request)).then(r => json<VariantsJob>(r)),
-  status: () => fetch('/api/looks/variants/status').then(r => json<VariantsStatus>(r)),
-  cancel: () => fetch('/api/looks/variants/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  remove: (board: string, variant: string) => fetch('/api/looks/variants/delete', send('POST', { board, variant })).then(r => json<StoryboardDoc>(r)),
+  start: (request: VariantsJobRequest) => apiFetch('/api/looks/variants/start', send('POST', request)).then(r => json<VariantsJob>(r)),
+  status: () => apiFetch('/api/looks/variants/status').then(r => json<VariantsStatus>(r)),
+  cancel: () => apiFetch('/api/looks/variants/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  remove: (board: string, variant: string) => apiFetch('/api/looks/variants/delete', send('POST', { board, variant })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** A sequence run sees each scene's animatic at up to this many of its key moments. */
@@ -400,34 +401,34 @@ export interface TakeDone {
 export interface TakeStatus { job: TakeJob | null; last: TakeDone | null }
 
 export const blenderShotApi = {
-  status: (name: string) => fetch(`/api/blender-shots/${encodeURIComponent(name)}/status`).then(r => json<BlenderShotStatus>(r)),
+  status: (name: string) => apiFetch(`/api/blender-shots/${encodeURIComponent(name)}/status`).then(r => json<BlenderShotStatus>(r)),
   /** Open the shot in Blender's own window, creating its file first when there is none yet. */
-  open: (board: string, scene: string) => fetch('/api/blender-shots/open', send('POST', { board, scene })).then(r => json<{ file: string; already: boolean }>(r)),
-  render: (board: string, scene: string, quality: TakeQuality) => fetch('/api/blender-renders/start', send('POST', { board, scene, quality })).then(r => json<TakeJob>(r)),
-  renderStatus: () => fetch('/api/blender-renders/status').then(r => json<TakeStatus>(r)),
+  open: (board: string, scene: string) => apiFetch('/api/blender-shots/open', send('POST', { board, scene })).then(r => json<{ file: string; already: boolean }>(r)),
+  render: (board: string, scene: string, quality: TakeQuality) => apiFetch('/api/blender-renders/start', send('POST', { board, scene, quality })).then(r => json<TakeJob>(r)),
+  renderStatus: () => apiFetch('/api/blender-renders/status').then(r => json<TakeStatus>(r)),
   /** Keep the working file as a version (an open Blender saves first). */
-  saveVersion: (board: string, scene: string, label?: string) => fetch('/api/blender-shots/version', send('POST', { board, scene, label })).then(r => json<ShotVersion>(r)),
+  saveVersion: (board: string, scene: string, label?: string) => apiFetch('/api/blender-shots/version', send('POST', { board, scene, label })).then(r => json<ShotVersion>(r)),
   /** Make a version the working file again; what is there is kept as a version first. */
-  restore: (board: string, scene: string, version: string) => fetch('/api/blender-shots/restore', send('POST', { board, scene, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
-  deleteVersion: (board: string, scene: string, version: string) => fetch('/api/blender-shots/version-delete', send('POST', { board, scene, version })).then(r => json<{ ok: boolean }>(r)),
+  restore: (board: string, scene: string, version: string) => apiFetch('/api/blender-shots/restore', send('POST', { board, scene, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
+  deleteVersion: (board: string, scene: string, version: string) => apiFetch('/api/blender-shots/version-delete', send('POST', { board, scene, version })).then(r => json<{ ok: boolean }>(r)),
   /** Play this take in the storyboard (by its takeKey). */
-  pickTake: (board: string, scene: string, take: string) => fetch('/api/blender-shots/take', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
-  deleteTake: (board: string, scene: string, take: string) => fetch('/api/blender-shots/take-delete', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
-  cancelRender: () => fetch('/api/blender-renders/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  pickTake: (board: string, scene: string, take: string) => apiFetch('/api/blender-shots/take', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
+  deleteTake: (board: string, scene: string, take: string) => apiFetch('/api/blender-shots/take-delete', send('POST', { board, scene, take })).then(r => json<StoryboardDoc>(r)),
+  cancelRender: () => apiFetch('/api/blender-renders/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** The whole video as one Blender project, as the dev server sees it. Versions are the sequence's own. */
 export type SequenceStatus = BlenderShotStatus;
 
 export const sequenceApi = {
-  status: (board: string) => fetch(`/api/blender-sequences/${encodeURIComponent(board)}/status`).then(r => json<SequenceStatus>(r)),
+  status: (board: string) => apiFetch(`/api/blender-sequences/${encodeURIComponent(board)}/status`).then(r => json<SequenceStatus>(r)),
   /** Open the sequence in Blender's own window, creating its file first when there is none yet. */
-  open: (board: string) => fetch('/api/blender-sequences/open', send('POST', { board })).then(r => json<{ file: string; already: boolean }>(r)),
+  open: (board: string) => apiFetch('/api/blender-sequences/open', send('POST', { board })).then(r => json<{ file: string; already: boolean }>(r)),
   /** Render the sequence's shots (all of them when `scenes` is empty), each into a take of its scene. */
-  render: (board: string, quality: TakeQuality, scenes: string[]) => fetch('/api/blender-renders/sequence', send('POST', { board, quality, scenes })).then(r => json<TakeJob>(r)),
-  saveVersion: (board: string, label?: string) => fetch('/api/blender-sequences/version', send('POST', { board, label })).then(r => json<ShotVersion>(r)),
-  restore: (board: string, version: string) => fetch('/api/blender-sequences/restore', send('POST', { board, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
-  deleteVersion: (board: string, version: string) => fetch('/api/blender-sequences/version-delete', send('POST', { board, version })).then(r => json<{ ok: boolean }>(r)),
+  render: (board: string, quality: TakeQuality, scenes: string[]) => apiFetch('/api/blender-renders/sequence', send('POST', { board, quality, scenes })).then(r => json<TakeJob>(r)),
+  saveVersion: (board: string, label?: string) => apiFetch('/api/blender-sequences/version', send('POST', { board, label })).then(r => json<ShotVersion>(r)),
+  restore: (board: string, version: string) => apiFetch('/api/blender-sequences/restore', send('POST', { board, version })).then(r => json<{ version: ShotVersion; reloaded?: boolean }>(r)),
+  deleteVersion: (board: string, version: string) => apiFetch('/api/blender-sequences/version-delete', send('POST', { board, version })).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** Planning a new storyboard from a brief, in the API process. */
@@ -536,23 +537,23 @@ export interface BoardDone {
 export interface BoardStatus { job: BoardJob | null; last: BoardDone | null }
 
 export const newBoardApi = {
-  start: (request: BoardJobRequest) => fetch('/api/storyboards-new/start', send('POST', request)).then(r => json<BoardJob>(r)),
-  status: () => fetch('/api/storyboards-new/status').then(r => json<BoardStatus>(r)),
-  cancel: () => fetch('/api/storyboards-new/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  start: (request: BoardJobRequest) => apiFetch('/api/storyboards-new/start', send('POST', request)).then(r => json<BoardJob>(r)),
+  status: () => apiFetch('/api/storyboards-new/status').then(r => json<BoardStatus>(r)),
+  cancel: () => apiFetch('/api/storyboards-new/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** The audience profiles (library/learning/audiences), the default first. */
-  profiles: () => fetch('/api/storyboards-new/profiles').then(r => json<AudienceProfile[]>(r)),
+  profiles: () => apiFetch('/api/storyboards-new/profiles').then(r => json<AudienceProfile[]>(r)),
   /** Save an audience as a profile by its name; the same name again updates it. */
-  saveProfile: (profile: Omit<AudienceProfile, 'id'>) => fetch('/api/storyboards-new/profiles', send('POST', profile)).then(r => json<AudienceProfile>(r)),
+  saveProfile: (profile: Omit<AudienceProfile, 'id'>) => apiFetch('/api/storyboards-new/profiles', send('POST', profile)).then(r => json<AudienceProfile>(r)),
   /** The example briefs the form can start from (library/learning/briefs). */
-  briefs: () => fetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
+  briefs: () => apiFetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
   /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
-  suggest: (request: BriefSuggestRequest) => fetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
+  suggest: (request: BriefSuggestRequest) => apiFetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
   /** Three or four ways to open the video, each a different kind, from the brief as it stands. */
-  hooks: (request: HookSuggestRequest) => fetch('/api/storyboards-new/hooks', send('POST', request)).then(r => json<HookSuggestion>(r)),
+  hooks: (request: HookSuggestRequest) => apiFetch('/api/storyboards-new/hooks', send('POST', request)).then(r => json<HookSuggestion>(r)),
   /** Parse a PowerPoint (.pptx) file sent either as raw binary file stream or base64 into a structured presentation attachment. */
   parsePresentation: (payload: { filename: string; file?: File | Blob; data?: string }) => {
     if (payload.file) {
-      return fetch(`/api/storyboards-new/presentation?filename=${encodeURIComponent(payload.filename)}`, {
+      return apiFetch(`/api/storyboards-new/presentation?filename=${encodeURIComponent(payload.filename)}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/octet-stream',
@@ -561,7 +562,7 @@ export const newBoardApi = {
         body: payload.file,
       }).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r));
     }
-    return fetch('/api/storyboards-new/presentation', send('POST', { filename: payload.filename, data: payload.data })).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r));
+    return apiFetch('/api/storyboards-new/presentation', send('POST', { filename: payload.filename, data: payload.data })).then(r => json<{ ok: boolean; presentation: PresentationAttachment }>(r));
   },
 };
 
@@ -583,42 +584,42 @@ const board = (name: string, what: string) => `/api/storyboards/${encodeURICompo
 export const planApi = {
   /** Change one scene, made on revision `revision`; refused (409) when the plan has moved on since. */
   edit: (name: string, request: { revision: number; scene: string; edit: SceneEdit; author?: 'creator' | 'rewrite'; note?: string; rewrite?: RewriteOrigin }) =>
-    fetch(board(name, 'edit'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; warnings: string[] }>(r)),
+    apiFetch(board(name, 'edit'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; warnings: string[] }>(r)),
   /** A scene rewritten from a note by the engine that planned it; nothing is saved until it is kept as an edit. */
-  rewrite: (name: string, scene: string, note: string) => fetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
-  revisions: (name: string) => fetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
-  findings: (name: string, change: FindingRequest) => fetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
+  rewrite: (name: string, scene: string, note: string) => apiFetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
+  revisions: (name: string) => apiFetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
+  findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
-  preparation: (name: string) => fetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
-  prepare: (name: string) => fetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
-  keepPreparation: (name: string, revision: number, proposal: string) => fetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
-  discardPreparation: (name: string, proposal: string) => fetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
+  preparation: (name: string) => apiFetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
+  prepare: (name: string) => apiFetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
+  keepPreparation: (name: string, revision: number, proposal: string) => apiFetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
+  discardPreparation: (name: string, proposal: string) => apiFetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
   /** The specialists' reviews, newest first, which are running, and the plans regenerated from review notes. */
-  specialists: (name: string) => fetch(board(name, 'specialists')).then(r => json<ReviewStatus>(r)),
-  runSpecialists: (name: string, run: SpecialistRun) => fetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
-  keepSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
-  discardSpecialist: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
+  specialists: (name: string) => apiFetch(board(name, 'specialists')).then(r => json<ReviewStatus>(r)),
+  runSpecialists: (name: string, run: SpecialistRun) => apiFetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
+  keepSpecialist: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
+  discardSpecialist: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
   /** Try an opening or closing rewrite as a version of its scene, to play in the whole video before keeping one. */
-  proposalAsVersion: (name: string, review: string, proposal: string) => fetch(board(name, 'specialists/version'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
+  proposalAsVersion: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/version'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
   /** Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. */
-  decideNote: (name: string, review: string, note: string, decision: 'accept' | 'reject' | 'reopen') => fetch(board(name, 'specialists/note'), send('POST', { review, note, decision })).then(r => json<{ ok: boolean }>(r)),
+  decideNote: (name: string, review: string, note: string, decision: 'accept' | 'reject' | 'reopen') => apiFetch(board(name, 'specialists/note'), send('POST', { review, note, decision })).then(r => json<{ ok: boolean }>(r)),
   /** The educator's word on each misconception of the brief, recorded as review findings. */
-  recordMisconceptions: (name: string, review: string) => fetch(board(name, 'specialists/misconceptions'), send('POST', { review })).then(r => json<StoryboardDoc>(r)),
-  regenerate: (name: string, request: RegenerateRequest) => fetch(board(name, 'regenerate'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
-  keepRegeneration: (name: string, proposal: string, revision: number) => fetch(board(name, 'regenerate/keep'), send('POST', { proposal, revision })).then(r => json<StoryboardDoc>(r)),
-  discardRegeneration: (name: string, proposal: string) => fetch(board(name, 'regenerate/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
+  recordMisconceptions: (name: string, review: string) => apiFetch(board(name, 'specialists/misconceptions'), send('POST', { review })).then(r => json<StoryboardDoc>(r)),
+  regenerate: (name: string, request: RegenerateRequest) => apiFetch(board(name, 'regenerate'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
+  keepRegeneration: (name: string, proposal: string, revision: number) => apiFetch(board(name, 'regenerate/keep'), send('POST', { proposal, revision })).then(r => json<StoryboardDoc>(r)),
+  discardRegeneration: (name: string, proposal: string) => apiFetch(board(name, 'regenerate/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
   /** Whether versions of a stretch are being written, how the last run ended, and what it added. */
-  versions: (name: string) => fetch(board(name, 'versions')).then(r => json<VersionsStatus>(r)),
+  versions: (name: string) => apiFetch(board(name, 'versions')).then(r => json<VersionsStatus>(r)),
   /** Write one version of a stretch per direction (202): they wait beside it until one is played. */
-  writeVersions: (name: string, run: VersionsRun) => fetch(board(name, 'versions/write'), send('POST', run)).then(r => json<{ started: true; title: string }>(r)),
+  writeVersions: (name: string, run: VersionsRun) => apiFetch(board(name, 'versions/write'), send('POST', run)).then(r => json<{ started: true; title: string }>(r)),
   /** Play a version in its place in the whole video: one revision of the plan, refused once the plan has moved on. */
-  playVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/play'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  playVersion: (name: string, o: VersionChoice) => apiFetch(board(name, 'versions/play'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
   /** Keep a version: it plays, and the others are dropped. */
-  keepVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/keep'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
-  dropVersion: (name: string, o: VersionChoice) => fetch(board(name, 'versions/drop'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
-  renameVersion: (name: string, o: VersionChoice & { label: string }) => fetch(board(name, 'versions/rename'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  keepVersion: (name: string, o: VersionChoice) => apiFetch(board(name, 'versions/keep'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  dropVersion: (name: string, o: VersionChoice) => apiFetch(board(name, 'versions/drop'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  renameVersion: (name: string, o: VersionChoice & { label: string }) => apiFetch(board(name, 'versions/rename'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
   /** Remove a set of versions: the one playing stays as it is. */
-  removeVersions: (name: string, o: { set: string; revision: number }) => fetch(board(name, 'versions/remove'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
+  removeVersions: (name: string, o: { set: string; revision: number }) => apiFetch(board(name, 'versions/remove'), send('POST', o)).then(r => json<StoryboardDoc>(r)),
 };
 
 /** A version of a set, on the plan revision the page shows. */
@@ -626,75 +627,75 @@ export interface VersionChoice { set: string; version: string; revision: number 
 
 /** The video in a look, in 2D: tries, more scenes, connecting them, and the look it is produced in. */
 export const look2dApi = {
-  start: (name: string, request: Look2DRequest) => fetch(board(name, 'look2d'), send('POST', request)).then(r => json<Look2DJob>(r)),
-  status: (name: string) => fetch(board(name, 'look2d/status')).then(r => json<Look2DStatus>(r)),
+  start: (name: string, request: Look2DRequest) => apiFetch(board(name, 'look2d'), send('POST', request)).then(r => json<Look2DJob>(r)),
+  status: (name: string) => apiFetch(board(name, 'look2d/status')).then(r => json<Look2DStatus>(r)),
   /** Stop one run by its id, or every run on the storyboard. */
-  cancel: (name: string, id?: string) => fetch(board(name, 'look2d/cancel'), send('POST', id ? { id } : {})).then(r => json<{ ok: boolean }>(r)),
+  cancel: (name: string, id?: string) => apiFetch(board(name, 'look2d/cancel'), send('POST', id ? { id } : {})).then(r => json<{ ok: boolean }>(r)),
   /** Pause the run: the calls in hand finish and are saved, nothing new starts. It can be continued. */
-  pause: (name: string) => fetch(board(name, 'look2d/pause'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  pause: (name: string) => apiFetch(board(name, 'look2d/pause'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Carry on the run that was paused, stopped or cut off, from what it saved; with another engine if one is given. */
-  resume: (name: string, engine?: { engine: ShotEngine; model: string; effort?: string }) => fetch(board(name, 'look2d/resume'), send('POST', engine ?? {})).then(r => json<Look2DJob>(r)),
+  resume: (name: string, engine?: { engine: ShotEngine; model: string; effort?: string }) => apiFetch(board(name, 'look2d/resume'), send('POST', engine ?? {})).then(r => json<Look2DJob>(r)),
   /** Forget the run that was paused: what it drew is kept. */
-  discard: (name: string) => fetch(board(name, 'look2d/discard'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  discard: (name: string) => apiFetch(board(name, 'look2d/discard'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Produce the video in this look from now on; null for none. */
   /** Draw, play and export a scene in another of the board's 2D looks; null puts it back in the video's look. */
-  sceneLook: (name: string, scene: string, look: string | null) => fetch(board(name, 'look2d/scene-look'), send('POST', { scene, look })).then(r => json<StoryboardDoc>(r)),
+  sceneLook: (name: string, scene: string, look: string | null) => apiFetch(board(name, 'look2d/scene-look'), send('POST', { scene, look })).then(r => json<StoryboardDoc>(r)),
   /** Combine the board's 2D looks by role into a new one: no model call; the things look's scenes run on it as they are. */
-  compose: (name: string, roles: Record<'ground' | 'things' | 'type' | 'motion', string>) => fetch(board(name, 'look2d/compose'), send('POST', { roles })).then(r => json<{ doc: StoryboardDoc; look: string; carried: number; failed: { scene: string; error: string }[] }>(r)),
-  use: (name: string, look: string | null) => fetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
-  remove: (name: string, look: string) => fetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
+  compose: (name: string, roles: Record<'ground' | 'things' | 'type' | 'motion', string>) => apiFetch(board(name, 'look2d/compose'), send('POST', { roles })).then(r => json<{ doc: StoryboardDoc; look: string; carried: number; failed: { scene: string; error: string }[] }>(r)),
+  use: (name: string, look: string | null) => apiFetch(board(name, 'look2d/use'), send('POST', look ? { look } : {})).then(r => json<StoryboardDoc>(r)),
+  remove: (name: string, look: string) => apiFetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
-  restore: (name: string, look: string, scene: string, index = 0) => fetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
+  restore: (name: string, look: string, scene: string, index = 0) => apiFetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of the look's earlier styles (0: the one before the last thing drawn anew in it). */
-  restoreStyle: (name: string, look: string, index = 0) => fetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
+  restoreStyle: (name: string, look: string, index = 0) => apiFetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
   /** Clear scenes from the look, to be drawn from scratch: their drawings are set aside, to put back. */
-  fromStills: (name: string, look: string, on: boolean) => fetch(board(name, 'look2d/from-stills'), send('POST', { look, on })).then(r => json<StoryboardDoc>(r)),
-  clear: (name: string, look: string, scenes: string[]) => fetch(board(name, 'look2d/clear'), send('POST', { look, scenes })).then(r => json<StoryboardDoc>(r)),
-  putBackCleared: (name: string, look: string, scene: string) => fetch(board(name, 'look2d/put-back-cleared'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
+  fromStills: (name: string, look: string, on: boolean) => apiFetch(board(name, 'look2d/from-stills'), send('POST', { look, on })).then(r => json<StoryboardDoc>(r)),
+  clear: (name: string, look: string, scenes: string[]) => apiFetch(board(name, 'look2d/clear'), send('POST', { look, scenes })).then(r => json<StoryboardDoc>(r)),
+  putBackCleared: (name: string, look: string, scene: string) => apiFetch(board(name, 'look2d/put-back-cleared'), send('POST', { look, scene })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Thumbnails drawn from a prompt in one of the video's 2D looks. */
 /** The video's assets: proposed from the script, accepted by the creator, found by a model, finished as SVG or cut-out PNG. */
 export const assetsApi = {
-  propose: (name: string, request: AssetProposeRequest) => fetch(board(name, 'assets/propose'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; added: number; cost?: number }>(r)),
-  change: (name: string, change: AssetChange) => fetch(board(name, 'assets/change'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
-  find: (name: string, request: AssetFindRequest) => fetch(board(name, 'assets/find'), send('POST', request)).then(r => json<AssetJob>(r)),
-  vector: (name: string, request: AssetVectorRequest) => fetch(board(name, 'assets/vector'), send('POST', request)).then(r => json<AssetJob>(r)),
-  status: (name: string) => fetch(board(name, 'assets/status')).then(r => json<AssetStatus>(r)),
-  cancel: (name: string) => fetch(board(name, 'assets/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  pick: (name: string, asset: string, candidate: string) => fetch(board(name, 'assets/pick'), send('POST', { asset, candidate })).then(r => json<StoryboardDoc>(r)),
-  use: (name: string, asset: string, src: string) => fetch(board(name, 'assets/use'), send('POST', { asset, src })).then(r => json<StoryboardDoc>(r)),
+  propose: (name: string, request: AssetProposeRequest) => apiFetch(board(name, 'assets/propose'), send('POST', request)).then(r => json<{ doc: StoryboardDoc; added: number; cost?: number }>(r)),
+  change: (name: string, change: AssetChange) => apiFetch(board(name, 'assets/change'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
+  find: (name: string, request: AssetFindRequest) => apiFetch(board(name, 'assets/find'), send('POST', request)).then(r => json<AssetJob>(r)),
+  vector: (name: string, request: AssetVectorRequest) => apiFetch(board(name, 'assets/vector'), send('POST', request)).then(r => json<AssetJob>(r)),
+  status: (name: string) => apiFetch(board(name, 'assets/status')).then(r => json<AssetStatus>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'assets/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  pick: (name: string, asset: string, candidate: string) => apiFetch(board(name, 'assets/pick'), send('POST', { asset, candidate })).then(r => json<StoryboardDoc>(r)),
+  use: (name: string, asset: string, src: string) => apiFetch(board(name, 'assets/use'), send('POST', { asset, src })).then(r => json<StoryboardDoc>(r)),
   /** A picture of the creator's (`upload`), or the one in use cut out of its background on this page (`transparent`). */
   upload: (name: string, asset: string, picture: Blob, how: 'upload' | 'transparent') =>
-    fetch(board(name, `assets/file?asset=${encodeURIComponent(asset)}&how=${how}`), { method: 'POST', headers: { 'Content-Type': picture.type || 'application/octet-stream' }, body: picture }).then(r => json<StoryboardDoc>(r)),
+    apiFetch(board(name, `assets/file?asset=${encodeURIComponent(asset)}&how=${how}`), { method: 'POST', headers: { 'Content-Type': picture.type || 'application/octet-stream' }, body: picture }).then(r => json<StoryboardDoc>(r)),
 };
 
 export const thumbnailApi = {
-  start: (name: string, request: ThumbnailRequest) => fetch(board(name, 'thumbnails'), send('POST', request)).then(r => json<ThumbnailJob>(r)),
-  status: (name: string) => fetch(board(name, 'thumbnails/status')).then(r => json<ThumbnailStatus>(r)),
-  cancel: (name: string) => fetch(board(name, 'thumbnails/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  remove: (name: string, id: string) => fetch(board(name, 'thumbnails/delete'), send('POST', { id })).then(r => json<StoryboardDoc>(r)),
+  start: (name: string, request: ThumbnailRequest) => apiFetch(board(name, 'thumbnails'), send('POST', request)).then(r => json<ThumbnailJob>(r)),
+  status: (name: string) => apiFetch(board(name, 'thumbnails/status')).then(r => json<ThumbnailStatus>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'thumbnails/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  remove: (name: string, id: string) => apiFetch(board(name, 'thumbnails/delete'), send('POST', { id })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The sketch mock: planned by a cheap model and compiled (src/storyboard/mock-plan.ts). */
 export const mockApi = {
-  start: (name: string, request: MockRequest = {}) => fetch(board(name, 'sketch'), send('POST', request)).then(r => json<MockJob>(r)),
-  status: (name: string) => fetch(board(name, 'sketch/status')).then(r => json<MockStatus>(r)),
-  cancel: (name: string) => fetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  start: (name: string, request: MockRequest = {}) => apiFetch(board(name, 'sketch'), send('POST', request)).then(r => json<MockJob>(r)),
+  status: (name: string) => apiFetch(board(name, 'sketch/status')).then(r => json<MockStatus>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   /** Save a scene's mock plan fixed by hand: checked and compiled, or refused with what is wrong. */
-  savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => fetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
+  savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => apiFetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The sketch as stills, placed by the chat: a beat's variation picked, and the versions kept to go back to. */
 export const stillsApi = {
   /** Pick which variation of a beat the scene shows. */
-  pick: (name: string, scene: string, k: number, file: string) => fetch(board(name, 'stills/pick'), send('POST', { scene, k, file })).then(r => json<StoryboardDoc>(r)),
+  pick: (name: string, scene: string, k: number, file: string) => apiFetch(board(name, 'stills/pick'), send('POST', { scene, k, file })).then(r => json<StoryboardDoc>(r)),
   url: (name: string, file: string) => `/api/storyboards/${encodeURIComponent(name)}/stills/file/${encodeURIComponent(file)}`,
   /** Versions: the stills shown now saved to go back to, one shown again, renamed or deleted. */
-  saveVersion: (name: string, title?: string) => fetch(board(name, 'stills/versions/save'), send('POST', { ...(title && { name: title }) })).then(r => json<{ doc: StoryboardDoc }>(r)),
-  useVersion: (name: string, version: string) => fetch(board(name, 'stills/versions/use'), send('POST', { version })).then(r => json<{ doc: StoryboardDoc; kept?: { name: string } }>(r)),
-  renameVersion: (name: string, version: string, title: string) => fetch(board(name, 'stills/versions/rename'), send('POST', { version, name: title })).then(r => json<StoryboardDoc>(r)),
-  removeVersion: (name: string, version: string) => fetch(board(name, 'stills/versions/remove'), send('POST', { version })).then(r => json<StoryboardDoc>(r)),
+  saveVersion: (name: string, title?: string) => apiFetch(board(name, 'stills/versions/save'), send('POST', { ...(title && { name: title }) })).then(r => json<{ doc: StoryboardDoc }>(r)),
+  useVersion: (name: string, version: string) => apiFetch(board(name, 'stills/versions/use'), send('POST', { version })).then(r => json<{ doc: StoryboardDoc; kept?: { name: string } }>(r)),
+  renameVersion: (name: string, version: string, title: string) => apiFetch(board(name, 'stills/versions/rename'), send('POST', { version, name: title })).then(r => json<StoryboardDoc>(r)),
+  removeVersion: (name: string, version: string) => apiFetch(board(name, 'stills/versions/remove'), send('POST', { version })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** Drawing a storyboard's 2D animatic in the dev server: the style and every scene, or some scenes again. */
@@ -985,32 +986,32 @@ export interface MockDone {
 export interface MockStatus { job: MockJob | null; last: MockDone | null }
 
 export const animaticApi = {
-  start: (request: AnimaticRequest) => fetch('/api/animatics/start', send('POST', request)).then(r => json<AnimaticJob>(r)),
-  status: (board: string) => fetch(`/api/animatics/${encodeURIComponent(board)}/status`).then(r => json<AnimaticStatus>(r)),
-  cancel: (board: string) => fetch('/api/animatics/cancel', send('POST', { board })).then(r => json<{ ok: boolean }>(r)),
+  start: (request: AnimaticRequest) => apiFetch('/api/animatics/start', send('POST', request)).then(r => json<AnimaticJob>(r)),
+  status: (board: string) => apiFetch(`/api/animatics/${encodeURIComponent(board)}/status`).then(r => json<AnimaticStatus>(r)),
+  cancel: (board: string) => apiFetch('/api/animatics/cancel', send('POST', { board })).then(r => json<{ ok: boolean }>(r)),
   /** Swap in the animatic as it was before the last run; this one becomes the one to go back to. */
-  restore: (board: string) => fetch('/api/animatics/restore', send('POST', { board })).then(r => json<StoryboardDoc>(r)),
+  restore: (board: string) => apiFetch('/api/animatics/restore', send('POST', { board })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The specialists' review of rendered 2D scenes (how they look, how clearly they explain), on any engine, saved separately from the drawings. */
 export const visualReviewApi = {
-  status: (name: string) => fetch(board(name, 'visual-review')).then(r => json<VisualReviewStatus>(r)),
-  start: (name: string, request: VisualReviewRun) => fetch(board(name, 'visual-review'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
-  cancel: (name: string) => fetch(board(name, 'visual-review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  status: (name: string) => apiFetch(board(name, 'visual-review')).then(r => json<VisualReviewStatus>(r)),
+  start: (name: string, request: VisualReviewRun) => apiFetch(board(name, 'visual-review'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'visual-review/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** Exploring a thing's depiction or a scene's staging in a 2D look: ideas drawn side by side, one picked (src/storyboard/explore.ts). */
 export const exploreApi = {
-  status: (name: string) => fetch(board(name, 'explore')).then(r => json<import('./explore.ts').ExploreStatus>(r)),
-  start: (name: string, request: import('./explore.ts').ExploreRequest) => fetch(board(name, 'explore'), send('POST', request)).then(r => json<import('./explore.ts').ExploreJob>(r)),
-  pick: (name: string, exploration: string, option: string) => fetch(board(name, 'explore/pick'), send('POST', { exploration, option })).then(r => json<{ doc: StoryboardDoc; redraw: string[] }>(r)),
-  cancel: (name: string) => fetch(board(name, 'explore/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  status: (name: string) => apiFetch(board(name, 'explore')).then(r => json<import('./explore.ts').ExploreStatus>(r)),
+  start: (name: string, request: import('./explore.ts').ExploreRequest) => apiFetch(board(name, 'explore'), send('POST', request)).then(r => json<import('./explore.ts').ExploreJob>(r)),
+  pick: (name: string, exploration: string, option: string) => apiFetch(board(name, 'explore/pick'), send('POST', { exploration, option })).then(r => json<{ doc: StoryboardDoc; redraw: string[] }>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'explore/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** A chapter drawn freestyle from a brief and a look, for exploring ideas (src/storyboard/chapter-draft.ts). */
 export const chapterDraftApi = {
-  status: (name: string) => fetch(board(name, 'chapter-drafts')).then(r => json<import('./chapter-draft.ts').ChapterDraftStatus>(r)),
-  start: (name: string, request: import('./chapter-draft.ts').ChapterDraftRequest) => fetch(board(name, 'chapter-drafts'), send('POST', request)).then(r => json<import('./chapter-draft.ts').ChapterDraftJob>(r)),
-  cancel: (name: string) => fetch(board(name, 'chapter-drafts/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
-  remove: (name: string, draft: string) => fetch(board(name, 'chapter-drafts/delete'), send('POST', { draft })).then(r => json<{ ok: boolean }>(r)),
+  status: (name: string) => apiFetch(board(name, 'chapter-drafts')).then(r => json<import('./chapter-draft.ts').ChapterDraftStatus>(r)),
+  start: (name: string, request: import('./chapter-draft.ts').ChapterDraftRequest) => apiFetch(board(name, 'chapter-drafts'), send('POST', request)).then(r => json<import('./chapter-draft.ts').ChapterDraftJob>(r)),
+  cancel: (name: string) => apiFetch(board(name, 'chapter-drafts/cancel'), send('POST', {})).then(r => json<{ ok: boolean }>(r)),
+  remove: (name: string, draft: string) => apiFetch(board(name, 'chapter-drafts/delete'), send('POST', { draft })).then(r => json<{ ok: boolean }>(r)),
 };

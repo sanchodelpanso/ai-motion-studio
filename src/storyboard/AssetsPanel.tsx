@@ -88,7 +88,7 @@ const usable = (a: StoryAsset) => a.status === 'accepted' && !!a.file;
 const raster = (a: StoryAsset) => !!a.file && a.file.mime !== 'image/svg+xml';
 const vectorable = (a: StoryAsset) => raster(a) && (a.kind === 'logo' || a.kind === 'icon' || a.format === 'svg');
 const picCall = (a: StoryAsset) => `pic(c, '${a.id}', x, y, w, h)`;
-const confirmRemove = (a: StoryAsset) => confirm(tr('Remove “{name}”{files}? This cannot be undone.', { name: a.name, files: a.file ? tr(' and its pictures') : '' }));
+const confirmRemove = (a: StoryAsset) => confirm(tr('Delete “{name}”{files}? You can’t undo this.', { name: a.name, files: a.file ? tr(' and its pictures') : '' }));
 
 /** One icon of a tile, its words as its tooltip. */
 function IconButton({ icon: Icon, label, onClick, disabled, tone }: { icon: LucideIcon; label: string; onClick(): void; disabled?: boolean; tone?: 'go' | 'danger' }) {
@@ -132,7 +132,7 @@ function AssetTile({ doc, asset: a, choice, working, jobRunning, busy, run, onFi
       {a.status === 'rejected' && <IconButton icon={Undo2} label={tr('Accept instead')} disabled={locked} onClick={() => change({ status: 'accepted' })} />}
       <IconButton icon={MessageSquare} label={`${tr('Ask in chat')}: ${assetRef(undefined, a.id)}`} onClick={() => chatInsert(assetRef(undefined, a.id))} />
       {usable(a) && <IconButton icon={copied ? Check : Code} label={copied ? tr('Copied') : `${tr('Copy')} ${picCall(a)}`} onClick={() => void copy()} />}
-      <IconButton icon={Trash2} label={tr('Remove')} tone="danger" disabled={locked} onClick={() => { if (confirmRemove(a)) run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); }} />
+      <IconButton icon={Trash2} label={tr('Delete asset')} tone="danger" disabled={locked} onClick={() => { if (confirmRemove(a)) run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); }} />
     </div>
   </article>;
 }
@@ -227,7 +227,7 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
             </>}
             {a.status === 'rejected' && <button type="button" className="quiet" disabled={locked} onClick={() => change({ status: 'accepted' })}>{tr('Accept instead')}</button>}
             <button type="button" className="quiet" disabled={locked} onClick={() => setEditing(true)}>{tr('Edit')}</button>
-            <button type="button" className="quiet danger" disabled={locked} onClick={() => { if (confirmRemove(a)) { onClose(); run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); } }}>{tr('Remove')}</button>
+            <button type="button" className="quiet danger" disabled={locked} onClick={() => { if (confirmRemove(a)) { onClose(); run(`remove:${a.id}`, () => assetsApi.change(doc.id, { remove: [a.id] })); } }}>{tr('Delete asset')}</button>
           </div>}
 
           {a.status === 'accepted' && !!others.length && !cut && <details className="asset-candidates" open={!a.file}>

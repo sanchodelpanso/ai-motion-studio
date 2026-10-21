@@ -57,7 +57,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
         <div className="actions">
           <button className="go" disabled={!selected?.ready || !!busy || !musicPrompt.trim()} onClick={() => work('music', () => soundApi.music(doc.id, musicPrompt.trim(), doc.duration, provider))}>{busy === 'music' ? tr('Generating music…') : manifest?.music ? tr('Generate another track') : tr('Generate music')}</button>
           <label className={`quiet file-button${busy ? ' disabled' : ''}`}>{tr('Upload audio…')}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={!!busy} onChange={e => { const file = e.target.files?.[0]; if (file) work('music-upload', () => soundApi.upload(doc.id, 'music', file, { prompt: musicPrompt.trim() })); e.target.value = ''; }} /></label>
-          {manifest?.music && <button className="quiet" disabled={!!busy} onClick={() => work('music-remove', () => soundApi.remove(doc.id, 'music'))}>{tr('Remove')}</button>}
+          {manifest?.music && <button type="button" className="quiet" disabled={!!busy} onClick={() => { if (confirm(tr('Delete this track? Its audio file is deleted from this computer. You can’t undo this.'))) work('music-remove', () => soundApi.remove(doc.id, 'music')); }}>{tr('Delete track')}</button>}
         </div>
         {busy === 'music' && <p className="hint" role="status">{provider === 'local'
           ? tr('Stable Audio is working locally. The first run may spend several minutes downloading and loading the model; you can follow it in the running-status menu above.')
@@ -71,7 +71,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
             <span className="actions">
               {t.file === manifest!.music?.file ? <span className="badge ready">{tr('Whole video')}</span>
                 : <button className="quiet" disabled={!!busy} onClick={() => work('use', () => soundApi.use(doc.id, t.file))}>{tr('Use for the whole video')}</button>}
-              <button className="quiet" disabled={!!busy} onClick={() => work(`remove-${t.file}`, () => soundApi.remove(doc.id, 'music', t.file))}>{tr('Remove')}</button>
+              <button type="button" className="quiet" disabled={!!busy} onClick={() => { if (confirm(tr('Delete this track? Its audio file is deleted from this computer. You can’t undo this.'))) work(`remove-${t.file}`, () => soundApi.remove(doc.id, 'music', t.file)); }}>{tr('Delete track')}</button>
             </span>
           </li>)}</ul>
         </div>}
@@ -90,7 +90,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
               <div className="sound-cue-actions">
                 <button className="quiet" disabled={!selected?.ready || !!busy || !prompt.trim()} onClick={() => work(id, () => soundApi.effect(doc.id, scene.id, cueIndex, prompt.trim(), provider))}>{busy === id ? tr('Generating…') : current ? tr('Generate again') : tr('Generate')}</button>
                 <label className={`quiet file-button${busy ? ' disabled' : ''}`}>{tr('Upload')}<input type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" disabled={!!busy} onChange={e => { const file = e.target.files?.[0]; if (file) work(`${id}-upload`, () => soundApi.upload(doc.id, 'effect', file, { scene: scene.id, cue: cueIndex, prompt: prompt.trim() })); e.target.value = ''; }} /></label>
-                {made && <button className="quiet" disabled={!!busy} onClick={() => work(`${id}-remove`, () => soundApi.remove(doc.id, 'effect', id))}>{tr('Remove')}</button>}
+                {made && <button type="button" className="quiet" disabled={!!busy} onClick={() => { if (confirm(tr('Delete the effect “{cue}”? Its audio file is deleted from this computer. You can’t undo this.', { cue: cue[1] }))) work(`${id}-remove`, () => soundApi.remove(doc.id, 'effect', id)); }}>{tr('Delete effect')}</button>}
               </div>
               {current && <audio controls preload="none" src={soundUrl(doc.id, made.file, made.built)} />}
               {!current && made && <span className="hint warn-text">{tr('The cue changed; generate or upload this effect again.')}</span>}

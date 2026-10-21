@@ -226,7 +226,7 @@ export default function LookTestPanel({ doc, artDirection, playhead, onPatch, on
   const spec = doc.look?.spec, kit = doc.look?.kit;
   const lookRefCount = (doc.look?.refs ?? []).length + pics.length;
   const removeVariant = async (v: LookVariant) => {
-    if (!confirm(`Forget the art direction “${v.name}”?\n\nIts tests stay.`)) return;
+    if (!confirm(`Delete the art direction “${v.name}”?\n\nIts tests stay.`)) return;
     try { await variantsApi.remove(doc.id, v.id); onRefresh(); } catch (e) { setError((e as Error).message); }
   };
 

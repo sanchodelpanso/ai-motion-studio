@@ -3,6 +3,7 @@
 // Two stages, with the creator between them: invent (the model of what happens, and three machines to choose from)
 // and build (the one picked, checked by the audit and by eye until it passes).
 import type { Machine, MachineVersion } from './types.ts';
+import { serverError } from '../api-fetch.ts';
 
 export type RunStage = 'invent' | 'truth' | 'build';
 export type RunPhase = 'starting' | 'truth' | 'invent' | 'choosing' | 'parts' | 'audit' | 'look' | 'skins' | 'done' | 'failed' | 'stopped';
@@ -43,7 +44,7 @@ export const RUN_CAP = 8;
 
 const json = async <T>(r: Response): Promise<T> => {
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((body as { error?: string }).error ?? `${r.status} ${r.statusText}`);
+  if (!r.ok) throw new Error((body as { error?: string }).error ?? serverError(r));
   return body as T;
 };
 const post = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

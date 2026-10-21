@@ -1,4 +1,5 @@
 import type { StoryboardDoc } from '../storyboard/types.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 
 export interface SoundAsset {
   file: string;
@@ -47,7 +48,7 @@ export interface CurrentSoundEffect extends SoundEffectAsset {
 
 const enc = encodeURIComponent;
 const json = async <T>(res: Response): Promise<T> => {
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? serverError(res));
   return res.json() as Promise<T>;
 };
 const post = (body: unknown) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -68,17 +69,17 @@ export function currentSoundEffects(doc: StoryboardDoc, manifest?: SoundManifest
 }
 
 export const soundApi = {
-  status: (board: string) => fetch(`/api/sound/status?board=${enc(board)}`).then(r => json<SoundStatus>(r)),
+  status: (board: string) => apiFetch(`/api/sound/status?board=${enc(board)}`).then(r => json<SoundStatus>(r)),
   /** A track for the whole video, or with `section` one for a section alone, kept in the library. */
-  music: (board: string, prompt: string, seconds: number, provider: SoundProvider, section = false) => fetch('/api/sound/music', post({ board, prompt, seconds, provider, ...(section && { section }) })).then(r => json<SoundManifest>(r)),
-  effect: (board: string, scene: string, cue: number, prompt: string, provider: SoundProvider) => fetch('/api/sound/effect', post({ board, scene, cue, prompt, provider })).then(r => json<SoundManifest>(r)),
-  settings: (board: string, musicVolume: number, effectsVolume: number) => fetch('/api/sound/settings', post({ board, musicVolume, effectsVolume })).then(r => json<SoundManifest>(r)),
+  music: (board: string, prompt: string, seconds: number, provider: SoundProvider, section = false) => apiFetch('/api/sound/music', post({ board, prompt, seconds, provider, ...(section && { section }) })).then(r => json<SoundManifest>(r)),
+  effect: (board: string, scene: string, cue: number, prompt: string, provider: SoundProvider) => apiFetch('/api/sound/effect', post({ board, scene, cue, prompt, provider })).then(r => json<SoundManifest>(r)),
+  settings: (board: string, musicVolume: number, effectsVolume: number) => apiFetch('/api/sound/settings', post({ board, musicVolume, effectsVolume })).then(r => json<SoundManifest>(r)),
   /** Removes an effect, or a track of the library (the board's track when `id` is left out). */
-  remove: (board: string, kind: 'music' | 'effect', id?: string) => fetch('/api/sound/remove', post({ board, kind, id })).then(r => json<SoundManifest>(r)),
+  remove: (board: string, kind: 'music' | 'effect', id?: string) => apiFetch('/api/sound/remove', post({ board, kind, id })).then(r => json<SoundManifest>(r)),
   /** Makes a track of the library the board's track. */
-  use: (board: string, file: string) => fetch('/api/sound/use', post({ board, file })).then(r => json<SoundManifest>(r)),
+  use: (board: string, file: string) => apiFetch('/api/sound/use', post({ board, file })).then(r => json<SoundManifest>(r)),
   upload: (board: string, kind: 'music' | 'effect', file: File, meta: { scene?: string; cue?: number; prompt?: string } = {}) => {
     const q = new URLSearchParams({ board, kind, name: file.name, type: file.type, ...(meta.scene && { scene: meta.scene }), ...(meta.cue !== undefined && { cue: String(meta.cue) }), ...(meta.prompt && { prompt: meta.prompt }) });
-    return fetch(`/api/sound/upload?${q}`, { method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file }).then(r => json<SoundManifest>(r));
+    return apiFetch(`/api/sound/upload?${q}`, { method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file }).then(r => json<SoundManifest>(r));
   },
 };

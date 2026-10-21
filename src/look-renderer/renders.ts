@@ -6,6 +6,7 @@
 // A rerender's source is a look library version (its showcase applications) or a storyboard's 2D look (its scenes).
 // It has one recipe, written for it or taken from an earlier rerender, and a scene per drawing; a scene may add
 // palette colours, materials, shadows or text styles of its own on top of the recipe, which nothing else sees.
+import { serverError } from '../api-fetch.ts';
 
 export type WebglSource =
   | { kind: 'library'; look: string; version: string }
@@ -122,7 +123,7 @@ export function withAdditions(look: unknown, add?: WebglRecipeAdditions): unknow
 
 const json = async <T>(r: Response): Promise<T> => {
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((body as { error?: string }).error ?? `${r.status} ${r.statusText}`);
+  if (!r.ok) throw new Error((body as { error?: string }).error ?? serverError(r));
   return body as T;
 };
 const post = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

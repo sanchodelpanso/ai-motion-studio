@@ -2,6 +2,7 @@
 // the page is closed, and the page follows it by polling for new events.
 import type { AgentEvent } from './agent-events.ts';
 import type { MeshFile } from '../mesh/mesh-file.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 
 export type BuildEngine = 'ollama' | 'claude' | 'codex';
 
@@ -74,7 +75,7 @@ export interface BuildRequest {
 }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? `${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})) as { error?: string }).error ?? serverError(res));
   return res.json() as Promise<T>;
 }
 
@@ -85,11 +86,11 @@ export const buildApi = {
    * checking setup, leave it out while following a build.
    */
   status: (since = 0, transport?: BuildTransport) =>
-    fetch(`/api/blender/status?since=${since}${transport ? `&transport=${transport}` : ''}`).then(r => json<BuildStatus>(r)),
-  start: (input: BuildRequest) => fetch('/api/blender/build', {
+    apiFetch(`/api/blender/status?since=${since}${transport ? `&transport=${transport}` : ''}`).then(r => json<BuildStatus>(r)),
+  start: (input: BuildRequest) => apiFetch('/api/blender/build', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input),
   }).then(r => json<BuildJob>(r)),
-  cancel: () => fetch('/api/blender/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  cancel: () => apiFetch('/api/blender/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
 };
 
 /** Follow build `id` until it finishes, reporting each new event once. */

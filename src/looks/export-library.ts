@@ -5,6 +5,7 @@
 import { encoderConfig, yieldTask } from '../storyboard/export-video.ts';
 import { SKETCH_FONTS, drawSketch } from '../storyboard/sketches/index.ts';
 import { currentVersion, libraryApi, showcaseDoc, type LibraryLook } from './library.ts';
+import { serverError } from '../api-fetch.ts';
 
 export interface LibraryExportSettings { width: number; fps: number; look?: string; version?: string }
 export interface LibraryExportProgress { clip: number; clips: number; look: string; title: string }
@@ -12,7 +13,7 @@ export interface LibraryExportResult { dir: string; url: string; clips: number; 
 
 const json = async <T>(r: Response): Promise<T> => {
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((body as { error?: string }).error ?? `${r.status} ${r.statusText}`);
+  if (!r.ok) throw new Error((body as { error?: string }).error ?? serverError(r));
   return body as T;
 };
 
