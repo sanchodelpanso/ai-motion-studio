@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client';
 // The storyboard's faces, and those the looks draw their words in.
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/archivo/wdth-italic.css';
+// Cyrillic for the interface: the faces above set Latin only.
+import '@fontsource-variable/golos-text';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';

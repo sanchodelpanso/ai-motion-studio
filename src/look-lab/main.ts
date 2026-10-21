@@ -3,6 +3,7 @@
 // driven headless by experiments/webgl-looks/lab.ts through window.lab, so what the report measures is what this
 // page shows.
 import '@fontsource-variable/archivo';
+import '@fontsource-variable/golos-text';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource/dm-mono/400.css';

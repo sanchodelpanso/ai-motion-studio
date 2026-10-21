@@ -4,11 +4,12 @@
   --accent: #e8603c; --accent-ink: #fff6f1; --accent-soft: #f0a58a; --accent-bg: #3a2620;
   --ok: #7cc79d; --warn: #e8c35a; --err: #ff8f7a;
   --motion: #5b9bd5; --reveal: #5fb38a; --emphasis: #e8603c; --camera: #a58bd8; --caption: #c9ccd1; --wait: #59606b; --label: #e8c35a;
-  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  --mono: 'DM Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
   /* The edge of a picture or a video frame: white at 10%, so it never tints what it frames. */
   --image-outline: #ffffff1a;
   color-scheme: dark;
-  font: 100%/1.4 'DM Sans Variable', system-ui, sans-serif;
+  /* DM Sans, Archivo and DM Mono have no Cyrillic: Golos Text and JetBrains Mono set it, not the system's fallback. */
+  font: 100%/1.4 'DM Sans Variable', 'Golos Text Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background: var(--bg);

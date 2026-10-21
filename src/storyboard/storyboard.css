@@ -14,7 +14,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
   --cyan: #52D4E4; --amber: #F2A33C; --other: #3E3A4C; --ghost: #5B6169; --err: #ff8f7a; --ok: #7cc79d;
   /* A chapter draft's take, playing in the 2D animatic in place of its scenes' drawings. */
   --take: #B79CF2;
-  --display: "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif;
+  --display: "Archivo Variable", Archivo, "Golos Text Variable", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --ink: var(--text); --raised: var(--panel2);

@@ -14,7 +14,7 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-toggle:hover { color: var(--c-text); border-color: var(--c-faint); }
 .chat-toggle.on { background: color-mix(in oklab, var(--c-cyan) 16%, transparent); border-color: color-mix(in oklab, var(--c-cyan) 50%, transparent); color: var(--c-text); }
 
-.chat-drawer { position: fixed; z-index: 40; top: 52px; right: 0; bottom: 0; width: var(--chat-width); display: flex; flex-direction: column; background: var(--c-panel); border-left: 1px solid var(--c-line); color: var(--c-text); font-family: "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+.chat-drawer { position: fixed; z-index: 40; top: 52px; right: 0; bottom: 0; width: var(--chat-width); display: flex; flex-direction: column; background: var(--c-panel); border-left: 1px solid var(--c-line); color: var(--c-text); font-family: "Archivo Variable", Archivo, "Golos Text Variable", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; }
 .chat-drawer svg { width: 15px; height: 15px; flex: none; }
 .chat-drawer :focus-visible, .chat-toggle:focus-visible { outline-color: var(--c-cyan); }
 .chat-drawer button { font: inherit; cursor: pointer; }
