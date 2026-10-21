@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { providersApi, type AuthSessionState, type ProviderStatus } from '../agents/providers.ts';
 import { tr } from '../i18n/index.ts';
+import { useModalFocus } from './LookPicker.tsx';
 
 const PROVIDER_NAMES: Record<ProviderStatus['id'], string> = {
   claude: 'Claude',
@@ -152,6 +153,8 @@ export function ProviderAuthModal({
   }, [id]);
 
   const providerTitle = PROVIDER_NAMES[id] || id;
+  const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box);
   const isRunning = session?.status === 'running' || session?.status === 'starting' || session?.status === 'waiting_input';
   const isDone = session?.status === 'done';
   const isError = session?.status === 'error';
@@ -160,10 +163,11 @@ export function ProviderAuthModal({
   // make the fixed backdrop position against them instead of the window.
   return createPortal(
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal provider-auth-modal" onClick={e => e.stopPropagation()}>
+      <div className="modal provider-auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-h" tabIndex={-1} ref={box}
+        onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
         <header className="auth-header">
           <div className="auth-header-title">
-            <h2>{providerTitle} {tr('Authentication')}</h2>
+            <h2 id="auth-h">{tr('Sign in to {provider}', { provider: providerTitle })}</h2>
             <div className={`auth-status-pill ${session?.status ?? 'starting'}`}>
               <span className="auth-status-dot" />
               {session?.status === 'done' ? tr('Ready')
@@ -179,7 +183,7 @@ export function ProviderAuthModal({
           {session?.authUrl && (
             <div className="auth-oauth-card">
               <div className="auth-oauth-info">
-                <strong>{tr('Browser Authorization Required')}</strong>
+                <strong>{tr('Continue in your browser')}</strong>
                 <p>{tr('Click below to authorize with your provider in the browser, then copy the generated code and paste it below.')}</p>
               </div>
               <a
@@ -189,7 +193,7 @@ export function ProviderAuthModal({
                 className="auth-open-url-btn"
                 title={session.authUrl}
               >
-                {tr('Open Authorization Page')} ↗
+                {tr('Open the sign-in page')} ↗
               </a>
             </div>
           )}
@@ -212,23 +216,24 @@ export function ProviderAuthModal({
                 value={inputVal}
                 onChange={e => setInputVal(e.target.value)}
                 placeholder={session?.status === 'waiting_input' ? tr('Paste authentication code here…') : tr('Type input or code and press Enter…')}
+                aria-label={tr('Authentication code')}
                 disabled={submitting}
               />
               <button type="submit" disabled={!inputVal.trim() || submitting} className="primary-btn">
-                {submitting ? tr('Sending…') : tr('Submit Code ↵')}
+                {submitting ? tr('Sending…') : tr('Submit code ↵')}
               </button>
             </form>
           )}
 
           {isDone && (
-            <div className="auth-success-banner">
-              ✓ {providerTitle} {tr('has been successfully authenticated!')}
+            <div className="auth-success-banner" role="status">
+              ✓ {tr('{provider} is signed in', { provider: providerTitle })}
             </div>
           )}
 
           {isError && session?.error && (
-            <div className="auth-error-banner">
-              {tr('Authentication encountered an issue:')} {session.error}
+            <div className="auth-error-banner" role="alert">
+              {tr('Sign-in to {provider} did not finish: {error} Try again, or run the sign-in command in your own terminal below.', { provider: providerTitle, error: session.error })}
             </div>
           )}
         </div>

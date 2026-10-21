@@ -2,13 +2,13 @@
 // The direction (one call that plans every scene's framing and how the cuts join) is worth the most careful model;
 // the many scene drawings a faster one. One run does it all, each step on its own model.
 import { tr } from '../i18n/index.ts';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS } from '../agents/claude.ts';
 import { CODEX_EFFORTS, CODEX_MODELS } from '../agents/codex.ts';
 import { GEMINI_MODELS } from '../agents/gemini.ts';
 import { LOOK2D_PARTS, type EngineSpec, type Look2DPart, type ShotEngine } from './api.ts';
 import { ENGINE_LABEL, store } from './engine.tsx';
-import { Overlay } from './LookPicker.tsx';
+import { Overlay, useModalFocus } from './LookPicker.tsx';
 import { changedSinceDrawn } from './staleness.ts';
 import type { Look2D, StoryboardDoc } from './types.ts';
 
@@ -62,7 +62,7 @@ export function ProduceModal({ doc, name, look, fromStills = false, onProduce, o
   doc: StoryboardDoc; name: string; look?: Look2D; fromStills?: boolean; onProduce(models: Partial<Record<Look2DPart, EngineSpec>>): void; onClose(): void;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { box.current?.focus(); }, []);
+  useModalFocus(box);
   const [models, setModels] = useState<Record<Look2DPart, EngineSpec>>(() => {
     const kept = store.get<Partial<Record<Look2DPart, EngineSpec>>>(KEY, {});
     return Object.fromEntries(LOOK2D_PARTS.map(p => [p, kept[p] && MODELS.some(m => m.engine === kept[p]!.engine) ? kept[p]! : DEFAULTS[p]])) as Record<Look2DPart, EngineSpec>;

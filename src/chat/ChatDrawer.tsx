@@ -38,14 +38,22 @@ export function pageScope(): string {
 export function ChatDock() {
   const [open, setOpen] = useState(() => store.get(KEY.open) === '1');
   useEffect(() => { store.set(KEY.open, open ? '1' : ''); document.body.classList.toggle('chat-open', open); }, [open]);
+  // Opened from its button, the drawer takes focus at its field; closed, focus goes back to the button.
+  const toggle = useRef<HTMLButtonElement>(null), asked = useRef(false);
+  useEffect(() => {
+    if (!open || !asked.current) return;
+    asked.current = false;
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('.chat-drawer textarea')?.focus());
+  }, [open]);
+  const close = () => { setOpen(false); toggle.current?.focus(); };
   const scope = useMemo(pageScope, []);
   // Something put into the chat from the page (an asset's Ask in chat) opens it.
   useEffect(() => onChatInsertAsked(() => setOpen(true)), []);
   return <>
-    <button type="button" className={`chat-toggle${open ? ' on' : ''}`} onClick={() => setOpen(o => !o)} aria-pressed={open} title="Chat: ask for changes, point at anything with @">
+    <button type="button" ref={toggle} className={`chat-toggle${open ? ' on' : ''}`} onClick={() => { asked.current = !open; setOpen(!open); }} aria-pressed={open} title="Chat: ask for changes, point at anything with @">
       <MessageSquare /><span>Chat</span>
     </button>
-    {open && createPortal(<ChatDrawer scope={scope} onClose={() => setOpen(false)} />, document.body)}
+    {open && createPortal(<ChatDrawer scope={scope} onClose={close} />, document.body)}
     <PerspectivesHost />
   </>;
 }
@@ -140,7 +148,8 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
   // Something put into the chat from the page shows the conversation, where the field is.
   useEffect(() => onChatInsertAsked(() => setView('chat')), []);
 
-  // The drawer's width, dragged from its left edge; a double click puts it back.
+  // The drawer's width, dragged from its left edge; a double click puts it back; ← and → from the keyboard.
+  const [widthNow, setWidthNow] = useState(() => Number(store.get(KEY.width)) || WIDTH.start);
   useEffect(() => { const w = Number(store.get(KEY.width)); setWidth(w ? widthOf(w) : WIDTH.start); }, []);
   const resize = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -153,12 +162,20 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
       window.removeEventListener('pointerup', up);
       document.body.classList.remove('chat-resizing');
       store.set(KEY.width, String(w));
+      setWidthNow(w);
     };
     document.body.classList.add('chat-resizing');
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
   };
-  const resetWidth = () => { store.set(KEY.width, ''); setWidth(WIDTH.start); };
+  const resetWidth = () => { store.set(KEY.width, ''); setWidth(WIDTH.start); setWidthNow(WIDTH.start); };
+  const nudge = (e: KeyboardEvent<HTMLDivElement>) => {
+    const d = e.key === 'ArrowLeft' ? 40 : e.key === 'ArrowRight' ? -40 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const w = widthOf((e.currentTarget.parentElement as HTMLElement).getBoundingClientRect().width + d);
+    setWidth(w); setWidthNow(w); store.set(KEY.width, String(w));
+  };
 
   const dot = (key: string) => {
     const s = status[key];
@@ -168,9 +185,10 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
   };
   const currentId = tabs.find(t => t.key === current)?.id ?? '';
 
-  return <aside className="chat-drawer" aria-label="Chat">
-    <div className="chat-resize" role="separator" aria-orientation="vertical" aria-label="Resize the chat" title="Drag to resize · double-click for the usual width"
-      onPointerDown={resize} onDoubleClick={resetWidth} />
+  return <aside className="chat-drawer" aria-label="Chat" onKeyDown={e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.stopPropagation(); onClose(); } }}>
+    <div className="chat-resize" role="separator" aria-orientation="vertical" aria-label="Resize the chat" title="Drag to resize · double-click for the usual width · ← → from the keyboard"
+      tabIndex={0} aria-valuemin={WIDTH.least} aria-valuemax={WIDTH.most} aria-valuenow={widthNow}
+      onPointerDown={resize} onDoubleClick={resetWidth} onKeyDown={nudge} />
     <header className="chat-head">
       <div className="chat-tabs" role="tablist" aria-label="Open chats">
         {tabs.map(t => {
@@ -183,9 +201,9 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
           </div>;
         })}
       </div>
-      <button type="button" className="chat-icon" onClick={() => open('')} title="New chat"><Plus /></button>
-      <button type="button" className={`chat-icon${view === 'history' ? ' on' : ''}`} onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} title="Chats on this storyboard"><History /></button>
-      <button type="button" className="chat-icon" onClick={onClose} title="Close the chat"><X /></button>
+      <button type="button" className="chat-icon" onClick={() => open('')} title="New chat" aria-label="New chat"><Plus /></button>
+      <button type="button" className={`chat-icon${view === 'history' ? ' on' : ''}`} onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} title="Chats on this storyboard" aria-label="Chats on this storyboard" aria-pressed={view === 'history'}><History /></button>
+      <button type="button" className="chat-icon" onClick={onClose} title="Close the chat" aria-label="Close the chat"><X /></button>
     </header>
     {view === 'history' && <HistoryList scope={scope} current={currentId} open={tabs.map(t => t.id)} onOpen={open}
       onRemoved={c => { const t = tabs.find(x => x.id === c); if (t) close(t.key); }} />}

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, Code, Loader2, MessageSquare, PenTool, Scissors, Search, Trash2, TriangleAlert, Undo2, Upload, X, type LucideIcon } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { chatInsert, onOpenAsset } from '../chat/context.ts';
-import { Overlay } from './LookPicker.tsx';
+import { Overlay, useModalFocus } from './LookPicker.tsx';
 import { assetRef } from '../chat/refs.ts';
 import { andSpend } from '../agents/spend.ts';
 import { assetsApi } from './api.ts';
@@ -143,7 +143,7 @@ function AssetDetails({ doc, asset: a, choice, working, jobRunning, busy, run, o
   const [cut, setCut] = useState<(CutOut & { mode: CutMode }) | null>(null);
   const [cutError, setCutError] = useState('');
   const file = useRef<HTMLInputElement>(null), box = useRef<HTMLDivElement>(null);
-  useEffect(() => { box.current?.focus(); }, []);
+  useModalFocus(box);
   useEffect(() => () => { if (cut) URL.revokeObjectURL(cut.url); }, [cut]);
   const change = (c: NonNullable<AssetChange['change']>[string]) => run(`change:${a.id}`, () => assetsApi.change(doc.id, { change: { [a.id]: c } }));
   const scenes = a.scenes.map(id => doc.scenes.findIndex(s => s.id === id)).filter(i => i >= 0).sort((x, y) => x - y);

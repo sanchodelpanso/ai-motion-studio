@@ -4,7 +4,7 @@
 // previews: a try plays its drawing on this video, a library look its showcase.
 import { tr } from '../i18n/index.ts';
 import { Check } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
@@ -12,6 +12,24 @@ import { createPortal } from 'react-dom';
  * frame, so the modal goes to the page's root (where its styles apply), not inside the panel.
  */
 export const Overlay = ({ children }: { children: ReactNode }) => createPortal(children, document.querySelector('.sb') ?? document.body);
+
+/**
+ * A modal's focus: moved into the box when it opens, kept there (everything beside the box's ancestors is inert), and
+ * given back to whatever opened it when it closes.
+ */
+export function useModalFocus(box: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null, behind: HTMLElement[] = [];
+    for (let n = box.current; n && n !== document.body; n = n.parentElement)
+      for (const s of Array.from(n.parentElement?.children ?? []))
+        if (s !== n && s instanceof HTMLElement && !s.inert) { s.inert = true; behind.push(s); }
+    box.current?.focus();
+    return () => {
+      for (const s of behind) s.inert = false;
+      if (opener?.isConnected) opener.focus();
+    };
+  }, []);
+}
 
 export interface LookPickItem {
   value: string;
@@ -58,7 +76,7 @@ export function LookPickerModal({ title, hint, sections, chosen, several = false
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState('');
-  useEffect(() => { box.current?.focus(); }, []);
+  useModalFocus(box);
   return <Overlay><div className="look-modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={box}
     onClick={e => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={e => { if (e.key === 'Escape') onClose(); }}>
     <div className="look-modal-box">

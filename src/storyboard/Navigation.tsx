@@ -1,5 +1,5 @@
 import { tr } from '../i18n/index.ts';
-import { createElement, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { createElement, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent as ReactFocusEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { durationOf, pad2, timecode, type StoryboardDoc } from './types.ts';
 import { show3d } from './features.ts';
 import { AudioLines, Box, ClipboardList, Code, Diamond, Sparkles, Download, Film, History, Image as ImageIcon, Images, Info, Mic, NotebookPen, Palette, PanelsTopLeft, PenLine, Scissors, Shapes, ShieldCheck, Tag, X, type LucideIcon } from 'lucide-react';
@@ -65,14 +65,14 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
         <PanelsTopLeft />
       </button>
     </div>
-    <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" onScroll={e => {
+    <div className="workspace-rail-tabs" role="tablist" aria-label={tr('Storyboard workspaces')} aria-orientation="vertical" data-activate="manual" onScroll={e => {
       const focused = document.activeElement;
       const item = items.find(w => focused?.id === `workspace-tab-${w.id}`);
       if (item && focused instanceof HTMLButtonElement && e.currentTarget.contains(focused)) showTip(focused, item);
       else setTip(null);
     }}>
       {items.map(item => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
-        aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`}
+        aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
         aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined}
         onMouseEnter={e => showTip(e.currentTarget, item)} onMouseLeave={() => setTip(null)}
         onFocus={e => showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
@@ -90,7 +90,7 @@ export function Tabs<T extends string>({ id, label, items, value, onChange }: {
 }) {
   return <div className="workspace-tabs" role="tablist" aria-label={label}>
     {items.map(item => <button key={item.id} id={`${id}-tab-${item.id}`} role="tab"
-      aria-selected={value === item.id} aria-controls={`${id}-panel-${item.id}`}
+      aria-selected={value === item.id} aria-controls={`${id}-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
       onClick={() => onChange(item.id)}>{item.label}</button>)}
   </div>;
 }
@@ -111,9 +111,11 @@ export function ViewToolbar<T extends string>({ tabs, lead, help, helpLabel, chi
   </div>;
 }
 
-/** A workspace's ⓘ: what it is and what its buttons do, on hover. */
+/** A workspace's ⓘ: what it is and what its buttons do, on hover, and as its description for screen readers. */
 export function HelpButton({ label, help }: { label: string; help: string }) {
-  return <button type="button" className="view-help" aria-label={label} data-tooltip={help}><Info /></button>;
+  const id = useId();
+  return <><button type="button" className="view-help" aria-label={label} aria-describedby={id} data-tooltip={help}><Info /></button>
+    <span id={id} hidden>{help}</span></>;
 }
 
 /** Opens a side panel: its icon and name, then a pulse while it works or a count waiting in it. */
@@ -144,6 +146,13 @@ export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchor
   children: ReactNode;
 }) {
   const [at, setAt] = useState<CSSProperties>();
+  const toggle = () => document.querySelector<HTMLElement>(`[aria-controls="${id}"]`);
+  const was = useRef(open);
+  useEffect(() => {
+    if (open && !was.current && document.activeElement === toggle()) document.getElementById(`${id}-h`)?.focus();
+    was.current = open;
+  }, [open, id]);
+  const close = () => { const back = toggle(); onClose(); back?.focus(); };
   useLayoutEffect(() => {
     if (!anchored || !open) return;
     const place = () => {
@@ -159,11 +168,12 @@ export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchor
     window.addEventListener('scroll', place, true);
     return () => { window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true); };
   }, [anchored, open, id]);
-  return <aside id={id} className={docked ? 'stage-aside dock-panel tool-panel' : `scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}>
-    {docked ? <div className="stage-aside-head"><p className="field-label" id={`${id}-h`}>{title}</p>
-      <button type="button" className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}><X className="glyph" /></button></div>
-    : <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`}>{title}</h3></div>
-      <button className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={onClose}><X className="glyph" /></button></div>}
+  return <aside id={id} className={docked ? 'stage-aside dock-panel tool-panel' : `scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}
+    onKeyDown={(e: ReactKeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.stopPropagation(); close(); } }}>
+    {docked ? <div className="stage-aside-head"><p className="field-label" id={`${id}-h`} tabIndex={-1}>{title}</p>
+      <button type="button" className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={close}><X className="glyph" /></button></div>
+    : <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`} tabIndex={-1}>{title}</h3></div>
+      <button type="button" className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={close}><X className="glyph" /></button></div>}
     {children}
   </aside>;
 }
@@ -243,6 +253,12 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCo
     v.addEventListener('wheel', wheel, { passive: false });
     return () => v.removeEventListener('wheel', wheel);
   }, [room]);
+  const reveal = (e: ReactFocusEvent) => {
+    const v = view.current?.getBoundingClientRect(), r = (e.target as HTMLElement).getBoundingClientRect();
+    if (!v || (r.left >= v.left && r.right <= v.right)) return;
+    setGlide(true);
+    setX(x => clampX(x + v.left + v.width / 2 - (r.left + r.width / 2)));
+  };
   const grab = (e: ReactPointerEvent) => {
     if (e.button !== 0 || !room) return;
     const from = e.clientX, start = x;
@@ -264,7 +280,7 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCo
   return <nav className="scene-strip" aria-label={tr('Scenes')}>
     <div className={`scene-strip-view${x < 0 ? ' more-left' : ''}${x > -room ? ' more-right' : ''}`} ref={view}
       onPointerDown={grab} onClickCapture={e => { if (dragged.current) { e.stopPropagation(); e.preventDefault(); } }}>
-      <div className={`seq-shots scene-strip-chips${glide ? ' glide' : ''}`} ref={track} role="group" aria-label={tr('Scenes')} style={{ transform: `translateX(${x}px)` }}>
+      <div className={`seq-shots scene-strip-chips${glide ? ' glide' : ''}`} ref={track} role="group" aria-label={tr('Scenes')} style={{ transform: `translateX(${x}px)` }} onFocus={reveal}>
         {groups.map(g => <div key={`${g.first}-${g.chapter?.id ?? ''}`} className="scene-chapter" role="group" aria-label={g.chapter ? `${tr('Chapter')} ${g.n}: ${g.chapter.title}` : undefined}>
           {g.chapter && <span className="scene-chapter-head">
             <span className="scene-chapter-name" title={g.chapter.title}><span className="n">{g.n}</span> {g.chapter.name}</span>

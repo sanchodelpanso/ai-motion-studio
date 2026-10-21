@@ -10,6 +10,7 @@ import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
 import '../app.css';
+import '../storyboard/arrow-keys.ts';
 import '../storyboard/storyboard.css';
 import './review.css';
 import ReviewPage from './ReviewPage.tsx';

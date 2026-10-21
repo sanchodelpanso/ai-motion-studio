@@ -101,11 +101,11 @@ export function ExploreDialog({ doc, look: opened, run, ask: asked, onClose, onP
     } catch (e) { setError((e as Error).message); }
   };
 
-  return <dialog ref={dialog} className="sb-modal explore" aria-labelledby="explore-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+  return <dialog ref={dialog} className="sb-modal explore" aria-labelledby="explore-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) dialog.current?.close(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Explore')} · {look.name}</p>
         <h2 id="explore-h">{ask.kind === 'thing' ? `${tr('How to picture')} ${entity?.name ?? ask.thing}` : `${tr('How to stage scene')} ${pad2(index + 1)} · ${doc.scenes[index]?.title ?? ''}`}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={busy} onClick={onClose}><X className="glyph" /></button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={busy} onClick={() => dialog.current?.close()}><X className="glyph" /></button>
     </div>
     <p className="hint">{ask.kind === 'thing'
       ? tr('{n} genuinely different ideas for this thing, never the current picture or a variant of it, each drawn on scene {s} in the look. Using one changes how the look draws it in every scene.', { n: count, s: pad2(index + 1) })

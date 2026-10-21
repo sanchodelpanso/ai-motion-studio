@@ -10,7 +10,7 @@ import { Disclosure, Help } from './ui-state.tsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import LookPreview from '../looks/LookPreview.tsx';
-import { LookChoice, LookPickerModal, type LookPickItem } from './LookPicker.tsx';
+import { LookChoice, LookPickerModal, useModalFocus, type LookPickItem } from './LookPicker.tsx';
 import { NewLookModal } from './NewLook.tsx';
 import { graphId, sgLooksApi, type GraphLooks } from '../sg/api.ts';
 import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } from './api.ts';
@@ -184,7 +184,10 @@ export function SceneLoop({ doc, index, playing, onClick }: { doc: StoryboardDoc
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [index, playing, visible, fonts]);
-  return <canvas ref={canvas} width={FRAME_W / 4} height={FRAME_H / 4} className="look-loop" onClick={onClick} title={`${pad2(index + 1)} ${doc.scenes[index]?.title}`} />;
+  const label = `${pad2(index + 1)} ${doc.scenes[index]?.title}`;
+  const loop = <canvas ref={canvas} width={FRAME_W / 4} height={FRAME_H / 4} className="look-loop" title={label} />;
+  // Opened from the keyboard too: the canvas sits in a button.
+  return onClick ? <button type="button" className="look-loop-open" aria-label={tr('Watch {scene} large', { scene: label })} onClick={onClick}>{loop}</button> : loop;
 }
 
 /**
@@ -210,7 +213,7 @@ function LookViewer({ doc, look, index, drawn, chosen, busy, onIndex, onClose, o
   const [at, setAt] = useState(0);
   const time = useRef(0);
   useEffect(() => { time.current = 0; setAt(0); }, [index, look.id]);
-  useEffect(() => { box.current?.focus(); }, []);
+  useModalFocus(box);
   useEffect(() => {
     const c = canvas.current?.getContext('2d');
     if (!c) return;

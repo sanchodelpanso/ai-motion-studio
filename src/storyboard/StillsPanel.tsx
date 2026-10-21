@@ -100,8 +100,8 @@ function StillBeat({ doc, scene, frame, k, onError }: { doc: StoryboardDoc; scen
   return <div className="still-beat">
     <div className="field-label"><span>{tr('Beat')} {k + 1} · {frame.t.toFixed(1)} s</span><span>{(frame.options?.length ?? 1) > 1 ? tr('Click the one to keep') : ''}</span></div>
     <div className="still-strip">
-      {(frame.options ?? [frame.file]).map(file => <button key={file} type="button" className={`still-option${file === frame.file ? ' on' : ''}`} aria-pressed={file === frame.file} onClick={() => pick(file)}>
-        <img src={stillsApi.url(doc.id, file)} alt="" loading="lazy" />
+      {(frame.options ?? [frame.file]).map((file, j) => <button key={file} type="button" className={`still-option${file === frame.file ? ' on' : ''}`} aria-pressed={file === frame.file} onClick={() => pick(file)}>
+        <img src={stillsApi.url(doc.id, file)} alt={tr('Option {n}', { n: j + 1 })} loading="lazy" />
       </button>)}
     </div>
     {frame.prompt && <p className="hint">{frame.prompt}</p>}

@@ -19,6 +19,7 @@ import MachinesSection from './MachinesSection.tsx';
 import { codeHash } from '../look-renderer/renders.ts';
 import { TOPICS } from './topics.ts';
 import { CopyRef } from './RefUI.tsx';
+import { useModalFocus } from '../storyboard/LookPicker.tsx';
 import { refText } from './refs.ts';
 import { DOMAINS } from './propose.ts';
 import PerspectivePicker from './PerspectivePicker.tsx';
@@ -64,7 +65,8 @@ function Loop({ doc, index, playing }: { doc: StoryboardDoc; index: number; play
 
 /** One drawn application at full size: play, pause, scrub, step through the others. */
 function AppDetail({ doc, apps, index, onIndex, onClose }: { doc: StoryboardDoc; apps: LookApplication[]; index: number; onIndex(i: number): void; onClose(): void }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
+  useModalFocus(box);
   const s = doc.scenes[index], d = s.end - s.start, a = apps[index];
   const [playing, setPlaying] = useState(true);
   const [t, setT] = useState(0);
@@ -102,7 +104,7 @@ function AppDetail({ doc, apps, index, onIndex, onClose }: { doc: StoryboardDoc;
   };
   return (
     <div className="look-detail-backdrop" onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="look-detail" role="dialog" aria-modal="true" aria-label={a.title}>
+      <div className="look-detail" role="dialog" aria-modal="true" aria-label={a.title} tabIndex={-1} ref={box}>
         <div className="look-detail-head">
           <strong>{a.title}</strong>
           <span className="hint">{a.perspective} · {a.domain} · {index + 1} / {apps.length}</span>

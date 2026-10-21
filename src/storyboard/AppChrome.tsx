@@ -1,6 +1,6 @@
 // What every page's top bar shares: the burger menu of the studio's sections, its name, and its settings.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Aperture, Menu, Settings } from 'lucide-react';
+import { Aperture, Menu, RefreshCw, Settings } from 'lucide-react';
 import { onShowDollars, setShowDollars, showDollars } from '../agents/spend.ts';
 import { locked3d, setShow3d, show3d } from './features.ts';
 import { LANGS, lang, setLang, tr, type Lang } from '../i18n/index.ts';
@@ -47,7 +47,7 @@ const PROVIDER_TITLES: Record<ProviderStatus['id'], string> = {
 const PROVIDER_ORDER: ProviderStatus['id'][] = ['claude', 'codex', 'gemini'];
 
 /** One API key: saved on the server (outside the repository), shown here only as set or not and its last four characters. */
-function ApiKeyRow({ name, status, onSaved }: { name: string; status?: ApiKeyStatus; onSaved: (s: ApiKeyStatus) => void }) {
+function ApiKeyRow({ name, status, failed, onSaved }: { name: string; status?: ApiKeyStatus; failed?: boolean; onSaved: (s: ApiKeyStatus) => void }) {
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -64,7 +64,7 @@ function ApiKeyRow({ name, status, onSaved }: { name: string; status?: ApiKeySta
       <div className="settings-provider-info">
         <span className="settings-provider-name">{name}</span>
         <span className={`settings-provider-state-tag ${status?.set ? 'ready' : 'missing'}`}>
-          {!status ? tr('Checking…') : !status.set ? tr('Not set') : fromEnv ? `${tr('From environment')} · …${status.last4}` : `${tr('Saved')} · …${status.last4}`}
+          {!status ? (failed ? tr('Could not check') : tr('Checking…')) : !status.set ? tr('Not set') : fromEnv ? `${tr('From environment')} · …${status.last4}` : `${tr('Saved')} · …${status.last4}`}
         </span>
       </div>
       {!fromEnv && (
@@ -72,7 +72,8 @@ function ApiKeyRow({ name, status, onSaved }: { name: string; status?: ApiKeySta
           <input type="password" autoComplete="off" spellCheck={false} placeholder={status?.set ? tr('Replace key') : tr('Paste API key')}
             value={draft} disabled={busy || !status} onChange={e => setDraft(e.target.value)} aria-label={`${name} ${tr('API key')}`} />
           <button type="submit" className="settings-auth-btn primary" disabled={busy || !draft.trim()}>{tr('Save')}</button>
-          {status?.set && <button type="button" className="settings-auth-btn secondary" disabled={busy} onClick={() => void save('')}>{tr('Remove')}</button>}
+          {status?.set && <button type="button" className="settings-auth-btn secondary" disabled={busy}
+            onClick={() => { if (confirm(tr('Remove the {name} API key from this computer? {name} stops working until you paste a key again.', { name }))) void save(''); }}>{tr('Remove key')}</button>}
         </form>
       )}
       {fromEnv && <small className="settings-key-note">{tr('Set by')} {status.env}</small>}
@@ -87,6 +88,7 @@ export function SettingsMenu() {
   const [providers, setProviders] = useState<Record<string, ProviderStatus>>({});
   const [loading, setLoading] = useState(false);
   const [keys, setKeys] = useState<Record<string, ApiKeyStatus>>({});
+  const [failed, setFailed] = useState({ providers: false, keys: false });
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const [dollars, setDollars] = useState(showDollars());
   useEffect(() => onShowDollars(() => setDollars(showDollars())), []);
@@ -98,15 +100,17 @@ export function SettingsMenu() {
       const map: Record<string, ProviderStatus> = {};
       for (const p of list) map[p.id] = p;
       setProviders(map);
+      setFailed(f => ({ ...f, providers: false }));
     } catch {
-      // ignore network errors
+      setFailed(f => ({ ...f, providers: true }));
     } finally {
       setLoading(false);
     }
   }, []);
 
   const loadKeys = useCallback(async () => {
-    try { setKeys(Object.fromEntries((await providersApi.keys()).map(k => [k.id, k]))); } catch { /* ignore network errors */ }
+    try { setKeys(Object.fromEntries((await providersApi.keys()).map(k => [k.id, k]))); setFailed(f => ({ ...f, keys: false })); }
+    catch { setFailed(f => ({ ...f, keys: true })); }
   }, []);
 
   useEffect(() => {
@@ -115,6 +119,7 @@ export function SettingsMenu() {
   }, [loadProviders, loadKeys]);
 
   const handleOpenAuth = (id: ProviderStatus['id']) => {
+    detailsRef.current?.querySelector('summary')?.focus();
     if (detailsRef.current) detailsRef.current.open = false;
     setAuthModal(id);
   };
@@ -153,22 +158,23 @@ export function SettingsMenu() {
           <div className="settings-divider" />
 
           <div className="settings-providers-header">
-            <span className="settings-section-title">{tr('AI Providers & Auth')}</span>
+            <span className="settings-section-title">{tr('AI providers')}</span>
             <button
               type="button"
               className="settings-refresh-btn"
               disabled={loading}
-              onClick={() => void loadProviders(true)}
+              onClick={() => { void loadProviders(true); void loadKeys(); }}
               title={tr('Refresh provider statuses')}
+              aria-label={tr('Refresh provider statuses')}
             >
-              ↻
+              <RefreshCw className="glyph" />
             </button>
           </div>
 
           <div className="settings-providers-list">
             {PROVIDER_ORDER.map(id => {
               const p = providers[id];
-              const state = p?.state ?? (loading ? 'checking' : 'missing');
+              const state = p?.state ?? (loading ? 'checking' : failed.providers ? 'unknown' : 'missing');
               const isReady = state === 'ready';
               const isLogin = state === 'login';
               const name = PROVIDER_TITLES[id] || id;
@@ -179,10 +185,11 @@ export function SettingsMenu() {
                     <span className="settings-provider-name">{name}</span>
                     <span className={`settings-provider-state-tag ${state}`}>
                       {state === 'ready' ? (p?.account ? `${tr('Ready')} · ${p.account}` : tr('Ready'))
-                        : state === 'login' ? tr('Sign-in required')
+                        : state === 'login' ? tr('Signed out')
                         : state === 'missing' ? tr('Not set up')
                         : state === 'down' ? tr('Offline')
-                        : state === 'limited' ? tr('Limited')
+                        : state === 'limited' ? tr('Out of allowance')
+                        : state === 'unknown' ? tr('Could not check')
                         : tr('Checking…')}
                     </span>
                   </div>
@@ -190,14 +197,15 @@ export function SettingsMenu() {
                     type="button"
                     className={`settings-auth-btn ${isLogin ? 'primary' : 'secondary'}`}
                     onClick={() => handleOpenAuth(id)}
-                    title={tr('Authenticate without opening terminal')}
+                    title={tr('Sign in here, without opening a terminal')}
                   >
-                    {isReady ? tr('Re-auth') : isLogin ? tr('Sign In') : tr('Auth / Setup')}
+                    {isReady ? tr('Switch account') : isLogin ? tr('Sign in') : tr('Set up')}
                   </button>
                 </div>
               );
             })}
           </div>
+          {failed.providers && !loading && <small className="settings-key-error" role="alert">{tr('Unable to check the providers. Refresh to try again.')}</small>}
 
           <div className="settings-divider" />
 
@@ -205,7 +213,7 @@ export function SettingsMenu() {
             <span className="settings-section-title">{tr('API keys')}</span>
           </div>
           <div className="settings-providers-list">
-            <ApiKeyRow name="ElevenLabs" status={keys.elevenlabs} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
+            <ApiKeyRow name="ElevenLabs" status={keys.elevenlabs} failed={failed.keys} onSaved={k => setKeys(prev => ({ ...prev, [k.id]: k }))} />
           </div>
           <small className="settings-key-note">{tr('Stored on this computer in the app\'s data folder, never in the project.')}</small>
         </div>

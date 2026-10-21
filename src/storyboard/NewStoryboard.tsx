@@ -6,8 +6,9 @@
 // follows it and opens the storyboard when it is saved. Its mock is sketched only when the creator asks, in the Sketch tab.
 import { isMarkdownFile, parseMarkdown } from './markdown-source.ts';
 import { show3d } from './features.ts';
-import { ArrowLeftRight, Check, Sparkles, X } from 'lucide-react';
+import { ArrowLeftRight, Check, Presentation, Sparkles, X } from 'lucide-react';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
+import { useModalFocus } from './LookPicker.tsx';
 import { andSpend } from '../agents/spend.ts';
 import { tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent } from 'react';
@@ -843,7 +844,7 @@ export default function NewStoryboardPage() {
                 ? <button type="button" className="go stop" onClick={state.cancel}>{tr('Stop')}</button>
                 : <button type="button" className="go" disabled={!ready} onClick={write}>{tr('Plan the storyboard')}</button>}
             </div>
-            {job && <p className="hint" role="status">{jobLine(job)} · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
+            {job && <p className="hint"><span role="status">{jobLine(job)}</span> · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
             {!job && !!missing.length && <p className="hint">{tr('To plan it,')} {missing.join(' and ')}.</p>}
             {!job && !missing.length && <p className="hint">{tr('A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you leave this page.')}</p>}
             {error && <p className="error" role="alert">{error}</p>}
@@ -853,46 +854,54 @@ export default function NewStoryboardPage() {
         </div>
       </div>
 
-      {showSlidesModal && draft.presentation && (
-        <div className="slides-modal-backdrop" onClick={() => setShowSlidesModal(false)}>
-          <div className="slides-modal" onClick={e => e.stopPropagation()}>
-            <div className="slides-modal-head">
-              <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--text)' }}>
-                📊 {draft.presentation.filename} ({draft.presentation.slideCount} {draft.presentation.kind === 'markdown' ? tr('sections') : tr('slides extracted')})
-              </h3>
-              <button type="button" className="chip-icon" onClick={() => setShowSlidesModal(false)} title={tr('Close')}><X className="glyph" /></button>
-            </div>
-            <div className="slides-modal-body">
-              {draft.presentation.slides.map(slide => (
-                <div key={slide.number} className="slide-item-card">
-                  <div className="slide-item-title">
-                    <span className="slide-num-pill">#{slide.number}</span>
-                    {slide.title}
-                  </div>
-                  {!!slide.pictures?.length && (
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '8px 0' }}>
-                      {slide.pictures.map(src => <img key={src} src={`/${src}`} alt="" loading="lazy" style={{ maxHeight: '140px', maxWidth: '100%', borderRadius: '6px', border: '1px solid var(--line, rgba(128,128,128,.3))' }} />)}
-                    </div>
-                  )}
-                  {!!slide.bullets.length && (
-                    <ul className="slide-item-bullets">
-                      {slide.bullets.map((b, idx) => <li key={idx}>{b}</li>)}
-                    </ul>
-                  )}
-                  {draft.presentation!.kind === 'markdown' && !slide.bullets.length && slide.text && (
-                    <div className="slide-item-notes">{slide.text.length > 600 ? `${slide.text.slice(0, 600)}…` : slide.text}</div>
-                  )}
-                  {slide.notes && (
-                    <div className="slide-item-notes">
-                      <strong>Notes:</strong> {slide.notes}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+      {showSlidesModal && draft.presentation && <SlidesModal presentation={draft.presentation} onClose={() => setShowSlidesModal(false)} />}
+    </div>
+  );
+}
+
+/** The slides or sections read from the attached file, over the page. */
+function SlidesModal({ presentation, onClose }: { presentation: PresentationAttachment; onClose(): void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box);
+  return (
+    <div className="slides-modal-backdrop" onClick={onClose}>
+      <div className="slides-modal" role="dialog" aria-modal="true" aria-labelledby="slides-modal-h" tabIndex={-1} ref={box}
+        onClick={e => e.stopPropagation()} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }}>
+        <div className="slides-modal-head">
+          <h3 id="slides-modal-h">
+            <Presentation className="glyph" aria-hidden="true" /> {presentation.filename} ({presentation.slideCount} {presentation.kind === 'markdown' ? tr('sections') : tr('slides extracted')})
+          </h3>
+          <button type="button" className="chip-icon" onClick={onClose} title={tr('Close')} aria-label={tr('Close')}><X className="glyph" /></button>
         </div>
-      )}
+        <div className="slides-modal-body">
+          {presentation.slides.map(slide => (
+            <div key={slide.number} className="slide-item-card">
+              <div className="slide-item-title">
+                <span className="slide-num-pill">#{slide.number}</span>
+                {slide.title}
+              </div>
+              {!!slide.pictures?.length && (
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '8px 0' }}>
+                  {slide.pictures.map(src => <img key={src} src={`/${src}`} alt="" loading="lazy" style={{ maxHeight: '140px', maxWidth: '100%', borderRadius: '6px', border: '1px solid var(--line, rgba(128,128,128,.3))' }} />)}
+                </div>
+              )}
+              {!!slide.bullets.length && (
+                <ul className="slide-item-bullets">
+                  {slide.bullets.map((b, idx) => <li key={idx}>{b}</li>)}
+                </ul>
+              )}
+              {presentation.kind === 'markdown' && !slide.bullets.length && slide.text && (
+                <div className="slide-item-notes">{slide.text.length > 600 ? `${slide.text.slice(0, 600)}…` : slide.text}</div>
+              )}
+              {slide.notes && (
+                <div className="slide-item-notes">
+                  <strong>Notes:</strong> {slide.notes}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -55,16 +55,16 @@ export function BeatMoveDialog({ doc, move, run, onClose, onSaved, onPatch }: {
       const text = `Beat ${pad2(move.k + 1)} (“${beat[1]}”) moved: it now lands ${where}, ${to[0].toFixed(1)} s into the scene (it was ${from}, at ${beat[0].toFixed(1)} s). Retime the drawing so what the beat shows happens there, and keep everything else as it is drawn.${why ? `\n${why}` : ''}`;
       await onPatch({ notes: { add: [{ id, start, end: Math.min(Math.floor(scene.end * 100) / 100, start + 1), text: text.slice(0, MAX_NOTE_CHARS), at: Date.now() }] } });
       if (update && look) await run.start({ look: look.id, notes: [id], scenes: [scene.id], engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
-      onClose();
+      dialog.current?.close();
     } catch (e) {
       setError(`${tr('The beat moved, but the scene was not updated:')} ${(e as Error).message}`);
       setSaving(false);
     }
   };
-  return <dialog ref={dialog} className="sb-modal beat-move" aria-labelledby="beat-move-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !saving) onClose(); }}>
+  return <dialog ref={dialog} className="sb-modal beat-move" aria-labelledby="beat-move-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !saving) dialog.current?.close(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Move beat')} {pad2(move.k + 1)} · SC {pad2(index + 1)} {scene.title}</p><h2 id="beat-move-h">{beat[1]}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={saving} onClick={onClose}><X className="glyph" /></button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={saving} onClick={() => dialog.current?.close()}><X className="glyph" /></button>
     </div>
     <dl className="beat-move-what">
       <dt>{tr('Now')}</dt><dd>{from} · {beat[0].toFixed(1)} s {tr('into the scene')}</dd>
@@ -80,8 +80,8 @@ export function BeatMoveDialog({ doc, move, run, onClose, onSaved, onPatch }: {
     {cannotUpdate && !moved && <p className="scene-subtle">{cannotUpdate}</p>}
     {error && <p className="error">{error}</p>}
     <div className="beat-move-actions">
-      {moved ? <button type="button" className="go" onClick={onClose}>{tr('Close')}</button> : <>
-        <button type="button" className="quiet" disabled={saving} onClick={onClose}>{tr('Cancel')}</button>
+      {moved ? <button type="button" className="go" onClick={() => dialog.current?.close()}>{tr('Close')}</button> : <>
+        <button type="button" className="quiet" disabled={saving} onClick={() => dialog.current?.close()}>{tr('Cancel')}</button>
         <button type="button" className="quiet" disabled={saving} onClick={() => void save(false)}>{tr('Move only')}</button>
         <button type="button" className="go" disabled={saving || !!cannotUpdate} title={cannotUpdate || undefined} onClick={() => void save(true)}>{saving ? tr('Saving…') : tr('Move and update scene')}</button>
       </>}

@@ -8,6 +8,7 @@ import { tr } from '../i18n/index.ts';
 import { GROUPS, PERSPECTIVE_LIST, perspectiveRef } from './perspectives.ts';
 import { Drawing } from './PerspectiveDrawings.tsx';
 import { CopyRef } from './RefUI.tsx';
+import { useModalFocus } from '../storyboard/LookPicker.tsx';
 import './perspectives.css';
 
 export default function PerspectiveOverview({ focus, used, usedTitle = 'Applications of this version seen this way', onClose }: {
@@ -20,8 +21,8 @@ export default function PerspectiveOverview({ focus, used, usedTitle = 'Applicat
   onClose(): void;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  useModalFocus(box);
   useEffect(() => {
-    box.current?.focus();
     if (focus) box.current?.querySelector(`[data-id="${CSS.escape(focus)}"]`)?.scrollIntoView({ block: 'center' });
   }, [focus]);
   // Escape closes this, not what it was opened over.

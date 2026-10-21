@@ -16,13 +16,15 @@ body.chat-open #root { margin-right: var(--chat-width); }
 
 .chat-drawer { position: fixed; z-index: 40; top: 52px; right: 0; bottom: 0; width: var(--chat-width); display: flex; flex-direction: column; background: var(--c-panel); border-left: 1px solid var(--c-line); color: var(--c-text); font-family: "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.5; }
 .chat-drawer svg { width: 15px; height: 15px; flex: none; }
+.chat-drawer :focus-visible, .chat-toggle:focus-visible { outline-color: var(--c-cyan); }
 .chat-drawer button { font: inherit; cursor: pointer; }
 .chat-drawer button:disabled { cursor: default; opacity: .55; }
 
 /* Dragged from its left edge: the width is kept (ChatDrawer.tsx sets --chat-chosen-width). */
 .chat-resize { position: absolute; z-index: 2; top: 0; bottom: 0; left: -4px; width: 8px; cursor: col-resize; touch-action: none; }
 .chat-resize::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background .12s; }
-.chat-resize:hover::after, body.chat-resizing .chat-resize::after { background: var(--c-cyan); }
+.chat-resize:hover::after, .chat-resize:focus-visible::after, body.chat-resizing .chat-resize::after { background: var(--c-cyan); }
+.chat-resize:focus-visible { outline: none; }
 body.chat-resizing { cursor: col-resize; -webkit-user-select: none; user-select: none; }
 body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 

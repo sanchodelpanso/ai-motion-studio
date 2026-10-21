@@ -143,9 +143,10 @@ export function RunLog({ run }: { run: ShotRunState }) {
   if (!job) return null;
   return <>
     {!!lines.length && <ol className="log" aria-label={tr('What the agent is doing')}>{lines.map(l => <li key={l.id} className={l.state}><span className="mono">{l.name}</span>{l.detail && <span className="detail">{l.detail}</span>}</li>)}</ol>}
-    <p className="hint" role="status">{activity
-      ? <>{activity.phase === 'thinking' ? tr('Thinking') : activity.phase === 'writing' ? `Writing ${activity.tool ?? 'a tool call'}` : tr('Writing its answer')}{activity.chars ? ` · ${kilo(activity.chars)} chars` : ''} ·{took(Math.max(0, elapsed - (activity.since - job.started) / 1000))}</>
-      : <>{lines.at(-1)?.state === 'running' ? `Waiting on ${lines.at(-1)!.name}` : lines.length ? tr('Working on its next step') : tr('Reading the brief')} · {took(Math.max(0, elapsed - (quietSince - job.started) / 1000))}</>}</p>
+    {/* Only what it is doing is announced; the counts and the clock beside it change every second. */}
+    <p className="hint">{activity
+      ? <><span role="status">{activity.phase === 'thinking' ? tr('Thinking') : activity.phase === 'writing' ? `Writing ${activity.tool ?? 'a tool call'}` : tr('Writing its answer')}</span>{activity.chars ? ` · ${kilo(activity.chars)} chars` : ''} ·{took(Math.max(0, elapsed - (activity.since - job.started) / 1000))}</>
+      : <><span role="status">{lines.at(-1)?.state === 'running' ? `Waiting on ${lines.at(-1)!.name}` : lines.length ? tr('Working on its next step') : tr('Reading the brief')}</span> · {took(Math.max(0, elapsed - (quietSince - job.started) / 1000))}</>}</p>
     {said && <p className="said">{said.length > 400 ? `${said.slice(0, 400)}…` : said}</p>}
   </>;
 }

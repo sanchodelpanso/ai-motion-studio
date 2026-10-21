@@ -6,7 +6,7 @@
 import { tr } from '../i18n/index.ts';
 import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, TriangleAlert, Undo2, X } from 'lucide-react';
 import { andSpend, spendLine } from '../agents/spend.ts';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import { show3d } from './features.ts';
@@ -1098,6 +1098,14 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
   };
+  // ← and → on the focused edge do what a drag does.
+  const nudge = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const d = e.key === 'ArrowLeft' ? 40 : e.key === 'ArrowRight' ? -40 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const most = Math.max(320, (e.currentTarget.parentElement?.clientWidth ?? 1200) * 0.6);
+    setDockWidth(Math.round(Math.min(most, Math.max(260, dockWidth + d))));
+  };
   /** The visual direction's items, in a dropdown beside Build scene. */
   const directionMenu = useRef<HTMLDetailsElement>(null);
   /** The scene's other options (the experimental WebGL preview), in a menu of their own. */
@@ -1249,7 +1257,8 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
             beats={beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
             rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
-              redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')} onPointerDown={resize} />}{asidePanel}{dock}</>}
+              redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')}
+              tabIndex={0} aria-valuemin={260} aria-valuenow={dragWidth ?? dockWidth} onPointerDown={resize} onKeyDown={nudge} />}{asidePanel}{dock}</>}
             onEnd={() => {
               // On into the next scene, drawn or not (one not drawn plays its plan); the video's end stops it.
               if (index + 1 >= shown.scenes.length || !onSelect) return false;

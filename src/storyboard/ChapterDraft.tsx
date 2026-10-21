@@ -120,11 +120,11 @@ export function ChapterDraftDialog({ doc, chapter: opened, look: openedLook, onC
     try { await chapterDraftApi.remove(doc.id, d.id); setShownId(''); setStatus(await chapterDraftApi.status(doc.id)); } catch (e) { setError((e as Error).message); }
   };
 
-  return <dialog ref={dialog} className="sb-modal explore chapter-draft" aria-labelledby="chapter-draft-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+  return <dialog ref={dialog} className="sb-modal explore chapter-draft" aria-labelledby="chapter-draft-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) dialog.current?.close(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Chapter freestyle')}{look ? ` · ${look.name} ${look.version}` : ''}</p>
         <h2 id="chapter-draft-h">{tr('Chapter')} {chapterTitle(chapter)}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={busy} onClick={onClose}><X className="glyph" /></button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={busy} onClick={() => dialog.current?.close()}><X className="glyph" /></button>
     </div>
     <p className="hint">{tr('The agent is told only what the chapter must make clear and the look: no plan, no narration. It invents the scenes, the motion and the transitions, drawn as one animation in the look. For exploring ideas: nothing on the storyboard changes.')}</p>
     {!library ? <p className="hint" role="status">{tr('Loading visual styles…')}</p> : !looks.length ? <p className="error">{tr('No look in the library is drawn in 2D yet: draw a look\'s showcase first.')}</p> : <>

@@ -2,13 +2,13 @@
 // written from the storyboard's plan, or described in words with pictures. Each lands in the look library. The deck
 // and plan runs go on in the dev server if the modal is closed; their look shows in the library when they end.
 import { tr } from '../i18n/index.ts';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import BoardLook from '../looks/BoardLook.tsx';
 import DeckLook from '../looks/DeckLook.tsx';
 import { libraryApi, type LibraryLook } from '../looks/library.ts';
 import { useEngine } from './engine.tsx';
 import RefStrip from './RefStrip.tsx';
-import { Overlay } from './LookPicker.tsx';
+import { Overlay, useModalFocus } from './LookPicker.tsx';
 import type { StoryboardDoc } from './types.ts';
 
 /** A look from words and pictures alone: saved to the library as it is, with nothing run. */
@@ -39,7 +39,7 @@ function DescribedLook({ disabled, onMade }: { disabled: boolean; onMade(look: L
 export function NewLookModal({ doc, onMade, onClose }: { doc: StoryboardDoc; onMade(look: LibraryLook): void; onClose(): void }) {
   const choice = useEngine({ tools: false });
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { box.current?.focus(); }, []);
+  useModalFocus(box);
   const then = tr('It is selected to try here.');
   return <Overlay><div className="look-modal" role="dialog" aria-modal="true" aria-label={tr('New look')} tabIndex={-1} ref={box}
     onClick={e => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={e => { if (e.key === 'Escape') onClose(); }}>

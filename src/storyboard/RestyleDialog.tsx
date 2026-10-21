@@ -45,14 +45,14 @@ export function RestyleDialog({ doc, look, run, ask, onClose }: { doc: Storyboar
     try {
       await run.start({ look: look.id, scenes, restyle: { thing: ask.thing, change: change.trim(), ...(from && { from }), ...(image && { image }) },
         engine: choice.engine, model: choice.model, ...(choice.effort && { effort: choice.effort }) });
-      onClose();
+      dialog.current?.close();
     } catch (e) { setError((e as Error).message); setBusy(''); }
   };
 
-  return <dialog ref={dialog} className="sb-modal restyle" aria-labelledby="restyle-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) onClose(); }}>
+  return <dialog ref={dialog} className="sb-modal restyle" aria-labelledby="restyle-h" onClose={onClose} onClick={e => { if (e.target === e.currentTarget && !busy) dialog.current?.close(); }}>
     <div className="sb-modal-head">
       <div><p className="scene-block-label">{tr('Change in the look')} · {look.name}{helper ? ` · ${helper}()` : ''}</p><h2 id="restyle-h">{tr('How the look draws')} {entity?.name ?? ask.thing}</h2></div>
-      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={!!busy} onClick={onClose}><X className="glyph" /></button>
+      <button type="button" className="comments-close" aria-label={tr('Close')} title={tr('Close')} disabled={!!busy} onClick={() => dialog.current?.close()}><X className="glyph" /></button>
     </div>
     {depiction && <p className="scene-subtle">{tr('Now')}: {depiction}</p>}
     <label>
@@ -88,7 +88,7 @@ export function RestyleDialog({ doc, look, run, ask, onClose }: { doc: Storyboar
     {blocked && <p className="scene-subtle">{blocked}</p>}
     {error && <p className="error">{error}</p>}
     <div className="beat-move-actions">
-      <button type="button" className="quiet" disabled={!!busy} onClick={onClose}>{tr('Cancel')}</button>
+      <button type="button" className="quiet" disabled={!!busy} onClick={() => dialog.current?.close()}>{tr('Cancel')}</button>
       <button type="button" className="go" disabled={!!busy || !!blocked || !change.trim()} onClick={() => void start()}>
         {busy || (scenes.length ? `${tr('Change it')} · ${tr('then')} ${scenes.length} ${scenes.length === 1 ? tr('scene') : tr('scenes')}` : tr('Change it'))}
       </button>

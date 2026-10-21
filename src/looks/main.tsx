@@ -11,6 +11,7 @@ import '@fontsource/dm-mono/500.css';
 import '@fontsource/roboto-condensed/700.css';
 import { loadFonts } from '../fonts.ts';
 import '../app.css';
+import '../storyboard/arrow-keys.ts';
 import '../storyboard/storyboard.css';
 import './looks.css';
 import LooksPage from './LooksPage.tsx';
