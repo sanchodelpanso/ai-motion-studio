@@ -21,7 +21,7 @@ import { changed, closeFrames, renderOriginal, renderRewrite, sheet } from './fr
 const args = process.argv.slice(2), opt = (name: string) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : undefined; };
 const [lookId, version] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
 if (!lookId || !version) { console.log('Usage: theme.ts <library-look> <version> [--rounds 3]'); process.exit(1); }
-const ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'medium') as 'low' | 'medium' | 'high';
+const ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'medium') as 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 const LIB = path.join(ROOT, 'library'), themeId = `${lookId}-${version}`, DIR = path.join(LIB, 'sg', 'looks', themeId), OUT = path.join(ROOT, 'renders', 'sg', themeId);
 const log = (text: string) => { console.log(text); return appendFile(API_LOG, `${new Date().toLocaleTimeString()} [sg] ${text}\n`).catch(() => undefined); };
 // It runs outside the API process: its model calls are mirrored for the Dev page, which finds them by the look's id.

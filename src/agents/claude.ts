@@ -22,7 +22,7 @@ export function cliAtLeast(version: string | undefined, min: string | undefined)
   }
   return true;
 }
-export const CLAUDE_EFFORTS = ['low', 'medium', 'high'] as const;
+export const CLAUDE_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
 export type ClaudeEffort = typeof CLAUDE_EFFORTS[number];
 
 export type ContentBlock =

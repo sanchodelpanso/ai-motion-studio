@@ -30,7 +30,7 @@ const args = process.argv.slice(2), opt = (name: string) => { const i = args.ind
 const plain = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
 const [lookId, version, ...only] = plain;
 if (!lookId || !version) { console.log('Usage: convert.ts <library-look> <version> [app…] [--rounds 3] [--model …] [--effort …]'); process.exit(1); }
-const VISUAL = !args.includes('--no-visual'), NOTE = opt('note')?.trim(), ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'high') as 'low' | 'medium' | 'high';
+const VISUAL = !args.includes('--no-visual'), NOTE = opt('note')?.trim(), ROUNDS = Number(opt('rounds') ?? 3), MODEL = opt('model') ?? 'claude-opus-5-5', EFFORT = (opt('effort') ?? 'high') as 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 if (args.includes('--note') && !NOTE) throw new Error('--note needs the note.');
 const LIB = path.join(ROOT, 'library'), themeId = `${lookId}-${version}`, DIR = path.join(LIB, 'sg', 'looks', themeId), OUT = path.join(ROOT, 'renders', 'sg', themeId);
 const log = (text: string) => { console.log(text); return appendFile(API_LOG, `${new Date().toLocaleTimeString()} [sg] ${text}\n`).catch(() => undefined); };
