@@ -33,9 +33,10 @@ import { ENGINES } from './common.ts';
  *                                                   · …/version: try an opening or closing rewrite as a version of its scene
  *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: a review note
  *   POST  /api/storyboards/<name>/specialists/misconceptions  {review}: the educator's word on each misconception, as findings
- *   POST  /api/storyboards/<name>/regenerate        RegenerateRun {engine?, model?, effort?, extra?, notes?}: regenerate the
- *                                                   plan from the accepted notes and extra (notes: false, from extra alone:
- *                                                   scenes or chapters split, merged, added, dropped or moved) (202; saved
+ *   POST  /api/storyboards/<name>/regenerate        RegenerateRun {engine?, model?, effort?, extra?, notes?, chapters?}:
+ *                                                   regenerate the plan from the accepted notes and extra (notes: false,
+ *                                                   from extra alone: scenes or chapters split, merged, added, dropped or
+ *                                                   moved; chapters: the ids it is held to, the rest sent in outline) (202; saved
  *                                                   as a proposal) · …/regenerate/keep {proposal, revision}: keep it as one
  *                                                   revision · …/regenerate/discard {proposal}
  *   GET   /api/storyboards/<name>/versions          whether versions of a stretch are being written, and how the last run ended
@@ -126,8 +127,9 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       if ([body.model, body.effort, body.extra].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model, effort and extra are strings.' });
       if (typeof body.extra === 'string' && body.extra.length > MAX_EXTRA_CHARS) return reply(res, 400, { error: `Say what else to change in at most ${MAX_EXTRA_CHARS} characters.` });
       if (body.notes !== undefined && typeof body.notes !== 'boolean') return reply(res, 400, { error: 'notes is true or false.' });
+      if (body.chapters !== undefined && !(Array.isArray(body.chapters) && body.chapters.every((c: unknown) => typeof c === 'string'))) return reply(res, 400, { error: 'chapters is a list of chapter ids.' });
       storyboardPath(name);
-      await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }), ...(body.notes === false && { notes: false }) });
+      await startRegeneration(name, { ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.extra === 'string' && { extra: body.extra }), ...(body.notes === false && { notes: false }), ...(Array.isArray(body.chapters) && body.chapters.length > 0 && { chapters: body.chapters as string[] }) });
       return reply(res, 202, { started: true });
     }
     if (what === 'versions/write') {

@@ -68,8 +68,9 @@ async function readyNotes(board: string): Promise<SentNote[]> {
 /**
  * notes: false sends the creator's instructions alone, the accepted review notes left for a later regeneration: a
  * change of the plan's shape asked for in the chat (scenes or chapters split, merged, added, dropped or moved).
+ * chapters holds it to those chapters: they are sent in full and the rest of the plan in outline, kept as it is.
  */
-export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string; notes?: boolean }
+export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string; notes?: boolean; chapters?: string[] }
 
 /** The engine it runs on: the one asked for, else the one that planned the board, as it planned it. */
 function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine; model: string; effort: string } {
@@ -90,6 +91,15 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
   const notes = run.notes === false ? [] : await readyNotes(board);
   if (!notes.length && !run.extra?.trim()) throw fail(400, run.notes === false ? 'Describe the change.' : 'Describe a change or accept at least one review note first.');
+  if (run.chapters?.length) {
+    // Held to chapters, the rest of the plan is only outlined, so nothing it asks for may reach past them.
+    const doc = await readStoryboard(board), ids = new Set(doc.chapters.map(c => c.id));
+    const unknown = run.chapters.filter(c => !ids.has(c));
+    if (unknown.length) throw fail(400, `No chapter ${unknown.map(c => `"${c}"`).join(', ')} in "${board}". Its chapters: ${[...ids].join(', ')}.`);
+    const inside = new Set(doc.scenes.filter(s => run.chapters!.includes(s.chapter)).map(s => s.id));
+    const reaching = notes.filter(n => n.scenes.some(s => !inside.has(s)) || !n.scenes.length);
+    if (reaching.length) throw fail(400, `${reaching.length} accepted review note${reaching.length === 1 ? ' reaches' : 's reach'} past these chapters: send "notes": false, or leave "chapters" out to revise the whole plan.`);
+  }
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
   running.add(board);
   failed.delete(board);
@@ -97,12 +107,13 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
     const doc = await readStoryboard(board);
     const { system, hash, cards, prompt } = await loadGuidance();
     const { engine, model, effort } = engineFor(doc, run);
+    const chapters = run.chapters?.length ? run.chapters : undefined;
     const client = clientFor(engine, effort);
     const request = doc.brief
       ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
       : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
     const extra = run.extra?.trim().slice(0, MAX_EXTRA_CHARS);
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: regeneratePrompt(request, doc, notes, extra) }];
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: regeneratePrompt(request, doc, notes, extra, chapters) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
@@ -110,13 +121,13 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
         cost += reply.cost ?? 0;
         let errors: string[];
         try {
-          const read = readRegeneration(extractJson(reply.content), doc, notes.length);
+          const read = readRegeneration(extractJson(reply.content), doc, notes.length, chapters);
           // "applied" not said for every note is not worth losing the plan over on the second try.
           errors = read.plan && attempt >= 1 ? [] : read.errors;
           if (read.plan && !errors.length) {
             const guidance: GuidanceStamp = { prompt, hash, cards, engine, model, effort, at: Date.now(), ...(cost && { cost }) };
             const regeneration: Regeneration = {
-              id: randomUUID(), board, revision: doc.review?.revision ?? 0, at: Date.now(), notes, ...(extra && { extra }),
+              id: randomUUID(), board, revision: doc.review?.revision ?? 0, at: Date.now(), notes, ...(extra && { extra }), ...(chapters && { chapters }),
               applied: read.applied, plan: read.plan, changes: read.changes, guidance, ...(cost && { cost }),
             };
             await changeRegenerations(board, all => [regeneration, ...all]);

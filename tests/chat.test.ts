@@ -70,7 +70,7 @@ test('the routes a request names come with the request\'s shape, as the code def
   // A change of the plan's shape: the planner's run, with notes: false for the creator's instructions alone.
   const plan = (await routeDocs()).flatMap(d => d.lines).filter(l => l.includes('/regenerate'));
   assert.ok(requestTypes(plan).includes('RegenerateRun'));
-  assert.match((await typeDefs(['RegenerateRun']))[0], /extra\?: string; notes\?: boolean/);
+  assert.match((await typeDefs(['RegenerateRun']))[0], /extra\?: string; notes\?: boolean; chapters\?: string\[\]/);
   // The brief's limit, as the chat is told it, is the one the app holds it to.
   const { CHAT_GUIDE } = await import('../tools/chat/prompt.ts'), { MAX_EXTRA_CHARS } = await import('../src/storyboard/regenerate.ts');
   assert.ok(MAX_EXTRA_CHARS >= 6000);

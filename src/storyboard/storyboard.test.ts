@@ -9,7 +9,7 @@ import { formatClips, parseVoiceScript } from '../voice/script.ts';
 import { beatSpots, beatsWith, landingWords } from './edit.ts';
 import { callsHelper, helperOf, spliceHelper, styleForScene, topFunctions } from './look-helpers.ts';
 import type { SpecialistReview } from './specialists.ts';
-import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc } from './types.ts';
+import { carryProduction, checkStoryboard, mergeStoryboard, isPause, narrationParts, sceneAt, scenesPointedTo, shotName, wordCount, type StoryboardDoc, type StoryScene } from './types.ts';
 
 // The plan alone: the file also records the shots built from it, which these tests must not depend on.
 const stored = JSON.parse(readFileSync(new URL('../../storyboards/arrays.json', import.meta.url), 'utf8')) as StoryboardDoc;
@@ -238,6 +238,45 @@ test('a chapter split moves its kept scenes by id alone, and a dropped scene goe
   // Chapters sent without the one a kept scene is in: the scene is not slipped into another.
   const lost = readRegeneration({ chapters: current.chapters.filter(c => c.id !== first.id), applied: [], scenes: current.scenes.map(s => ({ id: s.id })) }, current, 0);
   assert.match(lost.errors.join(' '), new RegExp(`Scene "${ofFirst[0].id}" is in chapter "${first.id}", which "chapters" does not have`));
+});
+
+test('a revision held to a chapter sends the rest in outline, and keeps every scene outside it as it is', async () => {
+  const { regeneratePrompt, readRegeneration } = await import('./regenerate.ts');
+  const { sceneForPrompt } = await import('./generate.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const upgraded = upgradeStoryboard(arrays) as StoryboardDoc;
+  const current: StoryboardDoc = { ...upgraded, entities: [{ id: 'array', name: 'Array', means: 'An ordered collection' }], scenes: upgraded.scenes.map(s => ({ ...s, purpose: 'Explain this step.', establishes: ['Arrays keep items in order.'], link: 'Continue to the next step.', beats: [[0, 'Show the array.']] })) };
+  const held = current.chapters.find(c => current.scenes.filter(s => s.chapter === c.id).length >= 2)!;
+  const inside = current.scenes.filter(s => s.chapter === held.id), outside = current.scenes.filter(s => s.chapter !== held.id);
+  const said = (s: StoryScene) => (s.narration.find(n => !isPause(n)) as { say: string }).say;
+
+  const prompt = regeneratePrompt({ prompt: current.title, minutes: 5 }, current, [], 'Grow this chapter.', [held.id]);
+  assert.match(prompt, new RegExp(`THE CHAPTERS TO REWRITE\nOnly chapter "${held.id}"`));
+  assert.ok(prompt.includes(JSON.stringify(said(inside[0])).slice(1, -1)));
+  assert.ok(!prompt.includes(JSON.stringify(said(outside[0])).slice(1, -1)), 'an outlined scene carries no narration');
+  assert.ok(prompt.length < regeneratePrompt({ prompt: current.title, minutes: 5 }, current, [], 'Grow this chapter.').length);
+
+  // A scene outside written out anyway, and its chapter renamed, are taken as they are; one inside changes.
+  const grown = { ...sceneForPrompt(inside[0]), narration: [...sceneForPrompt(inside[0]).narration, 'And one more sentence about the array.'] };
+  const result = readRegeneration({
+    applied: [], chapters: current.chapters.map(c => c.id === held.id ? c : { ...c, title: 'Renamed' }),
+    scenes: current.scenes.map(s => s.id === inside[0].id ? grown : s.id === outside[0].id ? { ...sceneForPrompt(s), title: 'Rewritten' } : { id: s.id }),
+  }, current, 0, [held.id]);
+  assert.deepEqual(result.errors, []);
+  const plan = result.plan!;
+  for (const s of outside) assert.deepEqual({ ...plan.scenes.find(x => x.id === s.id)!, start: s.start, end: s.end }, s);
+  assert.deepEqual(plan.chapters.filter(c => c.id !== held.id), current.chapters.filter(c => c.id !== held.id));
+  assert.match(said(plan.scenes.find(s => s.id === inside[0].id)!) + JSON.stringify(plan.scenes.find(s => s.id === inside[0].id)!.narration), /one more sentence/);
+
+  // Left out or reordered, an outlined scene is sent back; so is a scene written into a chapter not being rewritten.
+  const missing = readRegeneration({ applied: [], scenes: current.scenes.filter(s => s.id !== outside[0].id).map(s => ({ id: s.id })) }, current, 0, [held.id]);
+  assert.match(missing.errors.join(' '), new RegExp(`"${outside[0].id}" is missing`));
+  const swapped = [...current.scenes.map(s => ({ id: s.id }))];
+  const [a, b] = [swapped.findIndex(s => s.id === outside[0].id), swapped.findIndex(s => s.id === outside[1].id)];
+  [swapped[a], swapped[b]] = [swapped[b], swapped[a]];
+  assert.match(readRegeneration({ applied: [], scenes: swapped }, current, 0, [held.id]).errors.join(' '), /stay in the order the plan has them/);
+  const stray = { ...sceneForPrompt(inside[1]), id: 'stray', chapter: outside[0].chapter, narration: ['A sentence in the wrong chapter.'], beats: [{ says: 0, shows: 'A stray picture.' }], type: [], sfx: [] };
+  assert.match(readRegeneration({ applied: [], scenes: [...current.scenes.map(s => ({ id: s.id })), stray] }, current, 0, [held.id]).errors.join(' '), /"stray" is written into chapter .*which is not being rewritten/);
 });
 
 test('the closing specialist rewrites only the last scene, and the last join is its, not the connections specialist\'s', async () => {
