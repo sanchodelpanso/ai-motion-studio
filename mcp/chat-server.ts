@@ -108,8 +108,7 @@ function flatEngine(body: unknown): unknown {
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing: a scene or a sketch compiled on a look's style and drawn in the render page.
 
-/** `look`: the board's look it is, when it is one (not a library look or the mock). */
-interface Style { style: string; name: string; look?: string }
+interface Style { style: string; name: string }
 
 /** The style to draw in: a look of the board (by id), a library look (@look or @look/vN), or the board's own. */
 async function styleOf(doc: StoryboardDoc, look?: string, scene?: string): Promise<Style> {
@@ -122,11 +121,11 @@ async function styleOf(doc: StoryboardDoc, look?: string, scene?: string): Promi
   if (look) {
     const l = doc.looks2d?.find(x => x.id === look || x.name.toLowerCase() === look.toLowerCase());
     if (!l || l.graph || !l.style.trim()) throw new Error(`"${doc.title}" has no 2D canvas look "${look}". Its looks: ${(doc.looks2d ?? []).filter(x => !x.graph).map(x => `${x.id} (${x.name})`).join(', ') || 'none'}.`);
-    return { style: l.style, name: l.name, look: l.id };
+    return { style: l.style, name: l.name };
   }
   const own = scene ? sceneLookOf(doc, scene) : doc.looks2d?.find(l => l.id === doc.look2d);
   const l = own && !own.graph && own.style.trim() ? own : doc.looks2d?.find(x => !x.graph && x.style.trim());
-  if (l) return { style: l.style, name: l.name, look: l.id };
+  if (l) return { style: l.style, name: l.name };
   if (doc.animatic?.style) return { style: doc.animatic.style, name: 'the mock' };
   throw new Error(`"${doc.title}" has no 2D look or mock to draw in yet: name a library look (look: "@<look>").`);
 }
@@ -304,7 +303,7 @@ function createServer() {
 
   server.registerTool('set_stills', {
     title: 'Put pictures in a scene\'s Images view',
-    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills so it can become the scene\'s drawing as it is, taking no asset; clear: true, no stills for the scene. Code drawn in the look the scene plays in, for a scene that look has not drawn yet, also becomes its drawing there at once (the 2D animatic plays it). Saved at once, and the creator can take each change back.',
+    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; clear: true, no stills for the scene. A drawing run of the scene (POST …/look2d) draws it close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(), look: z.string().max(80).optional(),
       times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().max(400).optional().describe('What the pictures show, kept as their brief.'),
@@ -315,7 +314,7 @@ function createServer() {
       const doc = await board(b), s = doc.scenes.find(x => x.id === scene);
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
       const dir = path.join(DATA_ROOT, 'renders', 'stills', b), stamp = Date.now().toString(36), frames: StillFrame[] = [], seen: string[] = [];
-      let codeFile: string | undefined, drawnIn: string | undefined;
+      let codeFile: string | undefined;
       await mkdir(dir, { recursive: true });
       if (asset) {
         const a = doc.assets?.find(x => x.id === asset);
@@ -339,7 +338,6 @@ function createServer() {
         // Kept beside the pictures: the scene's drawing can be this code as it is (look2d/from-sketch with stills: true).
         codeFile = `${scene}-chat-${stamp}.js`;
         await writeFile(path.join(dir, codeFile), code);
-        drawnIn = st.look;
       }
       // The first change to a storyboard's stills in an answer saves those shown now as a version, unless they are one.
       if (!savedStills.has(b)) {
@@ -349,23 +347,9 @@ function createServer() {
       const next: SceneStills | null = clear ? null : { frames, hash: contentHash(s), at: Date.now(), model: 'chat', writer: 'chat', ...(codeFile && { code: codeFile }) };
       const r = await api<{ was: SceneStills | null }>('POST', `${boardPath(b)}/stills/place`, { scene, stills: next });
       await change(b, `Stills of ${boardRef(b, scene)}: ${clear ? 'none' : `${frames.length} picture${frames.length === 1 ? '' : 's'} ${asset ? `from asset ${asset}` : 'drawn from sketch code'}`}${r.was ? `, in place of ${r.was.frames.length} by ${r.was.model}` : ''}`, { kind: 'stills', scene, was: r.was });
-      // Code drawn in the look the scene plays in, for a scene that look has not drawn yet, is its drawing there at once.
-      const into = drawnIn ? sceneLookOf(doc, scene) : undefined;
-      let applied = '';
-      if (into && into.id === drawnIn && !into.scenes[scene]) {
-        try {
-          const after = await api<StoryboardDoc>('POST', `${boardPath(b)}/look2d/from-sketch`, { look: into.id, scene, stills: true });
-          const drawing = after.looks2d?.find(l => l.id === into.id)?.scenes[scene];
-          if (drawing) {
-            await change(b, `${boardRef(b, scene)} drawn in ${into.name} from the code of its stills`, { kind: 'drawing', look: into.id, scene, code: drawing.code, had: false });
-            const prev = doc.scenes[doc.scenes.indexOf(s) - 1];
-            applied = ` ${into.name} had not drawn the scene yet, so this code is its drawing there now: the 2D animatic plays it.${prev && into.scenes[prev.id] ? ` The cut into it from ${boardRef(b, prev.id)} is not connected yet: offer the connect run.` : ''}`;
-          }
-        } catch (e) { applied = ` It is not the scene's drawing in ${into.name}: ${(e as Error).message}`; }
-      }
       const url = (file: string) => `/api/storyboards/${encodeURIComponent(b)}/stills/file/${encodeURIComponent(file)}`;
       if (code) for (const f of frames) await effect({ type: 'part', part: { type: 'image', at: Date.now(), src: url(f.file), caption: `${scene} at ${f.t} s`, board: b } });
-      return done(text(clear ? `${boardRef(b, scene)} has no stills now.` : `${boardRef(b, scene)} shows ${frames.length} picture${frames.length === 1 ? '' : 's'} in the Images view now, at ${frames.map(f => `${f.t} s`).join(', ')}.${applied || (codeFile ? ` Their code is kept: it can be the scene's drawing as it is (POST ${boardPath(b)}/look2d/from-sketch {"look": <look>, "scene": "${scene}", "stills": true}).` : '')}`),
+      return done(text(clear ? `${boardRef(b, scene)} has no stills now.` : `${boardRef(b, scene)} shows ${frames.length} picture${frames.length === 1 ? '' : 's'} in the Images view now, at ${frames.map(f => `${f.t} s`).join(', ')}, and in the 2D animatic while the scene is not drawn. A drawing run of it draws it close to them.`),
         ...seen.map(data => ({ type: 'image' as const, data, mimeType: 'image/jpeg' })));
     } catch (e) { return fail((e as Error).message); }
   });
@@ -519,7 +503,7 @@ function createServer() {
       method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']), path: z.string().regex(/^\/api\/[\w\-./%?=&:@,]+$/).max(400), body: z.unknown().optional(),
       title: z.string().max(120).optional(), why: z.string().max(600).optional(),
       fromScratch: z.boolean().optional().describe('Only when the creator asked for scenes drawn already in a look to be redrawn from scratch: their comment fixes are lost.'),
-      fromPlan: z.boolean().optional().describe('Only when the creator wants a scene you sketched (a sketch, or stills from code) drawn anew from its plan rather than as the sketch (look2d/from-sketch).'),
+      fromPlan: z.boolean().optional().describe('Only when the creator wants a scene you made a sketch asset for drawn anew from its plan rather than as the sketch (look2d/from-sketch).'),
     }),
   }, async ({ method, path: p, body: given, title, why, fromScratch, fromPlan }) => {
     const body = flatEngine(given);
@@ -564,12 +548,11 @@ function createServer() {
       try {
         const b = decodeURIComponent(draw[1]), doc = await api<StoryboardDoc>('GET', boardPath(b));
         const sketched = await Promise.all((req.scenes as unknown[]).filter((id): id is string => typeof id === 'string').map(async id => {
-          if (doc.stills?.scenes[id]?.code) return [id, null] as const;
           for (const a of (doc.assets ?? []).filter(a => a.scenes.includes(id))) if (await sketchCode(b, a.id)) return [id, a.id] as const;
           return null;
         }));
-        const found = sketched.filter((x): x is readonly [string, string | null] => !!x);
-        if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has ${a ? `your sketch ${a}` : 'stills you drew from code'}`).join('; ')}. To make the scene what you sketched, use that code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>}, or {"look": "${req.look}", "scene": <scene>, "stills": true} for stills, for each (at once, nothing spent), then the connect run for the cut into it. A drawing run starts from the plan and only comes close to the sketch: send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
+        const found = sketched.filter((x): x is readonly [string, string] => !!x);
+        if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has your sketch ${a}`).join('; ')}. To make the scene what you sketched, use that code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>} for each (at once, nothing spent), then the connect run for the cut into it. A drawing run starts from the plan and only comes close to the sketch (unlike stills from set_stills, which it follows): send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
       } catch (e) { return fail((e as Error).message); }
     }
     // A run that ended with work left is carried on, not started over: a new run would drop its record.

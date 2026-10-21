@@ -808,7 +808,7 @@ function sceneLook(doc: StoryboardDoc): string {
 }
 
 /** A scene drawn from its direction: what it explains, how the director stages it, and its neighbours' boundaries. */
-function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
+function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current, frames, stills }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current' | 'frames' | 'stills'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1], beats = beatsOf(s);
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
   return [
@@ -827,13 +827,14 @@ Composition: ${shot.composition}
 Camera: ${shot.camera}
 Opens on: ${shot.opens}
 Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene before, where and as it was: ${shot.carries.map(name).join(', ')}` : ''}`,
+    frames?.length && stills ? stillsSection(frames, stills) : '',
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, closing on: ${shots[prev.id]?.closes ?? prev.visuals.at(-1) ?? ''}${prev.link ? `\nHow the idea carries on: ${prev.link}` : ''}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title}, opening on: ${shots[next.id]?.opens ?? next.visuals[0] ?? ''}` : 'It ends the video: hold its last beat to the end.'}`,
     doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     sceneLook(doc),
     assetSection(doc, s.id),
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     objectsSection(style),
-    refs ? `## Look references\nThe ${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
+    refs ? `## Look references\nThe ${frames?.length && stills ? 'last ' : ''}${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
     direction?.trim() ? `## ${current ? 'What to change' : 'Also change'}\n${direction.trim()}` : '',
     `## Write it
@@ -846,7 +847,7 @@ Reply with one \`\`\`js block, nothing else, that defines function draw(c, s, d)
 export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, stills, styled, plan, stage = 'keep', shots, examples }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
   const beats = beatsOf(s), spoken = narrationLine(s.narration), shot = shots?.[s.id];
-  if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }) });
+  if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }), ...(frames?.length && stills && { frames, stills }) });
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
     `d = ${d} s. It opens on a ${transitionOf(s, shots?.[s.id])} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,

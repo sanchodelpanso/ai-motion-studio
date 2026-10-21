@@ -156,7 +156,7 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
     s.keep?.length ? `Must keep:\n${s.keep.map(k => `- ${k}`).join('\n')}` : '',
     s.link ? `Into the next scene: ${s.link}` : '',
     assets.length ? `Assets it shows: ${assets.map(a => `${a.id} (${a.name}${a.file ? '' : ', no file yet'})`).join(', ')}` : '',
-    doc.stills?.scenes[s.id]?.code ? `Its stills are drawn from the chat's code, which can be its drawing as it is: POST /api/storyboards/${doc.id}/look2d/from-sketch {"look": <look>, "scene": "${s.id}", "stills": true}.` : '',
+    doc.stills?.scenes[s.id]?.writer === 'chat' ? `It has stills you drew (the stills tool shows them): a drawing run of it draws it close to them.${doc.stills.scenes[s.id].code ? ` Only if the creator asks for the still's own code as its drawing: POST /api/storyboards/${doc.id}/look2d/from-sketch {"look": <look>, "scene": "${s.id}", "stills": true}.` : ''}` : '',
     drawnIn.length ? `Drawn in: ${drawnIn.join('; ')}` : 'Not drawn in a 2D look yet.',
     comments.length ? `Open comments on the plan:\n${comments.map(f => `- ${f.id}${f.anchor ? ` on ${f.anchor.section}` : ''}: ${f.text}`).join('\n')}` : '',
     timelineComments(doc, s),

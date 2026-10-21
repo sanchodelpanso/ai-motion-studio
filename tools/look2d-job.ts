@@ -628,7 +628,9 @@ export async function startLook2DJob(input: Look2DJobInput): Promise<Look2DJob> 
           const directed = !!shots?.[id];
           const plan = !directed && staging === 'keep' && doc.animatic?.compiled ? doc.mockPlan?.scenes[id]?.plan : undefined;
           const mock = !directed && staging === 'keep' && !plan ? doc.animatic?.scenes[id] : undefined;
-          const shown: { at: number[]; frames: string[]; briefs?: string[] } | undefined = staging === 'keep' ? (look.fromStills ? await stillsOf(id) : input.frames?.[id]) : undefined;
+          // A still the chat drew of the scene is how the creator chose it should look: drawn anew, it is drawn close to it.
+          const sketched = kind !== 'fix' && !restyle && !(restaging && input.restage!.revise) && doc.stills?.scenes[id]?.writer === 'chat';
+          const shown: { at: number[]; frames: string[]; briefs?: string[] } | undefined = (staging === 'keep' && look.fromStills) || sketched ? await stillsOf(id) : staging === 'keep' ? input.frames?.[id] : undefined;
           // A look from the library can take a new state of a thing: the scene asks for it, and it is added after.
           const lookChangeRule = look.library && !look.graph
             ? 'If a note asks to change how such a thing itself looks, beyond what its helper\'s options do, do not draw it yourself: its helper gets a new state for it, written after you reply, which only the scenes asking for it show. Ask for it on a first line `// New state for note <n>: <helper>, "<state name>": <how the thing looks in it, from the note and any picture attached, in one to three sentences>` with a short state name the helper has not got, and call the helper with state: \'<state name>\' wherever the note wants the thing shown that way. Make the note\'s other changes as usual.'

@@ -22895,6 +22895,173 @@
         "at": 1792581112823,
         "cost": 2.9802218
       }
+    },
+    {
+      "n": 103,
+      "parent": 102,
+      "at": 1792614227538,
+      "author": "creator",
+      "note": "From the chat: Give the lines room, add a short closing pause before the next chapter, and make the next territory's outline read clearly as a waiting place on the map, with no question mark.",
+      "scenes": [
+        "chatgpt-badges"
+      ],
+      "changes": [
+        {
+          "scene": "chatgpt-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is that the strongest models sit behind paid plans."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            }
+          ],
+          "after": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is that the strongest models sit behind paid plans."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            },
+            {
+              "id": "pclose1",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+            "8.8s A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names.",
+            "12.6s The picker closes into the window and the camera pulls back. OpenAI's territory sits complete with its question, strength and catch, the weights still on it, and beside it on the map the next territory's faint dashed outline waits."
+          ],
+          "after": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+            "9.5s A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names.",
+            "14.0s The picker closes, the prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark.",
+            "18.5s Hold on the finished map in silence"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "keep",
+          "before": [
+            "The question, the strength and the catch all sit on OpenAI's territory",
+            "The picker marks only Free and Paid, as word tags: no model or plan names, no version numbers",
+            "No padlock anywhere on OpenAI's territory; from the border scene on, a lock means the weights stay with the maker, never a paid plan",
+            "The weights stay on OpenAI's territory, never with a user",
+            "The scene ends pulled back on OpenAI's complete territory with the next territory's faint outline beside it"
+          ],
+          "after": [
+            "The question, the strength and the catch all sit on OpenAI's territory",
+            "The picker marks only Free and Paid, as word tags: no model or plan names, no version numbers",
+            "No padlock anywhere on OpenAI's territory; from the border scene on, a lock means the weights stay with the maker, never a paid plan",
+            "The weights stay on OpenAI's territory, never with a user",
+            "The scene ends pulled back on OpenAI's complete territory, joined by a dotted path to the next territory's empty dashed outline",
+            "The next territory's outline stays empty: no question mark, no label, no placeholder text"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+              {
+                "part": "pf1lkoz",
+                "attend": "territory"
+              }
+            ],
+            [
+              8.764,
+              "A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names.",
+              {
+                "part": "plnd4w4",
+                "attend": "app"
+              }
+            ],
+            [
+              12.582,
+              "The picker closes into the window and the camera pulls back. OpenAI's territory sits complete with its question, strength and catch, the weights still on it, and beside it on the map the next territory's faint dashed outline waits.",
+              {
+                "part": "p1n5m5y",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window"
+            ],
+            [
+              9.5,
+              "A catch badge stamps beside it as a model picker drops open. Its lighter rows carry the word tag Free and its strongest rows the word tag Paid, with no padlock and no model or plan names."
+            ],
+            [
+              14,
+              "The picker closes, the prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark."
+            ],
+            [
+              18.5,
+              "Hold on the finished map in silence"
+            ]
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Strength: all-rounder",
+              {
+                "part": "pf1lkoz"
+              }
+            ],
+            [
+              8.764,
+              "Catch: best models are paid",
+              {
+                "part": "plnd4w4"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Strength: all-rounder"
+            ],
+            [
+              9.5,
+              "Catch: best models are paid"
+            ]
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "duration",
+          "before": 16.5,
+          "after": 20
+        }
+      ]
     }
   ]
 }

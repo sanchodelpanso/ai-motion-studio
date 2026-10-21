@@ -11,6 +11,8 @@ import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, t
 import { Colored } from './Sections.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
+import { stillsApi } from './api.ts';
+import { stillAt } from './StillsPanel.tsx';
 
 type Box = [number, number, number, number];
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
@@ -100,6 +102,8 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   // As the video plays it, so the cut in from a scene in another look shows that look.
   const shown = useMemo(() => videoInLook(doc) ?? drawnInLook(doc, look), [doc, look]);
   const drawn = !!look.scenes[s.id];
+  // Not drawn yet, a scene with a still the chat drew shows it: the drawing run draws the scene close to it.
+  const still = !drawn && (doc.stills?.scenes[s.id]?.writer === 'chat' || look.fromStills) ? stillAt(doc, s, t) : undefined;
   const notes = sceneNotes(doc, index).filter(n => !n.done);
 
   useEffect(() => { Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => setFonts(1)); }, []);
@@ -322,12 +326,12 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       onClick={() => { if (!commenting && drawn) setPlaying(p => !p); }}>
       <canvas ref={canvas} width={1280} height={720} className="sketch" aria-label={tr('This scene, playing')} />
       <div className="frame-tag">{`${look.name}${look.library ? ` ${look.library.version}` : ''}`.toUpperCase()}</div>
-      {!drawn && <div className="frame-render frame-plan" onClick={e => e.stopPropagation()}>
-        <PlanCard scene={s} t={t} />
+      {!drawn && <div className={`frame-render frame-plan${still ? ' frame-still' : ''}`} onClick={e => e.stopPropagation()}>
+        {still ? <img src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${String(index + 1).padStart(2, '0')}`} /> : <PlanCard scene={s} t={t} />}
         <div className="frame-plan-render">
           {rendering ? <p role="status"><span className="scene-spinner" /> {tr('Rendering scene')} {String(index + 1).padStart(2, '0')}…</p> : <>
             <button type="button" className="go" disabled={!!renderBlocked} title={renderBlocked} onClick={onRender}>{tr('Render scene')} {String(index + 1).padStart(2, '0')}</button>
-            <p>{renderBlocked ?? `${tr('Draws it in')} ${look.name} · ${tr('one model call')}`}</p>
+            <p>{renderBlocked ?? `${tr('Draws it in')} ${look.name}${still ? ` ${tr('close to this still')}` : ''} · ${tr('one model call')}`}</p>
           </>}
         </div>
       </div>}

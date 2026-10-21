@@ -801,6 +801,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .frame-render p { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--text-ui); color: var(--muted); }
 .sb .frame-render .go { font-size: var(--text-body); padding: 10px 18px; }
 .sb .frame-render.frame-plan { place-content: stretch; justify-items: stretch; grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+.sb .frame-render.frame-still img { min-height: 0; width: 100%; height: 100%; object-fit: contain; }
 .sb .frame-plan-card { min-height: 0; overflow: auto; padding: 4% 5% 2%; display: flex; flex-direction: column; gap: 8px; }
 .sb .frame-plan-card .frame-plan-tag { font-size: var(--text-label); letter-spacing: .08em; text-transform: uppercase; color: var(--cat, var(--cyan)); }
 .sb .frame-plan-card h3 { margin: 0; font-size: var(--text-heading); line-height: 1.25; color: var(--text); }
