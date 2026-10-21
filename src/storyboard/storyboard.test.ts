@@ -273,6 +273,42 @@ test('the closing specialist rewrites only the last scene, and the last join is 
   assert.match(specialistPrompt('connections', request, doc), new RegExp(`and the last \\("${before.id}" → "${last.id}"\\)`));
 });
 
+test('one chapter reviewed alone: the rest read in outline, notes and joins only of it, the opening and closing only where it holds their scene', async () => {
+  const { chapterScope, readSpecialistReply, specialistPrompt, specialistsFor } = await import('./specialists.ts');
+  const { upgradeStoryboard } = await import('./upgrade.ts');
+  const doc = upgradeStoryboard(arrays) as StoryboardDoc;
+  assert.ok(doc.chapters.length >= 3);
+  const chapter = doc.chapters[1].id, scope = chapterScope(doc, chapter)!;
+  const before = doc.scenes[scope.from - 1], after = doc.scenes[scope.to + 1], inside = doc.scenes[scope.from];
+  assert.deepEqual(scope.scenes, doc.scenes.filter(s => s.chapter === chapter).map(s => s.id));
+  assert.deepEqual([scope.joins[0], scope.joins.at(-1)], [[before.id, inside.id], [doc.scenes[scope.to].id, after.id]]);
+  assert.equal(chapterScope(doc, 'nope'), null);
+  assert.ok(!specialistsFor(doc, chapter).includes('opening') && !specialistsFor(doc, chapter).includes('closing'));
+  assert.ok(specialistsFor(doc, doc.chapters[0].id).includes('opening') && specialistsFor(doc, doc.chapters.at(-1)!.id).includes('closing'));
+
+  const prompt = specialistPrompt('narration', { prompt: doc.title, minutes: 8 }, doc, undefined, false, chapter);
+  assert.match(prompt, new RegExp(`ONE CHAPTER\\nThis review is of chapter "${doc.chapters[1].title}" alone`));
+  for (const s of [before, inside, after]) assert.match(prompt, new RegExp(`## \\d{2} "${s.id}"`));
+  const far = doc.scenes.find((_, i) => i < scope.from - 1 || i > scope.to + 1)!;
+  assert.doesNotMatch(prompt, new RegExp(`## \\d{2} "${far.id}"`));
+  assert.match(prompt, new RegExp(`- \\d{2} "${far.id}": `));
+
+  const note = (scenes: string[]) => ({ kind: 'referent', severity: 'should', scenes, problem: 'A listener has to guess what "it" is.', evidence: [], fix: 'Name it.' });
+  const notes = readSpecialistReply('narration', { summary: 'Clear.', checks: [{ check: 'Say which thing', ok: true, note: '' }], notes: [note([inside.id]), note([after.id]), note([])] }, doc, chapter);
+  assert.deepEqual(notes.review.notes!.map(n => n.scenes), [[inside.id]]);
+  assert.match(notes.errors.join(' '), new RegExp(`Note 2 is about "${after.id}": this review is of chapter`));
+  assert.match(notes.errors.join(' '), /Note 3 is about the whole plan/);
+
+  const far2 = doc.scenes.findIndex((_, i) => i > scope.to + 2 && i < doc.scenes.length - 1);
+  const joins = readSpecialistReply('connections', {
+    summary: 'One rough cut.',
+    joins: [...scope.joins.map(([from, to]) => ({ from, to, rating: 'smooth', note: '' })), ...(far2 > 0 ? [{ from: doc.scenes[far2 - 1].id, to: doc.scenes[far2].id, rating: 'weak', note: '' }] : [])],
+    proposals: far2 > 0 ? [{ join: [doc.scenes[far2 - 1].id, doc.scenes[far2].id], problem: 'A jump.', edits: { [doc.scenes[far2].id]: { narration: [...doc.scenes[far2].narration, 'And so on.'] } } }] : [],
+  }, doc, chapter);
+  assert.deepEqual(joins.review.joins!.map(j => [j.from, j.to]), scope.joins);
+  if (far2 > 0) assert.match(joins.errors.join(' '), /outside chapter/);
+});
+
 test('the narration and visuals specialists write notes of their own craft, and every note writer\'s accepted notes are applied together', async () => {
   const { readSpecialistReply, readyNotes, specialistPrompt } = await import('./specialists.ts');
   const { upgradeStoryboard } = await import('./upgrade.ts');

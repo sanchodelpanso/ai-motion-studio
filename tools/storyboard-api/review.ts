@@ -27,7 +27,8 @@ import { ENGINES } from './common.ts';
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
  *   GET   /api/storyboards/<name>/specialists       the specialists' reviews, newest first, which are running, and the plans
  *                                                   regenerated from review notes, newest first
- *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or all (202; the page polls)
+ *   POST  /api/storyboards/<name>/specialists/run   SpecialistRun: start one specialist or all (202; the page polls), on
+ *                                                   the whole plan or one chapter alone (chapter: its id)
  *   POST  /api/storyboards/<name>/specialists/keep  {review, proposal}: keep a proposal as one revision · …/discard: drop it
  *                                                   · …/version: try an opening or closing rewrite as a version of its scene
  *   POST  /api/storyboards/<name>/specialists/note  {review, note, decision: accept|reject|reopen}: a review note
@@ -107,7 +108,8 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       if ([body.model, body.effort].some(v => v !== undefined && typeof v !== 'string')) return reply(res, 400, { error: 'model and effort are strings.' });
       storyboardPath(name);
       if (body.research !== undefined && typeof body.research !== 'boolean') return reply(res, 400, { error: 'research is true or false.' });
-      return reply(res, 202, { started: startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.research === 'boolean' && { research: body.research }) }) });
+      if (body.chapter !== undefined && (typeof body.chapter !== 'string' || !body.chapter)) return reply(res, 400, { error: 'chapter is a chapter id of the plan.' });
+      return reply(res, 202, { started: await startSpecialists(name, { ...(kind && { kind }), ...(engine && { engine }), ...(typeof body.model === 'string' && { model: body.model }), ...(typeof body.effort === 'string' && { effort: body.effort }), ...(typeof body.research === 'boolean' && { research: body.research }), ...(typeof body.chapter === 'string' && { chapter: body.chapter }) }) });
     }
     if (what === 'specialists/note') {
       const decision = (['accept', 'reject', 'reopen'] as const).find(d => d === body.decision);

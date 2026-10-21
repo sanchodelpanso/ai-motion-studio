@@ -14,7 +14,7 @@ import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { sceneChanges } from '../src/storyboard/edit.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { SPECIALISTS, SPECIALIST_LABEL, applyProposal, baseHolds, measuredVoice, readSpecialistReply, specialistPrompt, type ReviewNote, type SpecialistKind, type SpecialistReview, type SpecialistRun, type SpecialistStatus, type VoiceTiming } from '../src/storyboard/specialists.ts';
+import { SPECIALIST_LABEL, applyProposal, chapterScope, specialistsFor, baseHolds, measuredVoice, readSpecialistReply, specialistPrompt, type ReviewNote, type SpecialistKind, type SpecialistReview, type SpecialistRun, type SpecialistStatus, type VoiceTiming } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
@@ -80,9 +80,10 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
   if (mine.has(kind)) return Promise.reject(fail(409, `The ${kind} specialist is already reviewing this plan. Wait for it.`));
   mine.add(kind);
   running.set(board, mine);
-  return hold(during(board, `${SPECIALIST_LABEL[kind]} specialist reviewing the plan`, async () => {
+  return hold(during(board, `${SPECIALIST_LABEL[kind]} specialist reviewing ${run.chapter ? `chapter ${run.chapter}` : 'the plan'}`, async () => {
     const doc = await readStoryboard(board);
     if (doc.scenes.length < 2) throw fail(400, 'A plan needs at least two scenes to be reviewed.');
+    if (run.chapter) inChapter(doc, kind, run.chapter);
     const { system, hash, cards, prompt } = await loadSpecialistGuidance(kind);
     const { engine, model, effort } = engineFor(doc, run);
     const client = clientFor(engine, effort);
@@ -98,19 +99,19 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
     }
     // Facts are the educator's and drama the story editor's: they look things up when asked to, or when the brief does.
     const research = (kind === 'educator' || kind === 'story') && engine === 'claude' && (run.research ?? !!doc.brief?.research);
-    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc, voice, research) }];
+    const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: specialistPrompt(kind, request, doc, voice, research, run.chapter) }];
     let cost = 0;
     try {
       for (let attempt = 0; ; attempt++) {
         const reply = await client.chat({ model, messages, temperature: 0.5, numCtx: 65_536, numPredict: 24_000, research });
         cost += reply.cost ?? 0;
         let read: ReturnType<typeof readSpecialistReply> | null = null, errors: string[];
-        try { read = readSpecialistReply(kind, extractJson(reply.content), doc); errors = read.errors; }
+        try { read = readSpecialistReply(kind, extractJson(reply.content), doc, run.chapter); errors = read.errors; }
         catch (e) { errors = [(e as Error).message]; }
         if (read && (!errors.length || attempt >= 1)) {
           const guidance: GuidanceStamp = { prompt, hash, cards, engine, model, effort, at: Date.now(), ...(cost && { cost }) };
           const review: SpecialistReview = {
-            id: randomUUID(), kind, board, revision: doc.review?.revision ?? 0, at: Date.now(), ...read.review,
+            id: randomUUID(), kind, board, revision: doc.review?.revision ?? 0, ...(run.chapter && { chapter: run.chapter }), at: Date.now(), ...read.review,
             ...(errors.length && { unusable: errors.slice(0, 12) }), guidance, ...(cost && { cost }),
           };
           await changeReviews(board, reviews => [review, ...reviews]);
@@ -133,9 +134,21 @@ export function runSpecialist(board: string, kind: SpecialistKind, run: Speciali
   }).finally(() => mine.delete(kind));
 }
 
-/** Start specialists on a board without waiting for them: the one asked for, or all side by side. */
-export function startSpecialists(board: string, run: SpecialistRun = {}): SpecialistKind[] {
-  const kinds = run.kind ? [run.kind] : SPECIALISTS;
+/** That a specialist can review this chapter alone: the opening only one with the first scene, the closing the last. */
+function inChapter(doc: StoryboardDoc, kind: SpecialistKind, chapter: string) {
+  const scope = chapterScope(doc, chapter);
+  if (!scope) throw fail(400, `The plan has no chapter "${chapter}".`);
+  if ((kind === 'opening' && scope.from !== 0) || (kind === 'closing' && scope.to !== doc.scenes.length - 1)) {
+    throw fail(400, `Chapter "${scope.title}" does not hold the ${kind === 'opening' ? 'first' : 'last'} scene, which is all the ${kind} specialist reviews.`);
+  }
+}
+
+/** Start specialists on a board without waiting for them: the one asked for, or all side by side (for a chapter, those it has a part for). */
+export async function startSpecialists(board: string, run: SpecialistRun = {}): Promise<SpecialistKind[]> {
+  const doc = await readStoryboard(board);
+  if (run.chapter && run.kind) inChapter(doc, run.kind, run.chapter);
+  else if (run.chapter && !chapterScope(doc, run.chapter)) throw fail(400, `The plan has no chapter "${run.chapter}".`);
+  const kinds = run.kind ? [run.kind] : specialistsFor(doc, run.chapter);
   const busy = kinds.filter(k => running.get(board)?.has(k));
   if (busy.length === kinds.length) throw fail(409, `${busy.map(k => SPECIALIST_LABEL[k]).join(' and ')} ${busy.length === 1 ? 'is' : 'are'} already reviewing this plan.`);
   const started = kinds.filter(k => !busy.includes(k));

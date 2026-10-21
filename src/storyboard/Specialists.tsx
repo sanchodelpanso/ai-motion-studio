@@ -18,7 +18,7 @@ import { ENGINE_LABEL, EngineNote, useEngine, type EngineChoice } from './engine
 import { MAX_EXTRA_CHARS, type Regeneration } from './regenerate.ts';
 import { fitInstruction, playing, unfitted } from './versions.ts';
 import { usd } from './run-state.tsx';
-import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
+import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, specialistsFor, noteOpen, readyNotes, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -354,6 +354,12 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const choice = useEngine({ tools: false });
   // The educator and the story editor may check facts on the web: as the brief asks, or for this run.
   const [research, setResearch] = useState(!!doc.brief?.research);
+  // What a run reviews: the whole plan, or one chapter alone (its id), the rest read for context.
+  const [chapter, setChapter] = useState('');
+  const scope = chapter ? chapterScope(doc, chapter) : null, all = specialistsFor(doc, scope ? chapter : undefined);
+  const chapterName = (id: string) => { const k = doc.chapters.findIndex(c => c.id === id); return k < 0 ? id : `${tr('chapter')} ${k + 1}: ${doc.chapters[k].title}`; };
+  // The opening reviews only the first scene and the closing only the last: a chapter without it has nothing for them.
+  const outside = (kind: SpecialistKind) => !!scope && !all.includes(kind) && !EXPERIMENTAL_SPECIALISTS.includes(kind);
 
   const load = useCallback(() => planApi.specialists(doc.id).then(setStatus).catch(e => setError((e as Error).message)), [doc.id]);
   useEffect(() => { load(); }, [load, revision]);
@@ -371,7 +377,7 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
   const run = async (kind?: SpecialistKind) => {
     setError('');
     try {
-      await planApi.runSpecialists(doc.id, { ...(kind && { kind }), engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }), ...(research && choice.engine === 'claude' && { research: true }) });
+      await planApi.runSpecialists(doc.id, { ...(kind && { kind }), ...(scope && { chapter }), engine: choice.engine as typeof ENGINES[number], model: choice.model, ...(choice.effort && { effort: choice.effort }), ...(research && choice.engine === 'claude' && { research: true }) });
       await load();
     } catch (e) { setError((e as Error).message); }
   };
@@ -420,8 +426,14 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
       <p className="hint">{tr('Eight reviewers, each run only when you ask. Three own a part of the video and propose the smallest edit, kept only when you keep it, as one revision: the opening (the first scene), the connections (each cut between scenes) and the closing (the last scene). Five read the whole plan, each through one lens, and write notes with a fix: the learning design (what the viewer will be able to do, and what in the plan builds it), the story editor (whether a viewer stays and trusts it: the hook, the build and its payoff, a voice that sounds like a person, fairness, the brief\'s shape), the narration (the words, as heard), the visuals (what is seen at each sentence) and the educator (facts, misconceptions, objectives, scope and pacing). Accept the notes you agree with, then regenerate the plan from them and keep the result once you have seen it: accepted notes change nothing until then. Their craft is in library/learning/skills.')}</p>
       <EngineNote choice={choice} engines={ENGINES} />
       <div className="actions">
-        <button className="go" disabled={!usable || running.filter(k => SPECIALISTS.includes(k)).length === SPECIALISTS.length} onClick={() => run()}>{status?.reviews.length ? tr('Review with all eight again') : tr('Review with all eight')}</button>
-        <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; each reads the whole plan, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
+        <select value={scope ? chapter : ''} onChange={e => setChapter(e.target.value)} title={tr('Review the whole plan, or one chapter alone: the rest of the plan is read for context, and nothing outside the chapter is noted or edited')}>
+          <option value="">{tr('Whole video')}</option>
+          {doc.chapters.map(c => <option key={c.id} value={c.id}>{chapterName(c.id)}</option>)}
+        </select>
+        <button className="go" disabled={!usable || all.every(k => running.includes(k))} onClick={() => run()}>{scope
+          ? tr('Review the chapter with all {n}', { n: all.length })
+          : status?.reviews.length ? tr('Review with all eight again') : tr('Review with all eight')}</button>
+        <span className="hint">{usable ? `${ENGINE_LABEL[choice.engine]} ${choice.model}; ${scope ? tr('each reads the chapter, the rest of the plan in outline') : tr('each reads the whole plan')}, a few minutes.` : tr('Specialists run on Claude or Codex.')}</span>
         {choice.engine === 'claude' && <label className="check" title={tr('The educator and the story editor search and read sources for every fact that can change or be disputed, and cite them in their notes. Slower, and a little more expensive.')}>
           <input type="checkbox" checked={research} onChange={e => setResearch(e.target.checked)} /> {tr('Check facts on the web')}</label>}
         {openNotes > 0 && <button className="quiet" disabled={!!busy} onClick={() => acceptAll('accept-all', noteReviews)}
@@ -442,10 +454,12 @@ export default function Specialists({ doc, onRefresh, onSeek, onStatus }: Props)
               {review?.verdict && <span className={`badge ${VERDICT_BADGE[review.verdict]}`}>{review.verdict}</span>}
               {review?.notes && <span className="hint">{review.notes.length} {tr('note')}{review.notes.length === 1 ? '' : 's'}{review.notes.some(n => n.severity === 'must') ? ` · ${review.notes.filter(n => n.severity === 'must').length} must` : ''}{review.notes.some(n => n.accepted) ? ` · ${review.notes.filter(n => n.accepted).length} accepted` : ''}</span>}
               {review?.joins && <span className="hint">{counts.smooth ?? 0} {tr('of')} {review.joins.length} {tr('joins smooth')}{counts.weak ? ` · ${counts.weak} weak` : ''}{counts.broken ? ` · ${counts.broken} broken` : ''}</span>}
+              {review?.chapter && <span className="badge" title={tr('This review read only this chapter; the rest of the plan was context')}>{chapterName(review.chapter)}</span>}
               {review && <span className="hint">{when(review.at)} · {review.guidance.engine} {review.guidance.model}{andSpend(review.cost)}</span>}
-              <button className="quiet" disabled={!usable || running.includes(kind)} onClick={() => run(kind)}>{running.includes(kind) ? tr('Reviewing…') : review ? tr('Review again') : tr('Review')}</button>
+              <button className="quiet" disabled={!usable || running.includes(kind) || outside(kind)} onClick={() => run(kind)}
+                title={outside(kind) ? kind === 'opening' ? tr('This chapter does not hold the first scene, which is all this specialist reviews') : tr('This chapter does not hold the last scene, which is all this specialist reviews') : undefined}>{running.includes(kind) ? tr('Reviewing…') : review ? tr('Review again') : tr('Review')}</button>
             </div>
-            {running.includes(kind) && <p className="hint">{tr('Reading the whole plan')}{review ? tr('; the review below is the last one') : ''}.</p>}
+            {running.includes(kind) && <p className="hint">{scope ? tr('Reading {chapter}', { chapter: chapterName(chapter) }) : tr('Reading the whole plan')}{review ? tr('; the review below is the last one') : ''}.</p>}
             {fail && !running.includes(kind) && (!review || fail.at > review.at) && <p className="error">{tr('The last review failed:')} {fail.error}</p>}
             {!review && !running.includes(kind) && !fail && <p className="hint">{kind === 'craft'
               ? tr('Not reviewed yet. Judges the whole video the way the strongest pop-science explainers are built: the hook, when the question is asked, the order of chapters and scenes, whether each scene earns its place, open questions and payoffs, then the lines.')

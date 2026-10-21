@@ -158,6 +158,8 @@ export interface SpecialistReview {
   board: string;
   /** The plan revision it read. Proposals are checked scene by scene, so other scenes may change meanwhile. */
   revision: number;
+  /** The chapter it reviewed alone, the rest of the plan read for context only; left out, the whole plan. */
+  chapter?: string;
   at: number;
   summary: string;
   /** Opening and closing: how it reads now. */
@@ -194,6 +196,30 @@ export interface SpecialistRun {
   effort?: string;
   /** The educator and the story editor search the web for what can change or be disputed (Claude). Left out, as the brief asks. */
   research?: boolean;
+  /** Review one chapter only (its id): the rest of the plan is read for context, and nothing outside it is noted or edited. */
+  chapter?: string;
+}
+
+/**
+ * What a review of one chapter covers: its scenes, in order, and the joins it rates (the cut into it, those inside
+ * it and the cut out of it). Null for a chapter the plan does not have.
+ */
+export function chapterScope(doc: StoryboardDoc, chapter: string): { title: string; scenes: string[]; from: number; to: number; joins: [string, string][] } | null {
+  const at = doc.scenes.flatMap((s, i) => s.chapter === chapter ? [i] : []);
+  if (!at.length) return null;
+  const from = at[0], to = at[at.length - 1], joins: [string, string][] = [];
+  for (let i = Math.max(1, from); i <= Math.min(doc.scenes.length - 1, to + 1); i++) joins.push([doc.scenes[i - 1].id, doc.scenes[i].id]);
+  return { title: doc.chapters.find(c => c.id === chapter)?.title ?? chapter, scenes: at.map(i => doc.scenes[i].id), from, to, joins };
+}
+
+/**
+ * The specialists of "review with all" for a chapter: the opening only when it holds the first scene, the closing
+ * only when it holds the last; every one for the whole plan.
+ */
+export function specialistsFor(doc: StoryboardDoc, chapter?: string): SpecialistKind[] {
+  const scope = chapter ? chapterScope(doc, chapter) : null;
+  if (!scope) return SPECIALISTS;
+  return SPECIALISTS.filter(k => (k !== 'opening' || scope.from === 0) && (k !== 'closing' || scope.to === doc.scenes.length - 1));
 }
 
 const ROLE: Record<SpecialistKind, string> = {
@@ -312,20 +338,21 @@ const VOICED_ROOM = 0.9;
  * The educator's timing lines: each scene's length, its words and where the voice stops in it, then how long the
  * whole video runs at this voice: the plan is retimed to the voice, so that, not the plan's estimate, is its length.
  */
-function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
+function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming, only?: Set<string>): string {
   const speed = voice?.speed ?? 1, rate = VOICE_WORDS_PER_SECOND * speed, measured = voice?.measured ?? {};
   let voiced = 0;
-  const lines = doc.scenes.map((s, i) => {
+  const lines = doc.scenes.flatMap((s, i) => {
+    if (only && !only.has(s.id)) return [];
     const said = s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' '), n = words(said);
     const pauses = s.narration.reduce((t, x) => t + (isPause(x) ? pauseSeconds(x) : 0), 0), d = durationOf(s);
     const ends = measured[s.id] ?? n / rate + pauses, how = measured[s.id] !== undefined ? 'measured' : 'estimated';
     voiced += measured[s.id] !== undefined ? d : ends + VOICED_ROOM;
-    return `- ${pad2(i + 1)} "${s.id}": scene ${round(d)} s · ${n} words${pauses ? ` · pauses ${round(pauses)} s` : ''} · voice stops at ${round(ends)} s (${how}) · ${round(d - ends)} s after it`;
+    return [`- ${pad2(i + 1)} "${s.id}": scene ${round(d)} s · ${n} words${pauses ? ` · pauses ${round(pauses)} s` : ''} · voice stops at ${round(ends)} s (${how}) · ${round(d - ends)} s after it`];
   });
   // An unvoiced plan's lengths are the planner's estimate at a slower rate: every scene would read as dead air.
   const unmeasured = !Object.keys(measured).length ? '\nNo voice-over has been made for this plan yet: every scene length here is the planner\'s estimate, and the plan is timed again to the voice once it is spoken. Write no pacing note about the time after the voice in a scene; judge whether each pause has a job and whether a scene carries too much or too little for its step.' : '';
   const asked = doc.brief ? doc.brief.minutes * 60 : 0;
-  const whole = `\nRetimed to this voice, the whole video runs about ${clock(voiced)}${asked ? `; the brief asks for ${clock(asked)}. More than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short or ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is a "pacing" note of severity "must", voiced or not: what to add or cut, or the voice speed that would land it` : ''}.`;
+  const whole = only ? `\nRetimed to this voice, the chapter runs about ${clock(voiced)} of the ${clock(doc.duration)} video.` : `\nRetimed to this voice, the whole video runs about ${clock(voiced)}${asked ? `; the brief asks for ${clock(asked)}. More than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short or ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is a "pacing" note of severity "must", voiced or not: what to add or cut, or the voice speed that would land it` : ''}.`;
   return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}${unmeasured}${whole}`;
 }
 
@@ -333,7 +360,7 @@ function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming): string {
  * Where the plan stands against the length its brief asks for, and what that leaves a fix to work with: every
  * specialist's fix adds words unless it is told what they cost.
  */
-function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind): string {
+function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind, chapter = false): string {
   if (!doc.brief) return '';
   const { asked, words, over, tooLong, tooShort } = lengthOf(doc, doc.brief.minutes), left = Math.floor(lengthCeiling(doc) - doc.duration);
   const stands = `The brief asks for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration${over > 0 ? `: ${Math.round(over)} seconds over${tooLong ? ', which is too long' : ''}` : over < -1 ? `: ${Math.round(-over)} seconds short${tooShort ? ', which is too short' : ''}` : ''}.`;
@@ -343,7 +370,7 @@ function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind): string {
   const fits = tooShort
     ? ' The plan is short of its length: a fix may add what the viewer needs, up to the length asked for, saying what it adds; never filler or a recap.'
     : ` A fix that adds words, a pause or a scene says what it cuts to make the room, so the plan your notes lead to is no longer than this one${tooLong ? ' and, where a note can, shorter' : ''}.`;
-  return `LENGTH\n${stands}${fits}${kind === 'educator'
+  return `LENGTH\n${stands}${fits}${kind === 'educator' && !chapter
     ? ` A plan more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over its length gets a "scope" note of severity "must" that names the scenes or sentences to cut and what the viewer loses with each; one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short gets one that names what to add, the brief's own sections first.` : ''}`;
 }
 
@@ -414,31 +441,34 @@ ${NOTE_RULES}
 }
 
 /** The request: the brief as the planner read it, the entities, every scene, and what this specialist replies. */
-export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc: StoryboardDoc, voice?: VoiceTiming, research = false): string {
-  const brief = doc.brief;
+export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc: StoryboardDoc, voice?: VoiceTiming, research = false, chapter?: string): string {
+  const brief = doc.brief, scope = chapter ? chapterScope(doc, chapter) : null, only = scope ? new Set(scope.scenes) : undefined;
   // The brief as the planner read it, without its instruction to research: a reviewer that researches is told its own.
   const request: BoardRequest = given.brief?.research ? { ...given, brief: { ...given.brief, research: undefined } } : given;
   const looksUp = research && (kind === 'educator' || kind === 'story')
     ? 'RESEARCH: you can search the web and read pages. Check each fact in the plan that the brief does not supply and that could have changed or that a viewer could dispute (who makes or runs what, partnerships, licences, dates, prices, records, the order things happened in), and every turn of the drama, against a primary source or a reputable report. A fact the sources contradict or cannot confirm is a note: quote the source and its link in the fix. Say in the checks what you looked up.'
     : '';
   const entities = doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '';
-  const plan = [`THE PLAN: ${doc.title} (${clock(doc.duration)}, ${doc.scenes.length} scenes)${doc.lede ? `\n${doc.lede}` : ''}`, ...doc.scenes.map((s, i) => sceneBlock(doc, s, i))];
+  const plan = [`THE PLAN: ${doc.title} (${clock(doc.duration)}, ${doc.scenes.length} scenes)${doc.lede ? `\n${doc.lede}` : ''}`,
+    ...(scope ? chapterPlan(doc, scope) : doc.scenes.map((s, i) => sceneBlock(doc, s, i)))];
+  const one = scope ? scopeBlock(doc, kind, scope) : '';
   if (writesNotes(kind)) {
     // The check question goes only to those who judge whether the plan lets a viewer answer it.
     const educator = kind === 'educator', story = kind === 'story', pictured = educator || story || kind === 'visuals';
     return [
       boardPrompt(request),
-      educator && brief?.misconceptions?.length ? `THE MISCONCEPTIONS BY INDEX (report each one under this index)\n${brief.misconceptions.map((m, k) => `${k}. ${m}`).join('\n')}` : '',
-      (educator || kind === 'design') && brief?.check ? `CHECK QUESTION (never shown to the planner; a viewer of this plan should be able to answer it)\n${brief.check.question}${brief.check.reasoning ? `\nThe reasoning expected: ${brief.check.reasoning}` : ''}` : '',
+      educator && !scope && brief?.misconceptions?.length ? `THE MISCONCEPTIONS BY INDEX (report each one under this index)\n${brief.misconceptions.map((m, k) => `${k}. ${m}`).join('\n')}` : '',
+      (educator || kind === 'design') && !scope && brief?.check ? `CHECK QUESTION (never shown to the planner; a viewer of this plan should be able to answer it)\n${brief.check.question}${brief.check.reasoning ? `\nThe reasoning expected: ${brief.check.reasoning}` : ''}` : '',
       entities,
       pictured && doc.legend.length ? `THE COLOUR LEGEND\n${doc.legend.map(l => `- ${l.label}`).join('\n')}` : '',
       pictured && doc.production?.continuity?.length ? `CONTINUITY THE PLAN PROMISES\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
       // The trades the planner says it made against the brief: the story editor and the educator judge them.
       (educator || story) && doc.production?.openQuestions?.length ? `WHAT THE PLANNER LEFT OPEN (its own words)\n${doc.production.openQuestions.map(q => `- ${q}`).join('\n')}` : '',
       ...plan,
-      educator || story || kind === 'craft' ? timingBlock(doc, voice) : '',
-      lengthBlock(doc, kind),
+      educator || story || kind === 'craft' ? timingBlock(doc, voice, only) : '',
+      lengthBlock(doc, kind, !!scope),
       looksUp,
+      one,
       notesTask(kind),
     ].filter(Boolean).join('\n\n');
   }
@@ -470,10 +500,10 @@ The last scene is "${last.id}" (about ${Math.round(durationOf(last))} s of a ${c
 - No proposal when the close is strong. Otherwise one, or two alternatives that close in different ways; each stands on its own and edits only "${last.id}".
 - Its first sentence follows from the last sentence of the scene before as that is now.`
     : `REVIEW THE CONNECTIONS
-Rate each of the ${doc.scenes.length - 1} joins between neighbouring scenes, reading the end of one and the start of the next as one passage, in the words and in what the beats and links say the picture leaves and starts on, then reply with one JSON object, nothing else:
+Rate each of the ${scope ? `${scope.joins.length} joins into, inside and out of the chapter (${scope.joins.map(([a, b]) => `"${a}" → "${b}"`).join(', ')})` : `${doc.scenes.length - 1} joins between neighbouring scenes`}, reading the end of one and the start of the next as one passage, in the words and in what the beats and links say the picture leaves and starts on, then reply with one JSON object, nothing else:
 {
   "summary": "two or three sentences: how the video holds together across its cuts, and where it loses the viewer",
-  "joins": [{"from": "<scene id>", "to": "<the next scene's id>", "rating": "smooth" | "weak" | "broken", "note": "what the viewer hears and sees at the cut, in a few words"}, … every neighbouring pair, in order],
+  "joins": [{"from": "<scene id>", "to": "<the next scene's id>", "rating": "smooth" | "weak" | "broken", "note": "what the viewer hears and sees at the cut, in a few words"}, … ${scope ? 'each of those joins' : 'every neighbouring pair'}, in order],
   "proposals": [
     {"join": ["<scene id>", "<the next scene's id>"], "problem": "what the viewer meets go wrong at the cut, in one sentence", "evidence": ["the end of one scene and the start of the next, quoted"], "why": "why the bridge you write fixes it", "edits": {"<scene id>": { the fields you change }, "<the next scene's id>": { … }}}
   ]
@@ -483,7 +513,33 @@ ${doc.scenes.length > 2
     : `- The only join ("${first.id}" → "${second?.id ?? ''}") belongs to the opening and closing specialists: rate it, and propose nothing.`}
 - A proposal edits one or both scenes of its join and nothing else, and no scene is edited by two proposals: where two joins in a row need the same scene, fix one of them from its other side.
 - Update the "link" of a scene whose ending you change, so it says what the words now say and whether the idea carries across the cut.`;
-  return [boardPrompt(request), entities, ...plan, lengthBlock(doc, kind), task, EDITS_FORM].filter(Boolean).join('\n\n');
+  return [boardPrompt(request), entities, ...plan, lengthBlock(doc, kind, !!scope), one, task, EDITS_FORM].filter(Boolean).join('\n\n');
+}
+
+/** The plan as a chapter's review reads it: the chapter and the scene either side in full, the rest in outline. */
+function chapterPlan(doc: StoryboardDoc, scope: NonNullable<ReturnType<typeof chapterScope>>): string[] {
+  const near = (i: number) => i >= scope.from - 1 && i <= scope.to + 1;
+  const outline = (at: (i: number) => boolean, heading: string) => {
+    const lines = doc.scenes.flatMap((s, i) => at(i) ? [`- ${pad2(i + 1)} "${s.id}": ${s.title}${s.purpose ? `: ${s.purpose}` : ''}`] : []);
+    return lines.length ? `${heading}\n${lines.join('\n')}` : '';
+  };
+  return [
+    outline(i => i < scope.from - 1, 'BEFORE THE CHAPTER (in outline: the viewer has watched it)'),
+    ...doc.scenes.flatMap((s, i) => near(i) ? [sceneBlock(doc, s, i)] : []),
+    outline(i => i > scope.to + 1, 'AFTER THE CHAPTER (in outline: what it leads into)'),
+  ].filter(Boolean);
+}
+
+/** What a review of one chapter judges and may touch. */
+function scopeBlock(doc: StoryboardDoc, kind: SpecialistKind, scope: NonNullable<ReturnType<typeof chapterScope>>): string {
+  const first = doc.scenes[scope.from], last = doc.scenes[scope.to];
+  const touches = writesNotes(kind)
+    ? `Your notes are about its scenes only: each note's "scenes" lists the ones it is about, all of them from ${scope.scenes.map(id => `"${id}"`).join(', ')}.${kind === 'educator' ? ' Leave out "misconceptions": they are judged over the whole video.' : ''}`
+    : kind === 'connections'
+      ? 'You rate and fix only the joins named below, the cut into the chapter and the cut out of it included.'
+      : `You review ${kind === 'opening' ? 'the first' : 'the last'} scene as it sits in this chapter.`;
+  return `ONE CHAPTER
+This review is of chapter "${scope.title}" alone: scenes ${pad2(scope.from + 1)}–${pad2(scope.to + 1)} ("${first.id}" to "${last.id}", ${clock(first.start)}–${clock(last.end)} of ${clock(doc.duration)}). The rest of the video is reviewed on its own; it is here so you judge the chapter as the viewer meets it, after what comes before. Wherever the task below says the plan or the video, read this chapter: your summary and checks judge it. ${touches}`;
 }
 
 const text = (v: unknown) => typeof v === 'string' ? v.trim() : '';
@@ -545,8 +601,9 @@ type ReviewContent = Pick<SpecialistReview, 'summary' | 'rating' | 'checks' | 'j
  * A note writer's reply as a review: its checks and notes (the educator's verdict and misconceptions too), and what
  * is wrong with it. A note is only of a kind its own craft has.
  */
-function readNotesReply(writer: NoteWriter, r: Record<string, unknown>, doc: StoryboardDoc): { review: ReviewContent; errors: string[] } {
+function readNotesReply(writer: NoteWriter, r: Record<string, unknown>, doc: StoryboardDoc, scope: ReturnType<typeof chapterScope>): { review: ReviewContent; errors: string[] } {
   const errors: string[] = [], known = new Set(doc.scenes.map(s => s.id)), order = new Map(doc.scenes.map((s, i) => [s.id, i]));
+  const mine = scope && new Set(scope.scenes);
   const kinds: readonly ReviewNoteKind[] = NOTE_KINDS[writer];
   const review: ReviewContent = { summary: text(r.summary), proposals: [] };
   if (!review.summary) errors.push('"summary" is missing.');
@@ -557,7 +614,8 @@ function readNotesReply(writer: NoteWriter, r: Record<string, unknown>, doc: Sto
   review.checks = (Array.isArray(r.checks) ? r.checks as Record<string, unknown>[] : [])
     .map(c => ({ check: text(c?.check), ok: c?.ok === true, note: text(c?.note) })).filter(c => c.check);
   if (!review.checks.length) errors.push('"checks" judges each area of the craft: {check, ok, note}.');
-  if (writer === 'educator') {
+  // Misconceptions are judged over the whole video: a chapter's educator leaves them out.
+  if (writer === 'educator' && !scope) {
     const count = doc.brief?.misconceptions?.length ?? 0, seen = new Set<number>();
     review.misconceptions = (Array.isArray(r.misconceptions) ? r.misconceptions as Record<string, unknown>[] : []).flatMap(m => {
       const k = Number(m?.misconception);
@@ -574,6 +632,8 @@ function readNotesReply(writer: NoteWriter, r: Record<string, unknown>, doc: Sto
     if (!kind) { errors.push(`${where}: "kind" is one of ${kinds.join(', ')}.`); return; }
     if (!problem || !fix) { errors.push(`${where} needs its "problem" and its "fix".`); return; }
     if (unknown.length) { errors.push(`${where} is about ${unknown.map(id => `"${id}"`).join(', ')}, which ${unknown.length === 1 ? 'is not a scene' : 'are not scenes'} of the plan.`); return; }
+    const outside = mine ? scenes.filter(id => !mine.has(id)) : [];
+    if (mine && (!scenes.length || outside.length)) { errors.push(`${where} is about ${scenes.length ? outside.map(id => `"${id}"`).join(', ') : 'the whole plan'}: this review is of chapter "${scope!.title}" alone, so a note lists the scenes of it that it is about.`); return; }
     review.notes!.push({
       id: `n${k + 1}`, kind, severity: NOTE_SEVERITIES.find(x => x === n?.severity) ?? 'should',
       scenes: [...new Set(scenes)].sort((a, b) => order.get(a)! - order.get(b)!), problem, evidence: lines(n?.evidence), fix,
@@ -586,9 +646,12 @@ function readNotesReply(writer: NoteWriter, r: Record<string, unknown>, doc: Sto
  * A specialist's reply as a review of `doc`: the proposals that can be used, and what is wrong with the rest, for
  * one more try. A proposal that would change nothing is left out without complaint.
  */
-export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: StoryboardDoc): { review: ReviewContent; errors: string[] } {
+export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: StoryboardDoc, chapter?: string): { review: ReviewContent; errors: string[] } {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>, errors: string[] = [];
-  if (writesNotes(kind)) return readNotesReply(kind, r, doc);
+  const scope = chapter ? chapterScope(doc, chapter) : null;
+  if (writesNotes(kind)) return readNotesReply(kind, r, doc, scope);
+  // A chapter's connections rate and fix only the joins into, inside and out of it.
+  const ours = scope && new Set(scope.joins.map(([a, b]) => `${a}>${b}`)), inScope = (from: string, to: string) => !ours || ours.has(`${from}>${to}`);
   const order = new Map(doc.scenes.map((s, i) => [s.id, i]));
   const first = doc.scenes[0].id, last = doc.scenes[doc.scenes.length - 1].id;
   // The opening and the closing each rewrite the one scene they own; the connections fix the joins between.
@@ -603,9 +666,9 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
   } else {
     review.joins = (Array.isArray(r.joins) ? r.joins as Record<string, unknown>[] : []).flatMap(j => {
       const from = text(j?.from), to = text(j?.to), rating = (['smooth', 'weak', 'broken'] as const).find(x => x === j?.rating);
-      return order.has(from) && order.get(to) === order.get(from)! + 1 && rating ? [{ from, to, rating, note: text(j?.note) }] : [];
+      return order.has(from) && order.get(to) === order.get(from)! + 1 && inScope(from, to) && rating ? [{ from, to, rating, note: text(j?.note) }] : [];
     });
-    if (doc.scenes.length > 1 && !review.joins.length) errors.push('"joins" rates every pair of neighbouring scenes: {from, to, rating, note}.');
+    if (doc.scenes.length > 1 && !review.joins.length) errors.push(`"joins" rates ${scope ? 'each join into, inside and out of the chapter' : 'every pair of neighbouring scenes'}: {from, to, rating, note}.`);
   }
   const given = Array.isArray(r.proposals) ? r.proposals as Record<string, unknown>[] : [];
   const edited = new Set<string>();
@@ -629,6 +692,7 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
       if (pair.length !== 2 || !order.has(pair[0]) || order.get(pair[1]) !== order.get(pair[0])! + 1) { errors.push(`${where}: "join" is two neighbouring scene ids, in order.`); return; }
       if (pair[0] === first) { errors.push(`${where} is about the first join, which belongs to the opening specialist.`); return; }
       if (pair[1] === last) { errors.push(`${where} is about the last join, which belongs to the closing specialist.`); return; }
+      if (!inScope(pair[0], pair[1])) { errors.push(`${where} is about ${pair[0]} → ${pair[1]}, outside chapter "${scope!.title}": fix only the joins into, inside and out of it.`); return; }
       if (ids.some(id => !pair.includes(id))) { errors.push(`${where} edits a scene outside its join ${pair[0]} → ${pair[1]}.`); return; }
       const twice = ids.filter(id => edited.has(id));
       if (twice.length) { errors.push(`${where} edits "${twice[0]}", which an earlier proposal edits too: fix that join from its other side.`); return; }
