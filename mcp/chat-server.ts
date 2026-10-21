@@ -14,7 +14,7 @@ import { readyAssets } from '../src/storyboard/assets.ts';
 import { contentHash } from '../src/storyboard/mock-plan.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
-import { durationOf, MAX_NOTE_CHARS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import { currentVersion } from '../src/looks/library.ts';
 import { MAX_EXTRA_CHARS } from '../src/storyboard/regenerate.ts';
 import { boardRef, findChatRefs } from '../src/chat/refs.ts';
@@ -417,6 +417,26 @@ function createServer() {
       const now = r.doc.scenes.find(x => x.id === scene);
       await change(b, `${boardRef(b, scene)}: ${Object.keys(edit).join(', ')} (${why})`, { kind: 'scene', scene, edit: before, was: s, ...(now && { after: now }) });
       return done(text(`Saved as revision ${r.doc.review?.revision}.${r.warnings.length ? ` Warnings: ${r.warnings.join(' ')}` : ''}${now ? ` The scene runs ${Math.round(durationOf(now) * 10) / 10} s now.` : ''}`));
+    } catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('edit_chapter', {
+    title: 'Set a chapter\'s theme',
+    description: `Give a chapter of a storyboard a theme of its own inside the video's look, or take it away (theme: null), saved at once (the creator can take it back). Its scenes keep the look's line, type and ground and add what the theme names: brief says what they show their own way (who or what is drawn how, what is coloured), colours (at most ${MAX_THEME_COLOURS}) are {hex: "#rrggbb", means: what it colours}. Every run that draws, fixes or connects a scene of the chapter from then on is given it, and it wins over the look's palette there; scenes drawn already change only when they are drawn or fixed again. Replaces the chapter's theme whole.`,
+    inputSchema: z.object({
+      board: boardArg, chapter: z.string().min(1).max(80).describe('A chapter id of that storyboard.'),
+      theme: z.object({ brief: z.string().min(1).max(MAX_THEME_CHARS), colours: z.array(z.object({ hex: z.string().regex(/^#[0-9a-fA-F]{6}$/), means: z.string().min(1).max(120) })).max(MAX_THEME_COLOURS) }).nullable(),
+      why: z.string().min(1).max(400),
+    }),
+  }, async ({ board: b, chapter, theme, why }) => {
+    try {
+      const doc = await api<StoryboardDoc>('GET', boardPath(b)), ch = doc.chapters.find(c => c.id === chapter);
+      if (!ch) return fail(`"${doc.title}" has no chapter "${chapter}". Its chapters: ${doc.chapters.map(c => `${c.id} (${c.title})`).join(', ')}.`);
+      const was = doc.themes?.[chapter] ?? null;
+      await api<StoryboardDoc>('PATCH', boardPath(b), { themes: { [chapter]: theme } });
+      await change(b, `Chapter "${ch.title}": ${theme ? 'theme set' : 'theme removed'} (${why})`, { kind: 'theme', chapter, was });
+      const scenes = doc.scenes.filter(s => s.chapter === chapter), look = doc.looks2d?.find(l => l.id === doc.look2d), drawn = scenes.filter(s => look?.scenes[s.id]);
+      return done(text(`${theme ? 'Theme set on' : 'Theme taken off'} chapter "${ch.title}" (${scenes.length} scenes).${drawn.length ? ` ${drawn.length} of them are drawn already (${drawn.map(s => s.id).join(', ')}) and keep their drawing until they are drawn or fixed again: a comment on each saying what the theme changes there, then one fix run for them all.` : ''}`));
     } catch (e) { return fail((e as Error).message); }
   });
 

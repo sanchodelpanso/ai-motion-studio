@@ -52,7 +52,7 @@ import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { typing } from './ScenePlayer.tsx';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 
@@ -126,6 +126,15 @@ function ModeSwitch({ value, onChange }: { value: EditorMode; onChange(mode: Edi
   </span>;
 }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** A chapter's theme under its marker: its colours, then what its scenes show their own way. The chat sets it. */
+const ChapterThemeLine = ({ theme }: { theme: ChapterTheme }) => (
+  <p className="chap-theme">
+    <span className="visually-hidden">{tr('Chapter theme')}: </span>
+    {theme.colours.map(c => <i key={c.hex} className="chap-swatch" style={{ background: c.hex }} title={`${c.hex} · ${c.means}`} aria-hidden="true" />)}
+    {theme.brief}
+  </p>
+);
+
 const Play = ({ playing }: { playing: boolean }) => playing ? <Pause className="filled" /> : <PlayIcon className="filled" />;
 
 interface Props {
@@ -988,7 +997,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         help={tr('What the plan says about making the video: its chapters, the shots that matter most, the rules every scene keeps, and what is still open.')} />
       <div className="new-main sections production-notes">
         <Section n={1} title="Chapter markers" count={doc.chapters.length}>
-          <ul className="chaps">{doc.chapters.map(h => <li key={h.id}><button type="button" className="tcode" title={tr('Go to this moment')} onClick={() => seekTo(chapterStart(doc, h.id))}>{timecode(chapterStart(doc, h.id))}</button><span>{h.title}</span></li>)}</ul>
+          <ul className="chaps">{doc.chapters.map(h => <li key={h.id}><button type="button" className="tcode" title={tr('Go to this moment')} onClick={() => seekTo(chapterStart(doc, h.id))}>{timecode(chapterStart(doc, h.id))}</button><div><span>{h.title}</span>{doc.themes?.[h.id] && <ChapterThemeLine theme={doc.themes[h.id]} />}</div></li>)}</ul>
         </Section>
         <Section n={2} title="Shots and continuity">
           <div className="points-grid">

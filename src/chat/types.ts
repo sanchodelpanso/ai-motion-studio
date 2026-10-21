@@ -3,7 +3,7 @@
 // way the creator would. Small changes it makes at once, each with how to take it back; anything that spends money
 // or deletes waits for the creator's OK, unless the chat is set to run by itself (then only deleting waits). Kept in src/ so the page and the server read the same shapes.
 import type { EngineId } from '../agents/engines.ts';
-import type { EditNote, SceneStills, StoryScene } from '../storyboard/types.ts';
+import type { ChapterTheme, EditNote, SceneStills, StoryScene } from '../storyboard/types.ts';
 import { lang } from '../i18n/index.ts';
 
 /** Chats belong to a storyboard (its id), or to the library when no storyboard is open. */
@@ -107,6 +107,8 @@ export type ChatUndo =
   | { kind: 'drawing'; look: string; scene: string; code: string; had: boolean }
   /** A comment left on the video's timeline (an edit note), by id. */
   | { kind: 'note'; remove: string }
+  /** A chapter's theme as it was (null: it had none). */
+  | { kind: 'theme'; chapter: string; was: ChapterTheme | null }
   /** A timeline comment changed: its words, picture and done as they were. */
   | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; done: EditNote['done'] | null } };
 

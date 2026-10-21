@@ -6,7 +6,7 @@
 import { assetSection } from './assets.ts';
 import { objectsSection } from './canvas-objects.ts';
 import type { Direction } from './direction.ts';
-import { beatsOf, durationOf, narrationLine, pad2, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
+import { beatsOf, durationOf, narrationLine, pad2, themeOf, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** The transitions a scene can open on, as the kit draws them (__frame). */
 export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch'] as const;
@@ -410,7 +410,7 @@ export function extractCode(text: string): string {
 
 export const ANIMATIC_SYSTEM = `You produce an accepted visual explanation in its chosen art direction, using the HTML Canvas 2D API. The storyboard decides what the viewer learns, what is shown, its exact words, and when each event happens. The art direction decides how it is depicted. Preserve the narration, counts, order, values, attention targets, holds and every scene's "Must keep" constraints. Do not add a hook, payoff, label, sound hit or decorative event.
 
-The look is the style's. While the video is blocked out, that is a plain schematic mock: neutral greys, the colour language as the only colour, labelled shapes. Once it is produced in an art direction (a print, a paper cut-out, an ink drawing, a toon or anything else), every frame is drawn in that look: its palette and nothing else, its line, its texture, its type.
+The look is the style's. While the video is blocked out, that is a plain schematic mock: neutral greys, the colour language as the only colour, labelled shapes. Once it is produced in an art direction (a print, a paper cut-out, an ink drawing, a toon or anything else), every frame is drawn in that look: its palette and nothing else (but the colours of a chapter's theme, where the scene's request gives one), its line, its texture, its type.
 
 THE CANVAS
 - 1600 × 900, origin top left. Title safe is x 80–1520, y 45–855: keep type inside it.
@@ -419,7 +419,7 @@ THE CANVAS
 - The background and the scene's transition in are drawn for you before draw runs, and draw runs inside c.save()/c.restore(). Do not clear the canvas or repaint the whole backdrop unless the scene's world changes.
 - The transition in comes from the storyboard and is drawn for you over the scene's first 0.3–0.6 s: cut; fade (up from the deep colour); dissolve (the previous scene's last frame mixes into this one); slide (this scene pushes the previous one out to the left); whip (a fast push with speed lines); wipe (left to right), clock (a clock wipe from 12 o'clock) and iris (a circle opening from the centre), each uncovering this scene over the previous scene's last frame; punch (a zoom in with a flash). Draw the scene's own opening state from s = 0 and let the transition join it to the scene before: never draw the previous scene yourself.
 - Fonts: only FD(size, weight) (the display face) and FM(size, weight) (the mono face). The style picks the faces in LOOK, from those the page has: "Archivo Variable" (a grotesque, 100–900 and widths), "DM Sans Variable" (a geometric sans), "Source Serif 4 Variable" (a text serif, italic too), "Roboto Condensed" (700 only), "JetBrains Mono" and "DM Mono" (400 and 500). End a stack with a generic family (sans-serif, serif, monospace).
-- Every c.save() has its c.restore(). Radii are never negative. Colours come from P; a key P lacks is undefined and draws nothing.
+- Every c.save() has its c.restore(). Radii are never negative. Colours come from P (and a chapter theme's, where given); a key P lacks is undefined and draws nothing.
 - Keep a frame under a few thousand drawing calls.
 
 THE KIT (defined before your code: call these, never redefine their names)
@@ -807,6 +807,15 @@ function sceneLook(doc: StoryboardDoc): string {
   return `## The look (the style draws in it: hold every frame to it)\n${[notes, lines.join('\n')].filter(Boolean).join('\n\n')}`;
 }
 
+/** The theme of the scene's chapter, after the look: what it adds wins over the look's palette in this chapter. */
+function themeSection(doc: StoryboardDoc, s: StoryScene): string {
+  const t = themeOf(doc, s.id);
+  if (!t) return '';
+  return `## This chapter's theme: ${t.chapter.title}
+Every scene of this chapter keeps the look's line, type, texture and ground, and shows this as well. Here it wins over the look's palette and colour rules, and over the rule to leave the stills' colours behind: draw what it names as it says.
+${t.theme.brief}${t.theme.colours.length ? `\nIts colours, written into the scene as they are (a const for each at the top of the code), only where the theme puts them; P for everything else:\n${t.theme.colours.map(c => `- ${c.hex}: ${c.means}`).join('\n')}` : ''}`;
+}
+
 /** A scene drawn from its direction: what it explains, how the director stages it, and its neighbours' boundaries. */
 function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current, frames, stills }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current' | 'frames' | 'stills'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1], beats = beatsOf(s);
@@ -831,6 +840,7 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, closing on: ${shots[prev.id]?.closes ?? prev.visuals.at(-1) ?? ''}${prev.link ? `\nHow the idea carries on: ${prev.link}` : ''}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title}, opening on: ${shots[next.id]?.opens ?? next.visuals[0] ?? ''}` : 'It ends the video: hold its last beat to the end.'}`,
     doc.legend.length ? `## Colour language${ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     sceneLook(doc),
+    themeSection(doc, s),
     assetSection(doc, s.id),
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     objectsSection(style),
@@ -865,7 +875,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     doc.legend.length ? `## Colour language${styled && ownColours(doc) ? ' (each meaning has its key in P: draw it with that key, never a colour of its own)' : ''}\n${doc.legend.map(l => `- ${l.color} ${l.label}`).join('\n')}` : '',
     `## Around it\n${prev ? `Before it: ${pad2(index)} ${prev.title}, ending on: ${prev.visuals.at(-1) ?? prev.composition}` : 'It opens the video.'}\n${next ? `After it: ${pad2(index + 2)} ${next.title} (${next.camera.transition}), opening on: ${next.visuals[0] ?? next.composition}` : 'It ends the video: hold its last beat to the end.'}`,
     assetSection(doc, s.id),
-    styled ? sceneLook(doc) : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
+    styled ? [sceneLook(doc), themeSection(doc, s)].filter(Boolean).join('\n\n') : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) && stills ? `## The style's helpers (use one only where it draws a thing as the stills show it)\n${styleCard(style)}\n\nThe stills decide what each thing looks like and where it sits. A helper that draws a thing another way (a bar where the still has a line chart, another layout, another size) is not used for it: draw that thing as the still shows it, in the look's palette P, line, type and card treatment, with a top-level function of the scene's own. This wins over the rule to draw a thing with the style's helper for it (its "// Depicts:" line). Use appear(), vanish(), focus(), tag() and flow() for motion and labels where the style has them. Never call background() or overlay(): they are drawn for you.`
     : styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
     `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
@@ -890,7 +900,7 @@ ${plan}
 \`\`\`
 Redraw it in the style and look above and keep this blocking: every thing where the plan puts it, every step at its time, the same words on screen in the same letter case. The plan says what is where and when, not how it looks: draw each thing as this look draws it (the style's helpers wherever one fits) and show a highlight, a pointer or a count the way the look would. The plan comes from the reviewed storyboard: where it has no step, nothing moves, and its words are kept exactly. Every label, number and sign keeps clear space of its own.` : '',
     refs ? `## Look references\nThe ${refs === 1 ? 'last picture attached is a look reference' : `last ${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
-    current && keepBlocking ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRedraw it in the style and look above and keep its blocking: what is where, what appears, moves and leaves when (every beat at its time), the camera keys and the type. Change only how things are drawn: colours from P (none written into the scene), the style's helpers in place of the scene's own drawing wherever one fits, and the line, texture, shading and type the look asks for.`
+    current && keepBlocking ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRedraw it in the style and look above and keep its blocking: what is where, what appears, moves and leaves when (every beat at its time), the camera keys and the type. Change only how things are drawn: colours from P (none written into the scene but a chapter theme's), the style's helpers in place of the scene's own drawing wherever one fits, and the line, texture, shading and type the look asks for.`
       : current ? `## The scene as it is now\n\`\`\`js\n${current}\n\`\`\`\nRevise it as asked below; keep what works.` : '',
     examples?.length ? examplesSection(examples) : '',
     direction?.trim() ? `## ${keepBlocking ? 'Also change' : 'What to change'}\n${direction.trim()}` : '',
@@ -983,6 +993,8 @@ const JOINED: Partial<Record<Transition, string>> = {
  */
 export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, notePictures = 0, revisedBefore, across }: ConnectPromptInput): string {
   const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens, tr = transitionOf(s, shots?.[s.id]);
+  // A cut out of a themed chapter into another: the theme's colours do not carry over.
+  const left = prev.chapter !== s.chapter ? themeOf(doc, prev.id) : undefined;
   return [
     `# Connecting scene ${pad2(index + 1)} (${s.title}) to scene ${pad2(index)} (${prev.title})`,
     `Each scene was drawn on its own. ${pictures ? `The two pictures attached are the last frame of scene ${pad2(index)} and the first frame of scene ${pad2(index + 1)} as drawn now.` : `Read both scenes' code below for where everything is at the end of scene ${pad2(index)} and at the start of scene ${pad2(index + 1)}.`} Make the cut between them read as one video.`,
@@ -1003,6 +1015,8 @@ Preserve counts, order, values and letter case. Keep the last beat visible throu
     `## The scene before, as drawn${across ? ` in ${across.name} (on that look's own style, not loaded here)` : ''}\n\`\`\`js\n${before}\n\`\`\``,
     `## This scene, as drawn\n\`\`\`js\n${code}\n\`\`\``,
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
+    themeSection(doc, s),
+    left ? `## The cut leaves a themed chapter\nScene ${pad2(index)} closes chapter "${left.chapter.title}", whose theme is: ${left.theme.brief}\nIts colours belong to that chapter: what carries over the cut ${themeOf(doc, s.id) ? 'takes on this chapter\'s theme' : 'returns to the look\'s own palette'} over the opening, never at a jump.` : '',
     `## The video's style (loaded before your code)\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     across ? 'Reply with one ```js block, nothing else: its first line `// Transition: …`, then this scene\'s whole code, connected.' : 'Reply with one ```js block, nothing else: this scene\'s whole code, connected.',
   ].filter(Boolean).join('\n\n');

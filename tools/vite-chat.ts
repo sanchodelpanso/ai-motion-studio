@@ -442,6 +442,12 @@ export async function undo(c: ChatChange): Promise<void> {
       if (!d) throw new Error(`The storyboard "${c.board}" is gone.`);
       return d.sequence?.notes?.some(n => n.id === id) ? mergeStoryboard(d, { notes: { change: { [id]: { text: was.text, image: was.image, done: was.done } } } }) : d;
     });
+  } else if (c.undo.kind === 'theme') {
+    const { chapter, was } = c.undo;
+    await updateStoryboard(c.board, d => {
+      if (!d) throw new Error(`The storyboard "${c.board}" is gone.`);
+      return mergeStoryboard(d, { themes: { [chapter]: was } });
+    });
   } else {
     const doc = await readStoryboard(c.board);
     if (doc.review?.findings.some(f => f.id === (c.undo as { remove: string }).remove)) await changeFindings(c.board, { remove: c.undo.remove });

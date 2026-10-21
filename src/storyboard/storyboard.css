@@ -2749,6 +2749,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .production-notes .chaps li { grid-template-columns: 4em 1fr; align-items: baseline; font-size: var(--text-control); }
 .sb .production-notes .chaps button.tcode { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .sb .production-notes .chaps button.tcode:hover, .sb .production-notes .chaps button.tcode:focus-visible { text-decoration: underline; outline: none; }
+.sb .production-notes .chap-theme { margin: 4px 0 0; font-size: var(--text-ui); color: #9AA0A6; }
+.sb .production-notes .chap-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); }
 .sb .production-notes .prod-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: var(--text-control); color: #C9CDD2; }
 .sb .production-notes .prod-list b { color: var(--text); font-weight: 600; }
 .sb .view-toolbar.bare { margin-bottom: 10px; }

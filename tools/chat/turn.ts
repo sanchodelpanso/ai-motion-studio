@@ -14,7 +14,7 @@ import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'comment', 'copy_assets', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'copy_assets', 'routes', 'api'];
 /** The most one answer may spend, in US dollars (Claude). */
 const TURN_BUDGET = 5;
 
@@ -35,6 +35,7 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'sketch': return `sketch "${str(a.title)}"`;
     case 'set_stills': return `${a.clear ? 'clear the stills of' : 'set the stills of'} ${scene(a.board, a.scene)}${a.asset ? ` to asset ${str(a.asset)}` : a.code ? ' from sketch code' : ''}`;
     case 'edit_scene': return `edit ${scene(a.board, a.scene)} (${Object.keys((a.edit as object) ?? {}).join(', ')})`;
+    case 'edit_chapter': return `${a.theme ? 'set the theme of' : 'take the theme off'} chapter ${str(a.chapter)} of @board:${str(a.board)}`;
     case 'comment': return `comment on ${scene(a.board, a.scene)}`;
     case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;

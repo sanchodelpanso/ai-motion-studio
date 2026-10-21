@@ -5,7 +5,7 @@ import { animaticJobStatus } from '../animatic-job.ts';
 import { removeStoryboard } from '../storyboard-delete.ts';
 import { webglBusyUnder } from '../webgl-job.ts';
 import { voiceJobStatus } from '../voice.ts';
-import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, mergeStoryboard, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
+import { MAX_BOARD_TITLE, MAX_NOTE_CHARS, NOTE_ID, checkStoryboard, mergeStoryboard, themeProblem, type StoryboardDoc, type StoryboardPatch } from '../../src/storyboard/types.ts';
 import { mockJobStatus } from '../mock-job.ts';
 import { assetJobStatus } from '../asset-job.ts';
 import { look2DJobStatus } from '../look2d-job.ts';
@@ -41,7 +41,9 @@ function checkNotes(notes: NonNullable<StoryboardPatch['notes']>, doc: Storyboar
  *   GET   /api/storyboards/<name>        one storyboard
  *   PUT   /api/storyboards/<name>        import a (newer cut of a) storyboard; production state carries over
  *   PATCH /api/storyboards/<name>        {look?, voice?, shots?: {<scene id>: {...}}, narration?: {<scene id>: [...]}}
- *                                        change the look, the voice-over, a shot or a scene's narration
+ *                                        change the look, the voice-over, a shot or a scene's narration;
+ *                                        {themes: {<chapter id>: {brief, colours: [{hex, means}]} | null}} sets or
+ *                                        removes a chapter's theme, which every run drawing its scenes is given
  *   DELETE /api/storyboards/<name>       delete it and everything made for it (not while anything runs on it)
  */
 export const boardRoutes: Routes = async (req, res, url, query) => {
@@ -84,9 +86,14 @@ export const boardRoutes: Routes = async (req, res, url, query) => {
         if (unknown.length) throw Object.assign(new Error(`No scene ${unknown.map(id => `"${id}"`).join(', ')} in "${name}".`), { status: 400 });
         if (patch.narration && doc.brief) throw Object.assign(new Error('A planned storyboard\'s narration is changed in Edit scene, where every change is kept in its revision log.'), { status: 409 });
         if (patch.notes) checkNotes(patch.notes, doc);
+        if (patch.themes) for (const [id, t] of Object.entries(patch.themes)) {
+          if (!doc.chapters.some(c => c.id === id)) throw Object.assign(new Error(`No chapter "${id}" in "${name}". Its chapters: ${doc.chapters.map(c => c.id).join(', ')}.`), { status: 400 });
+          const bad = t === null ? null : themeProblem(t);
+          if (bad) throw Object.assign(new Error(bad), { status: 400 });
+        }
         if (patch.title !== undefined && (typeof patch.title !== 'string' || !patch.title.trim() || patch.title.trim().length > MAX_BOARD_TITLE))
           throw Object.assign(new Error(`A title is 1 to ${MAX_BOARD_TITLE} characters.`), { status: 400 });
-        return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }) });
+        return mergeStoryboard(doc, { ...(patch.title !== undefined && { title: patch.title }), ...(patch.look && { look: patch.look }), ...(patch.voice && { voice: patch.voice }), ...(patch.shots && { shots: patch.shots }), ...(patch.narration && { narration: patch.narration }), ...(patch.notes && { notes: patch.notes }), ...(patch.themes && { themes: patch.themes }) });
       });
       return reply(res, 200, saved.doc);
     }

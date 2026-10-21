@@ -170,6 +170,38 @@ export type ProductionTarget = 'canvas' | 'blender';
 
 export interface StoryChapter { id: string; name: string; title: string }
 
+/**
+ * A chapter's own accent inside the video's look: its scenes keep the look's line, type and ground, and add what the
+ * theme names (Claude's chapter in its orange, with Claude as the orange mascot). Every run that draws, fixes or
+ * connects one of its scenes is given it, and it wins over the look's palette there.
+ */
+export interface ChapterTheme {
+  /** What the chapter's scenes show their own way: "Claude is the orange mascot; Anthropic's cards and pills are orange". */
+  brief: string;
+  /** Its colours, written into its scenes as they are, each with what it is for. */
+  colours: { hex: string; means: string }[];
+}
+
+export const MAX_THEME_CHARS = 600;
+export const MAX_THEME_COLOURS = 4;
+
+/** What is wrong with a chapter theme, or null. */
+export function themeProblem(t: unknown): string | null {
+  const v = t as Partial<ChapterTheme> | null;
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return 'A chapter theme is {brief, colours}.';
+  if (typeof v.brief !== 'string' || !v.brief.trim() || v.brief.length > MAX_THEME_CHARS) return `A theme's brief is 1 to ${MAX_THEME_CHARS} characters.`;
+  if (!Array.isArray(v.colours) || v.colours.length > MAX_THEME_COLOURS
+    || !v.colours.every(c => c && typeof c.hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(c.hex) && typeof c.means === 'string' && c.means.trim() && c.means.length <= 120))
+    return `A theme's colours are at most ${MAX_THEME_COLOURS} {hex: "#rrggbb", means}, each meaning up to 120 characters.`;
+  return null;
+}
+
+/** The theme of the chapter a scene is in, with that chapter. */
+export function themeOf(doc: Pick<StoryboardDoc, 'scenes' | 'chapters' | 'themes'>, sceneId: string): { chapter: StoryChapter; theme: ChapterTheme } | undefined {
+  const id = doc.scenes.find(s => s.id === sceneId)?.chapter, theme = id ? doc.themes?.[id] : undefined, chapter = doc.chapters.find(c => c.id === id);
+  return theme && chapter ? { chapter, theme } : undefined;
+}
+
 export interface StoryboardDoc {
   version: 1;
   /** Also the prefix of its shots' scene files. */
@@ -222,6 +254,8 @@ export interface StoryboardDoc {
    * exported in its own look (sceneLookOf), and a cut between two looks is connected as a move from one into the other.
    */
   sceneLooks?: Record<string, string>;
+  /** Chapters with an accent of their own inside the look, by chapter id. */
+  themes?: Record<string, ChapterTheme>;
   /** The library look picked on New storyboard (MAX_LOOK_PICKS); storyboards from before kept up to STORED_LOOK_PICKS. */
   lookPicks?: LookPick[];
   /** Thumbnails drawn from a prompt in one of the 2D looks, newest first; only the creator deletes one. */
@@ -1634,6 +1668,10 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     && new Set(d.entities.map(e => e.id)).size === d.entities.length)) errors.push('entities must be {id, name, means, states?}, each id once.');
   if (d.target !== undefined && d.target !== 'canvas' && d.target !== 'blender') errors.push('target must be "canvas" or "blender".');
   if (d.sceneLooks !== undefined && !(!!d.sceneLooks && typeof d.sceneLooks === 'object' && !Array.isArray(d.sceneLooks) && Object.values(d.sceneLooks).every(v => typeof v === 'string' && LOOK_ID.test(v)))) errors.push('sceneLooks must map scene ids to 2D look ids.');
+  if (d.themes !== undefined) {
+    const bad = !d.themes || typeof d.themes !== 'object' || Array.isArray(d.themes) ? 'themes must map chapter ids to chapter themes.' : Object.values(d.themes).map(themeProblem).find(Boolean);
+    if (bad) errors.push(bad);
+  }
   if (errors.length) return { errors };
   const ids = new Set<string>();
   d.scenes!.forEach((s, i) => {
@@ -1690,6 +1728,15 @@ export interface StoryboardPatch {
     change?: Record<string, { text?: string; image?: string | null; done?: EditNote['done'] | null }>;
     remove?: string[];
   };
+  /** Chapter themes to set, by chapter id; null removes one. */
+  themes?: Record<string, ChapterTheme | null>;
+}
+
+/** The themes after a patch: none left is none at all. */
+function mergeThemes(themes: StoryboardDoc['themes'], patch: NonNullable<StoryboardPatch['themes']>): StoryboardDoc['themes'] {
+  const next = { ...themes };
+  for (const [id, t] of Object.entries(patch)) if (t) next[id] = { brief: t.brief.trim(), colours: t.colours.map(c => ({ hex: c.hex.toUpperCase(), means: c.means.trim() })) }; else delete next[id];
+  return Object.keys(next).length ? next : undefined;
 }
 
 export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): StoryboardDoc {
@@ -1701,7 +1748,7 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
     const loose = (cues?: Cue[]) => cues?.map((c): Cue => c[2] && narration && !narration.some(n => n.id === c[2]!.part) ? [c[0], c[1]] : c);
     return { ...s, ...(narration && { narration, ...(s.beats && { beats: loose(s.beats) }), ...(s.type && { type: loose(s.type) }), ...(s.sfx && { sfx: loose(s.sfx) }) }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
-  return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), scenes };
+  return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), ...(patch.themes && { themes: mergeThemes(doc.themes, patch.themes) }), scenes };
 }
 
 function withLook(look: StoryLook | undefined, patch: NonNullable<StoryboardPatch['look']>): StoryLook {
@@ -1762,6 +1809,7 @@ export function carryProduction(next: StoryboardDoc, previous: StoryboardDoc | n
     ...((next.looks2d ?? previous.looks2d) && { looks2d: next.looks2d ?? previous.looks2d }),
     ...((next.look2d ?? previous.look2d) && { look2d: next.look2d ?? previous.look2d }),
     ...((next.sceneLooks ?? previous.sceneLooks) && { sceneLooks: next.sceneLooks ?? previous.sceneLooks }),
+    ...((next.themes ?? previous.themes) && { themes: next.themes ?? previous.themes }),
     ...((next.lookPicks ?? previous.lookPicks) && { lookPicks: next.lookPicks ?? previous.lookPicks }),
     ...((next.thumbnails ?? previous.thumbnails) && { thumbnails: next.thumbnails ?? previous.thumbnails }),
     ...((next.stills ?? previous.stills) && { stills: next.stills ?? previous.stills }),

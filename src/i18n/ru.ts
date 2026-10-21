@@ -396,6 +396,7 @@ export const RU: Record<string, string> = {
   "Generate thumbnail": "Сгенерировать обложку",
   "Generate voice-over": "Сгенерировать озвучку",
   "Go to it": "Перейти",
+  "Chapter theme": "Тема главы",
   "Go to this moment": "Перейти к этому моменту",
   "Guidance": "Указания",
   "Guides": "Направляющие",

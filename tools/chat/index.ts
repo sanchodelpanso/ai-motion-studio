@@ -11,7 +11,7 @@ import { GROUPS, PERSPECTIVE_LIST, perspectiveOf, perspectiveRef, type Perspecti
 import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
-import { beatsOf, isPause, partText, sceneLookOf, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, isPause, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
 import { readLibraryLooks } from '../look-library-store.ts';
@@ -125,12 +125,15 @@ function describeBoard(doc: StoryboardDoc): string {
   for (const c of doc.chapters) {
     const ss = scenesOf(doc, c.id);
     if (!ss.length) continue;
-    out.push(`\n### Chapter ${c.id}: ${c.title}`, ...ss.map(s => sceneLine(doc, s)));
+    out.push(`\n### Chapter ${c.id}: ${c.title}`, doc.themes?.[c.id] ? themeLine(doc.themes[c.id]) : '', ...ss.map(s => sceneLine(doc, s)));
   }
   if (doc.looks2d?.length) out.push('\n2D looks on it (id: name, scenes drawn):', ...doc.looks2d.map(l => `- ${l.id}: ${l.name}${l.library ? ` (from @${l.library.look}/${l.library.version})` : ''}${l.graph ? ', scene graphs' : ''}, ${Object.keys(l.scenes).length} drawn${l.id === doc.look2d ? ' — the video\'s look' : ''}`));
   if (doc.assets?.length) out.push(`\nAssets: ${doc.assets.map(a => `${a.id} (${a.kind}, ${a.status}${a.file ? '' : ', no file'})`).join(', ')}. Read them all with ${boardRef(doc.id)}/assets, one with ${assetRef(doc.id, '<id>')}.`);
   return out.filter(Boolean).join('\n');
 }
+
+/** A chapter's theme, as every run drawing its scenes is given it. */
+const themeLine = (t: ChapterTheme) => `Chapter theme (edit_chapter): ${t.brief}${t.colours.length ? ` Colours: ${t.colours.map(c => `${c.hex} ${c.means}`).join('; ')}.` : ''}`;
 
 const cue = (s: StoryScene, [t, what]: [number, string, unknown?], abs = false) => `${abs ? timeText(s.start + t) : `${r1(t)} s`} ${what}`;
 
@@ -143,6 +146,7 @@ function describeScene(doc: StoryboardDoc, s: StoryScene): string {
   return [
     `## ${boardRef(doc.id, s.id)}: "${s.title}"`,
     `Scene ${i + 1} of ${doc.scenes.length} in "${doc.title}", chapter ${chapter ? `${chapter.id} (${chapter.title})` : s.chapter}; ${timeText(s.start)}–${timeText(s.end)} (${r1(s.end - s.start)} s).`,
+    doc.themes?.[s.chapter] ? themeLine(doc.themes[s.chapter]) : '',
     s.purpose ? `Purpose: ${s.purpose}` : '',
     s.assumes?.length ? `Assumes: ${s.assumes.join('; ')}` : '',
     s.establishes?.length ? `Establishes: ${s.establishes.join('; ')}` : '',

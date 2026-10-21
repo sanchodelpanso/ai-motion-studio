@@ -331,6 +331,7 @@ export const UK: Record<string, string> = {
   "Comment on this sentence": "Прокоментувати цю фразу",
   "What viewers see": "Що бачать глядачі",
   "in order": "по порядку",
+  "Chapter theme": "Тема розділу",
   "Go to this moment": "Перейти до цього моменту",
   "Comment on what viewers see here": "Прокоментувати те, що видно тут",
   "Comment on": "Коментар:",
