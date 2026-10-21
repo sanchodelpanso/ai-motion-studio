@@ -1,15 +1,15 @@
-// The Review page's player for one scene, in the 2D animatic: play it in its 2D look with the voice-over, scrub it,
-// and comment on an area of a frame. A scene not drawn in the look yet plays its plan instead, beat by beat with the
+// The 2D animatic's player for the scene at the playhead: it shows the scene in its 2D look on the video's clock (the
+// cut, with its voice, music and effects, as the board's one audio player plays it), scrubs it, and comments on an area
+// of a frame. A scene not drawn in the look yet plays its plan instead, beat by beat with the
 // voice-over, under a button to render it, so the video plays through it. A comment is an edit note at that moment (the notes the
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
 import { tr } from '../i18n/index.ts';
-import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, Volume2, VolumeX, X } from 'lucide-react';
+import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, type StoryScene, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 import { Colored } from './Sections.tsx';
-import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
 import { stillsApi } from './api.ts';
 import { stillAt } from './StillsPanel.tsx';
@@ -48,10 +48,26 @@ const overlaps = ([ax, ay, aw, ah]: Box, [bx, by, bw, bh]: Box) => ax < bx + bw 
 /** How far a comment on a cut reaches either side of it, in seconds. */
 const CUT_SIDE = 0.5;
 
-export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside, onEnd }: {
+/**
+ * The video's clock, which the player shows a moment of: the board's, which plays the cut (its picture and sound
+ * together, scene after scene). Times are seconds into the video.
+ */
+export interface SceneClock {
+  playing: boolean;
+  toggle(): void;
+  pause(): void;
+  seek(t: number): void;
+  time(): number;
+  /** Called with the time at every frame drawn while it plays, and once at each seek; returns how to stop. */
+  onFrame(draw: (t: number) => void): () => void;
+}
+
+export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside }: {
   doc: StoryboardDoc; index: number; look: Look2D;
-  /** The voice-over track, when it matches the narration: the scene's part of it plays with the scene. */
-  voiceSrc: string | null;
+  /** The video's clock: the player shows its moment in this scene, and play, the scrubber and comments move it. */
+  clock: SceneClock;
+  /** What is heard with it (the audio tracks to play), among the controls. */
+  sound?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
   /** A comment was added: its id. */
   onCommented?(id: string): void;
@@ -71,19 +87,15 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   beats?: { at: number; label: string }[];
   selectedBeat?: number;
   onBeat?(k: number): void;
-  /** At the scene's end while playing: true when the next scene is taken up, which this player goes on playing; false
-   *  pauses it on the last frame. Left out, the scene loops. */
-  onEnd?(): boolean;
 }) {
   const s = doc.scenes[index], d = durationOf(s);
-  const canvas = useRef<HTMLCanvasElement>(null), player = useRef<HTMLDivElement>(null), audio = useRef<HTMLAudioElement | null>(null);
-  const time = useRef(0);
-  const ended = useRef(onEnd);
-  ended.current = onEnd;
-  const [t, setT] = useState(0);
-  // Paused until asked: a scene opened or picked waits on its first frame.
-  const [playing, setPlaying] = useState(false);
-  const [voiceOn, setVoiceOn] = useUIState(doc.id, 'scene-player-voice', true);
+  const canvas = useRef<HTMLCanvasElement>(null), player = useRef<HTMLDivElement>(null);
+  /** Where in the scene the video's clock is. */
+  const inScene = (at: number) => Math.max(0, Math.min(d - 0.01, at - s.start));
+  const time = useRef(inScene(clock.time()));
+  const [t, setT] = useState(time.current);
+  const playing = clock.playing;
+  const pause = () => { if (clock.playing) clock.pause(); };
   const [commenting, setCommenting] = useState(false);
   const [marquee, setMarquee] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const [writing, setWriting] = useState(false);
@@ -121,24 +133,8 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     setUploadingImage(false);
     setImageError('');
   };
-  // Another scene starts from its beginning, with nothing selected.
-  useEffect(() => { time.current = 0; setT(0); cancelArea(); }, [s.id]);
-
-  // The voice-over: the whole track, kept at the scene's moment while it plays.
-  useEffect(() => {
-    if (!voiceSrc || !voiceOn) { audio.current?.pause(); audio.current = null; return; }
-    const a = new Audio(voiceSrc);
-    a.preload = 'auto';
-    audio.current = a;
-    return () => { a.pause(); if (audio.current === a) audio.current = null; };
-  }, [voiceSrc, voiceOn]);
-  const syncAudio = useCallback((play: boolean) => {
-    const a = audio.current;
-    if (!a) return;
-    a.currentTime = s.start + time.current;
-    if (play) a.play().catch(() => undefined); else a.pause();
-  }, [s.start]);
-  useEffect(() => { syncAudio(playing); }, [playing, voiceOn, voiceSrc, syncAudio]);
+  // Another scene, where the clock is in it, with nothing selected.
+  useEffect(() => { time.current = inScene(clock.time()); setT(time.current); cancelArea(); }, [s.id]);
 
   // A scene not drawn has no picture: its clock still runs, for its plan and the voice-over.
   const draw = useCallback((sec: number, tree?: FrameNode[]) => {
@@ -147,37 +143,28 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
   }, [shown, index, d, drawn]);
   useEffect(() => {
     if (!drawn) { const c = canvas.current?.getContext('2d'); c?.clearRect(0, 0, c.canvas.width, c.canvas.height); }
-    if (!playing) {
-      // Paused while commenting: what the frame drew, to name what an area covers.
-      const tree: FrameNode[] | undefined = commenting ? [] : undefined;
-      draw(time.current, tree);
-      if (tree) setObjects(tree);
-      return;
-    }
-    let frame = 0, last = performance.now();
-    const tick = (now: number) => {
-      time.current += (now - last) / 1000;
-      last = now;
-      if (time.current >= d) {
-        if (ended.current) {
-          // On into the next scene, which starts this player again from its beginning; or the video's end.
-          if (!ended.current()) { time.current = d - 0.01; draw(time.current); setT(time.current); setPlaying(false); }
-          return;
-        }
-        time.current %= d; syncAudio(true);
-      }
-      draw(time.current);
-      setT(time.current);
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [playing, draw, d, commenting, fonts, syncAudio, drawn]);
+    if (playing) return;
+    // Paused while commenting: what the frame drew, to name what an area covers.
+    const tree: FrameNode[] | undefined = commenting ? [] : undefined;
+    draw(time.current, tree);
+    if (tree) setObjects(tree);
+  }, [playing, draw, commenting, fonts, drawn]);
+  // While the video plays (and at each seek), the clock says the moment: drawn here while it is in this scene. A moment
+  // in the next scene is drawn by the player once it has taken that scene up.
+  const follow = useRef({ s, draw });
+  follow.current = { s, draw };
+  useEffect(() => clock.onFrame(at => {
+    const { s: scene, draw: paint } = follow.current;
+    if (at < scene.start - 0.001 || at >= scene.end) return;
+    time.current = at - scene.start;
+    paint(time.current);
+    setT(time.current);
+  }), [clock.onFrame]);
 
   // A comment's moment, asked from its card: paused on it, its area drawn.
-  useEffect(() => { if (seekTo && seekTo.at < s.end && seekTo.at >= s.start - 0.01) { setPlaying(false); seek(seekTo.at - s.start); } }, [seekTo?.k]);
-  const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); syncAudio(playing); if (!playing) draw(time.current); };
-  const comment = (on: boolean) => { setCommenting(on); cancelArea(); if (on) setPlaying(false); };
+  useEffect(() => { if (seekTo && seekTo.at < s.end && seekTo.at >= s.start - 0.01) { pause(); seek(seekTo.at - s.start); } }, [seekTo?.k]);
+  const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); if (!playing) draw(time.current); clock.seek(s.start + time.current); };
+  const comment = (on: boolean) => { setCommenting(on); cancelArea(); if (on) pause(); };
   const uploadImageFile = async (file: File) => {
     if (!file.type.startsWith('image/')) {
       setImageError(tr('Use a PNG, JPEG, WebP or GIF image.'));
@@ -285,26 +272,12 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
     const r = e.currentTarget.getBoundingClientRect();
     return { x: clamp((e.clientX - r.left) / r.width), y: clamp((e.clientY - r.top) / r.height) };
   };
-  // Space plays and pauses the player in view wherever the focus is, but where text is typed: before a focused button
-  // can take it as a click.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== ' ' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (typing(e.target) || !player.current?.checkVisibility()) return;
-      e.preventDefault();
-      e.stopPropagation();
-      if (!e.repeat) setPlaying(p => !p);
-    };
-    window.addEventListener('keydown', onKey, true);
-    return () => window.removeEventListener('keydown', onKey, true);
-  }, []);
   const beatAt = beats ? beats.reduce((k, b, i) => b.at <= t + 0.01 ? i : k, -1) : -1;
   // Comments whose moment this is: their areas, marked by how they stand.
   const now = s.start + t;
   const here = notes.flatMap(n => { const a = noteArea(n.text); return a && now >= n.start - 0.3 && now <= n.end + 0.3 ? [{ n, a }] : []; });
 
-  return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} role="region" aria-label={tr('Scene player')}
->
+  return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} tabIndex={-1} role="region" aria-label={tr('Scene player')}>
     <div className="frame-row">{rail}<div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
       onPointerDown={e => {
         if (!commenting || writing) return;
@@ -323,7 +296,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
         e.currentTarget.releasePointerCapture(e.pointerId);
         if (Math.abs(marquee.x1 - marquee.x0) > 0.02 && Math.abs(marquee.y1 - marquee.y0) > 0.02) setWriting(true); else setMarquee(null);
       }}
-      onClick={() => { if (!commenting && drawn) setPlaying(p => !p); }}>
+      onClick={() => { if (!commenting && drawn) clock.toggle(); }}>
       <canvas ref={canvas} width={1280} height={720} className="sketch" aria-label={tr('This scene, playing')} />
       <div className="frame-tag">{`${look.name}${look.library ? ` ${look.library.version}` : ''}`.toUpperCase()}</div>
       {!drawn && <div className={`frame-render frame-plan${still ? ' frame-still' : ''}`} onClick={e => e.stopPropagation()}>
@@ -393,19 +366,16 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       </div>}
     </div></div>{aside}</div>
     <div className="controls">
-      <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={() => setPlaying(p => !p)}>
+      <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} title={playing ? tr('Pause (Space)') : tr('Play (Space)')} onClick={clock.toggle}>
         {playing ? <Pause className="filled" /> : <Play className="filled" />}
       </button>
       <span className="tc">{seconds(t)} / {seconds(d)}</span>
       <div className="scene-scrub">
-        <input type="range" min={0} max={d} step={0.01} value={t} aria-label={tr('Time in this scene')} onChange={e => { setPlaying(false); seek(Number(e.target.value)); }} />
+        <input type="range" min={0} max={d} step={0.01} value={t} aria-label={tr('Time in this scene')} onChange={e => { pause(); seek(Number(e.target.value)); }} />
         {notes.map(n => <button key={n.id} type="button" className={`scrub-note ${noteState(n)}`} style={{ left: `${clamp((n.start - s.start) / d) * 100}%` }}
-          title={`${tr('Note')} ${n.n}: ${noteWords(n.text)}`} aria-label={`${tr('Note')} ${n.n}`} onClick={() => { setPlaying(false); seek(n.start - s.start); }} />)}
+          title={`${tr('Note')} ${n.n}: ${noteWords(n.text)}`} aria-label={`${tr('Note')} ${n.n}`} onClick={() => { pause(); seek(n.start - s.start); }} />)}
       </div>
-      <button className="icon" aria-pressed={voiceOn && !!voiceSrc} disabled={!voiceSrc} onClick={() => setVoiceOn(!voiceOn)}
-        title={voiceSrc ? tr('Voice-over') : tr('No voice-over that matches the narration: generate it in Voice-over')} aria-label={tr('Voice-over')}>
-        {voiceOn && voiceSrc ? <Volume2 /> : <VolumeX />}
-      </button>
+      {sound}
       <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Select an area of the frame and comment on it: its card then copies a reference to paste in the chat')} aria-label={tr('Comment on an area')}>
         <SquareDashed />
       </button>
@@ -418,7 +388,7 @@ export default function ScenePlayer({ doc, index, look, voiceSrc, onPatch, onCom
       {beats.map((b, k) => {
         const end = beats[k + 1]?.at ?? d;
         return <button key={k} type="button" className={`beat${k === beatAt ? ' now' : ''}${k === selectedBeat ? ' on' : ''}`} style={{ flexGrow: Math.max(0.4, end - b.at) }}
-          title={`${b.at.toFixed(1)} s · ${b.label}`} onClick={() => { setPlaying(false); seek(b.at + 0.05); onBeat?.(k); }}>
+          title={`${b.at.toFixed(1)} s · ${b.label}`} onClick={() => { pause(); seek(b.at + 0.05); onBeat?.(k); }}>
           <span className="beat-n">{String(k + 1).padStart(2, '0')}</span><span className="beat-label">{b.label}</span>
         </button>;
       })}

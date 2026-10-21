@@ -64,7 +64,7 @@ export default function SoundPanel({ doc, index, status, statusError, onRefresh,
           : tr('ElevenLabs is generating the track; you can follow it in the running-status menu above.')}</p>}
         {manifest?.music && <div className="track-out"><audio controls preload="metadata" src={soundUrl(doc.id, manifest.music.file, manifest.music.built)} /><span className="hint">{manifest.music.prompt} · {manifest.music.model}</span></div>}
         {(manifest?.library?.length ?? 0) > 1 && <div className="track-library">
-          <div className="field-label">{tr('Library')}<span>{tr('Every track is kept: place them over sections in the Editor')}</span></div>
+          <div className="field-label">{tr('Library')}<span>{tr('Every track is kept: place them over sections on the 2D animatic\'s timeline')}</span></div>
           <ul>{manifest!.library!.map(t => <li key={t.file} className={t.file === manifest!.music?.file ? 'on' : undefined}>
             <audio controls preload="none" src={soundUrl(doc.id, t.file, t.built)} />
             <span className="hint">{t.prompt} · {t.model}</span>

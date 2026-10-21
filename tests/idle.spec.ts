@@ -28,6 +28,8 @@ async function idleDraws(page: Page, settle = 1500, window = 2000) {
 test('a paused storyboard draws nothing, and draws again when played', async ({ page }) => {
   await countDraws(page);
   await page.goto('/storyboard.html?board=arrays');
+  // The board's own frame: the sketch view of the 2D animatic.
+  await page.getByRole('radio', { name: 'Sketch', exact: true }).click();
   await page.getByRole('button', { name: '03 Direct access' }).click();
   expect(await idleDraws(page)).toBe(0);
   await page.getByRole('button', { name: 'Play' }).click();

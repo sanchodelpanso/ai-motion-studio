@@ -496,7 +496,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const counts: Record<Lane, number | undefined> = { ruler: undefined, chapters: chapters.length, scenes: program.scenes.length, beats: doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0),
     voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length, notes: notes.length };
 
-  return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('Editor timeline')}>
+  return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('The cut\'s timeline')}>
     <div className="editor-tools">
       <span className="editor-clock" ref={clock} title={tr('Playhead: minutes, seconds and frame')}>0:00:00</span>
       <span className="editor-meter" ref={meter} role="meter" aria-label={tr('Level')} aria-valuemin={-48} aria-valuemax={0}><i /></span>

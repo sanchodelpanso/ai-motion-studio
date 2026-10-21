@@ -254,7 +254,7 @@ function LookViewer({ doc, look, index, drawn, chosen, busy, onIndex, onClose, o
         <span className="mono">{at.toFixed(1)} / {d.toFixed(1)} s</span>
         <button type="button" className="quiet" disabled={drawn.length < 2} onClick={() => go(1)} aria-label={tr('The next scene')}><ChevronRight className="glyph" /></button>
       </div>
-      {!chosen && <p className="hint">{tr('This is the try, played here. The storyboard\'s Editor and 2D animatic tabs keep showing the video\'s look until you press Produce the whole video in this look on the try\'s card.')}</p>}
+      {!chosen && <p className="hint">{tr('This is the try, played here. The storyboard\'s 2D animatic keeps showing the video\'s look until you press Produce the whole video in this look on the try\'s card.')}</p>}
     </div>
   </div>;
 }

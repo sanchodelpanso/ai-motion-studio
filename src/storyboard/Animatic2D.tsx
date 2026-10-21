@@ -38,7 +38,7 @@ import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
 import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
-import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes } from './ScenePlayer.tsx';
+import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
 import WebglPanel from './WebglPanel.tsx';
@@ -904,8 +904,10 @@ interface SceneProps {
   doc: StoryboardDoc;
   index: number;
   run: Look2DRun;
-  /** The voice-over track, when it matches the narration. */
-  voiceSrc: string | null;
+  /** The video's clock, which plays the cut: the player shows its moment in the scene. */
+  clock: SceneClock;
+  /** The audio tracks to play, among the player's controls. */
+  sound?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
   /** The scene's Comments panel: open, and opening it (open = true) or toggling it. */
   commenting: boolean;
@@ -923,8 +925,6 @@ interface SceneProps {
   /** The scene's Comments and Build panels, docked beside the player, and closing whichever is open. */
   dock?: ReactNode;
   onCloseDock?(): void;
-  /** Taking up another scene, for the player to play on into the next one drawn. */
-  onSelect?(index: number): void;
   /** The chapters' drawn takes, and the storyboard as the animatic plays them (src/storyboard/chapter-draft.ts). */
   takes?: ChapterTakes;
   /** How a chapter plays its take, switched from a scene's look rail. */
@@ -1064,7 +1064,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, onSelect, takes, onTake }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1253,18 +1253,12 @@ export function AnimaticScene({ doc, index, run, review, voiceSrc, onPatch, comm
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />}
       <div className="stage-main">
         {webgl && look ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
-          : <ScenePlayer doc={shown} index={index} look={playLook} voiceSrc={voiceSrc} onPatch={onPatch} onCommented={() => onComments(true)} seekTo={seek}
+          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true)} seekTo={seek}
             beats={beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
             rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')}
               tabIndex={0} aria-valuemin={260} aria-valuenow={dragWidth ?? dockWidth} onPointerDown={resize} onKeyDown={nudge} />}{asidePanel}{dock}</>}
-            onEnd={() => {
-              // On into the next scene, drawn or not (one not drawn plays its plan); the video's end stops it.
-              if (index + 1 >= shown.scenes.length || !onSelect) return false;
-              onSelect(index + 1);
-              return true;
-            }}
             rendering={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
             renderBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)}
             onRender={async () => {

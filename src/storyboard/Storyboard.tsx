@@ -19,7 +19,8 @@ export default function StoryboardPage() {
   const params = new URLSearchParams(location.search), name = params.get('board');
   if (!name) return <StoryboardsPage />;
   // A tab named in the address is the one it opens on.
-  const tab = params.get('tab');
+  // The Editor is the 2D animatic's timeline now: links to it open the 2D animatic.
+  const tab = params.get('tab') === 'editor' ? 'animatic' : params.get('tab');
   if (tab && shownWorkspaces().some(w => w.id === tab)) writeUI(name, 'workspace', tab);
   return <BoardPage name={name} />;
 }
