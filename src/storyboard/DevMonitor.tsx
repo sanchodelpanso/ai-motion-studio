@@ -6,6 +6,7 @@ import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { DistillPanel, EvalComparePanel } from './DistillPanel.tsx';
 import './dev-monitor.css';
 import { RunUse } from './meters.tsx';
+import { lang } from '../i18n/index.ts';
 
 type Feed = { runs: ModelRun[]; jobs: Activity[]; history: ModelRunSummary[]; past: Activity[] };
 const NO_FEED: Feed = { runs: [], jobs: [], history: [], past: [] };
@@ -97,8 +98,8 @@ export function DevMonitor({ board }: { board?: string }) {
           {job.log?.length ? <ol className="dev-job-log">{job.log.map((line, i) => <li key={i}>{line}</li>)}</ol> : <p>It has not reported a step yet.</p>}
           <h4>Its model calls</h4>
           {going.length || ended.length ? <div className="dev-job-calls">
-            {going.map(r => <button key={r.id} type="button" className={selectedKey === `live:${r.id}` ? 'selected' : ''} onClick={() => show(`live:${r.id}`)}><span className="dev-state running">{r.phase}</span> {r.model} · {seconds(r.started, now)} · {r.thinking.length.toLocaleString()} chars thought, {r.output.length.toLocaleString()} written{r.engine === 'claude' && <RunUse from={r.started} />}</button>)}
-            {ended.map(({ key, r }) => <button key={key} type="button" className={selectedKey === key ? 'selected' : ''} onClick={() => show(key)}><span className={`dev-state ${r.state}`}>{r.state}</span> {r.model} · {seconds(r.started, r.finished ?? r.updated)} · {new Date(r.started).toLocaleTimeString()}{r.engine === 'claude' && <RunUse from={r.started} to={r.finished ?? r.updated} />}</button>)}
+            {going.map(r => <button key={r.id} type="button" className={selectedKey === `live:${r.id}` ? 'selected' : ''} onClick={() => show(`live:${r.id}`)}><span className="dev-state running">{r.phase}</span> {r.model} · {seconds(r.started, now)} · {r.thinking.length.toLocaleString(lang)} chars thought, {r.output.length.toLocaleString(lang)} written{r.engine === 'claude' && <RunUse from={r.started} />}</button>)}
+            {ended.map(({ key, r }) => <button key={key} type="button" className={selectedKey === key ? 'selected' : ''} onClick={() => show(key)}><span className={`dev-state ${r.state}`}>{r.state}</span> {r.model} · {seconds(r.started, r.finished ?? r.updated)} · {new Date(r.started).toLocaleTimeString(lang)}{r.engine === 'claude' && <RunUse from={r.started} to={r.finished ?? r.updated} />}</button>)}
           </div> : <p>{job.calls ? 'None seen yet. A call shows here while it runs, with its input, thinking and output below. (A rewrite started before this was added reports only the lines above.)' : 'None going right now.'}</p>}
         </div>}
       </article>; }) : <p className="hint">No active jobs{board ? ' for this storyboard' : ''}.</p>}
@@ -110,7 +111,7 @@ export function DevMonitor({ board }: { board?: string }) {
         {feed.past.filter(a => !problems || endOf(a) !== 'done').map(a => <li key={`${a.kind}:${a.id}:${a.finished}`} className={endOf(a)}>
           <span className={`dev-state ${endOf(a)}`}>{END_LABEL[endOf(a)]}</span>
           <b>{a.title}</b>
-          <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage),
+          <small>{[a.board, a.finished && new Date(a.finished).toLocaleString(lang), a.seconds !== undefined && `took ${took(a.seconds)}`, spendLine(a.cost, a.usage),
             a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} / ${a.scenes.length} scenes`].filter(Boolean).join(' · ')}<RunUse from={a.started} to={a.finished} /></small>
           {(a.error || a.summary) && <p className={a.error ? 'error' : ''}>{a.error ?? a.summary}</p>}
           {!!a.failed?.length && <p>{a.failed.slice(0, 4).map(f => `${f.scene}: ${f.error}`).join(' · ')}{a.failed.length > 4 ? ` · +${a.failed.length - 4} more` : ''}</p>}
@@ -129,13 +130,13 @@ export function DevMonitor({ board }: { board?: string }) {
         {history.length ? history.map(item => <button key={item.historyId} className={`dev-run historical ${selectedKey === `history:${item.historyId}` ? 'selected' : ''}`} aria-pressed={selectedKey === `history:${item.historyId}`} onClick={() => setSelected(`history:${item.historyId}`)}>
           <strong>{item.model}</strong><span className={`dev-state ${item.state}`}>{item.phase}</span>
           <small>{item.engine} · {seconds(item.started, item.finished ?? item.updated)}{item.board ? ` · ${item.board}` : ''}</small>
-          <small>{new Date(item.started).toLocaleString()}</small>
+          <small>{new Date(item.started).toLocaleString(lang)}</small>
           <small className="dev-source">{item.source}</small>
         </button>) : <p className="hint">No saved model calls{board ? ' for this storyboard' : ''}.</p>}
       </aside>
       <div className="dev-detail">
         {run ? <>
-          <div className="dev-detail-head"><b>{run.engine} / {run.model}</b><span>{run.historical ? `${new Date(run.started).toLocaleString()} · ` : ''}{run.phase} · {seconds(run.started, run.finished ?? now)}</span></div>
+          <div className="dev-detail-head"><b>{run.engine} / {run.model}</b><span>{run.historical ? `${new Date(run.started).toLocaleString(lang)} · ` : ''}{run.phase} · {seconds(run.started, run.finished ?? now)}</span></div>
           <div className="dev-toolbar">
             <div role="tablist" aria-label="Model log channels">{CHANNELS.map(c => <button key={c} role="tab" id={`dev-tab-${c}`} aria-controls="dev-log" aria-selected={channel === c} onClick={() => setChannel(c)}>{LABELS[c]}{run[c] ? ' •' : ''}</button>)}</div>
             <label><input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} /> Follow</label>

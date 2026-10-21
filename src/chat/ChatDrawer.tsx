@@ -21,6 +21,7 @@ import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
 import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
+import { lang } from '../i18n/index.ts';
 
 const KEY = { open: 'cs-motion.chat.open', width: 'cs-motion.chat.width', chat: (scope: string) => `cs-motion.chat.current.${scope}`, tabs: (scope: string) => `cs-motion.chat.tabs.${scope}` };
 const store = {
@@ -345,7 +346,7 @@ function ago(at: number): string {
   if (s < 60) return 'just now';
   if (s < 3600) return `${Math.round(s / 60)} min ago`;
   if (s < 86_400) return `${Math.round(s / 3600)} h ago`;
-  return new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return new Date(at).toLocaleDateString(lang, { day: 'numeric', month: 'short' });
 }
 
 // ---------------------------------------------------------------------------------------------------------------

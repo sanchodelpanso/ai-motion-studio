@@ -8,7 +8,7 @@ import BoardLook from './BoardLook.tsx';
 import DeckLook, { readPptx } from './DeckLook.tsx';
 import { pictureList } from '../storyboard/slide-pictures.ts';
 import { andSpend } from '../agents/spend.ts';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import RefStrip from '../storyboard/RefStrip.tsx';
 import LookPreview from './LookPreview.tsx';
@@ -38,7 +38,7 @@ import {
   type LibraryLook, type LibraryLookSummary, type LookApplication, type LookDeck, type LookJob, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const PLAY_KEY = 'cs-motion.looks.play';
 const TOPICS_KEY = 'cs-motion.looks.topics';

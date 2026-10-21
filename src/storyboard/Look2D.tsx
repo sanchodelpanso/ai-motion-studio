@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, ChevronLeft, ChevronRight, Trash2, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { Disclosure, Help } from './ui-state.tsx';
@@ -26,7 +26,7 @@ import { defaultMoments, durationOf, earlierDrawings, keyMoments, pad2, sceneLoo
 import { RunUse } from './meters.tsx';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scenesKey = (board: string) => `cs-motion.storyboard.look2d-scenes.${board}`;
 /** Canvas code or scene graph; a new key, so the scene graph default saved before is not kept. */

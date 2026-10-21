@@ -2,12 +2,12 @@
 // disk with the edit layer each one left (tools/edit-history.ts), so the cut can go back to any of them after the page
 // was closed. Going back is a step of its own, which undo takes back.
 import { useEffect, useState } from 'react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import type { StoryEdit } from '../storyboard/types.ts';
 import { editApi, type EditStep } from './api.ts';
 import type { EditCut } from './controls.tsx';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 /** The newest steps listed until the rest are asked for. */
 const SHOWN = 8;
 

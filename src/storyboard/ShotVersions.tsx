@@ -1,7 +1,7 @@
 // A Blender shot's history: every version of its .blend (what each run left, edits caught before something
 // changed the file, versions saved by hand), the renders made from each, which render the storyboard plays, and
 // going back to any version.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { useState } from 'react';
 import { TAKE_PRESETS, blenderShotApi, type BlenderShotStatus, type ShotVersion } from './api.ts';
 import { ENGINE_LABEL } from './engine.tsx';
@@ -9,7 +9,7 @@ import { activeTake, pad2, takeKey, takeUrl, type BlenderTake, type Shot } from 
 
 const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${pad2(Math.floor(s % 3600 / 60))}m` : `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
 const mb = (bytes: number) => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND: Record<ShotVersion['kind'], string> = { run: 'Run', edits: 'Edits', manual: 'Saved' };
 /** Versions shown before "Show all". */
 const FIRST = 6;

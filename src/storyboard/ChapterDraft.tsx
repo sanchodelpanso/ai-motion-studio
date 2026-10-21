@@ -3,7 +3,7 @@
 // transitions, as one continuous animation. Each take plays here, scrubbable, with the scenes it chose as marks.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Clapperboard, Pause, Play, X } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { chapterDraftApi } from './api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -168,14 +168,14 @@ export function ChapterDraftDialog({ doc, chapter: opened, look: openedLook, onC
     {error && <p className="error" role="alert">{error}</p>}
     {mine.length > 1 && <label className="explore-earlier"><span className="field-label">{tr('Drafts of this chapter')}</span>
       <select value={shown?.id ?? ''} onChange={e => setShownId(e.target.value)}>
-        {mine.map(d => <option key={d.id} value={d.id}>{new Date(d.at).toLocaleString()} · {d.brief.slice(0, 60)}</option>)}
+        {mine.map(d => <option key={d.id} value={d.id}>{new Date(d.at).toLocaleString(lang)} · {d.brief.slice(0, 60)}</option>)}
       </select></label>}
     {!mine.length && !job && <p className="hint">{tr('No drafts of this chapter yet.')}</p>}
     {shown && <DraftView doc={doc} draft={shown} drawing={job?.id === shown.id} onDelete={() => remove(shown)} />}
     {others.length > 0 && <section className="explore-others" aria-label={tr('Drafts of other chapters')}>
       <p className="field-label">{tr('Drafts of other chapters')}</p>
       <ul>{others.map(d => <li key={d.id}>
-        <span>{tr('Chapter')} {chapterTitle(d.chapter)} · {d.takes.filter(t => t.code).length} {tr('takes')} · <span className="scene-subtle">{new Date(d.at).toLocaleString()}</span></span>
+        <span>{tr('Chapter')} {chapterTitle(d.chapter)} · {d.takes.filter(t => t.code).length} {tr('takes')} · <span className="scene-subtle">{new Date(d.at).toLocaleString(lang)}</span></span>
         <button type="button" className="quiet" disabled={!!job} onClick={() => { setChapter(d.chapter); setShownId(d.id); }}>{tr('Open')}</button>
       </li>)}</ul>
     </section>}
@@ -243,7 +243,7 @@ export function ChapterTakeSwitch({ doc, take, takes, onPlay, onOpen }: {
       <p className="field-label">{tr('Chapter draft')} <span>{state}</span></p>
       {takes.length > 1
         ? <select value={`${take.draft.id}/${take.take.id}`} aria-label={tr('Take')} onChange={e => { const [draft, t] = e.target.value.split('/'); choose({ draft, take: t }); }}>
-          {takes.map(t => <option key={`${t.draft.id}/${t.take.id}`} value={`${t.draft.id}/${t.take.id}`}>{t.take.title} · {t.draft.look.name} · {new Date(t.draft.at).toLocaleString()}</option>)}
+          {takes.map(t => <option key={`${t.draft.id}/${t.take.id}`} value={`${t.draft.id}/${t.take.id}`}>{t.take.title} · {t.draft.look.name} · {new Date(t.draft.at).toLocaleString(lang)}</option>)}
         </select>
         : <p className="chapter-take-title"><b>{take.take.title}</b></p>}
       <p className="scene-subtle">{take.draft.look.name} {take.draft.look.version} · {take.draft.length} s{Math.abs(take.draft.length - span) >= 1 ? ` · ${tr('played over the chapter\'s {s} s', { s: span.toFixed(1) })}` : ''}</p>

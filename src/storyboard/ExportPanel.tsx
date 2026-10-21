@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useRef, useState } from 'react';
 import { videoApi, type VideoFile, type VoiceStatus } from '../voice/api.ts';
@@ -133,7 +133,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
       <div className="actions">
         <a className="go" href={shown[mode]!.url} download={shown[mode]!.name}>{tr('Download MP4')}</a>
         {shown[mode]!.subtitles && <a href={shown[mode]!.subtitles} download>{tr('Subtitles (.srt)')}</a>}
-        <span className="hint mono">{tr('renders/video/')}{shown[mode]!.name} · {mb(shown[mode]!.bytes)} · {new Date(shown[mode]!.created).toLocaleString()}</span>
+        <span className="hint mono">{tr('renders/video/')}{shown[mode]!.name} · {mb(shown[mode]!.bytes)} · {new Date(shown[mode]!.created).toLocaleString(lang)}</span>
       </div>
     </div>
   );
@@ -147,7 +147,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
         <ol className="video-list">{list.map(f => (
           <li key={f.name} className={shown[mode]?.name === f.name ? 'on' : undefined}>
             <button type="button" className="quiet" onClick={() => setShown(s => ({ ...s, [mode]: f }))} aria-pressed={shown[mode]?.name === f.name}>{shown[mode]?.name === f.name ? tr('Playing') : tr('Play')}</button>
-            <span className={`badge ${modeTag(f.name)}`}>{BADGE[modeTag(f.name)!]}</span> <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
+            <span className={`badge ${modeTag(f.name)}`}>{BADGE[modeTag(f.name)!]}</span> <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString(lang)}</span>
             {f.subtitles && <> · <a href={f.subtitles} download>{tr('.srt')}</a></>}
             <span className="row-actions"><a href={f.url} download={f.name}>{tr('Download')}</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>{tr('Delete')}</button></span>
           </li>
@@ -264,7 +264,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
             <summary>{tr('Earlier exports, mode not recorded (')}{files.filter(f => !modeTag(f.name)).length})</summary>
             <ol className="video-list">{files.filter(f => !modeTag(f.name)).map(f => (
               <li key={f.name}>
-                <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString()}</span>
+                <span className="mono">{f.name}</span> <span className="when">{mb(f.bytes)} · {new Date(f.created).toLocaleString(lang)}</span>
                 <span className="row-actions"><a href={f.url} download={f.name}>{tr('Download')}</a><button type="button" className="quiet" onClick={() => remove(f)} disabled={busy}>{tr('Delete')}</button></span>
               </li>
             ))}</ol>

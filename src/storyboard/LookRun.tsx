@@ -2,7 +2,7 @@
 // each scene's state and what its model call is doing now, what has happened so far, and Pause, Stop and Continue.
 // The run is in the API process (tools/look2d-job.ts), which keeps its record on disk: a paused, stopped or cut-off
 // run is carried on from what it saved. Shown wherever a look is drawn (Look & style, the 2D animatic).
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, Pause, SquareTerminal } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
@@ -167,7 +167,7 @@ function HeldPanel({ doc, run, engine, look }: Props) {
         <i className="mark" aria-hidden="true"><Pause className="glyph" /></i>
         <b>{runTitle(paused.kind, paused.name)}</b>
         <span className="badge warn">{tr(WHY[paused.why])}</span>
-        <span className="mono run-meta">{paused.done.length}/{paused.scenes.length} {tr('scenes drawn')} · {leftLine} · {new Date(paused.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}{andSpend(paused.cost, paused.usage)}</span>
+        <span className="mono run-meta">{paused.done.length}/{paused.scenes.length} {tr('scenes drawn')} · {leftLine} · {new Date(paused.at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}{andSpend(paused.cost, paused.usage)}</span>
         <span className="run-buttons"><DevLink /></span>
       </div>
       <Steps plan={paused.plan} phase={paused.phase} ended scenes={paused.scenes.length} done={paused.done.length} />

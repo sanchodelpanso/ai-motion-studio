@@ -1,6 +1,6 @@
 // The Blender side of a shot: its project file (and whether the user's Blender has it open), rendering it to
 // frames, and which build the storyboard plays. The agent runs themselves are the shot panel's.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { TAKE_PRESETS, blenderShotApi, type BlenderShotStatus, type TakeDone, type TakeJob } from './api.ts';
 import ShotVersions from './ShotVersions.tsx';
@@ -89,7 +89,7 @@ export default function BlenderShot({ doc, index, refreshKey, busy, onSeek, onSt
   return (
     <div className="blender-shot">
       <div className="shot-file">
-        <span>{tr('blender/shots/')}{name}{tr('/shot.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
+        <span>{tr('blender/shots/')}{name}{tr('/shot.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString(lang)}` : ''}</span>
         <button className="quiet" onClick={open} disabled={opening || !blender?.ready || status?.live === 'open'}>
           {status?.live === 'open' ? tr('Open in your Blender') : opening ? tr('Opening Blender…') : status?.exists ? tr('Open in Blender ↗') : tr('Create and open in Blender ↗')}
         </button>

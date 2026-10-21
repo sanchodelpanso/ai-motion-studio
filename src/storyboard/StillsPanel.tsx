@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 // The sketch as stills: one picture per beat, drawn by the chat in the board's look (set_stills) to read the flow of
 // the video before anything is animated, with the versions of them kept. The other way to sketch is the animated mock.
 import { useState } from 'react';
@@ -34,7 +34,7 @@ export default function StillsPanel({ scope, doc, index }: Props) {
       {scope === 'sequence' && <>
         <div className="sketch-summary">
           <span className="badge">{drawn} {tr('of')} {doc.scenes.length} {tr('drawn as stills')}</span>
-          <span className="hint">{doc.stills ? new Date(doc.stills.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : tr('Not drawn yet')}</span>
+          <span className="hint">{doc.stills ? new Date(doc.stills.at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : tr('Not drawn yet')}</span>
         </div>
         <p className="hint">{tr('Stills to explore ideas from the plan, before anything is animated. Ask the chat to draw a scene as stills: it draws each beat in the look, and the scene\'s drawing can be that code as it is.')}</p>
       </>}
@@ -57,7 +57,7 @@ function StillsVersions({ doc, busy }: { doc: StoryboardDoc; busy: boolean }) {
     try { const done = await work(); if (done) setSaid(done); } catch (e) { setError((e as Error).message); } finally { setWorking(''); }
   };
   const first = (v: StillsVersion) => { const s = doc.scenes.map(x => v.stills.scenes[x.id]).find(x => x?.frames.length); return s?.frames[0]?.file; };
-  const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const locked = busy || !!working;
   return <div className="stills-versions">
     <div className="field-label"><span>{tr('Versions')}</span><span>{shown ? `${tr('Showing')} “${shown.name}”` : now.frames ? tr('The stills shown now are not saved as a version') : tr('Save the stills as a version before trying another set')}</span></div>

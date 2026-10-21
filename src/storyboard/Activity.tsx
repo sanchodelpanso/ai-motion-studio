@@ -1,7 +1,7 @@
 // What the API process is doing for this storyboard, in one place: a status in the top bar that opens on the work
 // running now and how each kind of work last ended, notes when work starts or ends (work no button on this page
 // started too), and a dot in the tab's title while anything runs.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, Pause, TriangleAlert, X } from 'lucide-react';
 import { spendLine } from '../agents/spend.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -120,7 +120,7 @@ function progressLine(a: Activity, doc: StoryboardDoc | null): string {
   return [
     a.scenes && a.scenes.length > 1 && a.done && `${a.done.length} of ${a.scenes.length} scenes`,
     a.failed?.length && `${a.failed.length} failed`,
-    a.progress && `${a.progress.done.toLocaleString()}${a.progress.of ? ` of ${a.progress.of.toLocaleString()}` : ''} ${a.progress.unit}`,
+    a.progress && `${a.progress.done.toLocaleString(lang)}${a.progress.of ? ` of ${a.progress.of.toLocaleString(lang)}` : ''} ${a.progress.unit}`,
     // Many in hand at once show as its scene chips.
     !a.finished && a.drawing?.length && (a.drawing.length > 2 ? `${a.drawing.length} in hand` : `now ${a.drawing.map(id => sceneLabel(doc, id)).join(', ')}`),
   ].filter(Boolean).join(' · ');

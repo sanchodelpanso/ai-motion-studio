@@ -2,7 +2,7 @@
 // the look's own and the shared kit's, each drawn in the look, with the scenes that use it. Everything here is the
 // storyboard's own copy; an object worth keeping for other videos is moved to the global look from here.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { sgLooksApi } from '../sg/api.ts';
 import { evaluate } from '../sg/evaluate.ts';
 import { boardTheme, isGraphCode } from '../sg/look.ts';
@@ -83,7 +83,7 @@ export function ObjectsPanel({ doc, onRefresh, onReplace, onOpenLook }: { doc: S
     catch (e) { setError((e as Error).message); } finally { setBusy(''); }
   };
   return <div className="objects-panel">
-    {picker || <div className="view-toolbar"><p className="hint">{look.name}{look.library ? ` ${look.library.version}` : ''} · {tr('scene graph, copied from the look library {when}', { when: new Date(g.at).toLocaleDateString() })}</p></div>}
+    {picker || <div className="view-toolbar"><p className="hint">{look.name}{look.library ? ` ${look.library.version}` : ''} · {tr('scene graph, copied from the look library {when}', { when: new Date(g.at).toLocaleDateString(lang) })}</p></div>}
     {error && <p className="error" role="alert">{error}</p>}
     {note && <p className="hint" role="status">{note}</p>}
 
@@ -92,7 +92,7 @@ export function ObjectsPanel({ doc, onRefresh, onReplace, onOpenLook }: { doc: S
       {own.length
         ? <div className="looks2d-grid">{own.map(([name, p]) => <ObjectCard key={name} g={g} name={name} prefab={p} uses={uses.get(name) ?? []} doc={doc}>
           {g.promoted?.[name]
-            ? <span className="badge solid" title={new Date(g.promoted[name]).toLocaleString()}>{tr('In the global look')}</span>
+            ? <span className="badge solid" title={new Date(g.promoted[name]).toLocaleString(lang)}>{tr('In the global look')}</span>
             : <button type="button" className="quiet" disabled={!!busy} onClick={() => promote(name)}>{busy === name ? tr('Moving…') : tr('Move to the global look')}</button>}
         </ObjectCard>)}</div>
         : <p className="hint">{tr('None yet: when a scene needs something the look has no object for, it makes one, and it shows up here.')}</p>}

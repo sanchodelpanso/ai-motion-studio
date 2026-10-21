@@ -2,7 +2,7 @@
 // applications, or a storyboard 2D look's scenes. A model rerenders them in the look-renderer DSL, and each is shown
 // beside its Canvas drawing at the same moment, with the camera free to orbit. Rerendering adds a record every time:
 // the Canvas drawing and the rerenders before stay as they are, and only the creator deletes one.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -17,7 +17,7 @@ import { beatsOf, durationOf, type StoryboardDoc } from './types.ts';
 import './webgl.css';
 
 const W = 960, H = 540;
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** One WebGL context for the page, whatever shows it: a stage renders through it and copies the frame out. */

@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { Disclosure, Help, useUIState } from './ui-state.tsx';
 // The 2D animatic as a sketch: a plain mock of every scene, planned by a cheap model as objects and timed steps and
@@ -15,7 +15,7 @@ import { took, usd } from './run-state.tsx';
 import { durationOf, pad2, type StoryboardDoc } from './types.ts';
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 /**
  * The sketch being drawn for `board`, followed until it ends; the storyboard reloads itself as scenes are saved.

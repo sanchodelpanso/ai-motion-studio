@@ -3,12 +3,12 @@
 // one. Links are made with the address the studio is reached from outside (a tunnel's), which the owner sets here.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Share2, X } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { useMenu } from './menus.ts';
 import { MAX_INVITE_LABEL, inviteLink, isLocalAddress, ownerLink, shareApi, type InviteView, type ShareStatus } from './share.ts';
 import type { StoryboardDoc } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
 
 function Copy({ text, label }: { text: string; label: string }) {
   const [done, setDone] = useState(false);

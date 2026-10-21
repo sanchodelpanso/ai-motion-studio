@@ -4,6 +4,7 @@
 // or deletes waits for the creator's OK, unless the chat is set to run by itself (then only deleting waits). Kept in src/ so the page and the server read the same shapes.
 import type { EngineId } from '../agents/engines.ts';
 import type { EditNote, SceneStills, StoryScene } from '../storyboard/types.ts';
+import { lang } from '../i18n/index.ts';
 
 /** Chats belong to a storyboard (its id), or to the library when no storyboard is open. */
 export const LIBRARY_SCOPE = '_library';
@@ -178,10 +179,10 @@ export const MAX_SCHEDULE_MS = 7 * 864e5;
 
 /** "03:31", "tomorrow 09:00", "Thu 09:00": when a scheduled message goes, as the chat says it. */
 export function whenText(at: number, now = Date.now()): string {
-  const d = new Date(at), time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const d = new Date(at), time = d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
   const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
   const days = Math.round((day(d) - day(new Date(now))) / 864e5);
-  return days === 0 ? time : days === 1 ? `tomorrow ${time}` : `${d.toLocaleDateString([], { weekday: 'short' })} ${time}`;
+  return days === 0 ? time : days === 1 ? `tomorrow ${time}` : `${d.toLocaleDateString(lang, { weekday: 'short' })} ${time}`;
 }
 
 export interface ChatSummary {

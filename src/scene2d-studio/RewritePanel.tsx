@@ -4,7 +4,7 @@
 // The bar is the same style, motion and quality by eye, not equal pixels (docs/scene-graph.md).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Cell, Section } from '../storyboard/Sections.tsx';
 import { animaticSource, transitionOf } from '../storyboard/animatic.ts';
 import { showcaseDoc, type LibraryLook } from '../looks/library.ts';
@@ -96,7 +96,7 @@ function Library({ sg, current, onOpen }: { sg: SgState | null; current?: SceneF
       <span className={`s2-badge ${b.finished ? 'done' : b.stopped ? 'paused' : 'active'}`}>{tr(b.finished ? 'Batch finished' : b.stopped ? 'Batch stopped' : b.waitingUntil ? 'Batch waiting' : 'Batch running')}</span>
       {' '}{tr('{d} of {n} looks', { d: b.looks.filter(l => l.status === 'done').length, n: b.looks.length })} · {tr('{w} of {n} scenes', { w: b.looks.reduce((a, l) => a + l.written, 0), n: library })} · {money(b.spent)}{b.budget ? ` / ${money(b.budget)}` : ''}
       {b.meters && <> · {tr('session {s}%, week {w}%', { s: b.meters.session, w: b.meters.week })}{b.weekCap ? ` (${tr('cap {c}%', { c: b.weekCap })})` : ''}</>}
-      {b.current && <> · {tr('now')}: <b>{b.current}</b></>}{b.waitingUntil && <> · {tr('session limit, resuming at {t}', { t: new Date(b.waitingUntil).toLocaleTimeString() })}</>}{b.stopped && <> · {b.stopped}</>}
+      {b.current && <> · {tr('now')}: <b>{b.current}</b></>}{b.waitingUntil && <> · {tr('session limit, resuming at {t}', { t: new Date(b.waitingUntil).toLocaleTimeString(lang) })}</>}{b.stopped && <> · {b.stopped}</>}
     </p>}
     <div className="s2-looks">{themes.map(th => {
       const dir = scenes.find(s => s.look === th.id)?.dir ?? th.id, list = latestOf(dir);
@@ -138,7 +138,7 @@ function Review({ sg, scene, onChange }: { sg: SgState | null; scene: SceneFile;
         <thead><tr><th>{tr('Turn')}</th><th>{tr('Cost')}</th><th>{tr('Read')}</th><th>{tr('From cache')}</th><th>{tr('Wrote')}</th><th>{tr('Time')}</th><th>{tr('Problems after')}</th></tr></thead>
         <tbody>{rec.turns.map((t, i) => <tr key={i}>
           <td>{tr(TURN[t.kind] ?? t.kind)}</td><td>{money(t.cost)}</td>
-          <td>{t.read ? t.read.toLocaleString() : '—'}</td><td>{t.read ? `${Math.round(100 * (t.cached ?? 0) / t.read)}%` : '—'}</td><td>{t.read ? (t.wrote ?? 0).toLocaleString() : '—'}</td>
+          <td>{t.read ? t.read.toLocaleString(lang) : '—'}</td><td>{t.read ? `${Math.round(100 * (t.cached ?? 0) / t.read)}%` : '—'}</td><td>{t.read ? (t.wrote ?? 0).toLocaleString(lang) : '—'}</td>
           <td>{Math.round(t.seconds)} s</td><td>{t.problems}</td>
         </tr>)}</tbody>
       </table>
@@ -146,7 +146,7 @@ function Review({ sg, scene, onChange }: { sg: SgState | null; scene: SceneFile;
     </details>}
     {rec?.reviewerNote && <p className="hint">{tr('This version answers the note')}: “{rec.reviewerNote}”</p>}
     {rec?.note && <p className="s2-note">{tr('The model')}: {rec.note}</p>}
-    {!!rev?.notes.length && <ul className="s2-notes">{rev.notes.map((n, i) => <li key={i}><span className="hint mono">{new Date(n.at).toLocaleString()}</span> {n.text}</li>)}</ul>}
+    {!!rev?.notes.length && <ul className="s2-notes">{rev.notes.map((n, i) => <li key={i}><span className="hint mono">{new Date(n.at).toLocaleString(lang)}</span> {n.text}</li>)}</ul>}
     {jobs.map(j => <div key={j.pid + j.started} className={`s2-job${j.alive ? ' alive' : ''}`}><p><span className={`s2-badge ${j.alive ? 'active' : 'done'}`}>{tr(j.alive ? 'Revising' : 'Ended')}</span> <span className="hint">“{j.note}”</span></p>{j.tail.length > 0 && <pre>{j.tail.join('\n')}</pre>}</div>)}
   </div>;
 }
@@ -192,7 +192,7 @@ export function RewritePanel() {
           <select value={latestOf(doc.dir).find(s => s.id === doc.id)?.key ?? doc.key} onChange={e => setSceneKey(e.target.value)}>{themes.map(th => <optgroup key={th.id} label={th.name}>{latestOf(scenes.find(s => s.look === th.id)?.dir ?? th.id).map(s => <option key={s.key} value={s.key}>{s.title ?? s.id}</option>)}</optgroup>)}</select>
         </label>
         {versions.length > 1 && <label className="s2-look-select"><span className="field-label">{tr('Version')}</span>
-          <select value={doc.key} onChange={e => setSceneKey(e.target.value)}>{versions.map((s, i) => <option key={s.key} value={s.key}>{i + 1}{s.version ? ` · ${new Date(s.version).toLocaleString()}` : ` · ${tr('first')}`}</option>)}</select>
+          <select value={doc.key} onChange={e => setSceneKey(e.target.value)}>{versions.map((s, i) => <option key={s.key} value={s.key}>{i + 1}{s.version ? ` · ${new Date(s.version).toLocaleString(lang)}` : ` · ${tr('first')}`}</option>)}</select>
         </label>}
       </div>}>
       <div className="s2-compare">

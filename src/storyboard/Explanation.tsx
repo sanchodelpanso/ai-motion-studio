@@ -2,7 +2,7 @@
 // the argument, what it assumes and establishes, and how it leads into the next. A plan from before planning v5
 // has none of it and is prepared here first: a proposal from the engine that planned it, made against one
 // revision, shown as the plan would read with it, and kept as one revision or dropped.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
 import { planApi } from './api.ts';
@@ -11,7 +11,7 @@ import { usd } from './run-state.tsx';
 import { Section } from './Sections.tsx';
 import { beatsOf, isPause, pad2, partText, pauseSeconds, type Cue, type StoryboardDoc, type StoryScene } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const clip = (text: string, n = 72) => text.length > n ? `${text.slice(0, n - 1)}…` : text;
 
 /** What a cue lands with, in words: the part's opening words, as it starts or ends, and where the eye goes. */

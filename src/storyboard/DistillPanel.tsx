@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { animaticSource, type AnimaticScene, type Transition } from './animatic.ts';
 import type { DistillProbe, DistillRun, DistillStatus, EvalCompare } from './distill.ts';
+import { lang } from '../i18n/index.ts';
 
 const POLL_MS = 15_000;
-const clock = (ms: number) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const clock = (ms: number) => new Date(ms).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
 
 const compiled = new Map<string, AnimaticScene | null>();
 function compile(style: string, code: string, transition: Transition): AnimaticScene | null {
@@ -110,7 +111,7 @@ function RunCard({ run, start, epochs, onStop, onPause, onContinue }: { run: Dis
         {probe.errors.map(e => <li key={e} className="error">{e}</li>)}
         {probe.warnings.map(w => <li key={w}>{w}</li>)}
       </ul>}
-      <details><summary>Code ({selected.length.toLocaleString()} characters)</summary><pre>{selected}</pre></details>
+      <details><summary>Code ({selected.length.toLocaleString(lang)} characters)</summary><pre>{selected}</pre></details>
     </div>}
   </article>;
 }
@@ -172,13 +173,13 @@ export function EvalComparePanel() {
       {data.scenes.map(s => [
         <span key={s.id} className="eval-scene"><strong>{s.title}</strong><small>{s.look}</small></span>,
         <button key={`${s.id}:claude`} className={`distill-probe ${shown?.scene === s.id && shown.model === 'claude' ? 'selected' : ''}`} onClick={() => setShown({ scene: s.id, model: 'claude' })}>
-          <SceneCanvas run={s} code={s.claude} /><small>{s.claude.length.toLocaleString()} chars</small>
+          <SceneCanvas run={s} code={s.claude} /><small>{s.claude.length.toLocaleString(lang)} chars</small>
         </button>,
         ...data.models.map(m => { const r = m.results[s.id]; return r
           ? <button key={`${s.id}:${m.label}`} className={`distill-probe ${shown?.scene === s.id && shown.model === m.label ? 'selected' : ''}`} onClick={() => setShown({ scene: s.id, model: m.label })}>
             {r.code ? <SceneCanvas run={s} code={r.code} /> : <div className="distill-canvas empty">No code</div>}
             <small className={`dev-state ${verdict(r).cls}`}>{verdict(r).text}</small>
-            <small>{r.code.length.toLocaleString()} chars · {Math.round(r.seconds)} s{r.rounds ? ` · ${r.rounds} repair${r.rounds > 1 ? 's' : ''}` : ''}</small>
+            <small>{r.code.length.toLocaleString(lang)} chars · {Math.round(r.seconds)} s{r.rounds ? ` · ${r.rounds} repair${r.rounds > 1 ? 's' : ''}` : ''}</small>
           </button>
           : <span key={`${s.id}:${m.label}`} className="distill-canvas empty">Not drawn yet</span>; }),
       ])}
@@ -189,7 +190,7 @@ export function EvalComparePanel() {
       {result && shown!.model !== 'claude' && (result.errors.length + result.warnings.length > 0) && <ul className="distill-issues">
         {result.errors.map(e => <li key={e} className="error">{e}</li>)}{result.warnings.map(w => <li key={w}>{w}</li>)}
       </ul>}
-      <details><summary>Code ({code.length.toLocaleString()} characters)</summary><pre>{code}</pre></details>
+      <details><summary>Code ({code.length.toLocaleString(lang)} characters)</summary><pre>{code}</pre></details>
     </div>}
   </section>;
 }

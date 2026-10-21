@@ -2,7 +2,7 @@
 // one scene, side by side; picking one changes the look (src/storyboard/explore.ts, tools/explore-job.ts).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { exploreApi } from './api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -129,7 +129,7 @@ export function ExploreDialog({ doc, look: opened, run, ask: asked, onClose, onP
       : <p className="hint">{tr('In use.')}</p>)}
     {mine.length > 1 && <label className="explore-earlier"><span className="field-label">{tr('Explorations')}</span>
       <select value={shown?.id ?? ''} onChange={e => setShownId(e.target.value)}>
-        {mine.map(e => <option key={e.id} value={e.id}>{new Date(e.at).toLocaleString()}{e.ask ? ` · ${e.ask.slice(0, 60)}` : ''}{e.picked ? ` · ${tr('one in use')}` : ''}</option>)}
+        {mine.map(e => <option key={e.id} value={e.id}>{new Date(e.at).toLocaleString(lang)}{e.ask ? ` · ${e.ask.slice(0, 60)}` : ''}{e.picked ? ` · ${tr('one in use')}` : ''}</option>)}
       </select></label>}
     {!mine.length && !job && <p className="hint">{tr('Nothing explored here yet.')}</p>}
     {shown && <>
@@ -142,7 +142,7 @@ export function ExploreDialog({ doc, look: opened, run, ask: asked, onClose, onP
     {others.length > 0 && <section className="explore-others" aria-label={tr('Other explorations on this storyboard')}>
       <p className="field-label">{tr('Other explorations on this storyboard')}</p>
       <ul>{others.map(e => <li key={e.id}>
-        <span>{label(e)} · {e.options.filter(o => o.code).length} {tr('ideas')}{e.picked ? ` · ${tr('one in use')}` : ''} · <span className="scene-subtle">{new Date(e.at).toLocaleString()}</span></span>
+        <span>{label(e)} · {e.options.filter(o => o.code).length} {tr('ideas')}{e.picked ? ` · ${tr('one in use')}` : ''} · <span className="scene-subtle">{new Date(e.at).toLocaleString(lang)}</span></span>
         <button type="button" className="quiet" disabled={busy} onClick={() => open(e)}>{tr('Open')}</button>
       </li>)}</ul>
     </section>}

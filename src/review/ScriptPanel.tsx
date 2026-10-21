@@ -4,13 +4,13 @@
 // reads and applies them in the Plan tab.
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { authorOf, type GuestSection } from '../storyboard/share.ts';
 import { COMMENT_SECTION_LABELS, isPause, pad2, timecode, visualLine, type Finding, type StoryboardDoc } from '../storyboard/types.ts';
 
 export interface Target { scene: string; section: GuestSection; item: number; quote: string }
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
 const CommentIcon = () => <MessageSquare />;
 
 function Thread({ doc, finding: f, showScene, busy, onReply, onOpen }: { doc: StoryboardDoc; finding: Finding; showScene: boolean; busy: boolean; onReply(text: string): Promise<boolean>; onOpen(): void }) {

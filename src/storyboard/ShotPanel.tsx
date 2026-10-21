@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useState } from 'react';
 import { shotApi, type BlenderShotStatus, type ShotEngine } from './api.ts';
@@ -98,7 +98,7 @@ export default function ShotPanel({ doc, index, onPatch, onRefresh, onSeek }: Pr
       {error && <p className="error">{error}</p>}
       {stopped && (
         <div className="gaps">
-          <div className="field-label">{tr('The last run stopped before it finished')}<span>{new Date(stopped.at).toLocaleString()}</span></div>
+          <div className="field-label">{tr('The last run stopped before it finished')}<span>{new Date(stopped.at).toLocaleString(lang)}</span></div>
           <p className="hint">{stopped.error} {tr('Its saved changes are in the')} {tr('shot')}{tr(', which may be half-done. Continue it to finish “')}{stopped.direction.length > 120 ? `${stopped.direction.slice(0, 120)}…` : stopped.direction || tr('the storyboard')}{tr('”; anything you write above is added to it.')}</p>
           <div className="actions" style={{ marginTop: 8 }}><button className="quiet" onClick={() => build(stopped.at)} disabled={!!job || !ready}>{tr('Continue it')}</button></div>
         </div>
@@ -116,7 +116,7 @@ export default function ShotPanel({ doc, index, onPatch, onRefresh, onSeek }: Pr
           <summary>{tr('Runs (')}{shot.runs.length})</summary>
           <ol>{shot.runs.map(r => (
             <li key={r.at}>
-              <div className="when">{new Date(r.at).toLocaleString()} · {r.target === 'blender' ? tr('Blender · ') : ''}{ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
+              <div className="when">{new Date(r.at).toLocaleString(lang)} · {r.target === 'blender' ? tr('Blender · ') : ''}{ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
               {r.direction && <div>“{r.direction}”</div>}
               {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
             </li>

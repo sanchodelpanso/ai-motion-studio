@@ -3,7 +3,7 @@
 // (Sections.tsx); building the scene (redraw, cut, earlier drawings) is its own side panel (SceneBuildPanel). Before there is a look, choosing one (ChooseLook). In the toolbar,
 // Continuity's rules open in a modal, the look chip opens the Look panel, Build the Build panel (drawing the whole video
 // and connecting its cuts) and the specialist review its panel; what made the look is in Technical details.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, Star, TriangleAlert, Undo2, X } from 'lucide-react';
 import { andSpend, spendLine } from '../agents/spend.ts';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
@@ -47,7 +47,7 @@ import { RunUse } from './meters.tsx';
 
 /** The hammer on both Build buttons: the whole sequence's in the toolbar, a scene's in its header. */
 export const BUILD_ICON = <Hammer />;
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 /** Now, ticking each second while a run is on, for its elapsed time. */
 function useNow(running: unknown) {

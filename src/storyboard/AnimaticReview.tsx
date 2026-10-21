@@ -1,4 +1,4 @@
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { visualReviewApi } from './api.ts';
@@ -136,7 +136,7 @@ export default function AnimaticReview({ doc, index, onSeek, onOpenScene, onStat
       return <details key={r.id} className="review-scene" open={s.id === scene.id}>
         <summary><span className="review-scene-title">{tr('SC')} {pad2(i + 1)} · {s.title}</span>
           <span className={`status-pill ${stale ? 'muted' : r.issues.length ? 'warning' : 'ready'}`}>{stale ? tr('Out of date') : r.issues.length ? `${r.issues.length} ${r.issues.length === 1 ? tr('issue') : tr('issues')}` : tr('No issues')}</span></summary>
-        <p className="hint">{ENGINE_NAME[r.engine ?? 'codex'] ?? r.engine} · {r.model} · {new Date(r.at).toLocaleString()}{own.id !== look.id ? ` · ${tr('in')} ${own.name}` : ''}{stale && tr(' · The drawing or plan changed; review this scene again.')}</p>
+        <p className="hint">{ENGINE_NAME[r.engine ?? 'codex'] ?? r.engine} · {r.model} · {new Date(r.at).toLocaleString(lang)}{own.id !== look.id ? ` · ${tr('in')} ${own.name}` : ''}{stale && tr(' · The drawing or plan changed; review this scene again.')}</p>
         <p className="review-summary">{r.summary}</p>
         <ColdRead review={r} onSeek={at => onSeek(s.start + Math.min(at, durationOf(s) - .01))} />
         <Checks review={r} />

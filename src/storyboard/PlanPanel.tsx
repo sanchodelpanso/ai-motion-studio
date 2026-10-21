@@ -1,6 +1,6 @@
 // The plan's review: the brief it was planned from, its explanation, and what is still open in it.
 // This is where the plan as a whole is judged.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { useState } from 'react';
 import { planApi, type FindingRequest } from './api.ts';
 import { planProblems } from './edit.ts';
@@ -11,7 +11,7 @@ import { planText } from './plan-text.ts';
 import { CopyButton } from './SelectedScenePlan.tsx';
 import { pad2, type StoryboardDoc } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 
 interface Props {
   doc: StoryboardDoc;

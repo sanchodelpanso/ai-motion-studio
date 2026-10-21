@@ -1,6 +1,6 @@
 // Thumbnails: describe the picture, pick one of the video's 2D looks, and a model draws it as a still frame in that
 // look. Every run adds versions beside the old ones; each can be downloaded as a PNG or deleted.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { useEffect, useRef, useState } from 'react';
 import { thumbnailApi } from './api.ts';
@@ -10,7 +10,7 @@ import { MAX_THUMBNAIL_COUNT, MAX_THUMBNAIL_PROMPT, drawThumbnail, thumbnailLook
 import type { StoryboardDoc, Thumbnail } from './types.ts';
 
 const LOOK_KEY = (board: string) => `cs-motion.storyboard.thumbnail-look.${board}`;
-const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
 
 function ThumbnailCard({ doc, thumb, onPrompt, onDeleted }: { doc: StoryboardDoc; thumb: Thumbnail; onPrompt(p: string): void; onDeleted(): void }) {
   const canvas = useRef<HTMLCanvasElement>(null);

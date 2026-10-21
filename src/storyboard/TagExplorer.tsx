@@ -3,6 +3,7 @@ import { tagExplorerApi } from './api.ts';
 import { EngineNote, useEngine } from './engine.tsx';
 import { TAG_COUNT, TAG_SCORE_INTERVAL_MS, tagsWithinLimit, type TagScore } from './tag-explorer.ts';
 import type { StoryboardDoc } from './types.ts';
+import { lang } from '../i18n/index.ts';
 
 interface Row { tag: string; score?: TagScore; error?: string }
 type Metric = 'weighted' | 'score' | 'volume';
@@ -19,7 +20,7 @@ const readRows = (board: string): Row[] => {
   } catch { return []; }
 };
 const valueOf = (row: Row, metric: Metric) => metric === 'weighted' ? row.score?.WeightedScore : metric === 'score' ? row.score?.Score : row.score?.SearchVolume;
-const shown = (value: number | null | undefined, digits = 1) => value == null ? '—' : value.toLocaleString(undefined, { maximumFractionDigits: digits });
+const shown = (value: number | null | undefined, digits = 1) => value == null ? '—' : value.toLocaleString(lang, { maximumFractionDigits: digits });
 
 export default function TagExplorer({ doc }: { doc: StoryboardDoc }) {
   const choice = useEngine({ tools: false });

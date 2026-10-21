@@ -9,7 +9,7 @@
 // accepted ones and keeps the result, or not, once they have seen what it changes. The reviews are shown for every
 // scene, or for one: its notes, the edits proposed to it and the cuts either side, the selected scene followed as
 // the creator steps through the plan.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { useCallback, useEffect, useState } from 'react';
@@ -23,7 +23,7 @@ import { usd } from './run-state.tsx';
 import { ALL_SPECIALISTS, EXPERIMENTAL_SPECIALISTS, SPECIALIST_LABEL, alsoRaised, applyProposal, baseHolds, chapterScope, joinAbout, noteAbout, proposalAbout, proposalOpen, specialistsFor, noteOpen, noteReady, readyNotes, suggestionsByScene, writesNotes, type EducatorVerdict, type JoinRating, type NoteSeverity, type NoteWriter, type ReviewNote, type ReviewNoteKind, type SpecialistKind, type SpecialistProposal, type SpecialistReview } from './specialists.ts';
 import { isPause, pad2, type NarrationItem, type StoryboardDoc, type StoryScene } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const said = (n: NarrationItem) => isPause(n) ? `[${n.pause}]` : n.say;
 const ENGINES = ['claude', 'codex'] as const;
 const RATING_BADGE: Record<string, string> = { strong: 'solid', adequate: '', weak: 'warn', smooth: '', broken: 'err' };

@@ -2,7 +2,7 @@
 // voices, auditioned from their free samples, the model and how the voice is set. And the credit check every
 // ElevenLabs run goes through: it asks before spending more than the creator's threshold (ED-15 #8).
 import { useEffect, useRef, useState } from 'react';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { DEFAULT_ELEVEN, ELEVEN_LANGUAGES, ELEVEN_MODELS, VOICE_MODELS, engineOf, type ElevenSettings } from '../voice/engines.ts';
 import { voiceApi, type ElevenVoice, type GenerateOptions } from '../voice/api.ts';
 import { speakable } from '../voice/script.ts';
@@ -25,8 +25,8 @@ export const sessionCharacters = () => read(() => sessionStorage, SPENT_KEY, 0);
 export async function approveCharacters(characters: number): Promise<boolean> {
   if (characters > confirmThreshold()) {
     const quota = await voiceApi.elevenQuota().catch(() => null);
-    const left = quota ? `\n\n${(quota.limit - quota.used).toLocaleString()} of ${quota.limit.toLocaleString()} characters are left this period.` : '';
-    if (!window.confirm(`Speak with ElevenLabs?\n\nThis run may use up to ${characters.toLocaleString()} characters; sentences already spoken with these settings cost nothing.${left}`)) return false;
+    const left = quota ? `\n\n${(quota.limit - quota.used).toLocaleString(lang)} of ${quota.limit.toLocaleString(lang)} characters are left this period.` : '';
+    if (!window.confirm(`Speak with ElevenLabs?\n\nThis run may use up to ${characters.toLocaleString(lang)} characters; sentences already spoken with these settings cost nothing.${left}`)) return false;
   }
   write(() => sessionStorage, SPENT_KEY, sessionCharacters() + characters);
   return true;
@@ -108,6 +108,6 @@ export function ElevenVoiceSettings({ saved, busy, onSave, onError }: {
       {tr('characters')}
     </label>
     <p className="hint">{tr('Uses your ElevenLabs characters. Only changed sentences are spoken again, and every sentence spoken is kept, so going back costs nothing. The API key is set in Settings (⚙).')}
-      {sessionCharacters() > 0 && <> {tr('This session: up to')} {sessionCharacters().toLocaleString()} {tr('characters asked for.')}</>}</p>
+      {sessionCharacters() > 0 && <> {tr('This session: up to')} {sessionCharacters().toLocaleString(lang)} {tr('characters asked for.')}</>}</p>
   </>;
 }

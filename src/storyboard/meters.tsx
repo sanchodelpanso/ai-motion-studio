@@ -2,7 +2,7 @@
 // bar's meter, and what each run used of the 5-hour window.
 import { useEffect, useState } from 'react';
 import { meterUse, metersNow, resetMs, useText, type MeterReading } from '../agents/meters.ts';
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 
 const POLL_MS = 10_000;
 let readings: MeterReading[] = [], timer: ReturnType<typeof setInterval> | undefined;
@@ -48,7 +48,7 @@ export function inTime(ms: number) {
   const m = Math.max(0, Math.round(ms / 60_000));
   return m >= 60 * 24 ? tr('{d} d {h} h', { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60) }) : m >= 60 ? tr('{h} h {m} min', { h: Math.floor(m / 60), m: m % 60 }) : tr('{m} min', { m });
 }
-const clock = (at: number) => new Date(at).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+const clock = (at: number) => new Date(at).toLocaleString(lang, { weekday: 'short', hour: '2-digit', minute: '2-digit' });
 
 function Meter({ label, value }: { label: string; value: number }) {
   return <span className={`quota-meter ${level(value)}`}>

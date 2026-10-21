@@ -26,7 +26,10 @@ export function useModalFocus(box: RefObject<HTMLElement | null>) {
     box.current?.focus();
     return () => {
       for (const s of behind) s.inert = false;
-      if (opener?.isConnected) opener.focus();
+      if (!opener?.isConnected) return;
+      opener.focus();
+      // Opened from a menu that has closed since: back to the menu's button.
+      if (document.activeElement !== opener) opener.closest('details')?.querySelector<HTMLElement>(':scope > summary')?.focus();
     };
   }, []);
 }

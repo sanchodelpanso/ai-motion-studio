@@ -1,7 +1,7 @@
 // The whole video in Blender: every scene a shot of one .blend, on one timeline, so a set, a material or a
 // camera move carries from one shot into the next. One run builds or revises all of it (or the shots picked),
 // and a render cuts it into each scene's take, which the storyboard, the cards and the video export play.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -15,7 +15,7 @@ import { BLENDER_FPS, MAX_NOTE_CHARS, RESTYLE_LABEL, type RestyleLayer, activeTa
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const clock = (s: number) => s >= 3600 ? `${Math.floor(s / 3600)}h ${pad2(Math.floor(s % 3600 / 60))}m` : `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
 const mb = (bytes: number) => `${Math.max(0.1, bytes / 1e6).toFixed(1)} MB`;
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const KIND: Record<ShotVersion['kind'], string> = { run: 'Run', edits: 'Edits', manual: 'Saved' };
 
 const directionKey = (board: string) => `cs-motion.storyboard.direction.${board}.~sequence`;
@@ -210,7 +210,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
           <span className="state">{doc.scenes.length} {tr('shots ·')} {sequenceFrames(doc)} {tr('frames at')} {BLENDER_FPS} {tr('fps ·')} {timecode(doc.duration)}{fromSequence ? ` · ${fromSequence} play${fromSequence === 1 ? 's' : ''} its render` : ''}</span>
         </div>
         <div className="shot-file">
-          <span>{tr('blender/sequences/')}{doc.id}{tr('/sequence.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString()}` : ''}</span>
+          <span>{tr('blender/sequences/')}{doc.id}{tr('/sequence.blend')}{status?.exists && status.bytes !== undefined ? ` · ${mb(status.bytes)} · saved ${new Date(status.modified!).toLocaleString(lang)}` : ''}</span>
           <button className="quiet" onClick={open} disabled={opening || !blender?.ready || status?.live === 'open'}>
             {status?.live === 'open' ? tr('Open in your Blender') : opening ? tr('Opening Blender…') : status?.exists ? tr('Open in Blender ↗') : tr('Create and open in Blender ↗')}
           </button>
@@ -316,7 +316,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
         {error && <p className="error">{error}</p>}
         {stopped && (
           <div className="gaps">
-            <div className="field-label">{tr('The last run stopped before it finished')}<span>{new Date(stopped.at).toLocaleString()}</span></div>
+            <div className="field-label">{tr('The last run stopped before it finished')}<span>{new Date(stopped.at).toLocaleString(lang)}</span></div>
             <p className="hint">{stopped.error} {tr('Its saved changes are in the sequence, which may be half-done. Continue it to finish')} {scope(stopped.shots)}: “{stopped.direction.length > 120 ? `${stopped.direction.slice(0, 120)}…` : stopped.direction || tr('the storyboard')}{tr('”; anything you write above is added to it.')}</p>
             <div className="actions" style={{ marginTop: 8 }}><button className="quiet" onClick={() => build(stopped.at)} disabled={!!job || !ready || !!renderHere}>{tr('Continue it')}</button></div>
           </div>
@@ -394,7 +394,7 @@ export default function SequencePanel({ doc, index, onPatch, onRefresh, onSeek, 
             <summary>{tr('Runs (')}{runs.length})</summary>
             <ol>{runs.map(r => (
               <li key={r.at}>
-                <div className="when">{new Date(r.at).toLocaleString()} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
+                <div className="when">{new Date(r.at).toLocaleString(lang)} · {ENGINE_LABEL[r.engine as ShotEngine] ?? r.engine} {r.model} · {scope(r.shots)}{r.notes?.length ? ` · notes ${r.notes.map(id => notes.find(n => n.id === id)?.n ?? '?').join(', ')}` : ''} · {took(r.seconds)}{andSpend(r.cost)}{r.fresh ? tr(' · from scratch') : ''}</div>
                 {r.direction && <div>“{r.direction}”</div>}
                 {r.ok ? <div>{r.summary}</div> : <div className="run-error">{r.error}</div>}
               </li>

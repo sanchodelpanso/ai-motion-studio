@@ -6,7 +6,7 @@
 // A model can also write other art directions to try, from words and pictures the director gives: each is tested
 // the same way (several on one set of stills, built once), and the one the director likes is applied to the Art
 // direction field.
-import { tr } from '../i18n/index.ts';
+import { lang, tr } from '../i18n/index.ts';
 import { Check, X } from 'lucide-react';
 import { andSpend } from '../agents/spend.ts';
 import { isClaude } from '../agents/engines.ts';
@@ -20,7 +20,7 @@ import { RunLog, took, usd, useShotRun } from './run-state.tsx';
 import { SKETCH_FONTS, blockingFrames, drawSketch } from './sketches/index.ts';
 import { FAMILY_LABEL, MAX_LOOK_MOMENTS, defaultMoments, durationOf, lookStillUrl, pad2, sameMoments, sceneAt, timecodeTenths, type LookMoment, type LookRender, type LookReview, type LookSpec, type LookTest, type LookVariant, type StoryboardDoc, type StoryboardPatch } from './types.ts';
 
-const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const when = (at: number) => new Date(at).toLocaleString(lang, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 const momentsKey = (board: string) => `cs-motion.storyboard.look-moments.${board}`;
 const RENDER_KEY = 'cs-motion.storyboard.look-render';
 const askKey = (board: string) => `cs-motion.storyboard.look-ask.${board}`;
