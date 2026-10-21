@@ -22,7 +22,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_SEND_BYTES, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -99,7 +99,6 @@ const MIME_OF: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', w
 async function savePictures(scope: string, chat: string, raw: unknown): Promise<ChatImage[]> {
   if (raw === undefined) return [];
   if (!Array.isArray(raw)) throw fail(400, 'images is a list of {data, name?}.');
-  if (raw.length > MAX_IMAGES) throw fail(400, `At most ${MAX_IMAGES} pictures a message.`);
   const decoded = raw.map(p => {
     const m = /^data:(image\/[a-z+]+);base64,([A-Za-z0-9+/=]+)$/.exec(String((p as { data?: unknown })?.data ?? ''));
     const ext = m && IMAGE_TYPES[m[1]];
@@ -384,8 +383,8 @@ export function chatApi(): Plugin {
           if (scope !== LIBRARY_SCOPE && !existsSync(storyboardPath(scope))) throw fail(404, `No storyboard "${scope}".`);
           if (!m[2] && req.method === 'GET') return reply(res, 200, await listChats(scope));
           if (m[2] === 'send' && !m[3] && req.method === 'POST') {
-            // Room for every picture and file a message may carry, as base64.
-            const b = JSON.parse((await readBody(req, Math.ceil((MAX_IMAGES * MAX_IMAGE_BYTES + MAX_FILES * MAX_FILE_BYTES) * 1.37) + 1_000_000)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown; files?: unknown };
+            // Room for every picture and file a message carries, as base64.
+            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { chat?: string; text?: string; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown; files?: unknown };
             const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0, attached = Array.isArray(b.files) ? b.files.length : 0;
             if (!text && !pictures && !attached) throw fail(400, 'Say something.');
             if (text.length > MAX_MESSAGE) throw fail(400, `Keep a message under ${MAX_MESSAGE} characters.`);

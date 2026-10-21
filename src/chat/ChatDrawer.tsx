@@ -17,7 +17,7 @@ import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_IMAGES, MAX_MESSAGE, parseTime, sizeText, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, parseTime, sizeText, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
 import { RunUse } from '../storyboard/meters.tsx';
 
@@ -445,8 +445,7 @@ async function asPicture(blob: Blob): Promise<string> {
 function Composer({ scope, active, running, ready, onSend, onStop }: { scope: string; active: boolean; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[], files: Attached[]): Promise<void>; onStop(): void }) {
   const [text, setText] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]), [attached, setAttached] = useState<Attached[]>([]), [dragging, setDragging] = useState(false);
-  const addPicture = (data: string, name?: string) => setPictures(ps => ps.length >= MAX_IMAGES ? (setError(`At most ${MAX_IMAGES} pictures a message.`), ps)
-    : [...ps, { key: keyOf(), data, ...(name && { name }) }]);
+  const addPicture = (data: string, name?: string) => setPictures(ps => [...ps, { key: keyOf(), data, ...(name && { name }) }]);
   const attach = async (f: File) => {
     if (f.size > MAX_FILE_BYTES) return setError(`${f.name} is ${sizeText(f.size)}: a file is at most ${sizeText(MAX_FILE_BYTES)}.`);
     const data = await readData(f);
@@ -542,7 +541,7 @@ function Composer({ scope, active, running, ready, onSend, onStop }: { scope: st
     <textarea ref={field} data-refs="chat" rows={3} value={text} maxLength={MAX_MESSAGE} onChange={e => setText(e.target.value)} onKeyDown={onKey} onPaste={onPaste}
       placeholder={running ? 'Answering… you can write the next message.' : 'Ask for a change, or how to show something. @ points at a storyboard, scene, look…'} aria-label="Message" />
     <div className="chat-send">
-      <button type="button" className="chat-icon" onClick={() => choose.current?.click()} disabled={pictures.length >= MAX_IMAGES && attached.length >= MAX_FILES} title="Attach a picture or any file (or paste it, or drop it here)"><Paperclip /></button>
+      <button type="button" className="chat-icon" onClick={() => choose.current?.click()} title="Attach a picture or any file (or paste it, or drop it here)"><Paperclip /></button>
       <button type="button" className="chat-icon" onClick={() => openPerspectives()} title="Perspectives: every way of seeing a moment, to put one in the message"><Aperture /></button>
       <input ref={choose} type="file" multiple hidden onChange={e => { void addFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
       <span className="chat-hint">{written.length ? written.map(r => <RefChip key={r.raw} r={r} here={board} />) : 'Enter sends · paste or drop a picture or file'}</span>

@@ -12,9 +12,10 @@ export const SCOPE = /^(?:_library|[a-z0-9][a-z0-9_-]{0,47})$/;
 /** The longest message the creator can send, in characters. */
 export const MAX_MESSAGE = 8000;
 
-/** Pictures one message can carry, and how big each may be once decoded. */
-export const MAX_IMAGES = 4;
+/** How big a picture of a message may be once decoded: a message carries as many as the creator adds. */
 export const MAX_IMAGE_BYTES = 6_000_000;
+/** The most a message may send, its pictures and files as base64 together: under the longest string Node reads. */
+export const MAX_SEND_BYTES = 500_000_000;
 /** A picture's file in the chat's images folder: "img-<id>.<ext>". */
 export const IMAGE_FILE = /^img-[a-z0-9-]{4,40}\.(png|jpg|webp|gif)$/;
 
