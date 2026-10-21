@@ -54,7 +54,7 @@ function sceneBlock(s: StoryScene, i: number): string {
 /** The request: the brief as the planner reads it, every scene with its part ids, beats and type, and the reply's form. */
 export function preparePrompt(request: BoardRequest, doc: StoryboardDoc): string {
   return [
-    boardPrompt(request),
+    boardPrompt(request, 'revise'),
     `PREPARE THIS PLAN FOR REVIEW AND VISUAL DIRECTION
 The plan below was written before plans named their entities, linked their scenes and anchored their beats to the narration. Add those, and change nothing the plan says: not a word of the narration, a beat, a type cue, a time or a "Must keep" line.`,
     `# ${doc.title}${doc.lede ? `\n${doc.lede}` : ''}`,

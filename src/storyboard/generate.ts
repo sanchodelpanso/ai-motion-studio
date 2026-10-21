@@ -136,8 +136,12 @@ export function planningSystem(g: PlanningGuidance): string {
 
 const listOf = (items: string[] = []) => items.map(x => `- ${x}`).join('\n');
 
-/** The request as the model reads it: the brief in plain sections, and the length. */
-export function boardPrompt(r: BoardRequest): string {
+/**
+ * The request as the model reads it: the brief in plain sections, and the length. The brief's length is the first
+ * plan's target; every later pass on the plan ('revise') reads it as where the plan started, the length being the
+ * creator's call from then on.
+ */
+export function boardPrompt(r: BoardRequest, stage: 'plan' | 'revise' = 'plan'): string {
   const seconds = Math.round(r.minutes * 60), b = r.brief, rate = speechRate(b?.language);
   const pres = r.presentation ?? b?.presentation;
   const about = pointsOf(b?.audience.notes), objective = pointsOf(b?.objective);
@@ -162,7 +166,9 @@ export function boardPrompt(r: BoardRequest): string {
     b?.leaveOut?.length && `LEAVE OUT (do not cover these):\n${listOf(b.leaveOut)}`,
     b && `HOOK: ${hook}`,
     b?.research && `RESEARCH: you can search the web and read pages. Before you rely on a fact the brief does not supply that could have changed or that a viewer could dispute (who makes or runs what, partnerships, licences, dates, prices, records, "the biggest", "the first"), check it against a primary source or a reputable report, and leave out what you cannot confirm. Use what you find: the dates, numbers and turns of events the record holds make the drama, so tell them as the sources do. List in "openQuestions" each fact you checked with its source, and what is likely to change before the video is made.`,
-    `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds) in total, which is about ${Math.round(seconds * rate * SPOKEN_SHARE)} words of narration over ${Math.max(3, Math.round(seconds / 20))} to ${Math.max(4, Math.round(seconds / 13))} scenes. The plan is timed from its words: narration at ${rate} words a second, each pause at its seconds, and ${SCENE_PAD} seconds more for each scene. The length is a target both ways, and it decides how much the video covers: when the material does not fit, cover less of it (fewer scenes, fewer facts, one example carried through) rather than run long; when it falls short, give the brief's own sections the depth it asks for rather than stop early. A fact of the brief or a slide of a presentation may be left out, never contradicted. A plan that runs more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is sent back to be cut, and one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short is sent back to be filled.`,
+    stage === 'revise'
+      ? `LENGTH: the brief first asked for ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds). That was the first plan's target, not a limit: since then the length is the creator's call. A change takes the time it needs, longer or shorter; nothing is cut or padded to meet the first target. The plan is timed from its words: narration at ${rate} words a second, each pause at its seconds, and ${SCENE_PAD} seconds more for each scene.`
+      : `LENGTH: ${r.minutes} minute${r.minutes === 1 ? '' : 's'} (${seconds} seconds) in total, which is about ${Math.round(seconds * rate * SPOKEN_SHARE)} words of narration over ${Math.max(3, Math.round(seconds / 20))} to ${Math.max(4, Math.round(seconds / 13))} scenes. The plan is timed from its words: narration at ${rate} words a second, each pause at its seconds, and ${SCENE_PAD} seconds more for each scene. The length is a target both ways, and it decides how much the video covers: when the material does not fit, cover less of it (fewer scenes, fewer facts, one example carried through) rather than run long; when it falls short, give the brief's own sections the depth it asks for rather than stop early. A fact of the brief or a slide of a presentation may be left out, never contradicted. A plan that runs more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is sent back to be cut, and one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short is sent back to be filled.`,
     langPrompt,
   ].filter(Boolean).join('\n\n');
 }
@@ -191,7 +197,7 @@ export function sceneForPrompt(s: StoryScene) {
 export function rewritePrompt(r: BoardRequest, doc: StoryboardDoc, index: number, note: string): string {
   const outline = doc.scenes.map((x, i) => `${i === index ? '→' : ' '} ${String(i + 1).padStart(2, '0')} "${x.id}" ${x.title}${x.purpose ? ` (purpose: ${x.purpose})` : ''}: ${narrationLine(x.narration)}${x.link ? `\n     link: ${x.link}` : ''}`).join('\n');
   return [
-    boardPrompt(r),
+    boardPrompt(r, 'revise'),
     doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '',
     `THE PLAN SO FAR\n${outline}`,
     `THE SCENE TO REWRITE\n${JSON.stringify(sceneForPrompt(doc.scenes[index]), null, 1)}`,
@@ -506,9 +512,6 @@ export function lengthOf(doc: Pick<StoryboardDoc, 'scenes' | 'duration'>, minute
   const room = Math.max(0, Math.floor((asked - (doc.duration - spoken)) * (spoken ? words / spoken : WORDS_PER_SECOND) / 10) * 10);
   return { asked, words, room, over: doc.duration - asked, tooLong: doc.duration > lengthLimit(minutes), tooShort: doc.duration < lengthFloor(minutes) };
 }
-
-/** The most a plan may run once a fix is made to it: what its brief allows, or its own length when it is past that already. */
-export const lengthCeiling = (doc: Pick<StoryboardDoc, 'brief' | 'duration'>) => doc.brief ? Math.max(doc.duration, lengthLimit(doc.brief.minutes)) : Infinity;
 
 /**
  * The turn after a plan that runs too long or falls too short: how far off it is, where its time goes, and how to

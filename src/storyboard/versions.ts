@@ -205,7 +205,7 @@ export function versionPrompt(request: BoardRequest, doc: StoryboardDoc, from: n
   const outline = doc.scenes.map((x, i) => `${i >= from && i <= to ? '→' : ' '} ${pad2(i + 1)} "${x.id}" ${x.title}${x.purpose ? ` (purpose: ${x.purpose})` : ''}: ${narrationLine(x.narration)}`).join('\n');
   const keeps = [...new Set(stretch.flatMap(s => s.establishes ?? []))];
   return [
-    boardPrompt(request),
+    boardPrompt(request, 'revise'),
     doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '',
     `THE PLAN (the stretch to tell another way is marked →)\n${outline}`,
     `THE STRETCH AS IT IS: ${from === to ? `scene ${from + 1}` : `scenes ${from + 1}–${to + 1}`}, about ${Math.round(seconds)} s and ${words} words of narration\n${JSON.stringify(stretch.map(sceneForPrompt), null, 1)}`,

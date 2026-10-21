@@ -46,6 +46,8 @@ the plan against them after.
    gives sections their time, or asks for a section to get real time rather than a mention, that time is kept;
    when the length forces a cut, cut what the brief did not protect, and say in "openQuestions" what went and why.
    Fill a short plan with what the brief asks for (a fuller example, the segment it wanted), never with recaps.
+   That length is the first plan's target. Once a plan exists, its length is the creator's call: a revision takes
+   the time its changes need, longer or shorter, and is never cut or padded back toward the first target.
 8. **Plant a payoff; do not announce it.** Where the video builds to a reveal, what the reveal pays off appears
    early, in the picture or in passing, without the narration saying it matters or what it is: "hold on to that
    word", "remember this" and "where it came from is the end of this story" give the answer away. A prediction asks

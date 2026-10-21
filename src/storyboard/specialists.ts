@@ -14,8 +14,8 @@
 // accepts or rejects each, and the accepted ones are applied together by regenerating the plan (regenerate.ts),
 // kept only once the creator has seen it, so notes about the same scene never undo one another.
 import { applySceneEdit, sceneChanges, spokenSeconds, type EditResult, type SceneEdit } from './edit.ts';
-import { boardPrompt, lengthCeiling, lengthOf, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
-import { LENGTH_TOLERANCE, SHORT_TOLERANCE, beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
+import { boardPrompt, lengthOf, normalizeScene, sceneForPrompt, type BoardRequest, type PlanningGuidance } from './generate.ts';
+import { beatsOf, durationOf, isPause, pad2, pauseSeconds, spokenWords, type Cue, type GuidanceStamp, type StoryboardDoc, type StoryScene } from './types.ts';
 
 export type SpecialistKind = 'opening' | 'connections' | 'closing' | 'design' | 'story' | 'narration' | 'visuals' | 'educator' | 'craft';
 /** The reviewers "review with all" runs. */
@@ -377,26 +377,21 @@ function timingBlock(doc: StoryboardDoc, voice?: VoiceTiming, only?: Set<string>
   // An unvoiced plan's lengths are the planner's estimate at a slower rate: every scene would read as dead air.
   const unmeasured = !Object.keys(measured).length ? '\nNo voice-over has been made for this plan yet: every scene length here is the planner\'s estimate, and the plan is timed again to the voice once it is spoken. Write no pacing note about the time after the voice in a scene; judge whether each pause has a job and whether a scene carries too much or too little for its step.' : '';
   const asked = doc.brief ? doc.brief.minutes * 60 : 0;
-  const whole = only ? `\nRetimed to this voice, the chapter runs about ${clock(voiced)} of the ${clock(doc.duration)} video.` : `\nRetimed to this voice, the whole video runs about ${clock(voiced)}${asked ? `; the brief asks for ${clock(asked)}. More than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short or ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over is a "pacing" note of severity "must", voiced or not: what to add or cut, or the voice speed that would land it` : ''}.`;
+  const whole = only ? `\nRetimed to this voice, the chapter runs about ${clock(voiced)} of the ${clock(doc.duration)} video.` : `\nRetimed to this voice, the whole video runs about ${clock(voiced)}${asked ? `; the brief first asked for ${clock(asked)}, and the length is the creator's call since: a pacing note is about a part that drags or rushes, never the total` : ''}.`;
   return `TIMING (the voice-over is read by a text-to-speech voice at speed ${speed}, about ${round(rate)} words a second; the plan was timed at 2.4. "After it" is the time left in the scene once the voice stops, planned pauses included in the voice)\n${lines.join('\n')}${unmeasured}${whole}`;
 }
 
 /**
- * Where the plan stands against the length its brief asks for, and what that leaves a fix to work with: every
- * specialist's fix adds words unless it is told what they cost.
+ * Where the plan stands against the length its brief first asked for. That was the first plan's target; since then
+ * the length is the creator's call, so a fix takes the time it needs and says what it adds or saves.
  */
-function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind, chapter = false): string {
+function lengthBlock(doc: StoryboardDoc, kind: SpecialistKind): string {
   if (!doc.brief) return '';
-  const { asked, words, over, tooLong, tooShort } = lengthOf(doc, doc.brief.minutes), left = Math.floor(lengthCeiling(doc) - doc.duration);
-  const stands = `The brief asks for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration${over > 0 ? `: ${Math.round(over)} seconds over${tooLong ? ', which is too long' : ''}` : over < -1 ? `: ${Math.round(-over)} seconds short${tooShort ? ', which is too short' : ''}` : ''}.`;
-  if (!writesNotes(kind)) return `LENGTH\n${stands} ${left > 0
-    ? `Your edits together may add at most ${left} seconds, about ${Math.floor(left * words / Math.max(1, doc.duration))} words: ${tooShort ? 'the plan is short of its length, so a rewrite or a bridge may add what the viewer needs, never filler' : 'put new words in place of ones the scene can lose before you add any'}.`
-    : 'Your edits may not make it longer: a rewrite or a bridge takes no more time than the words it replaces, so for every sentence you add, cut one.'} A proposal that takes the plan past that is not used.`;
-  const fits = tooShort
-    ? ' The plan is short of its length: a fix may add what the viewer needs, up to the length asked for, saying what it adds; never filler or a recap.'
-    : ` A fix that adds words, a pause or a scene says what it cuts to make the room, so the plan your notes lead to is no longer than this one${tooLong ? ' and, where a note can, shorter' : ''}.`;
-  return `LENGTH\n${stands}${fits}${kind === 'educator' && !chapter
-    ? ` A plan more than ${Math.round((LENGTH_TOLERANCE - 1) * 100)}% over its length gets a "scope" note of severity "must" that names the scenes or sentences to cut and what the viewer loses with each; one more than ${Math.round((1 - SHORT_TOLERANCE) * 100)}% short gets one that names what to add, the brief's own sections first.` : ''}`;
+  const { asked, words } = lengthOf(doc, doc.brief.minutes);
+  const stands = `The brief first asked for ${clock(asked)}; the plan runs ${clock(doc.duration)} as it is timed, with ${words} words of narration. That was the first plan's target, not a limit: the length is the creator's call.`;
+  return `LENGTH\n${stands} ${writesNotes(kind)
+    ? 'Never write a note to cut for length alone. A fix may add what the viewer needs, never filler or a recap, and says roughly what it adds or saves.'
+    : 'A rewrite or a bridge takes the time its words need; say it as tightly as it can be said.'}`;
 }
 
 const NOTE_RULES = `- Notes only: you edit nothing. Each note has one fix; split unrelated fixes. No note that only praises or repeats another.
@@ -481,7 +476,7 @@ export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc:
     // The check question goes only to those who judge whether the plan lets a viewer answer it.
     const educator = kind === 'educator', story = kind === 'story', pictured = educator || story || kind === 'visuals';
     return [
-      boardPrompt(request),
+      boardPrompt(request, 'revise'),
       educator && !scope && brief?.misconceptions?.length ? `THE MISCONCEPTIONS BY INDEX (report each one under this index)\n${brief.misconceptions.map((m, k) => `${k}. ${m}`).join('\n')}` : '',
       (educator || kind === 'design') && !scope && brief?.check ? `CHECK QUESTION (never shown to the planner; a viewer of this plan should be able to answer it)\n${brief.check.question}${brief.check.reasoning ? `\nThe reasoning expected: ${brief.check.reasoning}` : ''}` : '',
       entities,
@@ -491,7 +486,7 @@ export function specialistPrompt(kind: SpecialistKind, given: BoardRequest, doc:
       (educator || story) && doc.production?.openQuestions?.length ? `WHAT THE PLANNER LEFT OPEN (its own words)\n${doc.production.openQuestions.map(q => `- ${q}`).join('\n')}` : '',
       ...plan,
       educator || story || kind === 'craft' ? timingBlock(doc, voice, only) : '',
-      lengthBlock(doc, kind, !!scope),
+      lengthBlock(doc, kind),
       looksUp,
       one,
       notesTask(kind),
@@ -538,7 +533,7 @@ ${doc.scenes.length > 2
     : `- The only join ("${first.id}" → "${second?.id ?? ''}") belongs to the opening and closing specialists: rate it, and propose nothing.`}
 - A proposal edits one or both scenes of its join and nothing else, and no scene is edited by two proposals: where two joins in a row need the same scene, fix one of them from its other side.
 - Update the "link" of a scene whose ending you change, so it says what the words now say and whether the idea carries across the cut.`;
-  return [boardPrompt(request), entities, ...plan, lengthBlock(doc, kind, !!scope), one, task, EDITS_FORM].filter(Boolean).join('\n\n');
+  return [boardPrompt(request, 'revise'), entities, ...plan, lengthBlock(doc, kind), one, task, EDITS_FORM].filter(Boolean).join('\n\n');
 }
 
 /** The plan as a chapter's review reads it: the chapter and the scene either side in full, the rest in outline. */
@@ -697,9 +692,6 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
   }
   const given = Array.isArray(r.proposals) ? r.proposals as Record<string, unknown>[] : [];
   const edited = new Set<string>();
-  // Bridges are all kept together, so they share the room the length leaves; two openings or closings are alternatives.
-  const ceiling = lengthCeiling(doc);
-  let added = 0;
   // At most two alternative openings or closings: any more are left out rather than sent back.
   given.slice(0, own ? 2 : undefined).forEach((p, k) => {
     const where = `Proposal ${k + 1}`, problem = text(p?.problem);
@@ -733,12 +725,7 @@ export function readSpecialistReply(kind: SpecialistKind, raw: unknown, doc: Sto
     const applied = applyProposal(doc, { scenes, edits: out });
     if (!applied.doc) { errors.push(...applied.errors.map(e => `${where}: ${e}`)); return; }
     if (!sceneChanges(doc.scenes, applied.doc.scenes).length) return;
-    const longer = applied.doc.duration - doc.duration;
-    if (longer > 0.05 && doc.duration + added + longer > ceiling + 0.05) {
-      errors.push(`${where} makes the plan ${round(longer)} s longer, and the brief asks for ${clock(doc.brief!.minutes * 60)} (the plan runs ${clock(doc.duration)}${added ? `, ${round(added)} s more with your earlier proposals` : ''}): say it in no more time than the words it replaces, cutting a sentence for each one you add.`);
-      return;
-    }
-    if (!own) { added += Math.max(0, longer); ids.forEach(id => edited.add(id)); }
+    if (!own) ids.forEach(id => edited.add(id));
     review.proposals.push({
       id: `p${k + 1}`, scenes, ...(join && { join }), ...(text(p.approach) && { approach: text(p.approach) }),
       problem, evidence: lines(p.evidence), why: text(p.why), edits: out,

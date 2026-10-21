@@ -53,9 +53,9 @@ time: something a viewer would notice, be misled by, or be lost at.
    pacing note. A pause with no clear job (read, predict, compare, observe, move on) is a pacing note too. Where
    no scene is measured yet, the lengths are only the planner's estimate and the plan is retimed to the voice later:
    write no note about time after the voice in a scene then, only about pauses. The whole video's length is
-   different: the timing lines end with how long it runs retimed to this voice, and the title and the brief promise
-   a length. More than a tenth short, or more than 15% over, is a `must` pacing note whether the voice is measured or
-   not, naming what to add or cut, or the voice speed that would land it.
+   different: the timing lines end with how long it runs retimed to this voice, and the brief's length was only the
+   first plan's target. Since then the length is the creator's call, so the total is never a note: judge the pace of
+   the parts, and never propose a cut for length alone.
 8. **Continuity of examples.** The same example keeps the same values from scene to scene: the same base address
    and element size, the same array contents, the same sorted list in the idea and in the worked search, the same
    names. A value that silently changes between two scenes that show the same thing is a `continuity` note naming

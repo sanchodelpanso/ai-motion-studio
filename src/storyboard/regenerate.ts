@@ -80,14 +80,11 @@ export function planForPrompt(doc: StoryboardDoc, chapters?: string[]) {
 export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, notes: SentNote[], extra?: string, chapters?: string[]): string {
   const name = (id: string) => `"${id}"`;
   const held = chapters?.length ? doc.chapters.filter(c => chapters.includes(c.id)) : [];
-  // The length is a target, not a limit: a revision that runs long is kept, and the creator trims it if they want.
+  // The brief's length was the first plan's target: a revision takes the time its changes need, and the creator trims.
   const length = doc.brief && lengthOf(doc, doc.brief.minutes);
-  // A plan short of its length grows towards it: the notes that add what the viewer needs are its way there.
-  const fits = !length ? '' : length.tooShort
-    ? `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration: it is short of its length. The revised plan comes closer to ${timecode(length.asked)}: keep what a note adds where the viewer needs it, and give the brief's own sections the time it asks for, never filler or a recap. A creator instruction about the length comes before this.`
-    : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. Keep it near ${timecode(length.asked)}: where a note adds words, a pause or a scene, cut what the objective can best do without where you can${length.tooLong ? ', and where the notes allow, make it shorter' : ''}, but never leave out what a note or instruction asks for to fit the length. A revision is not sent back for its length. A creator instruction about the length comes before this.`;
+  const fits = !length ? '' : `\n- Length: the brief first asked for ${timecode(length.asked)}; the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. That was the first plan's target, not a limit: apply the notes and instructions with the time they need, and cut only what a note or instruction asks to cut. A creator instruction about the length comes first.`;
   return [
-    boardPrompt(request),
+    boardPrompt(request, 'revise'),
     `THE PLAN AS IT IS (in your own form; scene ids and narration part ids are kept from it)\n${JSON.stringify(planForPrompt(doc, chapters))}`,
     held.length ? `THE CHAPTERS TO REWRITE
 Only ${held.map(c => `chapter ${name(c.id)} ("${c.title}")`).join(' and ')} change${held.length === 1 ? 's' : ''}. Their scenes are written out in full above. Every other scene is an outline ("outline": true): its title, purpose, what it assumes and establishes, its link and its seconds, so you know what comes before and after and what the viewer already knows. Write only these chapters' scenes:
