@@ -40,7 +40,7 @@
 .sb .review-seg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--cat, #888); }
 .sb .review-seg.on { background: color-mix(in oklab, var(--cat, #888) 42%, var(--panel2)); }
 .sb .review-seg .n { font: var(--text-micro) var(--mono); color: var(--soft); }
-.sb .review-count { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--amber); color: var(--ground); font: 700 var(--text-micro) var(--mono); }
+.sb .review-count { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--warning); color: var(--ground); font: 700 var(--text-micro) var(--mono); }
 .sb .review-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
 
 /* The script and its comments */
@@ -58,7 +58,7 @@
 .sb .review-lines li.on { box-shadow: inset 2px 0 0 var(--cyan); }
 .sb .review-pause { font: var(--text-caption) var(--mono); color: var(--faint) !important; }
 .sb .review-at { all: unset; cursor: pointer; font: var(--text-caption) var(--mono); color: var(--cyan); padding-top: 2px; }
-.sb .review-item-count { grid-column: 3; align-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: color-mix(in oklab, var(--amber) 22%, transparent); color: var(--amber); font: 600 var(--text-label) var(--mono); }
+.sb .review-item-count { grid-column: 3; align-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: color-mix(in oklab, var(--warning) 22%, transparent); color: var(--warning); font: 600 var(--text-label) var(--mono); }
 .sb .review-comment-btn { grid-column: 4; width: 28px; height: 28px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; opacity: .55; }
 .sb .review-lines li:hover .review-comment-btn, .sb .review-lines li.on .review-comment-btn, .sb .review-comment-btn:focus-visible { opacity: 1; border-color: var(--line); color: var(--text); }
 .sb .review-comment-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }

@@ -4,7 +4,7 @@
 .s2 .chip-text:hover:not(:disabled) { background: none; }
 .s2 button.link { font: inherit; color: var(--cyan); padding: 0; background: none; border: 0; cursor: pointer; text-align: left; }
 .s2 button.link:disabled { color: var(--text); cursor: default; }
-.s2 .s2-warn { color: var(--amber); }
+.s2 .s2-warn { color: var(--warning); }
 .s2 .s2-big { margin: 0 0 4px; font-size: var(--text-display); font-weight: 720; font-stretch: 112%; line-height: 1.1; }
 .s2 .points p { margin: 0 0 8px; }
 .s2 .points .btn { display: inline-block; margin-top: 6px; }
@@ -17,7 +17,7 @@
 .s2 .s2-badge { display: inline-block; padding: 1px 8px 2px; border-radius: 20px; border: 1px solid var(--line); font: var(--text-caption) var(--mono); color: var(--muted); white-space: nowrap; text-decoration: none; }
 .s2 .s2-badge.done { color: var(--ok); border-color: color-mix(in oklab, var(--ok) 40%, var(--line)); }
 .s2 .s2-badge.active { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 40%, var(--line)); }
-.s2 .s2-badge.paused { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 40%, var(--line)); }
+.s2 .s2-badge.paused { color: var(--warning); border-color: color-mix(in oklab, var(--warning) 40%, var(--line)); }
 .s2 .s2-badge.todo { color: var(--faint); }
 .s2 .s2-badge.tier-look, .s2 .s2-badge.tier-look-ancestor { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 40%, var(--line)); }
 .s2 .s2-badge.tier-token { color: var(--soft); }
@@ -77,7 +77,7 @@
 .s2 .s2-table th { text-align: left; font: var(--text-label) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .s2 .s2-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .s2 .s2-table tr:last-child td { border-bottom: 0; }
-.s2 .s2-table tr.warn td { background: color-mix(in oklab, var(--amber) 6%, transparent); }
+.s2 .s2-table tr.warn td { background: color-mix(in oklab, var(--warning) 6%, transparent); }
 .s2 .s2-table td .hint { margin-top: 2px; }
 .s2 .s2-table .s2-write-row td { background: var(--ground); }
 .s2 .s2-kv { border-collapse: collapse; font-size: var(--text-ui); }
@@ -145,11 +145,11 @@
 .s2 .s2-compare figcaption { font: var(--text-caption) var(--mono); color: var(--muted); }
 .s2 .s2-scrub { display: flex; align-items: center; gap: 8px; }
 .s2 .s2-scrub input[type="range"] { flex: 1; }
-.s2 .s2-warnings { margin: 0; padding-left: 18px; font: var(--text-caption) var(--mono); color: var(--amber); }
+.s2 .s2-warnings { margin: 0; padding-left: 18px; font: var(--text-caption) var(--mono); color: var(--warning); }
 .s2 .s2-tree { list-style: none; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); font: var(--text-caption)/1.7 var(--mono); max-height: 520px; overflow: auto; }
 .s2 .s2-tree b { color: var(--text); font-weight: 500; }
 .s2 .s2-tree .s2-ext { margin-left: 6px; }
-.s2 .s2-tree .s2-ext.clip { color: var(--amber); }
+.s2 .s2-tree .s2-ext.clip { color: var(--soft); }
 .s2 .s2-moves { margin-left: 8px; color: var(--cyan); }
 
 /* Rewrite review: the library's looks and scenes by review, the review bar under the comparison. */
@@ -161,7 +161,7 @@
 .s2 .s2-scene-chip { font: inherit; font-size: var(--text-caption); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--ground); color: var(--soft); cursor: pointer; }
 .s2 .s2-scene-chip:hover { color: var(--text); border-color: #3A4047; }
 .s2 .s2-scene-chip.accepted { border-color: color-mix(in oklab, var(--ok) 55%, var(--line)); color: var(--ok); }
-.s2 .s2-scene-chip.changes { border-color: color-mix(in oklab, var(--amber) 55%, var(--line)); color: var(--amber); }
+.s2 .s2-scene-chip.changes { border-color: color-mix(in oklab, var(--warning) 55%, var(--line)); color: var(--warning); }
 .s2 .s2-scene-chip[aria-pressed="true"] { background: color-mix(in oklab, var(--cyan) 12%, var(--ground)); color: var(--text); box-shadow: inset 0 0 0 1px var(--cyan); }
 .s2 .s2-rw-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
 .s2 .s2-review { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
@@ -171,7 +171,7 @@
 .s2 .s2-review-note textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 54px; }
 .s2 .s2-notes { margin: 0; padding-left: 18px; font-size: var(--text-ui); color: var(--soft); }
 .s2 .s2-batch-pill { font: inherit; font-size: var(--text-caption); background: color-mix(in oklab, var(--cyan) 10%, var(--ground)); border: 1px solid color-mix(in oklab, var(--cyan) 35%, var(--line)); border-radius: 20px; padding: 5px 12px; cursor: pointer; color: var(--cyan); }
-.s2 .s2-batch-pill i.waiting { background: var(--amber); animation: none; }
+.s2 .s2-batch-pill i.waiting { background: var(--warning); animation: none; }
 
 .s2 .s2-turns summary { cursor: pointer; color: var(--muted); font-size: var(--text-ui); }
 .s2 .s2-turns table { margin-top: 8px; border-collapse: collapse; font: var(--text-caption)/1.6 var(--mono); font-variant-numeric: tabular-nums; }

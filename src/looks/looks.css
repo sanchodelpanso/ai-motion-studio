@@ -15,11 +15,11 @@
 .sb.looks .looks-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .sb.looks .looks-item { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; transition: border-color .15s ease-out; }
 .sb.looks .looks-item:hover { border-color: #3A4047; }
-.sb.looks .looks-item.picked { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+.sb.looks .looks-item.picked { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
 .sb.looks .looks-mix-mark { position: absolute; z-index: 1; top: 16px; right: 16px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); font: 700 var(--text-label) var(--mono); color: var(--ground); }
-.sb.looks .looks-item.picked .looks-mix-mark { border-color: var(--amber); background: var(--amber); }
+.sb.looks .looks-item.picked .looks-mix-mark { border-color: var(--cyan); background: var(--cyan); }
 .sb.looks .looks-mix-start { width: 100%; }
-.sb.looks .looks-mix { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
+.sb.looks .looks-mix { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
 .sb.looks .looks-mix .field-label { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
 .sb.looks .looks-mix-picked { margin: 0; font-size: var(--text-control); font-weight: 600; color: var(--text); }
 .sb.looks .looks-mix textarea { min-height: 0; font-size: var(--text-ui); }
@@ -113,7 +113,7 @@
 .sb.looks .machine-request { margin: 0; max-width: 80ch; color: var(--soft); }
 .sb.looks .machine-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
 .sb.looks .machine-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.sb.looks .machine-card.picked { border-color: var(--amber); }
+.sb.looks .machine-card.picked { border-color: var(--cyan); }
 .sb.looks .machine-card h4 { margin: 0; font-size: var(--text-body); }
 .sb.looks .machine-card p { margin: 0; color: var(--soft); font-size: var(--text-ui); }
 .sb.looks .machine-card ul, .sb.looks .machine-audit ul { margin: 0; padding-left: 18px; font-size: var(--text-ui); color: var(--soft); }

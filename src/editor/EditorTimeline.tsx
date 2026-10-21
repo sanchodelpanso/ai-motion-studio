@@ -129,8 +129,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, HEIGHT);
     const css = getComputedStyle(cv), color = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-    const C = { panel: color('--panel2', '#1F2328'), faint: color('--faint', '#5E656E'), muted: color('--muted', '#8C939C'), soft: color('--soft', '#C4C9CF'),
-      cyan: color('--cyan', '#52D4E4'), amber: color('--amber', '#F2A33C'), ok: color('--ok', '#7cc79d') };
+    const C = { panel: color('--panel2', '#1F2328'), faint: color('--faint', '#828A93'), muted: color('--muted', '#8C939C'), soft: color('--soft', '#C4C9CF'),
+      cyan: color('--cyan', '#52D4E4'), ok: color('--ok', '#7cc79d') };
     const t0 = vp.scrollLeft / zoom, t1 = t0 + w / zoom, x = (t: number) => (t - t0) * zoom;
 
     // Lanes, and the cuts between scenes through all of them.
@@ -164,11 +164,11 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     const length = (seconds: number, natural?: number) => `${Math.round(seconds * 1000)} ms${natural !== undefined && Math.abs(natural - seconds) > 5e-4 ? ` (${Math.round(natural * 1000)})` : ''}`;
     for (const g of live.current.silences) {
       const loud = g.kind === 'pause' || g.edited;
-      shade(g.start, g.end, g.kind === 'pause' ? alpha(C.amber, 0.16) : g.kind === 'breath' ? alpha(C.muted, 0.1) : alpha(C.muted, 0.06), length(g.end - g.start), g.edited ? C.cyan : loud ? C.amber : C.muted, loud || zoom >= WORD_GAPS);
+      shade(g.start, g.end, g.kind === 'pause' ? alpha(C.soft, 0.16) : g.kind === 'breath' ? alpha(C.muted, 0.1) : alpha(C.muted, 0.06), length(g.end - g.start), g.edited ? C.cyan : loud ? C.soft : C.muted, loud || zoom >= WORD_GAPS);
     }
     for (const c of program.clips) for (const g of c.gaps) {
       const from = c.start + g.at;
-      shade(from, from + g.length, g.kind === 'phrase' ? alpha(C.amber, 0.14) : alpha(C.cyan, 0.09), length(g.length, g.natural), g.edited ? C.cyan : g.kind === 'phrase' ? C.amber : C.muted, g.kind === 'phrase' || g.edited || zoom >= WORD_GAPS);
+      shade(from, from + g.length, g.kind === 'phrase' ? alpha(C.soft, 0.14) : alpha(C.cyan, 0.09), length(g.length, g.natural), g.edited ? C.cyan : g.kind === 'phrase' ? C.soft : C.muted, g.kind === 'phrase' || g.edited || zoom >= WORD_GAPS);
     }
     for (const v of program.voice) {
       const end = v.start + v.srcOut - v.srcIn;
@@ -189,7 +189,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     for (const m of program.music) {
       if (m.end < t0 || m.start > t1) continue;
       const a = analysis?.music[m.file];
-      if (a) wave(ctx, a, m.start, m.srcIn, m.end, m.loop, t0, zoom, w, TOP.music + 3, 38, alpha(C.amber, 0.75));
+      if (a) wave(ctx, a, m.start, m.srcIn, m.end, m.loop, t0, zoom, w, TOP.music + 3, 38, alpha(C.soft, 0.75));
     }
     for (const e of program.effects) {
       const a = analysis?.effects[e.file], end = e.start + ((e.srcOut ?? a?.duration ?? 0.5) - e.srcIn);

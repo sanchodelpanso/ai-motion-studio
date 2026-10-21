@@ -3,6 +3,9 @@
   --ink: #e9eaec; --muted: #9aa2ad; --faint: #868e99;
   --accent: #e8603c; --accent-ink: #fff6f1; --accent-soft: #f0a58a; --accent-bg: #3a2620;
   --ok: #7cc79d; --warn: #e8c35a; --err: #ff8f7a;
+  /* The storyboard's two attention colours, one meaning each: --warning (amber) for what is stale, held, missing or
+     waiting on you; --proposed (pink) for what a model proposed that you have not taken yet. */
+  --warning: #f2a33c; --proposed: #ef91c7;
   --motion: #5b9bd5; --reveal: #5fb38a; --emphasis: #e8603c; --camera: #a58bd8; --caption: #c9ccd1; --wait: #59606b; --label: #e8c35a;
   --mono: 'DM Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
   /* The type scale: every interface text size is one of these steps, named for its use, in rem so the reader's
