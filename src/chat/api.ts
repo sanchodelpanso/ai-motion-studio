@@ -1,5 +1,5 @@
 // The chat's routes (tools/vite-chat.ts), for the page.
-import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatSummary, ChatTurn, PageContext } from './types.ts';
+import type { Chat, ChatApproval, ChatChange, ChatEngine, ChatScheduled, ChatSummary, ChatTurn, PageContext } from './types.ts';
 
 async function json<T>(res: Response): Promise<T> {
   const body = await res.json().catch(() => ({})) as T & { error?: string };
@@ -9,12 +9,18 @@ async function json<T>(res: Response): Promise<T> {
 const post = <T>(url: string, body: unknown = {}) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => json<T>(r));
 const at = (scope: string, chat?: string, action?: string) => `/api/chat/${encodeURIComponent(scope)}${chat ? `/${chat}` : ''}${action ? `/${action}` : ''}`;
 
-export interface ChatState { chat: Chat; turn: ChatTurn | null; live: { approvals: ChatApproval[]; changes: ChatChange[] } }
+export interface ChatState { chat: Chat; turn: ChatTurn | null; live: { approvals: ChatApproval[]; changes: ChatChange[] }; scheduled?: ChatScheduled[] }
+
+type Message = { text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean; images?: { data: string; name?: string }[]; files?: { data: string; name: string }[] };
 
 export const chatApi = {
   list: (scope: string) => fetch(at(scope)).then(r => json<ChatSummary[]>(r)),
   read: (scope: string, chat: string) => fetch(at(scope, chat)).then(r => json<ChatState>(r)),
-  send: (scope: string, o: { chat?: string; text: string; context?: PageContext; engine?: ChatEngine; auto?: boolean; images?: { data: string; name?: string }[]; files?: { data: string; name: string }[] }) => post<{ chat: Chat; turn: ChatTurn }>(at(scope, 'send'), o),
+  send: (scope: string, o: Message & { chat?: string }) => post<{ chat: Chat; turn: ChatTurn }>(at(scope, 'send'), o),
+  /** A message to go later: at a time (ms), or once Claude's usage limit resets. */
+  schedule: (scope: string, o: Message & { chat?: string; at?: number; reset?: boolean }) => post<{ chat: Chat; scheduled: ChatScheduled[] }>(at(scope, 'schedule'), o),
+  unschedule: (scope: string, chat: string, scheduled: string) => post<{ scheduled: ChatScheduled[] }>(at(scope, chat, 'unschedule'), { scheduled }),
+  reschedule: (scope: string, chat: string, scheduled: string, when: number) => post<{ scheduled: ChatScheduled[] }>(at(scope, chat, 'reschedule'), { scheduled, at: when }),
   stop: (scope: string, chat: string) => post(at(scope, chat, 'stop')),
   engine: (scope: string, chat: string, engine: ChatEngine) => post<Chat>(at(scope, chat, 'engine'), { engine }),
   rename: (scope: string, chat: string, title: string) => post<Chat>(at(scope, chat, 'rename'), { title }),

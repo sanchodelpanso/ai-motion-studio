@@ -5,21 +5,22 @@
 // was last dragged to. Mounted once per page by the top bar.
 import { useCallback, useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Aperture, Check, Clock, Crosshair, FileText, History, Loader2, Paperclip, MessageSquare, Plus, Square, Trash2, Undo2, X } from 'lucide-react';
+import { AlarmClock, Aperture, CalendarClock, Check, ChevronDown, Clock, Crosshair, FileText, History, Loader2, Paperclip, MessageSquare, Plus, Send, Square, Trash2, Undo2, X } from 'lucide-react';
 import { CLAUDE_EFFORTS, CLAUDE_MODELS } from '../agents/claude.ts';
 import { CODEX_EFFORTS } from '../agents/codex.ts';
 import { ENGINE_IDS, type EngineId } from '../agents/engines.ts';
 import { GEMINI_MODELS } from '../agents/gemini.ts';
+import { nextReset } from '../agents/meters.ts';
 import { showDollars, usd } from '../agents/spend.ts';
 import { ENGINE_LABEL, useEngine, type EngineChoice } from '../storyboard/engine.tsx';
+import { inTime, RunUse, useMeters } from '../storyboard/meters.tsx';
 import { PerspectivesHost, openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, parseTime, sizeText, timeText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
-import { RunUse } from '../storyboard/meters.tsx';
 
 const KEY = { open: 'cs-motion.chat.open', width: 'cs-motion.chat.width', chat: (scope: string) => `cs-motion.chat.current.${scope}`, tabs: (scope: string) => `cs-motion.chat.tabs.${scope}` };
 const store = {
@@ -62,11 +63,12 @@ function useChatState(scope: string, id: string) {
   const running = !!state?.turn && ['starting', 'working'].includes(state.turn.phase);
   // A chat that runs by itself answers again when a run of its ends, with no message sent from here.
   const auto = !!state?.chat.auto;
+  const hasScheduled = !!state?.scheduled?.length;
   useEffect(() => {
-    if (!running && !auto) return;
-    const t = setInterval(() => { void load(); }, running ? 900 : 4000);
+    if (!running && !auto && !hasScheduled) return;
+    const t = setInterval(() => { void load(); }, running ? 900 : hasScheduled ? 3000 : 4000);
     return () => clearInterval(t);
-  }, [running, auto, load]);
+  }, [running, auto, hasScheduled, load]);
   useEffect(() => { const f = () => { void load(); }; window.addEventListener('focus', f); return () => window.removeEventListener('focus', f); }, [load]);
   return { state, setState, error, setError, load, running };
 }
@@ -82,8 +84,8 @@ const setWidth = (w: number) => document.documentElement.style.setProperty('--ch
 
 /** A tab: the chat it shows ('' for a new one not sent yet), under a key of its own that stays as that chat is made. */
 interface Tab { key: string; id: string }
-/** How a tab's chat stands, for its dot: answering, waiting for an OK, or answered while another tab was in view. */
-interface TabStatus { title: string; running: boolean; waiting: number; failed: boolean }
+/** How a tab's chat stands, for its dot: answering, waiting for an OK, scheduled tasks, or answered while another tab was in view. */
+interface TabStatus { title: string; running: boolean; waiting: number; failed: boolean; scheduled?: number }
 let tabKeys = 0;
 const tab = (id: string): Tab => ({ key: `tab-${++tabKeys}`, id });
 
@@ -130,7 +132,7 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
   shown.current = current;
   const report = useCallback((key: string, s: TabStatus) => {
     const before = known.current[key];
-    if (before && before.title === s.title && before.running === s.running && before.waiting === s.waiting && before.failed === s.failed) return;
+    if (before && before.title === s.title && before.running === s.running && before.waiting === s.waiting && before.failed === s.failed && before.scheduled === s.scheduled) return;
     if (before?.running && !s.running && shown.current !== key) setUnseen(u => (u.includes(key) ? u : [...u, key]));
     known.current = { ...known.current, [key]: s };
     setStatus(known.current);
@@ -161,7 +163,8 @@ function ChatDrawer({ scope, onClose }: { scope: string; onClose(): void }) {
   const dot = (key: string) => {
     const s = status[key];
     return s?.running ? { cls: 'running', title: 'Answering…' } : s?.waiting ? { cls: 'waiting', title: `${s.waiting} to approve` }
-      : unseen.includes(key) ? { cls: s?.failed ? 'failed' : 'unseen', title: s?.failed ? 'The answer failed' : 'Answered' } : null;
+      : unseen.includes(key) ? { cls: s?.failed ? 'failed' : 'unseen', title: s?.failed ? 'The answer failed' : 'Answered' }
+      : s?.scheduled ? { cls: 'scheduled', title: `${s.scheduled} scheduled` } : null;
   };
   const currentId = tabs.find(t => t.key === current)?.id ?? '';
 
@@ -212,23 +215,56 @@ function ChatPane({ scope, id, active, onMade, onGone, onStatus }: {
   useEffect(() => { if (error === 'No such chat.') { setError(''); onGone(); } }, [error]);
   const title = state?.chat.title ?? (id ? '…' : 'New chat'), waiting = state?.chat.approvals.filter(a => a.status === 'waiting').length ?? 0;
   const failed = state?.turn?.phase === 'failed';
-  useEffect(() => { onStatus({ title, running, waiting, failed }); }, [title, running, waiting, failed]);
+  const scheduledCount = state?.scheduled?.filter(s => !s.sent).length ?? 0;
+  useEffect(() => { onStatus({ title, running, waiting, failed, scheduled: scheduledCount }); }, [title, running, waiting, failed, scheduledCount]);
 
   const send = async (text: string, images: Picture[], files: Attached[]) => {
     const context = pageContext() ?? { page: scope === LIBRARY_SCOPE ? 'other' as const : 'storyboard' as const, ...(scope !== LIBRARY_SCOPE && { board: scope }) };
     const r = await chatApi.send(scope, { ...(state && { chat: state.chat.id }), text, context, engine, ...(!state && draftAuto && { auto: true }), ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }),
       ...(files.length && { files: files.map(({ data, name }) => ({ data, name })) }) });
     setDraftEngine(null); setDraftAuto(false);
-    setState({ chat: r.chat, turn: r.turn, live: { approvals: [], changes: [] } });
+    setState(s => ({ chat: r.chat, turn: r.turn, live: { approvals: [], changes: [] }, scheduled: s?.scheduled }));
     if (r.chat.id !== id) onMade(r.chat.id);
+  };
+
+  const schedule = async (text: string, images: Picture[], files: Attached[], when: { at?: number; reset?: boolean; auto?: boolean }) => {
+    const context = pageContext() ?? { page: scope === LIBRARY_SCOPE ? 'other' as const : 'storyboard' as const, ...(scope !== LIBRARY_SCOPE && { board: scope }) };
+    const r = await chatApi.schedule(scope, {
+      ...(state && { chat: state.chat.id }), text, context, engine,
+      at: when.at, reset: when.reset,
+      auto: when.auto !== undefined ? when.auto : (state ? state.chat.auto : draftAuto),
+      ...(images.length && { images: images.map(({ data, name }) => ({ data, ...(name && { name }) })) }),
+      ...(files.length && { files: files.map(({ data, name }) => ({ data, name })) }),
+    });
+    setDraftEngine(null); setDraftAuto(false);
+    setState(s => s ? { ...s, chat: r.chat, scheduled: r.scheduled } : { chat: r.chat, turn: null, live: { approvals: [], changes: [] }, scheduled: r.scheduled });
+    if (r.chat.id !== id) onMade(r.chat.id);
+  };
+
+  const unschedule = async (schedId: string) => {
+    if (!state) return;
+    try {
+      const { scheduled } = await chatApi.unschedule(scope, state.chat.id, schedId);
+      setState(s => s ? { ...s, scheduled } : s);
+    } catch (err) { setError((err as Error).message); }
+  };
+
+  const sendNow = async (schedId: string) => {
+    if (!state) return;
+    try {
+      const { scheduled } = await chatApi.reschedule(scope, state.chat.id, schedId, Date.now());
+      setState(s => s ? { ...s, scheduled } : s);
+      void load();
+    } catch (err) { setError((err as Error).message); }
   };
 
   return <div className="chat-pane" hidden={!active}>
     <ModelPicker value={engine} choice={choice} onChange={setEngine} disabled={running} auto={auto} onAuto={on => void setAuto(on)} />
-    <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} />
+    <Conversation scope={scope} active={active} state={state} onChanged={chat => setState(s => (s ? { ...s, chat } : s))} onError={setError} onUnschedule={unschedule} onSendNow={sendNow} />
     {error && <p className="chat-error" role="alert">{error}</p>}
     <Composer scope={scope} active={active} running={running} ready={choice.picker.connections[engine.engine]?.state !== 'down'}
-      onSend={send} onStop={() => { if (state) void chatApi.stop(scope, state.chat.id).then(load); }} />
+      auto={auto} engine={engine}
+      onSend={send} onSchedule={schedule} onStop={() => { if (state) void chatApi.stop(scope, state.chat.id).then(load); }} />
   </div>;
 }
 
@@ -279,7 +315,7 @@ function HistoryList({ scope, current, open, onOpen, onRemoved }: { scope: strin
     <ul>{list?.map(c => <li key={c.id} className={c.id === current ? 'current' : open.includes(c.id) ? 'open' : ''}>
       <button type="button" className="chat-history-open" onClick={() => onOpen(c.id)}>
         <strong>{c.running && <span className="chat-tab-dot running" aria-label="Answering" />}{c.title}</strong>
-        <span>{ago(c.updated)} · {c.messages} messages · {ENGINE_LABEL[c.engine.engine]} {c.engine.model}{c.auto ? ' · runs by itself' : ''}{c.running ? ' · answering' : ''}{c.waiting ? ` · ${c.waiting} to approve` : ''}</span>
+        <span>{ago(c.updated)} · {c.messages} messages · {ENGINE_LABEL[c.engine.engine]} {c.engine.model}{c.auto ? ' · runs by itself' : ''}{c.running ? ' · answering' : ''}{c.waiting ? ` · ${c.waiting} to approve` : ''}{c.scheduled ? ` · ${c.scheduled} scheduled` : ''}</span>
       </button>
       <button type="button" className="chat-icon" onClick={() => void remove(c)} title="Delete this chat"><Trash2 /></button>
     </li>)}</ul>
@@ -296,10 +332,14 @@ function ago(at: number): string {
 
 // ---------------------------------------------------------------------------------------------------------------
 
-function Conversation({ scope, active, state, onChanged, onError }: { scope: string; active: boolean; state: ChatState | null; onChanged(c: ChatState['chat']): void; onError(e: string): void }) {
+function Conversation({ scope, active, state, onChanged, onError, onUnschedule, onSendNow }: {
+  scope: string; active: boolean; state: ChatState | null; onChanged(c: ChatState['chat']): void; onError(e: string): void;
+  onUnschedule(id: string): void; onSendNow(id: string): void;
+}) {
   const end = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null);
   const here = scope === LIBRARY_SCOPE ? undefined : scope;
-  const count = (state?.chat.messages.length ?? 0) + (state?.turn?.parts.length ?? 0) + (state?.turn?.text.length ?? 0);
+  const scheduled = state?.scheduled?.filter(s => !s.sent) ?? [];
+  const count = (state?.chat.messages.length ?? 0) + (state?.turn?.parts.length ?? 0) + (state?.turn?.text.length ?? 0) + scheduled.length;
   // Follow the conversation as it grows, unless the creator has scrolled up to read.
   useEffect(() => {
     const b = box.current;
@@ -319,7 +359,58 @@ function Conversation({ scope, active, state, onChanged, onError }: { scope: str
       onUndo={c => act(() => chatApi.undo(scope, chat.id, c.id))} />)}
     {running && turn && <Live turn={turn} live={live} here={here} />}
     {!running && turn?.phase === 'failed' && !chat.messages.some(m => m.turn === turn.turn) && <p className="chat-error">{turn.error}</p>}
+    {!!scheduled.length && <ScheduledQueue scheduled={scheduled} here={here} onUnschedule={onUnschedule} onSendNow={onSendNow} />}
     <div ref={end} />
+  </div>;
+}
+
+function ScheduledQueue({ scheduled, here, onUnschedule, onSendNow }: {
+  scheduled: ChatScheduled[]; here?: string; onUnschedule(id: string): void; onSendNow(id: string): void;
+}) {
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const act = async (id: string, work: () => Promise<void> | void) => {
+    setBusyId(id);
+    try { await work(); } finally { setBusyId(null); }
+  };
+  return <div className="chat-sched-queue" aria-label="Scheduled tasks">
+    <div className="chat-sched-head">
+      <CalendarClock />
+      <strong>Scheduled tasks ({scheduled.length})</strong>
+      <span className="chat-sched-hint">runs automatically overnight or when due</span>
+    </div>
+    <div className="chat-sched-list">
+      {scheduled.map(s => {
+        const isBusy = busyId === s.id;
+        const isStopped = !!s.stopped;
+        return <div key={s.id} className={`chat-sched-item${isStopped ? ' stopped' : ''}`}>
+          <div className="chat-sched-item-head">
+            {isStopped ? (
+              <span className="chat-sched-badge warning" title={s.stopped?.error}>
+                <AlarmClock /> Paused at limit · retrying {whenText(s.at)} (try {s.retry ?? 1}/{MAX_RETRIES})
+              </span>
+            ) : s.reset ? (
+              <span className="chat-sched-badge reset">
+                <Clock /> When Claude limits reset ({whenText(s.at)})
+              </span>
+            ) : (
+              <span className="chat-sched-badge">
+                <Clock /> {whenText(s.at)}
+              </span>
+            )}
+            <div className="chat-sched-item-actions">
+              <button type="button" className="chat-sched-act go" disabled={isBusy} onClick={() => void act(s.id, () => onSendNow(s.id))} title="Run this task right now">
+                {isBusy ? <Loader2 className="spin" /> : <Send />} Run now
+              </button>
+              <button type="button" className="chat-sched-act del" disabled={isBusy} onClick={() => void act(s.id, () => onUnschedule(s.id))} title="Cancel this scheduled task" aria-label="Cancel scheduled task">
+                <Trash2 />
+              </button>
+            </div>
+          </div>
+          {s.text && <div className="chat-sched-text">{inline(s.text, here)}</div>}
+          {isStopped && s.stopped?.error && <div className="chat-sched-stopped-note">Cut off at usage limit: {s.stopped.error}</div>}
+        </div>;
+      })}
+    </div>
   </div>;
 }
 
@@ -442,9 +533,35 @@ async function asPicture(blob: Blob): Promise<string> {
   return c.toDataURL('image/jpeg', 0.88);
 }
 
-function Composer({ scope, active, running, ready, onSend, onStop }: { scope: string; active: boolean; running: boolean; ready: boolean; onSend(text: string, pictures: Picture[], files: Attached[]): Promise<void>; onStop(): void }) {
+function Composer({ scope, active, running, ready, auto, engine, onSend, onSchedule, onStop }: {
+  scope: string; active: boolean; running: boolean; ready: boolean; auto: boolean; engine: ChatEngine;
+  onSend(text: string, pictures: Picture[], files: Attached[]): Promise<void>;
+  onSchedule(text: string, pictures: Picture[], files: Attached[], when: { at?: number; reset?: boolean; auto?: boolean }): Promise<void>;
+  onStop(): void;
+}) {
   const [text, setText] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [pictures, setPictures] = useState<Picture[]>([]), [attached, setAttached] = useState<Attached[]>([]), [dragging, setDragging] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [customTime, setCustomTime] = useState('');
+  const [scheduleAuto, setScheduleAuto] = useState(auto);
+  useEffect(() => { setScheduleAuto(auto); }, [auto]);
+
+  const meters = useMeters();
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!scheduleOpen) return;
+    const t = setInterval(() => setNow(Date.now()), 10_000);
+    return () => clearInterval(t);
+  }, [scheduleOpen]);
+  const resetAt = engine.engine === 'claude' ? nextReset(meters.at(-1), now) : null;
+
+  const nextOvernight = () => {
+    const d = new Date();
+    d.setHours(4, 0, 0, 0);
+    if (d.getTime() <= Date.now() + 1800_000) d.setDate(d.getDate() + 1);
+    return d.getTime();
+  };
+
   const addPicture = (data: string, name?: string) => setPictures(ps => [...ps, { key: keyOf(), data, ...(name && { name }) }]);
   const attach = async (f: File) => {
     if (f.size > MAX_FILE_BYTES) return setError(`${f.name} is ${sizeText(f.size)}: a file is at most ${sizeText(MAX_FILE_BYTES)}.`);
@@ -504,6 +621,19 @@ function Composer({ scope, active, running, ready, onSend, onStop }: { scope: st
     setBusy(true); setError('');
     try { await onSend(t, pictures, attached); setText(''); setPictures([]); setAttached([]); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
   };
+  const submitSchedule = async (when: { at?: number; reset?: boolean }) => {
+    const t = text.trim();
+    if ((!t && !pictures.length && !attached.length) || busy || running) return;
+    setBusy(true); setError('');
+    try {
+      await onSchedule(t, pictures, attached, { ...when, auto: scheduleAuto });
+      setText(''); setPictures([]); setAttached([]); setScheduleOpen(false); setCustomTime('');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
   // The references written so far: one still being typed at the end is left out until it is finished.
   const written = useMemo(() => findChatRefs(/\s$/.test(text) ? text : text.replace(/@\S*$/, '')), [text]);
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void submit(); } };
@@ -545,10 +675,50 @@ function Composer({ scope, active, running, ready, onSend, onStop }: { scope: st
       <button type="button" className="chat-icon" onClick={() => openPerspectives()} title="Perspectives: every way of seeing a moment, to put one in the message"><Aperture /></button>
       <input ref={choose} type="file" multiple hidden onChange={e => { void addFiles([...(e.target.files ?? [])]); e.target.value = ''; }} />
       <span className="chat-hint">{written.length ? written.map(r => <RefChip key={r.raw} r={r} here={board} />) : 'Enter sends · paste or drop a picture or file'}</span>
-      {running
-        ? <button type="button" className="chat-stop" onClick={onStop}><Square />Stop</button>
-        : <button type="submit" className="go" disabled={(!text.trim() && !pictures.length && !attached.length) || busy || !ready}>{busy ? 'Sending…' : 'Send'}</button>}
+      {running ? (
+        <button type="button" className="chat-stop" onClick={onStop}><Square />Stop</button>
+      ) : (
+        <div className="chat-send-actions">
+          <button type="button" className={`chat-sched-trigger${scheduleOpen ? ' on' : ''}`}
+            onClick={() => setScheduleOpen(o => !o)}
+            title="Schedule message or autonomous goal for later or overnight"
+            disabled={(!text.trim() && !pictures.length && !attached.length) || busy}>
+            <CalendarClock />
+            <span>Schedule</span>
+            <ChevronDown className={`chat-sched-arrow${scheduleOpen ? ' open' : ''}`} />
+          </button>
+          <button type="submit" className="go" disabled={(!text.trim() && !pictures.length && !attached.length) || busy || !ready}>
+            {busy ? 'Sending…' : 'Send'}
+          </button>
+        </div>
+      )}
     </div>
+    {scheduleOpen && <div className="chat-sched-popover" role="dialog" aria-label="Schedule message">
+      <div className="chat-sched-popover-head">
+        <div className="chat-sched-popover-title"><CalendarClock /><strong>Schedule message or goal</strong></div>
+        <button type="button" className="chat-tab-close" style={{ opacity: 1 }} onClick={() => setScheduleOpen(false)} aria-label="Close scheduler"><X /></button>
+      </div>
+      {engine.engine === 'claude' && (
+        <button type="button" className="chat-sched-option reset-opt" onClick={() => void submitSchedule({ reset: true })}>
+          <div className="sched-opt-main"><span className="chat-dot ok" /> <strong>When Claude limit resets</strong></div>
+          <span className="sched-opt-sub">{resetAt ? `in ${inTime(resetAt - now)} (${whenText(resetAt)})` : 'as soon as 5h limit window resets'}</span>
+        </button>
+      )}
+      <div className="chat-sched-presets">
+        <button type="button" onClick={() => void submitSchedule({ at: Date.now() + 3600_000 })}>In 1 hour</button>
+        <button type="button" onClick={() => void submitSchedule({ at: Date.now() + 7200_000 })}>In 2 hours</button>
+        <button type="button" onClick={() => void submitSchedule({ at: Date.now() + 14400_000 })}>In 4 hours</button>
+        <button type="button" onClick={() => void submitSchedule({ at: nextOvernight() })}>Overnight (4 AM)</button>
+      </div>
+      <div className="chat-sched-custom">
+        <input type="datetime-local" aria-label="Specific time" value={customTime} min={new Date().toISOString().slice(0, 16)} onChange={e => setCustomTime(e.target.value)} />
+        <button type="button" disabled={!customTime} onClick={() => { const ms = new Date(customTime).getTime(); if (Number.isFinite(ms)) void submitSchedule({ at: ms }); }}>At time</button>
+      </div>
+      <label className={`chat-sched-auto-toggle${scheduleAuto ? ' on' : ''}`} title="Allow the chat to run multiple steps, sketches, and tools autonomously overnight without pausing for OKs">
+        <input type="checkbox" checked={scheduleAuto} onChange={e => setScheduleAuto(e.target.checked)} />
+        <span>Run as autonomous goal (runs by itself without manual OKs)</span>
+      </label>
+    </div>}
     {error && <p className="chat-error">{error}</p>}
   </form>;
 }

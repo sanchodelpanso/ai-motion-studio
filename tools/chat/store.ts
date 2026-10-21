@@ -1,13 +1,14 @@
 // Where the chats are kept: renders/chats/<scope>/<chat>.json, a scope being a storyboard's id or _library. Beside
 // each, a folder of its own holds the answer being written (turn.json, written by its turn process alone) and what
 // the chat's tools did during each turn (effects-<turn>.jsonl, appended by its tool server alone) and the runs its
-// requests started that the API follows to their end (runs.json, written by the API process alone), so no two
-// processes write one file. The chat file itself is written by the API process, and by a turn as it ends.
+// requests started that the API follows to their end (runs.json, written by the API process alone) and the messages
+// the creator scheduled to go later (scheduled.json, written by the API process alone), so no two processes write
+// one file. The chat file itself is written by the API process, and by a turn as it ends.
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { appendFile, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatSummary, type ChatTurn } from '../../src/chat/types.ts';
+import { CHAT_ID, SCOPE, type Chat, type ChatEffect, type ChatScheduled, type ChatSummary, type ChatTurn } from '../../src/chat/types.ts';
 import { RENDERS_DIR } from '../paths.ts';
 import { fail } from '../http.ts';
 
@@ -24,6 +25,7 @@ export const filesDir = (scope: string, id: string) => path.join(chatDir(scope, 
 export const turnFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'turn.json');
 export const runsFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'runs.json');
 export const effectsFile = (scope: string, id: string, turn: string) => path.join(chatDir(scope, id), `effects-${turn.replace(/[^a-z0-9-]/g, '')}.jsonl`);
+export const scheduledFile = (scope: string, id: string) => path.join(chatDir(scope, id), 'scheduled.json');
 
 /** A short id that sorts by time: "mvd3k2-a8f1". */
 export const newId = () => `${Date.now().toString(36)}-${randomBytes(2).toString('hex')}`;
@@ -78,15 +80,34 @@ export async function readEffects(scope: string, id: string, turn: string): Prom
   return text.split('\n').filter(Boolean).flatMap(l => { try { return [JSON.parse(l) as ChatEffect]; } catch { return []; } });
 }
 
+/** The chat's scheduled messages, soonest first. */
+export async function readScheduled(scope: string, id: string): Promise<ChatScheduled[]> {
+  try { const v = JSON.parse(await readFile(scheduledFile(scope, id), 'utf8')) as unknown; return Array.isArray(v) ? (v as ChatScheduled[]).sort((a, b) => a.at - b.at) : []; }
+  catch { return []; }
+}
+/** Changes to a chat's scheduled messages land one after another, each on the list as the last one left it. */
+const scheduling = new Map<string, Promise<unknown>>();
+export function changeScheduled(scope: string, id: string, change: (list: ChatScheduled[]) => ChatScheduled[]): Promise<ChatScheduled[]> {
+  const key = `${scope}/${id}`;
+  const run = (scheduling.get(key) ?? Promise.resolve()).catch(() => undefined).then(async () => {
+    const next = change(await readScheduled(scope, id)).sort((a, b) => a.at - b.at);
+    if (next.length) await atomic(scheduledFile(scope, id), JSON.stringify(next));
+    else await rm(scheduledFile(scope, id), { force: true });
+    return next;
+  });
+  scheduling.set(key, run);
+  return run;
+}
+
 export async function listChats(scope: string): Promise<ChatSummary[]> {
   const dir = scopeDir(scope);
   if (!existsSync(dir)) return [];
   const out: ChatSummary[] = [];
   for (const f of (await readdir(dir)).filter(f => f.endsWith('.json'))) {
     try {
-      const c = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as Chat;
+      const c = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as Chat, scheduled = (await readScheduled(scope, c.id)).filter(s => !s.sent).length;
       out.push({ id: c.id, scope: c.scope, title: c.title, at: c.at, updated: c.updated, messages: c.messages.length, engine: c.engine,
-        running: turnRunning(await liveTurn(scope, c.id)), waiting: c.approvals.filter(a => a.status === 'waiting').length, ...(c.auto && { auto: true }) });
+        running: turnRunning(await liveTurn(scope, c.id)), waiting: c.approvals.filter(a => a.status === 'waiting').length, ...(c.auto && { auto: true }), ...(scheduled && { scheduled }) });
     } catch { /* a half-written or foreign file is not a chat */ }
   }
   return out.sort((a, b) => b.updated - a.updated);

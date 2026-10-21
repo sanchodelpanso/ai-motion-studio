@@ -350,3 +350,151 @@ test('a file attached to a message: named in the prompt, and read as its words, 
   assert.match(prompt, /## The files with it\nThey attached 1 file: file-abc1-0001 \(brief\.pdf, 2\.1 MB\)\. Read each with attachment/);
   assert.equal(labelOf('attachment', { id: 'file-abc1-0001', from: 40000 }), 'read file file-abc1-0001 from 40000');
 });
+
+test('scheduling: whenText phrasing, nextReset from meters, and step decisions', async () => {
+  const { whenText } = await import('../src/chat/types.ts');
+  const { nextReset } = await import('../src/agents/meters.ts');
+  const { scheduledStep } = await import('../tools/chat/schedule.ts');
+  const now = new Date(2026, 9, 21, 2, 30, 0).getTime();
+
+  // whenText
+  const time30 = new Date(now + 30 * 60_000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const time24 = new Date(now + 24 * 3600_000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const day48 = new Date(now + 48 * 3600_000).toLocaleDateString([], { weekday: 'short' });
+  assert.equal(whenText(now + 30 * 60_000, now), time30);
+  assert.equal(whenText(now + 24 * 3600_000, now), `tomorrow ${time24}`);
+  assert.equal(whenText(now + 48 * 3600_000, now), `${day48} ${time24}`);
+
+  // nextReset
+  assert.equal(nextReset(undefined, now), null);
+  // Session reset in 45 min
+  const r1 = { at: now, session: 0.95, week: 0.2, sessionResets: (now + 45 * 60_000) / 1000, weekResets: (now + 5 * 864e5) / 1000 };
+  assert.equal(nextReset(r1, now), now + 45 * 60_000 + 60_000);
+  // Weekly limit exhausted
+  const r2 = { at: now, session: 0.2, week: 1.0, sessionResets: (now + 45 * 60_000) / 1000, weekResets: (now + 3 * 864e5) / 1000 };
+  assert.equal(nextReset(r2, now), now + 3 * 864e5 + 60_000);
+
+  // scheduledStep decisions
+  const sched1 = { id: 's1', at: now + 3600_000, made: now, text: 'Analyze shots' };
+  // 1. Not yet due
+  assert.deepEqual(scheduledStep(sched1, { now, turn: null, running: false, ahead: false, auto: false, runs: 0, reset: null }), { do: 'wait' });
+
+  // 2. Due now, chat idle
+  const due = { ...sched1, at: now };
+  assert.deepEqual(scheduledStep(due, { now, turn: null, running: false, ahead: false, auto: false, runs: 0, reset: null }), { do: 'send' });
+
+  // 3. Due now, but chat currently answering
+  assert.deepEqual(scheduledStep(due, { now, turn: { chat: 'c', turn: 't1', phase: 'working', started: now, text: '', parts: [] }, running: true, ahead: false, auto: false, runs: 0, reset: null }), { do: 'wait' });
+
+  // 4. Due now, but an earlier scheduled message is ahead
+  assert.deepEqual(scheduledStep(due, { now, turn: null, running: false, ahead: true, auto: false, runs: 0, reset: null }), { do: 'wait' });
+
+  // 5. Sent and currently running
+  const sent = { ...due, sent: { at: now, turn: 't1' } };
+  assert.deepEqual(scheduledStep(sent, { now, turn: { chat: 'c', turn: 't1', phase: 'working', started: now, text: '', parts: [] }, running: true, ahead: false, auto: false, runs: 0, reset: null }), { do: 'wait' });
+
+  // 6. Sent and another turn is now answering (e.g. woke by itself)
+  assert.deepEqual(scheduledStep(sent, { now, turn: { chat: 'c', turn: 't2', phase: 'working', started: now + 10, text: '', parts: [] }, running: true, ahead: false, auto: false, runs: 0, reset: null }), { do: 'follow', turn: 't2' });
+
+  // 7. Answer completed normally
+  assert.deepEqual(scheduledStep(sent, { now: now + 5000, turn: { chat: 'c', turn: 't1', phase: 'done', started: now, finished: now + 4000, text: 'Done', parts: [] }, running: false, ahead: false, auto: false, runs: 0, reset: null }), { do: 'drop' });
+
+  // 8. Answer failed due to Claude usage limit -> retry once limit resets
+  const limitFailedTurn = { chat: 'c', turn: 't1', phase: 'failed' as const, started: now, text: '', parts: [], error: 'The engine\'s usage limit was reached (resets 03:31)' };
+  assert.deepEqual(scheduledStep(sent, { now: now + 1000, turn: limitFailedTurn, running: false, ahead: false, auto: false, runs: 0, reset: now + 3600_000 }),
+    { do: 'retry', at: now + 3600_000, turn: 't1', error: limitFailedTurn.error });
+
+  // 9. Retry limit exceeded (> MAX_RETRIES)
+  const maxRetried = { ...sent, retry: 6 };
+  const stepMax = scheduledStep(maxRetried, { now: now + 1000, turn: limitFailedTurn, running: false, ahead: false, auto: false, runs: 0, reset: now + 3600_000 });
+  assert.equal(stepMax.do, 'drop');
+  assert.match((stepMax as { why?: string }).why ?? '', /usage limit again, after 6 tries/);
+});
+
+test('scheduled storage and chat summary: read, change, list, unschedule', async () => {
+  const { readScheduled, changeScheduled, listChats } = await import('../tools/chat/store.ts');
+  const now = Date.now();
+  await writeChat({ id: 'test-sched-1', scope: 'dst-board', title: 'Schedule Test', at: now, updated: now, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0, messages: [] });
+
+  assert.deepEqual(await readScheduled('dst-board', 'test-sched-1'), []);
+  await changeScheduled('dst-board', 'test-sched-1', () => [
+    { id: 'sc1', at: now + 3600_000, made: now, text: 'Task 1' },
+    { id: 'sc2', at: now + 7200_000, made: now, text: 'Task 2' },
+  ]);
+
+  const list = await readScheduled('dst-board', 'test-sched-1');
+  assert.equal(list.length, 2);
+  assert.equal(list[0].id, 'sc1');
+  assert.equal(list[1].id, 'sc2');
+
+  const summary = (await listChats('dst-board')).find(c => c.id === 'test-sched-1');
+  assert.equal(summary?.scheduled, 2);
+
+  // Unschedule sc1
+  await changeScheduled('dst-board', 'test-sched-1', l => l.filter(x => x.id !== 'sc1'));
+  const remaining = await readScheduled('dst-board', 'test-sched-1');
+  assert.equal(remaining.length, 1);
+  assert.equal(remaining[0].id, 'sc2');
+  await changeScheduled('dst-board', 'test-sched-1', () => []);
+});
+
+test('chatApi schedule routes: schedule, read, reschedule, and unschedule', async () => {
+  const { chatApi, keepAwake } = await import('../tools/vite-chat.ts');
+  const http = await import('node:http');
+  let mw: any;
+  (chatApi().configureServer as any)?.({ middlewares: { use: (m: any) => { mw = m; } } });
+  const server = http.createServer((req, res) => mw(req, res, () => { res.statusCode = 404; res.end(); }));
+  await new Promise<void>(r => server.listen(0, '127.0.0.1', () => r()));
+  const port = (server.address() as any).port;
+  const base = `http://127.0.0.1:${port}`;
+  const origin = base;
+
+  try {
+    const at = Date.now() + 3600_000;
+    // Schedule a message on dst-board
+    const postRes = await fetch(`${base}/api/chat/dst-board/schedule`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin },
+      body: JSON.stringify({ text: 'Overnight goal 1', at, auto: true }),
+    });
+    assert.equal(postRes.status, 200);
+    const body = await postRes.json() as any;
+    assert.equal(body.chat.scope, 'dst-board');
+    assert.equal(body.chat.auto, true);
+    assert.equal(body.scheduled.length, 1);
+    assert.equal(body.scheduled[0].text, 'Overnight goal 1');
+    const chatId = body.chat.id;
+    const schedId = body.scheduled[0].id;
+
+    // Read chat
+    const getRes = await fetch(`${base}/api/chat/dst-board/${chatId}`, { headers: { Origin: origin } });
+    assert.equal(getRes.status, 200);
+    const getBody = await getRes.json() as any;
+    assert.equal(getBody.scheduled.length, 1);
+    assert.equal(getBody.scheduled[0].id, schedId);
+
+    // Reschedule
+    const newAt = at + 1800_000;
+    const reschedRes = await fetch(`${base}/api/chat/dst-board/${chatId}/reschedule`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin },
+      body: JSON.stringify({ scheduled: schedId, at: newAt }),
+    });
+    assert.equal(reschedRes.status, 200);
+    const reschedBody = await reschedRes.json() as any;
+    assert.equal(reschedBody.scheduled[0].at, newAt);
+
+    // Unschedule
+    const unschedRes = await fetch(`${base}/api/chat/dst-board/${chatId}/unschedule`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin },
+      body: JSON.stringify({ scheduled: schedId }),
+    });
+    assert.equal(unschedRes.status, 200);
+    const unschedBody = await unschedRes.json() as any;
+    assert.equal(unschedBody.scheduled.length, 0);
+  } finally {
+    server.close();
+    keepAwake(false);
+  }
+});

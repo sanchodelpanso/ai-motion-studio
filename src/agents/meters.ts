@@ -16,6 +16,17 @@ export function metersNow(last: MeterReading | undefined, now = Date.now()) {
 }
 
 /**
+ * When Claude's usage limit next resets (the week's, when that is the one used up), a minute after, as the last
+ * reading has it: the reset is not always on the second. Null when no reading has a reset still to come.
+ */
+export function nextReset(last: MeterReading | undefined, now = Date.now()): number | null {
+  if (!last) return null;
+  const session = resetMs(last.sessionResets), week = resetMs(last.weekResets);
+  const at = last.week >= 1 && week > now ? week : session > now ? session : 0;
+  return at ? at + 60_000 : null;
+}
+
+/**
  * What the windows went up by from `from` to `to` (running: to now). Settled once a reading after `to` came in: the
  * meter a call is told is from before it, so a run's last call shows only in the next one. Null with nothing read.
  */

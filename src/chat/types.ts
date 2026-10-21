@@ -147,6 +147,43 @@ export const MAX_WAKES = 12;
 /** A request an auto chat still puts to the creator: anything that deletes. */
 export const alwaysAsks = (method: string, path: string) => method === 'DELETE' || /\/(delete|remove)$/.test(path.split('?')[0]);
 
+/**
+ * A message the creator wrote to go later: at a time they picked, or once Claude's 5-hour window resets. Kept beside
+ * the chat (scheduled.json, written by the API process alone). It goes when it is due and no answer is being written;
+ * then it is followed: when its answer (or, in a chat that runs by itself, an answer after it) stops at the engine's
+ * usage limit, that answer is tried again once the limit resets, up to MAX_RETRIES times. So a night's work carries on.
+ */
+export interface ChatScheduled {
+  id: string;
+  /** When it goes (ms). */
+  at: number;
+  made: number;
+  text: string;
+  context?: PageContext;
+  images?: ChatImage[];
+  files?: ChatFile[];
+  /** Set for when the usage limit resets, rather than for a time. */
+  reset?: boolean;
+  /** Not a message: the answer the usage limit stopped, tried again (the how-many-th retry). */
+  retry?: number;
+  /** That answer: its turn, and what the engine said. */
+  stopped?: { turn: string; error: string };
+  /** Gone: its message is in the chat, and its answers are followed for the usage limit. */
+  sent?: { at: number; turn: string };
+}
+/** How many times an answer stopped at the usage limit is tried again before the chat waits for the creator. */
+export const MAX_RETRIES = 6;
+/** How far ahead a message can be scheduled. */
+export const MAX_SCHEDULE_MS = 7 * 864e5;
+
+/** "03:31", "tomorrow 09:00", "Thu 09:00": when a scheduled message goes, as the chat says it. */
+export function whenText(at: number, now = Date.now()): string {
+  const d = new Date(at), time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const days = Math.round((day(d) - day(new Date(now))) / 864e5);
+  return days === 0 ? time : days === 1 ? `tomorrow ${time}` : `${d.toLocaleDateString([], { weekday: 'short' })} ${time}`;
+}
+
 export interface ChatSummary {
   id: string;
   scope: string;
@@ -159,6 +196,8 @@ export interface ChatSummary {
   /** Approvals waiting for the creator. */
   waiting: number;
   auto?: boolean;
+  /** Messages scheduled to go later, not gone yet. */
+  scheduled?: number;
 }
 
 /** The answer being written now, as the page follows it. */

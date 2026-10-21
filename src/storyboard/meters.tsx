@@ -44,7 +44,7 @@ export const runUse = (rs: MeterReading[], from?: number, to?: number) => (from 
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const level = (v: number) => (v >= 0.9 ? 'bad' : v >= 0.7 ? 'warn' : 'ok');
-function inTime(ms: number) {
+export function inTime(ms: number) {
   const m = Math.max(0, Math.round(ms / 60_000));
   return m >= 60 * 24 ? tr('{d} d {h} h', { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60) }) : m >= 60 ? tr('{h} h {m} min', { h: Math.floor(m / 60), m: m % 60 }) : tr('{m} min', { m });
 }

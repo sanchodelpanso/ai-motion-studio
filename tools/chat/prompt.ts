@@ -144,6 +144,6 @@ async function wokenPrompt(chat: Chat, message: ChatMessage, after: ChatMessage[
     `## What happened since your last answer\n${since.map(m => `- ${clip(m.text, MAX_TEXT)}`).join('\n') || '(nothing new)'}`,
     `## What the creator asked (${clock(message.at)})\n${message.text || (message.files?.length ? '(only files)' : '(only pictures)')}${message.files?.length ? `\n(Attached ${fileList(message)})` : ''}`,
     read.length ? `## What their references point to\n\n${read.join('\n\n')}` : '',
-    `## Now\nNo new word from the creator: you were woken because a run you started ended. Take the next step of what they asked, without asking, or, when it is all done, say so in a few lines and start nothing more.`,
+    `## Now\nNo new word from the creator: you were woken because a run you started ended, or to carry on an answer the engine's usage limit cut short. Take the next step of what they asked, without asking, or, when it is all done, say so in a few lines and start nothing more.`,
   ].filter(Boolean).join('\n\n');
 }

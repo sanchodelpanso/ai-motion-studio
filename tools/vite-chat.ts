@@ -16,13 +16,17 @@
 //                                              on by itself when a run it started ends
 //   POST /api/chat/<scope>/<chat>/undo         {change}: take back a change the chat made
 //   POST /api/chat/<scope>/<chat>/delete       the chat and its folder (what it changed stays)
-import { spawn } from 'node:child_process';
+//   POST /api/chat/<scope>/schedule            {chat?, text, at? | reset?, context?, engine?, auto?, images?, files?}: a message to go later (a new
+//                                              chat without chat): at a time (ms), or once Claude's usage limit resets
+//   POST /api/chat/<scope>/<chat>/unschedule   {scheduled}: a scheduled message taken back, or one stopped being followed
+//   POST /api/chat/<scope>/<chat>/reschedule   {scheduled, at}: a scheduled message moved (at: now sends it now)
+import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, openSync } from 'node:fs';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_SEND_BYTES, MAX_WAKES, SCOPE, alwaysAsks, titleOf, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatTurn, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, MAX_WAKES, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -30,7 +34,10 @@ import { setSceneStills } from './stills-job.ts';
 import { restoreLook2DScene } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
-import { CHATS, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, removeChat, runsFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
+import { CHATS, changeScheduled, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, readScheduled, removeChat, runsFile, scheduledFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
+import { nextReset, scheduledStep } from './chat/schedule.ts';
+import { readMeters } from './claude-meters.ts';
+import { hold } from './busy.ts';
 import { isAgyBin } from './gemini-cli.ts';
 import { changeFindings, editPlan, restoreScenes } from './plan-review.ts';
 import { ROOT } from './paths.ts';
@@ -222,21 +229,21 @@ function watch(scope: string, chat: string, f: Followed) {
     const planTick = async (): Promise<void> => {
       if (Date.now() - f.started > 2 * 3600_000) return void await forget();
       const s = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${board}/specialists`).then(r => r.json() as Promise<RegenerationStatus>).catch(() => null);
-      if (!s || s.regenerating) { setTimeout(() => void planTick(), 10_000); return; }
-      if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void planTick(), 5000); return; }
+      if (!s || s.regenerating) { setTimeout(() => void planTick(), 10_000).unref(); return; }
+      if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void planTick(), 5000).unref(); return; }
       const made = s.regenerations?.find(r => r.at >= f.started), failed = s.regenerateFailed && s.regenerateFailed.at >= f.started ? s.regenerateFailed : null;
       const doc = made ? await readStoryboard(f.board).catch(() => null) : null;
       await tell(made && doc ? planNote(f, doc, made) : failed ? `The plan revision "${f.title}" failed: ${clip(failed.error, 400)}` : `The plan revision "${f.title}" ended without a proposal (it may have been stopped by a restart).`);
     };
-    setTimeout(() => void planTick(), 10_000);
+    setTimeout(() => void planTick(), 10_000).unref();
     return;
   }
   const tick = async (): Promise<void> => {
     if (Date.now() - f.started > 6 * 3600_000) return void await forget();
     const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
-    if (!s || s.job?.id === f.job || s.jobs?.some(j => j.id === f.job)) { setTimeout(() => void tick(), 10_000); return; }
+    if (!s || s.job?.id === f.job || s.jobs?.some(j => j.id === f.job)) { setTimeout(() => void tick(), 10_000).unref(); return; }
     // While the chat answers, the note waits: the answer's own write of the chat as it ends would drop it, and the next answer reads it.
-    if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void tick(), 5000); return; }
+    if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void tick(), 5000).unref(); return; }
     const done = (await listJobHistory(f.board, 30).catch(() => [])).find(h => h.id === f.job) as { ok?: boolean; summary?: string; error?: string; failed?: { scene: string; error: string }[]; cost?: number; seconds?: number } | undefined;
     const errors = s.last?.id === f.job ? (s.last.log ?? []).filter(l => l.tone === 'error').slice(-3).map(l => l.text) : [];
     const doc = f.notes.length ? await readStoryboard(f.board).catch(() => null) : null;
@@ -252,7 +259,7 @@ function watch(scope: string, chat: string, f: Followed) {
       done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : ''].filter(Boolean).join(' ');
     await tell(text);
   };
-  setTimeout(() => void tick(), 10_000);
+  setTimeout(() => void tick(), 10_000).unref();
 }
 
 /** A plan revision the planner proposed, as the chat is told of it: what it changes, and how to keep it. */
@@ -300,6 +307,100 @@ const wake = (scope: string, chat: string) => serial(`wake ${scope}/${chat}`, as
   usable(c.engine);
   await startTurn(scope, chat);
 });
+
+/** How often every chat's scheduled messages are looked at. */
+const SCHEDULE_TICK_MS = 15_000;
+const addNote = (scope: string, chat: string, text: string) => updateChat(scope, chat, x => ({ ...x, updated: Date.now(), messages: [...x.messages, note(text)] })).catch(() => undefined);
+
+/**
+ * Every chat's scheduled messages: each sent when it is due and the chat is not answering, its answers then followed,
+ * and one stopped at the usage limit tried again once the limit resets. While any is waiting, this process stays up
+ * (it stops after half an hour with no request otherwise) and the Mac does not go to sleep by itself.
+ */
+const tickSchedule = () => serial('schedule', async () => {
+  let waiting = 0;
+  for (const scope of (await readdir(CHATS).catch(() => [] as string[])).filter(x => SCOPE.test(x))) {
+    for (const chat of (await readdir(path.join(CHATS, scope)).catch(() => [] as string[])).filter(x => CHAT_ID.test(x))) {
+      if (!existsSync(scheduledFile(scope, chat))) continue;
+      waiting += await stepScheduled(scope, chat).catch(e => { console.warn(`Scheduled messages of chat ${scope}/${chat}: ${(e as Error).message}`); return 1; });
+    }
+  }
+  keepAwake(waiting > 0);
+});
+
+/** One chat's scheduled messages, each moved on a step: how many are left. */
+async function stepScheduled(scope: string, chat: string): Promise<number> {
+  const c = await readChat(scope, chat).catch(() => null);
+  if (!c) return (await changeScheduled(scope, chat, () => [])).length;
+  const list = await readScheduled(scope, chat), turn = await liveTurn(scope, chat);
+  const runs = (JSON.parse(await readFile(runsFile(scope, chat), 'utf8').catch(() => '[]')) as unknown[]).length;
+  const now = Date.now(), reset = nextReset(readMeters().at(-1), now);
+  let running = turnRunning(turn);
+  for (let i = 0; i < list.length; i++) {
+    const s = list[i];
+    const ahead = i > 0 || list.some(x => x !== s && (x.sent || x.stopped));
+    const step = scheduledStep(s, { now, turn, running, ahead, auto: !!c.auto, runs, reset });
+    if (step.do === 'drop') {
+      await changeScheduled(scope, chat, l => l.filter(x => x.id !== s.id));
+      if (step.why) await addNote(scope, chat, step.why);
+    } else if (step.do === 'follow') {
+      await changeScheduled(scope, chat, l => l.map(x => (x.id === s.id && x.sent ? { ...x, sent: { ...x.sent, turn: step.turn } } : x)));
+    } else if (step.do === 'retry') {
+      const tries = (s.retry ?? 0) + 1;
+      await changeScheduled(scope, chat, l => l.map(x => (x.id === s.id ? { id: s.id, at: step.at, made: s.made, text: s.text, reset: true, retry: tries, stopped: { turn: step.turn, error: clip(step.error, 400) } } : x)));
+      await addNote(scope, chat, `The answer stopped at the engine's usage limit. It is tried again ${whenText(step.at)}, once the limit has reset (try ${tries} of ${MAX_RETRIES}).`);
+    } else if (step.do === 'send') {
+      running = true;
+      await sendScheduled(scope, chat, s);
+    }
+  }
+  return (await readScheduled(scope, chat)).length;
+}
+
+/** A scheduled message into the chat and its answer started; or the answer the usage limit stopped, tried again. */
+async function sendScheduled(scope: string, chat: string, s: ChatScheduled) {
+  try {
+    usable((await readChat(scope, chat)).engine);
+    if (s.stopped) {
+      // Refused at once, the stopped answer left nothing: it is taken out, and the message answered as if new. One cut
+      // off halfway stays, and the next answer carries it on.
+      const stopped = s.stopped.turn;
+      await updateChat(scope, chat, x => {
+        const m = x.messages.findLast(y => y.turn === stopped);
+        const empty = !!m && !m.text && !m.parts?.length && !x.changes.some(y => y.turn === stopped) && !x.approvals.some(y => y.turn === stopped);
+        return empty ? { ...x, messages: x.messages.filter(y => y !== m) }
+          : { ...x, updated: Date.now(), messages: [...x.messages, note(`The usage limit has reset: carrying on the answer it stopped (try ${s.retry ?? 1} of ${MAX_RETRIES}).`)] };
+      });
+    } else {
+      const at = Date.now();
+      await updateChat(scope, chat, x => ({ ...x, updated: at, messages: [...x.messages, { id: newId(), role: 'user', at, text: s.text, ...(s.context && { context: s.context }), ...(s.images?.length && { images: s.images }), ...(s.files?.length && { files: s.files }) }] }));
+    }
+    const t = await startTurn(scope, chat);
+    // Only the latest to go is followed: the one before it is done with.
+    await changeScheduled(scope, chat, l => l.filter(x => !x.sent || x.id === s.id).map(x => (x.id === s.id ? { ...x, sent: { at: t.started, turn: t.turn } } : x)));
+  } catch (e) {
+    await changeScheduled(scope, chat, l => l.filter(x => x.id !== s.id));
+    await addNote(scope, chat, `A scheduled message could not go: ${(e as Error).message}`);
+  }
+}
+
+/** While messages are scheduled: this process held up, and (on a Mac) idle sleep kept off for as long as it runs. */
+let awake: { release(): void; caffeinate: ChildProcess | null } | null = null;
+export function keepAwake(on: boolean) {
+  if (on && !awake) {
+    let release = () => undefined as void;
+    void hold(new Promise<void>(ok => { release = ok; }));
+    let caffeinate: ChildProcess | null = null;
+    if (process.platform === 'darwin') {
+      try { caffeinate = spawn('caffeinate', ['-i', '-w', String(process.pid)], { stdio: 'ignore' }); caffeinate.unref(); caffeinate.on('error', () => undefined); } catch { /* sleep is the Mac's to decide then */ }
+    }
+    awake = { release, caffeinate };
+  } else if (!on && awake) {
+    awake.release();
+    awake.caffeinate?.kill();
+    awake = null;
+  }
+}
 
 /** Two values alike whatever order their keys were written in. */
 const sorted = (v: unknown): unknown => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sorted(x)])) : v);
@@ -352,6 +453,8 @@ export function chatApi(): Plugin {
     name: 'cs-motion-chat',
     configureServer(server) {
       void followOn();
+      void tickSchedule().catch(() => undefined);
+      setInterval(() => void tickSchedule().catch(() => undefined), SCHEDULE_TICK_MS).unref();
       server.middlewares.use(async (req, res, next) => {
         const url = (req.url ?? '').split('?')[0];
         if (!url.startsWith('/api/chat/')) return next();
@@ -403,15 +506,57 @@ export function chatApi(): Plugin {
             }
             return reply(res, 200, { chat, turn: await startTurn(scope, chat.id) });
           }
+          if (m[2] === 'schedule' && !m[3] && req.method === 'POST') {
+            const b = JSON.parse((await readBody(req, MAX_SEND_BYTES)) || '{}') as { chat?: string; text?: string; at?: unknown; reset?: unknown; context?: unknown; engine?: unknown; auto?: unknown; images?: unknown; files?: unknown };
+            const text = String(b.text ?? '').trim(), pictures = Array.isArray(b.images) ? b.images.length : 0, attached = Array.isArray(b.files) ? b.files.length : 0;
+            if (!text && !pictures && !attached) throw fail(400, 'Say something.');
+            if (text.length > MAX_MESSAGE) throw fail(400, `Keep a message under ${MAX_MESSAGE} characters.`);
+            const now = Date.now(), reset = b.reset === true;
+            const at = reset ? nextReset(readMeters().at(-1), now) : typeof b.at === 'number' && Number.isFinite(b.at) ? Math.round(b.at) : null;
+            if (at === null) throw fail(400, reset ? 'When Claude\'s usage limit resets is not known yet (no Claude call has read it since it last reset): pick a time.' : 'Say when: at, in ms.');
+            if (at < now - 60_000) throw fail(400, 'That time has passed.');
+            if (at > now + MAX_SCHEDULE_MS) throw fail(400, 'A message can be scheduled at most a week ahead.');
+            const given = engineOf(b.engine), engine = given && usable(given), context = contextOf(b.context);
+            let chat: Chat;
+            if (b.chat) {
+              if (!CHAT_ID.test(b.chat)) throw fail(400, 'Invalid chat.');
+              chat = (engine || b.auto !== undefined)
+                ? await updateChat(scope, b.chat, c => ({ ...c, ...(engine && { engine }), ...(b.auto !== undefined && { auto: !!b.auto }) }))
+                : await readChat(scope, b.chat);
+              usable(chat.engine);
+            } else {
+              chat = { id: newId(), scope, title: text ? titleOf(text) : 'Scheduled', at: now, updated: now, engine: engine ?? DEFAULT_ENGINE, messages: [], approvals: [], changes: [], cost: 0, ...(b.auto === true && { auto: true }) };
+              await writeChat(chat);
+            }
+            const images = await savePictures(scope, chat.id, b.images), files = await saveFiles(scope, chat.id, b.files);
+            const s: ChatScheduled = { id: newId(), at: Math.max(now, at), made: now, text, ...(context && { context }), ...(images.length && { images }), ...(files.length && { files }), ...(reset && { reset: true }) };
+            const scheduled = await changeScheduled(scope, chat.id, l => [...l, s]);
+            void tickSchedule().catch(() => undefined);
+            return reply(res, 200, { chat, scheduled });
+          }
           const id = m[2]!, action = m[3];
           if (!CHAT_ID.test(id)) throw fail(400, 'Invalid chat.');
-          if (!action && req.method === 'GET') return reply(res, 200, { chat: await readChat(scope, id), ...(await following(scope, id)) });
+          if (!action && req.method === 'GET') return reply(res, 200, { chat: await readChat(scope, id), ...(await following(scope, id)), scheduled: await readScheduled(scope, id) });
           if (req.method !== 'POST') return next();
           const b = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
           if (action === 'stop') {
             const t = await liveTurn(scope, id);
             if (t && turnRunning(t) && t.pid) { try { process.kill(t.pid, 'SIGTERM'); } catch { /* gone already */ } }
             return reply(res, 200, { ok: true });
+          }
+          if (action === 'unschedule') {
+            const scheduled = await changeScheduled(scope, id, l => l.filter(x => x.id !== b.scheduled));
+            void tickSchedule().catch(() => undefined);
+            return reply(res, 200, { scheduled });
+          }
+          if (action === 'reschedule') {
+            const now = Date.now(), at = typeof b.at === 'number' && Number.isFinite(b.at) ? Math.max(now, Math.round(b.at)) : NaN;
+            if (Number.isNaN(at) || at > now + MAX_SCHEDULE_MS) throw fail(400, 'Say when: at, in ms, at most a week ahead.');
+            const list = await readScheduled(scope, id);
+            if (!list.some(x => x.id === b.scheduled && !x.sent)) throw fail(404, 'No such scheduled message: it may have gone already.');
+            const scheduled = await changeScheduled(scope, id, l => l.map(x => { if (x.id !== b.scheduled || x.sent) return x; const { reset: _, ...rest } = x; return { ...rest, at }; }));
+            void tickSchedule().catch(() => undefined);
+            return reply(res, 200, { scheduled });
           }
           if (action === 'engine') {
             const engine = engineOf(b.engine);
