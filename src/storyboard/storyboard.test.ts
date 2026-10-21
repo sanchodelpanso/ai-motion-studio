@@ -466,15 +466,15 @@ test('a specialist\'s fix or a regenerated plan may not take the plan past the l
   assert.doesNotMatch(specialistPrompt('narration', request, over), /"scope" note/);
   assert.doesNotMatch(specialistPrompt('closing', { prompt: 'Sized', minutes: 2 }, plan), /\nLENGTH\n/);
 
-  // The same for a revision: it comes back with its plan, to be sent back once and not lost on the second try.
+  // A revision is never sent back for its length: one that runs long is kept, for the creator to trim.
   const revised = { scenes: [{ id: 's1' }, { id: 's2' }, { ...sized(72).scenes[2], narration: more }], applied: [] };
   const longer = readRegeneration(revised, over, 0);
-  assert.match(longer.errors.join(' '), /The revised plan runs 1:38, 5 s longer than the plan it revises, and the brief asks for 1:00: apply the notes in no more time than 1:33/);
+  assert.deepEqual(longer.errors, []);
   assert.ok(longer.plan);
-  assert.deepEqual(readRegeneration(revised, { ...plan, brief: briefFor(2) }, 0).errors, []);
-  assert.match(regeneratePrompt(request, over, []), /- Length: the brief asks for 1:00 and the plan runs 1:33 as it is timed, with 216 words of narration\. The revised plan runs no longer than 1:33: .*and where the notes allow, make it shorter/);
+  assert.match(regeneratePrompt(request, over, []), /- Length: the brief asks for 1:00 and the plan runs 1:33 as it is timed, with 216 words of narration\. Keep it near 1:00: .*and where the notes allow, make it shorter.*A revision is not sent back for its length/);
+  assert.doesNotMatch(regeneratePrompt(request, over, []), /no longer than/);
   // A short plan's revision grows towards its length instead of holding still.
-  assert.match(regeneratePrompt({ ...request, minutes: 2, brief: briefFor(2) }, { ...plan, brief: briefFor(2) }, []), /it is short of its length\. The revised plan comes closer to 2:00 and runs no longer than 2:18/);
+  assert.match(regeneratePrompt({ ...request, minutes: 2, brief: briefFor(2) }, { ...plan, brief: briefFor(2) }, []), /it is short of its length\. The revised plan comes closer to 2:00: keep what/);
 
   assert.match(planProblems(over).join(' '), /The video runs 1:33 and the brief asks for 1:00/);
   assert.deepEqual(planProblems({ ...plan, brief: briefFor(1.5) }), []);

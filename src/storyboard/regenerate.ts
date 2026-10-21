@@ -4,7 +4,7 @@
 // id alone is taken from the plan as it is, so a scene no note touches cannot drift. Nothing on the board changes
 // until the creator has looked at the regenerated plan and kept it, as one revision.
 import { planChanges, retime, spokenSeconds } from './edit.ts';
-import { boardPrompt, lengthCeiling, lengthOf, normalizeBoard, sceneForPrompt, slug, type BoardRequest } from './generate.ts';
+import { boardPrompt, lengthOf, normalizeBoard, sceneForPrompt, slug, type BoardRequest } from './generate.ts';
 import type { ReviewNote } from './specialists.ts';
 import { anchoredTimes, durationOf, timecode, type GuidanceStamp, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
 
@@ -59,12 +59,12 @@ export function planForPrompt(doc: StoryboardDoc) {
 /** The request: the brief, the plan as it is, the notes to apply and what the reply looks like. */
 export function regeneratePrompt(request: BoardRequest, doc: StoryboardDoc, notes: SentNote[], extra?: string): string {
   const name = (id: string) => `"${id}"`;
-  // Notes add words one by one; the revision is where they have to fit the length together.
+  // The length is a target, not a limit: a revision that runs long is kept, and the creator trims it if they want.
   const length = doc.brief && lengthOf(doc, doc.brief.minutes);
   // A plan short of its length grows towards it: the notes that add what the viewer needs are its way there.
   const fits = !length ? '' : length.tooShort
-    ? `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration: it is short of its length. The revised plan comes closer to ${timecode(length.asked)} and runs no longer than ${timecode(lengthCeiling(doc))}: keep what a note adds where the viewer needs it, and give the brief's own sections the time it asks for, never filler or a recap. A creator instruction about the length comes before this.`
-    : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. The revised plan runs no longer than ${timecode(lengthCeiling(doc))}: where a note adds words, a pause or a scene, cut as much from what the objective can best do without${length.tooLong ? ', and where the notes allow, make it shorter' : ''}. A creator instruction about the length comes before this.`;
+    ? `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration: it is short of its length. The revised plan comes closer to ${timecode(length.asked)}: keep what a note adds where the viewer needs it, and give the brief's own sections the time it asks for, never filler or a recap. A creator instruction about the length comes before this.`
+    : `\n- Length: the brief asks for ${timecode(length.asked)} and the plan runs ${timecode(doc.duration)} as it is timed, with ${length.words} words of narration. Keep it near ${timecode(length.asked)}: where a note adds words, a pause or a scene, cut what the objective can best do without where you can${length.tooLong ? ', and where the notes allow, make it shorter' : ''}, but never leave out what a note or instruction asks for to fit the length. A revision is not sent back for its length. A creator instruction about the length comes before this.`;
   return [
     boardPrompt(request),
     `THE PLAN AS IT IS (in your own form; scene ids and narration part ids are kept from it)\n${JSON.stringify(planForPrompt(doc))}`,
@@ -171,8 +171,5 @@ export function readRegeneration(raw: unknown, doc: StoryboardDoc, notes: number
   const plan = planPart({ ...doc, ...fields, scenes: timed, duration });
   const changes = planChanges({ ...doc, ...planPart(doc) }, { ...doc, ...plan });
   if (!changes.length) return { applied, changes, errors: ['The revised plan is the same as the plan: apply the notes.'] };
-  if (duration > lengthCeiling(doc) + 0.05) {
-    return { plan, applied, changes, errors: [`The revised plan runs ${timecode(duration)}, ${Math.round(duration - doc.duration)} s longer than the plan it revises, and the brief asks for ${timecode(doc.brief!.minutes * 60)}: apply the notes in no more time than ${timecode(lengthCeiling(doc))}, cutting as much as you add.`] };
-  }
   return { plan, applied, changes, errors: [] };
 }
