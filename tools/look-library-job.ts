@@ -9,9 +9,13 @@
 // director asked and every application revised from its own code, keeping its blocking, so versions compare
 // like for like; an application with a note of its own is revised with that note too.
 //
-// The parts are in tools/look-library/: the runs, new looks, the showcase, drawing in 2D, and teaching a style.
+// Other palettes for a drawn version are proposed in one text call too, and kept as the next version with its
+// drawing recoloured, nothing drawn again.
+//
+// The parts are in tools/look-library/: the runs, new looks, the showcase, drawing in 2D, teaching a style, and palettes.
 export { cancelLookJob, lookActivity, lookBusy, lookJobStatus } from './look-library/runs.ts';
 export { MAX_ASSET_REFS, createBoardLook, createDeckLook, refsFromAssets, startBoardLook, startDeckLook, startMix, type BoardLookInput, type DeckLookInput, type MixInput } from './look-library/new-look.ts';
 export { startAdd, startPropose, type AddInput, type ProposeInput } from './look-library/showcase.ts';
 export { startSketch, type SketchInput } from './look-library/sketch.ts';
 export { startTeach, type TeachInput } from './look-library/teach.ts';
+export { keepPalette, startPalettes, type PalettesInput } from './look-library/palettes.ts';

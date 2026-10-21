@@ -30,6 +30,10 @@
 //                                                as the run's last.suggestion
 //   POST /api/library/looks/<id>/sketch         {version, engine, model, effort?, feedback?, notes?}: draw a draft,
 //                                                or make the next version of a drawn one with this feedback
+//   POST /api/library/looks/<id>/palettes       {version, engine, model, effort?, ask?}: propose other palettes for a drawn
+//                                                version, kept on it (palettes, newest first) for the page to preview
+//   POST /api/library/looks/<id>/palette-keep   {version, palette: {name, mood?, colors}}: the next version with its
+//                                                drawing recoloured in that palette, nothing drawn again
 //   GET  /api/library/looks/<id>/status         the run going now, and the last one
 //   POST /api/library/looks/<id>/cancel
 //   POST /api/library/looks/<id>/build3d        {version, engine, model, effort?, blocking, loops, layer?, ask?, notes?,
@@ -47,13 +51,14 @@ import type { Plugin } from 'vite';
 import { cp, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { listRefs } from './look-refs.ts';
+import { normalizePalettes, paletteColors } from '../src/looks/recolor.ts';
 import { MAX_FEEDBACK, MAX_LOOK_NOTES, MAX_LOOK_PREFS, MAX_LOOK_REFS, MAX_LOOPS, MIX_LOOKS, isDraft, normalizeApplications, normalizeDeck, type LibraryLook, type LookRunRequest } from '../src/looks/library.ts';
 import { MAX_SEQUENCE_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type ShotEngine } from '../src/storyboard/api.ts';
 import type { RestyleLayer } from '../src/storyboard/types.ts';
 import { cutSession, sequenceSource, srcHasWorld } from './blender-shot-store.ts';
 import { runningShotJob, startShowcaseJob } from './shot-job.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
-import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach } from './look-library-job.ts';
+import { cancelLookJob, createBoardLook, createDeckLook, refsFromAssets, lookActivity, lookBusy, lookJobStatus, startAdd, startBoardLook, startDeckLook, startMix, startPropose, startSketch, startTeach, startPalettes, keepPalette } from './look-library-job.ts';
 import { branchVersion, createLibraryLook, deleteLibraryLook, listLibraryLooks, readLibraryLook, showcaseSource, updateLibraryLook, versionOf } from './look-library-store.ts';
 import { fail, readBody, reply, sameOrigin } from './http.ts';
 import { addClip, exportFile, finishExport, startExport } from './look-library-export.ts';
@@ -301,6 +306,20 @@ export function looksApi(): Plugin {
               version = made.versions[0].id;
             }
             return reply(res, 202, startSketch({ ...run, look, version }));
+          }
+          if (action === 'palettes') {
+            const run = runOf(b);
+            idle(id);
+            const look = await readLibraryLook(id), version = versionOf(look, String(b.version)).id;
+            return reply(res, 202, startPalettes({ ...run, look, version, ...(typeof b.ask === 'string' && b.ask.trim() && { ask: b.ask.slice(0, MAX_FEEDBACK) }) }));
+          }
+          if (action === 'palette-keep') {
+            idle(id);
+            const look = await readLibraryLook(id), v = versionOf(look, String(b.version));
+            if (!v.sketch) throw fail(400, `${v.id} is not drawn yet: draw it in 2D first.`);
+            const [palette] = normalizePalettes([b.palette], paletteColors(v.sketch.style));
+            if (!palette) throw fail(400, 'The palette needs a name and a new colour for most of the look\'s colours.');
+            return reply(res, 200, await keepPalette(look, v.id, palette));
           }
           if (action === 'teach') {
             // The next version, made from a drawn one with its drawing: its style extended, its scenes kept.

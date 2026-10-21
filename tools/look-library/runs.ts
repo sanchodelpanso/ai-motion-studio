@@ -83,7 +83,7 @@ export function lookJobStatus(look: string): LookJobStatus {
   return { job: job ? publicJob(job) : null, last };
 }
 
-const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', deck: 'Reading a look from a presentation', board: 'Writing a look for a storyboard', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D', teach: 'Teaching the style' };
+const KIND_TITLE: Record<LookJob['kind'], string> = { mix: 'Mixing a look', deck: 'Reading a look from a presentation', board: 'Writing a look for a storyboard', propose: 'Planning the showcase', add: 'Adding an application', sketch: 'Drawing the showcase in 2D', teach: 'Teaching the style', palettes: 'Proposing palettes' };
 
 /** Every run going now across looks, and how each look's last one ended, in the storyboard page's activity shape. */
 export function lookActivity(names: Map<string, string>): ActivityStatus {

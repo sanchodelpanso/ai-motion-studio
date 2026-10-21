@@ -31,9 +31,10 @@ import { ActivityButton, ActivityNotes, useActivity } from '../storyboard/Activi
 import { FRAME_H, FRAME_W, drawSketch } from '../storyboard/sketches/index.ts';
 import { FAMILY_LABEL, type StoryboardDoc } from '../storyboard/types.ts';
 import { missingSkills, styleCard } from '../storyboard/animatic.ts';
+import { paletteColors, recolorSketch, recolorSpec, type LookPalette } from './recolor.ts';
 import {
   BOARD_APPLICATIONS, DECK_APPLICATIONS, MIX_LOOKS, SHOWCASE_SIZE, currentVersion, isDraft, libraryApi, showcaseBoard, showcaseDoc,
-  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookDeck, type LookJobDone, type LookJobStatus, type LookVersion,
+  type LibraryLook, type LibraryLookSummary, type LookApplication, type LookDeck, type LookJob, type LookJobDone, type LookJobStatus, type LookVersion,
 } from './library.ts';
 
 const when = (at: number) => new Date(at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -326,6 +327,45 @@ function Building3D({ onRun, onDone }: { onRun(job: ShotJob | null): void; onDon
   return null;
 }
 
+/**
+ * Other palettes for a drawn version: proposed in one text call, tried at once by clicking (the drawing recoloured on
+ * the page, nothing drawn again), and the one tried kept as the next version.
+ */
+function Palettes({ v, busy, ready, job, next, tried, onTry, onPropose, onKeep }: {
+  v: LookVersion; busy: boolean; ready: boolean; job: LookJob | null; next: string; tried: LookPalette | null;
+  onTry(p: LookPalette | null): void; onPropose(ask: string): void; onKeep(p: LookPalette): void;
+}) {
+  const [ask, setAsk] = useState('');
+  const colors = useMemo(() => paletteColors(v.sketch?.style ?? ''), [v.sketch?.style]);
+  if (!colors.length) return null;
+  const strip = (pick: (hex: string) => string) => <span className="swatches">{colors.map(c => <i key={c.hex} style={{ background: pick(c.hex) }} />)}</span>;
+  const palettes = v.palettes ?? [];
+  return (
+    <div className="look-palettes">
+      <div className="look-palette-row" role="radiogroup" aria-label={tr('Palette')}>
+        <button type="button" role="radio" aria-checked={!tried} className={`look-palette${tried ? '' : ' on'}`} onClick={() => onTry(null)} title={tr('The palette it was drawn in')}>
+          {strip(h => h)}<span>{tr('Original')}</span>
+        </button>
+        {palettes.map((p, i) => (
+          <button key={`${p.name}-${i}`} type="button" role="radio" aria-checked={tried === p} className={`look-palette${tried === p ? ' on' : ''}`}
+            onClick={() => onTry(tried === p ? null : p)} title={p.mood ?? p.name}>
+            {strip(h => p.colors[h] ?? h)}<span>{p.name}</span>
+          </button>
+        ))}
+      </div>
+      <div className="actions">
+        <input value={ask} onChange={e => setAsk(e.target.value)} disabled={busy} placeholder={tr('Optional: what to try, e.g. dark ground; warmer; one green accent')} aria-label={tr('What the palettes should try')} />
+        <button type="button" className="quiet" disabled={busy || !ready} onClick={() => onPropose(ask)}
+          title={tr('Other palettes for this drawing, each recolouring every colour while keeping its role: click one to try it at once')}>
+          {palettes.length ? tr('Propose more palettes') : tr('Propose other palettes')}</button>
+        {tried && <button type="button" className="go" disabled={busy} onClick={() => onKeep(tried)}
+          title={tr('A new version with the drawing in this palette: nothing is drawn again')}>{tr('Keep as')} {next}</button>}
+        {job?.kind === 'palettes' && <span className="hint">{tr('Proposing palettes')} ({job.phase})</span>}
+      </div>
+    </div>
+  );
+}
+
 function Spec({ v }: { v: LookVersion }) {
   const spec = v.spec;
   if (!spec) return null;
@@ -451,7 +491,11 @@ export default function LooksPage() {
   // that, with nothing attached again, unless another source is picked. Its deck can arrive after the version does (a
   // look being read from one): it is picked then. Another look's storyboard or deck is not carried over to this one.
   useEffect(() => { setFrom(f => v?.board ? `${BOARD}${v.board.id}` : v?.deck ? DECK : (f === DECK && !attached) || f.startsWith(BOARD) ? '' : f); }, [look?.id, v?.id, v?.deck?.filename, v?.board?.id]);
-  const doc = useMemo(() => look && v ? showcaseDoc(look, v) : null, [look, v]);
+  const [tried, setTried] = useState<LookPalette | null>(null);
+  useEffect(() => { setTried(null); }, [look?.id, v?.id]);
+  // The palette being tried recolours the drawing on the page only: nothing is saved until it is kept.
+  const shown = useMemo(() => v && tried && v.sketch ? { ...v, sketch: recolorSketch(v.sketch, tried.colors), ...(v.spec && { spec: recolorSpec(v.spec, tried.colors) }) } : v, [v, tried]);
+  const doc = useMemo(() => look && shown ? showcaseDoc(look, shown) : null, [look, shown]);
   const draft = !!v && isDraft(v);
   useEffect(() => { if (draft && !boards) boardApi.list().then(list => setBoards(list.filter(b => !b.error && b.scenes > 0))).catch(() => setBoards([])); }, [draft, boards]);
   const busy = !!job;
@@ -525,6 +569,15 @@ export default function LooksPage() {
   const addApp = (b: AddAsk) => v
     ? begin(libraryApi.add(id, { ...run, version: v.id, ...b }).then(j => { setVersionId(j.version); return j; }))
     : Promise.resolve();
+  const nextId = look ? `v${look.versions.reduce((n, x) => Math.max(n, Number(x.id.slice(1))), 0) + 1}` : '';
+  const proposePalettes = (paletteAsk: string) => v && begin(libraryApi.palettes(id, { ...run, version: v.id, ...(paletteAsk.trim() && { ask: paletteAsk.trim() }) }));
+  const keepPalette = (p: LookPalette) => v && act(async () => {
+    const l = await libraryApi.keepPalette(id, { version: v.id, palette: p });
+    setLook(l);
+    setVersionId(l.versions[0].id);
+    setTried(null);
+    await loadList();
+  });
   const removeLook = () => look && confirm(`Delete the look "${look.name}" and all its versions?`) && act(async () => {
     await libraryApi.remove(look.id);
     setId('');
@@ -632,7 +685,7 @@ export default function LooksPage() {
                 {(job?.kind === 'mix' || job?.kind === 'deck' || job?.kind === 'board') && <div className="actions"><span className="hint" role="status">{job.kind === 'mix' ? tr('Mixing: writing its words and parts') : job.kind === 'deck' ? tr('Reading the presentation\'s pictures: writing its words and parts') : tr('Reading the storyboard\'s plan: writing its words, parts and first applications')} ({job.phase}) · {took((now - job.started) / 1000)}</span>
                   <button className="quiet" onClick={() => act(() => libraryApi.cancel(id))}>{tr('Stop')}</button></div>}
                 {!job && (lastHere?.kind === 'mix' || lastHere?.kind === 'deck' || lastHere?.kind === 'board') && <p className={lastHere.ok ? 'hint' : 'error'}>{lastHere.ok ? `${lastHere.kind === 'mix' ? tr('Mixed in') : lastHere.kind === 'deck' ? tr('Read from the presentation in') : tr('Written for the storyboard in')} ${took(lastHere.seconds)}${andSpend(lastHere.cost)}. ${v.applications.length ? tr('Next: draw it in 2D, or change its showcase first.') : tr('Next: propose its showcase.')}` : lastHere.error}</p>}
-                <Spec v={v} />
+                <Spec v={shown ?? v} />
               </section>
 
               {draft && (
@@ -703,6 +756,7 @@ export default function LooksPage() {
                     </span>
                       : <span className="hint">{tr('Each application drawn as a short loop in the look: quick and cheap, and what the 3D build follows.')}</span>}
                   </div>
+                  {v.sketch && <Palettes v={v} busy={busy} ready={choice.ready} job={job} next={nextId} tried={tried} onTry={setTried} onPropose={proposePalettes} onKeep={keepPalette} />}
                   {v.sketch && !missingSkills(v.sketch.style).length && (
                     <details className="look-skill">
                       <summary>{tr('How this look draws')}{v.sketch.taught && <span className="hint"> · {tr('taught by')} {v.sketch.taught.model} {tr('from')} {v.from}{tr('\'s applications, which are kept unchanged')}</span>}</summary>

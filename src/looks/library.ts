@@ -5,6 +5,7 @@
 //
 // A version's showcase is drawn as a small storyboard of its own (showcaseDoc): the applications are its
 // scenes, so the 2D kit, its prompts, its sandbox check and its player draw a look exactly as they draw a video.
+import type { LookPalette } from './recolor.ts';
 import { normalizeSpec } from '../storyboard/look-spec.ts';
 import { show3d } from '../storyboard/features.ts';
 import type { ActivityStatus, ShotJob } from '../storyboard/api.ts';
@@ -126,6 +127,8 @@ export interface LookVersion {
   board?: LookBoard;
   /** Drawn: from then on the version is kept as it is, and a change makes a new one. */
   sketch?: LookSketch;
+  /** Other palettes proposed for its drawing (src/looks/recolor.ts), newest first: previewed at once, kept as a version. */
+  palettes?: LookPalette[];
   /** Built in 3D. */
   blender?: LookBlender;
   /** Applications a 3D session was cut off part way through: read from the build's folder when served, not kept. */
@@ -241,7 +244,7 @@ export interface LookJob {
   id: string;
   look: string;
   version: string;
-  kind: 'mix' | 'deck' | 'board' | 'propose' | 'add' | 'sketch' | 'teach';
+  kind: 'mix' | 'deck' | 'board' | 'propose' | 'add' | 'sketch' | 'teach' | 'palettes';
   engine: string;
   model: string;
   started: number;
@@ -322,6 +325,10 @@ export const libraryApi = {
   activity: () => fetch('/api/library/jobs').then(r => json<ActivityStatus>(r)),
   /** Extend a drawn version's style with the look's manner, as the next version: its scenes kept as they are. */
   teach: (id: string, b: LookRunRequest & { version: string }) => fetch(`${base(id)}/teach`, post(b)).then(r => json<LookJob>(r)),
+  /** Propose other palettes for a drawn version: kept on it, newest first. */
+  palettes: (id: string, b: LookRunRequest & { version: string; ask?: string }) => fetch(`${base(id)}/palettes`, post(b)).then(r => json<LookJob>(r)),
+  /** Keep a drawn version in a palette as the next version: its drawing recoloured, nothing drawn again. */
+  keepPalette: (id: string, b: { version: string; palette: LookPalette }) => fetch(`${base(id)}/palette-keep`, post(b)).then(r => json<LibraryLook>(r)),
   status: (id: string) => fetch(`${base(id)}/status`).then(r => json<LookJobStatus>(r)),
   /**
    * Build a version's showcase in 3D (the shot-job runs it: one Blender at a time). On a version built already:

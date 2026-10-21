@@ -458,7 +458,81 @@
         "model": "claude-opus-5-5",
         "failed": [],
         "cost": 0.32862959999999997
-      }
+      },
+      "palettes": [
+        {
+          "name": "Zurich Green",
+          "mood": "Cool botanical calm, with one hot magenta that cuts through.",
+          "colors": {
+            "#F2EFE6": "#EEF0E8",
+            "#F7F5EF": "#F5F6F1",
+            "#111111": "#16201A",
+            "#1F5FA8": "#2E6B4F",
+            "#C9C5BA": "#C3C8BE",
+            "#E3241B": "#E6007E"
+          }
+        },
+        {
+          "name": "Night Stock",
+          "mood": "Opaque inks on black board: stark, nocturnal, a yellow alarm.",
+          "colors": {
+            "#F2EFE6": "#161616",
+            "#F7F5EF": "#1F1F1F",
+            "#111111": "#EDEAE0",
+            "#1F5FA8": "#5FA8C8",
+            "#C9C5BA": "#3A3A38",
+            "#E3241B": "#FFC20E"
+          }
+        },
+        {
+          "name": "Graphite Mono",
+          "mood": "Restrained greys, quiet and exact, one vermilion signal.",
+          "colors": {
+            "#F2EFE6": "#EDEDEB",
+            "#F7F5EF": "#F5F5F3",
+            "#111111": "#1A1A1A",
+            "#1F5FA8": "#6B6B6B",
+            "#C9C5BA": "#CACAC7",
+            "#E3241B": "#E8461E"
+          }
+        },
+        {
+          "name": "Kraft Sheet",
+          "mood": "Warm, earthy and handmade, with slate and crimson on brown paper.",
+          "colors": {
+            "#F2EFE6": "#D9C7A5",
+            "#F7F5EF": "#E2D3B5",
+            "#111111": "#2A1E14",
+            "#1F5FA8": "#3D5A6B",
+            "#C9C5BA": "#B8A585",
+            "#E3241B": "#C8102E"
+          }
+        },
+        {
+          "name": "Arctic Teal",
+          "mood": "Crisp and icy, technical clarity warmed by an orange flare.",
+          "colors": {
+            "#F2EFE6": "#E8EEF0",
+            "#F7F5EF": "#F2F6F7",
+            "#111111": "#0E1A2B",
+            "#1F5FA8": "#00857C",
+            "#C9C5BA": "#BCC6CB",
+            "#E3241B": "#FF6A13"
+          }
+        },
+        {
+          "name": "Riso Violet",
+          "mood": "Playful risograph zine, with navy, purple and fluorescent pink.",
+          "colors": {
+            "#F2EFE6": "#F3EEE4",
+            "#F7F5EF": "#F8F5EE",
+            "#111111": "#1C2541",
+            "#1F5FA8": "#765BA7",
+            "#C9C5BA": "#CFC7D2",
+            "#E3241B": "#FF48B0"
+          }
+        }
+      ]
     }
   ]
 }

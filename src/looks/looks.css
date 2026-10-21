@@ -126,3 +126,10 @@
 .sb.looks .machine-revise .go { justify-self: start; }
 .sb.looks .machine-log pre { margin: 6px 0 0; max-height: 220px; overflow: auto; font: 12px var(--mono); white-space: pre-wrap; }
 .sb.looks .machine-delete { align-self: flex-start; }
+.sb.looks .look-palettes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.sb.looks .look-palette-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.sb.looks .look-palette { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 12px; cursor: pointer; }
+.sb.looks .look-palette.on { border-color: var(--accent, currentColor); box-shadow: 0 0 0 1px var(--accent, currentColor); }
+.sb.looks .look-palette .swatches i { width: 12px; height: 12px; }
+.sb.looks .look-palettes .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sb.looks .look-palettes .actions input { flex: 1; min-width: 220px; }
