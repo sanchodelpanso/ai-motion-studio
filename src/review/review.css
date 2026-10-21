@@ -31,7 +31,7 @@
 .sb .review-views button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .review-timeline-box { padding: 6px 8px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .sb .review-chapters { display: flex; height: 18px; margin-bottom: 3px; }
-.sb .review-chapters button { all: unset; box-sizing: border-box; flex: none; cursor: pointer; border-left: 1px solid var(--line); padding: 0 6px; font: 10px/18px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); white-space: nowrap; overflow: hidden; }
+.sb .review-chapters button { all: unset; box-sizing: border-box; flex: none; cursor: pointer; border-left: 1px solid var(--line); padding: 0 6px; font: 10px/1.8 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb .review-chapters button.on { color: var(--text); }
 .sb .review-chapters button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
 .sb .review-track { position: relative; display: flex; height: 34px; border-radius: 6px; overflow: hidden; background: var(--panel2); cursor: pointer; touch-action: none; user-select: none; outline: none; }
@@ -89,3 +89,6 @@
 .sb .review-field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
 .sb .review-field input { font: 15px var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .sb .review-field input:focus { border-color: var(--cyan); outline: none; }
+
+/* On a phone, fields at 16px: smaller ones make iOS Safari zoom the whole page when a reviewer taps into them. */
+@media (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: 16px; } }

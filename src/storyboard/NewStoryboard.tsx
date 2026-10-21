@@ -844,7 +844,7 @@ export default function NewStoryboardPage() {
                 ? <button type="button" className="go stop" onClick={state.cancel}>{tr('Stop')}</button>
                 : <button type="button" className="go" disabled={!ready} onClick={write}>{tr('Plan the storyboard')}</button>}
             </div>
-            {job && <p className="hint"><span role="status">{jobLine(job)}</span> · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
+            {job && <p className="hint ticking"><span role="status">{jobLine(job)}</span> · {ENGINE_LABEL[job.engine]} {job.model} · {clock((now - job.started) / 1000)}</p>}
             {!job && !!missing.length && <p className="hint">{tr('To plan it,')} {missing.join(' and ')}.</p>}
             {!job && !missing.length && <p className="hint">{tr('A few minutes for a long video, then the board opens and its scenes are sketched one by one. It keeps going if you leave this page.')}</p>}
             {error && <p className="error" role="alert">{error}</p>}

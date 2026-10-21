@@ -10,6 +10,7 @@ import '@fontsource/dm-mono/500.css';
 import { topBarStartHtml } from '../storyboard/nav.ts';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/roboto-condensed/700.css';
 import '../app.css';

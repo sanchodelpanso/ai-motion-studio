@@ -8,16 +8,17 @@
   /* The edge of a picture or a video frame: white at 10%, so it never tints what it frames. */
   --image-outline: #ffffff1a;
   color-scheme: dark;
-  font: 13px/1.4 'DM Sans Variable', system-ui, sans-serif;
+  font: 100%/1.4 'DM Sans Variable', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   color: var(--ink);
   background: var(--bg);
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
-body { background: var(--bg); overflow: hidden; }
-/* An app, not a page: text is not selectable, but where it is typed and the plan's text, which is read and copied. */
-body { -webkit-user-select: none; user-select: none; }
-input, textarea, [contenteditable]:not([contenteditable="false"]), #workspace-panel-plan { -webkit-user-select: text; user-select: text; }
+body { background: var(--bg); overflow: hidden; font-size: 0.8125rem; }
+/* Text can be selected and copied (an error, a comment, the narration); only the surfaces dragged on are not, so a drag
+   never selects the words around it. The strips, tracks and cards dragged elsewhere say so in their own rules. */
+.sb .editor-timeline, .sb .frame, .sb .wipe, .sb .aside-resize, .panel-resize, body.resizing-x { -webkit-user-select: none; user-select: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 button:disabled { cursor: default; opacity: .4; }
@@ -54,7 +55,7 @@ svg.lucide.glyph { width: 1em; height: 1em; vertical-align: -0.125em; }
 
 /* top bar */
 .topbar { grid-area: top; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 15px; letter-spacing: -.3px; white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 750; font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
 .brand-light { font-weight: 420; color: var(--muted); margin-left: -5px; }
 .brand-mark { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; }
 .brand-mark i { width: 5px; border-radius: 1.5px; background: var(--accent); }
@@ -114,7 +115,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .side-section { padding: 10px 8px; border-bottom: 1px solid var(--line-soft); }
 .side-section.grow { flex: 1; overflow: auto; min-height: 0; }
 .side-section header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; }
-.side-section h2 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 650; }
+.side-section h2 { margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 650; }
 .mini-btn { font-size: 12px; padding: 3px 8px; border-radius: 6px; color: var(--accent-soft); }
 .mini-btn:hover { background: var(--raised); }
 .scene-list, .outline, .outline ul { list-style: none; margin: 0; padding: 0; }
@@ -147,7 +148,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .type-dot.extrude { background: #a58bd8; } .type-dot.lathe { background: #5b9bd5; border-radius: 50%; } .type-dot.tube { background: #5fb38a; border-radius: 50%; } .type-dot.mesh { background: #e8c35a; transform: rotate(45deg); }
 .type-dot.bone { background: var(--accent-soft, #f0a58a); transform: rotate(45deg); border-radius: 2px; }
 .claude-hint { font-size: 12px; color: var(--muted); }
-.claude-hint summary { cursor: pointer; text-transform: uppercase; letter-spacing: .8px; font-size: 11px; }
+.claude-hint summary { cursor: pointer; text-transform: uppercase; letter-spacing: .07em; font-size: 11px; }
 .claude-hint p { margin: 6px 0; }
 .claude-hint code { display: block; padding: 7px 8px; border-radius: 7px; background: var(--bg); border: 1px solid var(--line); color: var(--accent-soft); font-size: 11px; line-height: 1.45; }
 
@@ -183,7 +184,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .mode-note.setup { color: var(--warn); } .mode-note.animate { color: var(--accent-soft); }
 .group { padding: 10px 0 4px; border-top: 1px solid var(--line-soft); margin-top: 8px; display: grid; gap: 6px; }
 .group > summary { cursor: pointer; color: var(--muted); font-weight: 650; }
-.group h3 { margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--faint); font-weight: 650; }
+.group h3 { margin: 0 0 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 650; }
 .group-title { display: flex; align-items: center; justify-content: space-between; }
 .segmented.mini button { padding: 2px 6px; font-size: 10px; }
 .field { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 8px; }
@@ -275,7 +276,7 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.
 .modal { width: min(520px, 100%); max-height: min(820px, 94vh); overflow: auto; display: grid; gap: 13px; padding: 20px; border: 1px solid #3a4049; border-radius: 14px; background: var(--panel); box-shadow: 0 30px 90px #000c; }
 .modal header, .modal footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .modal h2 { margin: 1px 0 0; font-size: 21px; }
-.eyebrow { color: var(--accent-soft); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: 700; }
+.eyebrow { color: var(--accent-soft); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 700; }
 .modal > label, .modal fieldset label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
 .modal label input, .modal label select { color: var(--ink); }
 .modal small { color: var(--faint); }

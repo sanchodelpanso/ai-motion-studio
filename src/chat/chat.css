@@ -68,8 +68,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-dot.ok { background: var(--c-ok); } .chat-dot.down, .chat-dot.missing, .chat-dot.login, .chat-dot.limited { background: var(--c-err); }
 
 /* The app turns selection off everywhere (app.css); a conversation is text to copy from. */
-.chat-scroll, .chat-history { -webkit-user-select: text; user-select: text; cursor: auto; }
-.chat-scroll button, .chat-history button { -webkit-user-select: none; user-select: none; }
+.chat-scroll, .chat-history { cursor: auto; }
 .chat-scroll { flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 14px; overscroll-behavior: contain; }
 .chat-welcome { color: var(--c-muted); font-size: 13.5px; display: grid; gap: 8px; padding: 8px 4px; }
 .chat-welcome em { color: var(--c-soft); font-style: normal; }
