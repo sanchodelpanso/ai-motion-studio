@@ -4,7 +4,7 @@
 // Continuity's rules open in a modal, the look chip opens the Look panel, Build the Build panel (drawing the whole video
 // and connecting its cuts) and the specialist review its panel; what made the look is in Technical details.
 import { tr } from '../i18n/index.ts';
-import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, TriangleAlert, Undo2, X } from 'lucide-react';
+import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, Star, TriangleAlert, Undo2, X } from 'lucide-react';
 import { andSpend, spendLine } from '../agents/spend.ts';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
@@ -1430,7 +1430,7 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
         disabled={!!saving} onClick={() => pick(l)}
         title={`${name}${l.id === main?.id ? tr(' (the video\'s look)') : ''}${drawn ? '' : ` · ${tr('not drawn in this scene yet: it plays as the video\'s look has it until you draw it in Build scene')}`}`}>
         <LookTile doc={doc} look={l} index={index} />
-        <span className="look-rail-name">{l.id === main?.id ? '★ ' : ''}{l.name}</span>
+        <span className="look-rail-name">{l.id === main?.id && <><Star className="glyph filled" aria-hidden="true" /> </>}{l.name}</span>
         {drawingIn.some(j => j.look === l.id) ? <span className="look-rail-badge going"><span className="scene-spinner" /> {tr('drawing')}</span>
           : !drawn && <span className="look-rail-badge">{tr('not drawn')}</span>}
         {saving === l.id && <span className="look-rail-badge">…</span>}

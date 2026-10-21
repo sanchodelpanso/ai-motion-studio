@@ -5,6 +5,8 @@
   --ok: #7cc79d; --warn: #e8c35a; --err: #ff8f7a;
   --motion: #5b9bd5; --reveal: #5fb38a; --emphasis: #e8603c; --camera: #a58bd8; --caption: #c9ccd1; --wait: #59606b; --label: #e8c35a;
   --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  /* The edge of a picture or a video frame: white at 10%, so it never tints what it frames. */
+  --image-outline: #ffffff1a;
   color-scheme: dark;
   font: 13px/1.4 'DM Sans Variable', system-ui, sans-serif;
   color: var(--ink);
@@ -31,7 +33,8 @@ input[type="range"] { accent-color: var(--accent); padding: 0; border: 0; backgr
 svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 0; }
 svg path[fill="none"] { stroke-width: 1.6; }
 /* Icons come from lucide-react: outlined at the studio's stroke weight, sized by where they sit. `filled` marks a solid one (play, pause). */
-svg.lucide { fill: none; stroke-width: 1.6; flex: none; }
+svg.lucide { fill: none; stroke-width: 1.5; flex: none; }
+svg.lucide :is(path, line, polyline, polygon, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }
 svg.lucide.filled, .sb svg.lucide.filled { fill: currentColor; }
 /* One standing in for a text mark (×, ✓, ‹): as big as the text around it. */
 svg.lucide.glyph { width: 1em; height: 1em; vertical-align: -0.125em; }
@@ -85,11 +88,11 @@ a.btn { color: inherit; text-decoration: none; }
 .btn.danger { color: var(--err); }
 .btn.compact { padding: 3px 7px; font-size: 12px; }
 .btn.on { color: var(--accent-soft); border-color: #6d3a2c; background: var(--accent-bg); }
-.segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+.segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
 .segmented button { padding: 4px 10px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
 .segmented button.on { background: var(--raised); color: var(--ink); box-shadow: 0 1px 0 #0004; }
 .menu-anchor, .add-menu { position: relative; }
-.menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; margin: 0; padding: 5px; list-style: none; min-width: 190px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 12px 32px #0008; }
+.menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; margin: 0; padding: 5px; list-style: none; min-width: 190px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px #0008; }
 .menu.right { left: auto; right: 0; }
 .menu button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 7px 9px; border-radius: 6px; }
 .menu button:hover { background: var(--raised); }
@@ -126,6 +129,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 .outline-line .outline-item { flex: 1; min-width: 0; }
 .object-row-actions { display: none; align-items: center; gap: 1px; padding-right: 2px; }
 .outline-line:hover .object-row-actions, .object-row-actions:focus-within { display: flex; }
+@media (hover: none) { .object-row-actions { display: flex; } }
 .object-row-actions button { width: 20px; height: 22px; border-radius: 4px; color: var(--faint); font-size: 9px; }
 .object-row-actions button:hover, .object-row-actions button.active { background: var(--raised); color: var(--accent-soft); }
 .tree-toggle, .tree-spacer { width: 18px; height: 24px; flex: none; display: grid; place-items: center; color: var(--faint); font-size: 11px; }
@@ -150,7 +154,7 @@ kbd { font-size: 11px; padding: 2px 6px; background: var(--bg); border: 1px soli
 /* stage */
 .stage-area { grid-area: stage; position: relative; min-width: 0; min-height: 0; background: #0f1113; }
 .viewport { position: absolute; inset: 12px; display: grid; place-items: center; }
-.viewport-frame { position: relative; box-shadow: 0 0 0 1px #2a2f36, 0 20px 50px #0009; }
+.viewport-frame { position: relative; box-shadow: 0 20px 50px #0009; }
 .viewport-frame canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .reference { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; mix-blend-mode: screen; }
 .safe-guides { position: absolute; inset: 0; pointer-events: none; color: #fff5; }
@@ -310,7 +314,7 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.
 
 /* A picture field: thumbnail, path and upload in one row. */
 .image-field { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.image-field img { width: 30px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); flex: none; }
+.image-field img { width: 30px; height: 30px; object-fit: cover; border-radius: 4px; flex: none; }
 .image-field input { flex: 1; min-width: 0; }
 .image-field .field-error { color: var(--err); font-size: 11px; }
 
@@ -329,3 +333,18 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: 10.
 @keyframes quota-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .quota.live .quota-dot { animation: none; } }
 @media (max-width: 1100px) { .quota-name, .quota-bar { display: none; } .quota { gap: 6px; } }
+
+/* Reduced motion, on every page that uses these styles: nothing slides, scales, spins or pulses; fades stay. Every
+   busy state also says so in colour or words, so stopping its animation hides nothing. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Panels that scroll over the page keep their scrolling: reaching their end never scrolls the page behind. */
+.modal, .sb-modal, .storyboard-details, .side-panel-body, .activity-menu, .scene-comments, .stage-aside, .look-modal-body,
+.asset-modal-body, .slides-modal-body, .share-panel, .inspect-list, .auth-terminal, .chat-history, .pv-body, .pp-pop, .look-detail { overscroll-behavior: contain; }
+
+/* Pictures, renders and the player's frame: one thin outline just inside their edge, which forced-colours mode keeps. */
+.sb .frame, .viewport-frame, .sb .webgl-stage canvas, .sb .look-rail-tile canvas, .sb .variant-stills img, .sb .restyle-image img,
+.image-field img, .chat-image img, .chat-pics a img, .chat-pic img, .sb.looks .machine-sheet img, .sb .board-card-picture img,
+.sb .still-strip img, .thumbnail-card canvas { outline: 1px solid var(--image-outline); outline-offset: -1px; }

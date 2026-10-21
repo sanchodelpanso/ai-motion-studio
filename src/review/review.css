@@ -26,7 +26,7 @@
 .sb .review-controls .tc { font: 13px var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
 .sb .review-controls button.icon, .sb .review-controls button.primary { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
 .sb .review-controls button.primary { width: 46px; background: var(--text); color: var(--ground); border-color: var(--text); }
-.sb .review-views { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.sb .review-views { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .sb .review-views button { border: 0; border-radius: 6px; padding: 6px 10px; background: none; color: var(--muted); font: 600 12.5px var(--display); cursor: pointer; }
 .sb .review-views button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .review-timeline-box { padding: 6px 8px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
@@ -61,14 +61,14 @@
 .sb .review-item-count { grid-column: 3; align-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: color-mix(in oklab, var(--amber) 22%, transparent); color: var(--amber); font: 600 10.5px var(--mono); }
 .sb .review-comment-btn { grid-column: 4; width: 28px; height: 28px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; opacity: .55; }
 .sb .review-lines li:hover .review-comment-btn, .sb .review-lines li.on .review-comment-btn, .sb .review-comment-btn:focus-visible { opacity: 1; border-color: var(--line); color: var(--text); }
-.sb .review-comment-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.sb .review-comment-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }
 @media (hover: none) { .sb .review-comment-btn { opacity: 1; } }
 .sb .review-compose { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line)); border-radius: 8px; background: color-mix(in oklab, var(--cyan) 6%, transparent); }
 .sb .review-compose p { margin: 0; font-size: 13px; }
 .sb .review-compose textarea { min-height: 72px; }
 .sb .review-compose-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .sb .review-script blockquote, .sb .review-thread blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px; }
-.sb .review-scope { display: inline-flex; margin-left: auto; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 7px; }
+.sb .review-scope { display: inline-flex; margin-left: auto; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; }
 .sb .review-scope button { border: 0; border-radius: 5px; padding: 3px 8px; background: none; color: var(--muted); font: 500 11px var(--mono); text-transform: none; letter-spacing: 0; cursor: pointer; }
 .sb .review-scope button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .review-threads { display: grid; gap: 10px; }

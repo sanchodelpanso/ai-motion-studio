@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Copy, MessageSquare, Pencil, Sparkles, X } from 'lucide-react';
+import { Copy, MessageSquare, Pencil, Play, Sparkles, Square, X } from 'lucide-react';
 import { engineOf } from '../voice/engines.ts';
 import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { planApi } from './api.ts';
@@ -236,7 +236,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
         <div className="scene-content-column">
         <section className={`new-sec scene-block${commented('narration')}`}>
           <SectionHead n={2} title="Narration" tip="What the viewer hears. Select words to comment on them."><div className="scene-header-actions">
-            {playable && <button className="voice-action" onClick={playVoice}>{playing ? '■ Stop' : '▶ Play voice-over'}</button>}
+            {playable && <button type="button" className="voice-action" onClick={playVoice}>{playing ? <><Square className="glyph filled" aria-hidden="true" /> Stop</> : <><Play className="glyph filled" aria-hidden="true" /> Play voice-over</>}</button>}
             {!playable && !!manifest?.track && !voiceJob && <span className="voice-status-pill" title="The saved voice-over no longer matches this narration.">Voice-over outdated</span>}
             {!playable && <button className="voice-action" disabled={!!voiceJob || !voiceReady} onClick={generateVoice}>{voiceJob ? `Generating ${voiceProgress}%` : manifest?.track ? 'Update voice-over' : 'Generate voice-over'}</button>}
             {sectionActions(targetOf('narration'))}

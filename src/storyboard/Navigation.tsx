@@ -47,7 +47,7 @@ const WORKSPACE_ICONS: Record<Workspace, LucideIcon> = {
   technical: Code,
 };
 
-/** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. */
+/** Compact workspace tabs; the separate tooltip stays outside the scrolling rail. It shows for a mouse and the keyboard, never after a tap. */
 export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { value: Workspace; onChange(value: Workspace): void; boardTitle: string; detailsOpen: boolean }) {
   const [tip, setTip] = useState<{ id: string; label: string; top: number; left: number } | null>(null);
   const showTip = (button: HTMLButtonElement, item: { id: string; label: string }) => {
@@ -59,8 +59,8 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
     <div className="workspace-rail-board">
       <button type="button" className="storyboard-details-toggle" aria-label={tr('About this storyboard')} aria-haspopup="dialog" aria-expanded={detailsOpen}
         aria-controls="storyboard-details" popoverTarget="storyboard-details"
-        onMouseEnter={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onMouseLeave={() => setTip(null)}
-        onFocus={e => showTip(e.currentTarget, { id: 'board', label: boardTitle })} onBlur={() => setTip(null)}
+        onPointerEnter={e => e.pointerType === 'mouse' && showTip(e.currentTarget, { id: 'board', label: boardTitle })} onPointerLeave={() => setTip(null)}
+        onFocus={e => e.currentTarget.matches(':focus-visible') && showTip(e.currentTarget, { id: 'board', label: boardTitle })} onBlur={() => setTip(null)}
         onClick={() => setTip(null)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
         <PanelsTopLeft />
       </button>
@@ -74,8 +74,8 @@ export function WorkspaceRail({ value, onChange, boardTitle, detailsOpen }: { va
       {items.map(item => <button key={item.id} type="button" role="tab" id={`workspace-tab-${item.id}`}
         aria-label={item.label} aria-selected={value === item.id} aria-controls={`workspace-panel-${item.id}`} tabIndex={value === item.id ? 0 : -1}
         aria-describedby={tip?.id === item.id ? 'workspace-rail-tooltip' : undefined}
-        onMouseEnter={e => showTip(e.currentTarget, item)} onMouseLeave={() => setTip(null)}
-        onFocus={e => showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
+        onPointerEnter={e => e.pointerType === 'mouse' && showTip(e.currentTarget, item)} onPointerLeave={() => setTip(null)}
+        onFocus={e => e.currentTarget.matches(':focus-visible') && showTip(e.currentTarget, item)} onBlur={() => setTip(null)}
         onClick={() => onChange(item.id)} onKeyDown={e => { if (e.key === 'Escape') setTip(null); }}>
         {createElement(WORKSPACE_ICONS[item.id])}
       </button>)}

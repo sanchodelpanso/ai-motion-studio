@@ -2,6 +2,7 @@ import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import type { AtRule as PostcssAtRule, Node as PostcssNode, Plugin as PostcssPlugin } from 'postcss';
 import { apiProcess, storyboardChanges } from './tools/vite-api.ts';
 import { dataFiles, studioApi } from './tools/vite-studio.ts';
 import { shareGate } from './tools/share-gate.ts';
@@ -33,6 +34,23 @@ function serverCacheDir() {
   return dir;
 }
 
+/**
+ * Hover styles only where a pointer can hover: every rule with :hover is moved into @media (hover: hover), so a tap
+ * on a touch screen (a board opened from a share link on a phone) leaves no tooltip or hover look stuck on. The other
+ * selectors of the same rule (the :focus-visible beside a :hover) stay where they were.
+ */
+const hoverOnly: PostcssPlugin = {
+  postcssPlugin: 'hover-only',
+  Rule(rule, { AtRule }) {
+    if (!rule.selector.includes(':hover')) return;
+    for (let p = rule.parent as PostcssNode | undefined; p; p = p.parent as PostcssNode | undefined)
+      if (p.type === 'atrule' && /hover:\s*hover/.test((p as PostcssAtRule).params)) return;
+    const hover = rule.selectors.filter(s => s.includes(':hover')), rest = rule.selectors.filter(s => !s.includes(':hover'));
+    rule.after(new AtRule({ name: 'media', params: '(hover: hover)' }).append(rule.clone({ selectors: hover })));
+    if (rest.length) rule.selectors = rest; else rule.remove();
+  },
+};
+
 export default defineConfig(({ command }) => ({
   ...(command === 'serve' && { cacheDir: serverCacheDir() }),
   // The share gate goes first: a request from elsewhere (a tunnel, another machine) gets in only with the owner's key
@@ -40,6 +58,7 @@ export default defineConfig(({ command }) => ({
   // (tools/api-server.ts), so its runs outlive this server; the dev server's own API (tools/vite-studio.ts) answers
   // every other /api/ path itself.
   plugins: [shareGate(), react(), apiProcess(), storyboardChanges(), dataFiles(), studioApi()],
+  css: { postcss: { plugins: [hoverOnly] } },
   server: {
     // Reached through a Cloudflare quick tunnel (and any host named in CS_MOTION_HOSTS): the share gate decides who gets in.
     allowedHosts: ['.trycloudflare.com', ...(process.env.CS_MOTION_HOSTS ?? '').split(',').map(h => h.trim()).filter(Boolean)],

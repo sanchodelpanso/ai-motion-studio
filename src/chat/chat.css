@@ -42,6 +42,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-tab.on > button[role="tab"] { font-weight: 600; }
 .chat-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chat-tab-close { flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-right: 3px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--c-faint); opacity: 0; }
+@media (hover: none) { .chat-tab-close { opacity: 1; } }
 .chat-tab:hover .chat-tab-close, .chat-tab.on .chat-tab-close, .chat-tab-close:focus-visible { opacity: 1; }
 .chat-tab-close:hover { color: var(--c-text); background: var(--c-line); }
 .chat-drawer .chat-tab-close svg { width: 12px; height: 12px; }
@@ -108,7 +109,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-steps li svg { width: 13px; height: 13px; position: relative; top: 2px; color: var(--c-ok); }
 .chat-steps li.failed svg { color: var(--c-err); }
 .chat-image { margin: 0; display: grid; gap: 4px; }
-.chat-image img { width: 100%; border-radius: 8px; border: 1px solid var(--c-line); display: block; background: var(--c-ground); }
+.chat-image img { width: 100%; border-radius: 8px; display: block; background: var(--c-ground); }
 .chat-image figcaption { font-size: 12px; color: var(--c-muted); }
 
 .chat-approval { border: 1px solid color-mix(in oklab, var(--c-amber) 45%, var(--c-line)); background: color-mix(in oklab, var(--c-amber) 7%, var(--c-panel)); border-radius: 9px; padding: 9px 11px; display: grid; gap: 6px; font-size: 13px; }
@@ -170,7 +171,7 @@ body.chat-resizing iframe, body.chat-resizing canvas { pointer-events: none; }
 .chat-stop svg { width: 11px; height: 11px; }
 
 .chat-pics { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.chat-pics a img, .chat-pic img { display: block; max-width: 180px; max-height: 120px; border-radius: 8px; border: 1px solid var(--c-line); background: var(--c-ground); object-fit: contain; }
+.chat-pics a img, .chat-pic img { display: block; max-width: 180px; max-height: 120px; border-radius: 8px; background: var(--c-ground); object-fit: contain; }
 .chat-pics.pending { justify-content: flex-start; }
 .chat-pic { position: relative; }
 .chat-pic img { max-width: 96px; max-height: 64px; }

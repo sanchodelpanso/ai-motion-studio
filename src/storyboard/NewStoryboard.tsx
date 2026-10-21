@@ -627,7 +627,7 @@ export default function NewStoryboardPage() {
                       className="btn-ppt-upload"
                       disabled={busy || uploadingPpt}
                       onClick={() => fileInputRef.current?.click()}>
-                      {uploadingPpt ? tr('Reading PowerPoint…') : tr('📊 Attach PowerPoint (.pptx) or Markdown (.md)')}
+                      {uploadingPpt ? tr('Reading PowerPoint…') : <><Presentation className="glyph" aria-hidden="true" /> {tr('Attach PowerPoint (.pptx) or Markdown (.md)')}</>}
                     </button>
                     <span className="hint">{tr('Drop a .pptx slide deck or a .md document here to base the video plan on it.')}</span>
                     {pptError && <span className="error">{pptError}</span>}

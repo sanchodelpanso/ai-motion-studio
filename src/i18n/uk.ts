@@ -63,7 +63,7 @@ export const UK: Record<string, string> = {
   "Keep them all": "Зберегти всі",
   "Remove them": "Видалити їх",
   "Reading PowerPoint…": "Зчитування PowerPoint…",
-  "📊 Attach PowerPoint presentation (.pptx)": "📊 Додати презентацію PowerPoint (.pptx)",
+  "Attach PowerPoint (.pptx) or Markdown (.md)": "Додати PowerPoint (.pptx) або Markdown (.md)",
   "Drop a .pptx slide deck here to base the video plan on its slides.": "Перетягніть файл .pptx сюди, щоб створити план на основі слайдів.",
   "slides extracted": "слайдів зчитано",
   "View slides": "Переглянути слайди",
