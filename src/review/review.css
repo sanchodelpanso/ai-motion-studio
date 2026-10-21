@@ -3,16 +3,16 @@
 .sb.review-page { min-height: 100vh; }
 .sb .review-top { display: flex; align-items: center; gap: 14px; padding: 0 20px; border-bottom: 1px solid var(--line); }
 .sb .review-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
-.sb .review-title strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .review-title strong { font-size: var(--text-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb .review-top .spacer { flex: 1; }
-.sb .review-name { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--display); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; }
+.sb .review-name { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--text-ui) var(--display); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; }
 .sb .review-name:hover { border-color: #3A4047; }
-.sb .review-avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); color: var(--ground); font-weight: 700; font-size: 12px; }
+.sb .review-avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); color: var(--ground); font-weight: 700; font-size: var(--text-caption); }
 .sb .review-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 20px; align-items: start; max-width: 1640px; margin: 0 auto; padding: 20px; }
 @media (max-width: 1100px) { .sb .review-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .sb .review-layout { padding: 12px 16px; } .sb .review-title .hint { display: none; } }
 .sb .review-loading, .sb .review-ended { max-width: 520px; margin: 18vh auto 0; padding: 0 16px; text-align: center; color: var(--soft); }
-.sb .review-ended h1 { font-size: 24px; margin: 0 0 8px; color: var(--text); }
+.sb .review-ended h1 { font-size: var(--text-title); margin: 0 0 8px; color: var(--text); }
 
 /* The player */
 .sb .review-player { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; margin: 0; position: sticky; top: 64px; }
@@ -20,18 +20,18 @@
 .sb .review-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; cursor: pointer; }
 /* Out of the flow: its pixel size, set to the frame's, must never feed back into the frame's. */
 .sb .review-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.sb .review-tag { position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.sb .review-tag { position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font: 500 var(--text-label) var(--mono); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
 .sb .review-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sb .review-controls .spacer { flex: 1; }
-.sb .review-controls .tc { font: 13px var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
+.sb .review-controls .tc { font: var(--text-ui) var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }
 .sb .review-controls button.icon, .sb .review-controls button.primary { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); cursor: pointer; }
 .sb .review-controls button.primary { width: 46px; background: var(--text); color: var(--ground); border-color: var(--text); }
 .sb .review-views { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
-.sb .review-views button { border: 0; border-radius: 6px; padding: 6px 10px; background: none; color: var(--muted); font: 600 12.5px var(--display); cursor: pointer; }
+.sb .review-views button { border: 0; border-radius: 6px; padding: 6px 10px; background: none; color: var(--muted); font: 600 var(--text-caption) var(--display); cursor: pointer; }
 .sb .review-views button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .review-timeline-box { padding: 6px 8px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .sb .review-chapters { display: flex; height: 18px; margin-bottom: 3px; }
-.sb .review-chapters button { all: unset; box-sizing: border-box; flex: none; cursor: pointer; border-left: 1px solid var(--line); padding: 0 6px; font: 10px/1.8 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb .review-chapters button { all: unset; box-sizing: border-box; flex: none; cursor: pointer; border-left: 1px solid var(--line); padding: 0 6px; font: var(--text-micro)/1.8 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sb .review-chapters button.on { color: var(--text); }
 .sb .review-chapters button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
 .sb .review-track { position: relative; display: flex; height: 34px; border-radius: 6px; overflow: hidden; background: var(--panel2); cursor: pointer; touch-action: none; user-select: none; outline: none; }
@@ -39,56 +39,56 @@
 .sb .review-seg { position: relative; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 4px 3px; overflow: hidden; border-right: 1px solid var(--ground); background: color-mix(in oklab, var(--cat, #888) 18%, var(--panel2)); }
 .sb .review-seg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--cat, #888); }
 .sb .review-seg.on { background: color-mix(in oklab, var(--cat, #888) 42%, var(--panel2)); }
-.sb .review-seg .n { font: 10px var(--mono); color: var(--soft); }
-.sb .review-count { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--amber); color: var(--ground); font: 700 9.5px var(--mono); }
+.sb .review-seg .n { font: var(--text-micro) var(--mono); color: var(--soft); }
+.sb .review-count { display: inline-grid; place-items: center; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: var(--amber); color: var(--ground); font: 700 var(--text-micro) var(--mono); }
 .sb .review-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
 
 /* The script and its comments */
 .sb .review-script { display: grid; gap: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .sb .review-scene-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
-.sb .review-scene-head h2 { margin: 2px 0 0; font-size: 19px; font-weight: 650; line-height: 1.25; }
-.sb .review-kicker { margin: 0; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sb .review-scene-head h2 { margin: 2px 0 0; font-size: var(--text-heading); font-weight: 650; line-height: 1.25; }
+.sb .review-kicker { margin: 0; font: 500 var(--text-label) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .sb .review-part { display: grid; gap: 8px; margin: 0; }
-.sb .review-part h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sb .review-part h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font: 500 var(--text-label) var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .sb .review-part h3 > span:not(.review-scope) { text-transform: none; letter-spacing: 0; color: var(--faint); }
 .sb .review-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.sb .review-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: start; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 14.5px; line-height: 1.45; color: var(--soft); }
+.sb .review-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: start; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: var(--text-control); line-height: 1.45; color: var(--soft); }
 .sb .review-lines li > span:first-child, .sb .review-lines li > .review-at + span { grid-column: 2; }
 .sb .review-lines li:hover, .sb .review-lines li.on { background: var(--panel2); color: var(--text); }
 .sb .review-lines li.on { box-shadow: inset 2px 0 0 var(--cyan); }
-.sb .review-pause { font: 12px var(--mono); color: var(--faint) !important; }
-.sb .review-at { all: unset; cursor: pointer; font: 11.5px var(--mono); color: var(--cyan); padding-top: 2px; }
-.sb .review-item-count { grid-column: 3; align-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: color-mix(in oklab, var(--amber) 22%, transparent); color: var(--amber); font: 600 10.5px var(--mono); }
+.sb .review-pause { font: var(--text-caption) var(--mono); color: var(--faint) !important; }
+.sb .review-at { all: unset; cursor: pointer; font: var(--text-caption) var(--mono); color: var(--cyan); padding-top: 2px; }
+.sb .review-item-count { grid-column: 3; align-self: center; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: color-mix(in oklab, var(--amber) 22%, transparent); color: var(--amber); font: 600 var(--text-label) var(--mono); }
 .sb .review-comment-btn { grid-column: 4; width: 28px; height: 28px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; opacity: .55; }
 .sb .review-lines li:hover .review-comment-btn, .sb .review-lines li.on .review-comment-btn, .sb .review-comment-btn:focus-visible { opacity: 1; border-color: var(--line); color: var(--text); }
 .sb .review-comment-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }
 @media (hover: none) { .sb .review-comment-btn { opacity: 1; } }
 .sb .review-compose { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line)); border-radius: 8px; background: color-mix(in oklab, var(--cyan) 6%, transparent); }
-.sb .review-compose p { margin: 0; font-size: 13px; }
+.sb .review-compose p { margin: 0; font-size: var(--text-ui); }
 .sb .review-compose textarea { min-height: 72px; }
 .sb .review-compose-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.sb .review-script blockquote, .sb .review-thread blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: 13px; }
+.sb .review-script blockquote, .sb .review-thread blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: var(--text-ui); }
 .sb .review-scope { display: inline-flex; margin-left: auto; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 8px; }
-.sb .review-scope button { border: 0; border-radius: 5px; padding: 3px 8px; background: none; color: var(--muted); font: 500 11px var(--mono); text-transform: none; letter-spacing: 0; cursor: pointer; }
+.sb .review-scope button { border: 0; border-radius: 5px; padding: 3px 8px; background: none; color: var(--muted); font: 500 var(--text-label) var(--mono); text-transform: none; letter-spacing: 0; cursor: pointer; }
 .sb .review-scope button[aria-checked="true"] { background: var(--panel2); color: var(--text); }
 .sb .review-threads { display: grid; gap: 10px; }
 .sb .review-thread { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
 .sb .review-thread.resolved { opacity: .6; }
-.sb .review-thread header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: 13px; }
-.sb .review-thread header .link { all: unset; cursor: pointer; font: 11px var(--mono); color: var(--cyan); }
-.sb .review-thread header time { margin-left: auto; font: 11px var(--mono); color: var(--faint); }
-.sb .review-thread p { margin: 0; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
-.sb .review-reply { padding-left: 10px; border-left: 2px solid color-mix(in oklab, var(--cyan) 40%, transparent); color: var(--soft) !important; font-size: 13.5px !important; }
+.sb .review-thread header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: var(--text-ui); }
+.sb .review-thread header .link { all: unset; cursor: pointer; font: var(--text-label) var(--mono); color: var(--cyan); }
+.sb .review-thread header time { margin-left: auto; font: var(--text-label) var(--mono); color: var(--faint); }
+.sb .review-thread p { margin: 0; font-size: var(--text-control); color: var(--text); overflow-wrap: anywhere; }
+.sb .review-reply { padding-left: 10px; border-left: 2px solid color-mix(in oklab, var(--cyan) 40%, transparent); color: var(--soft) !important; font-size: var(--text-ui) !important; }
 .sb .review-reply-form { display: flex; gap: 6px; }
-.sb .review-reply-form input { flex: 1; min-width: 0; font: 13px var(--display); color: var(--text); background: var(--panel); border: 1px solid var(--control-line); border-radius: 6px; padding: 6px 8px; }
+.sb .review-reply-form input { flex: 1; min-width: 0; font: var(--text-ui) var(--display); color: var(--text); background: var(--panel); border: 1px solid var(--control-line); border-radius: 6px; padding: 6px 8px; }
 
 /* Asking for the reviewer's name */
 .sb .review-modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(8, 9, 11, .72); backdrop-filter: blur(3px); }
 .sb .review-modal { width: min(440px, 100%); display: grid; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
-.sb .review-modal h1 { margin: 0; font-size: 22px; line-height: 1.2; }
-.sb .review-field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
-.sb .review-field input { font: 15px var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--control-line); border-radius: 8px; padding: 10px 12px; }
+.sb .review-modal h1 { margin: 0; font-size: var(--text-title); line-height: 1.2; }
+.sb .review-field { display: grid; gap: 6px; font-size: var(--text-ui); color: var(--muted); }
+.sb .review-field input { font: var(--text-body) var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--control-line); border-radius: 8px; padding: 10px 12px; }
 .sb .review-field input:focus { border-color: var(--cyan); outline: none; }
 
 /* On a phone, fields at 16px: smaller ones make iOS Safari zoom the whole page when a reviewer taps into them. */
-@media (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: 16px; } }
+@media (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: var(--text-body); } }

@@ -1,51 +1,51 @@
 /* The look library page: every look in a grid, opened into its versions, art direction and showcase. */
 .sb.looks .looks-page { padding: 20px 24px 48px; }
 .sb.looks .looks-library { display: flex; flex-direction: column; gap: 20px; }
-.sb.looks .looks-intro h1 { font-size: 40px; margin: 8px 0 10px; }
+.sb.looks .looks-intro h1 { font-size: var(--text-hero); margin: 8px 0 10px; }
 .sb.looks .looks-intro p { max-width: 70ch; margin: 0; color: var(--soft); }
 /* The ways to start a look, side by side above the grid; each keeps the width it needs for its hint. */
 .sb.looks .looks-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; align-items: start; }
 .sb.looks .looks-new { display: flex; gap: 6px; }
 .sb.looks .looks-tools .deck-look .actions { flex-direction: column; align-items: stretch; gap: 6px; }
-.sb.looks .looks-tools .deck-look .hint { flex: none; font-size: 12px; }
+.sb.looks .looks-tools .deck-look .hint { flex: none; font-size: var(--text-caption); }
 .sb.looks .looks-tools .board-look .actions { gap: 6px; }
-.sb.looks .looks-tools .board-look .hint { flex: 1 1 100%; font-size: 12px; }
+.sb.looks .looks-tools .board-look .hint { flex: 1 1 100%; font-size: var(--text-caption); }
 .sb.looks .board-look-start { width: 100%; }
 .sb.looks .looks-new input { flex: 1; min-width: 0; }
 .sb.looks .looks-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .sb.looks .looks-item { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; cursor: pointer; transition: border-color .15s ease-out; }
 .sb.looks .looks-item:hover { border-color: #3A4047; }
 .sb.looks .looks-item.picked { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
-.sb.looks .looks-mix-mark { position: absolute; z-index: 1; top: 16px; right: 16px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); font: 700 11px var(--mono); color: var(--ground); }
+.sb.looks .looks-mix-mark { position: absolute; z-index: 1; top: 16px; right: 16px; width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--ground); font: 700 var(--text-label) var(--mono); color: var(--ground); }
 .sb.looks .looks-item.picked .looks-mix-mark { border-color: var(--amber); background: var(--amber); }
 .sb.looks .looks-mix-start { width: 100%; }
 .sb.looks .looks-mix { display: grid; gap: 8px; padding: 12px; border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--line)); border-radius: 9px; background: var(--panel); }
 .sb.looks .looks-mix .field-label { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
-.sb.looks .looks-mix-picked { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
-.sb.looks .looks-mix textarea { min-height: 0; font-size: 13px; }
+.sb.looks .looks-mix-picked { margin: 0; font-size: var(--text-control); font-weight: 600; color: var(--text); }
+.sb.looks .looks-mix textarea { min-height: 0; font-size: var(--text-ui); }
 .sb.looks .looks-name { margin-top: 4px; font-weight: 600; }
 .sb.looks .looks-main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .sb.looks .looks-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .sb.looks .looks-back { white-space: nowrap; }
-.sb.looks .looks-title { flex: 1 1 240px; min-width: 0; font: 700 24px var(--display); background: transparent; border: 1px solid transparent; color: var(--text); padding: 4px 6px; border-radius: 6px; }
+.sb.looks .looks-title { flex: 1 1 240px; min-width: 0; font: 700 var(--text-title) var(--display); background: transparent; border: 1px solid transparent; color: var(--text); padding: 4px 6px; border-radius: 6px; }
 .sb.looks .looks-title:hover, .sb.looks .looks-title:focus { border-color: var(--line); }
 .sb.looks .looks-versions { display: flex; flex-wrap: wrap; gap: 6px; }
-.sb.looks .looks-version { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--soft); font: inherit; font-size: 13px; }
+.sb.looks .looks-version { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--soft); font: inherit; font-size: var(--text-ui); }
 .sb.looks .looks-version[aria-selected="true"] { color: var(--text); border-color: var(--cyan); }
 .sb.looks .looks-direction, .sb.looks .looks-run { display: flex; flex-direction: column; gap: 10px; }
 .sb.looks .looks-direction textarea, .sb.looks .looks-run textarea, .sb.looks .looks-run > input { width: 100%; }
-.sb.looks .looks-notes { white-space: pre-wrap; margin: 0; color: var(--soft); font-size: 14px; line-height: 1.5; }
+.sb.looks .looks-notes { white-space: pre-wrap; margin: 0; color: var(--soft); font-size: var(--text-control); line-height: 1.5; }
 .sb.looks .look-spec summary { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.sb.looks .look-spec ul { margin: 4px 0 8px; padding-left: 18px; color: var(--soft); font-size: 13px; }
+.sb.looks .look-spec ul { margin: 4px 0 8px; padding-left: 18px; color: var(--soft); font-size: var(--text-ui); }
 .sb.looks .swatches { display: inline-flex; gap: 3px; }
 .sb.looks .swatches i { width: 16px; height: 16px; border-radius: 3px; border: 1px solid var(--line); }
 .sb.looks .looks-showcase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .sb.looks .looks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .sb.looks .look-app { margin: 0; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 8px; }
-.sb.looks .look-app figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-.sb.looks .look-app figcaption input { font-size: 12.5px; }
+.sb.looks .look-app figcaption { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-ui); }
+.sb.looks .look-app figcaption input { font-size: var(--text-caption); }
 .sb.looks .look-loop { width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 5px; background: var(--ground); display: block; }
-.sb.looks .empty-loop { display: grid; place-items: center; color: var(--faint); font-size: 12.5px; padding: 12px; text-align: center; }
+.sb.looks .empty-loop { display: grid; place-items: center; color: var(--faint); font-size: var(--text-caption); padding: 12px; text-align: center; }
 .sb.looks .empty-loop.building { color: var(--accent, currentColor); outline: 2px solid var(--accent, currentColor); outline-offset: -2px; animation: looks-building 1.6s ease-in-out infinite; }
 @keyframes looks-building { 50% { opacity: .55; } }
 .sb.looks .looks-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
@@ -57,13 +57,13 @@
 .sb.looks .looks-item .busy3d { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .sb.looks .empty-loop.building { animation: none; } }
 .sb.looks .look-app.plan { padding: 10px; }
-.sb.looks .look-app.plan input:not([type="checkbox"]), .sb.looks .look-app.plan textarea { width: 100%; font-size: 13px; }
+.sb.looks .look-app.plan input:not([type="checkbox"]), .sb.looks .look-app.plan textarea { width: 100%; font-size: var(--text-ui); }
 .sb.looks .look-app-head { display: flex; gap: 6px; align-items: center; font-weight: 600; }
 .sb.looks .look-app-head input { font-weight: 600; }
-.sb.looks .look-app-tags { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12.5px; }
+.sb.looks .look-app-tags { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: var(--text-caption); }
 .sb.looks .look-app-tags input { flex: 1; min-width: 0; }
 .sb.looks .empty { max-width: 620px; }
-@media (max-width: 600px) { .sb.looks .looks-page { padding: 16px 16px 40px; } .sb.looks .looks-intro h1 { font-size: 32px; } }
+@media (max-width: 600px) { .sb.looks .looks-page { padding: 16px 16px 40px; } .sb.looks .looks-intro h1 { font-size: var(--text-display); } }
 .sb.looks .looks-plan, .sb.looks .looks-showcase, .sb.looks .looks-3d { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .sb.looks .looks-showcase-head .hint { text-align: right; }
 .sb.looks .looks-showcase-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
@@ -74,9 +74,9 @@
 .sb.looks .looks-add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sb.looks .looks-add-row > input { flex: 1; min-width: 200px; }
 .sb.looks .looks-add-row > select, .sb.looks .looks-run .actions > select { max-width: 100%; }
-.sb.looks .looks-reasoning { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.sb.looks .looks-reasoning { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-caption); white-space: nowrap; }
 .sb.looks .looks-reasoning select { max-width: 150px; }
-.sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
+.sb.looks .looks-export { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: var(--text-ui); }
 .sb.looks .looks-export summary { cursor: pointer; font-weight: 600; }
 .sb.looks .looks-export[open] > * + * { margin-top: 8px; }
 .sb.looks .looks-export .hint { display: block; }
@@ -96,40 +96,40 @@
 /* A style's recipe and helpers: what models drawing in the look are shown. */
 .sb .look-skill { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line, #8884); border-radius: 8px; }
 .sb .look-skill summary { cursor: pointer; font-weight: 600; }
-.sb .look-skill pre { margin: 8px 0 0; white-space: pre-wrap; font-size: 12px; line-height: 1.5; max-height: 420px; overflow: auto; }
+.sb .look-skill pre { margin: 8px 0 0; white-space: pre-wrap; font-size: var(--text-caption); line-height: 1.5; max-height: 420px; overflow: auto; }
 
 /* Machines (src/looks/MachinesSection.tsx): ideas explained by working objects, under the looks. */
 .sb.looks .machines { display: flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
-.sb.looks .machines .looks-intro h2 { font-size: 28px; margin: 4px 0 8px; }
+.sb.looks .machines .looks-intro h2 { font-size: var(--text-display); margin: 4px 0 8px; }
 .sb.looks .machine-new { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 760px; }
 .sb.looks .machine-for select { min-width: 0; max-width: 100%; }
-.sb.looks .machine-new textarea { font-size: 14px; }
+.sb.looks .machine-new textarea { font-size: var(--text-control); }
 .sb.looks .machine-for { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .sb.looks .machine-for input { flex: 1 1 200px; min-width: 0; }
 .sb.looks .machine-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--panel2); }
-.sb.looks .machine-thumb.empty { display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.sb.looks .machine-thumb.empty { display: grid; place-items: center; color: var(--muted); font-size: var(--text-ui); }
 .sb.looks .machine-detail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.sb.looks .machine-detail h3 { margin: 0; font: 700 22px var(--display); }
+.sb.looks .machine-detail h3 { margin: 0; font: 700 var(--text-title) var(--display); }
 .sb.looks .machine-request { margin: 0; max-width: 80ch; color: var(--soft); }
 .sb.looks .machine-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
 .sb.looks .machine-card { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .sb.looks .machine-card.picked { border-color: var(--amber); }
-.sb.looks .machine-card h4 { margin: 0; font-size: 16px; }
-.sb.looks .machine-card p { margin: 0; color: var(--soft); font-size: 13.5px; }
-.sb.looks .machine-card ul, .sb.looks .machine-audit ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--soft); }
+.sb.looks .machine-card h4 { margin: 0; font-size: var(--text-body); }
+.sb.looks .machine-card p { margin: 0; color: var(--soft); font-size: var(--text-ui); }
+.sb.looks .machine-card ul, .sb.looks .machine-audit ul { margin: 0; padding-left: 18px; font-size: var(--text-ui); color: var(--soft); }
 .sb.looks .machine-card .go { margin-top: auto; align-self: flex-start; }
 .sb.looks .machine-sheet { margin: 0; display: grid; gap: 4px; }
 .sb.looks .machine-sheet img { width: 100%; max-width: 1400px; border-radius: 8px; }
-.sb.looks .machine-sheet figcaption { color: var(--muted); font-size: 12.5px; }
-.sb.looks .machine-parts table { border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+.sb.looks .machine-sheet figcaption { color: var(--muted); font-size: var(--text-caption); }
+.sb.looks .machine-parts table { border-collapse: collapse; font-size: var(--text-caption); margin-top: 8px; }
 .sb.looks .machine-parts th, .sb.looks .machine-parts td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .sb.looks .machine-revise { display: grid; gap: 8px; max-width: 760px; }
 .sb.looks .machine-revise .go { justify-self: start; }
-.sb.looks .machine-log pre { margin: 6px 0 0; max-height: 220px; overflow: auto; font: 12px var(--mono); white-space: pre-wrap; }
+.sb.looks .machine-log pre { margin: 6px 0 0; max-height: 220px; overflow: auto; font: var(--text-caption) var(--mono); white-space: pre-wrap; }
 .sb.looks .machine-delete { align-self: flex-start; }
 .sb.looks .look-palettes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .sb.looks .look-palette-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.sb.looks .look-palette { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: 12px; cursor: pointer; }
+.sb.looks .look-palette { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font-size: var(--text-caption); cursor: pointer; }
 .sb.looks .look-palette.on { border-color: var(--accent, currentColor); box-shadow: 0 0 0 1px var(--accent, currentColor); }
 .sb.looks .look-palette .swatches i { width: 12px; height: 12px; }
 .sb.looks .look-palettes .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
