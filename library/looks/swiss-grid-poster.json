@@ -1,0 +1,464 @@
+{
+  "id": "swiss-grid-poster",
+  "name": "Swiss Grid Poster",
+  "at": 1792581337629,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1792581337629,
+      "notes": "International Typographic Style, 1960s Basel: a strict modular grid on a flat off-white sheet, bold geometric shapes in flat colour (a single signal red, black, and one cool blue), and large Helvetica-like grotesque type set flush left, ragged right, in two sizes only. Every diagram is reduced to circles, bars, rules and arrows aligned to the grid; there is no illustration of objects, only abstraction, and lots of white space. Motion is kinetic typography: words slide along grid lines, scale in steps, and shapes snap to columns with a fast ease-out; rules draw on; nothing bounces. The grid itself appears as faint hairlines when something is placed, then fades. Numbers are big and set in the signal colour.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "majority-elects-a-leader",
+          "title": "Majority Elects a Leader",
+          "perspective": "schematic diagram",
+          "domain": "How Distributed Systems Actually Work",
+          "brief": "Five black circles sit on a pentagon snapped to grid intersections. Hairline rules draw on as votes travel between them, one circle turns red as leader, and a heavy rule severs one node, which drops to grey while the other four keep agreeing.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Grid shows; five black circles snap in"
+            ],
+            [
+              2,
+              "Vote rules draw on toward one node, which fills red"
+            ],
+            [
+              4.5,
+              "Heavy rule cuts one node, which drops to grey"
+            ],
+            [
+              6,
+              "Four links stay lit; a red 3/5 slides in"
+            ]
+          ],
+          "type": [
+            [
+              2.5,
+              "LEADER"
+            ],
+            [
+              6,
+              "3 OF 5"
+            ]
+          ]
+        },
+        {
+          "id": "block-or-await",
+          "title": "Block or Await",
+          "perspective": "split-screen comparison",
+          "domain": "Processes vs Threads vs Async Explained",
+          "brief": "The frame splits on the centre column: a black half on the left (dark-scene test) and the paper half on the right, each with one horizontal thread lane. Three tasks run on each lane. On the left the lane stalls as a long blue wait bar, while on the right red task bars fill the gaps while blue waits sit beside them.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Split rule draws down the centre"
+            ],
+            [
+              1.5,
+              "Left lane: task, long blue wait, task"
+            ],
+            [
+              3.5,
+              "Right lane: waits overlap and red tasks fill the gaps"
+            ],
+            [
+              5.5,
+              "Totals snap in: big red 9 vs 4"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "SYNC"
+            ],
+            [
+              0.5,
+              "ASYNC"
+            ]
+          ]
+        },
+        {
+          "id": "merge-sort-level-by-level",
+          "title": "Merge Sort, Level by Level",
+          "perspective": "timeline or step sequence",
+          "domain": "Every Sorting Algorithm Explained Visually",
+          "brief": "Eight black bars of different heights sit in one row. They split into halves on stepped rows down the grid until single bars remain, then merge back up row by row in sorted order. Red marks the pair being compared, and step numbers sit in the left margin.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Eight bars snap to columns, row 1"
+            ],
+            [
+              2,
+              "They split down three rows to single bars"
+            ],
+            [
+              4.5,
+              "Pairs merge upward, with the compared bar flashing red"
+            ],
+            [
+              7,
+              "The sorted row lands at the top"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "SPLIT"
+            ],
+            [
+              4.5,
+              "MERGE"
+            ]
+          ]
+        },
+        {
+          "id": "nanoseconds-to-milliseconds",
+          "title": "Nanoseconds to Milliseconds",
+          "perspective": "chart or data graphic",
+          "domain": "Every Type of Computer Memory Explained",
+          "brief": "A horizontal bar chart on a log-scale grid: register, L1, L2, RAM, SSD and disk bars draw on left to right in black. The disk bar runs off the right edge and the frame pans with it. Each bar ends in a big red latency number.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Log axis hairlines draw on"
+            ],
+            [
+              1,
+              "Register and cache bars snap out: 1, 4, 12"
+            ],
+            [
+              3.5,
+              "RAM 100 and SSD 100 000 draw long"
+            ],
+            [
+              5.5,
+              "Disk bar overruns the frame; the camera pans to 10 000 000"
+            ]
+          ],
+          "type": [
+            [
+              1,
+              "1 NS"
+            ],
+            [
+              3.5,
+              "100 NS"
+            ]
+          ]
+        },
+        {
+          "id": "read-search-edit",
+          "title": "Read. Search. Edit.",
+          "perspective": "typography-led title card",
+          "domain": "How AI Coding Agents Understand Your Codebase",
+          "brief": "Three huge bold words slide in flush left along three baselines, one per beat. A heavy red rule then draws from the last word back to the first, closing the agent's loop. Small grey file paths stack in the right-hand columns as small-type texture.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Grid flashes; READ slides in along baseline 1"
+            ],
+            [
+              1.5,
+              "SEARCH, then EDIT, slide in below"
+            ],
+            [
+              3.5,
+              "Red loop rule draws from EDIT back to READ"
+            ],
+            [
+              5,
+              "Small file paths fill the right columns, then the grid fades"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "READ."
+            ],
+            [
+              1.5,
+              "SEARCH."
+            ]
+          ]
+        },
+        {
+          "id": "fragmented-free-space",
+          "title": "Fragmented Free Space",
+          "perspective": "top-down plan",
+          "domain": "How an Operating System Manages Memory",
+          "brief": "Memory is a dense 16×16 plan of small squares (crowd test). Black blocks are allocated and blue are freed, and the free space scatters into gaps. A red request of 6 squares searches the plan, finds no run long enough, and the blocks then compact left to open one.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "256 grey cells appear on the grid"
+            ],
+            [
+              1.5,
+              "Black allocations fill, then scattered blue frees punch holes"
+            ],
+            [
+              3.5,
+              "Red 6-cell block slides over the plan and fails to fit"
+            ],
+            [
+              5,
+              "Black blocks compact left; the red block snaps into the run"
+            ]
+          ],
+          "type": [
+            [
+              3.5,
+              "NO FIT"
+            ],
+            [
+              5,
+              "COMPACT"
+            ]
+          ]
+        },
+        {
+          "id": "the-token-bucket",
+          "title": "The Token Bucket",
+          "perspective": "flat front-on 2D",
+          "domain": "Every Type of API Explained",
+          "brief": "Seen front-on, a tall black rectangle outline holds ten stacked blue squares, which are tokens. Requests arrive as black squares from the left and each spends a token. A burst empties the bucket, the next request turns red and is struck through, and tokens drip back in at a steady beat.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Bucket rule draws on; ten tokens stack"
+            ],
+            [
+              1.5,
+              "Requests slide in and tokens leave one by one"
+            ],
+            [
+              3.5,
+              "Bucket empty; red request struck through"
+            ],
+            [
+              4.5,
+              "Tokens refill on a steady step"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "10 / SEC"
+            ],
+            [
+              3.5,
+              "429"
+            ]
+          ]
+        },
+        {
+          "id": "from-pixel-to-gate",
+          "title": "From Pixel to Gate",
+          "perspective": "continuous zoom through scales",
+          "domain": "How a Computer Actually Works — From Transistors to Software",
+          "brief": "A camera move in stepped zooms: one red square is a pixel, which opens into a row of 24 bits as black and blue squares. One bit opens into a NAND gate drawn as rules and a half-circle. Each scale step lands on the grid with the grid flashing.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Red square alone in the white field"
+            ],
+            [
+              2,
+              "Zoom: three bytes of bit squares fill the columns"
+            ],
+            [
+              4.5,
+              "Zoom into one bit: its value 1 in big red"
+            ],
+            [
+              6,
+              "Zoom: a gate schematic of rules and a half-circle"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "1 PIXEL"
+            ],
+            [
+              2,
+              "24 BITS"
+            ]
+          ]
+        },
+        {
+          "id": "cache-miss-long-way",
+          "title": "Cache Miss, Long Way",
+          "perspective": "wide establishing shot",
+          "domain": "How CDNs Make the Internet Fast",
+          "brief": "A sparse wide sheet, mostly empty white. Small blue edge dots sit in the left columns and one black origin circle sits far right. A request misses at the edge, travels the long red rule across the whole empty sheet and returns, and the edge dot turns black once it holds the content.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Wide empty sheet; blue dots left, black origin far right"
+            ],
+            [
+              1.5,
+              "Request hits an edge dot, which flashes hollow: miss"
+            ],
+            [
+              2.5,
+              "Red rule draws all the way to the origin and back"
+            ],
+            [
+              4.5,
+              "Edge dot fills black; a big red 180 ms sits under the rule"
+            ]
+          ],
+          "type": [
+            [
+              1.5,
+              "MISS"
+            ],
+            [
+              4.5,
+              "180 MS"
+            ]
+          ]
+        },
+        {
+          "id": "halve-halve-found",
+          "title": "Halve, Halve, Found",
+          "perspective": "side-scrolling tracking shot",
+          "domain": "Every Essential Algorithm Explained",
+          "brief": "A long row of 64 numbered black cells in small type runs past the frame edges. The camera tracks sideways to each midpoint as binary search discards half each step: the discarded cells drop to grey and the target cell lands in red.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Row of 64 cells; the camera tracks to the midpoint"
+            ],
+            [
+              2,
+              "Left half fades grey; the camera slides right"
+            ],
+            [
+              4,
+              "Two more halvings in quick tracking moves"
+            ],
+            [
+              6,
+              "Target cell fills red; a big red 6 for the steps"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "FIND 42"
+            ],
+            [
+              6,
+              "6 STEPS"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Animated International Typographic Style poster: vector geometry and grotesque type on a flat off-white sheet, organised by a strict modular grid",
+        "palette": {
+          "paper": "#F2EFE6",
+          "inks": [
+            {
+              "color": "#E3241B",
+              "role": "signal red: the one thing that matters in a frame, big numbers, the active path"
+            },
+            {
+              "color": "#111111",
+              "role": "black: type, rules, the main bars and circles"
+            },
+            {
+              "color": "#1F5FA8",
+              "role": "cool blue: secondary data, the other side of a comparison, at rest or waiting"
+            },
+            {
+              "color": "#C9C5BA",
+              "role": "hairline grey: the grid columns and baselines when they show briefly, and inactive parts"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none; clean flat fills with crisp edges at any scale",
+        "shading": "none; every shape is one flat colour with no gradient or light direction",
+        "shadows": "none; depth comes only from overlap, scale and placement on the grid",
+        "line": "no outlines on shapes; black rules of fixed weight (hairline and heavy) for axes, connectors and arrows, square ends, drawn on from one end",
+        "camera": {
+          "projection": "orthographic",
+          "note": "front-on to the sheet; the camera only moves as straight pans and stepped zooms across the flat grid, with no tilt and no perspective"
+        },
+        "composition": "a 12-column modular grid with generous margins. Content sits in a few modules and at least a third of the frame stays empty. The layout is asymmetric and weighted flush left. Every edge, baseline and centre snaps to a column or row line",
+        "type": "Helvetica-like neo-grotesque in two sizes only: a huge bold display size for one word or number and a small regular text size for labels. Set flush left, ragged right, tight leading. Numbers are big and set in signal red. Words slide along grid lines and scale in steps",
+        "signatures": [
+          "Faint grey grid hairlines show while something snaps into place, then fade",
+          "Only red, black and one blue on off-white, with red used for one focal element",
+          "Big flush-left grotesque type in two sizes, with large numbers in red",
+          "Everything drawn as circles, bars, rules and arrows aligned to columns, with no depicted objects",
+          "Wide empty white space, asymmetric and weighted to one side"
+        ],
+        "avoid": [
+          "Illustrated objects, icons or pictograms of devices",
+          "Gradients, shadows, textures or 3D lighting",
+          "Centred symmetric layouts or more than two type sizes",
+          "Serif, script or rounded type",
+          "Bouncy, elastic or overshooting motion",
+          "Extra colours beyond red, black, blue and grey"
+        ],
+        "meanings": [
+          {
+            "label": "focus",
+            "treatment": "signal red fill or red number, one per frame"
+          },
+          {
+            "label": "data in motion",
+            "treatment": "black or blue squares sliding along a ruled path with a fast ease-out"
+          },
+          {
+            "label": "waiting / idle",
+            "treatment": "blue fill, or grey hairline outline at rest"
+          },
+          {
+            "label": "error / failure",
+            "treatment": "a red bar struck through, or a shape that drops to grey"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE — Swiss Grid Poster (International Typographic Style, Basel 1960s)\n - Lay out on the 12-column grid: colX(0..12) runs x 80→1520 in 120 px steps, rowY(0..9) runs y 45→855 in 90 px steps. Every edge, baseline and centre sits on one of these lines.\n - Weight the subject to the left of the frame, across 5 to 7 columns. Keep at least a third of the sheet empty paper. Put no more than 3 to 5 groups in a frame.\n - Use two type sizes only: bigType (150 px, bold) for one word or number, and smallType or tag (24 px, regular) for labels. Set type flush left, ragged right. Numbers are big and red.\n - A beat runs appear (0.4 s, fast expo ease-out, sliding along a grid line or drawing on) → act → focus (a red rule underneath) → hold, completely still.\n - Whenever something snaps into place, flash the grid with gridFlash(c, gridPulse(s, t)). It fades within about 1 s.\n - A change of state is a flat colour wiping over the old one: black → red (active), black → grey (inactive), blue = waiting or the other side of a comparison.\n - Show a quantity as a bar length or a count of squares, and close it with a big red number. Show a comparison as black against blue on the same baseline.\n - Red marks only the one thing that matters in a frame.\n - Never use bounce, elastic or overshoot, gradients, shadows, textures, outlines on shapes, rounded corners, icons, centred symmetric layouts or a third type size.\n*/\n\nconst P = {\n  bg: '#F2EFE6',\n  bg2: '#F7F5EF',\n  ink: '#111111',\n  ind: '#F2EFE6',\n  muted: '#1F5FA8',\n  dim: '#C9C5BA',\n  shadow: '#C9C5BA',\n  deep: '#111111',\n  accent: '#E3241B',\n  warn: '#E3241B',\n  // colour language\n  active: '#E3241B',   // signal red: the one thing that matters, big numbers, the active path\n  main: '#111111',     // black: type, rules, main bars and circles\n  rest: '#1F5FA8',     // cool blue: secondary data, other side, at rest or waiting\n  grid: '#C9C5BA'      // hairline grey: grid lines, baselines, inactive parts\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 0,\n  line: null,\n  font: \"'Archivo Variable', 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif\",\n  weight: 800,\n  mono: \"'Archivo Variable', 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif\"\n};\n\n// Grid and type constants shared by every scene\nconst COL = 120, ROW = 90, GX0 = 80, GY0 = 45;\nconst T_BIG = 150, T_SMALL = 24;\nfunction colX(i) { return GX0 + i * COL; }   // column line i, 0..12\nfunction rowY(j) { return GY0 + j * ROW; }   // row line j, 0..9\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n}\n// No overlay: the look is clean, flat print with no finish over the frame.\n\n// ---------- motion and composition ----------\nfunction appear(s, t, d = .4) {\n  const p = expo(seg(s, t, t + d));\n  return { a: clamp(p * 1.4), sc: s >= t ? 1 : 0, p };\n}\nfunction vanish(s, t, d = .35) {\n  const p = 1 - expo(seg(s, t, t + d));\n  return { a: p, sc: p > 0 ? 1 : 0, p };\n}\n// gridPulse(s, t): the opacity of the grid flash when something snaps into place at t\nfunction gridPulse(s, t) {\n  return Math.min(seg(s, t, t + .12), fade(s, t + .35, .6)) * .9;\n}\n// focus(c, x, y, w, h, p): a heavy red rule drawing on under the thing, flush with its left edge\nfunction focus(c, x, y, w, h, p) {\n  if (p <= 0) return;\n  c.save();\n  c.fillStyle = P.active;\n  c.fillRect(x - w / 2, y + h / 2 + 12, w * expo(clamp(p)), 8);\n  c.restore();\n}\n// tag(c, text, x, y, o): small regular label centred on x, y; o.to=[x,y] draws a hairline leader; o.col, o.a, o.sc\nfunction tag(c, text, x, y, o = {}) {\n  const a = o.a ?? 1, sc = o.sc ?? 1;\n  if (a <= 0 || sc <= 0) return;\n  c.save();\n  c.globalAlpha *= a;\n  c.font = FM(T_SMALL, 400);\n  const tw = c.measureText(text).width;\n  if (o.to) {\n    const lx = o.to[0] < x ? x - tw / 2 - 12 : x + tw / 2 + 12;\n    c.strokeStyle = o.lead || P.main;\n    c.lineWidth = 2;\n    c.lineCap = 'butt';\n    c.beginPath(); c.moveTo(lx, y); c.lineTo(o.to[0], o.to[1]); c.stroke();\n  }\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = o.col || P.main;\n  c.textAlign = 'left'; c.textBaseline = 'middle';\n  c.fillText(text, -tw / 2, 1);\n  c.restore();\n}\n// flow(c, x0, y0, x1, y1, p, o): a square-ended rule drawing on with a flat arrowhead; o.col, o.lw, o.head=true, o.packet (a square riding the front)\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  p = clamp(p);\n  if (p <= 0) return;\n  const col = o.col || P.main, lw = o.lw || 4;\n  const x = lerp(x0, x1, p), y = lerp(y0, y1, p);\n  const ang = Math.atan2(y1 - y0, x1 - x0);\n  c.save();\n  c.strokeStyle = col; c.fillStyle = col;\n  c.lineWidth = lw; c.lineCap = 'butt';\n  const hl = (o.head ?? true) ? lw * 3.2 : 0;\n  c.beginPath(); c.moveTo(x0, y0);\n  c.lineTo(x - Math.cos(ang) * hl * .8, y - Math.sin(ang) * hl * .8); c.stroke();\n  if (hl) {\n    c.translate(x, y); c.rotate(ang);\n    c.beginPath(); c.moveTo(0, 0); c.lineTo(-hl, -hl * .6); c.lineTo(-hl, hl * .6); c.closePath(); c.fill();\n    c.rotate(-ang); c.translate(-x, -y);\n  }\n  if (o.packet) {\n    const ps = o.packetSize || 18;\n    c.fillStyle = o.packetCol || col;\n    c.fillRect(x - Math.cos(ang) * (hl + ps) - ps / 2, y - Math.sin(ang) * (hl + ps) - ps / 2, ps, ps);\n  }\n  c.restore();\n}\n\n// ---------- recurring things ----------\n// Depicts: the modular grid. gridFlash(c, a, o): hairline columns and rows at opacity a; o.cols=12, o.rows=9\nfunction gridFlash(c, a, o = {}) {\n  if (a <= 0) return;\n  const cols = o.cols ?? 12, rows = o.rows ?? 9;\n  c.save();\n  c.globalAlpha *= a;\n  c.strokeStyle = o.col || P.grid;\n  c.lineWidth = 1;\n  c.beginPath();\n  for (let i = 0; i <= cols; i++) { const x = GX0 + i * (1440 / cols) + .5; c.moveTo(x, GY0); c.lineTo(x, 855); }\n  for (let j = 0; j <= rows; j++) { const y = GY0 + j * (810 / rows) + .5; c.moveTo(GX0, y); c.lineTo(1520, y); }\n  c.stroke();\n  c.restore();\n}\n\n// Depicts: a node or circle. node(c, x, y, sc, o): o.r=40, o.col, o.from + o.k (new colour grows from the centre), o.in (scales on), o.label (small type below, flush left)\nfunction node(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const r = (o.r ?? 40) * sc * expo(clamp(inn));\n  const col = o.col || P.main, k = o.k ?? 1;\n  c.save();\n  c.fillStyle = o.from && k < 1 ? o.from : col;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  if (o.from && k > 0 && k < 1) {\n    c.fillStyle = col;\n    c.beginPath(); c.arc(x, y, r * expo(k), 0, Math.PI * 2); c.fill();\n  }\n  if (o.label) {\n    c.globalAlpha *= clamp(inn);\n    c.fillStyle = o.labelCol || P.main; c.font = FM(T_SMALL, 400);\n    c.textAlign = 'left'; c.textBaseline = 'top';\n    c.fillText(o.label, x - (o.r ?? 40) * sc, y + (o.r ?? 40) * sc + 12);\n  }\n  c.restore();\n}\n\n// Depicts: a data bar. bar(c, x, y, sc, o): centred; o.w=240, o.h=40, o.col, o.dir 'right'|'up' (draws on from the left or the bottom with o.in), o.from + o.k (colour wipe)\nfunction bar(c, x, y, sc = 1, o = {}) {\n  const inn = expo(clamp(o.in ?? 1));\n  if (inn <= 0) return;\n  const w = (o.w ?? 240) * sc, h = (o.h ?? 40) * sc;\n  const x0 = x - w / 2, y0 = y - h / 2, up = o.dir === 'up';\n  const fillPart = (col, f) => {\n    c.fillStyle = col;\n    if (up) c.fillRect(x0, y0 + h * (1 - f), w, h * f);\n    else c.fillRect(x0, y0, w * f, h);\n  };\n  c.save();\n  const k = o.k ?? 1;\n  fillPart(o.from && k < 1 ? o.from : (o.col || P.main), inn);\n  if (o.from && k > 0 && k < 1) fillPart(o.col || P.main, inn * expo(k));\n  c.restore();\n}\n\n// Depicts: a memory or array cell. cell(c, x, y, sc, o): o.size=40, o.col, o.from + o.k (wipe from the left), o.num (small number inside), o.in\nfunction cell(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const sz = (o.size ?? 40) * sc * (.6 + .4 * expo(clamp(inn)));\n  const col = o.col || P.main, k = o.k ?? 1;\n  c.save();\n  c.globalAlpha *= clamp(inn * 1.5);\n  c.fillStyle = o.from && k < 1 ? o.from : col;\n  c.fillRect(x - sz / 2, y - sz / 2, sz, sz);\n  if (o.from && k > 0 && k < 1) { c.fillStyle = col; c.fillRect(x - sz / 2, y - sz / 2, sz * expo(k), sz); }\n  if (o.num !== undefined) {\n    const shown = o.from && k < .5 ? o.from : col;\n    c.fillStyle = shown === P.grid ? P.main : P.ind;\n    c.font = FM(Math.max(10, Math.round(sz * .42)), 400);\n    c.textAlign = 'center'; c.textBaseline = 'middle';\n    c.fillText(String(o.num), x, y + 1);\n  }\n  c.restore();\n}\n\n// Depicts: a thread lane / timeline. lane(c, x, y, sc, o): centred; o.w=600, o.h=36, o.track colour, o.segs=[{a,b,col}] (a, b fractions of the width), o.in (reveals left to right)\nfunction lane(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const w = (o.w ?? 600) * sc, h = (o.h ?? 36) * sc, x0 = x - w / 2;\n  c.save();\n  c.fillStyle = o.track || P.grid;\n  c.fillRect(x0, y - 1, w * expo(inn), 2);\n  for (const sg of (o.segs || [])) {\n    const b = Math.min(sg.b, inn);\n    if (b <= sg.a) continue;\n    c.fillStyle = sg.col || P.main;\n    c.fillRect(x0 + w * sg.a, y - h / 2, w * (b - sg.a), h);\n  }\n  c.restore();\n}\n\n// Depicts: a NAND gate drawn as rules and a half-circle. nandGate(c, x, y, sc, o): o.col, o.lw=6, o.in (lines draw on)\nfunction nandGate(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1);\n  if (p <= 0) return;\n  const s = 120 * sc, col = o.col || P.main;\n  const drawOn = (len, path) => {\n    c.setLineDash([len * p, len + 1]);\n    c.beginPath(); path(); c.stroke();\n  };\n  c.save();\n  c.strokeStyle = col; c.lineWidth = (o.lw ?? 6) * sc; c.lineCap = 'butt';\n  const L = x - s * .6, R = x + s * .1, T = y - s * .5, B = y + s * .5;\n  drawOn(s * .7 * 2 + s + Math.PI * s * .5, () => {\n    c.moveTo(R, T); c.lineTo(L, T); c.lineTo(L, B); c.lineTo(R, B);\n    c.arc(R, y, s * .5, Math.PI / 2, -Math.PI / 2, true);\n  });\n  const br = s * .08;\n  drawOn(Math.PI * 2 * br, () => { c.arc(R + s * .5 + br, y, br, Math.PI, Math.PI * 3); });\n  drawOn(s * .4, () => { c.moveTo(L - s * .4, y - s * .25); c.lineTo(L, y - s * .25); });\n  drawOn(s * .4, () => { c.moveTo(L - s * .4, y + s * .25); c.lineTo(L, y + s * .25); });\n  drawOn(s * .4, () => { c.moveTo(R + s * .5 + br * 2, y); c.lineTo(R + s * .9 + br * 2, y); });\n  c.setLineDash([]);\n  c.restore();\n}\n\n// Depicts: huge display type. bigType(c, text, x, y, o): flush left, x the left edge, y the baseline; o.col (P.active for numbers), o.in (slides in along the baseline from o.slide px), o.align\nfunction bigType(c, text, x, y, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  c.save();\n  c.globalAlpha *= clamp(inn * 1.5);\n  c.font = FD(T_BIG, 800);\n  c.fillStyle = o.col || P.main;\n  c.textAlign = o.align || 'left'; c.textBaseline = 'alphabetic';\n  c.fillText(text, x - (o.slide ?? 80) * (1 - expo(inn)), y);\n  c.restore();\n}\n\n// Depicts: small text. smallType(c, text, x, y, o): flush left, x the left edge, y the baseline; o.col, o.in (slides 30 px), o.align\nfunction smallType(c, text, x, y, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  c.save();\n  c.globalAlpha *= clamp(inn * 1.5);\n  c.font = FM(T_SMALL, 400);\n  c.fillStyle = o.col || P.main;\n  c.textAlign = o.align || 'left'; c.textBaseline = 'alphabetic';\n  c.fillText(text, x - (o.slide ?? 30) * (1 - expo(inn)), y);\n  c.restore();\n}\n\n// Depicts: a fixed-weight rule (axis, connector, severing cut). rule(c, x0, y0, x1, y1, p, o): o.heavy (8 px) or a hairline (2 px), o.col; draws on from x0, y0\nfunction rule(c, x0, y0, x1, y1, p, o = {}) {\n  p = expo(clamp(p));\n  if (p <= 0) return;\n  c.save();\n  c.strokeStyle = o.col || P.main;\n  c.lineWidth = o.lw ?? (o.heavy ? 8 : 2);\n  c.lineCap = 'butt';\n  c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); c.stroke();\n  c.restore();\n}\n\n// Depicts: a strike-through for a rejected item. strike(c, x, y, w, p, o): a heavy red bar across, centred on x, y, drawing from the left; o.col, o.rot\nfunction strike(c, x, y, w, p, o = {}) {\n  p = expo(clamp(p));\n  if (p <= 0) return;\n  c.save();\n  c.translate(x, y); c.rotate(o.rot ?? 0);\n  c.fillStyle = o.col || P.active;\n  c.fillRect(-w / 2, -4, w * p, 8);\n  c.restore();\n}",
+        "scenes": {
+          "majority-elects-a-leader": "// Scene 01: Majority Elects a Leader\n\nconst LEADER_POS = [800, 450];\nconst FOLLOWERS = [\n  [440, 225],   // A\n  [320, 450],   // C\n  [440, 675],   // B\n  [1160, 225]   // D: the one cut off\n];\nconst CUT_IDX = 3;\nconst CUT_X = 1040;\nconst NODE_R = 40;\n\nconst T_NODES = 0.0;\nconst T_VOTE = 2.0;\nconst T_LEADER_WORD = 2.5;\nconst T_CUT = 4.5;\nconst T_QUORUM = 6.0;\n\n// the point r px from `from` along the line towards `to`\nfunction edgePoint(from, to, r) {\n  const dx = to[0] - from[0], dy = to[1] - from[1];\n  const L = Math.hypot(dx, dy);\n  return [from[0] + dx / L * r, from[1] + dy / L * r];\n}\n\nfunction draw(c, s, d) {\n  // Grid flashes whenever something snaps into place\n  gridFlash(c, Math.max(\n    gridPulse(s, T_NODES),\n    gridPulse(s, T_VOTE),\n    gridPulse(s, T_CUT),\n    gridPulse(s, T_QUORUM)\n  ));\n\n  // Vote rules: from each follower toward the leader\n  FOLLOWERS.forEach((f, i) => {\n    const t0 = T_VOTE + i * 0.08;\n    const ap = appear(s, t0, 0.45);\n    if (ap.p <= 0) return;\n    const a = edgePoint(f, LEADER_POS, NODE_R + 8);\n    const b = edgePoint(LEADER_POS, f, NODE_R + 10);\n    if (i === CUT_IDX && s >= T_CUT) {\n      // severed: the black link gives way to grey\n      flow(c, a[0], a[1], b[0], b[1], 1, { col: P.grid, lw: 4 });\n      const v = vanish(s, T_CUT + 0.1, 0.35);\n      if (v.a > 0) {\n        c.save();\n        c.globalAlpha *= v.a;\n        flow(c, a[0], a[1], b[0], b[1], 1, { col: P.main, lw: 4 });\n        c.restore();\n      }\n    } else {\n      flow(c, a[0], a[1], b[0], b[1], ap.p, { col: P.main, lw: 4 });\n    }\n  });\n\n  // Heavy rule cutting the far node off\n  if (s >= T_CUT) {\n    rule(c, CUT_X, rowY(1), CUT_X, rowY(5), appear(s, T_CUT, 0.4).p, { heavy: true, col: P.main });\n  }\n\n  // Followers\n  FOLLOWERS.forEach((f, i) => {\n    const t0 = T_NODES + i * 0.1;\n    const o = { r: NODE_R, in: appear(s, t0).p, col: P.main };\n    if (i === CUT_IDX && s >= T_CUT) {\n      o.from = P.main; o.col = P.grid; o.k = appear(s, T_CUT + 0.2, 0.4).p;\n    }\n    node(c, f[0], f[1], 1, o);\n  });\n\n  // Leader: black, then filled red as the votes arrive\n  node(c, LEADER_POS[0], LEADER_POS[1], 1, {\n    r: NODE_R,\n    in: appear(s, T_NODES + 0.4).p,\n    from: P.main,\n    col: s >= T_VOTE ? P.active : P.main,\n    k: s >= T_VOTE ? appear(s, T_VOTE + 0.4, 0.4).p : 1\n  });\n\n  // LEADER label, flush left under the leader\n  if (s >= T_LEADER_WORD) {\n    smallType(c, 'LEADER', LEADER_POS[0] - NODE_R, LEADER_POS[1] + NODE_R + 40, {\n      in: appear(s, T_LEADER_WORD).p\n    });\n  }\n\n  // 3 OF 5: big red number slides in along its baseline\n  if (s >= T_QUORUM) {\n    bigType(c, '3 OF 5', colX(7), rowY(8), { col: P.active, in: appear(s, T_QUORUM).p, slide: 120 });\n    c.save();\n    c.font = FD(T_BIG, 800);\n    const w = c.measureText('3 OF 5').width;\n    c.restore();\n    focus(c, colX(7) + w / 2, rowY(8) - 8, w, 0, appear(s, T_QUORUM + 0.35).p);\n  }\n}",
+          "block-or-await": "// Scene 02 — Block or Await\n// Left half: SYNC timeline (task, long blue wait, task) = 9 units.\n// Right half: ASYNC timeline (red tasks fill the gaps while blue waits overlap) = 4 units.\n// Both lanes share one scale: 600 px for 9 units, so the difference reads as bar length.\n\nconst SPLIT_X = 800;\nconst LANE_W = 600;\nconst UNITS = 9;\nconst SYNC_X0 = colX(0);          // left lane's left edge\nconst ASYNC_X0 = colX(7);         // right lane's left edge\nconst LABEL_Y = rowY(2);          // baseline of SYNC / ASYNC\nconst LANE_Y = rowY(3);           // the main thread lane\nconst WAIT_Y1 = rowY(3) + 60;     // overlapping wait rows (async)\nconst WAIT_Y2 = rowY(3) + 120;\nconst TOTAL_Y = rowY(7);          // baseline of the big totals\n\nconst T_RULE = 0.0, RULE_DUR = 0.6;\nconst T_LABELS = 0.5;\nconst T_SYNC = 1.5, SYNC_DUR = 1.6;\nconst T_ASYNC = 3.5, ASYNC_DUR = 1.6;\nconst T_TOTALS = 5.5;\n\nfunction u(n) { return n / UNITS; }\n\nfunction draw(c, s, d) {\n  // grid flashes as things snap into place\n  const g = Math.max(\n    gridPulse(s, T_LABELS),\n    gridPulse(s, T_SYNC + SYNC_DUR),\n    gridPulse(s, T_ASYNC + ASYNC_DUR),\n    gridPulse(s, T_TOTALS)\n  );\n  gridFlash(c, g);\n\n  // 0.0 s: split rule draws down the centre\n  rule(c, SPLIT_X, rowY(0), SPLIT_X, rowY(9), appear(s, T_RULE, RULE_DUR).p);\n\n  // 0.5 s: lane labels slide in along their baseline\n  const lab = appear(s, T_LABELS);\n  smallType(c, 'SYNC', SYNC_X0, LABEL_Y, { in: lab.p });\n  smallType(c, 'ASYNC', ASYNC_X0, LABEL_Y, { in: lab.p });\n\n  // 1.5 s: SYNC lane — task, long blue wait, task (9 units)\n  const syncIn = appear(s, T_SYNC, SYNC_DUR).p;\n  lane(c, SYNC_X0 + LANE_W / 2, LANE_Y, 1, {\n    w: LANE_W, h: 36, track: P.grid, in: syncIn,\n    segs: [\n      { a: 0, b: u(1), col: P.main },\n      { a: u(1), b: u(8), col: P.rest },\n      { a: u(8), b: u(9), col: P.main }\n    ]\n  });\n\n  // 3.5 s: ASYNC — baseline track, then red tasks in the gaps while waits overlap\n  lane(c, ASYNC_X0 + LANE_W / 2, LANE_Y, 1, {\n    w: LANE_W, h: 36, track: P.grid, in: appear(s, T_ASYNC).p\n  });\n  const asyncIn = u(4) * appear(s, T_ASYNC, ASYNC_DUR).p;\n  if (asyncIn > 0) {\n    lane(c, ASYNC_X0 + LANE_W / 2, LANE_Y, 1, {\n      w: LANE_W, h: 36, track: P.grid, in: asyncIn,\n      segs: [\n        { a: 0, b: u(1), col: P.active },\n        { a: u(1), b: u(1.5), col: P.active },\n        { a: u(3), b: u(3.5), col: P.active },\n        { a: u(3.5), b: u(4), col: P.active }\n      ]\n    });\n    lane(c, ASYNC_X0 + LANE_W / 2, WAIT_Y1, 1, {\n      w: LANE_W, h: 30, track: P.bg, in: asyncIn,\n      segs: [{ a: u(1), b: u(3), col: P.rest }]\n    });\n    lane(c, ASYNC_X0 + LANE_W / 2, WAIT_Y2, 1, {\n      w: LANE_W, h: 30, track: P.bg, in: asyncIn,\n      segs: [{ a: u(1.5), b: u(3.5), col: P.rest }]\n    });\n  }\n\n  // 5.5 s: totals snap in — big red 9 vs 4\n  const tot = appear(s, T_TOTALS);\n  bigType(c, '9', SYNC_X0, TOTAL_Y, { col: P.active, in: tot.p, slide: 60 });\n  bigType(c, '4', ASYNC_X0, TOTAL_Y, { col: P.active, in: tot.p, slide: 60 });\n}",
+          "merge-sort-level-by-level": "// Merge sort, level by level: eight bars split down three rows, then merge back up.\n\nconst VALS = [5, 2, 8, 3, 7, 1, 6, 4];\nconst BAR_W = 46, BAR_UNIT = 13, SLOT = 76, GROUP_GAP = 20, ROW_X0 = 80;\nconst LEVEL_GAP = 180;\nconst SPLIT_T = [0, 2.0, 2.8, 3.6];                       // when each row arrives\nconst MERGE_T = [[6.15, 7.0], [5.3, 6.15], [4.5, 5.3]];  // merge into level 0, 1, 2\nconst LAND_T = 7.0;\nconst TYPE_X = colX(7), TYPE_Y = rowY(5);\n\n// x centre of slot j on level L (groups of 8 >> L, separated by a gap)\nfunction slotX(L, j) {\n  const n = 8 >> L;\n  return ROW_X0 + j * SLOT + Math.floor(j / n) * GROUP_GAP + BAR_W / 2;\n}\n// baseline of level L\nfunction levelY(L) { return rowY(2) + L * LEVEL_GAP; }\n\n// the values of level L once its groups are merged (each group sorted)\nfunction sortedRuns(L) {\n  const n = 8 >> L, out = [];\n  for (let g = 0; g < 8; g += n) out.push(...VALS.slice(g, g + n).sort((a, b) => a - b));\n  return out;\n}\n\n// the merge into level L: each output placement, which source slot it takes, the other run's head\nfunction mergePlan(L) {\n  if (L < 0 || L > 2) return null;\n  const src = sortedRuns(L + 1), n = 8 >> L, h = n / 2;\n  const [t0, t1] = MERGE_T[L], dt = (t1 - t0) / n, steps = [];\n  for (let g = 0; g < 8; g += n) {\n    let i = g, j = g + h;\n    const ie = g + h, je = g + n;\n    for (let mi = 0; mi < n; mi++) {\n      let pick, opp;\n      if (j >= je || (i < ie && src[i] <= src[j])) { pick = i; opp = j < je ? j : -1; i++; }\n      else { pick = j; opp = i < ie ? i : -1; j++; }\n      steps.push({ out: g + mi, src: pick, opp, v: src[pick], ta: t0 + mi * dt, tb: t0 + (mi + 1) * dt });\n    }\n  }\n  return { t0, t1, steps };\n}\n\n// Draws: a value bar standing on a baseline\nfunction valueBar(c, x, y, sc = 1, o = {}) {\n  const v = o.v ?? 5;\n  const h = v * BAR_UNIT * sc;\n  const { v: _v, ...rest } = o;\n  bar(c, x, y - h / 2, 1, Object.assign({ w: BAR_W * sc, h, dir: 'up' }, rest));\n}\n\nfunction draw(c, s, d) {\n  // grid flashes when things snap into place\n  const gA = Math.max(gridPulse(s, 0), gridPulse(s, SPLIT_T[1] + .3), gridPulse(s, SPLIT_T[2] + .3),\n    gridPulse(s, SPLIT_T[3] + .3), gridPulse(s, LAND_T));\n  gridFlash(c, gA);\n\n  const movers = [];\n\n  // how the merge into level L-1 treats a resting bar at slot q of level L\n  const consumeState = (pn, q) => {\n    if (!pn || s < pn.t0) return 'rest';\n    for (const st of pn.steps) if (st.src === q && s >= st.ta) return 'gone';\n    for (const st of pn.steps) if (st.opp === q && s >= st.ta && s < st.tb) return 'opp';\n    return 'rest';\n  };\n\n  for (let L = 0; L <= 3; L++) {\n    const pl = mergePlan(L), pn = mergePlan(L - 1);\n\n    // the split row: original order, arriving from the row above\n    if (L === 3 || s < pl.t0 + .2) {\n      const rowA = L === 3 ? 1 : vanish(s, pl.t0, .2).a;\n      if (L === 0 || s >= SPLIT_T[L]) {\n        c.save();\n        c.globalAlpha *= rowA;\n        const p = L === 0 ? 1 : appear(s, SPLIT_T[L], .6).p;\n        for (let j = 0; j < 8; j++) {\n          const x = L === 0 ? slotX(0, j) : lerp(slotX(L - 1, j), slotX(L, j), p);\n          const base = L === 0 ? levelY(0) : lerp(levelY(L - 1), levelY(L), p);\n          const inn = L === 0 ? appear(s, j * .04).p : 1;\n          if (L < 3) {\n            const t = SPLIT_T[L + 1];\n            valueBar(c, x, base, 1, { v: VALS[j], in: inn, col: P.grid, from: P.main, k: appear(s, t, .3).p });\n          } else {\n            const st = consumeState(pn, j);\n            const col = st === 'gone' ? P.grid : st === 'opp' ? P.rest : P.main;\n            valueBar(c, x, base, 1, { v: VALS[j], in: inn, col });\n          }\n        }\n        c.restore();\n      }\n    }\n\n    // the merged row: bars rising one at a time from the row below\n    if (pl && s >= pl.t0) {\n      for (const st of pl.steps) {\n        if (s < st.ta) continue;\n        if (s < st.tb) {\n          const p = appear(s, st.ta, st.tb - st.ta).p;\n          movers.push({\n            x: lerp(slotX(L + 1, st.src), slotX(L, st.out), p),\n            base: lerp(levelY(L + 1), levelY(L), p), v: st.v\n          });\n        } else {\n          const cs = consumeState(pn, st.out);\n          const col = cs === 'gone' ? P.grid : cs === 'opp' ? P.rest : P.main;\n          valueBar(c, slotX(L, st.out), levelY(L), 1, { v: st.v, col });\n        }\n      }\n    }\n  }\n\n  // the bar being placed flashes red, drawn on top\n  for (const m of movers) valueBar(c, m.x, m.base, 1, { v: m.v, col: P.active });\n\n  // the sorted row lands: a red rule under it\n  if (s >= LAND_T) {\n    const x0 = slotX(0, 0) - BAR_W / 2, x1 = slotX(0, 7) + BAR_W / 2;\n    focus(c, (x0 + x1) / 2, levelY(0), x1 - x0, 0, appear(s, LAND_T).p);\n  }\n\n  // type\n  if (s >= .5) {\n    const v = vanish(s, 4.5);\n    if (v.a > 0) {\n      c.save();\n      c.globalAlpha *= v.a;\n      bigType(c, 'SPLIT', TYPE_X, TYPE_Y, { in: appear(s, .5).p });\n      c.restore();\n    }\n  }\n  if (s >= 4.5) bigType(c, 'MERGE', TYPE_X, TYPE_Y, { in: appear(s, 4.5).p });\n}",
+          "nanoseconds-to-milliseconds": "// Layout and timing\nconst AXIS_X = colX(2);          // x of 0.1 ns, the left end of every bar\nconst DECADE = 180;              // px per power of ten\nconst ROW0 = rowY(3);            // first bar centre\nconst ROW_STEP = ROW;            // one grid row per bar\nconst BAR_H = 40;\nconst TYPE_X = colX(0), TYPE_Y = rowY(2);\nconst PAN_AT = 5.5, PAN_END = 6.4;\n\n// log position of a value in ns, measured from AXIS_X\nfunction logLen(v) { return (Math.log10(v) + 1) * DECADE; }\n\n// Draws: a log-scale axis of decade hairlines with a baseline\nfunction logAxis(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const decades = o.decades ?? 8, step = (o.step ?? 180) * sc, h = (o.h ?? 540) * sc;\n  const top = y - h / 2, bot = y + h / 2;\n  for (let i = 0; i <= decades; i++) {\n    const p = seg(inn, i * .06, i * .06 + .5);\n    rule(c, x + i * step, bot, x + i * step, top, p, { col: P.grid });\n  }\n  rule(c, x, bot, x + decades * step, bot, seg(inn, 0, .8), { col: P.grid });\n}\n\n// Draws: one latency bar with its name on the left and its value at its end\nfunction latencyBar(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const len = (o.len ?? 300) * sc, h = (o.h ?? 40) * sc;\n  const x0 = x - len / 2;\n  bar(c, x, y, 1, { w: len, h, col: o.col || P.main, dir: 'right', in: inn });\n  if (o.name) smallType(c, o.name, o.nameX ?? colX(0), y + 8, { in: seg(inn, 0, .5) });\n  if (o.value) smallType(c, o.value, x0 + len * expo(inn) + 16, y + 8, { in: seg(inn, .6, 1) });\n}\n\nconst BARS = [\n  { name: 'Register', v: 1,        value: '1',          t: 1.0,  dur: .4 },\n  { name: 'L1 cache', v: 4,        value: '4',          t: 1.15, dur: .4 },\n  { name: 'L2 cache', v: 12,       value: '12',         t: 1.3,  dur: .4 },\n  { name: 'RAM',      v: 100,      value: '100',        t: 3.5,  dur: .6 },\n  { name: 'SSD',      v: 100000,   value: '100 000',    t: 3.7,  dur: .9 },\n  { name: 'Disk',     v: 10000000, value: '10 000 000', t: 5.5,  dur: .9 }\n];\n\nfunction draw(c, s, d) {\n  // grid flashes when things snap into place\n  gridFlash(c, Math.max(gridPulse(s, 1.0), gridPulse(s, 3.5), gridPulse(s, 5.5)));\n\n  // the chart, filmed by a camera that pans straight right for the disk\n  c.save();\n  camera(c, s, [[0, 800, 450, 1], [PAN_AT, 800, 450, 1], [PAN_END, 1250, 450, 1]]);\n  const axisMid = ROW0 + ROW_STEP * 2.5;\n  logAxis(c, AXIS_X, axisMid, 1, { in: appear(s, 0, 1).p, decades: 8, step: DECADE, h: ROW_STEP * 6 });\n  BARS.forEach((b, i) => {\n    const len = logLen(b.v);\n    latencyBar(c, AXIS_X + len / 2, ROW0 + i * ROW_STEP, 1, {\n      len, h: BAR_H, name: b.name, value: b.value, nameX: colX(0),\n      in: appear(s, b.t, b.dur).p\n    });\n  });\n  c.restore();\n\n  // big red numbers, fixed on the sheet\n  const out1 = vanish(s, 3.5, .3);\n  if (out1.sc > 0) {\n    c.save();\n    c.globalAlpha *= out1.a;\n    bigType(c, '1 NS', TYPE_X, TYPE_Y, { col: P.active, in: appear(s, 1.0, .4).p });\n    c.restore();\n  }\n  bigType(c, '100 NS', TYPE_X, TYPE_Y, { col: P.active, in: appear(s, 3.5, .4).p });\n}",
+          "read-search-edit": "// Scene 05 — Read. Search. Edit.\n// Three big words stack flush left on grid baselines; a red loop rule returns EDIT to READ;\n// small file paths fill the right columns while the grid fades.\n\nconst WORD_X = colX(1);                 // flush-left edge of the big words\nconst BASE_READ = rowY(3);              // baseline 1\nconst BASE_SEARCH = rowY(5);            // baseline 2\nconst BASE_EDIT = rowY(7);              // baseline 3\nconst T_READ = 0.0, T_SEARCH = 1.5, T_EDIT = 2.0;\nconst T_LOOP = 3.5, LOOP_DUR = 1.0;\nconst T_PATHS = 5.0, PATH_STAGGER = 0.12;\nconst LOOP_X = colX(8);                 // vertical leg of the loop rule\nconst MID = 54;                         // from baseline up to the cap middle\nconst PATH_X = colX(9);\nconst PATHS = [\n  'src/auth/session.ts',\n  'src/api/routes.ts',\n  'lib/db/query.ts',\n  'test/session.test.ts'\n];\nconst PATH_ROWS = [rowY(3), rowY(4), rowY(5), rowY(6)];\n\nfunction draw(c, s, d) {\n  // Grid flashes as each thing snaps into place, then fades for good after the paths land\n  const g = Math.max(\n    gridPulse(s, T_READ),\n    gridPulse(s, T_SEARCH),\n    gridPulse(s, T_EDIT),\n    gridPulse(s, T_PATHS)\n  );\n  gridFlash(c, g);\n\n  // The three words, sliding in along their baselines\n  bigType(c, 'READ.', WORD_X, BASE_READ, { in: appear(s, T_READ).p, slide: 120 });\n  bigType(c, 'SEARCH.', WORD_X, BASE_SEARCH, { in: appear(s, T_SEARCH).p, slide: 120 });\n  bigType(c, 'EDIT.', WORD_X, BASE_EDIT, { in: appear(s, T_EDIT).p, slide: 120 });\n\n  // Red loop rule: from EDIT out to the right, up the column line, back into READ\n  if (s >= T_LOOP) {\n    c.save();\n    c.font = FD(T_BIG, 800);\n    const readEnd = WORD_X + c.measureText('READ.').width + 24;\n    const editEnd = WORD_X + c.measureText('EDIT.').width + 24;\n    c.restore();\n    const yE = BASE_EDIT - MID, yR = BASE_READ - MID;\n    const L1 = LOOP_X - editEnd, L2 = yE - yR, L3 = LOOP_X - readEnd;\n    const total = L1 + L2 + L3;\n    const run = eout(seg(s, T_LOOP, T_LOOP + LOOP_DUR)) * total;\n    const p1 = clamp(run / L1);\n    const p2 = clamp((run - L1) / L2);\n    const p3 = clamp((run - L1 - L2) / L3);\n    const lw = 8;\n    // extend the first two legs by half the line width so the corners close square\n    flow(c, editEnd, yE, LOOP_X + lw / 2, yE, p1, { col: P.active, lw, head: false });\n    if (p2 > 0) flow(c, LOOP_X, yE, LOOP_X, yR - lw / 2, p2, { col: P.active, lw, head: false });\n    if (p3 > 0) flow(c, LOOP_X, yR, readEnd, yR, p3, { col: P.active, lw, head: p3 > .05 });\n  }\n\n  // Small file paths fill the right columns\n  PATHS.forEach((path, i) => {\n    const a = appear(s, T_PATHS + i * PATH_STAGGER);\n    smallType(c, path, PATH_X, PATH_ROWS[i], { in: a.p });\n  });\n}",
+          "fragmented-free-space": "// ---------- layout and timing ----------\nconst PLAN_X = 368, PLAN_Y = 423;          // centre of the 16 × 16 memory plan (left edge on colX(0), top on rowY(1))\nconst HOVER_X = 332, HOVER_Y = 405;        // red block over row 7, columns 4–9: no hole fits it\nconst SEAT_X = 548, SEAT_Y = 693;          // red block seated on cells 250–255, the end of the free run\nconst TYPE_X = colX(6), TYPE_Y = rowY(7);  // big word, flush left on the column line\n\nconst T_IN = 0.0, T_ALLOC = 1.5, T_FREE = 2.6, T_REQ = 3.5, T_COMPACT = 5.0, T_SNAP = 5.6;\n\n// Draws: a 16 × 16 memory plan of cells (empty grey, allocated black, freed blue) that can compact left\nfunction memoryPlan(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1), alloc = clamp(o.alloc ?? 1), free = clamp(o.free ?? 1), comp = clamp(o.compact ?? 0);\n  if (inn <= 0) return;\n  const N = 16, pitch = 36 * sc, SZ = 32;\n  const x0 = x - N * pitch / 2, y0 = y - N * pitch / 2;\n  // scattered holes, never more than two in a run, so no 6-cell gap exists\n  const isHole = [];\n  let run = 0, holes = 0;\n  for (let i = 0; i < N * N; i++) {\n    const h = hash(i, 11) < .17 && run < 2;\n    isHole.push(h);\n    if (h) { run++; holes++; } else run = 0;\n  }\n  const pos = idx => [x0 + (idx % N) * pitch + pitch / 2, y0 + Math.floor(idx / N) * pitch + pitch / 2];\n  let before = 0;\n  for (let i = 0; i < N * N; i++) {\n    const row = Math.floor(i / N);\n    const ci = clamp(inn * 2 - row / N);\n    const target = isHole[i] ? N * N - holes + before : i - before;\n    if (isHole[i]) before++;\n    const [ax, ay] = pos(i), [bx, by] = pos(target);\n    const cx = lerp(ax, bx, comp), cy = lerp(ay, by, comp);\n    const aK = clamp((alloc - i / (N * N) * .6) / .4);\n    const fK = isHole[i] ? clamp((free - hash(i, 5) * .6) / .4) : 0;\n    let co;\n    if (aK < 1) co = { from: P.grid, col: P.main, k: aK };\n    else if (fK > 0) co = { from: P.main, col: P.rest, k: fK };\n    else co = { col: P.main };\n    cell(c, cx, cy, sc, { size: SZ, in: ci, ...co });\n  }\n}\n\n// Draws: a red allocation request, six contiguous cells long\nfunction requestBlock(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  for (let k = 0; k < 6; k++) {\n    cell(c, x + (k - 2.5) * 36 * sc, y, sc, { size: 32, col: o.col || P.active, in: inn });\n  }\n}\n\nfunction draw(c, s, d) {\n  // grid hairlines flash whenever something snaps into place\n  const g = Math.max(gridPulse(s, T_IN), gridPulse(s, T_REQ + .4), gridPulse(s, T_COMPACT + .5), gridPulse(s, T_SNAP + .4));\n  gridFlash(c, g);\n\n  // the memory plan: appear, allocate, free, compact\n  memoryPlan(c, PLAN_X, PLAN_Y, 1, {\n    in: appear(s, T_IN, .9).p,\n    alloc: appear(s, T_ALLOC, 1.0).p,\n    free: appear(s, T_FREE, .8).p,\n    compact: appear(s, T_COMPACT, .5).p\n  });\n\n  // the red 6-cell request: slides in along row 7, fails, then snaps into the compacted run\n  const req = appear(s, T_REQ, .4);\n  if (req.sc > 0) {\n    const snap = appear(s, T_SNAP, .4).p;\n    const bx = lerp(lerp(1700, HOVER_X, req.p), SEAT_X, snap);\n    const by = lerp(HOVER_Y, SEAT_Y, snap);\n    requestBlock(c, bx, by, 1, { in: 1 });\n    focus(c, SEAT_X, SEAT_Y, 212, 32, appear(s, T_SNAP + .4, .4).p);\n  }\n\n  // type: NO FIT, then COMPACT on the same baseline\n  const noFitIn = appear(s, T_REQ, .4), noFitOut = vanish(s, T_COMPACT);\n  if (noFitIn.sc > 0 && noFitOut.a > 0) {\n    c.save();\n    c.globalAlpha *= noFitOut.a;\n    bigType(c, 'NO FIT', TYPE_X, TYPE_Y, { in: noFitIn.p });\n    c.restore();\n  }\n  const compIn = appear(s, T_COMPACT + .1, .4);\n  if (compIn.sc > 0) {\n    bigType(c, 'COMPACT', TYPE_X, TYPE_Y, { in: compIn.p });\n  }\n}",
+          "the-token-bucket": "// Layout and timing\nconst BUCKET_X = 320, BUCKET_Y = 540;          // walls at colX(1)..colX(3), rowY(3)..rowY(8)\nconst LANE_Y = rowY(5) + 0;                    // 495: the request lane\nconst GATE_X = 640;                            // where a request meets a token\nconst ENTRY_X = colX(12) - 80;                 // requests enter from the right\nconst TOKEN = 70;\nconst REQ_T0 = 1.5, REQ_STEP = 0.2;\nconst DENY_AT = 3.5;\nconst REFILL_AT = 4.5, REFILL_STEP = 0.12;\n\n// Draws: the bucket as three heavy rules, drawing on from the top of the left wall\nfunction bucketRule(c, x, y, sc = 1, o = {}) {\n  const p = clamp(o.in ?? 1);\n  if (p <= 0) return;\n  const w = 240 * sc, h = 450 * sc;\n  const L = x - w / 2, R = x + w / 2, T = y - h / 2, B = y + h / 2;\n  const col = o.col || P.main;\n  rule(c, L, T, L, B + 4, seg(p, 0, .4), { heavy: true, col });\n  rule(c, L - 4, B, R + 4, B, seg(p, .3, .7), { heavy: true, col });\n  rule(c, R, B + 4, R, T, seg(p, .6, 1), { heavy: true, col });\n}\n\nfunction tokenSlot(j) {\n  const row = Math.floor(j / 2), col = j % 2;\n  return [BUCKET_X - 50 + col * 100, 720 - row * 84];\n}\n\nfunction draw(c, s, d) {\n  // grid flashes as things snap into place\n  gridFlash(c, Math.max(gridPulse(s, 0), gridPulse(s, DENY_AT + .4), gridPulse(s, REFILL_AT)));\n\n  // rate label\n  bigType(c, '10 / SEC', colX(1), rowY(2), { in: appear(s, 0).p, col: P.main });\n\n  // bucket\n  bucketRule(c, BUCKET_X, BUCKET_Y, 1, { in: seg(s, 0, .45) });\n\n  // request lane (hairline, pointing at the bucket)\n  flow(c, ENTRY_X, LANE_Y, GATE_X + 50, LANE_Y, expo(seg(s, REQ_T0, REQ_T0 + .4)), { col: P.grid, lw: 2 });\n\n  // tokens\n  for (let j = 0; j < 10; j++) {\n    const [tx, ty] = tokenSlot(j);\n    const i = 9 - j;                              // request that takes this token (top first)\n    const tr = REQ_T0 + i * REQ_STEP;\n    const tRe = REFILL_AT + j * REFILL_STEP;\n    if (s >= tRe) {\n      const p = expo(seg(s, tRe, tRe + .2));\n      cell(c, tx, ty - 30 * (1 - p), 1, { size: TOKEN, col: P.main, in: p });\n      continue;\n    }\n    if (s < tr + .15) {\n      const tIn = .45 + j * .08;\n      const p = expo(seg(s, tIn, tIn + .25));\n      cell(c, tx, ty - 40 * (1 - p), 1, { size: TOKEN, col: P.main, in: p });\n    } else {\n      const m = expo(seg(s, tr + .15, tr + .35));\n      const a = fade(s, tr + .35, .15);\n      if (a > 0) {\n        c.save(); c.globalAlpha *= a;\n        cell(c, lerp(tx, GATE_X, m), lerp(ty, LANE_Y, m), 1, { size: TOKEN, col: P.main });\n        c.restore();\n      }\n    }\n  }\n\n  // accepted requests: blue squares sliding along the lane, consumed with a token\n  for (let i = 0; i < 10; i++) {\n    const t = REQ_T0 + i * REQ_STEP;\n    if (s < t) continue;\n    const a = fade(s, t + .35, .15);\n    if (a <= 0) continue;\n    const x = lerp(ENTRY_X, GATE_X, expo(seg(s, t, t + .3)));\n    c.save(); c.globalAlpha *= a * clamp(seg(s, t, t + .1) * 1.5 + .3);\n    cell(c, x, LANE_Y, 1, { size: TOKEN, col: P.rest });\n    c.restore();\n  }\n\n  // the denied request: red, stops short, struck through\n  if (s >= DENY_AT) {\n    const x = lerp(ENTRY_X, 760, expo(seg(s, DENY_AT, DENY_AT + .4)));\n    cell(c, x, LANE_Y, 1, { size: TOKEN, col: P.active });\n    strike(c, 760, LANE_Y, 120, seg(s, DENY_AT + .4, DENY_AT + .7), { col: P.main, rot: -Math.PI / 4 });\n    bigType(c, '429', colX(6), rowY(8), { in: appear(s, DENY_AT).p, col: P.active });\n  }\n}",
+          "from-pixel-to-gate": "// Scene 08: From Pixel to Gate. A continuous zoom through scales.\n\nconst EYE_X = 800, EYE_Y = 450;\nconst TYPE_X = colX(1), TYPE_Y = rowY(8);\nconst PIXEL_SIZE = 120;\nconst BIT_ZOOM_AT = 2.0, BIT_IN_AT = 4.5, GATE_AT = 6.0;\nconst HOT_ROW = 1, HOT_COL = 2;           // a bit whose value is 1 (green byte 00100100)\nconst HOT_X = EYE_X + (HOT_COL - 3.5) * 120, HOT_Y = EYE_Y + (HOT_ROW - 1) * 90;\nconst BIT_ZOOM = 3;\n\n// Draws: three bytes of bit squares (the red pixel #E3241B as 24 bits), 1s black and 0s grey\nfunction bitBytes(c, x, y, sc = 1, o = {}) {\n  const BYTES = ['11100011', '00100100', '00011011'];\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const restA = o.restA ?? 1, hot = o.hot, hotK = o.hotK ?? 0, hotA = o.hotA ?? 1;\n  for (let r = 0; r < 3; r++) {\n    for (let k = 0; k < 8; k++) {\n      const isHot = hot && hot[0] === r && hot[1] === k;\n      const a = isHot ? hotA : restA;\n      if (a <= 0) continue;\n      const bx = x + (k - 3.5) * 120 * sc, by = y + (r - 1) * 90 * sc;\n      const cin = clamp(inn * 1.6 - k * 0.06 - r * 0.04);\n      const base = BYTES[r][k] === '1' ? P.main : P.grid;\n      c.save();\n      c.globalAlpha *= a;\n      if (isHot) cell(c, bx, by, sc, { size: 72, in: cin, from: base, col: P.active, k: hotK });\n      else cell(c, bx, by, sc, { size: 72, in: cin, col: base });\n      c.restore();\n    }\n  }\n}\n\nfunction draw(c, s, d) {\n  // grid flashes at each snap into place\n  const ga = Math.max(gridPulse(s, 0), gridPulse(s, 2.6), gridPulse(s, 5.1), gridPulse(s, 6.9));\n  gridFlash(c, ga);\n\n  // ---- 0.0 s: the red pixel alone, zooming open at 2.0 ----\n  const z1 = expo(seg(s, BIT_ZOOM_AT, BIT_ZOOM_AT + 0.6));\n  const pixA = 1 - seg(s, BIT_ZOOM_AT, BIT_ZOOM_AT + 0.4);\n  if (pixA > 0) {\n    c.save();\n    c.globalAlpha *= pixA;\n    cell(c, EYE_X, EYE_Y, 1 + 8 * z1, { size: PIXEL_SIZE, col: P.active, in: appear(s, 0).p });\n    c.restore();\n  }\n  {\n    const v = vanish(s, BIT_ZOOM_AT);\n    if (v.a > 0) {\n      c.save(); c.globalAlpha *= v.a;\n      bigType(c, '1 PIXEL', TYPE_X, TYPE_Y, { in: appear(s, 0).p });\n      c.restore();\n    }\n  }\n\n  // ---- 2.0 s: 24 bits; 4.5 s: zoom into one bit ----\n  const z2 = expo(seg(s, BIT_IN_AT, BIT_IN_AT + 0.6));\n  if (s >= BIT_ZOOM_AT && s < GATE_AT + 0.1) {\n    const Z = lerp(0.125, 1, z1) * lerp(1, BIT_ZOOM, z2);\n    const cx = lerp(EYE_X, HOT_X, z2), cy = lerp(EYE_Y, HOT_Y, z2);\n    c.save();\n    c.translate(EYE_X, EYE_Y); c.scale(Z, Z); c.translate(-cx, -cy);\n    bitBytes(c, EYE_X, EYE_Y, 1, {\n      in: seg(s, BIT_ZOOM_AT + 0.05, BIT_ZOOM_AT + 0.7),\n      hot: [HOT_ROW, HOT_COL],\n      hotK: seg(s, BIT_IN_AT, BIT_IN_AT + 0.4),\n      restA: 1 - seg(s, BIT_IN_AT, BIT_IN_AT + 0.4),\n      hotA: 1 - seg(s, BIT_IN_AT + 0.5, BIT_IN_AT + 0.8)\n    });\n    c.restore();\n  }\n  {\n    const v = vanish(s, BIT_IN_AT);\n    if (s >= BIT_ZOOM_AT && v.a > 0) {\n      c.save(); c.globalAlpha *= v.a;\n      bigType(c, '24 BITS', TYPE_X, TYPE_Y, { in: appear(s, BIT_ZOOM_AT).p });\n      c.restore();\n    }\n  }\n\n  // ---- the bit's value: 1 in big red, zoomed through at 6.0 ----\n  if (s >= BIT_IN_AT + 0.5) {\n    const g1 = ein(seg(s, GATE_AT, GATE_AT + 0.5));\n    const oneA = 1 - seg(s, GATE_AT, GATE_AT + 0.4);\n    if (oneA > 0) {\n      c.save();\n      c.font = FD(T_BIG, 800);\n      const w = c.measureText('1').width;\n      const sc = lerp(1, 6, g1);\n      c.translate(EYE_X, EYE_Y); c.scale(sc, sc); c.translate(-EYE_X, -EYE_Y);\n      c.globalAlpha *= oneA;\n      bigType(c, '1', EYE_X - w / 2, EYE_Y + 54, { col: P.active, in: appear(s, BIT_IN_AT + 0.5).p, slide: 0 });\n      c.restore();\n    }\n  }\n\n  // ---- 6.0 s: the gate schematic ----\n  if (s >= GATE_AT) {\n    const g = expo(seg(s, GATE_AT, GATE_AT + 0.6));\n    const Z = lerp(0.35, 1, g);\n    c.save();\n    c.translate(EYE_X, EYE_Y); c.scale(Z, Z); c.translate(-EYE_X, -EYE_Y);\n    nandGate(c, EYE_X, EYE_Y, 2.5, { col: P.main, in: seg(s, GATE_AT + 0.1, GATE_AT + 0.9) });\n    c.restore();\n  }\n}",
+          "cache-miss-long-way": "// Layout on the grid\nconst DOT_X = colX(2);                         // edge dots column\nconst DOT_YS = [rowY(2), rowY(4), rowY(6)];    // three edge dots\nconst HIT_Y = rowY(4);                         // the edge dot that is hit\nconst ORIGIN_X = colX(11);\nconst DOT_R = 36, ORIGIN_R = 60;\n\n// Timing\nconst T_REQ = 1.5, T_HIT = 1.85;\nconst T_OUT = 2.5, T_TURN = 3.5, T_BACK = 4.5;\nconst T_FILL = 4.5;\n\n// Draws: an edge cache dot, solid, hollow on a miss, or filled in a new colour\nfunction cacheDot(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const r = (o.r ?? 36) * sc * expo(inn);\n  const hole = clamp(o.hole ?? 0), k = clamp(o.k ?? 0);\n  c.save();\n  c.fillStyle = o.col || P.rest;\n  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();\n  if (hole > 0) {\n    c.fillStyle = P.bg;\n    c.beginPath(); c.arc(x, y, r * .72 * expo(hole), 0, Math.PI * 2); c.fill();\n  }\n  if (k > 0) {\n    c.fillStyle = o.fillCol || P.main;\n    c.beginPath(); c.arc(x, y, r * expo(k), 0, Math.PI * 2); c.fill();\n  }\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  // grid flashes as things snap into place\n  gridFlash(c, Math.max(gridPulse(s, 0), gridPulse(s, T_HIT), gridPulse(s, T_FILL)));\n\n  // edge dots, blue, at rest on the left\n  DOT_YS.forEach((y) => {\n    const hit = y === HIT_Y;\n    cacheDot(c, DOT_X, y, 1, {\n      r: DOT_R,\n      col: P.rest,\n      hole: hit ? seg(s, T_HIT, T_HIT + .15) : 0,\n      fillCol: P.main,\n      k: hit ? seg(s, T_FILL, T_FILL + .4) : 0\n    });\n  });\n\n  // the origin, black, far right\n  node(c, ORIGIN_X, HIT_Y, 1, { r: ORIGIN_R, col: P.main });\n\n  // the request arriving at the edge dot\n  if (s >= T_REQ) {\n    flow(c, colX(0), HIT_Y, DOT_X - DOT_R - 8, HIT_Y, expo(seg(s, T_REQ, T_HIT)), { col: P.main, lw: 4, packet: true });\n  }\n\n  // MISS\n  if (s >= T_REQ) {\n    smallType(c, 'MISS', DOT_X - DOT_R, HIT_Y + DOT_R + 44, { in: appear(s, T_REQ).p, col: P.main });\n  }\n\n  // the long way: red rule to the origin and back\n  const OUT_Y = HIT_Y - 16, BACK_Y = HIT_Y + 16;\n  if (s >= T_OUT) {\n    flow(c, DOT_X + DOT_R + 8, OUT_Y, ORIGIN_X - ORIGIN_R - 10, OUT_Y, eio(seg(s, T_OUT, T_TURN)), { col: P.active, lw: 6 });\n  }\n  if (s >= T_TURN) {\n    flow(c, ORIGIN_X - ORIGIN_R - 10, BACK_Y, DOT_X + DOT_R + 8, BACK_Y, eio(seg(s, T_TURN, T_BACK)), { col: P.active, lw: 6 });\n  }\n\n  // 180 MS under the rule\n  if (s >= T_FILL) {\n    bigType(c, '180 MS', colX(4), rowY(7), { in: appear(s, T_FILL).p, col: P.active, slide: 120 });\n  }\n}",
+          "halve-halve-found": "// Scene 10: Halve, Halve, Found. Binary search for 42 across 64 cells.\n// Range halves: [0,64) → [32,64) → [32,48) → [40,48) → … → 42 (6 steps).\n\nconst ROW_Y = 450;            // world baseline of the cell row (eye line)\nconst PITCH = 44;             // cell size 40 + 4 gap\nconst CELL0_X = 102;          // world centre of cell 0\nconst TARGET = 42;\nconst N_CELLS = 64;\n\nconst T_SPLIT1 = 2.0;         // left half [0,32) greys\nconst T_SPLIT2 = 4.0;         // right part [48,64) greys\nconst T_SPLIT3 = 4.5;         // left part [32,40) greys\nconst T_FOUND = 6.0;          // remaining collapse, 42 turns red\n\nfunction cellX(i) { return CELL0_X + i * PITCH; }\nfunction splitX(i) { return CELL0_X + (i - .5) * PITCH; }   // boundary before cell i\n\n// When each cell is ruled out (turns grey); the target never greys.\nfunction greyAt(i) {\n  if (i < 32) return T_SPLIT1;\n  if (i >= 48) return T_SPLIT2;\n  if (i < 40) return T_SPLIT3;\n  if (i === TARGET) return Infinity;\n  return T_FOUND;\n}\n\nfunction draw(c, s, d) {\n  // ---- the tracking camera: straight pans along the row, no zoom ----\n  const keys = [\n    [0.0, 800, ROW_Y, 1],\n    [1.4, splitX(32), ROW_Y, 1],          // tracks to the midpoint\n    [T_SPLIT1, splitX(32), ROW_Y, 1],\n    [T_SPLIT1 + .6, splitX(48), ROW_Y, 1], // slides right\n    [T_SPLIT2, splitX(48), ROW_Y, 1],\n    [T_SPLIT2 + .35, splitX(40), ROW_Y, 1],\n    [T_SPLIT3, splitX(40), ROW_Y, 1],\n    [T_SPLIT3 + .35, splitX(44), ROW_Y, 1],\n    [T_FOUND, splitX(44), ROW_Y, 1],\n    [T_FOUND + .4, cellX(TARGET), ROW_Y, 1] // eye lands on the found cell at 800, 450\n  ];\n\n  // grid hairlines flash as each halving snaps into place\n  gridFlash(c, Math.max(\n    gridPulse(s, T_SPLIT1), gridPulse(s, T_SPLIT2),\n    gridPulse(s, T_SPLIT3), gridPulse(s, T_FOUND)));\n\n  c.save();\n  camera(c, s, keys);\n\n  // the row of 64 cells: black while in range, grey once ruled out, red when found\n  for (let i = 0; i < N_CELLS; i++) {\n    const x = cellX(i);\n    if (i === TARGET) {\n      cell(c, x, ROW_Y, 1, { from: P.main, col: P.active, k: seg(s, T_FOUND, T_FOUND + .4) });\n    } else {\n      const t = greyAt(i);\n      cell(c, x, ROW_Y, 1, { from: P.main, col: P.grid, k: seg(s, t, t + .3) });\n    }\n  }\n\n  // red rule under the found cell\n  focus(c, cellX(TARGET), ROW_Y, 40, 40, seg(s, T_FOUND + .2, T_FOUND + .6));\n  c.restore();\n\n  // the probe: a black rule at the frame's centre, marking the midpoint being tested\n  const probeIn = appear(s, 1.0, .4).p;\n  const probeOut = vanish(s, T_FOUND, .3).a;\n  if (probeOut > 0) {\n    c.save();\n    c.globalAlpha *= probeOut;\n    rule(c, 800, ROW_Y - 70, 800, ROW_Y + 70, probeIn, { heavy: true, col: P.main });\n    c.restore();\n  }\n\n  // ---- type, fixed to the sheet ----\n  smallType(c, 'FIND 42', colX(1), rowY(2), { in: appear(s, 0).p });\n  bigType(c, '6 STEPS', colX(1), rowY(8), { col: P.active, in: appear(s, T_FOUND).p, slide: 120 });\n}"
+        },
+        "at": 1792581442135,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 0.32862959999999997
+      }
+    }
+  ]
+}

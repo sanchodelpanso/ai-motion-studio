@@ -1,0 +1,499 @@
+{
+  "id": "pixel-phosphor",
+  "name": "Pixel Phosphor",
+  "at": 1792581337582,
+  "versions": [
+    {
+      "id": "v1",
+      "at": 1792581337582,
+      "notes": "8-bit pixel art on a CRT: every shape is built from a visible pixel grid, drawn at low resolution and scaled up with hard edges, no anti-aliasing. The screen is a near-black phosphor green-black void with faint horizontal scanlines and a soft vignette at the corners, like a monitor in a dark room. The palette is a limited 8-colour game palette: phosphor green for the live thing, amber for what is being changed, a cold cyan for data in flight, white for type, and two greys for structure. Type is a chunky bitmap font, all caps, with a blinking block cursor. Motion is stepped: things move in whole-pixel jumps and tween in 4 to 6 frames, sprites flip between two poses, bars grow one block at a time. Depth is faked the way a 1980s game fakes it: side-scrolling layers, sprite stacking, dithered gradients.",
+      "refs": [],
+      "applications": [
+        {
+          "id": "wait-your-turn",
+          "title": "Wait Your Turn",
+          "perspective": "side-scrolling tracking shot",
+          "domain": "How Wi-Fi Actually Works",
+          "brief": "A cyan packet sprite runs right across a parallax strip of three layers (dark grey city silhouettes, light grey walls and a dotted green air channel) toward a router at the far end, with the camera scrolling in whole-pixel steps to keep it centred. A second amber packet drops in from above, the two collide in a 4-frame pixel burst, then each counts down random backoff slots shown as blocks above i",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Cyan packet starts running right and the camera scrolls, with the far layer slower than the near one"
+            ],
+            [
+              2.5,
+              "Amber packet drops into the channel and the two collide in a pixel burst"
+            ],
+            [
+              4,
+              "Backoff counters above both sprites tick down one block at a time"
+            ],
+            [
+              5.5,
+              "Cyan reaches zero first, runs on and reaches the router, which blinks green"
+            ]
+          ],
+          "type": [
+            [
+              2.6,
+              "COLLISION"
+            ],
+            [
+              4.2,
+              "RANDOM BACKOFF"
+            ]
+          ]
+        },
+        {
+          "id": "following-the-import",
+          "title": "Following the Import",
+          "perspective": "first-person point of view",
+          "domain": "How AI Coding Agents Understand Your Codebase",
+          "brief": "We look out through the agent's eyes down a 1980s-dungeon-style corridor whose walls are pixel file cards labelled with filenames, with a green reticle at the centre. A cyan search beam sweeps the corridor, hits the card AUTH.PY, which opens to fill the view with lines of pixel code, and one amber line saying IMPORT then pulls the view forward in stepped jumps to a second door.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Corridor of file-card walls, a typed search query at the bottom, reticle blinking"
+            ],
+            [
+              2,
+              "Cyan beam sweeps and locks onto AUTH.PY, and the card flips open in 4 frames"
+            ],
+            [
+              4,
+              "One code line highlights in amber as the reference to follow"
+            ],
+            [
+              5.5,
+              "View steps forward in whole-tile jumps to a new door, TOKENS.PY"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "GREP \"LOGIN\""
+            ],
+            [
+              4,
+              "FOLLOW IMPORT"
+            ]
+          ]
+        },
+        {
+          "id": "split-brain",
+          "title": "Split Brain",
+          "perspective": "split-screen comparison",
+          "domain": "How Distributed Systems Actually Work",
+          "brief": "The screen is divided by a vertical dithered line into two halves, each holding a cluster of three server sprites with a value counter reading 10 above. Cyan packets pass between the halves until the middle line cracks into a pixel gap, after which a client on each side writes a different value and the two counters turn amber and disagree.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Both halves are synced at 10, with cyan packets crossing the divide"
+            ],
+            [
+              1.8,
+              "The divide cracks, and packets bounce off the gap and disappear"
+            ],
+            [
+              3,
+              "Left client writes 12 and right client writes 15, each in an amber flash"
+            ],
+            [
+              4.5,
+              "Both counters hold different values, blinking side by side"
+            ]
+          ],
+          "type": [
+            [
+              1.9,
+              "PARTITION"
+            ],
+            [
+              4.6,
+              "TWO TRUTHS"
+            ]
+          ]
+        },
+        {
+          "id": "anatomy-of-a-page-fault",
+          "title": "Anatomy of a Page Fault",
+          "perspective": "timeline or step sequence",
+          "domain": "How Virtual Memory Actually Works",
+          "brief": "A horizontal row of four numbered pixel panels, like a game level map, joined by a dotted track, with a cyan address sprite hopping from panel to panel. The panels show a TLB grid with no match, a page table entry marked with an amber X, a disk sprite spinning in two poses as a block is copied up, and a RAM grid with one new green cell, after which the instruction retries.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Panel 1: the address checks the TLB, no cell lights, and MISS is typed"
+            ],
+            [
+              2,
+              "Panel 2: page table entry shows the not-present bit in amber"
+            ],
+            [
+              4,
+              "Panel 3: disk sprite spins and a page block climbs up in stepped hops"
+            ],
+            [
+              6,
+              "Panel 4: the page lands in a free RAM frame, turns green, and the instruction re-runs"
+            ]
+          ],
+          "type": [
+            [
+              0.5,
+              "1 TLB MISS"
+            ],
+            [
+              2.3,
+              "2 NOT PRESENT"
+            ]
+          ]
+        },
+        {
+          "id": "carry-ripples-through",
+          "title": "Carry Ripples Through",
+          "perspective": "x-ray see-through",
+          "domain": "How a Computer Actually Works — From Transistors to Software",
+          "brief": "A pixel CPU chip package with metal-grey pins and a light-grey lid, whose lid then dithers away in an x-ray scan sweeping down to show a 4-bit ripple-carry adder inside: four full-adder blocks of tiny gate sprites in a row. Input bits 0111 + 0001 light up, and a carry bit runs left one adder at a time, flipping each sum bit amber.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Closed chip, with a one-pixel white highlight on the metal lid"
+            ],
+            [
+              1.5,
+              "X-ray band sweeps down and the lid dithers to transparent, showing the gate layout"
+            ],
+            [
+              3,
+              "Input bits light green on the right edge"
+            ],
+            [
+              4.5,
+              "Cyan carry steps left through each adder, and the sum bits flip amber until 1000 reads out"
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "0111 + 0001"
+            ],
+            [
+              6.2,
+              "= 1000"
+            ]
+          ]
+        },
+        {
+          "id": "lexer-splits-the-line",
+          "title": "Lexer Splits the Line",
+          "perspective": "typography-led title card",
+          "domain": "How a Compiler Actually Works",
+          "brief": "One large line of bitmap code, LET X = A + 42;, typed on character by character with a blinking cursor in the middle of a black screen. A white scan bar then passes across it and the line breaks into separate token blocks that jump apart one pixel step at a time, each with a small 5x7 tag underneath (KEYWORD, IDENT, OP, NUMBER) in grey, while the number token is in amber.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Source line types on, one character per frame"
+            ],
+            [
+              2,
+              "Scan bar sweeps left to right"
+            ],
+            [
+              3,
+              "Characters snap into boxed token blocks that step apart"
+            ],
+            [
+              4.5,
+              "Small kind tags type in under each token, and the cursor blinks at the end"
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "LET X = A + 42;"
+            ],
+            [
+              4.5,
+              "TOKENS"
+            ]
+          ]
+        },
+        {
+          "id": "pick-a-pivot",
+          "title": "Pick a Pivot",
+          "perspective": "chart or data graphic",
+          "domain": "Every Sorting Algorithm Explained Visually",
+          "brief": "A pixel bar chart of 16 bars of mixed heights, with bar colour graded by value through dither steps from dark grey through dim green to bright green. One bar is marked amber as the pivot, two cyan pointer arrows walk inward from each end and swap bars in 4-frame hops, and the pivot finally drops into its slot with smaller bars left and larger bars right.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "16 unsorted bars, each shaded by value with a dither"
+            ],
+            [
+              1.2,
+              "Last bar flashes amber and becomes the pivot"
+            ],
+            [
+              2.5,
+              "Cyan pointers step inward, and mismatched bars swap places in stepped hops"
+            ],
+            [
+              5.5,
+              "Pivot drops into place, with a grey divider line on either side"
+            ]
+          ],
+          "type": [
+            [
+              1.3,
+              "PIVOT"
+            ],
+            [
+              5.8,
+              "SMALLER | BIGGER"
+            ]
+          ]
+        },
+        {
+          "id": "the-crawler-s-rounds",
+          "title": "The Crawler's Rounds",
+          "perspective": "character moment",
+          "domain": "How Search Engines Actually Work",
+          "brief": "A small eight-legged crawler sprite in green with a two-pose walk cycle and a sack on its back, standing on a grid of web-page tiles joined by cyan link threads. It scuttles along one link, scoops a page into the sack, reaches a tile with a white sign reading ROBOTS.TXT, rears back in an amber flash and turns to take another link.",
+          "d": 6,
+          "beats": [
+            [
+              0,
+              "Crawler walks in its two-pose cycle, with page tiles around it"
+            ],
+            [
+              1.5,
+              "It follows a cyan link and scoops a page into the sack with a coin-pickup sparkle"
+            ],
+            [
+              3.5,
+              "It reaches the robots.txt tile, which flashes amber, and the crawler jumps back"
+            ],
+            [
+              4.8,
+              "It turns and heads down a different link"
+            ]
+          ],
+          "type": [
+            [
+              1.8,
+              "+1 PAGE"
+            ],
+            [
+              3.6,
+              "DISALLOW"
+            ]
+          ]
+        },
+        {
+          "id": "the-long-way-home",
+          "title": "The Long Way Home",
+          "perspective": "wide establishing shot",
+          "domain": "How CDNs Make the Internet Fast",
+          "brief": "A huge, almost empty dark screen holding a dithered dark-grey world map, with a single tiny green edge server at the far right next to a user, and a lone origin server at the far left. The user's request reaches the edge, which shows an empty cache slot, and a cyan packet then crosses the whole empty map in long stepped hops to the origin and back, after which the slot fills green.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Wide, sparse view with almost all of the frame black void and faint map dither"
+            ],
+            [
+              1.5,
+              "User pings the edge, and its cache slot blinks empty in grey"
+            ],
+            [
+              2.5,
+              "Cyan packet hops left across the whole map, leaving a dotted trail"
+            ],
+            [
+              6,
+              "Packet returns, the cache slot fills green and the user receives the page"
+            ]
+          ],
+          "type": [
+            [
+              1.6,
+              "CACHE MISS"
+            ],
+            [
+              6.5,
+              "NOW CACHED"
+            ]
+          ]
+        },
+        {
+          "id": "spin-up-more-servers",
+          "title": "Spin Up More Servers",
+          "perspective": "isometric diorama",
+          "domain": "How Cloud Computing Actually Works",
+          "brief": "A dense 2:1 pixel isometric data-centre floor with rows of dozens of identical rack sprites with blinking LED pixels, and a load meter at the top right in a HUD frame. As the meter climbs block by block into amber, new racks stack onto empty floor tiles one sprite layer at a time, their LEDs come on green and the meter drops back down.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Crowded floor of identical racks, with LEDs blinking out of sync"
+            ],
+            [
+              1.5,
+              "Cyan request dots stream in and the load meter grows into amber"
+            ],
+            [
+              3.5,
+              "Empty tiles flash and new racks build up in stacked layers"
+            ],
+            [
+              5.5,
+              "New racks light green and the meter steps back to normal"
+            ]
+          ],
+          "type": [
+            [
+              1.8,
+              "LOAD 92%"
+            ],
+            [
+              3.6,
+              "AUTOSCALE +6"
+            ]
+          ]
+        }
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "8-bit pixel art shown on a CRT monitor: low-resolution sprites on a visible pixel grid, scaled up with nearest-neighbour hard edges, animated in stepped frames",
+        "palette": {
+          "paper": "#0A140D",
+          "inks": [
+            {
+              "color": "#39FF6A",
+              "role": "phosphor green: the live thing, whatever is active or running right now"
+            },
+            {
+              "color": "#1B7A35",
+              "role": "dim green: dither partner for green, glow halos, inactive or past states of live things"
+            },
+            {
+              "color": "#FFB000",
+              "role": "amber: what is being changed, written, compared or in conflict"
+            },
+            {
+              "color": "#3FE0F0",
+              "role": "cold cyan: data in flight, packets, bits and requests that are moving"
+            },
+            {
+              "color": "#F2F5EE",
+              "role": "white: bitmap type, the cursor and the occasional specular pixel"
+            },
+            {
+              "color": "#8A9690",
+              "role": "light grey: structure, such as frames, outlines, walls and racks"
+            },
+            {
+              "color": "#3A443F",
+              "role": "dark grey: back structure, far parallax layers, grid floor and shadow pixels"
+            }
+          ],
+          "limit": 8
+        },
+        "texture": "faint horizontal scanlines on every second screen row at about 15% darkening, with a soft dark vignette at the corners. No other grain; fills are flat, and every gradient is an ordered 2x2 or 4x4 Bayer dither",
+        "shading": "flat colour per pixel cluster, with at most one lighter edge row on top and left surfaces. Volume comes from dithering between two palette inks, never from smooth ramps",
+        "shadows": "dark grey (#3A443F) solid pixel blocks offset one or two pixels down and right, or a checkerboard dither under sprites. Shadow edges are hard and never blurred",
+        "line": "a one-pixel outline in light grey or dim green around sprites and structures, stair-stepped on diagonals with no anti-aliasing. A soft 1 to 2 pixel phosphor glow bleeds only from bright green, cyan and amber pixels",
+        "camera": {
+          "projection": "orthographic",
+          "note": "a locked game camera on an integer pixel grid: either straight-on side view or 2:1 pixel isometric. Camera moves are whole-pixel scrolls with parallax layers, never rotations or smooth dollies. Framing is a 4:3 or 16:9 screen with a safe margin inside the vignette"
+        },
+        "composition": "sprites read as clear silhouettes against a near-black void, often with large empty dark areas. Elements snap to a tile grid of 8 or 16 pixel cells, and HUD-style labels sit in the corners or along the bottom like a game status bar",
+        "type": "chunky 8x8 bitmap font in all caps, white on black, drawn on the same pixel grid as the art. Type appears one character per frame like a terminal and ends in a blinking white block cursor. Small labels use a 5x7 variant, never smaller",
+        "signatures": [
+          "visible square pixels everywhere with hard stair-stepped edges, and not a single anti-aliased or smooth curve",
+          "a near-black green void with horizontal scanlines and darkened corners, like a CRT in a dark room",
+          "a strictly limited palette in which green marks what is live, amber what is changing and cyan what is moving, and every gradient is a dither pattern",
+          "a blocky all-caps bitmap font with a blinking block cursor",
+          "stepped motion: whole-pixel jumps, 4 to 6 frame tweens, two-pose sprite flips and bars that grow one block at a time"
+        ],
+        "avoid": [
+          "smooth vector shapes, anti-aliasing or sub-pixel motion",
+          "soft gradients, blur, bloom beyond a slight phosphor glow, or photographic lighting",
+          "real 3D perspective, lens distortion or rotating cameras",
+          "more than the 8 palette colours, including pastels, purples and skin tones outside the palette",
+          "proportional or thin modern typefaces and lowercase type",
+          "paper textures, halftone dots or any print grain"
+        ],
+        "meanings": [
+          {
+            "label": "the live thing",
+            "treatment": "phosphor green #39FF6A with a slight glow, often blinking on a 2-frame cycle"
+          },
+          {
+            "label": "what is being changed",
+            "treatment": "amber #FFB000 fill that flashes on the frame of the change, then holds"
+          },
+          {
+            "label": "data in flight",
+            "treatment": "cold cyan #3FE0F0 pixel packets that hop in whole-cell steps and leave a 2-pixel dithered trail"
+          },
+          {
+            "label": "type",
+            "treatment": "white #F2F5EE bitmap capitals typed on per frame, ending in a blinking block cursor"
+          },
+          {
+            "label": "structure",
+            "treatment": "light grey #8A9690 frames over dark grey #3A443F back layers, with dithered depth between them"
+          }
+        ]
+      },
+      "sketch": {
+        "style": "/* RECIPE: Pixel Phosphor\n - One subject per screen, about 40 to 60% of the width, centred on the 6px tile grid (PX). Leave large black areas around it. HUD labels sit in the corners or along the bottom.\n - Keep it to 1 to 3 things per frame, plus at most 2 tags. Every size and position is a whole number of cells: use pxSnap() and stepTime().\n - A beat runs appear (5 stepped frames, about .25 s) → act (stepped moves, sprites flipping between two poses at about 8 fps) → focus (white corner brackets closing in) → hold. A hold is completely still: no o.t, no blinking cursor.\n - A change of state is a colour swap in whole cells. Green is live, dim green is past or inactive, amber is being changed or in conflict, cyan is moving.\n - Show a comparison as two identical sprites side by side, with only the colour or the counter different. Show a quantity as blocks that fill one at a time (blockBar), never as a smooth bar.\n - Type is pixText (a 5x7 bitmap font, all caps). It types one character per frame and ends on a block cursor that stays solid while the scene holds.\n - Depth comes from parallax strips, sprite stacking or 2:1 isometric (isoRack). Every gradient is a Bayer dither().\n - Never use smooth curves, rotations, blur, sub-pixel motion, soft gradients, lowercase or colours outside P.\n*/\n\nconst P = {\n  bg: '#0A140D', bg2: '#121F16', ink: '#F2F5EE', ind: '#0A140D',\n  muted: '#8A9690', dim: '#3A443F', shadow: '#050A07', deep: '#050A07',\n  accent: '#39FF6A', warn: '#FFB000', mid: '#5E6A64',\n  live: '#39FF6A', past: '#1B7A35', change: '#FFB000', flight: '#3FE0F0',\n  text: '#F2F5EE', frame: '#8A9690', back: '#3A443F'\n};\n\nconst LOOK = {\n  shadow: [6, 6], r: 0, line: { col: '#8A9690', lw: 3 },\n  font: '\"Roboto Condensed\", \"Archivo Variable\", sans-serif', weight: 700,\n  mono: '\"JetBrains Mono\", \"DM Mono\", monospace'\n};\n\nconst PX = 6; // one screen pixel of the low-resolution grid, in canvas px\n\n// pxSnap(v, u): snap a coordinate to the pixel grid\nfunction pxSnap(v, u = PX) { return Math.round(v / u) * u; }\n// stepTime(s, fps): time quantised to the look's stepped frame rate\nfunction stepTime(s, fps = 12) { return Math.floor(s * fps) / fps; }\n\nfunction background(c, s) {\n  c.fillStyle = P.bg;\n  c.fillRect(0, 0, W, H);\n}\n\nfunction overlay(c, s) {\n  c.save();\n  c.globalAlpha = 0.3;\n  c.fillStyle = P.shadow;\n  c.beginPath();\n  for (let y = 0; y < H; y += 4) c.rect(0, y + 2, W, 2);\n  c.fill();\n  c.globalAlpha = 1;\n  const g = c.createRadialGradient(W / 2, H / 2, W * 0.36, W / 2, H / 2, W * 0.62);\n  g.addColorStop(0, P.shadow + '00');\n  g.addColorStop(1, P.shadow + 'E0');\n  c.fillStyle = g;\n  c.fillRect(0, 0, W, H);\n  c.restore();\n}\n\n/* ---------- bitmap type ---------- */\nconst GLYPH = {\n  A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],\n  E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],\n  I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],\n  M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],\n  Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],\n  U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],\n  Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],\n  0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],\n  4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],\n  8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],\n  ' ':[0,0,0,0,0,0,0],'.':[0,0,0,0,0,12,12],',':[0,0,0,0,12,4,8],':':[0,12,12,0,12,12,0],\n  ';':[0,12,12,0,12,4,8],'=':[0,0,31,0,31,0,0],'+':[0,4,4,31,4,4,0],'-':[0,0,0,31,0,0,0],\n  '_':[0,0,0,0,0,0,31],'/':[1,1,2,4,8,16,16],'?':[14,17,1,2,4,0,4],'!':[4,4,4,4,4,0,4],\n  '(':[2,4,8,8,8,4,2],')':[8,4,2,2,2,4,8],'#':[10,10,31,10,31,10,10],'%':[24,25,2,4,8,19,3],\n  '>':[8,4,2,1,2,4,8],'<':[2,4,8,16,8,4,2],'*':[0,4,21,14,21,4,0],\"'\":[4,4,8,0,0,0,0],\n  '\"':[10,10,0,0,0,0,0],'[':[14,8,8,8,8,8,14],']':[14,2,2,2,2,2,14],'&':[12,18,20,8,21,18,13],\n  '@':[14,17,1,13,21,21,14]\n};\n\n// pixText(c, text, x, y, {px = 4, col = P.text, align = 'center', n (characters typed), cursor, t (cursor blink; omit to hold it solid), glow, a}) → width\nfunction pixText(c, text, x, y, o = {}) {\n  const u = Math.max(1, Math.round(o.px || 4));\n  const col = o.col || P.text;\n  const str = String(text).toUpperCase();\n  const n = Math.max(0, Math.min(str.length, o.n == null ? Infinity : Math.floor(o.n)));\n  const cw = 6 * u;\n  const tw = str.length * cw - u + (o.cursor ? cw : 0);\n  let x0 = o.align === 'left' ? x : o.align === 'right' ? x - tw : x - tw / 2;\n  x0 = pxSnap(x0, u);\n  const y0 = pxSnap(y - 3.5 * u, u);\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  if (o.glow) { c.shadowColor = col; c.shadowBlur = u * 1.5; }\n  c.fillStyle = col;\n  c.beginPath();\n  for (let i = 0; i < n; i++) {\n    const g = GLYPH[str[i]] || GLYPH['?'];\n    const gx = x0 + i * cw;\n    for (let r = 0; r < 7; r++) {\n      let b = 0;\n      while (b < 5) {\n        if (g[r] & (16 >> b)) {\n          let e = b;\n          while (e < 5 && (g[r] & (16 >> e))) e++;\n          c.rect(gx + b * u, y0 + r * u, (e - b) * u, u);\n          b = e;\n        } else b++;\n      }\n    }\n  }\n  c.fill();\n  if (o.cursor) {\n    const on = o.t == null || Math.floor(o.t * 2.5) % 2 === 0;\n    if (on) { c.fillStyle = P.text; c.fillRect(x0 + n * cw, y0, 5 * u, 7 * u); }\n  }\n  c.restore();\n  return tw;\n}\n\n/* ---------- pixel primitives ---------- */\n// sprite(c, rows, x, y, u, pal, {flip, shadow, glow, a}): a string-row sprite centred on x, y; pal maps characters to colours ('.' is clear)\nfunction sprite(c, rows, x, y, u, pal, o = {}) {\n  u = Math.max(1, Math.round(u));\n  const h = rows.length, w = rows[0].length;\n  const x0 = pxSnap(x - (w * u) / 2, u), y0 = pxSnap(y - (h * u) / 2, u);\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  const pass = (only, dx, dy) => {\n    const groups = {};\n    for (let r = 0; r < h; r++) {\n      const row = o.flip ? rows[r].split('').reverse().join('') : rows[r];\n      let i = 0;\n      while (i < w) {\n        const ch = row[i];\n        if (ch === '.' || ch === ' ' || !pal[ch]) { i++; continue; }\n        let e = i;\n        while (e < w && row[e] === ch) e++;\n        const col = only || pal[ch];\n        (groups[col] = groups[col] || []).push([x0 + i * u + dx, y0 + r * u + dy, (e - i) * u, u]);\n        i = e;\n      }\n    }\n    for (const col in groups) {\n      c.fillStyle = col;\n      c.beginPath();\n      for (const q of groups[col]) c.rect(q[0], q[1], q[2], q[3]);\n      c.fill();\n    }\n  };\n  if (o.shadow) pass(P.back, u, u);\n  if (o.glow) { c.shadowColor = o.glow; c.shadowBlur = u * 1.5; }\n  pass(null, 0, 0);\n  c.restore();\n}\n\n// dither(c, x, y, w, h, col, level 0..1, u): an ordered 4x4 Bayer dither of col over the rectangle from its top-left corner\nconst BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];\nfunction dither(c, x, y, w, h, col, level, u = PX) {\n  if (level <= 0) return;\n  const t = level * 16;\n  const x0 = pxSnap(x, u), y0 = pxSnap(y, u);\n  const cw = Math.round(w / u), ch = Math.round(h / u);\n  c.fillStyle = col;\n  c.beginPath();\n  for (let j = 0; j < ch; j++) {\n    for (let i = 0; i < cw; i++) {\n      if (BAYER4[(j & 3) * 4 + (i & 3)] < t) c.rect(x0 + i * u, y0 + j * u, u, u);\n    }\n  }\n  c.fill();\n}\n\n/* ---------- recurring things ---------- */\n// pxBox(c, x, y, w, h, {px, fill = P.bg2, line = P.frame, hi, shadow = true, dither: {col, level}, a}): a pixel panel or frame centred on x, y\nfunction pxBox(c, x, y, w, h, o = {}) {\n  const u = Math.max(1, Math.round(o.px || PX));\n  const x0 = pxSnap(x - w / 2, u), y0 = pxSnap(y - h / 2, u);\n  const ww = pxSnap(w, u), hh = pxSnap(h, u);\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  if (o.shadow !== false) { c.fillStyle = P.back; c.fillRect(x0 + u, y0 + u, ww, hh); }\n  c.fillStyle = o.line || P.frame;\n  c.fillRect(x0, y0, ww, hh);\n  c.fillStyle = o.fill || P.bg2;\n  c.fillRect(x0 + u, y0 + u, ww - 2 * u, hh - 2 * u);\n  if (o.dither) dither(c, x0 + u, y0 + u, ww - 2 * u, hh - 2 * u, o.dither.col, o.dither.level, u);\n  if (o.hi) {\n    c.fillStyle = o.hi;\n    c.fillRect(x0 + u, y0 + u, ww - 2 * u, u);\n    c.fillRect(x0 + u, y0 + u, u, hh - 2 * u);\n  }\n  c.restore();\n}\n\n// packet(c, x, y, sc = 1, {col = P.flight, line = P.frame, pose 0|1, t (walk cycle), eyes = true, in, a, flip}): a little running data-packet sprite\nfunction packet(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const pose = o.t != null ? Math.floor(o.t * 8) % 2 : (o.pose || 0);\n  const body = [\n    '.OOOOOO.',\n    'OCCCCCCO',\n    o.eyes === false ? 'OCCCCCCO' : 'OCWCCWCO',\n    'OCCCCCCO',\n    'OCCCCCCO',\n    '.OOOOOO.'\n  ];\n  const legs = pose ? ['..O..O..', '..OO.OO.'] : ['.O....O.', 'OO....OO'];\n  const col = o.col || P.flight;\n  sprite(c, body.concat(legs), x, y, PX * sc * lerp(0.5, 1, inn),\n    { O: o.line || P.frame, C: col, W: P.text },\n    { shadow: true, glow: col, a: (o.a ?? 1) * (inn > 0 ? 1 : 0), flip: o.flip });\n}\n\n// server(c, x, y, sc = 1, {led = P.live, frame = P.frame, t (LED blink), in, a}): a front-view server unit with three LED rows\nfunction server(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const rows = [\n    'FFFFFFFFFFFF',\n    'FSSSSSSSSSSF',\n    'FBBBBBBBBBBF',\n    'FBLBBDDDDDBF',\n    'FBBBBBBBBBBF',\n    'FSSSSSSSSSSF',\n    'FBBBBBBBBBBF',\n    'FBMBBDDDDDBF',\n    'FBBBBBBBBBBF',\n    'FSSSSSSSSSSF',\n    'FBBBBBBBBBBF',\n    'FBNBBDDDDDBF',\n    'FBBBBBBBBBBF',\n    'FFFFFFFFFFFF',\n    '.F........F.',\n    '.FF......FF.'\n  ];\n  const led = o.led || P.live;\n  const on = i => (o.t == null || hash(i, Math.floor(o.t * 4)) > 0.3) ? led : P.past;\n  sprite(c, rows, x, y, PX * sc * lerp(0.5, 1, inn), {\n    F: o.frame || P.frame, S: P.back, B: P.bg2, D: P.back, L: on(1), M: on(2), N: on(3)\n  }, { shadow: true, a: o.a ?? 1 });\n}\n\n// isoRack(c, x, y, sc = 1, {h = 14 (cells tall), in (stacks up one 4-cell layer at a time), led = P.live, t (LED blink), tile = true, a}): a 2:1 isometric rack standing on its floor tile, centred on the tile\nfunction isoRack(c, x, y, sc = 1, o = {}) {\n  const u = Math.max(1, Math.round(PX * sc));\n  const X = pxSnap(x, u), Y = pxSnap(y, u);\n  const a = 8, ar = 6, H0 = o.h ?? 14;\n  const hb = Math.floor((H0 * clamp(o.in ?? 1)) / 4) * 4;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  if (o.tile !== false) {\n    c.fillStyle = P.back;\n    c.beginPath();\n    for (let i = 0; i < 2 * a; i++) {\n      const e = Math.floor((a - Math.abs(i - a + 0.5)) / 2);\n      c.rect(X + (i - a) * u, Y - e * u, u, u);\n      c.rect(X + (i - a) * u, Y + e * u, u, u);\n    }\n    c.fill();\n  }\n  if (hb > 0) {\n    const top = [], left = [], right = [], edge = [];\n    for (let i = 0; i < 2 * ar; i++) {\n      const dx = i - ar + 0.5;\n      const e = Math.floor((ar - Math.abs(dx)) / 2);\n      const cx = X + (i - ar) * u;\n      top.push([cx, Y - (hb + e) * u, u, 2 * e * u + u]);\n      (dx < 0 ? left : right).push([cx, Y + (e - hb) * u + u, u, hb * u]);\n      edge.push([cx, Y - (hb + e) * u, u, u]);\n    }\n    const fillAll = (list, col) => {\n      c.fillStyle = col;\n      c.beginPath();\n      for (const q of list) c.rect(q[0], q[1], q[2], q[3]);\n      c.fill();\n    };\n    fillAll(left, P.mid);\n    fillAll(right, P.back);\n    fillAll(top, P.frame);\n    fillAll(edge, P.text);\n    const led = o.led || P.live;\n    const ledsOn = [], ledsOff = [];\n    for (const i of [1, 3]) {\n      const e = Math.floor((ar - Math.abs(i - ar + 0.5)) / 2);\n      for (let r = 2; r < hb - 1; r += 3) {\n        const lit = o.t == null || hash(i * 31 + r, Math.floor(o.t * 3) + X) > 0.35;\n        (lit ? ledsOn : ledsOff).push([X + (i - ar) * u, Y + (e - hb + r) * u + u, u, u]);\n      }\n    }\n    fillAll(ledsOff, P.past);\n    c.shadowColor = led;\n    c.shadowBlur = u;\n    fillAll(ledsOn, led);\n  }\n  c.restore();\n}\n\n// blockBar(c, x, y, sc = 1, {n, max = 8, dir = 'up'|'right', col = P.live, cols [per block], empty = P.back (false hides), block = 3, thick, frame, a}): a meter or bar that fills one block at a time\nfunction blockBar(c, x, y, sc = 1, o = {}) {\n  const u = Math.max(1, Math.round(PX * sc));\n  const max = o.max ?? 8;\n  const n = Math.floor(clamp(o.n ?? max, 0, max));\n  const b = (o.block ?? 3) * u, g = u;\n  const T = (o.thick ?? o.block ?? 3) * u;\n  const up = o.dir !== 'right';\n  const L = max * (b + g) - g;\n  const w = up ? T : L, h = up ? L : T;\n  const x0 = pxSnap(x - w / 2, u), y0 = pxSnap(y - h / 2, u);\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  if (o.frame) pxBox(c, x0 + w / 2, y0 + h / 2, w + 4 * u, h + 4 * u, { px: u, fill: P.deep, shadow: false });\n  for (let i = 0; i < max; i++) {\n    const col = i < n ? (o.cols ? o.cols[i] : (o.col || P.live)) : (o.empty === false ? null : (o.empty || P.back));\n    if (!col) continue;\n    c.fillStyle = col;\n    if (up) c.fillRect(x0, y0 + h - (i + 1) * (b + g) + g, T, b);\n    else c.fillRect(x0 + i * (b + g), y0, b, T);\n  }\n  c.restore();\n}\n\n// pixGrid(c, x, y, sc = 1, {cols = 4, rows = 4, cell = 4 (cells), fills {index: colour}, empty = P.bg2, line = P.frame, in (cells revealed in reading order), a}): a cell grid such as a TLB, a RAM map or a tile board\nfunction pixGrid(c, x, y, sc = 1, o = {}) {\n  const u = Math.max(1, Math.round(PX * sc));\n  const cols = o.cols ?? 4, rows = o.rows ?? 4;\n  const cs = (o.cell ?? 4) * u;\n  const w = cols * cs + u, h = rows * cs + u;\n  const x0 = pxSnap(x - w / 2, u), y0 = pxSnap(y - h / 2, u);\n  const shown = Math.floor(clamp(o.in ?? 1) * cols * rows);\n  if (shown <= 0) return;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  c.fillStyle = P.back;\n  c.fillRect(x0 + u, y0 + u, w, h);\n  c.fillStyle = o.line || P.frame;\n  c.fillRect(x0, y0, w, h);\n  const fills = o.fills || {};\n  for (let i = 0; i < cols * rows; i++) {\n    const cx = i % cols, cy = Math.floor(i / cols);\n    c.fillStyle = i < shown ? (fills[i] || o.empty || P.bg2) : P.deep;\n    c.fillRect(x0 + cx * cs + u, y0 + cy * cs + u, cs - u, cs - u);\n  }\n  c.restore();\n}\n\n// pixBurst(c, x, y, sc = 1, {k 0..1 (the burst's 4 frames), col = P.change}): a 4-frame pixel impact burst\nfunction pixBurst(c, x, y, sc = 1, o = {}) {\n  const k = o.k ?? 0.5;\n  if (k <= 0 || k >= 1) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const f = Math.floor(k * 4);\n  const X = pxSnap(x, u), Y = pxSnap(y, u);\n  const r = (2 + f * 3) * u;\n  c.save();\n  c.fillStyle = o.col || P.change;\n  c.shadowColor = o.col || P.change;\n  c.shadowBlur = u;\n  c.beginPath();\n  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];\n  for (const [dx, dy] of dirs) {\n    const len = f < 3 ? 2 : 1;\n    for (let j = 0; j < len; j++) {\n      c.rect(X + dx * (r + j * u) - u, Y + dy * (r + j * u) - u, 2 * u, 2 * u);\n    }\n  }\n  c.fill();\n  if (f === 0) {\n    c.fillStyle = P.text;\n    c.fillRect(X - 2 * u, Y - 2 * u, 4 * u, 4 * u);\n  }\n  c.restore();\n}\n\n/* ---------- how the look composes and moves ---------- */\n// appear(s, t, d): steps on in 5 frames\nfunction appear(s, t, d = 0.25) {\n  const raw = seg(s, t, t + d);\n  const q = raw <= 0 ? 0 : Math.ceil(raw * 5) / 5;\n  return { a: q, sc: q > 0 ? lerp(0.5, 1, q) : 0, p: q };\n}\n\n// vanish(s, t, d): steps off in 5 frames\nfunction vanish(s, t, d = 0.25) {\n  const raw = seg(s, t, t + d);\n  const q = raw >= 1 ? 0 : 1 - Math.floor(raw * 5) / 5;\n  return { a: q, sc: q > 0 ? lerp(0.5, 1, q) : 0, p: q };\n}\n\n// focus(c, x, y, w, h, p): white pixel corner brackets that close in on the thing in 4 steps\nfunction focus(c, x, y, w, h, p) {\n  if (p <= 0) return;\n  const u = PX;\n  const q = Math.ceil(clamp(p) * 4) / 4;\n  const off = pxSnap((1 - q) * 30 + 2 * u, u);\n  const L = Math.max(3 * u, pxSnap(Math.min(w, h) * 0.22, u));\n  const x0 = pxSnap(x - w / 2 - off, u), x1 = pxSnap(x + w / 2 + off, u);\n  const y0 = pxSnap(y - h / 2 - off, u), y1 = pxSnap(y + h / 2 + off, u);\n  c.save();\n  c.fillStyle = P.text;\n  c.beginPath();\n  c.rect(x0, y0, L, u); c.rect(x0, y0, u, L);\n  c.rect(x1 - L, y0, L, u); c.rect(x1 - u, y0, u, L);\n  c.rect(x0, y1 - u, L, u); c.rect(x0, y1 - L, u, L);\n  c.rect(x1 - L, y1 - u, L, u); c.rect(x1 - u, y1 - L, u, L);\n  c.fill();\n  c.restore();\n}\n\n// tag(c, text, x, y, {to: [x, y], col = P.text, line = P.frame, px = 3, sc, a}): a 5x7 bitmap label on a black plate, with a stepped dotted leader\nfunction tag(c, text, x, y, o = {}) {\n  const sc = o.sc ?? 1, a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  const u = Math.max(2, Math.round((o.px || 3) * sc));\n  const w = String(text).length * 6 * u + 5 * u;\n  const h = 13 * u;\n  c.save();\n  c.globalAlpha *= a;\n  if (o.to) {\n    const [tx, ty] = o.to;\n    const sy = ty > y ? y + h / 2 : y - h / 2;\n    c.fillStyle = o.line || P.frame;\n    c.beginPath();\n    const st = 2 * u;\n    for (let yy = Math.min(sy, ty); yy <= Math.max(sy, ty); yy += st) c.rect(pxSnap(x, u), pxSnap(yy, u), u, u);\n    for (let xx = Math.min(x, tx); xx <= Math.max(x, tx); xx += st) c.rect(pxSnap(xx, u), pxSnap(ty, u), u, u);\n    c.fill();\n  }\n  pxBox(c, x, y, w, h, { px: u, fill: P.deep, line: o.line || P.frame, shadow: false });\n  pixText(c, text, x, y, { px: u, col: o.col || P.text });\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, {mode = 'packet'|'draw', col = P.flight, track = P.back, size = 3 (cells), keep}): a dotted pixel track with a cyan packet stepping along it, or the track itself drawing on\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  const u = PX;\n  const len = Math.hypot(x1 - x0, y1 - y0);\n  const n = Math.max(2, Math.floor(len / (3 * u)));\n  const col = o.col || P.flight;\n  const pt = i => [pxSnap(lerp(x0, x1, i / n), u), pxSnap(lerp(y0, y1, i / n), u)];\n  c.save();\n  if (o.mode === 'draw') {\n    const m = Math.floor(clamp(p) * n);\n    c.fillStyle = col;\n    c.beginPath();\n    for (let i = 0; i <= m; i++) { const [px, py] = pt(i); c.rect(px - u / 2, py - u / 2, u, u); }\n    c.fill();\n  } else {\n    if (o.track !== false) {\n      c.fillStyle = o.track || P.back;\n      c.beginPath();\n      for (let i = 0; i <= n; i++) { const [px, py] = pt(i); c.rect(px - u / 2, py - u / 2, u, u); }\n      c.fill();\n    }\n    if ((p > 0 && p < 1) || (o.keep && p >= 1)) {\n      const i = Math.round(clamp(p) * n);\n      const [px, py] = pt(i);\n      const sz = (o.size ?? 3) * u;\n      c.globalAlpha = 0.35;\n      c.fillStyle = col;\n      c.fillRect(px - sz / 2 - u, py - sz / 2 - u, sz + 2 * u, sz + 2 * u);\n      c.globalAlpha = 1;\n      c.fillRect(px - sz / 2, py - sz / 2, sz, sz);\n      c.fillStyle = P.text;\n      c.fillRect(px - sz / 2, py - sz / 2, u, u);\n    }\n  }\n  c.restore();\n}",
+        "scenes": {
+          "wait-your-turn": "// Scene 01: Wait Your Turn\n\nconst FLOOR_Y = 540;             // top of the channel rail\nconst PK_Y = 492;                // packet centre standing on the rail\nconst PK_SC = 2;                 // packet scale (12px cells)\nconst RUN_END = 2.5;             // tracking scroll stops\nconst SCROLL_SPEED = 240;        // canvas px per second of world scroll\nconst ROUTER_WX = 1920;          // router position in world x\nconst CYAN_RUN_X = 620;          // cyan screen x while tracked\nconst AMBER_X = 820;             // where amber lands\nconst HIT_T = 2.75;              // collision moment\nconst BACKOFF_T = 4.0;\nconst GO_T = 5.5;\nconst ARRIVE_T = 6.3;\nconst CYAN_STOP_X = 1200;\n\n// Draws: a far parallax skyline of dark grey blocks, dithered at the top\nfunction farSkyline(c, x, y, sc = 1, o = {}) {\n  const scroll = o.scroll ?? 0;\n  const step = 144;\n  const k0 = Math.floor(scroll / step) - 1;\n  const top = [], body = [];\n  for (let k = k0; k < k0 + Math.ceil(W / step) + 3; k++) {\n    const sx = pxSnap(x - W / 2 + k * step - scroll);\n    const bw = pxSnap(96 + Math.floor(hash(k, 7) * 3) * 12);\n    const bh = pxSnap(72 + Math.floor(hash(k, 3) * 6) * 24);\n    body.push([sx, y - bh + 24, bw, bh - 24]);\n    top.push([sx, y - bh, bw]);\n  }\n  c.save();\n  c.fillStyle = P.back;\n  c.beginPath();\n  for (const q of body) c.rect(q[0], q[1], q[2], q[3]);\n  c.fill();\n  for (const q of top) dither(c, q[0], q[1], q[2], 24, P.back, 0.5);\n  c.fillStyle = P.bg2;\n  c.beginPath();\n  for (const q of body) {\n    for (let wy = q[1] + 18; wy < y - 18; wy += 36) {\n      for (let wx = q[0] + 18; wx < q[0] + q[2] - 18; wx += 30) c.rect(wx, wy, 12, 12);\n    }\n  }\n  c.fill();\n  c.restore();\n}\n\n// Draws: the near channel lane, a light grey rail over scrolling dark grey ties\nfunction channelTrack(c, x, y, sc = 1, o = {}) {\n  const scroll = o.scroll ?? 0;\n  const step = 48;\n  c.save();\n  c.fillStyle = P.frame;\n  c.fillRect(0, pxSnap(y), W, PX);\n  c.fillStyle = P.back;\n  c.fillRect(0, pxSnap(y) + PX, W, PX);\n  const off = ((scroll % step) + step) % step;\n  c.beginPath();\n  for (let tx = -step; tx < W + step; tx += step) {\n    c.rect(pxSnap(tx - off), pxSnap(y) + 3 * PX, 24, 12);\n  }\n  c.fill();\n  dither(c, 0, pxSnap(y) + 6 * PX, W, 36, P.back, 0.25);\n  c.restore();\n}\n\n// Draws: a pixel Wi-Fi router with two antennas and a row of status LEDs\nfunction routerBox(c, x, y, sc = 1, o = {}) {\n  const rows = [\n    '.A..........A.',\n    '.A..........A.',\n    '.A..........A.',\n    'FFFFFFFFFFFFFF',\n    'FBBBBBBBBBBBBF',\n    'FBLBLBLBBBBBBF',\n    'FBBBBBBBBBBBBF',\n    'FFFFFFFFFFFFFF',\n    '.F..........F.'\n  ];\n  const led = o.led || P.past;\n  sprite(c, rows, x, y, PX * sc, { A: P.frame, F: P.frame, B: P.bg2, L: led },\n    { shadow: true, glow: o.lit ? led : undefined, a: o.a ?? 1 });\n}\n\nfunction draw(c, s, d) {\n  // camera: whole-pixel scroll while tracking, locked after\n  const cam = pxSnap(SCROLL_SPEED * stepTime(Math.min(s, RUN_END)));\n\n  farSkyline(c, 800, FLOOR_Y - 12, 1, { scroll: pxSnap(cam * 0.35) });\n  channelTrack(c, 800, FLOOR_Y, 1, { scroll: cam });\n\n  // router: scrolls in with the near layer, blinks green when cyan arrives\n  let led = P.past, lit = false;\n  if (s >= ARRIVE_T) {\n    const blinkPhase = Math.floor((s - ARRIVE_T) * 8);\n    lit = s >= ARRIVE_T + 0.5 || blinkPhase % 2 === 0;\n    led = lit ? P.live : P.past;\n  }\n  const routerX = pxSnap(ROUTER_WX - cam);\n  routerBox(c, routerX, FLOOR_Y - 54, 2, { led, lit });\n\n  // cyan packet position\n  let cx = CYAN_RUN_X, cyT;\n  if (s < RUN_END) { cyT = s; }\n  else if (s < HIT_T) {\n    cx = lerp(CYAN_RUN_X, 724, stepTime(seg(s, RUN_END, HIT_T) * 1, 24));\n    cyT = s;\n  } else if (s < GO_T) {\n    cx = lerp(724, 664, Math.ceil(seg(s, HIT_T, HIT_T + 0.25) * 5) / 5);\n  } else if (s < ARRIVE_T) {\n    cx = lerp(664, CYAN_STOP_X, stepTime(seg(s, GO_T, ARRIVE_T), 12));\n    cyT = s;\n  } else cx = CYAN_STOP_X;\n  cx = pxSnap(cx, 12);\n\n  // amber packet: drops into the channel, knocked back on impact\n  if (s >= RUN_END) {\n    const dropP = Math.ceil(seg(s, RUN_END, HIT_T) * 5) / 5;\n    const ay = pxSnap(lerp(150, PK_Y, dropP), 12);\n    const ax = pxSnap(lerp(AMBER_X, 892, Math.ceil(seg(s, HIT_T, HIT_T + 0.25) * 5) / 5), 12);\n    packet(c, ax, ay, PK_SC, { col: P.change, flip: true, pose: 0 });\n\n    // amber backoff counter\n    if (s >= BACKOFF_T) {\n      const ap = appear(s, BACKOFF_T);\n      const ticks = Math.min(3, Math.floor((s - BACKOFF_T) / 0.5));\n      blockBar(c, ax, PK_Y - 90, 1, { n: 6 - ticks, max: 6, dir: 'right', col: P.change, block: 2, frame: true, a: ap.a });\n    }\n  }\n\n  packet(c, cx, PK_Y, PK_SC, cyT != null ? { t: cyT } : { pose: 0 });\n\n  // cyan backoff counter: rides above cyan until it reaches zero\n  if (s >= BACKOFF_T) {\n    const ap = appear(s, BACKOFF_T);\n    const ticks = Math.min(3, Math.floor((s - BACKOFF_T) / 0.5));\n    const barX = s < GO_T ? cx : 664;\n    blockBar(c, barX, PK_Y - 90, 1, { n: 3 - ticks, max: 6, dir: 'right', col: P.flight, block: 2, frame: true, a: ap.a });\n  }\n\n  // collision burst\n  pixBurst(c, 772, PK_Y, 2, { k: seg(s, HIT_T, HIT_T + 0.35) });\n\n  // type\n  if (s >= 2.6) {\n    const n = (s - 2.6) * 12;\n    pixText(c, 'COLLISION', 800, 200, { px: 6, n, cursor: s < 4.2 });\n  }\n  if (s >= 4.2) {\n    const n = (s - 4.2) * 12;\n    pixText(c, 'RANDOM BACKOFF', 800, 740, { px: 5, n, cursor: true });\n  }\n\n  // eye to the router as it lights\n  focus(c, routerX, FLOOR_Y - 54, 180, 120, seg(s, ARRIVE_T + 0.5, ARRIVE_T + 0.8));\n}",
+          "following-the-import": "// Scene 02: Following the Import\nconst CX = 800, CY = 420;          // the corridor's vanishing centre, where the eye lands\nconst END_DEPTH = 3.5;             // depth of the corridor's end wall\nconst BEAM_FROM = [800, 790];      // the viewer's beam source, bottom centre\nconst SWEEP_AT = 2.0, LOCK_AT = 2.75, FLIP_AT = 3.0;\nconst HL_AT = 4.0, STEP_AT = 5.5, DOOR_AT = 6.05;\nconst PANEL_Y = 410, HL_LINE_Y = 366;\nconst DOOR_Y = 439, DOOR_TAG_Y = 272;\n\n// layout: where a file card sits on a side wall of the corridor (side -1 left, 1 right; k the wall segment)\nfunction cardSpot(side, k, step, end, cx, cy) {\n  const a = k - step, b = a + 1;\n  if (a < 0 || b > end) return null;\n  const xa = cx + side * 720 * Math.pow(0.6, a), xb = cx + side * 720 * Math.pow(0.6, b);\n  return {\n    x: pxSnap((xa + xb) / 2), y: pxSnap(cy),\n    w: pxSnap(Math.abs(xa - xb) * 0.6), h: pxSnap(0.45 * 740 * Math.pow(0.6, (a + b) / 2))\n  };\n}\n\n// Draws: a first-person dungeon corridor of nested pixel frames with a dithered floor and an end wall\nfunction corridor(c, x, y, sc = 1, o = {}) {\n  const u = PX;\n  const step = o.step ?? 0;\n  const end = (o.end ?? 3.5) - step;\n  const R = dd => {\n    const f = Math.pow(0.6, dd) * sc;\n    return [pxSnap(x - 720 * f), pxSnap(y - 370 * f), pxSnap(x + 720 * f), pxSnap(y + 370 * f)];\n  };\n  const O = R(0), E = R(end);\n  const stepLine = (x0, y0, x1, y1) => {\n    const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) / u));\n    for (let i = 0; i <= n; i++) c.rect(pxSnap(lerp(x0, x1, i / n)), pxSnap(lerp(y0, y1, i / n)), u, u);\n  };\n  const frameRect = (r) => {\n    c.rect(r[0], r[1], r[2] - r[0], u);\n    c.rect(r[0], r[3] - u, r[2] - r[0], u);\n    c.rect(r[0], r[1], u, r[3] - r[1]);\n    c.rect(r[2] - u, r[1], u, r[3] - r[1]);\n  };\n  c.save();\n  // grid floor: a sparse ordered dither in dark grey\n  c.fillStyle = P.back;\n  c.beginPath();\n  for (let yy = E[3] + u; yy < O[3]; yy += u) {\n    const j = Math.round(yy / u);\n    if (j & 1) continue;\n    const t = (yy - E[3]) / (O[3] - E[3]);\n    const xl = pxSnap(lerp(E[0], O[0], t)), xr = pxSnap(lerp(E[2], O[2], t));\n    for (let xx = xl; xx < xr; xx += u) {\n      const i = Math.round(xx / u);\n      if (((i + (j >> 1)) & 1) === 0) c.rect(xx, yy, u, u);\n    }\n  }\n  c.fill();\n  // far frames in dark grey\n  c.fillStyle = P.back;\n  c.beginPath();\n  for (let k = 1; k <= 3; k++) {\n    const dd = k - step;\n    if (dd > 0.02 && dd < end - 0.02 && dd >= 1.5) frameRect(R(dd));\n  }\n  c.fill();\n  // near frames, the corner edges and the screen frame in light grey\n  c.fillStyle = P.frame;\n  c.beginPath();\n  for (let k = 1; k <= 3; k++) {\n    const dd = k - step;\n    if (dd > 0.02 && dd < end - 0.02 && dd < 1.5) frameRect(R(dd));\n  }\n  stepLine(O[0], O[1], E[0], E[1]);\n  stepLine(O[2] - u, O[1], E[2] - u, E[1]);\n  stepLine(O[0], O[3] - u, E[0], E[3] - u);\n  stepLine(O[2] - u, O[3] - u, E[2] - u, E[3] - u);\n  frameRect(O);\n  c.fill();\n  // the end wall\n  pxBox(c, (E[0] + E[2]) / 2, (E[1] + E[3]) / 2, E[2] - E[0], E[3] - E[1],\n    { fill: P.deep, line: P.frame, shadow: false, dither: { col: P.back, level: 0.25 } });\n  c.restore();\n}\n\n// Draws: a file card hanging on a corridor wall, with a tab, an optional name and ruled lines\nfunction fileCard(c, x, y, sc = 1, o = {}) {\n  const sx = o.sx ?? 1;\n  const w = Math.max(2 * PX, pxSnap((o.w ?? 170) * sc * sx));\n  const h = pxSnap((o.h ?? 260) * sc);\n  const open = o.state === 'open';\n  const line = o.lock ? P.flight : open ? P.past : P.frame;\n  const x0 = pxSnap(x - w / 2), y0 = pxSnap(y - h / 2);\n  c.save();\n  if (!open) {\n    c.fillStyle = line;\n    c.fillRect(pxSnap(x0 + 2 * PX), y0 - 2 * PX, Math.max(PX, pxSnap(w * 0.35)), 2 * PX);\n  }\n  if (o.lock) { c.shadowColor = P.flight; c.shadowBlur = PX; }\n  pxBox(c, x, y, w, h, { fill: open ? P.deep : P.bg2, line, shadow: !open });\n  c.restore();\n  if (open || sx < 1) return;\n  if (o.label) pixText(c, o.label, x, y0 + 26 * sc, { px: 3, col: P.text });\n  c.save();\n  c.fillStyle = P.back;\n  c.beginPath();\n  let yy = y0 + (o.label ? 54 * sc : 4 * PX), i = 0;\n  while (yy < y0 + h - 3 * PX && w > 8 * PX) {\n    const ww = Math.max(PX, pxSnap((w - 6 * PX) * (0.45 + 0.55 * hash(i, Math.round(w)))));\n    c.rect(pxSnap(x0 + 3 * PX), pxSnap(yy), ww, PX);\n    yy += 4 * PX; i++;\n  }\n  c.fill();\n  c.restore();\n}\n\n// Draws: an opened source file card listing its code lines, one of which can light up amber\nfunction codeCard(c, x, y, sc = 1, o = {}) {\n  const sx = o.sx ?? 1;\n  const a = o.a ?? 1;\n  if (sc <= 0 || a <= 0) return;\n  const w = Math.max(2 * PX, pxSnap(600 * sc * sx)), h = pxSnap(330 * sc);\n  pxBox(c, x, y, w, h, { fill: P.bg2, line: P.frame, a });\n  if (sx < 1) return;\n  const lines = o.lines || ['IMPORT HASHLIB', 'FROM TOKENS IMPORT VERIFY', '', 'DEF LOGIN(USER, PW):', '    OK = VERIFY(PW)', '    RETURN OK'];\n  const hlLine = o.hlLine ?? 1, k = clamp(o.hl ?? 0);\n  const tu = Math.max(2, Math.round(3 * sc));\n  const top = y - h / 2, left = x - 240 * sc;\n  c.save();\n  c.globalAlpha *= a;\n  pixText(c, o.title || 'AUTH.PY', x, top + 30 * sc, { px: tu });\n  c.fillStyle = P.back;\n  c.fillRect(pxSnap(x - w / 2 + 2 * PX), pxSnap(top + 54 * sc), pxSnap(w - 4 * PX), PX);\n  lines.forEach((ln, i) => {\n    const ly = top + (84 + 36 * i) * sc;\n    let col = P.text;\n    if (i === hlLine && k > 0) {\n      const bw = pxSnap(474 * sc * k);\n      c.save();\n      c.shadowColor = P.change; c.shadowBlur = PX;\n      c.fillStyle = P.change;\n      c.fillRect(pxSnap(left - 6 * sc), pxSnap(ly - 15 * sc), bw, pxSnap(30 * sc));\n      c.restore();\n      if (k >= 1) col = P.ind;\n    }\n    if (ln) pixText(c, ln, left, ly, { px: tu, align: 'left', col });\n  });\n  c.restore();\n}\n\n// Draws: the first-person aiming reticle, a pixel cross\nfunction reticle(c, x, y, sc = 1, o = {}) {\n  if (o.t != null && Math.floor(o.t * 2.5) % 2) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const X = pxSnap(x, u), Y = pxSnap(y, u);\n  c.save();\n  c.fillStyle = o.col || P.text;\n  c.beginPath();\n  c.rect(X - 5 * u, Y, 4 * u, u); c.rect(X + 2 * u, Y, 4 * u, u);\n  c.rect(X, Y - 5 * u, u, 4 * u); c.rect(X, Y + 2 * u, u, 4 * u);\n  c.rect(X, Y, u, u);\n  c.fill();\n  c.restore();\n}\n\n// Draws: a glowing doorway at the end of the corridor, with two panels and a knob\nfunction door(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const k = sc * lerp(0.5, 1, inn);\n  const w = pxSnap(120 * k), h = pxSnap(168 * k);\n  const col = o.col || P.live;\n  c.save();\n  c.shadowColor = col; c.shadowBlur = PX;\n  pxBox(c, x, y, w, h, { fill: P.bg2, line: col, shadow: false });\n  c.restore();\n  pxBox(c, x, y - h * 0.22, w - 6 * PX, h * 0.36, { fill: P.deep, line: P.past, shadow: false });\n  pxBox(c, x, y + h * 0.22, w - 6 * PX, h * 0.36, { fill: P.deep, line: P.past, shadow: false });\n  c.save();\n  c.fillStyle = col;\n  c.fillRect(pxSnap(x + w / 2 - 4 * PX), pxSnap(y), PX, PX);\n  c.restore();\n}\n\nfunction draw(c, s, d) {\n  // whole-tile jumps forward: 5.5, 5.75, 6.0\n  const step = s < STEP_AT ? 0 : Math.min(3, Math.floor((s - STEP_AT) / 0.25) + 1) / 3;\n  corridor(c, CX, CY, 1, { step, end: END_DEPTH });\n\n  // the file cards on both walls\n  const flipF = s < FLIP_AT ? -1 : Math.floor((s - FLIP_AT) * 12);\n  for (const side of [-1, 1]) {\n    for (let k = 0; k < 3; k++) {\n      const sp = cardSpot(side, k, step, END_DEPTH, CX, CY);\n      if (!sp) continue;\n      const isAuth = side === -1 && k === 0;\n      if (isAuth) {\n        if (flipF >= 1) fileCard(c, sp.x, sp.y, 1, { w: sp.w, h: sp.h, state: 'open' });\n        else fileCard(c, sp.x, sp.y, 1, {\n          w: sp.w, h: sp.h, label: 'AUTH.PY',\n          lock: s >= LOCK_AT, sx: flipF === 0 ? 0.5 : 1\n        });\n      } else {\n        fileCard(c, sp.x, sp.y, 1, { w: sp.w, h: sp.h });\n      }\n    }\n  }\n\n  // beam sweep: right wall near to far, left wall far to near, locking on AUTH.PY\n  const order = [[1, 0], [1, 1], [1, 2], [-1, 2], [-1, 1], [-1, 0]];\n  if (s >= SWEEP_AT && s < FLIP_AT) {\n    const idx = Math.min(5, Math.floor((s - SWEEP_AT) / 0.125));\n    const sp = cardSpot(order[idx][0], order[idx][1], 0, END_DEPTH, CX, CY);\n    c.save();\n    c.shadowColor = P.flight; c.shadowBlur = PX;\n    flow(c, BEAM_FROM[0], BEAM_FROM[1], sp.x, sp.y, 1, { mode: 'draw', col: P.flight });\n    c.restore();\n    reticle(c, sp.x, sp.y);\n    if (s >= LOCK_AT) focus(c, sp.x, sp.y, sp.w, sp.h, seg(s, LOCK_AT, LOCK_AT + 0.2));\n  } else if (s < SWEEP_AT) {\n    reticle(c, CX, CY, 1, { t: s });\n  }\n\n  // the card flips open in 4 frames, then the opened file holds until the step forward\n  const auth = cardSpot(-1, 0, 0, END_DEPTH, CX, CY);\n  if (flipF === 1) fileCard(c, pxSnap((auth.x + CX) / 2), auth.y, 1, { w: auth.w, h: auth.h, sx: 0.15, lock: true });\n  if (flipF === 2) codeCard(c, CX, PANEL_Y, 1, { sx: 0.5 });\n  if (flipF >= 3 && s < STEP_AT + 0.25) {\n    const v = s < STEP_AT ? { a: 1, sc: 1 } : vanish(s, STEP_AT);\n    codeCard(c, CX, PANEL_Y, v.sc, { a: v.a, hl: appear(s, HL_AT).p });\n    if (s >= HL_AT + 0.3 && s < STEP_AT) focus(c, CX, HL_LINE_Y, 480, 30, seg(s, HL_AT + 0.3, HL_AT + 0.55));\n  }\n\n  // the new door at the end of the corridor\n  if (s >= DOOR_AT) {\n    const ap = appear(s, DOOR_AT);\n    door(c, CX, DOOR_Y, 1, { in: ap.p });\n    tag(c, 'TOKENS.PY', CX, DOOR_TAG_Y, { to: [CX, 355], a: ap.a, sc: ap.sc });\n    focus(c, CX, DOOR_Y, 120, 168, seg(s, DOOR_AT + 0.3, DOOR_AT + 0.55));\n  }\n\n  // HUD type\n  if (s >= 0.3) {\n    const q = 'GREP \"LOGIN\"';\n    const n = (s - 0.3) * 12;\n    pixText(c, q, 110, 830, { px: 4, align: 'left', n, cursor: s < HL_AT, t: n < q.length ? s : undefined });\n  }\n  if (s >= HL_AT) {\n    const q = 'FOLLOW IMPORT';\n    const n = (s - HL_AT) * 12;\n    pixText(c, q, 1490, 830, { px: 4, align: 'right', n, cursor: true, t: n < q.length ? s : undefined });\n  }\n}",
+          "split-brain": "// Scene 03: Split Brain\n\nconst WALL_X = 800;\nconst WALL_Y = 468;\nconst LEFT_X = 480;\nconst RIGHT_X = 1120;\nconst SERVER_Y = 372;\nconst COUNTER_Y = 600;\nconst LANE_Y = 384;\nconst CRACK_AT = 1.8;\nconst WRITE_AT = 3.0;\nconst BLINK_AT = 4.5;\nconst BLINK_END = 5.5;\n\n// Draws: the network wall between the two halves, which can crack open into a jagged gap\nfunction partitionWall(c, x, y, sc = 1, o = {}) {\n  const inn = clamp(o.in ?? 1);\n  if (inn <= 0) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const rowsN = o.rows ?? 28;\n  const shownRows = Math.ceil(rowsN * inn);\n  const crack = clamp(o.crack ?? 0);\n  const step = Math.ceil(crack * 5) / 5;\n  const gap = Math.round(step * 6) * u;\n  const segH = 3 * u;\n  const X = pxSnap(x, u);\n  const y0 = pxSnap(y - (rowsN * segH) / 2, u);\n  const mid = rowsN / 2;\n  c.save();\n  c.globalAlpha *= (o.a ?? 1);\n  const shadows = [], halves = [], lights = [];\n  for (let r = 0; r < rowsN; r++) {\n    if (Math.abs(r + 0.5 - mid) > shownRows / 2) continue;\n    const zig = step > 0 ? ((r % 3) - 1) * u : 0;\n    const yy = y0 + r * segH;\n    const lx = X - 2 * u - gap / 2 + zig;\n    const rx = X + gap / 2 + zig;\n    shadows.push([lx + u, yy + u, 2 * u, segH - u], [rx + u, yy + u, 2 * u, segH - u]);\n    halves.push([lx, yy, 2 * u, segH - u], [rx, yy, 2 * u, segH - u]);\n    if (step > 0 && r % 5 === 2) lights.push([rx, yy, u, u]);\n  }\n  const fill = (list, col) => {\n    c.fillStyle = col;\n    c.beginPath();\n    for (const q of list) c.rect(q[0], q[1], q[2], q[3]);\n    c.fill();\n  };\n  fill(shadows, P.back);\n  fill(halves, P.frame);\n  fill(lights, P.text);\n  c.restore();\n}\n\n// Draws: a replica's counter display, a framed pixel panel showing its value\nfunction counterPanel(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const value = o.value ?? 10;\n  const col = o.col || P.live;\n  const line = o.line || P.frame;\n  const a = (o.a ?? 1) * inn;\n  pxBox(c, x, y, 36 * u, 22 * u, { px: u, fill: P.deep, line, a });\n  pixText(c, String(value), x, y, { px: Math.round(2 * u), col, glow: col !== P.back && col !== P.past, a });\n}\n\nfunction draw(c, s, d) {\n  const st = stepTime(s, 12);\n\n  // entrances, stepped on with the look's appear()\n  const wallIn = appear(s, 0, 0.25);\n  const leftIn = appear(s, 0, 0.25);\n  const rightIn = appear(s, 0, 0.25);\n  const ctrIn = appear(s, 0.1, 0.25);\n\n  // the divide\n  partitionWall(c, WALL_X, WALL_Y, 1, { in: wallIn.p, crack: seg(s, CRACK_AT, CRACK_AT + 0.25) });\n\n  // the two replicas\n  server(c, LEFT_X, SERVER_Y, 1, { in: leftIn.p, a: leftIn.a });\n  server(c, RIGHT_X, SERVER_Y, 1, { in: rightIn.p, a: rightIn.a });\n\n  // packets in sync, crossing the divide\n  const crossings = [\n    { t0: 0.0, dir: 1 },\n    { t0: 0.4, dir: -1 },\n    { t0: 0.8, dir: 1 }\n  ];\n  const SPAN = 0.8;\n  for (const k of crossings) {\n    if (s < k.t0 || s >= k.t0 + SPAN || s >= CRACK_AT) continue;\n    const p = clamp((st - k.t0) / SPAN);\n    const xa = k.dir > 0 ? LEFT_X + 96 : RIGHT_X - 96;\n    const xb = k.dir > 0 ? RIGHT_X - 96 : LEFT_X + 96;\n    const ap = appear(s, k.t0, 0.15);\n    const vp = vanish(s, k.t0 + SPAN - 0.15, 0.15);\n    const a = Math.min(ap.a, vp.a);\n    if (a <= 0) continue;\n    packet(c, pxSnap(lerp(xa, xb, p)), LANE_Y, 1, { t: s, flip: k.dir < 0, in: ap.p, a });\n  }\n\n  // after the crack: packets bounce off the gap and disappear\n  const bounces = [\n    { t0: 1.85, dir: 1 },\n    { t0: 2.15, dir: -1 }\n  ];\n  for (const b of bounces) {\n    if (s < b.t0) continue;\n    const go = 0.35, back = 0.3;\n    const start = b.dir > 0 ? LEFT_X + 96 : RIGHT_X - 96;\n    const hit = WALL_X - b.dir * 60;\n    const rebound = hit - b.dir * 66;\n    const ap = appear(s, b.t0, 0.15);\n    let x, a = ap.a, flip = b.dir < 0, moving = true;\n    if (st < b.t0 + go) {\n      x = lerp(start, hit, clamp((st - b.t0) / go));\n    } else {\n      const v = vanish(s, b.t0 + go + 0.05, back);\n      if (v.a <= 0) continue;\n      x = lerp(hit, rebound, clamp((st - b.t0 - go) / back));\n      a = v.a;\n      flip = !flip;\n      if (s < b.t0 + go + 0.2) pixBurst(c, hit + b.dir * 30, LANE_Y, 0.6, { k: seg(s, b.t0 + go, b.t0 + go + 0.2), col: P.flight });\n      moving = false;\n    }\n    packet(c, pxSnap(x), LANE_Y, 1, { t: moving ? s : undefined, flip, a, in: ap.p });\n  }\n\n  // the counters\n  const written = s >= WRITE_AT + 1 / 12;\n  let col = P.live, line = P.frame;\n  if (written) { col = P.change; line = P.change; }\n  if (s >= BLINK_AT && s < BLINK_END) {\n    const on = Math.floor((st - BLINK_AT) * 4) % 2 === 0;\n    col = on ? P.change : P.past;\n    line = on ? P.change : P.frame;\n  }\n  counterPanel(c, LEFT_X, COUNTER_Y, 1, { value: written ? 12 : 10, col, line, in: ctrIn.p });\n  counterPanel(c, RIGHT_X, COUNTER_Y, 1, { value: written ? 15 : 10, col, line, in: ctrIn.p });\n\n  // the writes: an amber flash on each side\n  if (s >= WRITE_AT && s < WRITE_AT + 0.4) {\n    const k = seg(s, WRITE_AT, WRITE_AT + 0.33);\n    pixBurst(c, LEFT_X, COUNTER_Y, 1.2, { k, col: P.change });\n    pixBurst(c, RIGHT_X, COUNTER_Y, 1.2, { k, col: P.change });\n  }\n\n  // two truths: brackets close in on both counters\n  focus(c, WALL_X, COUNTER_Y, RIGHT_X - LEFT_X + 240, 150, seg(s, BLINK_AT, BLINK_AT + 0.3));\n\n  // type\n  if (s >= 1.9) {\n    const n = Math.floor((s - 1.9) * 12) + 1;\n    pixText(c, 'PARTITION', WALL_X, 150, { px: 6, col: P.text, n, cursor: true });\n  }\n  if (s >= 4.6) {\n    const n = Math.floor((s - 4.6) * 12) + 1;\n    pixText(c, 'TWO TRUTHS', WALL_X, 790, { px: 6, col: P.text, n, cursor: true });\n  }\n}",
+          "anatomy-of-a-page-fault": "// Scene 04: Anatomy of a Page Fault. Four step panels in a row, one per beat.\n\nconst PANEL_X = [260, 620, 980, 1340];\nconst PANEL_Y = 400, PANEL_W = 330, PANEL_H = 400;\nconst PANEL_AT = [0, 2, 4, 6];\nconst TYPE_Y = 672;\nconst TLB_X = 260, TLB_Y = 450;\nconst ADDR_X = 260, ADDR_Y = 318;\nconst PTE_X = 620, PTE_Y = 400;\nconst DISK_X = 980, DISK_Y = 500;\nconst HOPS = [[980, 404], [1007, 368], [1034, 332], [1061, 296], [1088, 260]];\nconst HOP_AT = [4.3, 4.65, 5.0, 5.35];\nconst RAM_X = 1340, RAM_Y = 360, RAM_FREE = 6;\nconst INSTR_X = 1340, INSTR_Y = 520;\n\n// Draws: a step panel frame of the timeline\nfunction stepPanel(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1;\n  if (a <= 0) return;\n  pxBox(c, x, y, (o.w ?? 330) * sc, (o.h ?? 400) * sc, { fill: P.bg, line: P.back, shadow: false, a });\n}\n\n// Draws: a TLB as a 4x2 cell grid with an amber compare outline on the cell being checked\nfunction tlbCache(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  pixGrid(c, x, y, sc, { cols: 4, rows: 2, cell: 8, in: inn });\n  const scan = o.scan ?? -1;\n  if (scan < 0 || scan > 7) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const cs = 8 * u, w = 4 * cs + u, h = 2 * cs + u;\n  const x0 = pxSnap(x - w / 2, u), y0 = pxSnap(y - h / 2, u);\n  const cx = x0 + (scan % 4) * cs, cy = y0 + Math.floor(scan / 4) * cs;\n  c.save();\n  c.fillStyle = P.change;\n  c.fillRect(cx, cy, cs + u, u);\n  c.fillRect(cx, cy + cs, cs + u, u);\n  c.fillRect(cx, cy, u, cs + u);\n  c.fillRect(cx + cs, cy, u, cs + u);\n  c.restore();\n}\n\n// Draws: a page table of three entries, each a present bit and four frame-number cells\nfunction pageTableEntry(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const u = Math.max(1, Math.round(PX * sc));\n  const k = o.k ?? 1;\n  const rowsShown = Math.ceil(clamp(inn) * 3);\n  const cell = 7 * u, gap = u, rowH = cell + 4 * u;\n  const rowW = 5 * (cell + gap) - gap + 4 * u;\n  for (let r = 0; r < rowsShown; r++) {\n    const ry = y + (r - 1) * (rowH + 2 * u);\n    const active = r === 1;\n    pxBox(c, x, ry, rowW, rowH, { px: u, fill: P.bg2, line: active ? P.frame : P.back, shadow: active });\n    const x0 = pxSnap(x - rowW / 2 + 2 * u, u), y0 = pxSnap(ry - cell / 2, u);\n    for (let i = 0; i < 5; i++) {\n      let col = P.back;\n      if (i === 0) col = active ? (k >= 1 ? P.change : P.back) : P.past;\n      c.fillStyle = col;\n      c.fillRect(x0 + i * (cell + gap), y0, cell, cell);\n      if (i === 0) {\n        c.fillStyle = P.bg;\n        c.fillRect(x0 + cell, y0, gap, cell);\n      }\n    }\n  }\n}\n\n// Draws: a disk drive casing with a pixel platter whose marker steps round when spinning\nfunction diskDrive(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const u = Math.max(1, Math.round(PX * sc * lerp(0.5, 1, inn)));\n  pxBox(c, x, y, 34 * u / 2 * 1.0 + 30 * u / 2, 15 * u, { px: Math.max(1, Math.round(u / 2)), fill: P.bg2, line: P.frame, a: inn });\n  const base = [\n    '...FFFFF...',\n    '.FFDDDDDFF.',\n    '.FDDDDDDDF.',\n    'FDDDDDDDDDF',\n    'FDDDDDDDDDF',\n    'FDDDDSDDDDF',\n    'FDDDDDDDDDF',\n    'FDDDDDDDDDF',\n    '.FDDDDDDDF.',\n    '.FFDDDDDFF.',\n    '...FFFFF...'\n  ];\n  const marks = [[2, 5], [5, 8], [8, 5], [5, 2]];\n  const spinning = o.t != null;\n  const m = marks[spinning ? Math.floor(o.t * 8) % 4 : 0];\n  const rows = base.map((row, r) => r === m[0] ? row.slice(0, m[1]) + 'A' + row.slice(m[1] + 1) : row);\n  sprite(c, rows, x, y, u, { F: P.frame, D: P.back, S: P.frame, A: spinning ? P.live : P.past },\n    { shadow: true, glow: spinning ? P.live : undefined, a: inn });\n}\n\n// Draws: a memory page as a small sheet with a folded corner\nfunction pageBlock(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1;\n  if (a <= 0) return;\n  const col = o.col || P.flight;\n  const rows = [\n    'FFFFFF..',\n    'FCCCCCF.',\n    'FCLLLCCF',\n    'FCCCCCCF',\n    'FCLLLLCF',\n    'FCCCCCCF',\n    'FCLLLLCF',\n    'FCCCCCCF',\n    'FFFFFFFF'\n  ];\n  sprite(c, rows, x, y, PX * sc, { F: P.frame, C: col, L: P.bg2 }, { shadow: true, glow: col, a });\n}\n\n// Draws: a RAM frame map with used frames in grey and one free frame\nfunction ramMap(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const free = o.free ?? 6;\n  const fills = {};\n  for (let i = 0; i < 12; i++) if (i !== free) fills[i] = P.back;\n  if (o.fill) fills[free] = o.fill;\n  pixGrid(c, x, y, sc, { cols: 4, rows: 3, cell: 8, fills, empty: P.bg2, in: inn });\n}\n\n// Draws: an instruction line, a pointer and its opcode blocks that light as it re-runs\nfunction instructionRow(c, x, y, sc = 1, o = {}) {\n  const inn = o.in ?? 1;\n  if (inn <= 0) return;\n  const k = o.k ?? 1;\n  const run = k > 0;\n  const u = Math.max(1, Math.round(PX * sc));\n  sprite(c, ['P...', 'PP..', 'PPP.', 'PPPP', 'PPP.', 'PP..', 'P...'], x - 23 * u, y, u,\n    { P: run ? P.live : P.past }, { glow: run ? P.live : undefined, a: inn });\n  blockBar(c, x + 4 * u, y, sc, { n: Math.floor(k * 6), max: 6, dir: 'right', col: P.live, empty: P.past, block: 5, thick: 5, a: inn });\n}\n\nfunction draw(c, s, d) {\n  // panel frames and the timeline links between them\n  for (let i = 0; i < 4; i++) {\n    const ap = appear(s, PANEL_AT[i]);\n    stepPanel(c, PANEL_X[i], PANEL_Y, 1, { a: ap.a });\n    if (i > 0 && s >= PANEL_AT[i]) {\n      flow(c, PANEL_X[i - 1] + PANEL_W / 2 + 6, PANEL_Y, PANEL_X[i] - PANEL_W / 2 - 6, PANEL_Y, ap.p, { mode: 'draw', col: P.frame });\n    }\n  }\n\n  // Panel 1: the address checks the TLB, nothing lights\n  const a1 = appear(s, 0, 0.2);\n  packet(c, ADDR_X, ADDR_Y, 1, { in: a1.p });\n  const scanStep = Math.floor(seg(s, 0.05, 0.45) * 8);\n  tlbCache(c, TLB_X, TLB_Y, 1, { in: a1.p, scan: s >= 0.05 && s < 0.45 ? scanStep : -1 });\n  if (s >= 1.4 && s < 2) focus(c, TLB_X, TLB_Y, 198, 102, seg(s, 1.4, 1.6));\n\n  // Panel 2: the page table entry's not-present bit\n  if (s >= 2) {\n    const a2 = appear(s, 2, 0.25);\n    pageTableEntry(c, PTE_X, PTE_Y, 1, { in: a2.p, k: s >= 2.3 ? 1 : 0 });\n    if (s >= 2.7 && s < 4) focus(c, PTE_X, PTE_Y, 240, 180, seg(s, 2.7, 2.9));\n  }\n\n  // Panel 3: the disk spins and the page climbs in stepped hops\n  if (s >= 4) {\n    const a3 = appear(s, 4, 0.25);\n    diskDrive(c, DISK_X, DISK_Y, 2, { in: a3.p, t: s < 6 ? s : undefined });\n    let pos = HOPS[0];\n    for (let i = 0; i < HOP_AT.length; i++) {\n      if (s >= HOP_AT[i]) {\n        const k = Math.ceil(seg(s, HOP_AT[i], HOP_AT[i] + 0.3) * 5) / 5;\n        const [x0, y0] = HOPS[i], [x1, y1] = HOPS[i + 1];\n        pos = qpt(x0, y0, x1, y1, 30, k);\n      }\n    }\n    const blockA = s < 4.25 ? appear(s, 4.0, 0.25).a : (s < 6 ? 1 : vanish(s, 6, 0.15).a);\n    pageBlock(c, pxSnap(pos[0]), pxSnap(pos[1]), 1, { a: blockA });\n    if (s >= 5.75 && s < 6) focus(c, DISK_X, 380, 260, 300, seg(s, 5.75, 5.95));\n  }\n\n  // Panel 4: the page lands in the free frame, turns green, and the instruction re-runs\n  if (s >= 6) {\n    const a4 = appear(s, 6, 0.25);\n    const landed = s >= 6.4;\n    const cellFill = !landed ? null : (s < 6.55 ? P.flight : P.live);\n    ramMap(c, RAM_X, RAM_Y, 1, { in: a4.p, free: RAM_FREE, fill: cellFill });\n    if (!landed) {\n      const k = Math.ceil(seg(s, 6.1, 6.4) * 5) / 5;\n      pageBlock(c, 1365, pxSnap(lerp(226, 363, k)), 2 / 3, { a: a4.a });\n    }\n    instructionRow(c, INSTR_X, INSTR_Y, 1, { in: a4.p, k: Math.ceil(seg(s, 6.8, 7.2) * 6) / 6 });\n    if (s >= 7.3) focus(c, RAM_X, 440, 240, 300, seg(s, 7.3, 7.5));\n  }\n\n  // type cues, one character per frame, ending on a solid block cursor\n  if (s >= 0.5) {\n    const n1 = Math.floor((s - 0.5) * 12) + 1;\n    pixText(c, '1 TLB MISS', PANEL_X[0], TYPE_Y, { px: 4, n: n1, cursor: s < 2.3 });\n  }\n  if (s >= 2.3) {\n    const n2 = Math.floor((s - 2.3) * 12) + 1;\n    pixText(c, '2 NOT PRESENT', PANEL_X[1], TYPE_Y, { px: 4, n: n2, cursor: true });\n  }\n}"
+        },
+        "at": 1792581442122,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [
+          {
+            "scene": "carry-ripples-through",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          },
+          {
+            "scene": "lexer-splits-the-line",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          },
+          {
+            "scene": "pick-a-pivot",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          },
+          {
+            "scene": "the-crawler-s-rounds",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          },
+          {
+            "scene": "the-long-way-home",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          },
+          {
+            "scene": "spin-up-more-servers",
+            "error": "Claude CLI: You've hit your session limit · resets 1:30pm (Europe/Warsaw)"
+          }
+        ],
+        "cost": 1.9919968
+      }
+    }
+  ]
+}
