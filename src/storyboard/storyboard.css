@@ -610,7 +610,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .activity-failures { margin: 2px 0 0; padding: 0 0 0 14px; display: grid; gap: 3px; font-size: var(--text-caption); color: var(--soft); overflow-wrap: anywhere; }
 .sb .activity-failures b { font-weight: 600; color: var(--err); }
 .sb .activity-failures .more { list-style: none; color: var(--muted); }
-.sb .activity-notes { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(380px, calc(100vw - 32px)); display: grid; gap: 8px; }
+.sb .activity-notes { position: fixed; right: calc(16px + var(--chat-inset, 0px)); bottom: 16px; z-index: 40; width: min(380px, calc(100vw - 32px)); display: grid; gap: 8px; }
 .sb .activity-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 8px; box-shadow: 0 10px 30px #0007; font-size: var(--text-ui); }
 .sb .activity-note.ok { border-left-color: var(--ok); }
 .sb .activity-note.warn { border-left-color: var(--warning); }
@@ -987,7 +987,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .panel-toggle[aria-expanded="true"] { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 55%, var(--line)); }
 .sb .panel-toggle-count { min-width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--warning); color: var(--ground); font: 700 var(--text-micro) var(--mono); }
 .sb .panel-toggle-busy { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: sb-pulse 1s ease-in-out infinite; }
-.sb .tool-panel { z-index: 19; width: min(520px, calc(100vw - 36px)); }
+.sb .tool-panel { z-index: 19; width: min(520px, calc(100vw - 36px - var(--chat-inset, 0px))); }
 .sb .tool-panel .specialists { display: grid; gap: 12px; min-width: 0; }
 /* Specialist review docked on the left of the Plan: it scrolls on its own, held below the top bar and board header.
    Short enough to stay below them at the foot of a short plan too, where it can go no lower than the plan ends. */
@@ -1086,7 +1086,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .preserve-list li { grid-template-columns: 14px minmax(0, 1fr) auto; }
 .sb .preserve-mark { color: var(--cat, var(--cyan)); font-size: var(--text-micro); padding-top: 6px; }
 
-.sb .scene-comments { position: fixed; z-index: 18; top: 62px; right: 18px; bottom: 18px; width: min(390px, calc(100vw - 36px)); box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 16px; border: 1px solid #3A4149; border-radius: 11px; background: color-mix(in oklab, var(--panel) 96%, transparent); box-shadow: 0 20px 70px rgba(0,0,0,.55); backdrop-filter: blur(12px); overflow: auto; }
+.sb .scene-comments { position: fixed; z-index: 18; top: 62px; right: calc(18px + var(--chat-inset, 0px)); bottom: 18px; width: min(390px, calc(100vw - 36px - var(--chat-inset, 0px))); box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 16px; border: 1px solid #3A4149; border-radius: 11px; background: color-mix(in oklab, var(--panel) 96%, transparent); box-shadow: 0 20px 70px rgba(0,0,0,.55); backdrop-filter: blur(12px); overflow: auto; }
 /* A tool panel opened as a popover under its button: as tall as its content, and compact. */
 .sb .scene-comments.popover { bottom: auto; max-height: calc(100vh - 80px); width: min(430px, calc(100vw - 16px)); gap: 8px; padding: 10px 12px 12px; }
 .sb .popover .comments-head { align-items: center; padding-bottom: 6px; }
@@ -2864,8 +2864,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .cut-summary .takes li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px auto; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 6px; font-size: var(--text-caption); }
 .sb .cut-summary .takes li.on { background: color-mix(in oklab, var(--cyan) 12%, transparent); }
 .sb .cut-summary .takes button { padding: 0 6px; height: 24px; }
-/* On a wide screen the Editor makes room for its Inspector rather than being covered by it: the timeline stays whole. */
-@media (min-width: 1180px) { .sb .workspace-content.editor-docked, .sb .board-workspace:has(.workspace-content.editor-docked) > .board-context { padding-right: 530px; } }
+/* On a wide screen the timeline makes room for its Inspector rather than being covered by it: the timeline stays whole.
+   With the chat open beside the page it takes that much more width to dock. */
+@media (min-width: 1180px) { body:not(.chat-open) .sb .workspace-content.editor-docked, body:not(.chat-open) .sb .board-workspace:has(.workspace-content.editor-docked) > .board-context { padding-right: 530px; } }
+@media (min-width: 1640px) { body.chat-open .sb .workspace-content.editor-docked, body.chat-open .sb .board-workspace:has(.workspace-content.editor-docked) > .board-context { padding-right: 530px; } }
 /* Scene lengths: the scene's end handle, a scene given a length, and the Inspector's plan, fit and ranges. */
 .sb .editor-item.scene.selected { box-shadow: inset 0 0 0 1.5px var(--cyan); }
 .sb .editor-item.scene.fitted { background-image: repeating-linear-gradient(90deg, transparent 0 7px, color-mix(in oklab, var(--cyan) 10%, transparent) 7px 8px); }
