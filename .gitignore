@@ -21,3 +21,6 @@ release/
 
 # Pictures of a deck attached but not yet planned from (tools/board-sources.ts)
 storyboards/sources/_drafts/
+
+# Git worktrees Claude Code makes for parallel work: local checkouts, never part of the project
+.claude/worktrees/
