@@ -240,9 +240,15 @@ function Chip({ p, section, disabled, target, dragged, onDrag, onOver, onChange,
       <button type="button" className="chip-text" disabled={disabled} onClick={edit} title={tr('Edit')}>
         {p.text}{section === 'facts' && p.source && <span className="chip-source"> · {p.source}</span>}
       </button>
-      <details className="dropdown chip-move">
+      {/* Opens upward when the window has no room for it below the chip. */}
+      <details className="dropdown chip-move" onToggle={e => {
+        const d = e.currentTarget, menu = d.querySelector('.chip-menu');
+        if (!d.open || !menu) return;
+        const r = d.getBoundingClientRect(), h = menu.getBoundingClientRect().height + 12;
+        d.classList.toggle('up', innerHeight - r.bottom < h && r.top > h);
+      }}>
         <summary className="chip-icon" aria-label={tr('Move to another section')} title={tr('Move to another section')}><ArrowLeftRight className="glyph" /></summary>
-        <div className="chip-menu">
+        <div className="chip-menu" data-label={tr('Move to')}>
           {ALL.filter(s => s !== section).map(s => <button key={s} type="button" disabled={disabled} onClick={() => onMove(s)}>{SECTIONS[s].label}</button>)}
         </div>
       </details>

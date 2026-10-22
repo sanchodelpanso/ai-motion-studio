@@ -146,7 +146,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .shot-head h3 { margin: 0; font-size: var(--text-heading); font-weight: 700; font-stretch: 108%; display: flex; align-items: center; gap: 10px; }
 .sb .shot-head .state { font-family: var(--mono); font-size: var(--text-caption); color: var(--muted); }
 .sb .shot-file { font-family: var(--mono); font-size: var(--text-caption); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: -8px; }
-.sb .field-label { font-family: var(--mono); font-size: var(--text-label); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.sb .field-label { font-family: var(--mono); font-size: var(--text-label); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-bottom: 6px; }
 .sb .field-label span { text-transform: none; letter-spacing: 0; color: var(--faint); }
 .sb textarea { width: 100%; min-height: 84px; resize: vertical; font: var(--text-control)/1.5 var(--display); color: var(--text); background: var(--ground); border: 1px solid var(--control-line); border-radius: 8px; padding: 10px 12px; }
 .sb :focus-visible { outline-color: var(--cyan); }
@@ -258,7 +258,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .vfield select { width: 100%; }
 .sb input[type="range"] { accent-color: var(--cyan); width: 100%; }
 .sb .check input.num { width: 58px; height: 26px; background: var(--ground); border: 1px solid var(--control-line); border-radius: 5px; color: var(--text); font: var(--text-caption) var(--mono); padding: 0 6px; }
-.sb .check { flex-wrap: wrap; }
+/* A long label wraps beside its box, never leaving the box alone on a line above it. */
+.sb .check > input:is([type="checkbox"], [type="radio"]) { flex: none; }
 .sb code { font-family: var(--mono); font-size: var(--text-caption); background: var(--ground); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--text); }
 .sb .progress { display: grid; gap: 6px; }
 .sb .progress .bar { height: 6px; border-radius: 3px; background: var(--ground); overflow: hidden; }
@@ -946,7 +947,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 
 /* Codex review in its side panel. */
 .sb .visual-review { display: grid; gap: 12px; min-width: 0; }
-.sb .tool-panel .points-grid { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+/* In a panel the grid's rounded edge is a ring drawn over its cells rather than a clip, so the tooltips in it can open
+   past its edges; they open downward, into the panel. */
+.sb .tool-panel .points-grid { position: relative; margin: 0; }
+.sb .tool-panel .points-grid::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 0 0 3px var(--panel); pointer-events: none; }
+.sb .tool-panel .brief-tip::after { bottom: auto; top: calc(100% + 7px); }
+.sb .tool-panel .brief-tip:hover::before { bottom: auto; top: 100%; }
 .sb .tool-panel .points { padding: 10px 12px 12px; }
 .sb .tool-panel .points select { width: 100%; }
 .sb .review-count { margin: 6px 0 0; }
@@ -987,12 +993,13 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .revisions summary { cursor: pointer; font-size: var(--text-ui); color: var(--soft); }
 .sb .revisions details[open] { display: grid; gap: 8px; padding-bottom: 6px; }
 .sb .plan-warning { margin-bottom: 12px; }
-.sb .view-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.sb .view-toolbar .workspace-tabs { min-width: 0; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+/* Short of room, the actions drop below the tabs rather than squeezing them out of sight. */
+.sb .view-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin-bottom: 20px; }
+.sb .view-toolbar .workspace-tabs { flex: none; max-width: 100%; min-width: 0; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .sb .view-toolbar .workspace-tabs > button { min-height: 40px; padding: 9px 14px; border: 0; border-radius: 6px; }
 .sb .view-toolbar .workspace-tabs > button[aria-selected="true"] { color: var(--text); background: var(--panel2); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .sb #plan-view-panel-overview > .plan { margin-top: 0; }
-.sb .view-toolbar-actions { display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 10px; }
+.sb .view-toolbar-actions { display: flex; flex: none; margin-left: auto; align-items: center; justify-content: flex-end; gap: 10px; }
 .sb .panel-toggle { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--soft); font: var(--text-ui) var(--display); white-space: nowrap; cursor: pointer; }
 .sb .panel-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; }
 .sb .panel-toggle:hover, .sb .panel-toggle:focus-visible { color: var(--text); border-color: #3A4047; }
@@ -1363,7 +1370,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .chips .chip.ai { border-style: dashed; border-color: color-mix(in oklab, var(--proposed) 55%, transparent); background: color-mix(in oklab, var(--proposed) 7%, var(--panel2)); }
 .sb .chips .chip.dragged { opacity: .4; }
 .sb .chips .chip.target::before, .sb .chips .chip-add.target::before { content: ""; position: absolute; left: -5px; top: 3px; bottom: 3px; width: 2px; border-radius: 1px; background: var(--cyan); }
-.sb .chip-text { font: inherit; color: inherit; text-align: left; padding: 3px 4px; border-radius: 4px; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.sb .chip-text { font: inherit; color: inherit; text-align: left; padding: 3px 4px; border-radius: 4px; min-width: 0; overflow-wrap: break-word; cursor: text; }
 .sb .chip-text:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 6%, transparent); }
 .sb .chip-text:focus-visible, .sb .chip-icon:focus-visible, .sb .chip-check:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
 .sb .chip-source { color: var(--muted); font-size: var(--text-caption); }
@@ -1377,7 +1384,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .chip-move { position: relative; flex: none; }
 .sb .chip-move[open] > .chip-icon { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
 .sb .chip-menu { position: absolute; z-index: var(--z-popover); top: calc(100% + 6px); right: -26px; min-width: 210px; padding: 5px; display: grid; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 10px 30px #0008; cursor: default; }
-.sb .chip-menu::before { content: "Move to"; font-family: var(--mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 4px 8px 2px; }
+.sb .chip-menu::before { content: attr(data-label); font-family: var(--mono); font-size: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 4px 8px 2px; }
+.sb .chip-move.up .chip-menu { top: auto; bottom: calc(100% + 6px); }
 .sb .chip-menu button { font: inherit; font-size: var(--text-ui); color: var(--soft); text-align: left; padding: 6px 8px; border-radius: 5px; }
 .sb .chip-menu button:hover:not(:disabled), .sb .chip-menu button:focus-visible { color: var(--text); background: var(--panel2); }
 .sb .chip-menu button:focus-visible { outline-offset: -2px; }
@@ -2758,8 +2766,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .final-summary.fix::before { background: var(--err); }
 .sb .view-toolbar + .scene-strip, .sb .view-toolbar + .plan-warning + .scene-strip { margin-top: -6px; }
 @container app (max-width: 760px) {
-  .sb .view-toolbar { flex-wrap: wrap; }
-  .sb .view-toolbar .workspace-tabs { overflow-x: auto; max-width: 100%; }
   .sb .view-toolbar-actions { flex: 0 1 auto; min-width: 0; max-width: 100%; flex-wrap: wrap; }
 }
 
