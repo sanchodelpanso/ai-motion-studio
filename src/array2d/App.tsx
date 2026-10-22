@@ -37,6 +37,9 @@ export default function App() {
   const [saveState, setSaveState] = useState('Saved on this device');
   const [notification, setNotification] = useState(initial.recovered ? 'Could not restore saved settings. A fresh example is ready.' : '');
   const [help, setHelp] = useState(false);
+  // Closed, the help gives focus back to the button that opened it.
+  const helpOpener = useRef<HTMLElement | null>(null);
+  useEffect(() => { if (!help) helpOpener.current?.focus(); }, [help]);
   const [error, setError] = useState('');
   const [valuesInput, setValuesInput] = useState(project.values.join(', '));
   const [indexInput, setIndexInput] = useState(String(project.focusIndex));
@@ -251,7 +254,7 @@ export default function App() {
             <div className="timeline-footer"><span><span className="timeline-legend" />{tr('6 scenes')} <span>·</span> {formatTime(total)} {tr('total')}</span><span>{tr('Drag the playhead to explore')}</span></div>
           </section>
           <section className="narration-card"><div className="narration-symbol">“</div><div><div className="narration-title"><span className="eyebrow">{tr('NARRATION CUE')}</span><span>{tr('Your voice, your pace')}</span></div><p>{narration(project, frame.sceneIndex)}</p></div></section>
-          <div className="workspace-footnote"><span>{tr('Built for explaining. Ready for recording.')}</span><button className="text-button" onClick={() => setHelp(true)}><Icon name="help" size={15} />{tr('Recording & shortcuts')}</button></div>
+          <div className="workspace-footnote"><span>{tr('Built for explaining. Ready for recording.')}</span><button className="text-button" onClick={e => { helpOpener.current = e.currentTarget; setHelp(true); }}><Icon name="help" size={15} />{tr('Recording & shortcuts')}</button></div>
         </main>
 
         <aside className="inspector" onFocusCapture={() => setPlaying(false)}>

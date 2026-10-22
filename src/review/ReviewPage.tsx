@@ -1,10 +1,11 @@
 // The page an invite opens: one storyboard to watch and comment on, under the name the reviewer gives (kept on their
 // device: there are no accounts yet). The owner can open it too, as /review.html?board=<id>, to see what a reviewer
 // sees. What it may reach is the server's to decide (tools/share-gate.ts); this page only shows what it got.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { onServerEvent } from '../storyboard/dev-server.ts';
 import { GUEST_NAME_KEY, MAX_GUEST_NAME, commentsOf, shareApi, type ShareMe, type ShareView } from '../storyboard/share.ts';
+import { useModalFocus } from '../storyboard/LookPicker.tsx';
 import ReviewPlayer from './ReviewPlayer.tsx';
 import ScriptPanel, { type Target } from './ScriptPanel.tsx';
 
@@ -12,13 +13,17 @@ const storedName = () => { try { return localStorage.getItem(GUEST_NAME_KEY)?.tr
 
 function NameDialog({ title, name, onSave, onCancel }: { title: string; name: string; onSave(name: string): void; onCancel?(): void }) {
   const [value, setValue] = useState(name);
+  // The page behind is inert while it asks: focus stays in the dialog and goes back where it was after.
+  const box = useRef<HTMLFormElement>(null), field = useRef<HTMLInputElement>(null);
+  useModalFocus(box);
+  useEffect(() => field.current?.focus(), []);
   return <div className="review-modal-backdrop">
-    <form className="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-name-h" onSubmit={e => { e.preventDefault(); if (value.trim()) onSave(value.trim().slice(0, MAX_GUEST_NAME)); }}
+    <form ref={box} tabIndex={-1} className="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-name-h" onSubmit={e => { e.preventDefault(); if (value.trim()) onSave(value.trim().slice(0, MAX_GUEST_NAME)); }}
       onKeyDown={e => { if (e.key === 'Escape' && onCancel) onCancel(); }}>
       <p className="review-kicker">{tr('You\'re invited to review')}</p>
       <h1 id="review-name-h">{title}</h1>
       <label className="review-field"><span>{tr('Your name')}</span>
-        <input autoFocus value={value} maxLength={MAX_GUEST_NAME} onChange={e => setValue(e.target.value)} placeholder={tr('e.g. Anna')} autoComplete="name" /></label>
+        <input ref={field} value={value} maxLength={MAX_GUEST_NAME} onChange={e => setValue(e.target.value)} placeholder={tr('e.g. Anna')} autoComplete="name" /></label>
       <p className="hint">{tr('Shown next to your comments. Saved on this device only.')}</p>
       <div className="review-compose-actions">
         {onCancel && <button type="button" className="quiet" onClick={onCancel}>{tr('Cancel')}</button>}

@@ -17,7 +17,7 @@ body.chat-open #root { margin-right: var(--chat-width); }
 .chat-toggle:hover { color: var(--c-text); border-color: var(--c-faint); }
 .chat-toggle.on { background: color-mix(in oklab, var(--c-cyan) 16%, transparent); border-color: color-mix(in oklab, var(--c-cyan) 50%, transparent); color: var(--c-text); }
 
-.chat-drawer { position: fixed; z-index: 40; top: 52px; right: 0; bottom: 0; width: var(--chat-width); display: flex; flex-direction: column; background: var(--c-panel); border-left: 1px solid var(--c-line); color: var(--c-text); font-family: "Archivo Variable", Archivo, "Golos Text Variable", "Helvetica Neue", Arial, sans-serif; font-size: var(--text-control); line-height: 1.5; }
+.chat-drawer { position: fixed; z-index: var(--z-dock); top: 52px; right: 0; bottom: 0; width: var(--chat-width); display: flex; flex-direction: column; background: var(--c-panel); border-left: 1px solid var(--c-line); color: var(--c-text); font-family: "Archivo Variable", Archivo, "Golos Text Variable", "Helvetica Neue", Arial, sans-serif; font-size: var(--text-control); line-height: 1.5; }
 .chat-drawer svg { width: 15px; height: 15px; flex: none; }
 .chat-drawer :focus-visible, .chat-toggle:focus-visible { outline-color: var(--c-cyan); }
 .chat-drawer button { font: inherit; cursor: pointer; }
@@ -200,7 +200,7 @@ a.chat-file:hover { background: var(--c-panel2); }
 .chat-sched-arrow { transition: transform .15s ease; width: 11px !important; height: 11px !important; opacity: .7; }
 .chat-sched-arrow.open { transform: rotate(180deg); }
 
-.chat-sched-popover { position: absolute; bottom: 100%; right: 12px; margin-bottom: 8px; width: 330px; max-width: calc(100vw - 28px); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 30; padding: 12px; display: grid; gap: 10px; font-size: var(--text-caption); animation: chat-popover-in .15s ease-out; }
+.chat-sched-popover { position: absolute; z-index: var(--z-popover); bottom: 100%; right: 12px; margin-bottom: 8px; width: 330px; max-width: calc(100vw - 28px); background: var(--c-panel); border: 1px solid var(--c-line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding: 12px; display: grid; gap: 10px; font-size: var(--text-caption); animation: chat-popover-in .15s ease-out; }
 @keyframes chat-popover-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .chat-sched-popover-head { display: flex; align-items: center; justify-content: space-between; }
 .chat-sched-popover-title { display: flex; align-items: center; gap: 6px; color: var(--c-cyan); font-size: var(--text-caption); }

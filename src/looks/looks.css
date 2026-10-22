@@ -63,7 +63,7 @@
 .sb.looks .look-app-tags { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: var(--text-caption); }
 .sb.looks .look-app-tags input { flex: 1; min-width: 0; }
 .sb.looks .empty { max-width: 620px; }
-@media (max-width: 600px) { .sb.looks .looks-page { padding: 16px 16px 40px; } .sb.looks .looks-intro h1 { font-size: var(--text-display); } }
+@container app (max-width: 600px) { .sb.looks .looks-page { padding: 16px 16px 40px; } .sb.looks .looks-intro h1 { font-size: var(--text-display); } }
 .sb.looks .looks-plan, .sb.looks .looks-showcase, .sb.looks .looks-3d { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .sb.looks .looks-showcase-head .hint { text-align: right; }
 .sb.looks .looks-showcase-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
@@ -84,7 +84,7 @@
 /* A drawn application opened at full size. */
 .sb .look-loop-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
 .sb .look-loop-open .look-loop { display: block; }
-.sb .look-detail-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .6); }
+.sb .look-detail-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .6); }
 .sb .look-detail { width: min(1280px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 10px; background: var(--ground); box-shadow: 0 20px 60px rgb(0 0 0 / .4); }
 .sb .look-detail-head { display: flex; align-items: center; gap: 10px; }
 .sb .look-detail-head .spacer { flex: 1; }

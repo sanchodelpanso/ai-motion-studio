@@ -31,6 +31,23 @@
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
+/* The page's own width, which the open chat takes from: layouts break by it (@container app) rather than by the window. */
+#root { container: app / inline-size; }
+/* What sits over what, lowest first. The top bar is above the chat only so its menus clear it (the two never overlap);
+   a modal covers both; menus and autocomplete open above a modal, since some are opened from inside one. Above all of
+   these is the browser's top layer (<dialog>.showModal(), popover), which no z-index reaches. */
+:root {
+  --z-raised: 1;    /* a sibling lifted inside its own component */
+  --z-sticky: 10;   /* the board's sticky header */
+  --z-panel: 20;    /* side panels over the workspace */
+  --z-rail: 25;     /* the workspace rail: a panel never covers navigation */
+  --z-dock: 30;     /* the chat drawer */
+  --z-topbar: 40;   /* the top bar, and every menu that drops from it */
+  --z-modal: 50;    /* full-window dialogs and their backdrops */
+  --z-popover: 60;  /* menus, pickers, autocomplete */
+  --z-toast: 70;    /* activity notes */
+  --z-tooltip: 80;
+}
 body { background: var(--bg); overflow: hidden; font-size: var(--text-ui); }
 /* Text can be selected and copied (an error, a comment, the narration); only the surfaces dragged on are not, so a drag
    never selects the words around it. The strips, tracks and cards dragged elsewhere say so in their own rules. */
@@ -288,7 +305,7 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: var
 .playhead::before { content: ''; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--accent); }
 
 /* dialogs */
-.modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 24px; background: #08090bcc; backdrop-filter: blur(5px); }
+.modal-backdrop { position: fixed; z-index: var(--z-modal); inset: 0; display: grid; place-items: center; padding: 24px; background: #08090bcc; backdrop-filter: blur(5px); }
 .modal { width: min(520px, 100%); max-height: min(820px, 94vh); overflow: auto; display: grid; gap: 13px; padding: 20px; border: 1px solid #3a4049; border-radius: 14px; background: var(--panel); box-shadow: 0 30px 90px #000c; }
 .modal header, .modal footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .modal h2 { margin: 1px 0 0; font-size: var(--text-title); }
@@ -313,13 +330,13 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: var
 .story-number { color: var(--accent-soft); font: 500 var(--text-label) var(--mono); }
 .story-actions { display: flex; justify-content: space-between; padding: 0 6px 7px; }
 
-@media (max-width: 1100px) {
+@container app (max-width: 1100px) {
   .segmented[aria-label="Gizmo"], .transport-hint { display: none; }
   .topbar { gap: 7px; padding-inline: 8px; }
   .doc-title span, .brand-light { display: none; }
   .doc-title { padding-left: 7px; }
 }
-@media (max-width: 760px) {
+@container app (max-width: 760px) {
   .studio { --inspector-width: min(320px, 88vw) !important; }
   .topbar .tool-group, .topbar .segmented[aria-label="Camera view"], .topbar > .btn.ghost { display: none; }
   .doc-title strong { max-width: 20vw; }
@@ -349,7 +366,7 @@ textarea.json-field { min-height: 64px; font-family: var(--mono); font-size: var
 .quota-meter.bad .quota-pct { color: var(--err); }
 @keyframes quota-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .quota.live .quota-dot { animation: none; } }
-@media (max-width: 1100px) { .quota-name, .quota-bar { display: none; } .quota { gap: 6px; } }
+@container app (max-width: 1100px) { .quota-name, .quota-bar { display: none; } .quota { gap: 6px; } }
 
 /* Reduced motion, on every page that uses these styles: nothing slides, scales, spins or pulses; fades stay. Every
    busy state also says so in colour or words, so stopping its animation hides nothing. */

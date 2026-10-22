@@ -109,10 +109,15 @@ export function ViewToolbar<T extends string>({ tabs, lead, help, helpLabel, chi
   </div>;
 }
 
-/** A workspace's ⓘ: what it is and what its buttons do, on hover, and as its description for screen readers. */
+/**
+ * A workspace's ⓘ: what it is and what its buttons do, on hover or focus, and as its description for screen readers.
+ * A click pins it open to read at leisure; Escape or leaving it closes it.
+ */
 export function HelpButton({ label, help }: { label: string; help: string }) {
   const id = useId();
-  return <><button type="button" className="view-help" aria-label={label} aria-describedby={id} data-tooltip={help}><Info /></button>
+  const [pinned, setPinned] = useState(false);
+  return <><button type="button" className="view-help" aria-label={label} aria-describedby={id} aria-expanded={pinned} data-tooltip={help}
+    onClick={() => setPinned(!pinned)} onBlur={() => setPinned(false)} onKeyDown={e => { if (e.key === 'Escape') setPinned(false); }}><Info /></button>
     <span id={id} hidden>{help}</span></>;
 }
 
@@ -167,7 +172,14 @@ export function SidePanel({ id, kicker, title, open, onClose, closeLabel, anchor
     return () => { window.removeEventListener('resize', place); window.removeEventListener('scroll', place, true); };
   }, [anchored, open, id]);
   return <aside id={id} className={docked ? 'stage-aside dock-panel tool-panel' : `scene-comments tool-panel${anchored ? ' popover' : ''}`} style={anchored ? at : undefined} aria-labelledby={`${id}-h`} hidden={!open}
-    onKeyDown={(e: ReactKeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) { e.stopPropagation(); close(); } }}>
+    onKeyDown={(e: ReactKeyboardEvent) => {
+      // Escape in a dialog opened from the panel closes that dialog only: a portalled one still sends its keys up through
+      // the panel, and a native one sits inside it.
+      const t = e.target as Element;
+      if (e.key !== 'Escape' || e.defaultPrevented || !e.currentTarget.contains(t) || t.closest('dialog[open]')) return;
+      e.stopPropagation();
+      close();
+    }}>
     {docked ? <div className="stage-aside-head"><p className="field-label" id={`${id}-h`} tabIndex={-1}>{title}</p>
       <button type="button" className="comments-close" aria-label={closeLabel} title={closeLabel} onClick={close}><X className="glyph" /></button></div>
     : <div className="comments-head"><div><p className="scene-block-label">{kicker}</p><h3 id={`${id}-h`} tabIndex={-1}>{title}</h3></div>

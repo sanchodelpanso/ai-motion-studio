@@ -53,7 +53,8 @@ export default function PerspectivePicker({ value, disabled, used, usedTitle = '
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { const t = e.target as Node; if (!root.current?.contains(t) && !pop.current?.contains(t)) setOpen(false); };
-    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } };
+    // Escape gives focus back to the button that opened it, rather than leaving it on a tile that is gone.
+    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); root.current?.querySelector<HTMLButtonElement>('button')?.focus(); } };
     document.addEventListener('pointerdown', away);
     document.addEventListener('keydown', esc, true);
     return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc, true); };

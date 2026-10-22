@@ -18,6 +18,7 @@ import '@fontsource/roboto-condensed/700.css';
 import { loadFonts } from '../fonts.ts';
 import '../app.css';
 import './arrow-keys.ts';
+import './tooltips.ts';
 import './storyboard.css';
 import DevPage from './DevMonitor.tsx';
 import StoryboardPage from './Storyboard.tsx';

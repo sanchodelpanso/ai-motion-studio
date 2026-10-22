@@ -46,6 +46,20 @@ export function ChatDock() {
     asked.current = false;
     requestAnimationFrame(() => document.querySelector<HTMLElement>('.chat-drawer textarea')?.focus());
   }, [open]);
+  // On a narrow window the open drawer covers the page below the top bar: what it covers leaves the Tab order too.
+  useEffect(() => {
+    if (!open) return;
+    const narrow = matchMedia('(max-width: 900px)'), covered: HTMLElement[] = [];
+    const apply = () => {
+      for (const el of covered.splice(0)) el.inert = false;
+      if (!narrow.matches) return;
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>('#root .sb > *')))
+        if (!el.inert && !el.contains(toggle.current)) { el.inert = true; covered.push(el); }
+    };
+    apply();
+    narrow.addEventListener('change', apply);
+    return () => { narrow.removeEventListener('change', apply); for (const el of covered) el.inert = false; };
+  }, [open]);
   const close = () => { setOpen(false); toggle.current?.focus(); };
   const scope = useMemo(pageScope, []);
   // Something put into the chat from the page (an asset's Ask in chat) opens it.

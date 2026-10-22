@@ -125,5 +125,5 @@ export function RefAutocomplete() {
       <span className="mono">{o.ref}</span><span className="hint">{o.label}</span>
     </li>)}
     <li className="ref-complete-hint" aria-hidden="true">{tr('↑↓ · Enter to insert · the run reads what it points to')}</li>
-  </ul>, document.body);
+  </ul>, state.el.closest('dialog[open]') ?? document.body); // in a modal dialog, inside it: outside, it would sit behind it, inert
 }

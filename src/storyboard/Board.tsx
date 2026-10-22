@@ -126,6 +126,11 @@ function ModeSwitch({ value, onChange }: { value: EditorMode; onChange(mode: Edi
   </span>;
 }
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** A control Space presses: a button, link, box, radio, tab or menu item (the timeline's own tracks aside). */
+const presses = (target: EventTarget | null) => target instanceof HTMLElement && !target.closest('.editor-viewport')
+  && !!target.closest('button, a[href], summary, select, input[type="checkbox"], input[type="radio"], input[type="button"], input[type="submit"], input[type="file"], [role="button"], [role="radio"], [role="tab"], [role="checkbox"], [role="switch"], [role^="menuitem"], [role="option"]');
+/** What is open over the page as a modal. */
+const MODALS = 'dialog:modal, .look-modal, .look-viewer, .pv, .modal-backdrop';
 const Play = ({ playing }: { playing: boolean }) => playing ? <Pause className="filled" /> : <PlayIcon className="filled" />;
 
 interface Props {
@@ -184,6 +189,17 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   };
   const [visualReview, setVisualReview] = useState<ReviewSummary>({ running: false, issues: 0, scenes: {} });
   const workspaceTop = useRef<HTMLDivElement>(null);
+  // Where the sticky board header ends, for the side panels: they open below it, so the buttons that toggle them stay
+  // in reach while one is open.
+  const boardHead = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = boardHead.current!, root = document.documentElement;
+    const set = () => root.style.setProperty('--board-head-bottom', `${parseFloat(getComputedStyle(el).top) + el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => { ro.disconnect(); root.style.removeProperty('--board-head-bottom'); };
+  }, []);
   /**
    * A try handed to the 2D animatic to produce the video in: chosen there (in the Look panel when the video has a look
    * already), and the animatic opened. The video's own look just opens.
@@ -213,9 +229,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   useLayoutEffect(() => {
     const el = animaticFit.current;
     if (!el || workspace !== 'animatic') return;
-    // Narrow windows stack the player and its panels and scroll (the stylesheet's height: auto): left alone there.
+    // A narrow page stacks the player and its panels and scrolls (the stylesheet's height: auto): left alone there. The
+    // page is #root, which the open chat narrows, as the stylesheet's @container app measures it.
+    const root = document.getElementById('root')!;
     const fit = () => {
-      if (window.innerWidth <= 1000) { el.style.height = ''; return; }
+      if (root.clientWidth <= 1000) { el.style.height = ''; return; }
       const top = el.getBoundingClientRect().top + window.scrollY, timeline = el.querySelector<HTMLElement>(':scope > .cut-panel');
       el.style.height = `${Math.max(timeline ? timeline.offsetHeight + 500 : 560, window.innerHeight - top - 16)}px`;
     };
@@ -224,6 +242,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) if (n.previousElementSibling) above.observe(n.previousElementSibling);
     const timeline = el.querySelector(':scope > .cut-panel');
     if (timeline) above.observe(timeline);
+    above.observe(root);
     window.addEventListener('resize', fit);
     return () => { above.disconnect(); window.removeEventListener('resize', fit); };
   }, [workspace, doc.id, timelineOpen]);
@@ -499,8 +518,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (workspace !== 'animatic' || e.metaKey || e.ctrlKey || e.altKey) return;
-      // Space plays and pauses wherever the focus is, but where text is typed; the other keys only from the player.
-      if (e.key === ' ') { if (!typing(e.target)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); } return; }
+      // Space plays and pauses from the page, the player, its scrubber and the timeline's tracks, as in an editor; a
+      // button, box or menu it would press keeps it, text being typed keeps it, and nothing plays behind a dialog. The
+      // other keys only work from the player.
+      if (e.key === ' ') {
+        if (!typing(e.target) && !presses(e.target) && !document.querySelector(MODALS)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) togglePlay(); }
+        return;
+      }
       if (e.target !== document.body && !(e.target instanceof HTMLElement && (e.target.classList.contains('player') || e.target.closest('.editor-timeline')))) return;
       if (editing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         // Editing steps by frames, or by seconds with Shift; viewing steps from scene to scene.
@@ -650,7 +674,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   return (
     <div className="wrap board-workspace">
-      <header className="board-context">
+      <header className="board-context" ref={boardHead}>
         <h1>{WORKSPACES.find(w => w.id === workspace)?.label}</h1>
         <div className="board-summary" aria-label={tr('Storyboard summary')}><span title={doc.brief ? tr('Actual runtime, then the length asked for in the brief') : undefined}>{timecode(doc.duration)} {tr('runtime')}{doc.brief && <span className="board-target"> / {doc.brief.minutes} {tr('min requested')}</span>}</span>{doc.brief && <span>{doc.brief.language ?? tr('English')}</span>}{!progress.length && <span>{doc.scenes.length} {tr('scenes')}</span>}{doc.brief && <button type="button" className={`ready${problems.length ? '' : ' done'}`} onClick={openPlan}
           title={problems.length ? problems.join('\n') : tr('No open problems in the plan')}>{problems.length ? `${tr('Plan')} · ${problems.length} ${tr('open')}` : tr('Plan ready')}</button>}{progress.map(p => <button key={p.label} type="button" className={`ready${p.done === doc.scenes.length ? ' done' : ''}`} onClick={() => openWorkspace(p.open)}

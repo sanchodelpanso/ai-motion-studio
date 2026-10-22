@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type ReactNode, type SetStateAction } from 'react';
+import { tr } from '../i18n/index.ts';
 
 const keyFor = (board: string, key: string) => `cs-motion.storyboard.ui.v1.${board}.${key}`;
 export function readUI<T>(board: string, key: string, fallback: T, valid?: (value: T) => boolean): T {
@@ -48,7 +49,7 @@ export function Help({ label, children, icon = '?' }: { label: string; children:
   const [pinned, setPinned] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   return <span className={`ui-help${pinned ? ' pinned' : ''}${dismissed ? ' dismissed' : ''}`}>
-    <button type="button" aria-label={`About ${label}`} aria-describedby={id} aria-expanded={pinned}
+    <button type="button" aria-label={tr('About {label}', { label })} aria-describedby={id} aria-expanded={pinned}
       onMouseEnter={() => setDismissed(false)} onFocus={() => setDismissed(false)}
       onClick={() => { setPinned(!pinned); setDismissed(pinned); }} onBlur={() => setPinned(false)}
       onKeyDown={e => { if (e.key === 'Escape') { setPinned(false); setDismissed(true); } }}>{icon}</button>

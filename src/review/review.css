@@ -9,14 +9,14 @@
 .sb .review-name:hover { border-color: #3A4047; }
 .sb .review-avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); color: var(--ground); font-weight: 700; font-size: var(--text-caption); }
 .sb .review-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 20px; align-items: start; max-width: 1640px; margin: 0 auto; padding: 20px; }
-@media (max-width: 1100px) { .sb .review-layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .sb .review-layout { padding: 12px 16px; } .sb .review-title .hint { display: none; } }
+@container app (max-width: 1100px) { .sb .review-layout { grid-template-columns: minmax(0, 1fr); } }
+@container app (max-width: 640px) { .sb .review-layout { padding: 12px 16px; } .sb .review-title .hint { display: none; } }
 .sb .review-loading, .sb .review-ended { max-width: 520px; margin: 18vh auto 0; padding: 0 16px; text-align: center; color: var(--soft); }
 .sb .review-ended h1 { font-size: var(--text-title); margin: 0 0 8px; color: var(--text); }
 
 /* The player */
 .sb .review-player { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; margin: 0; position: sticky; top: 64px; }
-@media (max-width: 1100px) { .sb .review-player { position: static; } }
+@container app (max-width: 1100px) { .sb .review-player { position: static; } }
 .sb .review-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; cursor: pointer; }
 /* Out of the flow: its pixel size, set to the frame's, must never feed back into the frame's. */
 .sb .review-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -83,7 +83,7 @@
 .sb .review-reply-form input { flex: 1; min-width: 0; font: var(--text-ui) var(--display); color: var(--text); background: var(--panel); border: 1px solid var(--control-line); border-radius: 6px; padding: 6px 8px; }
 
 /* Asking for the reviewer's name */
-.sb .review-modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(8, 9, 11, .72); backdrop-filter: blur(3px); }
+.sb .review-modal-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; padding: 16px; background: rgba(8, 9, 11, .72); backdrop-filter: blur(3px); }
 .sb .review-modal { width: min(440px, 100%); display: grid; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
 .sb .review-modal h1 { margin: 0; font-size: var(--text-title); line-height: 1.2; }
 .sb .review-field { display: grid; gap: 6px; font-size: var(--text-ui); color: var(--muted); }
@@ -91,4 +91,4 @@
 .sb .review-field input:focus { border-color: var(--cyan); outline: none; }
 
 /* On a phone, fields at 16px: smaller ones make iOS Safari zoom the whole page when a reviewer taps into them. */
-@media (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: var(--text-body); } }
+@container app (max-width: 640px) { .sb .review-reply-form input, .sb .review-field input, .sb .review-compose textarea { font-size: var(--text-body); } }
