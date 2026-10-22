@@ -463,7 +463,75 @@
         "model": "claude-opus-5-5",
         "failed": [],
         "cost": 0.9021232
-      }
+      },
+      "palettes": [
+        {
+          "name": "Prussian Ochre",
+          "mood": "Cool museum print, steady and scholarly, warmed by one ochre spot",
+          "colors": {
+            "#F1E8D4": "#EEEADF",
+            "#E4D7BC": "#DED8C7",
+            "#1C1A17": "#1C2838",
+            "#C8492F": "#C4922A",
+            "#5E2A1F": "#3A3A24"
+          }
+        },
+        {
+          "name": "Night Block",
+          "mood": "Opaque ink on black stock, a gig poster after dark",
+          "colors": {
+            "#F1E8D4": "#1B1C20",
+            "#E4D7BC": "#28292F",
+            "#1C1A17": "#EAE5D7",
+            "#C8492F": "#F0647A",
+            "#5E2A1F": "#F3C6C6"
+          }
+        },
+        {
+          "name": "Graphite Cobalt",
+          "mood": "Spare and quiet, grey on grey with one clear blue",
+          "colors": {
+            "#F1E8D4": "#ECEBE6",
+            "#E4D7BC": "#DCDBD4",
+            "#1C1A17": "#2A2C2E",
+            "#C8492F": "#2F5DA8",
+            "#5E2A1F": "#1F2A3E"
+          }
+        },
+        {
+          "name": "Aubergine Rose",
+          "mood": "Rich and theatrical, plum shadows and a magenta call",
+          "colors": {
+            "#F1E8D4": "#F2ECE6",
+            "#E4D7BC": "#E4D9D0",
+            "#1C1A17": "#24161F",
+            "#C8492F": "#B8336A",
+            "#5E2A1F": "#4A1C32"
+          }
+        },
+        {
+          "name": "Forest Ember",
+          "mood": "Woodland field guide, earthy greens with an orange spark",
+          "colors": {
+            "#F1E8D4": "#EFEBDC",
+            "#E4D7BC": "#E0DAC6",
+            "#1C1A17": "#1E2B22",
+            "#C8492F": "#D4702A",
+            "#5E2A1F": "#4A3018"
+          }
+        },
+        {
+          "name": "Kraft Teal",
+          "mood": "Workshop zine on brown paper, practical and handmade",
+          "colors": {
+            "#F1E8D4": "#D9C6A2",
+            "#E4D7BC": "#CAB48E",
+            "#1C1A17": "#22190F",
+            "#C8492F": "#1D6C78",
+            "#5E2A1F": "#1A2A2C"
+          }
+        }
+      ]
     }
   ]
 }
