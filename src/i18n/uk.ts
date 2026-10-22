@@ -418,4 +418,12 @@ export const UK: Record<string, string> = {
   "just now": "щойно",
   "Written on revision {old}; the plan is at {now}. Its scenes may have changed since: check it against the scene as it is now, or run the reviewer again.": "Написано на редакції {old}; план зараз на {now}. Її сцени могли змінитися відтоді: звірте її зі сценою як вона є зараз або запустіть рецензента знову.",
   "rev {n}": "ред. {n}",
+  // The Editor folded into the 2D animatic.
+  "This is the try, played here. The storyboard's 2D animatic keeps showing the video's look until you press Produce the whole video in this look on the try's card.": "Тут грає проба. 2D-аніматик розкадровки показує стиль відео, доки ви не натиснете «Створити все відео в цьому стилі» на картці проби.",
+  "Every track is kept: place them over sections on the 2D animatic's timeline": "Усі треки зберігаються: розставте їх по ділянках на шкалі часу 2D-аніматика",
+  "Timeline": "Шкала часу",
+  "Timeline mode": "Режим шкали часу",
+  "The cut's timeline": "Шкала часу монтажу",
+  "Play (Space)": "Відтворити (пробіл)",
+  "Pause (Space)": "Пауза (пробіл)",
 };

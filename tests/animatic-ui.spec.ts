@@ -146,7 +146,7 @@ test('invalid stored preferences fall back; a board without a look still offers 
     localStorage.setItem('cs-motion.storyboard.ui.v1.arrays.section.animatic-sequence', '{invalid');
   });
   await page.goto('/storyboard.html?board=arrays');
-  await expect(page.getByRole('tab', { name: 'Editor', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: '2D animatic', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('combobox', { name: 'Playback speed' })).toHaveValue('1');
   await page.getByRole('tab', { name: '2D animatic', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Visual styles', exact: true })).toBeVisible();

@@ -8,20 +8,20 @@ import { speakable } from '../src/voice/script.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 import type { SpokenClip, VoiceManifest } from '../src/voice/api.ts';
 
-// The Editor's timeline on a storyboard from the repository: zoom, the view it remembers, the keys that move the
-// playhead, and the Inspector's levels. Nothing is written: the board is only read, and edits are answered here.
+// The cut's timeline, under the 2D animatic's player, on a storyboard from the repository: zoom, the view it remembers,
+// the keys that move the playhead, and the Inspector's levels. Nothing is written: the board is only read, and edits are answered here.
 const BOARD = 'why-arr-3-is-instant-but-finding-42-is-n';
 // Time enough under a full parallel run: a test cut short while an edit is in flight can let it through to the server,
 // which would write it to the board.
 test.describe.configure({ timeout: 90_000 });
 
-/** The Editor, viewing or editing (it opens viewing, the first time). */
+/** The 2D animatic with the cut's timeline open, viewing or editing (it opens viewing, the first time). */
 async function openEditor(page: Page, mode: 'View only' | 'Edit' = 'Edit') {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.addInitScript(() => { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } });
-  await page.goto(`/storyboard.html?board=${BOARD}`);
-  await page.locator('#workspace-tab-editor').click();
+  await page.goto(`/storyboard.html?board=${BOARD}&tab=animatic`);
+  await page.getByRole('button', { name: 'Timeline', exact: true }).click();
   await page.getByRole('radio', { name: mode, exact: true }).click();
   await expect(page.locator('.editor-viewport')).toBeVisible();
   return errors;
@@ -105,8 +105,9 @@ test('the zoom and scroll a board was left at come back with it', async ({ page 
   await page.locator('.editor-viewport').evaluate(v => { v.scrollLeft = 300; });
   await page.waitForTimeout(400);
   const scale = await page.locator('.editor-scale').innerText();
+  // The 2D animatic and its open timeline are where the board was left.
   await page.reload();
-  await page.locator('#workspace-tab-editor').click();
+  await expect(page.locator('.editor-viewport')).toBeVisible();
   await expect(page.locator('.editor-scale')).toHaveText(scale);
   await expect.poll(() => page.locator('.editor-viewport').evaluate(v => Math.round(v.scrollLeft))).toBe(300);
 });
@@ -377,8 +378,9 @@ test('I and O mark a range that ⇧Z zooms to; J K L shuttle; N turns snapping o
   await expect(snap).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('n');
   await expect(snap).toHaveAttribute('aria-pressed', 'false');
+  // The 2D animatic and its open timeline are where the board was left.
   await page.reload();
-  await page.locator('#workspace-tab-editor').click();
+  await expect(page.locator('.editor-viewport')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Snap' })).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });
@@ -390,7 +392,7 @@ test('viewing only plays and scrubs: nothing is selected or dragged; chapters an
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Snap' })).toHaveCount(0);
   await expect(page.locator('.editor-timeline .editor-handle')).toHaveCount(0);
-  const here = page.locator('.scene-strip-here .n');
+  const here = page.locator('.scene-strip .chip[aria-pressed="true"] .n');
   // A sentence pressed and dragged along scrubs: the playhead follows, nothing is selected and nothing is sent.
   const clip = page.locator('.editor-item.clip').nth(3), cb = (await clip.boundingBox())!;
   await page.mouse.move(cb.x + 2, cb.y + 8);

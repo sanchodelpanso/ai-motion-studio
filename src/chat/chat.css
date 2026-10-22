@@ -6,8 +6,11 @@
   --c-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 :root { --chat-width: var(--chat-chosen-width, 440px); }
+/* The page gives the open chat its width: what is fixed to the window's right edge (side panels, notes) moves in by
+   --chat-inset so it sits beside the chat rather than under it. Narrow, the chat covers the page instead. */
+body.chat-open { --chat-inset: var(--chat-width); }
 body.chat-open #root { margin-right: var(--chat-width); }
-@media (max-width: 900px) { body.chat-open #root { margin-right: 0; } :root { --chat-width: 100vw; } .chat-resize { display: none; } }
+@media (max-width: 900px) { body.chat-open #root { margin-right: 0; } body.chat-open { --chat-inset: 0px; } :root { --chat-width: 100vw; } .chat-resize { display: none; } }
 
 .chat-toggle { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--c-line); background: transparent; color: var(--c-soft); font: inherit; font-size: var(--text-ui); cursor: pointer; white-space: nowrap; }
 .chat-toggle svg { width: 15px; height: 15px; }
