@@ -41,7 +41,22 @@ export function childEnv() {
   const env = { ...process.env };
   for (const key of SESSION_VARS) delete env[key];
   env.CLAUDE_CONFIG_DIR = getAppAuthDir('claude');
+  // A scene's code can outgrow the CLI's default output limit per message; the CLI caps this at the model's own limit.
+  env.CLAUDE_CODE_MAX_OUTPUT_TOKENS ||= '128000';
   return env;
+}
+
+/**
+ * The last reply, joined back up where the CLI cut a message at its output limit and carried it on in the next
+ * (its result is that last message alone); a fence the carried-on message opens again inside an open one is dropped.
+ * Undefined when the last reply was never cut.
+ */
+export function joinedReply(messages: { text: string; continues: boolean }[]): string | undefined {
+  let first = messages.length - 1;
+  while (first > 0 && messages[first].continues) first--;
+  if (first < 0 || first === messages.length - 1) return undefined;
+  return messages.slice(first + 1).reduce((whole, m) =>
+    whole + ((whole.match(/```/g)?.length ?? 0) % 2 ? m.text.replace(/^\s*```[^\n]*\n/, '') : m.text), messages[first].text);
 }
 
 export function claudeStatus(): Promise<ClaudeStatus> {
@@ -117,19 +132,26 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
   const started = performance.now();
   return tracked('claude', new Promise<Done>((resolve, reject) => {
     const child = spawn(claudeBin(), args, { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
-    let buffer = '', stderr = '', settled = false, thinking = false, limits: ClaudeLimits | undefined;
+    let buffer = '', stderr = '', settled = false, thinking = false, cut = false, limits: ClaudeLimits | undefined;
+    const messages: { text: string; continues: boolean }[] = [];
     const finish = (fn: () => void) => { if (!settled) { settled = true; fn(); } };
     const onAbort = () => { child.kill('SIGTERM'); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
     if (opts.signal?.aborted) return onAbort();
     opts.signal?.addEventListener('abort', onAbort, { once: true });
 
     const handle = (line: string) => {
-      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number; input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number; rate_limit_info?: RateLimitInfo };
+      let e: { type?: string; subtype?: string; event?: { type?: string; delta?: { type?: string; text?: string; thinking?: string; stop_reason?: string } }; is_error?: boolean; result?: string; usage?: { output_tokens?: number; input_tokens?: number; cache_read_input_tokens?: number; cache_creation_input_tokens?: number }; duration_api_ms?: number; total_cost_usd?: number; rate_limit_info?: RateLimitInfo };
       try { e = JSON.parse(line); } catch { return; }
       if (e.type === 'rate_limit_event' && e.rate_limit_info) { limits = limitsOf(e.rate_limit_info); noteMeters(limits); }
+      if (e.type === 'stream_event' && e.event?.type === 'message_start') { messages.push({ text: '', continues: cut }); cut = false; }
+      if (e.type === 'stream_event' && e.event?.type === 'message_delta') cut = e.event.delta?.stop_reason === 'max_tokens';
       if (e.type === 'stream_event' && e.event?.type === 'content_block_delta') {
         const delta = e.event.delta;
-        if (delta?.type === 'text_delta' && delta.text) opts.onEvent?.({ type: 'text', text: delta.text });
+        if (delta?.type === 'text_delta' && delta.text) {
+          if (!messages.length) messages.push({ text: '', continues: false });
+          messages[messages.length - 1].text += delta.text;
+          opts.onEvent?.({ type: 'text', text: delta.text });
+        }
         if (delta?.type === 'thinking_delta') {
           if (!thinking) { thinking = true; opts.onEvent?.({ type: 'thinking' }); }
           if (delta.thinking) opts.onThinking?.(delta.thinking);
@@ -148,7 +170,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
           return;
         }
         const done: Done = {
-          type: 'done', content: e.result ?? '', outputTokens: e.usage?.output_tokens ?? 0,
+          type: 'done', content: joinedReply(messages) ?? e.result ?? '', outputTokens: e.usage?.output_tokens ?? 0,
           inputTokens: (e.usage?.input_tokens ?? 0) + (e.usage?.cache_read_input_tokens ?? 0) + (e.usage?.cache_creation_input_tokens ?? 0), cachedTokens: e.usage?.cache_read_input_tokens ?? 0,
           apiSeconds: (e.duration_api_ms ?? 0) / 1000, totalSeconds: (performance.now() - started) / 1000, cost: e.total_cost_usd ?? 0, ...(limits && { limits }),
         };

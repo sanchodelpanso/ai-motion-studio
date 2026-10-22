@@ -10,6 +10,17 @@ const out = e => process.stdout.write(`${JSON.stringify(e)}\n`);
 const mode = process.env.FAKE_CLAUDE_MODE ?? 'ok';
 if (mode === 'hang') { setInterval(() => {}, 1000); }
 else if (mode === 'crash') { process.stderr.write('Invalid API key · Please run /login\n'); process.exit(1); }
+else if (mode === 'cut') {
+  // A reply cut at the output limit mid-line, carried on in a second message that opens its fence again.
+  const message = (text, stop) => {
+    out({ type: 'stream_event', event: { type: 'message_start' } });
+    out({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text } } });
+    out({ type: 'stream_event', event: { type: 'message_delta', delta: { stop_reason: stop } } });
+  };
+  message('```js\nconst a = ', 'max_tokens');
+  message("```js\n'b';\n```", 'end_turn');
+  out({ type: 'result', subtype: 'success', is_error: false, result: "```js\n'b';\n```", usage: { output_tokens: 9 } });
+}
 else {
   out({ type: 'system', subtype: 'init', tools: [] });
   out({ type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'thinking_delta', thinking: 'Planning parts…' } } });

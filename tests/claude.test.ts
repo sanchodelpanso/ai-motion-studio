@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toClaudeTurn } from '../src/agents/claude.ts';
-import { NodeClaudeClient, claudeCommand, runClaude } from '../tools/claude-cli.ts';
+import { NodeClaudeClient, claudeCommand, joinedReply, runClaude } from '../tools/claude-cli.ts';
 
 const FAKE = fileURLToPath(new URL('./fixtures/fake-claude.mjs', import.meta.url));
 let dir = '', log = '';
@@ -76,6 +76,14 @@ test('reports CLI errors and missing installs clearly', async () => {
   process.env.CLAUDE_BIN = path.join(dir, 'no-such-claude');
   await assert.rejects(runClaude(turn, { model: 'sonnet', effort: 'low' }), /was not found/);
   await assert.rejects(runClaude(turn, { model: 'sonnet; rm -rf /', effort: 'low' }), /Invalid Claude model/);
+});
+
+test('a reply cut at the output limit and carried on comes back whole, not as its last message', async () => {
+  process.env.FAKE_CLAUDE_MODE = 'cut';
+  const done = await runClaude(turn, { model: 'sonnet', effort: 'low' });
+  assert.equal(done.content, "```js\nconst a = 'b';\n```");
+  assert.equal(joinedReply([{ text: 'whole', continues: false }]), undefined);
+  assert.equal(joinedReply([{ text: '```js\na', continues: false }, { text: 'b\n```', continues: true }]), '```js\nab\n```');
 });
 
 test('stopping kills the CLI', async () => {
