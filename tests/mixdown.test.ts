@@ -54,6 +54,20 @@ test('the cut is mixed at 48 kHz stereo: the voice where it plays, the music low
   assert.equal(part.left.length, R);
 });
 
+test('a stretch that starts part-way in has no NaN where a piece starts a rounding error early', async () => {
+  // SC02 of every-ai-model-explained-2: from 27.144 s, the first sample of the line at 30.539 s fell 2e-10 samples
+  // before it and read the source at −1, and the one NaN failed the export's AAC encode.
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'mix-'));
+  await writeFile(path.join(dir, 'v.wav'), encodeWav({ rate: R, samples: tone(R, 1, 0.5) }));
+  const program = {
+    duration: 32, scenes: [], clips: [], music: [], effects: [], edited: true, versions: {},
+    voice: [{ clip: 'a', file: 'v.wav', start: 30.539, srcIn: 0, srcOut: 1, gain: 0, fadeIn: 0, fadeOut: 0 }],
+    buses: { voice: 0, music: 0, effects: 0, master: 0 }, levelsBefore: { voice: 0, music: 0, effects: 0, master: 0 }, duck: DEFAULT_DUCK,
+  } as unknown as Program;
+  const mix = await mixProgram(program, { voice: dir, sound: dir }, { from: 27.144, to: 32 });
+  assert.ok(mix.left.every(Number.isFinite) && mix.right.every(Number.isFinite));
+});
+
 test('the limiter keeps every sample under −1 dBFS and leaves a quiet mix alone', () => {
   const quiet = tone(R, 0.5, 0.5), left = quiet.slice(), right = quiet.slice();
   limit(left, right, R);

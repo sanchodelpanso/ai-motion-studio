@@ -113,13 +113,16 @@ export async function mixProgram(program: Program, dirs: { voice: string; sound:
   for (const p of pieces) {
     if (p.end <= from || p.start >= to || p.level === 0) continue;
     const s = await source(p.file), length = s.left.length / R;
+    if (!s.left.length) continue;
     const end = Math.min(p.end, p.loop ? p.end : p.start + length - p.srcIn), fadeEnd = Number.isFinite(p.end) ? p.end : end;
     const a = Math.max(0, Math.ceil((Math.max(p.start, from) - from) * R - 1e-6)), b = Math.min(n, Math.ceil((Math.min(end, to) - from) * R - 1e-6));
     for (let i = a; i < b; i++) {
       const t = from + i / R;
-      let x = (p.srcIn + t - p.start) * R;
-      if (p.loop && s.left.length) x %= s.left.length;
-      const k = Math.floor(x), f = x - k, k1 = k + 1 < s.left.length ? k + 1 : p.loop ? 0 : k;
+      // A mix that starts part-way in can put t a rounding error outside the piece: a sample read off either end of
+      // the source is NaN, and one NaN fails the whole AAC encode.
+      let x = Math.max(0, (p.srcIn + t - p.start) * R);
+      if (p.loop) x %= s.left.length;
+      const k = Math.min(Math.floor(x), s.left.length - 1), f = x - k, k1 = k + 1 < s.left.length ? k + 1 : p.loop ? 0 : k;
       const g = p.level * master * fadeAt(t, p.start, fadeEnd, p.fadeIn, p.fadeOut, p.shape) * (p.duck ? ducked(i) : 1);
       left[i] += (s.left[k] + (s.left[k1] - s.left[k]) * f) * g;
       right[i] += (s.right[k] + (s.right[k1] - s.right[k]) * f) * g;
