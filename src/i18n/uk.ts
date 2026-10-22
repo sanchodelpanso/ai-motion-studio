@@ -426,4 +426,8 @@ export const UK: Record<string, string> = {
   "The cut's timeline": "Шкала часу монтажу",
   "Play (Space)": "Відтворити (пробіл)",
   "Pause (Space)": "Пауза (пробіл)",
+  "Scenes": "Сцени",
+  "to": "до",
+  "First scene": "Перша сцена",
+  "Last scene": "Остання сцена",
 };

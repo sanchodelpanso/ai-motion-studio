@@ -40,7 +40,8 @@ interface Settings {
   subtitles: boolean;
   music: boolean;
   effects: boolean;
-  range: 'all' | 'scene';
+  /** The whole video, the scene open in the board, or a run of scenes picked below. */
+  range: 'all' | 'scene' | 'scenes';
   /** Blur what moves, as a film camera does: several samples a frame, so slower to export. */
   motionBlur: boolean;
   /** A copy to share for review: scene, title, time and narration drawn on every frame. */
@@ -69,6 +70,8 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
   /** Per section, the video shown in its player: the one just made, or one picked from its history. */
   const [shown, setShown] = useState<Partial<Record<Mode, VideoFile>>>({});
   const controller = useRef<AbortController | null>(null);
+  /** The first and last scene of a 'scenes' range, both included; it starts at the scene open in the board. */
+  const [span, setSpan] = useState<[number, number]>([index, index]);
 
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* a convenience */ } }, [settings]);
   const reload = () => videoApi.list(doc.id).then(setFiles).catch(() => undefined);
@@ -78,7 +81,9 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
   const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
   const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
-  const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : [0, doc.duration];
+  const last = doc.scenes.length - 1;
+  const first = Math.min(span[0], last), final = Math.min(Math.max(span[1], first), last);
+  const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : settings.range === 'scenes' ? [doc.scenes[first].start, doc.scenes[final].end] : [0, doc.duration];
   const hasTrack = voiceTrackMatches(doc, voice?.manifest, { settings: false });
   const withVoice = settings.voice && hasTrack;
   const hasMusic = !!sound?.manifest?.music;
@@ -104,7 +109,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
-        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : doc.id}${settings.review ? '-review' : ''}-${named}`,
+        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : settings.range === 'scenes' ? `${doc.id}-${pad2(first + 1)}-${pad2(final + 1)}` : doc.id}${settings.review ? '-review' : ''}-${named}`,
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
@@ -220,7 +225,21 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
             <div className="seg-btns" role="radiogroup" aria-label={tr('Range')}>
               <button role="radio" aria-checked={settings.range === 'all'} disabled={busy} onClick={() => set({ range: 'all' })}>{tr('Whole video ·')} {timecode(doc.duration)}</button>
               <button role="radio" aria-checked={settings.range === 'scene'} disabled={busy} onClick={() => set({ range: 'scene' })}>{tr('Scene')} {pad2(index + 1)} · {scene.end - scene.start} s</button>
+              <button role="radio" aria-checked={settings.range === 'scenes'} disabled={busy} onClick={() => set({ range: 'scenes' })}>{tr('Scenes')}</button>
             </div>
+            {settings.range === 'scenes' && (
+              <div className="export-span">
+                {/* Moving one end past the other moves the other with it, so the range is never empty. */}
+                <select aria-label={tr('First scene')} value={first} disabled={busy} onChange={e => { const v = Number(e.target.value); setSpan([v, Math.max(v, final)]); }}>
+                  {doc.scenes.map((s, i) => <option key={s.id} value={i}>{pad2(i + 1)} {s.short}</option>)}
+                </select>
+                <span>{tr('to')}</span>
+                <select aria-label={tr('Last scene')} value={final} disabled={busy} onChange={e => { const v = Number(e.target.value); setSpan([Math.min(first, v), v]); }}>
+                  {doc.scenes.map((s, i) => <option key={s.id} value={i}>{pad2(i + 1)} {s.short}</option>)}
+                </select>
+                <span className="hint">{final - first + 1} {tr('of')} {doc.scenes.length} · {timecode(to - from)}</span>
+              </div>
+            )}
           </div>
           <div className="vfield">
             <span className="field-label">{tr('Sound')}<span>{hasTrack ? tr('the video\'s voice-over, as generated') : voice?.manifest?.track ? tr('Narration changed — regenerate in Voice-over') : tr('no voice-over yet')}</span></span>

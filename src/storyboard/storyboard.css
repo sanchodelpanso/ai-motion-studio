@@ -314,6 +314,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .export-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 24px; }
 .sb .export-grid .vfield { gap: 6px; align-content: start; }
 .sb .export-grid .seg-btns { justify-self: start; flex-wrap: wrap; }
+.sb .export-grid .export-span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.sb .export-grid .export-span select { width: auto; max-width: 100%; }
 .sb .export-mode { display: grid; gap: 8px; margin-top: 24px; padding: 16px 0 0; border-top: 1px solid var(--line, #d8dde3); }
 .sb .export-mode h3 { margin: 0; font-size: var(--text-ui); }
 .sb .export-mode .check { justify-self: start; }
