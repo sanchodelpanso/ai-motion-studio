@@ -27,6 +27,7 @@ import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/
 import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
 import { DATA_ROOT } from '../tools/paths.ts';
+import { stillsCode } from '../tools/stills-store.ts';
 import { closeFrames, renderStill, shrinkPictures } from '../tools/sg/frames.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
@@ -267,7 +268,7 @@ function createServer() {
 
   server.registerTool('stills', {
     title: 'The storyboard as pictures',
-    description: 'The stills of a storyboard: the sketch as pictures, one per beat (the Images view), drawn by you with set_stills. Without scenes: which scenes have them, and which are out of date or missing. With scenes (at most 4, 8 pictures): the pictures, each with its moment and the brief it was drawn from; show: true also puts them in the chat for the creator.',
+    description: 'The stills of a storyboard: the sketch as pictures, one per beat (the Images view), drawn by you with set_stills. Without scenes: which scenes have them, and which are out of date or missing. With scenes (at most 4, 8 pictures): the pictures, each with its moment and the brief it was drawn from, and the code you drew them from with set_stills (change it and call set_stills again rather than drawing anew); show: true also puts them in the chat for the creator.',
     inputSchema: z.object({ board: boardArg, scenes: z.array(sceneArg).max(4).optional(), show: z.boolean().optional() }),
     annotations: { readOnlyHint: true },
   }, async ({ board: b, scenes, show }) => {
@@ -297,6 +298,11 @@ function createServer() {
         out.push(text(`${boardRef(b, f.id)} at ${f.t} s${stale(s) ? ' (out of date: the scene changed since)' : ''}: ${f.prompt.slice(0, 400)}`));
         if (pictures[i]) out.push({ type: 'image', data: pictures[i]!, mimeType: 'image/jpeg' });
       });
+      // The code each scene's stills were drawn from, to change rather than write again.
+      for (const id of [...new Set(frames.map(f => f.id))]) {
+        const c = await stillsCode(b, id);
+        if (c) out.push(text(`The code ${boardRef(b, id)}'s stills were drawn from:\n\`\`\`js\n${clip(c, 14_000)}\n\`\`\``));
+      }
       return done(...out);
     } catch (e) { return fail((e as Error).message); }
   });
