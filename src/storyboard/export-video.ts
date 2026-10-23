@@ -7,9 +7,11 @@ import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
 import { activeTake, durationOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
 
-export type VideoQuality = 'draft' | 'standard' | 'high';
-/** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. */
-const BPP: Record<VideoQuality, number> = { draft: 0.05, standard: 0.1, high: 0.18 };
+export type VideoQuality = 'low' | 'draft' | 'standard' | 'high';
+/** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. 'low' is the least that keeps text readable. */
+const BPP: Record<VideoQuality, number> = { low: 0.035, draft: 0.05, standard: 0.1, high: 0.18 };
+/** The smallest file to send over a network: sound at half the usual rate, and a keyframe every 5 s rather than 2. */
+const SMALL_AUDIO_KBPS = 96;
 
 export interface ExportSettings extends Omit<VideoRequest, 'board'> {
   quality: VideoQuality;
@@ -142,7 +144,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
   await loadAssetImages(doc).catch(() => undefined);
   const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
-    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }) });
+    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
   const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const reviewPainter = reviewCanvas.getContext('2d')!;
@@ -222,7 +224,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
         source = reviewCanvas;
       }
       const frame = new VideoFrame(source, { timestamp: Math.round(n * 1e6 / fps), duration: Math.round(1e6 / fps) });
-      encoder.encode(frame, { keyFrame: n % (fps * 2) === 0 });
+      encoder.encode(frame, { keyFrame: n % (fps * (quality === 'low' ? 5 : 2)) === 0 });
       frame.close();
       // Keep a few frames in flight: the encoder runs alongside the next render, but memory stays flat.
       while (encoder.encodeQueueSize > 6) await new Promise(resolve => encoder.addEventListener('dequeue', resolve, { once: true }));

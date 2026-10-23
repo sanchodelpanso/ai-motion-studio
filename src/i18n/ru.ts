@@ -882,6 +882,7 @@ export const RU: Record<string, string> = {
   "Staged anew in the look": "Заново поставлено в стиле",
   "Staging": "Мизансцена",
   "Standard": "Стандарт",
+  "Smallest": "Минимальное",
   "Start an edit note's range at the playhead (I)": "Начать диапазон правки на плейхеде (I)",
   "Start from an example": "Начать с примера",
   "Start from an example…": "Начать с примера…",

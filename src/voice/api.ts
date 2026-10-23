@@ -88,6 +88,8 @@ export interface VideoRequest {
   label: string;
   /** A review copy: the start answers with the voice-over's lines as cues, to burn into the picture. */
   review?: boolean;
+  /** The AAC bitrate in kbit/s; 192 when not given. */
+  audioKbps?: number;
 }
 
 export interface VideoFile { name: string; url: string; bytes: number; created: number; subtitles?: string }

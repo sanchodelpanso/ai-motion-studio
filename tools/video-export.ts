@@ -78,6 +78,7 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   const { width, height, fps, from, to } = request;
   if (![width, height].every(v => Number.isInteger(v) && v >= 64 && v <= 4096 && v % 2 === 0)) throw fail(400, 'Width and height must be even numbers of pixels, 64 to 4096.');
   if (!Number.isInteger(fps) || fps < 12 || fps > 60) throw fail(400, 'Frames per second must be 12 to 60.');
+  if (request.audioKbps !== undefined && !(Number.isInteger(request.audioKbps) && request.audioKbps >= 32 && request.audioKbps <= 320)) throw fail(400, 'The sound bitrate must be 32 to 320 kbit/s.');
   const doc = await readStoryboard(request.board);
   if (!(from >= 0 && to > from && to <= doc.duration + 0.001)) throw fail(400, `The range must lie within the storyboard's ${doc.duration} s.`);
   // Sound and subtitles come from the cut as it plays now; it must not change while the frames are made.
@@ -160,7 +161,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
         await writeFile(file, encodeWavFloat(mix));
         inputs.push('-i', file);
         maps.push('-map', `${inputIndex}:a:0`);
-        codecs.push('-c:a', 'aac', '-b:a', '192k');
+        codecs.push('-c:a', 'aac', '-b:a', `${r.audioKbps ?? 192}k`);
         inputIndex++;
       }
       if (r.subtitles && cut.program.clips.length) {

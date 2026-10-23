@@ -9,14 +9,15 @@ import { show3d } from './features.ts';
 import { activeTake, pad2, shotName, takeUrl, timecode, type StoryboardDoc, sceneLookOf } from './types.ts';
 
 const SIZES = [
+  { id: '480p', width: 854, height: 480 },
   { id: '720p', width: 1280, height: 720 },
   { id: '1080p', width: 1920, height: 1080 },
   { id: '1440p', width: 2560, height: 1440 },
   { id: '4K', width: 3840, height: 2160 },
 ] as const;
 const RATES = [24, 30, 60] as const;
-const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'draft', label: tr('Draft') }, { id: 'standard', label: tr('Standard') }, { id: 'high', label: tr('High') }];
-const BPP: Record<VideoQuality, number> = { draft: 0.05, standard: 0.1, high: 0.18 };
+const QUALITIES: { id: VideoQuality; label: string }[] = [{ id: 'low', label: tr('Smallest') }, { id: 'draft', label: tr('Draft') }, { id: 'standard', label: tr('Standard') }, { id: 'high', label: tr('High') }];
+const BPP: Record<VideoQuality, number> = { low: 0.035, draft: 0.05, standard: 0.1, high: 0.18 };
 
 /** Each section makes its own kind of video. A 3D export with some scenes not built yet is named 'mixed'. */
 type Mode = '2d' | '3d';
@@ -79,7 +80,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
   useEffect(() => () => controller.current?.abort(), []);
 
   const set = (change: Partial<Settings>) => setSettings(s => ({ ...s, ...change }));
-  const size = SIZES.find(s => s.id === settings.size) ?? SIZES[1];
+  const size = SIZES.find(s => s.id === settings.size) ?? SIZES[2];
   const scene = doc.scenes[index], produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const last = doc.scenes.length - 1;
   const first = Math.min(span[0], last), final = Math.min(Math.max(span[1], first), last);
@@ -93,7 +94,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
   const built = takes.filter(Boolean).length;
   // A Blender draft is rendered small: scaled up into a bigger export it goes soft.
   const drafts = takes.filter(t => t && (t.width < size.width || t.height < size.height)).length;
-  const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? 192_000 : 0)) / 8 * (to - from);
+  const estimate = (size.width * size.height * settings.fps * BPP[settings.quality] + (withVoice || withMusic || withEffects ? (settings.quality === 'low' ? 96_000 : 192_000) : 0)) / 8 * (to - from);
   const busy = !!running;
 
   const run = async (mode: Mode) => {
@@ -196,7 +197,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
           <div className="vfield">
             <span className="field-label">{tr('Size')}</span>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Size')}>
-              {SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={busy} onClick={() => set({ size: s.id })} title={`${s.width} × ${s.height}`}>{s.id}</button>)}
+              {SIZES.map(s => <button key={s.id} role="radio" aria-checked={settings.size === s.id} disabled={busy} onClick={() => set(s.id === '480p' ? { size: s.id, quality: 'low' } : { size: s.id })} title={`${s.width} × ${s.height}`}>{s.id}</button>)}
             </div>
           </div>
           <div className="vfield">
