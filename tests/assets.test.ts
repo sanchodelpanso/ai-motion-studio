@@ -193,6 +193,11 @@ test('the creator picks another picture, uses an earlier one again, uploads one;
   assert.equal(uploaded.note, undefined, 'a picture clears what the search said');
 
   // A logo found as a picture is redrawn as a vector; the picture stays as an earlier file.
+  // A clip: a sheet of 5 frames, 3 across, kept at one frame's size with how its frames sit.
+  const clip = (await job.uploadAssetFile(BOARD, 'dario-amodei', png(900, 400), 'upload', { frames: 5, cols: 3, fps: 25 })).assets!.find(a => a.id === 'dario-amodei')!;
+  assert.deepEqual([clip.file?.width, clip.file?.height, clip.file?.clip], [300, 200, { frames: 5, cols: 3, fps: 25 }]);
+  await job.uploadAssetFile(BOARD, 'dario-amodei', png(800, 1000), 'upload');
+
   await job.uploadAssetFile(BOARD, 'openai-logo', png(600, 200), 'upload');
   let shown: ChatRequest | undefined;
   job.assetDeps.client = () => ({ chat: async req => { shown = req; return reply('Here it is:\n```svg\n<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg" onload="x()"><path d="M0 0h10v10z"/></svg>\n```'); } });
@@ -272,6 +277,9 @@ test('SVGs are kept safe and sized, and the drawings are told which pictures the
   assert.match(assets.assetSection(doc), /- pic\(c, 'dario', …\): Dario Amodei \(photo, a rectangular photo, 1:1\.3 tall\): A portrait/);
   assert.doesNotMatch(section, /later|Rejected/);
   assert.equal(assets.assetSection({ scenes: [], assets: [] }), '');
+  // A clip is told as one, with how long it plays and how to play it.
+  const played = { scenes: [{ id: 'a' }], assets: [{ id: 'battle', name: 'Battle recording', kind: 'screenshot', description: 'The fight', scenes: ['a'], status: 'accepted', file: { mime: 'image/jpeg', width: 640, height: 360, clip: { frames: 75, cols: 12, fps: 25 } } }] } as unknown as StoryboardDoc;
+  assert.match(assets.assetSection(played, 'a'), /- pic\(c, 'battle', …, \{at\}\): Battle recording \(a clip of a real recording, 3 s long, 1\.8:1 wide: at, seconds into it, plays it\): The fight/);
 });
 
 test('a scene that draws a picture with pic() passes the sandbox check, where the pictures stand in as frames', async () => {

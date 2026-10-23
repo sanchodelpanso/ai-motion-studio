@@ -26,7 +26,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ENGINE_IDS, type EngineId } from '../src/agents/engines.ts';
-import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, MAX_WAKES, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type PageContext } from '../src/chat/types.ts';
+import { ATTACHED_FILE, CHAT_ID, IMAGE_FILE, LIBRARY_SCOPE, MAX_CLIP_BYTES, MAX_FILE_BYTES, isAnimatedPicture, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, MAX_SCHEDULE_MS, MAX_SEND_BYTES, MAX_WAKES, SCOPE, alwaysAsks, titleOf, whenText, type Chat, type ChatFile, type ChatImage, type ChatApproval, type ChatChange, type ChatEngine, type ChatPart, type ChatScheduled, type ChatTurn, type PageContext } from '../src/chat/types.ts';
 import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
@@ -134,7 +134,8 @@ async function saveFiles(scope: string, chat: string, raw: unknown): Promise<Cha
     const head = /^data:([\w.+-]+\/[\w.+-]+)?(?:;[^,;]*)*;base64$/.exec(data.slice(0, comma));
     if (comma < 0 || !head) throw fail(400, 'A file is sent as a base64 data: URL.');
     const bytes = Buffer.from(data.slice(comma + 1), 'base64');
-    if (bytes.length > MAX_FILE_BYTES) throw fail(400, `A file is at most ${Math.round(MAX_FILE_BYTES / 1_000_000)} MB.`);
+    if (bytes.length > MAX_FILE_BYTES && !(bytes.length <= MAX_CLIP_BYTES && (head[1]?.toLowerCase().startsWith('video/') || isAnimatedPicture(bytes))))
+      throw fail(400, `A file is at most ${Math.round(MAX_FILE_BYTES / 1_000_000)} MB, a clip ${Math.round(MAX_CLIP_BYTES / 1_000_000)} MB.`);
     // The name as the creator's file had it, any script, less what could make it a path.
     const name = String((f as { name?: unknown }).name ?? '').replace(/[\u0000-\u001f\u007f/\\]/g, '').trim().slice(0, 160) || 'file';
     const ext = path.extname(name).slice(1).toLowerCase();
@@ -240,12 +241,14 @@ function watch(scope: string, chat: string, f: Followed) {
   }
   const tick = async (): Promise<void> => {
     if (Date.now() - f.started > 6 * 3600_000) return void await forget();
-    const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
+    const s = await fetch(status).then(r => r.json() as Promise<{ job?: { id: string } | null; jobs?: { id: string }[]; last?: { id: string; log?: { text: string; tone?: string }[]; notes?: { scenes: string[]; text: string }[] } | null; paused?: Look2DPaused | null }>).catch(() => null);
     if (!s || s.job?.id === f.job || s.jobs?.some(j => j.id === f.job)) { setTimeout(() => void tick(), 10_000).unref(); return; }
     // While the chat answers, the note waits: the answer's own write of the chat as it ends would drop it, and the next answer reads it.
     if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void tick(), 5000).unref(); return; }
     const done = (await listJobHistory(f.board, 30).catch(() => [])).find(h => h.id === f.job) as { ok?: boolean; summary?: string; error?: string; failed?: { scene: string; error: string }[]; cost?: number; seconds?: number } | undefined;
     const errors = s.last?.id === f.job ? (s.last.log ?? []).filter(l => l.tone === 'error').slice(-3).map(l => l.text) : [];
+    // Drawn by agents: what each said as it ended, where it left the plan or the stills. The creator hears what matters.
+    const said = s.last?.id === f.job ? (s.last.notes ?? []).map(n => `${n.scenes.join(', ')}: ${clip(n.text, 1500)}`) : [];
     const doc = f.notes.length ? await readStoryboard(f.board).catch(() => null) : null;
     const fate = f.notes.flatMap(id => {
       const n = doc?.sequence?.notes?.find(x => x.id === id);
@@ -256,7 +259,8 @@ function watch(scope: string, chat: string, f: Followed) {
     const left = s.paused?.id === f.job ? `It ended with work left (${s.paused.why}${s.paused.reason ? `: ${clip(s.paused.reason, 200)}` : ''}), ${s.paused.done.length} of ${s.paused.scenes.length} scenes drawn; what it saved is kept. Offer to carry it on: POST /api/storyboards/${board}/look2d/resume with this chat's engine.` : '';
     const text = [`The run "${f.title}" ${how}.`, left, done?.summary ?? '', done?.failed?.length ? `Failed: ${done.failed.map(x => `${x.scene} (${clip(x.error, 160)})`).join('; ')}.` : '',
       fate.length ? `${fate.join('; ')}.` : '', errors.length ? `Errors: ${errors.map(e => clip(e, 200)).join(' · ')}` : '',
-      done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : ''].filter(Boolean).join(' ');
+      done?.cost ? `It cost $${done.cost.toFixed(2)}${done.seconds ? ` in ${Math.round(done.seconds / 60)} min` : ''}.` : '',
+      said.length ? `What its agents said as they ended (tell the creator, in a line or two, where a scene leaves its plan or its stills):\n${said.join('\n')}` : ''].filter(Boolean).join(' ');
     await tell(text);
   };
   setTimeout(() => void tick(), 10_000).unref();

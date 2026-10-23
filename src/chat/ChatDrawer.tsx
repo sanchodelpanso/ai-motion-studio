@@ -19,7 +19,7 @@ import { chatApi, type ChatState } from './api.ts';
 import { onChatInsert, onChatInsertAsked, onPageContext, pageContext } from './context.ts';
 import { Markdown, RefChip, copyWithRefs, inline } from './Markdown.tsx';
 import { boardRef, findChatRefs, rangeRef } from './refs.ts';
-import { LIBRARY_SCOPE, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
+import { LIBRARY_SCOPE, isAnimatedPicture, MAX_CLIP_BYTES, MAX_FILE_BYTES, MAX_FILES, MAX_IMAGE_BYTES, MAX_MESSAGE, MAX_RETRIES, parseTime, sizeText, timeText, whenText, type ChatApproval, type ChatChange, type ChatEngine, type ChatMessage, type ChatPart, type ChatScheduled, type ChatSummary, type ChatTurn, type PageContext } from './types.ts';
 import './chat.css';
 import { lang } from '../i18n/index.ts';
 
@@ -582,16 +582,19 @@ function Composer({ scope, active, running, ready, auto, engine, onSend, onSched
   };
 
   const addPicture = (data: string, name?: string) => setPictures(ps => [...ps, { key: keyOf(), data, ...(name && { name }) }]);
-  const attach = async (f: File) => {
-    if (f.size > MAX_FILE_BYTES) return setError(`${f.name} is ${sizeText(f.size)}: a file is at most ${sizeText(MAX_FILE_BYTES)}.`);
+  const attach = async (f: File, clip = f.type.startsWith('video/')) => {
+    const most = clip ? MAX_CLIP_BYTES : MAX_FILE_BYTES;
+    if (f.size > most) return setError(`${f.name} is ${sizeText(f.size)}: ${clip ? 'a clip' : 'a file'} is at most ${sizeText(most)}.`);
     const data = await readData(f);
     setAttached(fs => fs.length >= MAX_FILES ? (setError(`At most ${MAX_FILES} files a message.`), fs) : [...fs, { key: keyOf(), data, name: f.name || 'file', bytes: f.size }]);
   };
-  // A picture the page can draw goes as a picture the model sees; any other file (a HEIC it cannot draw among them) as a file it reads.
+  // A picture the page can draw goes as a picture the model sees; any other file (a HEIC it cannot draw among them) as
+  // a file it reads, and so does an animated one, kept whole: drawn as a picture it would be its first frame alone.
   const addFiles = async (files: File[]) => {
     for (const f of files) {
       try {
         if (!f.type.startsWith('image/') || f.type === 'image/svg+xml') { await attach(f); continue; }
+        if (isAnimatedPicture(new Uint8Array(await f.arrayBuffer()))) { await attach(f, true); continue; }
         try { addPicture(await asPicture(f), f.name && !/^image\.\w+$/.test(f.name) ? f.name : undefined); } catch { await attach(f); }
       } catch (e) { setError((e as Error).message); }
     }

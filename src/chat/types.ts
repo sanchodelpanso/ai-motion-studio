@@ -26,11 +26,35 @@ export interface ChatImage { id: string; file: string; mime: string; name?: stri
 /** Files of any other kind one message can carry (a PDF, a deck, a script, a clip), and how big each may be. */
 export const MAX_FILES = 6;
 export const MAX_FILE_BYTES = 25_000_000;
+/** A clip (a video, or an animated picture) may be bigger: an animated WebP of a few seconds runs to tens of MB. */
+export const MAX_CLIP_BYTES = 200_000_000;
 /** A file's name in the chat's files folder: "file-<id>.<ext>", its extension as the creator's file had it. */
 export const ATTACHED_FILE = /^file-[a-z0-9-]{4,40}(?:\.[a-z0-9]{1,10})?$/;
 
 /** A file the creator attached to a message, kept in the chat's folder (files/<file>) under the name it had. */
 export interface ChatFile { id: string; file: string; mime: string; name: string; bytes: number }
+
+/**
+ * An animated WebP, GIF or PNG, by its bytes: a clip rather than a picture. It goes as a file, kept whole, since a
+ * picture is sent as its first frame.
+ */
+export function isAnimatedPicture(b: Uint8Array): boolean {
+  const ascii = (at: number, s: string) => [...s].every((ch, i) => b[at + i] === ch.charCodeAt(0));
+  // WebP: an extended header (VP8X) with its animation flag.
+  if (ascii(0, 'RIFF') && ascii(8, 'WEBP')) return ascii(12, 'VP8X') && !!(b[20] & 0x02);
+  // GIF: more than one frame, each led by a graphic control extension (21 F9 04).
+  if (ascii(0, 'GIF8')) { let n = 0; for (let i = 0; i < b.length - 2; i++) if (b[i] === 0x21 && b[i + 1] === 0xf9 && b[i + 2] === 0x04 && ++n > 1) return true; return false; }
+  // PNG: an animation control chunk (acTL) before the first image data.
+  if (b[0] === 0x89 && ascii(1, 'PNG')) {
+    for (let i = 8; i + 8 <= b.length;) {
+      const len = ((b[i] << 24) >>> 0) + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+      if (ascii(i + 4, 'acTL')) return true;
+      if (ascii(i + 4, 'IDAT')) return false;
+      i += 12 + len;
+    }
+  }
+  return false;
+}
 
 /** "820 KB", "3.4 MB": a file's size as the chat shows it. */
 export const sizeText = (bytes: number) => bytes < 1000 ? `${bytes} B` : bytes < 1_000_000 ? `${Math.round(bytes / 1000)} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;

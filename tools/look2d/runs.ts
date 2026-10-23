@@ -39,7 +39,7 @@ export const publicJob = ({ controller: _, before, limit: __, spent, spentBefore
 // of its own: the mock's frames can be megabytes) and how far it got. A paused or stopped run is carried on from it,
 // and so is one cut off when the API process was killed: its record still says it is running, and nothing runs it.
 const RUNS_DIR = path.join(DATA_ROOT, 'renders', 'look2d-runs');
-export type RunRequest = Omit<Look2DJobInput, 'doc' | 'client' | 'resume'>;
+export type RunRequest = Omit<Look2DJobInput, 'doc' | 'client' | 'resume' | 'agentRunner'>;
 export interface RunRecord extends Look2DPaused { status: 'running' | 'ended'; pid: number }
 const records = new Map<string, RunRecord | null>(), writes = new Map<string, Promise<unknown>>();
 export const runFile = (board: string, part: 'state' | 'request') => path.join(RUNS_DIR, `${encodeURIComponent(board)}.${part}.json`);

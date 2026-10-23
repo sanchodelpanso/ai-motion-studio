@@ -2663,6 +2663,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .run-panel.pausing .run-head .dot { background: var(--warning); }
 .sb .run-head .mark { font-style: normal; color: var(--warning); font-size: var(--text-ui); }
 .sb .run-meta { font-size: var(--text-caption); color: var(--muted); }
+.sb .cache-chip { display: inline-flex; align-items: center; gap: 4px; font: var(--text-caption) / 1 var(--mono, monospace); color: var(--muted); font-variant-numeric: tabular-nums; cursor: help; white-space: nowrap; }
+.sb .cache-chip .glyph { width: 13px; height: 13px; }
+.sb .cache-chip.warm .glyph { color: var(--ok); }
 .sb .run-buttons { margin-left: auto; display: flex; gap: 8px; }
 .sb .run-steps, .sb .flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
 .sb .run-steps li, .sb .flow-steps li { display: flex; align-items: center; gap: 7px; font-size: var(--text-caption); color: var(--faint); }
@@ -3222,6 +3225,11 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .look-rail-item { position: relative; }
 /* Drawing the scene again in the look it plays in: a round button on its tile's corner */
 .sb .look-rail-redraw-at { position: absolute; top: 0; right: 0; z-index: 3; }
+.sb .look-rail-delete { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--soft); cursor: pointer; box-shadow: 0 2px 8px #0006; opacity: 0; transition: opacity .15s; }
+.sb .look-rail-delete svg { width: 13px; height: 13px; }
+.sb .look-rail-item:hover .look-rail-delete, .sb .look-rail-delete:focus-visible { opacity: 1; }
+.sb .look-rail-delete:hover:not(:disabled) { color: var(--err); border-color: var(--err); }
+.sb .look-rail-delete:disabled { cursor: default; }
 .sb .look-rail-redraw { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--soft); cursor: pointer; box-shadow: 0 2px 8px #0006; }
 .sb .look-rail-redraw svg { width: 13px; height: 13px; }
 .sb .look-rail-redraw:hover:not(:disabled) { color: var(--cyan); border-color: var(--cyan); }

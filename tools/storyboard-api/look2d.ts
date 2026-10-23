@@ -1,17 +1,21 @@
 // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
-import { LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
+import { LOOK2D_AGENTS, LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, editLook2DSceneCode, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
 import { stillsCode } from '../stills-store.ts';
 import { recordOutcome } from '../training-log.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ENGINES, PICTURE } from './common.ts';
+import { agentTool, definitions } from '../look2d/agent.ts';
+import { warmCaches } from '../look2d/cache.ts';
+import { reportOf, runsOf } from '../agent-profile.ts';
 
 /**
  *   POST  /api/storyboards/<name>/look2d     Look2DRequest: try a look in 2D, draw more scenes in one, or connect them
  *   GET   /api/storyboards/<name>/look2d/status, POST …/look2d/cancel
+ *   POST  /api/storyboards/<name>/look2d/agent    {run, session, tool, args}: one tool call of a run's drawing agent (mcp/scene-server.ts)
  *   POST  /api/storyboards/<name>/look2d/pause    the calls in hand finish, nothing new starts; …/look2d/resume
  *                                            {engine?, model?, effort?} carries on the run that ended with work left
  *                                            (paused, stopped, out of allowance, cut off); …/look2d/discard forgets it
@@ -25,12 +29,53 @@ import { ENGINES, PICTURE } from './common.ts';
  *                                                 from, becomes the scene's drawing as it is, its code unchanged; the
  *                                                 one it replaces is kept
  *   POST  /api/storyboards/<name>/look2d/restore-style {look, index?}: put back one of the look's earlier styles
+ *   POST  /api/storyboards/<name>/look2d/from-stills {look, on}: draw the look's scenes from the stills (on: true, the
+ *                                                 mock's layout) or from the director's staging (on: false, staging
+ *                                                 "free", where the direction's camera, carry-overs and cuts reach the
+ *                                                 drawings); scenes drawn already keep their drawing
+ *   POST  /api/storyboards/<name>/look2d/clear    {look, scenes}: set drawings aside so the scenes are drawn from scratch;
+ *                                                 …/look2d/put-back-cleared {look, scene} puts one back
+ *   POST  /api/storyboards/<name>/look2d/style    {look, change, edits: [{find, replace}] | style}: change the look's
+ *                                                 style by hand, no model run: each find copied exactly and found once,
+ *                                                 or the whole style. It must run, and run every scene drawn in the
+ *                                                 look; the style it replaces is kept (…/restore-style puts it back)
+ *   POST  /api/storyboards/<name>/look2d/code     {look, scene, edits: [{find, replace}] | code, cut?, notes?, change?}:
+ *                                                 change a scene's drawing by hand, no model run; it must run on the
+ *                                                 look's style; the drawing it replaces is kept (…/restore puts it
+ *                                                 back). cut: true when it now opens on the scene before (connected),
+ *                                                 false when not; left out, edits keep what was so and whole code is
+ *                                                 not connected. notes: the comments' numbers it carries out, marked
+ *                                                 done with change (what it did, at most 400 characters). Answers
+ *                                                 {doc, warnings}, what a run would have sent it back on
+ *   GET   /api/storyboards/<name>/look2d/helpers/<look>  the names a look's style defines (P, LOOK and its helpers);
+ *                                                 …/helpers/<look>/<helper> one of them as code, to copy a find from for …/style
+ *   GET   /api/storyboards/<name>/look2d/traces   the agent runs drawn for it, newest first: mode, model, scenes, time, cost
+ *   GET   /api/storyboards/<name>/look2d/traces/<run>  {run, report}: why that run took what it took: per session its
+ *                                                 tokens, calls, time in tools against the model, what failed or was
+ *                                                 wasted, and per scene its time, drafts and the warning it was sent
+ *                                                 back on again and again
  */
 export const look2dRoutes: Routes = async (req, res, url, query) => {
-  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch))?$/.exec(url);
+  const helpers = /^\/api\/storyboards\/([^/]+)\/look2d\/helpers\/([^/]+)(?:\/([^/]+))?$/.exec(url);
+  if (helpers && req.method === 'GET') {
+    const look = (await readStoryboard(decodeURIComponent(helpers[1]))).looks2d?.find(l => l.id === decodeURIComponent(helpers[2]));
+    if (!look || look.graph || !look.style.trim()) return reply(res, 404, { error: `No canvas look "${helpers[2]}" with a style here.` });
+    const defs = definitions(look.style);
+    if (!helpers[3]) return reply(res, 200, { names: defs.map(d => d.name), chars: look.style.length });
+    const one = defs.find(d => d.name === decodeURIComponent(helpers[3]!));
+    return one ? reply(res, 200, { name: one.name, code: one.code }) : reply(res, 404, { error: `The style defines no "${helpers[3]}".` });
+  }
+  const traced = /^\/api\/storyboards\/([^/]+)\/look2d\/traces(?:\/([^/]+))?$/.exec(url);
+  if (traced && req.method === 'GET') {
+    const name = decodeURIComponent(traced[1]);
+    if (!traced[2]) return reply(res, 200, await runsOf(name));
+    const report = await reportOf(name, decodeURIComponent(traced[2]));
+    return report === null ? reply(res, 404, { error: `No traced run "${traced[2]}" of "${name}".` }) : reply(res, 200, { run: traced[2], report });
+  }
+  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch|agent|style|code))?$/.exec(url);
   if (in2d) {
     const name = decodeURIComponent(in2d[1]), what = in2d[2];
-    if (what === 'status' && req.method === 'GET') return reply(res, 200, look2DJobStatus(name));
+    if (what === 'status' && req.method === 'GET') return reply(res, 200, { ...look2DJobStatus(name), caches: await warmCaches(name) });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     if (what === 'cancel') {
       // One run by its id (tries go side by side), or every run on the storyboard.
@@ -38,6 +83,7 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       return reply(res, 200, { ok: cancelLook2DJob(name, typeof id === 'string' ? id : undefined) });
     }
     if (what === 'pause') return reply(res, 200, { ok: pauseLook2DJob(name) });
+    if (what === 'agent') return reply(res, 200, await agentTool(name, JSON.parse((await readBody(req)) || '{}')));
     if (what === 'discard') return reply(res, 200, { ok: await discardLook2DRun(name) });
     if (what === 'resume') {
       // Carried on with the engine it had, or the one chosen on the page now (another, when its limit is why it paused).
@@ -84,6 +130,23 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, ...(typeof asset === 'string' && { asset }), scene, look: body.look! });
       return reply(res, 200, doc);
     }
+    if (what === 'style' || what === 'code') {
+      const { edits, change } = body as { edits?: unknown; change?: unknown };
+      const whole = what === 'style' ? (body as { style?: unknown }).style : (body as { code?: unknown }).code;
+      const list = Array.isArray(edits) && edits.length && edits.every(e => e && typeof e.find === 'string' && e.find && typeof e.replace === 'string') ? edits as { find: string; replace: string }[] : undefined;
+      if (!list === (typeof whole !== 'string' || !whole.trim())) return reply(res, 400, { error: `Send edits ([{find, replace}], each find copied exactly) or the whole ${what}, one of them.` });
+      if (what === 'style') {
+        if (typeof change !== 'string' || !change.trim() || change.length > 400) return reply(res, 400, { error: 'Say what the change does, in at most 400 characters (change).' });
+        return reply(res, 200, await editLook2DStyle(name, body.look!, change.trim(), list, list ? undefined : whole as string));
+      }
+      if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
+      const { cut, notes } = body as { cut?: unknown; notes?: unknown };
+      if (cut !== undefined && typeof cut !== 'boolean') return reply(res, 400, { error: 'cut is true or false.' });
+      if (notes !== undefined && !(Array.isArray(notes) && notes.every(n => Number.isInteger(n) && n > 0))) return reply(res, 400, { error: 'notes are the comments\' numbers ([12, 13]).' });
+      if (change !== undefined && (typeof change !== 'string' || change.length > 400)) return reply(res, 400, { error: 'change says what it does, in at most 400 characters.' });
+      return reply(res, 200, await editLook2DSceneCode(name, body.look!, body.scene, list, list ? undefined : whole as string, {
+        ...(cut !== undefined && { cut }), ...(notes !== undefined && { notes: notes as number[] }), ...(typeof change === 'string' && { change }) }));
+    }
     if (what === 'restore') {
       if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
       const index = (body as { index?: unknown }).index;
@@ -112,6 +175,10 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       return reply(res, 400, { error: 'quick is a new try of a library look, or a redraw in a look drawn already, drawn as canvas code.' });
     if (body.forScene !== undefined && (typeof body.forScene !== 'string' || !scenes.includes(body.forScene) || !lib || typeof body.look === 'string' || next.length || body.produce))
       return reply(res, 400, { error: 'forScene is a new try of a library look, made for the scenes it draws (one of them named).' });
+    const agent = body.agent;
+    if (agent !== undefined && !LOOK2D_AGENTS.includes(agent)) return reply(res, 400, { error: `agent is ${LOOK2D_AGENTS.map(a => `"${a}"`).join(' or ')}.` });
+    if (agent && body.engine !== 'claude' && body.engine !== 'codex') return reply(res, 400, { error: 'Agents run on Claude or Codex.' });
+    if (agent && (body.connect || body.restyle || body.restage || body.quick || body.graph || next.length)) return reply(res, 400, { error: 'Agents draw, produce or fix scenes: not connecting alone, restyling, staging anew, quick tries or scene graphs.' });
     const restage = body.restage;
     if (restage !== undefined && !(restage && typeof restage === 'object' && (restage.note === undefined || (typeof restage.note === 'string' && restage.note.length <= 4000)) && (restage.draw === undefined || (Array.isArray(restage.draw) && restage.draw.every((id: unknown) => typeof id === 'string' && scenes.includes(id)))) && (restage.revise === undefined || typeof restage.revise === 'boolean'))) return reply(res, 400, { error: 'restage is {note?: at most 4000 characters, draw?: some of the scenes}.' });
     if (restage && (typeof body.look !== 'string' || body.produce || body.connect || body.notes?.length || restyle || next.length)) return reply(res, 400, { error: 'Scenes are staged anew in a look drawn already, on their own.' });
@@ -145,6 +212,7 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       ...(body.staging && { staging: body.staging }),
       ...(typeof body.forScene === 'string' && { forScene: body.forScene }),
       ...(body.quick === true && { quick: true }),
+      ...(agent && { agent }),
       ...(restage && { restage: { ...(restage.note?.trim() && { note: restage.note.trim() }), ...(restage.draw && { draw: restage.draw }), ...(restage.revise && { revise: true }) } }),
       ...(typeof body.direction === 'string' && body.direction.trim() && { direction: body.direction }),
     }));

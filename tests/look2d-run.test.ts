@@ -612,3 +612,36 @@ test('a comment that makes a beat untrue rewrites it in the plan, so a run drawi
   assert.equal(after.looks2d!.find(l => l.id === lookId)!.scenes[scene].hash, contentHash(now), 'the drawing is still current');
   assert.match(after.sequence!.notes!.find(n => n.id === 'tracenote')!.done!.reply!, /and its plan to match/);
 });
+
+test('a drawing sends the look\'s style once, in the system prompt every scene shares', async () => {
+  const fresh = await store.readStoryboard(BOARD), look = fresh.looks2d!.find(l => l.id === lookId)!;
+  const drawn = Object.keys(look.scenes), sent: ChatRequest[] = [];
+  const fake: ChatClient = { chat: async (req: ChatRequest) => { sent.push(req); return reply(`\`\`\`js\n${look.scenes[drawn[0]].code}\n\`\`\``); } };
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: drawn.slice(0, 2), engine: 'ollama', model: 'fake', client: fake });
+  await ended();
+  assert.equal(sent.length, 2);
+  const [a, b] = sent.map(r => r.messages.find(m => m.role === 'system')!.content);
+  assert.equal(a, b, 'the same system prompt for every scene, for the prompt cache to read');
+  assert.match(a, /THE VIDEO'S STYLE/);
+  assert.ok(a.includes(look.style.slice(0, 200)), 'the style is in it');
+  for (const r of sent) {
+    const user = String(r.messages.at(-1)!.content);
+    assert.match(user, /It is in the system prompt \(THE VIDEO'S STYLE\)/);
+    assert.ok(!user.includes(look.style.slice(0, 200)), 'and not in the request again');
+  }
+});
+
+test('a scene drawn on Claude leaves its look\'s style marked cached for the hour, until the style changes', async () => {
+  const { warmCaches, CACHE_MS } = await import('../tools/look2d/cache.ts');
+  const fresh = await store.readStoryboard(BOARD), look = fresh.looks2d!.find(l => l.id === lookId)!, [id] = Object.keys(look.scenes);
+  const fake: ChatClient = { chat: async () => ({ ...reply(`\`\`\`js\n${look.scenes[id].code}\n\`\`\``), inputTokens: 130_000, cachedTokens: 120_000 }) };
+  const before = Date.now();
+  await job.startLook2DJob({ doc: fresh, look: lookId, scenes: [id], engine: 'claude', model: 'claude-opus-5-5', effort: 'high', client: fake });
+  await ended();
+  const [warm] = await warmCaches(BOARD);
+  assert.ok(warm, 'the look is cached');
+  assert.deepEqual({ look: warm.look, model: warm.model, effort: warm.effort, tokens: warm.tokens, current: warm.current }, { look: lookId, model: 'claude-opus-5-5', effort: 'high', tokens: 120_000, current: true });
+  assert.ok(warm.until >= before + CACHE_MS && warm.until <= Date.now() + CACHE_MS, 'an hour from the start of its call');
+  await store.updateStoryboard(BOARD, d => ({ ...d!, looks2d: d!.looks2d!.map(l => l.id === lookId ? { ...l, style: `${l.style}\n// changed` } : l) }));
+  assert.equal((await warmCaches(BOARD))[0].current, false, 'a changed style is written again by the next call');
+});

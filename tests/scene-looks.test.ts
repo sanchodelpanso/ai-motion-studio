@@ -62,3 +62,9 @@ test('a connect between two looks says so and chooses its transition', () => {
   assert.equal(chosenTransition('// Transition: morph'), undefined);
   assert.equal(chosenTransition('function draw() {}'), undefined);
 });
+
+test('a connect names the style helpers the scene must draw with, so its first reply passes the check', () => {
+  const owed = connectPrompt({ doc, index: 1, style: main.style, code: '', before: '', owed: [{ name: 'App', helper: 'appWindow' }] });
+  assert.match(owed, /## The style's helpers this scene draws with[\s\S]*- App: appWindow\(\)/);
+  assert.doesNotMatch(connectPrompt({ doc, index: 1, style: main.style, code: '', before: '' }), /helpers this scene draws with/);
+});

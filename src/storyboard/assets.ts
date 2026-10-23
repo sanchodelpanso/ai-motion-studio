@@ -5,7 +5,7 @@
 // its background on the page, or redrawn as a vector by a model. The 2D drawings show a ready asset with the kit's
 // pic() (src/storyboard/animatic.ts), and assetSection() tells whoever draws a scene which ones there are.
 import { extractJson, slug } from './generate.ts';
-import { ASSET_FORMATS, ASSET_KINDS, narrationLine, pad2, type AssetCandidate, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
+import { ASSET_FORMATS, ASSET_KINDS, narrationLine, pad2, type AssetCandidate, type AssetClip, type AssetFile, type AssetFormat, type AssetKind, type StoryAsset, type StoryboardDoc } from './types.ts';
 
 /** How many assets one proposal run adds at most: a guard on a model's runaway list, not on the storyboard. */
 export const MAX_PROPOSED = 80;
@@ -328,6 +328,9 @@ export function colourSvg(svg: string, hex: string): string {
 // ---------------------------------------------------------------------------------------------------------------
 // The assets as whoever draws a scene sees them.
 
+/** How long a clip plays at its own speed, in seconds to a tenth. */
+export const clipSeconds = (c: AssetClip) => Math.round(c.frames / c.fps * 10) / 10;
+
 const ratio = (f: AssetFile) => { const r = f.width / f.height; return r >= 1 ? `${(Math.round(r * 10) / 10)}:1 wide` : `1:${Math.round(10 / r) / 10} tall`; };
 
 /**
@@ -339,7 +342,9 @@ export function assetSection(doc: Pick<StoryboardDoc, 'assets' | 'scenes'>, scen
   const ready = readyAssets(doc);
   if (!ready.length) return '';
   const here = sceneId ? ready.filter(a => a.scenes.includes(sceneId)) : [];
-  const line = (a: StoryAsset & { file: AssetFile }) => `- pic(c, '${a.id}', …): ${a.name} (${a.kind}, ${isTransparent(a.file) ? 'transparent background' : a.kind === 'photo' ? 'a rectangular photo' : 'a rectangular picture on its own background'}, ${ratio(a.file)}): ${a.description}`;
+  const line = (a: StoryAsset & { file: AssetFile }) => a.file.clip
+    ? `- pic(c, '${a.id}', …, {at}): ${a.name} (a clip of a real recording, ${clipSeconds(a.file.clip)} s long, ${ratio(a.file)}: at, seconds into it, plays it): ${a.description}`
+    : `- pic(c, '${a.id}', …): ${a.name} (${a.kind}, ${isTransparent(a.file) ? 'transparent background' : a.kind === 'photo' ? 'a rectangular photo' : 'a rectangular picture on its own background'}, ${ratio(a.file)}): ${a.description}`;
   const brief = (a: StoryAsset & { file: AssetFile }) => `${a.id} (${a.name}, ${ratio(a.file)})`;
   const others = ready.filter(a => !here.includes(a));
   return [

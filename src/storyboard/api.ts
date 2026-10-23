@@ -774,6 +774,9 @@ export type Look2DPart = typeof LOOK2D_PARTS[number];
 /** An engine, its model and (for Claude and Codex) its effort. */
 export interface EngineSpec { engine: ShotEngine; model: string; effort?: string }
 
+export type Look2DAgent = 'scene' | 'chapter';
+export const LOOK2D_AGENTS: readonly Look2DAgent[] = ['scene', 'chapter'];
+
 export interface Look2DRequest {
   /** A new try: a library look's version, or (left out) the storyboard's own art direction. */
   source?: { library?: { look: string; version: string } };
@@ -836,6 +839,13 @@ export interface Look2DRequest {
   frames?: Record<string, AnimaticFrames>;
   /** A new try only: draw each scene from the board's stills, in the mock's layout staging (Look2D.fromStills). */
   fromStills?: boolean;
+  /**
+   * Draw (or fix) the scenes with an agent instead of one call per scene (Claude or Codex, canvas code only): it reads
+   * the scene's brief and only the helpers it calls, drafts the scene, looks at its frames and saves it once it reads.
+   * 'scene' is one agent per scene; 'chapter' one per chapter, drawing its scenes in order. Each looks at the end of
+   * the scene before as it draws, so no cut is connected after. The direction and the style are written as without it.
+   */
+  agent?: Look2DAgent;
   direction?: string;
   /** A new try in a library look: drawn as scene graphs, from the look's graph version (it must have one). */
   graph?: boolean;
@@ -934,10 +944,20 @@ export interface Look2DDone {
   cost?: number;
   usage?: Spend;
   error?: string;
+  /** What each agent said as it ended (Look2DRequest.agent): where it left the plan or the stills, and what it did not check. */
+  notes?: { scenes: string[]; text: string }[];
 }
 
-/** `job` is the run started first; `jobs` every run going (tries run side by side). */
-export interface Look2DStatus { job: Look2DJob | null; jobs?: Look2DJob[]; last: Look2DDone | null; paused?: Look2DPaused | null }
+/**
+ * A look's style held in the provider's prompt cache (Claude Code keeps it an hour from the start of the last scene or
+ * cut call that wrote or read it): a scene drawn in the look before `until`, on the same model and effort, reads the
+ * style from the cache rather than writing it again. `tokens`: what a call read from it, once one has. `current`: the
+ * look's style is still the one cached (a change to it is written again by the next call).
+ */
+export interface Look2DCache { look: string; engine: ShotEngine; model: string; effort?: string; until: number; tokens?: number; current: boolean }
+
+/** `job` is the run started first; `jobs` every run going (tries run side by side); `caches` the looks whose style is cached. */
+export interface Look2DStatus { job: Look2DJob | null; jobs?: Look2DJob[]; last: Look2DDone | null; paused?: Look2DPaused | null; caches?: Look2DCache[] }
 
 /** At most this many mock frames a scene is drawn from. */
 export const MAX_LOOK2D_FRAMES = 3;

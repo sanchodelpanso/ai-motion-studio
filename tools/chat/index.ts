@@ -12,6 +12,7 @@ import type { Machine } from '../../src/machine/types.ts';
 import { assetRef, boardRef, noteRef, type ChatRef, type ChatRefOption } from '../../src/chat/refs.ts';
 import { timeText } from '../../src/chat/types.ts';
 import { beatsOf, isPause, partText, sceneLookOf, type ChapterTheme, type StoryScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { clipSeconds } from '../../src/storyboard/assets.ts';
 import { shownThings } from '../../src/storyboard/look-helpers.ts';
 import { lookThings } from '../../src/storyboard/look-things.ts';
 import { readLibraryLooks } from '../look-library-store.ts';
@@ -208,7 +209,7 @@ function describeAssets(doc: StoryboardDoc): string {
   if (!list.length) return `## ${boardRef(doc.id)}/assets\n"${doc.title}" has no assets yet.`;
   return [`## ${boardRef(doc.id)}/assets: ${list.length} pictures of "${doc.title}"`, ...list.map(a => {
     const f = a.file;
-    return `- ${a.id} "${a.name}" (${a.kind}, ${a.format}, ${a.status}, by ${a.by}): ${clip(line(a.description), 200)}. Scenes: ${a.scenes.join(', ') || 'none'}.${f ? ` File ${f.src} (${f.width}×${f.height}${f.credit ? `, from ${f.credit.source}` : ''}).` : ' No file yet.'}`;
+    return `- ${a.id} "${a.name}" (${f?.clip ? `a clip, ${clipSeconds(f.clip)} s` : a.kind}, ${a.format}, ${a.status}, by ${a.by}): ${clip(line(a.description), 200)}. Scenes: ${a.scenes.join(', ') || 'none'}.${f ? ` File ${f.src} (${f.width}×${f.height}${f.credit ? `, from ${f.credit.source}` : ''}).` : ' No file yet.'}`;
   })].join('\n');
 }
 
@@ -232,7 +233,8 @@ async function describeAsset(doc: StoryboardDoc, a: NonNullable<StoryboardDoc['a
     a.description,
     a.why ? `Why the video needs it: ${a.why}` : '',
     `Scenes it is for: ${scenes.join(', ') || 'none yet'}.`,
-    f ? `Its picture: ${f.src}, ${f.mime}, ${Math.round(f.width)} × ${Math.round(f.height)}${f.credit ? `, from ${f.credit.source}${f.credit.license ? ` (${f.credit.license})` : ''}` : ''}. A scene shows it with pic(c, '${a.id}', x, y, w, h). read shows you the picture${code ? ', and with code: true the code it was drawn from' : ''}.` : 'It has no picture yet.',
+    f?.clip ? `A clip: ${f.clip.frames} frames of ${Math.round(f.width)} × ${Math.round(f.height)} at ${f.clip.fps} a second, ${clipSeconds(f.clip)} s at its own speed, kept as a sheet of its frames in rows (${f.src}). A scene plays it with pic(c, '${a.id}', x, y, w, h, {at}), at being seconds into it: at: (s - t0) / 4 plays it from s = t0 at a quarter speed; past its end it holds its last frame. read shows you the sheet.`
+      : f ? `Its picture: ${f.src}, ${f.mime}, ${Math.round(f.width)} × ${Math.round(f.height)}${f.credit ? `, from ${f.credit.source}${f.credit.license ? ` (${f.credit.license})` : ''}` : ''}. A scene shows it with pic(c, '${a.id}', x, y, w, h). read shows you the picture${code ? ', and with code: true the code it was drawn from' : ''}.` : 'It has no picture yet.',
   ].filter(Boolean).join('\n');
 }
 

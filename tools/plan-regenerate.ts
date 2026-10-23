@@ -11,7 +11,7 @@ import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
 import { isClaude } from '../src/agents/engines.ts';
 import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
-import { extractJson, planTokens } from '../src/storyboard/generate.ts';
+import { extractJson, planTokens, sceneForPrompt } from '../src/storyboard/generate.ts';
 import { MAX_EXTRA_CHARS, readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
 import { readyNotes as readyNotesOf } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
@@ -205,4 +205,59 @@ export function discardRegeneration(board: string, id: string) {
     await waiting(board, id);
     await changeRegenerations(board, all => all.map(x => x.id === id ? { ...x, discarded: Date.now() } : x));
   });
+}
+
+/**
+ * A change of the plan's shape written by hand (the creator, or the chat for them), kept at once as one revision
+ * with no model run: scenes dropped, moved or added, and scenes rewritten whole where their words change. A scene
+ * named nowhere stays exactly as it is. It is laid out as a regenerated plan is: a changed scene keeps the time it
+ * had beyond its words, a new one is timed by its words. A field changed on its own (a link, a beat's words) goes
+ * through POST …/edit instead, which keeps the scene's timing.
+ */
+export interface HandRevision {
+  /** The revision the change was written against. */
+  revision: number;
+  /** What changed and why, for the revision log. */
+  note: string;
+  drop?: string[];
+  /** Scenes moved, each to after another (null: to the start), in order. */
+  move?: { scene: string; after: string | null }[];
+  /** Scenes rewritten: their fields in the planner's form (sceneForPrompt), each field whole. */
+  change?: Record<string, Record<string, unknown>>;
+  /** New scenes in the planner's form, each after a scene (null: at the start). */
+  add?: { after: string | null; scene: Record<string, unknown> }[];
+}
+
+export async function reviseByHand(board: string, r: HandRevision): Promise<{ doc: StoryboardDoc; changes: number }> {
+  if (running.has(board)) throw fail(409, 'The plan is being regenerated. Wait for it.');
+  const doc = await readStoryboard(board), now = doc.review?.revision ?? 0;
+  if (r.revision !== now) throw fail(409, `The plan is at revision ${now}, not ${r.revision}. Read it again and write the change on it.`);
+  const known = new Set(doc.scenes.map(s => s.id));
+  const unknown = [...(r.drop ?? []), ...Object.keys(r.change ?? {}), ...(r.move ?? []).flatMap(m => [m.scene, ...(m.after ? [m.after] : [])])].filter(id => !known.has(id));
+  if (unknown.length) throw fail(400, `No scene ${[...new Set(unknown)].map(id => `"${id}"`).join(', ')} in "${board}".`);
+  const dropped = new Set(r.drop ?? []);
+  let items: Record<string, unknown>[] = doc.scenes.filter(s => !dropped.has(s.id))
+    .map(s => r.change?.[s.id] ? { ...sceneForPrompt(s), ...r.change[s.id], id: s.id } : { id: s.id });
+  const place = (item: Record<string, unknown>, after: string | null) => {
+    const at = after === null ? 0 : items.findIndex(x => x.id === after) + 1;
+    if (after !== null && at === 0) throw fail(400, `"${after}" is not in the plan by then: nothing can go after it.`);
+    items.splice(at, 0, item);
+  };
+  for (const m of r.move ?? []) {
+    const k = items.findIndex(x => x.id === m.scene);
+    if (k < 0) throw fail(400, `"${m.scene}" is dropped: it cannot be moved.`);
+    const [item] = items.splice(k, 1);
+    place(item, m.after);
+  }
+  for (const a of r.add ?? []) place(a.scene, a.after);
+  const read = readRegeneration({ applied: [], scenes: items }, doc, 0);
+  if (!read.plan) throw fail(400, `The plan cannot be laid out that way: ${read.errors.join(' ')}`);
+  // No planner ran: the plan keeps the guidance it was planned with.
+  const g = doc.guidance;
+  const regeneration: Regeneration = {
+    id: randomUUID(), board, revision: now, at: Date.now(), notes: [], extra: `By hand: ${r.note}`,
+    applied: [], plan: read.plan, changes: read.changes, guidance: { prompt: g?.prompt ?? 0, hash: g?.hash ?? '', cards: g?.cards ?? [], engine: 'hand', model: 'hand', effort: 'by hand', at: Date.now() },
+  };
+  await changeRegenerations(board, all => [regeneration, ...all]);
+  return { doc: await keepRegeneration(board, regeneration.id, now), changes: read.changes.length };
 }

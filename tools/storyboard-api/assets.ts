@@ -16,6 +16,7 @@ import { ENGINES } from './common.ts';
  *   GET   …/assets/status, POST …/assets/cancel: the find or redraw running, and how the last one ended
  *   POST  …/assets/pick {asset, candidate} · …/assets/use {asset, src}: keep a search result, or an earlier file, instead
  *   POST  …/assets/file?asset=<id>&how=upload|transparent  (a PNG, JPEG, WebP or SVG body): a picture of the creator's
+ *         own; &clip=<frames>,<cols>,<fps> makes it a clip, the body a sheet of its frames in order, cols across
  */
 export const assetRoutes: Routes = async (req, res, url, query) => {
   const assets = /^\/api\/storyboards\/([^/]+)\/assets(?:\/(status|propose|change|copy|find|cancel|pick|use|file|vector))?$/.exec(url);
@@ -28,7 +29,10 @@ export const assetRoutes: Routes = async (req, res, url, query) => {
       const params = new URLSearchParams(query ?? ''), asset = params.get('asset') ?? '', how = params.get('how') ?? 'upload';
       if (!ASSET_ID.test(asset)) return reply(res, 400, { error: 'Say which asset.' });
       if (how !== 'upload' && how !== 'transparent') return reply(res, 400, { error: 'how is upload or transparent.' });
-      return reply(res, 200, await uploadAssetFile(name, asset, await readBinaryBody(req, MAX_ASSET_BYTES), how));
+      // A clip's sheet of frames: clip=<frames>,<cols>,<fps>.
+      const [frames, cols, fps] = (params.get('clip') ?? '').split(',').map(Number), clip = params.has('clip') ? { frames, cols, fps } : undefined;
+      if (clip && !(Number.isInteger(frames) && Number.isInteger(cols) && frames >= 1 && cols >= 1 && cols <= frames && fps > 0 && fps <= 120)) return reply(res, 400, { error: 'clip is <frames>,<cols>,<fps>.' });
+      return reply(res, 200, await uploadAssetFile(name, asset, await readBinaryBody(req, MAX_ASSET_BYTES), how, clip));
     }
     const body = JSON.parse((await readBody(req)) || '{}') as Record<string, unknown>;
     if (what === 'change') return reply(res, 200, await changeAssets(name, body as AssetChange));

@@ -6,7 +6,7 @@ import { noteMeters } from './claude-meters.ts';
 // page, for a run asked to research), no MCP servers, no skills, no saved session, in an empty working directory so
 // no project instructions are loaded.
 import { execFile, spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, toClaudeTurn, type ClaudeEffort, type ClaudeLimits, type ClaudeStatus, type ClaudeStreamEvent, type ClaudeTurn } from '../src/agents/claude.ts';
@@ -15,6 +15,8 @@ import { getAppAuthDir, resolveCliBin } from './cli-binaries.ts';
 
 export const claudeBin = () => resolveCliBin('claude');
 const WORKDIR = path.join(os.tmpdir(), 'cs-motion-claude');
+/** A system prompt longer than this is handed to the CLI in a file rather than as an argument. */
+const LONG_SYSTEM = 60_000;
 const MODEL = /^[A-Za-z0-9][\w.:[\]-]{0,79}$/;
 /** Optional per-call spending cap passed to the CLI (only if explicitly set in CLAUDE_MAX_BUDGET_USD; unset means no limit). */
 export const maxBudget = () => {
@@ -125,10 +127,18 @@ export async function probeLimits(): Promise<ClaudeLimits | null> {
 
 /** Run one turn and report simplified events: text as it streams, a thinking marker, then the result. */
 export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort: ClaudeEffort; job?: string; signal?: AbortSignal; research?: boolean; onEvent?(e: ClaudeStreamEvent): void; onThinking?(delta: string): void }): Promise<Done> {
-  const args = claudeArgs(turn, opts.model, opts.effort, opts.research);
+  let args = claudeArgs(turn, opts.model, opts.effort, opts.research);
   const job = opts.job ?? process.env.CLAUDE_JOB ?? '';
   assertWithinLimits(job);
   await mkdir(WORKDIR, { recursive: true });
+  // A system prompt with a look's whole style in it is too long for one argument on Linux (or a command line on
+  // Windows): it goes in a file instead.
+  const systemFile = turn.system.length > LONG_SYSTEM ? path.join(WORKDIR, `system-${process.pid}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.md`) : '';
+  if (systemFile) {
+    await writeFile(systemFile, turn.system);
+    const at = args.indexOf('--system-prompt');
+    args = [...args.slice(0, at), '--system-prompt-file', systemFile, ...args.slice(at + 2)];
+  }
   const started = performance.now();
   return tracked('claude', new Promise<Done>((resolve, reject) => {
     const child = spawn(claudeBin(), args, { cwd: WORKDIR, env: childEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
@@ -189,6 +199,7 @@ export async function runClaude(turn: ClaudeTurn, opts: { model: string; effort:
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
       ? new Error(`"${claudeBin()}" was not found. Install Claude Code, or set CLAUDE_BIN to its path.`) : err)));
     child.on('close', code => {
+      if (systemFile) void rm(systemFile, { force: true });
       if (buffer.trim()) handle(buffer.trim());
       opts.signal?.removeEventListener('abort', onAbort);
       finish(() => reject(new Error(`Claude CLI exited (${code}) without a result. ${stderr.trim().split('\n').slice(-3).join(' ')}`.trim())));

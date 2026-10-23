@@ -768,7 +768,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         {view === 'look' && <AnimaticScene doc={doc} index={index} run={look2d} clock={sceneClock} sound={trackMenu} onPatch={onPatch} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
-          takes={drafted} onTake={playChapter}
+          takes={drafted} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
             <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />

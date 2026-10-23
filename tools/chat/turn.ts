@@ -40,6 +40,8 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
     case 'copy_assets': return `copy ${Array.isArray(a.assets) ? a.assets.length : ''} assets from @board:${str(a.from)} to @board:${str(a.to)}`;
     case 'routes': return `read the API${a.filter ? ` (${str(a.filter)})` : ''}`;
     case 'api': return `${str(a.method)} ${str(a.path)}`;
+    case 'WebSearch': return `search the web for "${str(a.query)}"`;
+    case 'WebFetch': return `read ${str(a.url)}`;
     default: return name;
   }
 }
@@ -96,7 +98,7 @@ export async function runTurn(o: TurnOptions): Promise<ChatTurn> {
         });
         return { text: r.text };
       }
-      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn), budget: TURN_BUDGET, signal: o.signal, onEvent, onProgress });
+      const r = await agentRunner(e.engine)({ system, prompt, model: e.model, effort: e.effort ?? 'medium', server: chatServer(o.scope, o.chat, o.turn), budget: TURN_BUDGET, research: e.engine === 'claude', signal: o.signal, onEvent, onProgress });
       return { text: r.text, ...(r.cost !== undefined && { cost: r.cost }) };
     });
     const r = await run({ system, prompt, onEvent, onProgress });

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { onServerEvent } from './dev-server.ts';
 import { boardApi } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
+import { CacheChip } from './CacheChip.tsx';
 import Board from './Board.tsx';
 import { shownWorkspaces } from './Navigation.tsx';
 import { APP_NAME } from './nav.ts';
@@ -53,6 +54,7 @@ function BoardPage({ name }: { name: string }) {
           <span className="crumb-here" aria-current="page" title={doc?.title}>{doc?.title ?? name}</span>
         </nav>
         <div className="spacer" />
+        {doc && <CacheChip key={doc.id} doc={doc} />}
         <SettingsMenu />
         <ActivityButton state={activity} doc={doc} />
         {doc && <ShareButton key={doc.id} doc={doc} />}

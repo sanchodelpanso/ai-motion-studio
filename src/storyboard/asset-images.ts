@@ -3,9 +3,10 @@
 // loaded ahead, once per file, and whoever draws is told when more have arrived to draw again.
 import { useEffect, useSyncExternalStore } from 'react';
 import { readyAssets } from './assets.ts';
-import type { StoryboardDoc } from './types.ts';
+import type { AssetClip, StoryboardDoc } from './types.ts';
 
-interface Loaded { img: HTMLImageElement; w: number; h: number; tint(col: string): CanvasImageSource }
+/** w × h is one frame's size when it is a clip: img is then the sheet of its frames. */
+interface Loaded { img: HTMLImageElement; w: number; h: number; clip?: AssetClip; tint(col: string): CanvasImageSource }
 
 const files = new Map<string, Promise<Loaded | null>>();
 let generation = 0;
@@ -16,7 +17,7 @@ export const assetGeneration = () => generation;
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 /** A picture, decoded, with one-colour versions of it made as they are asked for. */
-function load(src: string, w: number, h: number): Promise<Loaded | null> {
+function load(src: string, w: number, h: number, clip?: AssetClip): Promise<Loaded | null> {
   if (!files.has(src)) files.set(src, (async () => {
     const img = new Image();
     img.decoding = 'async';
@@ -24,7 +25,7 @@ function load(src: string, w: number, h: number): Promise<Loaded | null> {
     try { await img.decode(); } catch { console.warn(`[assets] ${src} does not load`); files.delete(src); return null; }
     const tints = new Map<string, HTMLCanvasElement>();
     return {
-      img, w, h,
+      img, w, h, ...(clip && { clip }),
       tint(col: string) {
         if (!tints.has(col)) {
           // Large enough to stay sharp at any size a frame draws it.
@@ -46,7 +47,7 @@ function load(src: string, w: number, h: number): Promise<Loaded | null> {
 /** Load the storyboard's ready assets and make them the ones pic() draws; resolves once all that can load have. */
 export async function loadAssetImages(doc: Pick<StoryboardDoc, 'assets'>): Promise<void> {
   const ready = readyAssets(doc);
-  const loaded = await Promise.all(ready.map(a => load(a.file.src, a.file.width, a.file.height)));
+  const loaded = await Promise.all(ready.map(a => load(a.file.src, a.file.width, a.file.height, a.file.clip)));
   const next = Object.fromEntries(ready.flatMap((a, i) => loaded[i] ? [[a.id, loaded[i]]] : []));
   const now = (globalThis as { __ASSETS?: Record<string, Loaded> }).__ASSETS ?? {};
   const same = Object.keys(next).length === Object.keys(now).length && Object.entries(next).every(([id, v]) => now[id] === v);

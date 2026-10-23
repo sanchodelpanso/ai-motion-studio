@@ -8,7 +8,8 @@ import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from '../mo
 import { activityOf, during } from '../activity.ts';
 import { sgActivity, sgEnded } from '../vite-sg.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from '../specialist-review.ts';
-import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, startRegeneration } from '../plan-regenerate.ts';
+import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, reviseByHand, startRegeneration, type HandRevision } from '../plan-regenerate.ts';
+import { sceneForPrompt } from '../../src/storyboard/generate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from '../scene-versions.ts';
 import { ALL_SPECIALISTS } from '../../src/storyboard/specialists.ts';
 import { acceptPreparation, changeFindings, discardPreparation, editPlan, prepareForReview, readPreparationProposal, readRevisions, rewriteScene, type FindingChange } from '../plan-review.ts';
@@ -39,6 +40,15 @@ import { ENGINES } from './common.ts';
  *                                                   moved; chapters: the ids it is held to, the rest sent in outline) (202; saved
  *                                                   as a proposal) · …/regenerate/keep {proposal, revision}: keep it as one
  *                                                   revision · …/regenerate/discard {proposal}
+ *   POST  /api/storyboards/<name>/revise          HandRevision {revision, note, drop?, move?: [{scene, after}],
+ *                                                   change?: {<scene id>: fields}, add?: [{after, scene}]}: change the
+ *                                                   plan's shape by hand, no model run, kept at once as one revision:
+ *                                                   scenes dropped, moved, added or rewritten (fields in the planner's
+ *                                                   form, as GET …/plan-form/<scene> shows them); changed scenes keep
+ *                                                   the time beyond their words, new ones are timed by their words. One
+ *                                                   field alone (a link, a beat's words) goes through …/edit, which
+ *                                                   keeps the timing
+ *   GET   /api/storyboards/<name>/plan-form/<scene>  the scene in the planner's form, to rewrite for …/revise
  *   GET   /api/storyboards/<name>/versions          whether versions of a stretch are being written, and how the last run ended
  *   POST  /api/storyboards/<name>/versions/write    VersionsRun {from, to, directions, title?, engine?, model?, effort?}:
  *                                                   write one version of the stretch per direction (202; the page polls)
@@ -50,7 +60,12 @@ import { ENGINES } from './common.ts';
  *   POST  /api/storyboards/<name>/sketch/plan  {scene, plan}: a scene's mock plan fixed by hand
  */
 export const reviewRoutes: Routes = async (req, res, url, query) => {
-  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+  const form = /^\/api\/storyboards\/([^/]+)\/plan-form\/([^/]+)$/.exec(url);
+  if (form && req.method === 'GET') {
+    const doc = await readStoryboard(decodeURIComponent(form[1])), s = doc.scenes.find(x => x.id === decodeURIComponent(form[2]));
+    return s ? reply(res, 200, sceneForPrompt(s)) : reply(res, 404, { error: `No scene "${form[2]}".` });
+  }
+  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
   if (sub) {
     const name = decodeURIComponent(sub[1]), what = sub[2];
     if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
@@ -152,6 +167,19 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       if (what === 'versions/remove') return reply(res, 200, await removeVersionsOn(name, o));
       if (typeof body.label !== 'string') return reply(res, 400, { error: 'Give the version its new name.' });
       return reply(res, 200, await renameVersionOn(name, { ...o, label: body.label }));
+    }
+    if (what === 'revise') {
+      const r = body as Partial<HandRevision>, ids = (v: unknown) => Array.isArray(v) && v.every(x => typeof x === 'string');
+      const after = (v: unknown) => v === null || typeof v === 'string';
+      if (!Number.isInteger(r.revision) || typeof r.note !== 'string' || !r.note.trim() || r.note.length > 600
+        || (r.drop !== undefined && !ids(r.drop))
+        || (r.move !== undefined && !(Array.isArray(r.move) && r.move.every(m => m && typeof m.scene === 'string' && after(m.after))))
+        || (r.change !== undefined && !(r.change && typeof r.change === 'object' && !Array.isArray(r.change) && Object.values(r.change).every(f => f && typeof f === 'object' && !Array.isArray(f))))
+        || (r.add !== undefined && !(Array.isArray(r.add) && r.add.every(a => a && after(a.after) && a.scene && typeof a.scene === 'object' && typeof (a.scene as { id?: unknown }).id === 'string')))
+        || !(r.drop?.length || r.move?.length || Object.keys(r.change ?? {}).length || r.add?.length)) {
+        return reply(res, 400, { error: 'A hand revision is {revision, note (at most 600 characters), drop?: [ids], move?: [{scene, after: id | null}], change?: {<id>: fields}, add?: [{after: id | null, scene: {id, …}}]}, with at least one change.' });
+      }
+      return reply(res, 200, await reviseByHand(name, r as HandRevision));
     }
     if (what === 'regenerate/keep') {
       if (typeof body.proposal !== 'string' || !Number.isInteger(body.revision)) return reply(res, 400, { error: 'Say which regenerated plan, and the revision you reviewed it at.' });

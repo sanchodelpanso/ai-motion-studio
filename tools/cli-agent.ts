@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { CLAUDE_EFFORTS, type ClaudeEffort } from '../src/agents/claude.ts';
 import { CODEX_DEFAULT_MODEL, CODEX_EFFORTS, type CodexEffort } from '../src/agents/codex.ts';
-import { childEnv, claudeCommand, limitsOf, THINKING_SHOWN, usageAccount, type RateLimitInfo } from './claude-cli.ts';
+import { childEnv, claudeCommand, limitsOf, RESEARCH_TOOLS, THINKING_SHOWN, usageAccount, type RateLimitInfo } from './claude-cli.ts';
 import { noteMeters } from './claude-meters.ts';
 import { tracked } from './provider-health.ts';
 import { assertWithinLimits, logUsage } from './claude-usage.ts';
@@ -101,6 +101,8 @@ export interface CliAgentOptions {
   onProgress?(p: AgentProgress): void;
   /** Where this session's trace goes (a job's run folder); left out, it gets a run folder of its own. */
   trace?: TraceTarget;
+  /** It may also search the web and read pages, approved ahead (Claude only). */
+  research?: boolean;
 }
 
 /** Tokens a session used: input not read from the cache, read from it, written to it (Claude), and output. */
@@ -246,7 +248,7 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         '--model', o.model, '--effort', effort,
         '--system-prompt', `${o.system}${toolNames(o.server)}`,
         '--mcp-config', config, '--strict-mcp-config',
-        '--tools', '', '--allowedTools', ...allowed,
+        '--tools', o.research ? RESEARCH_TOOLS : '', '--allowedTools', ...allowed, ...(o.research ? RESEARCH_TOOLS.split(',') : []),
         // No user, project or local settings: the user's CLAUDE.md, hooks and plugins stay out of the run.
         '--setting-sources', 'local',
         '--disable-slash-commands', '--no-session-persistence',
@@ -287,7 +289,9 @@ export async function runClaudeAgent(o: CliAgentOptions): Promise<CliAgentResult
         if (e.type === 'result') {
           if (e.is_error || e.subtype !== 'success') {
             const detail = e.result || (e.subtype === 'error_max_budget_usd' ? 'budget limit exceeded (error_max_budget_usd)' : e.subtype) || 'error';
-            return finish(() => reject(new Error(`Claude CLI: ${detail}`)));
+            // What it spent before it stopped goes with the error: a run cut off at its budget still spent it.
+            const u = e.usage, usage = u && { input: u.input_tokens ?? 0, cached: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0, output: u.output_tokens ?? 0 };
+            return finish(() => reject(Object.assign(new Error(`Claude CLI: ${detail}`), { ...(e.total_cost_usd !== undefined && { cost: e.total_cost_usd }), ...(usage && { usage }) })));
           }
           const answer = (e.result ?? text).trim();
           o.onEvent?.({ type: 'done', reason: 'answered', text: answer });

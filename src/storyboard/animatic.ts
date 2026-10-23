@@ -41,7 +41,19 @@ export const HELPER_MOTION = `- o.in, 0..1 (default 1): its entrance, the way th
 - o.t, seconds: its own continuous motion (dials turning, flow, a pulse); with o.t left out it is still, so a scene holds it still by not passing it.`;
 
 /** What a scene is told about the helpers' own animation: drive it from the beats, never animate the thing itself. */
-const DRIVE_HELPERS = 'Where a helper takes o.in (its entrance, 0..1), o.from with o.k (its change from one state to o.state, 0..1) or o.t (its own motion), drive those from the scene\'s time instead of animating the thing yourself, so it enters and changes the way it does in every scene: { in: seg(s, 1.2, 1.8) }, { from: \'idle\', state: \'active\', k: seg(s, 4, 4.6) }, { t: s }. Leave o.t out over a hold, so it is still.';
+/**
+ * The system prompt of a run's scene and cut calls in a look: the rules, then the look's style. It is the same for every
+ * scene of the look, so a provider's prompt cache reads it after the first call rather than every call writing it anew
+ * (the style was most of every request). The request then says where it is (sharedStyle).
+ */
+export function sceneSystem(style: string): string {
+  return `${ANIMATIC_SYSTEM}\n\nTHE VIDEO'S STYLE\nEvery scene runs on this style, loaded before its code: use its P, LOOK and helpers. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``;
+}
+const SHARED_STYLE = 'It is in the system prompt (THE VIDEO\'S STYLE), loaded before your code: use its P, LOOK and helpers.';
+/** A system prompt made by sceneSystem: the one a look's scene and cut calls share. */
+export const sharesStyle = (system: string) => system.startsWith(`${ANIMATIC_SYSTEM}\n\nTHE VIDEO'S STYLE\n`);
+
+export const DRIVE_HELPERS = 'Where a helper takes o.in (its entrance, 0..1), o.from with o.k (its change from one state to o.state, 0..1) or o.t (its own motion), drive those from the scene\'s time instead of animating the thing yourself, so it enters and changes the way it does in every scene: { in: seg(s, 1.2, 1.8) }, { from: \'idle\', state: \'active\', k: seg(s, 4, 4.6) }, { t: s }. Leave o.t out over a hold, so it is still.';
 
 /**
  * The motion kit, as JavaScript every animatic is compiled with. No backticks in it: it is a template string.
@@ -134,8 +146,10 @@ function box(c, x, y, w, h, o = {}) {
 }
 // The video's own pictures (its assets: logos, photos), which the page loads before it draws: __ASSETS[id] is
 // {img, w, h, tint(col)}. Until one has loaded, and in the sandbox that checks the code, a labelled frame stands in.
+// A clip's img is a sheet of its frames ({clip: {frames, cols, fps}}, w × h each): o.at, seconds into it, picks the
+// frame, and past either end it holds its first or last.
 function pic(c, id, x, y, w, h, o = {}) {
-  const { a = 1, sc = 1, rot = 0, fit = 'contain', tint = null, r = 0 } = o;
+  const { a = 1, sc = 1, rot = 0, fit = 'contain', tint = null, r = 0, at = 0 } = o;
   if (a <= 0 || sc <= 0 || !(w > 0) || !(h > 0)) return;
   const it = (globalThis.__ASSETS || {})[id];
   c.save(); c.globalAlpha *= Math.min(1, a); c.translate(x, y); c.rotate(rot); c.scale(sc, sc);
@@ -143,7 +157,10 @@ function pic(c, id, x, y, w, h, o = {}) {
   if (it && it.img) {
     const k = fit === 'cover' ? Math.max(w / it.w, h / it.h) : Math.min(w / it.w, h / it.h), dw = it.w * k, dh = it.h * k;
     if (fit === 'cover' || r > 0) { rr(c, -w / 2, -h / 2, w, h, r); c.clip(); }
-    c.drawImage(tint && it.tint ? it.tint(tint) : it.img, -dw / 2, -dh / 2, dw, dh);
+    if (it.clip) {
+      const f = Math.max(0, Math.min(it.clip.frames - 1, Math.floor(at * it.clip.fps + 1e-6)));
+      c.drawImage(it.img, (f % it.clip.cols) * it.w, Math.floor(f / it.clip.cols) * it.h, it.w, it.h, -dw / 2, -dh / 2, dw, dh);
+    } else c.drawImage(tint && it.tint ? it.tint(tint) : it.img, -dw / 2, -dh / 2, dw, dh);
   } else {
     c.setLineDash([10, 8]); c.strokeStyle = P.muted; c.lineWidth = 3; rr(c, -w / 2, -h / 2, w, h, Math.min(14, w / 4, h / 4)); c.stroke(); c.setLineDash([]);
     c.fillStyle = P.muted; c.font = FM(Math.max(10, Math.min(22, w / 10))); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(id), 0, 0);
@@ -452,7 +469,7 @@ Shapes
 - streaks(c, x, y, dir, a, {len = 180, col = P.ink}): speed lines behind something moving in direction dir (1 right, -1 left)
 - qpt(x0, y0, x1, y1, h, p): [x, y], the point p of the way along an arc h pixels high: things that hop
 Pictures
-- pic(c, id, x, y, w, h, {a = 1, sc = 1, rot = 0, fit = 'contain', tint, r = 0}): one of the video's own pictures (a real logo or photo; the prompt lists them by id when the video has any), centred on x, y and fitted inside w × h without distorting it; fit 'cover' fills the box and crops, r rounds its corners, tint draws a one-colour logo in that colour (a P key), a and sc fade and scale it like box. Where the video has a picture of a logo or a face, show it with pic(): never trace it by hand.
+- pic(c, id, x, y, w, h, {a = 1, sc = 1, rot = 0, fit = 'contain', tint, r = 0, at = 0}): one of the video's own pictures (a real logo or photo; the prompt lists them by id when the video has any), centred on x, y and fitted inside w × h without distorting it; fit 'cover' fills the box and crops, r rounds its corners, tint draws a one-colour logo in that colour (a P key), a and sc fade and scale it like box. A clip (a stretch of a real recording, listed as one) plays by at, seconds into it: at: s - 2 plays it from s = 2 at its own speed, at: (s - 2) / 4 at a quarter of it; past its end it holds its last frame. Where the video has a picture of a logo or a face, show it with pic(): never trace it by hand.
 Frame
 - camera(c, s, [[t, x, y, zoom], …]): a 2D camera framing the point x, y at zoom, easing from key to key. Call it after c.save(), draw what it films, then c.restore() before type that stays put.
 - flash(c, a, col = '#fff'): a full-frame flash of opacity a
@@ -764,6 +781,8 @@ export interface ScenePromptInput {
   plan?: string;
   /** With a plan: stage the scene anew in the look ('free'), or keep the mock's layout ('keep', the default). */
   stage?: Staging;
+  /** The style is in the system prompt (sceneSystem), so it is not written into the request again. */
+  sharedStyle?: boolean;
   /**
    * The director's scenes: this scene is drawn from its direction and the explanation, with its neighbours only
    * as their boundaries (the scene before's closes, the scene after's opens). Not with a plan or frames.
@@ -817,7 +836,7 @@ ${t.theme.brief}${t.theme.colours.length ? `\nIts colours, written into the scen
 }
 
 /** A scene drawn from its direction: what it explains, how the director stages it, and its neighbours' boundaries. */
-function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current, frames, stills }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current' | 'frames' | 'stills'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
+function directedScene({ doc, index, style, direction, refs = 0, shot, shots, current, frames, stills, sharedStyle }: Pick<ScenePromptInput, 'doc' | 'index' | 'style' | 'direction' | 'refs' | 'current' | 'frames' | 'stills' | 'sharedStyle'> & { shot: Direction['scenes'][string]; shots: Direction['scenes'] }): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1], beats = beatsOf(s);
   const name = (id: string) => doc.entities?.find(e => e.id === id)?.name ?? id;
   return [
@@ -842,7 +861,8 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
     sceneLook(doc),
     themeSection(doc, s),
     assetSection(doc, s.id),
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
+    sharedStyle ? `## The video's style\n${SHARED_STYLE} Its "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper.`
+      : `## The video's style (loaded before your code: use its P, LOOK and helpers)\nIts "// Depicts:" lines say how this look draws each thing: draw every one of them with its helper. ${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     objectsSection(style),
     refs ? `## Look references\nThe ${frames?.length && stills ? 'last ' : ''}${refs === 1 ? 'picture attached is a look reference' : `${refs} pictures attached are look references`}: draw so that this scene could sit beside ${refs === 1 ? 'it' : 'them'}.` : '',
     current ? `## The scene as drawn now\n\`\`\`js\n${current}\n\`\`\`\nRevise it for what is asked below: change what that is about, keep everything else as it is drawn.` : '',
@@ -854,10 +874,10 @@ Reply with one \`\`\`js block, nothing else, that defines function draw(c, s, d)
 }
 
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */
-export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, stills, styled, plan, stage = 'keep', shots, examples }: ScenePromptInput): string {
+export function scenePrompt({ doc, index, style, direction, current, keepBlocking, frames, refs = 0, muted, stills, styled, plan, stage = 'keep', shots, examples, sharedStyle }: ScenePromptInput): string {
   const s = doc.scenes[index], d = durationOf(s), prev = doc.scenes[index - 1], next = doc.scenes[index + 1];
   const beats = beatsOf(s), spoken = narrationLine(s.narration), shot = shots?.[s.id];
-  if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }), ...(frames?.length && stills && { frames, stills }) });
+  if (shot) return directedScene({ doc, index, style, direction, refs, shot, shots: shots!, ...(current && { current }), ...(frames?.length && stills && { frames, stills }), ...(sharedStyle && { sharedStyle }) });
   return [
     `# Scene ${pad2(index + 1)} of ${doc.scenes.length}: ${s.title}`,
     `d = ${d} s. It opens on a ${transitionOf(s, shots?.[s.id])} transition, drawn for you.${s.hero ? ' A hero shot: make it the most striking scene of the video.' : ''}`,
@@ -878,7 +898,7 @@ Narration over it (not to put on screen): ${spoken}`.replace(/\n{2,}/g, '\n'),
     styled ? [sceneLook(doc), themeSection(doc, s)].filter(Boolean).join('\n\n') : '## The mock\nDraw it as the style draws: plain and schematic, labelled shapes, colour only where the colour language puts it. What matters is what is on screen, where, and how it moves, every beat on time.',
     styled && styleCard(style) && stills ? `## The style's helpers (use one only where it draws a thing as the stills show it)\n${styleCard(style)}\n\nThe stills decide what each thing looks like and where it sits. A helper that draws a thing another way (a bar where the still has a line chart, another layout, another size) is not used for it: draw that thing as the still shows it, in the look's palette P, line, type and card treatment, with a top-level function of the scene's own. This wins over the rule to draw a thing with the style's helper for it (its "// Depicts:" line). Use appear(), vanish(), focus(), tag() and flow() for motion and labels where the style has them. Never call background() or overlay(): they are drawn for you.`
     : styled && styleCard(style) ? `## The style's helpers (call these; do not redraw what they draw)\n${styleCard(style)}${hasContract(style) ? '\n\nCompose the scene from them: appear() and vanish() for every entrance and exit, focus() where the eye must go, tag() for every label, flow() for whatever travels or links, and the look\'s own helpers for its things. Write your own drawing only for what no helper draws. Never call background() or overlay(): they are drawn for you.' : ''}` : '',
-    `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
+    sharedStyle ? `## The video's style\n${SHARED_STYLE}` : `## The video's style (loaded before your code: use its P, LOOK and helpers)\n${DRIVE_HELPERS}\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     styled ? objectsSection(style) : '',
     frames?.length && !stills && !(plan && stage === 'free') ? `## The scene as it is drawn now\n${frames.length === 1 ? 'The first picture attached is' : `The first ${frames.length} pictures attached are`} this scene as it is drawn now, at s = ${frames.map(t => t.toFixed(1)).join(', ')}${muted ? ', with most of their colour taken out: the colours are the look\'s, not theirs' : ''}. Redraw it in the style and look above and keep its blocking: what is where in the frame, what appears, moves and leaves when, the framing and the type on screen. Change how things are drawn, not where or when.` : '',
     plan && stage === 'free' ? `## What the scene must show
@@ -957,6 +977,10 @@ export interface ConnectPromptInput {
   revisedBefore?: boolean;
   /** The scene before plays in another look than this scene (sceneLooks): the cut is a move from that look into this one. */
   across?: { name: string; notes: string; spec?: LookSpec; closes?: string };
+  /** The style is in the system prompt (sceneSystem), so it is not written into the request again. */
+  sharedStyle?: boolean;
+  /** The things this scene shows for sure that the style has a helper for: asked for, never required. */
+  owed?: { name: string; helper: string }[];
 }
 
 /** The transition a connect between two looks chose, from its reply's first line: "// Transition: wipe". */
@@ -991,7 +1015,7 @@ const JOINED: Partial<Record<Transition, string>> = {
  * Connecting a scene to the one before it, once both are drawn in the look: the pictures attached are the last
  * frame of the scene before and the first frame of this one. Only the opening changes.
  */
-export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, notePictures = 0, revisedBefore, across }: ConnectPromptInput): string {
+export function connectPrompt({ doc, index, style, code, before, pictures = true, shots, note, notePictures = 0, revisedBefore, across, sharedStyle, owed = [] }: ConnectPromptInput): string {
   const s = doc.scenes[index], prev = doc.scenes[index - 1], closes = shots?.[prev.id]?.closes, opens = shots?.[s.id]?.opens, tr = transitionOf(s, shots?.[s.id]);
   // A cut out of a themed chapter into another: the theme's colours do not carry over.
   const left = prev.chapter !== s.chapter ? themeOf(doc, prev.id) : undefined;
@@ -1014,10 +1038,11 @@ Must keep: ${JSON.stringify(s.keep ?? [])}
 Preserve counts, order, values and letter case. Keep the last beat visible through ${durationOf(s)} seconds. No new event, decorative motion or sound hit.`,
     `## The scene before, as drawn${across ? ` in ${across.name} (on that look's own style, not loaded here)` : ''}\n\`\`\`js\n${before}\n\`\`\``,
     `## This scene, as drawn\n\`\`\`js\n${code}\n\`\`\``,
+    owed.length ? `## The style's helpers this scene draws with\nThis scene shows these for sure (carried over or in focus). The style's helper draws each one the way the look does in every scene: use it wherever you draw one, unless the scene as drawn pictures it its own way on purpose, then keep that.\n${owed.map(o => `- ${o.name}: ${o.helper}()`).join('\n')}` : '',
     doc.production?.continuity?.length ? `## Continuity rules\n${doc.production.continuity.map(c => `- ${c}`).join('\n')}` : '',
     themeSection(doc, s),
     left ? `## The cut leaves a themed chapter\nScene ${pad2(index)} closes chapter "${left.chapter.title}", whose theme is: ${left.theme.brief}\nIts colours belong to that chapter: what carries over the cut ${themeOf(doc, s.id) ? 'takes on this chapter\'s theme' : 'returns to the look\'s own palette'} over the opening, never at a jump.` : '',
-    `## The video's style (loaded before your code)\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
+    sharedStyle ? `## The video's style\n${SHARED_STYLE}` : `## The video's style (loaded before your code)\n\`\`\`js\n${promptStyle(style)}\n\`\`\``,
     across ? 'Reply with one ```js block, nothing else: its first line `// Transition: …`, then this scene\'s whole code, connected.' : 'Reply with one ```js block, nothing else: this scene\'s whole code, connected.',
   ].filter(Boolean).join('\n\n');
 }

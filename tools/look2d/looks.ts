@@ -10,6 +10,7 @@ import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { webglBusy } from '../webgl-job.ts';
 import { deleteRenders } from '../webgl-store.ts';
 import { fail } from '../http.ts';
+import { checkSceneCode } from './check.ts';
 import { dropRecord, newId, onBoard, recordOf, sceneFree } from './runs.ts';
 
 /** Produce the video in this look from now on, or (null) in none. */
@@ -220,4 +221,102 @@ export async function restoreLook2DScene(board: string, id: string, scene: strin
     });
     return { ...doc, looks2d };
   })).doc;
+}
+
+/** A change to code by hand: find copied exactly from it, found there once, and what replaces it. */
+export interface TextEdit { find: string; replace: string }
+
+/** The edits made in order, or why one cannot be: its find missing, or found more than once. */
+export function applyTextEdits(text: string, edits: TextEdit[]): { text: string } | { error: string } {
+  for (const [k, e] of edits.entries()) {
+    const at = e.find ? text.indexOf(e.find) : -1;
+    if (at < 0) return { error: `Edit ${k + 1}: its find is not in the code.` };
+    if (text.indexOf(e.find, at + 1) >= 0) return { error: `Edit ${k + 1}: its find is in the code more than once: take in more lines around it.` };
+    text = text.slice(0, at) + e.replace + text.slice(at + e.find.length);
+  }
+  return { text };
+}
+
+/**
+ * Change a look's style by hand: edits to it, or a whole new style. It must run on its own and run every scene drawn
+ * in the look that ran before; the style it replaces is kept with the earlier ones, to put back.
+ */
+export async function editLook2DStyle(board: string, id: string, change: string, edits?: TextEdit[], whole?: string): Promise<StoryboardDoc> {
+  if (onBoard(board).some(j => j.look === id)) throw fail(409, 'That look is being drawn. Stop it first.');
+  const before = await readStoryboard(board), look = before.looks2d?.find(l => l.id === id);
+  if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+  if (look.graph || !look.style.trim()) throw fail(400, 'Only a look drawn as canvas code has a style to edit.');
+  const made = whole ?? (edits ? applyTextEdits(look.style, edits) : { error: 'Send edits or the whole style.' });
+  if (typeof made !== 'string' && 'error' in made) throw fail(400, `${made.error} Nothing was changed.`);
+  const style = typeof made === 'string' ? made : made.text;
+  const own = checkAnimaticCode(style, null, 'cut', 6, [0, 1.7, 5]);
+  if (own.errors.length) throw fail(422, `The style does not run: ${own.errors[0]} Nothing was changed.`);
+  // A scene that ran before and fails now is broken by the change; one broken already is not its fault.
+  const broken: string[] = [];
+  for (const [i, s] of before.scenes.entries()) {
+    const drawn = look.scenes[s.id];
+    if (!drawn) continue;
+    const d = durationOf(s), shot = look.staging === 'free' ? look.direction?.scenes[s.id] : undefined, at = probeTimes(d, beatsOf(s).map(([t]) => t));
+    const now = checkAnimaticCode(style, drawn.code, transitionOf(s, shot), d, at);
+    if (now.errors.length && !checkAnimaticCode(look.style, drawn.code, transitionOf(s, shot), d, at).errors.length) broken.push(`${String(i + 1).padStart(2, '0')} ${s.id}: ${now.errors[0]}`);
+  }
+  if (broken.length) throw fail(422, `The change breaks ${broken.length} drawn scene${broken.length === 1 ? '' : 's'}, so nothing was changed:\n${broken.slice(0, 6).join('\n')}`);
+  return (await updateStoryboard(board, doc => {
+    if (!doc) throw fail(404, `No storyboard "${board}".`);
+    const looks2d = (doc.looks2d ?? []).map(l => {
+      if (l.id !== id) return l;
+      if (l.style !== look.style) throw fail(409, 'The style changed while this was checked. Read it again and edit that.');
+      return { ...l, style, earlierStyles: [{ style: l.style, at: Date.now(), thing: 'by hand', change }, ...(l.earlierStyles ?? [])] };
+    });
+    return { ...doc, looks2d };
+  })).doc;
+}
+
+/**
+ * Change a scene's drawing by hand: edits to its code, or its whole code. It must run on the look's style; the
+ * drawing it replaces is kept with the earlier ones, to put back. It stays the drawing of the scene as it was drawn
+ * for. `cut` says whether it now opens on the scene before (connected); left out, edits keep what was so and whole
+ * code is not connected. The comments in `notes` (by number) are marked done with `change`, as a fix run marks
+ * them. The warnings a run would send it back on come back with it.
+ */
+export async function editLook2DSceneCode(board: string, id: string, scene: string, edits?: TextEdit[], whole?: string, o: { cut?: boolean; notes?: number[]; change?: string } = {}): Promise<{ doc: StoryboardDoc; warnings: string[] }> {
+  await sceneFree(board, id, [scene]);
+  const before = await readStoryboard(board), look = before.looks2d?.find(l => l.id === id), index = before.scenes.findIndex(s => s.id === scene);
+  if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+  if (index < 0) throw fail(404, 'That scene is gone from this storyboard. Reload the page.');
+  if (look.graph || !look.style.trim()) throw fail(400, 'Only a look drawn as canvas code has scene code to edit.');
+  const was = look.scenes[scene];
+  if (!was && !whole) throw fail(400, 'The scene is not drawn in this look yet: send its whole code.');
+  const made = whole ?? (edits ? applyTextEdits(was!.code, edits) : { error: 'Send edits or the whole code.' });
+  if (typeof made !== 'string' && 'error' in made) throw fail(400, `${made.error} Nothing was changed.`);
+  const code = typeof made === 'string' ? made : made.text;
+  const checked = checkSceneCode(before, look, look.style, code, index);
+  if (checked.errors.length) throw fail(422, `It does not run, so nothing was changed: ${checked.errors[0]}`);
+  if (o.cut && index === 0) throw fail(400, 'The first scene has no scene before it to open on (cut).');
+  const unknown = (o.notes ?? []).filter(n => !before.sequence?.notes?.some(x => x.n === n));
+  if (unknown.length) throw fail(400, `No comment ${unknown.join(', ')} on this storyboard. Nothing was changed.`);
+  const connected = o.cut ?? (whole === undefined && !!was?.connected);
+  const reply = `In 2D, ${look.name}: ${o.change?.trim() || `changed SC ${String(index + 1).padStart(2, '0')} by hand`}.`;
+  const doc = (await updateStoryboard(board, d => {
+    if (!d) throw fail(404, `No storyboard "${board}".`);
+    const looks2d = (d.looks2d ?? []).map(l => {
+      if (l.id !== id) return l;
+      const now = l.scenes[scene];
+      if (now?.code !== was?.code) throw fail(409, 'The drawing changed while this was checked. Read it again and edit that.');
+      const s = d.scenes[index];
+      const next: Look2DScene = now
+        ? { ...now, code, at: Date.now(), earlier: [{ code: now.code, at: now.at, hash: now.hash, ...(now.run && { run: now.run }), ...(now.shot && { shot: now.shot }) }, ...earlierDrawings(now)] }
+        : { code, hash: contentHash(s), drawnFor: contentParts(s), at: Date.now() };
+      const { connected: _, ...rest } = next;
+      return { ...l, scenes: { ...l.scenes, [scene]: connected ? { ...rest, connected: true } : rest } };
+    });
+    // The comments it carries out are addressed, as a fix run addresses them.
+    const notes = o.notes?.length && d.sequence?.notes ? { sequence: { ...d.sequence, notes: d.sequence.notes.map(n => {
+      if (n.done || !o.notes!.includes(n.n)) return n;
+      const { declined: __, ...open } = n;
+      return { ...open, done: { at: Date.now(), reply } };
+    }) } } : {};
+    return { ...d, looks2d, ...notes };
+  })).doc;
+  return { doc, warnings: checked.warnings };
 }

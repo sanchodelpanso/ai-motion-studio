@@ -86,6 +86,7 @@ export async function planRun(input: Look2DJobInput) {
   // Drawing in a look whose style was never written (its setup was cut off) writes it first, as producing does.
   if ((kind === 'connect' || kind === 'fix' || kind === 'restyle') && !look.style && !look.graph) throw fail(409, 'This look has no style yet: draw a scene in it first.');
   if (kind === 'connect' && look.graph) throw fail(400, 'Connecting cuts is not there yet for a scene graph look: each scene opens on its own transition.');
+  if (input.agent && look.graph) throw fail(400, 'Agents draw canvas code only: this look is drawn as scene graphs.');
   // A look of the video (the one it is produced in, or one a scene has of its own) draws only its own scenes, and a
   // cut from a scene in another look reads that scene as that look draws it.
   const inVideo = look.id === doc.look2d || Object.values(doc.sceneLooks ?? {}).includes(look.id);
@@ -163,7 +164,8 @@ export async function planRun(input: Look2DJobInput) {
   const plan: Look2DJob['phase'][] = [
     ...(setup ? ['setup' as const] : []), ...(needsDirection ? ['direction' as const] : []), ...(needsStyle || kind === 'restyle' ? ['style' as const] : []), ...(needsObjects ? ['objects' as const] : []),
     ...(kind !== 'connect' && !(kind === 'restyle' && !ids.length) ? ['scenes' as const] : []),
-    ...(kind === 'connect' || (kind === 'draw' && input.thenConnect && !look.graph) || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || ((kind === 'produce' || restaging) && !look.graph && staging === 'free') ? ['connect' as const] : []),
+    // An agent draws the cut into each of its scenes with the scene: it has no cuts left to connect after.
+    ...(!input.agent && (kind === 'connect' || (kind === 'draw' && input.thenConnect && !look.graph) || (kind === 'fix' && !look.graph && Object.keys(cutFor).length) || ((kind === 'produce' || restaging) && !look.graph && staging === 'free')) ? ['connect' as const] : []),
   ];
   // What it holds (src/storyboard/look-claims.ts): the scenes it draws, and the scene before each cut it connects; the
   // whole look when it writes the look's direction, style or objects, or produces the video.

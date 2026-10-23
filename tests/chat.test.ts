@@ -9,6 +9,8 @@ import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { png } from './support/png.ts';
 
 const tmp = await mkdtemp(path.join(os.tmpdir(), 'chat-'));
 process.env.CS_MOTION_DATA = tmp;
@@ -20,7 +22,8 @@ const { copyAssets } = await import('../tools/asset-job.ts');
 const { describeRef, search, catalog, refOptions } = await import('../tools/chat/index.ts');
 const { runTurn, labelOf } = await import('../tools/chat/turn.ts');
 const { addEffect, readChat, readTurn, writeChat } = await import('../tools/chat/store.ts');
-const { readAttached } = await import('../tools/chat/files.ts');
+const { clipSheet, readAttached } = await import('../tools/chat/files.ts');
+const { isAnimatedPicture } = await import('../src/chat/types.ts');
 const { undo } = await import('../tools/vite-chat.ts');
 const { editPlan } = await import('../tools/plan-review.ts');
 const { readStoryboard } = await import('../tools/storyboard-store.ts');
@@ -342,6 +345,23 @@ test('a file attached to a message: named in the prompt, and read as its words, 
   const blob = await readAttached(await put('model.bin', Buffer.from([0, 1, 2, 255, 0])), 'model.bin', 'application/octet-stream');
   assert.equal(blob.text, undefined);
   assert.match(blob.unread ?? '', /not text/);
+
+  // An animated WebP is a clip: frames through it, or through a stretch, and a stretch kept as a sheet of its frames.
+  if (spawnSync(process.env.FFMPEG_PATH || 'ffmpeg', ['-version']).status === 0) {
+    const webp = path.join(dir, 'battle.webp');
+    spawnSync(process.env.FFMPEG_PATH || 'ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=320x180:rate=10:duration=4', '-c:v', 'libwebp_anim', '-loop', '0', '-y', webp]);
+    assert.ok(isAnimatedPicture(await readFile(webp)));
+    const whole = await readAttached(webp, 'battle.webp', 'image/webp');
+    assert.match(whole.about, /^battle\.webp, an animated picture \(a clip\), [\d.]+ KB: 4 s long, video h264 320×180 at 10 fps$/);
+    assert.deepEqual(whole.pictures?.map(p => p.caption), ['at 0.5 s', 'at 1.5 s', 'at 2.5 s', 'at 3.5 s']);
+    assert.deepEqual((await readAttached(webp, 'battle.webp', 'image/webp', { from: 1, to: 2, count: 2 })).pictures?.map(p => p.caption), ['at 1.25 s', 'at 1.75 s']);
+    const sheet = await clipSheet(webp, 'battle.webp', 'image/webp', 1, 3);
+    assert.deepEqual([sheet.clip, sheet.from, sheet.to], [{ frames: 20, cols: 20, fps: 10 }, 1, 3]);
+    assert.deepEqual([sheet.bytes[0], sheet.bytes[1]], [0xff, 0xd8]);
+    const still = await put('still.png', png([[[255, 0, 0], [0, 0, 255]]]));
+    assert.equal(isAnimatedPicture(await readFile(still)), false);
+    await assert.rejects(clipSheet(still, 'still.png', 'image/png', 0, 1), /not a clip/);
+  }
 
   const at = Date.now();
   await writeChat({ id: 'test-files-1', scope: 'dst-board', title: 'Files', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0,

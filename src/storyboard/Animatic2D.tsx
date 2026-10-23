@@ -4,7 +4,7 @@
 // Continuity's rules open in a modal, the look chip opens the Look panel, Build the Build panel (drawing the whole video
 // and connecting its cuts) and the specialist review its panel; what made the look is in Technical details.
 import { lang, tr } from '../i18n/index.ts';
-import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, Star, TriangleAlert, Undo2, X } from 'lucide-react';
+import { ArrowRightToLine, Camera, Check, ChevronDown, Copy, Ellipsis, Eye, Hammer, ImagePlus, LayoutPanelLeft, MessageSquare, Palette, Plus, RefreshCw, SkipBack, SkipForward, Star, Trash2, TriangleAlert, Undo2, X } from 'lucide-react';
 import { andSpend, spendLine } from '../agents/spend.ts';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { codeHash } from '../look-renderer/renders.ts';
@@ -929,6 +929,8 @@ interface SceneProps {
   takes?: ChapterTakes;
   /** How a chapter plays its take, switched from a scene's look rail. */
   onTake?(chapter: string, play: ChapterPlay): void;
+  /** Delete a chapter's draft, with its takes, from a scene's look rail. */
+  onDeleteDraft?(draft: string): Promise<void>;
 }
 
 /** The visual direction of a scene, a button each by its player; its content opens beside the video. */
@@ -1064,7 +1066,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1128,7 +1130,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
   const switchTake = offered && onTake ? (on: boolean) => onTake(offered.chapter, {
     mode: !on ? 'scenes' : offered.drawn.includes(scene.id) ? 'draft' : 'auto', draft: offered.draft.id, take: offered.take.id,
   }) : undefined;
-  const takeTile: TakeTile | undefined = offered ? { take: offered, doc: shown, playing: !!take, onSwitch: switchTake } : undefined;
+  const takeTile: TakeTile | undefined = offered ? { take: offered, doc: shown, playing: !!take, onSwitch: switchTake, ...(onDeleteDraft && { onDelete: () => onDeleteDraft(offered.draft.id) }) } : undefined;
 
   if (!playLook) return <NoLookScene doc={doc} index={index} run={run} onReplace={onReplace} take={takeTile} />;
   /** The scene drawn again in the look it plays in, from the rail: the drawing replaced is kept to put back. */
@@ -1352,7 +1354,7 @@ function LookTile({ doc, look, index }: { doc: StoryboardDoc; look: Look2D; inde
 }
 
 /** The chapter's take on a scene's look rail: drawn on the storyboard as the animatic plays it, playing here or not, and switching it. */
-type TakeTile = { take: ChapterTake; doc: StoryboardDoc; playing: boolean; onSwitch?(on: boolean): void };
+type TakeTile = { take: ChapterTake; doc: StoryboardDoc; playing: boolean; onSwitch?(on: boolean): void; onDelete?(): Promise<void> };
 
 /**
  * Beside the player: the looks this scene can be drawn in, as small tiles of it in each. Clicking one plays the scene in
@@ -1407,6 +1409,21 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
     try { onReplace(await look2dApi.sceneLook(doc.id, scene.id, l.id === main?.id ? null : l.id)); }
     catch (e) { setError((e as Error).message); } finally { setSaving(''); }
   };
+  // Deleting a try deletes it everywhere, with every scene it drew; a scene that played it goes back to the video's look.
+  const remove = async (l: Look2D) => {
+    const name = `${l.name}${l.library ? ` ${l.library.version}` : ''}`, others = Object.keys(l.scenes).filter(id => id !== scene.id).length;
+    if (!confirm(`${others ? tr('Delete the try “{name}” with its drawings of this scene and {n} more?', { name, n: others }) : tr('Delete the try “{name}” with its drawing of this scene?', { name })}${l.id === now?.id ? ` ${tr('This scene goes back to the video\'s look.')}` : ''} ${tr('You can’t undo this.')}`)) return;
+    setError(''); setSaving(l.id);
+    try { onReplace(await look2dApi.remove(doc.id, l.id)); }
+    catch (e) { setError((e as Error).message); } finally { setSaving(''); }
+  };
+  // Deleting the chapter's draft deletes every take of it: the chapter's scenes play their own looks again.
+  const removeDraft = async () => {
+    if (!take?.onDelete || !confirm(tr('Delete this chapter draft and its takes?'))) return;
+    setError(''); setSaving('draft');
+    try { await take.onDelete(); }
+    catch (e) { setError((e as Error).message); } finally { setSaving(''); }
+  };
   return <nav className="look-rail" aria-label={`${tr('Look of scene')} ${pad2(index + 1)}`}>
     <span className="field-label">{tr('Look')}</span>
     {take && <div className="look-rail-item"><button type="button" className={`look-rail-tile look-rail-take${take.playing ? ' on' : ''}`} aria-pressed={take.playing}
@@ -1417,7 +1434,10 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
       <LookTile doc={take.doc} look={take.take.look} index={index} />
       <span className="look-rail-name">{tr('Chapter draft')}</span>
       {take.playing && take.take.mode === 'auto' && <span className="look-rail-badge">{tr('Auto')}</span>}
-    </button></div>}
+    </button>
+    {take.onDelete && <button type="button" className="look-rail-delete" disabled={!!saving} onClick={removeDraft}
+      title={`${tr('Delete the chapter draft')} “${take.take.take.title}”`} aria-label={`${tr('Delete the chapter draft')} “${take.take.take.title}”`}><Trash2 className="glyph" /></button>}
+    </div>}
     {looks.map(l => {
       const drawn = !!l.scenes[scene.id], name = `${l.name}${l.library ? ` ${l.library.version}` : ''}`;
       return <div key={l.id} className="look-rail-item"><button type="button" className={`look-rail-tile${l.id === lit?.id ? ' on' : ''}${drawn ? '' : ' undrawn'}`} aria-pressed={l.id === lit?.id}
@@ -1429,6 +1449,8 @@ function LookRail({ doc, index, jobs, onReplace, trying, onTry, drawing, redrawB
           : !drawn && <span className="look-rail-badge">{tr('not drawn')}</span>}
         {saving === l.id && <span className="look-rail-badge">…</span>}
       </button>
+      {l.id !== main?.id && !drawingIn.some(j => j.look === l.id) && <button type="button" className="look-rail-delete" disabled={!!saving} onClick={() => remove(l)}
+        title={`${tr('Delete the try')} ${name}`} aria-label={`${tr('Delete the try')} ${name}`}><Trash2 className="glyph" /></button>}
       {l.id === lit?.id && <div className="look-rail-redraw-at" ref={menuAt}>
         <button type="button" className={`look-rail-redraw${drawing ? ' going' : ''}${menu ? ' on' : ''}`} disabled={!!redrawBlocked || drawing}
           onClick={e => { const r = e.currentTarget.getBoundingClientRect(); setMenu(m => m ? null : { top: Math.min(r.top, window.innerHeight - 220), left: r.right + 8 }); }}

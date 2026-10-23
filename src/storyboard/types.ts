@@ -360,12 +360,18 @@ export interface AssetCandidate {
 /** How a file came to be: found and chosen by a model, chosen by the creator, uploaded, cut out of its background, or redrawn as a vector. */
 export type AssetHow = 'found' | 'picked' | 'upload' | 'transparent' | 'vector';
 
+/** How a clip's frames sit in its sheet. */
+export interface AssetClip { frames: number; cols: number; fps: number }
+
 /** A file of an asset, in the project. */
 export interface AssetFile {
   src: string;
   mime: 'image/svg+xml' | 'image/png' | 'image/jpeg' | 'image/webp';
+  /** The picture's size; a clip's is one frame's. */
   width: number;
   height: number;
+  /** A stretch of a recording: the file is a sheet of its frames in order, cols across, fps of them a second; pic()'s o.at picks one. */
+  clip?: AssetClip;
   bytes: number;
   how: AssetHow;
   at: number;

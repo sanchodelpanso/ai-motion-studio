@@ -13,7 +13,7 @@ import {
   type AssetChange, type AssetDone, type AssetEngine, type AssetFindRequest, type AssetJob, type AssetJobKind, type AssetProposeRequest, type AssetStatus, type AssetVectorRequest,
 } from '../src/storyboard/assets.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
-import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, type AssetCandidate, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { ASSET_FORMATS, ASSET_ID, ASSET_KINDS, ASSET_STATUSES, BOARD_NAME, type AssetCandidate, type AssetClip, type AssetFile, type AssetHow, type StoryAsset, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { fetchPicture, hasAlpha, pictureType, searchCandidates, webCandidates, type Fetcher } from './asset-sources.ts';
 import { hold } from './busy.ts';
 import { imageSize } from './image-store.ts';
@@ -63,6 +63,8 @@ export async function writeAssetFile(board: string, asset: string, bytes: Buffer
     size = imageSize(bytes);
   } else throw fail(415, mime === 'image/gif' ? 'GIF pictures are not kept: use a PNG, JPEG, WebP or SVG.' : 'This is not a PNG, JPEG, WebP or SVG picture.');
   if (!size?.width || !size.height) throw fail(415, 'The picture\'s size cannot be read.');
+  // A clip's sheet: its size is one frame's.
+  if (extra.clip) size = { width: size.width / extra.clip.cols, height: size.height / Math.ceil(extra.clip.frames / extra.clip.cols) };
   const dir = boardAssetsDir(board);
   await mkdir(dir, { recursive: true });
   const file = `${asset}-${Date.now().toString(36)}.${EXT[mime]}`;
@@ -212,9 +214,9 @@ export async function useEarlierFile(board: string, id: string, src: string): Pr
 }
 
 /** A picture the creator uploaded, or the page made from the one in use (cut out of its background). */
-export async function uploadAssetFile(board: string, id: string, bytes: Buffer, how: Extract<AssetHow, 'upload' | 'transparent'>): Promise<StoryboardDoc> {
+export async function uploadAssetFile(board: string, id: string, bytes: Buffer, how: Extract<AssetHow, 'upload' | 'transparent'>, clip?: AssetClip): Promise<StoryboardDoc> {
   const a = assetOf(await readStoryboard(board), id);
-  const file = await writeAssetFile(board, id, bytes, how, how === 'transparent' && a.file?.credit ? { credit: a.file.credit } : {});
+  const file = await writeAssetFile(board, id, bytes, how, { ...(how === 'transparent' && a.file?.credit && { credit: a.file.credit }), ...(clip && { clip }) });
   return keepAssetFile(board, id, file);
 }
 
