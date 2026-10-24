@@ -51525,6 +51525,3993 @@
           ]
         }
       ]
+    },
+    {
+      "n": 180,
+      "parent": 179,
+      "at": 1792791082699,
+      "author": "review",
+      "note": "Regenerated from 0 of 0 review notes; also: By hand: Answer now or think first moves before Melting chips: thinking is the fix for blurting out wrong answers, and its extra compute leads into the image craze.",
+      "scenes": [],
+      "changes": [
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "ghibli-trend",
+            "thinking-intro",
+            "chatgpt-badges",
+            "anthropic",
+            "thumbs-up",
+            "rule-book",
+            "claude-3-family",
+            "golden-gate",
+            "artifacts",
+            "computer-use",
+            "claude-loop",
+            "pokemon",
+            "claude-badges",
+            "code-red",
+            "bard-launch",
+            "gemini",
+            "context-window",
+            "million-tokens",
+            "image-pause",
+            "glue-pizza",
+            "comeback",
+            "tpus",
+            "gemini-badges",
+            "copilot",
+            "grok",
+            "grok-record",
+            "border",
+            "llama-leak",
+            "llama",
+            "no-moat",
+            "open-myth",
+            "free-to-run",
+            "hugging-face",
+            "mistral",
+            "mistral-border",
+            "blind-spot",
+            "perplexity",
+            "beyond-text",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "whole-map",
+            "router-q1",
+            "router-q2-q3",
+            "router-case",
+            "built-on-llama",
+            "close"
+          ],
+          "after": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "thinking-intro",
+            "ghibli-trend",
+            "chatgpt-badges",
+            "anthropic",
+            "thumbs-up",
+            "rule-book",
+            "claude-3-family",
+            "golden-gate",
+            "artifacts",
+            "computer-use",
+            "claude-loop",
+            "pokemon",
+            "claude-badges",
+            "code-red",
+            "bard-launch",
+            "gemini",
+            "context-window",
+            "million-tokens",
+            "image-pause",
+            "glue-pizza",
+            "comeback",
+            "tpus",
+            "gemini-badges",
+            "copilot",
+            "grok",
+            "grok-record",
+            "border",
+            "llama-leak",
+            "llama",
+            "no-moat",
+            "open-myth",
+            "free-to-run",
+            "hugging-face",
+            "mistral",
+            "mistral-border",
+            "blind-spot",
+            "perplexity",
+            "beyond-text",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "whole-map",
+            "router-q1",
+            "router-q2-q3",
+            "router-case",
+            "built-on-llama",
+            "close"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              27.144
+            ],
+            [
+              "the-question",
+              27.144,
+              44.292
+            ],
+            [
+              "app-not-model",
+              44.292,
+              60.67
+            ],
+            [
+              "tokens",
+              60.67,
+              72.029
+            ],
+            [
+              "next-token",
+              72.029,
+              83.734
+            ],
+            [
+              "weights",
+              83.734,
+              97.053
+            ],
+            [
+              "raw-to-chat",
+              97.053,
+              112.285
+            ],
+            [
+              "transformer",
+              112.285,
+              127.595
+            ],
+            [
+              "openai-first",
+              127.595,
+              146.726
+            ],
+            [
+              "early-mistakes",
+              146.726,
+              162.731
+            ],
+            [
+              "chatgpt-users",
+              162.731,
+              170.478
+            ],
+            [
+              "everyday-friend",
+              170.478,
+              194.373
+            ],
+            [
+              "ghibli-trend",
+              194.373,
+              214.373
+            ],
+            [
+              "thinking-intro",
+              214.373,
+              238.88
+            ],
+            [
+              "chatgpt-badges",
+              238.88,
+              255.72
+            ],
+            [
+              "anthropic",
+              255.72,
+              274.083
+            ],
+            [
+              "thumbs-up",
+              274.083,
+              289.443
+            ],
+            [
+              "rule-book",
+              289.443,
+              302.446
+            ],
+            [
+              "claude-3-family",
+              302.446,
+              325.921
+            ],
+            [
+              "golden-gate",
+              325.921,
+              342.36
+            ],
+            [
+              "artifacts",
+              342.36,
+              358.583
+            ],
+            [
+              "computer-use",
+              358.583,
+              374.226
+            ],
+            [
+              "claude-loop",
+              374.226,
+              391.539
+            ],
+            [
+              "pokemon",
+              391.539,
+              403.044
+            ],
+            [
+              "claude-badges",
+              403.044,
+              429.675
+            ],
+            [
+              "code-red",
+              429.675,
+              438.717
+            ],
+            [
+              "bard-launch",
+              438.717,
+              462.922
+            ],
+            [
+              "gemini",
+              462.922,
+              475.578
+            ],
+            [
+              "context-window",
+              475.578,
+              487
+            ],
+            [
+              "million-tokens",
+              487,
+              498.342
+            ],
+            [
+              "image-pause",
+              498.342,
+              513.627
+            ],
+            [
+              "glue-pizza",
+              513.627,
+              534.287
+            ],
+            [
+              "comeback",
+              534.287,
+              556.63
+            ],
+            [
+              "tpus",
+              556.63,
+              571.449
+            ],
+            [
+              "gemini-badges",
+              571.449,
+              585.208
+            ],
+            [
+              "copilot",
+              585.208,
+              610.559
+            ],
+            [
+              "grok",
+              610.559,
+              622.608
+            ],
+            [
+              "grok-record",
+              622.608,
+              646.421
+            ],
+            [
+              "border",
+              646.421,
+              670.22
+            ],
+            [
+              "llama-leak",
+              670.22,
+              684.586
+            ],
+            [
+              "llama",
+              684.586,
+              701.254
+            ],
+            [
+              "no-moat",
+              701.254,
+              713.337
+            ],
+            [
+              "open-myth",
+              713.337,
+              731.112
+            ],
+            [
+              "free-to-run",
+              731.112,
+              746.612
+            ],
+            [
+              "hugging-face",
+              746.612,
+              760.734
+            ],
+            [
+              "mistral",
+              760.734,
+              774.239
+            ],
+            [
+              "mistral-border",
+              774.239,
+              791.642
+            ],
+            [
+              "blind-spot",
+              791.642,
+              802.335
+            ],
+            [
+              "perplexity",
+              802.335,
+              825.012
+            ],
+            [
+              "beyond-text",
+              825.012,
+              856.278
+            ],
+            [
+              "thinking",
+              856.278,
+              875.623
+            ],
+            [
+              "dense-cost",
+              875.623,
+              884.968
+            ],
+            [
+              "moe",
+              884.968,
+              904.306
+            ],
+            [
+              "deepseek-named",
+              904.306,
+              912.365
+            ],
+            [
+              "eighteen-tiles",
+              912.365,
+              942.129
+            ],
+            [
+              "r1",
+              942.129,
+              953.894
+            ],
+            [
+              "why-nvidia",
+              953.894,
+              981.101
+            ],
+            [
+              "receipt",
+              981.101,
+              1004.981
+            ],
+            [
+              "deepseek-badges",
+              1004.981,
+              1016.238
+            ],
+            [
+              "chinese-wave",
+              1016.238,
+              1032.937
+            ],
+            [
+              "whole-map",
+              1032.937,
+              1055.235
+            ],
+            [
+              "router-q1",
+              1055.235,
+              1079.39
+            ],
+            [
+              "router-q2-q3",
+              1079.39,
+              1103.477
+            ],
+            [
+              "router-case",
+              1103.477,
+              1123.578
+            ],
+            [
+              "built-on-llama",
+              1123.578,
+              1142.474
+            ],
+            [
+              "close",
+              1142.474,
+              1169.97
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              27.144
+            ],
+            [
+              "the-question",
+              27.144,
+              44.292
+            ],
+            [
+              "app-not-model",
+              44.292,
+              60.67
+            ],
+            [
+              "tokens",
+              60.67,
+              72.029
+            ],
+            [
+              "next-token",
+              72.029,
+              83.734
+            ],
+            [
+              "weights",
+              83.734,
+              97.053
+            ],
+            [
+              "raw-to-chat",
+              97.053,
+              112.285
+            ],
+            [
+              "transformer",
+              112.285,
+              127.595
+            ],
+            [
+              "openai-first",
+              127.595,
+              146.726
+            ],
+            [
+              "early-mistakes",
+              146.726,
+              162.731
+            ],
+            [
+              "chatgpt-users",
+              162.731,
+              170.478
+            ],
+            [
+              "everyday-friend",
+              170.478,
+              194.373
+            ],
+            [
+              "thinking-intro",
+              194.373,
+              218.88
+            ],
+            [
+              "ghibli-trend",
+              218.88,
+              238.88
+            ],
+            [
+              "chatgpt-badges",
+              238.88,
+              255.72
+            ],
+            [
+              "anthropic",
+              255.72,
+              274.083
+            ],
+            [
+              "thumbs-up",
+              274.083,
+              289.443
+            ],
+            [
+              "rule-book",
+              289.443,
+              302.446
+            ],
+            [
+              "claude-3-family",
+              302.446,
+              325.921
+            ],
+            [
+              "golden-gate",
+              325.921,
+              342.36
+            ],
+            [
+              "artifacts",
+              342.36,
+              358.583
+            ],
+            [
+              "computer-use",
+              358.583,
+              374.226
+            ],
+            [
+              "claude-loop",
+              374.226,
+              391.539
+            ],
+            [
+              "pokemon",
+              391.539,
+              403.044
+            ],
+            [
+              "claude-badges",
+              403.044,
+              429.675
+            ],
+            [
+              "code-red",
+              429.675,
+              438.717
+            ],
+            [
+              "bard-launch",
+              438.717,
+              462.922
+            ],
+            [
+              "gemini",
+              462.922,
+              475.578
+            ],
+            [
+              "context-window",
+              475.578,
+              487
+            ],
+            [
+              "million-tokens",
+              487,
+              498.342
+            ],
+            [
+              "image-pause",
+              498.342,
+              513.627
+            ],
+            [
+              "glue-pizza",
+              513.627,
+              534.287
+            ],
+            [
+              "comeback",
+              534.287,
+              556.63
+            ],
+            [
+              "tpus",
+              556.63,
+              571.449
+            ],
+            [
+              "gemini-badges",
+              571.449,
+              585.208
+            ],
+            [
+              "copilot",
+              585.208,
+              610.559
+            ],
+            [
+              "grok",
+              610.559,
+              622.608
+            ],
+            [
+              "grok-record",
+              622.608,
+              646.421
+            ],
+            [
+              "border",
+              646.421,
+              670.22
+            ],
+            [
+              "llama-leak",
+              670.22,
+              684.586
+            ],
+            [
+              "llama",
+              684.586,
+              701.254
+            ],
+            [
+              "no-moat",
+              701.254,
+              713.337
+            ],
+            [
+              "open-myth",
+              713.337,
+              731.112
+            ],
+            [
+              "free-to-run",
+              731.112,
+              746.612
+            ],
+            [
+              "hugging-face",
+              746.612,
+              760.734
+            ],
+            [
+              "mistral",
+              760.734,
+              774.239
+            ],
+            [
+              "mistral-border",
+              774.239,
+              791.642
+            ],
+            [
+              "blind-spot",
+              791.642,
+              802.335
+            ],
+            [
+              "perplexity",
+              802.335,
+              825.012
+            ],
+            [
+              "beyond-text",
+              825.012,
+              856.278
+            ],
+            [
+              "thinking",
+              856.278,
+              875.623
+            ],
+            [
+              "dense-cost",
+              875.623,
+              884.968
+            ],
+            [
+              "moe",
+              884.968,
+              904.306
+            ],
+            [
+              "deepseek-named",
+              904.306,
+              912.365
+            ],
+            [
+              "eighteen-tiles",
+              912.365,
+              942.129
+            ],
+            [
+              "r1",
+              942.129,
+              953.894
+            ],
+            [
+              "why-nvidia",
+              953.894,
+              981.101
+            ],
+            [
+              "receipt",
+              981.101,
+              1004.981
+            ],
+            [
+              "deepseek-badges",
+              1004.981,
+              1016.238
+            ],
+            [
+              "chinese-wave",
+              1016.238,
+              1032.937
+            ],
+            [
+              "whole-map",
+              1032.937,
+              1055.235
+            ],
+            [
+              "router-q1",
+              1055.235,
+              1079.39
+            ],
+            [
+              "router-q2-q3",
+              1079.39,
+              1103.477
+            ],
+            [
+              "router-case",
+              1103.477,
+              1123.578
+            ],
+            [
+              "built-on-llama",
+              1123.578,
+              1142.474
+            ],
+            [
+              "close",
+              1142.474,
+              1169.97
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1792791082585
+      }
+    },
+    {
+      "n": 181,
+      "parent": 180,
+      "at": 1792791114825,
+      "author": "creator",
+      "note": "Moved before Melting chips: opens on the engineering fix for blurting out wrong answers; no Example label; the closing line about the app's range is gone.",
+      "scenes": [
+        "thinking-intro"
+      ],
+      "changes": [
+        {
+          "scene": "thinking-intro",
+          "field": "narration",
+          "before": [
+            {
+              "id": "puistwt",
+              "say": "Why does ChatGPT sometimes answer at once, and sometimes think for a minute?"
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "Answering at once, it writes the answer from its first token."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "Thinking first, it writes working steps as extra tokens, checks them, fixes mistakes it finds, then answers."
+            },
+            {
+              "id": "p5khap4",
+              "say": "Each new token leans on everything already written, so the steps steady the answer."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "Those extra tokens make it slower and costlier, but better at maths, code and planning."
+            },
+            {
+              "id": "pj5m3wn",
+              "say": "Thinking is just one of the things packed into the app."
+            }
+          ],
+          "after": [
+            {
+              "id": "puistwt",
+              "say": "To stop models from blurting out wrong answers on tricky problems, engineers taught ChatGPT to pause before answering."
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "Answering at once, it writes the answer from its first token."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "Thinking first, it writes working steps as extra tokens, checks them, fixes mistakes it finds, then answers."
+            },
+            {
+              "id": "p5khap4",
+              "say": "Each new token leans on everything already written, so the steps steady the answer."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "Those extra tokens make it slower and costlier, but better at maths, code and planning."
+            }
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "visuals",
+          "before": [
+            "0.0s On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?', labelled Example",
+            "4.1s The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+            "7.2s The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+            "13.1s Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+            "17.2s The thinking side's token count reads far higher than the instant side's",
+            "21.6s The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+            "21.8s The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there"
+          ],
+          "after": [
+            "0.0s On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?'",
+            "4.1s The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+            "7.2s The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+            "13.1s Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+            "17.2s The thinking side's token count reads far higher than the instant side's",
+            "21.6s The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+            "21.8s The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "onScreen",
+          "before": [
+            "Example",
+            "Instant",
+            "Thinking",
+            "Extra tokens"
+          ],
+          "after": [
+            "Instant",
+            "Thinking",
+            "Extra tokens"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "link",
+          "before": "Ends pulled back to the whole ChatGPT window as the words say thinking is just one of the things packed into the app. The idea continues into the app's range. The window on OpenAI's territory carries across for the strength badge to stamp beside it.",
+          "after": "Ends pulled back to the whole ChatGPT window on OpenAI’s territory. Thinking costs extra compute, which leads into the next scene: another feature burning OpenAI’s chips, the image craze, emerging from the same window."
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "keep",
+          "before": [
+            "Same model, same question: the two answers sit side by side, each with its timer and token count",
+            "The question is labelled Example, and the step the instant answer gets wrong is the step the thinking side strikes and rewrites",
+            "Each answer's mark, wrong or right, stays in view beside its timer and token count once it lands",
+            "The lines back to the steps look like the attention lines from the Transformer scene",
+            "No model names appear and nothing marks who holds the weights; the weights stay on OpenAI's territory"
+          ],
+          "after": [
+            "Same model, same question: the two answers sit side by side, each with its timer and token count",
+            "The question carries no Example label, and the step the instant answer gets wrong is the step the thinking side strikes and rewrites",
+            "Each answer's mark, wrong or right, stays in view beside its timer and token count once it lands",
+            "The lines back to the steps look like the attention lines from the Transformer scene",
+            "No model names appear and nothing marks who holds the weights; the weights stay on OpenAI's territory"
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?', labelled Example",
+              {
+                "part": "puistwt",
+                "attend": "app"
+              }
+            ],
+            [
+              4.068,
+              "The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+              {
+                "part": "pn6xi2b",
+                "attend": "token"
+              }
+            ],
+            [
+              7.201,
+              "The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+              {
+                "part": "pwibwtr",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              13.108,
+              "Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+              {
+                "part": "p5khap4",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              17.205,
+              "The thinking side's token count reads far higher than the instant side's",
+              {
+                "part": "pa2xcwj",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              21.641,
+              "The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+              {
+                "part": "pa2xcwj",
+                "at": "end",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              21.821,
+              "The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there",
+              {
+                "part": "pj5m3wn",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On OpenAI's territory, the same model gets the same question twice, side by side, each answer with its own timer and token count: 'A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?'",
+              {
+                "part": "puistwt",
+                "attend": "app"
+              }
+            ],
+            [
+              4.1,
+              "The instant side: answer tokens appear at once, '10 cents', its timer barely moved; no mark yet",
+              {
+                "part": "pn6xi2b",
+                "attend": "token"
+              }
+            ],
+            [
+              7.2,
+              "The thinking side: dimmed working-step tokens write out 'ball 10¢, bat $1.10, total $1.20'. The check fails, and that step is struck and rewritten as 'ball 5¢, bat $1.05, total $1.10', ticked. Then the answer '5 cents' appears, its timer running far longer.",
+              {
+                "part": "pwibwtr",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              13.1,
+              "Thin lines run from the answer's tokens back to the working steps, thickest from the corrected step, drawn the way the lines ran back to 'capital' and 'France'",
+              {
+                "part": "p5khap4",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              17.2,
+              "The thinking side's token count reads far higher than the instant side's",
+              {
+                "part": "pa2xcwj",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              21.6,
+              "The two answers are marked beside their timers and token counts: '10 cents' wrong, '5 cents' right",
+              {
+                "part": "pa2xcwj",
+                "at": "end",
+                "attend": "thinking-steps"
+              }
+            ],
+            [
+              21.8,
+              "The camera pulls back: the two answers fold into one ChatGPT window, held whole on OpenAI's territory, with the weights still in view there",
+              {
+                "part": "pa2xcwj",
+                "at": "end",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "thinking-intro",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Example",
+              {
+                "part": "puistwt"
+              }
+            ],
+            [
+              4.068,
+              "Instant",
+              {
+                "part": "pn6xi2b"
+              }
+            ],
+            [
+              7.201,
+              "Thinking",
+              {
+                "part": "pwibwtr"
+              }
+            ],
+            [
+              17.205,
+              "Extra tokens",
+              {
+                "part": "pa2xcwj"
+              }
+            ]
+          ],
+          "after": [
+            [
+              4.1,
+              "Instant",
+              {
+                "part": "pn6xi2b"
+              }
+            ],
+            [
+              7.2,
+              "Thinking",
+              {
+                "part": "pwibwtr"
+              }
+            ],
+            [
+              17.2,
+              "Extra tokens",
+              {
+                "part": "pa2xcwj"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 182,
+      "parent": 181,
+      "at": 1792791125146,
+      "author": "creator",
+      "note": "Now after Thinking: opens on 'Thinking wasn't the only feature burning extra compute', emerging from the ChatGPT window; tilts down to the GPUs with no fade.",
+      "scenes": [
+        "ghibli-trend"
+      ],
+      "changes": [
+        {
+          "scene": "ghibli-trend",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p9gjevr",
+              "say": "ChatGPT's new image feature set off a craze in March 2025."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into hand-painted scenes in the style of Studio Ghibli."
+            },
+            {
+              "id": "pp10687",
+              "say": "Each image took time on OpenAI's chips, and Sam Altman, OpenAI's boss, posted that they were melting."
+            },
+            {
+              "id": "pc68f5f",
+              "say": "Chips like those are Nvidia's business."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ],
+          "after": [
+            {
+              "id": "p9gjevr",
+              "say": "Thinking wasn’t the only feature burning extra compute: ChatGPT’s new image feature set off a craze in March 2025."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into hand-painted scenes in the style of Studio Ghibli."
+            },
+            {
+              "id": "pp10687",
+              "say": "Each image took time on OpenAI's chips, and Sam Altman, OpenAI's boss, posted that they were melting."
+            },
+            {
+              "id": "pc68f5f",
+              "say": "Chips like those are Nvidia's business."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "visuals",
+          "before": [
+            "0.0s The original X post fills the frame alone as an X post page, tall enough that the portrait corgi family picture shows whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row). The heart fills and the counts climb.",
+            "1.5s 'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+            "2.9s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+            "4.6s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "8.8s The wall washes back and the counter shrinks to a top strip. An 'OpenAI's GPUs' card rises: the training scene's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them one at a time, and a DEMAND meter beside them.",
+            "11.6s The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+            "14.4s A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+            "14.6s The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+            "16.6s '+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ],
+          "after": [
+            "0.0s Emerging from the ChatGPT window, the original X post fills the frame, the portrait corgi family picture whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, views, the action row). The heart fills and the counts climb.",
+            "1.5s 'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+            "2.9s The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+            "4.6s The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+            "8.8s No fade: the camera tilts down beneath the wall (the counter shrinks to a top strip) onto OpenAI’s GPUs: the training scene’s five Nvidia packages over mini chips, a ‘requests waiting’ pile of trend pictures feeding them, a DEMAND meter beside them.",
+            "11.6s The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+            "14.4s A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+            "14.6s The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+            "16.6s '+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field"
+          ]
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "link",
+          "before": "Pictures were not the only answers that took ChatGPT time, and the next scene asks why some answers come back at once while others take a minute.",
+          "after": "Ends on the overheated chips; the next scene pulls back up from the GPU layer to the ChatGPT window on OpenAI’s territory for its strength and catch."
+        },
+        {
+          "scene": "ghibli-trend",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The original X post fills the frame alone as an X post page, tall enough that the portrait corgi family picture shows whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, the picture, views, the action row). The heart fills and the counts climb.",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              1.458,
+              "'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              2.915,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              4.553,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+              {
+                "part": "pymn4xw"
+              }
+            ],
+            [
+              8.836,
+              "The wall washes back and the counter shrinks to a top strip. An 'OpenAI's GPUs' card rises: the training scene's five Nvidia packages over a field of mini chips, a 'requests waiting' pile of trend pictures feeding them one at a time, and a DEMAND meter beside them.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              11.62,
+              "The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              14.404,
+              "A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+              {
+                "part": "pp10687",
+                "at": "end",
+                "attend": "chips"
+              }
+            ],
+            [
+              14.584,
+              "The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+              {
+                "part": "pc68f5f",
+                "attend": "chips"
+              }
+            ],
+            [
+              16.574,
+              "'+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field",
+              {
+                "part": "pmnlykw",
+                "attend": "chips"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Emerging from the ChatGPT window, the original X post fills the frame, the portrait corgi family picture whole and uncropped (← Post bar, X logo, Grant Slatton with a check, the text, views, the action row). The heart fills and the counts climb.",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              1.5,
+              "'the post that started it' pops in on one side of the post, 'Mar 2025 · ChatGPT images' on the other",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              2.9,
+              "The camera eases back and trend pictures pop into a masonry wall around the post: equal-width columns, each picture whole at its own shape (square, portrait, landscape), and no two copies of a picture touching, always at least one other picture between them",
+              {
+                "part": "p9gjevr"
+              }
+            ],
+            [
+              4.6,
+              "The camera pulls far back: the masonry wall spreads to thousands of pictures (the same ones reused, shuffled, never side by side) and a counter climbs to 700,000,000+ images",
+              {
+                "part": "pymn4xw"
+              }
+            ],
+            [
+              8.8,
+              "No fade: the camera tilts down beneath the wall (the counter shrinks to a top strip) onto OpenAI’s GPUs: the training scene’s five Nvidia packages over mini chips, a ‘requests waiting’ pile of trend pictures feeding them, a DEMAND meter beside them.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              11.6,
+              "The queue piles up faster than the chips clear it. The demand bar climbs past the dashed capacity line and turns red, with 'OVER CAPACITY' above it. From the middle package outward, the dies turn red, jitter and give off heat lines.",
+              {
+                "part": "pp10687",
+                "attend": "chips"
+              }
+            ],
+            [
+              14.4,
+              "A quote card rises beside the hot chips: X logo, 'Our GPUs are melting', Sam Altman on X · 27 Mar 2025, held through the sentence",
+              {
+                "part": "pp10687",
+                "at": "end",
+                "attend": "chips"
+              }
+            ],
+            [
+              14.6,
+              "The camera holds on the red middle package. The Nvidia logo on its die is ringed, the same mark as on the chip under Nvidia's dropped value at the start.",
+              {
+                "part": "pc68f5f",
+                "attend": "chips"
+              }
+            ],
+            [
+              16.6,
+              "'+1,000,000 users · in one hour' lands under the demand meter and a red 'temporary rate limits' pill stamps onto the quote card; hold on the overheated field",
+              {
+                "part": "pmnlykw",
+                "attend": "chips"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 183,
+      "parent": 182,
+      "at": 1792791125637,
+      "author": "creator",
+      "note": "Leads into Thinking, now next.",
+      "scenes": [
+        "everyday-friend"
+      ],
+      "changes": [
+        {
+          "scene": "everyday-friend",
+          "field": "link",
+          "before": "Then, in 2025, one new feature drew a crowd of its own.",
+          "after": "Smart on the bar exam, yet inventing court cases: the next scene shows the fix, thinking before answering."
+        }
+      ]
+    },
+    {
+      "n": 184,
+      "parent": 183,
+      "at": 1792791126228,
+      "author": "creator",
+      "note": "Now after Melting chips: opens pulling back up from the GPU layer.",
+      "scenes": [
+        "chatgpt-badges"
+      ],
+      "changes": [
+        {
+          "scene": "chatgpt-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+            "8.4s A catch badge stamps beside the strength; the four marks on the strength badge each dim a little, none ringed as best",
+            "12.9s The prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark.",
+            "15.4s Hold on the finished map in silence"
+          ],
+          "after": [
+            "0.0s The camera pulls back up from the GPU layer to the ChatGPT window on OpenAI’s territory; a strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window",
+            "8.4s A catch badge stamps beside the strength; the four marks on the strength badge each dim a little, none ringed as best",
+            "12.9s The prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark.",
+            "15.4s Hold on the finished map in silence"
+          ]
+        },
+        {
+          "scene": "chatgpt-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window"
+            ],
+            [
+              8.412,
+              "A catch badge stamps beside the strength; the four marks on the strength badge each dim a little, none ringed as best"
+            ],
+            [
+              12.864,
+              "The prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark."
+            ],
+            [
+              15.364,
+              "Hold on the finished map in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The camera pulls back up from the GPU layer to the ChatGPT window on OpenAI’s territory; a strength badge with chat, image, voice and search marks stamps on OpenAI's territory beside the ChatGPT window"
+            ],
+            [
+              8.4,
+              "A catch badge stamps beside the strength; the four marks on the strength badge each dim a little, none ringed as best"
+            ],
+            [
+              12.9,
+              "The prompt bar clears and the camera pulls back on OpenAI's complete territory, weights on it. A dotted path draws from its card to a smaller, empty dashed territory outline beside it: no text, no question mark."
+            ],
+            [
+              15.4,
+              "Hold on the finished map in silence"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 185,
+      "parent": 184,
+      "at": 1792791993468,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "raw-to-chat"
+      ],
+      "changes": [
+        {
+          "scene": "raw-to-chat",
+          "field": "visuals",
+          "before": [
+            "0.0s The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'",
+            "6.4s Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model",
+            "9.9s Three app cards with different tool pills outside, each holding the same black core, all on one thin amber 2017 line"
+          ],
+          "after": [
+            "0.0s The weights .bin card slides left and locks into the RAW MODEL card as its predictor. The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'",
+            "6.4s Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model",
+            "9.9s Three app cards with different tool pills outside, each holding the same black core"
+          ]
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "link",
+          "before": "Where that shared design came from is the next scene.",
+          "after": "Ends with the camera tracking left off the apps onto bare paper, where the 2017 paper lands in the next scene."
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "keep",
+          "before": [
+            "Both outputs to the same prompt are readable, raw beside chat",
+            "The three apps differ only outside; their cores match",
+            "The cores rest on the amber line"
+          ],
+          "after": [
+            "Both outputs to the same prompt are readable, raw beside chat",
+            "The three apps differ only outside; their cores match"
+          ]
+        },
+        {
+          "scene": "raw-to-chat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'"
+            ],
+            [
+              6.419,
+              "Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model"
+            ],
+            [
+              9.944,
+              "Three app cards with different tool pills outside, each holding the same black core, all on one thin amber 2017 line"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The weights .bin card slides left and locks into the RAW MODEL card as its predictor. The RAW MODEL chat card: 'How do I fix a leaky tap?' gets two grey continuations, 'How do I fix a leaky pipe?' and 'How do I unblock a drain?', marked 'no answer'"
+            ],
+            [
+              6.4,
+              "Q&A example cards (+ extra training) feed a CHAT MODEL card; the same prompt returns 'Turn off the water supply first.' Raw model → chat model"
+            ],
+            [
+              9.9,
+              "Three app cards with different tool pills outside, each holding the same black core"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 186,
+      "parent": 185,
+      "at": 1792791993927,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "transformer"
+      ],
+      "changes": [
+        {
+          "scene": "transformer",
+          "field": "visuals",
+          "before": [
+            "0.0s A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills from the stack's foot.",
+            "4.6s A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+            "7.0s An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+            "7.2s The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+            "15.0s 'Paris' fills the next slot, and the weighted lines hold still"
+          ],
+          "after": [
+            "0.0s A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. It lands on the bare paper the camera arrived on.",
+            "4.6s A 'The Transformer' chip pins to the foot of the paper",
+            "7.0s An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+            "7.2s The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+            "15.0s 'Paris' fills the next slot, and the weighted lines hold still"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "keep",
+          "before": [
+            "The amber line visibly starts at the 2017 paper, and it is the same line the three app cores sat on in the scene before",
+            "While 'capital' and 'France' are said, the weighted lines are the only thing changing: strongest from 'capital' and 'France', faint from the rest",
+            "'Paris' fills the slot only after 'France' is said",
+            "The same France example as before"
+          ],
+          "after": [
+            "While 'capital' and 'France' are said, the weighted lines are the only thing changing: strongest from 'capital' and 'France', faint from the rest",
+            "'Paris' fills the slot only after 'France' is said",
+            "The same France example as before"
+          ]
+        },
+        {
+          "scene": "transformer",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. The amber line fills from the stack's foot.",
+              {
+                "part": "p56a2f0",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              4.551,
+              "A 'The Transformer' chip pins to the foot of the paper, where the amber line starts",
+              {
+                "part": "p9ck7k1",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7.018,
+              "An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+              {
+                "part": "p9ck7k1",
+                "at": "end",
+                "attend": "token"
+              }
+            ],
+            [
+              7.198,
+              "The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+              {
+                "part": "p0y8piz",
+                "attend": "token"
+              }
+            ],
+            [
+              14.96,
+              "'Paris' fills the next slot, and the weighted lines hold still",
+              {
+                "part": "p0y8piz",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "A small stack of printed paper pages lands: the Google wordmark in its four colours, the title 'Attention Is All You Need', eight authors with their labs, the arXiv stamp up the margin, an Abstract, two text columns and a small block figure. It lands on the bare paper the camera arrived on.",
+              {
+                "part": "p56a2f0",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              4.6,
+              "A 'The Transformer' chip pins to the foot of the paper",
+              {
+                "part": "p9ck7k1",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7,
+              "An 'Inside the Transformer' card opens on the prompt: The · capital · of · France · is · [next slot], with faint, equal lines running from every earlier word into the next slot",
+              {
+                "part": "p9ck7k1",
+                "at": "end",
+                "attend": "token"
+              }
+            ],
+            [
+              7.2,
+              "The lines from 'capital' and 'France' into the next slot thicken and those two words turn black. The other lines stay thin and grey, with no percentages, and nothing else moves.",
+              {
+                "part": "p0y8piz",
+                "attend": "token"
+              }
+            ],
+            [
+              15,
+              "'Paris' fills the next slot, and the weighted lines hold still",
+              {
+                "part": "p0y8piz",
+                "at": "end",
+                "attend": "token"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 187,
+      "parent": 186,
+      "at": 1792791994425,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "openai-first"
+      ],
+      "changes": [
+        {
+          "scene": "openai-first",
+          "field": "visuals",
+          "before": [
+            "0.0s The previous scene's paper stack (Google wordmark) stays in view, and the amber line grows from its foot into OpenAI's new territory card: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+            "7.7s Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+            "11.6s A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, the T still on the amber line, with a black 'Nov 2022' chip and two chat bubbles.",
+            "16.5s 'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+          ],
+          "after": [
+            "0.0s The previous scene's paper stack (Google wordmark) stays in view, and OpenAI's new territory card rises beside it: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+            "7.7s Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer",
+            "11.6s A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, with a black 'Nov 2022' chip and two chat bubbles.",
+            "16.5s 'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "keep",
+          "before": [
+            "OpenAI's territory grows out of the line from Google's paper",
+            "The T in GPT is tied to the amber line",
+            "GPT stays inside the ChatGPT window, as the engine sat inside the app in 'app-not-model'",
+            "The question is stamped on OpenAI's territory",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ],
+          "after": [
+            "Google's paper stays in view as OpenAI's territory arrives",
+            "GPT stays inside the ChatGPT window, as the engine sat inside the app in 'app-not-model'",
+            "The question is stamped on OpenAI's territory",
+            "No lock or vault on OpenAI's territory: who holds the weights is explained in the border chapter"
+          ]
+        },
+        {
+          "scene": "openai-first",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The previous scene's paper stack (Google wordmark) stays in view, and the amber line grows from its foot into OpenAI's new territory card: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+              {
+                "part": "peilnbu",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7.654,
+              "Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer; the amber line runs into the T, which turns black",
+              {
+                "part": "po7ldsl",
+                "attend": "model"
+              }
+            ],
+            [
+              11.639,
+              "A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, the T still on the amber line, with a black 'Nov 2022' chip and two chat bubbles.",
+              {
+                "part": "pox5aa3",
+                "attend": "app"
+              }
+            ],
+            [
+              16.51,
+              "'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory",
+              {
+                "part": "pqs6upm",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The previous scene's paper stack (Google wordmark) stays in view, and OpenAI's new territory card rises beside it: real OpenAI logo, labelled 'OpenAI · founded 2015'. No typed prompt.",
+              {
+                "part": "peilnbu",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              7.7,
+              "Under 'Its engine', G·P·T open into Generative · Pre-trained · Transformer",
+              {
+                "part": "po7ldsl",
+                "attend": "model"
+              }
+            ],
+            [
+              11.6,
+              "A ChatGPT window lands on OpenAI's territory around the GPT just decoded. GPT sits inside it as its engine, with a black 'Nov 2022' chip and two chat bubbles.",
+              {
+                "part": "pox5aa3",
+                "attend": "app"
+              }
+            ],
+            [
+              16.5,
+              "'Anyone can chat? · Nov 2022' is stamped across the bottom of the territory",
+              {
+                "part": "pqs6upm",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 188,
+      "parent": 187,
+      "at": 1792791995358,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "rule-book"
+      ],
+      "changes": [
+        {
+          "scene": "rule-book",
+          "field": "visuals",
+          "before": [
+            "0.0s Pipeline left to right: draft 'Yes, you're right!' with the mascot below, then Check 1 · People with the seven 👍 from the scene before. The Check 2 · Constitution card rises in and its five paraphrased principles write in one by one",
+            "4.4s 'In training' appears. Arrows draw draft → Check 1 (✓ passes) → Check 2; the honesty line lights, '✗ not honest: rewrite'. The draft is struck and V2 'Actually, Australia's capital is Canberra.' lands, ✓ trained on",
+            "9.4s Both check cards lift together and 'one draft, two checks: the thumbs still count' appears. Hold to the end"
+          ],
+          "after": [
+            "0.0s Pipeline left to right: draft 'Yes, you're right!' with the mascot below, then Check 1 · People with the six 👍 from the scene before. The Check 2 · Constitution card rises in and its five paraphrased principles write in one by one",
+            "4.4s 'In training' appears. Arrows draw draft → Check 1 (✓ wins thumbs) → Check 2; the honesty line lights, '✗ not honest: rewrite'. The draft is struck and V2 'Actually, Australia's capital is Canberra.' lands, ✓ trained on",
+            "9.4s Both check cards lift together and 'one draft, two checks: the thumbs still count' appears. Hold to the end"
+          ]
+        },
+        {
+          "scene": "rule-book",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Pipeline left to right: draft 'Yes, you're right!' with the mascot below, then Check 1 · People with the seven 👍 from the scene before. The Check 2 · Constitution card rises in and its five paraphrased principles write in one by one"
+            ],
+            [
+              4.401,
+              "'In training' appears. Arrows draw draft → Check 1 (✓ passes) → Check 2; the honesty line lights, '✗ not honest: rewrite'. The draft is struck and V2 'Actually, Australia's capital is Canberra.' lands, ✓ trained on"
+            ],
+            [
+              9.401,
+              "Both check cards lift together and 'one draft, two checks: the thumbs still count' appears. Hold to the end"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Pipeline left to right: draft 'Yes, you're right!' with the mascot below, then Check 1 · People with the six 👍 from the scene before. The Check 2 · Constitution card rises in and its five paraphrased principles write in one by one"
+            ],
+            [
+              4.4,
+              "'In training' appears. Arrows draw draft → Check 1 (✓ wins thumbs) → Check 2; the honesty line lights, '✗ not honest: rewrite'. The draft is struck and V2 'Actually, Australia's capital is Canberra.' lands, ✓ trained on"
+            ],
+            [
+              9.4,
+              "Both check cards lift together and 'one draft, two checks: the thumbs still count' appears. Hold to the end"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 189,
+      "parent": 188,
+      "at": 1792791995879,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "claude-3-family"
+      ],
+      "changes": [
+        {
+          "scene": "claude-3-family",
+          "field": "visuals",
+          "before": [
+            "0.0s Camera eases along Anthropic's territory from the constitution toward its edge, the orange mascot walking with it. An empty timeline strip draws along the edge and a 'Mar 2024' card pins as its first card.",
+            "3.5s The mascot splits into three orange mascots of strongly falling size, spread far apart at the three window centres: Opus big, Sonnet about two thirds, Haiku about a third, each labelled as named",
+            "9.0s A two-way arrow scale runs under all three across the frame: more capable at Opus's end, faster and cheaper at Haiku's",
+            "13.7s Opus lights and an equal app window 'opus — monorepo' opens round it: 'Opus: the hardest jobs', a folder tree and a tangle of ~12 linked files with one path inked as solved; '2,418 files in one codebase'",
+            "16.8s Sonnet lights and its equal window 'sonnet — workspace' opens round it: a 'Launch notes' doc beside a short Python function with '# 12 tests pass', and task pills: email, essay, bug fix, tests, summary",
+            "19.4s Haiku lights in its equal window 'haiku — help desk', in a headset at a small desk: customer questions answered one by one with ✓ 0.4 s badges, a draining queue, '3,214 questions an hour'. All three stay lit"
+          ],
+          "after": [
+            "0.0s The camera pans down from scene 18's row of checks, which slides up out of frame, as the orange mascot walks onto Anthropic's timeline strip and a 'Claude 3 · Mar 2024' card pins as its first card.",
+            "3.5s The mascot splits into three orange mascots of strongly falling size, spread far apart at the three window centres: Opus big, Sonnet about two thirds, Haiku about a third, each labelled as named",
+            "9.0s A two-way arrow scale runs under all three across the frame: more capable at Opus's end, faster and cheaper at Haiku's",
+            "13.7s Opus lights and an equal app window 'opus — monorepo' opens round it: 'Opus: the hardest jobs', a folder tree and a tangle of ~12 linked files with one path inked as solved; '2,418 files in one codebase'",
+            "16.8s Sonnet lights and its equal window 'sonnet — workspace' opens round it: a 'Launch notes' doc beside a short Python function with '# 12 tests pass', and task pills: email, essay, bug fix, tests, summary",
+            "19.4s Haiku lights in its equal window 'haiku — help desk', in a headset at a small desk: customer questions answered one by one with ✓ 0.4 s badges, a draining queue, '3,214 questions an hour'. All three stay lit"
+          ]
+        },
+        {
+          "scene": "claude-3-family",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Camera eases along Anthropic's territory from the constitution toward its edge, the orange mascot walking with it. An empty timeline strip draws along the edge and a 'Mar 2024' card pins as its first card."
+            ],
+            [
+              3.5,
+              "The mascot splits into three orange mascots of strongly falling size, spread far apart at the three window centres: Opus big, Sonnet about two thirds, Haiku about a third, each labelled as named"
+            ],
+            [
+              9.003,
+              "A two-way arrow scale runs under all three across the frame: more capable at Opus's end, faster and cheaper at Haiku's"
+            ],
+            [
+              13.7,
+              "Opus lights and an equal app window 'opus — monorepo' opens round it: 'Opus: the hardest jobs', a folder tree and a tangle of ~12 linked files with one path inked as solved; '2,418 files in one codebase'"
+            ],
+            [
+              16.8,
+              "Sonnet lights and its equal window 'sonnet — workspace' opens round it: a 'Launch notes' doc beside a short Python function with '# 12 tests pass', and task pills: email, essay, bug fix, tests, summary"
+            ],
+            [
+              19.4,
+              "Haiku lights in its equal window 'haiku — help desk', in a headset at a small desk: customer questions answered one by one with ✓ 0.4 s badges, a draining queue, '3,214 questions an hour'. All three stay lit"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The camera pans down from scene 18's row of checks, which slides up out of frame, as the orange mascot walks onto Anthropic's timeline strip and a 'Claude 3 · Mar 2024' card pins as its first card."
+            ],
+            [
+              3.5,
+              "The mascot splits into three orange mascots of strongly falling size, spread far apart at the three window centres: Opus big, Sonnet about two thirds, Haiku about a third, each labelled as named"
+            ],
+            [
+              9,
+              "A two-way arrow scale runs under all three across the frame: more capable at Opus's end, faster and cheaper at Haiku's"
+            ],
+            [
+              13.7,
+              "Opus lights and an equal app window 'opus — monorepo' opens round it: 'Opus: the hardest jobs', a folder tree and a tangle of ~12 linked files with one path inked as solved; '2,418 files in one codebase'"
+            ],
+            [
+              16.8,
+              "Sonnet lights and its equal window 'sonnet — workspace' opens round it: a 'Launch notes' doc beside a short Python function with '# 12 tests pass', and task pills: email, essay, bug fix, tests, summary"
+            ],
+            [
+              19.4,
+              "Haiku lights in its equal window 'haiku — help desk', in a headset at a small desk: customer questions answered one by one with ✓ 0.4 s badges, a draining queue, '3,214 questions an hour'. All three stay lit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 190,
+      "parent": 189,
+      "at": 1792792030625,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "tokens"
+      ],
+      "changes": [
+        {
+          "scene": "tokens",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab",
+            "1.9s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): thick white blocks, word on the top face, a small grey number on the front. They part; the row lies in front of the stack with a dashed floor path into its top slab",
+            "8.3s Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'",
+            "8.4s Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ],
+          "after": [
+            "0.0s Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab",
+            "1.9s A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is), each with its number stamped readable in mono in front: 791, 6864, 315, 9822, 374. They part; the row lies in front of the stack with a dashed floor path into its top slab",
+            "8.3s Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'",
+            "8.4s Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+          ]
+        },
+        {
+          "scene": "tokens",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab"
+            ],
+            [
+              1.89,
+              "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is): thick white blocks, word on the top face, a small grey number on the front. They part; the row lies in front of the stack with a dashed floor path into its top slab"
+            ],
+            [
+              8.252,
+              "Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'"
+            ],
+            [
+              8.427,
+              "Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens from scene 3: the handset and laptop slide out as the camera eases from scene 3's isometric angle into the chapter's high-angle perspective, the floor grid converging upward. The GPT stack settles back-left; 'The capital of France is' slides along the floor toward it as one soft slab"
+            ],
+            [
+              1.9,
+              "A thin ink blade cuts the slab into five whole-word token blocks (The, capital, of, France, is), each with its number stamped readable in mono in front: 791, 6864, 315, 9822, 374. They part; the row lies in front of the stack with a dashed floor path into its top slab"
+            ],
+            [
+              8.3,
+              "Front-left: a 'tokenization' block arrives and the blade splits it into 'token' and 'ization'"
+            ],
+            [
+              8.4,
+              "Front-right: an upright card stands on the floor: 1 token ≈ 4 characters ≈ ¾ word (English average) · Source: OpenAI"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 191,
+      "parent": 190,
+      "at": 1792792031096,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "visuals",
+          "before": [
+            "0.0s Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence, sitting under the card unconnected, mini chips running on to both frame edges. No caption.",
+            "1.5s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.3s On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "4.5s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "11.1s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ],
+          "after": [
+            "0.0s The GPT card grows to the model card's size and its black face hinges open like a lid on the MODEL card's numbers. Document cards stream in; beneath, five Nvidia chips like scene 2's light in sequence, unconnected, mini chips running to both frame edges.",
+            "1.5s The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers",
+            "2.3s On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card",
+            "4.5s The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below",
+            "11.1s The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+          ]
+        },
+        {
+          "scene": "weights",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Document cards ('huge amounts of text') stream into the MODEL card; beneath it five Nvidia chips drawn like scene 2's chip (flat package, pins on four sides, Nvidia logo on the die) light in sequence, sitting under the card unconnected, mini chips running on to both frame edges. No caption."
+            ],
+            [
+              1.462,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.315,
+              "On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              4.531,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              11.094,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The GPT card grows to the model card's size and its black face hinges open like a lid on the MODEL card's numbers. Document cards stream in; beneath, five Nvidia chips like scene 2's light in sequence, unconnected, mini chips running to both frame edges."
+            ],
+            [
+              1.5,
+              "The number grid is ringed and its cells darken and lighten as they tune. Pill with a leader: Weights: billions of internal numbers"
+            ],
+            [
+              2.3,
+              "On 'thousands of chips' the camera eases back: the five packages become one patch in a field of hundreds of chips filling the lower frame past its edges, wired up into the small model card"
+            ],
+            [
+              4.5,
+              "The camera eases back in to the model card; the score card 'next after France is' shows Paris climbing past Lyon as the weights tune, the chips still lit below"
+            ],
+            [
+              11.1,
+              "The chips go quiet; the weights lift out of the grid as one weights .bin file card beside it"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 192,
+      "parent": 191,
+      "at": 1792792031612,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "thumbs-up"
+      ],
+      "changes": [
+        {
+          "scene": "thumbs-up",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on anthropic's last frame: the Anthropic card with the Claude app panel. The camera zooms into the dashed MODEL bay, where the black Claude block turns into the orange mascot",
+            "1.8s The Anthropic card falls away and the mascot drops to its place on the left. The question card arrives: 'Sydney is Australia's capital, right?', then the mascot's draft 'Yes, you're right!'",
+            "3.7s The Check 1 · People card rises, with an arrow from the draft. It lists both answers, 'Yes, you're right!' and 'Actually, it's Canberra.', and 👍 pills drop in: seven on the pleasing one, two on the true one",
+            "7.0s The seven-thumb row is ringed and 'pleasing wins thumbs' appears. At 8.6 s '✗ wrong' lands under the draft",
+            "9.6s The Training card counts 7 against 2 as two bars and reads 'nudge toward the most 👍'. A dashed loop runs back to the mascot: 'training reshapes the model'. The Next drafts card fills: 'Great question!', 'You're absolutely right!', tagged 'learns to please'",
+            "13.9s Everything but the draft, the mascot and the Check 1 card clears. The Canberra row fades and the seven thumbs settle into a grid: exactly the frame the next scene opens on"
+          ],
+          "after": [
+            "0.0s Opens on anthropic's last frame: the Anthropic card with the Claude app panel. The camera zooms into the dashed MODEL bay, where the black Claude block turns into the orange mascot",
+            "1.8s The Anthropic card falls away and the mascot drops to its place on the left. The question card arrives: 'Sydney is Australia's capital, right?', then the mascot's draft 'Yes, you're right!'",
+            "3.7s The Check 1 · People card rises, with an arrow from the draft. It lists both answers, 'Yes, you're right!' and 'Actually, it's Canberra.', and 👍 pills drop in: six on the pleasing one, two on the true one",
+            "7.0s The six-thumb row is ringed and 'pleasing wins thumbs' appears. At 8.6 s '✗ wrong' lands under the draft",
+            "9.6s The Training card counts 6 against 2 as two bars: 'nudge toward the most 👍'. A dashed loop runs back to the mascot: 'training reshapes the model'. The mascot leans toward the thumbs as Next drafts fills: 'Great question!', 'You're absolutely right!', 'learns to please'",
+            "13.9s Everything but the draft, the mascot and the Check 1 card clears. The Canberra row fades and the six thumbs settle into a grid: exactly the frame the next scene opens on"
+          ]
+        },
+        {
+          "scene": "thumbs-up",
+          "field": "keep",
+          "before": [
+            "Claude is the small orange mascot (#D97757), on Anthropic's territory",
+            "No 'Example' label anywhere, and no question put to the viewer",
+            "The pleasing answer visibly gets more thumbs than the correct one (7 against 2), then is marked wrong",
+            "Training chasing the thumbs is seen: training counts the thumbs, loops back to the mascot, and its next drafts flatter",
+            "It ends on the next scene's opening frame: the draft, the mascot and the Check 1 · People card with seven 👍, in the same places",
+            "Each thumbs up is the 👍 emoji on a light pill, never a black pill or a drawn thumb icon"
+          ],
+          "after": [
+            "Claude is the small orange mascot (#D97757), on Anthropic's territory",
+            "No 'Example' label anywhere, and no question put to the viewer",
+            "The pleasing answer visibly gets more thumbs than the correct one (6 against 2), then is marked wrong",
+            "Training chasing the thumbs is seen: training counts the thumbs, loops back to the mascot, and its next drafts flatter",
+            "It ends on the next scene's opening frame: the draft, the mascot and the Check 1 · People card with six 👍, in the same places",
+            "Each thumbs up is the 👍 emoji on a light pill, never a black pill or a drawn thumb icon"
+          ]
+        },
+        {
+          "scene": "thumbs-up",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on anthropic's last frame: the Anthropic card with the Claude app panel. The camera zooms into the dashed MODEL bay, where the black Claude block turns into the orange mascot"
+            ],
+            [
+              1.802,
+              "The Anthropic card falls away and the mascot drops to its place on the left. The question card arrives: 'Sydney is Australia's capital, right?', then the mascot's draft 'Yes, you're right!'"
+            ],
+            [
+              3.704,
+              "The Check 1 · People card rises, with an arrow from the draft. It lists both answers, 'Yes, you're right!' and 'Actually, it's Canberra.', and 👍 pills drop in: seven on the pleasing one, two on the true one"
+            ],
+            [
+              7.005,
+              "The seven-thumb row is ringed and 'pleasing wins thumbs' appears. At 8.6 s '✗ wrong' lands under the draft"
+            ],
+            [
+              9.605,
+              "The Training card counts 7 against 2 as two bars and reads 'nudge toward the most 👍'. A dashed loop runs back to the mascot: 'training reshapes the model'. The Next drafts card fills: 'Great question!', 'You're absolutely right!', tagged 'learns to please'"
+            ],
+            [
+              13.905,
+              "Everything but the draft, the mascot and the Check 1 card clears. The Canberra row fades and the seven thumbs settle into a grid: exactly the frame the next scene opens on"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on anthropic's last frame: the Anthropic card with the Claude app panel. The camera zooms into the dashed MODEL bay, where the black Claude block turns into the orange mascot"
+            ],
+            [
+              1.8,
+              "The Anthropic card falls away and the mascot drops to its place on the left. The question card arrives: 'Sydney is Australia's capital, right?', then the mascot's draft 'Yes, you're right!'"
+            ],
+            [
+              3.7,
+              "The Check 1 · People card rises, with an arrow from the draft. It lists both answers, 'Yes, you're right!' and 'Actually, it's Canberra.', and 👍 pills drop in: six on the pleasing one, two on the true one"
+            ],
+            [
+              7,
+              "The six-thumb row is ringed and 'pleasing wins thumbs' appears. At 8.6 s '✗ wrong' lands under the draft"
+            ],
+            [
+              9.6,
+              "The Training card counts 6 against 2 as two bars: 'nudge toward the most 👍'. A dashed loop runs back to the mascot: 'training reshapes the model'. The mascot leans toward the thumbs as Next drafts fills: 'Great question!', 'You're absolutely right!', 'learns to please'"
+            ],
+            [
+              13.9,
+              "Everything but the draft, the mascot and the Check 1 card clears. The Canberra row fades and the six thumbs settle into a grid: exactly the frame the next scene opens on"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 193,
+      "parent": 192,
+      "at": 1792792032126,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "artifacts"
+      ],
+      "changes": [
+        {
+          "scene": "artifacts",
+          "field": "visuals",
+          "before": [
+            "0.0s Flat front-on (still laptop C): the camera pulls back to a flat laptop, dark bezel, thin aluminium base lip. Its screen is one window split down the middle, the Claude chat on the left with earlier replies as text lines. The flat orange mascot stands beside it, clear of the base",
+            "3.0s A 'Jun 2024' card pins on the strip. 'Make me a snake game' goes into the chat, no label, and the right half of the laptop window opens as the Artifacts panel holding a working snake game",
+            "10.0s The game is played: the snake turns, eats and grows, its score ticking up, and it keeps playing to the end of the scene",
+            "12.5s In the left half, a reply that is only code text sits greyed; the playable right half stays lit, the game still running"
+          ],
+          "after": [
+            "0.0s Scene 20's chat card flies into a flat laptop's screen (still laptop C), split chat | panel; its meters fade and its weights cube arcs over and tucks inside the orange mascot as it appears beside the laptop, clear of the base.",
+            "3.0s A 'Jun 2024' card pins on the strip. 'Make me a snake game' goes into the chat, no label, and the right half of the laptop window opens as the Artifacts panel holding a working snake game",
+            "10.0s The game is played: the snake turns, eats and grows, its score ticking up, and it keeps playing to the end of the scene",
+            "12.5s In the left half, a reply that is only code text sits greyed; the playable right half stays lit, the game still running"
+          ]
+        },
+        {
+          "scene": "artifacts",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Flat front-on (still laptop C): the camera pulls back to a flat laptop, dark bezel, thin aluminium base lip. Its screen is one window split down the middle, the Claude chat on the left with earlier replies as text lines. The flat orange mascot stands beside it, clear of the base"
+            ],
+            [
+              3,
+              "A 'Jun 2024' card pins on the strip. 'Make me a snake game' goes into the chat, no label, and the right half of the laptop window opens as the Artifacts panel holding a working snake game"
+            ],
+            [
+              9.999,
+              "The game is played: the snake turns, eats and grows, its score ticking up, and it keeps playing to the end of the scene"
+            ],
+            [
+              12.499,
+              "In the left half, a reply that is only code text sits greyed; the playable right half stays lit, the game still running"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 20's chat card flies into a flat laptop's screen (still laptop C), split chat | panel; its meters fade and its weights cube arcs over and tucks inside the orange mascot as it appears beside the laptop, clear of the base."
+            ],
+            [
+              3,
+              "A 'Jun 2024' card pins on the strip. 'Make me a snake game' goes into the chat, no label, and the right half of the laptop window opens as the Artifacts panel holding a working snake game"
+            ],
+            [
+              10,
+              "The game is played: the snake turns, eats and grows, its score ticking up, and it keeps playing to the end of the scene"
+            ],
+            [
+              12.5,
+              "In the left half, a reply that is only code text sits greyed; the playable right half stays lit, the game still running"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 194,
+      "parent": 193,
+      "at": 1792792032631,
+      "author": "creator",
+      "note": "Plan brought in line with the drawings: final review of chapters 2–4 (no amber line; continuous transitions).",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s The 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus",
+            "4.3s Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards",
+            "9.8s Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high",
+            "13.1s On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green",
+            "18.9s 'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards",
+            "23.4s A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength",
+            "25.5s The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's on the amber trunk, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge",
+            "26.3s Hold on the whole map in silence"
+          ],
+          "after": [
+            "0.0s Opens inside the Claude window on scene 24's last frame; the 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus",
+            "4.3s Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards",
+            "9.9s Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high",
+            "13.1s On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green",
+            "19.0s 'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards",
+            "23.5s A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength",
+            "25.5s The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge",
+            "26.3s Hold on the whole map in silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "keep",
+          "before": [
+            "Flat 2D from the fold on; the scene ends on the whole map with Anthropic's corner marked",
+            "Fable, then Opus 5.5, in that order: the same mascot shape and height, both bigger than Opus, each with a soft glow ring; Opus 5.5's coin stack clearly lower than Fable's",
+            "Mythos is only a faint dashed grey silhouette behind Fable, taller than it, with no orange fill and no lock",
+            "ChatGPT appears only as a small grey card for comparison; Gemini is not shown yet (its chapter is next)",
+            "Both pills sit on Anthropic's territory, the catch beside the strength",
+            "The prompt asks for a photo; the picture frame stays empty before it is struck through",
+            "No vault or lock on Anthropic's territory",
+            "In the final frame, the unnamed lit outline from the first scene glows faintly at the edge of the map, with no words"
+          ],
+          "after": [
+            "Flat 2D from the fold on; the scene ends on the whole map with Anthropic's corner marked",
+            "Fable, then Opus 5.5, in that order: the same mascot shape and height, both bigger than Opus, each with a soft glow ring; Opus 5.5's coin stack clearly lower than Fable's",
+            "Mythos is only a faint dashed grey silhouette behind Fable, taller than it, with no orange fill and no lock",
+            "ChatGPT appears only as a small grey card for comparison; Gemini is not shown yet (its chapter is next)",
+            "Both pills sit on Anthropic's territory, the catch beside the strength",
+            "The prompt asks for a photo; the picture frame stays empty before it is struck through",
+            "No vault or lock on Anthropic's territory; its card shows Make it safe → Build → Ship, never the old 'Safety first, careful work?' pill",
+            "In the final frame, the unnamed lit outline from the first scene glows faintly at the edge of the map, with no words"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus"
+            ],
+            [
+              4.253,
+              "Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards"
+            ],
+            [
+              9.85,
+              "Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high"
+            ],
+            [
+              13.05,
+              "On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green"
+            ],
+            [
+              18.95,
+              "'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards"
+            ],
+            [
+              23.45,
+              "A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength"
+            ],
+            [
+              25.495,
+              "The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's on the amber trunk, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge"
+            ],
+            [
+              26.302,
+              "Hold on the whole map in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens inside the Claude window on scene 24's last frame; the 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus"
+            ],
+            [
+              4.3,
+              "Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards"
+            ],
+            [
+              9.9,
+              "Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high"
+            ],
+            [
+              13.1,
+              "On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green"
+            ],
+            [
+              19,
+              "'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards"
+            ],
+            [
+              23.5,
+              "A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength"
+            ],
+            [
+              25.5,
+              "The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge"
+            ],
+            [
+              26.3,
+              "Hold on the whole map in silence"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 195,
+      "parent": 194,
+      "at": 1792793165832,
+      "author": "creator",
+      "note": "Narration matched to the drawing: line 1 sets up 'the AI?' on the ChatGPT app, Copilot is named when it appears in line 4.",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piq8fwg",
+              "say": "If you've used both ChatGPT and Microsoft's Copilot, you may have noticed they feel related. They are."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open up either app, and the engine doing most of the work is the same: a model called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "One engine can sit inside many harnesses."
+            }
+          ],
+          "after": [
+            {
+              "id": "piq8fwg",
+              "say": "Ask most people what the AI is, and they'll point at the app they chat with, like ChatGPT."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open up that app, and the engine doing most of the work is a separate thing: a model called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "Microsoft's Copilot wraps the same GPT: one engine, many harnesses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 196,
+      "parent": 195,
+      "at": 1792793900991,
+      "author": "creator",
+      "note": "Narration: 'chat, GPT Image 2' ran together as 'ChatGPT Image 2' in the voice; reworded to 'chat, pictures from GPT Image 2'.",
+      "scenes": [
+        "chatgpt-badges"
+      ],
+      "changes": [
+        {
+          "scene": "chatgpt-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, GPT Image 2 pictures, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is the flip side: good at everything, it's rarely the best at any one job."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            },
+            {
+              "id": "pclose1",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, pictures from GPT Image 2, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is the flip side: good at everything, it's rarely the best at any one job."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            },
+            {
+              "id": "pclose1",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 197,
+      "parent": 196,
+      "at": 1792794021063,
+      "author": "creator",
+      "note": "From the chat: Creator: Anthropic's building becomes three parallel orange-tinted glass towers, which turn into the Build / Ship / Make it safe tiles.",
+      "scenes": [
+        "anthropic"
+      ],
+      "changes": [
+        {
+          "scene": "anthropic",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on SC15's flat OpenAI card. The view tilts to a high isometric view: the card becomes OpenAI's plot, its HQ rises, a paper city rises around it. Anthropic's dashed plot warms into low stepped terraces with terracotta roofs and sage roof gardens. '2021' pill",
+            "2.3s Hold on the whole city: OpenAI's tall grey campus beside Anthropic's lower, warmer terraces. No amber line anywhere. A dashed ink path runs from OpenAI's door; the first grey staff step out and turn orange",
+            "3.2s The camera eases closer onto the two campuses and the avenue between them, settling by about 4.8 s",
+            "4.8s Orange leavers walk the path along the avenue, Dario & Daniela leading, labelled. They turn into Anthropic's courtyard; 'Anthropic · founded 2021' stamps as an orange pill above it at 6 s. The rest follow in",
+            "12.0s Anthropic's offices fold flat into a 2D card centred in frame; OpenAI slides out of frame left and does not return. Tiles read Build → Ship → Make it safe; 'Make it safe' slides to the front. A long page unrolls beneath, ticked",
+            "16.0s A Claude app window settles onto Anthropic's card beside the tiles; only Anthropic and Claude in frame; no vault, no lock"
+          ],
+          "after": [
+            "0.0s Opens on SC15's flat OpenAI card. The view tilts to high isometric: OpenAI's HQ and a paper city rise. On Anthropic's dashed plot three parallel glass towers rise side by side, orange-tinted glass with mullions and a diagonal reflection. '2021' pill",
+            "2.3s Hold on the whole city: OpenAI's grey campus beside Anthropic's three orange glass towers. No amber line anywhere. A dashed ink path runs from OpenAI's door; the first grey staff step out and turn orange",
+            "3.2s The camera eases closer onto the two campuses and the avenue between them, settling by about 4.8 s",
+            "4.8s Orange leavers walk the path, Dario & Daniela leading, labelled, and go in at the middle tower's door; 'Anthropic · founded 2021' stamps as an orange pill above the towers at 6 s. The rest follow in",
+            "11.6s The view flattens to top-down as the camera centres on Anthropic; city and OpenAI fade out. The three towers sink into their footprints and their roofs read Build · Ship · Make it safe",
+            "13.0s Flat: the roofs are now three orange-glass tiles Build → Ship → Make it safe on Anthropic's centred card. The tint clears to white as 'Make it safe' arcs to the front and turns solid black. A long page unrolls beneath, ticked",
+            "16.0s A Claude app window settles onto Anthropic's card beside the tiles; only Anthropic and Claude in frame; no vault, no lock"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "keep",
+          "before": [
+            "Opens on SC15's last frame: OpenAI's flat card becomes its campus plot as the view tilts",
+            "The city is white paper blocks on a street grid, like the creator's reference; no colour but the two campuses; no amber line anywhere: the founders' dashed ink path is the only line",
+            "OpenAI's staff stay grey; each leaver turns orange as it steps out of the door",
+            "In the isometric city every mascot is a solid 3D figure of box3d blocks (body, four legs, two arms, ink eyes on its front face, shaded sides), walking with a small bob; never a flat cut-out on stand3d",
+            "OpenAI tall and grey; Anthropic low stepped terraces, terracotta roofs, sage roof gardens, arched windows, round courtyard lawn",
+            "Isometric until about 12 s, flat 2D from the fold on; the wordmark top right stays readable over the city",
+            "From the fold on, OpenAI is out of frame: only Anthropic's card and Claude",
+            "The question is shown by the tile swap, never by the old 'Safety first, careful work?' pill; no vault or lock"
+          ],
+          "after": [
+            "Opens on SC15's last frame: OpenAI's flat card becomes its campus plot as the view tilts",
+            "The city is white paper blocks on a street grid, like the creator's reference; no colour but the two campuses; no amber line anywhere: the founders' dashed ink path is the only line",
+            "OpenAI's staff stay grey; each leaver turns orange as it steps out of the door",
+            "In the isometric city every mascot is a solid 3D figure of box3d blocks (body, four legs, two arms, ink eyes on its front face, shaded sides), walking with a small bob; never a flat cut-out on stand3d",
+            "OpenAI tall and grey; Anthropic is three parallel glass towers of one footprint, orange-tinted glass (mullions, a diagonal reflection); no terraces, roof gardens or courtyard",
+            "The three towers become the three tiles: each tower's roof is one tile (Build, Ship, Make it safe, in that order) as the view flattens",
+            "Isometric until about 12 s, flat 2D from the fold on; the wordmark top right stays readable over the city",
+            "From the fold on, only Anthropic's card and Claude; the question is shown by the tile swap, never by the old 'Safety first, careful work?' pill; no vault or lock"
+          ]
+        },
+        {
+          "scene": "anthropic",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on SC15's flat OpenAI card. The view tilts to a high isometric view: the card becomes OpenAI's plot, its HQ rises, a paper city rises around it. Anthropic's dashed plot warms into low stepped terraces with terracotta roofs and sage roof gardens. '2021' pill"
+            ],
+            [
+              2.3,
+              "Hold on the whole city: OpenAI's tall grey campus beside Anthropic's lower, warmer terraces. No amber line anywhere. A dashed ink path runs from OpenAI's door; the first grey staff step out and turn orange"
+            ],
+            [
+              3.2,
+              "The camera eases closer onto the two campuses and the avenue between them, settling by about 4.8 s"
+            ],
+            [
+              4.8,
+              "Orange leavers walk the path along the avenue, Dario & Daniela leading, labelled. They turn into Anthropic's courtyard; 'Anthropic · founded 2021' stamps as an orange pill above it at 6 s. The rest follow in"
+            ],
+            [
+              11.995,
+              "Anthropic's offices fold flat into a 2D card centred in frame; OpenAI slides out of frame left and does not return. Tiles read Build → Ship → Make it safe; 'Make it safe' slides to the front. A long page unrolls beneath, ticked"
+            ],
+            [
+              15.997,
+              "A Claude app window settles onto Anthropic's card beside the tiles; only Anthropic and Claude in frame; no vault, no lock"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on SC15's flat OpenAI card. The view tilts to high isometric: OpenAI's HQ and a paper city rise. On Anthropic's dashed plot three parallel glass towers rise side by side, orange-tinted glass with mullions and a diagonal reflection. '2021' pill"
+            ],
+            [
+              2.3,
+              "Hold on the whole city: OpenAI's grey campus beside Anthropic's three orange glass towers. No amber line anywhere. A dashed ink path runs from OpenAI's door; the first grey staff step out and turn orange"
+            ],
+            [
+              3.2,
+              "The camera eases closer onto the two campuses and the avenue between them, settling by about 4.8 s"
+            ],
+            [
+              4.8,
+              "Orange leavers walk the path, Dario & Daniela leading, labelled, and go in at the middle tower's door; 'Anthropic · founded 2021' stamps as an orange pill above the towers at 6 s. The rest follow in"
+            ],
+            [
+              11.6,
+              "The view flattens to top-down as the camera centres on Anthropic; city and OpenAI fade out. The three towers sink into their footprints and their roofs read Build · Ship · Make it safe"
+            ],
+            [
+              13,
+              "Flat: the roofs are now three orange-glass tiles Build → Ship → Make it safe on Anthropic's centred card. The tint clears to white as 'Make it safe' arcs to the front and turns solid black. A long page unrolls beneath, ticked"
+            ],
+            [
+              16,
+              "A Claude app window settles onto Anthropic's card beside the tiles; only Anthropic and Claude in frame; no vault, no lock"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 198,
+      "parent": 197,
+      "at": 1792802608697,
+      "author": "creator",
+      "note": "From the chat: Creator: combine sketches B and C. Continue from the Mt. Moon cave into hours of solo coding shown as an app being built, then code as Claude's top use and Claude Code in a terminal with the model picker. Close on the isometric city from scene 16.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "title",
+          "before": "Claude's family, and why people pick it",
+          "after": "From stuck in a cave to the coders' pick"
+        },
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p39o0d5",
+              "say": "Stumbles and all, the family kept growing: Fable, the public, safeguarded version of its most powerful model, Mythos, then Opus 5.5, about as strong for less."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Next to all-rounders like ChatGPT, people pick Claude for work that has to hold up: a long contract, a careful report, a codebase fixed overnight."
+            },
+            {
+              "id": "poteakp",
+              "say": "What you give up is extras: Claude doesn't make photos or paintings."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the careful one, and the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "the whole map held in silence, Anthropic's corner marked",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after getting lost in that cave, Claude coded for seven hours straight on a real codebase. By autumn, it built a whole working app over thirty hours, with no one stepping in."
+            },
+            {
+              "id": "pjig95i",
+              "say": "That's what people ask Claude for most: code. And more and more of it happens in a terminal, with Claude Code, which by early 2026 was earning two and a half billion dollars a year."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded version of Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "The catch: Claude doesn't make pictures."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "the isometric city held in silence, Anthropic's towers marked",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens inside the Claude window on scene 24's last frame; the 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus",
+            "4.3s Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards",
+            "9.9s Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high",
+            "13.1s On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green",
+            "19.0s 'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards",
+            "23.5s A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength",
+            "25.5s The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge",
+            "26.3s Hold on the whole map in silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h",
+            "3.2s The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'",
+            "6.0s The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising",
+            "9.5s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.3s The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey",
+            "15.0s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill",
+            "19.0s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.3s A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "28.8s The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza",
+            "29.6s 'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through",
+            "32.0s The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship",
+            "35.0s Hold on the city in silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "onScreen",
+          "before": [
+            "Haiku · Sonnet · Opus",
+            "Fable 5.1 · Mythos · limited access",
+            "Opus 5.5 · Sep 2026",
+            "Strength: writing, contracts & code",
+            "Catch: no image generation"
+          ],
+          "after": [
+            "Opus 4 · May 2025 · 7 h",
+            "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in",
+            "What people ask Claude for: code 36% · teaching 12% · science 7%",
+            "Claude Code: fix the failing checkout tests · 212 tests passed",
+            "$2.5B a year · by Feb 2026",
+            "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access",
+            "Strength: code & long, careful work",
+            "Catch: no image generation",
+            "ANTHROPIC"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens inside the Claude window on scene 24's last frame; the 3D desk folds down flat and the view eases back to flat 2D on Anthropic's territory. The family lines up as orange mascots by size, Haiku, Sonnet, Opus"
+            ],
+            [
+              4.299,
+              "Fable steps in at the top, bigger than Opus, with a soft glow ring; behind it stands a taller faint dashed grey silhouette of the same mascot, tagged 'Mythos · limited access' (no fill, no lock). A small shield badge sits on Fable's chest for its safeguards"
+            ],
+            [
+              9.898,
+              "Opus 5.5 steps in beside Fable at the same height, with the same glow ring. A small coin stack beside each: Fable's tall, Opus 5.5's less than half as high"
+            ],
+            [
+              13.098,
+              "On the left a small grey ChatGPT card shows its four marks (chat, images, voice, search), wide but shallow; on the right three Claude use-case cards go deep: a long contract signed, a report writing itself with ticks, a codebase's tests turning green"
+            ],
+            [
+              18.998,
+              "'Strength: writing, contracts & code' stamps as a pill on Anthropic's territory, thin lines running from it to the three use-case cards"
+            ],
+            [
+              23.498,
+              "A prompt 'make me a photo of a cat' gets an empty picture frame, struck through with an ink line; 'Catch: no image generation' stamps beside the strength"
+            ],
+            [
+              25.498,
+              "The camera pulls back over the flat map: Anthropic's finished territory shrinks into place beside OpenAI's, a small ink 'you are here' ring around it; the unnamed lit outline glows faintly at the map's edge"
+            ],
+            [
+              26.298,
+              "Hold on the whole map in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising"
+            ],
+            [
+              9.5,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.3,
+              "The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill"
+            ],
+            [
+              19,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.3,
+              "A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              28.8,
+              "The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza"
+            ],
+            [
+              29.6,
+              "'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              32,
+              "The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship"
+            ],
+            [
+              35,
+              "Hold on the city in silence"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Haiku · Sonnet · Opus"
+            ],
+            [
+              4.252,
+              "Fable 5.1 · Mythos · limited access"
+            ],
+            [
+              9.848,
+              "Opus 5.5 · Sep 2026"
+            ],
+            [
+              18.948,
+              "Strength: writing, contracts & code"
+            ],
+            [
+              23.448,
+              "Catch: no image generation"
+            ]
+          ],
+          "after": [
+            [
+              3.2,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              9.5,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              11.3,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              15,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              19,
+              "$2.5B a year · by Feb 2026"
+            ],
+            [
+              23.3,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              28.8,
+              "Strength: code & long, careful work"
+            ],
+            [
+              29.6,
+              "Catch: no image generation"
+            ],
+            [
+              32,
+              "ANTHROPIC"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "duration",
+          "before": 26.6,
+          "after": 36.5
+        }
+      ]
+    },
+    {
+      "n": 199,
+      "parent": 198,
+      "at": 1792802627449,
+      "author": "creator",
+      "note": "From the chat: Narration ran ~43 s against 36.5 s: tightened the words and set the length to 40 s, beats shifted to match.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pcave25",
+              "say": "Three months after getting lost in that cave, Claude coded for seven hours straight on a real codebase. By autumn, it built a whole working app over thirty hours, with no one stepping in."
+            },
+            {
+              "id": "pjig95i",
+              "say": "That's what people ask Claude for most: code. And more and more of it happens in a terminal, with Claude Code, which by early 2026 was earning two and a half billion dollars a year."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded version of Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "The catch: Claude doesn't make pictures."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "the isometric city held in silence, Anthropic's towers marked",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most, and more and more of it runs in a terminal: Claude Code was earning two and a half billion dollars a year by early 2026."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "The catch: Claude doesn't make pictures."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "the isometric city held in silence, Anthropic's towers marked",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h",
+            "3.2s The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'",
+            "6.0s The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising",
+            "9.5s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.3s The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey",
+            "15.0s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill",
+            "19.0s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.3s A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "28.8s The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza",
+            "29.6s 'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through",
+            "32.0s The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship",
+            "35.0s Hold on the city in silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h",
+            "3.2s The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'",
+            "6.0s The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising",
+            "9.6s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.5s The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey",
+            "15.5s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill",
+            "19.5s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.5s A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "29.5s The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza",
+            "31.0s 'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through",
+            "34.0s The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship",
+            "38.0s Hold on the city in silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising"
+            ],
+            [
+              9.5,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.3,
+              "The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill"
+            ],
+            [
+              19,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.3,
+              "A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              28.8,
+              "The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza"
+            ],
+            [
+              29.6,
+              "'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              32,
+              "The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship"
+            ],
+            [
+              35,
+              "Hold on the city in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.5,
+              "The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.5,
+              "A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              29.5,
+              "The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza"
+            ],
+            [
+              31,
+              "'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              34,
+              "The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship"
+            ],
+            [
+              38,
+              "Hold on the city in silence"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "type",
+          "before": [
+            [
+              3.2,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              9.5,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              11.3,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              15,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              19,
+              "$2.5B a year · by Feb 2026"
+            ],
+            [
+              23.3,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              28.8,
+              "Strength: code & long, careful work"
+            ],
+            [
+              29.6,
+              "Catch: no image generation"
+            ],
+            [
+              32,
+              "ANTHROPIC"
+            ]
+          ],
+          "after": [
+            [
+              3.2,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              9.6,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              11.5,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              15.5,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              19.5,
+              "$2.5B a year · by Feb 2026"
+            ],
+            [
+              23.5,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              29.5,
+              "Strength: code & long, careful work"
+            ],
+            [
+              31,
+              "Catch: no image generation"
+            ],
+            [
+              34,
+              "ANTHROPIC"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "duration",
+          "before": 36.5,
+          "after": 40
+        }
+      ]
+    },
+    {
+      "n": 200,
+      "parent": 199,
+      "at": 1792803063095,
+      "author": "creator",
+      "note": "From the chat: Creator: reuse the Pokémon scene's monitor with the mascot on top as the app-building screen, and close on scene 16's city by copying its code and reversing its fold, recreating nothing.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h",
+            "3.2s The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'",
+            "6.0s The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising",
+            "9.6s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.5s The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey",
+            "15.5s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill",
+            "19.5s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.5s A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "29.5s The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza",
+            "31.0s 'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through",
+            "34.0s The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship",
+            "38.0s Hold on the city in silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and the right panels slide off; the monitor stays put with the 3D mascot on top; the rail stays. The game wipes away and the screen becomes an empty dashed chat-app frame. An hours meter, 0 to 30 h, beneath",
+            "3.2s The meter fills to a 7 h tick. A card pins on the rail after 'Claude Plays Pokémon': 'Opus 4 · May 2025 · 7 h'. The mascot on the monitor wakes (eye slots open from the stuck dashes) and starts typing",
+            "6.0s The meter runs on toward 30 h as the app builds itself on the monitor's screen: sidebar, channel list, messages, composer, each from dashed grey slot to solid. A small build log ticks off each piece. Thought pills rise from the mascot",
+            "9.6s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.5s The camera pans right, easing from 3D to flat. The monitor with its finished app shrinks to a thumbnail at the left as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: code 36% solid ink and far the longest, teaching 12% and science 7% grey",
+            "15.5s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff, then a black '212 tests passed' pill",
+            "19.5s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.5s A 'MODEL' picker drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "29.5s Scene 16's fold in reverse: the cards clear onto its flat Anthropic card (its 13 s state, tiles blank), then its 11.6–13 s move runs backwards: tiles grow into the three orange glass towers, the view tilts up to its isometric, city and OpenAI fade back in",
+            "31.5s 'Strength: code & long, careful work' stands up as a pill over Anthropic's plaza; 'Catch: no image generation' beside it, with a tiny empty picture frame struck through",
+            "34.0s A thin ink ring settles round Anthropic's plaza. At the city's edge a faint dashed empty lot, no words",
+            "38.0s Hold on the city in silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "composition",
+          "before": "",
+          "after": "Reuse, never recreate. 0–11.5 s: copy scene 24 (pokemon)'s monitor, 3D mascot and timeline rail code as they are at its last frame, in the same view3d, and only replace what plays on the screen. 29.5–40 s: copy scene 16 (anthropic)'s isometric city code verbatim (paper blocks and streets, OpenAI's campus, the three orange glass towers, plaza, view3d and camera) and its 11.6–13 s fold from city to flat card, run with time reversed (card to city); the tiles carry no words. The end frame is scene 16's city framing, with the two pills on the plaza."
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 24's last frame: monitor, gamepad and panels slide off; the timeline rail stays and eases left. A white card 'BUILDING AN APP' rises with an empty dashed app frame; the mascot hops onto its top edge. Beneath it an hours meter, 0 to 30 h"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick, labelled 'Opus 4 · May 2025 · 7 h'. A card pins on the rail: 'Opus 4 · May 2025 · 7 h'"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself piece by piece: sidebar, channel list, messages, composer each turn from a dashed grey slot to solid. A small build log ticks off each piece. The mascot types on top, thought pills rising"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.5,
+              "The camera pans right. The finished app shrinks to a thumbnail as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: three thin bars on one baseline, code 36% solid ink and far longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed prompt 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff (one line struck, one added), then a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.5,
+              "A 'MODEL' picker card drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight steps down and settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              29.5,
+              "The camera pulls back and tilts into the isometric city of scene 16: pale blocks, OpenAI's grey towers, Anthropic's three orange towers on their orange-rimmed plaza. 'Strength: code & long, careful work' stands up as a pill over the plaza"
+            ],
+            [
+              31,
+              "'Catch: no image generation' stands up beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              34,
+              "The 'ANTHROPIC' name card stands over the towers, a thin ink ring round the plaza. At the city's edge a faint dashed empty lot, no words. No founding year, no APP label, no Make it safe → Build → Ship"
+            ],
+            [
+              38,
+              "Hold on the city in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and the right panels slide off; the monitor stays put with the 3D mascot on top; the rail stays. The game wipes away and the screen becomes an empty dashed chat-app frame. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick. A card pins on the rail after 'Claude Plays Pokémon': 'Opus 4 · May 2025 · 7 h'. The mascot on the monitor wakes (eye slots open from the stuck dashes) and starts typing"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself on the monitor's screen: sidebar, channel list, messages, composer, each from dashed grey slot to solid. A small build log ticks off each piece. Thought pills rise from the mascot"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.5,
+              "The camera pans right, easing from 3D to flat. The monitor with its finished app shrinks to a thumbnail at the left as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: code 36% solid ink and far the longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff, then a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.5,
+              "A 'MODEL' picker drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              29.5,
+              "Scene 16's fold in reverse: the cards clear onto its flat Anthropic card (its 13 s state, tiles blank), then its 11.6–13 s move runs backwards: tiles grow into the three orange glass towers, the view tilts up to its isometric, city and OpenAI fade back in"
+            ],
+            [
+              31.5,
+              "'Strength: code & long, careful work' stands up as a pill over Anthropic's plaza; 'Catch: no image generation' beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              34,
+              "A thin ink ring settles round Anthropic's plaza. At the city's edge a faint dashed empty lot, no words"
+            ],
+            [
+              38,
+              "Hold on the city in silence"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 201,
+      "parent": 200,
+      "at": 1792803067844,
+      "author": "creator",
+      "note": "From the chat: The old keep lines asked for Make it safe → Build → Ship, the ChatGPT card and the old family layout, which the creator dropped; a drawing run would follow them.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "keep",
+          "before": [
+            "Flat 2D from the fold on; the scene ends on the whole map with Anthropic's corner marked",
+            "Fable, then Opus 5.5, in that order: the same mascot shape and height, both bigger than Opus, each with a soft glow ring; Opus 5.5's coin stack clearly lower than Fable's",
+            "Mythos is only a faint dashed grey silhouette behind Fable, taller than it, with no orange fill and no lock",
+            "ChatGPT appears only as a small grey card for comparison; Gemini is not shown yet (its chapter is next)",
+            "Both pills sit on Anthropic's territory, the catch beside the strength",
+            "The prompt asks for a photo; the picture frame stays empty before it is struck through",
+            "No vault or lock on Anthropic's territory; its card shows Make it safe → Build → Ship, never the old 'Safety first, careful work?' pill",
+            "In the final frame, the unnamed lit outline from the first scene glows faintly at the edge of the map, with no words"
+          ],
+          "after": [
+            "Opens on scene 24's last frame exactly: the same monitor in the same 3D view with the mascot on top; its screen becomes the app being built",
+            "The close is scene 16's own city and towers, copied from its code and reached by its fold run backwards; nothing in the city drawn a new way",
+            "Every mascot has claudeMascot's silhouette (flat: the helper; 3D: scene 24's rounded box3d build)",
+            "No founding year, no row of mascots, no APP label, no 'Claude · model and app', no Make it safe → Build → Ship anywhere",
+            "Both pills sit on Anthropic's plaza, the catch beside the strength; the picture frame stays empty before it is struck through",
+            "In the final frame a faint dashed empty lot at the edge of the city, with no words"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 202,
+      "parent": 201,
+      "at": 1792805696068,
+      "author": "creator",
+      "note": "From the chat: Creator: no revenue figure, and an explanatory close.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most, and more and more of it runs in a terminal: Claude Code was earning two and a half billion dollars a year by early 2026."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "The catch: Claude doesn't make pictures."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "the isometric city held in silence, Anthropic's towers marked",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most, and more and more of it runs in a terminal: Claude Code reads your files, edits them and runs the tests, again and again, until they pass."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask it to fix a bug, and it hands back tested code. Ask it for a picture, and all you get is words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 203,
+      "parent": 202,
+      "at": 1792805715931,
+      "author": "creator",
+      "note": "From the chat: Fit the narration to 40 s and match beats, type and composition to the new build, loop card and close.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most, and more and more of it runs in a terminal: Claude Code reads your files, edits them and runs the tests, again and again, until they pass."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask it to fix a bug, and it hands back tested code. Ask it for a picture, and all you get is words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most. In Claude Code, it reads your files, edits them and runs the tests until they pass."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask for a fix, you get tested code. Ask for a picture, you get only words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and the right panels slide off; the monitor stays put with the 3D mascot on top; the rail stays. The game wipes away and the screen becomes an empty dashed chat-app frame. An hours meter, 0 to 30 h, beneath",
+            "3.2s The meter fills to a 7 h tick. A card pins on the rail after 'Claude Plays Pokémon': 'Opus 4 · May 2025 · 7 h'. The mascot on the monitor wakes (eye slots open from the stuck dashes) and starts typing",
+            "6.0s The meter runs on toward 30 h as the app builds itself on the monitor's screen: sidebar, channel list, messages, composer, each from dashed grey slot to solid. A small build log ticks off each piece. Thought pills rise from the mascot",
+            "9.6s '30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'",
+            "11.5s The camera pans right, easing from 3D to flat. The monitor with its finished app shrinks to a thumbnail at the left as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: code 36% solid ink and far the longest, teaching 12% and science 7% grey",
+            "15.5s A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff, then a black '212 tests passed' pill",
+            "19.5s A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal",
+            "23.5s A 'MODEL' picker drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots",
+            "29.5s Scene 16's fold in reverse: the cards clear onto its flat Anthropic card (its 13 s state, tiles blank), then its 11.6–13 s move runs backwards: tiles grow into the three orange glass towers, the view tilts up to its isometric, city and OpenAI fade back in",
+            "31.5s 'Strength: code & long, careful work' stands up as a pill over Anthropic's plaza; 'Catch: no image generation' beside it, with a tiny empty picture frame struck through",
+            "34.0s A thin ink ring settles round Anthropic's plaza. At the city's edge a faint dashed empty lot, no words",
+            "38.0s Hold on the city in silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath",
+            "1.9s The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview",
+            "3.2s The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed",
+            "6.0s The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black",
+            "9.6s '30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail",
+            "10.4s The editor panes and the to-do fade, leaving the finished app on the screen",
+            "11.5s The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey",
+            "15.5s Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill",
+            "19.5s 'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure",
+            "23.5s 'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'",
+            "29.5s Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it",
+            "32.6s 'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands",
+            "35.6s The card shrinks away; both pills fly onto Anthropic's territory card (logo, black 'the coders' pick' chip, the mascot); OpenAI's card faint to the left, a faint dashed empty lot at the right edge",
+            "36.8s A thin ink ring settles round Anthropic's card; hold in silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "onScreen",
+          "before": [
+            "Opus 4 · May 2025 · 7 h",
+            "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in",
+            "What people ask Claude for: code 36% · teaching 12% · science 7%",
+            "Claude Code: fix the failing checkout tests · 212 tests passed",
+            "$2.5B a year · by Feb 2026",
+            "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access",
+            "Strength: code & long, careful work",
+            "Catch: no image generation",
+            "ANTHROPIC"
+          ],
+          "after": [
+            "Opus 4 · May 2025 · 7 h",
+            "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in",
+            "What people ask Claude for: code 36% · teaching 12% · science 7%",
+            "Claude Code: fix the failing checkout tests · 212 tests passed",
+            "How Claude Code works: read files → edit → run tests → repeat · until every test passes",
+            "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access",
+            "What Claude hands back: fix the checkout bug → tests pass",
+            "Strength: code & long, careful work",
+            "draw me a cat → <svg> … words and code only",
+            "Catch: no image generation",
+            "Anthropic · the coders' pick"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "composition",
+          "before": "Reuse, never recreate. 0–11.5 s: copy scene 24 (pokemon)'s monitor, 3D mascot and timeline rail code as they are at its last frame, in the same view3d, and only replace what plays on the screen. 29.5–40 s: copy scene 16 (anthropic)'s isometric city code verbatim (paper blocks and streets, OpenAI's campus, the three orange glass towers, plaza, view3d and camera) and its 11.6–13 s fold from city to flat card, run with time reversed (card to city); the tiles carry no words. The end frame is scene 16's city framing, with the two pills on the plaza.",
+          "after": "0–11.5 s: scene 24's monitor, 3D mascot and rail kept as at its last frame; a four-pane editor (files, code, live preview, terminal) plays on the screen with Claude's to-do card beside it. 11.5–29.5 s: flat cards (usage, terminal, how-it-works loop, model picker). 29.5–40 s: one focal 'What Claude hands back' card with two lanes through the mascot, then Anthropic's territory card with OpenAI faint beside it and an empty dashed lot."
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and the right panels slide off; the monitor stays put with the 3D mascot on top; the rail stays. The game wipes away and the screen becomes an empty dashed chat-app frame. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              3.2,
+              "The meter fills to a 7 h tick. A card pins on the rail after 'Claude Plays Pokémon': 'Opus 4 · May 2025 · 7 h'. The mascot on the monitor wakes (eye slots open from the stuck dashes) and starts typing"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h as the app builds itself on the monitor's screen: sidebar, channel list, messages, composer, each from dashed grey slot to solid. A small build log ticks off each piece. Thought pills rise from the mascot"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps at the end of the meter. A card pins on the rail: 'Sonnet 4.5 · Sep 2025 · 30 h'"
+            ],
+            [
+              11.5,
+              "The camera pans right, easing from 3D to flat. The monitor with its finished app shrinks to a thumbnail at the left as a 'WHAT PEOPLE ASK CLAUDE FOR' card rises: code 36% solid ink and far the longest, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "A terminal card 'CLAUDE CODE · ~/shop-app' takes the centre: '$ claude', typed 'fix the failing checkout tests', the mascot's line 'Read 14 files · ran tests · edited 3', a diff, then a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "A figure card '$2.5B a year · Claude Code · by Feb 2026' rises beside the terminal"
+            ],
+            [
+              23.5,
+              "A 'MODEL' picker drops beside the terminal: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos. The highlight settles on Opus 5.5 (solid black). Fable 5.1 tagged 'safeguarded', Mythos greyed 'limited access'. No row of mascots"
+            ],
+            [
+              29.5,
+              "Scene 16's fold in reverse: the cards clear onto its flat Anthropic card (its 13 s state, tiles blank), then its 11.6–13 s move runs backwards: tiles grow into the three orange glass towers, the view tilts up to its isometric, city and OpenAI fade back in"
+            ],
+            [
+              31.5,
+              "'Strength: code & long, careful work' stands up as a pill over Anthropic's plaza; 'Catch: no image generation' beside it, with a tiny empty picture frame struck through"
+            ],
+            [
+              34,
+              "A thin ink ring settles round Anthropic's plaza. At the city's edge a faint dashed empty lot, no words"
+            ],
+            [
+              38,
+              "Hold on the city in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              1.9,
+              "The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview"
+            ],
+            [
+              3.2,
+              "The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail"
+            ],
+            [
+              10.4,
+              "The editor panes and the to-do fade, leaving the finished app on the screen"
+            ],
+            [
+              11.5,
+              "The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure"
+            ],
+            [
+              23.5,
+              "'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'"
+            ],
+            [
+              29.5,
+              "Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it"
+            ],
+            [
+              32.6,
+              "'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands"
+            ],
+            [
+              35.6,
+              "The card shrinks away; both pills fly onto Anthropic's territory card (logo, black 'the coders' pick' chip, the mascot); OpenAI's card faint to the left, a faint dashed empty lot at the right edge"
+            ],
+            [
+              36.8,
+              "A thin ink ring settles round Anthropic's card; hold in silence"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "type",
+          "before": [
+            [
+              3.2,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              9.6,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              11.5,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              15.5,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              19.5,
+              "$2.5B a year · by Feb 2026"
+            ],
+            [
+              23.5,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              29.5,
+              "Strength: code & long, careful work"
+            ],
+            [
+              31,
+              "Catch: no image generation"
+            ],
+            [
+              34,
+              "ANTHROPIC"
+            ]
+          ],
+          "after": [
+            [
+              3.2,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              9.6,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              11.5,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              15.5,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              19.5,
+              "How Claude Code works: read files → edit → run tests → repeat · until every test passes"
+            ],
+            [
+              23.5,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              29.5,
+              "What Claude hands back: fix the checkout bug → tests pass"
+            ],
+            [
+              32.2,
+              "Strength: code & long, careful work"
+            ],
+            [
+              32.6,
+              "draw me a cat → <svg> … words and code only"
+            ],
+            [
+              34.5,
+              "Catch: no image generation"
+            ],
+            [
+              36.2,
+              "Anthropic · the coders' pick"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 204,
+      "parent": 203,
+      "at": 1792805719168,
+      "author": "creator",
+      "note": "From the chat: The close is no longer scene 16's city, and no money figures are wanted.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "keep",
+          "before": [
+            "Opens on scene 24's last frame exactly: the same monitor in the same 3D view with the mascot on top; its screen becomes the app being built",
+            "The close is scene 16's own city and towers, copied from its code and reached by its fold run backwards; nothing in the city drawn a new way",
+            "Every mascot has claudeMascot's silhouette (flat: the helper; 3D: scene 24's rounded box3d build)",
+            "No founding year, no row of mascots, no APP label, no 'Claude · model and app', no Make it safe → Build → Ship anywhere",
+            "Both pills sit on Anthropic's plaza, the catch beside the strength; the picture frame stays empty before it is struck through",
+            "In the final frame a faint dashed empty lot at the edge of the city, with no words"
+          ],
+          "after": [
+            "Opens on scene 24's last frame exactly: the same monitor in the same 3D view with the mascot on top; its screen becomes the editor where the app is built",
+            "The close explains rather than lists: a fix asked for comes back as tested code; a picture asked for comes back only as words, the frame left empty and struck through; then both pills land on Anthropic's territory card",
+            "Every mascot has claudeMascot's silhouette (flat: the helper; 3D: scene 24's rounded box3d build)",
+            "No founding year, no row of mascots, no APP label, no 'Claude · model and app', no Make it safe → Build → Ship, and no revenue or other money figures anywhere",
+            "The catch sits beneath the strength on Anthropic's card; the picture frame stays empty before it is struck through",
+            "In the final frame a faint dashed empty lot at the edge, with no words"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 205,
+      "parent": 204,
+      "at": 1792806312524,
+      "author": "creator",
+      "note": "By hand: beat 13 turns the card into scene 16's city (its fold copied and reversed); the scene ends on the city.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath",
+            "1.9s The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview",
+            "3.2s The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed",
+            "6.0s The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black",
+            "9.6s '30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail",
+            "10.4s The editor panes and the to-do fade, leaving the finished app on the screen",
+            "11.5s The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey",
+            "15.5s Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill",
+            "19.5s 'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure",
+            "23.5s 'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'",
+            "29.5s Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it",
+            "32.6s 'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands",
+            "35.6s The card shrinks away; both pills fly onto Anthropic's territory card (logo, black 'the coders' pick' chip, the mascot); OpenAI's card faint to the left, a faint dashed empty lot at the right edge",
+            "36.8s A thin ink ring settles round Anthropic's card; hold in silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath",
+            "1.9s The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview",
+            "3.2s The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed",
+            "6.0s The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black",
+            "9.6s '30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail",
+            "10.4s The editor panes and the to-do fade, leaving the finished app on the screen",
+            "11.5s The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey",
+            "15.5s Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill",
+            "19.5s 'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure",
+            "23.5s 'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'",
+            "29.5s Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it",
+            "32.6s 'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands",
+            "35.6s The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city",
+            "37.5s Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              1.9,
+              "The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview"
+            ],
+            [
+              3.2,
+              "The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail"
+            ],
+            [
+              10.4,
+              "The editor panes and the to-do fade, leaving the finished app on the screen"
+            ],
+            [
+              11.5,
+              "The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure"
+            ],
+            [
+              23.5,
+              "'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'"
+            ],
+            [
+              29.5,
+              "Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it"
+            ],
+            [
+              32.6,
+              "'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands"
+            ],
+            [
+              35.6,
+              "The card shrinks away; both pills fly onto Anthropic's territory card (logo, black 'the coders' pick' chip, the mascot); OpenAI's card faint to the left, a faint dashed empty lot at the right edge"
+            ],
+            [
+              36.8,
+              "A thin ink ring settles round Anthropic's card; hold in silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              1.9,
+              "The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview"
+            ],
+            [
+              3.2,
+              "The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed"
+            ],
+            [
+              6,
+              "The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black"
+            ],
+            [
+              9.6,
+              "'30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail"
+            ],
+            [
+              10.4,
+              "The editor panes and the to-do fade, leaving the finished app on the screen"
+            ],
+            [
+              11.5,
+              "The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey"
+            ],
+            [
+              15.5,
+              "Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill"
+            ],
+            [
+              19.5,
+              "'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure"
+            ],
+            [
+              23.5,
+              "'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'"
+            ],
+            [
+              29.5,
+              "Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it"
+            ],
+            [
+              32.6,
+              "'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands"
+            ],
+            [
+              35.6,
+              "The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city"
+            ],
+            [
+              37.5,
+              "Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

@@ -44,8 +44,8 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *                                                 look's style; the drawing it replaces is kept (…/restore puts it
  *                                                 back). cut: true when it now opens on the scene before (connected),
  *                                                 false when not; left out, edits keep what was so and whole code is
- *                                                 not connected. notes: the comments' numbers it carries out, marked
- *                                                 done with change (what it did, at most 400 characters). Answers
+ *                                                 not connected. notes: the comments it carries out (numbers or ids), marked
+ *                                                 done with change (what it did; cut to 400 characters). Answers
  *                                                 {doc, warnings}, what a run would have sent it back on
  *   GET   /api/storyboards/<name>/look2d/helpers/<look>  the names a look's style defines (P, LOOK and its helpers);
  *                                                 …/helpers/<look>/<helper> one of them as code, to copy a find from for …/style
@@ -55,6 +55,9 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *                                                 wasted, and per scene its time, drafts and the warning it was sent
  *                                                 back on again and again
  */
+/** A note kept with a hand edit, cut to 400 characters at a word if it runs long. */
+const clipNote = (text: string) => text.length <= 400 ? text : `${text.slice(0, 399).replace(/\s+\S*$/, '')}…`;
+
 export const look2dRoutes: Routes = async (req, res, url, query) => {
   const helpers = /^\/api\/storyboards\/([^/]+)\/look2d\/helpers\/([^/]+)(?:\/([^/]+))?$/.exec(url);
   if (helpers && req.method === 'GET') {
@@ -135,17 +138,28 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       const whole = what === 'style' ? (body as { style?: unknown }).style : (body as { code?: unknown }).code;
       const list = Array.isArray(edits) && edits.length && edits.every(e => e && typeof e.find === 'string' && e.find && typeof e.replace === 'string') ? edits as { find: string; replace: string }[] : undefined;
       if (!list === (typeof whole !== 'string' || !whole.trim())) return reply(res, 400, { error: `Send edits ([{find, replace}], each find copied exactly) or the whole ${what}, one of them.` });
+      // what the change does is a note kept with it: one that runs long is cut to 400 characters, never a reason to
+      // throw the edit away
+      const said = typeof change === 'string' ? clipNote(change.trim()) : undefined;
       if (what === 'style') {
-        if (typeof change !== 'string' || !change.trim() || change.length > 400) return reply(res, 400, { error: 'Say what the change does, in at most 400 characters (change).' });
-        return reply(res, 200, await editLook2DStyle(name, body.look!, change.trim(), list, list ? undefined : whole as string));
+        if (!said) return reply(res, 400, { error: 'Say what the change does (change).' });
+        return reply(res, 200, await editLook2DStyle(name, body.look!, said, list, list ? undefined : whole as string));
       }
       if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });
       const { cut, notes } = body as { cut?: unknown; notes?: unknown };
       if (cut !== undefined && typeof cut !== 'boolean') return reply(res, 400, { error: 'cut is true or false.' });
-      if (notes !== undefined && !(Array.isArray(notes) && notes.every(n => Number.isInteger(n) && n > 0))) return reply(res, 400, { error: 'notes are the comments\' numbers ([12, 13]).' });
-      if (change !== undefined && (typeof change !== 'string' || change.length > 400)) return reply(res, 400, { error: 'change says what it does, in at most 400 characters.' });
+      // the comments it carries out, by number (12) or by id, as the chat reads them both
+      let ns: number[] | undefined;
+      if (notes !== undefined) {
+        const all = Array.isArray(notes) && notes.some(n => typeof n === 'string') ? (await readStoryboard(name)).sequence?.notes ?? [] : [];
+        const asNumber = (n: unknown) => Number.isInteger(n) && (n as number) > 0 ? n as number
+          : typeof n === 'string' ? (/^\d+$/.test(n) ? Number(n) : all.find(x => x.id === n)?.n) : undefined;
+        const got = Array.isArray(notes) ? notes.map(asNumber) : [undefined];
+        if (got.some(n => n === undefined)) return reply(res, 400, { error: 'notes are the comments it carries out, by number or id ([12, 13]).' });
+        ns = got as number[];
+      }
       return reply(res, 200, await editLook2DSceneCode(name, body.look!, body.scene, list, list ? undefined : whole as string, {
-        ...(cut !== undefined && { cut }), ...(notes !== undefined && { notes: notes as number[] }), ...(typeof change === 'string' && { change }) }));
+        ...(cut !== undefined && { cut }), ...(ns && { notes: ns }), ...(said && { change: said }) }));
     }
     if (what === 'restore') {
       if (typeof body.scene !== 'string') return reply(res, 400, { error: 'Say which scene.' });

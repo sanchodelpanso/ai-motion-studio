@@ -159,11 +159,17 @@ export function numberWords(n: number): string {
   return String(n);
 }
 
+/** Words the voice misreads as written, respelled the way it reads them right (the captions keep the written form). */
+const RESPELL: [RegExp, string][] = [[/\bPokémon\b/g, 'Pokemon']];
+const respell = (text: string) => RESPELL.reduce((t, [re, to]) => t.replace(re, to), text);
+
 /**
  * The text as it should be spoken. With `numbers`, whole numbers of four digits or more are written out, since
- * Kokoro reads "1016" as a year ("ten sixteen"); smaller ones and decimals it reads well as they are.
+ * Kokoro reads "1016" as a year ("ten sixteen"); smaller ones and decimals it reads well as they are. Words it
+ * misreads are respelled (RESPELL) first, whatever the setting.
  */
 export function speakable(text: string, { numbers = true } = {}) {
+  text = respell(text);
   if (!numbers || /[а-яіїєґ]/i.test(text)) return text;
   return text.replace(/(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{4,12})(?![\d]|[.,]\d)/g, m => numberWords(Number(m.replace(/,/g, ''))));
 }

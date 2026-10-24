@@ -69,6 +69,7 @@ test('long numbers are spoken as quantities, the rest are left to the model', ()
   assert.equal(numberWords(1_234_567), 'one million two hundred thirty-four thousand five hundred sixty-seven');
   assert.equal(speakable('at address 1000, plus 4 times 4. Address 1016. Then 1,024 and 3.14 and 12.'), 'at address one thousand, plus 4 times 4. Address one thousand sixteen. Then one thousand twenty-four and 3.14 and 12.');
   assert.equal(speakable('Address 1016.', { numbers: false }), 'Address 1016.');
+  assert.equal(speakable('Claude played Pokémon live.', { numbers: false }), 'Claude played Pokemon live.');
 });
 
 test('subtitles split each clip into sentences over its spoken length, clipped to the range', () => {
