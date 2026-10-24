@@ -38,6 +38,14 @@ const text = (t: string): Content => ({ type: 'text', text: t });
 const done = (...content: Content[]) => ({ content });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}\n…(cut at ${n} of ${s.length} characters)` : s);
+/** How much of a scene's or a sketch's code one read hands out. */
+const CODE_WINDOW = 40_000;
+/** Code from character from, a window of it at a time: a long scene reads whole over several reads. */
+const codeWindow = (s: string, from = 0) => {
+  if (from >= s.length) return `(It is ${s.length} characters long: nothing from ${from}.)`;
+  const next = Math.min(s.length, from + CODE_WINDOW), paged = from > 0 || next < s.length;
+  return `${paged ? `Characters ${from}–${next} of ${s.length}:\n` : ''}\`\`\`js\n${s.slice(from, next)}\n\`\`\`${next < s.length ? `\n…(read on with from: ${next})` : ''}`;
+};
 
 /** What the chat's tools did, for the turn and the page: written as it happens. */
 const effect = (e: ChatEffect) => (CHAT && TURN ? addEffect(SCOPE, CHAT, TURN, e) : Promise.resolve());
@@ -163,10 +171,10 @@ function createServer() {
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: 'Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers.',
-    inputSchema: z.object({ ref: z.string().min(2).max(200), code: z.boolean().optional() }),
+    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; code longer than ${CODE_WINDOW} characters comes a window at a time, from: the character the answer says the next one starts at.`,
+    inputSchema: z.object({ ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional() }),
     annotations: { readOnlyHint: true },
-  }, async ({ ref, code }) => {
+  }, async ({ ref, code, from }) => {
     const refs = findChatRefs(ref.startsWith('@') ? ref : `@${ref}`);
     if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @board:<id>/note:<n>, @<look>[/vN[/example]], @machine:<id> or @perspective:<id>.`);
     try {
@@ -176,18 +184,18 @@ function createServer() {
       if (code && r.kind === 'scene') {
         const doc = await board(r.board), look = sceneLookOf(doc, r.scene), drawn = look?.scenes[r.scene]?.code ?? doc.animatic?.scenes[r.scene];
         if (!drawn) parts.push('It is not drawn yet.');
-        else if (look?.graph) parts.push(`It is drawn as a scene graph in ${look.name} (look id ${look.id}):\n${clip(drawn, 12_000)}`);
+        else if (look?.graph) parts.push(`It is drawn as a scene graph in ${look.name} (look id ${look.id}):\n${codeWindow(drawn, from)}`);
         else {
           const style = look?.style ?? doc.animatic?.style ?? '';
           // The look's id, not only its name: tries are often named alike, and an edit sent to the wrong one changes another look.
-          parts.push(`Drawn in ${look ? `${look.name} (look id ${look.id}: send this id to change this drawing)` : 'the mock'}. ${styleCard(style)}`, `\`\`\`js\n${clip(drawn, 40_000)}\n\`\`\``);
+          parts.push(`Drawn in ${look ? `${look.name} (look id ${look.id}: send this id to change this drawing)` : 'the mock'}. ${styleCard(style)}`, codeWindow(drawn, from));
         }
       }
       // An asset: its picture to look at, and the code of a sketch the chat drew.
       if (r.kind === 'asset') {
         const b = r.board ?? HERE, doc = b ? await board(b) : null, a = doc?.assets?.find(x => x.id === r.asset);
         if (b && a?.file) {
-          if (code) { const c = await sketchCode(b, a.id); parts.push(c ? `The code it was drawn from:\n\`\`\`js\n${clip(c, 14_000)}\n\`\`\`` : 'It was not drawn by the chat: there is no code for it.'); }
+          if (code) { const c = await sketchCode(b, a.id); parts.push(c ? `The code it was drawn from:\n${codeWindow(c, from)}` : 'It was not drawn by the chat: there is no code for it.'); }
           const [picture] = await shrinkPictures([`/${a.file.src}`], a.file.clip ? 1600 : 768);
           return done(text(parts.join('\n\n')), ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []));
         }
