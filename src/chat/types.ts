@@ -130,6 +130,9 @@ export type ChatUndo =
   /** A sketch made a scene's drawing in a look (code), or the chat's hand edit of it (hand): the drawing before it
    *  put back, or none if it had none. */
   | { kind: 'drawing'; look: string; scene: string; code: string; had: boolean; hand?: boolean }
+  /** A look's shared code changed by hand: the scenes it changed put back while still as it left them, and its code
+   *  before (null: it made it). */
+  | { kind: 'shared'; look: string; id: string; code: string; was: string | null; scenes: { scene: string; code: string }[] }
   /** A comment left on the video's timeline (an edit note), by id. */
   | { kind: 'note'; remove: string }
   /** A chapter's theme as it was (null: it had none). */

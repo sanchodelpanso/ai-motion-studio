@@ -31,7 +31,7 @@ import { API_PORT } from './api-process.ts';
 import { listJobHistory } from './job-history.ts';
 import { changeAssets } from './asset-job.ts';
 import { setSceneStills } from './stills-store.ts';
-import { restoreLook2DScene } from './look2d-job.ts';
+import { restoreLook2DScene, undoLook2DShared } from './look2d-job.ts';
 import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
 import { CHATS, changeScheduled, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, readScheduled, removeChat, runsFile, scheduledFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
@@ -434,6 +434,9 @@ export async function undo(c: ChatChange): Promise<void> {
       return { ...d, looks2d: (d.looks2d ?? []).map(l => { if (l.id !== look) return l; const { [scene]: _, ...scenes } = l.scenes; return { ...l, scenes }; }) };
     });
     if (!c.undo.hand) await recordOutcome({ kind: 'sketch', verdict: 'undone', board: c.board, code, scene, look });
+  } else if (c.undo.kind === 'shared') {
+    const { look, id, ...left } = c.undo;
+    await undoLook2DShared(c.board, look, id, left);
   } else if (c.undo.kind === 'note') {
     const id = c.undo.remove;
     await updateStoryboard(c.board, d => {

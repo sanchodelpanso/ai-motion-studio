@@ -473,6 +473,11 @@ export interface Look2D {
   graph?: GraphLook;
   scenes: Record<string, Look2DScene>;
   /**
+   * Code several of its scenes draw with (a world, a map, a thing that comes back), by id: kept once here, and copied
+   * into each scene that runs on it between marker lines (src/storyboard/shared-code.ts), so changing it changes them all.
+   */
+  shared?: Record<string, Look2DShared>;
+  /**
    * Scenes cleared from the look to be drawn from scratch, with the drawing each had (and every one before it): they
    * count as left to draw; drawn again, it joins their earlier drawings; until then it can be put back.
    */
@@ -530,6 +535,16 @@ export interface Look2DScene {
   run?: string;
   /** The staging it was drawn from, once the scene was staged anew and before it is drawn again: put back with it. */
   shot?: SceneDirection;
+}
+
+/** Code a look's scenes share. */
+export interface Look2DShared {
+  /** What it draws, in a line: its copies open with it. */
+  about: string;
+  code: string;
+  at: number;
+  /** Its code before each change, newest first, with what the change did. */
+  earlier?: { code: string; at: number; change?: string }[];
 }
 
 /** A scene's drawing in a look from before a later run, kept to put back. */

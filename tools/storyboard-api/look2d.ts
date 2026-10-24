@@ -1,7 +1,7 @@
 // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
 import { LOOK2D_AGENTS, LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, editLook2DSceneCode, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
 import { stillsCode } from '../stills-store.ts';
 import { recordOutcome } from '../training-log.ts';
@@ -46,7 +46,15 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *                                                 false when not; left out, edits keep what was so and whole code is
  *                                                 not connected. notes: the comments it carries out (numbers or ids), marked
  *                                                 done with change (what it did; cut to 400 characters). Answers
- *                                                 {doc, warnings}, what a run would have sent it back on
+ *                                                 {doc, warnings, missed?}, what a run would have sent it back on;
+ *                                                 an edit whose find is missing is left out (missed says why) while
+ *                                                 the others still run. Each copy of shared code in it is folded to
+ *                                                 one line for edits, and is the shared code as it is
+ *   POST  /api/storyboards/<name>/look2d/shared   {look, id, change, edits | code, about?, join?: [{scene, from?, to?}]}:
+ *                                                 code several scenes draw with, kept once (src/storyboard/shared-code.ts):
+ *                                                 make it or change it, and put scenes on it (join: their own copy, the
+ *                                                 lines from … to, replaced by it). Every scene on it gets the change;
+ *                                                 one it breaks refuses it. Answers {doc, scenes} (the scenes changed)
  *   GET   /api/storyboards/<name>/look2d/helpers/<look>  the names a look's style defines (P, LOOK and its helpers);
  *                                                 …/helpers/<look>/<helper> one of them as code, to copy a find from for …/style
  *   GET   /api/storyboards/<name>/look2d/traces   the agent runs drawn for it, newest first: mode, model, scenes, time, cost
@@ -75,7 +83,7 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
     const report = await reportOf(name, decodeURIComponent(traced[2]));
     return report === null ? reply(res, 404, { error: `No traced run "${traced[2]}" of "${name}".` }) : reply(res, 200, { run: traced[2], report });
   }
-  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch|agent|style|code))?$/.exec(url);
+  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch|agent|style|code|shared))?$/.exec(url);
   if (in2d) {
     const name = decodeURIComponent(in2d[1]), what = in2d[2];
     if (what === 'status' && req.method === 'GET') return reply(res, 200, { ...look2DJobStatus(name), caches: await warmCaches(name) });
@@ -132,6 +140,17 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       const own = code.replace(/^\/\/ [^\n]*\n\/\/ Drawn in [^\n]*\n/, ''), doc = await useSketchForScene(name, body.look!, scene, own);
       void recordOutcome({ kind: 'sketch', verdict: 'approved', board: name, code: own, ...(typeof asset === 'string' && { asset }), scene, look: body.look! });
       return reply(res, 200, doc);
+    }
+    if (what === 'shared') {
+      const { id, edits, code, about, join, change } = body as { id?: unknown; edits?: unknown; code?: unknown; about?: unknown; join?: unknown; change?: unknown };
+      const list = Array.isArray(edits) && edits.length && edits.every(e => e && typeof e.find === 'string' && e.find && typeof e.replace === 'string') ? edits as { find: string; replace: string }[] : undefined;
+      if (typeof id !== 'string') return reply(res, 400, { error: 'Say which shared code (id).' });
+      if (!list === (typeof code !== 'string' || !code.trim()) && !(join && !edits && code === undefined)) return reply(res, 400, { error: 'Send edits ([{find, replace}], each find copied exactly) or the whole code, one of them, or only join.' });
+      if (typeof change !== 'string' || !change.trim()) return reply(res, 400, { error: 'Say what the change does (change).' });
+      if (about !== undefined && (typeof about !== 'string' || about.length > 200)) return reply(res, 400, { error: 'about is what it draws, in a line (at most 200 characters).' });
+      const joins = join === undefined ? undefined : Array.isArray(join) && join.every(j => j && typeof j.scene === 'string' && (j.from === undefined || typeof j.from === 'string') && (j.to === undefined || typeof j.to === 'string')) ? join as { scene: string; from?: string; to?: string }[] : null;
+      if (joins === null) return reply(res, 400, { error: 'join is [{scene, from?, to?}]: from and to are the first and last line of the scene\'s own copy.' });
+      return reply(res, 200, await editLook2DShared(name, body.look!, id, { ...(list && { edits: list }), ...(typeof code === 'string' && code.trim() && { code }), ...(typeof about === 'string' && { about }), ...(joins && { join: joins }), change: clipNote(change.trim()) }));
     }
     if (what === 'style' || what === 'code') {
       const { edits, change } = body as { edits?: unknown; change?: unknown };

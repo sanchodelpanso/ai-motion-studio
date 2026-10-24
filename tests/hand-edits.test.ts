@@ -105,3 +105,50 @@ test('a hand edit after the scene was retimed drops a clock that stops short of 
   const { doc: after } = await looks.editLook2DSceneCode(BOARD, look.id, scene, undefined, `// retimed\n${was}`);
   assert.ok(!after.scenes.find(s => s.id === scene)!.visualClocks!.some(c => c.code === codeKey(`// retimed\n${was}`)));
 });
+
+test('a copy of shared code is folded to one line, and made the shared code as it is again', async () => {
+  const sc = await import('../src/storyboard/shared-code.ts');
+  const shared = { kit: { about: 'a kit', code: 'const K = 2;', at: 0 } };
+  const code = `${sc.sharedBlock('kit', { ...shared.kit, code: 'const K = 1;' })}\nfunction draw(c, s, d) {}`;
+  assert.deepEqual(sc.sharedIn(code), ['kit']);
+  const own = sc.ownCode(code);
+  assert.ok(!own.includes('const K'), 'folded');
+  assert.match(own, /^\/\/ ===== shared: kit \(1 lines/);
+  assert.equal(sc.syncShared(own, shared), `${sc.sharedBlock('kit', shared.kit)}\nfunction draw(c, s, d) {}`);
+  assert.equal(sc.syncShared(code, shared), sc.syncShared(own, shared), 'an old copy is made the shared code too');
+  assert.equal(sc.sharedAt(code, code.indexOf('const K')), 'kit');
+});
+
+test('edits whose find is missing are left out and said why; the others are made', () => {
+  const r = looks.applyTextEditsKeeping('a b c', [{ find: 'a', replace: 'A' }, { find: 'z', replace: '' }, { find: 'c', replace: 'C' }]);
+  assert.equal(r.text, 'A b C');
+  assert.equal(r.made, 2);
+  assert.match(r.missed[0].error, /^Edit 2: its find is not in the code/);
+});
+
+test('shared code is kept once: scenes join it, a change reaches each, a scene\'s edit leaves it alone, and it is taken back', async () => {
+  const doc = await store.readStoryboard(BOARD), look = canvasLook(doc), [a, b] = doc.scenes.map(s => s.id).filter(id => look.scenes[id]?.code.includes('function draw'));
+  const made = await looks.editLook2DShared(BOARD, look.id, 'kit', { code: 'const SHARED_K = 1;\nfunction sharedK() { return SHARED_K; }', about: 'a test kit', join: [{ scene: a }, { scene: b }], change: 'Made' });
+  assert.deepEqual(made.scenes.sort(), [a, b].sort());
+  let l = canvasLook(made.doc);
+  assert.ok(l.scenes[a].code.includes('const SHARED_K = 1;') && l.scenes[b].code.includes('const SHARED_K = 1;'));
+  const joinedA = l.scenes[a].code;
+
+  const changed = await looks.editLook2DShared(BOARD, look.id, 'kit', { edits: [{ find: 'SHARED_K = 1', replace: 'SHARED_K = 2' }], change: 'Two' });
+  l = canvasLook(changed.doc);
+  assert.ok(l.scenes[a].code.includes('const SHARED_K = 2;') && l.scenes[b].code.includes('const SHARED_K = 2;'), 'both scenes changed');
+  assert.equal(l.shared!.kit.earlier![0].code.includes('SHARED_K = 1'), true);
+
+  // The scene's own code is edited with its copy folded; a find in the copy is said to be shared.
+  const head = l.scenes[a].code.slice(l.scenes[a].code.indexOf('function draw'), l.scenes[a].code.indexOf('function draw') + 14);
+  const edited = await looks.editLook2DSceneCode(BOARD, look.id, a, [{ find: head, replace: `// own\n${head}` }, { find: 'SHARED_K = 2', replace: 'SHARED_K = 3' }]);
+  assert.match(edited.missed![0], /shared code "kit".*edit_shared/);
+  assert.ok(canvasLook(edited.doc).scenes[a].code.includes('// own\nfunction draw') && canvasLook(edited.doc).scenes[a].code.includes('const SHARED_K = 2;'));
+
+  await looks.undoLook2DShared(BOARD, look.id, 'kit', { code: l.shared!.kit.code, was: made.doc.looks2d!.find(x => x.id === look.id)!.shared!.kit.code, scenes: [{ scene: b, code: l.scenes[b].code }] });
+  l = canvasLook(await store.readStoryboard(BOARD));
+  assert.ok(l.shared!.kit.code.includes('SHARED_K = 1'), 'the shared code is back');
+  assert.ok(l.scenes[b].code.includes('const SHARED_K = 1;'), 'the scene still as the change left it is back');
+  assert.notEqual(l.scenes[a].code, joinedA);
+  await assert.rejects(looks.editLook2DShared(BOARD, look.id, 'kit', { edits: [{ find: 'SHARED_K = 1', replace: 'SHARED_K = ' }], change: 'Broken' }), (e: Error & { status?: number }) => e.status === 422);
+});

@@ -12,6 +12,7 @@ import { z } from 'zod';
 import { ANIMATIC_SYSTEM, DRIVE_HELPERS, animaticSource, promptStyle, sceneBrief, scenePrompt, styleCard, styleHead } from '../src/storyboard/animatic.ts';
 import { readyAssets } from '../src/storyboard/assets.ts';
 import { contentHash } from '../src/storyboard/mock-plan.ts';
+import { ownCode, scenesOn, sharedLine } from '../src/storyboard/shared-code.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
 import { durationOf, MAX_NOTE_CHARS, MAX_THEME_CHARS, MAX_THEME_COLOURS, sceneLookOf, type SceneStills, type StillFrame, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
@@ -177,6 +178,7 @@ async function sceneGuide(doc: StoryboardDoc, scene: string, lookId?: string, fr
   const whole = [
     `HOW A DRAWING RUN DRAWS (draw ${boardRef(doc.id, scene)} by these)\n${ANIMATIC_SYSTEM.slice(0, style).trim()}\n\n${ANIMATIC_SYSTEM.slice(moves).trim()}`,
     `THE LOOK: ${look.name} (look id ${look.id}). Its style is defined before your code: call its helpers (listed with the request below; api GET ${boardPath(doc.id)}/look2d/helpers/${look.id}/<name> gives one as code, to know its options) and use P's colours. ${DRIVE_HELPERS} Its head:\n\`\`\`js\n${styleHead(look.style)}\n\`\`\``,
+    ...(look.shared && Object.keys(look.shared).length ? [`THE LOOK'S SHARED CODE (kept once, a copy in each scene on it): ${Object.entries(look.shared).map(([id, x]) => `"${id}", ${x.about} (${x.code.split('\n').length} lines; scenes on it: ${scenesOn(look, id).join(', ') || 'none'})`).join('; ')}. A scene that draws what one of them draws runs on it: its line ${sharedLine('<id>')} goes at the top of the code, and the code calls what it defines (read it with read {ref: "${boardRef(doc.id)}", shared: id, find}), never a copy of its own.`] : []),
     `THE SCENE'S REQUEST\n${sceneBrief(request, look.style)}`,
     `Write the whole scene, function draw(c, s, d) and the helpers only it needs, and send it with edit_drawing (code). Then look_at it at its beats and fix what does not read with edits.`,
   ].join('\n\n');
@@ -198,11 +200,30 @@ async function drawByHand(b: string, req: HandDrawing) {
     const doc = await api<StoryboardDoc>('GET', boardPath(b)), lookId = req.look ?? (req.scene ? sceneLookOf(doc, req.scene)?.id : undefined);
     if (!lookId) return fail(`Say which look to draw ${req.scene ? boardRef(b, req.scene) : 'the scene'} in: ${(doc.looks2d ?? []).map(l => `${l.id} (${l.name})`).join(', ') || 'the storyboard has no 2D look yet'}.`);
     const had = !!doc.looks2d?.find(l => l.id === lookId)?.scenes[req.scene ?? ''];
-    const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', `${boardPath(b)}/look2d/code`, { ...req, look: lookId });
+    const r = await api<{ doc: StoryboardDoc; warnings: string[]; missed?: string[] }>('POST', `${boardPath(b)}/look2d/code`, { ...req, look: lookId });
     const look = r.doc.looks2d?.find(l => l.id === lookId), drawn = look?.scenes[req.scene ?? ''];
     if (!look || !drawn) return fail('The scene\'s drawing was not changed.');
     await change(b, `${boardRef(b, req.scene!)} ${had ? 'changed' : 'drawn'} by hand in ${look.name}${req.change ? `: ${clip(req.change, 200)}` : ''}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had, hand: true });
-    return done(text(`Done at once: ${boardRef(b, req.scene!)} is ${had ? 'changed' : 'drawn'} in ${look.name}${had ? '; the drawing before it is kept, to put back' : ''}.${r.warnings.length ? ` Warnings a run would be sent back on: ${clip(r.warnings.join(' · '), 1500)}` : ''} Now look_at it.`));
+    const missed = r.missed?.length ? ` Not made: ${clip(r.missed.join(' '), 1500)} The other edits are made: send only the missed ones again, their finds copied from the code as it is now.` : '';
+    return done(text(`Done at once: ${boardRef(b, req.scene!)} is ${had ? 'changed' : 'drawn'} in ${look.name}${had ? '; the drawing before it is kept, to put back' : ''}.${missed}${r.warnings.length ? ` Warnings a run would be sent back on: ${clip(r.warnings.join(' · '), 1500)}` : ''} Now look_at it.`));
+  } catch (e) { return fail((e as Error).message); }
+}
+
+/** A look's shared code as edit_shared sends it (POST …/look2d/shared). */
+type SharedEdit = { look?: string; id: string; about?: string; edits?: { find: string; replace: string }[]; code?: string; join?: { scene: string; from?: string; to?: string }[]; change: string };
+
+/** Make or change a look's shared code by hand, and put scenes on it: at once, as one change the creator can take back. */
+async function shareByHand(b: string, req: SharedEdit) {
+  try {
+    const doc = await api<StoryboardDoc>('GET', boardPath(b)), lookId = req.look ?? doc.look2d ?? req.join?.map(j => sceneLookOf(doc, j.scene)?.id).find(Boolean);
+    if (!lookId) return fail(`Say which look: ${(doc.looks2d ?? []).map(l => `${l.id} (${l.name})`).join(', ') || 'the storyboard has no 2D look yet'}.`);
+    const was = doc.looks2d?.find(l => l.id === lookId)?.shared?.[req.id]?.code ?? null;
+    const r = await api<{ doc: StoryboardDoc; scenes: string[] }>('POST', `${boardPath(b)}/look2d/shared`, { ...req, look: lookId });
+    const look = r.doc.looks2d?.find(l => l.id === lookId), now = look?.shared?.[req.id];
+    if (!look || !now) return fail('The shared code was not changed.');
+    await change(b, `Shared code "${req.id}" ${was === null ? 'made' : 'changed'} in ${look.name}${r.scenes.length ? `, in ${r.scenes.length} scene${r.scenes.length === 1 ? '' : 's'}` : ''}: ${clip(req.change, 200)}`,
+      { kind: 'shared', look: look.id, id: req.id, code: now.code, was, scenes: r.scenes.map(scene => ({ scene, code: look.scenes[scene].code })) });
+    return done(text(`Done at once: the shared code "${req.id}" is ${was === null ? 'made' : 'changed'} in ${look.name}. ${r.scenes.length ? `Changed in ${r.scenes.map(x => boardRef(b, x)).join(', ')}; each drawing before is kept, to put back.` : 'No scene\'s drawing changed.'} Scenes on it: ${scenesOn(look, req.id).join(', ') || 'none'}. Now look_at the scenes it changes most.`));
   } catch (e) { return fail((e as Error).message); }
 }
 
@@ -224,22 +245,30 @@ function createServer() {
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it.`,
+    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it. A scene\'s code shows each copy of shared code it runs on (code several scenes draw with, kept once) folded to its first line: read that with ref @board:<id> and shared: its id (with find, lines or from as for a scene), and change it with edit_shared.`,
     inputSchema: z.object({
       ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional(),
       find: z.string().min(2).max(300).optional(), lines: z.tuple([z.number().int().min(1), z.number().int().min(1)]).optional(),
+      shared: z.string().max(40).optional().describe('With ref @board:<id>: read the shared code of that id in the look (look: its id; left out, the video\'s look).'), look: z.string().max(80).optional(),
     }),
     annotations: { readOnlyHint: true },
-  }, async ({ ref, code, from, find, lines }) => {
+  }, async ({ ref, code, from, find, lines, shared, look: lookId }) => {
     const part = { ...(find && { find }), ...(lines && { lines: lines as [number, number] }), ...(from && { from }) };
     const refs = findChatRefs(ref.startsWith('@') ? ref : `@${ref}`);
     if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @board:<id>/note:<n>, @<look>[/vN[/example]], @machine:<id> or @perspective:<id>.`);
     try {
       const r = refs[0];
+      // Code several scenes of a look draw with, kept once.
+      if (shared) {
+        if (r.kind !== 'board') return fail('Read shared code with ref @board:<id> and shared: its id.');
+        const doc = await board(r.board), l = doc.looks2d?.find(x => x.id === (lookId ?? doc.look2d)), s = l?.shared?.[shared];
+        if (!l || !s) return fail(`${l ? l.name : 'The look'} has no shared code "${shared}"${l?.shared ? `: it has ${Object.keys(l.shared).join(', ')}` : ''}.`);
+        return done(text(`The shared code "${shared}" of ${l.name} (look id ${l.id}): ${s.about}. Scenes on it: ${scenesOn(l, shared).join(', ') || 'none'}.\n${codePart(s.code, part)}`));
+      }
       // A part of a scene's code: the code alone, the plan and the look's card came with the first read.
       if (code && (from || find || lines) && r.kind === 'scene') {
         const doc = await board(r.board), look = sceneLookOf(doc, r.scene), drawn = look?.scenes[r.scene]?.code ?? doc.animatic?.scenes[r.scene];
-        return drawn ? done(text(`The code of ${boardRef(r.board, r.scene)}${look ? ` in ${look.name} (look id ${look.id})` : ''}:\n${codePart(drawn, part)}`)) : fail(`${boardRef(r.board, r.scene)} is not drawn yet.`);
+        return drawn ? done(text(`The code of ${boardRef(r.board, r.scene)}${look ? ` in ${look.name} (look id ${look.id})` : ''}:\n${codePart(ownCode(drawn), part)}`)) : fail(`${boardRef(r.board, r.scene)} is not drawn yet.`);
       }
       const parts = [await describeRef(r, HERE)];
       if (r.kind === 'board') { const runs = await runsText(r.board); if (runs) parts.push(runs); }
@@ -251,7 +280,7 @@ function createServer() {
           const style = look?.style ?? doc.animatic?.style ?? '';
           // The look's id, not only its name: tries are often named alike, and an edit sent to the wrong one changes another look.
           parts.push(`Drawn in ${look ? `${look.name} (look id ${look.id}: send this id to change this drawing)` : 'the mock'}. ${styleCard(style)}`);
-          parts.push(codePart(drawn, {}, room(parts)));
+          parts.push(codePart(ownCode(drawn), {}, room(parts)));
         }
       }
       // An asset: its picture to look at, and the code of a sketch the chat drew.
@@ -623,15 +652,36 @@ function createServer() {
 
   server.registerTool('edit_drawing', {
     title: 'Draw a scene, or change its drawing, by hand',
-    description: 'Draw a scene in a 2D look, or change its drawing, with code you write: no run, nothing spent, done at once, and the creator can take it back (the drawing it replaces is kept). edits: [{find, replace}], each find copied exactly from the code as drawn (read it with code: true and find or lines) and found there once; or code: the whole draw(c, s, d), for a scene the look has not drawn yet (read canvas_guide with scene first) or when most of it changes. It must run on the look\'s style, and the answer gives the warnings a run would be sent back on: answer them too. cut: true when it now opens on the last frame of the scene before; whole code is otherwise not connected. notes: the comments it carries out (numbers), marked done with change (what it did, in a line).',
+    description: 'Draw a scene in a 2D look, or change its drawing, with code you write: no run, nothing spent, done at once, and the creator can take it back (the drawing it replaces is kept). edits: [{find, replace}], each find copied exactly from the code as drawn (read it with code: true and find or lines) and found there once; an edit whose find is missing is left out and said why while the others are made, so send only that one again. scenes instead of scene makes the same edits in each of those scenes (code they each have a copy of). Or code: the whole draw(c, s, d), for a scene the look has not drawn yet (read canvas_guide with scene first) or when most of it changes. Copies of shared code show folded to one line: leave that line as it is (edit_shared changes the shared code). It must run on the look\'s style, and the answer gives the warnings a run would be sent back on: answer them too. cut: true when it now opens on the last frame of the scene before; whole code is otherwise not connected. notes: the comments it carries out (numbers), marked done with change (what it did, in a line).',
     inputSchema: z.object({
-      board: boardArg, scene: sceneArg, look: z.string().max(80).optional().describe('The look\'s id. Left out: the look the scene plays in.'),
+      board: boardArg, scene: sceneArg.optional(), scenes: z.array(sceneArg).min(2).max(20).optional(), look: z.string().max(80).optional().describe('The look\'s id. Left out: the look the scene plays in.'),
       edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).optional(), code: z.string().min(1).optional(),
       cut: z.boolean().optional(), notes: z.array(z.union([z.number().int().min(1), z.string()])).optional(), change: z.string().max(400).optional(),
     }),
-  }, async ({ board: b, ...req }) => {
+  }, async ({ board: b, scenes, ...req }) => {
     if (!req.edits === !req.code) return fail('Send edits ([{find, replace}], each find copied exactly) or the whole code, one of them.');
-    return drawByHand(b, req);
+    if (!req.scene === !scenes) return fail('Name the scene, or scenes for the same edits in several.');
+    if (!scenes) return drawByHand(b, req);
+    if (req.code || req.cut !== undefined) return fail('scenes takes edits alone: the same edits made in each scene.');
+    const each = [];
+    for (const scene of scenes) each.push({ scene, r: await drawByHand(b, { ...req, scene }) });
+    const said = each.map(({ scene, r }) => `${scene}: ${r.content.map(c => (c.type === 'text' ? c.text : '')).join(' ')}`).join('\n');
+    return each.every(({ r }) => 'isError' in r && r.isError) ? fail(said) : done(text(said));
+  });
+
+  server.registerTool('edit_shared', {
+    title: 'Make or change code several scenes share',
+    description: 'Code several scenes of a 2D look draw with (a world, a map, a thing that comes back in many scenes) is kept once in the look as shared code, and each scene on it carries a copy that its code shows folded to one line. Change it here once and every scene on it changes, at once; the creator can take it back (each drawing before is kept). edits: [{find, replace}], copied from it as read {ref: "@board:<id>", shared: id, find}; or code: its whole code, to make it (with about: what it draws, in a line). join: scenes put on it, each\'s own copy of the code replaced by it: from and to are the first and the last lines of that copy, as in its code, to found once after from (left out, the shared code goes first in the scene). Only top-level definitions belong in it (constants, helpers, a world\'s layout and how it is drawn), never a scene\'s draw(c, s, d) or its beats: a scene that needs it otherwise passes options to it. It must run on the look\'s style and run every scene on it.',
+    inputSchema: z.object({
+      board: boardArg, id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/).describe('A short name: "city".'), look: z.string().max(80).optional().describe('The look\'s id. Left out: the video\'s look.'),
+      about: z.string().max(200).optional(), edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).optional(), code: z.string().min(1).optional(),
+      join: z.array(z.object({ scene: sceneArg, from: z.string().min(1).optional(), to: z.string().min(1).optional() })).max(30).optional(),
+      change: z.string().min(1).max(400).describe('What the change does, in a line.'),
+    }),
+  }, async ({ board: b, ...req }) => {
+    if (req.edits && req.code) return fail('Send edits or the whole code, not both.');
+    if (!req.edits && !req.code && !req.join?.length) return fail('Send edits, the whole code, or join.');
+    return shareByHand(b, req);
   });
 
   server.registerTool('api', {
