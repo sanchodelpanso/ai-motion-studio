@@ -137,6 +137,7 @@ test('shared code is kept once: scenes join it, a change reaches each, a scene\'
   const changed = await looks.editLook2DShared(BOARD, look.id, 'kit', { edits: [{ find: 'SHARED_K = 1', replace: 'SHARED_K = 2' }], change: 'Two' });
   l = canvasLook(changed.doc);
   assert.ok(l.scenes[a].code.includes('const SHARED_K = 2;') && l.scenes[b].code.includes('const SHARED_K = 2;'), 'both scenes changed');
+  assert.ok((l.scenes[b].earlier?.length ?? 0) <= (canvasLook(made.doc).scenes[b].earlier?.length ?? 0), 'a scene the shared code only syncs keeps no earlier drawing');
   assert.equal(l.shared!.kit.earlier![0].code.includes('SHARED_K = 1'), true);
 
   // The scene's own code is edited with its copy folded; a find in the copy is said to be shared.
@@ -151,4 +152,13 @@ test('shared code is kept once: scenes join it, a change reaches each, a scene\'
   assert.ok(l.scenes[b].code.includes('const SHARED_K = 1;'), 'the scene still as the change left it is back');
   assert.notEqual(l.scenes[a].code, joinedA);
   await assert.rejects(looks.editLook2DShared(BOARD, look.id, 'kit', { edits: [{ find: 'SHARED_K = 1', replace: 'SHARED_K = ' }], change: 'Broken' }), (e: Error & { status?: number }) => e.status === 422);
+});
+
+test('earlier drawings that differ only in their copy of shared code are dropped when compacted', async () => {
+  const doc = await store.readStoryboard(BOARD), look = canvasLook(doc), scene = Object.keys(look.shared ?? {}).length ? Object.keys(look.scenes).find(id => look.scenes[id].code.includes('shared: kit')) : undefined;
+  if (!scene || !look.shared?.kit) return;
+  const sc = look.scenes[scene], copy = (k: number) => sc.code.replace(/const SHARED_K = \d+;/, `const SHARED_K = ${k};`);
+  await store.updateStoryboard(BOARD, d => ({ ...d!, looks2d: d!.looks2d!.map(l => l.id !== look.id ? l : { ...l, scenes: { ...l.scenes, [scene]: { ...sc, earlier: [{ code: copy(7), at: 1 }, { code: copy(8), at: 2 }, ...(sc.earlier ?? [])] } } }) }));
+  const { dropped } = await looks.compactShared(BOARD, look.id, 'kit');
+  assert.ok(dropped >= 2);
 });

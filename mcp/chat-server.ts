@@ -222,8 +222,8 @@ async function shareByHand(b: string, req: SharedEdit) {
     const look = r.doc.looks2d?.find(l => l.id === lookId), now = look?.shared?.[req.id];
     if (!look || !now) return fail('The shared code was not changed.');
     await change(b, `Shared code "${req.id}" ${was === null ? 'made' : 'changed'} in ${look.name}${r.scenes.length ? `, in ${r.scenes.length} scene${r.scenes.length === 1 ? '' : 's'}` : ''}: ${clip(req.change, 200)}`,
-      { kind: 'shared', look: look.id, id: req.id, code: now.code, was, scenes: r.scenes.map(scene => ({ scene, code: look.scenes[scene].code })) });
-    return done(text(`Done at once: the shared code "${req.id}" is ${was === null ? 'made' : 'changed'} in ${look.name}. ${r.scenes.length ? `Changed in ${r.scenes.map(x => boardRef(b, x)).join(', ')}; each drawing before is kept, to put back.` : 'No scene\'s drawing changed.'} Scenes on it: ${scenesOn(look, req.id).join(', ') || 'none'}. Now look_at the scenes it changes most.`));
+      { kind: 'shared', look: look.id, id: req.id, code: now.code, was, scenes: r.scenes.map(scene => ({ scene, code: look.scenes[scene].code, ...(req.join?.some(j => j.scene === scene) && { joined: true }) })) });
+    return done(text(`Done at once: the shared code "${req.id}" is ${was === null ? 'made' : 'changed'} in ${look.name}. ${r.scenes.length ? `Changed in ${r.scenes.map(x => boardRef(b, x)).join(', ')}; the shared code before is kept, to put back.` : 'No scene\'s drawing changed.'} Scenes on it: ${scenesOn(look, req.id).join(', ') || 'none'}. Now look_at the scenes it changes most.`));
   } catch (e) { return fail((e as Error).message); }
 }
 

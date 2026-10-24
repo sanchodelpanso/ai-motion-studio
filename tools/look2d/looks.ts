@@ -300,10 +300,10 @@ function missedWhy(full: string, m: { error: string; find: string }): string {
  * short of the scene's length now: the scene was retimed after it, and code written since is timed to the scene as it
  * is, so that clock would hold everything past its end on one frame.
  */
-function drawnByHand(d: StoryboardDoc, l: Look2D, index: number, code: string, connected: boolean): { look: Look2D; scenes: StoryboardDoc['scenes'] } {
+function drawnByHand(d: StoryboardDoc, l: Look2D, index: number, code: string, connected: boolean, keep = true): { look: Look2D; scenes: StoryboardDoc['scenes'] } {
   const s = d.scenes[index], now = l.scenes[s.id];
-  const next: Look2DScene = now
-    ? { ...now, code, at: Date.now(), earlier: [{ code: now.code, at: now.at, hash: now.hash, ...(now.run && { run: now.run }), ...(now.shot && { shot: now.shot }) }, ...earlierDrawings(now)] }
+  const next: Look2DScene = now && !keep ? { ...compactEarlier(now), code }
+    : now ? { ...now, code, at: Date.now(), earlier: [{ code: now.code, at: now.at, hash: now.hash, ...(now.run && { run: now.run }), ...(now.shot && { shot: now.shot }) }, ...earlierDrawings(now)] }
     : { code, hash: contentHash(s), drawnFor: contentParts(s), at: Date.now() };
   const { connected: _, ...rest } = next;
   const clock = now && s.visualClocks?.find(c => c.code === codeKey(now.code));
@@ -311,6 +311,20 @@ function drawnByHand(d: StoryboardDoc, l: Look2D, index: number, code: string, c
   const scenes = current && !s.visualClocks!.some(c => c.code === codeKey(code))
     ? d.scenes.map((x, i) => (i === index ? { ...x, visualClocks: [...x.visualClocks!, { ...clock, code: codeKey(code) }] } : x)) : d.scenes;
   return { look: { ...l, scenes: { ...l.scenes, [s.id]: connected ? { ...rest, connected: true } : rest } }, scenes };
+}
+
+/** A scene's own code, its copies of shared code folded to their ids: what tells two drawings of it apart. */
+const ownOnly = (code: string) => ownCode(code).replace(/^\/\/ ===== shared: ([a-z0-9-]+) \(\d+ lines[^\n]*$/gm, '// shared $1');
+/**
+ * A scene's earlier drawings without those that differ from the drawing after them only in their copies of shared
+ * code: a change to the shared code is kept with the shared code, not once in every scene on it.
+ */
+function compactEarlier(sc: Look2DScene): Look2DScene {
+  const earlier = earlierDrawings(sc);
+  if (!earlier.length) return sc;
+  let last = ownOnly(sc.code);
+  const kept = earlier.filter(e => { const own = ownOnly(e.code); if (own === last) return false; last = own; return true; });
+  return kept.length === earlier.length ? sc : { ...sc, earlier: kept };
 }
 
 /** A warning when the scene's own code copies code other scenes of the look draw with: it belongs in shared code. */
@@ -449,7 +463,7 @@ export async function editLook2DShared(board: string, lookId: string, id: string
       let out: Look2D = { ...l, shared: { ...l.shared, [id]: next } };
       for (const [scene, now] of changed) {
         const index = d.scenes.findIndex(s => s.id === scene);
-        const r = drawnByHand({ ...d, scenes }, out, index, now, !!l.scenes[scene].connected);
+        const r = drawnByHand({ ...d, scenes }, out, index, now, !!l.scenes[scene].connected, joins.has(scene));
         out = r.look; scenes = r.scenes;
       }
       return out;
@@ -459,12 +473,30 @@ export async function editLook2DShared(board: string, lookId: string, id: string
   return { doc, scenes: [...changed.keys()], warnings: [] };
 }
 
+/** Drop the earlier drawings of the scenes on shared code `id` that differ from the next only in its copy. */
+export async function compactShared(board: string, lookId: string, id: string): Promise<{ doc: StoryboardDoc; dropped: number }> {
+  let dropped = 0;
+  const doc = (await updateStoryboard(board, d => {
+    if (!d) throw fail(404, `No storyboard "${board}".`);
+    const looks2d = (d.looks2d ?? []).map(l => {
+      if (l.id !== lookId) return l;
+      if (!l.shared?.[id]) throw fail(404, `The look has no shared code "${id}".`);
+      const scenes = { ...l.scenes };
+      for (const scene of scenesOn(l, id)) { const was = earlierDrawings(scenes[scene]).length, now = compactEarlier(scenes[scene]); dropped += was - earlierDrawings(now).length; scenes[scene] = now; }
+      return { ...l, scenes };
+    });
+    return { ...d, looks2d };
+  })).doc;
+  return { doc, dropped };
+}
+
 /**
- * Take back a change to shared code: each scene it changed put back to the drawing before, while it is still as the
- * change left it, and the shared code put back to `was`, its code before (null: the change made it, so it goes).
+ * Take back a change to shared code: the shared code put back to `was`, its code before (null: the change made it, so
+ * it goes); a scene that joined it put back to its drawing before, and every other scene it changed made the shared
+ * code as it was again, each while still as the change left it.
  */
-export async function undoLook2DShared(board: string, lookId: string, id: string, left: { code: string; was: string | null; scenes: { scene: string; code: string }[] }): Promise<StoryboardDoc> {
-  for (const s of left.scenes) {
+export async function undoLook2DShared(board: string, lookId: string, id: string, left: { code: string; was: string | null; scenes: { scene: string; code: string; joined?: boolean }[] }): Promise<StoryboardDoc> {
+  for (const s of left.scenes.filter(x => x.joined)) {
     if ((await readStoryboard(board)).looks2d?.find(l => l.id === lookId)?.scenes[s.scene]?.code === s.code) await restoreLook2DScene(board, lookId, s.scene, 0);
   }
   return (await updateStoryboard(board, d => {
@@ -475,7 +507,9 @@ export async function undoLook2DShared(board: string, lookId: string, id: string
       const { [id]: _, ...rest } = l.shared!, [back, ...older] = s.earlier ?? [];
       const shared = left.was === null ? rest
         : { ...rest, [id]: { about: s.about, code: left.was, at: Date.now(), ...(back?.code === left.was ? older.length && { earlier: older } : s.earlier && { earlier: s.earlier }) } };
-      return { ...l, shared: Object.keys(shared).length ? shared : undefined };
+      const scenes = { ...l.scenes };
+      for (const x of left.scenes) if (!x.joined && scenes[x.scene]?.code === x.code) scenes[x.scene] = { ...scenes[x.scene], code: syncShared(x.code, shared) };
+      return { ...l, scenes, shared: Object.keys(shared).length ? shared : undefined };
     });
     return { ...d, looks2d };
   })).doc;

@@ -1,7 +1,7 @@
 // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
 import { LOOK2D_AGENTS, LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, composeLook2D, compactShared, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
 import { stillsCode } from '../stills-store.ts';
 import { recordOutcome } from '../training-log.ts';
@@ -54,7 +54,10 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *                                                 code several scenes draw with, kept once (src/storyboard/shared-code.ts):
  *                                                 make it or change it, and put scenes on it (join: their own copy, the
  *                                                 lines from … to, replaced by it). Every scene on it gets the change;
- *                                                 one it breaks refuses it. Answers {doc, scenes} (the scenes changed)
+ *                                                 one it breaks refuses it. Answers {doc, scenes} (the scenes changed).
+ *                                                 A scene it only syncs keeps no earlier drawing: the shared code keeps
+ *                                                 its own. {look, id, compact: true} drops the earlier drawings of its
+ *                                                 scenes that differ only in its copy: {doc, dropped}
  *   GET   /api/storyboards/<name>/look2d/helpers/<look>  the names a look's style defines (P, LOOK and its helpers);
  *                                                 …/helpers/<look>/<helper> one of them as code, to copy a find from for …/style
  *   GET   /api/storyboards/<name>/look2d/traces   the agent runs drawn for it, newest first: mode, model, scenes, time, cost
@@ -145,6 +148,7 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       const { id, edits, code, about, join, change } = body as { id?: unknown; edits?: unknown; code?: unknown; about?: unknown; join?: unknown; change?: unknown };
       const list = Array.isArray(edits) && edits.length && edits.every(e => e && typeof e.find === 'string' && e.find && typeof e.replace === 'string') ? edits as { find: string; replace: string }[] : undefined;
       if (typeof id !== 'string') return reply(res, 400, { error: 'Say which shared code (id).' });
+      if ((body as { compact?: unknown }).compact === true) return reply(res, 200, await compactShared(name, body.look!, id));
       if (!list === (typeof code !== 'string' || !code.trim()) && !(join && !edits && code === undefined)) return reply(res, 400, { error: 'Send edits ([{find, replace}], each find copied exactly) or the whole code, one of them, or only join.' });
       if (typeof change !== 'string' || !change.trim()) return reply(res, 400, { error: 'Say what the change does (change).' });
       if (about !== undefined && (typeof about !== 'string' || about.length > 200)) return reply(res, 400, { error: 'about is what it draws, in a line (at most 200 characters).' });
