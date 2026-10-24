@@ -80,3 +80,28 @@ test('a hand edit says whether the cut is connected, and marks the comments it c
   await assert.rejects(looks.editLook2DSceneCode(BOARD, look.id, scene, undefined, code, { notes: [n + 99] }), (e: Error & { status?: number }) => e.status === 400);
   await assert.rejects(looks.editLook2DSceneCode(BOARD, look.id, doc.scenes[0].id, undefined, code, { cut: true }), (e: Error & { status?: number }) => e.status === 400);
 });
+
+test('a hand edit keeps the drawing\'s clock: the code it replaces was mapped onto the voice, and so is the new code', async () => {
+  const { codeKey } = await import('../src/storyboard/voice-timing.ts');
+  const { durationOf } = await import('../src/storyboard/types.ts');
+  const doc = await store.readStoryboard(BOARD), look = canvasLook(doc), scene = Object.keys(look.scenes)[0], was = look.scenes[scene].code;
+  const d = durationOf(doc.scenes.find(s => s.id === scene)!);
+  const clock = { code: codeKey(was), duration: d + 4, points: [[0, 0], [d + 4, d]] as [number, number][] };
+  await store.updateStoryboard(BOARD, x => ({ ...x!, scenes: x!.scenes.map(s => (s.id === scene ? { ...s, visualClocks: [clock] } : s)) }));
+  const { doc: after } = await looks.editLook2DSceneCode(BOARD, look.id, scene, undefined, `// timed\n${was}`);
+  const clocks = after.scenes.find(s => s.id === scene)!.visualClocks!;
+  assert.deepEqual(clocks.find(c => c.code === codeKey(`// timed\n${was}`)), { ...clock, code: codeKey(`// timed\n${was}`) });
+  assert.ok(clocks.some(c => c.code === clock.code));
+});
+
+test('a hand edit after the scene was retimed drops a clock that stops short of it: the new code is timed to the scene as it is', async () => {
+  const { codeKey } = await import('../src/storyboard/voice-timing.ts');
+  const { durationOf } = await import('../src/storyboard/types.ts');
+  const doc = await store.readStoryboard(BOARD), look = canvasLook(doc);
+  const scene = doc.scenes.filter(s => look.scenes[s.id]).at(-1)!.id, was = look.scenes[scene].code;
+  const short = durationOf(doc.scenes.find(s => s.id === scene)!) - 3;
+  const clock = { code: codeKey(was), duration: short, points: [[0, 0], [short, short]] as [number, number][] };
+  await store.updateStoryboard(BOARD, x => ({ ...x!, scenes: x!.scenes.map(s => (s.id === scene ? { ...s, visualClocks: [clock] } : s)) }));
+  const { doc: after } = await looks.editLook2DSceneCode(BOARD, look.id, scene, undefined, `// retimed\n${was}`);
+  assert.ok(!after.scenes.find(s => s.id === scene)!.visualClocks!.some(c => c.code === codeKey(`// retimed\n${was}`)));
+});

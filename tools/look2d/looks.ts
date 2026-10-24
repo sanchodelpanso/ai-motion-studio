@@ -5,6 +5,7 @@ import { keepObjects } from '../../src/storyboard/canvas-objects.ts';
 import { contentHash, contentParts } from '../../src/storyboard/mock-plan.ts';
 import { compositionErrors, composeLook, type Composition } from '../../src/storyboard/look-compose.ts';
 import { beatsOf, durationOf, earlierDrawings, type Look2D, type Look2DScene, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { codeKey } from '../../src/storyboard/voice-timing.ts';
 import { checkAnimaticCode, probeTimes } from '../animatic-check.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { webglBusy } from '../webgl-job.ts';
@@ -316,7 +317,14 @@ export async function editLook2DSceneCode(board: string, id: string, scene: stri
       const { declined: __, ...open } = n;
       return { ...open, done: { at: Date.now(), reply } };
     }) } } : {};
-    return { ...d, looks2d, ...notes };
+    // A hand edit keeps the drawing's timing: the clock mapping the code it replaces onto the voice follows the new code.
+    // Not a clock that stops short of the scene's length now: the scene was retimed after it, and code written since is
+    // timed to the scene as it is, so that clock would hold everything past its end on one frame.
+    const s = d.scenes[index], clock = was && s.visualClocks?.find(c => c.code === codeKey(was.code));
+    const current = clock && Math.abs((clock.points.at(-1)?.[1] ?? 0) - durationOf(s)) < 0.05;
+    const scenes = current && !s.visualClocks!.some(c => c.code === codeKey(code))
+      ? d.scenes.map((x, i) => (i === index ? { ...x, visualClocks: [...x.visualClocks!, { ...clock, code: codeKey(code) }] } : x)) : d.scenes;
+    return { ...d, scenes, looks2d, ...notes };
   })).doc;
   return { doc, warnings: checked.warnings };
 }
