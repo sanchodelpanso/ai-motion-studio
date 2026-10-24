@@ -6,6 +6,7 @@
 import { assetSection } from './assets.ts';
 import { objectsSection } from './canvas-objects.ts';
 import type { Direction } from './direction.ts';
+import { topFunctions } from './look-helpers.ts';
 import { beatsOf, durationOf, narrationLine, pad2, themeOf, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** The transitions a scene can open on, as the kit draws them (__frame). */
@@ -871,6 +872,23 @@ Closes on: ${shot.closes}${shot.carries?.length ? `\nCarries over from the scene
 Stage the scene as directed: its view, composition and camera, each beat at its time with the eye on its target, opening and closing as described. Every label, number and sign has clear space of its own. Where the plan has no beat, nothing moves.
 Reply with one \`\`\`js block, nothing else, that defines function draw(c, s, d) and any helpers only this scene needs.`,
   ].filter(Boolean).join('\n\n');
+}
+
+/** The most of a style's head a drawer with tools is shown: its helpers it reads one by one. */
+const HEAD_CHARS = 12_000;
+/** The style above its first helper: its recipe, P, LOOK and the values every scene uses. */
+export function styleHead(style: string): string {
+  const first = topFunctions(style)[0]?.start ?? style.length, head = style.slice(0, first).trim();
+  return head.length > HEAD_CHARS ? `${head.slice(0, HEAD_CHARS)}\n// …(the head goes on for ${head.length - HEAD_CHARS} more characters)` : head;
+}
+
+/** A scene's request as a drawer with tools reads it: without the style itself (it reads the helpers it calls) or the reply's form. */
+export function sceneBrief(prompt: string, style: string): string {
+  const parts = prompt.split(/\n\n(?=## )/).filter(p => !/^## The video's style\b/.test(p))
+    .map(p => p.startsWith('## Write it') ? p.replace(/\n?Reply with one ```js block[^\n]*/g, '').trim() : p).filter(p => p !== '## Write it');
+  const card = styleCard(style);
+  if (card && !parts.some(p => p.startsWith('## The style\'s helpers'))) parts.push(`## The style's helpers (call these; do not redraw what they draw)\n${card}`);
+  return parts.join('\n\n');
 }
 
 /** One scene's request: its storyboard entry, its neighbours, and the style it is drawn in. */

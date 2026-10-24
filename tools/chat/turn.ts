@@ -14,7 +14,7 @@ import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'copy_assets', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'edit_drawing', 'copy_assets', 'routes', 'api'];
 /** The most one answer may spend, in US dollars (Claude). */
 const TURN_BUDGET = 5;
 
@@ -27,10 +27,11 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
   const scene = (b: unknown, s: unknown) => `@board:${str(b)}${s ? `/${str(s)}` : ''}`;
   switch (name) {
     case 'find': return `find "${str(a.query)}"`;
-    case 'read': return `read ${str(a.ref)}${a.code ? ' with its code' : ''}`;
+    case 'read': return `read ${str(a.ref)}${a.find ? ` where its code has "${str(a.find)}"` : Array.isArray(a.lines) ? ` lines ${(a.lines as unknown[]).join('–')} of its code` : a.code ? ' with its code' : ''}`;
     case 'look_at': return `look at ${scene(a.board, a.scene)}`;
     case 'stills': return `look at the stills of ${Array.isArray(a.scenes) && a.scenes.length ? (a.scenes as unknown[]).map(x => scene(a.board, x)).join(', ') : scene(a.board, '')}`;
-    case 'canvas_guide': return 'read the canvas guide';
+    case 'canvas_guide': return a.scene ? `read how to draw ${scene(a.board, a.scene)}` : 'read the canvas guide';
+    case 'edit_drawing': return `${a.code ? 'draw' : 'change the drawing of'} ${scene(a.board, a.scene)} by hand${a.cut ? ', opening on the scene before' : ''}`;
     case 'attachment': return a.asset ? `save picture ${str(a.id)} as asset "${str((a.asset as { name?: unknown }).name)}"` : str(a.id).startsWith('file-') ? `read file ${str(a.id)}${a.from ? ` from ${String(a.from)}` : ''}` : `look at picture ${str(a.id)}`;
     case 'sketch': return `sketch "${str(a.title)}"`;
     case 'set_stills': return `${a.clear ? 'clear the stills of' : 'set the stills of'} ${scene(a.board, a.scene)}${a.asset ? ` to asset ${str(a.asset)}` : a.code ? ' from sketch code' : ''}`;

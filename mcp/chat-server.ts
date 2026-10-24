@@ -9,7 +9,7 @@ import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
-import { ANIMATIC_SYSTEM, animaticSource, promptStyle, styleCard } from '../src/storyboard/animatic.ts';
+import { ANIMATIC_SYSTEM, DRIVE_HELPERS, animaticSource, promptStyle, sceneBrief, scenePrompt, styleCard, styleHead } from '../src/storyboard/animatic.ts';
 import { readyAssets } from '../src/storyboard/assets.ts';
 import { contentHash } from '../src/storyboard/mock-plan.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
@@ -21,6 +21,7 @@ import { boardRef, findChatRefs } from '../src/chat/refs.ts';
 import { alwaysAsks, type ChatApproval, type ChatChange, type ChatEffect, type ChatUndo } from '../src/chat/types.ts';
 import type { Look2DPaused, Look2DStatus } from '../src/storyboard/api.ts';
 import { board, describeRef, search, sketchCode } from '../tools/chat/index.ts';
+import { READ_BUDGET, codePart, codeWindow } from '../tools/chat/code-read.ts';
 import { attachedFile, clipSheet, readAttached } from '../tools/chat/files.ts';
 import { addEffect, chatDir, filesDir, imagesDir, newId, readChat } from '../tools/chat/store.ts';
 import { requestTypes, routeDocs, routePatterns, typeDefs } from '../tools/chat/routes.ts';
@@ -38,19 +39,8 @@ const text = (t: string): Content => ({ type: 'text', text: t });
 const done = (...content: Content[]) => ({ content });
 const fail = (t: string) => ({ content: [text(t)], isError: true });
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}\n…(cut at ${n} of ${s.length} characters)` : s);
-/**
- * The most one read with code hands out: the CLI refuses a tool's answer much over 50k characters, so a read's plan,
- * style card and code together stay under it, and a long scene's code comes over several reads.
- */
-const READ_BUDGET = 44_000;
 /** What is left of a read's budget for code once its other parts are in. */
 const room = (parts: string[]) => Math.max(4_000, READ_BUDGET - parts.join('\n\n').length);
-/** Code from character from, a window of at most n characters: a long scene reads whole over several reads. */
-const codeWindow = (s: string, from = 0, n = READ_BUDGET) => {
-  if (from >= s.length) return `(It is ${s.length} characters long: nothing from ${from}.)`;
-  const next = Math.min(s.length, from + n), paged = from > 0 || next < s.length;
-  return `${paged ? `Characters ${from}–${next} of ${s.length}:\n` : ''}\`\`\`js\n${s.slice(from, next)}\n\`\`\`${next < s.length ? `\n…(read on with from: ${next})` : ''}`;
-};
 
 /** What the chat's tools did, for the turn and the page: written as it happens. */
 const effect = (e: ChatEffect) => (CHAT && TURN ? addEffect(SCOPE, CHAT, TURN, e) : Promise.resolve());
@@ -158,6 +148,64 @@ const VALUES: Record<string, readonly (string | { id: string; note: string })[]>
   ShotEngine: ENGINE_IDS, EngineId: ENGINE_IDS,
 };
 
+/** The most stills a scene's request shows, as a drawing run's does. */
+const SCENE_STILLS = 3;
+
+/**
+ * What the chat draws a scene by, as a drawing run is given it: the run's rules (all but how to write a style), the
+ * look's style, and the scene's request with its stills attached. Sketches and stills read the shorter guide, so they
+ * stay free to try ideas; this is where a scene is fitted to the look.
+ */
+async function sceneGuide(doc: StoryboardDoc, scene: string, lookId?: string, from = 0) {
+  const index = doc.scenes.findIndex(s => s.id === scene);
+  if (index < 0) return fail(`"${doc.title}" has no scene "${scene}".`);
+  const look = lookId ? doc.looks2d?.find(l => l.id === lookId || l.name.toLowerCase() === lookId.toLowerCase()) : sceneLookOf(doc, scene);
+  if (!look || look.graph || !look.style.trim()) return fail(`Say which 2D canvas look to draw it in: ${(doc.looks2d ?? []).filter(l => !l.graph && l.style.trim()).map(l => `${l.id} (${l.name})`).join(', ') || 'the storyboard has none drawn yet'}.`);
+  const staging = look.staging ?? 'keep', shots = staging === 'free' ? look.direction?.scenes : undefined, directed = !!shots?.[scene];
+  const plan = !directed && staging === 'keep' && doc.animatic?.compiled ? doc.mockPlan?.scenes[scene]?.plan : undefined;
+  // A drawing run draws a scene close to the chat's stills of it, and to any stills when the look is drawn from them.
+  const st = doc.stills?.scenes[scene], frames = st && (st.writer === 'chat' || (staging === 'keep' && look.fromStills)) ? st.frames.slice(0, SCENE_STILLS) : [];
+  const url = (file: string) => `/api/storyboards/${encodeURIComponent(doc.id)}/stills/file/${encodeURIComponent(file)}`;
+  const pictures = frames.length && !from ? await shrinkPictures(frames.map(f => url(f.file))) : [];
+  const shown = from ? frames : frames.filter((_, i) => pictures[i]);
+  const request = scenePrompt({
+    doc: { ...doc, look: { notes: look.notes, refs: look.refs, ...(look.spec && { spec: look.spec }) } }, index, style: look.style, styled: true, sharedStyle: true,
+    ...(directed && { shots }), ...(plan && { plan: JSON.stringify(plan), stage: staging }),
+    ...(shown.length && { frames: shown.map(f => f.t), stills: shown.map(f => f.prompt.trim()) }),
+  });
+  const style = ANIMATIC_SYSTEM.indexOf('THE STYLE'), moves = ANIMATIC_SYSTEM.indexOf('HOW A SCENE MOVES');
+  const whole = [
+    `HOW A DRAWING RUN DRAWS (draw ${boardRef(doc.id, scene)} by these)\n${ANIMATIC_SYSTEM.slice(0, style).trim()}\n\n${ANIMATIC_SYSTEM.slice(moves).trim()}`,
+    `THE LOOK: ${look.name} (look id ${look.id}). Its style is defined before your code: call its helpers (listed with the request below; api GET ${boardPath(doc.id)}/look2d/helpers/${look.id}/<name> gives one as code, to know its options) and use P's colours. ${DRIVE_HELPERS} Its head:\n\`\`\`js\n${styleHead(look.style)}\n\`\`\``,
+    `THE SCENE'S REQUEST\n${sceneBrief(request, look.style)}`,
+    `Write the whole scene, function draw(c, s, d) and the helpers only it needs, and send it with edit_drawing (code). Then look_at it at its beats and fix what does not read with edits.`,
+  ].join('\n\n');
+  // Over what one answer may hold, it comes in windows; the stills come with the first.
+  const next = Math.min(whole.length, from + READ_BUDGET), more = next < whole.length;
+  const window = `${from || more ? `(Characters ${from}–${next} of ${whole.length}.)\n` : ''}${whole.slice(from, next)}${more ? `\n…(read on: canvas_guide with scene and from: ${next})` : ''}`;
+  return done(text(window), ...(from ? [] : pictures.flatMap(p => (p ? [{ type: 'image' as const, data: p, mimeType: 'image/jpeg' }] : []))));
+}
+
+/** A scene's drawing as edit_drawing sends it (POST …/look2d/code). */
+type HandDrawing = { look?: string; scene?: string; edits?: { find: string; replace: string }[]; code?: string; cut?: boolean; notes?: (number | string)[]; change?: string };
+
+/**
+ * Draw a scene, or change its drawing, by hand: at once, as a change the creator can take back (the drawing before it
+ * is kept). The look is the one the scene plays in unless one is named.
+ */
+async function drawByHand(b: string, req: HandDrawing) {
+  try {
+    const doc = await api<StoryboardDoc>('GET', boardPath(b)), lookId = req.look ?? (req.scene ? sceneLookOf(doc, req.scene)?.id : undefined);
+    if (!lookId) return fail(`Say which look to draw ${req.scene ? boardRef(b, req.scene) : 'the scene'} in: ${(doc.looks2d ?? []).map(l => `${l.id} (${l.name})`).join(', ') || 'the storyboard has no 2D look yet'}.`);
+    const had = !!doc.looks2d?.find(l => l.id === lookId)?.scenes[req.scene ?? ''];
+    const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', `${boardPath(b)}/look2d/code`, { ...req, look: lookId });
+    const look = r.doc.looks2d?.find(l => l.id === lookId), drawn = look?.scenes[req.scene ?? ''];
+    if (!look || !drawn) return fail('The scene\'s drawing was not changed.');
+    await change(b, `${boardRef(b, req.scene!)} ${had ? 'changed' : 'drawn'} by hand in ${look.name}${req.change ? `: ${clip(req.change, 200)}` : ''}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had, hand: true });
+    return done(text(`Done at once: ${boardRef(b, req.scene!)} is ${had ? 'changed' : 'drawn'} in ${look.name}${had ? '; the drawing before it is kept, to put back' : ''}.${r.warnings.length ? ` Warnings a run would be sent back on: ${clip(r.warnings.join(' · '), 1500)}` : ''} Now look_at it.`));
+  } catch (e) { return fail((e as Error).message); }
+}
+
 const boardArg = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,47}$/).describe('A storyboard id, as in @board:<id>.');
 const sceneArg = z.string().min(1).max(80).describe('A scene id of that storyboard.');
 
@@ -176,18 +224,22 @@ function createServer() {
 
   server.registerTool('read', {
     title: 'Read by reference',
-    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes a window at a time: read again with from, the character the answer says the next window starts at, for the code alone.`,
-    inputSchema: z.object({ ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional() }),
+    description: `Read anything by its @reference: @board:<id> (its chapters and scenes with times, looks, assets), @board:<id>/<scene> (the whole plan of a scene: narration with part ids, beats, type, sound, camera, what it must keep, where it is drawn, open comments), @board:<id>/assets, @board:<id>/asset:<asset> or @asset:<asset> (one asset, with its picture to look at; code: true adds the code of a sketch the chat drew), @board:<id>/t:2:14-2:40 or @t:… (what plays in that stretch), @board:<id>/note:12 (a comment on the timeline: what it asks, its scene and moment, how it stands, with its picture when it has one), @<look>, @<look>/vN, @<look>/vN/<example> (a library look, a version, a showcase example with its code), @machine:<id>, @perspective:<id> (a way of seeing: how it is drawn in canvas code, and the examples in the look library drawn that way). code: true adds a scene\'s drawing code in the look it plays in, and that look\'s helpers; long code comes as an outline of what it holds (its functions, by line). Read the part you change with code: true and find (words or text in it; several as "a | b"), which answers the lines that have it with the lines around them, or lines: [first, last]. Those come numbered in a gutter that is not part of the code: copy an edit\'s find without it. from reads the code a window of characters at a time, only when you need all of it.`,
+    inputSchema: z.object({
+      ref: z.string().min(2).max(200), code: z.boolean().optional(), from: z.number().int().min(0).optional(),
+      find: z.string().min(2).max(300).optional(), lines: z.tuple([z.number().int().min(1), z.number().int().min(1)]).optional(),
+    }),
     annotations: { readOnlyHint: true },
-  }, async ({ ref, code, from }) => {
+  }, async ({ ref, code, from, find, lines }) => {
+    const part = { ...(find && { find }), ...(lines && { lines: lines as [number, number] }), ...(from && { from }) };
     const refs = findChatRefs(ref.startsWith('@') ? ref : `@${ref}`);
     if (!refs.length) return fail(`"${ref}" is not a reference. Write @board:<id>, @board:<id>/<scene>, @board:<id>/assets, @board:<id>/asset:<asset>, @asset:<asset>, @t:<from>-<to>, @board:<id>/note:<n>, @<look>[/vN[/example]], @machine:<id> or @perspective:<id>.`);
     try {
       const r = refs[0];
-      // A later window of a scene's code: the code alone, the plan and the look's card came with the first.
-      if (code && from && r.kind === 'scene') {
+      // A part of a scene's code: the code alone, the plan and the look's card came with the first read.
+      if (code && (from || find || lines) && r.kind === 'scene') {
         const doc = await board(r.board), look = sceneLookOf(doc, r.scene), drawn = look?.scenes[r.scene]?.code ?? doc.animatic?.scenes[r.scene];
-        return drawn ? done(text(`The code of ${boardRef(r.board, r.scene)}, read on:\n${codeWindow(drawn, from)}`)) : fail(`${boardRef(r.board, r.scene)} is not drawn yet.`);
+        return drawn ? done(text(`The code of ${boardRef(r.board, r.scene)}${look ? ` in ${look.name} (look id ${look.id})` : ''}:\n${codePart(drawn, part)}`)) : fail(`${boardRef(r.board, r.scene)} is not drawn yet.`);
       }
       const parts = [await describeRef(r, HERE)];
       if (r.kind === 'board') { const runs = await runsText(r.board); if (runs) parts.push(runs); }
@@ -199,14 +251,14 @@ function createServer() {
           const style = look?.style ?? doc.animatic?.style ?? '';
           // The look's id, not only its name: tries are often named alike, and an edit sent to the wrong one changes another look.
           parts.push(`Drawn in ${look ? `${look.name} (look id ${look.id}: send this id to change this drawing)` : 'the mock'}. ${styleCard(style)}`);
-          parts.push(codeWindow(drawn, 0, room(parts)));
+          parts.push(codePart(drawn, {}, room(parts)));
         }
       }
       // An asset: its picture to look at, and the code of a sketch the chat drew.
       if (r.kind === 'asset') {
         const b = r.board ?? HERE, doc = b ? await board(b) : null, a = doc?.assets?.find(x => x.id === r.asset);
         if (b && a?.file) {
-          if (code) { const c = await sketchCode(b, a.id); parts.push(c ? `The code it was drawn from:\n${codeWindow(c, from, from ? READ_BUDGET : room(parts))}` : 'It was not drawn by the chat: there is no code for it.'); }
+          if (code) { const c = await sketchCode(b, a.id); parts.push(c ? `The code it was drawn from:\n${codePart(c, part, room(parts))}` : 'It was not drawn by the chat: there is no code for it.'); }
           const [picture] = await shrinkPictures([`/${a.file.src}`], a.file.clip ? 1600 : 768);
           return done(text(parts.join('\n\n')), ...(picture ? [{ type: 'image' as const, data: picture, mimeType: 'image/jpeg' }] : []));
         }
@@ -350,7 +402,7 @@ function createServer() {
 
   server.registerTool('set_stills', {
     title: 'Put pictures in a scene\'s Images view',
-    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; clear: true, no stills for the scene. A drawing of the scene, by hand (…/look2d/code) or by a run, is drawn close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
+    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; clear: true, no stills for the scene. A drawing of the scene, by hand (edit_drawing) or by a run, is drawn close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(), look: z.string().max(80).optional(),
       times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().max(400).optional().describe('What the pictures show, kept as their brief.'),
@@ -403,12 +455,18 @@ function createServer() {
 
   server.registerTool('canvas_guide', {
     title: 'How to draw a sketch',
-    description: 'Read before the first sketch: the canvas, the motion kit\'s helpers, and the style of the look the sketch will be drawn in (its palette, LOOK and helpers).',
-    inputSchema: z.object({ board: boardArg, look: z.string().max(80).optional().describe('A 2D look of the board (its id), or a library look (@look or @look/vN). Left out: the video\'s look, else the newest look tried on it.') }),
+    description: 'Read before the first sketch: the canvas, the motion kit\'s helpers, and the style of the look the sketch will be drawn in (its palette, LOOK and helpers). With scene, read it before drawing that scene with edit_drawing instead: it adds the rules a drawing run draws by and the scene\'s request as a run is given it (its beats, direction, stills, theme and the scenes around it), with its stills to look at.',
+    inputSchema: z.object({
+      board: boardArg, look: z.string().max(80).optional().describe('A 2D look of the board (its id), or a library look (@look or @look/vN). Left out: the video\'s look, else the newest look tried on it.'),
+      scene: sceneArg.optional().describe('Only to draw the scene itself (edit_drawing), not for a sketch or a still.'),
+      from: z.number().int().min(0).optional().describe('With scene: the character to read on from, as the answer says.'),
+    }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, look }) => {
+  }, async ({ board: b, look, scene, from }) => {
     try {
-      const doc = await board(b), st = await styleOf(doc, look), at = ANIMATIC_SYSTEM.indexOf('THE CANVAS'), to = ANIMATIC_SYSTEM.indexOf('HOW A SCENE MOVES');
+      const doc = await board(b);
+      if (scene) return await sceneGuide(doc, scene, look, from);
+      const st = await styleOf(doc, look), at = ANIMATIC_SYSTEM.indexOf('THE CANVAS'), to = ANIMATIC_SYSTEM.indexOf('HOW A SCENE MOVES');
       const assets = ready(doc);
       return done(text([
         ANIMATIC_SYSTEM.slice(at, to > at ? to : undefined).trim(),
@@ -515,7 +573,7 @@ function createServer() {
         await api<StoryboardDoc>('PATCH', boardPath(b), { notes: { change: { [edit]: { text: words, ...(picture && { image: picture }), ...(was.done && { done: null }) } } } });
         await change(b, `Comment ${was.n} on ${boardRef(b, scene)} changed: ${words.slice(0, 80)}`, { kind: 'note-edit', id: edit, was: { text: was.text, image: was.image ?? null, done: was.done ?? null } });
         const look = sceneLookOf(doc, scene);
-        return done(text(`Comment ${was.n} (id ${edit}) changed${picture ? `, with the picture ${picture}` : ''}${was.done ? '; it was done, and is open again' : ''}.${look?.scenes[scene] ? ` To have the drawing changed for it, change it by hand: POST ${boardPath(b)}/look2d/code {"look": "${look.id}", "scene": "${scene}", edits, "notes": [${was.n}], change}; the fix run (POST ${boardPath(b)}/look2d {"look": "${look.id}", "notes": ["${edit}"], with this chat's engine}) only when the creator wants a run.` : ''}`));
+        return done(text(`Comment ${was.n} (id ${edit}) changed${picture ? `, with the picture ${picture}` : ''}${was.done ? '; it was done, and is open again' : ''}.${look?.scenes[scene] ? ` To have the drawing changed for it, change it by hand: edit_drawing {"board": "${b}", "scene": "${scene}", edits, "notes": [${was.n}], change}; the fix run (POST ${boardPath(b)}/look2d {"look": "${look.id}", "notes": ["${edit}"], with this chat's engine}) only when the creator wants a run.` : ''}`));
       }
       // Inside the scene and clear of its cuts: a note across a cut would reconnect the scenes too.
       const d = durationOf(s), a = Math.min(Math.max(from ?? 0, 0.05), d - 0.2), z = Math.max(Math.min(to ?? d, d - 0.05), a + 0.1);
@@ -529,7 +587,7 @@ function createServer() {
       await change(b, `Comment ${n ?? ''} on ${boardRef(b, scene)}: ${words.slice(0, 80)}`, { kind: 'note', remove: id });
       const look = sceneLookOf(after, scene), drawn = !!look?.scenes[scene];
       return done(text(`Comment ${n ?? ''} (id ${id})${picture ? `, with the picture ${picture},` : ''} left on ${cut ? `the cut into ${boardRef(b, scene)}` : `${boardRef(b, scene)}, ${a.toFixed(1)}–${z.toFixed(1)} s into it`}.${drawn
-        ? ` To have the drawing changed for it, change it by hand: POST ${boardPath(b)}/look2d/code {"look": "${look!.id}", "scene": "${scene}", edits, "notes": [${n}], change${cut ? ', "cut": true' : ''}}${cut ? ', rewriting how the scene opens from the one before' : ', keeping what earlier comments changed'}. The fix run (POST ${boardPath(b)}/look2d {"look": "${look!.id}", "notes": ["${id}"], with this chat's engine}) only when the creator wants a run.`
+        ? ` To have the drawing changed for it, change it by hand: edit_drawing {"board": "${b}", "scene": "${scene}", edits, "notes": [${n}], change${cut ? ', "cut": true' : ''}}${cut ? ', rewriting how the scene opens from the one before' : ', keeping what earlier comments changed'}. The fix run (POST ${boardPath(b)}/look2d {"look": "${look!.id}", "notes": ["${id}"], with this chat's engine}) only when the creator wants a run.`
         : ' The scene is not drawn in a look yet.'}`));
     } catch (e) { return fail((e as Error).message); }
   });
@@ -561,6 +619,19 @@ function createServer() {
     if (values.length) shapes.push(values.join('\n'));
     return done(text(clip([out.map(d => `## ${d.file}\n${d.lines.join('\n')}`).join('\n\n') || `No route mentions "${filter}".`,
       shapes.length ? `## The requests they take\n\`\`\`ts\n${shapes.join('\n\n')}\n\`\`\`` : ''].filter(Boolean).join('\n\n'), 40_000)));
+  });
+
+  server.registerTool('edit_drawing', {
+    title: 'Draw a scene, or change its drawing, by hand',
+    description: 'Draw a scene in a 2D look, or change its drawing, with code you write: no run, nothing spent, done at once, and the creator can take it back (the drawing it replaces is kept). edits: [{find, replace}], each find copied exactly from the code as drawn (read it with code: true and find or lines) and found there once; or code: the whole draw(c, s, d), for a scene the look has not drawn yet (read canvas_guide with scene first) or when most of it changes. It must run on the look\'s style, and the answer gives the warnings a run would be sent back on: answer them too. cut: true when it now opens on the last frame of the scene before; whole code is otherwise not connected. notes: the comments it carries out (numbers), marked done with change (what it did, in a line).',
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, look: z.string().max(80).optional().describe('The look\'s id. Left out: the look the scene plays in.'),
+      edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).optional(), code: z.string().min(1).optional(),
+      cut: z.boolean().optional(), notes: z.array(z.union([z.number().int().min(1), z.string()])).optional(), change: z.string().max(400).optional(),
+    }),
+  }, async ({ board: b, ...req }) => {
+    if (!req.edits === !req.code) return fail('Send edits ([{find, replace}], each find copied exactly) or the whole code, one of them.');
+    return drawByHand(b, req);
   });
 
   server.registerTool('api', {
@@ -599,21 +670,12 @@ function createServer() {
         if (!look || !drawn) return fail('The sketch was not made the scene\'s drawing.');
         await change(b, `${boardRef(b, req.scene!)} drawn in ${look.name} from ${req.asset ? `the sketch ${req.asset}` : 'the code of its stills'}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had });
         const prev = doc.scenes[doc.scenes.findIndex(s => s.id === req.scene) - 1];
-        return done(text(`Done at once: ${boardRef(b, req.scene!)} is drawn in ${look.name} with the sketch's own code${had ? '; the drawing before it is kept, to put back' : ''}.${prev && look.scenes[prev.id] ? ` The cut into it from ${boardRef(b, prev.id)} is not connected yet: offer to connect it by hand (POST ${boardPath(b)}/look2d/code {"look": "${look.id}", "scene": "${req.scene}", edits to its opening, "cut": true}).` : ''}`));
+        return done(text(`Done at once: ${boardRef(b, req.scene!)} is drawn in ${look.name} with the sketch's own code${had ? '; the drawing before it is kept, to put back' : ''}.${prev && look.scenes[prev.id] ? ` The cut into it from ${boardRef(b, prev.id)} is not connected yet: offer to connect it by hand (edit_drawing {"board": "${b}", "scene": "${req.scene}", edits to its opening, "cut": true}).` : ''}`));
       } catch (e) { return fail((e as Error).message); }
     }
     // A scene drawn or changed by hand spends nothing, and the drawing before it is kept: it happens at once, to take back.
     const byHand = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d\/code$/.exec(bare);
-    if (byHand) {
-      try {
-        const b = decodeURIComponent(byHand[1]), req = (body ?? {}) as { look?: string; scene?: string; change?: string };
-        const had = !!(await api<StoryboardDoc>('GET', boardPath(b))).looks2d?.find(l => l.id === req.look)?.scenes[req.scene ?? ''];
-        const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', p, body ?? {}), look = r.doc.looks2d?.find(l => l.id === req.look), drawn = look?.scenes[req.scene ?? ''];
-        if (!look || !drawn) return fail('The scene\'s drawing was not changed.');
-        await change(b, `${boardRef(b, req.scene!)} ${had ? 'changed' : 'drawn'} by hand in ${look.name}${req.change ? `: ${clip(req.change, 200)}` : ''}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had, hand: true });
-        return done(text(`Done at once: ${boardRef(b, req.scene!)} is ${had ? 'changed' : 'drawn'} in ${look.name}${had ? '; the drawing before it is kept, to put back' : ''}.${r.warnings.length ? ` Warnings a run would be sent back on: ${clip(r.warnings.join(' · '), 1500)}` : ''} Now look_at it.`));
-      } catch (e) { return fail((e as Error).message); }
-    }
+    if (byHand) return drawByHand(decodeURIComponent(byHand[1]), (body ?? {}) as HandDrawing);
     if (!title) return fail('Give the request a title: what it will do, in the creator\'s words.');
     // A brief for the planner too long to run is sent back now, not after the creator has approved it.
     const extra = (body as { extra?: unknown } | undefined)?.extra;
@@ -631,7 +693,7 @@ function createServer() {
           return null;
         }));
         const found = sketched.filter((x): x is readonly [string, string] => !!x);
-        if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has your sketch ${a}`).join('; ')}. To make the scene what you sketched, use that code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>} for each (at once, nothing spent), then connect the cut into it by hand (…/look2d/code with "cut": true). A drawing run starts from the plan and only comes close to the sketch (unlike stills from set_stills, which it follows): send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
+        if (found.length) return fail(`${found.map(([id, a]) => `${boardRef(b, id)} has your sketch ${a}`).join('; ')}. To make the scene what you sketched, use that code as the drawing: POST ${boardPath(b)}/look2d/from-sketch {"look": "${req.look}", "scene": <scene>, "asset": <asset>} for each (at once, nothing spent), then connect the cut into it by hand (edit_drawing with "cut": true). A drawing run starts from the plan and only comes close to the sketch (unlike stills from set_stills, which it follows): send this again with fromPlan: true only if the creator wants the scene drawn anew rather than as sketched.`);
       } catch (e) { return fail((e as Error).message); }
     }
     // A run that ended with work left is carried on, not started over: a new run would drop its record.
@@ -643,7 +705,7 @@ function createServer() {
       try {
         const doc = await api<StoryboardDoc>('GET', boardPath(decodeURIComponent(draw[1]))), look = doc.looks2d?.find(l => l.id === req.look);
         const drawn = (req.scenes as unknown[]).filter((id): id is string => typeof id === 'string' && !!look?.scenes[id]);
-        if (look && drawn.length) return fail(`${drawn.map(id => boardRef(doc.id, id)).join(', ')} ${drawn.length === 1 ? 'is' : 'are'} drawn in ${look.name} already: drawing ${drawn.length === 1 ? 'it' : 'them'} again starts from the plan and loses every comment fixed on ${drawn.length === 1 ? 'it' : 'them'}. To change a drawn scene, change its drawing by hand (POST ${boardPath(doc.id)}/look2d/code {"look": "${look.id}", "scene", edits}), which keeps it as it is otherwise; a fix run ({"look": "${look.id}", "notes": [<comment id>]}) only when the creator wants a run. Only if the creator asked to redraw from scratch, send this again with fromScratch: true.`);
+        if (look && drawn.length) return fail(`${drawn.map(id => boardRef(doc.id, id)).join(', ')} ${drawn.length === 1 ? 'is' : 'are'} drawn in ${look.name} already: drawing ${drawn.length === 1 ? 'it' : 'them'} again starts from the plan and loses every comment fixed on ${drawn.length === 1 ? 'it' : 'them'}. To change a drawn scene, change its drawing by hand (edit_drawing {"board": "${doc.id}", "scene", edits}), which keeps it as it is otherwise; a fix run ({"look": "${look.id}", "notes": [<comment id>]}) only when the creator wants a run. Only if the creator asked to redraw from scratch, send this again with fromScratch: true.`);
       } catch (e) { return fail((e as Error).message); }
     }
     const approval: ChatApproval = { id: newId(), turn: TURN, at: Date.now(), title, ...(why && { why }), method, path: p, ...(body !== undefined && { body }), status: 'waiting' };

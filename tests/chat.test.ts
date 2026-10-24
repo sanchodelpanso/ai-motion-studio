@@ -520,3 +520,23 @@ test('chatApi schedule routes: schedule, read, reschedule, and unschedule', asyn
     keepAwake(false);
   }
 });
+
+test('a long scene\'s code reads as an outline, then only the part a change needs, by words or by lines', async () => {
+  const { codeOutline, codeFound, codeLines, codePart } = await import('../tools/chat/code-read.ts');
+  const body = (n: number) => Array.from({ length: n }, (_, i) => `  c.fillRect(${i}, 0, 1, 1);`).join('\n');
+  const code = ['const SPLIT_AT = 4;', '// Draws: the weights cube', 'function weightsCube(c, x, y, sc = 1, o = {}) {', body(40), '}', 'function draw(c, s, d) {', '  weightsCube(c, 800, 450, 1, { in: seg(s, 1, 2) });', body(40), '}'].join('\n');
+  const outline = codeOutline(code);
+  assert.match(outline, /lines 1–1: SPLIT_AT/);
+  assert.match(outline, /lines 2–44: function weightsCube\(c, x, y, sc = 1, o = \{\}\) — the weights cube/);
+  assert.match(outline, /lines 45–87: function draw\(c, s, d\)/);
+  const found = codeFound(code, 'weightsCube(c, 800 | SPLIT');
+  assert.match(found, /2 lines of \d+ have it/);
+  assert.match(found, /\s46│ {3}weightsCube\(c, 800, 450/);
+  assert.match(codeFound(code, 'nowhere'), /No line of the code has "nowhere"/);
+  assert.match(codeLines(code, [3, 4]), /Lines 3–4 of \d+:\n```\n {4}3│ function weightsCube/);
+  assert.equal(codePart('function draw() {}', {}), '```js\nfunction draw() {}\n```');
+  assert.match(codePart(code, {}, 200), /too long to read whole/);
+  assert.equal(labelOf('read', { ref: '@board:b/s', code: true, find: 'cube' }), 'read @board:b/s where its code has "cube"');
+  assert.equal(labelOf('edit_drawing', { board: 'b', scene: 's', edits: [{ find: 'a', replace: 'b' }], cut: true }), 'change the drawing of @board:b/s by hand, opening on the scene before');
+  assert.equal(labelOf('canvas_guide', { board: 'b', scene: 's' }), 'read how to draw @board:b/s');
+});

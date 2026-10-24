@@ -7,9 +7,8 @@
 import path from 'node:path';
 import type { AgentProgress } from '../../src/agents/agent-events.ts';
 import type { Look2DAgent, Look2DJob, Look2DLive, ShotEngine } from '../../src/storyboard/api.ts';
-import { ANIMATIC_SYSTEM, DRIVE_HELPERS, animaticSource, styleCard } from '../../src/storyboard/animatic.ts';
+import { ANIMATIC_SYSTEM, DRIVE_HELPERS, animaticSource, sceneBrief, styleHead } from '../../src/storyboard/animatic.ts';
 import { readyAssets } from '../../src/storyboard/assets.ts';
-import { topFunctions } from '../../src/storyboard/look-helpers.ts';
 import { beatsOf, durationOf, type Look2D, type StoryAsset, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { newTraceRun } from '../agent-trace.ts';
 import { agentRunner, tsServer, usageLine, type AgentUsage, type CliAgentOptions, type CliAgentResult, type McpServerSpec } from '../cli-agent.ts';
@@ -26,7 +25,6 @@ const CHAPTER_SCENES = 8;
 /** The most frames one call draws. */
 const MOST_FRAMES = 4;
 /** The style's head (P, LOOK and the rest above its first helper) is cut at this many characters. */
-const HEAD_CHARS = 12_000;
 /** What one helper() call hands back at most: the CLI refuses a tool result of about 70k characters or more. */
 const HELPER_CHARS = 50_000;
 
@@ -90,26 +88,12 @@ Frames cost: look at the moments that matter (each beat as it lands, the end) ra
 const sniff = (b64: string) => b64.startsWith('/9j/') ? 'image/jpeg' : b64.startsWith('UklGR') ? 'image/webp' : 'image/png';
 const answer = (text: string, error = false): AgentReply => ({ text, ...(error && { error: true }) });
 
-/** The style above its first helper: its recipe, P, LOOK and the values every scene uses. */
-function headOf(style: string): string {
-  const first = topFunctions(style)[0]?.start ?? style.length, head = style.slice(0, first).trim();
-  return head.length > HEAD_CHARS ? `${head.slice(0, HEAD_CHARS)}\n// …(the head goes on for ${head.length - HEAD_CHARS} more characters)` : head;
-}
 
 /** Every top-level definition of the style (function, const, let, class), from its line to the next one's. */
 /** The style's top-level definitions, each with its code up to the next one (the comment that heads the next included). */
 export function definitions(style: string) {
   const at = [...style.matchAll(/^(?:async\s+)?(?:function\*?|const|let|var|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m => ({ name: m[1], start: m.index! }));
   return at.map((d, k) => ({ ...d, code: style.slice(d.start, at[k + 1]?.start ?? style.length).trimEnd() }));
-}
-
-/** The scene's request as an agent reads it: without the style itself (helper() gives its code) or the reply's form. */
-function briefOf(prompt: string, style: string): string {
-  const parts = prompt.split(/\n\n(?=## )/).filter(p => !/^## The video's style\b/.test(p))
-    .map(p => p.startsWith('## Write it') ? p.replace(/\n?Reply with one ```js block[^\n]*/g, '').trim() : p).filter(p => p !== '## Write it');
-  const card = styleCard(style);
-  if (card && !parts.some(p => p.startsWith('## The style\'s helpers'))) parts.push(`## The style's helpers (call these; do not redraw what they draw)\n${card}`);
-  return parts.join('\n\n');
 }
 
 function chapters(doc: StoryboardDoc, scenes: string[]): string[][] {
@@ -137,7 +121,7 @@ function taskOf(run: AgentRun, scenes: string[]): string {
       : `Draw ${one ? 'this scene' : 'these scenes'} in the look.`,
     lines.join('\n'),
     one ? '' : 'One after another, in this order: brief, draft and look, save; then the next. Each opens from the one before it as that one ends, so start a scene only once the one before is saved.',
-    `## The style's head\nThe style is loaded before your code. This is its head: P (its palette), LOOK and the values every scene uses. Each brief lists its helpers, and helper() gives their code.\n\`\`\`js\n${headOf(style)}\n\`\`\`\n${DRIVE_HELPERS}`,
+    `## The style's head\nThe style is loaded before your code. This is its head: P (its palette), LOOK and the values every scene uses. Each brief lists its helpers, and helper() gives their code.\n\`\`\`js\n${styleHead(style)}\n\`\`\`\n${DRIVE_HELPERS}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -168,7 +152,7 @@ export async function agentTool(board: string, body: { run?: unknown; session?: 
         // A fix revises the drawing as it is; drawn anew, a scene starts over from its plan and is not shown its old drawing.
         const drawn = run.kind === 'fix' && run.drawnAs(id);
         return {
-          text: `${briefOf(prompt, run.style())}${around.length ? `\n\nThe scenes around it, by the ids render takes: ${around.join('; ')}.` : ''}${drawn ? `\n\n${run.scn(id)} is drawn in the look already: render it to see it as it is.` : ''}${images.length ? `\n\nThe ${images.length === 1 ? 'picture' : `${images.length} pictures`} the brief names ${images.length === 1 ? 'follows' : 'follow, in its order'}.` : ''}`,
+          text: `${sceneBrief(prompt, run.style())}${around.length ? `\n\nThe scenes around it, by the ids render takes: ${around.join('; ')}.` : ''}${drawn ? `\n\n${run.scn(id)} is drawn in the look already: render it to see it as it is.` : ''}${images.length ? `\n\nThe ${images.length === 1 ? 'picture' : `${images.length} pictures`} the brief names ${images.length === 1 ? 'follows' : 'follow, in its order'}.` : ''}`,
           images: images.map(data => ({ data, mime: sniff(data) })),
           ...(was && { renders: [renderOf(run, `${run.scn(before.id)} "${before.title}" as it ends, which this scene opens from`, was.style, was.code, index - 1, [durationOf(before)])] }),
         };
