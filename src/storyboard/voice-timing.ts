@@ -18,10 +18,17 @@ export interface MeasuredTiming {
 export interface VisualClock { code: string; duration: number; points: [number, number][]; fill?: 'stretch' }
 export const timingSignature = (scene: StoryScene) => JSON.stringify(scene.narration);
 export const milliseconds = (n: number) => Math.round(n * 1000) / 1000;
+/** Keys of drawings met lately: a drawing is long code, and the page asks for its key again on every render. */
+const keys = new Map<string, string>();
 export function codeKey(code: string) {
+  const known = keys.get(code);
+  if (known !== undefined) return known;
   let hash = 2166136261;
   for (let i = 0; i < code.length; i++) hash = Math.imul(hash ^ code.charCodeAt(i), 16777619);
-  return (hash >>> 0).toString(36);
+  const key = (hash >>> 0).toString(36);
+  if (keys.size > 500) keys.clear();
+  keys.set(code, key);
+  return key;
 }
 
 /** A monotone clock map, used both to move cues forward and sample existing artwork backward. */

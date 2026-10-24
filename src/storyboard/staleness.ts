@@ -9,7 +9,8 @@ import type { Cue, StoryboardDoc, StoryScene } from './types.ts';
 /** `hash` is the scene's contentHash when the picture was made; `code` the picture (a drawing's code, or a clock id). */
 export function changedSinceDrawn(scene: StoryScene, hash: string | undefined, code: string | undefined): boolean {
   if (hash !== undefined && hash === contentHash(scene)) return false;
-  const clock = hash !== undefined && code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
+  const key = hash !== undefined && code && scene.visualClocks?.length ? codeKey(code) : undefined;
+  const clock = key ? scene.visualClocks!.find(c => c.code === key) : undefined;
   if (!clock) return true;
   const back = clock.points.map(([a, b]) => [b, a] as [number, number]);
   const undo = (cues?: Cue[]) => cues?.map((c): Cue => [Math.round(mapTime(c[0], back) * 1000) / 1000, c[1], c[2]]);

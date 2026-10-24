@@ -267,7 +267,7 @@ export function ChapterBuild({ doc, chapter, run }: { doc: StoryboardDoc; chapte
   const name = doc.chapters.find(c => c.id === chapter)?.title ?? chapter;
   const mine = doc.scenes.filter(s => s.chapter === chapter && !hasOwnLook(doc, s.id)).map(s => s.id);
   if (!mine.length) return null;
-  const left = mine.filter(id => scenesLeft(doc).includes(id));
+  const remaining = new Set(scenesLeft(doc)), left = mine.filter(id => remaining.has(id));
   const ids = left.length ? left : mine;
   // It waits only for a run on these scenes, or on the whole look.
   const busy = blockedBy(doc, run.jobs, { look: look.id, whole: false, scenes: ids });
