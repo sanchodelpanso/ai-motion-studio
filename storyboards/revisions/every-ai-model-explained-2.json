@@ -67048,6 +67048,151 @@
           ]
         }
       ]
+    },
+    {
+      "n": 209,
+      "parent": 208,
+      "at": 1792867297206,
+      "author": "creator",
+      "note": "From the chat: Creator: no red zone in the city. Scene 35 ends with the city's own river and the green bank, so scene 36 starts from that frame.",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, high over the street: OpenAI's tower, Anthropic's towers, xAI's tower and Google's campus light in turn, and on each a heavy vault door swings shut around its weights .bin block, the same file as in the training scene",
+            "5.1s A river cuts through the city along the avenue between Nvidia's plaza and the red lot: every named lab, and Nvidia, on the far bank; the near bank empty but for the red lot",
+            "10.1s 2.5D split, left half: on the far bank a user's document travels out along a wire into a maker's vault",
+            "13.0s Right half: a copy of the weights .bin crosses the river to a user's own building on the near bank; scissors cut its internet cable, and the documents stay inside",
+            "18.1s The banks are labelled: the far bank 'Rented' in steel grey, the near bank 'Open-weight (owned)' in jade",
+            "19.8s 3D city: the camera glides across the river to the near bank",
+            "22.1s The red dashed lot from the first scene pulses brightly on the near bank; still no name"
+          ],
+          "after": [
+            "0.0s Opens on scene 35's last frame, the whole street with the river and green bank below. OpenAI, Anthropic, xAI and Google light in turn; on each a vault door swings shut around its weights .bin block",
+            "5.1s The river already in the city becomes the border: every named lab, and Nvidia, on the city bank; the green bank across the water has no labs",
+            "10.1s 2.5D split, left half: on the city bank a user's document travels out along a wire into a maker's vault",
+            "13.0s Right half: on the green bank the weights .bin sit in a user's own building; scissors cut its internet cable, and the documents stay inside",
+            "18.1s The banks are labelled: the city bank 'Rented' in steel grey, the green bank 'Open-weight (owned)' in jade",
+            "19.8s 3D city: the camera glides across the river to the green bank",
+            "22.1s An empty dashed grey lot on the green bank, the unnamed territory from the first scene, gets an ink focus ring; no name, no red"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "keep",
+          "before": [
+            "Both data flows stay in view together for comparison",
+            "Every named lab sits on the far bank behind a vault; the unnamed red lot is on the near bank",
+            "The weights are the same weights .bin object as in the training scene; on the rented side they never reach the user",
+            "The river stays in every later city view; Nvidia's plaza stays on the far bank",
+            "No amber line"
+          ],
+          "after": [
+            "Both data flows stay in view together for comparison",
+            "Every named lab sits on the city bank behind a vault; the unnamed lot is on the green bank",
+            "The weights are the same weights .bin object as in the training scene; on the rented side they never reach the user",
+            "The river stays in every later city view; Nvidia's plaza stays on the city bank",
+            "No red anywhere in the city: the unnamed lot is a grey dashed outline",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, high over the street: OpenAI's tower, Anthropic's towers, xAI's tower and Google's campus light in turn, and on each a heavy vault door swings shut around its weights .bin block, the same file as in the training scene",
+              {
+                "part": "pimxxdt",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.116,
+              "A river cuts through the city along the avenue between Nvidia's plaza and the red lot: every named lab, and Nvidia, on the far bank; the near bank empty but for the red lot",
+              {
+                "part": "ph288k3",
+                "attend": "border"
+              }
+            ],
+            [
+              10.073,
+              "2.5D split, left half: on the far bank a user's document travels out along a wire into a maker's vault",
+              {
+                "part": "p6ekqwq",
+                "attend": "rented-vault"
+              }
+            ],
+            [
+              12.978,
+              "Right half: a copy of the weights .bin crosses the river to a user's own building on the near bank; scissors cut its internet cable, and the documents stay inside",
+              {
+                "part": "p427e1y",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              18.103,
+              "The banks are labelled: the far bank 'Rented' in steel grey, the near bank 'Open-weight (owned)' in jade",
+              {
+                "part": "prrh95o",
+                "attend": "border"
+              }
+            ],
+            [
+              19.844,
+              "3D city: the camera glides across the river to the near bank",
+              {
+                "part": "pbrdlit",
+                "attend": "border"
+              }
+            ],
+            [
+              22.126,
+              "The red dashed lot from the first scene pulses brightly on the near bank; still no name",
+              {
+                "part": "p9fdkn9",
+                "attend": "deepseek"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 35's last frame, the whole street with the river and green bank below. OpenAI, Anthropic, xAI and Google light in turn; on each a vault door swings shut around its weights .bin block"
+            ],
+            [
+              5.1,
+              "The river already in the city becomes the border: every named lab, and Nvidia, on the city bank; the green bank across the water has no labs"
+            ],
+            [
+              10.1,
+              "2.5D split, left half: on the city bank a user's document travels out along a wire into a maker's vault"
+            ],
+            [
+              13,
+              "Right half: on the green bank the weights .bin sit in a user's own building; scissors cut its internet cable, and the documents stay inside"
+            ],
+            [
+              18.1,
+              "The banks are labelled: the city bank 'Rented' in steel grey, the green bank 'Open-weight (owned)' in jade"
+            ],
+            [
+              19.8,
+              "3D city: the camera glides across the river to the green bank"
+            ],
+            [
+              22.1,
+              "An empty dashed grey lot on the green bank, the unnamed territory from the first scene, gets an ink focus ring; no name, no red"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
