@@ -425,7 +425,7 @@ export async function undo(c: ChatChange): Promise<void> {
     if (remove.length) await changeAssets(c.board, { remove });
   } else if (c.undo.kind === 'drawing') {
     const { look, scene, code, had } = c.undo;
-    // Only while the scene is still drawn from the sketch: a later run's drawing is not taken back with it.
+    // Only while the scene is still drawn as the chat left it: a later run's drawing is not taken back with it.
     const doc = await readStoryboard(c.board);
     if (doc.looks2d?.find(l => l.id === look)?.scenes[scene]?.code !== code) return;
     if (had) await restoreLook2DScene(c.board, look, scene, 0);
@@ -433,7 +433,7 @@ export async function undo(c: ChatChange): Promise<void> {
       if (!d) throw new Error(`The storyboard "${c.board}" is gone.`);
       return { ...d, looks2d: (d.looks2d ?? []).map(l => { if (l.id !== look) return l; const { [scene]: _, ...scenes } = l.scenes; return { ...l, scenes }; }) };
     });
-    await recordOutcome({ kind: 'sketch', verdict: 'undone', board: c.board, code, scene, look });
+    if (!c.undo.hand) await recordOutcome({ kind: 'sketch', verdict: 'undone', board: c.board, code, scene, look });
   } else if (c.undo.kind === 'note') {
     const id = c.undo.remove;
     await updateStoryboard(c.board, d => {

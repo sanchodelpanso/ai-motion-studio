@@ -258,7 +258,7 @@ test('stills drawn from the chat\'s code keep it, to be the scene\'s drawing: re
   assert.equal(await stillsCode('dst-board', s0.id), code);
   assert.equal(await stillsCode('dst-board', s1.id), null);
   const described = await describeRef(findChatRefs(`@board:dst-board/${s0.id}`)[0]);
-  assert.match(described, /a drawing run of it draws it close to them/);
+  assert.match(described, /draw it close to them/);
   assert.match(described, /look2d\/from-sketch \{"look": <look>, "scene": "[^"]+", "stills": true\}/);
   const { version } = await saveStillsVersion('dst-board', 'Set C');
   const kept = version.stills.scenes[s0.id].code!;

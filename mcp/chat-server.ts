@@ -350,7 +350,7 @@ function createServer() {
 
   server.registerTool('set_stills', {
     title: 'Put pictures in a scene\'s Images view',
-    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; clear: true, no stills for the scene. A drawing run of the scene (POST …/look2d) draws it close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
+    description: 'Show your own pictures as a scene\'s stills (the Images view: the sketch as pictures, one per beat). Give one of: asset, a picture of the storyboard (a sketch you drew), held for the whole scene; code, draw(c, s, d) in a look\'s style (read canvas_guide first) timed to the scene\'s beats (read the scene for them), drawn at each beat\'s moment, or at times (seconds into the scene, at most 6), and kept with the stills; clear: true, no stills for the scene. A drawing of the scene, by hand (…/look2d/code) or by a run, is drawn close to its stills, and the 2D animatic shows them for the scene until it is drawn. Saved at once, and the creator can take it back.',
     inputSchema: z.object({
       board: boardArg, scene: sceneArg, asset: z.string().max(48).optional(), code: z.string().min(20).max(60_000).optional(), look: z.string().max(80).optional(),
       times: z.array(z.number().min(0).max(600)).min(1).max(6).optional(), clear: z.boolean().optional(), about: z.string().max(400).optional().describe('What the pictures show, kept as their brief.'),
@@ -600,6 +600,18 @@ function createServer() {
         await change(b, `${boardRef(b, req.scene!)} drawn in ${look.name} from ${req.asset ? `the sketch ${req.asset}` : 'the code of its stills'}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had });
         const prev = doc.scenes[doc.scenes.findIndex(s => s.id === req.scene) - 1];
         return done(text(`Done at once: ${boardRef(b, req.scene!)} is drawn in ${look.name} with the sketch's own code${had ? '; the drawing before it is kept, to put back' : ''}.${prev && look.scenes[prev.id] ? ` The cut into it from ${boardRef(b, prev.id)} is not connected yet: offer to connect it by hand (POST ${boardPath(b)}/look2d/code {"look": "${look.id}", "scene": "${req.scene}", edits to its opening, "cut": true}).` : ''}`));
+      } catch (e) { return fail((e as Error).message); }
+    }
+    // A scene drawn or changed by hand spends nothing, and the drawing before it is kept: it happens at once, to take back.
+    const byHand = method === 'POST' && /^\/api\/storyboards\/([^/]+)\/look2d\/code$/.exec(bare);
+    if (byHand) {
+      try {
+        const b = decodeURIComponent(byHand[1]), req = (body ?? {}) as { look?: string; scene?: string; change?: string };
+        const had = !!(await api<StoryboardDoc>('GET', boardPath(b))).looks2d?.find(l => l.id === req.look)?.scenes[req.scene ?? ''];
+        const r = await api<{ doc: StoryboardDoc; warnings: string[] }>('POST', p, body ?? {}), look = r.doc.looks2d?.find(l => l.id === req.look), drawn = look?.scenes[req.scene ?? ''];
+        if (!look || !drawn) return fail('The scene\'s drawing was not changed.');
+        await change(b, `${boardRef(b, req.scene!)} ${had ? 'changed' : 'drawn'} by hand in ${look.name}${req.change ? `: ${clip(req.change, 200)}` : ''}`, { kind: 'drawing', look: look.id, scene: req.scene!, code: drawn.code, had, hand: true });
+        return done(text(`Done at once: ${boardRef(b, req.scene!)} is ${had ? 'changed' : 'drawn'} in ${look.name}${had ? '; the drawing before it is kept, to put back' : ''}.${r.warnings.length ? ` Warnings a run would be sent back on: ${clip(r.warnings.join(' · '), 1500)}` : ''} Now look_at it.`));
       } catch (e) { return fail((e as Error).message); }
     }
     if (!title) return fail('Give the request a title: what it will do, in the creator\'s words.');
