@@ -215,56 +215,67 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCo
     }
   });
   const view = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
-  const [x, setX] = useState(0);
-  const [room, setRoom] = useState(0);
-  // Eased only when it moves to a scene; the wheel and a drag move it as the hand does.
-  const [glide, setGlide] = useState(false);
+  // The offset is written to the row itself, not kept in state: a wheel tick re-rendering every chip and its tooltip
+  // dropped frames. Only the fades at the ends are state, and they change only when the row reaches or leaves an end.
+  const x = useRef(0), room = useRef(0);
+  const [ends, setEnds] = useState({ left: false, right: false });
   const dragged = useRef(false);
-  const clampX = (v: number) => Math.min(0, Math.max(-room, v));
+  // Eased only when it moves to a scene; the wheel and a drag move it as the hand does.
+  const moveTo = (v: number, glide: boolean) => {
+    const t = track.current;
+    if (!t) return;
+    x.current = Math.min(0, Math.max(-room.current, v));
+    t.classList.toggle('glide', glide);
+    t.style.transform = `translateX(${x.current}px)`;
+    const left = x.current < 0, right = x.current > -room.current;
+    setEnds(e => (e.left === left && e.right === right ? e : { left, right }));
+  };
+  // The scene in hand, in the middle of the row.
+  const centre = () => {
+    const chip = track.current?.querySelectorAll<HTMLElement>('.chip')[index], t = track.current, v = view.current;
+    if (!chip || !t || !v) return;
+    const at = chip.getBoundingClientRect().left - t.getBoundingClientRect().left + chip.offsetWidth / 2;
+    moveTo(v.clientWidth / 2 - at, true);
+  };
+  const centreNow = useRef(centre);
+  centreNow.current = centre;
   useLayoutEffect(() => {
-    const measure = () => setRoom(Math.max(0, (track.current?.scrollWidth ?? 0) - (view.current?.clientWidth ?? 0)));
+    const measure = () => {
+      room.current = Math.max(0, (track.current?.scrollWidth ?? 0) - (view.current?.clientWidth ?? 0));
+      centreNow.current();
+    };
     measure();
     const ro = new ResizeObserver(measure);
     if (view.current) ro.observe(view.current);
     if (track.current) ro.observe(track.current);
     return () => ro.disconnect();
   }, []);
-  useEffect(() => setX(v => Math.min(0, Math.max(-room, v))), [room]);
-  // The scene in hand, in the middle of the row.
-  useLayoutEffect(() => {
-    const chip = track.current?.querySelectorAll<HTMLElement>('.chip')[index], t = track.current, v = view.current;
-    if (!chip || !t || !v) return;
-    const at = chip.getBoundingClientRect().left - t.getBoundingClientRect().left + chip.offsetWidth / 2;
-    setGlide(true);
-    setX(Math.min(0, Math.max(-room, v.clientWidth / 2 - at)));
-  }, [index, room]);
+  useLayoutEffect(centre, [index]);
   useEffect(() => {
     const v = view.current;
     if (!v) return;
     const wheel = (e: WheelEvent) => {
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (!d || !room) return;
+      if (!d || !room.current) return;
       e.preventDefault();
-      setGlide(false);
-      setX(x => Math.min(0, Math.max(-room, x - d)));
+      moveTo(x.current - d, false);
     };
     v.addEventListener('wheel', wheel, { passive: false });
     return () => v.removeEventListener('wheel', wheel);
-  }, [room]);
+  }, []);
   const reveal = (e: ReactFocusEvent) => {
     const v = view.current?.getBoundingClientRect(), r = (e.target as HTMLElement).getBoundingClientRect();
     if (!v || (r.left >= v.left && r.right <= v.right)) return;
-    setGlide(true);
-    setX(x => clampX(x + v.left + v.width / 2 - (r.left + r.width / 2)));
+    moveTo(x.current + v.left + v.width / 2 - (r.left + r.width / 2), true);
   };
   const grab = (e: ReactPointerEvent) => {
-    if (e.button !== 0 || !room) return;
-    const from = e.clientX, start = x;
+    if (e.button !== 0 || !room.current) return;
+    const from = e.clientX, start = x.current;
     dragged.current = false;
     const move = (m: PointerEvent) => {
       if (!dragged.current && Math.abs(m.clientX - from) < 4) return;
-      if (!dragged.current) { dragged.current = true; setGlide(false); }
-      setX(clampX(start + m.clientX - from));
+      dragged.current = true;
+      moveTo(start + m.clientX - from, false);
     };
     const up = () => {
       window.removeEventListener('pointermove', move);
@@ -276,9 +287,9 @@ export function SceneStrip({ doc, index, onSelect, statuses, marks, counts, onCo
     window.addEventListener('pointerup', up);
   };
   return <nav className="scene-strip" aria-label={tr('Scenes')}>
-    <div className={`scene-strip-view${x < 0 ? ' more-left' : ''}${x > -room ? ' more-right' : ''}`} ref={view}
+    <div className={`scene-strip-view${ends.left ? ' more-left' : ''}${ends.right ? ' more-right' : ''}`} ref={view}
       onPointerDown={grab} onClickCapture={e => { if (dragged.current) { e.stopPropagation(); e.preventDefault(); } }}>
-      <div className={`seq-shots scene-strip-chips${glide ? ' glide' : ''}`} ref={track} role="group" aria-label={tr('Scenes')} style={{ transform: `translateX(${x}px)` }} onFocus={reveal}>
+      <div className="seq-shots scene-strip-chips" ref={track} role="group" aria-label={tr('Scenes')} onFocus={reveal}>
         {groups.map(g => <div key={`${g.first}-${g.chapter?.id ?? ''}`} className="scene-chapter" role="group" aria-label={g.chapter ? `${tr('Chapter')} ${g.n}: ${g.chapter.title}` : undefined}>
           {g.chapter && <span className="scene-chapter-head">
             <span className="scene-chapter-name" title={g.chapter.title}><span className="n">{g.n}</span> {g.chapter.name}</span>

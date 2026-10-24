@@ -54,10 +54,10 @@ function BoardPage({ name }: { name: string }) {
           <span className="crumb-here" aria-current="page" title={doc?.title}>{doc?.title ?? name}</span>
         </nav>
         <div className="spacer" />
-        {doc && <CacheChip key={doc.id} doc={doc} />}
+        {doc && <CacheChip key={`cache-${doc.id}`} doc={doc} />}
         <SettingsMenu />
         <ActivityButton state={activity} doc={doc} />
-        {doc && <ShareButton key={doc.id} doc={doc} />}
+        {doc && <ShareButton key={`share-${doc.id}`} doc={doc} />}
       </TopBar>
       <ActivityNotes state={activity} doc={doc} />
       {error && <div className="wrap" style={{ paddingBlock: '16px 0' }}><p className="error" role="alert">{error}</p>{!doc && <p><a href="/storyboard.html">{tr('All storyboards')}</a></p>}</div>}
