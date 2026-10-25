@@ -67193,6 +67193,1698 @@
           ]
         }
       ]
+    },
+    {
+      "n": 210,
+      "parent": 209,
+      "at": 1792872353859,
+      "author": "creator",
+      "note": "From the chat: Match the new split-screen drawing: no on-screen text, no Nvidia or Meta in the split, sage weights in the vaults.",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 35's last frame, the whole street with the river and green bank below. OpenAI, Anthropic, xAI and Google light in turn; on each a vault door swings shut around its weights .bin block",
+            "5.1s The river already in the city becomes the border: every named lab, and Nvidia, on the city bank; the green bank across the water has no labs",
+            "10.1s 2.5D split, left half: on the city bank a user's document travels out along a wire into a maker's vault",
+            "13.0s Right half: on the green bank the weights .bin sit in a user's own building; scissors cut its internet cable, and the documents stay inside",
+            "18.1s The banks are labelled: the city bank 'Rented' in steel grey, the green bank 'Open-weight (owned)' in jade",
+            "19.8s 3D city: the camera glides across the river to the green bank",
+            "22.1s An empty dashed grey lot on the green bank, the unnamed territory from the first scene, gets an ink focus ring; no name, no red"
+          ],
+          "after": [
+            "0.0s Opens on scene 35's last frame, the whole street with the river and green bank below. Over OpenAI, Anthropic, xAI and Google a vault locks in turn around the sage weights block",
+            "5.1s A dashed border traces down the middle of the river",
+            "10.0s The camera rises to straight down as the city fades to see-through",
+            "11.5s The city fades to paper and the river's dashed border straightens into one horizontal line splitting the frame: steel-grey top half (rented, a small lock at its edge), jade bottom half (owned, a small download arrow)",
+            "11.6s The four labs' logos lift off the map and collapse into one locked provider card in the top half, the sage weights locked in its vault. Nvidia is not in it",
+            "12.6s Top: laptops around the card, no weights inside. Every request travels out along a dashed line to the card, an answer comes back, and a copy of each document stays in a growing stack beside the vault",
+            "13.0s Bottom: one sage weights block (no maker named yet) downloads copies onto laptops and a server",
+            "15.2s Their internet cables part; on each machine a document loops into it and back, its weights pulsing: the model runs locally",
+            "19.8s The top half dims, putting the owned side forward",
+            "20.4s An empty grey dashed lot appears on the bottom half",
+            "22.1s It gets an ink focus ring: the unnamed territory from the first scene, on the owned side; no name, no red"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "onScreen",
+          "before": [
+            "Closed-weight: GPT · Claude · Gemini · Grok",
+            "Rented",
+            "Open-weight (owned)"
+          ],
+          "after": []
+        },
+        {
+          "scene": "border",
+          "field": "keep",
+          "before": [
+            "Both data flows stay in view together for comparison",
+            "Every named lab sits on the city bank behind a vault; the unnamed lot is on the green bank",
+            "The weights are the same weights .bin object as in the training scene; on the rented side they never reach the user",
+            "The river stays in every later city view; Nvidia's plaza stays on the city bank",
+            "No red anywhere in the city: the unnamed lot is a grey dashed outline",
+            "No amber line"
+          ],
+          "after": [
+            "Both sides stay in view together for comparison, split by the river's border turned into one horizontal dashed line",
+            "No words on screen: logos, machines, weights and documents carry it",
+            "The weights are always the sage weights block; on the rented side they stay locked in the provider's vault",
+            "No Nvidia and no Meta in the split",
+            "No red anywhere: the unnamed lot is a grey dashed outline",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 35's last frame, the whole street with the river and green bank below. OpenAI, Anthropic, xAI and Google light in turn; on each a vault door swings shut around its weights .bin block"
+            ],
+            [
+              5.1,
+              "The river already in the city becomes the border: every named lab, and Nvidia, on the city bank; the green bank across the water has no labs"
+            ],
+            [
+              10.1,
+              "2.5D split, left half: on the city bank a user's document travels out along a wire into a maker's vault"
+            ],
+            [
+              13,
+              "Right half: on the green bank the weights .bin sit in a user's own building; scissors cut its internet cable, and the documents stay inside"
+            ],
+            [
+              18.1,
+              "The banks are labelled: the city bank 'Rented' in steel grey, the green bank 'Open-weight (owned)' in jade"
+            ],
+            [
+              19.8,
+              "3D city: the camera glides across the river to the green bank"
+            ],
+            [
+              22.1,
+              "An empty dashed grey lot on the green bank, the unnamed territory from the first scene, gets an ink focus ring; no name, no red"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 35's last frame, the whole street with the river and green bank below. Over OpenAI, Anthropic, xAI and Google a vault locks in turn around the sage weights block"
+            ],
+            [
+              5.1,
+              "A dashed border traces down the middle of the river"
+            ],
+            [
+              10,
+              "The camera rises to straight down as the city fades to see-through"
+            ],
+            [
+              11.5,
+              "The city fades to paper and the river's dashed border straightens into one horizontal line splitting the frame: steel-grey top half (rented, a small lock at its edge), jade bottom half (owned, a small download arrow)"
+            ],
+            [
+              11.6,
+              "The four labs' logos lift off the map and collapse into one locked provider card in the top half, the sage weights locked in its vault. Nvidia is not in it"
+            ],
+            [
+              12.6,
+              "Top: laptops around the card, no weights inside. Every request travels out along a dashed line to the card, an answer comes back, and a copy of each document stays in a growing stack beside the vault"
+            ],
+            [
+              13,
+              "Bottom: one sage weights block (no maker named yet) downloads copies onto laptops and a server"
+            ],
+            [
+              15.2,
+              "Their internet cables part; on each machine a document loops into it and back, its weights pulsing: the model runs locally"
+            ],
+            [
+              19.8,
+              "The top half dims, putting the owned side forward"
+            ],
+            [
+              20.4,
+              "An empty grey dashed lot appears on the bottom half"
+            ],
+            [
+              22.1,
+              "It gets an ink focus ring: the unnamed territory from the first scene, on the owned side; no name, no red"
+            ]
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Closed-weight: GPT · Claude · Gemini · Grok",
+              {
+                "part": "pimxxdt"
+              }
+            ],
+            [
+              10.073,
+              "Rented",
+              {
+                "part": "p6ekqwq"
+              }
+            ],
+            [
+              18.103,
+              "Open-weight (owned)",
+              {
+                "part": "prrh95o"
+              }
+            ]
+          ],
+          "after": []
+        }
+      ]
+    },
+    {
+      "n": 211,
+      "parent": 210,
+      "at": 1792926672171,
+      "author": "creator",
+      "note": "From the chat: Creator's zero-green spec: charcoal weights, steel-slate rented side, ivory owned side, silver-slate river, revised choreography.",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 35's last frame, the whole street with the river and green bank below. Over OpenAI, Anthropic, xAI and Google a vault locks in turn around the sage weights block",
+            "5.1s A dashed border traces down the middle of the river",
+            "10.0s The camera rises to straight down as the city fades to see-through",
+            "11.5s The city fades to paper and the river's dashed border straightens into one horizontal line splitting the frame: steel-grey top half (rented, a small lock at its edge), jade bottom half (owned, a small download arrow)",
+            "11.6s The four labs' logos lift off the map and collapse into one locked provider card in the top half, the sage weights locked in its vault. Nvidia is not in it",
+            "12.6s Top: laptops around the card, no weights inside. Every request travels out along a dashed line to the card, an answer comes back, and a copy of each document stays in a growing stack beside the vault",
+            "13.0s Bottom: one sage weights block (no maker named yet) downloads copies onto laptops and a server",
+            "15.2s Their internet cables part; on each machine a document loops into it and back, its weights pulsing: the model runs locally",
+            "19.8s The top half dims, putting the owned side forward",
+            "20.4s An empty grey dashed lot appears on the bottom half",
+            "22.1s It gets an ink focus ring: the unnamed territory from the first scene, on the owned side; no name, no red"
+          ],
+          "after": [
+            "0.0s Scene 35's last frame with no green: cream maquette buildings, wireframe trees, silver-slate river. At the base of OpenAI, Anthropic, Google and xAI a charcoal weights block appears and a steel-and-charcoal vault frame clamps shut round it, in turn as GPT, Claude, Gemini, Grok are named",
+            "5.1s A bold #1A1A1A dashed border traces down the middle of the river",
+            "10.0s The camera rises to straight down as the city fades to see-through",
+            "11.5s The city fades to paper and the river's border straightens into one horizontal dashed line on a pale slate band: steel-slate #E6E9EF top half (rented, black padlock at its left edge), ivory #F4F3EF bottom half (owned, black download arrow)",
+            "11.6s OpenAI, Anthropic, Google DeepMind and xAI logos dock along the top of one heavy-bordered provider vault card on the right of the top half; the charcoal weights lock inside its inner vault chamber. No Nvidia",
+            "12.6s Top: three large white laptops with empty dashed bays. Documents with black text lines travel out along dashed lines into the vault, answers come back, and a copy of each piles up inside the vault beside the locked weights",
+            "13.0s Bottom: one master charcoal weights block (no maker named) with a download arrow sends charcoal copies into the bays of three laptops and a server",
+            "15.2s Their cables unplug from the globe icons and a solid ink frame closes round each machine; inside it a document loops into the weights and back as their ivory dots pulse: the model runs locally",
+            "19.8s The whole top half dims to about 35%, putting the owned side forward",
+            "20.4s An empty charcoal-grey dashed lot draws on in the bottom-right corner of the owned side",
+            "22.1s A bold ink focus ring snaps round it: the unnamed territory from the first scene, on the owned side; no name, no red"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "keep",
+          "before": [
+            "Both sides stay in view together for comparison, split by the river's border turned into one horizontal dashed line",
+            "No words on screen: logos, machines, weights and documents carry it",
+            "The weights are always the sage weights block; on the rented side they stay locked in the provider's vault",
+            "No Nvidia and no Meta in the split",
+            "No red anywhere: the unnamed lot is a grey dashed outline",
+            "No amber line"
+          ],
+          "after": [
+            "Zero green: the near bank, its trees and the owned side are ivory and cream with monochrome outlines; the weights are always the charcoal #262626 block with ivory dots",
+            "Both sides stay in view together, split by the river's border turned into one horizontal dashed line: steel-slate top with a padlock, ivory bottom with a download arrow",
+            "No words on screen: logos, laptops, weights blocks and documents carry it",
+            "On the rented side the weights stay locked in the provider's vault",
+            "No Nvidia and no Meta in the split",
+            "No red anywhere: the unnamed lot is a charcoal-grey dashed outline",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 35's last frame, the whole street with the river and green bank below. Over OpenAI, Anthropic, xAI and Google a vault locks in turn around the sage weights block"
+            ],
+            [
+              5.1,
+              "A dashed border traces down the middle of the river"
+            ],
+            [
+              10,
+              "The camera rises to straight down as the city fades to see-through"
+            ],
+            [
+              11.5,
+              "The city fades to paper and the river's dashed border straightens into one horizontal line splitting the frame: steel-grey top half (rented, a small lock at its edge), jade bottom half (owned, a small download arrow)"
+            ],
+            [
+              11.6,
+              "The four labs' logos lift off the map and collapse into one locked provider card in the top half, the sage weights locked in its vault. Nvidia is not in it"
+            ],
+            [
+              12.6,
+              "Top: laptops around the card, no weights inside. Every request travels out along a dashed line to the card, an answer comes back, and a copy of each document stays in a growing stack beside the vault"
+            ],
+            [
+              13,
+              "Bottom: one sage weights block (no maker named yet) downloads copies onto laptops and a server"
+            ],
+            [
+              15.2,
+              "Their internet cables part; on each machine a document loops into it and back, its weights pulsing: the model runs locally"
+            ],
+            [
+              19.8,
+              "The top half dims, putting the owned side forward"
+            ],
+            [
+              20.4,
+              "An empty grey dashed lot appears on the bottom half"
+            ],
+            [
+              22.1,
+              "It gets an ink focus ring: the unnamed territory from the first scene, on the owned side; no name, no red"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 35's last frame with no green: cream maquette buildings, wireframe trees, silver-slate river. At the base of OpenAI, Anthropic, Google and xAI a charcoal weights block appears and a steel-and-charcoal vault frame clamps shut round it, in turn as GPT, Claude, Gemini, Grok are named"
+            ],
+            [
+              5.1,
+              "A bold #1A1A1A dashed border traces down the middle of the river"
+            ],
+            [
+              10,
+              "The camera rises to straight down as the city fades to see-through"
+            ],
+            [
+              11.5,
+              "The city fades to paper and the river's border straightens into one horizontal dashed line on a pale slate band: steel-slate #E6E9EF top half (rented, black padlock at its left edge), ivory #F4F3EF bottom half (owned, black download arrow)"
+            ],
+            [
+              11.6,
+              "OpenAI, Anthropic, Google DeepMind and xAI logos dock along the top of one heavy-bordered provider vault card on the right of the top half; the charcoal weights lock inside its inner vault chamber. No Nvidia"
+            ],
+            [
+              12.6,
+              "Top: three large white laptops with empty dashed bays. Documents with black text lines travel out along dashed lines into the vault, answers come back, and a copy of each piles up inside the vault beside the locked weights"
+            ],
+            [
+              13,
+              "Bottom: one master charcoal weights block (no maker named) with a download arrow sends charcoal copies into the bays of three laptops and a server"
+            ],
+            [
+              15.2,
+              "Their cables unplug from the globe icons and a solid ink frame closes round each machine; inside it a document loops into the weights and back as their ivory dots pulse: the model runs locally"
+            ],
+            [
+              19.8,
+              "The whole top half dims to about 35%, putting the owned side forward"
+            ],
+            [
+              20.4,
+              "An empty charcoal-grey dashed lot draws on in the bottom-right corner of the owned side"
+            ],
+            [
+              22.1,
+              "A bold ink focus ring snaps round it: the unnamed territory from the first scene, on the owned side; no name, no red"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 212,
+      "parent": 211,
+      "at": 1792930886562,
+      "author": "creator",
+      "note": "From the chat: The creator wants scene 37 to continue scene 36 in the river city: Meta gets an engine in the open hub rather than a plot of its own.",
+      "scenes": [
+        "llama-leak"
+      ],
+      "changes": [
+        {
+          "scene": "llama-leak",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: on the near bank, Meta's campus rises on a jade-tinted plot; a single weights .bin block sits behind a small gate marked 'Llama · Feb 2023 · researchers only'",
+            "1.7s 2D: a handful of approved researcher cards pass the gate",
+            "6.9s The weights file is copied out past the gate, hits a plain card labelled 4chan, and multiplies into dozens of copies",
+            "10.7s The copies land on a laptop and a phone, each running the model with its internet cable cut"
+          ],
+          "after": [
+            "0.0s Scene 36's last frame: the river city held, its loops still running; the ring and the unnamed lot fade. The hub's smallest engine steps aside, the plaza widens, and Meta's engine (sage core, Meta badge) rises at the front of the hub as the camera closes in. Meta gets no campus or plot of its own",
+            "1.7s An ink fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researcher badges pass the gate one by one, the bar lifting for each",
+            "6.9s A sage copy slips out over the fence to a plain standing card labelled 4chan on the owned bank (no real posts); the fence falls away and the copy multiplies into a cloud of copies",
+            "10.0s The camera pulls wide: the copies rain onto laptops and phones rising across the owned bank, each landing as that machine's own small engine inside a dashed frame"
+          ]
+        },
+        {
+          "scene": "llama-leak",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: on the near bank, Meta's campus rises on a jade-tinted plot; a single weights .bin block sits behind a small gate marked 'Llama · Feb 2023 · researchers only'",
+              {
+                "part": "p15emah",
+                "attend": "weights"
+              }
+            ],
+            [
+              1.689,
+              "2D: a handful of approved researcher cards pass the gate",
+              {
+                "part": "psvwg49",
+                "attend": "weights"
+              }
+            ],
+            [
+              6.875,
+              "The weights file is copied out past the gate, hits a plain card labelled 4chan, and multiplies into dozens of copies",
+              {
+                "part": "pj3pxwu",
+                "attend": "weights"
+              }
+            ],
+            [
+              10.672,
+              "The copies land on a laptop and a phone, each running the model with its internet cable cut",
+              {
+                "part": "p007odb",
+                "attend": "owned-machine"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 36's last frame: the river city held, its loops still running; the ring and the unnamed lot fade. The hub's smallest engine steps aside, the plaza widens, and Meta's engine (sage core, Meta badge) rises at the front of the hub as the camera closes in. Meta gets no campus or plot of its own"
+            ],
+            [
+              1.7,
+              "An ink fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researcher badges pass the gate one by one, the bar lifting for each"
+            ],
+            [
+              6.9,
+              "A sage copy slips out over the fence to a plain standing card labelled 4chan on the owned bank (no real posts); the fence falls away and the copy multiplies into a cloud of copies"
+            ],
+            [
+              10,
+              "The camera pulls wide: the copies rain onto laptops and phones rising across the owned bank, each landing as that machine's own small engine inside a dashed frame"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 213,
+      "parent": 212,
+      "at": 1792934156731,
+      "author": "creator",
+      "note": "From the chat: strength and catch move off the map into the 2D view; the map only for the transition.",
+      "scenes": [
+        "grok-record"
+      ],
+      "changes": [
+        {
+          "scene": "grok-record",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D: the camera follows the output side of Grok's open gate; two red-flagged branches split off into dated record cards, text only",
+            "3.2s The July 2025 record card stamps with its source",
+            "9.9s The early 2026 record card stamps below it with its source",
+            "18.9s 3D pullback: 'Strength: live X posts' and 'Catch: safety record, verify elsewhere' stamp above xAI's tower; the camera pulls back over the whole street, OpenAI, Anthropic, xAI and Google all filled, Nvidia's chip on its plaza, and the unnamed red lot in the foreground pulses faintly"
+          ],
+          "after": [
+            "0.0s 2D: the camera follows the output side of Grok's open gate; two red-flagged branches split off into dated record cards, text only",
+            "3.2s The July 2025 record card stamps with its source",
+            "9.9s The early 2026 record card stamps below it with its source",
+            "18.9s Seen from above, a verdict card replaces the records beside the Grok engine: 'Strength: live X posts', then 'Catch: safety record, verify elsewhere'. In the last second the engine stands back up as xAI's tower and the camera tilts up over the street, each lab under its logo alone"
+          ]
+        },
+        {
+          "scene": "grok-record",
+          "field": "keep",
+          "before": [
+            "Shown as dated, sourced text only",
+            "No offensive posts or images appear",
+            "Red only on the two incident flags",
+            "Both badges float above xAI's tower",
+            "The final frame is pulled back over the whole street with every lot filled; the unnamed red lot glows faintly in the foreground, with no words",
+            "No vault or lock yet"
+          ],
+          "after": [
+            "Shown as dated, sourced text only",
+            "No offensive posts or images appear",
+            "Red only on the two incident flags",
+            "Strength and catch are read on a 2D card beside the engine, never as pills on the map",
+            "The map comes back only for the last second, the transition into the next scene: the whole street, each lab under its logo alone, no pills or words",
+            "No vault or lock yet"
+          ]
+        },
+        {
+          "scene": "grok-record",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D: the camera follows the output side of Grok's open gate; two red-flagged branches split off into dated record cards, text only",
+              {
+                "part": "pet6qg6",
+                "attend": "territory"
+              }
+            ],
+            [
+              3.164,
+              "The July 2025 record card stamps with its source",
+              {
+                "part": "patr1ds",
+                "attend": "territory"
+              }
+            ],
+            [
+              9.883,
+              "The early 2026 record card stamps below it with its source",
+              {
+                "part": "pzcg9r4",
+                "attend": "territory"
+              }
+            ],
+            [
+              18.903,
+              "3D pullback: 'Strength: live X posts' and 'Catch: safety record, verify elsewhere' stamp above xAI's tower; the camera pulls back over the whole street, OpenAI, Anthropic, xAI and Google all filled, Nvidia's chip on its plaza, and the unnamed red lot in the foreground pulses faintly",
+              {
+                "part": "pl60n4p",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2D: the camera follows the output side of Grok's open gate; two red-flagged branches split off into dated record cards, text only",
+              {
+                "part": "pet6qg6",
+                "attend": "territory"
+              }
+            ],
+            [
+              3.2,
+              "The July 2025 record card stamps with its source",
+              {
+                "part": "patr1ds",
+                "attend": "territory"
+              }
+            ],
+            [
+              9.9,
+              "The early 2026 record card stamps below it with its source",
+              {
+                "part": "pzcg9r4",
+                "attend": "territory"
+              }
+            ],
+            [
+              18.9,
+              "Seen from above, a verdict card replaces the records beside the Grok engine: 'Strength: live X posts', then 'Catch: safety record, verify elsewhere'. In the last second the engine stands back up as xAI's tower and the camera tilts up over the street, each lab under its logo alone",
+              {
+                "part": "pl60n4p",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 214,
+      "parent": 213,
+      "at": 1792934157091,
+      "author": "creator",
+      "note": "From the chat: no placeholder for the unnamed lab until DeepSeek's chapter (its two lines dropped, the scene ends after \"open-weight models\"); the plan rewritten to match the drawing.",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pimxxdt",
+              "say": "The flagships on this street, GPT, Claude, Gemini and Grok, are all closed-weight models."
+            },
+            {
+              "id": "ph288k3",
+              "say": "You can use them, but you can never download their weights, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            },
+            {
+              "id": "pbrdlit",
+              "say": "And the lit territory from the very first scene?"
+            },
+            {
+              "id": "p9fdkn9",
+              "say": "It sits over here, on the owned side."
+            }
+          ],
+          "after": [
+            {
+              "id": "pimxxdt",
+              "say": "The flagships on this street, GPT, Claude, Gemini and Grok, are all closed-weight models."
+            },
+            {
+              "id": "ph288k3",
+              "say": "You can use them, but you can never download their weights, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            }
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 35's last frame with no green: cream maquette buildings, wireframe trees, silver-slate river. At the base of OpenAI, Anthropic, Google and xAI a charcoal weights block appears and a steel-and-charcoal vault frame clamps shut round it, in turn as GPT, Claude, Gemini, Grok are named",
+            "5.1s A bold #1A1A1A dashed border traces down the middle of the river",
+            "10.0s The camera rises to straight down as the city fades to see-through",
+            "11.5s The city fades to paper and the river's border straightens into one horizontal dashed line on a pale slate band: steel-slate #E6E9EF top half (rented, black padlock at its left edge), ivory #F4F3EF bottom half (owned, black download arrow)",
+            "11.6s OpenAI, Anthropic, Google DeepMind and xAI logos dock along the top of one heavy-bordered provider vault card on the right of the top half; the charcoal weights lock inside its inner vault chamber. No Nvidia",
+            "12.6s Top: three large white laptops with empty dashed bays. Documents with black text lines travel out along dashed lines into the vault, answers come back, and a copy of each piles up inside the vault beside the locked weights",
+            "13.0s Bottom: one master charcoal weights block (no maker named) with a download arrow sends charcoal copies into the bays of three laptops and a server",
+            "15.2s Their cables unplug from the globe icons and a solid ink frame closes round each machine; inside it a document loops into the weights and back as their ivory dots pulse: the model runs locally",
+            "19.8s The whole top half dims to about 35%, putting the owned side forward",
+            "20.4s An empty charcoal-grey dashed lot draws on in the bottom-right corner of the owned side",
+            "22.1s A bold ink focus ring snaps round it: the unnamed territory from the first scene, on the owned side; no name, no red"
+          ],
+          "after": [
+            "0.0s Scene 35's last frame, logos only. As GPT, Claude, Gemini and Grok are named, each lab becomes a same-size engine in its colour (OpenAI x-ray white, Anthropic orange, Google blue in place of its halls, xAI black), its logo fading; Nvidia's chip sinks and a laptop takes its lot",
+            "5.1s A dashed border traces down the river; laptops across the city bank send documents to the engines, answers come back, and a copy of each piles up beside its engine (the blocks in front of xAI go see-through)",
+            "9.8s The camera eases down over the green far bank, where a hub of open engines with sage cores, in several sizes, rises in the park",
+            "12.2s Each far-bank laptop copies an engine down from the hub: weights stream along a dashed line while its bar fills and its own engine builds up beside it; then the line goes",
+            "14.9s Each laptop's paper loops from its own stack to its engine and back inside a dashed frame: the text stays home",
+            "18.1s 'Open-weight models' names the hub; the rented side quietens"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "onScreen",
+          "before": [],
+          "after": [
+            "Open-weight models"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "establishes",
+          "before": [
+            "GPT, Claude, Gemini and Grok are closed-weight: you can use them but never download their weights",
+            "rented: your text travels out to the maker; owned: you download the weights and your text can stay in the building",
+            "these are called open-weight models",
+            "the unnamed lab from the first scene sits on the owned side"
+          ],
+          "after": [
+            "GPT, Claude, Gemini and Grok are closed-weight: you can use them but never download their weights",
+            "rented: your text travels out to the maker; owned: you download the weights and your text can stay in the building",
+            "these are called open-weight models"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "keep",
+          "before": [
+            "Zero green: the near bank, its trees and the owned side are ivory and cream with monochrome outlines; the weights are always the charcoal #262626 block with ivory dots",
+            "Both sides stay in view together, split by the river's border turned into one horizontal dashed line: steel-slate top with a padlock, ivory bottom with a download arrow",
+            "No words on screen: logos, laptops, weights blocks and documents carry it",
+            "On the rented side the weights stay locked in the provider's vault",
+            "No Nvidia and no Meta in the split",
+            "No red anywhere: the unnamed lot is a charcoal-grey dashed outline",
+            "No amber line"
+          ],
+          "after": [
+            "Rented engines are all about the same size, each in its company colour; open engines have sage cores",
+            "One city: the dashed border runs down the river between the rented city bank and the owned far bank",
+            "On the rented side documents travel out to the maker's engine and copies pile up beside it",
+            "On the owned side the weights are copied down once; then the text loops at home and never leaves",
+            "No download icons: a copy shows as weights streaming and a filling bar",
+            "No outline, ring or placeholder for a lab not yet named, and no red",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 35's last frame with no green: cream maquette buildings, wireframe trees, silver-slate river. At the base of OpenAI, Anthropic, Google and xAI a charcoal weights block appears and a steel-and-charcoal vault frame clamps shut round it, in turn as GPT, Claude, Gemini, Grok are named"
+            ],
+            [
+              5.1,
+              "A bold #1A1A1A dashed border traces down the middle of the river"
+            ],
+            [
+              10,
+              "The camera rises to straight down as the city fades to see-through"
+            ],
+            [
+              11.5,
+              "The city fades to paper and the river's border straightens into one horizontal dashed line on a pale slate band: steel-slate #E6E9EF top half (rented, black padlock at its left edge), ivory #F4F3EF bottom half (owned, black download arrow)"
+            ],
+            [
+              11.6,
+              "OpenAI, Anthropic, Google DeepMind and xAI logos dock along the top of one heavy-bordered provider vault card on the right of the top half; the charcoal weights lock inside its inner vault chamber. No Nvidia"
+            ],
+            [
+              12.6,
+              "Top: three large white laptops with empty dashed bays. Documents with black text lines travel out along dashed lines into the vault, answers come back, and a copy of each piles up inside the vault beside the locked weights"
+            ],
+            [
+              13,
+              "Bottom: one master charcoal weights block (no maker named) with a download arrow sends charcoal copies into the bays of three laptops and a server"
+            ],
+            [
+              15.2,
+              "Their cables unplug from the globe icons and a solid ink frame closes round each machine; inside it a document loops into the weights and back as their ivory dots pulse: the model runs locally"
+            ],
+            [
+              19.8,
+              "The whole top half dims to about 35%, putting the owned side forward"
+            ],
+            [
+              20.4,
+              "An empty charcoal-grey dashed lot draws on in the bottom-right corner of the owned side"
+            ],
+            [
+              22.1,
+              "A bold ink focus ring snaps round it: the unnamed territory from the first scene, on the owned side; no name, no red"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 35's last frame, logos only. As GPT, Claude, Gemini and Grok are named, each lab becomes a same-size engine in its colour (OpenAI x-ray white, Anthropic orange, Google blue in place of its halls, xAI black), its logo fading; Nvidia's chip sinks and a laptop takes its lot"
+            ],
+            [
+              5.1,
+              "A dashed border traces down the river; laptops across the city bank send documents to the engines, answers come back, and a copy of each piles up beside its engine (the blocks in front of xAI go see-through)"
+            ],
+            [
+              9.8,
+              "The camera eases down over the green far bank, where a hub of open engines with sage cores, in several sizes, rises in the park"
+            ],
+            [
+              12.2,
+              "Each far-bank laptop copies an engine down from the hub: weights stream along a dashed line while its bar fills and its own engine builds up beside it; then the line goes"
+            ],
+            [
+              14.9,
+              "Each laptop's paper loops from its own stack to its engine and back inside a dashed frame: the text stays home"
+            ],
+            [
+              18.1,
+              "'Open-weight models' names the hub; the rented side quietens"
+            ]
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "type",
+          "before": [],
+          "after": [
+            [
+              18.1,
+              "Open-weight models"
+            ]
+          ]
+        },
+        {
+          "scene": "border",
+          "field": "duration",
+          "before": 24.3,
+          "after": 20.5
+        }
+      ]
+    },
+    {
+      "n": 215,
+      "parent": 214,
+      "at": 1792934157474,
+      "author": "creator",
+      "note": "From the chat: Meta rises on the city bank across from the hub; the leak is a 4chan bridge to the hub, where the copy becomes Llama; lines to the free bank's laptops instead of a cloud of copies.",
+      "scenes": [
+        "llama-leak"
+      ],
+      "changes": [
+        {
+          "scene": "llama-leak",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 36's last frame: the river city held, its loops still running; the ring and the unnamed lot fade. The hub's smallest engine steps aside, the plaza widens, and Meta's engine (sage core, Meta badge) rises at the front of the hub as the camera closes in. Meta gets no campus or plot of its own",
+            "1.7s An ink fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researcher badges pass the gate one by one, the bar lifting for each",
+            "6.9s A sage copy slips out over the fence to a plain standing card labelled 4chan on the owned bank (no real posts); the fence falls away and the copy multiplies into a cloud of copies",
+            "10.0s The camera pulls wide: the copies rain onto laptops and phones rising across the owned bank, each landing as that machine's own small engine inside a dashed frame"
+          ],
+          "after": [
+            "0.0s Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's engine rises among the labs on a plot of its own, in Meta blue with its badge on its front",
+            "1.7s A fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researchers' cards are let through, the bar lifting for each",
+            "6.9s The gate swings open and a bridge builds across the river to the hub, a 4chan sign on it, tag 'Weights leaked · Mar 2023'; a copy of the engine crosses and rises in the hub as an open engine, Llama",
+            "10.7s The camera pulls wide: Llama's lines reach every laptop on the free bank, then phones that rise among them, each able to download it"
+          ]
+        },
+        {
+          "scene": "llama-leak",
+          "field": "keep",
+          "before": [
+            "Meta sits on the near bank",
+            "The leaked weights are the same weights object as before",
+            "4chan is shown only as a labelled card, no real posts",
+            "No amber line"
+          ],
+          "after": [
+            "Meta stands on the city bank among the labs, across the river from the hub",
+            "The leak is a bridge from Meta's gate to the hub with a 4chan sign, no real posts",
+            "The leaked copy becomes Llama, an open engine in the hub",
+            "No cloud of copies spreading over the city: access shows as Llama's lines to the free bank's laptops and phones",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "llama-leak",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 36's last frame: the river city held, its loops still running; the ring and the unnamed lot fade. The hub's smallest engine steps aside, the plaza widens, and Meta's engine (sage core, Meta badge) rises at the front of the hub as the camera closes in. Meta gets no campus or plot of its own"
+            ],
+            [
+              1.7,
+              "An ink fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researcher badges pass the gate one by one, the bar lifting for each"
+            ],
+            [
+              6.9,
+              "A sage copy slips out over the fence to a plain standing card labelled 4chan on the owned bank (no real posts); the fence falls away and the copy multiplies into a cloud of copies"
+            ],
+            [
+              10,
+              "The camera pulls wide: the copies rain onto laptops and phones rising across the owned bank, each landing as that machine's own small engine inside a dashed frame"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's engine rises among the labs on a plot of its own, in Meta blue with its badge on its front",
+              {
+                "part": "p15emah"
+              }
+            ],
+            [
+              1.7,
+              "A fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researchers' cards are let through, the bar lifting for each",
+              {
+                "part": "psvwg49"
+              }
+            ],
+            [
+              6.9,
+              "The gate swings open and a bridge builds across the river to the hub, a 4chan sign on it, tag 'Weights leaked · Mar 2023'; a copy of the engine crosses and rises in the hub as an open engine, Llama",
+              {
+                "part": "pj3pxwu"
+              }
+            ],
+            [
+              10.7,
+              "The camera pulls wide: Llama's lines reach every laptop on the free bank, then phones that rise among them, each able to download it",
+              {
+                "part": "p007odb"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 216,
+      "parent": 215,
+      "at": 1792934157877,
+      "author": "creator",
+      "note": "From the chat: Llama is an engine in the owned bank's hub; Meta stands across the river.",
+      "scenes": [
+        "free-to-run"
+      ],
+      "changes": [
+        {
+          "scene": "free-to-run",
+          "field": "visuals",
+          "before": [
+            "0.0s The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+            "5.4s A strength badge with nested model sizes stamps on Meta's territory",
+            "10.6s A catch badge stamps beside it"
+          ],
+          "after": [
+            "0.0s The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+            "5.4s A strength badge with nested model sizes stamps on Llama in the hub",
+            "10.6s A catch badge stamps beside it"
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+              {
+                "part": "pqe2l76",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              5.409,
+              "A strength badge with nested model sizes stamps on Meta's territory",
+              {
+                "part": "p2s2xkr",
+                "attend": "territory"
+              }
+            ],
+            [
+              10.587,
+              "A catch badge stamps beside it",
+              {
+                "part": "ptpj3uy",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The biggest downloaded model fails on a laptop, then runs on a server rack beside a cost meter",
+              {
+                "part": "pqe2l76",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              5.4,
+              "A strength badge with nested model sizes stamps on Llama in the hub",
+              {
+                "part": "p2s2xkr",
+                "attend": "territory"
+              }
+            ],
+            [
+              10.6,
+              "A catch badge stamps beside it",
+              {
+                "part": "ptpj3uy",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 217,
+      "parent": 216,
+      "at": 1792934158316,
+      "author": "creator",
+      "note": "From the chat: Meta has no campus on the near bank; Llama is in the hub.",
+      "scenes": [
+        "hugging-face"
+      ],
+      "changes": [
+        {
+          "scene": "hugging-face",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: beside Meta's campus on the near bank, a library building rises",
+            "1.7s 2D inside: its shelves, labelled Hugging Face, scroll into a wall of model cards as a counter passes one million",
+            "7.2s One Llama weights block passes a fine-tuning station and branches into copies tagged medicine, law, a language, code",
+            "11.8s The branches keep splitting into a tree of variations; back in the city, the library stands on the near bank"
+          ],
+          "after": [
+            "0.0s 3D city: beside the hub on the near bank, a library building rises",
+            "1.7s 2D inside: its shelves, labelled Hugging Face, scroll into a wall of model cards as a counter passes one million",
+            "7.2s One Llama weights block passes a fine-tuning station and branches into copies tagged medicine, law, a language, code",
+            "11.8s The branches keep splitting into a tree of variations; back in the city, the library stands on the near bank"
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: beside Meta's campus on the near bank, a library building rises",
+              {
+                "part": "p15bqln",
+                "attend": "map"
+              }
+            ],
+            [
+              1.732,
+              "2D inside: its shelves, labelled Hugging Face, scroll into a wall of model cards as a counter passes one million",
+              {
+                "part": "pc5izm3",
+                "attend": "map"
+              }
+            ],
+            [
+              7.182,
+              "One Llama weights block passes a fine-tuning station and branches into copies tagged medicine, law, a language, code",
+              {
+                "part": "pk7ipee",
+                "attend": "weights"
+              }
+            ],
+            [
+              11.828,
+              "The branches keep splitting into a tree of variations; back in the city, the library stands on the near bank",
+              {
+                "part": "p1jbrmy",
+                "attend": "weights"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city: beside the hub on the near bank, a library building rises",
+              {
+                "part": "p15bqln",
+                "attend": "map"
+              }
+            ],
+            [
+              1.7,
+              "2D inside: its shelves, labelled Hugging Face, scroll into a wall of model cards as a counter passes one million",
+              {
+                "part": "pc5izm3",
+                "attend": "map"
+              }
+            ],
+            [
+              7.2,
+              "One Llama weights block passes a fine-tuning station and branches into copies tagged medicine, law, a language, code",
+              {
+                "part": "pk7ipee",
+                "attend": "weights"
+              }
+            ],
+            [
+              11.8,
+              "The branches keep splitting into a tree of variations; back in the city, the library stands on the near bank",
+              {
+                "part": "p1jbrmy",
+                "attend": "weights"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 218,
+      "parent": 217,
+      "at": 1792934158676,
+      "author": "creator",
+      "note": "From the chat: no red lot before DeepSeek's chapter; Meta on the far bank, Llama in the hub.",
+      "scenes": [
+        "mistral-border"
+      ],
+      "changes": [
+        {
+          "scene": "mistral-border",
+          "field": "visuals",
+          "before": [
+            "0.0s 2.5D cutaway of the bridge building: on its far-bank half a vault; on its near-bank half a weights block stamped 'Apache 2.0: true open source'",
+            "6.7s The compact Mistral weights drop onto a single laptop and run smoothly offline, beside a faint ghost of Llama's server rack",
+            "9.1s 3D pullback: the strength pill stamps above Mistral's bridge",
+            "13.0s The catch pill stamps beside it; the camera pulls back over both banks: the far bank's labs, Meta, its developers and Hugging Face's library on the near bank, Mistral on its bridge, the red lot pulsing faintly"
+          ],
+          "after": [
+            "0.0s 2.5D cutaway of the bridge building: on its far-bank half a vault; on its near-bank half a weights block stamped 'Apache 2.0: true open source'",
+            "6.7s The compact Mistral weights drop onto a single laptop and run smoothly offline, beside a faint ghost of Llama's server rack",
+            "9.1s 3D pullback: the strength pill stamps above Mistral's bridge",
+            "13.0s The catch pill stamps beside it; the camera pulls back over both banks: the far bank's labs and Meta, the hub with Llama, the laptops and Hugging Face's library on the near bank, Mistral on its bridge"
+          ]
+        },
+        {
+          "scene": "mistral-border",
+          "field": "keep",
+          "before": [
+            "Both halves of Mistral are visible",
+            "The laptop running Mistral contrasts with Llama's server rack",
+            "The final frame is pulled back over both banks; the unnamed red lot glows faintly on the near bank, with no words"
+          ],
+          "after": [
+            "Both halves of Mistral are visible",
+            "The laptop running Mistral contrasts with Llama's server rack",
+            "The final frame is pulled back over both banks, with no words"
+          ]
+        },
+        {
+          "scene": "mistral-border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2.5D cutaway of the bridge building: on its far-bank half a vault; on its near-bank half a weights block stamped 'Apache 2.0: true open source'",
+              {
+                "part": "pbu7t4m",
+                "attend": "license"
+              }
+            ],
+            [
+              6.698,
+              "The compact Mistral weights drop onto a single laptop and run smoothly offline, beside a faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              9.107,
+              "3D pullback: the strength pill stamps above Mistral's bridge",
+              {
+                "part": "p3mfs3a",
+                "attend": "territory"
+              }
+            ],
+            [
+              12.971,
+              "The catch pill stamps beside it; the camera pulls back over both banks: the far bank's labs, Meta, its developers and Hugging Face's library on the near bank, Mistral on its bridge, the red lot pulsing faintly",
+              {
+                "part": "p2o5k8d",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2.5D cutaway of the bridge building: on its far-bank half a vault; on its near-bank half a weights block stamped 'Apache 2.0: true open source'",
+              {
+                "part": "pbu7t4m",
+                "attend": "license"
+              }
+            ],
+            [
+              6.7,
+              "The compact Mistral weights drop onto a single laptop and run smoothly offline, beside a faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              9.1,
+              "3D pullback: the strength pill stamps above Mistral's bridge",
+              {
+                "part": "p3mfs3a",
+                "attend": "territory"
+              }
+            ],
+            [
+              13,
+              "The catch pill stamps beside it; the camera pulls back over both banks: the far bank's labs and Meta, the hub with Llama, the laptops and Hugging Face's library on the near bank, Mistral on its bridge",
+              {
+                "part": "p2o5k8d",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 219,
+      "parent": 218,
+      "at": 1792934159122,
+      "author": "creator",
+      "note": "From the chat: no red lot before DeepSeek's chapter.",
+      "scenes": [
+        "media-owned"
+      ],
+      "changes": [
+        {
+          "scene": "media-owned",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: the camera crosses the river to the near bank, beside Hugging Face's library; a workshop rises with an open crate: 'Stable Diffusion · 2022 · open weights'",
+            "1.7s Beside it, Black Forest Labs' building opens a crate of Flux weights; 2D: a laptop with a graphics card makes a picture locally, its internet cable cut",
+            "11.5s 3D: one catch pill spans the studio district on both banks: 'Catch: trained on others' work'",
+            "14.5s Two dated cards stamp beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024 · some since licensed'",
+            "24.2s The puffer-coat card from the chapter's start floats back over the district, stamped 'never happened'; the camera pulls back over both banks, the studio district complete, the red lot pulsing faintly on the near bank"
+          ],
+          "after": [
+            "0.0s 3D city: the camera crosses the river to the near bank, beside Hugging Face's library; a workshop rises with an open crate: 'Stable Diffusion · 2022 · open weights'",
+            "1.7s Beside it, Black Forest Labs' building opens a crate of Flux weights; 2D: a laptop with a graphics card makes a picture locally, its internet cable cut",
+            "11.5s 3D: one catch pill spans the studio district on both banks: 'Catch: trained on others' work'",
+            "14.5s Two dated cards stamp beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024 · some since licensed'",
+            "24.2s The puffer-coat card from the chapter's start floats back over the district, stamped 'never happened'; the camera pulls back over both banks, the studio district complete"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "keep",
+          "before": [
+            "Stable Diffusion and Flux stand on the near bank, beside Hugging Face's library",
+            "The lawsuits are dated text cards only",
+            "The coat card is the same sketch as in the chapter's first scene",
+            "The final frame is pulled back over both banks; the unnamed red lot glows faintly on the near bank, with no words"
+          ],
+          "after": [
+            "Stable Diffusion and Flux stand on the near bank, beside Hugging Face's library",
+            "The lawsuits are dated text cards only",
+            "The coat card is the same sketch as in the chapter's first scene",
+            "The final frame is pulled back over both banks, with no words"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: the camera crosses the river to the near bank, beside Hugging Face's library; a workshop rises with an open crate: 'Stable Diffusion · 2022 · open weights'",
+              {
+                "part": "pq11aru",
+                "attend": "weights"
+              }
+            ],
+            [
+              1.661,
+              "Beside it, Black Forest Labs' building opens a crate of Flux weights; 2D: a laptop with a graphics card makes a picture locally, its internet cable cut",
+              {
+                "part": "ped717c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.451,
+              "3D: one catch pill spans the studio district on both banks: 'Catch: trained on others' work'",
+              {
+                "part": "prx9ruq",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.527,
+              "Two dated cards stamp beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024 · some since licensed'",
+              {
+                "part": "pxghdhj",
+                "attend": "territory"
+              }
+            ],
+            [
+              24.159,
+              "The puffer-coat card from the chapter's start floats back over the district, stamped 'never happened'; the camera pulls back over both banks, the studio district complete, the red lot pulsing faintly on the near bank",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city: the camera crosses the river to the near bank, beside Hugging Face's library; a workshop rises with an open crate: 'Stable Diffusion · 2022 · open weights'",
+              {
+                "part": "pq11aru",
+                "attend": "weights"
+              }
+            ],
+            [
+              1.7,
+              "Beside it, Black Forest Labs' building opens a crate of Flux weights; 2D: a laptop with a graphics card makes a picture locally, its internet cable cut",
+              {
+                "part": "ped717c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.5,
+              "3D: one catch pill spans the studio district on both banks: 'Catch: trained on others' work'",
+              {
+                "part": "prx9ruq",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.5,
+              "Two dated cards stamp beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024 · some since licensed'",
+              {
+                "part": "pxghdhj",
+                "attend": "territory"
+              }
+            ],
+            [
+              24.2,
+              "The puffer-coat card from the chapter's start floats back over the district, stamped 'never happened'; the camera pulls back over both banks, the studio district complete",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 220,
+      "parent": 219,
+      "at": 1792934882087,
+      "author": "creator",
+      "note": "From the chat: drawn by hand on the river city; the plan matches the drawing (Meta on the city bank, Llama in the hub, Muse Spark beside Meta).",
+      "scenes": [
+        "llama"
+      ],
+      "changes": [
+        {
+          "scene": "llama",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: Meta's campus on the near bank opens its gate wide, and crates of weights stream out to many small developer buildings around it; label 'Meta · Llama · since 2023'",
+            "2.7s Its question pill stamps above the campus as the copies keep going out: 'Build without paying per request?'",
+            "9.7s A tiny vault outpost locks onto Meta's river edge, labelled 'Muse Spark · 2026 · rented', much smaller than the campus; the Llama crates keep flowing out beside it"
+          ],
+          "after": [
+            "0.0s Scene 37's last frame. Meta's fence comes down and Meta's own sign takes the 4chan sign's place on the bridge",
+            "2.7s Llama grows in the hub, tag 'Llama 2 · Jul 2023 · free to download'; more laptops rise on the free bank and each takes a copy along its line; small apps stand up beside some, built on it",
+            "6.6s Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'",
+            "9.7s Beside Meta's engine on the city bank a second Meta engine rises, Muse Spark, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+            "13.2s The camera holds both banks; Llama's tag reads 'Llama · still free to download' as its lines keep pulsing"
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "onScreen",
+          "before": [
+            "Meta · Llama · since 2023",
+            "Build without paying per request?",
+            "Muse Spark · 2026 · rented"
+          ],
+          "after": [
+            "Llama 2 · Jul 2023 · free to download",
+            "No fee per request",
+            "Muse Spark · 2026 · rented",
+            "Llama · still free to download"
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "purpose",
+          "before": "Place Meta as the first owned territory and state its question",
+          "after": "Show Meta making owning a model mainstream with Llama, and its newest flagship going rented while Llama stays free"
+        },
+        {
+          "scene": "llama",
+          "field": "keep",
+          "before": [
+            "Meta sits on the near bank",
+            "Muse Spark is a tiny vaulted outpost on Meta's river edge, and the Llama copies keep flowing",
+            "No amber line"
+          ],
+          "after": [
+            "Meta's engine stands on the city bank; Llama is an open engine in the hub across the river",
+            "Muse Spark is a Meta engine on the city bank, rented, the same size as the other rented engines",
+            "Rented requests carry coins; the free bank's downloads carry none",
+            "Llama's lines to the free bank keep pulsing to the end",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: Meta's campus on the near bank opens its gate wide, and crates of weights stream out to many small developer buildings around it; label 'Meta · Llama · since 2023'",
+              {
+                "part": "pox1l47",
+                "attend": "weights"
+              }
+            ],
+            [
+              2.739,
+              "Its question pill stamps above the campus as the copies keep going out: 'Build without paying per request?'",
+              {
+                "part": "pp019ym",
+                "attend": "territory"
+              }
+            ],
+            [
+              9.72,
+              "A tiny vault outpost locks onto Meta's river edge, labelled 'Muse Spark · 2026 · rented', much smaller than the campus; the Llama crates keep flowing out beside it",
+              {
+                "part": "pmuse26",
+                "attend": "rented-vault"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 37's last frame. Meta's fence comes down and Meta's own sign takes the 4chan sign's place on the bridge",
+              {
+                "part": "pox1l47"
+              }
+            ],
+            [
+              2.7,
+              "Llama grows in the hub, tag 'Llama 2 · Jul 2023 · free to download'; more laptops rise on the free bank and each takes a copy along its line; small apps stand up beside some, built on it",
+              {
+                "part": "pp019ym"
+              }
+            ],
+            [
+              6.6,
+              "Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'"
+            ],
+            [
+              9.7,
+              "Beside Meta's engine on the city bank a second Meta engine rises, Muse Spark, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+              {
+                "part": "pmuse26"
+              }
+            ],
+            [
+              13.2,
+              "The camera holds both banks; Llama's tag reads 'Llama · still free to download' as its lines keep pulsing"
+            ]
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Meta · Llama · since 2023",
+              {
+                "part": "pox1l47"
+              }
+            ],
+            [
+              2.739,
+              "Build without paying per request?",
+              {
+                "part": "pp019ym"
+              }
+            ],
+            [
+              6.14,
+              "Muse Spark · 2026 · rented",
+              {
+                "part": "pp019ym"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.7,
+              "Llama 2 · Jul 2023 · free to download"
+            ],
+            [
+              6.8,
+              "No fee per request"
+            ],
+            [
+              10.2,
+              "Muse Spark · 2026 · rented"
+            ],
+            [
+              13.2,
+              "Llama · still free to download"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 221,
+      "parent": 220,
+      "at": 1792934882571,
+      "author": "creator",
+      "note": "From the chat: detail goes to 2D, out of the city; the plan matches the drawing.",
+      "scenes": [
+        "no-moat"
+      ],
+      "changes": [
+        {
+          "scene": "no-moat",
+          "field": "visuals",
+          "before": [
+            "0.0s Across the river, a memo card slides out of Google's campus on the far bank",
+            "2.4s Its title stamps large: 'We have no moat, and neither does OpenAI'",
+            "6.9s On the near bank, hundreds of small developer buildings around Meta light in jade, their arrows joining into one rising bar that closes the gap toward the flagships across the river"
+          ],
+          "after": [
+            "0.0s Scene 38's last frame. The camera glides across the city to Google's engine, and a memo slides up out of it",
+            "1.8s The memo flies forward and fills the frame as the city fades to paper: flat 2D from here",
+            "2.4s Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+            "6.9s The memo steps left; a chart draws on the right: the best rented model's line holds high and level, the open models' line climbs from far below, fed by thousands of small contributors, and the gap closes"
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "keep",
+          "before": [
+            "The memo is one engineer's view, not Google's policy",
+            "The flagships stay on the far bank; only the gap closes"
+          ],
+          "after": [
+            "The memo is one researcher's view, not Google's policy",
+            "The rented line stays high; only the gap closes",
+            "The chart is marked illustrative",
+            "Flat 2D once the memo fills the frame: no city"
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Across the river, a memo card slides out of Google's campus on the far bank",
+              {
+                "part": "pp0vivl",
+                "attend": "territory"
+              }
+            ],
+            [
+              2.391,
+              "Its title stamps large: 'We have no moat, and neither does OpenAI'",
+              {
+                "part": "pyx08nr",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.854,
+              "On the near bank, hundreds of small developer buildings around Meta light in jade, their arrows joining into one rising bar that closes the gap toward the flagships across the river",
+              {
+                "part": "p16mqrm",
+                "attend": "border"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 38's last frame. The camera glides across the city to Google's engine, and a memo slides up out of it",
+              {
+                "part": "pp0vivl"
+              }
+            ],
+            [
+              1.8,
+              "The memo flies forward and fills the frame as the city fades to paper: flat 2D from here"
+            ],
+            [
+              2.4,
+              "Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+              {
+                "part": "pyx08nr"
+              }
+            ],
+            [
+              6.9,
+              "The memo steps left; a chart draws on the right: the best rented model's line holds high and level, the open models' line climbs from far below, fed by thousands of small contributors, and the gap closes",
+              {
+                "part": "p16mqrm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 222,
+      "parent": 221,
+      "at": 1792934882988,
+      "author": "creator",
+      "note": "From the chat: drawn by hand in 2D; the plan matches the drawing.",
+      "scenes": [
+        "open-myth"
+      ],
+      "changes": [
+        {
+          "scene": "open-myth",
+          "field": "visuals",
+          "before": [
+            "0.0s 'Open = open source = free' appears",
+            "3.1s Both equals signs are struck through",
+            "4.5s A box from Meta opens: the weights inside, the training text marked not included",
+            "7.6s A license card with the 700 million rule sits in the box",
+            "13.5s Open-weight separates from open source, which allows any use"
+          ],
+          "after": [
+            "0.0s Scene 39's memo and chart slide away; 'Open = open source = free' writes itself large across the frame",
+            "3.1s Both equals signs are struck through",
+            "4.5s The words rise to the top; a box with Meta's mark opens below: the Llama weights lift out, while the training text stands beside it, faded, 'Training text: not included'",
+            "7.6s A license card comes out of the box, tied to Meta's mark by strings, its rule on it: 'Over 700M monthly users: needs Meta's permission' (Source: Llama license)",
+            "13.5s The box steps back; two cards stand side by side, Open source (any use, no strings) and Open-weight (weights yes; training text and free use no), '≠' between: 'Open-weight ≠ open source'"
+          ]
+        },
+        {
+          "scene": "open-myth",
+          "field": "keep",
+          "before": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable"
+          ],
+          "after": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable",
+            "Flat 2D: no city"
+          ]
+        },
+        {
+          "scene": "open-myth",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "'Open = open source = free' appears",
+              {
+                "part": "pnkxunf",
+                "attend": "license"
+              }
+            ],
+            [
+              3.122,
+              "Both equals signs are struck through",
+              {
+                "part": "piy3xrs",
+                "attend": "license"
+              }
+            ],
+            [
+              4.481,
+              "A box from Meta opens: the weights inside, the training text marked not included",
+              {
+                "part": "pe9nqvu",
+                "attend": "weights"
+              }
+            ],
+            [
+              7.639,
+              "A license card with the 700 million rule sits in the box",
+              {
+                "part": "p8hh6p6",
+                "attend": "license"
+              }
+            ],
+            [
+              13.536,
+              "Open-weight separates from open source, which allows any use",
+              {
+                "part": "prp6pc6",
+                "attend": "license"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 39's memo and chart slide away; 'Open = open source = free' writes itself large across the frame",
+              {
+                "part": "pnkxunf"
+              }
+            ],
+            [
+              3.1,
+              "Both equals signs are struck through",
+              {
+                "part": "piy3xrs"
+              }
+            ],
+            [
+              4.5,
+              "The words rise to the top; a box with Meta's mark opens below: the Llama weights lift out, while the training text stands beside it, faded, 'Training text: not included'",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              7.6,
+              "A license card comes out of the box, tied to Meta's mark by strings, its rule on it: 'Over 700M monthly users: needs Meta's permission' (Source: Llama license)",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              13.5,
+              "The box steps back; two cards stand side by side, Open source (any use, no strings) and Open-weight (weights yes; training text and free use no), '≠' between: 'Open-weight ≠ open source'",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
