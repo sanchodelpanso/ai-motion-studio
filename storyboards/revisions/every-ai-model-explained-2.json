@@ -72438,6 +72438,422 @@
           ]
         }
       ]
+    },
+    {
+      "n": 250,
+      "parent": 249,
+      "at": 1792959393384,
+      "author": "creator",
+      "note": "From the chat: the Pope picture is the viral image itself, not a sketch.",
+      "scenes": [
+        "pope-coat"
+      ],
+      "changes": [
+        {
+          "scene": "pope-coat",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+            "6.3s The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+            "8.2s The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+            "13.7s Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+            "16.5s A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+            "20.9s The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark"
+          ],
+          "after": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+            "6.3s The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+            "8.2s The feed scrolls up from the phone's own lines and stops on the viral picture itself: the Pope in a huge white puffer coat; 'Mar 2023'",
+            "13.7s Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+            "16.5s A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+            "20.9s The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "The Pope is a simple ink sketch, clearly labelled AI-generated, never photoreal",
+            "No real social posts: counters and blank reaction bubbles only",
+            "The Ghibli and Nano Banana cards are brief callbacks to their own scenes",
+            "City to flat through a top-down camera onto the phone, never a fade of the subject"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "The Pope picture is the viral Midjourney image itself, always labelled AI-generated",
+            "No real social posts: counters and blank reaction bubbles only",
+            "The Ghibli and Nano Banana cards are brief callbacks to their own scenes",
+            "City to flat through a top-down camera onto the phone, never a fade of the subject"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "The feed scrolls up from the phone's own lines and stops on the viral picture itself: the Pope in a huge white puffer coat; 'Mar 2023'",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 251,
+      "parent": 250,
+      "at": 1792959393855,
+      "author": "creator",
+      "note": "From the chat: the training picture is the astronaut hatching from an egg; the cleared picture is the viral Pope image.",
+      "scenes": [
+        "diffusion"
+      ],
+      "changes": [
+        {
+          "scene": "diffusion",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+            "1.4s The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+            "4.2s Training row above it: a photo of a coat on a hanger sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+            "10.1s The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5",
+            "16.3s The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner"
+          ],
+          "after": [
+            "0.0s 2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+            "1.4s The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+            "4.2s Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+            "10.1s The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5, until the viral image stands clear",
+            "16.3s The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner"
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's hold, and the same prompt and picture carry the whole scene",
+            "Static clears in place, step by step, with the prompt steering every step",
+            "Training pictures are real photos, a coat on a hanger, never the Pope"
+          ],
+          "after": [
+            "It opens on the scene before's hold, and the same prompt and picture carry the whole scene",
+            "Static clears in place, step by step, with the prompt steering every step",
+            "Training buries the astronaut-in-an-egg picture, never the Pope"
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              1.4,
+              "The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              4.2,
+              "Training row above it: a photo of a coat on a hanger sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              10.1,
+              "The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              16.3,
+              "The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              1.4,
+              "The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              4.2,
+              "Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              10.1,
+              "The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5, until the viral image stands clear",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              16.3,
+              "The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 252,
+      "parent": 251,
+      "at": 1792959394298,
+      "author": "creator",
+      "note": "From the chat: a picture Stable Diffusion made stands by its workshop; the coat card is the viral image.",
+      "scenes": [
+        "media-owned"
+      ],
+      "changes": [
+        {
+          "scene": "media-owned",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+            "1.7s Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights'; copies fly from it across the bank, their lines gone once they land",
+            "5.8s Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+            "11.4s The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+            "14.5s Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+            "24.2s The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words"
+          ],
+          "after": [
+            "0.0s 3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+            "1.7s Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights', a picture it made standing behind it (an astronaut hatching from an egg); copies fly from it across the bank, their lines gone once they land",
+            "5.8s Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+            "11.4s The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+            "14.5s Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+            "24.2s The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "keep",
+          "before": [
+            "Stable Diffusion and Flux stand on the near bank, beside Hugging Face's library",
+            "Strength and catch on a flat verdict card, never on the map",
+            "The lawsuits are dated text cards only",
+            "The coat card is the same sketch as in the chapter's first scene",
+            "The final frame is pulled back over both banks, with no words"
+          ],
+          "after": [
+            "Stable Diffusion and Flux stand on the near bank, beside Hugging Face's library",
+            "Strength and catch on a flat verdict card, never on the map",
+            "The lawsuits are dated text cards only",
+            "The coat card is the same viral image as in the chapter's first scene",
+            "The final frame is pulled back over both banks, with no words"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+              {
+                "part": "pq11aru",
+                "attend": "map"
+              }
+            ],
+            [
+              1.7,
+              "Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights'; copies fly from it across the bank, their lines gone once they land",
+              {
+                "part": "ped717c",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.8,
+              "Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+              {
+                "part": "ped717c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.4,
+              "The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.5,
+              "Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              24.2,
+              "The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+              {
+                "part": "pq11aru",
+                "attend": "map"
+              }
+            ],
+            [
+              1.7,
+              "Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights', a picture it made standing behind it (an astronaut hatching from an egg); copies fly from it across the bank, their lines gone once they land",
+              {
+                "part": "ped717c",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.8,
+              "Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+              {
+                "part": "ped717c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.4,
+              "The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.5,
+              "Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              24.2,
+              "The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
