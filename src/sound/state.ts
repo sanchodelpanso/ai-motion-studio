@@ -10,6 +10,12 @@ export function useSoundStatus(board: string) {
     catch (e) { if (alive.current) setError((e as Error).message); return null; }
   }, [board]);
   useEffect(() => { alive.current = true; refresh(); return () => { alive.current = false; }; }, [refresh]);
+  // Sound added elsewhere (an upload from the chat or another tab) is heard once the window is back in front.
+  useEffect(() => {
+    const again = () => { if (document.visibilityState === 'visible') refresh(); };
+    window.addEventListener('focus', again); document.addEventListener('visibilitychange', again);
+    return () => { window.removeEventListener('focus', again); document.removeEventListener('visibilitychange', again); };
+  }, [refresh]);
   return { status, error, refresh };
 }
 
