@@ -73170,6 +73170,126 @@
           ]
         }
       ]
+    },
+    {
+      "n": 255,
+      "parent": 254,
+      "at": 1792961685795,
+      "author": "creator",
+      "note": "From the chat: Seedance and Kling play their makers' official demos.",
+      "scenes": [
+        "video-gen"
+      ],
+      "changes": [
+        {
+          "scene": "video-gen",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+            "5.8s '2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+            "10.0s The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+            "14.5s The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence",
+            "17.0s Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road"
+          ],
+          "after": [
+            "0.0s 2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+            "5.8s '2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+            "10.0s The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+            "14.5s The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence",
+            "17.0s Veo moves aside; 'from China' over two more players, each playing its maker's own demo: ByteDance's Seedance (a girl at a train window, a dragonfly landing on a flower) and Kuaishou's Kling (a sword duel in a temple courtyard)"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "Clips are simple drawn scenes, never real footage",
+            "Seedance and Kling get their studios in the city two scenes on",
+            "The 2023 frames are the real ModelScope clip, captioned with its name and date",
+            "Veo's clip is Google DeepMind's official Veo 3 demo, its sound played in the pause"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "Every player plays its maker's own official demo, never a drawn stand-in",
+            "Seedance and Kling get their studios in the city two scenes on",
+            "The 2023 frames are the real ModelScope clip, captioned with its name and date",
+            "Veo's clip is Google DeepMind's official Veo 3 demo, its sound played in the pause"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over two more players, each playing its maker's own demo: ByteDance's Seedance (a girl at a train window, a dragonfly landing on a flower) and Kuaishou's Kling (a sword duel in a temple courtyard)",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
