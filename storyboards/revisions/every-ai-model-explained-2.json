@@ -72212,6 +72212,232 @@
           ]
         }
       ]
+    },
+    {
+      "n": 248,
+      "parent": 247,
+      "at": 1792959000764,
+      "author": "creator",
+      "note": "From the chat: Nano Banana's edit is the creator's real cat photo and its wizard-hat edit.",
+      "scenes": [
+        "comeback"
+      ],
+      "changes": [
+        {
+          "scene": "comeback",
+          "field": "visuals",
+          "before": [
+            "0.0s The Gemini core splits into two speed gauges: Flash, a quick needle for everyday answers, and Pro, a slower, deeper one for reasoning and code",
+            "8.8s Pro feeds a blind arena card: answers A and B, a vote lands, the names unmask, and Gemini 2.5 Pro climbs to the top row of the leaderboard",
+            "16.8s A photo is edited in one prompt, a banana sticker on the edit; an App Store chart puts the Gemini app at number one",
+            "22.5s A monthly-users counter climbs to about 650 million"
+          ],
+          "after": [
+            "0.0s The Gemini core splits into two speed gauges: Flash, a quick needle for everyday answers, and Pro, a slower, deeper one for reasoning and code",
+            "8.8s Pro feeds a blind arena card: answers A and B, a vote lands, the names unmask, and Gemini 2.5 Pro climbs to the top row of the leaderboard",
+            "16.8s A real photo of a cat is edited in one prompt, 'give the cat a knitted wizard hat': the hat wipes in on the copy beside it, a banana sticker on the edit; an App Store chart puts the Gemini app at number one",
+            "22.5s A monthly-users counter climbs to about 650 million"
+          ]
+        },
+        {
+          "scene": "comeback",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The Gemini core splits into two speed gauges: Flash, a quick needle for everyday answers, and Pro, a slower, deeper one for reasoning and code",
+              {
+                "part": "plybglx",
+                "attend": "model"
+              }
+            ],
+            [
+              8.756,
+              "Pro feeds a blind arena card: answers A and B, a vote lands, the names unmask, and Gemini 2.5 Pro climbs to the top row of the leaderboard",
+              {
+                "part": "ptkugmg",
+                "attend": "model"
+              }
+            ],
+            [
+              16.77,
+              "A photo is edited in one prompt, a banana sticker on the edit; an App Store chart puts the Gemini app at number one",
+              {
+                "part": "p58lpdb",
+                "attend": "app"
+              }
+            ],
+            [
+              22.466,
+              "A monthly-users counter climbs to about 650 million",
+              {
+                "part": "pn4dqs4",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The Gemini core splits into two speed gauges: Flash, a quick needle for everyday answers, and Pro, a slower, deeper one for reasoning and code",
+              {
+                "part": "plybglx",
+                "attend": "model"
+              }
+            ],
+            [
+              8.8,
+              "Pro feeds a blind arena card: answers A and B, a vote lands, the names unmask, and Gemini 2.5 Pro climbs to the top row of the leaderboard",
+              {
+                "part": "ptkugmg",
+                "attend": "model"
+              }
+            ],
+            [
+              16.8,
+              "A real photo of a cat is edited in one prompt, 'give the cat a knitted wizard hat': the hat wipes in on the copy beside it, a banana sticker on the edit; an App Store chart puts the Gemini app at number one",
+              {
+                "part": "p58lpdb",
+                "attend": "app"
+              }
+            ],
+            [
+              22.5,
+              "A monthly-users counter climbs to about 650 million",
+              {
+                "part": "pn4dqs4",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 249,
+      "parent": 248,
+      "at": 1792959001210,
+      "author": "creator",
+      "note": "From the chat: the Nano Banana callback is chapter 5's cat photo.",
+      "scenes": [
+        "pope-coat"
+      ],
+      "changes": [
+        {
+          "scene": "pope-coat",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's a Nano Banana photo, #1 on the App Store; each gone in seconds",
+            "6.3s The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+            "8.2s The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+            "13.7s Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+            "16.5s A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+            "20.9s The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark"
+          ],
+          "after": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+            "6.3s The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+            "8.2s The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+            "13.7s Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+            "16.5s A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+            "20.9s The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's a Nano Banana photo, #1 on the App Store; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "The feed scrolls up from the phone's own lines and stops on a photo card: a simple ink sketch of the Pope in a huge white puffer coat on a street, never photoreal; 'Mar 2023'",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
