@@ -73290,6 +73290,1304 @@
           ]
         }
       ]
+    },
+    {
+      "n": 256,
+      "parent": 255,
+      "at": 1792965362976,
+      "author": "creator",
+      "note": "From the chat: Drawn as still 46·H: a scanner frame indexes a feed of today's pages into a vector database, instead of an arm lifting three pages over the wall.",
+      "scenes": [
+        "perplexity"
+      ],
+      "changes": [
+        {
+          "scene": "perplexity",
+          "field": "visuals",
+          "before": [
+            "0.0s On the same stage the bare models go; Perplexity's teal tower rises with a search mast, and engines from OpenAI, Anthropic and others plug into its foot",
+            "6.2s Its arm swings over the cutoff wall, picks up today's three pages, numbered [1] [2] [3], and swings them back into a context window drawn as in Gemini's scenes; the answer is written with [1] [2] [3]",
+            "12.4s The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on",
+            "16.7s ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out",
+            "22.8s Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]",
+            "25.4s Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up"
+          ],
+          "after": [
+            "0.0s Same stage: the bare models go; Perplexity's teal tower rises, engines from OpenAI, Anthropic and others plug into its foot; beyond the wall scene 45's three pages give way to a huge feed of today's pages lying flat in lanes, streaming past nonstop",
+            "6.2s Perplexity's whole teal frame stands over the feed as a scanner: pages under its light curtain are chunked and ticked teal, chunks rise as vectors and ride a pipe over the wall into a glass vector database; a flat card: page → chunks → vectors",
+            "8.5s The question drops into the database and finds its three nearest points; they fly into a context window drawn as in Gemini's scenes as [1] [2] [3], and the answer is written with [1] [2] [3]",
+            "12.4s The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on",
+            "16.7s ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out",
+            "22.8s Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]",
+            "25.4s Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up"
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "keep",
+          "before": [
+            "Pages enter the context window before the answer is written",
+            "The context window looks as it does in Gemini's scenes; the deep research loop has the agent loop's look from Claude's chapter",
+            "The glue card is the one from the AI Overviews scene",
+            "Strength and catch on a flat verdict card, never as pills on the map",
+            "One move to the map, at the end, carried by the card: Perplexity's tower on the far bank"
+          ],
+          "after": [
+            "Pages enter the context window before the answer is written",
+            "The model's own knowledge still stops at the wall: the feed grows Perplexity's vector database, never the model, which reads it only through the context window",
+            "The context window looks as it does in Gemini's scenes; the deep research loop has the agent loop's look from Claude's chapter",
+            "The glue card is the one from the AI Overviews scene",
+            "Strength and catch on a flat verdict card, never as pills on the map",
+            "One move to the map, at the end, carried by the card: Perplexity's tower on the far bank"
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On the same stage the bare models go; Perplexity's teal tower rises with a search mast, and engines from OpenAI, Anthropic and others plug into its foot",
+              {
+                "part": "po4o8q2"
+              }
+            ],
+            [
+              6.2,
+              "Its arm swings over the cutoff wall, picks up today's three pages, numbered [1] [2] [3], and swings them back into a context window drawn as in Gemini's scenes; the answer is written with [1] [2] [3]",
+              {
+                "part": "pg2xeps"
+              }
+            ],
+            [
+              12.4,
+              "The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on",
+              {
+                "part": "prb2xmb"
+              }
+            ],
+            [
+              16.7,
+              "ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out",
+              {
+                "part": "p027ifi"
+              }
+            ],
+            [
+              22.8,
+              "Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]",
+              {
+                "part": "pqhcjjn"
+              }
+            ],
+            [
+              25.4,
+              "Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up",
+              {
+                "part": "pogjp9b"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Same stage: the bare models go; Perplexity's teal tower rises, engines from OpenAI, Anthropic and others plug into its foot; beyond the wall scene 45's three pages give way to a huge feed of today's pages lying flat in lanes, streaming past nonstop"
+            ],
+            [
+              6.2,
+              "Perplexity's whole teal frame stands over the feed as a scanner: pages under its light curtain are chunked and ticked teal, chunks rise as vectors and ride a pipe over the wall into a glass vector database; a flat card: page → chunks → vectors"
+            ],
+            [
+              8.5,
+              "The question drops into the database and finds its three nearest points; they fly into a context window drawn as in Gemini's scenes as [1] [2] [3], and the answer is written with [1] [2] [3]"
+            ],
+            [
+              12.4,
+              "The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on"
+            ],
+            [
+              16.7,
+              "ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out"
+            ],
+            [
+              22.8,
+              "Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]"
+            ],
+            [
+              25.4,
+              "Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 257,
+      "parent": 256,
+      "at": 1792965984879,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "pope-coat"
+      ],
+      "changes": [
+        {
+          "scene": "pope-coat",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+            "6.3s The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+            "8.2s The feed scrolls up from the phone's own lines and stops on the viral picture itself: the Pope in a huge white puffer coat; 'Mar 2023'",
+            "13.7s Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+            "16.5s A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+            "20.9s The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark"
+          ],
+          "after": [
+            "0.0s 3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine, running hot, the Ghibli trend's corgi picture stands up; over Google's, chapter 5's Nano Banana cat gets its wizard hat; each gone in seconds",
+            "6.3s The camera comes straight down over a handset lying on Google's campus, chapter 2's phone, until it is flat and the city is gone",
+            "8.2s Its feed scrolls up and stops on the viral picture itself, the Pope in a huge white puffer coat; 'Mar 2023'; the likes start",
+            "13.7s The post flies out to laptops, tablets, phones and a news screen; views climb to 20 million, reactions pile on, and a poll says most think it is a real photo",
+            "16.5s The picture lifts off the phone beside a camera that gets a red no-sign: 'no camera'; the print turns over to Midjourney's /imagine prompt, typed in Chicago, labelled 'AI-generated · Midjourney'",
+            "20.9s The prompt to the left, the picture to the right, a dark engine marked with Midjourney's logo and a question between them, the prompt's words drifting in"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "onScreen",
+          "before": [
+            "Mar 2023",
+            "AI-generated · Midjourney · no camera"
+          ],
+          "after": [
+            "Mar 2023",
+            "no camera",
+            "AI-generated · Midjourney"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "The Pope picture is the viral Midjourney image itself, always labelled AI-generated",
+            "No real social posts: counters and blank reaction bubbles only",
+            "The Ghibli and Nano Banana cards are brief callbacks to their own scenes",
+            "City to flat through a top-down camera onto the phone, never a fade of the subject"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "The Pope picture is the viral Midjourney image itself, always labelled AI-generated",
+            "No real social accounts: blank posts, counters, reactions and a poll only",
+            "The Ghibli and Nano Banana cards are brief callbacks with their own pictures",
+            "City to flat through a top-down camera onto chapter 2's handset",
+            "Every company by its real logo"
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine a Ghibli-style portrait stands up, the engine running hot under it, then over Google's chapter 5's Nano Banana cat photo gets its wizard hat, #1 on the App Store; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes down over a phone lying on Google's campus until its screen fills the frame; the city goes, the phone is flat",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "The feed scrolls up from the phone's own lines and stops on the viral picture itself: the Pope in a huge white puffer coat; 'Mar 2023'",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "Views and shares climb beside the phone, and blank reaction bubbles pile on: 'real?', 'wow', 'no way'",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "A camera struck through; the picture lifts off the phone and turns over like a print: the prompt typed on its back, 'typed by a man in Chicago', labelled 'AI-generated · Midjourney' and 'no camera'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The picture slides out from behind its own back: the prompt on one side, the picture on the other, an arrow between them with a question mark",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city, opening on the scene before's last frame: the camera drifts along the far bank; over OpenAI's engine, running hot, the Ghibli trend's corgi picture stands up; over Google's, chapter 5's Nano Banana cat gets its wizard hat; each gone in seconds",
+              {
+                "part": "p2x7jqd",
+                "attend": "map"
+              }
+            ],
+            [
+              6.3,
+              "The camera comes straight down over a handset lying on Google's campus, chapter 2's phone, until it is flat and the city is gone",
+              {
+                "part": "p2x7jqd"
+              }
+            ],
+            [
+              8.2,
+              "Its feed scrolls up and stops on the viral picture itself, the Pope in a huge white puffer coat; 'Mar 2023'; the likes start",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              13.7,
+              "The post flies out to laptops, tablets, phones and a news screen; views climb to 20 million, reactions pile on, and a poll says most think it is a real photo",
+              {
+                "part": "p2v4w1u"
+              }
+            ],
+            [
+              16.5,
+              "The picture lifts off the phone beside a camera that gets a red no-sign: 'no camera'; the print turns over to Midjourney's /imagine prompt, typed in Chicago, labelled 'AI-generated · Midjourney'",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              20.9,
+              "The prompt to the left, the picture to the right, a dark engine marked with Midjourney's logo and a question between them, the prompt's words drifting in",
+              {
+                "part": "phuuhw8"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "pope-coat",
+          "field": "type",
+          "before": [
+            [
+              9.6,
+              "Mar 2023",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              19.6,
+              "AI-generated · Midjourney · no camera",
+              {
+                "part": "pad5goc"
+              }
+            ]
+          ],
+          "after": [
+            [
+              9.7,
+              "Mar 2023",
+              {
+                "part": "pgx04cj"
+              }
+            ],
+            [
+              17.3,
+              "no camera",
+              {
+                "part": "pad5goc"
+              }
+            ],
+            [
+              19.8,
+              "AI-generated · Midjourney",
+              {
+                "part": "pad5goc"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 258,
+      "parent": 257,
+      "at": 1792965985357,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "diffusion"
+      ],
+      "changes": [
+        {
+          "scene": "diffusion",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+            "1.4s The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+            "4.2s Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+            "10.1s The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5, until the viral image stands clear",
+            "16.3s The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner"
+          ],
+          "after": [
+            "0.0s Opening on the scene before's hold: chapter 2's GPT and its token row, Paris dropping into the slot, appear over it and are struck through: 'one token at a time'",
+            "1.4s The question on Midjourney's engine turns into 'diffusion'; the prompt, the engine and the picture move down to become the generating row",
+            "4.2s Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+            "10.1s The Pope picture turns to pure static; five violet pulses run from the prompt through the engine, each clearing a fifth of it, step 1 to 5",
+            "16.3s The training row goes; chapter 3's look inside the Transformer reads the prompt, attention heaviest on 'white', 'puffer' and 'coat'; chapter 3's paper lands beside it, then a copy lands on the engine"
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "onScreen",
+          "before": [
+            "diffusion",
+            "learn to undo each step",
+            "2017 Transformer design"
+          ],
+          "after": [
+            "diffusion",
+            "learn to undo each step"
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's hold, and the same prompt and picture carry the whole scene",
+            "Static clears in place, step by step, with the prompt steering every step",
+            "Training buries the astronaut-in-an-egg picture, never the Pope"
+          ],
+          "after": [
+            "It opens on the scene before's hold, and the same prompt and picture carry the whole scene",
+            "Static clears in place, step by step, with the prompt steering every step",
+            "Training buries the astronaut picture, never the Pope",
+            "Chapter 2's GPT and tokens and chapter 3's Transformer card and paper, as those chapters drew them"
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D, opening on the scene before's hold: the engine chapter's token row slides in over it and is struck through",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              1.4,
+              "The question mark on the arrow opens into the word 'diffusion'; the row moves down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              4.2,
+              "Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              10.1,
+              "The Pope picture turns to pure static; five pulses run from the prompt along the arrow, each clearing a fifth of it, step 1 to 5, until the viral image stands clear",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              16.3,
+              "The training row goes; the prompt's words rise into a reader, attention lines weighing 'white', 'puffer' and 'coat'; a '2017 Transformer design' stamp lands on the reader, later on the cleaner",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opening on the scene before's hold: chapter 2's GPT and its token row, Paris dropping into the slot, appear over it and are struck through: 'one token at a time'",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              1.4,
+              "The question on Midjourney's engine turns into 'diffusion'; the prompt, the engine and the picture move down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              4.2,
+              "Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              10.1,
+              "The Pope picture turns to pure static; five violet pulses run from the prompt through the engine, each clearing a fifth of it, step 1 to 5",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              16.3,
+              "The training row goes; chapter 3's look inside the Transformer reads the prompt, attention heaviest on 'white', 'puffer' and 'coat'; chapter 3's paper lands beside it, then a copy lands on the engine",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "type",
+          "before": [
+            [
+              1.4,
+              "diffusion",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              8.8,
+              "learn to undo each step",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              18.9,
+              "2017 Transformer design",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.9,
+              "diffusion",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              8.8,
+              "learn to undo each step",
+              {
+                "part": "pi8ndqf"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 259,
+      "parent": 258,
+      "at": 1792965985841,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "video-gen"
+      ],
+      "changes": [
+        {
+          "scene": "video-gen",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+            "5.8s '2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+            "10.0s The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+            "14.5s The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence",
+            "17.0s Veo moves aside; 'from China' over two more players, each playing its maker's own demo: ByteDance's Seedance (a girl at a train window, a dragonfly landing on a flower) and Kuaishou's Kling (a sword duel in a temple courtyard)"
+          ],
+          "after": [
+            "0.0s The picture slides to the middle and tilts into the front of a stack of frames standing along time, all static; they clear together in five steps, violet threads through the same points of every frame: 'all frames must agree'",
+            "5.8s '2023' stamps; the frames fall back to static and the threads snap red; each frame clears on its own into the real ModelScope clip 'Will Smith eating spaghetti', face and hands melting frame to frame",
+            "10.0s The stack folds into its front frame, which opens into Veo 3's player by Google DeepMind's logo, playing DeepMind's own sailor demo, its own sound running as a waveform",
+            "14.5s The narrator stops and the clip's own sound plays: the sailor's line, fading under the next sentence",
+            "17.0s Veo moves aside; 'from China' over Seedance by ByteDance's logo and Kling by Kling's and Kuaishou's, each playing its maker's own demo"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "onScreen",
+          "before": [
+            "all frames must agree",
+            "Will Smith eating spaghetti · ModelScope · Mar 2023",
+            "Veo 3 · Google · May 2025 · its own sound",
+            "from China: Seedance · ByteDance, Kling · Kuaishou"
+          ],
+          "after": [
+            "all frames must agree",
+            "2023",
+            "from China"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "Every player plays its maker's own official demo, never a drawn stand-in",
+            "Seedance and Kling get their studios in the city two scenes on",
+            "The 2023 frames are the real ModelScope clip, captioned with its name and date",
+            "Veo's clip is Google DeepMind's official Veo 3 demo, its sound played in the pause"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "Every player plays its maker's own official demo",
+            "The 2023 frames are the real ModelScope clip, captioned with Alibaba's logo",
+            "Every maker by its real logo"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025', playing Google DeepMind's own demo: an old sailor at a ship's rail; its own sound runs as a waveform under the clip",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The narrator stops and the clip's own sound plays: the sailor's line 'And she commands your awe, with every breaking light', its last word fading under the next sentence"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over two more players, each playing its maker's own demo: ByteDance's Seedance (a girl at a train window, a dragonfly landing on a flower) and Kuaishou's Kling (a sword duel in a temple courtyard)",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The picture slides to the middle and tilts into the front of a stack of frames standing along time, all static; they clear together in five steps, violet threads through the same points of every frame: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps; the frames fall back to static and the threads snap red; each frame clears on its own into the real ModelScope clip 'Will Smith eating spaghetti', face and hands melting frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The stack folds into its front frame, which opens into Veo 3's player by Google DeepMind's logo, playing DeepMind's own sailor demo, its own sound running as a waveform",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The narrator stops and the clip's own sound plays: the sailor's line, fading under the next sentence"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over Seedance by ByteDance's logo and Kling by Kling's and Kuaishou's, each playing its maker's own demo",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "type",
+          "before": [
+            [
+              4.4,
+              "all frames must agree",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              6.9,
+              "Will Smith eating spaghetti · ModelScope · Mar 2023",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "Veo 3 · Google · May 2025 · its own sound",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              18.5,
+              "from China: Seedance · ByteDance, Kling · Kuaishou",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              4.4,
+              "all frames must agree",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.9,
+              "2023",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              18.5,
+              "from China",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 260,
+      "parent": 259,
+      "at": 1792965986303,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "sound-gen"
+      ],
+      "changes": [
+        {
+          "scene": "sound-gen",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D: Seedance and Kling go; Veo's own sound lifts out of its player into a big waveform, the engine chapter's token row sliding in above it",
+            "2.0s Cuts run through the waveform, the slices part, and each drops a numbered token; two empty slots at the end fill with predicted slices one at a time, as 'Paris' drops into the text row's slot",
+            "9.7s ElevenLabs' card: a typed line is spoken as a waveform; a short voice sample docks and the speech takes on its shape and colour",
+            "14.3s Suno's card beside it: a whole song with its vocal line, the playhead starting",
+            "16.6s The Suno song plays, then eases under"
+          ],
+          "after": [
+            "0.0s Seedance and Kling go; chapter 2's GPT and its sentence come in on top, and Veo's own sound lifts out of its player into a big waveform below",
+            "2.0s Cuts run through the waveform; the slices part and become numbered token tiles beside a dark audio engine, as chapter 2 laid tokens out, two slots waiting at the end",
+            "5.6s Chapter 2's score card ranks the next sound token; the winner drops into the slot and a speaker plays it, then the next, as Paris drops into the sentence above",
+            "9.7s ElevenLabs' card by its logo: its voices, a typed line spoken as a waveform, then a 10-second sample at the mic becomes a new voice and the speech takes its shape",
+            "14.3s Suno's card by its logo beside it: a song's cover, title, lyric and its stems, the playhead starting",
+            "16.6s The song plays, then eases under"
+          ]
+        },
+        {
+          "scene": "sound-gen",
+          "field": "onScreen",
+          "before": [
+            "predicted",
+            "ElevenLabs · text to speech",
+            "Suno · whole songs"
+          ],
+          "after": [
+            "ElevenLabs · text to speech",
+            "Suno · whole songs"
+          ]
+        },
+        {
+          "scene": "sound-gen",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "Audio tokens predicted the way 'Paris' was",
+            "ElevenLabs on the left, Suno on the right: the next scene lands them on their roofs"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "Audio tokens predicted the way 'Paris' was, with chapter 2's score card",
+            "ElevenLabs on the left, Suno on the right: the next scene lands them on their roofs",
+            "Companies by their real logos"
+          ]
+        },
+        {
+          "scene": "sound-gen",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D: Seedance and Kling go; Veo's own sound lifts out of its player into a big waveform, the engine chapter's token row sliding in above it",
+              {
+                "part": "pylepvn"
+              }
+            ],
+            [
+              2,
+              "Cuts run through the waveform, the slices part, and each drops a numbered token; two empty slots at the end fill with predicted slices one at a time, as 'Paris' drops into the text row's slot",
+              {
+                "part": "psb6j48"
+              }
+            ],
+            [
+              9.7,
+              "ElevenLabs' card: a typed line is spoken as a waveform; a short voice sample docks and the speech takes on its shape and colour",
+              {
+                "part": "p5p09he"
+              }
+            ],
+            [
+              14.3,
+              "Suno's card beside it: a whole song with its vocal line, the playhead starting",
+              {
+                "part": "pl7209u"
+              }
+            ],
+            [
+              16.6,
+              "The Suno song plays, then eases under"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Seedance and Kling go; chapter 2's GPT and its sentence come in on top, and Veo's own sound lifts out of its player into a big waveform below",
+              {
+                "part": "pylepvn"
+              }
+            ],
+            [
+              2,
+              "Cuts run through the waveform; the slices part and become numbered token tiles beside a dark audio engine, as chapter 2 laid tokens out, two slots waiting at the end",
+              {
+                "part": "psb6j48"
+              }
+            ],
+            [
+              5.6,
+              "Chapter 2's score card ranks the next sound token; the winner drops into the slot and a speaker plays it, then the next, as Paris drops into the sentence above",
+              {
+                "part": "psb6j48"
+              }
+            ],
+            [
+              9.7,
+              "ElevenLabs' card by its logo: its voices, a typed line spoken as a waveform, then a 10-second sample at the mic becomes a new voice and the speech takes its shape",
+              {
+                "part": "p5p09he"
+              }
+            ],
+            [
+              14.3,
+              "Suno's card by its logo beside it: a song's cover, title, lyric and its stems, the playhead starting",
+              {
+                "part": "pl7209u"
+              }
+            ],
+            [
+              16.6,
+              "The song plays, then eases under"
+            ]
+          ]
+        },
+        {
+          "scene": "sound-gen",
+          "field": "type",
+          "before": [
+            [
+              6.9,
+              "predicted",
+              {
+                "part": "psb6j48"
+              }
+            ],
+            [
+              9.7,
+              "ElevenLabs · text to speech",
+              {
+                "part": "p5p09he"
+              }
+            ],
+            [
+              14.3,
+              "Suno · whole songs",
+              {
+                "part": "pl7209u"
+              }
+            ]
+          ],
+          "after": [
+            [
+              9.7,
+              "ElevenLabs · text to speech",
+              {
+                "part": "p5p09he"
+              }
+            ],
+            [
+              14.3,
+              "Suno · whole songs",
+              {
+                "part": "pl7209u"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 261,
+      "parent": 260,
+      "at": 1792965986783,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "engine-or-harness"
+      ],
+      "changes": [
+        {
+          "scene": "engine-or-harness",
+          "field": "visuals",
+          "before": [
+            "0.0s Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them; the cards shrink onto their roofs as the camera tilts up over the studio district beside the labs",
+            "1.8s The studios turn see-through: a violet engine of its own glows in Midjourney's, ElevenLabs' and Suno's, one after another; across the street Anthropic's engine pulses the same way",
+            "6.2s The camera pulls back over the far bank to Google's Veo room and the Seedance and Kling studios",
+            "7.8s Higgsfield's studio rises with empty bays; pipes run out to Veo, Seedance and Kling, requests riding them; its app card: the engine picker, camera moves and a character the same in every shot; it shrinks onto the building",
+            "17.5s The pipes tuck away; 'Which engine is inside?' over the district"
+          ],
+          "after": [
+            "0.0s Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them in the media district east of Google; the cards shrink onto the roofs as the camera tilts up over the lot: dishes, sound stages, a mast, a water tower",
+            "1.8s Midjourney's, ElevenLabs' and Suno's studios turn see-through, a violet engine of its own glowing in each; flat, their logos line up beside Anthropic's and Claude: 'train their own'",
+            "6.2s The camera eases over the lot's sound stages: ByteDance's Seedance, Kuaishou's Kling and Google DeepMind's Veo",
+            "7.8s Higgsfield's studio rises with empty bays; pipes run to the three stages, whose engines light as each lands; its app card picks by logos, adds camera moves and a character the same every shot, then shrinks onto it",
+            "17.5s The pipes tuck away and every wall closes again; 'Which engine is inside?' over the district"
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "onScreen",
+          "before": [
+            "Higgsfield · video app · a harness",
+            "Which engine is inside?"
+          ],
+          "after": [
+            "Train their own",
+            "Higgsfield · video app · a harness",
+            "Which engine is inside?"
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame, through a top-down camera onto the roofs",
+            "Own engines glow violet inside their studios; Higgsfield only borrows",
+            "The pipes are temporary and gone by the end"
+          ],
+          "after": [
+            "It opens on the scene before's last frame, through a top-down camera onto the roofs",
+            "Every studio of the chapter stands in one district on the map, east of Google's campus",
+            "Own engines glow violet inside their studios; Higgsfield only borrows",
+            "The pipes are temporary and gone by the end",
+            "Companies by their real logos"
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them; the cards shrink onto their roofs as the camera tilts up over the studio district beside the labs",
+              {
+                "part": "pv9ec9s",
+                "attend": "map"
+              }
+            ],
+            [
+              1.8,
+              "The studios turn see-through: a violet engine of its own glows in Midjourney's, ElevenLabs' and Suno's, one after another; across the street Anthropic's engine pulses the same way",
+              {
+                "part": "py4v5qo",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.2,
+              "The camera pulls back over the far bank to Google's Veo room and the Seedance and Kling studios",
+              {
+                "part": "pky2yt2",
+                "attend": "map"
+              }
+            ],
+            [
+              7.8,
+              "Higgsfield's studio rises with empty bays; pipes run out to Veo, Seedance and Kling, requests riding them; its app card: the engine picker, camera moves and a character the same in every shot; it shrinks onto the building",
+              {
+                "part": "p11be80",
+                "attend": "territory"
+              }
+            ],
+            [
+              17.5,
+              "The pipes tuck away; 'Which engine is inside?' over the district",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them in the media district east of Google; the cards shrink onto the roofs as the camera tilts up over the lot: dishes, sound stages, a mast, a water tower",
+              {
+                "part": "pv9ec9s",
+                "attend": "map"
+              }
+            ],
+            [
+              1.8,
+              "Midjourney's, ElevenLabs' and Suno's studios turn see-through, a violet engine of its own glowing in each; flat, their logos line up beside Anthropic's and Claude: 'train their own'",
+              {
+                "part": "py4v5qo",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.2,
+              "The camera eases over the lot's sound stages: ByteDance's Seedance, Kuaishou's Kling and Google DeepMind's Veo",
+              {
+                "part": "pky2yt2",
+                "attend": "map"
+              }
+            ],
+            [
+              7.8,
+              "Higgsfield's studio rises with empty bays; pipes run to the three stages, whose engines light as each lands; its app card picks by logos, adds camera moves and a character the same every shot, then shrinks onto it",
+              {
+                "part": "p11be80",
+                "attend": "territory"
+              }
+            ],
+            [
+              17.5,
+              "The pipes tuck away and every wall closes again; 'Which engine is inside?' over the district",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "type",
+          "before": [
+            [
+              11.5,
+              "Higgsfield · video app · a harness",
+              {
+                "part": "p11be80"
+              }
+            ],
+            [
+              18,
+              "Which engine is inside?",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ],
+          "after": [
+            [
+              4.3,
+              "Train their own",
+              {
+                "part": "py4v5qo"
+              }
+            ],
+            [
+              11.5,
+              "Higgsfield · video app · a harness",
+              {
+                "part": "p11be80"
+              }
+            ],
+            [
+              18,
+              "Which engine is inside?",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 262,
+      "parent": 261,
+      "at": 1792965987269,
+      "author": "creator",
+      "note": "From the chat: drawn by hand after the comments; the plan matches the drawing.",
+      "scenes": [
+        "media-owned"
+      ],
+      "changes": [
+        {
+          "scene": "media-owned",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+            "1.7s Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights', a picture it made standing behind it (an astronaut hatching from an egg); copies fly from it across the bank, their lines gone once they land",
+            "5.8s Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+            "11.4s The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+            "14.5s Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+            "24.2s The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words"
+          ],
+          "after": [
+            "0.0s 3D city: the question goes and the camera crosses the river from the lot to the owned bank straight across",
+            "1.7s Stable Diffusion rises as its engine alone, Stability AI's logo on it, trees cleared, a picture it made beside it (an astronaut hatching from an egg); copies fly off in every direction",
+            "5.8s Over the street Black Forest Labs' observatory rises as three researchers walk across to it; its dome parts and the Flux engine rises through it like a telescope",
+            "11.4s The camera pulls back over both banks and a violet line rings the whole district, the lot and the owned bank together; flat on the left, the district's verdict card: its owned side and its catch",
+            "14.5s Two lawsuit cards under it, by logos: Getty Images v. Stability AI · 2023, and Universal, Sony and Warner v. Suno & Udio · 2024, stamped 'some since licensed'",
+            "24.2s The cases make way for the coat, the same viral image, stamped 'never happened'; then the cards and names go and the camera pulls back over both banks, no words"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "keep",
+          "before": [
+            "Stable Diffusion and Flux stand on the near bank, beside Hugging Face's library",
+            "Strength and catch on a flat verdict card, never on the map",
+            "The lawsuits are dated text cards only",
+            "The coat card is the same viral image as in the chapter's first scene",
+            "The final frame is pulled back over both banks, with no words"
+          ],
+          "after": [
+            "Stable Diffusion and Black Forest Labs stand straight across the river from the lot: one district",
+            "Stable Diffusion is its engine alone; Black Forest Labs an observatory, Flux rising from it; no download laptop",
+            "Strength and catch on a flat verdict card beside the district, never on the map",
+            "The lawsuits are dated cards by logos; the coat is the same viral image",
+            "The final frame is pulled back over both banks, with no words"
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: the question goes and the camera crosses the river to the near bank, beside Hugging Face's library",
+              {
+                "part": "pq11aru",
+                "attend": "map"
+              }
+            ],
+            [
+              1.7,
+              "Stable Diffusion's workshop rises, its open engine in the yard, 'Stable Diffusion · 2022 · open weights', a picture it made standing behind it (an astronaut hatching from an egg); copies fly from it across the bank, their lines gone once they land",
+              {
+                "part": "ped717c",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.8,
+              "Black Forest Labs' workshop rises beside it as three researchers walk over; its Flux engine rises; a laptop downloads Flux, its bar filling, and makes a picture 'made offline'",
+              {
+                "part": "ped717c",
+                "attend": "owned-machine"
+              }
+            ],
+            [
+              11.4,
+              "The camera pulls back over both banks; flat, the district's verdict card: strength, an owned side too; catch, trained on others' work",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.5,
+              "Two case cards beside it: 'Getty Images v. Stability AI · 2023' and 'Major labels v. Suno & Udio · 2024', the second stamped 'some since licensed'",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              24.2,
+              "The cases make way for the chapter's coat card, stamped 'never happened'; then all of it goes and the camera pulls back over both banks, no words",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city: the question goes and the camera crosses the river from the lot to the owned bank straight across",
+              {
+                "part": "pq11aru",
+                "attend": "map"
+              }
+            ],
+            [
+              1.7,
+              "Stable Diffusion rises as its engine alone, Stability AI's logo on it, trees cleared, a picture it made beside it (an astronaut hatching from an egg); copies fly off in every direction",
+              {
+                "part": "ped717c",
+                "attend": "weights"
+              }
+            ],
+            [
+              5.8,
+              "Over the street Black Forest Labs' observatory rises as three researchers walk across to it; its dome parts and the Flux engine rises through it like a telescope",
+              {
+                "part": "ped717c",
+                "attend": "weights"
+              }
+            ],
+            [
+              11.4,
+              "The camera pulls back over both banks and a violet line rings the whole district, the lot and the owned bank together; flat on the left, the district's verdict card: its owned side and its catch",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.5,
+              "Two lawsuit cards under it, by logos: Getty Images v. Stability AI · 2023, and Universal, Sony and Warner v. Suno & Udio · 2024, stamped 'some since licensed'",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              24.2,
+              "The cases make way for the coat, the same viral image, stamped 'never happened'; then the cards and names go and the camera pulls back over both banks, no words",
+              {
+                "part": "pd8ehv2",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "media-owned",
+          "field": "type",
+          "before": [
+            [
+              3,
+              "Stable Diffusion · 2022 · open weights",
+              {
+                "part": "ped717c"
+              }
+            ],
+            [
+              6.9,
+              "Black Forest Labs · Flux · open weights",
+              {
+                "part": "ped717c"
+              }
+            ],
+            [
+              12.4,
+              "Catch: trained on others' work",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.6,
+              "Getty Images v. Stability AI · 2023 · Major labels v. Suno & Udio · 2024",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              26.3,
+              "Never happened",
+              {
+                "part": "pd8ehv2"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3,
+              "Stable Diffusion · 2022 · open weights",
+              {
+                "part": "ped717c"
+              }
+            ],
+            [
+              9.5,
+              "Black Forest Labs · Flux · open weights",
+              {
+                "part": "ped717c"
+              }
+            ],
+            [
+              13.6,
+              "Catch: trained on others' work",
+              {
+                "part": "prx9ruq"
+              }
+            ],
+            [
+              14.6,
+              "Getty Images v. Stability AI · 2023 · Major labels v. Suno & Udio · 2024",
+              {
+                "part": "pxghdhj"
+              }
+            ],
+            [
+              26.3,
+              "Never happened",
+              {
+                "part": "pd8ehv2"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
