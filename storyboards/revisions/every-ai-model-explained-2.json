@@ -72854,6 +72854,203 @@
           ]
         }
       ]
+    },
+    {
+      "n": 253,
+      "parent": 252,
+      "at": 1792960057251,
+      "author": "creator",
+      "note": "From the chat: the melting example is the real 2023 ModelScope clip.",
+      "scenes": [
+        "video-gen"
+      ],
+      "changes": [
+        {
+          "scene": "video-gen",
+          "field": "visuals",
+          "before": [
+            "0.0s 2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+            "5.8s '2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: a face smears and a hand sprouts extra fingers from frame to frame",
+            "10.0s The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025'; its own sound runs as a waveform under the clip",
+            "14.5s The Veo clip plays, the sea and a sailing boat, its waveform moving",
+            "17.0s Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road"
+          ],
+          "after": [
+            "0.0s 2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+            "5.8s '2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+            "10.0s The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025'; its own sound runs as a waveform under the clip",
+            "14.5s The Veo clip plays, the sea and a sailing boat, its waveform moving",
+            "17.0s Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "onScreen",
+          "before": [
+            "all frames must agree",
+            "2023",
+            "Veo 3 · Google · May 2025 · its own sound",
+            "from China: Seedance · ByteDance, Kling · Kuaishou"
+          ],
+          "after": [
+            "all frames must agree",
+            "Will Smith eating spaghetti · ModelScope · Mar 2023",
+            "Veo 3 · Google · May 2025 · its own sound",
+            "from China: Seedance · ByteDance, Kling · Kuaishou"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "keep",
+          "before": [
+            "It opens on the scene before's last frame",
+            "Clips are simple drawn scenes, never real footage",
+            "Seedance and Kling get their studios in the city two scenes on"
+          ],
+          "after": [
+            "It opens on the scene before's last frame",
+            "Clips are simple drawn scenes, never real footage",
+            "Seedance and Kling get their studios in the city two scenes on",
+            "The 2023 frames are the real ModelScope clip, captioned with its name and date"
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: a face smears and a hand sprouts extra fingers from frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025'; its own sound runs as a waveform under the clip",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The Veo clip plays, the sea and a sailing boat, its waveform moving"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "2D: the reader and the prompt fade; the picture slides to the middle and becomes one frame of a filmstrip, the other frames sliding out from behind it, all static; they clear together in five steps, violet ties between neighbours pulsing: 'all frames must agree'",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.8,
+              "'2023' stamps on the strip; the frames fall back to static, the ties snap red, and each frame clears on its own: the real ModelScope clip 'Will Smith eating spaghetti', his face and hands melting from frame to frame",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "The strip folds into its middle frame, which opens into Veo 3's player, 'Google · May 2025'; its own sound runs as a waveform under the clip",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              14.5,
+              "The Veo clip plays, the sea and a sailing boat, its waveform moving"
+            ],
+            [
+              17,
+              "Veo moves aside; 'from China' over two more players: Seedance by ByteDance, a dancer, and Kling by Kuaishou, a car on a road",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "video-gen",
+          "field": "type",
+          "before": [
+            [
+              4.4,
+              "all frames must agree",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              5.9,
+              "2023",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "Veo 3 · Google · May 2025 · its own sound",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              18.5,
+              "from China: Seedance · ByteDance, Kling · Kuaishou",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              4.4,
+              "all frames must agree",
+              {
+                "part": "pcadzti"
+              }
+            ],
+            [
+              6.9,
+              "Will Smith eating spaghetti · ModelScope · Mar 2023",
+              {
+                "part": "pvr0un0"
+              }
+            ],
+            [
+              10,
+              "Veo 3 · Google · May 2025 · its own sound",
+              {
+                "part": "pg9xzg0"
+              }
+            ],
+            [
+              18.5,
+              "from China: Seedance · ByteDance, Kling · Kuaishou",
+              {
+                "part": "pzsutvw"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
