@@ -70808,6 +70808,260 @@
           ]
         }
       ]
+    },
+    {
+      "n": 239,
+      "parent": 238,
+      "at": 1792954813116,
+      "author": "creator",
+      "note": "From the chat: the crate replaced by the engine analogy: Meta ships the engine, not the factory of text that built it.",
+      "scenes": [
+        "open-myth"
+      ],
+      "changes": [
+        {
+          "scene": "open-myth",
+          "field": "keep",
+          "before": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable",
+            "The weights look like the engine chapter's cube lattice, in 3D"
+          ],
+          "after": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable",
+            "What ships is the engine (the weights), the same engine the video uses for every model; no box"
+          ]
+        },
+        {
+          "scene": "open-myth",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 39's pieces slide away; 'Open = open source = free' writes itself large across the frame",
+              {
+                "part": "pnkxunf"
+              }
+            ],
+            [
+              3.119,
+              "Both equals signs are struck through, and the words rise to the top",
+              {
+                "part": "piy3xrs"
+              }
+            ],
+            [
+              4.479,
+              "In 3D, a crate with Meta's mark opens; the weights rise out of it as a lattice of cubes, still tuning, 'Llama weights: included', while a tall stack of training text beside it has its threads cut and a fence round it: not included",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              9.074,
+              "A license stands up beside the crate, tied by strings to Meta's mark; a monthly-users scale slides in: a startup and a big app pass, the giant over the 700M line must ask Meta (Source: Llama license)",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              14.971,
+              "An open source crate stands beside it with weights, text and any use all inside; '≠' between them: 'Open-weight ≠ open source'",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 39's pieces slide away; 'Open = open source = free' writes itself large across the frame",
+              {
+                "part": "pnkxunf"
+              }
+            ],
+            [
+              3.1,
+              "Both equals signs are struck through, and the words rise to the top",
+              {
+                "part": "piy3xrs"
+              }
+            ],
+            [
+              4.5,
+              "In 3D, a crate with Meta's mark opens; the weights rise out of it as a lattice of cubes, still tuning, 'Llama weights: included', while a tall stack of training text beside it has its threads cut and a fence round it: not included",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              9.1,
+              "A license stands up beside the crate, tied by strings to Meta's mark; a monthly-users scale slides in: a startup and a big app pass, the giant over the 700M line must ask Meta (Source: Llama license)",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              15,
+              "An open source crate stands beside it with weights, text and any use all inside; '≠' between them: 'Open-weight ≠ open source'",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 240,
+      "parent": 239,
+      "at": 1792954813603,
+      "author": "creator",
+      "note": "From the chat: Meta's engine in place of the plinth.",
+      "scenes": [
+        "free-to-run"
+      ],
+      "changes": [
+        {
+          "scene": "free-to-run",
+          "field": "visuals",
+          "before": [
+            "0.0s On scene 40's stage the biggest Llama won't fit a laptop and runs on a server rack by the hour",
+            "5.3s Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B",
+            "19.8s In the same view the machines step left and Llama's verdict card stands beside them"
+          ],
+          "after": [
+            "0.0s On scene 40's stage Meta's engine grows into the biggest Llama, which won't fit a laptop and runs on a server rack by the hour",
+            "5.3s Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B",
+            "19.8s In the same view the machines step left and Llama's verdict card stands beside them"
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On scene 40's stage the biggest Llama won't fit a laptop and runs on a server rack by the hour"
+            ],
+            [
+              5.328,
+              "Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B"
+            ],
+            [
+              19.791,
+              "In the same view the machines step left and Llama's verdict card stands beside them"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On scene 40's stage Meta's engine grows into the biggest Llama, which won't fit a laptop and runs on a server rack by the hour"
+            ],
+            [
+              5.3,
+              "Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B"
+            ],
+            [
+              19.8,
+              "In the same view the machines step left and Llama's verdict card stands beside them"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 241,
+      "parent": 240,
+      "at": 1792954814106,
+      "author": "creator",
+      "note": "From the chat: Mistral's small open engine in place of the plinth.",
+      "scenes": [
+        "mistral-border"
+      ],
+      "changes": [
+        {
+          "scene": "mistral-border",
+          "field": "visuals",
+          "before": [
+            "0.0s Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+            "6.7s The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+            "9.1s On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+            "13.0s The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end"
+          ],
+          "after": [
+            "0.0s Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+            "6.7s The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in from Mistral's small open engine, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+            "9.1s On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+            "13.0s The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end"
+          ]
+        },
+        {
+          "scene": "mistral-border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+              {
+                "part": "pbu7t4m"
+              }
+            ],
+            [
+              6.696,
+              "The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c"
+              }
+            ],
+            [
+              9.105,
+              "On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+              {
+                "part": "p3mfs3a"
+              }
+            ],
+            [
+              12.969,
+              "The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end",
+              {
+                "part": "p2o5k8d"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+              {
+                "part": "pbu7t4m"
+              }
+            ],
+            [
+              6.7,
+              "The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in from Mistral's small open engine, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c"
+              }
+            ],
+            [
+              9.1,
+              "On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+              {
+                "part": "p3mfs3a"
+              }
+            ],
+            [
+              13,
+              "The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end",
+              {
+                "part": "p2o5k8d"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
