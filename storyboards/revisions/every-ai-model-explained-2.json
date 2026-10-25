@@ -70508,6 +70508,306 @@
           ]
         }
       ]
+    },
+    {
+      "n": 237,
+      "parent": 236,
+      "at": 1792954018473,
+      "author": "creator",
+      "note": "From the chat: drawn by hand on scene 44's stage; the plan matches the drawing.",
+      "scenes": [
+        "blind-spot"
+      ],
+      "changes": [
+        {
+          "scene": "blind-spot",
+          "field": "visuals",
+          "before": [
+            "0.0s Opening on scene 44's stage, the laptop slides aside and a bare model comes in from each side, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+            "5.8s A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'"
+          ],
+          "after": [
+            "0.0s On scene 44's stage the laptop and Mistral's plinth slide away; two bare models rise, a grey rented one and a green owned one; a dark wall marked 'Training cutoff' rises in front of them",
+            "2.0s A date strip runs along the floor from the models up to the wall and stops at 2024; beyond it today's stretch stays dashed and this morning's news stands on three web pages",
+            "5.8s 'What's in this morning's news?' comes in; each model reaches for today and is stopped at the wall; one answers with a guess, the other makes something up, stamped 'guess' and 'made up'"
+          ]
+        },
+        {
+          "scene": "blind-spot",
+          "field": "keep",
+          "before": [
+            "The wall stands between the models and today",
+            "It holds for both banks: a rented and an owned model sit behind the same wall"
+          ],
+          "after": [
+            "The wall stands between the models and today",
+            "It holds for both banks: a rented and an owned model sit behind the same wall",
+            "Same stage as scene 44: no move to the city"
+          ]
+        },
+        {
+          "scene": "blind-spot",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opening on scene 44's stage, the laptop slides aside and a bare model comes in from each side, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+              {
+                "part": "pvatqds",
+                "attend": "model"
+              }
+            ],
+            [
+              5.838,
+              "A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'",
+              {
+                "part": "pqu1obu",
+                "attend": "model"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On scene 44's stage the laptop and Mistral's plinth slide away; two bare models rise, a grey rented one and a green owned one; a dark wall marked 'Training cutoff' rises in front of them",
+              {
+                "part": "pvatqds"
+              }
+            ],
+            [
+              2,
+              "A date strip runs along the floor from the models up to the wall and stops at 2024; beyond it today's stretch stays dashed and this morning's news stands on three web pages"
+            ],
+            [
+              5.8,
+              "'What's in this morning's news?' comes in; each model reaches for today and is stopped at the wall; one answers with a guess, the other makes something up, stamped 'guess' and 'made up'",
+              {
+                "part": "pqu1obu"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 238,
+      "parent": 237,
+      "at": 1792954018958,
+      "author": "creator",
+      "note": "From the chat: drawn by hand on the stage, one move to the map at the end; the plan matches the drawing.",
+      "scenes": [
+        "perplexity"
+      ],
+      "changes": [
+        {
+          "scene": "perplexity",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: Perplexity's teal tower rises on the far bank, a tall search mast on its roof; temporary lines run to OpenAI's and Anthropic's buildings",
+            "6.2s 2.5D, back at the wall: the mast's search arm reaches over the cutoff wall, grabs three web pages and drops them into the model's context window, drawn as in Gemini's scenes, before the model writes an answer with [1] [2] [3] pills",
+            "12.4s Small search switches light inside ChatGPT, Claude and Gemini windows",
+            "16.7s One window flips to deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, as pages pile up and a timer runs into minutes; a long report with many numbered sources comes out",
+            "22.8s 3D pullback: the temporary lines tuck away; strength and catch pills stamp above Perplexity's tower, the glue-on-pizza card flashing beside the catch"
+          ],
+          "after": [
+            "0.0s On the same stage the bare models go; Perplexity's teal tower rises with a search mast, and engines from OpenAI, Anthropic and others plug into its foot",
+            "6.2s Its arm swings over the cutoff wall, picks up today's three pages, numbered [1] [2] [3], and swings them back into a context window drawn as in Gemini's scenes; the answer is written with [1] [2] [3]",
+            "12.4s The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on",
+            "16.7s ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out",
+            "22.8s Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]",
+            "25.4s Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up"
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "onScreen",
+          "before": [
+            "Perplexity: answer engine",
+            "[1] [2] [3]",
+            "Deep research: search, read, repeat → cited report",
+            "Strength: sourced current facts · Catch: check the link"
+          ],
+          "after": [
+            "Perplexity: answer engine",
+            "[1] [2] [3]",
+            "Deep research: search, read, check, repeat → cited report",
+            "Strength: current facts you can check",
+            "Catch: a link isn't proof"
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "keep",
+          "before": [
+            "Pages enter the context window before the answer is written",
+            "The context window looks as it does in Gemini's scenes; the deep research loop has the agent loop's look from Claude's chapter",
+            "The glue card is the one from the AI Overviews scene",
+            "Perplexity's tower sits on the far bank; its lines to other labs tuck away on the pullback"
+          ],
+          "after": [
+            "Pages enter the context window before the answer is written",
+            "The context window looks as it does in Gemini's scenes; the deep research loop has the agent loop's look from Claude's chapter",
+            "The glue card is the one from the AI Overviews scene",
+            "Strength and catch on a flat verdict card, never as pills on the map",
+            "One move to the map, at the end, carried by the card: Perplexity's tower on the far bank"
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: Perplexity's teal tower rises on the far bank, a tall search mast on its roof; temporary lines run to OpenAI's and Anthropic's buildings",
+              {
+                "part": "po4o8q2",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.18,
+              "2.5D, back at the wall: the mast's search arm reaches over the cutoff wall, grabs three web pages and drops them into the model's context window, drawn as in Gemini's scenes, before the model writes an answer with [1] [2] [3] pills",
+              {
+                "part": "pg2xeps",
+                "attend": "context-window"
+              }
+            ],
+            [
+              12.396,
+              "Small search switches light inside ChatGPT, Claude and Gemini windows",
+              {
+                "part": "prb2xmb",
+                "attend": "app"
+              }
+            ],
+            [
+              16.684,
+              "One window flips to deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, as pages pile up and a timer runs into minutes; a long report with many numbered sources comes out",
+              {
+                "part": "p027ifi",
+                "attend": "agent-loop"
+              }
+            ],
+            [
+              22.753,
+              "3D pullback: the temporary lines tuck away; strength and catch pills stamp above Perplexity's tower, the glue-on-pizza card flashing beside the catch",
+              {
+                "part": "pqhcjjn",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On the same stage the bare models go; Perplexity's teal tower rises with a search mast, and engines from OpenAI, Anthropic and others plug into its foot",
+              {
+                "part": "po4o8q2"
+              }
+            ],
+            [
+              6.2,
+              "Its arm swings over the cutoff wall, picks up today's three pages, numbered [1] [2] [3], and swings them back into a context window drawn as in Gemini's scenes; the answer is written with [1] [2] [3]",
+              {
+                "part": "pg2xeps"
+              }
+            ],
+            [
+              12.4,
+              "The stage steps left; ChatGPT, Claude and Gemini windows switch their Search toggles on",
+              {
+                "part": "prb2xmb"
+              }
+            ],
+            [
+              16.7,
+              "ChatGPT's window opens into deep research: the agent loop from Claude's chapter turns, search, read, check, repeat, pages pile up, its clock runs to 14 minutes; a report with 38 sources comes out",
+              {
+                "part": "p027ifi"
+              }
+            ],
+            [
+              22.8,
+              "Perplexity's verdict card: strength, current facts you can check, with [1] [2] [3]",
+              {
+                "part": "pqhcjjn"
+              }
+            ],
+            [
+              25.4,
+              "Catch: a link isn't proof, the AI Overviews glue card beside it; the card carries the move to the map, shrinking onto Perplexity's tower on the far bank as the camera tilts up",
+              {
+                "part": "pogjp9b"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "perplexity",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Perplexity: answer engine",
+              {
+                "part": "po4o8q2"
+              }
+            ],
+            [
+              6.18,
+              "[1] [2] [3]",
+              {
+                "part": "pg2xeps"
+              }
+            ],
+            [
+              16.684,
+              "Deep research: search, read, repeat → cited report",
+              {
+                "part": "p027ifi"
+              }
+            ],
+            [
+              22.753,
+              "Strength: sourced current facts · Catch: check the link",
+              {
+                "part": "pqhcjjn"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.7,
+              "Perplexity: answer engine"
+            ],
+            [
+              10.2,
+              "[1] [2] [3]"
+            ],
+            [
+              16.7,
+              "Deep research: search, read, check, repeat → cited report",
+              {
+                "part": "p027ifi"
+              }
+            ],
+            [
+              22.8,
+              "Strength: current facts you can check",
+              {
+                "part": "pqhcjjn"
+              }
+            ],
+            [
+              25.4,
+              "Catch: a link isn't proof",
+              {
+                "part": "pogjp9b"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
