@@ -138,7 +138,10 @@ export type ChatUndo =
   /** A chapter's theme as it was (null: it had none). */
   | { kind: 'theme'; chapter: string; was: ChapterTheme | null }
   /** A timeline comment changed: its words, picture and done as they were. */
-  | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; done: EditNote['done'] | null } };
+  | { kind: 'note-edit'; id: string; was: { text: string; image: string | null; done: EditNote['done'] | null } }
+  /** A decision the chat kept for every chat on its storyboard (tools/chat/decisions.ts): what it said before (null:
+   *  the chat added it). */
+  | { kind: 'decision'; scope: string; id: string; was: string | null };
 
 /** A small change the chat made at once. */
 export interface ChatChange {

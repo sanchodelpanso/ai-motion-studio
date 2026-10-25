@@ -2,7 +2,7 @@
 // regenerated from their notes, versions of a stretch, the visual review of its animatics, and its sketch mock.
 import { startVisualReview, visualReviewStatus, cancelVisualReview } from '../animatic-review.ts';
 import type { ShotEngine } from '../../src/storyboard/api.ts';
-import { readSceneEdit } from '../../src/storyboard/edit.ts';
+import { readSceneEdit, sceneEditProblem } from '../../src/storyboard/edit.ts';
 import { MAX_NOTE_CHARS } from '../../src/storyboard/types.ts';
 import { cancelMockJob, mockJobStatus, saveMockScene, startMockJob } from '../mock-job.ts';
 import { activityOf, during } from '../activity.ts';
@@ -99,7 +99,8 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
     }
     if (what === 'edit') {
       const edit = readSceneEdit(body.edit);
-      if (!edit || typeof body.scene !== 'string' || !Number.isInteger(body.revision)) return reply(res, 400, { error: 'An edit is {revision, scene, edit: {title?, narration?, beats?, type?, sfx?, motion?, composition?, duration?}}.' });
+      if (!edit) return reply(res, 400, { error: sceneEditProblem(body.edit) });
+      if (typeof body.scene !== 'string' || !Number.isInteger(body.revision)) return reply(res, 400, { error: 'An edit is {revision, scene, edit}.' });
       if (body.note !== undefined && (typeof body.note !== 'string' || body.note.length > MAX_NOTE_CHARS)) return reply(res, 400, { error: `Say why in at most ${MAX_NOTE_CHARS} characters.` });
       return reply(res, 200, await editPlan(name, {
         parent: body.revision as number, scene: body.scene, edit, author: body.author === 'rewrite' ? 'rewrite' : 'creator',

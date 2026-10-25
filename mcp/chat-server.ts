@@ -30,7 +30,9 @@ import { readLibraryLooks } from '../tools/look-library-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
 import { DATA_ROOT } from '../tools/paths.ts';
 import { stillsCode } from '../tools/stills-store.ts';
-import { closeFrames, renderStill, shrinkPictures } from '../tools/sg/frames.ts';
+import { changed, closeFrames, renderStill, sheet, shrinkPictures } from '../tools/sg/frames.ts';
+import { grepBoard } from '../tools/chat/grep.ts';
+import { MAX_DECISION_CHARS, forgetDecision, readDecisions, rememberDecision } from '../tools/chat/decisions.ts';
 
 const [SCOPE = '_library', CHAT = '', TURN = ''] = (process.env.CS_MOTION_CHAT ?? '').split('/');
 const HERE = SCOPE === '_library' ? undefined : SCOPE;
@@ -136,6 +138,9 @@ async function styleOf(doc: StoryboardDoc, look?: string, scene?: string): Promi
 }
 
 const ready = (doc: StoryboardDoc) => readyAssets(doc);
+/** look_at: the most frames one look takes, how many a stretch takes by default, how far into a scene its cut is
+ *  looked through, and how wide each frame of a contact sheet is. */
+const MAX_LOOK = 12, STRETCH_COUNT = 6, CUT_SPAN = 2.5, SHEET_FRAME = 640;
 
 async function draw(doc: StoryboardDoc, style: string, code: string, d: number, times: number[]) {
   const { source } = animaticSource(style, code, 'cut');
@@ -238,10 +243,42 @@ function createServer() {
 
   server.registerTool('find', {
     title: 'Search everything',
-    description: 'Search everything the creator has made by words: storyboards, scenes (their titles, narration, beats and type), assets, library looks, their versions and showcase examples, machines, perspectives (ways of seeing) and objects. Returns references to read.',
+    description: 'Search everything the creator has made by words: storyboards, scenes (their titles, narration, beats, type, what they keep, assume, establish and link to), assets, library looks, their versions and showcase examples, machines, perspectives (ways of seeing) and objects. Returns references to read, the best matches first. Inside one storyboard, grep finds every place, not only the best matches.',
     inputSchema: z.object({ query: z.string().min(1).max(300), kinds: z.array(z.enum(['board', 'scene', 'assets', 'asset', 'look', 'version', 'example', 'machine', 'perspective', 'object'])).optional() }),
     annotations: { readOnlyHint: true },
   }, async ({ query, kinds }) => done(text(await search(query, kinds))));
+
+  server.registerTool('grep', {
+    title: 'Search one storyboard whole',
+    description: 'Every place a storyboard names something, across the whole video: each scene\'s plan, every field of it (title, narration, beats, type, sound, what it keeps, its purpose, what it assumes and establishes, its link to the next, composition, motion, camera), the chapters\' themes, each scene\'s drawing code (by line) and the look\'s shared code. pattern is a case-blind regex ("Meta | Llama" for either). Use it before and after a change that alters what a thing is, where it stands or how it looks, to find every scene that sets it up, shows it or pays it off; and to find where an idea, a place or an object comes back across the video. in: "plan" or "code" to look in one; scenes: only those.',
+    inputSchema: z.object({ board: boardArg, pattern: z.string().min(1).max(300), in: z.enum(['plan', 'code', 'all']).optional(), scenes: z.array(sceneArg).max(80).optional() }),
+    annotations: { readOnlyHint: true },
+  }, async ({ board: b, pattern, in: where, scenes }) => {
+    try { return done(text(grepBoard(await board(b), pattern, { ...(where && { in: where }), ...(scenes && { scenes }) }))); }
+    catch (e) { return fail((e as Error).message); }
+  });
+
+  server.registerTool('remember', {
+    title: 'Keep a decision for every chat on this storyboard',
+    description: `Keep what the creator decided about this storyboard, for every answer of every chat on it from now on (they are given to you with each message): a rule for the video ("Meta lives in the hub as an engine, never on a plot of its own"; "no chapter labels on screen"; "strong colour only for the companies"), not a step of today's work. Keep one when the creator settles something that later scenes must follow, or corrects you in a way that holds beyond this scene; one line each, saying why when it is not plain. id with text changes a kept one, id with forget: true drops one that no longer holds (the creator changed their mind). Done at once; the creator can take it back from the chat.`,
+    inputSchema: z.object({ text: z.string().min(1).max(MAX_DECISION_CHARS).optional(), id: z.string().max(40).optional(), forget: z.boolean().optional() }),
+  }, async ({ text: words, id, forget }) => {
+    try {
+      const board = HERE ?? SCOPE;
+      if (forget) {
+        if (!id) return fail('Name the decision to forget by its id.');
+        const was = await forgetDecision(SCOPE, id);
+        if (was === null) return fail(`No decision "${id}" is kept.`);
+        await change(board, `Decision forgotten: ${clip(was, 200)}`, { kind: 'decision', scope: SCOPE, id, was });
+        return done(text(`Forgotten: "${was}".`));
+      }
+      if (!words) return fail('Say the decision (text), or forget one by id.');
+      const { decision, was } = await rememberDecision(SCOPE, words, id);
+      await change(board, `${was === null ? 'Decision kept' : 'Decision changed'}: ${clip(decision.text, 200)}`, { kind: 'decision', scope: SCOPE, id: decision.id, was });
+      const all = await readDecisions(SCOPE);
+      return done(text(`Kept as ${decision.id}${was === null ? '' : `, in place of "${was}"`}. ${all.length} decision${all.length === 1 ? '' : 's'} kept for ${HERE ? boardRef(HERE) : 'the library'}.`));
+    } catch (e) { return fail((e as Error).message); }
+  });
 
   server.registerTool('read', {
     title: 'Read by reference',
@@ -304,22 +341,46 @@ function createServer() {
 
   server.registerTool('look_at', {
     title: 'Look at a scene as drawn',
-    description: 'See a scene of a storyboard as it is drawn, at moments into it (seconds into the scene, at most 4). Without look it is drawn in the look it plays in; look names another 2D look of the board (its id) to see it in that one.',
-    inputSchema: z.object({ board: boardArg, scene: sceneArg, times: z.array(z.number().min(0).max(600)).max(4).optional(), look: z.string().max(80).optional() }),
+    description: `See a scene of a storyboard as it is drawn, at moments into it (times: seconds into the scene, at most ${MAX_LOOK}), or through a stretch of it (stretch: {from, to, count?}, count frames evenly from from to to, ${STRETCH_COUNT} when left out): motion lives between beats, so look through the stretches where things move, appear or change, not only at the beats. cut: true also shows the last frame of the scene before, first, and says how much of the picture differs across the cut; with no times or stretch it looks through the first ${CUT_SPAN} s, where the cut plays out. More than four frames come as one contact sheet. Without look it is drawn in the look it plays in; look names another 2D look of the board (its id) to see it in that one.`,
+    inputSchema: z.object({
+      board: boardArg, scene: sceneArg, times: z.array(z.number().min(0).max(600)).max(MAX_LOOK).optional(),
+      stretch: z.object({ from: z.number().min(0).max(600), to: z.number().min(0).max(600), count: z.number().int().min(2).max(MAX_LOOK).optional() }).optional(),
+      cut: z.boolean().optional(), look: z.string().max(80).optional(),
+    }),
     annotations: { readOnlyHint: true },
-  }, async ({ board: b, scene, times, look }) => {
+  }, async ({ board: b, scene, times, stretch, cut, look }) => {
     try {
-      const doc = await board(b), s = doc.scenes.find(x => x.id === scene);
+      const doc = await board(b), index = doc.scenes.findIndex(x => x.id === scene), s = doc.scenes[index];
       if (!s) return fail(`"${doc.title}" has no scene "${scene}".`);
       const l = look ? doc.looks2d?.find(x => x.id === look) : sceneLookOf(doc, scene);
       const code = l?.scenes[scene]?.code ?? (look ? undefined : doc.animatic?.scenes[scene]);
       if (!code) return fail(`${boardRef(b, scene)} is not drawn${l ? ` in ${l.name}` : ''} yet.`);
       if (l?.graph) return fail(`${boardRef(b, scene)} is drawn as a scene graph in ${l.name}: read its plan instead.`);
-      const d = durationOf(s), at = (times?.length ? times : [d * 0.2, d * 0.6, d * 0.95]).map(t => Math.min(d, Math.round(t * 10) / 10));
-      const frames = await draw(doc, l?.style ?? doc.animatic!.style, code, d, at);
-      const errors = frames.flatMap(f => f.error ?? []);
-      return done(text(`${boardRef(b, scene)} in ${l?.name ?? 'the mock'} at ${at.join(', ')} s into the scene.${errors.length ? ` It failed to draw: ${errors.join('; ')}` : ''}`),
-        ...frames.map(f => ({ type: 'image' as const, data: f.jpeg, mimeType: 'image/jpeg' })));
+      const d = durationOf(s), r1 = (t: number) => Math.min(d, Math.round(t * 100) / 100);
+      const through = (from: number, to: number, n: number) => Array.from({ length: n }, (_, i) => from + (to - from) * i / (n - 1));
+      const at = (stretch ? through(stretch.from, Math.min(stretch.to, d), stretch.count ?? STRETCH_COUNT)
+        : times?.length ? times : cut ? through(0, Math.min(CUT_SPAN, d), STRETCH_COUNT) : [d * 0.2, d * 0.6, d * 0.95]).map(r1);
+      const style = l?.style ?? doc.animatic!.style, frames = await draw(doc, style, code, d, at);
+      const errors = frames.flatMap(f => f.error ?? []), said = [`${boardRef(b, scene)} in ${l?.name ?? 'the mock'} at ${at.join(', ')} s into the scene.`];
+      let shown = frames.map(f => f.jpeg), labels = at.map(t => `${t} s`);
+      if (cut) {
+        const prev = doc.scenes[index - 1], pl = prev && sceneLookOf(doc, prev.id), pc = prev && (pl?.scenes[prev.id]?.code ?? doc.animatic?.scenes[prev.id]);
+        if (!prev) said.push('It opens the video: there is no cut into it.');
+        else if (!pc || pl?.graph) said.push(`${boardRef(b, prev.id)}, the scene before, is not drawn yet.`);
+        else {
+          const pd = durationOf(prev), [end] = await draw(doc, pl?.style ?? doc.animatic!.style, pc, pd, [pd]);
+          const [open] = at[0] === 0 ? frames : await draw(doc, style, code, d, [0]);
+          const share = await changed(end.jpeg, open.jpeg);
+          said.push(`First: the last frame of ${boardRef(b, prev.id)} (${Math.round(pd * 100) / 100} s). Across the cut ${(share * 100).toFixed(1)}% of the picture differs${share < 0.01 ? ': it opens on it' : share < 0.08 ? ': nearly the same, look at what moved' : ': it does not open on it'}.`);
+          shown = [end.jpeg, ...shown]; labels = [`end of ${prev.id}`, ...labels];
+        }
+      }
+      if (errors.length) said.push(`It failed to draw: ${errors.join('; ')}`);
+      if (shown.length <= 4) return done(text(said.join(' ')), ...shown.map(f => ({ type: 'image' as const, data: f, mimeType: 'image/jpeg' })));
+      // Many frames as one picture, in rows of three, each row named by its moments.
+      const rows = Array.from({ length: Math.ceil(shown.length / 3) }, (_, r) => ({ label: labels.slice(r * 3, r * 3 + 3).join('   ·   '), frames: shown.slice(r * 3, r * 3 + 3) }));
+      const picture = await sheet(rows, [], SHEET_FRAME);
+      return done(text(`${said.join(' ')} One contact sheet: left to right, top to bottom.`), { type: 'image' as const, data: picture, mimeType: 'image/jpeg' });
     } catch (e) { return fail((e as Error).message); }
   });
 
@@ -656,7 +717,7 @@ function createServer() {
     inputSchema: z.object({
       board: boardArg, scene: sceneArg.optional(), scenes: z.array(sceneArg).min(2).max(20).optional(), look: z.string().max(80).optional().describe('The look\'s id. Left out: the look the scene plays in.'),
       edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).optional(), code: z.string().min(1).optional(),
-      cut: z.boolean().optional(), notes: z.array(z.union([z.number().int().min(1), z.string()])).optional(), change: z.string().max(400).optional(),
+      cut: z.boolean().optional(), notes: z.array(z.union([z.number().int().min(1), z.string()])).optional(), change: z.string().max(4000).optional().describe('What it did, in a line: kept to 400 characters.'),
     }),
   }, async ({ board: b, scenes, ...req }) => {
     if (!req.edits === !req.code) return fail('Send edits ([{find, replace}], each find copied exactly) or the whole code, one of them.');
@@ -676,7 +737,7 @@ function createServer() {
       board: boardArg, id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/).describe('A short name: "city".'), look: z.string().max(80).optional().describe('The look\'s id. Left out: the video\'s look.'),
       about: z.string().max(200).optional(), edits: z.array(z.object({ find: z.string().min(1), replace: z.string() })).min(1).optional(), code: z.string().min(1).optional(),
       join: z.array(z.object({ scene: sceneArg, from: z.string().min(1).optional(), to: z.string().min(1).optional() })).max(30).optional(),
-      change: z.string().min(1).max(400).describe('What the change does, in a line.'),
+      change: z.string().min(1).max(4000).describe('What the change does, in a line: kept to 400 characters.'),
     }),
   }, async ({ board: b, ...req }) => {
     if (req.edits && req.code) return fail('Send edits or the whole code, not both.');

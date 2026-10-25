@@ -540,3 +540,53 @@ test('a long scene\'s code reads as an outline, then only the part a change need
   assert.equal(labelOf('edit_drawing', { board: 'b', scene: 's', edits: [{ find: 'a', replace: 'b' }], cut: true }), 'change the drawing of @board:b/s by hand, opening on the scene before');
   assert.equal(labelOf('canvas_guide', { board: 'b', scene: 's' }), 'read how to draw @board:b/s');
 });
+
+test('grep finds every place a storyboard names a thing: plan fields, themes, drawings and shared code, in the video\'s order', async () => {
+  const { grepBoard, grepPattern } = await import('../tools/chat/grep.ts');
+  const scenes = (real.scenes as ({ id: string } & Record<string, unknown>)[]).slice(0, 3).map((s, i) => ({ ...s, chapter: 'ch1',
+    ...(i === 0 && { keep: ['Meta sits on the near bank'], link: 'Next, the hub' }), ...(i === 2 && { establishes: ['the red lot is DeepSeek'] }) }));
+  const doc = { ...real, id: 'grep-board', scenes, chapters: [{ id: 'ch1', title: 'One' }], themes: { ch1: { brief: 'Meta in sage', colours: [] } }, look2d: 'lk',
+    looks2d: [{ id: 'lk', name: 'Paper', style: 'function P() {}', scenes: { [scenes[1].id as string]: { code: 'function draw(c, s, d) {\n  // Meta rises\n  hub(c);\n}' } }, shared: { river: { about: 'the river', code: 'function hub(c) {\n  // red lot beside it\n}' } } }] };
+  const out = grepBoard(doc as never, 'meta | red lot');
+  assert.match(out, /"meta \| red lot" in @board:grep-board: 5 places in 3 scenes and beyond them/);
+  assert.match(out, new RegExp(`#1 @board:grep-board/${scenes[0].id} [^\\n]*\\n  keep: Meta sits on the near bank`));
+  assert.match(out, new RegExp(`#2 @board:grep-board/${scenes[1].id} [^\\n]*, drawn\\)\\n  drawing line 2: // Meta rises`));
+  assert.match(out, /establishes: the red lot is DeepSeek/);
+  assert.match(out, /Chapter "One" \(ch1\), its theme: Meta in sage/);
+  assert.match(out, /Shared code "river" of Paper[^\n]*\n  line 2: \/\/ red lot beside it/);
+  assert.doesNotMatch(grepBoard(doc as never, 'meta', { in: 'plan' }), /drawing line/);
+  assert.match(grepBoard(doc as never, 'meta', { scenes: [scenes[1].id as string] }), /1 places in 1 scene\./);
+  assert.match(grepBoard(doc as never, 'nowhere'), /Nothing in @board:grep-board plan or drawings matches "nowhere"/);
+  assert.equal(grepPattern('a(b').source, 'a\\(b');
+  assert.equal(labelOf('grep', { board: 'b', pattern: 'Meta', in: 'plan' }), 'search @board:b for "Meta" in its plan');
+  assert.equal(labelOf('look_at', { board: 'b', scene: 's', cut: true, stretch: { from: 0, to: 2 } }), 'look at the cut into @board:b/s from 0 to 2 s');
+});
+
+test('decisions: kept for every chat on a storyboard, given to each answer, changed, forgotten and taken back', async () => {
+  const { rememberDecision, forgetDecision, readDecisions } = await import('../tools/chat/decisions.ts');
+  const { decision } = await rememberDecision('dst-board', '  Meta lives in the hub as an engine,\n never on a plot  ');
+  assert.equal(decision.text, 'Meta lives in the hub as an engine, never on a plot');
+  const at = Date.now();
+  await writeChat({ id: 'test-chat-dec', scope: 'dst-board', title: 'D', at, updated: at, engine: { engine: 'claude', model: 'opus' }, approvals: [], changes: [], cost: 0, messages: [{ id: 'm1', role: 'user', at, text: 'Go on' }] });
+  let system = '';
+  await runTurn({ scope: 'dst-board', chat: 'test-chat-dec', turn: 't1', run: async o => { system = o.system; return { text: 'ok' }; } });
+  assert.match(system, new RegExp(`THE CREATOR'S DECISIONS FOR THIS STORYBOARD[^\\n]*\\n- \\[${decision.id}\\] Meta lives in the hub`));
+  assert.match(system, /THE WHOLE VIDEO/);
+  const { was } = await rememberDecision('dst-board', 'Meta is an engine in the hub', decision.id);
+  assert.equal(was, 'Meta lives in the hub as an engine, never on a plot');
+  await undo({ id: 'c', turn: 't', at, board: 'dst-board', what: 'changed', undo: { kind: 'decision', scope: 'dst-board', id: decision.id, was } });
+  assert.deepEqual((await readDecisions('dst-board')).map(d => d.text), ['Meta lives in the hub as an engine, never on a plot']);
+  assert.equal(await forgetDecision('dst-board', decision.id), 'Meta lives in the hub as an engine, never on a plot');
+  await undo({ id: 'c', turn: 't', at, board: 'dst-board', what: 'forgotten', undo: { kind: 'decision', scope: 'dst-board', id: decision.id, was: 'back' } });
+  assert.deepEqual((await readDecisions('dst-board')).map(d => d.text), ['back']);
+  await undo({ id: 'c', turn: 't', at, board: 'dst-board', what: 'kept', undo: { kind: 'decision', scope: 'dst-board', id: decision.id, was: null } });
+  assert.deepEqual(await readDecisions('dst-board'), []);
+  await assert.rejects(rememberDecision('dst-board', 'x', 'nope'), /No decision "nope"/);
+});
+
+test('a scene edit refused says which field and what an edit can change', async () => {
+  const { sceneEditProblem, readSceneEdit } = await import('../src/storyboard/edit.ts');
+  assert.equal(readSceneEdit({ beats: [], keep: ['a'], camera: 'low' }), null);
+  assert.match(sceneEditProblem({ beats: [], keep: ['a'], camera: 'low' }), /An edit changes title, .*keep.*; not camera \(a camera move goes in beats or motion/);
+  assert.match(sceneEditProblem({ motion: 'slow' }), /motion, keep, assumes and establishes lists of text/);
+});

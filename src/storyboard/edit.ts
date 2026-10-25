@@ -220,6 +220,15 @@ export function readSceneEdit(raw: unknown): SceneEdit | null {
   return edit;
 }
 
+/** Why readSceneEdit refuses an edit, in words a writer can fix it by: the fields it does not know, or the wrong kind. */
+export function sceneEditProblem(raw: unknown): string {
+  const known = `An edit changes ${EDIT_FIELDS.join(', ')}`;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return `${known}: send them as an object.`;
+  const unknown = Object.keys(raw).filter(k => !(EDIT_FIELDS as readonly string[]).includes(k));
+  if (unknown.length) return `${known}; not ${unknown.join(', ')}${unknown.some(k => ['camera', 'visuals', 'onScreen'].includes(k)) ? ' (a camera move goes in beats or motion; visuals and onScreen are worked out from beats and type)' : ''}. Nothing was changed: send it again without ${unknown.length === 1 ? 'it' : 'them'}.`;
+  return `${known}: title, composition, purpose and link are text; duration a number; motion, keep, assumes and establishes lists of text; narration a list of parts; beats, type and sfx lists of [seconds, text]. Nothing was changed.`;
+}
+
 /** A scene's fields as an edit compares them: what the creator changes, not what is worked out from it. */
 const fieldsOf = (s: StoryScene): Record<string, unknown> => {
   const { shot: _, start: _start, end: _end, ...content } = s;

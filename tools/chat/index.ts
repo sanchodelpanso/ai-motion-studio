@@ -324,7 +324,7 @@ async function entries(): Promise<Entry[]> {
     const doc = await board(b.name).catch(() => null);
     if (!doc) continue;
     out.push({ ref: boardRef(doc.id), kind: 'board', label: doc.title, text: `${doc.title} ${doc.kicker ?? ''} ${doc.lede ?? ''} ${doc.chapters.map(c => c.title).join(' ')}` });
-    for (const s of doc.scenes) out.push({ ref: boardRef(doc.id, s.id), kind: 'scene', label: `${doc.title} · ${doc.scenes.indexOf(s) + 1} ${s.title}`, text: `${s.title} ${s.short} ${s.narration.map(partText).join(' ')} ${beatsOf(s).map(c => c[1]).join(' ')} ${s.onScreen.join(' ')}` });
+    for (const s of doc.scenes) out.push({ ref: boardRef(doc.id, s.id), kind: 'scene', label: `${doc.title} · ${doc.scenes.indexOf(s) + 1} ${s.title}`, text: `${s.title} ${s.short} ${s.narration.map(partText).join(' ')} ${beatsOf(s).map(c => c[1]).join(' ')} ${s.onScreen.join(' ')} ${[...(s.keep ?? []), s.purpose ?? '', ...(s.assumes ?? []), ...(s.establishes ?? []), s.link ?? ''].join(' ')}` });
     if (doc.assets?.length) {
       out.push({ ref: `${boardRef(doc.id)}/assets`, kind: 'assets', label: `${doc.title} · ${doc.assets.length} assets`, text: doc.assets.map(a => a.name).join(' ') });
       for (const a of doc.assets) out.push({ ref: assetRef(doc.id, a.id), kind: 'asset', label: `${doc.title} · asset "${a.name}"`, text: `${a.name} ${a.description} ${a.subject ?? ''}` });

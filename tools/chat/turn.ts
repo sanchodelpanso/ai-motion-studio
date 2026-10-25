@@ -14,7 +14,7 @@ import { ROOT } from '../paths.ts';
 import { promptFor, systemFor } from './prompt.ts';
 import { newId, readChat, readEffects, updateChat, writeTurn } from './store.ts';
 
-export const CHAT_TOOLS = ['find', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'edit_drawing', 'edit_shared', 'copy_assets', 'routes', 'api'];
+export const CHAT_TOOLS = ['find', 'grep', 'read', 'look_at', 'stills', 'attachment', 'canvas_guide', 'sketch', 'set_stills', 'edit_scene', 'edit_chapter', 'comment', 'edit_drawing', 'edit_shared', 'copy_assets', 'remember', 'routes', 'api'];
 /** The most one answer may spend, in US dollars (Claude). */
 const TURN_BUDGET = 5;
 
@@ -28,7 +28,12 @@ export function labelOf(name: string, a: Record<string, unknown>): string {
   switch (name) {
     case 'find': return `find "${str(a.query)}"`;
     case 'read': return `read ${str(a.ref)}${a.shared ? ` shared code "${str(a.shared)}"` : ''}${a.find ? ` where its code has "${str(a.find)}"` : Array.isArray(a.lines) ? ` lines ${(a.lines as unknown[]).join('–')} of its code` : a.code ? ' with its code' : ''}`;
-    case 'look_at': return `look at ${scene(a.board, a.scene)}`;
+    case 'grep': return `search @board:${str(a.board)} for "${str(a.pattern)}"${a.in && a.in !== 'all' ? ` in its ${a.in === 'plan' ? 'plan' : 'drawings'}` : ''}`;
+    case 'look_at': {
+      const st = a.stretch as { from?: unknown; to?: unknown } | undefined;
+      return `look at ${a.cut ? 'the cut into ' : ''}${scene(a.board, a.scene)}${st ? ` from ${String(st.from)} to ${String(st.to)} s` : ''}`;
+    }
+    case 'remember': return a.forget ? `forget decision ${str(a.id)}` : `${a.id ? 'change decision' : 'remember'}: "${str(a.text).slice(0, 80)}"`;
     case 'stills': return `look at the stills of ${Array.isArray(a.scenes) && a.scenes.length ? (a.scenes as unknown[]).map(x => scene(a.board, x)).join(', ') : scene(a.board, '')}`;
     case 'canvas_guide': return a.scene ? `read how to draw ${scene(a.board, a.scene)}` : 'read the canvas guide';
     case 'edit_drawing': return `${a.code ? 'draw' : 'change the drawing of'} ${Array.isArray(a.scenes) ? (a.scenes as unknown[]).map(x => scene(a.board, x)).join(', ') : scene(a.board, a.scene)} by hand${a.cut ? ', opening on the scene before' : ''}`;

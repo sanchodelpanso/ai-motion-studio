@@ -36,6 +36,7 @@ import { recordOutcome } from './training-log.ts';
 import { refOptions } from './chat/index.ts';
 import { CHATS, changeScheduled, chatDir, filesDir, imagesDir, listChats, liveTurn, newId, readChat, readEffects, readScheduled, removeChat, runsFile, scheduledFile, turnRunning, updateChat, writeChat, writeTurn } from './chat/store.ts';
 import { nextReset, scheduledStep } from './chat/schedule.ts';
+import { restoreDecision } from './chat/decisions.ts';
 import { readMeters } from './claude-meters.ts';
 import { hold } from './busy.ts';
 import { isAgyBin } from './gemini-cli.ts';
@@ -449,6 +450,8 @@ export async function undo(c: ChatChange): Promise<void> {
       if (!d) throw new Error(`The storyboard "${c.board}" is gone.`);
       return d.sequence?.notes?.some(n => n.id === id) ? mergeStoryboard(d, { notes: { change: { [id]: { text: was.text, image: was.image, done: was.done } } } }) : d;
     });
+  } else if (c.undo.kind === 'decision') {
+    await restoreDecision(c.undo.scope, c.undo.id, c.undo.was);
   } else if (c.undo.kind === 'theme') {
     const { chapter, was } = c.undo;
     await updateStoryboard(c.board, d => {
