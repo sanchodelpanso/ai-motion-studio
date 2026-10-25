@@ -68885,6 +68885,495 @@
           ]
         }
       ]
+    },
+    {
+      "n": 223,
+      "parent": 222,
+      "at": 1792938365038,
+      "author": "creator",
+      "note": "From the chat: Meta as a building, researchers apply for sealed cases, a clearer breach, Llama blue at the hub's side, downloads leave no lines.",
+      "scenes": [
+        "llama-leak"
+      ],
+      "changes": [
+        {
+          "scene": "llama-leak",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's engine rises among the labs on a plot of its own, in Meta blue with its badge on its front",
+            "1.7s A fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researchers' cards are let through, the bar lifting for each",
+            "6.9s The gate swings open and a bridge builds across the river to the hub, a 4chan sign on it, tag 'Weights leaked · Mar 2023'; a copy of the engine crosses and rises in the hub as an open engine, Llama",
+            "10.7s The camera pulls wide: Llama's lines reach every laptop on the free bank, then phones that rise among them, each able to download it"
+          ],
+          "after": [
+            "0.0s Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's headquarters rises among the labs: a long glass building with a garden roof, Meta's mark on its front",
+            "1.7s Three researchers' laptops with university marks stand on the quay; each sends Meta an application, Meta approves it, and a sealed, locked case of the weights flies back to it. Tag 'Llama · Feb 2023 · approved researchers only'",
+            "6.9s One case is breached: its lock springs, its lid flies up and the copies burst out; a plank bridge with a 4chan sign builds over the river and the copies stream across to Llama, rising blue at the hub's side with Meta's mark",
+            "10.7s The camera pulls wide: every laptop and phone on the free bank downloads Llama (its copies stream, a bar fills) and its own engine turns blue, running it; the lines go once each download is done"
+          ]
+        },
+        {
+          "scene": "llama-leak",
+          "field": "keep",
+          "before": [
+            "Meta stands on the city bank among the labs, across the river from the hub",
+            "The leak is a bridge from Meta's gate to the hub with a 4chan sign, no real posts",
+            "The leaked copy becomes Llama, an open engine in the hub",
+            "No cloud of copies spreading over the city: access shows as Llama's lines to the free bank's laptops and phones",
+            "No amber line"
+          ],
+          "after": [
+            "Meta stands on the city bank as a building among the labs, across the river from the hub",
+            "The researchers apply and get sealed, locked cases: no gate",
+            "The leak is a breached case and a plank bridge with a 4chan sign, no real posts",
+            "Llama is Meta-blue with Meta's mark, at the side of the hub",
+            "No lines stay on: a download draws its line, streams and the line goes",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "llama-leak",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's engine rises among the labs on a plot of its own, in Meta blue with its badge on its front",
+              {
+                "part": "p15emah"
+              }
+            ],
+            [
+              1.689,
+              "A fence with a gate draws round Meta's engine, tag 'Llama · Feb 2023 · researchers only'; three approved researchers' cards are let through, the bar lifting for each",
+              {
+                "part": "psvwg49"
+              }
+            ],
+            [
+              6.876,
+              "The gate swings open and a bridge builds across the river to the hub, a 4chan sign on it, tag 'Weights leaked · Mar 2023'; a copy of the engine crosses and rises in the hub as an open engine, Llama",
+              {
+                "part": "pj3pxwu"
+              }
+            ],
+            [
+              10.673,
+              "The camera pulls wide: Llama's lines reach every laptop on the free bank, then phones that rise among them, each able to download it",
+              {
+                "part": "p007odb"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 36's last frame. The camera moves to the city bank across the river from the hub, where Meta's headquarters rises among the labs: a long glass building with a garden roof, Meta's mark on its front",
+              {
+                "part": "p15emah"
+              }
+            ],
+            [
+              1.7,
+              "Three researchers' laptops with university marks stand on the quay; each sends Meta an application, Meta approves it, and a sealed, locked case of the weights flies back to it. Tag 'Llama · Feb 2023 · approved researchers only'",
+              {
+                "part": "psvwg49"
+              }
+            ],
+            [
+              6.9,
+              "One case is breached: its lock springs, its lid flies up and the copies burst out; a plank bridge with a 4chan sign builds over the river and the copies stream across to Llama, rising blue at the hub's side with Meta's mark",
+              {
+                "part": "pj3pxwu"
+              }
+            ],
+            [
+              10.7,
+              "The camera pulls wide: every laptop and phone on the free bank downloads Llama (its copies stream, a bar fills) and its own engine turns blue, running it; the lines go once each download is done",
+              {
+                "part": "p007odb"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 224,
+      "parent": 223,
+      "at": 1792938365538,
+      "author": "creator",
+      "note": "From the chat: Meta's own bridge; Meta's building becomes Muse Spark; no lingering lines.",
+      "scenes": [
+        "llama"
+      ],
+      "changes": [
+        {
+          "scene": "llama",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 37's last frame. Meta's fence comes down and Meta's own sign takes the 4chan sign's place on the bridge",
+            "2.7s Llama grows in the hub, tag 'Llama 2 · Jul 2023 · free to download'; more laptops rise on the free bank and each takes a copy along its line; small apps stand up beside some, built on it",
+            "6.6s Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'",
+            "9.7s Beside Meta's engine on the city bank a second Meta engine rises, Muse Spark, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+            "13.2s The camera holds both banks; Llama's tag reads 'Llama · still free to download' as its lines keep pulsing"
+          ],
+          "after": [
+            "0.0s Scene 37's last frame. The researchers step back and Meta builds its own wide bridge over the river to the hub, its sign 'Llama 2 · free to download'; the 4chan bridge fades",
+            "2.7s Llama 2 crosses on Meta's bridge and Llama grows; more laptops rise on the free bank and each downloads it, its engine turning blue, the line going after; small apps stand up beside some, built on it",
+            "6.6s Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'",
+            "9.7s Meta's building turns into an engine, Muse Spark, Meta blue and the same size as the other rented engines, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+            "13.2s The camera holds both banks; Llama's tag reads 'Llama · still free to download'"
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "keep",
+          "before": [
+            "Meta's engine stands on the city bank; Llama is an open engine in the hub across the river",
+            "Muse Spark is a Meta engine on the city bank, rented, the same size as the other rented engines",
+            "Rented requests carry coins; the free bank's downloads carry none",
+            "Llama's lines to the free bank keep pulsing to the end",
+            "No amber line"
+          ],
+          "after": [
+            "Meta's building turns into Muse Spark, a rented engine like the other labs'",
+            "Llama stays an open engine in the hub, free to download",
+            "Rented requests carry coins; free downloads carry none",
+            "No lines stay on after a download",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "llama",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 37's last frame. Meta's fence comes down and Meta's own sign takes the 4chan sign's place on the bridge",
+              {
+                "part": "pox1l47"
+              }
+            ],
+            [
+              2.738,
+              "Llama grows in the hub, tag 'Llama 2 · Jul 2023 · free to download'; more laptops rise on the free bank and each takes a copy along its line; small apps stand up beside some, built on it",
+              {
+                "part": "pp019ym"
+              }
+            ],
+            [
+              6.627,
+              "Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'"
+            ],
+            [
+              9.719,
+              "Beside Meta's engine on the city bank a second Meta engine rises, Muse Spark, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+              {
+                "part": "pmuse26"
+              }
+            ],
+            [
+              13.21,
+              "The camera holds both banks; Llama's tag reads 'Llama · still free to download' as its lines keep pulsing"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 37's last frame. The researchers step back and Meta builds its own wide bridge over the river to the hub, its sign 'Llama 2 · free to download'; the 4chan bridge fades",
+              {
+                "part": "pox1l47"
+              }
+            ],
+            [
+              2.7,
+              "Llama 2 crosses on Meta's bridge and Llama grows; more laptops rise on the free bank and each downloads it, its engine turning blue, the line going after; small apps stand up beside some, built on it",
+              {
+                "part": "pp019ym"
+              }
+            ],
+            [
+              6.6,
+              "Every rented request now carries a coin to its engine; on the free bank none does: 'No fee per request'"
+            ],
+            [
+              9.7,
+              "Meta's building turns into an engine, Muse Spark, Meta blue and the same size as the other rented engines, tag 'Muse Spark · 2026 · rented'; city laptops send it documents, a coin with each",
+              {
+                "part": "pmuse26"
+              }
+            ],
+            [
+              13.2,
+              "The camera holds both banks; Llama's tag reads 'Llama · still free to download'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 225,
+      "parent": 224,
+      "at": 1792938365986,
+      "author": "creator",
+      "note": "From the chat: top-down transition from the engine to the page; a real chart and a git graph of contributors.",
+      "scenes": [
+        "no-moat"
+      ],
+      "changes": [
+        {
+          "scene": "no-moat",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 38's last frame. The camera glides across the city to Google's engine, and a memo slides up out of it",
+            "1.8s The memo flies forward and fills the frame as the city fades to paper: flat 2D from here",
+            "2.4s Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+            "6.9s The memo steps left; a chart draws on the right: the best rented model's line holds high and level, the open models' line climbs from far below, fed by thousands of small contributors, and the gap closes"
+          ],
+          "after": [
+            "0.0s Scene 38's last frame. The camera glides to Google's engine and comes down over it, the view turning straight down until the engine's white top fills the frame",
+            "1.9s The engine's top becomes the page of a memo, unfolding to its width: flat 2D from here",
+            "2.4s Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+            "6.9s The memo steps up; a git graph grows of projects built on the leaked weights (llama.cpp, Alpaca, GPT4All, Vicuna, Koala), commits and people dropping onto each, and beside it the memo's own chart: open models closing on ChatGPT"
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "onScreen",
+          "before": [
+            "Leaked Google memo · May 2023 · Source: SemiAnalysis"
+          ],
+          "after": [
+            "Leaked Google memo · May 2023 · Source: SemiAnalysis",
+            "Answer quality judged by GPT-4: ChatGPT 100%, Bard 93%, Vicuna-13B 92%, Alpaca-13B 76%, LLaMA-13B 68% · Source: Vicuna team (LMSYS), Mar 2023"
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "keep",
+          "before": [
+            "The memo is one researcher's view, not Google's policy",
+            "The rented line stays high; only the gap closes",
+            "The chart is marked illustrative",
+            "Flat 2D once the memo fills the frame: no city"
+          ],
+          "after": [
+            "The memo is one researcher's view, not Google's policy",
+            "Map to flat through a top-down camera: the engine's top becomes the page",
+            "The chart is the memo's own (Vicuna team, GPT-4 as judge), no models from after May 2023",
+            "Contributors show as commits and people on a git graph, not as words"
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 38's last frame. The camera glides across the city to Google's engine, and a memo slides up out of it",
+              {
+                "part": "pp0vivl"
+              }
+            ],
+            [
+              1.793,
+              "The memo flies forward and fills the frame as the city fades to paper: flat 2D from here"
+            ],
+            [
+              2.391,
+              "Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+              {
+                "part": "pyx08nr"
+              }
+            ],
+            [
+              6.854,
+              "The memo steps left; a chart draws on the right: the best rented model's line holds high and level, the open models' line climbs from far below, fed by thousands of small contributors, and the gap closes",
+              {
+                "part": "p16mqrm"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 38's last frame. The camera glides to Google's engine and comes down over it, the view turning straight down until the engine's white top fills the frame",
+              {
+                "part": "pp0vivl"
+              }
+            ],
+            [
+              1.9,
+              "The engine's top becomes the page of a memo, unfolding to its width: flat 2D from here"
+            ],
+            [
+              2.4,
+              "Its title stamps large: 'We have no moat, and neither does OpenAI' (Google · one researcher · May 2023 · Source: SemiAnalysis), with a chip: 'One researcher's view, not Google's policy'",
+              {
+                "part": "pyx08nr"
+              }
+            ],
+            [
+              6.9,
+              "The memo steps up; a git graph grows of projects built on the leaked weights (llama.cpp, Alpaca, GPT4All, Vicuna, Koala), commits and people dropping onto each, and beside it the memo's own chart: open models closing on ChatGPT",
+              {
+                "part": "p16mqrm"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "no-moat",
+          "field": "type",
+          "before": [
+            [
+              2.391,
+              "Leaked Google memo · May 2023 · Source: SemiAnalysis",
+              {
+                "part": "pyx08nr"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.4,
+              "Leaked Google memo · May 2023 · Source: SemiAnalysis",
+              {
+                "part": "pyx08nr"
+              }
+            ],
+            [
+              6.9,
+              "Answer quality judged by GPT-4: ChatGPT 100%, Bard 93%, Vicuna-13B 92%, Alpaca-13B 76%, LLaMA-13B 68% · Source: Vicuna team (LMSYS), Mar 2023",
+              {
+                "part": "p16mqrm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 226,
+      "parent": 225,
+      "at": 1792938366400,
+      "author": "creator",
+      "note": "From the chat: the box, weights and license reworked in 3D; a users scale for the 700M rule.",
+      "scenes": [
+        "open-myth"
+      ],
+      "changes": [
+        {
+          "scene": "open-myth",
+          "field": "visuals",
+          "before": [
+            "0.0s Scene 39's memo and chart slide away; 'Open = open source = free' writes itself large across the frame",
+            "3.1s Both equals signs are struck through",
+            "4.5s The words rise to the top; a box with Meta's mark opens below: the Llama weights lift out, while the training text stands beside it, faded, 'Training text: not included'",
+            "7.6s A license card comes out of the box, tied to Meta's mark by strings, its rule on it: 'Over 700M monthly users: needs Meta's permission' (Source: Llama license)",
+            "13.5s The box steps back; two cards stand side by side, Open source (any use, no strings) and Open-weight (weights yes; training text and free use no), '≠' between: 'Open-weight ≠ open source'"
+          ],
+          "after": [
+            "0.0s Scene 39's pieces slide away; 'Open = open source = free' writes itself large across the frame",
+            "3.1s Both equals signs are struck through, and the words rise to the top",
+            "4.5s In 3D, a crate with Meta's mark opens; the weights rise out of it as a lattice of cubes, still tuning, 'Llama weights: included', while a tall stack of training text beside it has its threads cut and a fence round it: not included",
+            "7.6s A license stands up beside the crate, tied by strings to Meta's mark; a monthly-users scale slides in: a startup and a big app pass, the giant over the 700M line must ask Meta (Source: Llama license)",
+            "13.5s An open source crate stands beside it with weights, text and any use all inside; '≠' between them: 'Open-weight ≠ open source'"
+          ]
+        },
+        {
+          "scene": "open-myth",
+          "field": "keep",
+          "before": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable",
+            "Flat 2D: no city"
+          ],
+          "after": [
+            "What ships (weights, license) and what doesn't (training text) are told apart",
+            "The 700 million rule is readable",
+            "The weights look like the engine chapter's cube lattice, in 3D"
+          ]
+        },
+        {
+          "scene": "open-myth",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Scene 39's memo and chart slide away; 'Open = open source = free' writes itself large across the frame",
+              {
+                "part": "pnkxunf"
+              }
+            ],
+            [
+              3.121,
+              "Both equals signs are struck through",
+              {
+                "part": "piy3xrs"
+              }
+            ],
+            [
+              4.478,
+              "The words rise to the top; a box with Meta's mark opens below: the Llama weights lift out, while the training text stands beside it, faded, 'Training text: not included'",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              7.637,
+              "A license card comes out of the box, tied to Meta's mark by strings, its rule on it: 'Over 700M monthly users: needs Meta's permission' (Source: Llama license)",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              13.534,
+              "The box steps back; two cards stand side by side, Open source (any use, no strings) and Open-weight (weights yes; training text and free use no), '≠' between: 'Open-weight ≠ open source'",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Scene 39's pieces slide away; 'Open = open source = free' writes itself large across the frame",
+              {
+                "part": "pnkxunf"
+              }
+            ],
+            [
+              3.1,
+              "Both equals signs are struck through, and the words rise to the top",
+              {
+                "part": "piy3xrs"
+              }
+            ],
+            [
+              4.5,
+              "In 3D, a crate with Meta's mark opens; the weights rise out of it as a lattice of cubes, still tuning, 'Llama weights: included', while a tall stack of training text beside it has its threads cut and a fence round it: not included",
+              {
+                "part": "pe9nqvu"
+              }
+            ],
+            [
+              7.6,
+              "A license stands up beside the crate, tied by strings to Meta's mark; a monthly-users scale slides in: a startup and a big app pass, the giant over the 700M line must ask Meta (Source: Llama license)",
+              {
+                "part": "p8hh6p6"
+              }
+            ],
+            [
+              13.5,
+              "An open source crate stands beside it with weights, text and any use all inside; '≠' between them: 'Open-weight ≠ open source'",
+              {
+                "part": "prp6pc6"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
