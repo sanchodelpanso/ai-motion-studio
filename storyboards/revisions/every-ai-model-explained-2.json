@@ -69885,6 +69885,629 @@
           ]
         }
       ]
+    },
+    {
+      "n": 231,
+      "parent": 230,
+      "at": 1792947761929,
+      "author": "creator",
+      "note": "From the chat (comment 147): the narration gives the data, not just words.",
+      "scenes": [
+        "open-myth"
+      ],
+      "changes": [
+        {
+          "scene": "open-myth",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pnkxunf",
+              "say": "Hearing 'open', most people assume open source, and free."
+            },
+            {
+              "id": "piy3xrs",
+              "say": "Neither is quite right."
+            },
+            {
+              "id": "pe9nqvu",
+              "say": "Meta ships the trained weights, but not the text they learned from."
+            },
+            {
+              "id": "p8hh6p6",
+              "say": "And its license has strings, since companies with over 700 million monthly users need Meta's permission."
+            },
+            {
+              "id": "prp6pc6",
+              "say": "Open source would allow any use, so Llama is open-weight, not open source."
+            }
+          ],
+          "after": [
+            {
+              "id": "pnkxunf",
+              "say": "Hearing 'open', most people assume open source, and free."
+            },
+            {
+              "id": "piy3xrs",
+              "say": "Neither is quite right."
+            },
+            {
+              "id": "pe9nqvu",
+              "say": "Meta ships the trained weights, but not the fifteen trillion tokens of text they learned from."
+            },
+            {
+              "id": "p8hh6p6",
+              "say": "And its license has strings, since companies with over 700 million monthly users need Meta's permission."
+            },
+            {
+              "id": "prp6pc6",
+              "say": "Open source would allow any use, so Llama is open-weight, not open source."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 232,
+      "parent": 231,
+      "at": 1792947776510,
+      "author": "creator",
+      "note": "From the chat (comments 149, 150): explain what 8B, 70B and 405B take to run, at eye level; the verdict in the same view.",
+      "scenes": [
+        "free-to-run"
+      ],
+      "changes": [
+        {
+          "scene": "free-to-run",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pqe2l76",
+              "say": "Free to download isn't free to run, since the biggest Llama models need many expensive server chips."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ],
+          "after": [
+            {
+              "id": "pqe2l76",
+              "say": "Free to download isn't free to run, since the biggest Llama models need many expensive server chips."
+            },
+            {
+              "id": "psizes1",
+              "say": "The B counts billions of weights: an 8B model fits a laptop, 70B needs a pair of big graphics cards, and 405B a rack of servers."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "visuals",
+          "before": [
+            "0.0s On scene 40's stage the words go and the weights grow into the biggest Llama, 405B, about 800 GB; they pour toward a laptop whose 16 GB memory overflows: it won't fit; a server rack of GPUs takes it, costing by the hour",
+            "5.4s The stage turns to look straight down; the weights' top becomes Llama's engine in the hub seen from above, and Llama's verdict card stands beside it: strength, choice of sizes from 1B to 405B and a vast community",
+            "10.6s The catch row: the license, and a gap behind the best rented models on the hardest tests; in the last second the card folds and the camera tilts up over the free bank, the hub in view"
+          ],
+          "after": [
+            "0.0s On scene 40's stage the biggest Llama won't fit a laptop and runs on a server rack by the hour",
+            "5.2s Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B",
+            "12.6s In the same view the machines step left and Llama's verdict card stands beside them"
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On scene 40's stage the words go and the weights grow into the biggest Llama, 405B, about 800 GB; they pour toward a laptop whose 16 GB memory overflows: it won't fit; a server rack of GPUs takes it, costing by the hour",
+              {
+                "part": "pqe2l76"
+              }
+            ],
+            [
+              5.4,
+              "The stage turns to look straight down; the weights' top becomes Llama's engine in the hub seen from above, and Llama's verdict card stands beside it: strength, choice of sizes from 1B to 405B and a vast community",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              10.6,
+              "The catch row: the license, and a gap behind the best rented models on the hardest tests; in the last second the card folds and the camera tilts up over the free bank, the hub in view",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On scene 40's stage the biggest Llama won't fit a laptop and runs on a server rack by the hour"
+            ],
+            [
+              5.2,
+              "Eye level: a laptop under 8B, a workstation with two big graphics cards under 70B, racks of servers under 405B"
+            ],
+            [
+              12.6,
+              "In the same view the machines step left and Llama's verdict card stands beside them"
+            ]
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "type",
+          "before": [
+            [
+              0.5,
+              "Free to download ≠ free to run"
+            ],
+            [
+              5.4,
+              "Strength: choice of sizes, a vast community",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              10.6,
+              "Catch: the license, a gap on the hardest tests",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0.5,
+              "Free to download ≠ free to run"
+            ],
+            [
+              13.4,
+              "Strength: choice of sizes, a vast community",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              18.3,
+              "Catch: the license, a gap on the hardest tests",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "duration",
+          "before": 15.5,
+          "after": 23.6
+        }
+      ]
+    },
+    {
+      "n": 233,
+      "parent": 232,
+      "at": 1792947776948,
+      "author": "creator",
+      "note": "From the chat (comment 151): more time on Hugging Face and on fine-tuning, on one page.",
+      "scenes": [
+        "hugging-face"
+      ],
+      "changes": [
+        {
+          "scene": "hugging-face",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p15bqln",
+              "say": "Where do all these owned models live?"
+            },
+            {
+              "id": "pc5izm3",
+              "say": "Mostly on Hugging Face, a site that hosts them the way GitHub hosts code, well over a million of them."
+            },
+            {
+              "id": "pk7ipee",
+              "say": "Many are a base like Llama, retrained a little for one job, which is called fine-tuning."
+            },
+            {
+              "id": "p1jbrmy",
+              "say": "One base, thousands of variations."
+            }
+          ],
+          "after": [
+            {
+              "id": "p15bqln",
+              "say": "Where do all these owned models live?"
+            },
+            {
+              "id": "pc5izm3",
+              "say": "Mostly on Hugging Face, a site that hosts them the way GitHub hosts code, well over a million of them."
+            },
+            {
+              "id": "phfopen",
+              "pause": "one model's page opens: its files and the download button",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "pk7ipee",
+              "say": "Many are a base like Llama, retrained a little for one job, which is called fine-tuning."
+            },
+            {
+              "id": "phftune",
+              "pause": "the fine-tuned copies come out one job at a time",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "p1jbrmy",
+              "say": "One base, thousands of variations."
+            }
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: beside the hub on the near bank, Hugging Face's library rises, its mark on the pediment",
+            "1.7s The camera comes down onto its roof, which becomes the site's page: model cards scroll past, the way GitHub lists code, as the count runs past one million",
+            "7.2s Llama's base passes a fine-tuning station, fed a little text for each job, and comes out as copies for medicine, law, Korean and code",
+            "11.8s Each copy branches again and again into a tree of variations; the page shrinks back into the library's roof and the camera tilts up over the free bank"
+          ],
+          "after": [
+            "0.0s Hugging Face's library rises beside the hub",
+            "1.7s Down onto its roof, which becomes the site's page",
+            "7.0s One model's page opens: files and a download button",
+            "9.6s On the same page, Llama's base is fine-tuned for medicine, law, Korean and code",
+            "16.8s The copies branch into a tree; back up over the free bank"
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: beside the hub on the near bank, Hugging Face's library rises, its mark on the pediment",
+              {
+                "part": "p15bqln"
+              }
+            ],
+            [
+              1.7,
+              "The camera comes down onto its roof, which becomes the site's page: model cards scroll past, the way GitHub lists code, as the count runs past one million",
+              {
+                "part": "pc5izm3"
+              }
+            ],
+            [
+              7.2,
+              "Llama's base passes a fine-tuning station, fed a little text for each job, and comes out as copies for medicine, law, Korean and code",
+              {
+                "part": "pk7ipee"
+              }
+            ],
+            [
+              11.8,
+              "Each copy branches again and again into a tree of variations; the page shrinks back into the library's roof and the camera tilts up over the free bank",
+              {
+                "part": "p1jbrmy"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Hugging Face's library rises beside the hub"
+            ],
+            [
+              1.7,
+              "Down onto its roof, which becomes the site's page"
+            ],
+            [
+              7,
+              "One model's page opens: files and a download button"
+            ],
+            [
+              9.6,
+              "On the same page, Llama's base is fine-tuned for medicine, law, Korean and code"
+            ],
+            [
+              16.8,
+              "The copies branch into a tree; back up over the free bank"
+            ]
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "type",
+          "before": [
+            [
+              1.732,
+              "Hugging Face · 1,000,000+ models",
+              {
+                "part": "pc5izm3"
+              }
+            ],
+            [
+              7.183,
+              "Fine-tuning: retrain a little for one job",
+              {
+                "part": "pk7ipee"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2.2,
+              "Hugging Face · 1,000,000+ models",
+              {
+                "part": "pc5izm3"
+              }
+            ],
+            [
+              10.5,
+              "Fine-tuning: retrain a little for one job",
+              {
+                "part": "pk7ipee"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "duration",
+          "before": 14.1,
+          "after": 19.1
+        }
+      ]
+    },
+    {
+      "n": 234,
+      "parent": 233,
+      "at": 1792948124845,
+      "author": "creator",
+      "note": "From the chat: Paris's island, founders as logo badges.",
+      "scenes": [
+        "mistral"
+      ],
+      "changes": [
+        {
+          "scene": "mistral",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: the camera pulls back over the city bank's labs and a US flag rises over each; a pin drops on the river downstream: Paris",
+            "5.1s The camera glides there and Mistral's building rises on its own bridge, raised over the river, half over each bank; one founder walks in from Google DeepMind and two from Meta; 'Mistral · Paris, 2023', Europe's flag on its roof, 'European law?'"
+          ],
+          "after": [
+            "0.0s 3D city: US flags rise over the city bank's labs; downstream the river widens round an island with Notre-Dame, and a pin drops: Paris",
+            "5.1s Mistral's building rises on its own bridge over the river beside the island; founders' badges fly in, one Google DeepMind, two Meta; 'Mistral · Paris, 2023', Europe's flag on its roof, 'European law?'"
+          ]
+        },
+        {
+          "scene": "mistral",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: the camera pulls back over the city bank's labs and a US flag rises over each; a pin drops on the river downstream: Paris",
+              {
+                "part": "p45kmeo"
+              }
+            ],
+            [
+              5.1,
+              "The camera glides there and Mistral's building rises on its own bridge, raised over the river, half over each bank; one founder walks in from Google DeepMind and two from Meta; 'Mistral · Paris, 2023', Europe's flag on its roof, 'European law?'",
+              {
+                "part": "puu2uun"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city: US flags rise over the city bank's labs; downstream the river widens round an island with Notre-Dame, and a pin drops: Paris",
+              {
+                "part": "p45kmeo"
+              }
+            ],
+            [
+              5.1,
+              "Mistral's building rises on its own bridge over the river beside the island; founders' badges fly in, one Google DeepMind, two Meta; 'Mistral · Paris, 2023', Europe's flag on its roof, 'European law?'",
+              {
+                "part": "puu2uun"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 235,
+      "parent": 234,
+      "at": 1792948125289,
+      "author": "creator",
+      "note": "From the chat: stays on the stage to the end.",
+      "scenes": [
+        "mistral-border"
+      ],
+      "changes": [
+        {
+          "scene": "mistral-border",
+          "field": "visuals",
+          "before": [
+            "0.0s Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+            "6.7s The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+            "9.1s Straight down again onto Mistral's building; its verdict card beside it: strength, European control and models small enough to run yourself",
+            "13.0s The catch row: far less computing power than the US or Chinese giants; the card folds, the roof goes back on, and the camera tilts up and pulls back over both banks, with no words"
+          ],
+          "after": [
+            "0.0s Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+            "6.7s The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+            "9.1s On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+            "13.0s The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end"
+          ]
+        },
+        {
+          "scene": "mistral-border",
+          "field": "keep",
+          "before": [
+            "Both halves of Mistral are visible",
+            "The laptop running Mistral contrasts with Llama's server rack",
+            "Strength and catch on a flat verdict card, never on the map",
+            "The final frame is pulled back over both banks, with no words"
+          ],
+          "after": [
+            "Both halves of Mistral are visible",
+            "The laptop running Mistral contrasts with Llama's server rack",
+            "The scene stays on the stage to its end, the verdict card beside it"
+          ]
+        },
+        {
+          "scene": "mistral-border",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+              {
+                "part": "pbu7t4m"
+              }
+            ],
+            [
+              6.7,
+              "The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c"
+              }
+            ],
+            [
+              9.1,
+              "Straight down again onto Mistral's building; its verdict card beside it: strength, European control and models small enough to run yourself",
+              {
+                "part": "p3mfs3a"
+              }
+            ],
+            [
+              13,
+              "The catch row: far less computing power than the US or Chinese giants; the card folds, the roof goes back on, and the camera tilts up and pulls back over both banks, with no words",
+              {
+                "part": "p2o5k8d"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Mistral's roof lifts away: over the city bank a rented engine that laptops pay per request, 'top models · rented'; over the free bank an open engine, 'Apache 2.0: true open source', copied down to laptops there",
+              {
+                "part": "pbu7t4m"
+              }
+            ],
+            [
+              6.7,
+              "The camera comes down onto the open engine and its top becomes a laptop on the stage: Mistral 7B pours in, about 4 GB, and fits, offline, beside the faint ghost of Llama's server rack",
+              {
+                "part": "pf86f2c"
+              }
+            ],
+            [
+              9.1,
+              "On the same stage the laptop and Mistral's weights step left and its verdict card stands beside them: European control, Europe's flag beside it",
+              {
+                "part": "p3mfs3a"
+              }
+            ],
+            [
+              13,
+              "The catch row, a short stack of chips beside a giant's tall one: far less computing power; the stage holds to the end",
+              {
+                "part": "p2o5k8d"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 236,
+      "parent": 235,
+      "at": 1792948125764,
+      "author": "creator",
+      "note": "Scene 44 now ends on the stage, not the city.",
+      "scenes": [
+        "blind-spot"
+      ],
+      "changes": [
+        {
+          "scene": "blind-spot",
+          "field": "visuals",
+          "before": [
+            "0.0s From the pulled-back view of both banks, the camera picks a bare model from each, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+            "5.8s A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'"
+          ],
+          "after": [
+            "0.0s Opening on scene 44's stage, the laptop slides aside and a bare model comes in from each side, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+            "5.8s A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'"
+          ]
+        },
+        {
+          "scene": "blind-spot",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "From the pulled-back view of both banks, the camera picks a bare model from each, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+              {
+                "part": "pvatqds",
+                "attend": "model"
+              }
+            ],
+            [
+              5.838,
+              "A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'",
+              {
+                "part": "pqu1obu",
+                "attend": "model"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opening on scene 44's stage, the laptop slides aside and a bare model comes in from each side, a grey one from the far bank and a jade one from the near; 2.5D: both sit behind a solid wall marked 'Training cutoff', a date strip running up to it and stopping",
+              {
+                "part": "pvatqds",
+                "attend": "model"
+              }
+            ],
+            [
+              5.8,
+              "A question card about 'this morning's news' flies at them, bounces off the wall and comes back tagged 'guess'",
+              {
+                "part": "pqu1obu",
+                "attend": "model"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
