@@ -111,15 +111,17 @@ function TrackMenu({ tracks, on, onChange, languages, language, onLanguage }: { 
   const playing = tracks.filter(t => t.has && on.includes(t.id)), spoken = languages.find(l => l.id === language);
   // Each player has its menu: radios named alike would be one group across both.
   const group = useId();
+  /** Another language rebuilds most of the page: after the click is done with, and with no selection left in the menu. */
+  const switchLanguage = (id: string) => { window.getSelection()?.removeAllRanges(); setTimeout(() => onLanguage(id)); };
   return <details className="dropdown track-menu">
     <summary title={tr('Audio tracks to play with the preview')}>{tr('Audio')}: {playing.length ? playing.map(t => t.id === 'voice' && language && spoken ? `${t.label} (${spoken.label})` : t.label).join(', ') : tr('off')}</summary>
-    <div className="track-menu-list">
+    {/* Pressing on the items starts no text selection (the click still goes through): a selection left in the menu
+        while a language change rebuilt the page crashed it in Chromium. */}
+    <div className="track-menu-list" onMouseDown={e => e.preventDefault()}>
       {languages.length > 1 && <div className="track-menu-group" role="radiogroup" aria-label={tr('Voice-over language')}>
-        <span className="track-menu-head">{tr('Voice-over language')}</span>
-        {languages.map(l => <label key={l.id}><input type="radio" name={group} checked={l.id === language} onChange={() => onLanguage(l.id)} /><span>{l.label}</span>{!l.id && <small>{tr('original')}</small>}</label>)}
+        {languages.map(l => <label key={l.id}><input type="radio" name={group} checked={l.id === language} onChange={() => switchLanguage(l.id)} /><span>{l.label}</span>{!l.id && <small>{tr('original')}</small>}</label>)}
       </div>}
       <div className="track-menu-group" role="group" aria-label={tr('Audio tracks to play')}>
-        {languages.length > 1 && <span className="track-menu-head">{tr('Tracks')}</span>}
         {tracks.map(t => <label key={t.id} className={t.has ? '' : 'off'} title={t.why}>
           <input type="checkbox" checked={t.has && on.includes(t.id)} disabled={!t.has} onChange={e => onChange(e.target.checked ? [...on, t.id] : on.filter(x => x !== t.id))} />
           <span>{t.label}</span>{!t.has && <small>{t.why}</small>}
