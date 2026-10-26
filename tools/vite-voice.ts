@@ -1,4 +1,4 @@
-import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
+import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOICES, engineOf, validVoice, type VoiceEngine } from '../src/voice/engines.ts';
 import { isElevenSettings } from '../src/storyboard/types.ts';
 import { elevenQuota, elevenVoices } from './voice-eleven.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
@@ -44,7 +44,7 @@ export function voiceApi(): Plugin {
             const engines = Object.fromEntries(VOICE_ENGINES.map(engine => {
               const problems = voiceProblems(engine);
               // ElevenLabs voices come from the account, with names, from /api/voice/eleven/voices.
-              const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : englishVoices();
+              const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : englishVoices();
               return [engine, { ready: !problems.length, problems, voices }];
             })) as NonNullable<VoiceStatus['engines']>;
             const doc = BOARD.test(board) ? await readStoryboard(board).catch(() => null) : null;

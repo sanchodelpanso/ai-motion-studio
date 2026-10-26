@@ -119,6 +119,8 @@ export const UK: Record<string, string> = {
   "Kokoro · fast narration": "Kokoro · швидке озвучення",
   "Qwen3-TTS · expressive delivery": "Qwen3-TTS · виразне мовлення",
   "Silero · Ukrainian & multilingual": "Silero · українська та інші мови",
+  "XTTS-v2 · Russian & multilingual": "XTTS-v2 · російська та інші мови",
+  "Built-in voices · speak Russian and English": "Вбудовані голоси · російська та англійська",
   "Narrator voice": "Голос диктора",
   "Ukrainian voices": "Українські голоси",
   "English voices": "Англійські голоси",

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEFAULT_VOICES, QWEN_VOICES, VOICE_MODELS, deliveryOf, sameVoice, validVoice } from './engines.ts';
+import { DEFAULT_VOICES, QWEN_VOICES, RU_PREVIEW_TEXT, VOICE_MODELS, deliveryOf, previewTextOf, sameVoice, validVoice } from './engines.ts';
 import { voicePreviewKey } from '../../tools/voice.ts';
 import { checkStoryboard, type StoryboardDoc } from '../storyboard/types.ts';
 import { applyMeasuredVoice, voiceTrackMatches } from '../storyboard/voice-timing.ts';
@@ -70,3 +70,12 @@ test('Silero TTS engine supports Ukrainian voices and validates in storyboards',
   assert.notEqual(keyMykyta, keyEn);
 });
 
+test('XTTS-v2 speaks with its built-in speakers and validates in storyboards', () => {
+  assert.equal(DEFAULT_VOICES.xtts, 'Ana Florence');
+  assert.ok(validVoice('xtts', 'Damien Black'));
+  assert.ok(!validVoice('xtts', 'af_heart'));
+  assert.equal(previewTextOf({ engine: 'xtts', voice: 'Ana Florence' }), RU_PREVIEW_TEXT);
+  assert.ok(!sameVoice({ engine: 'kokoro', voice: 'af_heart', model: VOICE_MODELS.kokoro }, { engine: 'xtts', voice: 'Ana Florence' }));
+  const doc = { ...original, voice: { script: '', engine: 'xtts' as const, voice: 'Ana Florence', speed: 1 } };
+  assert.deepEqual(checkStoryboard(doc).errors, []);
+});

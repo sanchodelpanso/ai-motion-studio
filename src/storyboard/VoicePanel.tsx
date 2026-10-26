@@ -1,6 +1,6 @@
 import { tr } from '../i18n/index.ts';
 import { Play, RefreshCw, Square } from 'lucide-react';
-import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
+import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
@@ -187,7 +187,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     }
     return () => { if (previewRequest.current) { previewRequest.current.abort(); previewRequest.current = null; voiceApi.cancelPreview().catch(() => undefined); } };
   }, [active]);
-  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
+  const voices = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engineStatus?.voices.length ? engineStatus.voices : [saved.voice];
   const groups = engine === 'qwen'
     ? [{ label: tr('Native English voices'), voices: QWEN_VOICES.filter(v => v.language === 'English').map(v => v.id) }, { label: tr('More voices · also speak English'), voices: QWEN_VOICES.filter(v => v.language !== 'English').map(v => v.id) }]
     : engine === 'silero'
@@ -195,9 +195,11 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           { label: tr('Ukrainian voices'), voices: SILERO_VOICES.filter(v => v.language === 'Ukrainian').map(v => v.id) },
           { label: tr('English voices'), voices: SILERO_VOICES.filter(v => v.language === 'English').map(v => v.id) },
         ].filter(g => g.voices.length)
+      : engine === 'xtts'
+        ? [{ label: tr('Built-in voices · speak Russian and English'), voices: XTTS_VOICES.map(v => v.id) }]
       : Object.entries(ACCENT).map(([prefix, label]) => ({ label, voices: voices.filter(v => v.startsWith(`${prefix}_`)) })).filter(g => g.voices.length);
-  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : voiceLabel(v);
-  const selectedVoice = engine === 'qwen' ? QWEN_VOICES.find(v => v.id === saved.voice) : engine === 'silero' ? SILERO_VOICES.find(v => v.id === saved.voice) : null;
+  const voiceName = (v: string) => engine === 'qwen' ? v.replace('_', ' ') : engine === 'silero' ? (SILERO_VOICES.find(s => s.id === v)?.name ?? v) : engine === 'xtts' ? v : voiceLabel(v);
+  const selectedVoice = engine === 'qwen' ? QWEN_VOICES.find(v => v.id === saved.voice) : engine === 'silero' ? SILERO_VOICES.find(v => v.id === saved.voice) : engine === 'xtts' ? XTTS_VOICES.find(v => v.id === saved.voice) : null;
   const busy = !!status?.job || previewPending;
   const s = parsed.script;
 
@@ -259,6 +261,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <option value="kokoro">{tr('Kokoro · fast narration')}</option>
               <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
               <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
+              <option value="xtts">{tr('XTTS-v2 · Russian & multilingual')}</option>
               <option value="elevenlabs">{tr('ElevenLabs · production voice')}</option>
             </select>
           </label>

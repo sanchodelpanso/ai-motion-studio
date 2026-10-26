@@ -13,14 +13,28 @@ if [[ "$ENGINE" == "qwen" ]]; then
   MODEL_REV=1c6c0ff58c43afa8df571facde2efa077efd85e2
 elif [[ "$ENGINE" == "silero" ]]; then
   MODEL="silero"
-elif [[ "$ENGINE" != "kokoro" ]]; then
-  echo "Choose kokoro, qwen, or silero." >&2; exit 1
+elif [[ "$ENGINE" != "kokoro" && "$ENGINE" != "xtts" ]]; then
+  echo "Choose kokoro, qwen, silero, or xtts." >&2; exit 1
 fi
 
 if [[ "$(uname -s)/$(uname -m)" != "Darwin/arm64" ]]; then echo "Voice generation needs a Mac with Apple Silicon." >&2; exit 1; fi
 command -v uv >/dev/null || { echo "Install uv first: brew install uv (or see https://docs.astral.sh/uv/)." >&2; exit 1; }
 
 mkdir -p "$DIR"
+if [[ "$ENGINE" == "xtts" ]]; then
+  # Coqui XTTS-v2 (Coqui Public Model License: non-commercial use). It pins its own torch and transformers, so it lives
+  # in an environment of its own; tools/voice/xtts.py runs in it.
+  if [[ ! -x "$DIR/xtts-venv/bin/python" ]]; then
+    echo "→ Creating its Python 3.12 environment in $DIR/xtts-venv"
+    uv venv -q "$DIR/xtts-venv" --python 3.12
+  fi
+  echo "→ Installing required packages"
+  VIRTUAL_ENV="$DIR/xtts-venv" uv pip install -q "coqui-tts[codec]==0.28.0" torch torchaudio
+  echo "→ Downloading XTTS-v2"
+  COQUI_TOS_AGREED=1 "$DIR/xtts-venv/bin/python" -c 'from TTS.api import TTS; TTS("tts_models/multilingual/multi-dataset/xtts_v2", progress_bar=False)' >/dev/null
+  echo "✓ xtts is ready. Select it in the Voice-over workspace."
+  exit 0
+fi
 if [[ ! -x "$DIR/.venv/bin/python" ]]; then
   echo "→ Creating its Python 3.12 environment in $DIR"
   uv venv -q "$DIR/.venv" --python 3.12

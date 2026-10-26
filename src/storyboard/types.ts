@@ -1658,7 +1658,7 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
-    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);

@@ -41,7 +41,7 @@ export const LONG_SILENCE = 2.5;
 export const LONG_TALK = 45;
 const OPENING_SILENCE = 1.2, ENDING_TAIL = [0.8, 5] as const, END_HOLD = 1.5;
 
-const ENGINE_NAMES: Record<string, string> = { kokoro: 'Kokoro', qwen: 'Qwen', silero: 'Silero', elevenlabs: 'ElevenLabs' };
+const ENGINE_NAMES: Record<string, string> = { kokoro: 'Kokoro', qwen: 'Qwen', silero: 'Silero', xtts: 'XTTS', elevenlabs: 'ElevenLabs' };
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`;
 const sc = (doc: StoryboardDoc, i: number) => `SC ${pad2(i + 1)} ${doc.scenes[i].short || doc.scenes[i].title}`;
 
@@ -139,7 +139,7 @@ export function finalReview(doc: StoryboardDoc, manifest: VoiceManifest | null):
     // The local engines are for drafting the cut; the video goes out in the production voice (ED-16).
     const drafts = manifest.clips.filter(c => c.engine !== 'elevenlabs');
     if (drafts.length) sync.push({ tone: 'warn', text: drafts.length === manifest.clips.length ? `The voice is a draft voice (${ENGINE_NAMES[drafts[0].engine ?? 'kokoro']}).` : `${plural(drafts.length, 'line')} spoken in a draft voice.`,
-      why: 'Kokoro, Qwen and Silero are for drafting the cut. Switch to ElevenLabs before the final export: the cut, its pauses, lengths and levels carry over to the new voice.',
+      why: 'Kokoro, Qwen, Silero and XTTS are for drafting the cut. Switch to ElevenLabs before the final export: the cut, its pauses, lengths and levels carry over to the new voice.',
       fix: { kind: 'open', workspace: 'voice', label: 'Switch to ElevenLabs in Voice-over' } });
   }
 

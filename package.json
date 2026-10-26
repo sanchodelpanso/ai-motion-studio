@@ -19,6 +19,7 @@
     "voice:setup": "bash scripts/setup-voice.sh",
     "voice:setup:qwen": "bash scripts/setup-voice.sh qwen",
     "voice:setup:silero": "bash scripts/setup-voice.sh silero",
+    "voice:setup:xtts": "bash scripts/setup-voice.sh xtts",
     "sound:setup": "bash scripts/setup-sound.sh",
     "mlx": "node --import tsx tools/mlx-server.ts",
     "model": "node --import tsx scripts/model.ts",

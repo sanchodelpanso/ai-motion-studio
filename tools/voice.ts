@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
 import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
-// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, or Silero TTS.
+// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, or XTTS-v2.
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -22,6 +22,10 @@ export const voicePython = () => process.env.VOICE_TTS_PYTHON
 export const VOICE_MODEL = VOICE_MODELS.kokoro;
 export const DEFAULT_VOICE = 'af_heart';
 const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');
+/** XTTS-v2 pins its own torch and transformers, so it has an environment of its own beside the MLX one. */
+export const xttsPython = () => process.env.VOICE_TTS_XTTS_PYTHON || path.join(voiceDir(), 'xtts-venv', 'bin', 'python');
+const XTTS_RUNNER = path.join(ROOT, 'tools', 'voice', 'xtts.py');
+const XTTS_MODEL = path.join(os.homedir(), 'Library', 'Application Support', 'tts', 'tts_models--multilingual--multi-dataset--xtts_v2');
 /** The desktop app's own weights (VOICE_TTS_HF_HOME), read offline, or the Hugging Face cache setup-voice.sh fills. */
 const HF_HOME = process.env.VOICE_TTS_HF_HOME || process.env.HF_HOME;
 const HUB = HF_HOME ? path.join(HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub');
@@ -52,8 +56,12 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   // The desktop app ships one local engine (VOICE_TTS_ENGINES); the others need more memory than it is built for.
   const shipped = process.env.VOICE_TTS_ENGINES?.split(',');
   if (shipped && !shipped.includes(engine)) return [{ message: `This build of the app speaks with ${shipped.map(e => e[0].toUpperCase() + e.slice(1)).join(', ')} only.` }];
-  const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : 'npm run voice:setup';
+  const setup = engine === 'qwen' ? 'npm run voice:setup:qwen' : engine === 'silero' ? 'npm run voice:setup:silero' : engine === 'xtts' ? 'npm run voice:setup:xtts' : 'npm run voice:setup';
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
+  if (engine === 'xtts') {
+    if (!existsSync(xttsPython())) return [{ message: `The XTTS-v2 environment is not installed at ${path.dirname(path.dirname(xttsPython()))}.`, fix: setup }];
+    return existsSync(path.join(XTTS_MODEL, 'model.pth')) ? [] : [{ message: 'XTTS-v2 has not been downloaded yet.', fix: setup }];
+  }
   if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
   if (engine === 'qwen') {
     const complete = snapshots(VOICE_MODELS.qwen).some(s => existsSync(path.join(s, 'config.json')) && existsSync(path.join(s, 'speech_tokenizer', 'config.json')) && readdirSync(s).some(f => f.endsWith('.safetensors') && existsSync(path.join(s, f))));
@@ -113,7 +121,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
   // An ElevenLabs voice is one of the account's; the Kokoro pack has nothing to say about it.
-  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : listVoices();
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
@@ -132,7 +140,8 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   try {
     const job = {
       model, engine, instructions, voice, speed,
-      lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : voice[0],
+      // XTTS picks each clip's language from its text.
+      lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : engine === 'xtts' ? undefined : voice[0],
       fit: run.timing || engine === 'qwen' ? undefined : run.fit,
       clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, speed: c.speed, out: path.join(staging, clipFile(c.id)) })),
     };
@@ -156,7 +165,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
         known.set(c.id, done);
         run.onClip?.(done);
       } });
-    } else await speak(job, run.signal, event => {
+    } else await speak(job, run.signal, engine === 'xtts', event => {
       if (event.event !== 'clip') return;
       const c = byId.get(event.id)!;
       const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: event.seconds, speed: event.speed, voice, engine, model, instructions, text: say(c), file: clipFile(c.id) };
@@ -198,9 +207,10 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
 
 type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number };
 
-function speak(job: object, signal: AbortSignal | undefined, onEvent: (e: VoiceEvent) => void) {
+function speak(job: object, signal: AbortSignal | undefined, xtts: boolean, onEvent: (e: VoiceEvent) => void) {
   return new Promise<void>((resolve, reject) => {
-    const child = spawn(voicePython(), [RUNNER], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }) }, stdio: ['pipe', 'pipe', 'pipe'] });
+    const python = xtts ? xttsPython() : voicePython();
+    const child = spawn(python, [xtts ? XTTS_RUNNER : RUNNER], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }) }, stdio: ['pipe', 'pipe', 'pipe'] });
     const tail: string[] = [];
     let settled = false, buffer = '';
     const finish = (fn: () => void) => { if (!settled) { settled = true; process.off('exit', kill); signal?.removeEventListener('abort', onAbort); fn(); } };
@@ -225,7 +235,7 @@ function speak(job: object, signal: AbortSignal | undefined, onEvent: (e: VoiceE
     });
     child.stdin.on('error', () => undefined);
     child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
-      ? new Error(`Python was not found at ${voicePython()}. Run npm run voice:setup.`) : err)));
+      ? new Error(`Python was not found at ${python}. Run npm run voice:setup${xtts ? ':xtts' : ''}.`) : err)));
     child.on('close', code => finish(() => code === 0 ? resolve() : reject(new Error(`Voice engine stopped (exit ${code}): ${explain(tail)}`))));
     child.stdin.end(JSON.stringify(job));
   });
