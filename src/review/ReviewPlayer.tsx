@@ -1,9 +1,9 @@
 // The review page's player: the whole video as the 2D draws it (in its look, when it has one), with its voice-over,
-// music and effects as the cut lays them out, and a timeline of its chapters and scenes to scrub. It plays, and marks a
-// part of its picture to comment on: the box dragged (or the spot clicked), and the moment it was paused at. Paused,
-// it shows the parts others marked near that moment.
+// music and effects as the cut lays them out, subtitles to turn on, and a timeline of its chapters and scenes to scrub.
+// It plays, and starts a comment on the scene at the paused moment, or on a part of its picture: the box dragged (or
+// the spot clicked). Paused, it shows the parts others marked near that moment.
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { Crosshair, Maximize, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+import { Captions, Crosshair, Maximize, MessageSquarePlus, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { resolveProgram } from '../editor/program.ts';
 import { tr } from '../i18n/index.ts';
@@ -17,6 +17,10 @@ export interface FrameMark { scene: string; at: number; area: FrameArea }
 /** A comment's mark, with who wrote it and what, shown on the frame. */
 export interface CommentMark extends FrameMark { id: string; title: string }
 
+/** Whether the reviewer turned subtitles on, kept on their device. */
+const SUBTITLES_KEY = 'cs-motion.review.subtitles';
+const subtitlesOn = () => { try { return localStorage.getItem(SUBTITLES_KEY) === '1'; } catch { return false; } };
+
 /** Paused within this many seconds of a comment's moment, its mark shows. */
 const NEAR = 1;
 const SPOT = 0.015;
@@ -27,7 +31,7 @@ function Mark({ area, className, title, onClick }: { area: FrameArea; className:
     onClick={onClick && (e => { e.stopPropagation(); onClick(); })} />;
 }
 
-export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene, marking, onMarking, onMark, marks, draft, focus, onFocus }: {
+export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene, marking, onMarking, onMark, onSceneComment, marks, draft, focus, onFocus }: {
   view: ShareView;
   /** How many comments each scene has, by index: shown on the timeline. */
   counts: number[];
@@ -40,6 +44,8 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   marking: boolean;
   onMarking(on: boolean): void;
   onMark(mark: FrameMark): void;
+  /** A comment on the scene as a whole, at the moment it is paused at. */
+  onSceneComment(at: { scene: string; at: number }): void;
   /** The comments on parts of the picture, the one being written, and the one opened from the script. */
   marks: CommentMark[];
   draft: FrameMark | null;
@@ -49,8 +55,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   const { doc } = view;
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced, { video: true }) : null, [doc, produced]);
-  const [inLook, setInLook] = useState(true);
-  const shown = inLook && lookDoc ? lookDoc : doc;
+  const shown = lookDoc ?? doc;
   const program = useMemo(() => resolveProgram(doc, { voice: view.voice, sound: view.sound }), [doc, view.voice, view.sound]);
   const audio = useRef<ProgramPlayer | null>(null);
   audio.current ??= new ProgramPlayer();
@@ -63,8 +68,12 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   /** The playhead while paused (marks near it show), and the box being dragged. */
   const [still, setStill] = useState<number | null>(0);
   const [drag, setDrag] = useState<{ x0: number; y0: number; area: FrameArea } | null>(null);
-  const live = useRef({ shown, playing, dirty: true });
-  live.current = { ...live.current, shown, playing };
+  const [subtitles, setSubtitles] = useState(subtitlesOn);
+  const [cue, setCue] = useState(-1);
+  const cues = view.subtitles;
+  const showSubtitles = (on: boolean) => { try { localStorage.setItem(SUBTITLES_KEY, on ? '1' : '0'); } catch { /* for this visit */ } setSubtitles(on); };
+  const live = useRef({ shown, playing, cues: view.subtitles, dirty: true });
+  live.current = { ...live.current, shown, playing, cues: view.subtitles };
   const wake = useRef<() => void>(() => undefined);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
   const assets = useAssetImages(doc);
@@ -107,6 +116,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
       drawSketch(canvas.current!.getContext('2d')!, d, i, (T.current - s.start) / durationOf(s), false, undefined, true);
       head.current!.style.left = `${T.current / d.duration * 100}%`;
       setIndex(i); setSecond(Math.floor(T.current)); setStill(L.playing ? null : T.current);
+      setCue(live.current.cues.findIndex(c => c.start <= T.current && T.current < c.end));
       L.dirty = false;
       if (L.playing) wake.current();
     };
@@ -165,6 +175,13 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
     onMark({ scene: sc.id, at: Math.max(0, T.current - sc.start), area });
   };
 
+  const commentScene = () => {
+    const d = live.current.shown, sc = d.scenes[sceneAt(d, T.current)];
+    onMarking(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+    onSceneComment({ scene: sc.id, at: Math.max(0, T.current - sc.start) });
+  };
+
   const scrub = (e: ReactPointerEvent) => { const r = track.current!.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * shown.duration); };
   const s = shown.scenes[index], heard = !!(program.voice.length || program.music.length || program.effects.length);
   const near = (m: FrameMark) => m.scene === s.id && still !== null && Math.abs(s.start + m.at - still) <= NEAR;
@@ -173,7 +190,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   return <section className="review-player" aria-label={tr('Video')}>
     <div ref={frame} className={`review-frame${marking ? ' marking' : ''}`} onClick={() => { if (!marking) toggle(); }}>
       <canvas ref={canvas} aria-label={tr('The video, scene {n}: {title}', { n: pad2(index + 1), title: s.title })} />
-      <span className="review-tag">{tr('SC')} {pad2(index + 1)} · {s.short || s.title}</span>
+      {subtitles && cue >= 0 && <p className="review-subtitle" aria-live="off">{cues[cue].text}</p>}
       {!playing && <div className="review-pins">
         {shownMarks.map(m => <Mark key={m.id} area={m.area} className={m.id === focus ? 'focus' : ''} title={m.title} onClick={() => onFocus(m.id)} />)}
         {draft?.scene === s.id && <Mark area={draft.area} className="draft" />}
@@ -189,13 +206,15 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
       <button type="button" className="icon" aria-label={tr('Next scene')} title={tr('Next scene (→)')} onClick={() => step(1)}><SkipForward className="filled" /></button>
       <span className="tc">{timecode(second)} / {timecode(shown.duration)}</span>
       <span className="spacer" />
+      <button type="button" className="quiet review-pin-btn" title={tr('Comment on this scene, at the moment the video is paused at')} onClick={commentScene}>
+        <MessageSquarePlus className="glyph" />{tr('Comment on the scene')}
+      </button>
       <button type="button" className="quiet review-pin-btn" aria-pressed={marking} title={tr('Mark a part of the picture and comment on it')} onClick={() => { audio.current!.unlock(); onMarking(!marking); }}>
         <Crosshair className="glyph" />{tr('Comment on the picture')}
       </button>
-      {lookDoc && <span className="review-views" role="radiogroup" aria-label={tr('Frame shows')}>
-        <button type="button" role="radio" aria-checked={!inLook} onClick={() => setInLook(false)} title={tr('The plain sketch every look is drawn from')}>{tr('Sketch')}</button>
-        <button type="button" role="radio" aria-checked={inLook} onClick={() => setInLook(true)} title={tr('The video in its look')}>2D</button>
-      </span>}
+      <button type="button" className="quiet review-pin-btn" aria-pressed={subtitles} disabled={!cues.length} title={cues.length ? tr('Show what is said under the picture') : tr('No narration yet')} onClick={() => showSubtitles(!subtitles)}>
+        <Captions className="glyph" />{tr('Subtitles')}
+      </button>
       <button type="button" className="quiet" aria-pressed={sound} disabled={!heard} title={heard ? '' : tr('No voice-over or sound yet')} onClick={() => { audio.current!.unlock(); setSound(v => !v); }}>{sound && heard ? tr('Sound on') : tr('Sound off')}</button>
       <button type="button" className="icon" aria-label={tr('Full screen')} onClick={() => frame.current?.requestFullscreen().catch(() => undefined)}>
         <Maximize />

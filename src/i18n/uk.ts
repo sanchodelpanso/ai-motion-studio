@@ -349,7 +349,7 @@ export const UK: Record<string, string> = {
   "Copied": "Скопійовано",
   "Copy": "Копіювати",
   "Share": "Поділитися",
-  "Anyone with an invite link can watch this storyboard and comment on its narration and visuals. They cannot edit it, run anything or export.": "Будь-хто з посиланням-запрошенням може дивитися цю розкадровку й коментувати озвучення та візуал. Змінювати її, запускати будь-що й експортувати не можна.",
+  "Anyone with an invite link can watch and listen to this storyboard, and comment on its scenes or on a part of the picture. They cannot edit it, run anything or export.": "Будь-хто з посиланням-запрошенням може дивитися й слухати цю розкадровку та коментувати її сцени або частину кадру. Змінювати її, запускати будь-що й експортувати не можна.",
   "Public address": "Публічна адреса",
   "Where the studio is reached from outside, such as your Cloudflare tunnel. A quick tunnel gets a new address each time it starts: update it here and copy the links again; they keep working.": "Адреса, за якою студія доступна ззовні, наприклад ваш тунель Cloudflare. Швидкий тунель отримує нову адресу під час кожного запуску: оновіть її тут і скопіюйте посилання знову — вони й далі працюватимуть.",
   "Set the address your tunnel gives the studio first: links made with this computer's own address open nowhere else.": "Спершу вкажіть адресу, яку тунель дав студії: посилання з адресою цього комп'ютера більше ніде не відкриються.",

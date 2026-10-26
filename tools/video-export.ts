@@ -65,7 +65,7 @@ export function ffmpegMissing(): Promise<string | null> {
  * The voice-over's lines as subtitles, from `from` (0) to `to`: the script as written ("1016"), not as it was spoken
  * ("one thousand sixteen"), each line timed by its words where the analysis has them, as the cut plays them.
  */
-async function scriptCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, from: number, to: number): Promise<Cue[]> {
+export async function scriptCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, from: number, to: number): Promise<Cue[]> {
   let written = new Map<string, string>();
   try { written = new Map(boardVoiceScript(cut.play).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
   // The audio analysis (word timings) is of the board's own voice-over: a dub's lines are spread over their clips.

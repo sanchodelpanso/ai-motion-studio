@@ -38,6 +38,7 @@ import { callsHelper, helperOf, shownThings } from './look-helpers.ts';
 import { AddStateDialog } from './LookThings.tsx';
 import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
+import { reviewerComments } from './ReviewerComments.tsx';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
@@ -1143,6 +1144,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
     try { await start({ look: look.id, scenes: [scene.id], ...framesFor(doc, look, [scene.id]), ...engineOf(choice), ...(quick && { quick: true }) }); } catch (e) { setError((e as Error).message); }
   };
   const notes = sceneNotes(doc, index), openCount = notes.filter(n => !n.done).length, declinedCount = notes.filter(n => noteState(n) === 'declined').length;
+  const reviewersOpen = reviewerComments(doc, scene.id).filter(f => !f.resolved).length;
   const style = { '--cat': doc.categories[scene.category]?.color } as CSSProperties;
   const here = look?.scenes[scene.id], stale = !!here && changedSinceDrawn(scene, here.hash, here.code);
   // One click undoes the run that drew this drawing; a second puts that run's drawing back.
@@ -1239,7 +1241,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
         </details>}
         <PanelToggle iconOnly panel="scene-comments-panel" open={commenting} onToggle={() => onComments()} label={tr('Comments')}
           icon={<MessageSquare />}
-          count={openCount} countTitle={declinedCount ? `${declinedCount} ${tr('not applied')}` : tr('Open comments')} />
+          count={openCount + reviewersOpen} countTitle={[`${openCount} ${tr('for the agent')}${declinedCount ? ` (${declinedCount} ${tr('not applied')})` : ''}`, reviewersOpen ? `${reviewersOpen} ${tr('from reviewers')}` : ''].filter(Boolean).join(' · ')} />
         {undoTo && !take && <button type="button" className="toolbar-icon action" disabled={!!sceneHeld || puttingBack} onClick={putBack} aria-label={tr('Put back the previous drawing')}
           title={`${tr('Put back the previous drawing')}${undoTo.at ? ` · ${when(undoTo.at)}` : ''}. ${tr('The drawing now is kept with the earlier ones, to put back in turn')}`}>
           <Undo2 />

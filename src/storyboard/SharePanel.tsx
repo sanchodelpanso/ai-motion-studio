@@ -48,7 +48,7 @@ function SharePanel({ doc, onClose }: { doc: StoryboardDoc; onClose(): void }) {
       <div><p className="share-kicker">{tr('Share')}</p><h2 id="share-h">{doc.title}</h2></div>
       <button type="button" className="comments-close" aria-label={tr('Close')} onClick={onClose}><X className="glyph" /></button>
     </div>
-    <p className="hint">{tr('Anyone with an invite link can watch this storyboard and comment on its narration and visuals. They cannot edit it, run anything or export.')}</p>
+    <p className="hint">{tr('Anyone with an invite link can watch and listen to this storyboard, and comment on its scenes or on a part of the picture. They cannot edit it, run anything or export.')}</p>
 
     <form className="share-row" onSubmit={e => { e.preventDefault(); run(() => shareApi.setBase(base)); }}>
       <label className="share-field"><span>{tr('Public address')}</span>

@@ -2049,7 +2049,7 @@ export const RU: Record<string, string> = {
   "Copied": "Скопировано",
   "Copy": "Копировать",
   "Share": "Поделиться",
-  "Anyone with an invite link can watch this storyboard and comment on its narration and visuals. They cannot edit it, run anything or export.": "Любой, у кого есть ссылка-приглашение, может смотреть эту раскадровку и комментировать озвучку и визуал. Изменять её, запускать что-либо и экспортировать нельзя.",
+  "Anyone with an invite link can watch and listen to this storyboard, and comment on its scenes or on a part of the picture. They cannot edit it, run anything or export.": "Любой, у кого есть ссылка-приглашение, может смотреть и слушать эту раскадровку и комментировать её сцены или часть кадра. Изменять её, запускать что-либо и экспортировать нельзя.",
   "Public address": "Публичный адрес",
   "Where the studio is reached from outside, such as your Cloudflare tunnel. A quick tunnel gets a new address each time it starts: update it here and copy the links again; they keep working.": "Адрес, по которому студия доступна снаружи, например ваш туннель Cloudflare. Быстрый туннель получает новый адрес при каждом запуске: обновите его здесь и скопируйте ссылки заново — они продолжат работать.",
   "Set the address your tunnel gives the studio first: links made with this computer's own address open nowhere else.": "Сначала укажите адрес, который туннель дал студии: ссылки с адресом этого компьютера больше нигде не откроются.",

@@ -4,6 +4,7 @@
 // voice-over, under a button to render it, so the video plays through it. A comment is an edit note at that moment (the notes the
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
 // the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
+import { reviewerComments } from './ReviewerComments.tsx';
 import { tr } from '../i18n/index.ts';
 import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
@@ -276,6 +277,8 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   // Comments whose moment this is: their areas, marked by how they stand.
   const now = s.start + t;
   const here = notes.flatMap(n => { const a = noteArea(n.text); return a && now >= n.start - 0.3 && now <= n.end + 0.3 ? [{ n, a }] : []; });
+  // Open reviewers' comments on a part of the picture, near their moment: what they marked, before it is handed on.
+  const reviewers = reviewerComments(doc, s.id).flatMap(f => { const a = f.anchor!; return !f.resolved && a.area && a.at !== undefined && Math.abs(a.at - t) <= 1 ? [{ f, a: a.area }] : []; });
 
   return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} tabIndex={-1} role="region" aria-label={tr('Scene player')}>
     <div className="frame-row">{rail}<div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
@@ -309,6 +312,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
         </div>
       </div>}
       {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{tr('Note')} {n.n}</span></div>)}
+      {reviewers.map(({ f, a }) => <div key={f.id} className={`note-area reviewer${a.w || a.h ? '' : ' spot'}`} style={boxStyle([a.x, a.y, a.w, a.h])} title={`${f.by}: ${f.text}`}><span>{f.by}</span></div>)}
       {commenting && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
       {commenting && area && <div className="inspect-marquee" style={boxStyle(area)} />}
       {writing && area && <div className="inspect-dialog" role="dialog" aria-label={tr('Comment on this area')}

@@ -21,6 +21,7 @@ import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
+import ReviewerComments, { CommentTabs, reviewerComments } from './ReviewerComments.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
@@ -53,7 +54,7 @@ import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
-import { typing, type SceneClock } from './ScenePlayer.tsx';
+import { sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
@@ -817,7 +818,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />
+            <CommentTabs agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
+              agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
+              reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => setPlayerSeek(p => ({ at: onPlay(at), k: (p?.k ?? 0) + 1 }))} />} />
           </SidePanel>
           <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
             <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />

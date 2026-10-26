@@ -16,7 +16,9 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { GUEST_SECTIONS, MAX_GUEST_NAME, MAX_INVITE_LABEL, commentsOf, type InviteView, type ShareComment, type ShareComments, type ShareReply, type ShareView, type ShareWritten } from '../src/storyboard/share.ts';
-import { BOARD_NAME, MAX_NOTE_CHARS, frameAreaWords, isFrameArea, type Finding, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { BOARD_NAME, MAX_NOTE_CHARS, durationOf, frameAreaWords, isFrameArea, isPause, type Finding, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { subtitleCues, type Cue } from '../src/voice/subtitles.ts';
+import { currentProgram } from './cut-program.ts';
 import { changeFindings } from './plan-review.ts';
 import { accessOf, type Access } from './share-gate.ts';
 import { changeShares, ensureShares, newToken } from './share-store.ts';
@@ -24,6 +26,7 @@ import { readSoundManifest } from './sound.ts';
 import { readStoryboard, storyboardPath } from './storyboard-store.ts';
 import { fail, readBody, reply, sameOrigin } from './http.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
+import { scriptCues } from './video-export.ts';
 
 const text = (v: unknown, max: number) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
@@ -41,12 +44,22 @@ const hash = (value: unknown) => createHash('sha1').update(JSON.stringify(value,
 const stampOf = (doc: StoryboardDoc) => hash({ ...doc, review: undefined });
 const hashOf = (comments: Finding[]) => hash(comments);
 
-/** What a review page shows: the storyboard with only its comments among the review's findings, and its audio. */
+/**
+ * The narration as subtitles, as an exported video burns them in: the script as written, each line timed by its words
+ * where the voice-over has been analysed; with no voice-over yet, each scene's script shared over its time.
+ */
+async function subtitlesOf(board: string, doc: StoryboardDoc): Promise<Cue[]> {
+  const cut = await currentProgram(board, doc).catch(() => null);
+  if (cut?.program.clips.length) return scriptCues(board, cut, 0, Infinity).catch(() => []);
+  return subtitleCues(doc.scenes.map(s => ({ start: s.start, seconds: durationOf(s), text: s.narration.flatMap(n => isPause(n) ? [] : [n.say]).join(' ') })));
+}
+
+/** What a review page shows: the storyboard with only its comments among the review's findings, its audio and subtitles. */
 export async function shareView(board: string, doc?: StoryboardDoc): Promise<ShareView> {
   const d = doc ?? await readStoryboard(board);
   const shown: StoryboardDoc = d.review ? { ...d, review: { ...d.review, findings: commentsOf(d) } } : d;
-  const [voice, sound] = await Promise.all([readVoiceManifest(boardVoiceDir(board)).catch(() => null), readSoundManifest(board).catch(() => null)]);
-  return { doc: shown, voice, sound, stamp: stampOf(d), hash: hashOf(commentsOf(d)) };
+  const [voice, sound, subtitles] = await Promise.all([readVoiceManifest(boardVoiceDir(board)).catch(() => null), readSoundManifest(board).catch(() => null), subtitlesOf(board, d)]);
+  return { doc: shown, voice, sound, subtitles, stamp: stampOf(d), hash: hashOf(commentsOf(d)) };
 }
 /** The comments alone, when someone has written: none when the page has them already (`have` is their hash). */
 function shareComments(doc: StoryboardDoc, have: string | null): ShareComments {

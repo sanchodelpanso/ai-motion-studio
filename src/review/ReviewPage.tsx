@@ -1,4 +1,4 @@
-// The page an invite opens: one storyboard to watch and comment on, under the name the reviewer gives (kept on their
+// The page an invite opens: one storyboard to watch, listen to and comment on (the video, and the comments under it), under the name the reviewer gives (kept on their
 // device: there are no accounts yet). The owner can open it too, as /review.html?board=<id>, to see what a reviewer
 // sees. What it may reach is the server's to decide (tools/share-gate.ts); this page only shows what it got.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +7,7 @@ import { onServerEvent } from '../storyboard/dev-server.ts';
 import { GUEST_NAME_KEY, MAX_GUEST_NAME, authorOf, commentsOf, shareApi, type ShareComments, type ShareMe, type ShareView, type ShareWritten } from '../storyboard/share.ts';
 import type { Finding } from '../storyboard/types.ts';
 import ReviewPlayer, { type CommentMark, type FrameMark } from './ReviewPlayer.tsx';
-import ScriptPanel, { type Target } from './ScriptPanel.tsx';
+import CommentsPanel, { type Target } from './CommentsPanel.tsx';
 
 const storedName = () => { try { return localStorage.getItem(GUEST_NAME_KEY)?.trim() ?? ''; } catch { return ''; } };
 
@@ -93,9 +93,10 @@ export default function ReviewPage() {
   const comment = (t: Target, text: string) => write(() => shareApi.comment({ ...(preview && { board: preview }), name, scene: t.scene, section: t.section, item: t.item, quote: t.quote, at: t.at, area: t.area, text }));
   const compose = (t: Target | null) => { setTarget(t); if (t) { setFocus(null); setMarking(false); } };
   const mark = (m: FrameMark) => compose({ scene: m.scene, section: 'scene', quote: '', at: m.at, area: m.area });
+  const commentScene = (m: { scene: string; at: number }) => compose({ scene: m.scene, section: 'scene', quote: view?.doc.scenes.find(x => x.id === m.scene)?.title ?? '', at: m.at });
   const open = (f: Finding) => {
     const s = view?.doc.scenes.find(x => x.id === f.scenes?.[0]);
-    if (s) seek(s.start + (f.anchor?.area ? f.anchor.at ?? 0 : 0));
+    if (s) seek(s.start + (f.anchor?.at ?? 0));
     setFocus(f.anchor?.area ? f.id : null);
   };
   const reply = (id: string, text: string) => write(() => shareApi.reply({ ...(preview && { board: preview }), name, id, text }));
@@ -115,11 +116,10 @@ export default function ReviewPage() {
     {(askName || !name) && <NameDialog title={doc.title} name={name} onSave={saveName} onCancel={name ? () => setAskName(false) : undefined} />}
     <main className="review-layout">
       <ReviewPlayer view={view} counts={counts} seekTo={seekTo} pauseWhen={!!target} onScene={setIndex}
-        marking={marking} onMarking={setMarking} onMark={mark} marks={marks} focus={focus} onFocus={setFocus}
+        marking={marking} onMarking={setMarking} onMark={mark} onSceneComment={commentScene} marks={marks} focus={focus} onFocus={setFocus}
         draft={target?.area ? { scene: target.scene, at: target.at ?? 0, area: target.area } : null} />
-      <ScriptPanel doc={doc} index={scene} comments={comments} busy={busy} error={error} target={target} focus={focus} onTarget={compose} onOpen={open}
-        onStep={by => { const s = doc.scenes[Math.max(0, Math.min(doc.scenes.length - 1, scene + by))]; seek(s.start); }}
-        onSeek={seek} onComment={comment} onReply={reply} />
+      <CommentsPanel doc={doc} index={scene} comments={comments} busy={busy} error={error} target={target} focus={focus} onTarget={compose} onOpen={open}
+        onComment={comment} onReply={reply} />
     </main>
   </div>;
 }

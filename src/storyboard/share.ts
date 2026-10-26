@@ -3,6 +3,7 @@
 // (tools/vite-share.ts). Who may reach what is decided by the server's gate (tools/share-gate.ts), not by the pages.
 import type { SoundManifest } from '../sound/api.ts';
 import type { VoiceManifest } from '../voice/api.ts';
+import type { Cue } from '../voice/subtitles.ts';
 import type { Finding, FindingReply, FrameArea, StoryboardDoc } from './types.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 
@@ -34,7 +35,7 @@ export interface ShareMe { role: 'owner' | 'guest'; board: string; title: string
  * the comments alone (ShareComments, sent only when its hash is not the page's) and fetches the whole storyboard again
  * only when its stamp is new.
  */
-export interface ShareView { doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundManifest | null; stamp: string; hash: string }
+export interface ShareView { doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundManifest | null; subtitles: Cue[]; stamp: string; hash: string }
 export interface ShareComments { comments?: Finding[]; hash: string; stamp: string }
 /** What a comment or reply sends back: only what it made, and the comments' hash before and after it. */
 export interface ShareWritten { comment?: Finding; reply?: { id: string; reply: FindingReply }; before: string; hash: string; stamp: string }

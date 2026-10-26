@@ -823,6 +823,12 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .note-area.declined { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, transparent); }
 .sb .note-area span { position: absolute; top: -1px; left: -1px; transform: translateY(-100%); padding: 1px 6px; border-radius: 4px 4px 0 0; background: var(--cyan); color: var(--ground); font: 700 var(--text-label) var(--mono); white-space: nowrap; }
 .sb .note-area.declined span { background: var(--warning); }
+/* A reviewer's mark (through an invite link), in another colour from the creator's comments to the agent; a spot is a ring. */
+.sb .note-area.reviewer { border: 2px solid var(--violet, #b18cff); background: color-mix(in srgb, var(--violet, #b18cff) 10%, transparent); }
+.sb .note-area.reviewer span { background: var(--violet, #b18cff); }
+.sb .note-area.reviewer.spot { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px; border-radius: 50%; }
+.sb .comment-tabs { margin: 0 0 12px; }
+.sb .reviewer-comment blockquote { margin: 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--line); color: var(--muted); font-size: var(--text-ui); }
 .sb .note-declined-line { margin: 10px 0 0; padding: 8px 12px; border-left: 2px solid var(--warning); border-radius: 0 6px 6px 0; background: color-mix(in oklab, var(--warning) 7%, transparent); font-size: var(--text-ui); color: var(--soft); }
 .sb .note-declined-line b { color: var(--warning); }
 
