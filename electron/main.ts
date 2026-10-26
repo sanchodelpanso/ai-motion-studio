@@ -9,7 +9,7 @@
 //
 // Built to electron/app/main.cjs (npm run app:main); packaged with electron-builder (npm run dist:mac, dist:win).
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, watch, writeFileSync, type FSWatcher } from 'node:fs';
+import { appendFileSync, cpSync, createWriteStream, existsSync, mkdirSync, readFileSync, watch, writeFileSync, type FSWatcher } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { app, BrowserWindow, dialog, Menu, Notification, shell, type MenuItemConstructorOptions } from 'electron';
@@ -268,6 +268,24 @@ function openWindow() {
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   win.once('ready-to-show', () => win.show());
+  // A page that dies (out of memory, a fatal error) takes its DevTools with it: why it ended, and what it said last,
+  // go to renders/app-renderer.log, and it is offered again.
+  const said: string[] = [];
+  win.webContents.on('console-message', (event: Electron.Event & { level?: string | number; message?: string }, level?: number, message?: string) => {
+    said.push(`${new Date().toISOString().slice(11, 23)} [${event.level ?? level}] ${String(event.message ?? message).slice(0, 2000)}`);
+    if (said.length > 200) said.shift();
+  });
+  win.webContents.on('render-process-gone', (_event, details) => {
+    const file = path.join(paths?.data ?? paths?.code ?? app.getPath('userData'), 'renders', 'app-renderer.log');
+    try {
+      mkdirSync(path.dirname(file), { recursive: true });
+      appendFileSync(file, `\n=== ${new Date().toISOString()} the page stopped: ${details.reason} (exit ${details.exitCode}) at ${win.webContents.getURL()}\n${said.join('\n')}\n`);
+    } catch { /* the dialog still says why */ }
+    if (quitting || win.isDestroyed()) return;
+    const choice = dialog.showMessageBoxSync(win, { type: 'error', buttons: ['Reload', 'Close'], defaultId: 0, message: 'The page stopped',
+      detail: `Reason: ${details.reason} (exit ${details.exitCode}). What it said last is in ${file}.` });
+    if (choice === 0) win.webContents.reload();
+  });
   // Pages of the studio open in windows of their own; anything else goes to the browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (studioUrl && url.startsWith(studioUrl)) return { action: 'allow' };
