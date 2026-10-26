@@ -1984,6 +1984,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .track-menu-list label.off { color: var(--muted); cursor: default; }
 .sb .track-menu-list small { grid-column: 2; font-size: var(--text-label); color: var(--faint); }
 .sb .track-menu-list input { accent-color: var(--cyan); margin: 0; }
+/* A menu's words are never selected. Pressing on them did start a selection, and Chromium crashed the page doing it
+   inside the just-opened dropdown (its content styled lazily) once group headings stood among the items. */
+.sb .track-menu > summary, .sb .track-menu-list { -webkit-user-select: none; user-select: none; }
 .sb .track-menu-group { display: grid; gap: 2px; }
 .sb .track-menu-group + .track-menu-group { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
 .sb .track-menu-head { padding: 4px 8px 2px; font-size: var(--text-label); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
