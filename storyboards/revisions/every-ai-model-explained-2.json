@@ -77107,6 +77107,1558 @@
         "effort": "by hand",
         "at": 1793031451868
       }
+    },
+    {
+      "n": 270,
+      "parent": 269,
+      "at": 1793033804778,
+      "author": "review",
+      "note": "Regenerated from 0 of 0 review notes; also: By hand: Chapter 11 without recommendations: the three questions taken out of the map scene; the close ends on the map, its names blank and a new one rising, instead of the three questions. Both scenes move from the wide city onto a close model of the map.",
+      "scenes": [
+        "whole-map",
+        "close"
+      ],
+      "changes": [
+        {
+          "scene": "whole-map",
+          "field": "title",
+          "before": "The whole map and the three questions",
+          "after": "The whole map"
+        },
+        {
+          "scene": "whole-map",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete city held, every lab's question lit",
+              "reason": "read",
+              "seconds": 2.5
+            },
+            {
+              "id": "ppnnccg",
+              "say": "With a real job in front of you, ask three questions, in order."
+            },
+            {
+              "id": "pqvfeia",
+              "say": "Must the data stay in-house?"
+            },
+            {
+              "id": "pyjsga4",
+              "say": "Then own the model: open weights on your own hardware, this side of the river."
+            },
+            {
+              "id": "pqmpu6f",
+              "say": "Need facts past the training cutoff?"
+            },
+            {
+              "id": "puiq35f",
+              "say": "Then search, and click the links."
+            },
+            {
+              "id": "p1mi3eh",
+              "say": "Otherwise the task picks the lab: Claude for careful writing and code, Gemini for video and huge files, Copilot inside your Office files, Grok for live posts on X, ChatGPT for the rest."
+            },
+            {
+              "id": "p51rco6",
+              "pause": "the whole city with its three question pills and task tags held",
+              "reason": "read",
+              "seconds": 2
+            }
+          ],
+          "after": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the whole map held on its model, every lab named and its question lit",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta's Llama hub, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge; a name pill on each",
+            "2.2s Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+            "10.5s The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017' stamp lights on each lab in turn as its question pill lights",
+            "16.8s The complete city holds still, every question lit",
+            "19.3s Three numbered question pills settle in a row over the city: own it, search, chat by task, all three still outlined",
+            "22.6s Pill 1 fills ink; the near bank's labs light with their 'open weights' tags and the river's line pulses",
+            "28.1s Pill 2 fills ink; Perplexity's tower lights with an 'answer engine' tag and the chatbots' search modes light",
+            "31.7s Pill 3 fills ink; a task tag lights beside each lab as it is named: Anthropic, Google, a Copilot tag on GPT at OpenAI, xAI, OpenAI",
+            "42.6s The whole city, its three pills and its tags hold still; no prompt bar"
+          ],
+          "after": [
+            "0.0s The city tilts top-down over the river by DeepSeek's lot and fades to paper, leaving one straight stretch of river; it tilts up again as a model of the whole map: the river down its middle, a bank either side",
+            "3.9s The rented flagships rise as engines on one bank (GPT, Claude, Gemini, Grok, Perplexity, Nvidia's chip at the near end), the open-weight ones on the other (Llama, DeepSeek, Qwen · Kimi · GLM, Stable Diffusion), Mistral on a bridge across; small outposts rise on the owned bank's edge: Gemma, gpt-oss, older Grok weights",
+            "14.1s The 2017 paper stands up at the head of the river; a '2017' stamp lights on every engine, and each lab's question lights above it",
+            "21.4s The whole map holds still"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "onScreen",
+          "before": [
+            "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+            "2017 · Attention Is All You Need",
+            "1. Own it? · 2. Search? · 3. Chat by task?",
+            "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+            "Search: Perplexity · chatbot search modes",
+            "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok · Everything else → ChatGPT"
+          ],
+          "after": [
+            "Rented · your text travels out · Owned · the weights on your hardware",
+            "Outposts: Gemma · gpt-oss · older Grok weights",
+            "2017 · Attention Is All You Need"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "purpose",
+          "before": "Reassemble the whole map with one root under every territory, then give the three questions, in order, that route any job across it",
+          "after": "Reassemble the whole map on one readable model, with one 2017 root under every lab"
+        },
+        {
+          "scene": "whole-map",
+          "field": "establishes",
+          "before": [
+            "rented flagships and owned models on two sides of one border",
+            "small open-weight outposts from big rented makers, such as Gemma and gpt-oss",
+            "one 2017 invention under every lab, each asking a different question",
+            "the three questions, in order: own it, search, chat by task",
+            "which lab each kind of chat task goes to"
+          ],
+          "after": [
+            "every lab placed on one map: rented on one bank, owned on the other",
+            "open-weight outposts from rented labs near the border",
+            "one 2017 invention under every lab, each asking a different question"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "link",
+          "before": "With the map and its three questions in hand, the close returns to the opening question.",
+          "after": "With the whole map read, the close returns to the opening question."
+        },
+        {
+          "scene": "whole-map",
+          "field": "keep",
+          "before": [
+            "Every lab placed in the video is visible",
+            "The river keeps rented and owned apart",
+            "Microsoft has no lot: Copilot appeared only as an app on GPT",
+            "No amber line and no prompt bar",
+            "The questions keep their order: own, search, chat",
+            "Family names only, no version numbers",
+            "Copilot's tag sits on GPT at OpenAI's lot: Copilot is an app on GPT, as in the engine chapter"
+          ],
+          "after": [
+            "Every lab named in the video stands on the model, by its real logo",
+            "The river keeps rented and owned apart",
+            "Microsoft has no lot: Copilot appeared only as an app on GPT",
+            "No recommendations and no router: the map is read, not routed",
+            "No amber line and no prompt bar"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta's Llama hub, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge; a name pill on each",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              2.213,
+              "Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+              {
+                "part": "pzzxu4t",
+                "attend": "border"
+              }
+            ],
+            [
+              10.515,
+              "The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017' stamp lights on each lab in turn as its question pill lights",
+              {
+                "part": "pmfn3j8"
+              }
+            ],
+            [
+              16.819,
+              "The complete city holds still, every question lit",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ],
+            [
+              19.319,
+              "Three numbered question pills settle in a row over the city: own it, search, chat by task, all three still outlined",
+              {
+                "part": "ppnnccg",
+                "attend": "router"
+              }
+            ],
+            [
+              22.591,
+              "Pill 1 fills ink; the near bank's labs light with their 'open weights' tags and the river's line pulses",
+              {
+                "part": "pqvfeia"
+              }
+            ],
+            [
+              28.099,
+              "Pill 2 fills ink; Perplexity's tower lights with an 'answer engine' tag and the chatbots' search modes light",
+              {
+                "part": "pqmpu6f"
+              }
+            ],
+            [
+              31.716,
+              "Pill 3 fills ink; a task tag lights beside each lab as it is named: Anthropic, Google, a Copilot tag on GPT at OpenAI, xAI, OpenAI",
+              {
+                "part": "p1mi3eh",
+                "attend": "router"
+              }
+            ],
+            [
+              42.647,
+              "The whole city, its three pills and its tags hold still; no prompt bar",
+              {
+                "part": "p51rco6",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The city tilts top-down over the river by DeepSeek's lot and fades to paper, leaving one straight stretch of river; it tilts up again as a model of the whole map: the river down its middle, a bank either side",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              3.7,
+              "The rented flagships rise as engines on one bank (GPT, Claude, Gemini, Grok, Perplexity, Nvidia's chip at the near end), the open-weight ones on the other (Llama, DeepSeek, Qwen · Kimi · GLM, Stable Diffusion), Mistral on a bridge across; small outposts rise on the owned bank's edge: Gemma, gpt-oss, older Grok weights",
+              {
+                "part": "pzzxu4t",
+                "attend": "border"
+              }
+            ],
+            [
+              13.7,
+              "The 2017 paper stands up at the head of the river; a '2017' stamp lights on every engine, and each lab's question lights above it",
+              {
+                "part": "pmfn3j8"
+              }
+            ],
+            [
+              20.8,
+              "The whole map holds still",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "type",
+          "before": [
+            [
+              2.213,
+              "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              10.515,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ],
+            [
+              19.319,
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              {
+                "part": "ppnnccg"
+              }
+            ],
+            [
+              22.591,
+              "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+              {
+                "part": "pqvfeia"
+              }
+            ],
+            [
+              28.099,
+              "Search: Perplexity · chatbot search modes",
+              {
+                "part": "pqmpu6f"
+              }
+            ],
+            [
+              31.716,
+              "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok · Everything else → ChatGPT",
+              {
+                "part": "p1mi3eh"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3.7,
+              "Rented · your text travels out · Owned · the weights on your hardware",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              8.7,
+              "Outposts: Gemma · gpt-oss · older Grok weights",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              13.7,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pj77j1f\",\"say\":\"Put it all together, and that's the whole map.\"},{\"id\":\"pzzxu4t\",\"say\":\"Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border.\"},{\"id\":\"pmfn3j8\",\"say\":\"Underneath runs one 2017 invention, with each lab asking a different question of the models before it.\"},{\"id\":\"pmcguig\",\"pause\":\"the complete city held, every lab's question lit\",\"reason\":\"read\",\"seconds\":2.5},{\"id\":\"ppnnccg\",\"say\":\"With a real job in front of you, ask three questions, in order.\"},{\"id\":\"pqvfeia\",\"say\":\"Must the data stay in-house?\"},{\"id\":\"pyjsga4\",\"say\":\"Then own the model: open weights on your own hardware, this side of the river.\"},{\"id\":\"pqmpu6f\",\"say\":\"Need facts past the training cutoff?\"},{\"id\":\"puiq35f\",\"say\":\"Then search, and click the links.\"},{\"id\":\"p1mi3eh\",\"say\":\"Otherwise the task picks the lab: Claude for careful writing and code, Gemini for video and huge files, Copilot inside your Office files, Grok for live posts on X, ChatGPT for the rest.\"},{\"id\":\"p51rco6\",\"pause\":\"the whole city with its three question pills and task tags held\",\"reason\":\"read\",\"seconds\":2}]",
+            "duration": 44.647,
+            "parts": [
+              {
+                "id": "pj77j1f",
+                "start": 0,
+                "end": 2.033
+              },
+              {
+                "id": "pzzxu4t",
+                "start": 2.213,
+                "end": 10.335
+              },
+              {
+                "id": "pmfn3j8",
+                "start": 10.515,
+                "end": 16.819
+              },
+              {
+                "id": "pmcguig",
+                "start": 16.819,
+                "end": 19.319
+              },
+              {
+                "id": "ppnnccg",
+                "start": 19.319,
+                "end": 22.411
+              },
+              {
+                "id": "pqvfeia",
+                "start": 22.591,
+                "end": 24.01
+              },
+              {
+                "id": "pyjsga4",
+                "start": 24.19,
+                "end": 27.919
+              },
+              {
+                "id": "pqmpu6f",
+                "start": 28.099,
+                "end": 29.884
+              },
+              {
+                "id": "puiq35f",
+                "start": 30.064,
+                "end": 31.536
+              },
+              {
+                "id": "p1mi3eh",
+                "start": 31.716,
+                "end": 42.647
+              },
+              {
+                "id": "p51rco6",
+                "start": 42.647,
+                "end": 44.647
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "whole-map",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "whole-map",
+          "field": "duration",
+          "before": 44.6,
+          "after": 23.3
+        },
+        {
+          "scene": "close",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p4owbfr",
+              "say": "So why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as the start of this video guessed."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern called the Jevons paradox, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "The names on this map will keep changing, but the three questions won't."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the complete city and the three questions held, with the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p4owbfr",
+              "say": "So why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as the start of this video guessed."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern called the Jevons paradox, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "The names on this map will keep changing, but now you can read whatever comes next."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the whole map held, its names blank and a new engine on the owned bank, with the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city: Nvidia's dropped value card above the chip plaza, DeepSeek's building across the river",
+            "4.3s On DeepSeek's building the working steps and the one lit tile glow, then R1 lights beside o1",
+            "9.0s The small V3 cost bar lights, then the chips beneath it, then Nvidia's gap",
+            "13.8s Nvidia's value line climbs back past its level before the drop and on to a new peak",
+            "19.3s The opening scene's line, 'A free model should mean more AI, running on more of those chips', lights beside the card",
+            "24.2s A small coal-lump card stamps '1865 · Jevons paradox', and beside it a dated post card from Satya Nadella",
+            "33.0s The camera pulls back to the whole city, and the three questions settle over it",
+            "36.3s The final frame holds with the discussion prompt"
+          ],
+          "after": [
+            "0.0s On the map's model the camera glides to its near end: Nvidia's chip on the rented bank, DeepSeek's engine across the river; scene 1's value card stands up above the chip, its drop drawn",
+            "4.6s DeepSeek's engine lights green; 'thinking first' and 'Mixture of Experts' pills beside it, then 'R1 rivals o1'",
+            "10.1s The '$5.6M · V3's final run' pill and four chips with 'how many chips?'; a red pulse arcs across the river to the card's gap",
+            "16.9s Nvidia's line climbs past its old peak to $4T",
+            "24.1s Scene 1's guess comes back as a card; the camera pulls back over the whole model as rows of chips light under every engine on both banks",
+            "31.2s A coal card stamps '1865 · Jevons paradox', then Satya Nadella's dated post",
+            "42.2s The cards go; the names over the engines empty one by one into blank pills while the river, the banks and the 2017 stamps stay, and a new unnamed engine rises on the owned bank with a '?'",
+            "49.0s The final frame holds with the discussion prompt"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "onScreen",
+          "before": [
+            "Jul 2025 · Nvidia first company worth $4 trillion",
+            "Jevons paradox · 1865: cheaper to use → used far more",
+            "'Jevons paradox strikes again!' · Satya Nadella, Jan 2025",
+            "1. Own it? · 2. Search? · 3. Chat by task?",
+            "Which model do you route to first?"
+          ],
+          "after": [
+            "Jul 2025 · Nvidia first company worth $4 trillion",
+            "Jevons paradox · 1865: cheaper to use → used far more",
+            "'Jevons paradox strikes again!' · Satya Nadella, Jan 2025",
+            "Which name do you think comes next?"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "purpose",
+          "before": "Answer the opening question with the cause built, and end on the map and the questions",
+          "after": "Answer the opening question with the cause built, and end on the map, ready for whatever comes next"
+        },
+        {
+          "scene": "close",
+          "field": "assumes",
+          "before": [
+            "thinking models and Mixture of Experts",
+            "the reported training cost",
+            "the three questions"
+          ],
+          "after": [
+            "thinking models and Mixture of Experts",
+            "the reported training cost",
+            "the whole map"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "establishes",
+          "before": [
+            "Nvidia rebounded within months to become the first company worth four trillion dollars",
+            "cheaper models meant more AI on more chips: the Jevons paradox",
+            "the names will change; the three questions won't"
+          ],
+          "after": [
+            "Nvidia rebounded within months to become the first company worth four trillion dollars",
+            "cheaper models meant more AI on more chips: the Jevons paradox",
+            "the names will change; the map lets you read whatever comes next"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "link",
+          "before": "The video ends on the whole map with the three questions.",
+          "after": "The video ends on the whole map, its names blank and a new one rising."
+        },
+        {
+          "scene": "close",
+          "field": "keep",
+          "before": [
+            "The complete city and the three questions are in view together at the end",
+            "The discussion prompt is on screen only, never spoken",
+            "Nadella's post is a dated text card",
+            "No amber line"
+          ],
+          "after": [
+            "The whole map is in view at the end, its names blank and a new engine rising",
+            "The discussion prompt is on screen only, never spoken",
+            "Nadella's post is a dated text card",
+            "No recommendations and no router",
+            "No amber line"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city: Nvidia's dropped value card above the chip plaza, DeepSeek's building across the river",
+              {
+                "part": "p4owbfr",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              4.338,
+              "On DeepSeek's building the working steps and the one lit tile glow, then R1 lights beside o1",
+              {
+                "part": "ppfe1if",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              9.022,
+              "The small V3 cost bar lights, then the chips beneath it, then Nvidia's gap",
+              {
+                "part": "pggxk3d",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              13.85,
+              "Nvidia's value line climbs back past its level before the drop and on to a new peak",
+              {
+                "part": "pjb7i7r",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              19.309,
+              "The opening scene's line, 'A free model should mean more AI, running on more of those chips', lights beside the card",
+              {
+                "part": "p20723i",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              24.182,
+              "A small coal-lump card stamps '1865 · Jevons paradox', and beside it a dated post card from Satya Nadella",
+              {
+                "part": "p2inx7j",
+                "attend": "chips"
+              }
+            ],
+            [
+              32.963,
+              "The camera pulls back to the whole city, and the three questions settle over it",
+              {
+                "part": "py4xeu8",
+                "attend": "router"
+              }
+            ],
+            [
+              36.304,
+              "The final frame holds with the discussion prompt",
+              {
+                "part": "pcpxcdw",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On the map's model the camera glides to its near end: Nvidia's chip on the rented bank, DeepSeek's engine across the river; scene 1's value card stands up above the chip, its drop drawn",
+              {
+                "part": "p4owbfr",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              4.6,
+              "DeepSeek's engine lights green; 'thinking first' and 'Mixture of Experts' pills beside it, then 'R1 rivals o1'",
+              {
+                "part": "ppfe1if",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              10,
+              "The '$5.6M · V3's final run' pill and four chips with 'how many chips?'; a red pulse arcs across the river to the card's gap",
+              {
+                "part": "pggxk3d",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              16.7,
+              "Nvidia's line climbs past its old peak to $4T",
+              {
+                "part": "pjb7i7r",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              23.7,
+              "Scene 1's guess comes back as a card; the camera pulls back over the whole model as rows of chips light under every engine on both banks",
+              {
+                "part": "p20723i",
+                "attend": "chips"
+              }
+            ],
+            [
+              30.8,
+              "A coal card stamps '1865 · Jevons paradox', then Satya Nadella's dated post",
+              {
+                "part": "p2inx7j",
+                "attend": "chips"
+              }
+            ],
+            [
+              41.6,
+              "The cards go; the names over the engines empty one by one into blank pills while the river, the banks and the 2017 stamps stay, and a new unnamed engine rises on the owned bank with a '?'",
+              {
+                "part": "py4xeu8",
+                "attend": "map"
+              }
+            ],
+            [
+              48.3,
+              "The final frame holds with the discussion prompt",
+              {
+                "part": "pcpxcdw",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "type",
+          "before": [
+            [
+              13.85,
+              "Jul 2025 · Nvidia first company worth $4 trillion",
+              {
+                "part": "pjb7i7r"
+              }
+            ],
+            [
+              24.182,
+              "Jevons paradox · 1865: cheaper to use → used far more",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              28.483,
+              "'Jevons paradox strikes again!' · Satya Nadella, Jan 2025",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              32.963,
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              {
+                "part": "py4xeu8"
+              }
+            ],
+            [
+              36.304,
+              "Which model do you route to first?",
+              {
+                "part": "pcpxcdw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              16.7,
+              "Jul 2025 · Nvidia first company worth $4 trillion",
+              {
+                "part": "pjb7i7r"
+              }
+            ],
+            [
+              30.8,
+              "Jevons paradox · 1865: cheaper to use → used far more",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              36.2,
+              "'Jevons paradox strikes again!' · Satya Nadella, Jan 2025",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              48.3,
+              "Which name do you think comes next?",
+              {
+                "part": "pcpxcdw"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"p4owbfr\",\"say\":\"So why did one free model cost Nvidia 590 billion dollars?\"},{\"id\":\"ppfe1if\",\"say\":\"Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best.\"},{\"id\":\"pggxk3d\",\"say\":\"And its training bill looked tiny, so investors doubted how many chips AI would really need.\"},{\"id\":\"pjb7i7r\",\"say\":\"Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars.\"},{\"id\":\"p20723i\",\"say\":\"Cheaper models meant more AI, running on more chips, just as the start of this video guessed.\"},{\"id\":\"p2inx7j\",\"say\":\"It's an old pattern called the Jevons paradox, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it.\"},{\"id\":\"py4xeu8\",\"say\":\"The names on this map will keep changing, but the three questions won't.\"},{\"id\":\"pcpxcdw\",\"pause\":\"the complete city and the three questions held, with the discussion prompt on screen\",\"reason\":\"read\",\"seconds\":2.5}]",
+            "duration": 38.804,
+            "parts": [
+              {
+                "id": "p4owbfr",
+                "start": 0,
+                "end": 4.158
+              },
+              {
+                "id": "ppfe1if",
+                "start": 4.338,
+                "end": 8.842
+              },
+              {
+                "id": "pggxk3d",
+                "start": 9.022,
+                "end": 13.67
+              },
+              {
+                "id": "pjb7i7r",
+                "start": 13.85,
+                "end": 19.129
+              },
+              {
+                "id": "p20723i",
+                "start": 19.309,
+                "end": 24.002
+              },
+              {
+                "id": "p2inx7j",
+                "start": 24.182,
+                "end": 32.783
+              },
+              {
+                "id": "py4xeu8",
+                "start": 32.963,
+                "end": 36.304
+              },
+              {
+                "id": "pcpxcdw",
+                "start": 36.304,
+                "end": 38.804
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "close",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "close",
+          "field": "duration",
+          "before": 38.8,
+          "after": 50.8
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              27.146
+            ],
+            [
+              "the-question",
+              27.146,
+              44.293
+            ],
+            [
+              "app-not-model",
+              44.293,
+              61.953
+            ],
+            [
+              "tokens",
+              61.953,
+              73.313
+            ],
+            [
+              "next-token",
+              73.313,
+              85.018
+            ],
+            [
+              "weights",
+              85.018,
+              98.336
+            ],
+            [
+              "raw-to-chat",
+              98.336,
+              113.568
+            ],
+            [
+              "transformer",
+              113.568,
+              128.878
+            ],
+            [
+              "openai-first",
+              128.878,
+              148.012
+            ],
+            [
+              "early-mistakes",
+              148.012,
+              164.022
+            ],
+            [
+              "chatgpt-users",
+              164.022,
+              171.766
+            ],
+            [
+              "everyday-friend",
+              171.766,
+              195.662
+            ],
+            [
+              "thinking-intro",
+              195.662,
+              220.367
+            ],
+            [
+              "ghibli-trend",
+              220.367,
+              243.464
+            ],
+            [
+              "chatgpt-badges",
+              243.464,
+              260.649
+            ],
+            [
+              "anthropic",
+              260.649,
+              279.015
+            ],
+            [
+              "thumbs-up",
+              279.015,
+              294.37
+            ],
+            [
+              "rule-book",
+              294.37,
+              307.374
+            ],
+            [
+              "claude-3-family",
+              307.374,
+              330.847
+            ],
+            [
+              "golden-gate",
+              330.847,
+              345.484
+            ],
+            [
+              "artifacts",
+              345.484,
+              359.783
+            ],
+            [
+              "computer-use",
+              359.783,
+              375.424
+            ],
+            [
+              "claude-loop",
+              375.424,
+              392.732
+            ],
+            [
+              "pokemon",
+              392.732,
+              404.315
+            ],
+            [
+              "claude-badges",
+              404.315,
+              432.979
+            ],
+            [
+              "code-red",
+              432.979,
+              448.085
+            ],
+            [
+              "bard-launch",
+              448.085,
+              469.247
+            ],
+            [
+              "glue-pizza",
+              469.247,
+              490.221
+            ],
+            [
+              "context-window",
+              490.221,
+              514.962
+            ],
+            [
+              "notebooklm",
+              514.962,
+              528.76
+            ],
+            [
+              "comeback",
+              528.76,
+              555.487
+            ],
+            [
+              "tpus",
+              555.487,
+              572.185
+            ],
+            [
+              "gemini-badges",
+              572.185,
+              585.943
+            ],
+            [
+              "grok",
+              585.943,
+              600.124
+            ],
+            [
+              "grok-record",
+              600.124,
+              623.937
+            ],
+            [
+              "border",
+              623.937,
+              643.95
+            ],
+            [
+              "llama-leak",
+              643.95,
+              658.314
+            ],
+            [
+              "llama",
+              658.314,
+              674.979
+            ],
+            [
+              "no-moat",
+              674.979,
+              687.062
+            ],
+            [
+              "open-myth",
+              687.062,
+              706.269
+            ],
+            [
+              "free-to-run",
+              706.269,
+              730.211
+            ],
+            [
+              "hugging-face",
+              730.211,
+              748.97
+            ],
+            [
+              "mistral",
+              748.97,
+              762.472
+            ],
+            [
+              "mistral-border",
+              762.472,
+              779.874
+            ],
+            [
+              "blind-spot",
+              779.874,
+              790.567
+            ],
+            [
+              "perplexity",
+              790.567,
+              821.023
+            ],
+            [
+              "pope-coat",
+              821.023,
+              844.138
+            ],
+            [
+              "diffusion",
+              844.138,
+              868.66
+            ],
+            [
+              "video-gen",
+              868.66,
+              890.619
+            ],
+            [
+              "sound-gen",
+              890.619,
+              910.179
+            ],
+            [
+              "engine-or-harness",
+              910.179,
+              925.319
+            ],
+            [
+              "media-owned",
+              925.319,
+              954.424
+            ],
+            [
+              "thinking",
+              954.424,
+              973.767
+            ],
+            [
+              "dense-cost",
+              973.767,
+              983.111
+            ],
+            [
+              "moe",
+              983.111,
+              1002.449
+            ],
+            [
+              "deepseek-named",
+              1002.449,
+              1010.508
+            ],
+            [
+              "eighteen-tiles",
+              1010.508,
+              1037.275
+            ],
+            [
+              "r1",
+              1037.275,
+              1060.168
+            ],
+            [
+              "why-nvidia",
+              1060.168,
+              1084.242
+            ],
+            [
+              "receipt",
+              1084.242,
+              1108.127
+            ],
+            [
+              "deepseek-badges",
+              1108.127,
+              1119.384
+            ],
+            [
+              "chinese-wave",
+              1119.384,
+              1136.089
+            ],
+            [
+              "whole-map",
+              1136.089,
+              1180.736
+            ],
+            [
+              "close",
+              1180.736,
+              1219.54
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              27.146
+            ],
+            [
+              "the-question",
+              27.146,
+              44.293
+            ],
+            [
+              "app-not-model",
+              44.293,
+              61.953
+            ],
+            [
+              "tokens",
+              61.953,
+              73.313
+            ],
+            [
+              "next-token",
+              73.313,
+              85.018
+            ],
+            [
+              "weights",
+              85.018,
+              98.336
+            ],
+            [
+              "raw-to-chat",
+              98.336,
+              113.568
+            ],
+            [
+              "transformer",
+              113.568,
+              128.878
+            ],
+            [
+              "openai-first",
+              128.878,
+              148.012
+            ],
+            [
+              "early-mistakes",
+              148.012,
+              164.022
+            ],
+            [
+              "chatgpt-users",
+              164.022,
+              171.766
+            ],
+            [
+              "everyday-friend",
+              171.766,
+              195.662
+            ],
+            [
+              "thinking-intro",
+              195.662,
+              220.367
+            ],
+            [
+              "ghibli-trend",
+              220.367,
+              243.464
+            ],
+            [
+              "chatgpt-badges",
+              243.464,
+              260.649
+            ],
+            [
+              "anthropic",
+              260.649,
+              279.015
+            ],
+            [
+              "thumbs-up",
+              279.015,
+              294.37
+            ],
+            [
+              "rule-book",
+              294.37,
+              307.374
+            ],
+            [
+              "claude-3-family",
+              307.374,
+              330.847
+            ],
+            [
+              "golden-gate",
+              330.847,
+              345.484
+            ],
+            [
+              "artifacts",
+              345.484,
+              359.783
+            ],
+            [
+              "computer-use",
+              359.783,
+              375.424
+            ],
+            [
+              "claude-loop",
+              375.424,
+              392.732
+            ],
+            [
+              "pokemon",
+              392.732,
+              404.315
+            ],
+            [
+              "claude-badges",
+              404.315,
+              432.979
+            ],
+            [
+              "code-red",
+              432.979,
+              448.085
+            ],
+            [
+              "bard-launch",
+              448.085,
+              469.247
+            ],
+            [
+              "glue-pizza",
+              469.247,
+              490.221
+            ],
+            [
+              "context-window",
+              490.221,
+              514.962
+            ],
+            [
+              "notebooklm",
+              514.962,
+              528.76
+            ],
+            [
+              "comeback",
+              528.76,
+              555.487
+            ],
+            [
+              "tpus",
+              555.487,
+              572.185
+            ],
+            [
+              "gemini-badges",
+              572.185,
+              585.943
+            ],
+            [
+              "grok",
+              585.943,
+              600.124
+            ],
+            [
+              "grok-record",
+              600.124,
+              623.937
+            ],
+            [
+              "border",
+              623.937,
+              643.95
+            ],
+            [
+              "llama-leak",
+              643.95,
+              658.314
+            ],
+            [
+              "llama",
+              658.314,
+              674.979
+            ],
+            [
+              "no-moat",
+              674.979,
+              687.062
+            ],
+            [
+              "open-myth",
+              687.062,
+              706.269
+            ],
+            [
+              "free-to-run",
+              706.269,
+              730.211
+            ],
+            [
+              "hugging-face",
+              730.211,
+              748.97
+            ],
+            [
+              "mistral",
+              748.97,
+              762.472
+            ],
+            [
+              "mistral-border",
+              762.472,
+              779.874
+            ],
+            [
+              "blind-spot",
+              779.874,
+              790.567
+            ],
+            [
+              "perplexity",
+              790.567,
+              821.023
+            ],
+            [
+              "pope-coat",
+              821.023,
+              844.138
+            ],
+            [
+              "diffusion",
+              844.138,
+              868.66
+            ],
+            [
+              "video-gen",
+              868.66,
+              890.619
+            ],
+            [
+              "sound-gen",
+              890.619,
+              910.179
+            ],
+            [
+              "engine-or-harness",
+              910.179,
+              925.319
+            ],
+            [
+              "media-owned",
+              925.319,
+              954.424
+            ],
+            [
+              "thinking",
+              954.424,
+              973.767
+            ],
+            [
+              "dense-cost",
+              973.767,
+              983.111
+            ],
+            [
+              "moe",
+              983.111,
+              1002.449
+            ],
+            [
+              "deepseek-named",
+              1002.449,
+              1010.508
+            ],
+            [
+              "eighteen-tiles",
+              1010.508,
+              1037.275
+            ],
+            [
+              "r1",
+              1037.275,
+              1060.168
+            ],
+            [
+              "why-nvidia",
+              1060.168,
+              1084.242
+            ],
+            [
+              "receipt",
+              1084.242,
+              1108.127
+            ],
+            [
+              "deepseek-badges",
+              1108.127,
+              1119.384
+            ],
+            [
+              "chinese-wave",
+              1119.384,
+              1136.089
+            ],
+            [
+              "whole-map",
+              1136.089,
+              1159.389
+            ],
+            [
+              "close",
+              1159.389,
+              1210.189
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1219.54,
+          "after": 1210.189
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1793033804482
+      }
     }
   ]
 }
