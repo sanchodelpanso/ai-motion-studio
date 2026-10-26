@@ -75339,6 +75339,1774 @@
           ]
         }
       ]
+    },
+    {
+      "n": 269,
+      "parent": 268,
+      "at": 1793031452191,
+      "author": "review",
+      "note": "Regenerated from 0 of 0 review notes; also: By hand: Chapter 11 cut to the whole map and the close: the three router scenes (router-q1, router-q2-q3, built-on-llama) dropped; the three questions folded into the map scene's narration, each with its answer in a line.",
+      "scenes": [
+        "whole-map",
+        "router-q1",
+        "router-q2-q3",
+        "built-on-llama"
+      ],
+      "changes": [
+        {
+          "scene": "whole-map",
+          "field": "title",
+          "before": "The whole map",
+          "after": "The whole map and the three questions"
+        },
+        {
+          "scene": "whole-map",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete city held, every lab's question lit",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "pwmjob2",
+              "say": "With a real job in front of you, which one do you reach for?"
+            }
+          ],
+          "after": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pzzxu4t",
+              "say": "Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath runs one 2017 invention, with each lab asking a different question of the models before it."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the complete city held, every lab's question lit",
+              "reason": "read",
+              "seconds": 2.5
+            },
+            {
+              "id": "ppnnccg",
+              "say": "With a real job in front of you, ask three questions, in order."
+            },
+            {
+              "id": "pqvfeia",
+              "say": "Must the data stay in-house?"
+            },
+            {
+              "id": "pyjsga4",
+              "say": "Then own the model: open weights on your own hardware, this side of the river."
+            },
+            {
+              "id": "pqmpu6f",
+              "say": "Need facts past the training cutoff?"
+            },
+            {
+              "id": "puiq35f",
+              "say": "Then search, and click the links."
+            },
+            {
+              "id": "p1mi3eh",
+              "say": "Otherwise the task picks the lab: Claude for careful writing and code, Gemini for video and huge files, Copilot inside your Office files, Grok for live posts on X, ChatGPT for the rest."
+            },
+            {
+              "id": "p51rco6",
+              "pause": "the whole city with its three question pills and task tags held",
+              "reason": "read",
+              "seconds": 2
+            }
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "visuals",
+          "before": [
+            "0.0s 3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge",
+            "2.2s Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+            "10.5s The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017 Transformer' stamp lights on each lab in turn as its question pill lights",
+            "16.8s The complete city holds still",
+            "19.3s Hold on the city; no prompt bar"
+          ],
+          "after": [
+            "0.0s 3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta's Llama hub, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge; a name pill on each",
+            "3.8s Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+            "13.9s The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017' stamp lights on each lab in turn as its question pill lights",
+            "21.1s The complete city holds still, every question lit",
+            "23.6s Three numbered question pills settle in a row over the city: own it, search, chat by task, all three still outlined",
+            "29.1s Pill 1 fills ink; the near bank's labs light with their 'open weights' tags and the river's line pulses",
+            "37.5s Pill 2 fills ink; Perplexity's tower lights with an 'answer engine' tag and the chatbots' search modes light",
+            "42.6s Pill 3 fills ink; a task tag lights beside each lab as it is named: Anthropic, Google, a Copilot tag on GPT at OpenAI, xAI, OpenAI",
+            "56.5s The whole city, its three pills and its tags hold still; no prompt bar"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "onScreen",
+          "before": [
+            "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+            "2017 · Attention Is All You Need"
+          ],
+          "after": [
+            "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+            "2017 · Attention Is All You Need",
+            "1. Own it? · 2. Search? · 3. Chat by task?",
+            "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+            "Search: Perplexity · chatbot search modes",
+            "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok · Everything else → ChatGPT"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "purpose",
+          "before": "Reassemble the whole map with one root under every territory",
+          "after": "Reassemble the whole map with one root under every territory, then give the three questions, in order, that route any job across it"
+        },
+        {
+          "scene": "whole-map",
+          "field": "establishes",
+          "before": [
+            "rented flagships and owned models on two sides of one border",
+            "small open-weight outposts from big rented makers, such as Gemma and gpt-oss",
+            "one 2017 invention under every lab, each asking a different question"
+          ],
+          "after": [
+            "rented flagships and owned models on two sides of one border",
+            "small open-weight outposts from big rented makers, such as Gemma and gpt-oss",
+            "one 2017 invention under every lab, each asking a different question",
+            "the three questions, in order: own it, search, chat by task",
+            "which lab each kind of chat task goes to"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "link",
+          "before": "Reading the map is half the job; choosing from it takes three questions.",
+          "after": "With the map and its three questions in hand, the close returns to the opening question."
+        },
+        {
+          "scene": "whole-map",
+          "field": "keep",
+          "before": [
+            "Every lab placed in the video is visible",
+            "The river keeps rented and owned apart",
+            "Microsoft has no lot: Copilot appeared only as an app on GPT",
+            "No amber line and no prompt bar"
+          ],
+          "after": [
+            "Every lab placed in the video is visible",
+            "The river keeps rented and owned apart",
+            "Microsoft has no lot: Copilot appeared only as an app on GPT",
+            "No amber line and no prompt bar",
+            "The questions keep their order: own, search, chat",
+            "Family names only, no version numbers",
+            "Copilot's tag sits on GPT at OpenAI's lot: Copilot is an app on GPT, as in the engine chapter"
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              2.213,
+              "Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+              {
+                "part": "pzzxu4t",
+                "attend": "border"
+              }
+            ],
+            [
+              10.515,
+              "The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017 Transformer' stamp lights on each lab in turn as its question pill lights",
+              {
+                "part": "pmfn3j8",
+                "attend": "transformer-root"
+              }
+            ],
+            [
+              16.757,
+              "The complete city holds still",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ],
+            [
+              19.257,
+              "Hold on the city; no prompt bar",
+              {
+                "part": "pwmjob2",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "3D city, the whole of it from above: on the far bank OpenAI, Anthropic, xAI, Google, Perplexity, Nvidia's plaza and the media district; on the near bank Meta's Llama hub, Hugging Face, DeepSeek, Qwen, Kimi, GLM, Stable Diffusion and Flux; Mistral on its bridge; a name pill on each",
+              {
+                "part": "pj77j1f",
+                "attend": "map"
+              }
+            ],
+            [
+              3.7,
+              "Outposts light along the river: Gemma by Google, gpt-oss by OpenAI and older Grok weights by xAI on the near bank's edge, and Meta's small rented Muse Spark vault on its river edge",
+              {
+                "part": "pzzxu4t",
+                "attend": "border"
+              }
+            ],
+            [
+              13.7,
+              "The '2017 · Attention Is All You Need' paper badge glows over the city, and a small '2017' stamp lights on each lab in turn as its question pill lights",
+              {
+                "part": "pmfn3j8"
+              }
+            ],
+            [
+              20.8,
+              "The complete city holds still, every question lit",
+              {
+                "part": "pmcguig",
+                "attend": "map"
+              }
+            ],
+            [
+              23.3,
+              "Three numbered question pills settle in a row over the city: own it, search, chat by task, all three still outlined",
+              {
+                "part": "ppnnccg",
+                "attend": "router"
+              }
+            ],
+            [
+              28.7,
+              "Pill 1 fills ink; the near bank's labs light with their 'open weights' tags and the river's line pulses",
+              {
+                "part": "pqvfeia"
+              }
+            ],
+            [
+              37.1,
+              "Pill 2 fills ink; Perplexity's tower lights with an 'answer engine' tag and the chatbots' search modes light",
+              {
+                "part": "pqmpu6f"
+              }
+            ],
+            [
+              42.1,
+              "Pill 3 fills ink; a task tag lights beside each lab as it is named: Anthropic, Google, a Copilot tag on GPT at OpenAI, xAI, OpenAI",
+              {
+                "part": "p1mi3eh",
+                "attend": "router"
+              }
+            ],
+            [
+              55.8,
+              "The whole city, its three pills and its tags hold still; no prompt bar",
+              {
+                "part": "p51rco6",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "type",
+          "before": [
+            [
+              2.213,
+              "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              10.515,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3.7,
+              "Outposts: Gemma · gpt-oss · older Grok weights · Muse Spark (rented)",
+              {
+                "part": "pzzxu4t"
+              }
+            ],
+            [
+              13.7,
+              "2017 · Attention Is All You Need",
+              {
+                "part": "pmfn3j8"
+              }
+            ],
+            [
+              23.3,
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              {
+                "part": "ppnnccg"
+              }
+            ],
+            [
+              28.7,
+              "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+              {
+                "part": "pqvfeia"
+              }
+            ],
+            [
+              37.1,
+              "Search: Perplexity · chatbot search modes",
+              {
+                "part": "pqmpu6f"
+              }
+            ],
+            [
+              42.1,
+              "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok · Everything else → ChatGPT",
+              {
+                "part": "p1mi3eh"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "whole-map",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pj77j1f\",\"say\":\"Put it all together, and that's the whole map.\"},{\"id\":\"pzzxu4t\",\"say\":\"Rented flagships on one side, models you can own on the other, with open-weight outposts like Google's Gemma and OpenAI's gpt-oss near the border.\"},{\"id\":\"pmfn3j8\",\"say\":\"Underneath runs one 2017 invention, with each lab asking a different question of the models before it.\"},{\"id\":\"pmcguig\",\"pause\":\"the complete city held, every lab's question lit\",\"reason\":\"observe\",\"seconds\":2.5},{\"id\":\"pwmjob2\",\"say\":\"With a real job in front of you, which one do you reach for?\"}]",
+            "duration": 22.295,
+            "parts": [
+              {
+                "id": "pj77j1f",
+                "start": 0,
+                "end": 2.033
+              },
+              {
+                "id": "pzzxu4t",
+                "start": 2.213,
+                "end": 10.335
+              },
+              {
+                "id": "pmfn3j8",
+                "start": 10.515,
+                "end": 16.757
+              },
+              {
+                "id": "pmcguig",
+                "start": 16.757,
+                "end": 19.257
+              },
+              {
+                "id": "pwmjob2",
+                "start": 19.257,
+                "end": 21.945
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "whole-map",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "whole-map",
+          "field": "duration",
+          "before": 22.3,
+          "after": 57.8
+        },
+        {
+          "scene": "router-q1",
+          "field": "scene",
+          "before": {
+            "id": "router-q1",
+            "title": "Question 1: must you own it?",
+            "short": "Own it?",
+            "category": "apply",
+            "chapter": "router",
+            "hero": true,
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pgfsij4",
+                "say": "Ask three questions, in order."
+              },
+              {
+                "id": "pkhyosr",
+                "say": "A law firm wants 300 pages of confidential contracts summarised, and the files must never leave its computers."
+              },
+              {
+                "id": "pqzh0p7",
+                "say": "Claude is strong on contracts, so you might reach for Claude."
+              },
+              {
+                "id": "pksusfw",
+                "say": "But the first question comes before any task: must your data stay in-house?"
+              },
+              {
+                "id": "pgm7ahg",
+                "say": "Rented Claude would send it out, so gate one blocks it."
+              },
+              {
+                "id": "pzab9q4",
+                "say": "The firm needs an open-weight model like Llama, Mistral, DeepSeek or Qwen on its own hardware, license checked."
+              }
+            ],
+            "visuals": [
+              "0.0s The router draws over the city as a rail switchyard with three numbered switches in order: own it, search, chat by task",
+              "1.8s A wagon of confidential contracts marked 'must stay in-house' rolls in",
+              "8.2s Down the line at gate 3, Claude, marked for contracts, waits; the wagon starts rolling toward it along the rented track",
+              "11.1s Gate 1 lights yes and drops a red barrier across the rented track, 'sends data out ✕'; Claude stays visible behind it",
+              "17.8s The wagon switches onto the own-it branch, crosses the river to the near bank and stops at an in-house server running the open-weight families"
+            ],
+            "motion": [],
+            "onScreen": [
+              "1. Own it? · 2. Search? · 3. Chat by task?",
+              "Own it: Llama · Mistral · DeepSeek · Qwen (check license)"
+            ],
+            "composition": "",
+            "purpose": "Introduce the three ordered questions and show why owning comes first",
+            "assumes": [
+              "Claude is strong at contracts",
+              "rented models send your text to the maker"
+            ],
+            "establishes": [
+              "ask three questions in order: own it, search, chat by task",
+              "if data must stay in-house, rented models are ruled out before task strength matters"
+            ],
+            "link": "If the data can travel, the next two questions decide.",
+            "keep": [
+              "The tempting path lights in motion and is blocked: nothing is held as a quiz",
+              "The gates keep their order: own, search, chat",
+              "Blocked Claude stays visible beside the barrier",
+              "The own-it branch ends on the near bank"
+            ],
+            "thumb": 0.3884057971014493,
+            "beats": [
+              [
+                0,
+                "The router draws over the city as a rail switchyard with three numbered switches in order: own it, search, chat by task",
+                {
+                  "part": "pgfsij4",
+                  "attend": "router"
+                }
+              ],
+              [
+                1.821,
+                "A wagon of confidential contracts marked 'must stay in-house' rolls in",
+                {
+                  "part": "pkhyosr",
+                  "attend": "router"
+                }
+              ],
+              [
+                8.225,
+                "Down the line at gate 3, Claude, marked for contracts, waits; the wagon starts rolling toward it along the rented track",
+                {
+                  "part": "pqzh0p7",
+                  "attend": "router"
+                }
+              ],
+              [
+                11.131,
+                "Gate 1 lights yes and drops a red barrier across the rented track, 'sends data out ✕'; Claude stays visible behind it",
+                {
+                  "part": "pksusfw",
+                  "attend": "router"
+                }
+              ],
+              [
+                17.775,
+                "The wagon switches onto the own-it branch, crosses the river to the near bank and stops at an in-house server running the open-weight families",
+                {
+                  "part": "pzab9q4",
+                  "attend": "router"
+                }
+              ]
+            ],
+            "type": [
+              [
+                0,
+                "1. Own it? · 2. Search? · 3. Chat by task?",
+                {
+                  "part": "pgfsij4"
+                }
+              ],
+              [
+                17.775,
+                "Own it: Llama · Mistral · DeepSeek · Qwen (check license)",
+                {
+                  "part": "pzab9q4"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pgfsij4\",\"say\":\"Ask three questions, in order.\"},{\"id\":\"pkhyosr\",\"say\":\"A law firm wants 300 pages of confidential contracts summarised, and the files must never leave its computers.\"},{\"id\":\"pqzh0p7\",\"say\":\"Claude is strong on contracts, so you might reach for Claude.\"},{\"id\":\"pksusfw\",\"say\":\"But the first question comes before any task: must your data stay in-house?\"},{\"id\":\"pgm7ahg\",\"say\":\"Rented Claude would send it out, so gate one blocks it.\"},{\"id\":\"pzab9q4\",\"say\":\"The firm needs an open-weight model like Llama, Mistral, DeepSeek or Qwen on its own hardware, license checked.\"}]",
+              "duration": 24.121,
+              "parts": [
+                {
+                  "id": "pgfsij4",
+                  "start": 0,
+                  "end": 1.641
+                },
+                {
+                  "id": "pkhyosr",
+                  "start": 1.821,
+                  "end": 8.045
+                },
+                {
+                  "id": "pqzh0p7",
+                  "start": 8.225,
+                  "end": 10.951
+                },
+                {
+                  "id": "pksusfw",
+                  "start": 11.131,
+                  "end": 14.948
+                },
+                {
+                  "id": "pgm7ahg",
+                  "start": 15.128,
+                  "end": 17.595
+                },
+                {
+                  "id": "pzab9q4",
+                  "start": 17.775,
+                  "end": 23.771
+                }
+              ]
+            },
+            "visualClocks": [],
+            "sfx": [],
+            "duration": 24.1
+          },
+          "after": null
+        },
+        {
+          "scene": "router-q2-q3",
+          "field": "scene",
+          "before": {
+            "id": "router-q2-q3",
+            "title": "Questions 2 and 3",
+            "short": "Search, chat",
+            "category": "apply",
+            "chapter": "router",
+            "hero": true,
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "pxia9rm",
+                "say": "If the data can travel, gate two asks whether you need current facts, like a law passed this morning, past every model's training cutoff."
+              },
+              {
+                "id": "piplkqe",
+                "say": "If so, use an answer engine or a search mode, and click the links."
+              },
+              {
+                "id": "p9axt0s",
+                "say": "Otherwise you're here to chat, and the task picks the model."
+              },
+              {
+                "id": "prvyv4o",
+                "say": "Claude for careful writing and code, Gemini for video and huge files, Copilot when the job lives in your Office emails and files, Grok for live posts on X, ChatGPT for the rest."
+              },
+              {
+                "id": "przq6vk",
+                "say": "When the logic gets hard, switch on a thinking model."
+              },
+              {
+                "id": "pwx4l49",
+                "pause": "the complete router held still for reading and screenshots",
+                "reason": "read",
+                "seconds": 3
+              }
+            ],
+            "visuals": [
+              "0.0s Gate 1 switches to no; a wagon labelled 'a law passed this morning' rolls to gate 2, and the training cutoff wall from the search chapter flashes beside it",
+              "7.2s Gate 2's yes branch leads to Perplexity's tower and chatbot search modes, numbered links lighting",
+              "10.8s Its no branch runs into gate 3, which opens into five tracks",
+              "13.6s The five tracks light one at a time as each is named, each ending at its lab: Claude at Anthropic, Gemini at Google, Copilot at a small Copilot card on GPT by OpenAI's tower, Grok at xAI, ChatGPT at OpenAI",
+              "24.0s A thinking switch spans all five tracks",
+              "26.4s The full router holds still"
+            ],
+            "motion": [],
+            "onScreen": [
+              "2. Search: Perplexity · chatbot search modes",
+              "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok (verify) · Everything else → ChatGPT",
+              "Hard logic → thinking model"
+            ],
+            "composition": "",
+            "purpose": "Complete the router with search and task choices, and hold it",
+            "assumes": [
+              "each maker's strength",
+              "search modes and answer engines",
+              "thinking models"
+            ],
+            "establishes": [
+              "if the data can travel, gate 2: for current facts, like a law passed this morning, use an answer engine or a search mode and check the links",
+              "otherwise the task picks the model: Claude for writing and code, Gemini for video and huge files, Copilot for work in Office files, Grok for live X posts, ChatGPT for the rest",
+              "for hard logic, switch on a thinking model"
+            ],
+            "link": "A last case tests the router and the border together.",
+            "keep": [
+              "Family names only, no version numbers",
+              "The gate order stays own, search, chat",
+              "The cutoff wall is the one from the search chapter",
+              "Copilot's track ends at GPT on OpenAI's lot: Copilot is an app on GPT, as in the engine chapter",
+              "The full router is still during the hold"
+            ],
+            "thumb": 0.5014492753623189,
+            "beats": [
+              [
+                0,
+                "Gate 1 switches to no; a wagon labelled 'a law passed this morning' rolls to gate 2, and the training cutoff wall from the search chapter flashes beside it",
+                {
+                  "part": "pxia9rm",
+                  "attend": "router"
+                }
+              ],
+              [
+                7.213,
+                "Gate 2's yes branch leads to Perplexity's tower and chatbot search modes, numbered links lighting",
+                {
+                  "part": "piplkqe",
+                  "attend": "router"
+                }
+              ],
+              [
+                10.809,
+                "Its no branch runs into gate 3, which opens into five tracks",
+                {
+                  "part": "p9axt0s",
+                  "attend": "router"
+                }
+              ],
+              [
+                13.618,
+                "The five tracks light one at a time as each is named, each ending at its lab: Claude at Anthropic, Gemini at Google, Copilot at a small Copilot card on GPT by OpenAI's tower, Grok at xAI, ChatGPT at OpenAI",
+                {
+                  "part": "prvyv4o",
+                  "attend": "router"
+                }
+              ],
+              [
+                24.002,
+                "A thinking switch spans all five tracks",
+                {
+                  "part": "przq6vk",
+                  "attend": "thinking-steps"
+                }
+              ],
+              [
+                26.404,
+                "The full router holds still",
+                {
+                  "part": "pwx4l49",
+                  "attend": "router"
+                }
+              ]
+            ],
+            "type": [
+              [
+                7.213,
+                "2. Search: Perplexity · chatbot search modes",
+                {
+                  "part": "piplkqe"
+                }
+              ],
+              [
+                13.618,
+                "Writing, code → Claude · Video, huge files → Gemini · Office files → Copilot (GPT) · Live X → Grok (verify) · Everything else → ChatGPT",
+                {
+                  "part": "prvyv4o"
+                }
+              ],
+              [
+                24.002,
+                "Hard logic → thinking model",
+                {
+                  "part": "przq6vk"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"pxia9rm\",\"say\":\"If the data can travel, gate two asks whether you need current facts, like a law passed this morning, past every model's training cutoff.\"},{\"id\":\"piplkqe\",\"say\":\"If so, use an answer engine or a search mode, and click the links.\"},{\"id\":\"p9axt0s\",\"say\":\"Otherwise you're here to chat, and the task picks the model.\"},{\"id\":\"prvyv4o\",\"say\":\"Claude for careful writing and code, Gemini for video and huge files, Copilot when the job lives in your Office emails and files, Grok for live posts on X, ChatGPT for the rest.\"},{\"id\":\"przq6vk\",\"say\":\"When the logic gets hard, switch on a thinking model.\"},{\"id\":\"pwx4l49\",\"pause\":\"the complete router held still for reading and screenshots\",\"reason\":\"read\",\"seconds\":3}]",
+              "duration": 29.404,
+              "parts": [
+                {
+                  "id": "pxia9rm",
+                  "start": 0,
+                  "end": 7.033
+                },
+                {
+                  "id": "piplkqe",
+                  "start": 7.213,
+                  "end": 10.629
+                },
+                {
+                  "id": "p9axt0s",
+                  "start": 10.809,
+                  "end": 13.438
+                },
+                {
+                  "id": "prvyv4o",
+                  "start": 13.618,
+                  "end": 23.822
+                },
+                {
+                  "id": "przq6vk",
+                  "start": 24.002,
+                  "end": 26.404
+                },
+                {
+                  "id": "pwx4l49",
+                  "start": 26.404,
+                  "end": 29.404
+                }
+              ]
+            },
+            "visualClocks": [],
+            "sfx": [],
+            "duration": 29.4
+          },
+          "after": null
+        },
+        {
+          "scene": "built-on-llama",
+          "field": "scene",
+          "before": {
+            "id": "built-on-llama",
+            "title": "Test: 'Built on Llama'",
+            "short": "Test",
+            "category": "apply",
+            "chapter": "router",
+            "hero": true,
+            "camera": {
+              "shot": "",
+              "angle": "",
+              "move": "",
+              "transition": "Cut"
+            },
+            "narration": [
+              {
+                "id": "p1gurou",
+                "say": "Now one last trap."
+              },
+              {
+                "id": "prnwt6i",
+                "say": "A startup launches a chatbot, and its website says 'Built on Llama'."
+              },
+              {
+                "id": "pgqzrcv",
+                "say": "Llama is open-weight, so do your chats stay private?"
+              },
+              {
+                "id": "p8zzuw1",
+                "say": "Look behind the page: the startup runs those weights on its own servers, so your text still travels out to them."
+              },
+              {
+                "id": "puhbrk6",
+                "say": "It's a new app on Meta's engine, owned by the startup but rented to you."
+              }
+            ],
+            "visuals": [
+              "0.0s The router fades back and a startup's web window slides up",
+              "1.3s The page reads 'AcmeChat: built on Llama'",
+              "4.9s A green 'open-weight' badge glows on Llama, tempting",
+              "7.5s X-ray: the page turns see-through, showing Llama's weights on the startup's server rack and the user's typed text travelling out from their laptop to it",
+              "13.3s Labels split app from model, and owned by the startup from rented to you"
+            ],
+            "motion": [],
+            "onScreen": [
+              "AcmeChat: built on Llama",
+              "App: AcmeChat · Model: Meta's Llama · Owned by the startup, rented to you"
+            ],
+            "composition": "",
+            "purpose": "Have the viewer apply app versus model and rented versus owned to a case not shown before",
+            "assumes": [
+              "app versus model",
+              "open-weight weights can run on anyone's servers",
+              "rented means your text travels to whoever runs the weights"
+            ],
+            "establishes": [
+              "a chatbot 'built on Llama' is a new app on Meta's model",
+              "to its users it is rented, because the startup runs the weights"
+            ],
+            "link": "With the border and the router in hand, the close returns to the opening question.",
+            "keep": [
+              "The x-ray shows where the weights run straight after the question: nothing is held as a quiz",
+              "The user's text visibly travels out to the startup",
+              "App and model are labelled apart"
+            ],
+            "thumb": 0.5448275862068965,
+            "beats": [
+              [
+                0,
+                "The router fades back and a startup's web window slides up",
+                {
+                  "part": "p1gurou",
+                  "attend": "app"
+                }
+              ],
+              [
+                1.284,
+                "The page reads 'AcmeChat: built on Llama'",
+                {
+                  "part": "prnwt6i",
+                  "attend": "app"
+                }
+              ],
+              [
+                4.907,
+                "A green 'open-weight' badge glows on Llama, tempting",
+                {
+                  "part": "pgqzrcv",
+                  "attend": "weights"
+                }
+              ],
+              [
+                7.475,
+                "X-ray: the page turns see-through, showing Llama's weights on the startup's server rack and the user's typed text travelling out from their laptop to it",
+                {
+                  "part": "p8zzuw1",
+                  "attend": "weights"
+                }
+              ],
+              [
+                13.313,
+                "Labels split app from model, and owned by the startup from rented to you",
+                {
+                  "part": "puhbrk6",
+                  "attend": "app"
+                }
+              ]
+            ],
+            "type": [
+              [
+                1.284,
+                "AcmeChat: built on Llama",
+                {
+                  "part": "prnwt6i"
+                }
+              ],
+              [
+                13.313,
+                "App: AcmeChat · Model: Meta's Llama · Owned by the startup, rented to you",
+                {
+                  "part": "puhbrk6"
+                }
+              ]
+            ],
+            "voiceTiming": {
+              "signature": "[{\"id\":\"p1gurou\",\"say\":\"Now one last trap.\"},{\"id\":\"prnwt6i\",\"say\":\"A startup launches a chatbot, and its website says 'Built on Llama'.\"},{\"id\":\"pgqzrcv\",\"say\":\"Llama is open-weight, so do your chats stay private?\"},{\"id\":\"p8zzuw1\",\"say\":\"Look behind the page: the startup runs those weights on its own servers, so your text still travels out to them.\"},{\"id\":\"puhbrk6\",\"say\":\"It's a new app on Meta's engine, owned by the startup but rented to you.\"}]",
+              "duration": 17.138,
+              "parts": [
+                {
+                  "id": "p1gurou",
+                  "start": 0,
+                  "end": 1.104
+                },
+                {
+                  "id": "prnwt6i",
+                  "start": 1.284,
+                  "end": 4.727
+                },
+                {
+                  "id": "pgqzrcv",
+                  "start": 4.907,
+                  "end": 7.295
+                },
+                {
+                  "id": "p8zzuw1",
+                  "start": 7.475,
+                  "end": 13.133
+                },
+                {
+                  "id": "puhbrk6",
+                  "start": 13.313,
+                  "end": 16.788
+                }
+              ]
+            },
+            "visualClocks": [],
+            "sfx": [],
+            "duration": 17.1
+          },
+          "after": null
+        },
+        {
+          "scene": "$board",
+          "field": "scene order",
+          "before": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "thinking-intro",
+            "ghibli-trend",
+            "chatgpt-badges",
+            "anthropic",
+            "thumbs-up",
+            "rule-book",
+            "claude-3-family",
+            "golden-gate",
+            "artifacts",
+            "computer-use",
+            "claude-loop",
+            "pokemon",
+            "claude-badges",
+            "code-red",
+            "bard-launch",
+            "glue-pizza",
+            "context-window",
+            "notebooklm",
+            "comeback",
+            "tpus",
+            "gemini-badges",
+            "grok",
+            "grok-record",
+            "border",
+            "llama-leak",
+            "llama",
+            "no-moat",
+            "open-myth",
+            "free-to-run",
+            "hugging-face",
+            "mistral",
+            "mistral-border",
+            "blind-spot",
+            "perplexity",
+            "pope-coat",
+            "diffusion",
+            "video-gen",
+            "sound-gen",
+            "engine-or-harness",
+            "media-owned",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "whole-map",
+            "router-q1",
+            "router-q2-q3",
+            "built-on-llama",
+            "close"
+          ],
+          "after": [
+            "nvidia-drop",
+            "the-question",
+            "app-not-model",
+            "tokens",
+            "next-token",
+            "weights",
+            "raw-to-chat",
+            "transformer",
+            "openai-first",
+            "early-mistakes",
+            "chatgpt-users",
+            "everyday-friend",
+            "thinking-intro",
+            "ghibli-trend",
+            "chatgpt-badges",
+            "anthropic",
+            "thumbs-up",
+            "rule-book",
+            "claude-3-family",
+            "golden-gate",
+            "artifacts",
+            "computer-use",
+            "claude-loop",
+            "pokemon",
+            "claude-badges",
+            "code-red",
+            "bard-launch",
+            "glue-pizza",
+            "context-window",
+            "notebooklm",
+            "comeback",
+            "tpus",
+            "gemini-badges",
+            "grok",
+            "grok-record",
+            "border",
+            "llama-leak",
+            "llama",
+            "no-moat",
+            "open-myth",
+            "free-to-run",
+            "hugging-face",
+            "mistral",
+            "mistral-border",
+            "blind-spot",
+            "perplexity",
+            "pope-coat",
+            "diffusion",
+            "video-gen",
+            "sound-gen",
+            "engine-or-harness",
+            "media-owned",
+            "thinking",
+            "dense-cost",
+            "moe",
+            "deepseek-named",
+            "eighteen-tiles",
+            "r1",
+            "why-nvidia",
+            "receipt",
+            "deepseek-badges",
+            "chinese-wave",
+            "whole-map",
+            "close"
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              27.146
+            ],
+            [
+              "the-question",
+              27.146,
+              44.293
+            ],
+            [
+              "app-not-model",
+              44.293,
+              61.953
+            ],
+            [
+              "tokens",
+              61.953,
+              73.313
+            ],
+            [
+              "next-token",
+              73.313,
+              85.018
+            ],
+            [
+              "weights",
+              85.018,
+              98.336
+            ],
+            [
+              "raw-to-chat",
+              98.336,
+              113.568
+            ],
+            [
+              "transformer",
+              113.568,
+              128.878
+            ],
+            [
+              "openai-first",
+              128.878,
+              148.012
+            ],
+            [
+              "early-mistakes",
+              148.012,
+              164.022
+            ],
+            [
+              "chatgpt-users",
+              164.022,
+              171.766
+            ],
+            [
+              "everyday-friend",
+              171.766,
+              195.662
+            ],
+            [
+              "thinking-intro",
+              195.662,
+              220.367
+            ],
+            [
+              "ghibli-trend",
+              220.367,
+              243.464
+            ],
+            [
+              "chatgpt-badges",
+              243.464,
+              260.649
+            ],
+            [
+              "anthropic",
+              260.649,
+              279.015
+            ],
+            [
+              "thumbs-up",
+              279.015,
+              294.37
+            ],
+            [
+              "rule-book",
+              294.37,
+              307.374
+            ],
+            [
+              "claude-3-family",
+              307.374,
+              330.847
+            ],
+            [
+              "golden-gate",
+              330.847,
+              345.484
+            ],
+            [
+              "artifacts",
+              345.484,
+              359.783
+            ],
+            [
+              "computer-use",
+              359.783,
+              375.424
+            ],
+            [
+              "claude-loop",
+              375.424,
+              392.732
+            ],
+            [
+              "pokemon",
+              392.732,
+              404.315
+            ],
+            [
+              "claude-badges",
+              404.315,
+              432.979
+            ],
+            [
+              "code-red",
+              432.979,
+              448.085
+            ],
+            [
+              "bard-launch",
+              448.085,
+              469.247
+            ],
+            [
+              "glue-pizza",
+              469.247,
+              490.221
+            ],
+            [
+              "context-window",
+              490.221,
+              514.962
+            ],
+            [
+              "notebooklm",
+              514.962,
+              528.76
+            ],
+            [
+              "comeback",
+              528.76,
+              555.487
+            ],
+            [
+              "tpus",
+              555.487,
+              572.185
+            ],
+            [
+              "gemini-badges",
+              572.185,
+              585.943
+            ],
+            [
+              "grok",
+              585.943,
+              600.124
+            ],
+            [
+              "grok-record",
+              600.124,
+              623.937
+            ],
+            [
+              "border",
+              623.937,
+              643.95
+            ],
+            [
+              "llama-leak",
+              643.95,
+              658.314
+            ],
+            [
+              "llama",
+              658.314,
+              674.979
+            ],
+            [
+              "no-moat",
+              674.979,
+              687.062
+            ],
+            [
+              "open-myth",
+              687.062,
+              706.269
+            ],
+            [
+              "free-to-run",
+              706.269,
+              730.211
+            ],
+            [
+              "hugging-face",
+              730.211,
+              748.97
+            ],
+            [
+              "mistral",
+              748.97,
+              762.472
+            ],
+            [
+              "mistral-border",
+              762.472,
+              779.874
+            ],
+            [
+              "blind-spot",
+              779.874,
+              790.567
+            ],
+            [
+              "perplexity",
+              790.567,
+              821.023
+            ],
+            [
+              "pope-coat",
+              821.023,
+              844.138
+            ],
+            [
+              "diffusion",
+              844.138,
+              868.66
+            ],
+            [
+              "video-gen",
+              868.66,
+              890.619
+            ],
+            [
+              "sound-gen",
+              890.619,
+              910.179
+            ],
+            [
+              "engine-or-harness",
+              910.179,
+              925.319
+            ],
+            [
+              "media-owned",
+              925.319,
+              954.424
+            ],
+            [
+              "thinking",
+              954.424,
+              973.767
+            ],
+            [
+              "dense-cost",
+              973.767,
+              983.111
+            ],
+            [
+              "moe",
+              983.111,
+              1002.449
+            ],
+            [
+              "deepseek-named",
+              1002.449,
+              1010.508
+            ],
+            [
+              "eighteen-tiles",
+              1010.508,
+              1037.275
+            ],
+            [
+              "r1",
+              1037.275,
+              1060.168
+            ],
+            [
+              "why-nvidia",
+              1060.168,
+              1084.242
+            ],
+            [
+              "receipt",
+              1084.242,
+              1108.127
+            ],
+            [
+              "deepseek-badges",
+              1108.127,
+              1119.384
+            ],
+            [
+              "chinese-wave",
+              1119.384,
+              1136.089
+            ],
+            [
+              "whole-map",
+              1136.089,
+              1158.384
+            ],
+            [
+              "router-q1",
+              1158.384,
+              1182.505
+            ],
+            [
+              "router-q2-q3",
+              1182.505,
+              1211.909
+            ],
+            [
+              "built-on-llama",
+              1211.909,
+              1229.047
+            ],
+            [
+              "close",
+              1229.047,
+              1267.851
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              27.146
+            ],
+            [
+              "the-question",
+              27.146,
+              44.293
+            ],
+            [
+              "app-not-model",
+              44.293,
+              61.953
+            ],
+            [
+              "tokens",
+              61.953,
+              73.313
+            ],
+            [
+              "next-token",
+              73.313,
+              85.018
+            ],
+            [
+              "weights",
+              85.018,
+              98.336
+            ],
+            [
+              "raw-to-chat",
+              98.336,
+              113.568
+            ],
+            [
+              "transformer",
+              113.568,
+              128.878
+            ],
+            [
+              "openai-first",
+              128.878,
+              148.012
+            ],
+            [
+              "early-mistakes",
+              148.012,
+              164.022
+            ],
+            [
+              "chatgpt-users",
+              164.022,
+              171.766
+            ],
+            [
+              "everyday-friend",
+              171.766,
+              195.662
+            ],
+            [
+              "thinking-intro",
+              195.662,
+              220.367
+            ],
+            [
+              "ghibli-trend",
+              220.367,
+              243.464
+            ],
+            [
+              "chatgpt-badges",
+              243.464,
+              260.649
+            ],
+            [
+              "anthropic",
+              260.649,
+              279.015
+            ],
+            [
+              "thumbs-up",
+              279.015,
+              294.37
+            ],
+            [
+              "rule-book",
+              294.37,
+              307.374
+            ],
+            [
+              "claude-3-family",
+              307.374,
+              330.847
+            ],
+            [
+              "golden-gate",
+              330.847,
+              345.484
+            ],
+            [
+              "artifacts",
+              345.484,
+              359.783
+            ],
+            [
+              "computer-use",
+              359.783,
+              375.424
+            ],
+            [
+              "claude-loop",
+              375.424,
+              392.732
+            ],
+            [
+              "pokemon",
+              392.732,
+              404.315
+            ],
+            [
+              "claude-badges",
+              404.315,
+              432.979
+            ],
+            [
+              "code-red",
+              432.979,
+              448.085
+            ],
+            [
+              "bard-launch",
+              448.085,
+              469.247
+            ],
+            [
+              "glue-pizza",
+              469.247,
+              490.221
+            ],
+            [
+              "context-window",
+              490.221,
+              514.962
+            ],
+            [
+              "notebooklm",
+              514.962,
+              528.76
+            ],
+            [
+              "comeback",
+              528.76,
+              555.487
+            ],
+            [
+              "tpus",
+              555.487,
+              572.185
+            ],
+            [
+              "gemini-badges",
+              572.185,
+              585.943
+            ],
+            [
+              "grok",
+              585.943,
+              600.124
+            ],
+            [
+              "grok-record",
+              600.124,
+              623.937
+            ],
+            [
+              "border",
+              623.937,
+              643.95
+            ],
+            [
+              "llama-leak",
+              643.95,
+              658.314
+            ],
+            [
+              "llama",
+              658.314,
+              674.979
+            ],
+            [
+              "no-moat",
+              674.979,
+              687.062
+            ],
+            [
+              "open-myth",
+              687.062,
+              706.269
+            ],
+            [
+              "free-to-run",
+              706.269,
+              730.211
+            ],
+            [
+              "hugging-face",
+              730.211,
+              748.97
+            ],
+            [
+              "mistral",
+              748.97,
+              762.472
+            ],
+            [
+              "mistral-border",
+              762.472,
+              779.874
+            ],
+            [
+              "blind-spot",
+              779.874,
+              790.567
+            ],
+            [
+              "perplexity",
+              790.567,
+              821.023
+            ],
+            [
+              "pope-coat",
+              821.023,
+              844.138
+            ],
+            [
+              "diffusion",
+              844.138,
+              868.66
+            ],
+            [
+              "video-gen",
+              868.66,
+              890.619
+            ],
+            [
+              "sound-gen",
+              890.619,
+              910.179
+            ],
+            [
+              "engine-or-harness",
+              910.179,
+              925.319
+            ],
+            [
+              "media-owned",
+              925.319,
+              954.424
+            ],
+            [
+              "thinking",
+              954.424,
+              973.767
+            ],
+            [
+              "dense-cost",
+              973.767,
+              983.111
+            ],
+            [
+              "moe",
+              983.111,
+              1002.449
+            ],
+            [
+              "deepseek-named",
+              1002.449,
+              1010.508
+            ],
+            [
+              "eighteen-tiles",
+              1010.508,
+              1037.275
+            ],
+            [
+              "r1",
+              1037.275,
+              1060.168
+            ],
+            [
+              "why-nvidia",
+              1060.168,
+              1084.242
+            ],
+            [
+              "receipt",
+              1084.242,
+              1108.127
+            ],
+            [
+              "deepseek-badges",
+              1108.127,
+              1119.384
+            ],
+            [
+              "chinese-wave",
+              1119.384,
+              1136.089
+            ],
+            [
+              "whole-map",
+              1136.089,
+              1193.889
+            ],
+            [
+              "close",
+              1193.889,
+              1232.693
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1267.851,
+          "after": 1232.693
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1793031451868
+      }
     }
   ]
 }
