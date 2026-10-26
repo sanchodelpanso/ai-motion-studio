@@ -2,6 +2,8 @@ import { MAX_DELIVERY_CHARS, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOI
 import { isElevenSettings } from '../src/storyboard/types.ts';
 import { elevenQuota, elevenVoices } from './voice-eleven.ts';
 import { rewriteNarration } from './narration-rewrite.ts';
+import { translateNarration } from './narration-translate.ts';
+import { dubScript, dubbedBoard, dubToSpeak } from '../src/storyboard/dub.ts';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
@@ -13,10 +15,11 @@ import { pickClips } from '../src/voice/script.ts';
 import { serveFile } from './serve-file.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { readBody, reply, sameOrigin } from './http.ts';
-import { DEFAULT_VOICE, boardVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir } from './voice.ts';
+import { DEFAULT_VOICE, boardVoiceDir, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir } from './voice.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
-const AUDIO = /^[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
+// A dub's clips are in its own folder (dubs/<id>/) inside the board's.
+const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
 
 /**
  * A storyboard's voice-over, spoken by Kokoro from the storyboard's scene narration or the script saved with it
@@ -24,7 +27,9 @@ const AUDIO = /^[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
  *   GET  /api/voice/status?board=<name>   whether Kokoro is installed, its voices, the running job, the board's clips
  *   POST /api/voice/generate              {board, only?: [clip ids]} speak the board's clips, or only those ([] re-times and rebuilds the track)
  *   POST /api/voice/cancel                stop the running job
- *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/
+ *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/ (a dub's: dubs/<id>/<file>.wav)
+ *   POST /api/voice/dub/generate          {board, dub, scene? | only?: [clip ids]} speak a dub's sentences still to speak
+ *   POST /api/voice/dub/translate         {board, dub, scenes: [ids], language?} those scenes' narration in the dub's language
  *   GET  /api/voice/eleven/voices         the ElevenLabs account's voices
  *   GET  /api/voice/eleven/quota          ElevenLabs characters used and allowed this period
  * An ElevenLabs run spends characters, so /generate takes the most it may spend ({budget}) and, for a retake,
@@ -52,6 +57,7 @@ export function voiceApi(): Plugin {
             const status: VoiceStatus = {
               ...selected, engines, ...voiceJobStatus(),
               manifest: BOARD.test(board) ? await readVoiceManifest(boardVoiceDir(board)) : null,
+              ...(doc?.dubs?.length && { dubs: Object.fromEntries(await Promise.all(doc.dubs.map(async d => [d.id, await readVoiceManifest(dubVoiceDir(board, d.id))]))) }),
             };
             return reply(res, 200, status);
           }
@@ -109,6 +115,31 @@ export function voiceApi(): Plugin {
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
             return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
+          }
+          if (url === '/api/voice/dub/generate' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: string; dub?: string; scene?: string; only?: string[]; budget?: number };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.dub !== 'string') return reply(res, 400, { error: 'Say which storyboard and which dub.' });
+            if (body.budget !== undefined && !(Number.isInteger(body.budget) && body.budget >= 0 && body.budget <= 1_000_000)) return reply(res, 400, { error: 'The character budget must be a whole number from 0 to 1,000,000.' });
+            const doc = await readStoryboard(body.board), dub = doc.dubs?.find(d => d.id === body.dub);
+            if (!dub) return reply(res, 404, { error: `No dub "${body.dub}" on this storyboard.` });
+            if (engineOf(dub.voice) === 'elevenlabs' && body.budget === undefined) return reply(res, 400, { error: 'Say how many ElevenLabs characters this run may spend.' });
+            const problems = voiceProblems(engineOf(dub.voice));
+            if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
+            // The sentences still to speak, of the scene or the list asked for: the others keep the audio they have.
+            const script = dubScript(doc, dub), out = dubVoiceDir(doc.id, dub.id);
+            const due = new Set(dubToSpeak(dubbedBoard(doc, dub, await readVoiceManifest(out)), body.scene));
+            const clips = script.clips.filter(c => due.has(c.id) && (!Array.isArray(body.only) || body.only.includes(c.id)));
+            if (!clips.length) return reply(res, 400, { error: 'Every translated sentence there is spoken already, in the dub\'s voice.' });
+            const { voice, speed, numbers, engine, instructions, model, eleven } = dub.voice;
+            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, numbers, engine, instructions, model, eleven, budget: body.budget, language: dub.id.split('-')[0] }, undefined, { out, name: `${doc.id}-${dub.id}`, dub: dub.id }));
+          }
+          if (url === '/api/voice/dub/translate' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: string; dub?: string; scenes?: string[]; language?: string };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.dub !== 'string' || !Array.isArray(body.scenes) || !body.scenes.length || body.scenes.length > 40
+              || (body.language !== undefined && (typeof body.language !== 'string' || !body.language.trim() || body.language.length > 40))) return reply(res, 400, { error: 'Say which storyboard, dub and scenes (up to 40) to translate.' });
+            const doc = await readStoryboard(body.board), dub = doc.dubs?.find(d => d.id === body.dub);
+            if (!dub) return reply(res, 404, { error: `No dub "${body.dub}" on this storyboard.` });
+            return reply(res, 200, await translateNarration(doc, dub, body.scenes.map(String), body.language?.trim()));
           }
           const file = /^\/api\/voice\/([^/]+)\/([^/]+)$/.exec(url);
           if (file && (req.method === 'GET' || req.method === 'HEAD')) {

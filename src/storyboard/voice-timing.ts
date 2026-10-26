@@ -49,9 +49,8 @@ export function mapTime(t: number, points: [number, number][]): number {
 export const takeClock = (take: { id?: string; quality: string; at: number }) => `take:${take.id ?? take.quality}@${take.at}`;
 const pictureCodes = (scene: StoryScene) => (scene.shot?.blender?.takes ?? []).map(takeClock);
 
-export function visualTime(scene: StoryScene, code: string, seconds: number) {
-  const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
-  if (!clock) return { seconds, duration: durationOf(scene) };
+/** The time on a clock's earlier timing that `seconds` now plays: held before the next point, or slowed evenly. */
+function sampleClock(clock: { points: [number, number][]; fill?: 'stretch' }, seconds: number) {
   // Longer speech adds a hold before the next beat; it does not slow every gesture (unless the scene is set to slow
   // evenly). Shorter speech compresses legacy artwork between its cues. New drawings need no remapping.
   let sampled = mapTime(seconds, clock.points.map(([a, b]) => [b, a]));
@@ -62,7 +61,15 @@ export function visualTime(scene: StoryScene, code: string, seconds: number) {
     sampled = elapsed < b - a - tail ? a + elapsed : seconds >= end - tail ? b - (end - seconds) : b - tail;
     break;
   }
-  return { seconds: sampled, duration: clock.duration };
+  return sampled;
+}
+
+export function visualTime(scene: StoryScene, code: string, seconds: number) {
+  // A dub plays the board's scene slowed where its speech runs longer: back to the board's time first, then on as there.
+  if (scene.dubClock) seconds = sampleClock(scene.dubClock, seconds);
+  const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
+  if (!clock) return { seconds, duration: scene.dubClock?.duration ?? durationOf(scene) };
+  return { seconds: sampleClock(clock, seconds), duration: clock.duration };
 }
 
 /** Whether a clip speaks this part as it is written now; with `settings: false`, in any voice and at any speed. */

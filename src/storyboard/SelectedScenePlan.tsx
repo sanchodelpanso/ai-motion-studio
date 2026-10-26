@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Copy, MessageSquare, Pencil, Play, Sparkles, Square, X } from 'lucide-react';
 import { engineOf } from '../voice/engines.ts';
-import { trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
+import { narrationJob, trackVersion, voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { planApi } from './api.ts';
 import { boardBudget } from './ElevenVoice.tsx';
 import { narrationClipId } from './narration.ts';
@@ -123,7 +123,7 @@ export default function SelectedScenePlan({ doc, index, active, voice, voiceErro
     if (isPause(n)) return true;
     return clipMatches(doc, scene, n.id, manifest.clips.find(c => c.id === narrationClipId(scene.id, n.id)));
   }), [doc, scene, manifest]);
-  const voiceJob = voice?.job?.board === doc.id && voice.job.kind !== 'preview' ? voice.job : null;
+  const voiceJob = voice?.job?.board === doc.id && narrationJob(voice.job) ? voice.job : null;
   const voiceReady = voice?.engines?.[engineOf(doc.voice)]?.ready ?? voice?.ready ?? false;
   const voiceProgress = voiceJob ? Math.round(100 * voiceJob.done.length / Math.max(1, voiceJob.total)) : 0;
 

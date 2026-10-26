@@ -7,6 +7,7 @@ import type { SceneStatus } from './Navigation.tsx';
 import { narrationClipId } from './narration.ts';
 import { activeTake, isPause, type StoryboardDoc } from './types.ts';
 import { clipMatches } from './voice-timing.ts';
+import type { DubScene, Dubbed } from './dub.ts';
 
 /** Rendered in Blender, or still to build. */
 export function shotSceneStatuses(doc: StoryboardDoc): SceneStatus[] {
@@ -39,4 +40,22 @@ export function soundSceneStatuses(doc: StoryboardDoc, manifest: SoundManifest |
     return { label: made === cues.length ? tr('Ready') : made ? tr('Partly made') : tr('Not made'), detail: `${made} ${tr('of')} ${cues.length} ${tr('effects made')}`,
       tone: made === cues.length ? 'ready' : made ? 'warning' : 'muted' };
   });
+}
+
+/** How much of a scene a dub speaks, and how much longer it plays for it (src/storyboard/dub.ts). */
+export function dubSceneStatuses(dubbed: Dubbed, speaking: boolean): SceneStatus[] {
+  return dubbed.scenes.map(scene => {
+    const n = scene.lines.length, spoken = scene.lines.filter(l => l.state === 'spoken').length;
+    if (!n) return { label: tr('No narration'), detail: tr('nothing to speak'), tone: 'muted' };
+    const translated = scene.lines.filter(l => l.state !== 'untranslated').length, longer = slowedBy(scene);
+    const label = spoken === n ? tr('Spoken') : speaking ? tr('Speaking') : translated < n ? tr('Not translated') : spoken ? tr('Partly spoken') : tr('Not spoken');
+    return { label, detail: `${spoken} ${tr('of')} ${n} ${tr('sentences spoken')}${translated < n ? ` · ${n - translated} ${tr('not translated')}` : ''}${longer ? ` · ${longer}` : ''}`,
+      tone: spoken === n ? 'ready' : speaking ? 'rendering' : spoken ? 'warning' : 'muted' };
+  });
+}
+
+/** "plays 2.4 s longer, the picture 1.15× slower": what a dub does to a scene's picture, or nothing when it fits. */
+export function slowedBy(scene: DubScene) {
+  const more = scene.duration - scene.board;
+  return more > 0.05 ? `${tr('plays')} ${more.toFixed(1)} s ${tr('longer, the picture')} ${(scene.duration / scene.board).toFixed(2)}× ${tr('slower')}` : '';
 }

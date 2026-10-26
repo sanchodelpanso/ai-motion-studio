@@ -12,6 +12,7 @@ import type { SpokenClip, VoiceDone, VoiceJob, VoiceManifest, VoicePreview } fro
 import { speakable, type VoiceClip, type VoiceScript } from '../src/voice/script.ts';
 import { DATA_ROOT, RENDERS_DIR, ROOT } from './paths.ts';
 import { hold } from './busy.ts';
+import { dubFolder } from '../src/storyboard/dub.ts';
 
 export type { SpokenClip, VoiceManifest };
 
@@ -25,13 +26,19 @@ const RUNNER = path.join(ROOT, 'tools', 'voice', 'kokoro.py');
 /** XTTS-v2 pins its own torch and transformers, so it has an environment of its own beside the MLX one. */
 export const xttsPython = () => process.env.VOICE_TTS_XTTS_PYTHON || path.join(voiceDir(), 'xtts-venv', 'bin', 'python');
 const XTTS_RUNNER = path.join(ROOT, 'tools', 'voice', 'xtts.py');
-const XTTS_MODEL = path.join(os.homedir(), 'Library', 'Application Support', 'tts', 'tts_models--multilingual--multi-dataset--xtts_v2');
+/** The languages XTTS-v2 speaks, by its codes; another one is picked from each clip's text. */
+const XTTS_LANGUAGES = ['en', 'es', 'fr', 'de', 'it', 'pt', 'pl', 'tr', 'ru', 'nl', 'cs', 'ar', 'zh-cn', 'ja', 'hu', 'ko', 'hi'];
+const xttsLanguage = (code?: string) => { const c = code?.toLowerCase() === 'zh' ? 'zh-cn' : code?.toLowerCase(); return c && XTTS_LANGUAGES.includes(c) ? c : undefined; };
+/** coqui-tts keeps XTTS-v2 in the Hugging Face cache; older releases kept it in their own folder. */
+const XTTS_REPO = 'tts-hub/XTTS-v2', XTTS_LEGACY = path.join(os.homedir(), 'Library', 'Application Support', 'tts', 'tts_models--multilingual--multi-dataset--xtts_v2');
 /** The desktop app's own weights (VOICE_TTS_HF_HOME), read offline, or the Hugging Face cache setup-voice.sh fills. */
 const HF_HOME = process.env.VOICE_TTS_HF_HOME || process.env.HF_HOME;
 const HUB = HF_HOME ? path.join(HF_HOME, 'hub') : path.join(os.homedir(), '.cache', 'huggingface', 'hub');
 
 /** A storyboard's voice-over: renders/voice/<board>/, with the track named after the board. */
 export const boardVoiceDir = (board: string) => path.join(RENDERS_DIR, 'voice', board);
+/** A dub's audio, inside its board's voice-over folder (src/storyboard/dub.ts). */
+export const dubVoiceDir = (board: string, dub: string) => path.join(boardVoiceDir(board), dubFolder(dub));
 
 const snapshots = (model = VOICE_MODEL) => {
   const dir = path.join(HUB, `models--${model.replace('/', '--')}`, 'snapshots');
@@ -60,7 +67,8 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return [{ message: 'Local voice generation needs a Mac with Apple Silicon.' }];
   if (engine === 'xtts') {
     if (!existsSync(xttsPython())) return [{ message: `The XTTS-v2 environment is not installed at ${path.dirname(path.dirname(xttsPython()))}.`, fix: setup }];
-    return existsSync(path.join(XTTS_MODEL, 'model.pth')) ? [] : [{ message: 'XTTS-v2 has not been downloaded yet.', fix: setup }];
+    const downloaded = [...snapshots(XTTS_REPO), XTTS_LEGACY].some(dir => existsSync(path.join(dir, 'model.pth')));
+    return downloaded ? [] : [{ message: 'XTTS-v2 has not been downloaded yet.', fix: setup }];
   }
   if (!existsSync(voicePython())) return [{ message: `The voice environment is not installed at ${voiceDir()}. Set VOICE_TTS_DIR if it is somewhere else.`, fix: setup }];
   if (engine === 'qwen') {
@@ -97,6 +105,8 @@ export interface VoiceRun {
   fit?: number;
   /** Write out numbers of four digits or more before speaking (see speakable). */
   numbers?: boolean;
+  /** XTTS: the language spoken, as a code like "de" (a dub's); left out, Russian for Cyrillic text and English otherwise. */
+  language?: string;
   /** Measure first, then lay out the storyboard and return its final clip starts. */
   timing?: (clips: SpokenClip[]) => Promise<{ script: VoiceScript; commit(): Promise<void> }>;
   signal?: AbortSignal;
@@ -140,8 +150,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   try {
     const job = {
       model, engine, instructions, voice, speed,
-      // XTTS picks each clip's language from its text.
-      lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : engine === 'xtts' ? undefined : voice[0],
+      lang: engine === 'qwen' ? 'English' : engine === 'silero' ? (voice.startsWith('en_') ? 'English' : 'uk') : engine === 'xtts' ? xttsLanguage(run.language) : voice[0],
       fit: run.timing || engine === 'qwen' ? undefined : run.fit,
       clips: clips.map(c => ({ id: c.id, text: say(c), slot: c.slot, speed: c.speed, out: path.join(staging, clipFile(c.id)) })),
     };
@@ -254,15 +263,19 @@ let job: (VoiceJob & { controller: AbortController }) | null = null;
 let last: VoiceDone | null = null;
 const publicJob = ({ controller: _, ...rest }: VoiceJob & { controller: AbortController }): VoiceJob => ({ ...rest, done: [...rest.done] });
 
+/** Where a voice job speaks into, when not the board's own voice-over: a preview's folder, or a dub's. */
+export interface VoiceTarget { out: string; name: string; dub?: string }
+
 /**
  * Starts speaking a board's voice-over in the background. `after` runs once it is spoken, as part of the job, so the
  * page sees the job end only when it is done too (the Editor lays its edits out on the new audio there).
  */
-export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void, preview?: { out: string; name: string }, after?: () => Promise<void>): VoiceJob {
+export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' | 'signal' | 'onClip'>, onDone?: () => void, target?: VoiceTarget, after?: () => Promise<void>): VoiceJob {
   if (job) throw Object.assign(new Error(`The voice-over for "${job.board}" is being spoken. Wait for it or stop it.`), { status: 409 });
-  const current = { kind: preview ? 'preview' as const : 'narration' as const, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
+  const kind = target?.dub ? 'dub' as const : target ? 'preview' as const : 'narration' as const;
+  const current = { kind, ...(target?.dub && { dub: target.dub }), id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
   job = current;
-  hold(runVoice({ ...run, out: preview?.out ?? boardVoiceDir(board), name: preview?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
+  hold(runVoice({ ...run, out: target?.out ?? boardVoiceDir(board), name: target?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
     .then(async () => {
       // The voice is spoken whatever happens after it: a failure there is reported, not the run's.
       await after?.().catch(e => console.error(`[voice] ${board}: ${(e as Error).message}`));

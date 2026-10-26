@@ -1984,6 +1984,37 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .track-menu-list label.off { color: var(--muted); cursor: default; }
 .sb .track-menu-list small { grid-column: 2; font-size: var(--text-label); color: var(--faint); }
 .sb .track-menu-list input { accent-color: var(--cyan); margin: 0; }
+.sb .track-menu-group { display: grid; gap: 2px; }
+.sb .track-menu-group + .track-menu-group { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
+.sb .track-menu-head { padding: 4px 8px 2px; font-size: var(--text-label); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Voice-over in other languages (DubPanel.tsx): the language bar, and each sentence beside the original's. */
+.sb .language-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.sb .language-bar .field-label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.sb .language-bar .seg-btns small { color: var(--faint); font-size: var(--text-label); margin-left: 4px; }
+.sb .language-bar > .quiet { display: inline-flex; align-items: center; gap: 4px; }
+.sb .language-add { display: inline-flex; align-items: center; gap: 6px; }
+.sb .language-bar .error { flex-basis: 100%; margin: 0; }
+.sb .dub .narr-edit { max-height: 720px; }
+.sb .dub .narr-head .spacer { flex: 1; }
+.sb .dub .voice-section > .hint { margin: 0 0 8px; }
+.sb .dub-line { display: grid; gap: 4px; padding: 8px 0 10px; border-top: 1px dashed var(--line); }
+.sb .dub-board { margin: 0; display: flex; gap: 10px; justify-content: space-between; color: var(--muted); font-size: var(--text-ui); line-height: 1.45; }
+.sb .dub-board .mono { flex: none; color: var(--faint); font-size: var(--text-caption); }
+.sb .dub-line textarea { width: 100%; resize: vertical; }
+.sb .dub-line[data-state="untranslated"] textarea { border-style: dashed; }
+.sb .dub-state { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 24px; font-size: var(--text-caption); }
+.sb .dub-state .chip-status { display: inline; width: auto; font-size: var(--text-caption); opacity: 1; }
+.sb .dub-state .chip-status.ready { color: var(--ok); }
+.sb .dub-state .chip-status.warning { color: var(--warning); }
+.sb .dub-state .chip-status.muted { color: var(--muted); }
+.sb .dub-state .hint { margin: 0; }
+.sb .dub-state .warn-text { font-size: var(--text-caption); }
+.sb .dub-summary { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
+.sb .dub-summary p { margin: 0; }
+.sb .dub-summary strong { font: 600 var(--text-body) var(--mono); color: var(--text); }
+.sb .voice-side .quiet.danger { justify-self: start; color: var(--err); }
+.sb .dub-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--cyan); border-radius: 6px; color: var(--cyan); font-size: var(--text-caption); }
 
 /* Full screen: the frame as large as the screen allows above its controls and the scene timeline. */
 .sb .review-workspace:fullscreen { --fs-w: min(100%, calc((100dvh - 180px) * 16 / 9)); justify-content: center; gap: 10px; padding: 16px 24px; background: #000; }

@@ -144,7 +144,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
   await loadAssetImages(doc).catch(() => undefined);
   const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
-    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }) });
+    ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];
   const reviewCanvas = Object.assign(document.createElement('canvas'), { width, height });
   const reviewPainter = reviewCanvas.getContext('2d')!;

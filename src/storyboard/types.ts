@@ -112,6 +112,8 @@ export interface Shot {
 export interface StoryScene {
   voiceTiming?: MeasuredTiming;
   visualClocks?: VisualClock[];
+  /** Only in a dub as it plays (src/storyboard/dub.ts): how its scene, slowed for longer speech, samples the board's. Never saved. */
+  dubClock?: DubClock;
   id: string;
   title: string;
   short: string;
@@ -270,6 +272,8 @@ export interface StoryboardDoc {
   edit?: StoryEdit;
   /** Other ways to tell stretches of the video, played one at a time in their place (src/storyboard/versions.ts). */
   versions?: VersionSet[];
+  /** The narration in other languages, each spoken by a voice of its own over the same pictures (src/storyboard/dub.ts). */
+  dubs?: Dub[];
 }
 
 /** Who wrote a version: the plan as it stood, a model from the creator's direction, or the opening or closing specialist. */
@@ -1046,7 +1050,39 @@ export interface VoiceSettings {
 
 export type VoiceSource = 'narration' | 'script';
 
+/**
+ * The video's narration in another language (src/storyboard/dub.ts). Only the translation and how it is spoken are
+ * kept: where each sentence plays, and how much the picture slows down for it, are worked out from its audio.
+ */
+export interface Dub {
+  /** A short lowercase code, such as "ru": its audio is in renders/voice/<board>/dubs/<id>/. */
+  id: string;
+  /** As the page names it: "Russian". */
+  language: string;
+  voice: DubVoice;
+  /** The translation, by voice clip id (<scene>__<part>). A sentence without one is not spoken. */
+  lines: Record<string, string>;
+  /** Where a sentence runs longer than the English: the picture slows down evenly (the default), or holds before its next beat. */
+  pacing?: DubPacing;
+}
+export type DubPacing = 'slow' | 'hold';
+export type DubVoice = Pick<VoiceSettings, 'engine' | 'voice' | 'speed' | 'instructions' | 'model' | 'eleven' | 'numbers'>;
+/** [board scene seconds, dub scene seconds] points, as a VisualClock's; `duration` is the board's scene. */
+export interface DubClock { duration: number; points: [number, number][]; fill?: 'stretch' }
+/** A dub to add whole, or its fields to change: a line of null removes it. */
+export type DubPatch = Partial<Omit<Dub, 'id' | 'lines'>> & { lines?: Record<string, string | null> };
+export const DUB_ID = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$/;
+export const MAX_DUB_LINE = 2000;
+
 const unit = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
+const isDub = (x: Dub) => !!x && typeof x === 'object' && typeof x.id === 'string' && DUB_ID.test(x.id)
+  && typeof x.language === 'string' && !!x.language.trim() && x.language.length <= 40
+  && !!x.voice && typeof x.voice.voice === 'string' && (x.voice.engine === undefined || VOICE_ENGINES.includes(x.voice.engine)) && validVoice(x.voice.engine ?? 'kokoro', x.voice.voice)
+  && typeof x.voice.speed === 'number' && x.voice.speed >= 0.5 && x.voice.speed <= 2
+  && (x.voice.eleven === undefined || isElevenSettings(x.voice.eleven)) && (x.voice.instructions === undefined || typeof x.voice.instructions === 'string' && x.voice.instructions.length <= MAX_DELIVERY_CHARS)
+  && !!x.lines && typeof x.lines === 'object' && !Array.isArray(x.lines)
+  && Object.entries(x.lines).every(([k, v]) => /^[a-z0-9][a-z0-9_-]{0,150}$/i.test(k) && typeof v === 'string' && v.length <= MAX_DUB_LINE)
+  && (x.pacing === undefined || x.pacing === 'slow' || x.pacing === 'hold');
 export const isElevenSettings = (v: unknown): v is ElevenSettings => !!v && typeof v === 'object'
   && unit((v as ElevenSettings).stability) && unit((v as ElevenSettings).similarity) && unit((v as ElevenSettings).style)
   && typeof (v as ElevenSettings).speakerBoost === 'boolean'
@@ -1660,6 +1696,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
     errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
+  if (d.dubs !== undefined && (!Array.isArray(d.dubs) || new Set(d.dubs.map(x => x?.id)).size !== d.dubs.length || !d.dubs.every(isDub))) {
+    errors.push(`dubs must be a list of {id (unique, like "ru"), language, voice {engine?, voice (a preset for that engine), speed 0.5–2, …}, lines {<scene>__<part>: text up to ${MAX_DUB_LINE} characters}, pacing? "slow" or "hold"}.`);
+  }
   if (d.look && (typeof d.look.notes !== 'string' || !strings(d.look.refs) || !d.look.refs.every(r => REF_PATH.test(r)))) errors.push('look must be {notes, refs} with refs like "refs/<file>.png".');
   else if (d.look?.spec !== undefined && !isSpec(d.look.spec)) errors.push(`look.spec must be {family: ${LOOK_FAMILIES.join(' | ')}, signatures: [...], avoid: [...], …}.`);
   else if (d.look?.kit !== undefined && !(d.look.kit && typeof d.look.kit.test === 'string' && LOOK_ID.test(d.look.kit.test) && typeof d.look.kit.at === 'number')) errors.push('look.kit must be {test, at}.');
@@ -1781,6 +1820,25 @@ export interface StoryboardPatch {
   };
   /** Chapter themes to set, by chapter id; null removes one. */
   themes?: Record<string, ChapterTheme | null>;
+  /** Dubs to add or change, by id; null removes one (its audio stays on disk). */
+  dubs?: Record<string, DubPatch | null>;
+}
+
+/** The dubs after a patch: a new one needs its language and voice; none left is none at all. */
+function mergeDubs(dubs: StoryboardDoc['dubs'], patch: NonNullable<StoryboardPatch['dubs']>): StoryboardDoc['dubs'] {
+  const next = [...dubs ?? []];
+  for (const [id, change] of Object.entries(patch)) {
+    const at = next.findIndex(d => d.id === id);
+    if (!change) { if (at >= 0) next.splice(at, 1); continue; }
+    const was: Dub | undefined = next[at];
+    if (!was && (!change.language || !change.voice)) throw Object.assign(new Error(`A new dub needs its language and voice: ${id}.`), { status: 400 });
+    const lines = { ...was?.lines };
+    for (const [clip, text] of Object.entries(change.lines ?? {})) if (text === null || !text.trim()) delete lines[clip]; else lines[clip] = text.trim();
+    const { lines: _, ...fields } = change;
+    const dub: Dub = { ...was!, ...fields, id, lines };
+    if (at >= 0) next[at] = dub; else next.push(dub);
+  }
+  return next.length ? next : undefined;
 }
 
 /** The themes after a patch: none left is none at all. */
@@ -1799,7 +1857,7 @@ export function mergeStoryboard(doc: StoryboardDoc, patch: StoryboardPatch): Sto
     const loose = (cues?: Cue[]) => cues?.map((c): Cue => c[2] && narration && !narration.some(n => n.id === c[2]!.part) ? [c[0], c[1]] : c);
     return { ...s, ...(narration && { narration, ...(s.beats && { beats: loose(s.beats) }), ...(s.type && { type: loose(s.type) }), ...(s.sfx && { sfx: loose(s.sfx) }) }), ...(change && { shot: { ...s.shot, ...change } }) };
   });
-  return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), ...(patch.themes && { themes: mergeThemes(doc.themes, patch.themes) }), scenes };
+  return { ...doc, ...(patch.title?.trim() && { title: patch.title.trim() }), ...(look && { look }), ...(patch.voice && { voice: patch.voice }), ...(patch.notes && { sequence: mergeNotes(doc.sequence ?? {}, patch.notes) }), ...(patch.themes && { themes: mergeThemes(doc.themes, patch.themes) }), ...(patch.dubs && { dubs: mergeDubs(doc.dubs, patch.dubs) }), scenes };
 }
 
 function withLook(look: StoryLook | undefined, patch: NonNullable<StoryboardPatch['look']>): StoryLook {

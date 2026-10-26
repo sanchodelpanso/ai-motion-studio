@@ -57,13 +57,19 @@ const mb = (bytes: number) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(2)} GB` : 
 const clock = (s: number) => `${Math.floor(s / 60)}:${pad2(Math.round(s % 60))}`;
 
 interface Props {
+  /** The board as it plays: with a dub, retimed for the dub's voice, which `voice` then holds. */
   doc: StoryboardDoc;
   index: number;
   voice: VoiceStatus | null;
   sound: SoundStatus | null;
+  /** The dub the video is exported in, and whether every sentence of it is spoken. */
+  dub?: { id: string; language: string; spoken: boolean };
+  /** The voice-over's languages, its own first (id ''). */
+  languages: { id: string; label: string }[];
+  onLanguage(id: string): void;
 }
 
-export default function ExportPanel({ doc, index, voice, sound }: Props) {
+export default function ExportPanel({ doc, index, voice, sound, dub, languages, onLanguage }: Props) {
   const [settings, setSettings] = useState<Settings>(load);
   const [running, setRunning] = useState<{ mode: Mode; progress: ExportProgress | null } | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Mode, string>>>({});
@@ -85,7 +91,7 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
   const last = doc.scenes.length - 1;
   const first = Math.min(span[0], last), final = Math.min(Math.max(span[1], first), last);
   const [from, to] = settings.range === 'scene' ? [scene.start, scene.end] : settings.range === 'scenes' ? [doc.scenes[first].start, doc.scenes[final].end] : [0, doc.duration];
-  const hasTrack = voiceTrackMatches(doc, voice?.manifest, { settings: false });
+  const hasTrack = dub ? dub.spoken : voiceTrackMatches(doc, voice?.manifest, { settings: false });
   const withVoice = settings.voice && hasTrack;
   const hasMusic = !!sound?.manifest?.music;
   const effectCount = currentSoundEffects(doc, sound?.manifest).filter(e => e.at >= from && e.at < to).length;
@@ -110,7 +116,8 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
         width: size.width, height: size.height, fps: settings.fps, from, to, quality: settings.quality,
         shots3d: mode === '3d', subtitles: withVoice && settings.subtitles, motionBlur: settings.motionBlur, review: settings.review,
         // The mode stays last before the date: the file list reads it from there.
-        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : settings.range === 'scenes' ? `${doc.id}-${pad2(first + 1)}-${pad2(final + 1)}` : doc.id}${settings.review ? '-review' : ''}-${named}`,
+        label: `${settings.range === 'scene' ? `${doc.id}-${pad2(index + 1)}-${scene.id}` : settings.range === 'scenes' ? `${doc.id}-${pad2(first + 1)}-${pad2(final + 1)}` : doc.id}${dub ? `-${dub.id}` : ''}${settings.review ? '-review' : ''}-${named}`,
+        ...(dub && { dub: dub.id }),
         ...(withVoice && { volume: 1 }),
         music: withMusic, effects: withEffects,
       }, { signal: abort.signal, onProgress: progress => setRunning(r => r && { ...r, progress }) });
@@ -194,6 +201,12 @@ export default function ExportPanel({ doc, index, voice, sound }: Props) {
       <h2 className="visually-hidden" id="ex-h">{tr('Export video')}</h2>
       <div className="export">
         <div className="export-grid">
+          {languages.length > 1 && <div className="vfield">
+            <span className="field-label">{tr('Language')}<span>{dub ? dub.spoken ? tr('the picture slows down where a sentence runs longer') : tr('speak every sentence in Voice-over to export with its voice') : tr('the original voice-over')}</span></span>
+            <div className="seg-btns" role="radiogroup" aria-label={tr('Language')}>
+              {languages.map(l => <button key={l.id} role="radio" aria-checked={(dub?.id ?? '') === l.id} disabled={busy} onClick={() => onLanguage(l.id)}>{l.label}</button>)}
+            </div>
+          </div>}
           <div className="vfield">
             <span className="field-label">{tr('Size')}</span>
             <div className="seg-btns" role="radiogroup" aria-label={tr('Size')}>

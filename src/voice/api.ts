@@ -46,7 +46,9 @@ export interface VoiceManifest {
 /** The version of the whole track, for its URL: it changes whenever the track is written again. */
 export const trackVersion = (manifest: Pick<VoiceManifest, 'built' | 'mixed'>) => Math.max(manifest.built ?? 0, manifest.mixed ?? 0) || undefined;
 
-export interface VoiceJob { kind?: 'narration' | 'preview'; id: string; board: string; started: number; total: number; done: SpokenClip[] }
+export interface VoiceJob { kind?: 'narration' | 'preview' | 'dub'; /** The dub a dub job speaks. */ dub?: string; id: string; board: string; started: number; total: number; done: SpokenClip[] }
+/** A job speaking the board's own narration: not a preview, and not a dub. */
+export const narrationJob = (job?: VoiceJob | null) => !!job && job.kind !== 'preview' && job.kind !== 'dub';
 export interface VoiceDone { id: string; board: string; finished: number; error?: string }
 
 /** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
@@ -66,6 +68,8 @@ export interface VoiceStatus {
   last: VoiceDone | null;
   /** The board's voice-over as it is on disk. */
   manifest: VoiceManifest | null;
+  /** Each dub's audio as it is on disk (renders/voice/<board>/dubs/<id>/), by dub id. */
+  dubs?: Record<string, VoiceManifest | null>;
 }
 
 export interface VideoRequest {
@@ -84,6 +88,8 @@ export interface VideoRequest {
   effects?: boolean;
   /** Add the voice-over's text as a subtitle track and an .srt file. */
   subtitles: boolean;
+  /** The video in this dub's language: its voice, and its picture slowed where its sentences run longer (src/storyboard/dub.ts). */
+  dub?: string;
   /** What the file is called, before the date is added. */
   label: string;
   /** A review copy: the start answers with the voice-over's lines as cues, to burn into the picture. */
@@ -111,6 +117,10 @@ export const voiceApi = {
   /** Speak the board's saved script: every clip, or only these. */
   generate: (board: string, only?: string[], options: GenerateOptions = {}) => apiFetch('/api/voice/generate', send({ board, ...(only && { only }), ...options })).then(r => json<VoiceJob>(r)),
   generateSection: (board: string, scene: string, options: GenerateOptions = {}) => apiFetch('/api/voice/generate', send({ board, scene, ...options })).then(r => json<VoiceJob>(r)),
+  /** Speak a dub's sentences: those still to speak (of one scene, or these), with their words and its voice now. */
+  generateDub: (board: string, dub: string, which: { scene?: string; only?: string[] } = {}, options: GenerateOptions = {}) => apiFetch('/api/voice/dub/generate', send({ board, dub, ...which, ...options })).then(r => json<VoiceJob>(r)),
+  /** Translate these scenes' narration into a dub's language, by clip id; nothing is saved. */
+  translateDub: (board: string, dub: string, scenes: string[], language?: string) => apiFetch('/api/voice/dub/translate', send({ board, dub, scenes, ...(language && { language }) })).then(r => json<{ lines: Record<string, string> }>(r)),
   elevenVoices: () => apiFetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
   elevenQuota: () => apiFetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
   cancel: () => apiFetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),

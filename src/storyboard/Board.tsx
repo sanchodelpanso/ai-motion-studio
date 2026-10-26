@@ -3,11 +3,14 @@ import { Aperture, BookOpen, History, Maximize, Minimize, PanelRight, Pause, Pla
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { takeClock, visualTime } from './voice-timing.ts';
+import { narrationJob } from '../voice/api.ts';
+import { dubSpokenWhole, dubbedBoard, sameMoment } from './dub.ts';
+import { DubPanel, LanguageBar } from './DubPanel.tsx';
 import AnimaticReview, { type ReviewSummary } from './AnimaticReview.tsx';
 import { Disclosure, readUI, writeUI, useUIState } from './ui-state.tsx';
 import { planProblems } from './edit.ts';
 import { RegeneratePanel } from './Specialists.tsx';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { onChatGoto, openAsset, providePageContext } from '../chat/context.ts';
 import { useSoundStatus, type SoundKind } from '../sound/state.ts';
 import { Cell, Chips, Section } from './Sections.tsx';
@@ -37,7 +40,7 @@ import SoundPanel from './SoundPanel.tsx';
 import { ObjectsPanel } from './ObjectsPanel.tsx';
 import AssetsPanel from './AssetsPanel.tsx';
 import { useAssetImages } from './asset-images.ts';
-import { shotSceneStatuses, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
+import { dubSceneStatuses, shotSceneStatuses, slowedBy, soundSceneStatuses, voiceSceneStatuses } from './scene-status.ts';
 import { EditorTimeline } from '../editor/EditorTimeline.tsx';
 import { BeatMoveDialog } from '../editor/BeatMoveDialog.tsx';
 import type { BeatMove } from './edit.ts';
@@ -54,6 +57,8 @@ import { typing, type SceneClock } from './ScenePlayer.tsx';
 import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
+/** A dub's cut is never edited, so it never hands back a voice-over. */
+const NO_VOICE = () => undefined;
 
 /** The 3D features, on unless turned off in Settings (which reloads the page). */
 const ON_3D = show3d();
@@ -100,15 +105,26 @@ const VIEWS = ALL_VIEWS.filter(v => ON_3D || (v.id !== '3d' && v.id !== 'compare
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** Which audio tracks the preview plays: a dropdown of checkboxes, one to a track. */
-function TrackMenu({ tracks, on, onChange }: { tracks: { id: AudioTrack; label: string; has: boolean; why: string }[]; on: AudioTrack[]; onChange(next: AudioTrack[]): void }) {
-  const playing = tracks.filter(t => t.has && on.includes(t.id));
+function TrackMenu({ tracks, on, onChange, languages, language, onLanguage }: { tracks: { id: AudioTrack; label: string; has: boolean; why: string }[]; on: AudioTrack[]; onChange(next: AudioTrack[]): void;
+  /** The voice-over's languages, its own first (id ''), when it has dubs: the one chosen plays, the picture on its timing. */
+  languages: { id: string; label: string }[]; language: string; onLanguage(id: string): void }) {
+  const playing = tracks.filter(t => t.has && on.includes(t.id)), spoken = languages.find(l => l.id === language);
+  // Each player has its menu: radios named alike would be one group across both.
+  const group = useId();
   return <details className="dropdown track-menu">
-    <summary title={tr('Audio tracks to play with the preview')}>{tr('Audio')}: {playing.length ? playing.map(t => t.label).join(', ') : tr('off')}</summary>
-    <div className="track-menu-list" role="group" aria-label={tr('Audio tracks to play')}>
-      {tracks.map(t => <label key={t.id} className={t.has ? '' : 'off'} title={t.why}>
-        <input type="checkbox" checked={t.has && on.includes(t.id)} disabled={!t.has} onChange={e => onChange(e.target.checked ? [...on, t.id] : on.filter(x => x !== t.id))} />
-        <span>{t.label}</span>{!t.has && <small>{t.why}</small>}
-      </label>)}
+    <summary title={tr('Audio tracks to play with the preview')}>{tr('Audio')}: {playing.length ? playing.map(t => t.id === 'voice' && language && spoken ? `${t.label} (${spoken.label})` : t.label).join(', ') : tr('off')}</summary>
+    <div className="track-menu-list">
+      {languages.length > 1 && <div className="track-menu-group" role="radiogroup" aria-label={tr('Voice-over language')}>
+        <span className="track-menu-head">{tr('Voice-over language')}</span>
+        {languages.map(l => <label key={l.id}><input type="radio" name={group} checked={l.id === language} onChange={() => onLanguage(l.id)} /><span>{l.label}</span>{!l.id && <small>{tr('original')}</small>}</label>)}
+      </div>}
+      <div className="track-menu-group" role="group" aria-label={tr('Audio tracks to play')}>
+        {languages.length > 1 && <span className="track-menu-head">{tr('Tracks')}</span>}
+        {tracks.map(t => <label key={t.id} className={t.has ? '' : 'off'} title={t.why}>
+          <input type="checkbox" checked={t.has && on.includes(t.id)} disabled={!t.has} onChange={e => onChange(e.target.checked ? [...on, t.id] : on.filter(x => x !== t.id))} />
+          <span>{t.label}</span>{!t.has && <small>{t.why}</small>}
+        </label>)}
+      </div>
     </div>
   </details>;
 }
@@ -162,7 +178,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
    */
   const [timelineOpen, setTimelineOpen] = useUIState('', 'animatic.timeline', false, v => typeof v === 'boolean');
   const [editorMode, setEditorMode] = useUIState<EditorMode>('', 'editor.mode', 'view', v => EDITOR_MODES.some(m => m.id === v));
-  const editing = workspace === 'animatic' && timelineOpen && editorMode === 'edit';
+  // The language the video plays in: its own, or a dub (src/storyboard/dub.ts), the same on every player of the board.
+  const [dubId, setDubId] = useUIState<string>(doc.id, 'dub', '', v => typeof v === 'string');
+  const dub = doc.dubs?.find(d => d.id === dubId) ?? null;
+  // A dub plays as spoken: its cut is the board's, edited in the board's own language.
+  const editing = workspace === 'animatic' && timelineOpen && editorMode === 'edit' && !dub;
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
   const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', '2d', v => LOOK_VIEWS.some(view => view.id === v));
@@ -266,6 +286,25 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // An edit note being marked: its in point, then its out point once there is one.
   const [selectedNote, setSelectedNote] = useState<string | null>(null);
   const voice = useVoiceStatus(doc.id);
+  const dubAudio = dub ? voice.status?.dubs?.[dub.id] ?? null : null;
+  const dubbed = useMemo(() => dub ? dubbedBoard(doc, dub, dubAudio) : null, [doc, dub, dubAudio]);
+  /** The board as it plays: itself, or retimed for its dub's voice. The playhead's time is on its timing. */
+  const play = dubbed?.doc ?? doc;
+  /** Another language chosen: the playhead stays at the same moment of the video. */
+  const chooseDub = (id: string) => {
+    const next = doc.dubs?.find(d => d.id === id), to = next ? dubbedBoard(doc, next, voice.status?.dubs?.[next.id] ?? null) : null;
+    T.current = clamp(sameMoment(T.current, dubbed, to), 0, (to?.doc ?? doc).duration - 0.001);
+    setDubId(next ? next.id : '');
+    audio.current?.jump();
+  };
+  /** A moment of the board's own timing, on the timing it plays now. */
+  const onPlay = (t: number) => dubbed ? sameMoment(t, null, dubbed) : t;
+  /** A patch from what plays the dub: the notes it adds are at moments of the dub, saved at the board's. */
+  const patchFromPlay = useCallback((patch: StoryboardPatch) => {
+    if (!dubbed || !patch.notes?.add) return onPatch(patch);
+    const board = (t: number) => Math.round(sameMoment(t, dubbed, null) * 100) / 100;
+    return onPatch({ ...patch, notes: { ...patch.notes, add: patch.notes.add.map(n => ({ ...n, start: board(n.start), end: board(n.end) })) } });
+  }, [dubbed, onPatch]);
   const sound = useSoundStatus(doc.id);
   const sketch = useSketch(doc.id, doc.review?.revision ?? 0);
   // The sketch is the animated mock or stills in the look, one per beat: the creator picks which to work with.
@@ -291,6 +330,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const draftList = drafts.board === doc.id ? drafts.list : NO_DRAFTS;
   const [chapterPlays, setChapterPlays] = useUIState<Record<string, ChapterPlay>>(doc.id, 'chapter-takes', {}, v => !!v && !Array.isArray(v));
   const drafted = useMemo(() => chapterTakes(doc, draftList, chapterPlays), [doc, draftList, chapterPlays]);
+  // Takes are timed to the board's chapters: under a dub, the board with its takes is retimed as the board is.
+  const playedTakes = useMemo(() => dub && drafted.doc !== doc ? { ...drafted, doc: dubbedBoard(drafted.doc, dub, dubAudio).doc } : dubbed ? { ...drafted, doc: play } : drafted, [drafted, doc, dub, dubAudio, dubbed, play]);
   const playChapter = (chapter: string, play: ChapterPlay) => setChapterPlays(p => ({ ...p, [chapter]: play }));
   // The strip says which scenes play a take, over what their look says of them.
   const animaticStatuses = useMemo(() => !Object.keys(drafted.byScene).length ? lookStatuses : doc.scenes.map((x, i) => {
@@ -305,7 +346,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [hoverObject, setHoverObject] = useState<FrameNode | null>(null);
   // The 2D in the look it is produced in, drawn over the mock: what the Look view plays.
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
-  const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced, { video: true }) : null, [doc, produced]);
+  const lookDoc = useMemo(() => produced ? drawnInLook(play, produced, { video: true }) : null, [play, produced]);
   // One player for the whole cut: voice, music and effects, as the Program lays them out.
   const audio = useRef<ProgramPlayer | null>(null);
   audio.current ??= new ProgramPlayer();
@@ -323,13 +364,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const takes = useMemo(() => doc.scenes.map(s => activeTake(s.shot)), [doc]);
   const names = useMemo(() => doc.scenes.map((_, i) => shotName(doc, i)), [doc]);
   const shotStatuses = useMemo(() => shotSceneStatuses(doc), [doc]);
-  const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, !!voice.status?.job && voice.status.job.kind !== 'preview'), [doc, voice.status]);
+  const voiceStatuses = useMemo(() => voiceSceneStatuses(doc, voice.status?.manifest, narrationJob(voice.status?.job)), [doc, voice.status]);
+  const dubStatuses = useMemo(() => dubbed && dubSceneStatuses(dubbed, voice.status?.job?.kind === 'dub' && voice.status.job.dub === dub?.id), [dubbed, voice.status?.job, dub?.id]);
   const soundStatuses = useMemo(() => soundSceneStatuses(doc, sound.status?.manifest), [doc, sound.status?.manifest]);
   // What the audio holds (waveform, pauses, words, loudness), worked out on the server once the 2D animatic is opened.
   const { analysis, error: analysisError } = useAnalysis(doc.id, `${voice.status?.manifest?.built}|${sound.status?.manifest?.built}|${(doc.edit?.music ?? []).map(m => m.asset).join(',')}`, workspace === 'animatic');
   // The cut as it plays, resolved from the board, its audio and the creator's edits. While a handle or a control is
   // being dragged, its edit is heard and drawn at once (the draft); letting go saves it, and the saved board takes over.
-  const cut = useCut({ doc, voice: voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis, onReplace, onVoice: voice.setManifest });
+  // A dub plays its own audio; the board's analysis (pauses, words) is of the board's voice.
+  const cut = useCut({ doc: play, voice: dubbed ? dubbed.voice : voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis: dubbed ? null : analysis, onReplace, onVoice: dubbed ? NO_VOICE : voice.setManifest });
   const program = cut.program;
   /** The panels over the right of the page (the look, Build, Review, Visual language) give way to the Inspector. */
   const closeOverlays = () => setAnimaticPanel(p => p === 'scene' || p === 'comments' ? p : '');
@@ -357,8 +400,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // The board's own frame shows the sketch, 3D and Compare views; the 2D look plays in the 2D animatic's scene player,
   // on this same clock.
   const frameShown = workspace === 'animatic' && view !== 'look';
-  const live = useRef({ doc, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
-  live.current = { ...live.current, doc, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown };
+  const live = useRef({ doc: play, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
+  live.current = { ...live.current, doc: play, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
@@ -368,7 +411,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const assetGeneration = useAssetImages(doc);
   useEffect(() => { live.current.dirty = true; wake.current(); }, [assetGeneration]);
   const invalidate = useCallback(() => { live.current.dirty = true; wake.current(); }, []);
-  useEffect(invalidate, [doc, lookDoc, takes, guides, view, frameShown, playing, voiceOn, soundOn, invalidate]);
+  useEffect(invalidate, [play, lookDoc, takes, guides, view, frameShown, playing, voiceOn, soundOn, invalidate]);
   useEffect(() => { try { localStorage.setItem(VIEW_KEY, view); } catch { /* a convenience */ } }, [view]);
   useEffect(() => { try { localStorage.setItem(TRACKS_KEY, JSON.stringify(tracksOn)); } catch { /* a convenience */ } }, [tracksOn]);
 
@@ -559,20 +602,21 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const trackMenu = <TrackMenu tracks={AUDIO_TRACKS.map(t => {
     const has = t.id === 'voice' ? !!program.voice.length : t.id === 'music' ? !!program.music.length : !!program.effects.length;
     return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
-  })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }} />;
+  })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }}
+    languages={[{ id: '', label: doc.brief?.language ?? tr('English') }, ...(doc.dubs ?? []).map(d => ({ id: d.id, label: d.language }))]} language={dub?.id ?? ''} onLanguage={chooseDub} />;
 
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   /** A moment watched: the 2D animatic opened on it, its player in view. */
   const seekTo = (t: number) => {
     openWorkspace('animatic');
-    seek(t);
+    seek(onPlay(t));
     if (workspace !== 'animatic' || (workspaceTop.current?.getBoundingClientRect().top ?? 0) < 0) workspaceTop.current?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   };
   const goTo = (i: number) => seekTo(doc.scenes[i].start);
   /** A scene's Blender render watched: the 2D animatic on it, showing 3D. */
   const watch3d = (i: number) => { setView('3d'); goTo(i); };
   /** Make a scene the selected one without leaving the workspace: what a workspace acts on, not what the player shows. */
-  const pick = (i: number) => seek(doc.scenes[i].start);
+  const pick = (i: number) => seek(play.scenes[i].start);
   // The chat is told where the creator is as a message is sent, and goes to a scene or moment a reference in it names
   // (here, or from another page through ?scene=, ?t= and ?note=).
   const where = useRef({ index, seekTo, pick, openWorkspace });
@@ -623,7 +667,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const addAreaNote = async () => {
     if (!marquee || !areaText.trim()) return;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, r2 = (v: number) => Math.round(v * 100) / 100;
-    const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100)), at = T.current;
+    const [x, y, w, h] = marqueeBounds(marquee).map(v => Math.round(v * 100)), at = dubbed ? sameMoment(T.current, dubbed, null) : T.current;
     const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 12);
     const text = `${areaText.trim()}\n[Area: x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}]`;
     await onPatch({ notes: { add: [{ id, start: r2(at), end: r2(Math.min(doc.duration, at + 1)), text, at: Date.now() }] } });
@@ -632,7 +676,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
   const s = doc.scenes[index];
   // Images mode shows the scene's still for the beat at the playhead over the sketch; a scene without one plays its mock.
-  const still = sketchMode === 'images' && (view === 'sketch' || (view === 'look' && !lookDoc)) ? stillAt(doc, s, T.current - s.start) : undefined;
+  const still = sketchMode === 'images' && (view === 'sketch' || (view === 'look' && !lookDoc)) ? stillAt(doc, s, (dubbed ? sameMoment(T.current, dubbed, null) : T.current) - s.start) : undefined;
   const shownView: View = view === 'look' && !lookDoc ? 'sketch' : view, wants3d = shownView === '3d' || shownView === 'compare', inLook = !!produced?.scenes[s.id];
   const take = takes[index], show3d = wants3d && !!take;
   const builtCount = takes.filter(Boolean).length;
@@ -759,19 +803,19 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <div className="animatic-fit" ref={animaticFit}>
         {workspace === 'animatic' && <>
         {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
-        <SceneStrip doc={doc} index={index} onSelect={pick} statuses={animaticStatuses}
+        <SceneStrip doc={play} index={index} onSelect={pick} statuses={animaticStatuses}
           chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
           chapterTools={chapter => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
             onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>}
-          marks={doc.scenes.map(x => hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : undefined)} />
+          marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
-        {view === 'look' && <AnimaticScene doc={doc} index={index} run={look2d} clock={sceneClock} sound={trackMenu} onPatch={onPatch} seekTo={playerSeek}
+        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={trackMenu} onPatch={patchFromPlay} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
-          takes={drafted} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
+          takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: n.start, k: (p?.k ?? 0) + 1 }))} />
+            <SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />
           </SidePanel>
           <SidePanel id="scene-build-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Build scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'scene'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close Build')}>
             <SceneBuildPanel doc={doc} index={index} run={look2d} onRefresh={onRefresh} />
@@ -855,7 +899,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <button className="icon" disabled={index === 0 && second === 0} title={tr('Previous scene (←)')} aria-label={tr('Previous scene')} onClick={() => step(-1)}><SkipBack className="filled" /></button>
               <button className="primary" aria-label={playing ? tr('Pause') : tr('Play')} onClick={togglePlay}><Play playing={playing} /></button>
               <button className="icon" disabled={index === doc.scenes.length - 1} title={tr('Next scene (→)')} aria-label={tr('Next scene')} onClick={() => step(1)}><SkipForward className="filled" /></button>
-              <span className="tc">{timecode(second)} / {timecode(doc.duration)}</span>
+              <span className="tc">{timecode(second)} / {timecode(play.duration)}</span>
               <span className="spacer" />
               {trackMenu}
               <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
@@ -869,8 +913,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </div>
         {workspace === 'animatic' && timelineOpen && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
           <div className="cut-bar">
+            {dub && dubbed ? <>
+              <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
+              <span className="hint">{timecodeTenths(program.duration)} · {timecodeTenths(doc.duration)} {tr('in')} {doc.brief?.language ?? tr('English')}{(() => { const n = dubbed.scenes.filter(x => slowedBy(x)).length; return n ? ` · ${n} ${n === 1 ? tr('scene slows down') : tr('scenes slow down')} ${tr('for the voice')}` : ''; })()}</span>
+            </> : <>
             <ModeSwitch value={editorMode} onChange={setMode} />
             <span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
+            </>}
             <span className="spacer" />
             {editing && <>
               <span className="editor-history" role="group" aria-label={tr('History')}>
@@ -923,11 +972,14 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-voice" role="tabpanel" aria-labelledby="workspace-tab-voice" hidden={workspace !== 'voice'}>
       <ViewToolbar helpLabel={tr('About the Voice-over workspace')}
-        help={tr('Generate narration locally with Kokoro, Qwen3-TTS, or Silero. Preview a voice before recording your sections.') + ' ' + tr('Scene timing, on the right, sets the selected scene\'s speed and pauses sentence by sentence.')}>
+        help={tr('Generate narration locally with Kokoro, Qwen3-TTS, Silero or XTTS-v2. Preview a voice before recording your sections.') + ' ' + tr('Scene timing, on the right, sets the selected scene\'s speed and pauses sentence by sentence.') + ' ' + tr('Language adds the narration in another language, spoken over the same pictures: each sentence starts with its own pictures, and where one runs longer the picture slows down to wait for it. The 2D animatic and Export play the language chosen.')}>
         <PanelToggle panel="voice-timing-panel" open={timingOpen} onToggle={() => setTimingOpen(open => !open)} label={tr('Scene timing')} icon={TIMING_ICON} />
       </ViewToolbar>
-      {workspace === 'voice' && <SceneStrip doc={doc} index={index} onSelect={pick} statuses={voiceStatuses} />}
-      <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} />
+      {workspace === 'voice' && <SceneStrip doc={play} index={index} onSelect={pick} statuses={dubStatuses ?? voiceStatuses} />}
+      <LanguageBar doc={doc} dub={dub} busy={narrationJob(voice.status?.job) || voice.status?.job?.kind === 'dub'} onChoose={chooseDub} onPatch={onPatch} />
+      {dub && dubbed
+        ? <DubPanel doc={doc} dub={dub} dubbed={dubbed} status={voice.status} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} onRemoved={() => chooseDub('')} active={workspace === 'voice'} selectedIndex={index} />
+        : <VoicePanel selectedIndex={index} active={workspace === 'voice'} onBoardRefresh={onRefresh} doc={doc} status={voice.status} statusError={voice.error} onPatch={onPatch} onRefresh={voice.refresh} onSeek={seekTo} />}
       {workspace === 'voice' && <SidePanel id="voice-timing-panel" kicker={`${tr('Voice-over')} · ${s.title}`} title={`${tr('Scene timing')} · ${tr('Scene')} ${pad2(index + 1)}`} open={timingOpen} onClose={() => setTimingOpen(false)} closeLabel={tr('Close scene timing')}>
             <div className="voice-timing" role="group" aria-label={tr('Voice timing')}>
               <p className="hint">{tr('Adjust speed for each sentence, or insert pauses. Speed is relative to the voice\'s own: above 1 is faster, below 1 slower. The new timing is heard after the next voice run. Pauses are measured in seconds.')}</p>
@@ -977,14 +1029,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       </div>
 
       <div id="workspace-panel-final" role="tabpanel" aria-labelledby="workspace-tab-final" hidden={workspace !== 'final'}>
-      {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} voiceBusy={!!voice.status?.job && voice.status.job.kind !== 'preview'}
+      {workspace === 'final' && <FinalReview doc={doc} manifest={voice.status?.manifest ?? null} look2d={look2d} voiceBusy={narrationJob(voice.status?.job)}
         onPatch={onPatch} onRefresh={onRefresh} onVoiceRefresh={voice.refresh} onOpen={(w, i) => { if (i !== undefined) pick(i); openWorkspace(w); }} onWatch={t => { setView(produced ? 'look' : 'sketch'); audio.current!.unlock(); setVoiceOn(true); seekTo(t); setPlaying(true); }} />}
       </div>
 
       <div id="workspace-panel-export" role="tabpanel" aria-labelledby="workspace-tab-export" hidden={workspace !== 'export'}>
       <ViewToolbar helpLabel={tr('About the Export workspace')}
         help={ON_3D ? tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4. Pick 2D or 3D below: each has its own export, progress and history.') : tr('Rendered frame by frame on this computer\'s GPU, then saved as an MP4.')} />
-      <ExportPanel doc={doc} index={index} voice={voice.status} sound={sound.status} />
+      <ExportPanel doc={play} index={index} voice={dubbed ? voice.status && { ...voice.status, manifest: dubbed.voice } : voice.status} sound={sound.status}
+        dub={dub && dubbed ? { id: dub.id, language: dub.language, spoken: dubSpokenWhole(dubbed.doc, dub, dubbed.voice) } : undefined} languages={[{ id: '', label: doc.brief?.language ?? tr('English') }, ...(doc.dubs ?? []).map(d => ({ id: d.id, label: d.language }))]} onLanguage={chooseDub} />
       </div>
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>

@@ -14,6 +14,7 @@ import { wordsOnTimeline } from '../src/editor/program.ts';
 import { subtitleCues, toSrt, type Cue } from '../src/voice/subtitles.ts';
 import { analyseBoard } from './audio-analysis.ts';
 import { currentProgram } from './cut-program.ts';
+import { dubSpokenWhole } from '../src/storyboard/dub.ts';
 import { mixProgram } from './mixdown.ts';
 import { RENDERS_DIR } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
@@ -43,6 +44,8 @@ interface Session {
 }
 
 const sessions = new Map<string, Session>();
+/** ISO 639-2 codes for a dub's subtitle track, by its id's language part. */
+const ISO639_2: Record<string, string> = { ru: 'rus', uk: 'ukr', en: 'eng', de: 'deu', fr: 'fra', es: 'spa', it: 'ita', pt: 'por', pl: 'pol', ja: 'jpn', zh: 'zho', ko: 'kor', tr: 'tur', ar: 'ara', hi: 'hin' };
 
 async function drop(session: Session) {
   sessions.delete(session.id);
@@ -64,13 +67,17 @@ export function ffmpegMissing(): Promise<string | null> {
  */
 async function scriptCues(board: string, cut: Awaited<ReturnType<typeof currentProgram>>, from: number, to: number): Promise<Cue[]> {
   let written = new Map<string, string>();
-  try { written = new Map(boardVoiceScript(cut.doc).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
-  const analysis = await analyseBoard(board).catch(() => null), spoken = new Map(cut.voice?.clips.map(c => [c.id, c.text]));
+  try { written = new Map(boardVoiceScript(cut.play).clips.map(c => [c.id, c.text])); } catch { /* the spoken text will do */ }
+  // The audio analysis (word timings) is of the board's own voice-over: a dub's lines are spread over their clips.
+  const analysis = cut.dub ? null : await analyseBoard(board).catch(() => null), spoken = new Map(cut.voice?.clips.map(c => [c.id, c.text]));
   return subtitleCues(cut.program.clips.map(c => {
     const text = written.get(c.clip) ?? spoken.get(c.clip) ?? '', words = analysis?.clips[c.clip]?.words;
     return { start: c.start, seconds: c.length, text, words: words && text.split(/\s+/).filter(Boolean).length === words.length ? wordsOnTimeline(cut.program, c.clip, words) : null };
   }), from, to);
 }
+
+/** Whether the cut's voice-over is whole: the board's track matches it, or every sentence of its dub is spoken. */
+const voiced = (cut: Awaited<ReturnType<typeof currentProgram>>) => cut.dub ? dubSpokenWhole(cut.play, cut.dub, cut.voice) : voiceTrackMatches(cut.doc, cut.voice, { settings: false });
 
 export async function startVideo(request: VideoRequest): Promise<{ id: string; cues?: Cue[] }> {
   for (const s of sessions.values()) if (Date.now() - s.touched > IDLE_MS) await drop(s);
@@ -80,13 +87,17 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   if (!Number.isInteger(fps) || fps < 12 || fps > 60) throw fail(400, 'Frames per second must be 12 to 60.');
   if (request.audioKbps !== undefined && !(Number.isInteger(request.audioKbps) && request.audioKbps >= 32 && request.audioKbps <= 320)) throw fail(400, 'The sound bitrate must be 32 to 320 kbit/s.');
   const doc = await readStoryboard(request.board);
-  if (!(from >= 0 && to > from && to <= doc.duration + 0.001)) throw fail(400, `The range must lie within the storyboard's ${doc.duration} s.`);
+  if (request.dub !== undefined && (typeof request.dub !== 'string' || !doc.dubs?.some(d => d.id === request.dub))) throw fail(404, `No dub "${request.dub}" on this storyboard.`);
+  // A dub plays longer where its sentences do: its range is on its own timing.
+  const length = request.dub ? (await currentProgram(request.board, doc, request.dub)).play.duration : doc.duration;
+  if (!(from >= 0 && to > from && to <= length + 0.001)) throw fail(400, `The range must lie within the storyboard's ${length} s.`);
   // Sound and subtitles come from the cut as it plays now; it must not change while the frames are made.
   let programKey: string | undefined;
   if (request.volume !== undefined && !(request.volume >= 0 && request.volume <= 2)) throw fail(400, 'The voice-over volume must be 0 to 2.');
   if (request.volume !== undefined || request.subtitles || request.music || request.effects) {
-    const cut = await currentProgram(request.board, doc);
-    if ((request.volume !== undefined || request.subtitles) && !voiceTrackMatches(doc, cut.voice, { settings: false })) throw fail(400, 'Generate the current narration before exporting with voice-over.');
+    const cut = await currentProgram(request.board, doc, request.dub);
+    if ((request.volume !== undefined || request.subtitles) && !voiced(cut))
+      throw fail(400, cut.dub ? `Speak every sentence of the ${cut.dub.language} dub before exporting with its voice-over.` : 'Generate the current narration before exporting with voice-over.');
     if (request.music && !cut.program.music.length) throw fail(400, 'Add background music in the Sound workspace before exporting with it.');
     if (request.effects && !cut.program.effects.some(e => e.start >= from && e.start < to)) throw fail(400, 'Generate or upload sound effects in this export range before exporting with them.');
     programKey = cut.key;
@@ -94,8 +105,8 @@ export async function startVideo(request: VideoRequest): Promise<{ id: string; c
   // A review copy burns the narration into the picture: timed as the voice-over speaks it, when it is current.
   let cues: Cue[] | undefined;
   if (request.review) {
-    const cut = await currentProgram(request.board, doc).catch(() => null);
-    if (cut && cut.program.clips.length && voiceTrackMatches(doc, cut.voice, { settings: false })) cues = await scriptCues(request.board, cut, from, to);
+    const cut = await currentProgram(request.board, doc, request.dub).catch(() => null);
+    if (cut && cut.program.clips.length && voiced(cut)) cues = await scriptCues(request.board, cut, from, to);
   }
   const missing = await ffmpegMissing();
   if (missing) throw fail(503, missing);
@@ -151,7 +162,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
     let srt: string | undefined;
     let inputIndex = 1;
     if (s.programKey) {
-      const cut = await currentProgram(r.board);
+      const cut = await currentProgram(r.board, undefined, r.dub);
       if (cut.key !== s.programKey || JSON.stringify(cut.doc) !== s.boardVersion) throw fail(409, 'The cut changed during export. Start the export again.');
       // One mix of the whole cut, every bus asked for at its level, which ffmpeg only encodes.
       if (r.volume !== undefined || r.music || r.effects) {
@@ -172,7 +183,7 @@ export async function finishVideo(id: string): Promise<VideoFile> {
           inputs.push('-i', path.join(VIDEO_DIR, srt));
           maps.push('-map', `${inputIndex}:s:0`);
           inputIndex++;
-          codecs.push('-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng');
+          codecs.push('-c:s', 'mov_text', '-metadata:s:s:0', `language=${cut.dub ? ISO639_2[cut.dub.id.slice(0, 2)] ?? 'und' : 'eng'}`);
         }
       }
     }
