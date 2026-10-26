@@ -21,6 +21,20 @@
 /* Out of the flow: its pixel size, set to the frame's, must never feed back into the frame's. */
 .sb .review-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sb .review-tag { position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font: 500 var(--text-label) var(--mono); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+/* Parts of the picture: others' comments near the paused moment, the one opened, the one being drawn or written. */
+.sb .review-pins, .sb .review-pin-layer { position: absolute; inset: 0; }
+.sb .review-pins { pointer-events: none; }
+.sb .review-pin-layer { cursor: crosshair; touch-action: none; background: rgba(0, 0, 0, .18); }
+.sb .review-frame.marking { cursor: crosshair; outline: 2px solid var(--cyan); outline-offset: -2px; }
+.sb .review-pin { position: absolute; box-sizing: border-box; border: 2px solid var(--cyan); border-radius: 4px; background: color-mix(in oklab, var(--cyan) 14%, transparent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); pointer-events: auto; cursor: pointer; }
+.sb .review-pin.spot { width: 18px !important; height: 18px !important; margin: -9px 0 0 -9px; border-radius: 50%; }
+.sb .review-pin.focus { border-width: 3px; background: color-mix(in oklab, var(--cyan) 24%, transparent); }
+.sb .review-pin.draft { border-style: dashed; pointer-events: none; }
+.sb .review-pin-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 5px 10px; border-radius: 6px; background: rgba(0, 0, 0, .7); color: #fff; font-size: var(--text-ui); text-align: center; pointer-events: none; }
+.sb .review-pin-btn, .sb .review-scene-comment { display: inline-flex; align-items: center; gap: 6px; }
+.sb .review-pin-btn[aria-pressed="true"] { color: var(--cyan); border-color: var(--cyan); }
+.sb .review-scene-comment { justify-self: start; }
+.sb .review-thread.focus { border-color: var(--cyan); }
 .sb .review-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sb .review-controls .spacer { flex: 1; }
 .sb .review-controls .tc { font: var(--text-ui) var(--mono); color: var(--soft); font-variant-numeric: tabular-nums; }

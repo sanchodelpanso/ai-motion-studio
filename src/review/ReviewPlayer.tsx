@@ -1,16 +1,33 @@
 // The review page's player: the whole video as the 2D draws it (in its look, when it has one), with its voice-over,
-// music and effects as the cut lays them out, and a timeline of its chapters and scenes to scrub. It only plays.
+// music and effects as the cut lays them out, and a timeline of its chapters and scenes to scrub. It plays, and marks a
+// part of its picture to comment on: the box dragged (or the spot clicked), and the moment it was paused at. Paused,
+// it shows the parts others marked near that moment.
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { Maximize, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+import { Crosshair, Maximize, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { resolveProgram } from '../editor/program.ts';
 import { tr } from '../i18n/index.ts';
 import { useAssetImages } from '../storyboard/asset-images.ts';
 import type { ShareView } from '../storyboard/share.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from '../storyboard/sketches/index.ts';
-import { chapterEnd, chapterStart, durationOf, pad2, sceneAt, timecode } from '../storyboard/types.ts';
+import { chapterEnd, chapterStart, durationOf, pad2, sceneAt, timecode, type FrameArea } from '../storyboard/types.ts';
 
-export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene }: {
+/** A part of the picture to comment on: its scene, the seconds into it, and the part of the frame. */
+export interface FrameMark { scene: string; at: number; area: FrameArea }
+/** A comment's mark, with who wrote it and what, shown on the frame. */
+export interface CommentMark extends FrameMark { id: string; title: string }
+
+/** Paused within this many seconds of a comment's moment, its mark shows. */
+const NEAR = 1;
+const SPOT = 0.015;
+const box = (a: FrameArea): CSSProperties => ({ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%` });
+function Mark({ area, className, title, onClick }: { area: FrameArea; className: string; title?: string; onClick?(): void }) {
+  const spot = !area.w && !area.h;
+  return <span className={`review-pin ${className}${spot ? ' spot' : ''}`} style={box(area)} title={title}
+    onClick={onClick && (e => { e.stopPropagation(); onClick(); })} />;
+}
+
+export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene, marking, onMarking, onMark, marks, draft, focus, onFocus }: {
   view: ShareView;
   /** How many comments each scene has, by index: shown on the timeline. */
   counts: number[];
@@ -19,6 +36,15 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
   /** Pauses whenever this becomes true: while a comment is being written. */
   pauseWhen: boolean;
   onScene(index: number): void;
+  /** Marking a part of the picture: a press on the frame marks instead of playing. */
+  marking: boolean;
+  onMarking(on: boolean): void;
+  onMark(mark: FrameMark): void;
+  /** The comments on parts of the picture, the one being written, and the one opened from the script. */
+  marks: CommentMark[];
+  draft: FrameMark | null;
+  focus: string | null;
+  onFocus(id: string): void;
 }) {
   const { doc } = view;
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
@@ -34,6 +60,9 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
   const [index, setIndex] = useState(0);
   const [second, setSecond] = useState(0);
   const [sound, setSound] = useState(true);
+  /** The playhead while paused (marks near it show), and the box being dragged. */
+  const [still, setStill] = useState<number | null>(0);
+  const [drag, setDrag] = useState<{ x0: number; y0: number; area: FrameArea } | null>(null);
   const live = useRef({ shown, playing, dirty: true });
   live.current = { ...live.current, shown, playing };
   const wake = useRef<() => void>(() => undefined);
@@ -48,7 +77,8 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
 
   const seek = useCallback((t: number) => { T.current = Math.min(Math.max(0, t), live.current.shown.duration - 0.001); audio.current!.jump(); invalidate(); }, [invalidate]);
   useEffect(() => { if (seekTo) seek(seekTo.t); }, [seekTo?.k]);
-  useEffect(() => { if (pauseWhen) setPlaying(false); }, [pauseWhen]);
+  useEffect(() => { if (pauseWhen || marking) setPlaying(false); }, [pauseWhen, marking]);
+  useEffect(() => { if (!marking) setDrag(null); }, [marking]);
   useEffect(() => onScene(index), [index]);
 
   // Frames are drawn on demand, and every frame while it plays; the picture follows the sound's clock.
@@ -76,7 +106,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
       const i = sceneAt(d, T.current), s = d.scenes[i];
       drawSketch(canvas.current!.getContext('2d')!, d, i, (T.current - s.start) / durationOf(s), false, undefined, true);
       head.current!.style.left = `${T.current / d.duration * 100}%`;
-      setIndex(i); setSecond(Math.floor(T.current));
+      setIndex(i); setSecond(Math.floor(T.current)); setStill(L.playing ? null : T.current);
       L.dirty = false;
       if (L.playing) wake.current();
     };
@@ -87,9 +117,10 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
 
   const toggle = useCallback(() => {
     audio.current!.unlock();
+    onMarking(false);
     if (!live.current.playing && T.current >= live.current.shown.duration - 0.05) seek(0);
     setPlaying(p => !p);
-  }, [seek]);
+  }, [seek, onMarking]);
   const step = useCallback((by: number) => {
     const d = live.current.shown, i = sceneAt(d, T.current);
     seek(by > 0 ? d.scenes[Math.min(d.scenes.length - 1, i + 1)].start : T.current - d.scenes[i].start > 1.5 ? d.scenes[i].start : d.scenes[Math.max(0, i - 1)].start);
@@ -97,6 +128,7 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
   // Space plays; the arrows go from scene to scene. Not while typing a comment.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && marking) { e.preventDefault(); onMarking(false); return; }
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, button, [contenteditable]'))) return;
       if (e.key === ' ') { e.preventDefault(); toggle(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
@@ -104,15 +136,52 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [toggle, step]);
+  }, [toggle, step, marking, onMarking]);
+
+  // A press marks a spot; a drag marks a box. Either opens a comment on the scene at the paused moment.
+  const at = (e: ReactPointerEvent) => {
+    const r = canvas.current!.getBoundingClientRect(), u = (n: number) => Math.min(1, Math.max(0, n));
+    return { x: u((e.clientX - r.left) / r.width), y: u((e.clientY - r.top) / r.height) };
+  };
+  const markDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const p = at(e);
+    setDrag({ x0: p.x, y0: p.y, area: { x: p.x, y: p.y, w: 0, h: 0 } });
+  };
+  const markMove = (e: ReactPointerEvent) => {
+    if (!drag) return;
+    const p = at(e);
+    setDrag({ ...drag, area: { x: Math.min(drag.x0, p.x), y: Math.min(drag.y0, p.y), w: Math.abs(p.x - drag.x0), h: Math.abs(p.y - drag.y0) } });
+  };
+  const markUp = () => {
+    if (!drag) return;
+    const r = (n: number) => Math.round(n * 1000) / 1000, a = drag.area;
+    const area = a.w < SPOT && a.h < SPOT ? { x: r(drag.x0), y: r(drag.y0), w: 0, h: 0 } : { x: r(a.x), y: r(a.y), w: r(a.w), h: r(a.h) };
+    const d = live.current.shown, sc = d.scenes[sceneAt(d, T.current)];
+    setDrag(null);
+    onMarking(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+    onMark({ scene: sc.id, at: Math.max(0, T.current - sc.start), area });
+  };
 
   const scrub = (e: ReactPointerEvent) => { const r = track.current!.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * shown.duration); };
   const s = shown.scenes[index], heard = !!(program.voice.length || program.music.length || program.effects.length);
+  const near = (m: FrameMark) => m.scene === s.id && still !== null && Math.abs(s.start + m.at - still) <= NEAR;
+  const shownMarks = marks.filter(m => m.id === focus || (!draft && near(m)));
 
   return <section className="review-player" aria-label={tr('Video')}>
-    <div ref={frame} className="review-frame" onClick={toggle}>
+    <div ref={frame} className={`review-frame${marking ? ' marking' : ''}`} onClick={() => { if (!marking) toggle(); }}>
       <canvas ref={canvas} aria-label={tr('The video, scene {n}: {title}', { n: pad2(index + 1), title: s.title })} />
       <span className="review-tag">{tr('SC')} {pad2(index + 1)} · {s.short || s.title}</span>
+      {!playing && <div className="review-pins">
+        {shownMarks.map(m => <Mark key={m.id} area={m.area} className={m.id === focus ? 'focus' : ''} title={m.title} onClick={() => onFocus(m.id)} />)}
+        {draft?.scene === s.id && <Mark area={draft.area} className="draft" />}
+      </div>}
+      {marking && <div className="review-pin-layer" onPointerDown={markDown} onPointerMove={markMove} onPointerUp={markUp} onPointerCancel={() => setDrag(null)}>
+        {drag && <Mark area={drag.area} className="draft" />}
+        {!drag && <span className="review-pin-hint">{tr('Drag over a part of the picture, or click a spot · Esc cancels')}</span>}
+      </div>}
     </div>
     <div className="review-controls">
       <button type="button" className="icon" aria-label={tr('Previous scene')} title={tr('Previous scene (←)')} onClick={() => step(-1)}><SkipBack className="filled" /></button>
@@ -120,6 +189,9 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene 
       <button type="button" className="icon" aria-label={tr('Next scene')} title={tr('Next scene (→)')} onClick={() => step(1)}><SkipForward className="filled" /></button>
       <span className="tc">{timecode(second)} / {timecode(shown.duration)}</span>
       <span className="spacer" />
+      <button type="button" className="quiet review-pin-btn" aria-pressed={marking} title={tr('Mark a part of the picture and comment on it')} onClick={() => { audio.current!.unlock(); onMarking(!marking); }}>
+        <Crosshair className="glyph" />{tr('Comment on the picture')}
+      </button>
       {lookDoc && <span className="review-views" role="radiogroup" aria-label={tr('Frame shows')}>
         <button type="button" role="radio" aria-checked={!inLook} onClick={() => setInLook(false)} title={tr('The plain sketch every look is drawn from')}>{tr('Sketch')}</button>
         <button type="button" role="radio" aria-checked={inLook} onClick={() => setInLook(true)} title={tr('The video in its look')}>2D</button>

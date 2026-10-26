@@ -7,12 +7,16 @@
 //   POST /api/share/invites {board, label?}   owner: a new invite · /api/share/revoke {id} · /api/share/base {base}
 //   GET  /api/share/me[?board=]          who the review page is for (a guest's board, or the board the owner previews)
 //   GET  /api/share/view[?board=]        ShareView: the storyboard with its comments, its voice-over and sound
-//   POST /api/share/comment              ShareComment: a comment on a scene's narration or visuals, with its writer's name
-//   POST /api/share/reply                ShareReply: a reply to a comment
+//   GET  /api/share/comments?have=<hash>[&board=]   ShareComments: the comments alone (none when `have` is still their
+//                                        hash), and the stamp of the rest
+//   POST /api/share/comment              ShareComment: a comment on a scene, a part of its picture, its narration or
+//                                        visuals, with its writer's name; answered with ShareWritten (only what it made)
+//   POST /api/share/reply                ShareReply: a reply to a comment; answered with ShareWritten
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import type { Plugin } from 'vite';
-import { GUEST_SECTIONS, MAX_GUEST_NAME, MAX_INVITE_LABEL, commentsOf, type InviteView, type ShareComment, type ShareReply, type ShareView } from '../src/storyboard/share.ts';
-import { BOARD_NAME, MAX_NOTE_CHARS, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { GUEST_SECTIONS, MAX_GUEST_NAME, MAX_INVITE_LABEL, commentsOf, type InviteView, type ShareComment, type ShareComments, type ShareReply, type ShareView, type ShareWritten } from '../src/storyboard/share.ts';
+import { BOARD_NAME, MAX_NOTE_CHARS, frameAreaWords, isFrameArea, type Finding, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { changeFindings } from './plan-review.ts';
 import { accessOf, type Access } from './share-gate.ts';
 import { changeShares, ensureShares, newToken } from './share-store.ts';
@@ -30,12 +34,31 @@ function boardOf(access: Access, named: unknown): string {
   return named;
 }
 
+/** Everything a review page shows but the comments: a new one means the page fetches the storyboard again. */
+// Keys sorted: a storyboard read back and one just saved hold the same things in different orders.
+const sorted = (_: string, v: unknown) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => x < y ? -1 : 1)) : v;
+const hash = (value: unknown) => createHash('sha1').update(JSON.stringify(value, sorted)).digest('base64url').slice(0, 16);
+const stampOf = (doc: StoryboardDoc) => hash({ ...doc, review: undefined });
+const hashOf = (comments: Finding[]) => hash(comments);
+
 /** What a review page shows: the storyboard with only its comments among the review's findings, and its audio. */
 export async function shareView(board: string, doc?: StoryboardDoc): Promise<ShareView> {
   const d = doc ?? await readStoryboard(board);
   const shown: StoryboardDoc = d.review ? { ...d, review: { ...d.review, findings: commentsOf(d) } } : d;
   const [voice, sound] = await Promise.all([readVoiceManifest(boardVoiceDir(board)).catch(() => null), readSoundManifest(board).catch(() => null)]);
-  return { doc: shown, voice, sound };
+  return { doc: shown, voice, sound, stamp: stampOf(d), hash: hashOf(commentsOf(d)) };
+}
+/** The comments alone, when someone has written: none when the page has them already (`have` is their hash). */
+function shareComments(doc: StoryboardDoc, have: string | null): ShareComments {
+  const comments = commentsOf(doc), now = hashOf(comments);
+  return { ...(now !== have && { comments }), hash: now, stamp: stampOf(doc) };
+}
+/**
+ * What a write sends back: what it made, and the comments' hash before it as well as after, so a page that had the
+ * comments just before takes the new hash, and one that missed someone else's meanwhile fetches them on its next look.
+ */
+function written(doc: StoryboardDoc, made: Pick<ShareWritten, 'comment' | 'reply'>, before: Finding[]): ShareWritten {
+  return { ...made, before: hashOf(before), hash: hashOf(commentsOf(doc)), stamp: stampOf(doc) };
 }
 
 /** The name a comment is written under: who the guest said they are. */
@@ -108,20 +131,29 @@ export function shareApi(): Plugin {
             return reply(res, 200, { role: access.role, board, title: doc.title, ...(access.role === 'guest' && access.invite.label && { label: access.invite.label }) });
           }
           if (url === '/api/share/view' && !post) return reply(res, 200, await shareView(boardOf(access, params.get('board'))));
+          if (url === '/api/share/comments' && !post) return reply(res, 200, shareComments(await readStoryboard(boardOf(access, params.get('board'))), params.get('have')));
 
           const guest = () => ({ by: nameOf(body.name), ...(access.role === 'guest' && { invite: access.invite.id }) });
           if (url === '/api/share/comment' && post) {
             const c = body as Partial<ShareComment>, board = boardOf(access, c.board), doc = await readStoryboard(board);
             const scene = doc.scenes.find(s => s.id === c.scene);
             if (!scene) throw fail(404, 'That scene is no longer in the storyboard. Reload the page.');
-            if (!GUEST_SECTIONS.includes(c.section as never)) throw fail(400, 'Comment on the narration or on what viewers see.');
-            const length = c.section === 'narration' ? scene.narration.length : scene.visuals.length;
+            if (!GUEST_SECTIONS.includes(c.section as never)) throw fail(400, 'Comment on the scene, its picture, the narration or what viewers see.');
+            const length = c.section === 'narration' ? scene.narration.length : c.section === 'visuals' ? scene.visuals.length : 0;
             if (c.item !== undefined && !(Number.isInteger(c.item) && c.item >= 0 && c.item < length)) throw fail(400, 'That part of the scene is gone. Reload the page.');
+            // A part of the picture belongs to the scene as a whole, at the moment it was marked.
+            const area = c.area === undefined ? undefined : isFrameArea(c.area) && c.section === 'scene' ? c.area : null;
+            if (area === null) throw fail(400, 'Mark a part of the picture inside the frame.');
+            const at = typeof c.at === 'number' && Number.isFinite(c.at) ? Math.round(Math.min(Math.max(0, c.at), scene.end - scene.start) * 10) / 10 : undefined;
             const words = typeof c.text === 'string' ? c.text.trim() : '';
             if (!words || words.length > MAX_NOTE_CHARS) throw fail(400, `Write the comment in at most ${MAX_NOTE_CHARS} characters.`);
-            const quote = text(c.quote, MAX_NOTE_CHARS);
-            const saved = await changeFindings(board, { add: { kind: 'note', text: words, scenes: [scene.id], anchor: { section: c.section!, ...(c.item !== undefined && { item: c.item }), ...(quote && { quote }) } }, guest: guest() });
-            return reply(res, 200, await shareView(board, saved));
+            // The picture is quoted in words, so the creator's plan and its chat read where it points without the frame.
+            const quote = area ? `The picture at ${(at ?? 0).toFixed(1)} s into the scene, ${frameAreaWords(area)}` : text(c.quote, MAX_NOTE_CHARS);
+            const anchor = { section: c.section!, ...(c.item !== undefined && { item: c.item }), ...(quote && { quote }), ...(at !== undefined && { at }), ...(area && { area }) };
+            const saved = await changeFindings(board, { add: { kind: 'note', text: words, scenes: [scene.id], anchor }, guest: guest() });
+            // Findings are written one at a time and a new one goes last: the comments before it are all but the last.
+            const comments = commentsOf(saved);
+            return reply(res, 200, written(saved, { comment: comments.at(-1)! }, comments.slice(0, -1)));
           }
           if (url === '/api/share/reply' && post) {
             const r = body as Partial<ShareReply>, board = boardOf(access, r.board), doc = await readStoryboard(board);
@@ -130,7 +162,10 @@ export function shareApi(): Plugin {
             const words = typeof r.text === 'string' ? r.text.trim() : '';
             if (!words || words.length > MAX_NOTE_CHARS) throw fail(400, `Write the reply in at most ${MAX_NOTE_CHARS} characters.`);
             const saved = await changeFindings(board, { reply: { id: r.id!, text: words }, guest: guest() });
-            return reply(res, 200, await shareView(board, saved));
+            const comments = commentsOf(saved), answered = comments.find(f => f.id === r.id)!, replies = answered.replies!;
+            const { replies: _, ...bare } = answered;
+            const before = comments.map(f => f === answered ? replies.length > 1 ? { ...f, replies: replies.slice(0, -1) } : bare : f);
+            return reply(res, 200, written(saved, { reply: { id: answered.id, reply: replies.at(-1)! } }, before));
           }
           reply(res, 404, { error: 'Not found' });
         } catch (e) {

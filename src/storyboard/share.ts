@@ -3,15 +3,15 @@
 // (tools/vite-share.ts). Who may reach what is decided by the server's gate (tools/share-gate.ts), not by the pages.
 import type { SoundManifest } from '../sound/api.ts';
 import type { VoiceManifest } from '../voice/api.ts';
-import type { Finding, StoryboardDoc } from './types.ts';
+import type { Finding, FindingReply, FrameArea, StoryboardDoc } from './types.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 
 export const MAX_GUEST_NAME = 60;
 export const MAX_INVITE_LABEL = 60;
 /** Where a guest's name is kept on their device: there are no accounts yet. */
 export const GUEST_NAME_KEY = 'cs-motion.guest.name';
-/** What guests comment on: what the viewer hears and what they see. */
-export const GUEST_SECTIONS = ['narration', 'visuals'] as const;
+/** What guests comment on: the scene as a whole (or a part of its picture), what the viewer hears and what they see. */
+export const GUEST_SECTIONS = ['scene', 'narration', 'visuals'] as const;
 export type GuestSection = typeof GUEST_SECTIONS[number];
 
 export interface InviteView {
@@ -28,9 +28,18 @@ export interface InviteView {
 }
 export interface ShareStatus { invites: InviteView[]; base?: string; ownerKey: string }
 export interface ShareMe { role: 'owner' | 'guest'; board: string; title: string; label?: string }
-/** What the review page plays and shows: the storyboard (with only its comments among its findings) and its audio. */
-export interface ShareView { doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundManifest | null }
-export interface ShareComment { board?: string; name: string; scene: string; section: GuestSection; item?: number; quote?: string; text: string }
+/**
+ * What the review page plays and shows: the storyboard (with only its comments among its findings) and its audio.
+ * `stamp` changes only when something besides the comments does, and `hash` when the comments do: a page keeps up with
+ * the comments alone (ShareComments, sent only when its hash is not the page's) and fetches the whole storyboard again
+ * only when its stamp is new.
+ */
+export interface ShareView { doc: StoryboardDoc; voice: VoiceManifest | null; sound: SoundManifest | null; stamp: string; hash: string }
+export interface ShareComments { comments?: Finding[]; hash: string; stamp: string }
+/** What a comment or reply sends back: only what it made, and the comments' hash before and after it. */
+export interface ShareWritten { comment?: Finding; reply?: { id: string; reply: FindingReply }; before: string; hash: string; stamp: string }
+/** `at` and `area` make a comment on the scene one on its picture: the seconds into the scene and the part marked. */
+export interface ShareComment { board?: string; name: string; scene: string; section: GuestSection; item?: number; quote?: string; at?: number; area?: FrameArea; text: string }
 export interface ShareReply { board?: string; name: string; id: string; text: string }
 
 const trimSlash = (base: string) => base.replace(/\/+$/, '');
@@ -61,6 +70,8 @@ export const shareApi = {
   /** The review page's: who it is for, what it shows, and comments and replies (`board` only when the owner previews). */
   me: (board?: string) => apiFetch(`/api/share/me${q(board)}`).then(r => json<ShareMe>(r)),
   view: (board?: string) => apiFetch(`/api/share/view${q(board)}`).then(r => json<ShareView>(r)),
-  comment: (comment: ShareComment) => apiFetch('/api/share/comment', send(comment)).then(r => json<ShareView>(r)),
-  reply: (reply: ShareReply) => apiFetch('/api/share/reply', send(reply)).then(r => json<ShareView>(r)),
+  /** The comments, unless `have` (the hash the page has) is still theirs. */
+  comments: (board: string | undefined, have: string) => apiFetch(`/api/share/comments?${new URLSearchParams({ ...(board && { board }), have })}`).then(r => json<ShareComments>(r)),
+  comment: (comment: ShareComment) => apiFetch('/api/share/comment', send(comment)).then(r => json<ShareWritten>(r)),
+  reply: (reply: ShareReply) => apiFetch('/api/share/reply', send(reply)).then(r => json<ShareWritten>(r)),
 };

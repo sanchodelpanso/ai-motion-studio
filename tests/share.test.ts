@@ -1,6 +1,6 @@
 // Sharing a storyboard: what reaches the studio from elsewhere (through a tunnel, which marks what it forwards) gets in
-// only with an invite or the owner's key; an invite opens one storyboard to watch and to comment on its narration and
-// visuals, and nothing that runs, renders, exports or changes it. The gate and the share API run here as servers and
+// only with an invite or the owner's key; an invite opens one storyboard to watch and to comment on its scenes, parts
+// of their picture, their narration and visuals, and nothing that runs, renders, exports or changes it. The gate and the share API run here as servers and
 // are asked the way a tunnel would ask them.
 import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import type { Plugin } from 'vite';
-import type { InviteView, ShareStatus, ShareView } from '../src/storyboard/share.ts';
+import type { InviteView, ShareComments, ShareStatus, ShareView, ShareWritten } from '../src/storyboard/share.ts';
 import type { StoryboardDoc, StoryScene } from '../src/storyboard/types.ts';
 
 type Middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => void;
@@ -111,22 +111,42 @@ test('through the tunnel: strangers are turned away, an invite opens one storybo
   // The share API: who the page is for, what it shows (comments only among the findings), and comments with names.
   const me = await (await ask(apiUrl, '/api/share/me?board=other', { headers: guest })).json() as { role: string; board: string; title: string; label: string };
   assert.deepEqual(me, { role: 'guest', board: 'ai', title: 'Board ai', label: 'For Anna' }, 'a guest\'s board is the invite\'s, whatever the page asks');
-  let view = await (await ask(apiUrl, '/api/share/view', { headers: guest })).json() as ShareView;
+  const view = await (await ask(apiUrl, '/api/share/view', { headers: guest })).json() as ShareView;
   assert.deepEqual(view.doc.review?.findings.map(f => f.id), ['note01'], 'the plan\'s private findings are not shown');
   assert.equal(view.voice, null);
   assert.equal((await ask(apiUrl, '/api/share/invites?board=ai', { headers: guest })).status, 403, 'a guest cannot list or make invites');
   assert.equal((await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: ' ', scene: 'intro', section: 'narration', text: 'x' } })).status, 400);
   assert.equal((await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: 'Anna', scene: 'intro', section: 'keep', text: 'x' } })).status, 400);
   assert.equal((await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: 'Anna', scene: 'intro', section: 'visuals', item: 9, text: 'x' } })).status, 400);
-  view = await (await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: '  Anna  K ', scene: 'intro', section: 'visuals', item: 0, quote: 'A logo', text: 'Use the current logo.' } })).json() as ShareView;
-  const mine = view.doc.review!.findings.at(-1)!;
+  assert.equal((await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: 'Anna', scene: 'intro', section: 'scene', area: { x: 0.9, y: 0, w: 0.5, h: 0.1 }, text: 'x' } })).status, 400, 'a part of the picture is inside the frame');
+  assert.equal((await ask(apiUrl, '/api/share/comment', { method: 'POST', headers: guest, body: { name: 'Anna', scene: 'intro', section: 'narration', item: 0, area: { x: 0, y: 0, w: 0.1, h: 0.1 }, text: 'x' } })).status, 400, 'a part of the picture belongs to the scene');
+  // A write is answered with only what it made (the storyboard is large), the comments' hash before and after it, and
+  // a stamp that moves only with the rest; the comments come only to a page whose hash is not theirs.
+  const post = async (url: string, body: object) => await (await ask(apiUrl, url, { method: 'POST', headers: guest, body })).json() as ShareWritten;
+  let w = await post('/api/share/comment', { name: '  Anna  K ', scene: 'intro', section: 'visuals', item: 0, quote: 'A logo', text: 'Use the current logo.' });
+  assert.deepEqual([w.stamp, w.before], [view.stamp, view.hash]);
+  const mine = w.comment!;
   assert.deepEqual([mine.by, mine.invite, mine.kind, mine.scenes, mine.anchor], ['Anna K', made.id, 'note', ['intro'], { section: 'visuals', item: 0, quote: 'A logo' }]);
-  view = await (await ask(apiUrl, '/api/share/reply', { method: 'POST', headers: guest, body: { name: 'Anna', id: 'note01', text: 'Agreed.' } })).json() as ShareView;
-  assert.deepEqual(view.doc.review!.findings[0].replies?.map(r => [r.by, r.text, r.invite]), [['Anna', 'Agreed.', made.id]]);
+  let hash = w.hash;
+  w = await post('/api/share/comment', { name: 'Anna', scene: 'outro', section: 'scene', quote: 'Board ai 2', text: 'Too long.' });
+  assert.equal(w.before, hash);
+  assert.deepEqual(w.comment!.anchor, { section: 'scene', quote: 'Board ai 2' });
+  hash = w.hash;
+  w = await post('/api/share/comment', { name: 'Anna', scene: 'intro', section: 'scene', at: 1.234, area: { x: 0.2, y: 0.1, w: 0.25, h: 0.2 }, text: 'This label overlaps.' });
+  assert.deepEqual(w.comment!.anchor, { section: 'scene', at: 1.2, area: { x: 0.2, y: 0.1, w: 0.25, h: 0.2 }, quote: 'The picture at 1.2 s into the scene, the marked area 20–45% from the left, 10–30% from the top' },
+    'the part of the picture is quoted in words, for the plan and its chat');
+  const look = async (have: string) => await (await ask(apiUrl, `/api/share/comments?have=${have}`, { headers: guest })).json() as ShareComments;
+  assert.equal((await look(w.hash)).comments, undefined, 'a page that has the comments gets none');
+  assert.deepEqual((await look(hash)).comments!.map(f => f.id), ['note01', mine.id, (await look('')).comments![2].id, w.comment!.id]);
+  hash = w.hash;
+  w = await post('/api/share/reply', { name: 'Anna', id: 'note01', text: 'Agreed.' });
+  assert.deepEqual([w.reply!.id, w.reply!.reply.by, w.reply!.reply.text, w.reply!.reply.invite, w.before], ['note01', 'Anna', 'Agreed.', made.id, hash]);
+  w = await post('/api/share/reply', { name: 'Anna', id: 'note01', text: 'Again.' });
+  assert.equal((await look(w.hash)).comments, undefined);
   assert.equal((await ask(apiUrl, '/api/share/reply', { method: 'POST', headers: guest, body: { name: 'Anna', id: 'fact01', text: 'Seen it.' } })).status, 404, 'a private finding cannot be answered');
   // The owner sees who opened it and how much they wrote; the comments are in the plan, with the name.
   const status = await (await ask(apiUrl, '/api/share/invites?board=ai')).json() as ShareStatus;
-  assert.deepEqual(status.invites.map(i => [i.label, i.opened, i.comments]), [['For Anna', 1, 2]]);
+  assert.deepEqual(status.invites.map(i => [i.label, i.opened, i.comments]), [['For Anna', 1, 5]]);
   assert.equal(status.base, 'https://name.trycloudflare.com');
   assert.equal((await store.readStoryboard('ai')).review!.findings.find(f => f.id === mine.id)?.by, 'Anna K');
 

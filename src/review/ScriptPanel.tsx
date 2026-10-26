@@ -1,30 +1,35 @@
-// What a reviewer reads and comments on: the scene at the playhead, its narration sentence by sentence and what
-// viewers see, item by item, each with its comments; and the threads, this scene's or the whole video's, with who
+// What a reviewer reads and comments on: the scene at the playhead as a whole, its narration sentence by sentence and
+// what viewers see, item by item, each with its comments (a part of the picture is marked on the player); and the threads, this scene's or the whole video's, with who
 // wrote each comment and reply. Comments are the plan's own (findings anchored to a part of a scene), so the creator
 // reads and applies them in the Plan tab.
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, MessageSquare, MessageSquarePlus } from 'lucide-react';
 import { lang, tr } from '../i18n/index.ts';
 import { authorOf, type GuestSection } from '../storyboard/share.ts';
-import { COMMENT_SECTION_LABELS, isPause, pad2, timecode, visualLine, type Finding, type StoryboardDoc } from '../storyboard/types.ts';
+import { COMMENT_SECTION_LABELS, isPause, pad2, timecode, visualLine, type Finding, type FrameArea, type StoryboardDoc } from '../storyboard/types.ts';
 
-export interface Target { scene: string; section: GuestSection; item: number; quote: string }
+/** What a comment being written is on: a sentence or a visual (`item`), the scene, or a part of its picture. */
+export interface Target { scene: string; section: GuestSection; item?: number; quote: string; at?: number; area?: FrameArea }
 
 const when = (at: number) => new Date(at).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
 const CommentIcon = () => <MessageSquare />;
 
-function Thread({ doc, finding: f, showScene, busy, onReply, onOpen }: { doc: StoryboardDoc; finding: Finding; showScene: boolean; busy: boolean; onReply(text: string): Promise<boolean>; onOpen(): void }) {
+function Thread({ doc, finding: f, showScene, focused, busy, onReply, onOpen }: { doc: StoryboardDoc; finding: Finding; showScene: boolean; focused: boolean; busy: boolean; onReply(text: string): Promise<boolean>; onOpen(): void }) {
   const [reply, setReply] = useState('');
-  const i = doc.scenes.findIndex(s => s.id === f.scenes?.[0]);
-  return <article className={`review-thread${f.resolved ? ' resolved' : ''}`}>
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => { if (focused) ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [focused]);
+  const i = doc.scenes.findIndex(s => s.id === f.scenes?.[0]), a = f.anchor!;
+  // A part of the picture shows on the frame, so its quote (the same in words, for the creator) is left out here.
+  const where = a.area ? `${tr('Picture')} · ${timecode((doc.scenes[i]?.start ?? 0) + (a.at ?? 0))}` : `${tr(COMMENT_SECTION_LABELS[a.section])}${a.item !== undefined ? ` ${pad2(a.item + 1)}` : ''}`;
+  return <article ref={ref} className={`review-thread${f.resolved ? ' resolved' : ''}${focused ? ' focus' : ''}`}>
     <header>
       <b>{authorOf(f)}</b>
       <button type="button" className="link" onClick={onOpen} title={tr('Go to it in the video')}>
-        {showScene && i >= 0 ? `${tr('SC')} ${pad2(i + 1)} · ` : ''}{tr(COMMENT_SECTION_LABELS[f.anchor!.section])}{f.anchor?.item !== undefined ? ` ${pad2(f.anchor.item + 1)}` : ''}
+        {showScene && i >= 0 ? `${tr('SC')} ${pad2(i + 1)} · ` : ''}{where}
       </button>
       <time>{when(f.at)}</time>
     </header>
-    {f.anchor?.quote && <blockquote>{f.anchor.quote}</blockquote>}
+    {a.quote && !a.area && <blockquote>{a.quote}</blockquote>}
     <p>{f.text}</p>
     {f.replies?.map(r => <p key={r.id} className="review-reply"><b>{authorOf(r)}</b> {r.text}</p>)}
     {f.resolved
@@ -36,27 +41,32 @@ function Thread({ doc, finding: f, showScene, busy, onReply, onOpen }: { doc: St
   </article>;
 }
 
-export default function ScriptPanel({ doc, index, comments, busy, error, onStep, onSeek, onComment, onReply, onComposing }: {
+export default function ScriptPanel({ doc, index, comments, busy, error, target, focus, onTarget, onOpen, onStep, onSeek, onComment, onReply }: {
   doc: StoryboardDoc; index: number; comments: Finding[]; busy: boolean; error: string;
+  /** The comment being written (the video waits while there is one), and the comment opened on the frame. */
+  target: Target | null;
+  focus: string | null;
+  onTarget(target: Target | null): void;
+  /** Goes to a comment in the video: its scene, or the moment and part of the picture it marks. */
+  onOpen(comment: Finding): void;
   onStep(by: number): void;
   onSeek(t: number): void;
   /** Saves the comment; false when it was not saved (the composer stays open with its words). */
   onComment(target: Target, text: string): Promise<boolean>;
   onReply(id: string, text: string): Promise<boolean>;
-  /** A comment is being written: the video waits. */
-  onComposing(on: boolean): void;
 }) {
   const scene = doc.scenes[index];
-  const [target, setTargetState] = useState<Target | null>(null);
   const [text, setText] = useState('');
   const [all, setAll] = useState(false);
-  const setTarget = (t: Target | null) => { setTargetState(t); onComposing(!!t); if (!t) setText(''); };
+  const setTarget = (t: Target | null) => { onTarget(t); if (!t) setText(''); };
   const here = comments.filter(f => f.scenes?.includes(scene.id));
   const on = (section: GuestSection, item: number) => here.filter(f => f.anchor?.section === section && f.anchor.item === item).length;
   const shown = (all ? comments : here).slice().sort((a, b) => b.at - a.at);
   const comment = (section: GuestSection, item: number, quote: string) => setTarget({ scene: scene.id, section, item, quote });
   const Count = ({ n }: { n: number }) => n ? <span className="review-item-count" aria-label={tr('{n} comments', { n })}>{n}</span> : null;
   const composing = target && doc.scenes.find(s => s.id === target.scene);
+  const about = !target ? '' : target.area ? `${tr('Comment on the picture at')} ${timecode((composing?.start ?? 0) + (target.at ?? 0))}`
+    : target.item === undefined ? tr('Comment on the whole scene') : `${tr('Comment on')} ${tr(COMMENT_SECTION_LABELS[target.section]).toLowerCase()} ${pad2(target.item + 1)}`;
 
   return <aside className="review-script" aria-label={tr('Script and comments')}>
     <div className="review-scene-head">
@@ -64,6 +74,9 @@ export default function ScriptPanel({ doc, index, comments, busy, error, onStep,
       <div><p className="review-kicker">{tr('Scene')} {pad2(index + 1)} · {timecode(scene.start)}–{timecode(scene.end)}</p><h2>{scene.title}</h2></div>
       <button type="button" className="quiet" disabled={index === doc.scenes.length - 1} aria-label={tr('Next scene')} onClick={() => onStep(1)}><ChevronRight className="glyph" /></button>
     </div>
+    <button type="button" className="quiet review-scene-comment" onClick={() => setTarget({ scene: scene.id, section: 'scene', quote: scene.title })}>
+      <MessageSquarePlus className="glyph" />{tr('Comment on the whole scene')}
+    </button>
 
     <section className="review-part" aria-labelledby="review-narration-h">
       <h3 id="review-narration-h">{tr('Narration')}<span>{tr('what the viewer hears')}</span></h3>
@@ -88,8 +101,8 @@ export default function ScriptPanel({ doc, index, comments, busy, error, onStep,
     </section>}
 
     {target && composing && <form className="review-compose" onSubmit={async e => { e.preventDefault(); if (text.trim() && await onComment(target, text.trim())) setTarget(null); }}>
-      <p><b>{tr('Comment on')} {tr(COMMENT_SECTION_LABELS[target.section]).toLowerCase()} {pad2(target.item + 1)}</b>{target.scene !== scene.id && ` · ${composing.title}`}</p>
-      <blockquote>{target.quote}</blockquote>
+      <p><b>{about}</b>{target.scene !== scene.id && ` · ${composing.title}`}</p>
+      {target.area ? <p className="hint">{tr('The part you marked is shown on the picture.')}</p> : <blockquote>{target.quote}</blockquote>}
       <textarea autoFocus rows={3} maxLength={2000} value={text} disabled={busy} onChange={e => setText(e.target.value)} placeholder={tr('What should the creator know?')}
         onKeyDown={e => { if (e.key === 'Escape') setTarget(null); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) e.currentTarget.form?.requestSubmit(); }} />
       <div className="review-compose-actions">
@@ -107,9 +120,8 @@ export default function ScriptPanel({ doc, index, comments, busy, error, onStep,
         </span>
       </h3>
       {shown.length
-        ? <div className="review-threads">{shown.map(f => <Thread key={f.id} doc={doc} finding={f} showScene={all} busy={busy} onReply={t => onReply(f.id, t)}
-          onOpen={() => { const s = doc.scenes.find(x => x.id === f.scenes?.[0]); if (s) onSeek(s.start); }} />)}</div>
-        : <p className="hint">{all ? tr('No comments yet. Use the comment button beside a sentence or a visual.') : tr('No comments on this scene yet.')}</p>}
+        ? <div className="review-threads">{shown.map(f => <Thread key={f.id} doc={doc} finding={f} showScene={all} focused={f.id === focus} busy={busy} onReply={t => onReply(f.id, t)} onOpen={() => onOpen(f)} />)}</div>
+        : <p className="hint">{all ? tr('No comments yet. Comment on the whole scene, on a part of the picture, or beside a sentence or a visual.') : tr('No comments on this scene yet.')}</p>}
     </section>
   </aside>;
 }

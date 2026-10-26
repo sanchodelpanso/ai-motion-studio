@@ -685,6 +685,22 @@ export interface FindingAnchor {
   item?: number;
   /** The text the creator selected or commented on, kept even when the scene later changes. */
   quote?: string;
+  /** A comment on the picture: the seconds into the scene it was paused at, and the part of the frame marked. */
+  at?: number;
+  area?: FrameArea;
+}
+/** A part of the frame, as fractions of its width and height from the top left; no size is a spot. */
+export interface FrameArea { x: number; y: number; w: number; h: number }
+export const isFrameArea = (a: unknown): a is FrameArea => {
+  const v = a as FrameArea, unit = (n: unknown) => typeof n === 'number' && n >= 0 && n <= 1;
+  return !!v && typeof v === 'object' && unit(v.x) && unit(v.y) && unit(v.w) && unit(v.h) && v.x + v.w <= 1.0001 && v.y + v.h <= 1.0001;
+};
+/** A marked part of the frame in words, for whoever reads the comment without the picture. */
+export function frameAreaWords(a: FrameArea): string {
+  const p = (n: number) => Math.round(n * 100);
+  return a.w || a.h
+    ? `the marked area ${p(a.x)}–${p(a.x + a.w)}% from the left, ${p(a.y)}–${p(a.y + a.h)}% from the top`
+    : `the spot ${p(a.x)}% from the left, ${p(a.y)}% from the top`;
 }
 /** A reply; `by` and `invite` name a guest who wrote it through an invite link (the creator's own have neither). */
 export interface FindingReply { id: string; text: string; at: number; by?: string; invite?: string }

@@ -10,7 +10,7 @@ import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
-import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
@@ -340,7 +340,9 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
       const sections: CommentSection[] = ['scene', 'role', 'narration', 'visuals', 'onScreen', 'keep'];
       if (a.anchor !== undefined && (!a.scenes?.length || !sections.includes(a.anchor.section)
         || (a.anchor.item !== undefined && !(Number.isInteger(a.anchor.item) && a.anchor.item >= 0))
-        || (a.anchor.quote !== undefined && (typeof a.anchor.quote !== 'string' || a.anchor.quote.length > MAX_NOTE_CHARS)))) throw fail(400, 'A comment anchor needs a scene, a known section, and an optional item and quote.');
+        || (a.anchor.quote !== undefined && (typeof a.anchor.quote !== 'string' || a.anchor.quote.length > MAX_NOTE_CHARS))
+        || (a.anchor.at !== undefined && !(typeof a.anchor.at === 'number' && a.anchor.at >= 0 && a.anchor.at < 36000))
+        || (a.anchor.area !== undefined && !isFrameArea(a.anchor.area)))) throw fail(400, 'A comment anchor needs a scene, a known section, and an optional item, quote, moment and part of the frame.');
       findings = [...findings, {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: a.kind, text: a.text.trim(), at: Date.now(),
         ...(a.kind === 'misconception' && { misconception: a.misconception, addressed: a.addressed !== false }),
