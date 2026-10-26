@@ -66,3 +66,30 @@ test('the player looks only a moment ahead, follows the audio clock, and starts 
   assert.equal(player.clock(), null, 'paused');
   player.dispose();
 });
+
+test('only the files around the playhead are decoded, nearest first, and those far behind are let go', async () => {
+  const fetched: string[] = [], realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string) => { fetched.push(String(url).split('/').pop()!.split('?')[0]); return realFetch(url); }) as typeof fetch;
+  try {
+    const clip = (name: string, start: number) => ({ clip: name, file: `${name}.wav`, start, srcIn: 0, srcOut: 1, gain: 0, fadeIn: 0, fadeOut: 0 });
+    const long = { ...program, duration: 1300, voice: [clip('far', 1200), clip('near', 2), clip('soon', 60), clip('later', 600)] } as unknown as Program;
+    const player = new ProgramPlayer();
+    player.load('b', long, 0);
+    await new Promise(r => setTimeout(r, 10));
+    assert.deepEqual(fetched, ['near.wav', 'soon.wav'], 'what plays in the next minute and a half, nearest first');
+    const ctx = FakeContext.current;
+    // Moved far on: the files there are decoded, and it plays from them at once.
+    player.sync(1200.5, true, 1);
+    await new Promise(r => setTimeout(r, 10));
+    assert.deepEqual(fetched, ['near.wav', 'soon.wav', 'far.wav']);
+    ctx.currentTime += 0.2;
+    started.length = 0;
+    player.sync(1200.6, true, 1);
+    assert.deepEqual(started.map(s => s.file), ['far.wav']);
+    // Back at the start, near is decoded again: it was let go.
+    player.sync(0, false, 1);
+    await new Promise(r => setTimeout(r, 10));
+    assert.deepEqual(fetched.slice(3), ['near.wav', 'soon.wav']);
+    player.dispose();
+  } finally { globalThis.fetch = realFetch; }
+});

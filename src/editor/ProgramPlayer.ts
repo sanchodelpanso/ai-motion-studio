@@ -16,6 +16,17 @@ const DRIFT = 0.15;
 const STEP = 0.01;
 /** Seconds the audio clock may stand still while playing before the picture stops following it. */
 const STALLED = 0.3;
+/**
+ * Seconds of the timeline, ahead of the playhead and behind it, whose files are kept decoded. A whole cut decoded at
+ * once is about a quarter of a gigabyte for twenty minutes of voice, and switching to another (a dub) piled another
+ * on top each time until the page ran out of memory; around the playhead it is a few megabytes. Files a little
+ * further out are kept, so moving about does not decode them again.
+ */
+const AHEAD = 90, BEHIND = 15, KEPT = 2;
+/** How far the playhead moves before the window follows it. */
+const SLIDE = 5;
+/** Files fetched and decoded at once, nearest the playhead first. */
+const FETCHES = 4;
 
 export interface ScheduledPiece {
   key: string; bus: Bus; url: string; start: number; end: number; srcIn: number; loop: boolean;
@@ -56,6 +67,10 @@ export class ProgramPlayer {
   private spans: [number, number][] = [];
   private buffers = new Map<string, AudioBuffer>();
   private fetching = new Map<string, Promise<void>>();
+  /** Files waiting to be fetched, nearest first; the playhead the window is around; every file, once ready() asks. */
+  private queue: string[] = [];
+  private near = 0;
+  private whole = false;
   private sounding: Sounding[] = [];
   private started = new Set<string>();
   /** Timeline time `time` is audio-clock time `at`; the timeline runs `rate` times as fast. */
@@ -97,7 +112,7 @@ export class ProgramPlayer {
    * The cut to play from now on. Its files are fetched and decoded once each. A cut changed while playing is heard
    * at once: levels and ducking change under the sounds already playing; anything else starts them again.
    */
-  load(board: string, program: Program) {
+  load(board: string, program: Program, at = this.near) {
     const pieces = playablePieces(board, program), layout = layoutKey(pieces), ducking = JSON.stringify(program.duck);
     this.program = program;
     const levels = new Map(pieces.map(p => [p.key, p.gain]));
@@ -108,9 +123,8 @@ export class ProgramPlayer {
       this.ducking = ducking;
       this.spans = voiceSpans(program);
       this.version++;
-      const wanted = new Set(pieces.map(p => p.url));
-      for (const url of this.buffers.keys()) if (!wanted.has(url)) this.buffers.delete(url);
-      for (const url of wanted) this.fetch(url);
+      this.near = at;
+      this.refill();
       return;
     }
     // The same pieces: only their levels may have changed.
@@ -118,8 +132,27 @@ export class ProgramPlayer {
     if (ducking !== this.ducking) { this.ducking = ducking; this.spans = voiceSpans(program); this.reduck(); }
   }
 
-  /** Once every file of the cut is fetched and decoded. */
-  async ready() { while (this.fetching.size) await Promise.all([...this.fetching.values()]); }
+  /** Once every file of the cut is fetched and decoded (to render it whole: nothing is let go from then on). */
+  async ready() {
+    this.whole = true;
+    this.refill();
+    while (this.fetching.size || this.queue.length) await Promise.all([...this.fetching.values()]);
+  }
+
+  /** The files around the playhead: those kept are decoded or queued nearest first, and the rest let go. */
+  private refill() {
+    const near = this.near, within = (p: ScheduledPiece, behind: number, ahead: number) => this.whole || (p.end > near - behind && p.start < near + ahead);
+    const kept = new Set(this.pieces.filter(p => within(p, BEHIND * KEPT, AHEAD * KEPT)).map(p => p.url));
+    for (const url of this.buffers.keys()) if (!kept.has(url)) this.buffers.delete(url);
+    const away = (p: ScheduledPiece) => p.start <= near && p.end >= near ? 0 : Math.min(Math.abs(p.start - near), Math.abs(p.end - near));
+    this.queue = [...new Set(this.pieces.filter(p => within(p, BEHIND, AHEAD)).sort((a, b) => away(a) - away(b)).map(p => p.url))]
+      .filter(url => !this.buffers.has(url) && !this.fetching.has(url));
+    this.pump();
+  }
+
+  private pump() {
+    while (this.fetching.size < FETCHES && this.queue.length) this.fetch(this.queue.shift()!);
+  }
 
   /**
    * The whole cut scheduled at once from its start, on an offline context, to render it to a buffer (a test compares
@@ -153,7 +186,7 @@ export class ProgramPlayer {
     const job = fetch(url).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); })
       .then(data => ctx.decodeAudioData(data))
       .then(buffer => { if (this.pieces.some(p => p.url === url)) this.buffers.set(url, buffer); }, () => undefined)
-      .finally(() => this.fetching.delete(url));
+      .finally(() => { this.fetching.delete(url); this.pump(); });
     this.fetching.set(url, job);
   }
 
@@ -187,6 +220,7 @@ export class ProgramPlayer {
 
   /** Called every frame with the storyboard's clock: plays from there, or stops. */
   sync(time: number, playing: boolean, rate: number) {
+    if (Math.abs(time - this.near) > SLIDE) { this.near = time; this.refill(); }
     if (!playing || rate <= 0 || !this.ctx || !this.program) { if (this.anchor) this.stop(); return; }
     const a = this.anchor;
     if (!a || a.rate !== rate || this.anchoredVersion !== this.version || Math.abs(this.heard() - time) > DRIFT) this.restart(time, rate);
@@ -285,5 +319,6 @@ export class ProgramPlayer {
     this.ctx = null;
     this.out = null;
     this.buffers.clear();
+    this.queue = [];
   }
 }

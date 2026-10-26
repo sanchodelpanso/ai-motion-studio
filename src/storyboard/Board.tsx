@@ -421,7 +421,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   useEffect(() => {
     if (manifest?.built && voiceBuild.current !== manifest.built) { voiceBuild.current = manifest.built; onRefresh(); }
   }, [manifest?.built, onRefresh]);
-  useEffect(() => { audio.current!.load(doc.id, program); invalidate(); }, [doc.id, program, invalidate]);
+  useEffect(() => { audio.current!.load(doc.id, program, T.current); invalidate(); }, [doc.id, program, invalidate]);
   useEffect(() => { audio.current!.setOn({ voice: voiceOn, music: soundOn.has('music'), effects: soundOn.has('effects') }); }, [voiceOn, soundOn]);
   useEffect(() => () => audio.current?.dispose(), []);
   useEffect(() => { if (!notesFocused) setNotes(doc.look?.notes ?? ''); }, [doc.look?.notes, notesFocused]);
