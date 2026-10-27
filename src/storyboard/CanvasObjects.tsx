@@ -346,7 +346,14 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
                 {g.kind && <span className="badge">{g.kind}</span>}
                 <span className="hint">{g.list.length} {tr('variants')} · {g.scenes.length} {tr('scenes')}</span>
                 {[...g.differs, ...apart].map(d => <span key={d} className="scan-differs">{d}</span>)}
-                {tab === 'families' && <span className="scan-head-actions"><button type="button" className="quiet" onClick={() => markAsOne(g.list, g.title)} title={tr('All its variants as one object, the most used as the standard')}>{tr('Mark as one object')}</button></span>}
+                {tab === 'families' && (() => {
+                  // The whole family, hidden helpers and variants the search leaves out included: every one of them is the one thing.
+                  const all = g.variants.map(h => byHash.get(h)).filter((v): v is ScanVariant => !!v), one = groupOf(all[0]);
+                  const marked = !!one && all.every(v => groupOf(v)?.id === one.id);
+                  return <span className="scan-head-actions">{marked
+                    ? <><span className="hint">{tr('Marked as one: {g}', { g: one!.name })}</span><button type="button" className="quiet" onClick={() => drop(one!)}>{tr('Unmark')}</button></>
+                    : <button type="button" className="quiet" onClick={() => markAsOne(all, g.title)} title={tr('All its variants as one object, the most used as the standard')}>{tr('Mark as one object')}</button>}</span>;
+                })()}
               </div>
               <div className="scan-cards">{cards(g.list)}</div>
             </section>;
