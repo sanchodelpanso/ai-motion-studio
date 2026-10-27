@@ -860,7 +860,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           chapterTools={chapterBuildTools}
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
-        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} hideBeats={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
+        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) setAnimaticPanel('comments'); else toggleAnimaticPanel('comments'); }}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
