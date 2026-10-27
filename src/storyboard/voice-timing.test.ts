@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { applyMeasuredVoice, clipMatches, visualTime, voiceTrackMatches } from './voice-timing.ts';
 import { narrationClipId, narrationScript } from './narration.ts';
 import { narrationParts, type StoryboardDoc } from './types.ts';
+import { changedSinceDrawn, drawnStamp } from './staleness.ts';
 import { subtitleCues } from '../voice/subtitles.ts';
 import { speakable } from '../voice/script.ts';
 import type { SpokenClip } from '../voice/api.ts';
@@ -58,6 +59,17 @@ test('a silence cut shorter keeps the picture under the speech as it was, and ju
   // In the pause: on from the sentence before it, the jump, then its last moment into the next sentence.
   assert.ok(Math.abs(now(2.15) - was(2.15)) < 0.002);
   assert.ok(Math.abs(now(2.3) - was(3.3)) < 0.002);
+});
+
+test('a drawing kept for the plan as it is now stops reading as changed, and a later retime does not bring it back', () => {
+  const doc = fixture(), audio = recordings(doc), laid = applyMeasuredVoice(doc, audio);
+  const s = laid.scenes[0], drawn = drawnStamp(s, 'original-code'), edited = { ...s, beats: s.beats!.map((b, i) => i === 1 ? [b[0], 'As drawn: the shares slide in', b[2]] : b) as typeof s.beats };
+  assert.ok(!changedSinceDrawn(s, drawn.hash, 'original-code'), 'retimed alone, it is current');
+  assert.ok(changedSinceDrawn(edited, drawn.hash, 'original-code'), 'its plan edited, it is changed');
+  const kept = drawnStamp(edited, 'original-code');
+  assert.ok(!changedSinceDrawn(edited, kept.hash, 'original-code'));
+  const retimed = applyMeasuredVoice({ ...laid, scenes: [edited, ...laid.scenes.slice(1)], edit: { version: 1, scenes: { first: { gaps: { m2: 0.2 } } } } }, audio).scenes[0];
+  assert.ok(!changedSinceDrawn(retimed, kept.hash, 'original-code'), 'retimed again, it is still current');
 });
 
 test('partial generation retimes only complete scenes; changed words or speed reject old audio', () => {

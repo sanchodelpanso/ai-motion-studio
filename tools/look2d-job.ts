@@ -817,4 +817,4 @@ export async function resumeLook2DJob(board: string, engine?: { engine: ShotEngi
 
 export { transient } from './look2d/calls.ts';
 export { cancelLook2DJob, discardLook2DRun, look2DJobStatus, pauseLook2DJob } from './look2d/runs.ts';
-export { clearLook2DScenes, compactShared, composeLook2D, deleteLook2D, editLook2DSceneCode, editLook2DShared, editLook2DStyle, putBackClearedScene, undoLook2DShared, restoreLook2DScene, restoreLook2DStyle, setLook2DFromStills, setSceneLook, useLook2D, useSketchForScene } from './look2d/looks.ts';
+export { clearLook2DScenes, compactShared, composeLook2D, deleteLook2D, editLook2DSceneCode, editLook2DShared, editLook2DStyle, markLook2DCurrent, putBackClearedScene, undoLook2DShared, restoreLook2DScene, restoreLook2DStyle, setLook2DFromStills, setSceneLook, useLook2D, useSketchForScene } from './look2d/looks.ts';

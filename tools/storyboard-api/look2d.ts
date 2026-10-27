@@ -1,7 +1,7 @@
 // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
 import { LOOK2D_AGENTS, LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
 import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
-import { cancelLook2DJob, clearLook2DScenes, composeLook2D, compactShared, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
+import { cancelLook2DJob, clearLook2DScenes, markLook2DCurrent, composeLook2D, compactShared, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
 import { stillsCode } from '../stills-store.ts';
 import { recordOutcome } from '../training-log.ts';
@@ -35,6 +35,8 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *                                                 drawings); scenes drawn already keep their drawing
  *   POST  /api/storyboards/<name>/look2d/clear    {look, scenes}: set drawings aside so the scenes are drawn from scratch;
  *                                                 …/look2d/put-back-cleared {look, scene} puts one back
+ *   POST  /api/storyboards/<name>/look2d/current  {look, scenes}: keep the scenes' drawings as they are for the plan as
+ *                                                 it is now: stamped as drawn for it, so they stop reading as changed
  *   POST  /api/storyboards/<name>/look2d/style    {look, change, edits: [{find, replace}] | style}: change the look's
  *                                                 style by hand, no model run: each find copied exactly and found once,
  *                                                 or the whole style. It must run, and run every scene drawn in the
@@ -86,7 +88,7 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
     const report = await reportOf(name, decodeURIComponent(traced[2]));
     return report === null ? reply(res, 404, { error: `No traced run "${traced[2]}" of "${name}".` }) : reply(res, 200, { run: traced[2], report });
   }
-  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|from-stills|from-sketch|agent|style|code|shared))?$/.exec(url);
+  const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|current|from-stills|from-sketch|agent|style|code|shared))?$/.exec(url);
   if (in2d) {
     const name = decodeURIComponent(in2d[1]), what = in2d[2];
     if (what === 'status' && req.method === 'GET') return reply(res, 200, { ...look2DJobStatus(name), caches: await warmCaches(name) });
@@ -128,6 +130,11 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
       const ids = (body as { scenes?: unknown }).scenes;
       if (!Array.isArray(ids) || !ids.length || !ids.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
       return reply(res, 200, await clearLook2DScenes(name, body.look!, ids as string[]));
+    }
+    if (what === 'current') {
+      const ids = (body as { scenes?: unknown }).scenes;
+      if (!Array.isArray(ids) || !ids.length || !ids.every(x => typeof x === 'string')) return reply(res, 400, { error: 'scenes is a list of scene ids.' });
+      return reply(res, 200, await markLook2DCurrent(name, body.look!, ids as string[]));
     }
     if (what === 'from-stills') return reply(res, 200, await setLook2DFromStills(name, body.look!, (body as { on?: unknown }).on === true));
     if (what === 'put-back-cleared') {

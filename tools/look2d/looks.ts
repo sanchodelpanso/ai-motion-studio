@@ -4,9 +4,10 @@ import { transitionOf } from '../../src/storyboard/animatic.ts';
 import { keepObjects } from '../../src/storyboard/canvas-objects.ts';
 import { contentHash, contentParts } from '../../src/storyboard/mock-plan.ts';
 import { compositionErrors, composeLook, type Composition } from '../../src/storyboard/look-compose.ts';
-import { beatsOf, durationOf, earlierDrawings, type Look2D, type Look2DScene, type Look2DShared, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { beatsOf, durationOf, earlierDrawings, sceneLookOf, type Look2D, type Look2DScene, type Look2DShared, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { copiedCode, ownCode, scenesOn, SHARE_AT, SHARED_ID, sharedAt, sharedCopies, sharedIn, sharedLine, syncShared } from '../../src/storyboard/shared-code.ts';
 import { codeKey } from '../../src/storyboard/voice-timing.ts';
+import { drawnStamp } from '../../src/storyboard/staleness.ts';
 import { checkAnimaticCode, probeTimes } from '../animatic-check.ts';
 import { readStoryboard, updateStoryboard } from '../storyboard-store.ts';
 import { webglBusy } from '../webgl-job.ts';
@@ -148,6 +149,33 @@ export async function setLook2DFromStills(board: string, id: string, on: boolean
       return { ...rest, staging: l.direction ? 'free' as const : 'keep' as const };
     });
     if (!looks2d.some(l => l.id === id)) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+    return { ...doc, looks2d };
+  })).doc;
+}
+
+/**
+ * Scenes' drawings kept as they are for the scenes as they are now: each stamped as drawn for the plan it has today
+ * (src/storyboard/staleness.ts, drawnStamp), so it stops reading as changed since it was drawn. For a drawing the creator
+ * is happy with after its plan was edited (a hand-polished scene keeps the stamp of its first drawing). In the look
+ * each scene plays in: `id`, or the scene's own look.
+ */
+export async function markLook2DCurrent(board: string, id: string, scenes: string[]): Promise<StoryboardDoc> {
+  return (await updateStoryboard(board, doc => {
+    if (!doc) throw fail(404, `No storyboard "${board}".`);
+    if (!(doc.looks2d ?? []).some(l => l.id === id)) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+    const stamps = new Map<string, Map<string, ReturnType<typeof drawnStamp>>>();
+    for (const sceneId of scenes) {
+      const s = doc.scenes.find(x => x.id === sceneId), l = s && (sceneLookOf(doc, s.id) ?? doc.looks2d!.find(x => x.id === id));
+      const d = l?.scenes[sceneId];
+      if (!s || !l || !d) continue;
+      if (!stamps.has(l.id)) stamps.set(l.id, new Map());
+      stamps.get(l.id)!.set(sceneId, drawnStamp(s, d.code));
+    }
+    if (!stamps.size) throw fail(400, 'None of those scenes has a drawing to keep.');
+    const looks2d = doc.looks2d!.map(l => {
+      const mine = stamps.get(l.id);
+      return mine ? { ...l, scenes: Object.fromEntries(Object.entries(l.scenes).map(([k, d]) => [k, mine.has(k) ? { ...d, ...mine.get(k)! } : d])) } : l;
+    });
     return { ...doc, looks2d };
   })).doc;
 }

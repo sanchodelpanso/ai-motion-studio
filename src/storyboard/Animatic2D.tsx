@@ -11,6 +11,7 @@ import { codeHash } from '../look-renderer/renders.ts';
 import { libraryApi, type LibraryLookSummary } from '../looks/library.ts';
 import { show3d } from './features.ts';
 import { exploreApi, look2dApi, planApi } from './api.ts';
+import { apiFetch, serverError } from '../api-fetch.ts';
 import { Change } from './ChangeView.tsx';
 import { PanelToggle } from './Navigation.tsx';
 import { EngineNote, useEngine } from './engine.tsx';
@@ -285,6 +286,13 @@ export function ChapterBuild({ doc, chapter, run }: { doc: StoryboardDoc; chapte
     onClick={go}><Hammer className="glyph" /></button>;
 }
 
+/** Keep scenes' drawings as they are for their plans as they are now: they stop counting as changed since drawn. */
+async function markCurrent(doc: StoryboardDoc, scenes: string[]): Promise<StoryboardDoc> {
+  const r = await apiFetch(`/api/storyboards/${encodeURIComponent(doc.id)}/look2d/current`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ look: doc.look2d, scenes }) });
+  if (!r.ok) throw new Error((await r.json().catch(() => null))?.error ?? serverError(r));
+  return r.json() as Promise<StoryboardDoc>;
+}
+
 export function scenesLeft(doc: StoryboardDoc, o: { own?: boolean } = {}) {
   const look = doc.looks2d?.find(l => l.id === doc.look2d);
   if (!look) return [];
@@ -317,6 +325,13 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
   };
 
   const remaining = scenesLeft(doc), ownLeft = scenesLeft(doc, { own: true });
+  /** Scenes left only because their plan changed after they were drawn: what keeping their drawings settles. */
+  const changed = [...remaining, ...ownLeft].filter(id => sceneLookOf(doc, id)?.scenes[id]);
+  const keepAll = async () => {
+    if (!confirm(`Keep the drawings of ${changed.length} scenes as they are? Their plans changed after they were drawn (often a plan rewritten to match a hand-polished drawing); they stop showing "Needs update". Nothing is redrawn.`)) return;
+    setError('');
+    try { await markCurrent(doc, changed); onRefresh(); } catch (e) { setError((e as Error).message); }
+  };
   // The scenes this look draws: every scene but those in a look of their own.
   const mine = doc.scenes.filter(s => !hasOwnLook(doc, s.id)).map(s => s.id);
   const drawnHere = mine.filter(id => look.scenes[id]), toClear = clearing.filter(id => drawnHere.includes(id));
@@ -365,6 +380,8 @@ export function BuildPanel({ doc, run, onRefresh }: { doc: StoryboardDoc; run: L
         <div className="actions">
           {remaining.length ? <button className="go" disabled={!!lookHeld || !choice.ready} title={lookHeld || undefined} onClick={() => setPlanning(true)}>{tr('Build the')} {remaining.length} {tr('scene')}{remaining.length === 1 ? '' : 's'} {look.fromStills ? tr('left') : tr('left, then the cuts')}</button>
             : <span className="hint">{tr('Every scene is drawn and up to date.')}</span>}
+          {!!changed.length && <button className="quiet" disabled={!!lookHeld} title={lookHeld || tr('Drawn scenes whose plan changed after they were drawn: keep the drawings as they are, without redrawing')} onClick={() => void keepAll()}>
+            {tr('Mark {n} drawn scenes up to date', { n: changed.length })}</button>}
           <button className="quiet" disabled={!!lookHeld || !choice.ready} title={lookHeld || undefined} onClick={() => { if (confirm(`Draw all ${mine.length} scenes in the look again? Each costs a model call; the drawings now can be put back scene by scene.`)) draw(mine); }}>{tr('Draw every scene again')}</button>
           {!!connectable.length && <button className="quiet" disabled={!!lookHeld || !choice.ready} title={lookHeld || tr('Redraws scene openings so shared objects continue from the scene before')}
             onClick={() => connect(unconnected.length ? unconnected : connectable)}>{unconnected.length ? `Connect the scenes (${unconnected.length} cuts)` : tr('Connect every cut again')}</button>}
@@ -921,6 +938,8 @@ interface SceneProps {
   onOpenReview(): void;
   /** The scene's Build panel: open, and opening or closing it. */
   building: boolean;
+  /** The cut's Inspector is open in the dock beside the player. */
+  inspecting?: boolean;
   onBuild(): void;
   /** The board as the server saved it, after a drawing was put back. */
   onReplace(doc: StoryboardDoc): void;
@@ -973,7 +992,14 @@ type Aside = { kind: typeof DIRECTION_ITEMS[number]['id'] } | { kind: 'beat'; be
  * A drawing changed in the plan since: what changed on hover, all of it on click. With `label`, it is the scene's status
  * pill itself (as the header shows it); without, a warning icon.
  */
-function StaleBadge({ doc, sceneId, since, drawnFor, label, tone }: { doc: StoryboardDoc; sceneId: string; since: number; drawnFor?: Record<string, unknown>; label?: string; tone?: string }) {
+function StaleBadge({ doc, sceneId, since, drawnFor, label, tone, onReplace }: { doc: StoryboardDoc; sceneId: string; since: number; drawnFor?: Record<string, unknown>; label?: string; tone?: string; onReplace(doc: StoryboardDoc): void }) {
+  const [keeping, setKeeping] = useState(false);
+  const [keepError, setKeepError] = useState('');
+  /** The drawing kept as it is, for the plan as it is now. */
+  const keep = async () => {
+    setKeeping(true); setKeepError('');
+    try { onReplace(await markCurrent(doc, [sceneId])); dialog.current?.close(); } catch (e) { setKeepError((e as Error).message); } finally { setKeeping(false); }
+  };
   const [log, setLog] = useState<RevisionLog | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const revision = doc.review?.revision ?? 0;
@@ -993,7 +1019,7 @@ function StaleBadge({ doc, sceneId, since, drawnFor, label, tone }: { doc: Story
       </button>}
     <span className="look-chip-tip" role="tooltip" id="stale-tip">
       <strong>{tr('Changed since it was drawn')}</strong>
-      <span>{fields.length ? `${tr('Since it was drawn, the scene’s')} ${fields.join(', ')} ${tr('changed')}.` : tr('The scene changed after this drawing, but this drawing is older than the record of what changed: the revision log has nothing, and retiming by the voice-over is not logged.')} {tr('Redraw it with Build scene.')}</span>
+      <span>{fields.length ? `${tr('Since it was drawn, the scene’s')} ${fields.join(', ')} ${tr('changed')}.` : tr('The scene changed after this drawing, but this drawing is older than the record of what changed: the revision log has nothing, and retiming by the voice-over is not logged.')} {tr('Redraw it with Build scene, or keep it as it is: Mark as up to date in its changes.')}</span>
       {!!changes.length && <small>{tr('Click to see the changes')}</small>}
     </span>
     <dialog ref={dialog} className="sb-modal" aria-labelledby="stale-h" onClick={e => { if (e.target === e.currentTarget) close(); }}>
@@ -1003,6 +1029,10 @@ function StaleBadge({ doc, sceneId, since, drawnFor, label, tone }: { doc: Story
       </div>
       {changes.length ? changes.map(({ r, c }, i) => <div key={i} className="stale-change">{r && <p className="scene-subtle">r{r.n} · {when(r.at)}{r.note ? ` · “${r.note}”` : ''}</p>}<Change c={c} scene={tr('This scene')} /></div>)
         : <p className="brief-empty">{tr('This drawing is older than the record of what changed: the revision log has nothing on this scene since, and retiming by the voice-over is not logged. Drawings made from now on keep what they were drawn for, so this shows exactly what changed.')}</p>}
+      <div className="stale-keep">
+        {keepError && <p className="error">{keepError}</p>}
+        <button type="button" className="go" disabled={keeping} onClick={() => void keep()} title={tr('Keep this drawing as it is, for the scene as it is now: it stops showing as changed. Nothing is redrawn.')}>{keeping ? tr('Marking…') : tr('Mark as up to date')}</button>
+      </div>
     </dialog>
   </span>;
 }
@@ -1073,7 +1103,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, underTimeline }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, underTimeline, inspecting }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1084,7 +1114,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
   const [renderer, setRenderer] = useUIState<'canvas' | 'webgl'>(doc.id, 'animatic-preview-renderer', 'canvas', v => v === 'canvas' || v === 'webgl');
   const [aside, setAside] = useState<Aside | null>(null);
   // One panel beside the player at a time: a beat or direction item, or the docked Comments or Build.
-  const docked = commenting || building;
+  const docked = commenting || building || !!inspecting;
   useEffect(() => { if (docked) setAside(null); }, [docked]);
   useEffect(() => { if (aside) onCloseDock?.(); }, [aside]);
   // A beat clicked on the timeline opens here once the player is on its scene (the click moved the playhead there).
@@ -1223,7 +1253,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
         {take && <span className="status-pill take" title={`${tr('Plays its stretch of the chapter draft')} “${take.take.title}” · ${take.draft.look.name}${take.mode === 'auto' ? ` · ${tr('Auto: until the scene is drawn in its look')}` : ''}`}>{tr('Chapter draft')}</span>}
         {/* Changed since drawn: the status pill says so, and shows what changed. */}
         {!take && status && (stale
-          ? <StaleBadge doc={doc} sceneId={scene.id} since={here!.at} drawnFor={here!.drawnFor} label={status.label} tone={status.tone} />
+          ? <StaleBadge doc={doc} sceneId={scene.id} since={here!.at} drawnFor={here!.drawnFor} label={status.label} tone={status.tone} onReplace={onReplace} />
           : <span className={`status-pill ${status.tone}`} title={status.label}>{status.label}</span>)}
         {review && <button type="button" className={`status-pill ${review.stale ? 'muted' : review.issues ? 'warning' : 'ready'}`} onClick={onOpenReview}
           title={tr('Open the review')}>{tr('Review')} · {review.stale ? tr('out of date') : review.issues ? `${review.issues} ${review.issues === 1 ? tr('issue') : tr('issues')}` : tr('no issues')}</button>}

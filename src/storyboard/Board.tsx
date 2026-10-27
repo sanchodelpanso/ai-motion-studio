@@ -239,7 +239,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [commentTab, setCommentTab] = useState<CommentTab>('agent');
   const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => {
     // The panels over the right of the page take turns with the Inspector.
-    if (panel !== 'scene' && panel !== 'comments') setInspectorOpen(false);
+    setInspectorOpen(false);
     setAnimaticPanel(open => open === panel ? '' : panel);
   };
   const [visualReview, setVisualReview] = useState<ReviewSummary>({ running: false, issues: 0, scenes: {} });
@@ -407,13 +407,17 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // A dub plays its own audio; the board's analysis (pauses, words) is of the board's voice.
   const cut = useCut({ doc: play, voice: dubbed ? dubbed.voice : voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis: dubbed ? null : analysis, onReplace, onVoice: dubbed ? NO_VOICE : voice.setManifest });
   const program = cut.program;
-  /** The panels over the right of the page (the look, Build, Review, Visual language) give way to the Inspector. */
-  const closeOverlays = () => setAnimaticPanel(p => p === 'scene' || p === 'comments' ? p : '');
-  // Selecting something on the timeline shows it in the Inspector.
-  const selectInCut = useCallback((selection: Parameters<typeof cut.select>[0]) => {
-    cut.select(selection);
-    if (selection) { setAnimaticPanel(p => p === 'scene' || p === 'comments' ? p : ''); setInspectorOpen(true); }
-  }, [cut.select]);
+  /**
+   * The Inspector, opened only from its button: beside the 2D scene player, as tall as the video, in turn with the
+   * scene's Comments and Build (so opening it shifts nothing); over the page's right for the sketch, 3D and Compare.
+   */
+  const dockInspector = view === 'look';
+  const toggleInspector = () => {
+    if (!inspectorOpen) setAnimaticPanel(p => dockInspector || p === 'scene' || p === 'comments' ? '' : p);
+    setInspectorOpen(open => !open);
+  };
+  // Selecting something on the timeline shows it in the Inspector, when that is open; it opens nothing.
+  const selectInCut = cut.select;
   /** Viewing lets go of what was selected and closes the Inspector: nothing can be changed. */
   const setMode = (mode: EditorMode) => { setEditorMode(mode); if (mode === 'view') { cut.select(null); setInspectorOpen(false); } };
   // ⌘Z and ⇧⌘Z (Ctrl on other systems) undo and redo the cut's edits, while the timeline edits.
@@ -646,6 +650,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
   })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }}
     languages={[{ id: '', label: doc.brief?.language ?? tr('English') }, ...(doc.dubs ?? []).map(d => ({ id: d.id, label: d.language }))]} language={dub?.id ?? ''} onLanguage={chooseDub} />;
+  const inspectorBody = <>
+    {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
+    {cut.selected
+      ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
+      : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
+        onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
+  </>;
   /** The board's controls among either player's: the speed, the audio tracks and, in full screen, the timeline. */
   const playerTools = <>
     <SpeedMenu rate={rate} onChange={setRate} />
@@ -791,7 +802,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </div>
       <WorkspaceRail value={workspace} onChange={openWorkspace} boardTitle={doc.title} detailsOpen={detailsOpen} />
       <div className="workspace-layout" ref={workspaceTop}>
-        <main className={`workspace-content${editing && inspectorOpen ? ' editor-docked' : ''}`}>
+        <main className={`workspace-content${editing && inspectorOpen && !dockInspector ? ' editor-docked' : ''}`}>
 
       <div id="workspace-panel-plan" role="tabpanel" aria-labelledby="workspace-tab-plan" hidden={workspace !== 'plan'}>
       <ViewToolbar<PlanView> tabs={{ id: 'plan-view', label: tr('Plan views'), items: PLAN_VIEWS, value: planView, onChange: setPlanView }} helpLabel={tr('About the Plan workspace')}
@@ -861,10 +872,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
         {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} underTimeline={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
-          commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) setAnimaticPanel('comments'); else toggleAnimaticPanel('comments'); }}
+          commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) { setInspectorOpen(false); setAnimaticPanel('comments'); } else toggleAnimaticPanel('comments'); }}
+          inspecting={editing && inspectorOpen && dockInspector}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
-          onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
+          onCloseDock={() => { setInspectorOpen(false); setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p); }} dock={<>
+          {editing && dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} docked open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
             <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
               agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
@@ -981,7 +994,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
             <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}><Redo2 className="glyph" /></button>
           </span>
           {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
-          <PanelToggle iconOnly panel="editor-inspector" open={inspectorOpen} onToggle={() => { if (!inspectorOpen) closeOverlays(); setInspectorOpen(open => !open); }} label={tr('Inspector')} icon={INSPECTOR_ICON} />
+          <PanelToggle iconOnly panel="editor-inspector" open={inspectorOpen} onToggle={toggleInspector} label={tr('Inspector')} icon={INSPECTOR_ICON} />
         </>} />
         </section>}
         {beatMove && <BeatMoveDialog doc={doc} move={beatMove} run={look2d} onClose={() => setBeatMove(null)} onSaved={onReplace} onPatch={onPatch} />}
@@ -998,13 +1011,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       {workspace === 'animatic' && !!doc.look2d && <SidePanel id="codex-review-panel" kicker={tr('2D animatic')} title={tr('Specialist review')} open={animaticPanel === 'review'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close the review')}>
         <AnimaticReview doc={doc} index={index} onSeek={t => { setView('look'); seekTo(t); }} onOpenScene={openAnimaticScene} onStatus={setVisualReview} />
       </SidePanel>}
-      {editing && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>
-        {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
-        {cut.selected
-          ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
-          : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
-            onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
-      </SidePanel>}
+      {editing && !dockInspector && <SidePanel id="editor-inspector" kicker={tr('Timeline')} title={tr('Inspector')} open={inspectorOpen} onClose={() => setInspectorOpen(false)} closeLabel={tr('Close the Inspector')}>{inspectorBody}</SidePanel>}
       </div>
 
       {ON_3D && <div id="workspace-panel-sequence" role="tabpanel" aria-labelledby="workspace-tab-sequence" hidden={workspace !== 'sequence'}>
