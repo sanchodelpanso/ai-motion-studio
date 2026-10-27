@@ -80428,6 +80428,221 @@
           ]
         }
       ]
+    },
+    {
+      "n": 274,
+      "parent": 273,
+      "at": 1793120456477,
+      "author": "creator",
+      "note": "Comments 269, 272: 'Its source? …' folded into one sentence ('Its source was an eleven-year-old joke on Reddit…'); the source caption, said aloud, is off screen",
+      "scenes": [
+        "glue-pizza"
+      ],
+      "changes": [
+        {
+          "scene": "glue-pizza",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p47iwmc",
+              "say": "A year later, Bard was renamed Gemini, made by Google's merged lab, Google DeepMind."
+            },
+            {
+              "id": "p4xyacg",
+              "say": "That May, Google put Gemini's answers at the top of Search, calling them AI Overviews."
+            },
+            {
+              "id": "pfroc5o",
+              "say": "Asked how to keep cheese on pizza, it suggested glue."
+            },
+            {
+              "id": "pwoo54a",
+              "say": "Its source?"
+            },
+            {
+              "id": "pqhvf4q",
+              "pause": "the glue answer held on the search page, its source still hidden",
+              "reason": "predict",
+              "seconds": 0.8
+            },
+            {
+              "id": "progbgg",
+              "say": "An eleven-year-old joke on Reddit, repeated with a straight face, next to a satire site's advice to eat one small rock a day."
+            }
+          ],
+          "after": [
+            {
+              "id": "p47iwmc",
+              "say": "A year later, Bard was renamed Gemini, made by Google's merged lab, Google DeepMind."
+            },
+            {
+              "id": "p4xyacg",
+              "say": "That May, Google put Gemini's answers at the top of Search, calling them AI Overviews."
+            },
+            {
+              "id": "pfroc5o",
+              "say": "Asked how to keep cheese on pizza, it suggested glue."
+            },
+            {
+              "id": "progbgg",
+              "say": "Its source was an eleven-year-old joke on Reddit, repeated with a straight face, next to a satire site's advice to eat one small rock a day."
+            }
+          ]
+        },
+        {
+          "scene": "glue-pizza",
+          "field": "visuals",
+          "before": [
+            "0.0s On the flat card, Bard's name is rubbed out and rewritten Gemini, dated Feb 2024, with a Google DeepMind (2023) label stamped beneath",
+            "5.5s A wire runs from Gemini into the top of a Google search page, where an AI Overview box opens above the results",
+            "10.7s 'cheese not sticking to pizza' types into the search box; the overview answers: mix about ⅛ cup of non-toxic glue into the sauce",
+            "13.9s The answer holds, its source hidden behind it",
+            "15.5s The overview turns see-through: a line runs back to a card marked 'Reddit · 11-year-old joke', then a second answer, 'eat one small rock a day', links to a card marked 'satire site'"
+          ],
+          "after": [
+            "0.0s On the flat card, Bard's name is rubbed out and rewritten Gemini, dated Feb 2024, with a Google DeepMind (2023) label stamped beneath",
+            "5.5s A wire runs from Gemini into the top of a Google search page, where an AI Overview box opens above the results",
+            "10.7s 'cheese not sticking to pizza' types into the search box; the overview answers: mix about ⅛ cup of non-toxic glue into the sauce",
+            "15.5s The overview turns see-through: a line runs back to a card marked 'Reddit · 11-year-old joke', then a second answer, 'eat one small rock a day', links to a card marked 'satire site'"
+          ]
+        },
+        {
+          "scene": "glue-pizza",
+          "field": "onScreen",
+          "before": [
+            "Bard → Gemini · Feb 2024",
+            "AI Overviews · May 2024",
+            "Source: an 11-year-old Reddit joke"
+          ],
+          "after": [
+            "Bard → Gemini · Feb 2024",
+            "AI Overviews · May 2024"
+          ]
+        },
+        {
+          "scene": "glue-pizza",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On the flat card, Bard's name is rubbed out and rewritten Gemini, dated Feb 2024, with a Google DeepMind (2023) label stamped beneath",
+              {
+                "part": "p47iwmc",
+                "attend": "territory"
+              }
+            ],
+            [
+              5.505,
+              "A wire runs from Gemini into the top of a Google search page, where an AI Overview box opens above the results",
+              {
+                "part": "p4xyacg",
+                "attend": "app"
+              }
+            ],
+            [
+              10.651,
+              "'cheese not sticking to pizza' types into the search box; the overview answers: mix about ⅛ cup of non-toxic glue into the sauce",
+              {
+                "part": "pfroc5o",
+                "attend": "app"
+              }
+            ],
+            [
+              13.919,
+              "The answer holds, its source hidden behind it",
+              {
+                "part": "pwoo54a",
+                "attend": "app"
+              }
+            ],
+            [
+              15.53,
+              "The overview turns see-through: a line runs back to a card marked 'Reddit · 11-year-old joke', then a second answer, 'eat one small rock a day', links to a card marked 'satire site'",
+              {
+                "part": "progbgg",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On the flat card, Bard's name is rubbed out and rewritten Gemini, dated Feb 2024, with a Google DeepMind (2023) label stamped beneath",
+              {
+                "part": "p47iwmc",
+                "attend": "territory"
+              }
+            ],
+            [
+              5.5,
+              "A wire runs from Gemini into the top of a Google search page, where an AI Overview box opens above the results",
+              {
+                "part": "p4xyacg",
+                "attend": "app"
+              }
+            ],
+            [
+              10.7,
+              "'cheese not sticking to pizza' types into the search box; the overview answers: mix about ⅛ cup of non-toxic glue into the sauce",
+              {
+                "part": "pfroc5o",
+                "attend": "app"
+              }
+            ],
+            [
+              15.5,
+              "The overview turns see-through: a line runs back to a card marked 'Reddit · 11-year-old joke', then a second answer, 'eat one small rock a day', links to a card marked 'satire site'",
+              {
+                "part": "progbgg",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "glue-pizza",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "Bard → Gemini · Feb 2024",
+              {
+                "part": "p47iwmc"
+              }
+            ],
+            [
+              5.505,
+              "AI Overviews · May 2024",
+              {
+                "part": "p4xyacg"
+              }
+            ],
+            [
+              15.53,
+              "Source: an 11-year-old Reddit joke",
+              {
+                "part": "progbgg"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Bard → Gemini · Feb 2024",
+              {
+                "part": "p47iwmc"
+              }
+            ],
+            [
+              5.5,
+              "AI Overviews · May 2024",
+              {
+                "part": "p4xyacg"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
