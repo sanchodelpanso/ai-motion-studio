@@ -2109,6 +2109,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .scan-drawn-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; }
 .sb .scan-code { margin: 0; max-height: 360px; overflow: auto; padding: 8px; border-radius: 6px; background: var(--ground); font-size: var(--text-micro); white-space: pre-wrap; word-break: break-word; }
 .sb .scan-failed ul { margin: 4px 0 0; }
+.sb .scan-name-form { display: inline-flex; align-items: center; gap: 6px; }
+.sb .scan-name-form input { height: 28px; width: 200px; }
 .sb .objects-fit .object-review { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .sb .objects-fit .object-review > * { flex: none; }
 .sb .review-main { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 12px; }

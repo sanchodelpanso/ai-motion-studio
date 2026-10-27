@@ -60,6 +60,8 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   const [picked, setPicked] = useState<Set<string>>(new Set());
   /** The variant open in the side panel, by hash; and whether the model's panel is open. */
   const [open, setOpen] = useState(''), [panel, setPanel] = useState<'' | 'suggest'>('');
+  /** The name typed for the picked variants' object, and the group being renamed with what is typed. */
+  const [newName, setNewName] = useState(''), [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [status, setStatus] = useState<ObjectsStatus | null>(null);
   const choice = useEngine({ tools: false });
   const stop = useRef(false);
@@ -163,7 +165,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   };
   const standardOf = (g: ObjectGroup, v: ScanVariant) => save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? { ...x, keep: v.functions[0] } : x) }));
   const removeFrom = (g: ObjectGroup, v: ScanVariant) => save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? stripped(x, v.functions) : x).filter(x => x.members.length) }));
-  const rename = (g: ObjectGroup) => { const name = prompt(tr('Name of the object'), g.name)?.trim(); if (name) save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? { ...x, name: name.slice(0, 80) } : x) })); };
+  const rename = (g: ObjectGroup, name: string) => { if (name.trim()) save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? { ...x, name: name.trim().slice(0, 80) } : x) })); };
   const drop = (g: ObjectGroup) => save(m => ({ ...m, groups: m.groups.filter(x => x.id !== g.id) }));
   const accept = (g: ObjectGroup) => {
     // A suggestion that names a group already marked joins it; any other becomes a group of its own.
@@ -253,7 +255,10 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
       </div>
       {!!pickedList.length && <div className="objects-toolbar scan-picked" role="region" aria-label={tr('Picked')}>
         <strong>{tr('{n} picked', { n: pickedList.length })}</strong>
-        <button type="button" className="go" onClick={() => { const name = prompt(tr('Name of the object'), pickedList[0].names[0])?.trim(); if (name) markAsOne(pickedList, name.slice(0, 80)); }}>{tr('Mark as one object…')}</button>
+        <form className="scan-name-form" onSubmit={e => { e.preventDefault(); const name = (newName || pickedList[0].names[0]).trim(); if (name) { markAsOne(pickedList, name.slice(0, 80)); setNewName(''); } }}>
+          <input type="text" aria-label={tr('Name of the object')} placeholder={pickedList[0].names[0]} value={newName} maxLength={80} onChange={e => setNewName(e.target.value)} />
+          <button type="submit" className="go">{tr('Mark as one object')}</button>
+        </form>
         {!!kept.length && <select aria-label={tr('Add to a group')} value="" onChange={e => { const g = kept.find(x => x.id === e.target.value); if (g) addTo(g, pickedList); }}>
           <option value="">{tr('Add to a group…')}</option>
           {kept.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -272,11 +277,17 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
               const list = membersOf(g).sort((a, b) => Number(!!g.keep && b.functions.includes(g.keep)) - Number(!!g.keep && a.functions.includes(g.keep)) || used(b) - used(a));
               return <section key={g.id} className="scan-group">
                 <div className="scan-group-head">
-                  <strong className="mono">{g.name}</strong>
+                  {renaming?.id === g.id
+                    ? <form className="scan-name-form" onSubmit={e => { e.preventDefault(); rename(g, renaming.name); setRenaming(null); }}>
+                      <input type="text" aria-label={tr('Name of the object')} value={renaming.name} maxLength={80} autoFocus onChange={e => setRenaming({ id: g.id, name: e.target.value })} onKeyDown={e => { if (e.key === 'Escape') setRenaming(null); }} />
+                      <button type="submit" className="go">{tr('Save')}</button>
+                      <button type="button" className="quiet" onClick={() => setRenaming(null)}>{tr('Cancel')}</button>
+                    </form>
+                    : <strong className="mono">{g.name}</strong>}
                   <span className="hint">{list.length} {tr('variants')}</span>
                   {drawnApart(list).map(d => <span key={d} className="scan-differs">{d}</span>)}
                   <span className="scan-head-actions">
-                    <button type="button" className="quiet" onClick={() => rename(g)}>{tr('Rename')}</button>
+                    <button type="button" className="quiet" onClick={() => setRenaming({ id: g.id, name: g.name })}>{tr('Rename')}</button>
                     <button type="button" className="quiet" onClick={() => drop(g)}>{tr('Unmark')}</button>
                   </span>
                 </div>
