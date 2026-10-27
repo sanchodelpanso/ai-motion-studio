@@ -92,6 +92,14 @@ test('marks are checked, and come to a merge plan: the standard, its copies, whe
   assert.equal(plan[0].keep!.id, 'scene:one#pill');
   assert.deepEqual(plan[0].copies.map(c => c.id), ['scene:two#tagPill']);
   assert.deepEqual(plan[0].keep!.callers, ['scene:one#draw']);
+  // Where a group stands: merged into its object, decided, or open; a decision is merge or keep, nothing else.
+  const { groupState } = await import('../src/storyboard/object-scan.ts');
+  const decided = checkMarks({ groups: [{ id: 'g', name: 'pill', members: ['scene:one#pill'], from: 'creator', at: 1, decision: 'merge', note: 'keep the labels', why: 'radii differ' }], leave: [], inline: [] }).marks!;
+  assert.equal(groupState(decided.groups[0]), 'merge');
+  assert.equal(groupState({ ...decided.groups[0], merged: 2 }), 'merged');
+  assert.equal(groupState({}), 'open');
+  assert.match(checkMarks({ groups: [{ id: 'g', name: 'pill', members: ['a'], from: 'creator', at: 1, decision: 'later' }], leave: [], inline: [] }).error!, /merge or to keep/);
+  assert.equal(mergePlan(scan, decided)[0].state, 'merge');
   // Marked and left-alone functions are not left over for a model.
   assert.ok(!leftovers(scan, marks!).some(v => v.functions.some(f => ['scene:one#pill', 'style#card'].includes(f))));
 });

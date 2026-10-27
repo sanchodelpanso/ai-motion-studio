@@ -11,7 +11,7 @@ import { loadAssetImages } from './asset-images.ts';
 import type { ObjectsStatus } from './canvas-objects.ts';
 import { EngineNote, useEngine } from './engine.tsx';
 import { SidePanel } from './Navigation.tsx';
-import { emptyMarks, type FnTrace, type ObjectGroup, type ObjectMarks, type ObjectScan, type ScanVariant, type TraceCode } from './object-scan.ts';
+import { emptyMarks, groupState, type FnTrace, type GroupState, type ObjectGroup, type ObjectMarks, type ObjectScan, type ScanVariant, type TraceCode } from './object-scan.ts';
 import { pictureOf, traceScene } from './object-trace.ts';
 import { SKETCH_FONTS } from './sketches/index.ts';
 import { pad2, type Look2D, type StoryboardDoc } from './types.ts';
@@ -62,8 +62,10 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   const [open, setOpen] = useState(''), [panel, setPanel] = useState<'' | 'suggest'>('');
   /** The name typed for the picked variants' object, and the group being renamed with what is typed. */
   const [newName, setNewName] = useState(''), [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
-  /** Marked groups opened to their variants; the rest show as one card each. */
+  /** Marked groups opened (or closed) by hand: an open group shows its variants side by side, a settled one as one card. */
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  /** Which marked groups the Marked tab lists: by where each stands. */
+  const [standing, setStanding] = useUIState<GroupState | 'all'>(doc.id, `objects.standing.${look.id}`, 'open', v => ['open', 'merge', 'keep', 'merged', 'all'].includes(v as string));
   const [status, setStatus] = useState<ObjectsStatus | null>(null);
   const choice = useEngine({ tools: false });
   const stop = useRef(false);
@@ -169,6 +171,10 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   const removeFrom = (g: ObjectGroup, v: ScanVariant) => save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? stripped(x, v.functions) : x).filter(x => x.members.length) }));
   const rename = (g: ObjectGroup, name: string) => { if (name.trim()) save(m => ({ ...m, groups: m.groups.map(x => x.id === g.id ? { ...x, name: name.trim().slice(0, 80) } : x) })); };
   const drop = (g: ObjectGroup) => save(m => ({ ...m, groups: m.groups.filter(x => x.id !== g.id) }));
+  /** The creator's call on an open group (the same again takes it back), and their words on it. */
+  const decide = (g: ObjectGroup, d: 'merge' | 'keep') => save(m => ({ ...m, groups: m.groups.map(x => x.id !== g.id ? x : x.decision === d ? (({ decision: _, ...rest }) => rest)(x) : { ...x, decision: d }) }));
+  const noteOn = (g: ObjectGroup, note: string) => { if ((g.note ?? '') !== note.trim()) save(m => ({ ...m, groups: m.groups.map(x => x.id !== g.id ? x : note.trim() ? { ...x, note: note.trim().slice(0, 1000) } : (({ note: _, ...rest }) => rest)(x)) })); };
+  const reopen = (g: ObjectGroup) => save(m => ({ ...m, groups: m.groups.map(x => x.id !== g.id ? x : (({ merged: _, ...rest }) => rest)(x)) }));
   const accept = (g: ObjectGroup) => {
     // A suggestion that names a group already marked joins it; any other becomes a group of its own.
     const into = kept.find(x => x.name === g.name);
@@ -223,8 +229,9 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   const isStandard = (g: ObjectGroup, v: ScanVariant) => !!g.keep && v.functions.includes(g.keep);
   const sortedMembers = (g: ObjectGroup) => membersOf(g).sort((a, b) => Number(isStandard(g, b)) - Number(isStandard(g, a)) || used(b) - used(a));
   const toggle = (g: ObjectGroup) => setExpanded(e => { const n = new Set(e); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; });
+  const objectOf = (g: ObjectGroup) => g.merged && g.object ? variants.find(v => v.functions.includes(g.object!)) : undefined;
   const groupCard = (g: ObjectGroup) => {
-    const members = sortedMembers(g), standard = members[0];
+    const members = sortedMembers(g), standard = objectOf(g) ?? members[0];
     const scenes = [...new Set(members.flatMap(v => seen.get(v.hash)?.scenes ?? v.scenes))];
     return <GroupCard key={`group:${g.id}`} doc={doc} look={look} name={g.name} count={members.length} scenes={scenes} scn={scn} apart={drawnApart(members)}
       seen={standard && seen.get(standard.hash)} open={expanded.has(g.id)} onToggle={() => toggle(g)} onOpen={() => standard && setOpen(standard.hash)} />;
@@ -273,7 +280,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
           <button type="button" role="tab" aria-selected={tab === 'families'} className={tab === 'families' ? 'on' : ''} onClick={() => setTab('families')}>{tr('Families')} · {scan.families.length}</button>
           <button type="button" role="tab" aria-selected={tab === 'kinds'} className={tab === 'kinds' ? 'on' : ''} onClick={() => setTab('kinds')}>{tr('Kinds')} · {scan.kinds.length}</button>
           <button type="button" role="tab" aria-selected={tab === 'loose'} className={tab === 'loose' ? 'on' : ''} onClick={() => setTab('loose')}>{tr('Not grouped')} · {looseCount}</button>
-          <button type="button" role="tab" aria-selected={tab === 'marked'} className={tab === 'marked' ? 'on' : ''} onClick={() => setTab('marked')}>{tr('Marked')} · {kept.length}{suggested.length ? ` + ${suggested.length}?` : ''}</button>
+          <button type="button" role="tab" aria-selected={tab === 'marked'} className={tab === 'marked' ? 'on' : ''} onClick={() => setTab('marked')}>{tr('Marked')} · {kept.length}{kept.some(g => groupState(g) === 'open') ? ` (${tr('{n} open', { n: kept.filter(g => groupState(g) === 'open').length })})` : ''}{suggested.length ? ` + ${suggested.length}?` : ''}</button>
         </span>
         <input type="search" className="scan-find" placeholder={tr('Find by name')} aria-label={tr('Find by name')} value={find} onChange={e => setFind(e.target.value)} />
         <label className="check"><input type="checkbox" checked={helpers} onChange={e => setHelpers(e.target.checked)} />{tr('Small helpers')}</label>
@@ -299,9 +306,22 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
         </section>
           : tab === 'marked' ? <>
             {!kept.length && !suggested.length && <p className="hint">{tr('Nothing marked yet. Pick variants on any tab (the box on each picture) and mark them as one object, or mark a whole family from its heading.')}</p>}
-            {kept.map(g => {
+            {!!kept.length && <div className="scan-standing" role="group" aria-label={tr('Where each stands')}>
+              {(['open', 'merge', 'keep', 'merged', 'all'] as const).map(st => {
+                const n = st === 'all' ? kept.length : kept.filter(g => groupState(g) === st).length;
+                return <button key={st} type="button" className={standing === st ? 'on' : ''} aria-pressed={standing === st} onClick={() => setStanding(st)}>
+                  {{ open: tr('Open'), merge: tr('To merge'), keep: tr('Kept apart'), merged: tr('Merged'), all: tr('All') }[st]} · {n}</button>;
+              })}
+              <span className="hint">{standing === 'open' ? tr('Their variants still differ. Look at them side by side, pick the standard (★), then merge them into it or keep them apart. Decided groups are merged when you ask Claude (or the chat) to merge them.')
+                : standing === 'merge' ? tr('Decided: each will be made to draw as its standard, keeping what each scene shows.')
+                : standing === 'keep' ? tr('Decided: left apart, as each scene\'s own content.') : standing === 'merged' ? tr('One drawing each now, shared by every scene that draws it.') : ''}</span>
+            </div>}
+            {kept.filter(g => standing === 'all' || groupState(g) === standing).map(g => {
               const list = membersOf(g).sort((a, b) => Number(!!g.keep && b.functions.includes(g.keep)) - Number(!!g.keep && a.functions.includes(g.keep)) || used(b) - used(a));
-              return <section key={g.id} className="scan-group">
+              const state = groupState(g), keepV = list.find(v => !!g.keep && v.functions.includes(g.keep));
+              // an open group shows its variants to compare; a settled one is one card, until opened
+              const shown = expanded.has(g.id) !== (state === 'open' || state === 'merge');
+              return <section key={g.id} className={`scan-group standing-${state}`}>
                 <div className="scan-group-head">
                   {renaming?.id === g.id
                     ? <form className="scan-name-form" onSubmit={e => { e.preventDefault(); rename(g, renaming.name); setRenaming(null); }}>
@@ -310,14 +330,32 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
                       <button type="button" className="quiet" onClick={() => setRenaming(null)}>{tr('Cancel')}</button>
                     </form>
                     : <strong className="mono">{g.name}</strong>}
-                  <span className="hint">{list.length} {tr('variants')}</span>
-                  {drawnApart(list).map(d => <span key={d} className="scan-differs">{d}</span>)}
+                  <span className={`badge standing ${state}`}>{{ open: tr('open'), merge: tr('to merge'), keep: tr('kept apart'), merged: tr('merged') }[state]}</span>
+                  <span className="hint">{state === 'merged' ? tr('one object') : `${list.length} ${tr('variants')}`}</span>
+                  {state !== 'merged' && drawnApart(list).map(d => <span key={d} className="scan-differs">{d}</span>)}
                   <span className="scan-head-actions">
+                    <button type="button" className="quiet" aria-expanded={shown} onClick={() => toggle(g)}>{shown ? tr('One card') : tr('Side by side')}</button>
                     <button type="button" className="quiet" onClick={() => setRenaming({ id: g.id, name: g.name })}>{tr('Rename')}</button>
                     <button type="button" className="quiet" onClick={() => drop(g)}>{tr('Unmark')}</button>
                   </span>
                 </div>
-                <div className="scan-cards">{groupCard(g)}{expanded.has(g.id) && list.map(v => card(v, g))}</div>
+                {state === 'merged' ? <p className="hint scan-why">{tr('Merged: one drawing, kept as shared code.')} <button type="button" className="link" onClick={() => reopen(g)}>{tr('Reopen')}</button></p>
+                  : <div className="scan-decide">
+                    {g.why && <p className="scan-why"><span className="field-label">{tr('What differs')}</span>{g.why}</p>}
+                    <div className="scan-decide-row">
+                      <span className="hint">{tr('Standard')}: <strong className="mono">{keepV?.names[0] ?? tr('none yet: make one the standard')}</strong></span>
+                      <button type="button" className={g.decision === 'merge' ? 'go' : 'quiet'} aria-pressed={g.decision === 'merge'} disabled={!keepV} onClick={() => decide(g, 'merge')}
+                        title={tr('Every variant made to draw as the standard, each keeping what it shows (its text, its place)')}>{tr('Merge into the standard')}</button>
+                      <button type="button" className={g.decision === 'keep' ? 'go' : 'quiet'} aria-pressed={g.decision === 'keep'} onClick={() => decide(g, 'keep')}
+                        title={tr('Left apart: each is that scene\'s own content')}>{tr('Keep apart')}</button>
+                    </div>
+                    <textarea key={`${g.id}:${g.note ?? ''}`} className="scan-note" rows={2} maxLength={1000} defaultValue={g.note ?? ''} aria-label={tr('How to merge it')}
+                      placeholder={tr('How to merge it, in your words: what must stay, what may change (e.g. "pokemon\'s clock should count up too")')}
+                      onBlur={e => noteOn(g, e.target.value)} />
+                  </div>}
+                {state === 'merged' && objectOf(g)
+                  ? <ObjectStates doc={doc} look={look} scan={scan!} object={g.object!} card={card(objectOf(g)!)} scn={scn} />
+                  : <div className="scan-cards">{shown ? list.map(v => card(v, g)) : groupCard(g)}</div>}
               </section>;
             })}
             {!!suggested.length && <h3 className="scan-sub">{tr('Suggested by a model')} · {suggested.length}</h3>}
@@ -381,6 +419,22 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
       {job && <ul className="log">{job.log.slice(-12).map((l, i) => <li key={i} className={l.tone ?? ''}>{l.text}</li>)}</ul>}
       {!job && last && <p className={last.ok ? 'run-line' : 'run-line error'}>{last.ok ? tr('Suggested {n} groups: see Marked.', { n: last.found.length }) : last.error}</p>}
     </SidePanel>
+  </div>;
+}
+
+/** A merged group: the one object it became, and its states, how each scene draws it (that scene's options and content). */
+function ObjectStates({ doc, look, scan, object, card, scn }: { doc: StoryboardDoc; look: Look2D; scan: ObjectScan; object: string; card: React.ReactNode; scn(id: string): string }) {
+  const states = Object.entries(scan.trace ?? {}).flatMap(([scene, t]) => t.fns[object] ? [{ scene, f: t.fns[object] }] : [])
+    .sort((a, b) => doc.scenes.findIndex(s => s.id === a.scene) - doc.scenes.findIndex(s => s.id === b.scene));
+  return <div className="scan-object">
+    <div className="scan-cards">{card}</div>
+    <div className="scan-states">
+      <div className="field-label">{tr('Its states')}<span>{states.length ? tr('drawn in {n} scenes', { n: states.length }) : tr('not seen at the moments traced')}</span></div>
+      <div className="scan-state-list">{states.map(st => <div key={st.scene} className="scan-state">
+        <Picture doc={doc} look={look} scene={st.scene} fn={object} at={st.f.best.t} box={st.f.best.box} w={160} h={100} />
+        <div className="scan-meta"><span className="mono">{scn(st.scene)}</span><span>{px(st.f.size)}</span>{st.f.shadow >= .5 && <span className="on">{tr('shadow')}</span>}</div>
+      </div>)}</div>
+    </div>
   </div>;
 }
 

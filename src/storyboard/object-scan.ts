@@ -123,7 +123,27 @@ export interface ObjectGroup {
   from: 'creator' | 'model';
   status?: 'suggested';
   at: number;
+  /** When its variants were made one drawing (shared code): the group is merged. */
+  merged?: number;
+  /**
+   * The one drawing a merged group became: a function in shared code. Each scene draws it in a state of its own (its
+   * options, its content): its variants are those states now, not drawings apart.
+   */
+  object?: string;
+  /** For a group whose variants still differ, what was found and why it was not merged yet: whoever looked says. */
+  why?: string;
+  /**
+   * The creator's call on an open group: merge (every variant made to draw as the standard, each keeping what it
+   * shows) or keep (left apart, as each scene's own content).
+   */
+  decision?: 'merge' | 'keep';
+  /** The creator's words on how to merge it: what to keep, what may change. */
+  note?: string;
 }
+
+/** Where a marked group stands: merged, decided (to merge, or kept apart), or open for the creator to decide. */
+export type GroupState = 'merged' | 'merge' | 'keep' | 'open';
+export const groupState = (g: Pick<ObjectGroup, 'merged' | 'decision'>): GroupState => g.merged ? 'merged' : g.decision ?? 'open';
 /** Drawing painted inline in a scene's draw that a model named: what it is, and the variant it is a copy of, if one. */
 export interface InlineSuggestion { scene: string; lines: [number, number]; name: string; means: string; sameAs?: string }
 /** The creator's marks on a look's objects: renders/objects-scan/<board>/<look>.marks.json. */

@@ -2114,6 +2114,24 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .scan-card.group { border-color: var(--ok); margin: 0 8px 8px 0; box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--line); }
 .sb .scan-card.group.open { box-shadow: none; margin: 0; }
 .sb .scan-meta .warn { color: var(--warning); }
+.sb .scan-standing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.sb .scan-standing button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); font-size: var(--text-caption); cursor: pointer; }
+.sb .scan-standing button.on { border-color: var(--cyan); color: var(--text); }
+.sb .scan-standing .hint { flex: 1 1 320px; margin: 0; }
+.sb .badge.standing.open { color: var(--warning); border-color: var(--warning); }
+.sb .badge.standing.merge { color: var(--cyan); border-color: var(--cyan); }
+.sb .badge.standing.merged { color: var(--ok); border-color: var(--ok); }
+.sb .scan-decide { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.sb .scan-decide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sb .scan-decide-row .hint { flex: 1 1 200px; margin: 0; }
+.sb .scan-why { margin: 0; font-size: var(--text-caption); color: var(--soft); }
+.sb .scan-why .field-label { display: block; margin-bottom: 2px; }
+.sb .scan-object { display: grid; grid-template-columns: minmax(190px, 240px) 1fr; gap: 12px; align-items: start; }
+.sb .scan-states { display: grid; gap: 6px; min-width: 0; }
+.sb .scan-state-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.sb .scan-state { display: grid; gap: 3px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+@media (max-width: 700px) { .sb .scan-object { grid-template-columns: 1fr; } }
+.sb .scan-note { width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: var(--text-caption); }
 .sb .objects-fit .object-review { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .sb .objects-fit .object-review > * { flex: none; }
 .sb .review-main { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 12px; }

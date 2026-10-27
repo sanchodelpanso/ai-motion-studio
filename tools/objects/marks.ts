@@ -1,10 +1,11 @@
 // The creator's marks on a look's objects (src/storyboard/object-scan.ts ObjectMarks): groups of variants that are one
-// object with the one kept as the standard, functions left alone, and what a model suggested. One file per board and
+// object with the one kept as the standard and where each stands (merged, or open with the creator's call), functions
+// left alone, and what a model suggested. One file per board and
 // look beside its scan, written whole, one write at a time. And the merge plan a group comes to: where its standard
 // and each copy are written, how each was drawn, and what calls each.
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { emptyMarks, type InlineSuggestion, type ObjectGroup, type ObjectMarks, type ObjectScan } from '../../src/storyboard/object-scan.ts';
+import { emptyMarks, groupState, type GroupState, type InlineSuggestion, type ObjectGroup, type ObjectMarks, type ObjectScan } from '../../src/storyboard/object-scan.ts';
 import { RENDERS_DIR } from '../paths.ts';
 import { storyboardPath } from '../storyboard-store.ts';
 import { fail } from '../http.ts';
@@ -33,6 +34,11 @@ export function checkMarks(raw: unknown): { marks?: ObjectMarks; error?: string 
     if (g.means !== undefined && !text(g.means, 300)) return { error: `What "${g.name}" is, in at most 300 characters.` };
     if (g.from !== 'creator' && g.from !== 'model') return { error: 'A group is from the creator or a model.' };
     if (g.status !== undefined && g.status !== 'suggested') return { error: 'A group is suggested, or not.' };
+    if (g.merged !== undefined && typeof g.merged !== 'number') return { error: `When "${g.name}" was merged is a time.` };
+    if (g.object !== undefined && !text(g.object, 300)) return { error: `The object "${g.name}" became is a function id.` };
+    if (g.decision !== undefined && g.decision !== 'merge' && g.decision !== 'keep') return { error: `"${g.name}" is decided to merge or to keep apart.` };
+    if (g.why !== undefined && !text(g.why, 1000)) return { error: `Why "${g.name}" is open, in at most 1000 characters.` };
+    if (g.note !== undefined && !text(g.note, 1000)) return { error: `The note on "${g.name}", in at most 1000 characters.` };
   }
   if (!ids(m.leave ?? [], 10_000)) return { error: 'leave is a list of function ids.' };
   const inline = (m.inline ?? []) as Partial<InlineSuggestion>[];
@@ -64,7 +70,7 @@ export interface PlanFunction {
   callers: string[];
   drawn: { scene: string; size: [number, number]; shadow: number; radii: number[]; fonts: string[] }[];
 }
-export interface PlanGroup { id: string; name: string; keep: PlanFunction | null; copies: PlanFunction[] }
+export interface PlanGroup { id: string; name: string; state: GroupState; why?: string; note?: string; keep: PlanFunction | null; copies: PlanFunction[] }
 
 /** The merge plan of each group the creator marked (not those only suggested): the standard and every copy to make match it. */
 export function mergePlan(scan: ObjectScan, marks: ObjectMarks): PlanGroup[] {
@@ -78,7 +84,7 @@ export function mergePlan(scan: ObjectScan, marks: ObjectMarks): PlanGroup[] {
     return { id, name: f.name, lines: f.lines, params: f.params, callers, drawn };
   };
   return marks.groups.filter(g => g.status !== 'suggested').map(g => ({
-    id: g.id, name: g.name, keep: g.keep ? describe(g.keep) : null,
+    id: g.id, name: g.name, state: groupState(g), ...(g.why && { why: g.why }), ...(g.note && { note: g.note }), keep: g.keep ? describe(g.keep) : null,
     copies: g.members.filter(m => m !== g.keep).map(describe).filter((x): x is PlanFunction => !!x),
   }));
 }
