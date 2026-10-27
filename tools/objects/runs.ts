@@ -68,8 +68,8 @@ export async function lookFor(board: string, lookId: string) {
 }
 
 /** Start a run: it is the board's one until it ends, and its outcome is kept as the last. */
-export function launch(kind: 'analyze' | 'extract' | 'helpers', board: string, { doc, look, libraryLook }: Awaited<ReturnType<typeof lookFor>>, scenes: string[], input: ObjectsRequest | ExtractRequest, client: ChatClient, what: string, work: (r: Run) => Promise<void>, rewriter: ChatClient = client): ObjectsJob {
-  const current: Live = { id: newId(), board, look: look.id, started: Date.now(), kind, phase: kind === 'analyze' ? 'analyze' : 'write', scenes, found: [], done: [], failed: [], log: [], controller: new AbortController() };
+export function launch(kind: 'analyze' | 'extract' | 'helpers' | 'suggest', board: string, { doc, look, libraryLook }: Awaited<ReturnType<typeof lookFor>>, scenes: string[], input: { model: string }, client: ChatClient, what: string, work: (r: Run) => Promise<void>, rewriter: ChatClient = client): ObjectsJob {
+  const current: Live = { id: newId(), board, look: look.id, started: Date.now(), kind, phase: kind === 'analyze' || kind === 'suggest' ? 'analyze' : 'write', scenes, found: [], done: [], failed: [], log: [], controller: new AbortController() };
   jobs.set(board, current);
   lasts.delete(board);
   const signal = current.controller.signal;

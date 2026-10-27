@@ -6,12 +6,14 @@ import { storyboardPath } from '../storyboard-store.ts';
 import type { CandidatePatch, ObjectsRequest, ReviseRequest } from '../../src/storyboard/canvas-objects.ts';
 import { cancelObjectsJob, clearReview, keepObject, mergeCandidates, removeThings, startHelpersJob, objectsJobStatus, patchReview, putBackObject, readObjects, readReview, reviseObject, startAnalyzeJob, startExtractJob, syncObjects } from '../objects-job.ts';
 import { readScan, runScan, saveTrace, traceCode } from '../objects/scan.ts';
+import { changeMarks, checkMarks, readMarks } from '../objects/marks.ts';
+import { startSuggestJob } from '../objects/suggest.ts';
 import type { FnTrace } from '../../src/storyboard/object-scan.ts';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ENGINES } from './common.ts';
 
 export const objectRoutes: Routes = async (req, res, url, query) => {
-  const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(scan|scan-code|scan-trace|analyze|extract|review|status|cancel|library|sync|revise|keep|put-back|things-remove|things-write)$/.exec(url);
+  const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(scan|scan-code|scan-trace|marks|suggest|analyze|extract|review|status|cancel|library|sync|revise|keep|put-back|things-remove|things-write)$/.exec(url);
   if (objs) {
     const name = decodeURIComponent(objs[1]), what = objs[2];
     storyboardPath(name);
@@ -22,6 +24,7 @@ export const objectRoutes: Routes = async (req, res, url, query) => {
     }
     // The scan: the look's code parsed for what it draws, no model (tools/objects/scan.ts).
     if (what === 'scan' && req.method === 'GET') return reply(res, 200, { scan: await readScan(name, new URLSearchParams(query ?? '').get('look') ?? '') });
+    if (what === 'marks' && req.method === 'GET') return reply(res, 200, await readMarks(name, new URLSearchParams(query ?? '').get('look') ?? ''));
     if (what === 'scan-code' && req.method === 'GET') {
       const q = new URLSearchParams(query ?? '');
       return reply(res, 200, await traceCode(name, q.get('look') ?? '', q.get('scene') ?? ''));
@@ -31,6 +34,17 @@ export const objectRoutes: Routes = async (req, res, url, query) => {
     if (what === 'cancel') return reply(res, 200, { ok: cancelObjectsJob(name) });
     const body = JSON.parse((await readBody(req)) || '{}') as Partial<ObjectsRequest> & { names?: unknown; candidates?: unknown; clear?: unknown };
     if (what === 'scan') return reply(res, 200, { scan: await runScan(name, typeof body.look === 'string' ? body.look : undefined) });
+    if ((what === 'marks' || what === 'suggest') && typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
+    // The creator's marks, sent whole: checked, and kept as they are.
+    if (what === 'marks' && typeof body.look === 'string') {
+      const { marks, error } = checkMarks((body as { marks?: unknown }).marks);
+      if (!marks) return reply(res, 400, { error });
+      return reply(res, 200, await changeMarks(name, body.look, () => marks));
+    }
+    if (what === 'suggest' && typeof body.look === 'string') {
+      if (!ENGINES.includes(body.engine as ShotEngine) || typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose an engine and a model.' });
+      return reply(res, 200, await startSuggestJob(name, { look: body.look, engine: body.engine as ShotEngine, model: body.model, ...(typeof body.effort === 'string' && { effort: body.effort }) }));
+    }
     if (what === 'scan-trace') {
       const t = body as { scene?: unknown; at?: unknown; style?: unknown; fns?: unknown; error?: unknown };
       if (typeof body.look !== 'string' || typeof t.scene !== 'string' || typeof t.at !== 'number' || typeof t.style !== 'string' || !t.fns || typeof t.fns !== 'object') return reply(res, 400, { error: 'A trace is {look, scene, at, style, fns}.' });

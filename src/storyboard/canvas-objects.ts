@@ -82,7 +82,7 @@ export interface CandidatePatch { id: string; status?: Candidate['status']; at?:
 export interface ObjectsJob {
   id: string; board: string; look: string; started: number;
   /** analyze and extract: candidates and objects from scenes; helpers: a look's things, their helpers written from their depictions. */
-  kind: 'analyze' | 'extract' | 'helpers';
+  kind: 'analyze' | 'extract' | 'helpers' | 'suggest';
   phase: 'analyze' | 'write' | 'rewrite';
   scenes: string[];
   /** Candidates named (analyze); objects written so far (extract), and scenes rewritten to call them. */
@@ -90,7 +90,7 @@ export interface ObjectsJob {
   log: { at: number; text: string; tone?: 'ok' | 'warn' | 'error' }[];
   cost?: number;
 }
-export interface ObjectsDone { id: string; board: string; kind: 'analyze' | 'extract' | 'helpers'; ok: boolean; error?: string; found: string[]; done: string[]; failed: { scene: string; error: string }[]; finished: number; seconds: number; cost?: number }
+export interface ObjectsDone { id: string; board: string; kind: 'analyze' | 'extract' | 'helpers' | 'suggest'; ok: boolean; error?: string; found: string[]; done: string[]; failed: { scene: string; error: string }[]; finished: number; seconds: number; cost?: number }
 export interface ObjectsStatus { job: ObjectsJob | null; last: ObjectsDone | null }
 
 /** The most code one library object may be: it carries its own parts (an engine with its dials and states runs to tens of thousands). */

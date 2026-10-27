@@ -41,8 +41,12 @@ function run(scene: Scene, c: CanvasRenderingContext2D, s: number, d: number, vi
   return tracer.spans();
 }
 
-/** The moments a scene is looked at: ten, evenly through it. */
-export const traceTimes = (d: number) => Array.from({ length: 10 }, (_, k) => Math.round(d * (k + .5) / 10 * 100) / 100);
+/**
+ * The moments a scene is looked at: 24 evenly through it, its first and last instants, and each beat once landed,
+ * so a thing on screen for a second or only at the ends is seen.
+ */
+export const traceTimes = (d: number, moments: number[] = []) => [...new Set([.05, ...Array.from({ length: 24 }, (_, k) => d * (k + .5) / 24), Math.max(0, d - .05), ...moments]
+  .filter(t => t >= 0 && t <= d).map(t => Math.round(t * 100) / 100))].sort((a, b) => a - b);
 
 const idle = () => new Promise(r => setTimeout(r, 0));
 const middle = (xs: [number, number][]) => [...xs].sort((a, b) => a[0] * a[1] - b[0] * b[1])[xs.length >> 1];
@@ -51,7 +55,7 @@ const middle = (xs: [number, number][]) => [...xs].sort((a, b) => a[0] * a[1] - 
  * Trace a marked scene: every function's calls over its moments, by function id. A moment that throws stops it, with
  * what it threw. Yields to the page between frames.
  */
-export async function traceScene(t: TraceCode, times = traceTimes(t.seconds)): Promise<{ fns: Record<string, FnTrace>; error?: string }> {
+export async function traceScene(t: TraceCode, times = traceTimes(t.seconds, t.moments)): Promise<{ fns: Record<string, FnTrace>; error?: string }> {
   const scene = compile(t);
   if (!scene) return { fns: {}, error: 'The scene does not compile with its functions marked.' };
   const canvas = Object.assign(document.createElement('canvas'), { width: TRACE_W, height: TRACE_H }), c = canvas.getContext('2d')!;

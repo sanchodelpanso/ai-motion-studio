@@ -8,7 +8,7 @@ import { parseAst } from 'rolldown/parseAst';
 import { kindOf, type ObjectScan, type ScanFamily, type ScanFunction, type ScanInline, type ScanKind, type ScanSource, type ScanVariant, type SceneTrace, type TraceCode } from '../../src/storyboard/object-scan.ts';
 import { isGraphCode } from '../../src/sg/look.ts';
 import { sharedCopies, sharedIn } from '../../src/storyboard/shared-code.ts';
-import { durationOf, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { durationOf, keyMoments, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { RENDERS_DIR } from '../paths.ts';
 import { readStoryboard, storyboardPath } from '../storyboard-store.ts';
 import { fail } from '../http.ts';
@@ -53,6 +53,8 @@ const SAME_THING = 0.6;
 /** Under one name, code this alike is one thing: a name alone (draw, f, top) joins nothing. */
 const SAME_NAME = 0.2;
 const NEAR_AT = 0.3, NEAR_MAX = 5;
+/** A drawing function shorter than this, of no kind and calling nothing that draws, is a helper (scan-ts `helper`). */
+const HELPER_CHARS = 300;
 
 /** refs: every name its own body calls or reads, the calls and the functions it hands on (to forEach, as an option). */
 interface Raw { fn: ScanFunction; shingles: Uint32Array; chars: number; text: string; paintLines: number[]; refs: string[] }
@@ -235,14 +237,16 @@ export function scanLook(doc: StoryboardDoc, look: Look2D): ObjectScan {
   const errors: ObjectScan['errors'] = [], raws: Raw[] = [];
   raws.push(...collect(look.style ?? '', 'style', errors));
   for (const [id, s] of Object.entries(look.shared ?? {})) raws.push(...collect(s.code, `shared:${id}`, errors));
-  const order = doc.scenes.map(s => s.id).filter(id => look.scenes[id]), sceneIds = [...order, ...Object.keys(look.scenes).filter(id => !order.includes(id))];
+  // The video's scenes: a drawing the look keeps of a scene no longer in the video is not read.
+  const sceneIds = doc.scenes.map(s => s.id).filter(id => look.scenes[id]);
   // A scene drawn as a scene graph is a graph, not canvas code: it has no functions to read.
   for (const id of sceneIds) if (!isGraphCode(look.scenes[id].code ?? '')) raws.push(...collect(withoutCopies(look.scenes[id].code ?? ''), `scene:${id}`, errors));
 
   // Names resolve as the code runs: a function written inside the caller or around it first, then the top level of
   // the scene's own code, of the shared code it carries, and of the style (all one script when a scene is drawn).
+  // Written twice in one place, the later one is the one that runs (as a function declaration does).
   const at = new Map<string, Raw>();
-  for (const r of raws) { const key = `${r.fn.source}|${r.fn.outer.join('>')}|${r.fn.name}`; if (!at.has(key)) at.set(key, r); }
+  for (const r of raws) at.set(`${r.fn.source}|${r.fn.outer.join('>')}|${r.fn.name}`, r);
   const top = (source: string, name: string) => at.get(`${source}||${name}`);
   const lexical = (r: Raw, name: string) => {
     const around = [...r.fn.outer, r.fn.name];
@@ -280,12 +284,16 @@ export function scanLook(doc: StoryboardDoc, look: Look2D): ObjectScan {
     for (const r of seen) r.fn.scenes.push(id);
   }
 
-  // Variants: the same code, wherever it is written. The scenes' draws are the scenes, not things.
+  // Variants: the same code, wherever it is written. A scene's draw is the scene, not a thing; one written above it
+  // is an old drawing that never runs.
   const byHash = new Map<string, Raw[]>();
-  for (const r of raws) if (!entries.has(r)) byHash.set(r.fn.hash, [...(byHash.get(r.fn.hash) ?? []), r]);
+  for (const r of raws) if (!entries.has(r) && !(r.fn.name === 'draw' && !r.fn.outer.length && r.fn.source.startsWith('scene:'))) byHash.set(r.fn.hash, [...(byHash.get(r.fn.hash) ?? []), r]);
+  /** A small drawing helper: a nested draw, or a few paints of its own in a short function of no kind, calling nothing that draws. */
+  const helper = (r: Raw) => (r.fn.name === 'draw' && r.fn.outer.length > 0) || (r.chars < HELPER_CHARS && !kindOf(r.fn.name)
+    && r.paintLines.length <= 4 && !callees.get(r)!.some(c => c.fn.draws));
   const variants: (ScanVariant & { raws: Raw[] })[] = [...byHash.values()].map(rs => ({
     hash: rs[0].fn.hash, shape: rs[0].fn.shape, names: [...new Set(rs.map(r => r.fn.name))], functions: rs.map(r => r.fn.id),
-    scenes: [...new Set(rs.flatMap(r => r.fn.scenes))], chars: rs[0].chars, code: rs[0].text, near: [], raws: rs,
+    scenes: [...new Set(rs.flatMap(r => r.fn.scenes))], chars: rs[0].chars, code: rs[0].text, near: [], raws: rs, ...(helper(rs[0]) && { helper: true as const }),
   }));
   const drawing = variants.filter(v => v.raws.some(r => r.fn.draws));
   for (let i = 0; i < drawing.length; i++) for (let j = i + 1; j < drawing.length; j++) {
@@ -362,7 +370,8 @@ export function instrumentScene(doc: StoryboardDoc, look: Look2D, scene: string)
   const ids: string[] = [], copies = sharedCopies(code).filter(c => !c.folded);
   const style = instrumented(look.style ?? '', () => 'style', ids);
   const marked = instrumented(code, pos => { const c = copies.find(c => pos > c.start && pos < c.end); return c ? `shared:${c.id}` : `scene:${scene}`; }, ids);
-  return { style, code: marked, ids, at: look.scenes[scene].at, styleHash: hex(look.style ?? ''), seconds: durationOf(sc) };
+  const seconds = durationOf(sc);
+  return { style, code: marked, ids, at: look.scenes[scene].at, styleHash: hex(look.style ?? ''), seconds, moments: keyMoments(sc, 16).map(f => Math.round(f * seconds * 100) / 100) };
 }
 
 /** The marked code of a scene of the board's look, for the page to trace. */

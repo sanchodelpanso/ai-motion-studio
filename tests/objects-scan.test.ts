@@ -66,3 +66,32 @@ test('a name says what kind of thing it draws, from its last word that does', ()
   assert.equal(kindOf('thoughtPills'), 'pill');
   assert.equal(kindOf('ease'), '');
 });
+
+test('a small drawing helper is flagged: short, of no kind, painting a little and calling nothing that draws', () => {
+  const scan = scanLook(doc, look), v = (name: string) => scan.variants.find(x => x.names.includes(name))!;
+  // A tower is a kind of thing, however short; a pill paints more than a few times.
+  assert.equal(v('tower').helper, undefined);
+  assert.equal(v('ease').helper, true);
+  assert.equal(v('pill').helper, undefined);
+  assert.equal(v('card').helper, undefined);
+});
+
+test('marks are checked, and come to a merge plan: the standard, its copies, where each is and what calls it', async () => {
+  const { checkMarks, mergePlan } = await import('../tools/objects/marks.ts');
+  const { leftovers } = await import('../tools/objects/suggest.ts');
+  const scan = scanLook(doc, look);
+  assert.match(checkMarks({ groups: [{ id: 'g', name: 'pill', members: ['a'], keep: 'b', from: 'creator', at: 1 }], leave: [], inline: [] }).error!, /standard/);
+  const { marks } = checkMarks({ groups: [
+    { id: 'g', name: 'pill', members: ['scene:one#pill', 'scene:two#tagPill'], keep: 'scene:one#pill', from: 'creator', at: 1 },
+    { id: 's', name: 'maybe', members: ['shared:city#tower'], from: 'model', status: 'suggested', at: 1 },
+  ], leave: ['style#card'], inline: [] });
+  assert.ok(marks);
+  const plan = mergePlan(scan, marks!);
+  // Only what the creator marked: a suggestion is not a plan.
+  assert.deepEqual(plan.map(p => p.name), ['pill']);
+  assert.equal(plan[0].keep!.id, 'scene:one#pill');
+  assert.deepEqual(plan[0].copies.map(c => c.id), ['scene:two#tagPill']);
+  assert.deepEqual(plan[0].keep!.callers, ['scene:one#draw']);
+  // Marked and left-alone functions are not left over for a model.
+  assert.ok(!leftovers(scan, marks!).some(v => v.functions.some(f => ['scene:one#pill', 'style#card'].includes(f))));
+});

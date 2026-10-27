@@ -58,6 +58,11 @@ export interface ScanVariant {
   code: string;
   /** The other variants whose code is closest to this one's, most alike first (0..1, shared runs of tokens). */
   near: { hash: string; score: number }[];
+  /**
+   * A small drawing helper, not a thing: a polygon fill, a line, a draw nested in another function. Under 300
+   * characters, of no kind its names say, painting a few times itself and calling nothing else that draws.
+   */
+  helper?: true;
 }
 
 /** Variants that draw one thing, by name, by shape or by most of their code: the candidates to merge into one object. */
@@ -104,7 +109,34 @@ export interface FnTrace {
 /** A scene's trace, for the drawing and the style it was traced on: a scene drawn since, or a new style, is traced again. */
 export interface SceneTrace { at: number; style: string; error?: string; fns: Record<string, FnTrace> }
 /** What the page is sent to trace a scene: its code and the style with every function marked, and what each mark is. */
-export interface TraceCode { style: string; code: string; ids: string[]; at: number; styleHash: string; seconds: number }
+export interface TraceCode { style: string; code: string; ids: string[]; at: number; styleHash: string; seconds: number; /** The scene's beats once landed, and its end, in seconds: looked at besides the even moments. */ moments: number[] }
+
+/**
+ * Variants the creator marks as one object, by the ids of their functions (so a mark holds over rescans and edits that
+ * keep the names): `keep` is the function whose drawing is the standard the others are made to match. A model's
+ * suggestion is a group too, until accepted or thrown away.
+ */
+export interface ObjectGroup {
+  id: string; name: string; members: string[]; keep?: string;
+  /** What it is, in a line: a model's suggestion says. */
+  means?: string;
+  from: 'creator' | 'model';
+  status?: 'suggested';
+  at: number;
+}
+/** Drawing painted inline in a scene's draw that a model named: what it is, and the variant it is a copy of, if one. */
+export interface InlineSuggestion { scene: string; lines: [number, number]; name: string; means: string; sameAs?: string }
+/** The creator's marks on a look's objects: renders/objects-scan/<board>/<look>.marks.json. */
+export interface ObjectMarks {
+  groups: ObjectGroup[];
+  /** Functions marked to leave alone: not copies of anything, nothing to merge. */
+  leave: string[];
+  inline: InlineSuggestion[];
+  at: number;
+}
+export const emptyMarks = (): ObjectMarks => ({ groups: [], leave: [], inline: [], at: 0 });
+/** Asking a model about what the scan and the creator left: the drawing functions in no group, and the inline drawing. */
+export interface SuggestRequest { look: string; engine: import('./api.ts').ShotEngine; model: string; effort?: string }
 
 export interface ObjectScan {
   board: string; look: string; at: number;
