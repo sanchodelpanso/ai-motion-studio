@@ -1,6 +1,6 @@
 import type { BoardPreview } from './board-preview.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
-import type { ObjectScan } from './object-scan.ts';
+import type { ObjectScan, SceneTrace, TraceCode } from './object-scan.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -170,6 +170,9 @@ export const objectsApi = {
   status: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
   /** The look's code parsed for the things it draws (src/storyboard/object-scan.ts): the last scan, or a new one. */
   scan: (board: string, look: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan?look=${encodeURIComponent(look)}`).then(r => json<{ scan: ObjectScan | null }>(r)).then(r => r.scan),
+  /** A scene's code and style with every function marked, to trace; and its trace kept. */
+  traceCode: (board: string, look: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan-code?look=${encodeURIComponent(look)}&scene=${encodeURIComponent(scene)}`).then(r => json<TraceCode>(r)),
+  saveTrace: (board: string, look: string, scene: string, trace: SceneTrace) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan-trace`, send('POST', { look, scene, ...trace })).then(r => json<{ ok: boolean }>(r)),
   rescan: (board: string, look?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan`, send('POST', { look })).then(r => json<{ scan: ObjectScan }>(r)).then(r => r.scan),
   library: (board: string, libraryLook: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
   /** Step one: a model names the objects the scenes draw and the code that draws each. */

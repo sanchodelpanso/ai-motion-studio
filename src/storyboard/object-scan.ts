@@ -80,6 +80,32 @@ export interface ScanKind { kind: string; variants: string[]; names: string[]; s
 /** Drawing in a scene's draw that no function holds: lines that paint, in runs. */
 export interface ScanInline { scene: string; runs: [number, number][]; paints: number }
 
+/**
+ * How one function drew in one scene, from frames of the scene run with every call traced (src/storyboard/object-trace.ts).
+ * Sizes are pixels of the 1600 × 900 frame; steady calls are those drawn whole, inside the frame and opaque.
+ */
+export interface FnTrace {
+  /** Calls that painted, over the frames looked at. */
+  calls: number;
+  /** The middle size of its steady calls (all its calls when none was steady), and the smallest and largest. */
+  size: [number, number];
+  min: [number, number];
+  max: [number, number];
+  /** The share of its calls that cast a shadow, 0..1. */
+  shadow: number;
+  colours: string[];
+  /** Weight and size on the frame ("600 15px"). */
+  fonts: string[];
+  /** Corner radii on the frame, px. */
+  radii: number[];
+  /** Its largest steady call: when, and where on the frame (fractions): its picture. */
+  best: { t: number; box: [number, number, number, number] };
+}
+/** A scene's trace, for the drawing and the style it was traced on: a scene drawn since, or a new style, is traced again. */
+export interface SceneTrace { at: number; style: string; error?: string; fns: Record<string, FnTrace> }
+/** What the page is sent to trace a scene: its code and the style with every function marked, and what each mark is. */
+export interface TraceCode { style: string; code: string; ids: string[]; at: number; styleHash: string; seconds: number }
+
 export interface ObjectScan {
   board: string; look: string; at: number;
   /** When each scene was drawn, as scanned: a scene drawn since is out of date here. */
@@ -93,6 +119,10 @@ export interface ObjectScan {
   /** Biggest first. */
   kinds: ScanKind[];
   inline: ScanInline[];
+  /** By scene: how its functions drew, once the page has traced it. */
+  trace?: Record<string, SceneTrace>;
+  /** The style's hash as scanned: a trace on another style is out of date. */
+  styleHash?: string;
   totals: { functions: number; drawing: number; variants: number; families: number; inlinePaints: number; chars: number };
 }
 

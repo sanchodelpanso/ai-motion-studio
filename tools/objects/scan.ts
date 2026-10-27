@@ -5,10 +5,10 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseAst } from 'rolldown/parseAst';
-import { kindOf, type ObjectScan, type ScanFamily, type ScanFunction, type ScanInline, type ScanKind, type ScanSource, type ScanVariant } from '../../src/storyboard/object-scan.ts';
+import { kindOf, type ObjectScan, type ScanFamily, type ScanFunction, type ScanInline, type ScanKind, type ScanSource, type ScanVariant, type SceneTrace, type TraceCode } from '../../src/storyboard/object-scan.ts';
 import { isGraphCode } from '../../src/sg/look.ts';
 import { sharedCopies, sharedIn } from '../../src/storyboard/shared-code.ts';
-import type { Look2D, StoryboardDoc } from '../../src/storyboard/types.ts';
+import { durationOf, type Look2D, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { RENDERS_DIR } from '../paths.ts';
 import { readStoryboard, storyboardPath } from '../storyboard-store.ts';
 import { fail } from '../http.ts';
@@ -29,10 +29,13 @@ export async function readScan(board: string, look: string): Promise<ObjectScan 
 export async function runScan(board: string, lookId?: string): Promise<ObjectScan> {
   const doc = await readStoryboard(board), id = lookId || doc.look2d || doc.looks2d?.[0]?.id, look = doc.looks2d?.find(l => l.id === id);
   if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
-  const scan = scanLook(doc, look), file = scanFile(board, look.id), tmp = `${file}.${process.pid}.tmp`;
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(tmp, `${JSON.stringify(scan)}\n`);
-  await rename(tmp, file);
+  const scan = scanLook(doc, look), was = await readScan(board, look.id);
+  // The traces of scenes not drawn since, on the same style, still hold.
+  const held = Object.entries(was?.trace ?? {}).filter(([id, t]) => t.at === look.scenes[id]?.at && t.style === scan.styleHash);
+  if (held.length) scan.trace = Object.fromEntries(held);
+  const run = writing.then(() => keep(board, look.id, scan));
+  writing = run.catch(() => undefined);
+  await run;
   return scan;
 }
 
@@ -70,6 +73,8 @@ function kids(n: Node): Node[] {
   }
   return out;
 }
+/** The code's syntax; positions are the string's (UTF-16), as code.slice wants them. */
+const parse = (code: string) => parseAst(code, { lang: 'js' }) as unknown as Node;
 const FN = new Set(['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression']);
 const keyName = (k: unknown) => isNode(k) ? (k.type === 'Identifier' ? k.name as string : k.type === 'Literal' && typeof k.value === 'string' ? k.value : undefined) : undefined;
 const prop = (n: Node) => n.type === 'MemberExpression' && !n.computed ? keyName(n.property) : undefined;
@@ -129,30 +134,40 @@ function casts(p: string, value: unknown): boolean {
   return !(typeof value.value === 'string' && /^(transparent|rgba\([^)]*,\s*0\)|#0000|#00000000)$/i.test(value.value.trim()));
 }
 
-/** Every named function in one source's code, described from its own body. */
-function collect(code: string, source: ScanSource, errors: ObjectScan['errors']): Raw[] {
-  let program: Node;
-  try { program = parseAst(code, { lang: 'js' }) as unknown as Node; }
-  catch (e) { errors.push({ source, error: (e as Error).message.split('\n').slice(0, 3).join(' ') }); return []; }
-  const starts = [0];
-  for (let k = code.indexOf('\n'); k >= 0; k = code.indexOf('\n', k + 1)) starts.push(k + 1);
-  const line = (pos: number) => { let lo = 0, hi = starts.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (starts[mid] <= pos) lo = mid; else hi = mid - 1; } return lo + 1; };
-
-  const found: { name: string; outer: string[]; node: Node; fn: Node }[] = [];
-  const up: Node[] = [];
+interface Found { id: string; name: string; outer: string[]; source: ScanSource; node: Node; fn: Node }
+/** The named functions in parsed code, in order, each with its id: `sourceAt` says whose code a position is in. */
+function functionsIn(program: Node, sourceAt: (pos: number) => ScanSource): Found[] {
+  const found: Omit<Found, 'id'>[] = [], up: Node[] = [];
   const visit = (n: Node, outer: string[]) => {
     const d = declared(n, up);
     up.push(n);
-    if (d) { found.push({ ...d, outer, node: n }); for (const k of kids(d.fn)) visit(k, [...outer, d.name]); }
+    if (d) { found.push({ ...d, outer, node: n, source: sourceAt(n.start) }); for (const k of kids(d.fn)) visit(k, [...outer, d.name]); }
     else for (const k of kids(n)) visit(k, outer);
     up.pop();
   };
   visit(program, []);
   // Two functions of one name in one place (in two branches) keep apart.
-  const ids = new Map<string, number>();
+  const seen = new Map<string, number>();
+  return found.map(f => {
+    const key = `${f.source}#${[...f.outer, f.name].join('>')}`, n = (seen.get(key) ?? 0) + 1;
+    seen.set(key, n);
+    return { ...f, id: n > 1 ? `${key}~${n}` : key };
+  });
+}
+
+/** Every named function in one source's code, described from its own body. */
+function collect(code: string, source: ScanSource, errors: ObjectScan['errors']): Raw[] {
+  let program: Node;
+  try { program = parse(code); }
+  catch (e) { errors.push({ source, error: (e as Error).message.split('\n').slice(0, 3).join(' ') }); return []; }
+  const starts = [0];
+  for (let k = code.indexOf('\n'); k >= 0; k = code.indexOf('\n', k + 1)) starts.push(k + 1);
+  const line = (pos: number) => { let lo = 0, hi = starts.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (starts[mid] <= pos) lo = mid; else hi = mid - 1; } return lo + 1; };
+
+  const found = functionsIn(program, () => source);
   const named = new Set<Node>(found.map(f => f.fn));
 
-  return found.map(({ name, outer, node, fn }) => {
+  return found.map(({ id, name, outer, node, fn }) => {
     const canvas: Record<string, number> = {}, calls = new Set<string>(), refs = new Set<string>(), radii: number[] = [], fonts = new Set<string>(), colours = new Set<string>(), paintLines: number[] = [];
     let shadowOwn = false;
     const strings = (s: string) => {
@@ -188,10 +203,8 @@ function collect(code: string, source: ScanSource, errors: ObjectScan['errors'])
     };
     for (const k of kids(fn)) walk(k, fn);
     const text = code.slice(node.start, node.end), toks = tokens(node);
-    const path = [...outer, name].join('>'), seen = (ids.get(path) ?? 0) + 1;
-    ids.set(path, seen);
     const scanned: ScanFunction = {
-      id: `${source}#${path}${seen > 1 ? `~${seen}` : ''}`, name, source, outer, lines: [line(node.start), line(node.end)],
+      id, name, source, outer, lines: [line(node.start), line(node.end)],
       params: (fn.params as Node[]).map(p => code.slice(p.start, p.end)), hash: hex(text.replace(/\s+/g, ' ').trim()), shape: hex(toks.join(' ')),
       canvas, paints: paintLines.length > 0, draws: false, shadow: shadowOwn,
       radii: [...new Set(radii)].sort((a, b) => a - b), fonts: [...fonts].sort(), colours: [...colours].sort(), calls: [...calls].sort(), scenes: [],
@@ -326,7 +339,7 @@ export function scanLook(doc: StoryboardDoc, look: Look2D): ObjectScan {
 
   const functions = raws.map(r => r.fn);
   return {
-    board: doc.id, look: look.id, at: Date.now(),
+    board: doc.id, look: look.id, at: Date.now(), styleHash: hex(look.style ?? ''),
     sceneAt: Object.fromEntries(sceneIds.map(id => [id, look.scenes[id].at])), errors, functions,
     variants: variants.map(({ raws: _, ...v }) => v), families, kinds, inline,
     totals: {
@@ -334,4 +347,68 @@ export function scanLook(doc: StoryboardDoc, look: Look2D): ObjectScan {
       inlinePaints: inline.reduce((n, i) => n + i.paints, 0), chars: variants.reduce((n, v) => n + v.chars, 0),
     },
   };
+}
+
+/**
+ * A scene's code and the style it runs on, with every named function marked for the page to trace
+ * (src/storyboard/object-trace.ts): each call opens a span numbered as its function's id in `ids` and closes it as the
+ * function returns. Only spans are added, on the lines the code had: it draws the same. Code that does not parse is
+ * sent as it is, untraced.
+ */
+export function instrumentScene(doc: StoryboardDoc, look: Look2D, scene: string): TraceCode {
+  const code = look.scenes[scene]?.code, sc = doc.scenes.find(s => s.id === scene);
+  if (!sc) throw fail(404, `No scene "${scene}" on this storyboard.`);
+  if (!code?.trim() || isGraphCode(code)) throw fail(404, `No canvas drawing of the scene "${scene}" in this look.`);
+  const ids: string[] = [], copies = sharedCopies(code).filter(c => !c.folded);
+  const style = instrumented(look.style ?? '', () => 'style', ids);
+  const marked = instrumented(code, pos => { const c = copies.find(c => pos > c.start && pos < c.end); return c ? `shared:${c.id}` : `scene:${scene}`; }, ids);
+  return { style, code: marked, ids, at: look.scenes[scene].at, styleHash: hex(look.style ?? ''), seconds: durationOf(sc) };
+}
+
+/** The marked code of a scene of the board's look, for the page to trace. */
+export async function traceCode(board: string, lookId: string, scene: string): Promise<TraceCode> {
+  const doc = await readStoryboard(board), look = doc.looks2d?.find(l => l.id === lookId);
+  if (!look) throw fail(404, 'That look is gone from this storyboard. Reload the page.');
+  return instrumentScene(doc, look, scene);
+}
+
+let writing: Promise<unknown> = Promise.resolve();
+/** Keep a scene's trace in the look's scan, for the drawing and style it was traced on. */
+export function saveTrace(board: string, look: string, scene: string, trace: SceneTrace): Promise<void> {
+  const run = writing.then(async () => {
+    const scan = await readScan(board, look);
+    if (!scan) throw fail(409, 'Scan the code before tracing it.');
+    scan.trace = { ...scan.trace, [scene]: trace };
+    await keep(board, look, scan);
+  });
+  writing = run.catch(() => undefined);
+  return run;
+}
+
+async function keep(board: string, look: string, scan: ObjectScan) {
+  const file = scanFile(board, look), tmp = `${file}.${process.pid}.tmp`;
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(tmp, `${JSON.stringify(scan)}\n`);
+  await rename(tmp, file);
+}
+
+function instrumented(code: string, sourceAt: (pos: number) => ScanSource, ids: string[]): string {
+  let program: Node;
+  try { program = parse(code); } catch { return code; }
+  // At one place, what closes comes before what opens, the innermost closing first and the outermost opening first.
+  const edits: { at: number; key: number; text: string }[] = [];
+  for (const f of functionsIn(program, sourceAt)) {
+    const k = ids.push(f.id) - 1, body = f.fn.body as Node, depth = f.outer.length;
+    if (body.type === 'BlockStatement' && body.end - body.start === 2) edits.push({ at: body.start + 1, key: 5e5, text: `const __ot=__in(${k});try{}finally{__out(__ot)}` });
+    else if (body.type === 'BlockStatement') {
+      edits.push({ at: body.start + 1, key: 1e6 + depth, text: `const __ot=__in(${k});try{` }, { at: body.end - 1, key: 1e3 - depth, text: '}finally{__out(__ot)}' });
+    } else {
+      // An arrow's expression (its brackets are not in it): run in an arrow of its own, inside the span.
+      edits.push({ at: body.start, key: 1e6 + depth, text: `__run(${k},()=>(` }, { at: body.end, key: 1e3 - depth, text: '))' });
+    }
+  }
+  edits.sort((a, b) => a.at - b.at || a.key - b.key);
+  let out = '', at = 0;
+  for (const e of edits) { out += code.slice(at, e.at) + e.text; at = e.at; }
+  return out + code.slice(at);
 }

@@ -5,12 +5,13 @@ import { during } from '../activity.ts';
 import { storyboardPath } from '../storyboard-store.ts';
 import type { CandidatePatch, ObjectsRequest, ReviseRequest } from '../../src/storyboard/canvas-objects.ts';
 import { cancelObjectsJob, clearReview, keepObject, mergeCandidates, removeThings, startHelpersJob, objectsJobStatus, patchReview, putBackObject, readObjects, readReview, reviseObject, startAnalyzeJob, startExtractJob, syncObjects } from '../objects-job.ts';
-import { readScan, runScan } from '../objects/scan.ts';
+import { readScan, runScan, saveTrace, traceCode } from '../objects/scan.ts';
+import type { FnTrace } from '../../src/storyboard/object-scan.ts';
 import { readBody, reply, type Routes } from '../http.ts';
 import { ENGINES } from './common.ts';
 
 export const objectRoutes: Routes = async (req, res, url, query) => {
-  const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(scan|analyze|extract|review|status|cancel|library|sync|revise|keep|put-back|things-remove|things-write)$/.exec(url);
+  const objs = /^\/api\/storyboards\/([^/]+)\/objects\/(scan|scan-code|scan-trace|analyze|extract|review|status|cancel|library|sync|revise|keep|put-back|things-remove|things-write)$/.exec(url);
   if (objs) {
     const name = decodeURIComponent(objs[1]), what = objs[2];
     storyboardPath(name);
@@ -21,11 +22,21 @@ export const objectRoutes: Routes = async (req, res, url, query) => {
     }
     // The scan: the look's code parsed for what it draws, no model (tools/objects/scan.ts).
     if (what === 'scan' && req.method === 'GET') return reply(res, 200, { scan: await readScan(name, new URLSearchParams(query ?? '').get('look') ?? '') });
+    if (what === 'scan-code' && req.method === 'GET') {
+      const q = new URLSearchParams(query ?? '');
+      return reply(res, 200, await traceCode(name, q.get('look') ?? '', q.get('scene') ?? ''));
+    }
     if (what === 'review' && req.method === 'GET') return reply(res, 200, { review: await readReview(name, new URLSearchParams(query ?? '').get('look') ?? '') });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
     if (what === 'cancel') return reply(res, 200, { ok: cancelObjectsJob(name) });
     const body = JSON.parse((await readBody(req)) || '{}') as Partial<ObjectsRequest> & { names?: unknown; candidates?: unknown; clear?: unknown };
     if (what === 'scan') return reply(res, 200, { scan: await runScan(name, typeof body.look === 'string' ? body.look : undefined) });
+    if (what === 'scan-trace') {
+      const t = body as { scene?: unknown; at?: unknown; style?: unknown; fns?: unknown; error?: unknown };
+      if (typeof body.look !== 'string' || typeof t.scene !== 'string' || typeof t.at !== 'number' || typeof t.style !== 'string' || !t.fns || typeof t.fns !== 'object') return reply(res, 400, { error: 'A trace is {look, scene, at, style, fns}.' });
+      await saveTrace(name, body.look, t.scene, { at: t.at, style: t.style, fns: t.fns as Record<string, FnTrace>, ...(typeof t.error === 'string' && { error: t.error.slice(0, 500) }) });
+      return reply(res, 200, { ok: true });
+    }
     if (typeof body.look !== 'string') return reply(res, 400, { error: 'Say which look.' });
     // The look's things: a helper deleted, or written from its depiction.
     const things = (body as { things?: unknown }).things;

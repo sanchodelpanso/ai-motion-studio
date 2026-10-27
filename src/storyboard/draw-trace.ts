@@ -9,7 +9,12 @@ import { compileThumbnail } from './thumbnail.ts';
 /** x, y, width, height as fractions of the canvas, as FrameNode.bounds. */
 export type Box = [number, number, number, number];
 /** One call of a function, or one stretch of lines, and what was painted while it ran. */
-export interface Span { id: string; name: string; call: number; bounds: Box; parent: string | null; /** The most opaque it painted, 0..1: under 1 it is fading. */ alpha: number }
+export interface Span { id: string; name: string; call: number; bounds: Box; parent: string | null; /** The most opaque it painted, 0..1: under 1 it is fading. */ alpha: number; /** How it painted, when the view asks for notes. */ look?: SpanLook }
+/**
+ * How a span painted: whether anything painted while it was open cast a shadow, and what it painted itself (not the
+ * spans inside it): fill and stroke colours, font sizes on the frame, corner radii on the frame.
+ */
+export interface SpanLook { shadow: boolean; colours: string[]; fonts: string[]; radii: number[] }
 /** Something to measure: a function's every call (`fn`), or lines of the scene's code (`lines`, 1-based, inclusive). Its spans are named `id`. */
 export interface Target { id: string; fn?: string; lines?: [number, number] }
 
@@ -45,15 +50,22 @@ export interface TraceView {
   hide?: Set<string>;
   /** Only what these spans paint is painted: the thing on its own. */
   solo?: Set<string>;
+  /** Note how each span paints (its look): shadows, colours, fonts, radii. */
+  notes?: boolean;
 }
+
+/** A note set kept small: a thing painted with a hundred colours is told by its first few. */
+const NOTE_MAX = 16;
+const note = (set: Set<string>, v: string) => { if (set.size < NOTE_MAX) set.add(v); };
 
 export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}): Tracer {
   const A = view.area ?? { x: 0, y: 0, w: c.canvas.width || TRACE_W, h: c.canvas.height || TRACE_H }, W = A.w, H = A.h;
   let path: [number, number][] = [];
   let clip: Rect | null = null;
   const saved: (Rect | null)[] = [];
-  const recs = new Map<string, { id: string; name: string; call: number; box: Rect | null; parent: string | null; alpha: number }>();
-  const stack: { id: string; name: string; box: Rect | null; alpha: number }[] = [];
+  type Rec = { id: string; name: string; call: number; box: Rect | null; parent: string | null; alpha: number; shadow: boolean; colours: Set<string>; fonts: Set<string>; radii: Set<string> };
+  const recs = new Map<string, Rec>();
+  const stack: Rec[] = [];
   // Whether what is painted now is left out of the picture (it is measured all the same).
   const silent = () => (!!view.hide?.size && stack.some(s => view.hide!.has(s.name))) || (!!view.solo && !stack.some(s => view.solo!.has(s.name)));
 
@@ -64,11 +76,20 @@ export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}):
   const scale = () => { const m = c.getTransform(); return Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1; };
   const add = (...p: [number, number][]) => { path.push(...p); };
   const corners = (x: number, y: number, w: number, h: number) => [at(x, y), at(x + w, y), at(x, y + h), at(x + w, y + h)];
-  const paint = (r: Rect) => {
+  const casts = () => !/^(transparent|rgba\([^)]*,\s*0\))$/.test(String(c.shadowColor)) && (c.shadowBlur > 0 || c.shadowOffsetX !== 0 || c.shadowOffsetY !== 0);
+  const paint = (r: Rect, how?: 'fill' | 'stroke' | 'text') => {
     if (!(c.globalAlpha > 0) || !stack.length) return;
     const clipped = clip ? meet(r, clip) : r;
     if (clipped[2] < clipped[0] || clipped[3] < clipped[1]) return;
     for (const s of stack) { s.box = joined(s.box, clipped); s.alpha = Math.max(s.alpha, Math.min(1, c.globalAlpha)); }
+    if (!view.notes) return;
+    if (casts()) for (const s of stack) s.shadow = true;
+    const own = stack.at(-1)!, style = how === 'stroke' ? c.strokeStyle : how ? c.fillStyle : null;
+    if (typeof style === 'string') note(own.colours, style.toLowerCase());
+    if (how === 'text') {
+      const m = /(?:(\d00|bold)\s+)?(\d+(?:\.\d+)?)px/.exec(c.font);
+      if (m) note(own.fonts, `${m[1] === 'bold' ? '700' : m[1] ?? '400'} ${Math.round(Number(m[2]) * scale())}px`);
+    }
   };
   const pad = (r: Rect, k: number): Rect => [r[0] - k, r[1] - k, r[2] + k, r[3] + k];
   const area = (pts: [number, number][]) => pts.length ? hull(pts.map(p => p[0]), pts.map(p => p[1])) : null;
@@ -82,7 +103,7 @@ export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}):
     const y0 = m.actualBoundingBoxAscent !== undefined ? y - m.actualBoundingBoxAscent : y - size * .8;
     const y1 = m.actualBoundingBoxDescent !== undefined ? y + m.actualBoundingBoxDescent : y + size * .2;
     const r = area(corners(x0, y0, x1 - x0, y1 - y0))!;
-    paint(width ? pad(r, c.lineWidth * scale() / 2) : r);
+    paint(width ? pad(r, c.lineWidth * scale() / 2) : r, 'text');
   };
 
   const ops: Record<string, (...a: any[]) => void> = {
@@ -93,16 +114,20 @@ export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}):
     bezierCurveTo(x1: number, y1: number, x2: number, y2: number, x: number, y: number) { add(at(x1, y1), at(x2, y2), at(x, y)); },
     arcTo(x1: number, y1: number, x2: number, y2: number) { add(at(x1, y1), at(x2, y2)); },
     rect(x: number, y: number, w: number, h: number) { add(...corners(x, y, w, h)); },
-    roundRect(x: number, y: number, w: number, h: number) { add(...corners(x, y, w, h)); },
+    roundRect(x: number, y: number, w: number, h: number, r?: number | number[]) {
+      add(...corners(x, y, w, h));
+      const own = stack.at(-1), first = Array.isArray(r) ? r[0] : r;
+      if (view.notes && own && typeof first === 'number') note(own.radii, String(Math.round(Math.min(first, Math.abs(w) / 2, Math.abs(h) / 2) * scale())));
+    },
     arc(x: number, y: number, r: number) { add(...corners(x - r, y - r, 2 * r, 2 * r)); },
     ellipse(x: number, y: number, rx: number, ry: number, rot = 0) {
       const cos = Math.cos(rot), sin = Math.sin(rot);
       add(...[[-rx, -ry], [rx, -ry], [-rx, ry], [rx, ry]].map(([u, v]) => at(x + u * cos - v * sin, y + u * sin + v * cos)));
     },
-    fill(first?: unknown) { const r = typeof first === 'object' && first ? null : area(path); if (r) paint(r); },
-    stroke(first?: unknown) { const r = typeof first === 'object' && first ? null : area(path); if (r) paint(pad(r, c.lineWidth * scale() / 2)); },
-    fillRect(x: number, y: number, w: number, h: number) { paint(area(corners(x, y, w, h))!); },
-    strokeRect(x: number, y: number, w: number, h: number) { paint(pad(area(corners(x, y, w, h))!, c.lineWidth * scale() / 2)); },
+    fill(first?: unknown) { const r = typeof first === 'object' && first ? null : area(path); if (r) paint(r, 'fill'); },
+    stroke(first?: unknown) { const r = typeof first === 'object' && first ? null : area(path); if (r) paint(pad(r, c.lineWidth * scale() / 2), 'stroke'); },
+    fillRect(x: number, y: number, w: number, h: number) { paint(area(corners(x, y, w, h))!, 'fill'); },
+    strokeRect(x: number, y: number, w: number, h: number) { paint(pad(area(corners(x, y, w, h))!, c.lineWidth * scale() / 2), 'stroke'); },
     fillText(t: unknown, x: number, y: number) { text(t, x, y, false); },
     strokeText(t: unknown, x: number, y: number) { text(t, x, y, true); },
     drawImage(img: { width?: number; height?: number; naturalWidth?: number; videoWidth?: number; naturalHeight?: number; videoHeight?: number }, ...a: number[]) {
@@ -133,7 +158,7 @@ export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}):
     ctx,
     open(id, name = id, call = 1) {
       let r = recs.get(id);
-      if (!r) { r = { id, name, call, box: null, parent: stack.at(-1)?.id ?? null, alpha: 0 }; recs.set(id, r); }
+      if (!r) { r = { id, name, call, box: null, parent: stack.at(-1)?.id ?? null, alpha: 0, shadow: false, colours: new Set(), fonts: new Set(), radii: new Set() }; recs.set(id, r); }
       stack.push(r);
     },
     close(id) {
@@ -147,7 +172,10 @@ export function traceContext(c: CanvasRenderingContext2D, view: TraceView = {}):
         // Kept to a frame's width beyond each edge: a camera can carry a thing partly out of the frame.
         const b = meet(r.box, [A.x - W, A.y - H, A.x + 2 * W, A.y + 2 * H]);
         if (!(b[2] > b[0] && b[3] > b[1])) continue;
-        kept.set(r.id, { id: r.id, name: r.name, call: r.call, bounds: [(b[0] - A.x) / W, (b[1] - A.y) / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H], parent: r.parent, alpha: r.alpha });
+        kept.set(r.id, {
+          id: r.id, name: r.name, call: r.call, bounds: [(b[0] - A.x) / W, (b[1] - A.y) / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H], parent: r.parent, alpha: r.alpha,
+          ...(view.notes && { look: { shadow: r.shadow, colours: [...r.colours], fonts: [...r.fonts], radii: [...r.radii].map(Number) } }),
+        });
       }
       // A span's parent is the nearest one above it that painted something.
       for (const s of kept.values()) { let p = s.parent; while (p && !kept.has(p)) p = recs.get(p)?.parent ?? null; s.parent = p; }
