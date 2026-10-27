@@ -1,6 +1,6 @@
 import { readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { AtRule as PostcssAtRule, Node as PostcssNode, Plugin as PostcssPlugin } from 'postcss';
 import { apiProcess, storyboardChanges } from './tools/vite-api.ts';
@@ -12,6 +12,22 @@ function ollamaTarget(host = process.env.OLLAMA_HOST ?? '127.0.0.1:11434') {
   const url = /^https?:\/\//.test(host) ? host : `http://${host}`;
   return url.replace('//0.0.0.0', '//127.0.0.1').replace(/\/$/, '');
 }
+
+/**
+ * Whether Ollama is up, asked of this server: a page asks here before it sends Ollama anything, since every request the
+ * proxy cannot pass on is a 502 in the console. Not under /ollama, which the proxy would take.
+ */
+const ollamaUp: Plugin = {
+  name: 'ollama-up',
+  configureServer(server) {
+    server.middlewares.use('/__ollama', (_req, res) => {
+      const url = ollamaTarget();
+      void fetch(`${url}/api/version`, { signal: AbortSignal.timeout(1500) })
+        .then(r => r.ok ? r.json() as Promise<{ version?: string }> : undefined, () => undefined)
+        .then(v => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ url, ...(v?.version && { version: v.version }) })); });
+    });
+  },
+};
 
 const running = (pid: number) => {
   try { process.kill(pid, 0); return true; } catch (e) { return (e as NodeJS.ErrnoException).code === 'EPERM'; }
@@ -57,7 +73,7 @@ export default defineConfig(({ command }) => ({
   // or an invite (tools/share-gate.ts). The API that runs agents and Blender lives in a process of its own
   // (tools/api-server.ts), so its runs outlive this server; the dev server's own API (tools/vite-studio.ts) answers
   // every other /api/ path itself.
-  plugins: [shareGate(), react(), apiProcess(), storyboardChanges(), dataFiles(), studioApi()],
+  plugins: [shareGate(), react(), apiProcess(), storyboardChanges(), dataFiles(), studioApi(), ollamaUp],
   css: { postcss: { plugins: [hoverOnly] } },
   server: {
     // Reached through a Cloudflare quick tunnel (and any host named in CS_MOTION_HOSTS): the share gate decides who gets in.

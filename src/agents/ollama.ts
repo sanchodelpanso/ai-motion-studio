@@ -79,8 +79,25 @@ export interface ChatClient {
   chat(request: ChatRequest): Promise<ChatResult>;
 }
 
+// In the browser the dev server says first whether Ollama is up (vite.config.ts), so nothing is sent to it while it is
+// off. One answer serves every engine picker on the page for a few seconds.
+let probe: { at: number; answer: Promise<{ url: string; version?: string }> } | undefined;
+const ollamaUp = () => {
+  if (!probe || Date.now() - probe.at > 5000)
+    probe = { at: Date.now(), answer: fetch('/__ollama').then(r => r.json(), () => ({ url: 'the dev server' })) };
+  return probe.answer;
+};
+
 export class OllamaClient implements ChatClient {
   constructor(private base = '/ollama') {}
+
+  /** Throws when Ollama is not running; Node scripts, which call it directly, find out from the request itself. */
+  private async running() {
+    if (this.base !== '/ollama') return undefined;
+    const { url, version } = await ollamaUp();
+    if (!version) throw new Error(`nothing answers at ${url}`);
+    return version;
+  }
 
   private async json<T>(path: string, init?: RequestInit): Promise<T> {
     const res = await fetch(`${this.base}${path}`, init);
@@ -88,15 +105,15 @@ export class OllamaClient implements ChatClient {
     return res.json() as Promise<T>;
   }
 
-  version() {
-    return this.json<{ version: string }>('/api/version').then(v => v.version);
+  async version() {
+    return await this.running() ?? this.json<{ version: string }>('/api/version').then(v => v.version);
   }
 
   /** Installed models with their capabilities (vision, thinking…). Embedding models are left out. */
   async models(): Promise<OllamaModel[]> {
     const mlx = await mlxModels(mlxBase(this.base)).catch(() => []);
     // MLX models are offered with Ollama not running.
-    const tags = await this.json<{ models: { name: string; size: number; details?: { parameter_size?: string; family?: string } }[] }>('/api/tags').catch(e => { if (mlx.length) return null; throw e; });
+    const tags = await this.running().then(() => this.json<{ models: { name: string; size: number; details?: { parameter_size?: string; family?: string } }[] }>('/api/tags')).catch(e => { if (mlx.length) return null; throw e; });
     if (!tags) return mlx;
     const { models } = tags;
     
