@@ -119,6 +119,8 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
         if (source > points.at(-1)![0] && source < durationOf(was)) points.push([source, next.start]);
       } });
       points.push([durationOf(was), d]);
+      const silences = silencePoints(was, parts, d);
+      for (const p of silences) insertPoint(points, p);
       // An unanchored cue stays [time, text]: an undefined third element would be saved as null, which no board accepts.
       const follow = (cues?: Cue[]) => cues && anchoredTimes(scene, cues.map((c): Cue => c[2] ? [milliseconds(mapTime(c[0], points)), c[1], c[2]] : [milliseconds(mapTime(c[0], points)), c[1]])).sort((a, b) => a[0] - b[0]);
       scene = { ...scene, beats: follow(was.beats), type: follow(was.type), sfx: follow(was.sfx) };
@@ -127,7 +129,11 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
       const fill = asked?.fill === 'stretch' ? { fill: 'stretch' as const } : {};
       scene.visualClocks = [...new Set(codes)].map(code => {
         const key = codeKey(code), old = was.visualClocks?.find(c => c.code === key);
-        return { code: key, duration: old?.duration ?? durationOf(was), points: old ? old.points.map(([a, b]) => [a, milliseconds(mapTime(b, points))]) : points, ...fill };
+        if (!old) return { code: key, duration: durationOf(was), points, ...fill };
+        // The silences' points carry over onto the drawing's own time, so a silence cut jumps there too.
+        const moved = old.points.map(([a, b]): [number, number] => [a, milliseconds(mapTime(b, points))]);
+        for (const [o, n] of silences) insertPoint(moved, [milliseconds(sampleClock(old, o)), n]);
+        return { code: key, duration: old.duration, points: moved, ...fill };
       });
       if (scene.beats?.length) scene.visuals = scene.beats.map(([t, text]) => `${t.toFixed(1)}s ${text}`);
     }
@@ -137,6 +143,44 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
     return scene;
   });
   return { ...doc, scenes, duration: cursor };
+}
+
+/**
+ * Where the silences of a scene laid out before (around and between its spoken sentences) that changed length are in
+ * its new layout, as clock points at their ends, so a silence changed never speeds up or slows the picture under the
+ * speech either side. One made shorter plays on from the sentence before it and then jumps, a moment before the next
+ * one (the end of a silence is where its picture holds still), as one made longer holds there. A silence as long as
+ * before adds nothing, so laying a scene out again as it was changes no clock.
+ */
+function silencePoints(was: StoryScene, parts: MeasuredTiming['parts'], d: number): [number, number][] {
+  const old = was.voiceTiming;
+  if (!old || old.signature !== timingSignature(was) || old.parts.length !== parts.length) return [];
+  const spoken = was.narration.flatMap((n, i) => isPause(n) ? [] : [i]);
+  if (!spoken.length) return [];
+  const out: [number, number][] = [];
+  const silence = (o0: number, o1: number, n0: number, n1: number) => {
+    const length = n1 - n0;
+    if (Math.abs(length - (o1 - o0)) <= 0.001) return;
+    out.push([o0, n0]);
+    if (length < o1 - o0 - 0.001) {
+      const tail = Math.min(0.25, length / 2), head = length - tail;
+      out.push([o0 + head, n0 + head], [o1 - tail, n1 - tail]);
+    }
+    out.push([o1, n1]);
+  };
+  silence(0, old.parts[spoken[0]].start, 0, parts[spoken[0]].start);
+  spoken.forEach((i, k) => {
+    const j = spoken[k + 1];
+    silence(old.parts[i].end, j === undefined ? old.duration : old.parts[j].start, parts[i].end, j === undefined ? d : parts[j].start);
+  });
+  return out.map(([a, b]) => [milliseconds(a), milliseconds(b)]);
+}
+
+/** Adds a point to a clock map where it keeps the map monotone (old times rising, new ones not falling). */
+function insertPoint(points: [number, number][], p: [number, number]) {
+  const k = points.findIndex(q => q[0] >= p[0]);
+  if (k <= 0 || points[k][0] === p[0]) return;
+  if (p[1] >= points[k - 1][1] && p[1] <= points[k][1]) points.splice(k, 0, p);
 }
 
 /**

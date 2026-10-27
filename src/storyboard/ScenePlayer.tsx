@@ -3,10 +3,12 @@
 // of a frame. A scene not drawn in the look yet plays its plan instead, beat by beat with the
 // voice-over, under a button to render it, so the video plays through it. A comment is an edit note at that moment (the notes the
 // timeline, Build's "Fix in 2D" and the 3D sequence read), its area and the objects in it written into its text as
-// the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas.
-import { reviewerComments } from './ReviewerComments.tsx';
+// the Review page writes them; the scene's comments show as marks on the scrubber and, at their moment, their areas
+// (comments on the whole scene as an icon on the frame, the reviewers' apart), unless comments are hidden from the video.
+import { reviewerComments, type CommentTab } from './ReviewerComments.tsx';
+import { useUIState } from './ui-state.tsx';
 import { tr } from '../i18n/index.ts';
-import { Copy, ImagePlus, Maximize, Minimize, Pause, Play, SquareDashed, X } from 'lucide-react';
+import { Copy, ImagePlus, Maximize, MessageSquare, MessageSquareOff, Minimize, Pause, Play, SquareDashed, Users, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { drawSketch, drawnInLook, videoInLook, SKETCH_FONTS, type FrameNode } from './sketches/index.ts';
 import { beatsOf, durationOf, isPause, visualLine, type EditNote, type Look2D, type StoryScene, type StoryboardDoc, type StoryboardPatch } from './types.ts';
@@ -63,15 +65,17 @@ export interface SceneClock {
   onFrame(draw: (t: number) => void): () => void;
 }
 
-export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, onCommented, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside }: {
+export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, onCommented, onOpenComments, seekTo, onRender, rendering, renderBlocked, beats, selectedBeat, onBeat, rail, aside }: {
   doc: StoryboardDoc; index: number; look: Look2D;
   /** The video's clock: the player shows its moment in this scene, and play, the scrubber and comments move it. */
   clock: SceneClock;
-  /** What is heard with it (the audio tracks to play), among the controls. */
+  /** The board's controls, among the player's: the playback speed, the audio tracks and, in full screen, the timeline. */
   sound?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
   /** A comment was added: its id. */
   onCommented?(id: string): void;
+  /** The scene's comments opened, on the creator's (agent) or the reviewers' from the icons on the frame. */
+  onOpenComments?(tab: CommentTab): void;
   /** A moment (seconds into the video) to pause on, asked from outside; k tells the same moment asked again. */
   seekTo?: { at: number; k: number } | null;
   /** Draw the scene in the look: what the frame offers while it has no drawing yet. */
@@ -112,6 +116,8 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   const [objects, setObjects] = useState<FrameNode[]>([]);
   const [fonts, setFonts] = useState(0);
   const [full, setFull] = useState(false);
+  /** Whether open comments show on the video (areas at their moment, the scene's as icons); settled ones only in the panel. */
+  const [onVideo, setOnVideo] = useUIState('', 'player.comments', true, v => typeof v === 'boolean');
   // As the video plays it, so the cut in from a scene in another look shows that look.
   const shown = useMemo(() => videoInLook(doc) ?? drawnInLook(doc, look), [doc, look]);
   const drawn = !!look.scenes[s.id];
@@ -121,7 +127,8 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
 
   useEffect(() => { Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined).then(() => setFonts(1)); }, []);
   useEffect(() => {
-    const change = () => setFull(document.fullscreenElement === player.current);
+    // Full screen is the 2D animatic's (its player and, when shown, the timeline under it), or this player alone elsewhere.
+    const change = () => setFull(!!player.current && !!document.fullscreenElement?.contains(player.current));
     document.addEventListener('fullscreenchange', change);
     return () => document.removeEventListener('fullscreenchange', change);
   }, []);
@@ -276,9 +283,15 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
   const beatAt = beats ? beats.reduce((k, b, i) => b.at <= t + 0.01 ? i : k, -1) : -1;
   // Comments whose moment this is: their areas, marked by how they stand.
   const now = s.start + t;
-  const here = notes.flatMap(n => { const a = noteArea(n.text); return a && now >= n.start - 0.3 && now <= n.end + 0.3 ? [{ n, a }] : []; });
+  const here = onVideo ? notes.flatMap(n => { const a = noteArea(n.text); return a && now >= n.start - 0.3 && now <= n.end + 0.3 ? [{ n, a }] : []; }) : [];
   // Open reviewers' comments on a part of the picture, near their moment: what they marked, before it is handed on.
-  const reviewers = reviewerComments(doc, s.id).flatMap(f => { const a = f.anchor!; return !f.resolved && a.area && a.at !== undefined && Math.abs(a.at - t) <= 1 ? [{ f, a: a.area }] : []; });
+  const reviewersOpen = reviewerComments(doc, s.id).filter(f => !f.resolved);
+  const reviewers = onVideo ? reviewersOpen.flatMap(f => { const a = f.anchor!; return a.area && a.at !== undefined && Math.abs(a.at - t) <= 1 ? [{ f, a: a.area }] : []; }) : [];
+  // Comments on the scene as a whole (no part of the picture): an icon each kind, lit near one's moment.
+  const wholeOwn = onVideo ? notes.filter(n => !noteArea(n.text)) : [], wholeReviewers = onVideo ? reviewersOpen.filter(f => !f.anchor?.area) : [];
+  const ownNow = wholeOwn.some(n => now >= n.start - 0.3 && now <= n.end + 0.3), reviewersNow = wholeReviewers.some(f => f.anchor?.at !== undefined && Math.abs(f.anchor.at - t) <= 1);
+  const listed = (lines: string[]) => lines.slice(0, 6).join('\n') + (lines.length > 6 ? `\n${tr('and {n} more', { n: lines.length - 6 })}` : '');
+  const fullRoot = () => player.current?.closest<HTMLElement>('[data-full-root]') ?? player.current;
 
   return <div className={`player scene-player${full ? ' full' : ''}`} ref={player} tabIndex={-1} role="region" aria-label={tr('Scene player')}>
     <div className="frame-row">{rail}<div className="frame-fit"><div className="frame" data-inspect={commenting || undefined} onPaste={commenting ? handlePaste : undefined}
@@ -313,6 +326,14 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
       </div>}
       {here.map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}><span>{tr('Note')} {n.n}</span></div>)}
       {reviewers.map(({ f, a }) => <div key={f.id} className={`note-area reviewer${a.w || a.h ? '' : ' spot'}`} style={boxStyle([a.x, a.y, a.w, a.h])} title={`${f.by}: ${f.text}`}><span>{f.by}</span></div>)}
+      {(!!wholeOwn.length || !!wholeReviewers.length) && <div className="frame-comments" onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
+        {!!wholeOwn.length && <button type="button" className={`frame-comment own${ownNow ? ' now' : ''}`} onClick={() => onOpenComments?.('agent')}
+          aria-label={`${wholeOwn.length} ${tr('comments on the scene, for the agent')}`} title={`${tr('On the scene, for the agent')}:\n${listed(wholeOwn.map(n => `${n.n}. ${noteWords(n.text)}`))}`}>
+          <MessageSquare /><span>{wholeOwn.length}</span></button>}
+        {!!wholeReviewers.length && <button type="button" className={`frame-comment reviewer${reviewersNow ? ' now' : ''}`} onClick={() => onOpenComments?.('reviewers')}
+          aria-label={`${wholeReviewers.length} ${tr('comments on the scene from reviewers')}`} title={`${tr('On the scene, from reviewers')}:\n${listed(wholeReviewers.map(f => `${f.by}: ${f.text}`))}`}>
+          <Users /><span>{wholeReviewers.length}</span></button>}
+      </div>}
       {commenting && !marquee && <div className="frame-tag sides">{tr('Drag over the frame to select an area')}</div>}
       {commenting && area && <div className="inspect-marquee" style={boxStyle(area)} />}
       {writing && area && <div className="inspect-dialog" role="dialog" aria-label={tr('Comment on this area')}
@@ -380,11 +401,15 @@ export default function ScenePlayer({ doc, index, look, clock, sound, onPatch, o
           title={`${tr('Note')} ${n.n}: ${noteWords(n.text)}`} aria-label={`${tr('Note')} ${n.n}`} onClick={() => { pause(); seek(n.start - s.start); }} />)}
       </div>
       {sound}
+      <button className="icon" aria-pressed={onVideo} onClick={() => setOnVideo(!onVideo)} aria-label={tr('Comments on the video')}
+        title={onVideo ? tr('Hide comments from the video (settled ones are only ever in the panel)') : tr('Show open comments on the video: areas at their moment, comments on the whole scene as icons')}>
+        {onVideo ? <MessageSquare /> : <MessageSquareOff />}
+      </button>
       <button className="icon" aria-pressed={commenting} disabled={!drawn} onClick={() => comment(!commenting)} title={tr('Select an area of the frame and comment on it: its card then copies a reference to paste in the chat')} aria-label={tr('Comment on an area')}>
         <SquareDashed />
       </button>
       <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen') : tr('Full screen')} aria-label={full ? tr('Exit full screen') : tr('Full screen')}
-        onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void player.current?.requestFullscreen(); }}>
+        onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void fullRoot()?.requestFullscreen().then(() => player.current?.focus({ preventScroll: true }), () => undefined); }}>
         {full ? <Minimize /> : <Maximize />}
       </button>
     </div>

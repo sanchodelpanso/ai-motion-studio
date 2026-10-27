@@ -813,7 +813,23 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .frame-plan-grid p, .sb .frame-plan-grid ul { display: block; margin: 0; font-size: var(--text-caption); line-height: 1.45; color: var(--muted); }
 .sb .frame-plan-grid ul { padding-left: 16px; }
 .sb .frame-plan-render { display: flex; align-items: center; gap: 12px; padding: 10px 5% 4%; border-top: 1px solid rgba(255, 255, 255, .06); }
-.sb .scene-player.full { display: grid; align-content: center; gap: 10px; padding: 16px; background: #000; }
+.sb .scene-player.full { background: #000; }
+/* Full screen is the 2D animatic's: the player fills it, with the timeline under it while that is shown there; the
+   scene strip, the scene's head and what sits around the player are left out (the scene's comments may stay open). */
+.sb .animatic-fit:fullscreen { height: 100dvh !important; min-height: 0; box-sizing: border-box; padding: 12px 16px; background: #000; overflow: hidden; }
+.sb .animatic-fit:fullscreen > :not(.animatic-scene, .board-player, .cut-panel, dialog) { display: none; }
+.sb .animatic-fit:fullscreen .stage-layout > :not(.scene-stage), .sb .animatic-fit:fullscreen .stage-main > :not(.scene-player) { display: none; }
+.sb .animatic-fit:fullscreen > .cut-panel { max-height: 55dvh; overflow: auto; }
+.sb .animatic-fit:fullscreen .frame-fit { display: grid; place-items: center; }
+.sb .animatic-fit:fullscreen .player:focus { outline: none; }
+/* Comments on the whole scene, one icon each kind, at the frame's top right: the creator's and the reviewers'. */
+.sb .frame-comments { position: absolute; top: 10px; right: 12px; z-index: 7; display: flex; gap: 6px; }
+.sb .frame-comment { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border: 1px solid color-mix(in oklab, var(--cyan) 55%, transparent); border-radius: 14px; background: rgba(10, 11, 13, .72); color: var(--cyan); font: 700 var(--text-label) var(--mono); cursor: pointer; }
+.sb .frame-comment svg { width: 14px; height: 14px; fill: none; stroke: currentColor; }
+.sb .frame-comment.reviewer { border-color: color-mix(in oklab, var(--violet, #b18cff) 60%, transparent); color: var(--violet, #b18cff); }
+.sb .frame-comment.now { background: color-mix(in oklab, var(--cyan) 22%, rgba(10, 11, 13, .8)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--cyan) 35%, transparent); }
+.sb .frame-comment.reviewer.now { background: color-mix(in oklab, var(--violet, #b18cff) 22%, rgba(10, 11, 13, .8)); box-shadow: 0 0 0 2px color-mix(in oklab, var(--violet, #b18cff) 35%, transparent); }
+.sb .frame-comment:hover { color: var(--text); }
 .sb .scene-scrub { position: relative; flex: 1 1 200px; min-width: 140px; display: flex; align-items: center; height: 36px; }
 .sb .scene-scrub input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .sb .scrub-note { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; padding: 0; border: 2px solid var(--ground); border-radius: 50%; background: var(--cyan); cursor: pointer; }
@@ -881,7 +897,7 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .aside-resize:focus-visible { outline: none; }
 body.resizing-x { cursor: col-resize; }
 body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
-.sb .scene-player.full .frame-row > :not(.frame-fit) { display: none; }
+.sb .scene-player.full .frame-row > :not(.frame-fit, #scene-comments-panel) { display: none; }
 .sb .frame-fit { flex: 1; min-width: 0; min-height: 160px; container-type: size; }
 .sb .frame-fit .frame { width: min(100cqw, calc(100cqh * 16 / 9)); }
 .sb .scene-player .controls { flex: none; margin-top: 8px; }
@@ -1979,6 +1995,8 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .final-fix { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 .sb .track-menu { position: relative; }
+.sb .speed-menu .track-menu-list { min-width: 120px; }
+.sb .speed-menu > summary { font-variant-numeric: tabular-nums; }
 .sb .track-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--soft); font-size: var(--text-caption); cursor: pointer; white-space: nowrap; }
 .sb .track-menu > summary::-webkit-details-marker { display: none; }
 .sb .track-menu > summary::after { content: "▾"; color: var(--muted); font-size: var(--text-micro); }
@@ -2847,8 +2865,18 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-item.clip { top: 1px; bottom: 19px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, transparent); }
 .sb .editor-item.clip.unspoken { border-style: dashed; border-color: color-mix(in oklab, var(--warning) 60%, transparent); background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--warning) 10%, transparent) 5px 7px); }
 .sb .editor-item.cue { border: 1px solid color-mix(in oklab, var(--soft) 50%, transparent); }
-.sb .editor-item.note { border: 1px solid color-mix(in oklab, var(--cyan) 50%, var(--line)); background: color-mix(in oklab, var(--cyan) 12%, transparent); }
-.sb .editor-item.note.done { opacity: .5; }
+/* The Motion lane: the picture's stretches, still (hatched; amber once long enough to look at), moving (as strong as how
+   much of the frame changes) and busy (a lot at once). Dragged over while editing, the still part of a range is cut. */
+.sb .editor-row.motion-lane.cuttable { cursor: col-resize; }
+.sb .editor-motion { position: absolute; top: 3px; bottom: 3px; box-sizing: border-box; min-width: 1px; overflow: clip; border-radius: 3px; }
+.sb .editor-motion.moving { background: color-mix(in oklab, var(--cyan) calc(var(--level, .4) * 55%), transparent); }
+.sb .editor-motion.busy { background: color-mix(in oklab, var(--err) calc(var(--level, .6) * 70%), transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--err) 60%, transparent); }
+.sb .editor-motion.still { background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--muted) 22%, transparent) 4px 5px); }
+.sb .editor-motion.still.long { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--warning) 8%, transparent) 0 4px, color-mix(in oklab, var(--warning) 32%, transparent) 4px 5px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent); }
+.sb .editor-motion .editor-label { font: var(--text-label) var(--mono); color: var(--warning); }
+.sb .editor-cut { position: absolute; top: 24px; bottom: 0; z-index: 4; pointer-events: none; background: color-mix(in oklab, var(--err) 16%, transparent); border-inline: 1px solid var(--err); }
+.sb .editor-cut.empty { background: color-mix(in oklab, var(--muted) 12%, transparent); border-color: var(--muted); }
+.sb .editor-cut span { position: absolute; top: 2px; left: 4px; padding: 2px 7px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font: var(--text-caption) var(--display); white-space: nowrap; }
 .sb .editor-cue { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
 .sb .editor-cue.beat { transform: rotate(45deg); border: 1.5px solid var(--cyan); background: var(--ground); }
 .sb .editor-cue.beat.anchored { background: var(--cyan); }

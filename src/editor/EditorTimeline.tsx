@@ -1,7 +1,8 @@
 // The Editor's timeline (docs/editor-implementation-plan.md, ED-08): the cut as the Program resolves it, one lane to a
 // track, under the shared player. It zooms from the whole video down to single frames. What is drawn per pixel (the
 // ruler, waveforms, pauses and words) is painted on a canvas behind the lanes, for the visible stretch only and only
-// when something changes; scenes, cues, clips and notes are elements over it, each with its name for a tooltip.
+// when something changes; scenes, cues, clips and the picture's still and moving stretches are elements over it, each
+// with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type Ref } from 'react';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
@@ -12,6 +13,7 @@ import { readUI, writeUI } from '../storyboard/ui-state.tsx';
 import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } from './program.ts';
 import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
 import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './cut.ts';
+import { LONG_STILL, cutStill, type MotionSpan } from './motion.ts';
 import type { EditCut } from './Inspector.tsx';
 import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
@@ -22,11 +24,11 @@ const LANES = [
   { id: 'ruler', label: '', height: 24 },
   { id: 'chapters', label: 'Chapters', height: 18 },
   { id: 'scenes', label: 'Scenes', height: 30 },
+  { id: 'motion', label: 'Motion', height: 22 },
   { id: 'beats', label: 'Cues', height: 20 },
   { id: 'voice', label: 'Voice', height: 78 },
   { id: 'music', label: 'Music', height: 44 },
   { id: 'effects', label: 'Effects', height: 32 },
-  { id: 'notes', label: 'Notes', height: 22 },
 ] as const;
 type Lane = typeof LANES[number]['id'];
 const GAP = 2;
@@ -57,8 +59,10 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
+  /** The picture's still, moving and busy stretches, as measured so far, and how many scenes are left to measure. */
+  motion?: MotionSpan[]; motionPending?: number;
   onSeek(t: number): void;
   /** Only to watch: nothing is selected or dragged, and a click anywhere moves the playhead. */
   readOnly?: boolean;
@@ -311,7 +315,7 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   }, [follow]);
 
   // Click or drag anywhere on the lanes to move the playhead.
-  const timeAt = (e: ReactPointerEvent) => { const vp = viewport.current!; return Math.min(d, Math.max(0, (e.clientX - vp.getBoundingClientRect().left + vp.scrollLeft) / live.current.zoom)); };
+  const timeAt = (e: { clientX: number }) => { const vp = viewport.current!; return Math.min(d, Math.max(0, (e.clientX - vp.getBoundingClientRect().left + vp.scrollLeft) / live.current.zoom)); };
 
   // ---- editing by dragging: heard and drawn while it moves, saved when let go, a click alone selects ----
   // The edge being moved snaps to what is near it (unless Shift is held, or snapping is off), with a guide line there.
@@ -423,6 +427,45 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
     drag(e, { kind: 'gap', clip: c.clip, anchor: g.anchor }, dt => [{ op: 'gap', clip: c.clip, anchor: g.anchor, keep: ms3(clamp(g.length + dt, 0, 30)) }], c.start + g.at + g.length);
   const dragSilence = (e: ReactPointerEvent, g: LayoutSilence) =>
     drag(e, { kind: 'silence', scene: g.scene, key: g.key }, dt => [{ op: 'sceneGap', scene: g.scene, key: g.key, seconds: ms3(clamp(g.end - g.start + dt, 0, 60)) }], g.end);
+  /** Dragging across the Motion lane cuts the still stretches in the range: the silence under them goes, the speech and
+   *  the motion stay. Its ends snap to where a still stretch starts or ends (unless Shift is held). A click alone moves
+   *  the playhead. */
+  const [cutting, setCutting] = useState<{ from: number; to: number; cut: number; still: number } | null>(null);
+  const dragCut = (e: ReactPointerEvent) => {
+    if (e.button !== 0 || readOnly || !motion?.length) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, spans = motion;
+    const edges = spans.filter(m => m.kind === 'still').flatMap(m => [m.start, m.end]);
+    const snapped = (t: number, free: boolean) => {
+      if (free || !snap) return t;
+      const best = edges.reduce((b, x) => Math.abs(x - t) < Math.abs(b - t) ? x : b, Infinity);
+      return Math.abs(best - t) * zoom <= 8 ? best : t;
+    };
+    const pressed = timeAt(e), from = snapped(pressed, e.shiftKey);
+    el.setPointerCapture(id);
+    let moved = false, plan: ReturnType<typeof cutStill> | null = null;
+    const at = (ev: PointerEvent) => {
+      const to = snapped(timeAt(ev), ev.shiftKey), { doc, program, silences } = live.current;
+      plan = cutStill(doc, program, silences, spans, from, to);
+      setCutting({ from, to, cut: plan.cut, still: plan.still });
+    };
+    const move = (ev: PointerEvent) => { if (ev.pointerId !== id) return; if (Math.abs(ev.clientX - x0) > 3) moved = true; if (moved) at(ev); };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      setCutting(null);
+      if (!moved) onSeek(pressed);
+      else if (ev.type === 'pointerup' && plan?.ops.length) onEdit(plan.ops);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  };
+  /** A still stretch double-clicked is cut whole, as far as its silence goes. */
+  const cutWhole = (m: MotionSpan) => {
+    if (readOnly) return;
+    const plan = cutStill(doc, program, silences, motion ?? [], m.start, m.end);
+    if (plan.ops.length) onEdit(plan.ops);
+  };
 
   // [ and ] shorten and lengthen the selected pause (by 50 ms, 10 ms with Shift); Delete puts it back as it was;
   // Escape lets go of the selection.
@@ -492,9 +535,10 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
-  const notes = doc.sequence?.notes ?? [];
-  const counts: Record<Lane, number | undefined> = { ruler: undefined, chapters: chapters.length, scenes: program.scenes.length, beats: doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0),
-    voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length, notes: notes.length };
+  const longStills = (motion ?? []).filter(m => m.kind === 'still' && m.end - m.start >= LONG_STILL).length;
+  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, chapters: chapters.length, scenes: program.scenes.length, motion: motionPending ? '…' : longStills || undefined,
+    beats: doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0), voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
+  const percent = (level: number) => level < 0.01 ? tr('under 1%') : `${Math.round(level * 100)}%`;
 
   return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('The cut\'s timeline')}>
     <div className="editor-tools">
@@ -511,8 +555,8 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
       {!readOnly && <button type="button" className="quiet" aria-pressed={snap} onClick={toggleSnap} title={tr('Snap edges to scenes, beats, words, cues and the playhead while dragging (N; hold Shift to drag freely)')}>{tr('Snap')}</button>}
       <span className="hint editor-scale">{zoom >= 600 ? `${tr('1 frame')} = ${Math.round(zoom / 30)} px` : `${tr('1 s')} = ${zoom >= 10 ? Math.round(zoom) : zoom.toFixed(1)} px`}</span>
       {readOnly
-        ? <span className="hint editor-keys" title={tr('Space play · J K L shuttle · ← → the scene before or after · ↑ ↓ cuts and markers · I O range (X clears) · + − Z zoom · F full screen')}>{tr('⌘-scroll or pinch to zoom · ← → scenes · ↑ ↓ cuts · hover for every key')}</span>
-        : <span className="hint editor-keys" title={tr('Space play · J K L shuttle · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>}
+        ? <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → the scene before or after · ↑ ↓ cuts and markers · I O range (X clears) · + − Z zoom · F full screen (T shows this timeline there)')}>{tr('⌘-scroll or pinch to zoom · ← → scenes · ↑ ↓ cuts · hover for every key')}</span>
+        : <span className="hint editor-keys" title={tr('Space play · J K L shuttle · < > speed · ← → a frame (⇧ a second) · ↑ ↓ cuts and markers · M marker · I O range (X clears) · + − Z zoom · drag over Motion to cut what is still (double-click a still stretch to cut it all) · [ ] shorten or lengthen what is selected · , . nudge it a frame · Delete reset · ⌘Z undo · N snapping')}>{tr('⌘-scroll or pinch to zoom · ← → frames · ↑ ↓ cuts · hover for every key')}</span>}
     </div>
     <div className="editor-stage" style={{ '--names': `${NAMES}px` } as CSSProperties}>
       <div className="editor-names" aria-hidden="true">
@@ -547,6 +591,18 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
                   onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }], s.end)} />}
               </div>;
             })}
+          </div>
+          <div className={`editor-row motion-lane${readOnly ? '' : ' cuttable'}`} style={{ top: TOP.motion, height: 22 }} onPointerDown={readOnly ? undefined : dragCut}>
+            {(motion ?? []).filter(m => near(m.start, m.end)).map(m => {
+              const seconds = m.end - m.start, long = m.kind === 'still' && seconds >= LONG_STILL, when = `${timecodeTenths(m.start)}–${timecodeTenths(m.end)}`;
+              const title = m.kind === 'still' ? `${tr('Nothing moves')} · ${seconds.toFixed(1)} s · ${when}${how(tr('Drag over it to cut it (only the silence under it goes); double-click to cut all of it.'))}`
+                : `${m.kind === 'busy' ? tr('A lot changes at once') : tr('Moving')} · ${seconds.toFixed(1)} s · ${when}\n${tr('About {p} of the frame changes every quarter second', { p: percent(m.level) })}`;
+              return <div key={`${m.scene}@${m.start}`} className={`editor-motion ${m.kind}${long ? ' long' : ''}`} style={{ ...span(m.start, m.end), '--level': Math.min(1, 0.25 + m.level * 6) } as CSSProperties}
+                title={title} onDoubleClick={m.kind === 'still' && !readOnly ? () => cutWhole(m) : undefined}>
+                {long && <span className="editor-label">{seconds.toFixed(1)} s</span>}
+              </div>;
+            })}
+            {!motion?.length && <span className="editor-lane-empty">{motionPending ? tr('Measuring what moves in the picture…') : tr('No scene drawn in 2D to measure yet.')}</span>}
           </div>
           <div className="editor-row" style={{ top: TOP.beats, height: 20 }}>
             {doc.scenes.flatMap(s => [
@@ -612,10 +668,9 @@ export function EditorTimeline({ doc, program, analysis, index, onSeek, playhead
                 onPointerDown={ev => { const offset = doc.edit?.effects?.[e.id]?.offset ?? 0; drag(ev, { kind: 'effect', id: e.id }, dt => [{ op: 'effect', id: e.id, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }], e.start); }} />;
             }) : <span className="editor-lane-empty">{tr('No sound effects made yet.')}</span>}
           </div>
-          <div className="editor-row" style={{ top: TOP.notes, height: 22 }}>
-            {notes.map(n => <div key={n.id} className={`editor-item note${n.done ? ' done' : ''}`} style={span(n.start, Math.max(n.end, n.start + 0.05))} title={`${tr('Note')} ${n.n}: ${n.text}`}>
-              <span className="editor-label">{tr('Note')} {n.n}</span></div>)}
-          </div>
+          {cutting && <div className={`editor-cut${cutting.cut > 0 ? '' : ' empty'}`} style={span(Math.min(cutting.from, cutting.to), Math.max(cutting.from, cutting.to))} aria-hidden="true">
+            <span>{cutting.cut > 0 ? `${tr('Cut')} ${cutting.cut.toFixed(2)} s${cutting.still - cutting.cut > 0.05 ? ` · ${tr('{s} s of it is speech or a breath, and stays', { s: (cutting.still - cutting.cut).toFixed(1) })}` : ''}` : cutting.still > 0 ? tr('Speech plays here: nothing to cut') : tr('Nothing still here to cut')}</span>
+          </div>}
           {guide !== null && <div className="editor-guide" style={{ left: pct(guide) }} aria-hidden="true" />}
           <div className="editor-playhead" ref={playhead} aria-hidden="true" />
         </div>

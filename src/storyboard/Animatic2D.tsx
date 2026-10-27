@@ -39,6 +39,7 @@ import { AddStateDialog } from './LookThings.tsx';
 import { beatsOf, beforeItsRun, durationOf, earlierDrawings, isPause, noteWork, openNotes, pad2, scenesPointedTo, timecode, type EditNote, type Look2D, type Revision, type RevisionLog, type SceneChange, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
 import { noteRef } from '../chat/refs.ts';
 import { reviewerComments } from './ReviewerComments.tsx';
+import type { CommentTab } from './ReviewerComments.tsx';
 import ScenePlayer, { noteArea, noteImageUrl, noteState, noteWords, sceneNotes, type SceneClock } from './ScenePlayer.tsx';
 import { useUIState } from './ui-state.tsx';
 import { api } from './dev-server.ts';
@@ -907,12 +908,12 @@ interface SceneProps {
   run: Look2DRun;
   /** The video's clock, which plays the cut: the player shows its moment in the scene. */
   clock: SceneClock;
-  /** The audio tracks to play, among the player's controls. */
+  /** The board's controls among the player's: the playback speed, the audio tracks and, in full screen, the timeline. */
   sound?: ReactNode;
   onPatch(patch: StoryboardPatch): unknown;
-  /** The scene's Comments panel: open, and opening it (open = true) or toggling it. */
+  /** The scene's Comments panel: open, and opening it (open = true, on `tab` when given) or toggling it. */
   commenting: boolean;
-  onComments(open?: boolean): void;
+  onComments(open?: boolean, tab?: CommentTab): void;
   /** A moment (seconds into the video) to show in the player. */
   seekTo?: { at: number; k: number } | null;
   /** Codex's latest review of this scene, when it has one, and opening the review panel. */
@@ -1257,7 +1258,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />}
       <div className="stage-main">
         {webgl && look ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
-          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true)} seekTo={seek}
+          : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true)} onOpenComments={tab => onComments(true, tab)} seekTo={seek}
             beats={beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
             rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}

@@ -12,9 +12,11 @@ import { COMMENT_SECTION_LABELS, pad2, timecode, type Finding, type StoryboardDo
 export const reviewerComments = (doc: StoryboardDoc, scene?: string) =>
   (doc.review?.findings ?? []).filter(f => f.by && f.anchor && f.scenes?.length && (!scene || f.scenes.includes(scene)));
 
-/** The panel's two kinds of comments, side by side: the creator's to the agent, and the reviewers'. */
-export function CommentTabs({ agent, reviewers, agentCount, reviewerCount }: { agent: ReactNode; reviewers: ReactNode; agentCount: number; reviewerCount: number }) {
-  const [tab, setTab] = useState<'agent' | 'reviewers'>('agent');
+export type CommentTab = 'agent' | 'reviewers';
+/** The panel's two kinds of comments, side by side: the creator's to the agent, and the reviewers'. Shown on `tab` when given. */
+export function CommentTabs({ agent, reviewers, agentCount, reviewerCount, tab: shown, onTab }: { agent: ReactNode; reviewers: ReactNode; agentCount: number; reviewerCount: number; tab?: CommentTab; onTab?(tab: CommentTab): void }) {
+  const [own, setOwn] = useState<CommentTab>('agent');
+  const tab = shown ?? own, setTab = (t: CommentTab) => { setOwn(t); onTab?.(t); };
   return <>
     <div className="seg-btns comment-tabs" role="radiogroup" aria-label={tr('Comments shown')}>
       <button type="button" role="radio" aria-checked={tab === 'agent'} onClick={() => setTab('agent')} title={tr('Your comments: the agent applies them in 2D')}>{tr('For the agent')} {agentCount}</button>

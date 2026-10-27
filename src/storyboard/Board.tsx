@@ -21,7 +21,7 @@ import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
-import ReviewerComments, { CommentTabs, reviewerComments } from './ReviewerComments.tsx';
+import ReviewerComments, { CommentTabs, reviewerComments, type CommentTab } from './ReviewerComments.tsx';
 import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild, LookChip, LookPanel, NoVideoLook, SceneBuildPanel, SceneComments, scenesLeft, VisualLanguagePanel } from './Animatic2D.tsx';
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
@@ -49,6 +49,8 @@ import { CutSummary, SelectionInspector } from '../editor/Inspector.tsx';
 import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
+import { useMotion } from '../editor/useMotion.ts';
+import { motionSpans } from '../editor/motion.ts';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
@@ -131,6 +133,21 @@ function TrackMenu({ tracks, on, onChange, languages, language, onLanguage }: { 
     </div>
   </details>;
 }
+/** The speeds the video plays at (J and L shuttle from there). */
+const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+/** How fast the video plays: a dropdown of speeds, as the audio tracks are chosen. */
+function SpeedMenu({ rate, onChange }: { rate: number; onChange(rate: number): void }) {
+  const group = useId();
+  return <details className="dropdown track-menu speed-menu">
+    <summary title={tr('Playback speed (< and > step it)')} aria-label={`${tr('Playback speed')}: ${rate}×`}>{rate}×</summary>
+    <div className="track-menu-list" onMouseDown={e => e.preventDefault()}>
+      <div className="track-menu-group" role="radiogroup" aria-label={tr('Playback speed')}>
+        {RATES.map(r => <label key={r}><input type="radio" name={group} checked={r === rate}
+          onChange={e => { onChange(r); e.currentTarget.closest('details')?.removeAttribute('open'); }} /><span>{r === 1 ? tr('Normal') : `${r}×`}</span></label>)}
+      </div>
+    </div>
+  </details>;
+}
 /** View or Edit, at the head of the cut's timeline: a pair of radio buttons, ← and → move between them. */
 function ModeSwitch({ value, onChange }: { value: EditorMode; onChange(mode: EditorMode): void }) {
   return <span className="editor-mode" role="radiogroup" aria-label={tr('Timeline mode')}>
@@ -181,11 +198,18 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
    */
   const [timelineOpen, setTimelineOpen] = useUIState('', 'animatic.timeline', false, v => typeof v === 'boolean');
   const [editorMode, setEditorMode] = useUIState<EditorMode>('', 'editor.mode', 'view', v => EDITOR_MODES.some(m => m.id === v));
+  /**
+   * The 2D animatic in full screen: its player, and the timeline under it while it is shown there (T, or the scissors
+   * among the player's controls), whether or not it is open on the page.
+   */
+  const [full, setFull] = useState(false);
+  const [timelineFull, setTimelineFull] = useUIState('', 'animatic.timeline-full', false, v => typeof v === 'boolean');
+  const timelineShown = workspace === 'animatic' && (full ? timelineFull : timelineOpen);
   // The language the video plays in: its own, or a dub (src/storyboard/dub.ts), the same on every player of the board.
   const [dubId, setDubId] = useUIState<string>(doc.id, 'dub', '', v => typeof v === 'string');
   const dub = doc.dubs?.find(d => d.id === dubId) ?? null;
   // A dub plays as spoken: its cut is the board's, edited in the board's own language.
-  const editing = workspace === 'animatic' && timelineOpen && editorMode === 'edit' && !dub;
+  const editing = timelineShown && editorMode === 'edit' && !dub;
   const [planView, setPlanView] = useUIState<PlanView>(doc.id, 'plan-view', 'overview', v => PLAN_VIEWS.some(view => view.id === v));
   const [sequenceView, setSequenceView] = useUIState<SequenceView>(doc.id, 'sequence-view', 'scene', v => SEQUENCE_VIEWS.some(view => view.id === v));
   const [lookView, setLookView] = useUIState<LookView>(doc.id, 'look-view', '2d', v => LOOK_VIEWS.some(view => view.id === v));
@@ -209,6 +233,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [animaticPanel, setAnimaticPanel] = useState<'' | 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review'>('');
   /** A moment to show in the 2D scene player, asked from its comments (k makes the same moment asked again new). */
   const [playerSeek, setPlayerSeek] = useState<{ at: number; k: number } | null>(null);
+  /** Which of the scene's comments its panel shows: the creator's for the agent, or the reviewers'. */
+  const [commentTab, setCommentTab] = useState<CommentTab>('agent');
   const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => {
     // The panels over the right of the page take turns with the Inspector.
     if (panel !== 'scene' && panel !== 'comments') setInspectorOpen(false);
@@ -258,7 +284,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     if (timeline) above.observe(timeline);
     window.addEventListener('resize', fit);
     return () => { above.disconnect(); window.removeEventListener('resize', fit); };
-  }, [workspace, doc.id, timelineOpen]);
+  }, [workspace, doc.id, timelineShown]);
   // The timeline opened by its button is scrolled into view, the player above it; one remembered open is left where the page starts.
   const revealTimeline = useRef(false);
   useEffect(() => {
@@ -271,6 +297,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // It plays at normal speed, straight on, until J, K and L shuttle it (backwards too, silently).
   const loop: boolean = false, guides: boolean = false;
   const [speed, setSpeed] = useState(1);
+  /** The speed chosen for playing (the menu among the controls, < and >), which J, K and L shuttle from. */
+  const [rate, setRate] = useUIState('', 'player.rate', 1, v => RATES.includes(v));
   const [view, setView] = useState<View>(() => {
     let kept: View;
     try { kept = (localStorage.getItem(VIEW_KEY) as View) || 'look'; } catch { kept = 'look'; }
@@ -403,8 +431,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // The board's own frame shows the sketch, 3D and Compare views; the 2D look plays in the 2D animatic's scene player,
   // on this same clock.
   const frameShown = workspace === 'animatic' && view !== 'look';
-  const live = useRef({ doc: play, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
-  live.current = { ...live.current, doc: play, lookDoc, takes, names, playing, loop, speed, guides, view, voiceOn, soundOn, selectArea, frameShown };
+  const live = useRef({ doc: play, lookDoc, takes, names, playing, loop, speed, rate, guides, view, voiceOn, soundOn, selectArea, frameShown, treeKey: '', dirty: true });
+  live.current = { ...live.current, doc: play, lookDoc, takes, names, playing, loop, speed, rate, guides, view, voiceOn, soundOn, selectArea, frameShown };
   /** What is drawn on this clock elsewhere (the 2D animatic's scene player), told the time at every frame. */
   const frameListeners = useRef(new Set<(t: number) => void>());
   // Frames are drawn on demand: a change marks the frame dirty and wakes the loop, which keeps running only
@@ -458,20 +486,20 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       raf = 0;
       const L = live.current, d = L.doc;
       // Time only runs between frames of one playback, never across an idle gap.
-      const dt = L.playing && last ? Math.min(0.1, (now - last) / 1000) : 0;
+      const dt = L.playing && last ? Math.min(0.1, (now - last) / 1000) : 0, speed = L.speed * L.rate;
       last = L.playing ? now : 0;
       if (!L.dirty && !L.playing) return;
       if (L.playing) {
         const s = d.scenes[sceneAt(d, T.current)];
         // While the sound plays, the picture follows its clock, so a slow frame never pulls the two apart.
         const heard = audio.current!.clock();
-        T.current = heard === null ? T.current + dt * L.speed : Math.max(T.current, heard);
+        T.current = heard === null ? T.current + dt * speed : Math.max(T.current, heard);
         if (L.loop) { if (T.current >= s.end) T.current = s.start + ((T.current - s.end) % durationOf(s)); }
         else if (T.current >= d.duration) { T.current = d.duration - 0.001; setPlaying(false); }
         else if (T.current <= 0 && L.speed < 0) { T.current = 0; setPlaying(false); setSpeed(1); }
         L.dirty = true;
       }
-      audio.current!.sync(T.current, L.playing, L.speed);
+      audio.current!.sync(T.current, L.playing, speed);
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s);
       // The Look view without a look chosen is the mock; 3D and Compare show the Blender render.
       const view = L.view === 'look' && !L.lookDoc ? 'sketch' : L.view, wants3d = view === '3d' || view === 'compare';
@@ -484,7 +512,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         if (video.dataset.src !== src) { video.dataset.src = src; video.src = src; }
         const code = takeClock(take), end = (take.frames - 0.5) / take.fps, timeOf = (t: number) => Math.min(visualTime(s, code, t).seconds, end);
         const at = timeOf(local), rate = (timeOf(local + 0.1) - at) / 0.1;
-        video.playbackRate = Math.min(4, Math.max(0.25, Math.abs(L.speed) * (rate || 1)));
+        video.playbackRate = Math.min(4, Math.max(0.25, Math.abs(speed) * (rate || 1)));
         // Held by its clock, or played backwards (a video cannot be): it is moved frame by frame instead.
         if (L.playing && (rate < 0.05 || L.speed < 0)) { if (!video.paused) video.pause(); if (Math.abs(video.currentTime - at) > 0.5 / take.fps) video.currentTime = at; }
         else if (L.playing) {
@@ -508,7 +536,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         if (L.guides) drawGuides(overlay, s);
         else { overlay.setTransform(1, 0, 0, 1, 0, 0); overlay.clearRect(0, 0, overlay.canvas.width, overlay.canvas.height); }
         if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
-        if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${L.speed !== 1 ? ` · ${L.speed < 0 ? '−' : ''}${Math.abs(L.speed)}×` : ''}`;
+        if (editorClock.current) editorClock.current.textContent = `${frameTimecode(T.current, true)}${speed !== 1 ? ` · ${speed < 0 ? '−' : ''}${Math.abs(speed)}×` : ''}`;
         editorFollow.current?.(T.current, L.playing);
         for (const draw of frameListeners.current) draw(T.current);
         // The level meter: the loudest of the last moment, falling back slowly; red past −1 dBFS.
@@ -571,26 +599,35 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       else if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'f' || e.key === 'F') toggleFull();
+      else if (e.key === '<' || e.key === '>') { const k = RATES.indexOf(live.current.rate) + (e.key === '>' ? 1 : -1); if (RATES[k]) setRate(RATES[k]); }
+      else if ((e.key === 't' || e.key === 'T') && document.fullscreenElement === animaticFit.current) setTimelineFull(!timelineFullRef.current);
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [workspace, editing, step, togglePlay, shuttle]);
 
-  // Fullscreen takes the player: the frame and its controls, so it can still be played and scrubbed. The 2D look's
-  // scene player goes full screen on its own.
-  const stage = useRef<HTMLDivElement>(null);
-  const [full, setFull] = useState(false);
+  // Fullscreen takes the 2D animatic: the player (the 2D look's scene player, or the board's own frame) with its
+  // controls, so it can still be played and scrubbed, and the timeline under it while it is shown there.
+  const timelineFullRef = useRef(timelineFull);
+  timelineFullRef.current = timelineFull;
   const toggleFull = () => {
     if (document.fullscreenElement) { document.exitFullscreen().catch(() => undefined); return; }
-    const el = live.current.frameShown ? stage.current : document.querySelector<HTMLElement>('#workspace-panel-animatic .scene-player');
-    el?.requestFullscreen().then(() => (el.matches('.player') ? el : el.querySelector<HTMLElement>('.player'))?.focus({ preventScroll: true }), () => undefined);
+    const el = animaticFit.current;
+    el?.requestFullscreen().then(() => el.querySelector<HTMLElement>(live.current.frameShown ? '.board-player .player' : '.scene-player')?.focus({ preventScroll: true }), () => undefined);
   };
   useEffect(() => {
-    const change = () => setFull(document.fullscreenElement === stage.current);
+    const change = () => setFull(document.fullscreenElement === animaticFit.current);
     document.addEventListener('fullscreenchange', change);
     return () => document.removeEventListener('fullscreenchange', change);
   }, []);
 
+
+  // What moves in the picture along the cut, for the timeline's Motion lane: the 2D as the video draws it (the mock
+  // before there is a look), measured while the timeline shows and the video is paused.
+  const motionDoc = useMemo(() => produced ? drawnInLook(cut.doc, produced, { video: true }) : cut.doc.animatic ? cut.doc : null, [cut.doc, produced]);
+  const motionDrawn = useCallback((id: string) => produced ? !!produced.scenes[id] || !!motionDoc?.animatic?.styles?.[id] : !!motionDoc?.animatic?.scenes[id], [produced, motionDoc]);
+  const measured = useMotion(doc.id, motionDoc, motionDrawn, { on: timelineShown, paused: playing, near: index });
+  const motion = useMemo(() => motionSpans(measured.scenes), [measured.scenes]), motionPending = measured.pending;
 
   // Canvas text does not wait for the storyboard's faces: draw again once they have loaded.
   useEffect(() => {
@@ -607,6 +644,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     return { ...t, has, why: has ? '' : t.id === 'voice' ? tr('Generate it in Voice-over') : tr('Add it in Sound') };
   })} on={tracksOn} onChange={next => { audio.current!.unlock(); setTracksOn(next); }}
     languages={[{ id: '', label: doc.brief?.language ?? tr('English') }, ...(doc.dubs ?? []).map(d => ({ id: d.id, label: d.language }))]} language={dub?.id ?? ''} onLanguage={chooseDub} />;
+  /** The board's controls among either player's: the speed, the audio tracks and, in full screen, the timeline. */
+  const playerTools = <>
+    <SpeedMenu rate={rate} onChange={setRate} />
+    {trackMenu}
+    {full && <button type="button" className="icon" aria-pressed={timelineFull} onClick={() => setTimelineFull(!timelineFull)} aria-label={tr('Timeline')}
+      title={timelineFull ? tr('Hide the timeline (T)') : tr('Show the timeline under the video (T)')}><Scissors /></button>}
+  </>;
 
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   /** A moment watched: the 2D animatic opened on it, its player in view. */
@@ -803,7 +847,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <div id="workspace-panel-animatic" role="tabpanel" aria-labelledby="workspace-tab-animatic" hidden={workspace !== 'animatic'}>
       {/* The video's one player and clock: the scene in its 2D look, or the board's frame for the sketch, 3D and Compare,
           with the cut's timeline under it once opened. */}
-      <div className="animatic-fit" ref={animaticFit}>
+      <div className="animatic-fit" ref={animaticFit} data-full-root>
         {workspace === 'animatic' && <>
         {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
         <SceneStrip doc={play} index={index} onSelect={pick} statuses={animaticStatuses}
@@ -812,13 +856,13 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
             onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>}
           marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
-        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={trackMenu} onPatch={patchFromPlay} seekTo={playerSeek}
-          commenting={animaticPanel === 'comments'} onComments={open => open ? setAnimaticPanel('comments') : toggleAnimaticPanel('comments')}
+        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} onPatch={patchFromPlay} seekTo={playerSeek}
+          commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) setAnimaticPanel('comments'); else toggleAnimaticPanel('comments'); }}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
           onCloseDock={() => setAnimaticPanel(p => p === 'comments' || p === 'scene' ? '' : p)} dock={<>
           <SidePanel id="scene-comments-panel" kicker={`${tr('2D animatic')} · ${s.title}`} title={`${tr('Comments')} · ${tr('Scene')} ${pad2(index + 1)}`} docked open={animaticPanel === 'comments'} onClose={() => setAnimaticPanel('')} closeLabel={tr('Close comments')}>
-            <CommentTabs agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
+            <CommentTabs tab={commentTab} onTab={setCommentTab} agentCount={sceneNotes(doc, index).filter(n => !n.done).length} reviewerCount={reviewerComments(doc, s.id).filter(f => !f.resolved).length}
               agent={<SceneComments doc={doc} index={index} run={look2d} onPatch={onPatch} onReplace={onReplace} onSeek={n => setPlayerSeek(p => ({ at: onPlay(n.start), k: (p?.k ?? 0) + 1 }))} />}
               reviewers={<ReviewerComments doc={doc} index={index} onPatch={onPatch} onSeek={at => setPlayerSeek(p => ({ at: onPlay(at), k: (p?.k ?? 0) + 1 }))} />} />
           </SidePanel>
@@ -827,7 +871,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           </SidePanel>
           </>} />}
         </>}
-        <div className="review-workspace board-player" ref={stage} hidden={!frameShown}>
+        <div className="review-workspace board-player" hidden={!frameShown}>
         <section className="stage">
           <div className="player" tabIndex={0} role="region" aria-label={tr('Scene preview')} onClick={e => { if (e.target instanceof HTMLCanvasElement) e.currentTarget.focus({ preventScroll: true }); }}>
             <div className="frame-fit"><div ref={frame} className={`frame${show3d ? ' show-3d' : ''}${view === 'compare' ? ' compare' : ''}`} style={{ '--wipe': `${wipe * 100}%` } as CSSProperties} data-inspect={selectArea || undefined}
@@ -906,7 +950,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <button className="icon" disabled={index === doc.scenes.length - 1} title={tr('Next scene (→)')} aria-label={tr('Next scene')} onClick={() => step(1)}><SkipForward className="filled" /></button>
               <span className="tc">{timecode(second)} / {timecode(play.duration)}</span>
               <span className="spacer" />
-              {trackMenu}
+              {playerTools}
               <button className="icon" aria-pressed={full} title={full ? tr('Exit full screen (F)') : tr('Full screen (F)')} aria-label={full ? tr('Exit full screen') : tr('Full screen')} onClick={toggleFull}>
                 {full ? <Minimize /> : <Maximize />}
               </button>
@@ -916,7 +960,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
         </section>
         </div>
-        {workspace === 'animatic' && timelineOpen && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
+        {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
           <div className="cut-bar">
             {dub && dubbed ? <>
               <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
@@ -935,7 +979,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
               <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => { if (!inspectorOpen) closeOverlays(); setInspectorOpen(open => !open); }} label={tr('Inspector')} icon={INSPECTOR_ICON} />
             </>}
           </div>
-      <EditorTimeline doc={cut.doc} program={program} analysis={analysis} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
+      <EditorTimeline doc={cut.doc} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove} />
         </section>}
         {beatMove && <BeatMoveDialog doc={doc} move={beatMove} run={look2d} onClose={() => setBeatMove(null)} onSaved={onReplace} onPatch={onPatch} />}

@@ -47,6 +47,19 @@ test('retiming twice does not accumulate clock drift, and a new drawing uses the
   assert.equal(visualTime(once.scenes[0], 'new-code', 3).duration, 8.309);
 });
 
+test('a silence cut shorter keeps the picture under the speech as it was, and jumps late in the silence', () => {
+  const doc = fixture(), audio = recordings(doc), laid = applyMeasuredVoice(doc, audio);
+  const was = (t: number) => visualTime(laid.scenes[0], 'original-code', t).seconds;
+  // The written pause (2.123–3.323) cut to 0.2 s: what follows comes a second sooner.
+  const cut = applyMeasuredVoice({ ...laid, edit: { version: 1, scenes: { first: { gaps: { m2: 0.2 } } } } }, audio), now = (t: number) => visualTime(cut.scenes[0], 'original-code', t).seconds;
+  assert.equal(cut.scenes[0].end, 7.309);
+  for (const t of [0.5, 1.5, 2.1]) assert.ok(Math.abs(now(t) - was(t)) < 0.002, `the first sentence at ${t} s`);
+  for (const t of [2.5, 4, 5.5]) assert.ok(Math.abs(now(t) - was(t + 1)) < 0.002, `the next sentence at ${t} s`);
+  // In the pause: on from the sentence before it, the jump, then its last moment into the next sentence.
+  assert.ok(Math.abs(now(2.15) - was(2.15)) < 0.002);
+  assert.ok(Math.abs(now(2.3) - was(3.3)) < 0.002);
+});
+
 test('partial generation retimes only complete scenes; changed words or speed reject old audio', () => {
   const doc = fixture(), audio = recordings(doc);
   const next = applyMeasuredVoice(doc, audio.slice(0, 3));
