@@ -502,6 +502,15 @@ ${HELPER_MOTION.replace(/^/gm, '  ')}
 - Several of a thing are several calls of its function, with different options, never copies of its code.
 - The scene's top-level constants are for layout and timing, named for what they are (ENGINE_X, SPLIT_AT); a thing's own numbers belong inside its function.
 
+HOW A VIDEO'S CODE IS ORGANISED ACROSS SCENES (library/skills/canvas-video-code has the reasons):
+- A thing that appears in more than one scene is one function in the look's shared code (or the style, when the whole video uses it), named for the thing; scenes call it, never paste it or draw a look-alike.
+- What one scene needs otherwise is an option of that function with a default that keeps the other scenes as they are (o.texts, o.still, o.pins); the thing's proportions, radii, fonts and shadow live inside it.
+- A scene that opens on the scene before calls that scene's shared code, sceneNN(c, PREV_END, PREV_END, options), never a pasted copy of it.
+- One definition per name: delete an old draw or helper instead of leaving it above its replacement.
+- The style's standard objects: winDots (an app window's red, yellow and green buttons), appTitle (the product's own mark and name, never the company's logo), pinIcon (a location), chips of kind 'right' and 'wrong' with P.right and P.wrong (good and bad). An app window is always the three coloured buttons, then the product's mark and name on the same row.
+- Keep one model through a transition: move the camera instead of swapping a 3D drawing for a flat one. One soft, blurred shadow for everything lifted.
+- No citations ("Source: …") or other small print on screen; text a viewer must read is read in 1–2 seconds.
+
 AN EXAMPLE of implementing events and a hold (d = 12; at 0 show a client and a server; at 3 a request travels to the server, settling at 4; hold until 12). The example demonstrates the API, not a required composition or storytelling pattern:
 \`\`\`js
 function draw(c, s, d) {
