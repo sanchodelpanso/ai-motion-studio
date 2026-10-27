@@ -2111,6 +2111,9 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .scan-failed ul { margin: 4px 0 0; }
 .sb .scan-name-form { display: inline-flex; align-items: center; gap: 6px; }
 .sb .scan-name-form input { height: 28px; width: 200px; }
+.sb .scan-card.group { border-color: var(--ok); margin: 0 8px 8px 0; box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--line); }
+.sb .scan-card.group.open { box-shadow: none; margin: 0; }
+.sb .scan-meta .warn { color: var(--warning); }
 .sb .objects-fit .object-review { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .sb .objects-fit .object-review > * { flex: none; }
 .sb .review-main { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 12px; }

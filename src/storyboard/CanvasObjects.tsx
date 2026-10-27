@@ -62,6 +62,8 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   const [open, setOpen] = useState(''), [panel, setPanel] = useState<'' | 'suggest'>('');
   /** The name typed for the picked variants' object, and the group being renamed with what is typed. */
   const [newName, setNewName] = useState(''), [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
+  /** Marked groups opened to their variants; the rest show as one card each. */
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [status, setStatus] = useState<ObjectsStatus | null>(null);
   const choice = useEngine({ tools: false });
   const stop = useRef(false);
@@ -186,7 +188,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
   // ── What each tab lists ──
   const grouped = new Set([...(scan?.families ?? []).flatMap(f => f.variants), ...(scan?.kinds ?? []).flatMap(k => k.variants)]);
   const drawing = new Set((scan?.functions ?? []).filter(f => f.draws).map(f => f.id));
-  const loose = variants.filter(v => !grouped.has(v.hash) && !groupOf(v) && v.functions.some(f => drawing.has(f)) && reached(v) && visible(v))
+  const loose = variants.filter(v => !grouped.has(v.hash) && v.functions.some(f => drawing.has(f)) && reached(v) && visible(v))
     .sort((a, b) => Number(left(a)) - Number(left(b)) || used(b) - used(a) || b.chars - a.chars);
   const groups = tab === 'families'
     ? (scan?.families ?? []).map(f => ({ id: f.id, title: f.label, kind: f.kind, variants: f.variants, scenes: f.scenes, differs: f.differs }))
@@ -217,6 +219,30 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
         <button type="button" className="quiet" onClick={() => removeFrom(g, v)}>{tr('Remove')}</button>
       </>} />;
   };
+  // ── Marked groups as one card ──
+  const isStandard = (g: ObjectGroup, v: ScanVariant) => !!g.keep && v.functions.includes(g.keep);
+  const sortedMembers = (g: ObjectGroup) => membersOf(g).sort((a, b) => Number(isStandard(g, b)) - Number(isStandard(g, a)) || used(b) - used(a));
+  const toggle = (g: ObjectGroup) => setExpanded(e => { const n = new Set(e); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; });
+  const groupCard = (g: ObjectGroup) => {
+    const members = sortedMembers(g), standard = members[0];
+    const scenes = [...new Set(members.flatMap(v => seen.get(v.hash)?.scenes ?? v.scenes))];
+    return <GroupCard key={`group:${g.id}`} doc={doc} look={look} name={g.name} count={members.length} scenes={scenes} scn={scn} apart={drawnApart(members)}
+      seen={standard && seen.get(standard.hash)} open={expanded.has(g.id)} onToggle={() => toggle(g)} onOpen={() => standard && setOpen(standard.hash)} />;
+  };
+  /** A list of variants with each marked group in it as one card where its first member is, opened to its variants when asked. */
+  const cards = (list: ScanVariant[]) => {
+    const out: React.ReactNode[] = [], done = new Set<string>();
+    for (const v of list) {
+      const g = groupOf(v);
+      if (!g) { out.push(card(v)); continue; }
+      if (done.has(g.id)) continue;
+      done.add(g.id);
+      out.push(groupCard(g));
+      if (expanded.has(g.id)) out.push(...sortedMembers(g).map(m => card(m, g)));
+    }
+    return out;
+  };
+  const looseCount = loose.filter(v => !groupOf(v)).length + new Set(loose.map(v => groupOf(v)?.id).filter(Boolean)).size;
   const n = scan?.totals, traced = traceable.length - todo.length;
   const failed = traceable.filter(id => fresh(id) && scan?.trace?.[id]?.error);
   const job = status?.job?.kind === 'suggest' ? status.job : null, last = status?.last?.kind === 'suggest' ? status.last : null;
@@ -246,7 +272,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
         <span className="review-tabs" role="tablist" aria-label={tr('Objects')}>
           <button type="button" role="tab" aria-selected={tab === 'families'} className={tab === 'families' ? 'on' : ''} onClick={() => setTab('families')}>{tr('Families')} · {scan.families.length}</button>
           <button type="button" role="tab" aria-selected={tab === 'kinds'} className={tab === 'kinds' ? 'on' : ''} onClick={() => setTab('kinds')}>{tr('Kinds')} · {scan.kinds.length}</button>
-          <button type="button" role="tab" aria-selected={tab === 'loose'} className={tab === 'loose' ? 'on' : ''} onClick={() => setTab('loose')}>{tr('Not grouped')} · {loose.length}</button>
+          <button type="button" role="tab" aria-selected={tab === 'loose'} className={tab === 'loose' ? 'on' : ''} onClick={() => setTab('loose')}>{tr('Not grouped')} · {looseCount}</button>
           <button type="button" role="tab" aria-selected={tab === 'marked'} className={tab === 'marked' ? 'on' : ''} onClick={() => setTab('marked')}>{tr('Marked')} · {kept.length}{suggested.length ? ` + ${suggested.length}?` : ''}</button>
         </span>
         <input type="search" className="scan-find" placeholder={tr('Find by name')} aria-label={tr('Find by name')} value={find} onChange={e => setFind(e.target.value)} />
@@ -269,7 +295,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
       <div className="scan-list">
         {tab === 'loose' ? <section className="scan-group">
           <p className="hint">{tr('Drawing functions in no family, of no kind their names say, and in no group, used by a scene: the things the scan could not place. Pick some to mark as one object, or leave alone.')}</p>
-          <div className="scan-cards">{loose.map(v => card(v))}</div>
+          <div className="scan-cards">{cards(loose)}</div>
         </section>
           : tab === 'marked' ? <>
             {!kept.length && !suggested.length && <p className="hint">{tr('Nothing marked yet. Pick variants on any tab (the box on each picture) and mark them as one object, or mark a whole family from its heading.')}</p>}
@@ -291,7 +317,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
                     <button type="button" className="quiet" onClick={() => drop(g)}>{tr('Unmark')}</button>
                   </span>
                 </div>
-                <div className="scan-cards">{list.map(v => card(v, g))}</div>
+                <div className="scan-cards">{groupCard(g)}{expanded.has(g.id) && list.map(v => card(v, g))}</div>
               </section>;
             })}
             {!!suggested.length && <h3 className="scan-sub">{tr('Suggested by a model')} · {suggested.length}</h3>}
@@ -322,7 +348,7 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
                 {[...g.differs, ...apart].map(d => <span key={d} className="scan-differs">{d}</span>)}
                 {tab === 'families' && <span className="scan-head-actions"><button type="button" className="quiet" onClick={() => markAsOne(g.list, g.title)} title={tr('All its variants as one object, the most used as the standard')}>{tr('Mark as one object')}</button></span>}
               </div>
-              <div className="scan-cards">{g.list.map(v => card(v))}</div>
+              <div className="scan-cards">{cards(g.list)}</div>
             </section>;
           })}
       </div>
@@ -348,6 +374,25 @@ export function CanvasObjects({ doc, look, picker }: { doc: StoryboardDoc; look:
       {job && <ul className="log">{job.log.slice(-12).map((l, i) => <li key={i} className={l.tone ?? ''}>{l.text}</li>)}</ul>}
       {!job && last && <p className={last.ok ? 'run-line' : 'run-line error'}>{last.ok ? tr('Suggested {n} groups: see Marked.', { n: last.found.length }) : last.error}</p>}
     </SidePanel>
+  </div>;
+}
+
+/** A marked group as one card: its standard's picture, its name, how many variants it holds and how they draw apart. */
+function GroupCard({ doc, look, name, count, scenes, scn, apart, seen, open, onToggle, onOpen }: {
+  doc: StoryboardDoc; look: Look2D; name: string; count: number; scenes: string[]; scn(id: string): string; apart: string[];
+  seen?: Seen; open: boolean; onToggle(): void; onOpen(): void;
+}) {
+  const sorted = scenes.slice().sort((a, b) => doc.scenes.findIndex(s => s.id === a) - doc.scenes.findIndex(s => s.id === b));
+  return <div className={`scan-card group${open ? ' open' : ''}`}>
+    <button type="button" className="scan-open" onClick={onOpen} aria-label={`${tr('Open')} ${name}`}>
+      {seen ? <Picture doc={doc} look={look} scene={seen.scene} fn={seen.fn} at={seen.best.best.t} box={seen.best.best.box} />
+        : <div className="scan-pic empty"><span className="hint">{tr('Not seen at the moments traced')}</span></div>}
+    </button>
+    <div className="scan-name mono" title={name}>★ {name}</div>
+    <div className="scan-meta"><span className="on">{tr('{n} variants marked as one', { n: count })}</span>{seen && <span>{spread(seen.sizes)}</span>}</div>
+    {!!apart.length && <div className="scan-meta">{apart.map(d => <span key={d} className="warn">{d}</span>)}</div>}
+    <div className="scan-meta hint" title={sorted.map(scn).join(', ')}>{sorted.length ? `${sorted.slice(0, 4).map(scn).join(', ')}${sorted.length > 4 ? ` +${sorted.length - 4}` : ''}` : tr('no scene')}</div>
+    <div className="scan-actions"><button type="button" className="quiet" aria-expanded={open} onClick={onToggle}>{open ? tr('Hide the variants') : tr('Show all {n}', { n: count })}</button></div>
   </div>;
 }
 
