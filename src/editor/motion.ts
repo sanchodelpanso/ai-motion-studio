@@ -1,6 +1,6 @@
 // What moves on screen along the cut: each drawn scene sampled a few times a second (src/editor/useMotion.ts), how
 // much of the frame changed between samples, and from that the stretches where nothing moves, where something does,
-// and where a lot changes at once: the timeline's Motion lane. A still stretch can be cut by dragging over it; what
+// and where a lot changes at once: the timeline's Motion lane. A still stretch can be cut from either end; what
 // is cut is the silence under it (the layout's and the pauses inside sentences), never speech, so the voice and the
 // picture stay together.
 import type { StoryboardDoc } from '../storyboard/types.ts';
@@ -62,13 +62,16 @@ const ms3 = (n: number) => Math.round(n * 1000) / 1000;
 const stillWithin = (still: [number, number][], a: number, b: number) => still.reduce((n, [x, y]) => n + Math.max(0, Math.min(b, y) - Math.max(a, x)), 0);
 
 /**
- * The edits that cut the still stretches between `from` and `to`: each silence under them made shorter by as much of
- * it as is still (down to its floor). A scene given a length is shortened by what is cut from it instead, and its
- * pauses condensed to fit. `cut` is how many seconds go; the rest of the range is speech or motion, and stays.
+ * The edits that cut the still stretches within `ranges` ([from, to] pairs that do not overlap): each silence under
+ * them made shorter by as much of it as is still (down to its floor). A scene given a length is shortened by what is
+ * cut from it instead, and its pauses condensed to fit. `cut` is how many seconds go; the rest of the ranges is speech
+ * or motion, and stays.
  */
-export function cutStill(doc: StoryboardDoc, program: Program, silences: LayoutSilence[], spans: MotionSpan[], from: number, to: number): { ops: EditOp[]; cut: number; still: number } {
-  const a = Math.min(from, to), b = Math.max(from, to);
-  const still = spans.filter(s => s.kind === 'still' && s.end > a && s.start < b).map((s): [number, number] => [Math.max(a, s.start), Math.min(b, s.end)]);
+export function cutStill(doc: StoryboardDoc, program: Program, silences: LayoutSilence[], spans: MotionSpan[], ranges: [number, number][]): { ops: EditOp[]; cut: number; still: number } {
+  const still = ranges.flatMap(([from, to]) => {
+    const a = Math.min(from, to), b = Math.max(from, to);
+    return spans.filter(s => s.kind === 'still' && s.end > a && s.start < b).map((s): [number, number] => [Math.max(a, s.start), Math.min(b, s.end)]);
+  });
   const stillSeconds = still.reduce((n, [x, y]) => n + y - x, 0);
   const ops: EditOp[] = [], fitted = new Map<string, number>();
   let cut = 0;

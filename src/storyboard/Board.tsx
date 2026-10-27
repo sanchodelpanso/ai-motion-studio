@@ -233,6 +233,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const [animaticPanel, setAnimaticPanel] = useState<'' | 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review'>('');
   /** A moment to show in the 2D scene player, asked from its comments (k makes the same moment asked again new). */
   const [playerSeek, setPlayerSeek] = useState<{ at: number; k: number } | null>(null);
+  /** A beat clicked on the timeline, to open beside the player (n makes the same beat asked again new). */
+  const [beatAsk, setBeatAsk] = useState<{ scene: string; k: number; n: number } | null>(null);
   /** Which of the scene's comments its panel shows: the creator's for the agent, or the reviewers'. */
   const [commentTab, setCommentTab] = useState<CommentTab>('agent');
   const toggleAnimaticPanel = (panel: 'language' | 'look' | 'build' | 'scene' | 'comments' | 'review') => {
@@ -275,7 +277,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     const fit = () => {
       if (window.innerWidth <= 1000) { el.style.height = ''; return; }
       const top = el.getBoundingClientRect().top + window.scrollY, timeline = el.querySelector<HTMLElement>(':scope > .cut-panel');
-      el.style.height = `${Math.max(timeline ? timeline.offsetHeight + 500 : 560, window.innerHeight - top - 16)}px`;
+      el.style.height = `${Math.max(timeline ? timeline.offsetHeight + 380 : 560, window.innerHeight - top - 16)}px`;
     };
     fit();
     const above = new ResizeObserver(fit);
@@ -652,6 +654,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       title={timelineFull ? tr('Hide the timeline (T)') : tr('Show the timeline under the video (T)')}><Scissors /></button>}
   </>;
 
+  /** A chapter's tools, on its name in the scene strip. */
+  const chapterBuildTools = (chapter: string) => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
+    onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>;
   const dragWipe = (e: ReactPointerEvent) => { const r = frame.current!.getBoundingClientRect(); setWipe(clamp((e.clientX - r.left) / r.width, 0.02, 0.98)); };
   /** A moment watched: the 2D animatic opened on it, its player in view. */
   const seekTo = (t: number) => {
@@ -850,13 +855,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <div className="animatic-fit" ref={animaticFit} data-full-root>
         {workspace === 'animatic' && <>
         {!produced && <NoVideoLook onOpen={() => setAnimaticPanel('look')} />}
-        <SceneStrip doc={play} index={index} onSelect={pick} statuses={animaticStatuses}
+        {!timelineShown && <SceneStrip doc={play} index={index} onSelect={pick} statuses={animaticStatuses}
           chapterAction={{ label: tr('Draw the chapter freestyle'), onClick: setFreestyle }}
-          chapterTools={chapter => <>{drafted.byChapter[chapter] && <ChapterTakeSwitch doc={doc} take={drafted.byChapter[chapter]} takes={drawnTakes(draftList, chapter)}
-            onPlay={play => playChapter(chapter, play)} onOpen={() => setFreestyle(chapter)} />}<ChapterBuild doc={doc} chapter={chapter} run={look2d} /></>}
-          marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />
+          chapterTools={chapterBuildTools}
+          marks={doc.scenes.map((x, i) => [hasOwnLook(doc, x.id) ? `${tr('In its own look')}: ${sceneLookOf(doc, x.id)!.name}` : '', dubbed && slowedBy(dubbed.scenes[i]) ? `${dub!.language}: ${slowedBy(dubbed.scenes[i])}` : ''].filter(Boolean).join(' · ') || undefined)} />}
         {freestyle && <ChapterDraftDialog doc={doc} chapter={freestyle} look={sceneLookOf(doc, doc.scenes.find(x => x.chapter === freestyle)?.id ?? s.id)} onClose={() => setFreestyle(null)} />}
-        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} onPatch={patchFromPlay} seekTo={playerSeek}
+        {view === 'look' && <AnimaticScene doc={play} index={index} run={look2d} clock={sceneClock} sound={playerTools} beatAsk={beatAsk} hideBeats={timelineShown} onPatch={patchFromPlay} seekTo={playerSeek}
           commenting={animaticPanel === 'comments'} onComments={(open, tab) => { if (tab) setCommentTab(tab); if (open) setAnimaticPanel('comments'); else toggleAnimaticPanel('comments'); }}
           review={visualReview.scenes[s.id]} onOpenReview={() => setAnimaticPanel('review')} building={animaticPanel === 'scene'} onBuild={() => toggleAnimaticPanel('scene')} onReplace={onReplace}
           takes={playedTakes} onTake={playChapter} onDeleteDraft={async id => { await chapterDraftApi.remove(doc.id, id); loadDrafts(); }}
@@ -961,26 +965,24 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-          <div className="cut-bar">
-            {dub && dubbed ? <>
-              <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
-              <span className="hint">{timecodeTenths(program.duration)} · {timecodeTenths(doc.duration)} {tr('in')} {doc.brief?.language ?? tr('English')}{(() => { const n = dubbed.scenes.filter(x => slowedBy(x)).length; return n ? ` · ${n} ${n === 1 ? tr('scene slows down') : tr('scenes slow down')} ${tr('for the voice')}` : ''; })()}</span>
-            </> : <>
-            <ModeSwitch value={editorMode} onChange={setMode} />
-            <span className="hint">{program.edited ? tr('Edited cut') : tr('Unedited cut')} · {timecodeTenths(program.duration)}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
-            </>}
-            <span className="spacer" />
-            {editing && <>
-              <span className="editor-history" role="group" aria-label={tr('History')}>
-                <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}><Undo2 className="glyph" /></button>
-                <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}><Redo2 className="glyph" /></button>
-              </span>
-              {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
-              <PanelToggle panel="editor-inspector" open={inspectorOpen} onToggle={() => { if (!inspectorOpen) closeOverlays(); setInspectorOpen(open => !open); }} label={tr('Inspector')} icon={INSPECTOR_ICON} />
-            </>}
-          </div>
       <EditorTimeline doc={cut.doc} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
-        readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove} />
+        readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
+        statuses={animaticStatuses} onBeat={(scene, k) => setBeatAsk(a => ({ scene, k, n: (a?.n ?? 0) + 1 }))}
+        lead={dub && dubbed ? <>
+          <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
+          <span className="hint">{timecodeTenths(program.duration)} · {timecodeTenths(doc.duration)} {tr('in')} {doc.brief?.language ?? tr('English')}{(() => { const n = dubbed.scenes.filter(x => slowedBy(x)).length; return n ? ` · ${n} ${n === 1 ? tr('scene slows down') : tr('scenes slow down')} ${tr('for the voice')}` : ''; })()}</span>
+        </> : <>
+          <ModeSwitch value={editorMode} onChange={setMode} />
+          <span className="hint" title={program.edited ? tr('The cut has edits') : tr('The cut as laid out, before any edit')}>{timecodeTenths(program.duration)}{program.edited ? ` · ${tr('edited')}` : ''}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
+        </>}
+        trail={editing && <>
+          <span className="editor-history" role="group" aria-label={tr('History')}>
+            <button type="button" className="quiet" onClick={cut.undo} disabled={!cut.canUndo} title={tr('Undo (⌘Z)')} aria-label={tr('Undo')}><Undo2 className="glyph" /></button>
+            <button type="button" className="quiet" onClick={cut.redo} disabled={!cut.canRedo} title={tr('Redo (⇧⌘Z)')} aria-label={tr('Redo')}><Redo2 className="glyph" /></button>
+          </span>
+          {cut.saving && <span className="hint" role="status">{tr('Saving…')}</span>}
+          <PanelToggle iconOnly panel="editor-inspector" open={inspectorOpen} onToggle={() => { if (!inspectorOpen) closeOverlays(); setInspectorOpen(open => !open); }} label={tr('Inspector')} icon={INSPECTOR_ICON} />
+        </>} />
         </section>}
         {beatMove && <BeatMoveDialog doc={doc} move={beatMove} run={look2d} onClose={() => setBeatMove(null)} onSaved={onReplace} onPatch={onPatch} />}
       </div>

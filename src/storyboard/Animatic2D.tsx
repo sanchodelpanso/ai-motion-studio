@@ -933,6 +933,10 @@ interface SceneProps {
   onTake?(chapter: string, play: ChapterPlay): void;
   /** Delete a chapter's draft, with its takes, from a scene's look rail. */
   onDeleteDraft?(draft: string): Promise<void>;
+  /** A beat to open beside the player, asked from the timeline (n tells the same beat asked again). */
+  beatAsk?: { scene: string; k: number; n: number } | null;
+  /** The beats are on the timeline under the player: not again in a lane of their own. */
+  hideBeats?: boolean;
 }
 
 /** The visual direction of a scene, a button each by its player; its content opens beside the video. */
@@ -1068,7 +1072,7 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
 }
 
 /** Selected scene: one scene in the look, its visual direction around its player; building it and its comments are side panels. */
-export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft }: SceneProps) {
+export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, commenting, onComments, seekTo, onOpenReview, building, onBuild, onReplace, dock, onCloseDock, takes, onTake, onDeleteDraft, beatAsk, hideBeats }: SceneProps) {
   const choice = useEngine({ tools: false });
   const { job, start } = run;
   const [error, setError] = useState('');
@@ -1082,6 +1086,13 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
   const docked = commenting || building;
   useEffect(() => { if (docked) setAside(null); }, [docked]);
   useEffect(() => { if (aside) onCloseDock?.(); }, [aside]);
+  // A beat clicked on the timeline opens here once the player is on its scene (the click moved the playhead there).
+  const beatAsked = useRef(0);
+  useEffect(() => {
+    if (!beatAsk || beatAsk.n === beatAsked.current || beatAsk.scene !== scene.id) return;
+    beatAsked.current = beatAsk.n;
+    setAside({ kind: 'beat', beat: beatAsk.k });
+  }, [beatAsk?.n, scene.id]);
   /** Every panel beside the player is as wide as the last one was dragged to. */
   const [dockWidth, setDockWidth] = useUIState(doc.id, 'stage-aside-width', 340, v => typeof v === 'number' && v >= 260);
   const [dragWidth, setDragWidth] = useState<number | null>(null);
@@ -1259,7 +1270,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
       <div className="stage-main">
         {webgl && look ? <div className="stage-scroll"><WebglPreview doc={doc} look={look} scene={scene.id} busy={!!job} /></div>
           : <ScenePlayer doc={shown} index={index} look={playLook} clock={clock} sound={sound} onPatch={onPatch} onCommented={() => onComments(true)} onOpenComments={tab => onComments(true, tab)} seekTo={seek}
-            beats={beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
+            beats={hideBeats ? undefined : beats.map(([at, label]) => ({ at, label }))} selectedBeat={aside?.kind === 'beat' ? aside.beat : undefined} onBeat={k => setAside({ kind: 'beat', beat: k })}
             rail={<LookRail doc={doc} index={index} jobs={run.jobs} onReplace={onReplace} trying={aside?.kind === 'try'} onTry={() => setAside(a => a?.kind === 'try' ? null : { kind: 'try' })} take={takeTile}
               drawing={run.jobs.some(j => j.look === look?.id && j.scenes.includes(scene.id) && !j.done.includes(scene.id))}
               redrawBlocked={sceneHeld || (!choice.ready ? tr('Pick an engine in the top bar') : undefined)} onRedraw={redraw} />} aside={<>{(aside || docked) && <div className="aside-resize" role="separator" aria-orientation="vertical" aria-label={tr('Resize the panel')} title={tr('Drag to resize')}

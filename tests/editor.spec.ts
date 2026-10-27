@@ -392,7 +392,7 @@ test('viewing only plays and scrubs: nothing is selected or dragged; chapters an
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Snap' })).toHaveCount(0);
   await expect(page.locator('.editor-timeline .editor-handle')).toHaveCount(0);
-  const here = page.locator('.scene-strip .chip[aria-pressed="true"] .n');
+  const here = page.locator('.editor-item.scene.on .editor-label .n');
   // A sentence pressed and dragged along scrubs: the playhead follows, nothing is selected and nothing is sent.
   const clip = page.locator('.editor-item.clip').nth(3), cb = (await clip.boundingBox())!;
   await page.mouse.move(cb.x + 2, cb.y + 8);
@@ -405,8 +405,8 @@ test('viewing only plays and scrubs: nothing is selected or dragged; chapters an
   // M adds no marker while viewing.
   await page.keyboard.press('m');
   await expect(page.locator('.editor-marker')).toHaveCount(0);
-  // A chapter goes to its first scene; → and ← go from scene to scene.
-  await page.locator('.editor-item.chapter').nth(1).click({ position: { x: 4, y: 6 } });
+  // A scene clicked near its start goes there; → and ← go from scene to scene.
+  await page.locator('.editor-item.scene').nth(1).click({ position: { x: 3, y: 6 } });
   const first = await here.innerText();
   await page.keyboard.press('ArrowRight');
   await expect(here).toHaveText(String(Number(first) + 1).padStart(2, '0'));

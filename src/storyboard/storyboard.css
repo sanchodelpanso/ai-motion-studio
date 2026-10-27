@@ -2841,15 +2841,21 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-timeline { order: 2; display: grid; gap: 6px; padding: 8px 10px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .sb .editor-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .sb .editor-tools button.quiet { height: 26px; padding: 0 9px; font-size: var(--text-caption); }
+/* One row of tools: the page's (viewing or editing, history, Inspector) around the timeline's own. */
+.sb .editor-tools > .hint { margin: 0; }
+.sb .editor-tools .editor-mode { padding: 2px; }
+.sb .editor-tools .editor-mode button { min-height: 24px; padding: 2px 11px; }
+.sb .editor-tools .editor-history { display: inline-flex; }
 .sb .editor-clock { min-width: 74px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--ground); font: var(--text-caption) var(--mono); color: var(--cyan); font-variant-numeric: tabular-nums; }
 .sb .editor-zoom { display: inline-flex; align-items: center; gap: 4px; }
 .sb .editor-zoom input[type="range"] { width: 150px; accent-color: var(--cyan); }
 .sb .editor-zoom button.quiet { width: 26px; padding: 0; font: var(--text-control) var(--mono); }
 .sb .editor-scale { font: var(--text-label) var(--mono); }
-.sb .editor-keys { margin-left: auto; font-size: var(--text-caption); }
+.sb .editor-keys { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; font-size: var(--text-caption); }
 .sb .editor-stage { position: relative; display: grid; grid-template-columns: var(--names) minmax(0, 1fr); }
 .sb .editor-names > div { display: flex; align-items: center; gap: 6px; padding-right: 10px; font: var(--text-label) var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .sb .editor-names small { color: var(--faint); letter-spacing: 0; }
+.sb .editor-names > div.folded { font-size: var(--text-micro); color: var(--faint); opacity: .7; }
 .sb .editor-canvas { position: absolute; left: var(--names); top: 0; pointer-events: none; }
 .sb .editor-viewport { position: relative; z-index: 1; overflow-x: auto; overflow-y: hidden; outline: none; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .sb .editor-viewport:focus-visible { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cyan) 60%, transparent); border-radius: 4px; }
@@ -2862,25 +2868,30 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-item.scene { border: 1px solid color-mix(in oklab, var(--cat, var(--line)) 55%, var(--line)); border-bottom: 2px solid var(--cat, var(--line)); background: color-mix(in oklab, var(--cat, var(--panel2)) 16%, var(--panel2)); }
 .sb .editor-item.scene.on { box-shadow: inset 0 0 0 1px var(--cyan); }
 .sb .editor-item.scene .n { font: var(--text-label) var(--mono); color: var(--soft); }
-.sb .editor-item.clip { top: 1px; bottom: 19px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, transparent); }
+.sb .editor-item.clip { top: 1px; bottom: auto; height: calc(var(--wave) - 2px); border: 1px solid color-mix(in oklab, var(--cyan) 45%, transparent); }
 .sb .editor-item.clip.unspoken { border-style: dashed; border-color: color-mix(in oklab, var(--warning) 60%, transparent); background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--warning) 10%, transparent) 5px 7px); }
 .sb .editor-item.cue { border: 1px solid color-mix(in oklab, var(--soft) 50%, transparent); }
 /* The Motion lane: the picture's stretches, still (hatched; amber once long enough to look at), moving (as strong as how
    much of the frame changes) and busy (a lot at once). Dragged over while editing, the still part of a range is cut. */
-.sb .editor-row.motion-lane.cuttable { cursor: col-resize; }
-.sb .editor-motion { position: absolute; top: 3px; bottom: 3px; box-sizing: border-box; min-width: 1px; overflow: clip; border-radius: 3px; }
+.sb .editor-motion { position: absolute; top: 2px; bottom: 2px; box-sizing: border-box; min-width: 1px; overflow: clip; border-radius: 3px; cursor: pointer; }
 .sb .editor-motion.moving { background: color-mix(in oklab, var(--cyan) calc(var(--level, .4) * 55%), transparent); }
 .sb .editor-motion.busy { background: color-mix(in oklab, var(--err) calc(var(--level, .6) * 70%), transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--err) 60%, transparent); }
 .sb .editor-motion.still { background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--muted) 22%, transparent) 4px 5px); }
 .sb .editor-motion.still.long { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--warning) 8%, transparent) 0 4px, color-mix(in oklab, var(--warning) 32%, transparent) 4px 5px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent); }
+.sb .editor-motion:hover { filter: brightness(1.25); }
 .sb .editor-motion .editor-label { font: var(--text-label) var(--mono); color: var(--warning); }
-.sb .editor-cut { position: absolute; top: 24px; bottom: 0; z-index: 4; pointer-events: none; background: color-mix(in oklab, var(--err) 16%, transparent); border-inline: 1px solid var(--err); }
-.sb .editor-cut.empty { background: color-mix(in oklab, var(--muted) 12%, transparent); border-color: var(--muted); }
-.sb .editor-cut span { position: absolute; top: 2px; left: 4px; padding: 2px 7px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font: var(--text-caption) var(--display); white-space: nowrap; }
+/* A still stretch picked to cut: its edges dragged in, what they cover marked, and nothing changed until Apply. */
+.sb .editor-motion.selected { z-index: 3; overflow: visible; box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.sb .editor-motion .editor-handle { top: -2px; bottom: -2px; width: 6px; margin: 0 -3px; border-radius: 2px; background: var(--cyan); cursor: ew-resize; touch-action: none; }
+.sb .editor-cut-part { position: absolute; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--err) 45%, transparent) 0 3px, color-mix(in oklab, var(--err) 18%, transparent) 3px 6px); }
+.sb .editor-cut-part.in { left: 0; }
+.sb .editor-cut-part.out { right: 0; }
+.sb .editor-cut-bar { position: absolute; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 4px 5px 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 6px 18px #0009; white-space: nowrap; font-size: var(--text-caption); color: var(--text); cursor: default; }
+.sb .editor-cut-bar button { height: 24px; padding: 0 9px; font-size: var(--text-caption); }
 .sb .editor-cue { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
 .sb .editor-cue.beat { transform: rotate(45deg); border: 1.5px solid var(--cyan); background: var(--ground); }
 .sb .editor-cue.beat.anchored { background: var(--cyan); }
-.sb .editor-cue.beat.movable { cursor: grab; touch-action: none; }
+.sb .editor-cue.beat.movable { cursor: pointer; touch-action: none; }
 .sb .editor-cue.beat.held { cursor: grabbing; z-index: 4; box-shadow: 0 0 0 3px color-mix(in oklab, var(--cyan) 35%, transparent); }
 .sb .editor-beat-tip { position: absolute; bottom: 100%; transform: translateX(-50%); z-index: 5; padding: 3px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--text); font: var(--text-caption) var(--display); white-space: nowrap; pointer-events: none; }
 .sb .beat-move { width: min(520px, calc(100vw - 32px)); }
@@ -2920,7 +2931,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-handle.in { left: 0; }
 .sb .editor-handle.out { right: 0; }
 .sb .editor-item.clip.selected .editor-handle, .sb .editor-item.clip:hover .editor-handle { background: color-mix(in oklab, var(--cyan) 35%, transparent); }
-.sb .editor-gap { position: absolute; top: 1px; height: 56px; min-width: 3px; box-sizing: border-box; z-index: 1; cursor: pointer; touch-action: none; }
+.sb .editor-gap { position: absolute; top: 1px; height: calc(var(--wave) - 2px); min-width: 3px; box-sizing: border-box; z-index: 1; cursor: pointer; touch-action: none; }
 .sb .editor-gap:hover { background: color-mix(in oklab, var(--cyan) 14%, transparent); }
 .sb .editor-gap.edited { border-top: 2px solid var(--cyan); }
 .sb .editor-gap.selected { outline: 1.5px solid var(--cyan); outline-offset: -1px; background: color-mix(in oklab, var(--cyan) 16%, transparent); }
@@ -3003,11 +3014,21 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-mode button[aria-checked="true"] { color: var(--text); background: var(--panel2); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .sb .editor-mode button:last-child[aria-checked="true"] { color: var(--cyan); }
 .sb .editor-mode button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
-.sb .editor-item.chapter { top: 1px; bottom: 1px; border-left: 1px solid var(--line); border-radius: 0; cursor: pointer; }
-.sb .editor-item.chapter:hover { background: color-mix(in oklab, var(--cyan) 8%, transparent); }
-.sb .editor-item.chapter .editor-label { font-size: var(--text-label); color: var(--muted); }
-.sb .editor-item.chapter .n { font: var(--text-micro) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
-.sb .editor-item.chapter.on .editor-label { color: var(--text); }
+/* The scenes outlined by chapter, as the scene strip groups them; which chapter a scene is in, its tooltip says. */
+.sb .editor-chapter { position: absolute; top: 0; bottom: 0; box-sizing: border-box; overflow: clip; border-radius: 6px; background: color-mix(in oklab, var(--ground) 45%, transparent); box-shadow: inset 0 0 0 1px var(--line); }
+.sb .editor-chapter.on { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cyan) 40%, var(--line)); }
+.sb .editor-item.scene.in-chapter { top: 2px; bottom: 2px; margin: 0 2px; border-bottom-width: 1px; }
+.sb .editor-item.scene.in-chapter .editor-label { height: calc(100% - 3px); font-size: var(--text-label); }
+.sb .editor-item.scene::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 1px; height: 2px; border-radius: 1px; pointer-events: none; }
+.sb .editor-item.scene.tone-ready::after { background: var(--ok); }
+.sb .editor-item.scene.tone-take::after { background: var(--take); }
+.sb .editor-item.scene.tone-warning::after { background: repeating-linear-gradient(90deg, var(--warning) 0 5px, transparent 5px 8px); }
+.sb .editor-item.scene.tone-error::after { background: repeating-linear-gradient(90deg, var(--err) 0 2px, transparent 2px 4px); }
+.sb .editor-item.scene.tone-rendering::after { left: 35%; right: 35%; background: var(--cyan); animation: sb-pulse 1s ease-in-out infinite; }
+/* Beats and on-screen cues are buttons: a click goes to them (and opens a beat). */
+.sb .editor-cue.beat, .sb .editor-cue.type { cursor: pointer; transition: transform .1s; }
+.sb .editor-cue.beat:hover { transform: rotate(45deg) scale(1.4); }
+.sb .editor-cue.type:hover { transform: scaleX(1.8) scaleY(1.2); }
 .sb .editor-timeline.read-only :is(.editor-item.clip, .editor-item.cue, .editor-cue.effect, .editor-gap, .editor-marker) { cursor: inherit; }
 .sb .editor-timeline.read-only .editor-gap:hover { background: none; }
 /* The level meter beside the clock. */
