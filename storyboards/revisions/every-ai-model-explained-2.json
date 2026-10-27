@@ -80187,6 +80187,247 @@
         "effort": "by hand",
         "at": 1793035321482
       }
+    },
+    {
+      "n": 272,
+      "parent": 271,
+      "at": 1793113746753,
+      "author": "creator",
+      "note": "Comment 209: 'mostly Nvidia's' taken out of the training sentence",
+      "scenes": [
+        "weights"
+      ],
+      "changes": [
+        {
+          "scene": "weights",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pdxz6k0",
+              "say": "Nobody wrote those scores."
+            },
+            {
+              "id": "pzcddt3",
+              "say": "Training made them: on thousands of chips, mostly Nvidia's, the model reads mountains of text and nudges billions of internal numbers, its weights, until the guesses come out right."
+            },
+            {
+              "id": "pnhurnq",
+              "say": "Whoever holds the weights can run the model."
+            }
+          ],
+          "after": [
+            {
+              "id": "pdxz6k0",
+              "say": "Nobody wrote those scores."
+            },
+            {
+              "id": "pzcddt3",
+              "say": "Training made them: on thousands of chips, the model reads mountains of text and nudges billions of internal numbers, its weights, until the guesses come out right."
+            },
+            {
+              "id": "pnhurnq",
+              "say": "Whoever holds the weights can run the model."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 273,
+      "parent": 272,
+      "at": 1793113938275,
+      "author": "creator",
+      "note": "Comment 225: the scene ends on the lawyers fined; its last two sentences (people asking about everything, weekly users in the hundreds of millions) repeated scenes 10 and 11; no citations in its type",
+      "scenes": [
+        "everyday-friend"
+      ],
+      "changes": [
+        {
+          "scene": "everyday-friend",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pd8ckw1",
+              "say": "Those models got better fast."
+            },
+            {
+              "id": "pk1j55u",
+              "say": "In March 2023, OpenAI reported that GPT-4 scored around the top ten percent of test takers on a simulated bar exam."
+            },
+            {
+              "id": "pb1om8e",
+              "say": "Yet that June, two New York lawyers were fined for citing court cases ChatGPT had invented."
+            },
+            {
+              "id": "p27jkn8",
+              "say": "Soon people asked it about everything, from dinner to awkward emails."
+            },
+            {
+              "id": "prmzqv3",
+              "say": "By 2025, OpenAI put its weekly users in the hundreds of millions."
+            }
+          ],
+          "after": [
+            {
+              "id": "pd8ckw1",
+              "say": "Those models got better fast."
+            },
+            {
+              "id": "pk1j55u",
+              "say": "In March 2023, OpenAI reported that GPT-4 scored around the top ten percent of test takers on a simulated bar exam."
+            },
+            {
+              "id": "pb1om8e",
+              "say": "Yet that June, two New York lawyers were fined for citing court cases ChatGPT had invented."
+            }
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "visuals",
+          "before": [
+            "0.0s The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+            "2.0s A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+            "11.4s A court record card lands beside the bar-exam card, with the invented cases struck through",
+            "17.5s Many question bubbles arrive at the window and only two open. As 'dinner' is said, a fridge photo becomes a dinner recipe. As 'awkward emails' is said, an awkward email is rewritten.",
+            "26.6s A weekly-user counter over OpenAI's territory climbs into the hundreds of millions"
+          ],
+          "after": [
+            "0.0s The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+            "2.0s A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+            "11.4s A court record card lands beside the bar-exam card, with the invented cases struck through"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "onScreen",
+          "before": [
+            "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+            "Mata v. Avianca · June 2023 · fined $5,000 · Source: court order",
+            "Weekly users: hundreds of millions (2025) · Source: OpenAI figures"
+          ],
+          "after": [
+            "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10%",
+            "Mata v. Avianca · June 2023 · fined $5,000"
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+              {
+                "part": "pd8ckw1",
+                "attend": "app"
+              }
+            ],
+            [
+              1.957,
+              "A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+              {
+                "part": "pk1j55u",
+                "attend": "model"
+              }
+            ],
+            [
+              11.412,
+              "A court record card lands beside the bar-exam card, with the invented cases struck through",
+              {
+                "part": "pb1om8e",
+                "attend": "app"
+              }
+            ],
+            [
+              17.467,
+              "Many question bubbles arrive at the window and only two open. As 'dinner' is said, a fridge photo becomes a dinner recipe. As 'awkward emails' is said, an awkward email is rewritten.",
+              {
+                "part": "p27jkn8",
+                "attend": "app"
+              }
+            ],
+            [
+              26.597,
+              "A weekly-user counter over OpenAI's territory climbs into the hundreds of millions",
+              {
+                "part": "prmzqv3",
+                "at": "end",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The ChatGPT window on OpenAI's territory sharpens: its answers grow cleaner",
+              {
+                "part": "pd8ckw1",
+                "attend": "app"
+              }
+            ],
+            [
+              2,
+              "A GPT-4 card stamps beside the window with a bar exam score marked around the top 10%",
+              {
+                "part": "pk1j55u",
+                "attend": "model"
+              }
+            ],
+            [
+              11.4,
+              "A court record card lands beside the bar-exam card, with the invented cases struck through",
+              {
+                "part": "pb1om8e",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "everyday-friend",
+          "field": "type",
+          "before": [
+            [
+              1.957,
+              "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10% · Source: OpenAI",
+              {
+                "part": "pk1j55u"
+              }
+            ],
+            [
+              11.412,
+              "Mata v. Avianca · June 2023 · fined $5,000 · Source: court order",
+              {
+                "part": "pb1om8e"
+              }
+            ],
+            [
+              21.479,
+              "Weekly users: hundreds of millions (2025) · Source: OpenAI figures",
+              {
+                "part": "prmzqv3"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2,
+              "GPT-4 · Mar 2023 · simulated bar exam ≈ top 10%",
+              {
+                "part": "pk1j55u"
+              }
+            ],
+            [
+              11.4,
+              "Mata v. Avianca · June 2023 · fined $5,000",
+              {
+                "part": "pb1om8e"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
