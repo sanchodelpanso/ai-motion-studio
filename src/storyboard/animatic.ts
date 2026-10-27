@@ -507,7 +507,7 @@ HOW A VIDEO'S CODE IS ORGANISED ACROSS SCENES (library/skills/canvas-video-code 
 - What one scene needs otherwise is an option of that function with a default that keeps the other scenes as they are (o.texts, o.still, o.pins); the thing's proportions, radii, fonts and shadow live inside it.
 - A scene that opens on the scene before calls that scene's shared code, sceneNN(c, PREV_END, PREV_END, options), never a pasted copy of it.
 - One definition per name: delete an old draw or helper instead of leaving it above its replacement.
-- The style's standard objects: winDots (an app window's red, yellow and green buttons), appTitle (the product's own mark and name, never the company's logo), pinIcon (a location), chips of kind 'right' and 'wrong' with P.right and P.wrong (good and bad). An app window is always the three coloured buttons, then the product's mark and name on the same row.
+- The style's standard objects: winDots (a desktop window's red, yellow and green buttons; a phone has none), appTitle (the product's own mark and name, never the company's logo), pinIcon (a location), chips of kind 'right' and 'wrong' with P.right and P.wrong (good and bad). An app window on a desktop is always the three coloured buttons, then the product's mark and name on the same row; on a phone (the style's phone) the mark and name sit centred under the notch.
 - Keep one model through a transition: move the camera instead of swapping a 3D drawing for a flat one. One soft, blurred shadow for everything lifted.
 - No citations ("Source: …") or other small print on screen; text a viewer must read is read in 1–2 seconds.
 

@@ -52,13 +52,14 @@ cut 1,755 functions to under 1,400 and made every fix one edit. Write new videos
 
 ## 5. The standard objects (in the style)
 Use these; never draw their look by hand.
-- `winDots(c, x, y, r, gap)`: an app window's three buttons, red, yellow and green.
+- `winDots(c, x, y, r, gap)`: a desktop window's three buttons, red, yellow and green (a phone has none).
 - `appTitle(c, x, y, name, { size, align })`: the product's own mark, then its name (ChatGPT's knot, Claude's
   spark, Gemini's sparkle; the company's logo never stands in for the product's).
 - `pinIcon(c, x, y, s, col)`: a location, on a map or beside a city.
 - `chip(c, text, x, y, { kind: 'right' | 'wrong' })` and `P.right`, `P.wrong` with their tints: good and bad.
-- An app window, every time: the three coloured buttons, then the product's mark and name on the same row; no
-  company logo and no mascot in an app's header. Phones are the style's phone; the engine is `engineCard`.
+- An app window on a desktop, every time: the three coloured buttons, then the product's mark and name on the same
+  row. A phone is the style's phone, with no window buttons: its app's mark and name centred under the notch. No
+  company logo and no mascot in an app's header. The engine is `engineCard`, one model in every view.
 
 ## 6. Motion and space
 - Keep one model through a transition: move the camera (an untilt, a pull, a dive) instead of swapping a 3D
