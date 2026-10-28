@@ -3,6 +3,8 @@ import { Play, RefreshCw, Square } from 'lucide-react';
 import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
+import RecordBooth, { type BoothLine } from './RecordBooth.tsx';
+import { takeInUse, type Recordings } from '../voice/recording.ts';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { trackVersion, voiceApi, voiceUrl, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
@@ -27,7 +29,8 @@ interface Props {
   selectedIndex: number;
 }
 
-type Row = { clip: VoiceClip; spoken?: SpokenClip; stale: boolean; over: boolean };
+/** `recorded`: with the microphone, the line has a take of its words to place. */
+type Row = { clip: VoiceClip; spoken?: SpokenClip; stale: boolean; over: boolean; recorded: boolean };
 
 export default function VoicePanel({ doc, status, statusError, onPatch, onRefresh, onSeek, onBoardRefresh, active, selectedIndex }: Props) {
   const saved = doc.voice ?? DEFAULTS;
@@ -42,6 +45,11 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const [error, setError] = useState('');
   const [playing, setPlaying] = useState<string | null>(null);
   const [speed, setSpeed] = useState(saved.speed);
+  const mic = engine === 'mic';
+  const [recordings, setRecordings] = useState<Recordings>({ lines: {} });
+  /** The recording booth, open at this line. */
+  const [booth, setBooth] = useState<number | null>(null);
+  useEffect(() => { if (mic) voiceApi.recordings(doc.id).then(setRecordings, e => setError((e as Error).message)); }, [mic, doc.id]);
 
   const sections = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -72,10 +80,22 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const last = status?.last?.board === doc.id ? status.last : null;
   const rows: Row[] = useMemo(() => (parsed.script?.clips ?? []).map(clip => {
     const spoken = job?.done.find(c => c.id === clip.id) ?? manifest?.clips.find(c => c.id === clip.id);
-    const stale = !spoken || spoken.text !== speakable(clip.text, { numbers: saved.numbers ?? true }) || !sameVoice(spoken, saved) || ((source === 'narration' || saved.fit === undefined) && Math.abs(spoken.speed - saved.speed * (clip.speed ?? 1)) > 0.001);
-    return { clip, spoken, stale, over: !!spoken && clip.slot !== undefined && spoken.seconds > clip.slot + 0.05 };
-  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source]);
+    const said = !!spoken && spoken.text === speakable(clip.text, { numbers: saved.numbers ?? true });
+    // A recorded line is up to date when the voice-over plays its take in use, as that take is now.
+    const use = mic ? takeInUse(recordings.lines[clip.id], clip.text) : undefined;
+    const stale = mic ? !(said && spoken!.engine === 'mic' && !!use && spoken!.take === use.take && spoken!.recorded === use.edited)
+      : !said || !sameVoice(spoken!, saved) || ((source === 'narration' || saved.fit === undefined) && Math.abs(spoken!.speed - saved.speed * (clip.speed ?? 1)) > 0.001);
+    return { clip, spoken, stale, recorded: !!use, over: !!spoken && clip.slot !== undefined && spoken.seconds > clip.slot + 0.05 };
+  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source, mic, recordings]);
   const staleIds = rows.filter(r => r.stale).map(r => r.clip.id);
+  const toPlace = rows.filter(r => r.recorded && r.stale).map(r => r.clip.id);
+  const boothLines = useMemo((): BoothLine[] => {
+    const scenes = new Map(doc.scenes.map((sc, i) => [sc.id, `${pad2(i + 1)} · ${sc.title}`]));
+    return rows.map(r => ({
+      id: r.clip.id, text: r.clip.text, group: (source === 'narration' && scenes.get(r.clip.id.split('__')[0])) || r.clip.title, placed: r.recorded && !r.stale,
+      ...(r.spoken && r.spoken.engine !== 'mic' && r.spoken.text === speakable(r.clip.text, { numbers: saved.numbers ?? true }) && { scratch: r.spoken }),
+    }));
+  }, [rows, doc.scenes, source, saved.numbers]);
   const overCount = rows.filter(r => r.over && !r.stale).length;
 
   const save = (change: Partial<VoiceSettings>) => {
@@ -230,7 +250,8 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                   if (!budget) return;
                   await voiceApi.generateSection(doc.id, scene.id, budget); await onRefresh();
                 }}
-                onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)} />;
+                onRefresh={onBoardRefresh} onSeek={() => onSeek(scene.start)}
+                {...(mic && { onRecord: () => setBooth(Math.max(0, rows.findIndex(r => r.clip.id.startsWith(`${scene.id}__`)))) })} />;
             })}
           </ol>
           <div className="actions" style={{ marginTop: 8 }}>
@@ -263,9 +284,13 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
               <option value="xtts">{tr('XTTS-v2 · Russian & multilingual')}</option>
               <option value="elevenlabs">{tr('ElevenLabs · production voice')}</option>
+              <option value="mic">{tr('Your voice · recorded with a microphone')}</option>
             </select>
           </label>
-          {engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
+          {mic ? <div className="vfield">
+            <span className="field-label">{tr('Recordings')}<span>{tr('{n} of {total} lines recorded', { n: rows.filter(r => r.recorded).length, total: rows.length })}</span></span>
+            <p className="hint">{tr('Read each line into your microphone in the recording booth, as many takes as it needs, and pick the best. Lines not recorded yet keep the audio they have, so a generated voice can stand in until you replace it.')}</p>
+          </div> : engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
           <label className="vfield">
             <span className="field-label">{tr('Voice')}</span>
             <select aria-label={tr('Narrator voice')} value={saved.voice} onChange={e => save({ voice: e.target.value })} disabled={busy}>
@@ -287,34 +312,38 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             <span className="hint">{tr('Directions for how to speak, not words to read aloud. Applied to previews and newly generated narration.')}</span>
           </label>}
           </>}
-          <label className="vfield">
+          {!mic && <label className="vfield">
             <span className="field-label">{engine === 'qwen' ? tr('Playback pace') : tr('Speed')}<span>{speed.toFixed(2)}× · {engine === 'qwen' ? tr('pitch preserved') : `about ${Math.round(180 * speed)} words a minute`}</span></span>
             <input type="range" min={0.7} max={engine === 'elevenlabs' ? ELEVEN_SPEED.max : 1.3} step={0.05} value={speed} disabled={busy} aria-label={tr('Speaking speed')}
               onChange={e => setSpeed(Number(e.target.value))} onPointerUp={() => speed !== saved.speed && save({ speed })} onKeyUp={() => speed !== saved.speed && save({ speed })} />
-          </label>
+          </label>}
           {source === 'script' && engine === 'kokoro' && <label className="check">
             <input type="checkbox" checked={saved.fit !== undefined} disabled={busy} onChange={e => save({ fit: e.target.checked ? Math.max(saved.speed, Math.min(2, +(saved.speed + 0.15).toFixed(2))) : undefined })} />
             {tr('Speed up a clip that overruns its slot, to at most')}
             <input type="number" className="num" min={saved.speed} max={2} step={0.05} value={saved.fit ?? +(saved.speed + 0.15).toFixed(2)} disabled={busy || saved.fit === undefined}
               onChange={e => { const v = Number(e.target.value); if (v >= saved.speed && v <= 2) save({ fit: v }); }} aria-label={tr('Fastest retake speed')} />×
           </label>}
-          <label className="check">
+          {!mic && <label className="check">
             <input type="checkbox" checked={saved.numbers ?? true} disabled={busy} onChange={e => save({ numbers: e.target.checked })} />
             {tr('Read 1016 as “one thousand sixteen”, not as a year')}
-          </label>
+          </label>}
 
           <div className="actions">
             {job
               ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
+              : mic ? <>
+                <button className="go" onClick={() => setBooth(Math.max(0, rows.findIndex(r => !r.recorded)))} disabled={!rows.length}>{tr('Open the recording booth')}</button>
+                {!!toPlace.length && <button className="quiet" onClick={() => generate(toPlace)} disabled={busy}>{tr('Place {n} recorded lines', { n: toPlace.length })}</button>}
+              </>
               : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? tr('Generate all again') : tr('Generate voice-over')}</button>}
-            {!job && !!manifest?.clips.length && staleIds.length > 0 && staleIds.length < rows.length && (
+            {!job && !mic && !!manifest?.clips.length && staleIds.length > 0 && staleIds.length < rows.length && (
               <button className="quiet" onClick={() => generate(staleIds)} disabled={busy || !engineStatus?.ready}>{tr('Speak')} {staleIds.length} {tr('changed clip')}{staleIds.length === 1 ? '' : 's'}</button>
             )}
           </div>
           {job && (
             <div className="progress" role="status">
               <div className="bar"><i style={{ width: `${job.done.length / job.total * 100}%` }} /></div>
-              <span className="hint">{tr('Speaking clip')} {Math.min(job.total, job.done.length + 1)} {tr('of')} {job.total}{job.done.length === job.total ? tr(' · building the track') : ''}</span>
+              <span className="hint">{mic ? tr('Placing line') : tr('Speaking clip')} {Math.min(job.total, job.done.length + 1)} {tr('of')} {job.total}{job.done.length === job.total ? tr(' · building the track') : ''}</span>
             </div>
           )}
           {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? tr('A voice preview is being generated.') : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
@@ -337,7 +366,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
         <table className="clips">
           <thead><tr><th></th><th>{tr('Clip')}</th><th>{tr('Starts')}</th><th>{tr('Scene')}</th><th className="fitcol">{tr('Spoken / slot')}</th><th>{tr('Pace')}</th><th></th></tr></thead>
           <tbody>
-            {rows.map(({ clip, spoken, stale, over }) => {
+            {rows.map(({ clip, spoken, stale, over, recorded }) => {
               const slot = clip.slot ?? spoken?.seconds ?? 1;
               return (
                 <tr key={clip.id} className={`${over ? 'over' : ''}${stale ? ' stale' : ''}`}>
@@ -350,8 +379,8 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                     <span className="mono">{spoken ? `${spoken.seconds.toFixed(1)}` : '—'} / {clip.slot?.toFixed(1) ?? '?'} s</span>
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
-                  <td className="state">{stale ? (spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
-                    {!job && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}><RefreshCw className="glyph" /></button>}
+                  <td className="state">{stale ? (mic ? (recorded ? tr('to place') : spoken?.engine === 'mic' ? tr('changed') : spoken ? tr('generated voice') : tr('not recorded')) : spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
+                    {!job && !mic && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}><RefreshCw className="glyph" /></button>}
                   </td>
                 </tr>
               );
@@ -359,6 +388,8 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </tbody>
         </table>
       )}
+      {booth !== null && !!boothLines.length && <RecordBooth board={doc.id} lines={boothLines} start={booth} recordings={recordings} onRecordings={setRecordings}
+        toPlace={toPlace.length} placing={!!job} onPlace={() => generate(toPlace)} onClose={() => setBooth(null)} />}
     </section>
   );
 }

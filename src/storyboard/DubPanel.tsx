@@ -3,7 +3,7 @@
 import { tr } from '../i18n/index.ts';
 import { Languages, Play, Plus, RefreshCw, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, VOICE_ENGINES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
+import { DEFAULT_VOICES, QWEN_VOICES, SILERO_VOICES, SPEAKING_ENGINES, XTTS_VOICES, engineOf, previewTextOf, type VoiceEngine } from '../voice/engines.ts';
 import { voiceApi, voiceUrl, type VoiceStatus } from '../voice/api.ts';
 import { formatTimecode } from '../voice/script.ts';
 import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
@@ -18,7 +18,7 @@ const LANGUAGES: { id: string; language: string; engine: VoiceEngine }[] = [
   { id: 'it', language: 'Italian', engine: 'xtts' }, { id: 'pl', language: 'Polish', engine: 'xtts' }, { id: 'tr', language: 'Turkish', engine: 'xtts' },
   { id: 'ja', language: 'Japanese', engine: 'xtts' }, { id: 'zh', language: 'Chinese', engine: 'xtts' }, { id: 'ko', language: 'Korean', engine: 'xtts' },
 ];
-const ENGINE_NAMES: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs' };
+const ENGINE_NAMES: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs', mic: 'Microphone' };
 const STATE: Record<DubLine['state'], { label: string; tone: string }> = {
   spoken: { label: 'Spoken', tone: 'ready' }, stale: { label: 'Changed since spoken', tone: 'warning' },
   unspoken: { label: 'Not spoken', tone: 'muted' }, untranslated: { label: 'Not translated', tone: 'muted' },
@@ -219,7 +219,7 @@ export function DubPanel({ doc, dub, dubbed, status, onPatch, onRefresh, onSeek,
       <label className="vfield">
         <span className="field-label">{tr('Voice engine')}</span>
         <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => { const next = e.target.value as VoiceEngine; saveVoice({ engine: next, voice: DEFAULT_VOICES[next], model: undefined, eleven: undefined, instructions: undefined }); }}>
-          {VOICE_ENGINES.map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
+          {SPEAKING_ENGINES.map(x => <option key={x} value={x} disabled={!status?.engines?.[x]?.ready && x !== engine}>{ENGINE_NAMES[x]}{status?.engines?.[x]?.ready ? '' : ` · ${tr('not installed')}`}</option>)}
         </select>
       </label>
       {engine === 'elevenlabs' ? <ElevenVoiceSettings saved={{ script: '', ...dub.voice }} busy={busy} onSave={change => saveVoice(change)} onError={setError} /> : <label className="vfield">

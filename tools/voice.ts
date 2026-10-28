@@ -2,7 +2,9 @@ import { createHash } from 'node:crypto';
 import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
 import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
-// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, or XTTS-v2.
+import { placeTake, readRecordings } from './voice-record.ts';
+// Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, or XTTS-v2, or places the narrator's own
+// recordings (the `mic` engine).
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -131,7 +133,7 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
   const voice = run.voice ?? DEFAULT_VOICES[engine], speed = run.speed ?? 1;
   if (new Set(run.script.clips.map(c => c.id)).size !== run.script.clips.length || run.script.clips.some(c => !/^[a-z0-9][a-z0-9_-]{0,150}$/i.test(c.id))) throw new Error('Voice clip IDs must be unique and use letters, numbers, underscores or hyphens.');
   // An ElevenLabs voice is one of the account's; the Kokoro pack has nothing to say about it.
-  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engine === 'elevenlabs' ? [] : listVoices();
+  const voices: readonly string[] = engine === 'qwen' ? QWEN_VOICES.map(v => v.id) : engine === 'silero' ? SILERO_VOICES.map(v => v.id) : engine === 'xtts' ? XTTS_VOICES.map(v => v.id) : engine === 'elevenlabs' || engine === 'mic' ? [] : listVoices();
   if (voices.length && !voices.includes(voice)) throw new Error(`No voice "${voice}". Choose one of: ${voices.join(', ')}.`);
   await mkdir(run.out, { recursive: true });
   const previous = await readVoiceManifest(run.out);
@@ -174,6 +176,17 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
         known.set(c.id, done);
         run.onClip?.(done);
       } });
+    } else if (engine === 'mic') {
+      // Each line's take in use, as it is placed: the clips asked for are the lines recorded for their words.
+      const recordings = await readRecordings(run.out);
+      for (const c of clips) {
+        if (run.signal?.aborted) throw new Error('Stopped.');
+        const placed = await placeTake(run.out, recordings, c.id, c.text, path.join(staging, clipFile(c.id)));
+        const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: placed.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
+          take: placed.take.take, recorded: placed.take.edited };
+        known.set(c.id, done);
+        run.onClip?.(done);
+      }
     } else await speak(job, run.signal, engine === 'xtts', event => {
       if (event.event !== 'clip') return;
       const c = byId.get(event.id)!;

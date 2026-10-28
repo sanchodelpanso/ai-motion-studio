@@ -1,7 +1,12 @@
 /** Shared by the editor, generator, cache, and stale-audio checks. */
-/** Kokoro, Qwen, Silero and XTTS run locally and are for drafting; ElevenLabs voices the final video (ED-16). */
-export type VoiceEngine = 'kokoro' | 'qwen' | 'silero' | 'xtts' | 'elevenlabs';
-export const VOICE_ENGINES: VoiceEngine[] = ['kokoro', 'qwen', 'silero', 'xtts', 'elevenlabs'];
+/**
+ * Kokoro, Qwen, Silero and XTTS run locally and are for drafting; ElevenLabs voices the final video (ED-16). `mic` is
+ * the narrator's own voice: each line recorded in the Voice tab and placed in the voice-over as its clip.
+ */
+export type VoiceEngine = 'kokoro' | 'qwen' | 'silero' | 'xtts' | 'elevenlabs' | 'mic';
+export const VOICE_ENGINES: VoiceEngine[] = ['kokoro', 'qwen', 'silero', 'xtts', 'elevenlabs', 'mic'];
+/** The engines that speak text themselves: a dub has no recordings of its own to place. */
+export const SPEAKING_ENGINES = VOICE_ENGINES.filter(e => e !== 'mic');
 /** The model each engine speaks with; for ElevenLabs, the default of a setting (VoiceSettings.model). */
 export const VOICE_MODELS: Record<VoiceEngine, string> = {
   kokoro: 'mlx-community/Kokoro-82M-bf16',
@@ -9,9 +14,10 @@ export const VOICE_MODELS: Record<VoiceEngine, string> = {
   silero: 'silero-models-v4-ua',
   xtts: 'coqui/XTTS-v2',
   elevenlabs: 'eleven_multilingual_v2',
+  mic: 'microphone',
 };
 /** George, one of ElevenLabs' premade voices, available on every account. */
-export const DEFAULT_VOICES: Record<VoiceEngine, string> = { kokoro: 'af_heart', qwen: 'Ryan', silero: 'mykyta', xtts: 'Ana Florence', elevenlabs: 'JBFqnCBsd6RMkjVDRZzb' };
+export const DEFAULT_VOICES: Record<VoiceEngine, string> = { kokoro: 'af_heart', qwen: 'Ryan', silero: 'mykyta', xtts: 'Ana Florence', elevenlabs: 'JBFqnCBsd6RMkjVDRZzb', mic: 'you' };
 export const ELEVEN_MODELS = [
   { id: 'eleven_multilingual_v2', label: 'Multilingual v2 · steady narration (recommended)' },
   { id: 'eleven_v3', label: 'Eleven v3 · more expressive' },
@@ -71,6 +77,7 @@ export const validVoice = (engine: VoiceEngine, voice: string) => {
   if (engine === 'silero') return SILERO_VOICES.some(v => v.id === voice) || voice === 'mykyta' || /^en_\d+$/.test(voice);
   if (engine === 'xtts') return XTTS_VOICES.some(v => v.id === voice);
   if (engine === 'elevenlabs') return /^[A-Za-z0-9]{8,40}$/.test(voice);
+  if (engine === 'mic') return voice === DEFAULT_VOICES.mic;
   return /^[ab][fm]_[a-z]+$/.test(voice);
 };
 export function sameVoice(recorded: VoiceIdentity, wanted?: VoiceIdentity): boolean {

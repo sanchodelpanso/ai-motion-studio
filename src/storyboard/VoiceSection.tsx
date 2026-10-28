@@ -16,9 +16,11 @@ interface Props {
   onGenerate(): Promise<void>;
   onRefresh(): void;
   onSeek(): void;
+  /** With the microphone: the section is recorded in the booth, opened at its first line, rather than generated. */
+  onRecord?(): void;
 }
 
-export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek }: Props) {
+export default function VoiceSection({ doc, scene, index, busy, ready, playable, playing, onPlay, onGenerate, onRefresh, onSeek, onRecord }: Props) {
   const [draft, setDraft] = useState<NarrationItem[] | null>(null);
   const [revision, setRevision] = useState(0);
   const [prompt, setPrompt] = useState('');
@@ -57,7 +59,7 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
       <span>{scene.title}</span>
       <button className="quiet" disabled={!playable || locked || !!draft} onClick={onPlay} aria-label={`${playing ? 'Stop' : 'Play'} section ${index + 1}`}>{playing ? tr('Stop') : tr('Play section')}</button>
     </div>
-    <p className="hint">{(scene.end - scene.start).toFixed(2)} s · {playable ? tr('Audio ready') : tr('Generate audio after editing to hear this section')}{proposal ? tr(' · Suggested wording — review and save below') : ''}</p>
+    <p className="hint">{(scene.end - scene.start).toFixed(2)} s · {playable ? tr('Audio ready') : onRecord ? tr('Record and place its lines to hear this section') : tr('Generate audio after editing to hear this section')}{proposal ? tr(' · Suggested wording — review and save below') : ''}</p>
     <div className="section-parts">
       {items.map((n, i) => <div className={`section-part${isPause(n) ? ' pause' : ''}`} key={n.id}>
         <label><span className="field-label">{isPause(n) ? tr('Visual pause') : `Spoken part ${i + 1}`}</span>
@@ -76,7 +78,9 @@ export default function VoiceSection({ doc, scene, index, busy, ready, playable,
     <div className="actions">
       <button className="quiet" disabled={locked} onClick={() => edit([...items, { id: newPartId(items.map(n => n.id)), say: '' }])}>{tr('Add spoken part')}</button>
       {draft && <><button disabled={locked} onClick={() => save(false)}>{tr('Save narration')}</button><button className="quiet" disabled={locked} onClick={() => { setDraft(null); setProposal(false); setError(''); }}>{tr('Discard edits')}</button></>}
-      <button disabled={locked || !ready} onClick={() => save(true)}>{draft ? tr('Save & generate section audio') : tr('Generate section audio')}</button>
+      {onRecord
+        ? <button disabled={working} onClick={() => save(false).then(onRecord)}>{draft ? tr('Save & record this section') : tr('Record this section')}</button>
+        : <button disabled={locked || !ready} onClick={() => save(true)}>{draft ? tr('Save & generate section audio') : tr('Generate section audio')}</button>}
     </div>
     <details className="section-rewrite">
       <summary>{tr('Rewrite narration with a prompt')}</summary>

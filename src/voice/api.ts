@@ -2,6 +2,7 @@ import type { ElevenSettings, VoiceEngine, VoiceIdentity } from './engines.ts';
 import type { NarrationItem } from '../storyboard/types.ts';
 import type { Silence } from '../editor/analysis.ts';
 import type { Cue } from './subtitles.ts';
+import type { RecordedTake, Recordings, TakeEdit } from './recording.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
@@ -27,6 +28,8 @@ export interface SpokenClip {
   /** ElevenLabs: the take its voice run spoke, which plays again when no take is picked (a pick undone, say). */
   spoken?: number;
   aligned?: boolean;
+  /** A recording (the `mic` engine): when the take placed was last changed, its trim or its words (RecordedTake.edited). */
+  recorded?: number;
   /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
   silences?: Silence[];
 }
@@ -124,7 +127,18 @@ export const voiceApi = {
   elevenVoices: () => apiFetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
   elevenQuota: () => apiFetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),
   cancel: () => apiFetch('/api/voice/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
+  /** The narrator's recorded takes of each line (src/voice/recording.ts). */
+  recordings: (board: string) => apiFetch(`/api/voice/record/takes?board=${encodeURIComponent(board)}`).then(r => json<Recordings>(r)),
+  /** A new take of a line, read with these words, as a 16-bit mono WAV: it becomes the take in use. */
+  addTake: (board: string, clip: string, text: string, wav: ArrayBuffer) => apiFetch(`/api/voice/record/take?board=${encodeURIComponent(board)}&clip=${encodeURIComponent(clip)}`, {
+    method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Line-Text': encodeURIComponent(text) }, body: wav,
+  }).then(r => json<{ recordings: Recordings; take: RecordedTake }>(r)),
+  editTake: (board: string, edit: TakeEdit) => apiFetch('/api/voice/record/edit', send({ board, ...edit })).then(r => json<Recordings>(r)),
 };
+
+/** A recorded take as it was recorded, before its trim; `edited` so a changed take is never a cached one. */
+export const takeUrl = (board: string, clip: string, take: number, edited?: number) =>
+  `/api/voice/record/${encodeURIComponent(board)}/${encodeURIComponent(clip)}/${take}.wav${edited ? `?v=${edited}` : ''}`;
 
 export const videoApi = {
   start: (request: VideoRequest) => apiFetch('/api/video/start', send(request)).then(r => json<{ id: string; cues?: Cue[] }>(r)),

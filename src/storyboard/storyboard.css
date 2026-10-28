@@ -263,6 +263,68 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .track-out audio { width: 100%; height: 36px; }
 .sb .warn-text { color: var(--warning); font-size: var(--text-ui); margin: 0; }
 
+/* The recording booth: every line down the left, the one being read large, its takes and the trim of one below. */
+.sb .sb-modal.record-booth { width: min(1180px, calc(100vw - 32px)); height: min(860px, 92vh); max-height: none; overflow: hidden; }
+.sb .sb-modal.record-booth[open] { grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }
+.sb .record-booth .sb-modal-head { position: static; margin-top: 0; padding-top: 0; }
+.sb .booth-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; min-height: 0; }
+.sb .booth-rail { list-style: none; margin: 0; padding: 0 6px 0 0; overflow-y: auto; display: grid; align-content: start; gap: 1px; }
+.sb .booth-group { display: block; margin: 10px 0 4px; font: 500 var(--text-label) var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+.sb .booth-rail li:first-child .booth-group { margin-top: 0; }
+.sb .booth-rail button { all: unset; box-sizing: border-box; display: flex; gap: 8px; align-items: baseline; width: 100%; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: var(--text-caption); color: var(--soft); }
+.sb .booth-rail button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .booth-rail button:hover:not(:disabled) { background: var(--panel2); }
+.sb .booth-rail button[aria-current="true"] { background: var(--panel2); color: var(--text); box-shadow: inset 2px 0 var(--cyan); }
+.sb .booth-rail button:disabled { cursor: default; }
+.sb .booth-rail button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+/* Not recorded a ring, recorded for earlier words an amber ring, recorded a cyan dot, in the voice-over a green one. */
+.sb .booth-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ghost); transform: translateY(-1px); }
+.sb .booth-dot.old { box-shadow: inset 0 0 0 1.5px var(--warning); }
+.sb .booth-dot.recorded { background: var(--cyan); box-shadow: none; }
+.sb .booth-dot.placed { background: var(--ok); box-shadow: none; }
+.sb .booth-main { display: grid; align-content: start; gap: 14px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+.sb .prompter { display: grid; gap: 10px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.sb .prompter p { margin: 0; font-family: var(--serif); }
+.sb .prompter-near { color: var(--faint); font-size: var(--text-body); min-height: 1.5em; }
+.sb .prompter-line { color: var(--text); font-size: var(--text-display); line-height: 1.35; text-wrap: pretty; }
+.sb .booth-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(120px, 220px); align-items: center; gap: 10px 16px; }
+.sb .booth-controls > .actions { grid-column: 1 / -1; }
+.sb .booth-record { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--soft); background: var(--panel2); color: var(--err); display: grid; place-items: center; cursor: pointer; }
+.sb .booth-record i { width: 20px; height: 20px; border-radius: 50%; background: var(--err); }
+.sb .booth-record.on { border-color: var(--err); background: color-mix(in oklab, var(--err) 18%, var(--panel2)); animation: booth-pulse 1.4s ease-in-out infinite; }
+@keyframes booth-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--err) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .sb .booth-record.on { animation: none; } }
+.sb .booth-record:disabled { opacity: .45; cursor: default; }
+.sb .booth-status { display: grid; gap: 2px; font-size: var(--text-ui); }
+.sb .booth-status .mono { font-size: var(--text-caption); color: var(--muted); }
+.sb .booth-meter { position: relative; height: 10px; border-radius: 5px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; }
+.sb .booth-meter i { position: absolute; inset: 0 auto 0 0; }
+.sb .booth-meter .rms { width: calc(var(--rms, 0) * 100%); background: color-mix(in oklab, var(--ok) 75%, var(--panel)); }
+.sb .booth-meter .peak { width: calc(var(--peak, 0) * 100%); background: color-mix(in oklab, var(--ok) 35%, transparent); }
+.sb .booth-meter .hold { left: calc(var(--hold, 0) * 100%); width: 2px; background: var(--soft); }
+.sb .booth-meter.hot { border-color: var(--err); }
+.sb .booth-meter.hot .hold { background: var(--err); }
+.sb .booth-takes { display: grid; gap: 8px; }
+.sb .booth-takes .take-list li { cursor: pointer; align-items: center; }
+.sb .booth-takes .take-list li.shown { background: var(--panel2); }
+.sb .booth-takes .take-list.aside li { opacity: .7; }
+.sb .booth-takes .icon-btn { margin-left: 0; }
+.sb .take-actions { margin-left: auto; display: flex; gap: 6px; }
+.sb .take-actions .quiet { padding: 3px 9px; font-size: var(--text-caption); }
+.sb .take-flag { font: var(--text-label) var(--mono); color: var(--warning); border: 1px solid color-mix(in oklab, var(--warning) 45%, var(--line)); border-radius: 999px; padding: 0 6px; }
+.sb .take-wave { display: grid; gap: 4px; }
+.sb .wave-box { position: relative; height: 84px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
+.sb .wave-box canvas { width: 100%; height: 100%; display: block; --wave-on: #52D4E4; --wave-off: #3A4048; }
+.sb .wave-handle { position: absolute; top: -2px; bottom: -2px; width: 12px; margin-left: -6px; cursor: ew-resize; touch-action: none; }
+.sb .wave-handle::after { content: ''; position: absolute; inset: 0 5px; background: var(--soft); border-radius: 1px; }
+.sb .wave-handle:hover::after, .sb .wave-handle:focus-visible::after { background: var(--cyan); }
+.sb .wave-handle:focus-visible { outline: none; }
+.sb .booth-foot { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sb .booth-foot .vfield { min-width: 180px; }
+.sb .booth-keys { flex-basis: 100%; }
+.sb .booth-keys kbd, .sb .take-list kbd { font: var(--text-label) var(--mono); padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--ground); color: var(--soft); }
+@media (max-width: 820px) { .sb .booth-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .sb .booth-rail { max-height: 140px; } }
+
 .sb .sound-panel { display: grid; gap: 22px; }
 .sb .sound-provider { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .sb .sound-provider .seg-btns { justify-self: start; }
