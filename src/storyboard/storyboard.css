@@ -3503,3 +3503,30 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 @media (hover: none) {
   .sb .ref button, .sb .look-moment .remove, .sb .item-actions, .sb .screen-copy article .item-actions, .sb .note-declined ul.keep-lines button { opacity: 1; }
 }
+
+/* History: a scene's narration through the revision log (NarrationHistory.tsx). */
+.sb .narration-history { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sb .nh-scenes { display: grid; gap: 2px; max-height: calc(100vh - 220px); overflow: auto; padding-right: 4px; }
+.sb .nh-scene { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--soft); font: var(--text-ui) var(--display); text-align: left; cursor: pointer; }
+.sb .nh-scene:hover { background: var(--panel2); color: var(--text); }
+.sb .nh-scene.on { background: var(--panel2); border-color: color-mix(in oklab, var(--cyan) 45%, var(--line)); color: var(--text); }
+.sb .nh-n, .sb .nh-count { font: var(--text-caption) var(--mono); color: var(--muted); }
+.sb .nh-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb .nh-compare { display: grid; gap: 12px; min-width: 0; }
+.sb .nh-compare h3 { margin: 0; font: var(--text-heading) var(--display); }
+.sb .nh-pick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--muted); font-size: var(--text-ui); }
+.sb .nh-pick select { margin-left: 6px; max-width: 46ch; background: var(--panel2); color: var(--text); border: 1px solid var(--control-line); border-radius: 6px; padding: 4px 6px; font: var(--text-ui) var(--display); }
+.sb .nh-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sb .nh-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--ground); }
+.sb .nh-line.same { border-color: transparent; background: none; color: var(--muted); }
+.sb .nh-text { margin: 0; font: var(--text-body)/1.5 var(--serif); color: var(--text); overflow-wrap: anywhere; }
+.sb .nh-line.same .nh-text { color: var(--muted); }
+.sb .nh-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sb .nh-text.before { color: var(--muted); }
+.sb .nh-line del { color: var(--err); background: color-mix(in oklab, var(--err) 12%, transparent); text-decoration-thickness: 1px; }
+.sb .nh-line ins { color: var(--ok); background: color-mix(in oklab, var(--ok) 12%, transparent); text-decoration: none; }
+.sb .nh-tag { margin-right: 8px; font: var(--text-micro) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sb .nh-put { align-self: center; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--control-line); background: var(--panel2); color: var(--text); font: var(--text-ui) var(--display); cursor: pointer; white-space: nowrap; }
+.sb .nh-put:hover:not(:disabled) { border-color: var(--cyan); }
+.sb .nh-put:disabled { opacity: .5; cursor: default; }
+@media (max-width: 900px) { .sb .narration-history { grid-template-columns: minmax(0, 1fr); } .sb .nh-scenes { max-height: 240px; } .sb .nh-pair { grid-template-columns: minmax(0, 1fr); } }

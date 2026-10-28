@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, History, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
+import { Aperture, BookOpen, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { takeClock, visualTime } from './voice-timing.ts';
@@ -31,6 +31,7 @@ import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from '.
 import FinalReview from './FinalReview.tsx';
 import LookTestPanel from './LookTestPanel.tsx';
 import PlanPanel from './PlanPanel.tsx';
+import NarrationHistory from './NarrationHistory.tsx';
 import SelectedScenePlan from './SelectedScenePlan.tsx';
 import Specialists, { SELECTED, type SpecialistsStatus } from './Specialists.tsx';
 import RefStrip from './RefStrip.tsx';
@@ -1166,26 +1167,10 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-history" role="tabpanel" aria-labelledby="workspace-tab-history" hidden={workspace !== 'history'}>
       <section aria-labelledby="history-h" className="technical-details">
-        <ViewToolbar helpLabel={tr('About the History workspace')} help={tr('This workspace will show the storyboard\'s history visually and let you roll it back.')}>
-          <span className="badge" id="history-h">{tr('Planned')}</span>
-        </ViewToolbar>
-        <div className="technical-plan">
-          <div className="technical-plan-icon" aria-hidden="true">
-            <History />
-          </div>
-          <div>
-            <h3>{tr('Every change to the storyboard, and a way back')}</h3>
-            <p>{tr('This workspace will show the storyboard\'s history visually and let you roll it back.')}</p>
-            <ul>
-              <li>{tr('A timeline of every revision: who or what made it (plan, edit, comment, regenerate, specialist, timing) and when')}</li>
-              <li>{tr('What each revision changed, scene by scene, shown as before and after')}</li>
-              <li>{tr('Roll back the whole storyboard to any revision')}</li>
-              <li>{tr('Roll back part of it: one scene, or one part of a scene such as its narration or visuals')}</li>
-              <li>{tr('A rollback is kept as a new revision, so nothing in the history is lost')}</li>
-            </ul>
-            <p className="hint">{tr('This is a planning placeholder. The revision log is still kept for every change; it will be shown here.')}</p>
-          </div>
-        </div>
+        <ViewToolbar helpLabel={tr('About the History workspace')} lead={<span id="history-h">{tr('Narration history')}</span>}
+          help={tr('Every version of each scene\'s narration, from the revision log: pick two to compare line by line and word by word, and put a line of an older version back. A line put back is kept as a new revision, so nothing is lost; its voice is spoken again from Voice-over.')} />
+        {workspace === 'history' && doc.brief && <NarrationHistory doc={doc} onReplace={onReplace} />}
+        {!doc.brief && <p className="brief-empty">{tr('This storyboard has no plan yet, so its narration has no history.')}</p>}
       </section>
       </div>
 
