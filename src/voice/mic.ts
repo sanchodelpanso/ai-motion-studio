@@ -1,4 +1,4 @@
-// The microphone for the recording booth: a stream from the chosen input, its level while you speak, and takes cut
+// The microphone for the recording studio: a stream from the chosen input, its level while you speak, and takes cut
 // from it. Samples come raw from an AudioWorklet at the input's own rate, with no gain control or echo cancelling
 // (they change a voice), and the moment before each take is kept as pre-roll, so a line begun early is not clipped.
 // A take ends where the worklet is told to flush: what it heard until then, however late it reaches the page, is the

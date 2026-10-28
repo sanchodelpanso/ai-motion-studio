@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
-import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { DEFAULT_ELEVEN, DEFAULT_VOICES, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, deliveryOf, elevenKey, engineOf, isUkVoice, modelOf, previewTextOf, sameVoice, type VoiceEngine, type VoiceIdentity } from '../src/voice/engines.ts';
+import { convertKey, takeInUse, type ConvertTo } from '../src/voice/recording.ts';
+import { convertTakes } from './voice-convert.ts';
 import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
 import { placeTake, readRecordings } from './voice-record.ts';
+import { pythonJob } from './voice-python.ts';
 // Speaks a voice-over script with Kokoro-82M, Qwen3-TTS on MLX, Silero TTS, or XTTS-v2, or places the narrator's own
 // recordings (the `mic` engine).
-import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -62,6 +64,8 @@ export const englishVoices = () => listVoices().filter(v => /^[ab][fm]_/.test(v)
 export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string; fix?: string }[] {
   // ElevenLabs runs in the cloud: it needs its key, not a Mac or a Python environment.
   if (engine === 'elevenlabs') return elevenProblems();
+  // The narrator's own voice needs a microphone, nothing installed.
+  if (engine === 'mic') return [];
   // The desktop app ships one local engine (VOICE_TTS_ENGINES); the others need more memory than it is built for.
   const shipped = process.env.VOICE_TTS_ENGINES?.split(',');
   if (shipped && !shipped.includes(engine)) return [{ message: `This build of the app speaks with ${shipped.map(e => e[0].toUpperCase() + e.slice(1)).join(', ')} only.` }];
@@ -84,8 +88,37 @@ export function voiceProblems(engine: VoiceEngine = 'kokoro'): { message: string
   return [];
 }
 
+/** What hearing the recordings in another voice needs: ElevenLabs' key, or OpenVoice's environment and the engine lending its voice. */
+export function convertProblems(to: ConvertTo): { message: string; fix?: string }[] {
+  if (to.engine === 'elevenlabs') return elevenProblems();
+  if (!existsSync(xttsPython())) return [{ message: 'Hearing your recordings in a local voice runs OpenVoice in the XTTS-v2 environment, which is not installed.', fix: 'npm run voice:setup:xtts' }];
+  return voiceProblems(to.engine);
+}
+
+/** Sentences for a local voice to read, so OpenVoice hears what it sounds like. */
+const REFERENCE = {
+  en: ['Every photo on your phone is made of tiny dots of colour, and each dot is just a number.',
+    'So how does a machine learn to see a cat? Nobody told it what a whisker is.',
+    'It looked at millions of pictures, guessed, got it wrong, and tried again, a little less wrong each time.'],
+  uk: ['Кожне фото у вашому телефоні складається з крихітних кольорових точок, і кожна точка це просто число.',
+    'То як машина вчиться бачити кота? Ніхто не пояснював їй, що таке вуса.',
+    'Вона переглянула мільйони зображень, вгадувала, помилялася і пробувала знову, щоразу трохи точніше.'],
+};
+/** A local voice reading a few sentences, for OpenVoice to take the voice from: spoken once for each voice and kept. */
+export async function voiceReference(to: ConvertTo, signal?: AbortSignal): Promise<string[]> {
+  const texts = to.engine === 'silero' && isUkVoice(to.voice) ? REFERENCE.uk : REFERENCE.en;
+  const out = path.join(RENDERS_DIR, 'voice-references', createHash('sha256').update(JSON.stringify([1, to.engine, to.voice, texts])).digest('hex').slice(0, 24));
+  const files = (m: VoiceManifest) => m.clips.map(c => path.join(out, c.file));
+  const kept = await readVoiceManifest(out);
+  if (kept && kept.clips.length === texts.length) return files(kept);
+  return files(await runVoice({ engine: to.engine, voice: to.voice, speed: 1, out, name: 'reference', signal,
+    script: { title: 'Voice reference', format: 'narration', clips: texts.map((text, i) => ({ id: `r${i}`, title: 'Voice reference', start: i * 15, text })) } }));
+}
+
 export interface VoiceRun {
   engine?: VoiceEngine;
+  /** The microphone: the voice the recordings are heard in, their reading kept; none for the narrator's own. */
+  convert?: ConvertTo;
   instructions?: string;
   /** ElevenLabs: the model and how the voice is set (ED-16). */
   model?: string;
@@ -177,13 +210,16 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
         run.onClip?.(done);
       } });
     } else if (engine === 'mic') {
-      // Each line's take in use, as it is placed: the clips asked for are the lines recorded for their words.
-      const recordings = await readRecordings(run.out);
+      // Each line's take in use, as it is placed: the clips asked for are the lines recorded for their words. Heard
+      // in another voice, every take is converted first; the narrator's other takes help say what their voice is.
+      const recordings = await readRecordings(run.out), to = run.convert;
+      const inUse = (list: VoiceClip[]) => list.flatMap(c => { const take = takeInUse(recordings.lines[c.id], c.text); return take ? [{ clip: c.id, take }] : []; });
+      const converted = to && await convertTakes(run.out, to, inUse(clips), { reference: () => voiceReference(to, run.signal), python: xttsPython(), narrator: inUse(run.script.clips), budget: run.budget, signal: run.signal });
       for (const c of clips) {
         if (run.signal?.aborted) throw new Error('Stopped.');
-        const placed = await placeTake(run.out, recordings, c.id, c.text, path.join(staging, clipFile(c.id)));
+        const placed = await placeTake(run.out, recordings, c.id, c.text, path.join(staging, clipFile(c.id)), converted?.get(c.id));
         const done: SpokenClip = { id: c.id, title: c.title, start: c.start, slot: c.slot, seconds: placed.seconds, speed: speed * (c.speed ?? 1), voice, engine, model, text: say(c), file: clipFile(c.id),
-          take: placed.take.take, recorded: placed.take.edited };
+          take: placed.take.take, recorded: placed.take.edited, ...(to && { converted: convertKey(to) }) };
         known.set(c.id, done);
         run.onClip?.(done);
       }
@@ -229,39 +265,8 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
 
 type VoiceEvent = { event: 'ready' } | { event: 'clip'; id: string; seconds: number; speed: number };
 
-function speak(job: object, signal: AbortSignal | undefined, xtts: boolean, onEvent: (e: VoiceEvent) => void) {
-  return new Promise<void>((resolve, reject) => {
-    const python = xtts ? xttsPython() : voicePython();
-    const child = spawn(python, [xtts ? XTTS_RUNNER : RUNNER], { env: { ...process.env, PYTHONUNBUFFERED: '1', TOKENIZERS_PARALLELISM: 'false', ...(process.env.VOICE_TTS_HF_HOME && { HF_HOME: process.env.VOICE_TTS_HF_HOME, HF_HUB_OFFLINE: '1' }) }, stdio: ['pipe', 'pipe', 'pipe'] });
-    const tail: string[] = [];
-    let settled = false, buffer = '';
-    const finish = (fn: () => void) => { if (!settled) { settled = true; process.off('exit', kill); signal?.removeEventListener('abort', onAbort); fn(); } };
-    // The model holds memory; never leave it running behind a stopped server.
-    const kill = () => { child.kill('SIGTERM'); setTimeout(() => child.kill('SIGKILL'), 5000).unref(); };
-    const onAbort = () => { kill(); finish(() => reject(Object.assign(new Error('Stopped.'), { name: 'AbortError' }))); };
-    if (signal?.aborted) return onAbort();
-    signal?.addEventListener('abort', onAbort, { once: true });
-    process.once('exit', kill);
-
-    child.stdout.setEncoding('utf8').on('data', (chunk: string) => {
-      buffer += chunk;
-      const lines = buffer.split('\n');
-      buffer = lines.pop() ?? '';
-      for (const line of lines) {
-        if (line.startsWith('{')) { try { onEvent(JSON.parse(line)); continue; } catch { /* not ours */ } }
-        if (line.trim()) tail.push(line.trim());
-      }
-    });
-    child.stderr.setEncoding('utf8').on('data', (chunk: string) => {
-      for (const line of chunk.split(/[\r\n]/)) if (line.trim() && !/%\||Warning|warnings\.warn/.test(line)) { tail.push(line.trim()); if (tail.length > 30) tail.shift(); }
-    });
-    child.stdin.on('error', () => undefined);
-    child.on('error', err => finish(() => reject((err as NodeJS.ErrnoException).code === 'ENOENT'
-      ? new Error(`Python was not found at ${python}. Run npm run voice:setup${xtts ? ':xtts' : ''}.`) : err)));
-    child.on('close', code => finish(() => code === 0 ? resolve() : reject(new Error(`Voice engine stopped (exit ${code}): ${explain(tail)}`))));
-    child.stdin.end(JSON.stringify(job));
-  });
-}
+const speak = (job: object, signal: AbortSignal | undefined, xtts: boolean, onEvent: (e: VoiceEvent) => void) =>
+  pythonJob(xtts ? xttsPython() : voicePython(), xtts ? XTTS_RUNNER : RUNNER, job, { signal, setup: `npm run voice:setup${xtts ? ':xtts' : ''}`, onEvent, explain });
 
 function explain(tail: string[]) {
   const text = tail.join('\n');

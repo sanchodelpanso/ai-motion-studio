@@ -6,6 +6,7 @@ import { lang, tr } from '../i18n/index.ts';
 import { DEFAULT_ELEVEN, ELEVEN_LANGUAGES, ELEVEN_MODELS, VOICE_MODELS, engineOf, type ElevenSettings } from '../voice/engines.ts';
 import { voiceApi, type ElevenVoice, type GenerateOptions } from '../voice/api.ts';
 import { speakable } from '../voice/script.ts';
+import { stsCredits, takeInUse } from '../voice/recording.ts';
 import { boardVoiceScript } from './narration.ts';
 import type { StoryboardDoc, VoiceSettings } from './types.ts';
 
@@ -22,11 +23,13 @@ export const sessionCharacters = () => read(() => sessionStorage, SPENT_KEY, 0);
  * Whether a run of `characters` may go ahead: at once under the threshold, otherwise after the creator confirms
  * it against the account's remaining characters. The confirmed amount becomes the run's hard budget.
  */
-export async function approveCharacters(characters: number): Promise<boolean> {
+export async function approveCharacters(characters: number, what: 'characters' | 'credits' = 'characters'): Promise<boolean> {
   if (characters > confirmThreshold()) {
     const quota = await voiceApi.elevenQuota().catch(() => null);
     const left = quota ? `\n\n${(quota.limit - quota.used).toLocaleString(lang)} of ${quota.limit.toLocaleString(lang)} characters are left this period.` : '';
-    if (!window.confirm(`Speak with ElevenLabs?\n\nThis run may use up to ${characters.toLocaleString(lang)} characters; sentences already spoken with these settings cost nothing.${left}`)) return false;
+    if (!window.confirm(what === 'credits'
+      ? `Change the voice of your takes with ElevenLabs?\n\nThis may use up to ${characters.toLocaleString(lang)} credits (1,000 a minute of audio); takes already changed to this voice cost nothing.${left}`
+      : `Speak with ElevenLabs?\n\nThis run may use up to ${characters.toLocaleString(lang)} characters; sentences already spoken with these settings cost nothing.${left}`)) return false;
   }
   write(() => sessionStorage, SPENT_KEY, sessionCharacters() + characters);
   return true;
@@ -37,9 +40,23 @@ export async function approveCharacters(characters: number): Promise<boolean> {
  * first: nothing for a local engine, and null when the creator turns the run down. Re-timing alone costs nothing.
  */
 export async function boardBudget(doc: StoryboardDoc, ids?: string[]): Promise<Pick<GenerateOptions, 'budget'> | null> {
+  if (engineOf(doc.voice) === 'mic') return doc.voice?.convert?.engine === 'elevenlabs' ? recordingBudget(doc, ids) : {};
   if (engineOf(doc.voice) !== 'elevenlabs') return {};
   const chars = boardVoiceScript(doc).clips.filter(c => !ids || ids.includes(c.id)).reduce((n, c) => n + speakable(c.text, { numbers: doc.voice?.numbers ?? true }).length, 0);
   return await approveCharacters(chars) ? { budget: chars } : null;
+}
+
+/**
+ * The budget for hearing these lines' takes in an ElevenLabs voice (all of them when `ids` is left out), approved
+ * first: the voice changer is billed by the minute, so it counts the minutes kept of each take in use.
+ */
+export async function recordingBudget(doc: StoryboardDoc, ids?: string[]): Promise<Pick<GenerateOptions, 'budget'> | null> {
+  const recordings = await voiceApi.recordings(doc.id);
+  const credits = boardVoiceScript(doc).clips.filter(c => !ids || ids.includes(c.id)).reduce((n, c) => {
+    const take = takeInUse(recordings.lines[c.id], c.text);
+    return n + (take ? stsCredits(take.trim[1] - take.trim[0]) : 0);
+  }, 0);
+  return await approveCharacters(credits, 'credits') ? { budget: credits } : null;
 }
 
 export function ElevenVoiceSettings({ saved, busy, onSave, onError }: {

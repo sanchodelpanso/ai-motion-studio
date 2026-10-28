@@ -75,12 +75,20 @@ export function editTake(voiceDir: string, edit: TakeEdit): Promise<Recordings> 
   });
 }
 
-/** Writes the take in use for a line with these words, as it is placed, to `out`. */
-export async function placeTake(voiceDir: string, recordings: Recordings, clip: string, text: string, out: string): Promise<{ seconds: number; take: RecordedTake }> {
+/**
+ * Writes the take in use for a line with these words, as it is placed, to `out`: or `converted`, that take already
+ * heard in another voice and placed (tools/voice-convert.ts).
+ */
+export async function placeTake(voiceDir: string, recordings: Recordings, clip: string, text: string, out: string, converted?: string): Promise<{ seconds: number; take: RecordedTake }> {
   const take = takeInUse(recordings.lines[clip], text);
   if (!take) throw fail(400, `The line "${text.slice(0, 60)}" has no take recorded for its words.`);
   const file = takePath(voiceDir, clip, take.take);
   if (!existsSync(file)) throw fail(404, `Take ${take.take + 1} of "${text.slice(0, 60)}" is missing from ${path.dirname(file)}.`);
+  if (converted) {
+    const bytes = await readFile(converted), pcm = decodeWav(bytes);
+    await writeFile(out, bytes);
+    return { seconds: +(pcm.samples.length / pcm.rate).toFixed(3), take };
+  }
   const pcm = decodeWav(await readFile(file)), placed = placeRecording(pcm.samples, pcm.rate, take.trim);
   await writeFile(out, encodeWav({ rate: pcm.rate, samples: placed.samples }));
   return { seconds: +(placed.samples.length / pcm.rate).toFixed(3), take };

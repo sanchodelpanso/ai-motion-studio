@@ -16,7 +16,7 @@ interface Props {
   onGenerate(): Promise<void>;
   onRefresh(): void;
   onSeek(): void;
-  /** With the microphone: the section is recorded in the booth, opened at its first line, rather than generated. */
+  /** With the microphone: the section is recorded in the recording studio, opened at its first line, rather than generated. */
   onRecord?(): void;
 }
 

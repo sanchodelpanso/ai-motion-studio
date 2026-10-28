@@ -1,7 +1,8 @@
-// Narration recorded with a microphone, line by line (the Voice tab's recording booth). Every take of a line is kept
+// Narration recorded with a microphone, line by line (the Voice tab's recording studio). Every take of a line is kept
 // beside the board's voice-over (renders/voice/<board>/recordings/); the one in use is placed in the voice-over as
 // that line's clip, cut to its trim, filtered and levelled to the spoken clips (tools/voice-record.ts). Shared by the
 // page and the server, so both agree on which take plays and how it sounds.
+import { elevenKey, type VoiceIdentity } from './engines.ts';
 
 export interface RecordedTake {
   take: number;
@@ -30,6 +31,20 @@ export interface Recordings { lines: Record<string, RecordedLine> }
 export interface TakeEdit { clip: string; take: number; trim?: [number, number]; use?: boolean; discarded?: boolean; text?: string }
 
 export const takeFileName = (take: number) => `take-${take}.wav`;
+
+/**
+ * Speech to speech: the voice the recordings are heard in instead of the narrator's own. The reading is the
+ * narrator's, its pace, pitch, pauses and feeling; only the voice is another's. ElevenLabs changes it in the cloud
+ * (its voice changer); the local engines lend a sample of their voice to OpenVoice, which runs on this Mac.
+ */
+export type ConvertTo = Pick<VoiceIdentity, 'engine' | 'voice' | 'eleven'>;
+/** Which voice a placed recording was heard in: none for the narrator's own. */
+export const convertKey = (to?: ConvertTo) => to ? JSON.stringify([to.engine, to.voice, elevenKey(to)]) : '';
+export const STS_MODEL = 'eleven_multilingual_sts_v2';
+/** ElevenLabs bills its voice changer by the length of the audio: 1,000 credits a minute. */
+export const stsCredits = (seconds: number) => Math.ceil(seconds * 1000 / 60);
+/** A take heard in another voice, beside the take: its file is named after the take, the voice and the take's state. */
+export const convertedFileName = (take: number, key: string) => `take-${take}.${key}.wav`;
 /** A take's audio as uploaded: 16-bit mono WAV, at most this long. */
 export const MAX_TAKE_SECONDS = 120;
 

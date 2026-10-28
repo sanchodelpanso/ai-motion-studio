@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { SPEECH_LEVEL, placeRecording, sameWords, speechBounds, takeInUse, wavBytes, type RecordedLine } from '../src/voice/recording.ts';
@@ -90,5 +91,65 @@ test('takes are kept, picked, trimmed and put aside on disk, and the one in use 
     assert.equal(manifest.clips[0].recorded, r.lines.intro__p1.takes[1].edited);
     const track = decodeWav(await readFile(path.join(dir, 'board.wav')));
     assert.ok(track.samples.length / track.rate > 0.5 + placed.seconds - 0.01);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('a recording heard in an ElevenLabs voice is changed once, within its credits, and placed in that voice', async () => {
+  process.env.ELEVENLABS_API_KEY = 'test-key';
+  const { setElevenTransport } = await import('../tools/voice-eleven.ts');
+  const { convertedPath, conversionKey } = await import('../tools/voice-convert.ts');
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'voice-convert-'));
+  const calls: { url: string; form: FormData; type: string | null }[] = [];
+  // The voice changer answers with 24 kHz PCM: the take's second of speech, an octave up.
+  setElevenTransport(async (url, init) => {
+    calls.push({ url, form: init.body as FormData, type: new Headers(init.headers).get('content-type') });
+    const pcm = Buffer.alloc(24000 * 2);
+    for (let i = 0; i < 24000; i++) pcm.writeInt16LE(Math.round(Math.sin(i / 24000 * 2 * Math.PI * 440) * 9000), i * 2);
+    return new Response(pcm);
+  }, async () => undefined);
+  try {
+    const { recordings, take: t } = await addTake(dir, 'intro__p1', 'Every photo is made of dots.', Buffer.from(wavBytes(take(), RATE)));
+    const to = { engine: 'elevenlabs' as const, voice: 'JBFqnCBsd6RMkjVDRZzb' };
+    const script = { title: 'Board', format: 'narration' as const, clips: [{ id: 'intro__p1', title: 'Intro', start: 0, text: 'Every photo is made of dots.' }] };
+    await assert.rejects(runVoice({ engine: 'mic', voice: 'you', out: dir, name: 'board', script, convert: to, budget: 5 }), /needs 23 ElevenLabs credits/);
+    assert.equal(calls.length, 0, 'nothing is sent past the budget');
+
+    const manifest = await runVoice({ engine: 'mic', voice: 'you', out: dir, name: 'board', script, convert: to, budget: 23 });
+    assert.equal(calls.length, 1);
+    assert.match(calls[0].url, /\/v1\/speech-to-speech\/JBFqnCBsd6RMkjVDRZzb\?output_format=pcm_24000/);
+    assert.equal(calls[0].form.get('model_id'), 'eleven_multilingual_sts_v2');
+    assert.ok(calls[0].form.get('audio') instanceof Blob);
+    assert.equal(calls[0].type, null, 'the form sets its own multipart type');
+    assert.equal(manifest.clips[0].converted, '["elevenlabs","JBFqnCBsd6RMkjVDRZzb","[0.5,0.75,0,true,\\"\\"]"]');
+    const clip = decodeWav(await readFile(path.join(dir, 'clip-intro__p1.wav')));
+    assert.equal(clip.rate, 24000, 'the clip is the changed voice');
+    assert.ok(existsSync(convertedPath(dir, 'intro__p1', t.take, conversionKey(to, recordings.lines.intro__p1.takes[0]))));
+
+    // Placed again, the take changed before costs nothing; trimmed anew, it is changed again.
+    await runVoice({ engine: 'mic', voice: 'you', out: dir, name: 'board', script, convert: to, budget: 0 });
+    assert.equal(calls.length, 1);
+    await editTake(dir, { clip: 'intro__p1', take: 0, trim: [0.5, 1.5] });
+    await runVoice({ engine: 'mic', voice: 'you', out: dir, name: 'board', script, convert: to, budget: 100 });
+    assert.equal(calls.length, 2);
+    // Back in the narrator's own voice, the take is placed as recorded.
+    const own = await runVoice({ engine: 'mic', voice: 'you', out: dir, name: 'board', script });
+    assert.equal(own.clips[0].converted, undefined);
+    assert.equal(decodeWav(await readFile(path.join(dir, 'clip-intro__p1.wav'))).rate, RATE);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+// OpenVoice itself, when XTTS-v2's environment is set up on this Mac: VOICE_LOCAL=1 npm test.
+test('a recording heard in a local voice is spoken again by OpenVoice, as long as the take', { skip: !process.env.VOICE_LOCAL }, async () => {
+  const { convertTakes } = await import('../tools/voice-convert.ts');
+  const { xttsPython } = await import('../tools/voice.ts');
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'voice-openvoice-'));
+  try {
+    const { take: t } = await addTake(dir, 'intro__p1', 'Every photo is made of dots.', Buffer.from(wavBytes(take(), RATE)));
+    const reference = path.join(dir, 'reference.wav');
+    await writeFile(reference, Buffer.from(wavBytes(take(0.3, 0.2, 0.2), RATE)));
+    const files = await convertTakes(dir, { engine: 'kokoro', voice: 'af_heart' }, [{ clip: 'intro__p1', take: t }], { reference: async () => [reference], python: xttsPython() });
+    const out = decodeWav(await readFile(files.get('intro__p1')!));
+    const kept = t.trim[1] - t.trim[0];
+    assert.ok(Math.abs(out.samples.length / out.rate - kept) < 0.1, `${out.samples.length / out.rate} s of ${kept}`);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });

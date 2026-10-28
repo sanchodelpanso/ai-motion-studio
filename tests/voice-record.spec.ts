@@ -54,7 +54,7 @@ test('lines are recorded in the booth take by take, read on with Enter, and plac
   await page.getByRole('tab', { name: 'Voice-over', exact: true }).click();
   await expect(page.getByRole('combobox', { name: 'Voice engine' })).toHaveValue('mic');
   await page.locator('.voice-side').screenshot({ path: 'test-results/voice-record-side.png' });
-  await page.getByRole('button', { name: 'Open the recording booth', exact: true }).click();
+  await page.getByRole('button', { name: 'Open the recording studio', exact: true }).click();
   const booth = page.getByRole('dialog');
   await expect(booth.locator('.prompter-line')).toHaveText(clips[0].text);
   await expect(booth.getByRole('button', { name: 'Record a take' })).toBeEnabled();
@@ -82,6 +82,9 @@ test('lines are recorded in the booth take by take, read on with Enter, and plac
   await expect.poll(() => recordings.lines[clips[1].id].use).toBe(0);
   await expect(booth.locator('.take-list li.on')).toContainText('Take 1');
   await expect(booth.locator('.wave-box canvas')).toBeVisible();
+  // The section strip shows the recorded lines; the page holds the whole section.
+  await expect(booth.locator('.strip-line.recorded')).toHaveCount(2);
+  await expect(booth.locator('.studio-page li')).not.toHaveCount(0);
   await page.screenshot({ path: 'test-results/voice-record-booth.png' });
 
   await booth.getByRole('button', { name: 'Place 2 in the voice-over' }).click();
@@ -110,4 +113,48 @@ test('Record with your microphone switches a generated voice to the booth, and s
   await expect.poll(() => patches.length).toBe(2);
   expect(patches[1]).toMatchObject({ engine: 'kokoro', voice: 'am_michael', speed: 1.15 });
   expect(patches[1]).not.toHaveProperty('generated');
+});
+
+test('takes are heard in another voice before they are placed: your voice or converted, A/B, and the voice chosen in the studio', async ({ page }) => {
+  let doc: StoryboardDoc = { ...structuredClone(source), voice: { ...source.voice!, engine: 'mic', voice: 'you', speed: 1, source: 'narration', generated: { engine: 'kokoro', voice: 'af_heart', speed: 1.15 }, convert: { engine: 'kokoro', voice: 'af_heart' } } };
+  const clips = narrationScript(doc).clips, patches: StoryboardDoc['voice'][] = [], converted: { board: string; clip: string; take: number }[] = [];
+  const wav = Buffer.from(wavBytes(Float32Array.from({ length: 48000 * 2 }, (_, i) => 0.3 * Math.sin(i / 48000 * 2 * Math.PI * 220)), 48000));
+  const recordings: Recordings = { lines: { [clips[0].id]: { use: 0, takes: [{ take: 0, seconds: 2, recorded: 1, edited: 1, text: clips[0].text, trim: [0, 2], peak: 0.4 }] } } };
+  const ready = { ready: true, problems: [], voices: [] };
+  await page.route('**/api/storyboards', r => r.fulfill({ json: [{ name: doc.id, title: doc.title, scenes: doc.scenes.length, shots: 0 }] }));
+  await page.route(`**/api/storyboards/${doc.id}`, r => {
+    if (r.request().method() === 'PATCH') { const voice = r.request().postDataJSON().voice; patches.push(voice); doc = { ...doc, voice }; }
+    return r.fulfill({ json: doc });
+  });
+  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ...ready, job: null, last: null, manifest: null,
+    engines: { kokoro: { ...ready, voices: ['af_heart', 'am_michael'] }, qwen: { ...ready, ready: false }, silero: { ...ready, ready: false }, xtts: ready, elevenlabs: { ...ready, ready: false }, mic: ready } } }));
+  await page.route('**/api/voice/record/takes*', r => r.fulfill({ json: recordings }));
+  await page.route('**/api/voice/record/convert', r => { converted.push(r.request().postDataJSON()); return r.fulfill({ json: { url: '/api/voice/record/b/c/0.0123456789abcdef.wav', seconds: 2, cached: false } }); });
+  await page.route(/\/api\/voice\/record\/[^/]+\/[^/]+\/\d+(\.[a-f0-9]{16})?\.wav/, r => r.fulfill({ body: wav, contentType: 'audio/wav' }));
+
+  await page.goto(`/storyboard.html?board=${doc.id}`);
+  await page.getByRole('tab', { name: 'Voice-over', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Hear your recordings as' })).toHaveValue('["kokoro","af_heart",""]');
+  await page.getByRole('button', { name: 'Open the recording studio', exact: true }).click();
+  const studio = page.getByRole('dialog');
+  await expect(studio.getByRole('radio', { name: 'As Heart' })).toHaveAttribute('aria-checked', 'true');
+  await studio.locator('.studio-lines button').first().click();
+
+  // Heard as Heart, the take is converted on the server; heard as recorded, it is not.
+  await studio.getByRole('button', { name: 'Play take 1' }).click();
+  await expect.poll(() => converted).toEqual([{ board: doc.id, clip: clips[0].id, take: 0 }]);
+  await page.keyboard.press('a');
+  await expect(studio.getByRole('radio', { name: 'Your voice' })).toHaveAttribute('aria-checked', 'true');
+  await studio.getByRole('button', { name: 'Play take 1' }).click();
+  await page.waitForTimeout(300);
+  expect(converted).toHaveLength(1);
+  await page.screenshot({ path: 'test-results/voice-record-studio.png' });
+
+  // Another voice chosen in the studio is the board's; the narrator's own takes it away.
+  await studio.getByRole('combobox', { name: 'Hear your recordings as' }).selectOption('["kokoro","am_michael",""]');
+  await expect.poll(() => patches.at(-1)?.convert).toEqual({ engine: 'kokoro', voice: 'am_michael' });
+  await studio.getByRole('combobox', { name: 'Hear your recordings as' }).selectOption('');
+  await expect.poll(() => patches.length).toBe(2);
+  expect(patches[1]).not.toHaveProperty('convert');
+  await expect(studio.getByRole('radio', { name: 'Your voice' })).toHaveCount(0);
 });

@@ -1,13 +1,13 @@
 import { tr } from '../i18n/index.ts';
 import { Play, RefreshCw, Square } from 'lucide-react';
 import { DEFAULT_ELEVEN, DEFAULT_VOICES, ELEVEN_SPEED, MAX_DELIVERY_CHARS, PREVIEW_TEXT, QWEN_VOICES, SILERO_VOICES, VOICE_MODELS, XTTS_VOICES, engineOf, previewTextOf, sameVoice, type VoiceEngine } from '../voice/engines.ts';
-import { ElevenVoiceSettings, approveCharacters } from './ElevenVoice.tsx';
+import { ElevenVoiceSettings, approveCharacters, recordingBudget } from './ElevenVoice.tsx';
 import VoiceSection from './VoiceSection.tsx';
-import RecordBooth, { type BoothLine } from './RecordBooth.tsx';
-import { takeInUse, type Recordings } from '../voice/recording.ts';
+import RecordStudio, { SpeakAs, type StudioLine, type VoiceTargetGroup } from './RecordStudio.tsx';
+import { convertKey, takeInUse, type ConvertTo, type Recordings } from '../voice/recording.ts';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { trackVersion, voiceApi, voiceUrl, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
+import { trackVersion, voiceApi, voiceUrl, type ElevenVoice, type SpokenClip, type VoiceStatus } from '../voice/api.ts';
 import { formatClips, formatTimecode, parseVoiceScript, speakable, wordsPerMinute, type VoiceClip, type VoiceScript } from '../voice/script.ts';
 import { narrationClipId, narrationScript, voiceSource } from './narration.ts';
 import { pad2, timecode, type StoryboardDoc, type StoryboardPatch, type VoiceSettings, type VoiceSource } from './types.ts';
@@ -47,8 +47,12 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   const [speed, setSpeed] = useState(saved.speed);
   const mic = engine === 'mic';
   const [recordings, setRecordings] = useState<Recordings>({ lines: {} });
-  /** The recording booth, open at this line. */
+  /** The recording studio, open at this line. */
   const [booth, setBooth] = useState<number | null>(null);
+  /** The account's ElevenLabs voices, for hearing the recordings in one. */
+  const [elevenVoices, setElevenVoices] = useState<ElevenVoice[]>([]);
+  const elevenReady = !!status?.engines?.elevenlabs?.ready;
+  useEffect(() => { if (mic && elevenReady) voiceApi.elevenVoices().then(setElevenVoices, () => undefined); }, [mic, elevenReady]);
   useEffect(() => { if (mic) voiceApi.recordings(doc.id).then(setRecordings, e => setError((e as Error).message)); }, [mic, doc.id]);
 
   const sections = useRef<HTMLOListElement>(null);
@@ -83,13 +87,13 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
     const said = !!spoken && spoken.text === speakable(clip.text, { numbers: saved.numbers ?? true });
     // A recorded line is up to date when the voice-over plays its take in use, as that take is now.
     const use = mic ? takeInUse(recordings.lines[clip.id], clip.text) : undefined;
-    const stale = mic ? !(said && spoken!.engine === 'mic' && !!use && spoken!.take === use.take && spoken!.recorded === use.edited)
+    const stale = mic ? !(said && spoken!.engine === 'mic' && !!use && spoken!.take === use.take && spoken!.recorded === use.edited && (spoken!.converted ?? '') === convertKey(saved.convert))
       : !said || !sameVoice(spoken!, saved) || ((source === 'narration' || saved.fit === undefined) && Math.abs(spoken!.speed - saved.speed * (clip.speed ?? 1)) > 0.001);
     return { clip, spoken, stale, recorded: !!use, over: !!spoken && clip.slot !== undefined && spoken.seconds > clip.slot + 0.05 };
-  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source, mic, recordings]);
+  }), [parsed.script, manifest, job, saved.numbers, saved.voice, saved.speed, saved.fit, saved.engine, saved.instructions, source, mic, recordings, convertKey(saved.convert)]);
   const staleIds = rows.filter(r => r.stale).map(r => r.clip.id);
   const toPlace = rows.filter(r => r.recorded && r.stale).map(r => r.clip.id);
-  const boothLines = useMemo((): BoothLine[] => {
+  const boothLines = useMemo((): StudioLine[] => {
     const scenes = new Map(doc.scenes.map((sc, i) => [sc.id, `${pad2(i + 1)} · ${sc.title}`]));
     return rows.map(r => ({
       id: r.clip.id, text: r.clip.text, group: (source === 'narration' && scenes.get(r.clip.id.split('__')[0])) || r.clip.title, placed: r.recorded && !r.stale,
@@ -118,6 +122,24 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
       ...(next === 'elevenlabs' ? { model: back?.model ?? saved.model ?? VOICE_MODELS.elevenlabs, eleven: back?.eleven ?? saved.eleven ?? DEFAULT_ELEVEN } : {}) });
   };
   const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
+  const nameOf = (e: VoiceEngine, v: string) => e === 'elevenlabs' ? elevenVoices.find(x => x.id === v)?.name ?? tr('an ElevenLabs voice') : e === 'qwen' ? v.replace('_', ' ')
+    : e === 'silero' ? SILERO_VOICES.find(x => x.id === v)?.name ?? v : e === 'kokoro' ? voiceLabel(v) : v;
+  /** The voices the recordings can be heard in: ElevenLabs' changes them in the cloud, the local ones through OpenVoice, which runs in XTTS-v2's environment. */
+  const targets = useMemo((): VoiceTargetGroup[] => {
+    const e = status?.engines;
+    if (!mic || !e) return [];
+    const local = (engine: VoiceEngine) => !!e.xtts?.ready && !!e[engine]?.ready, groups: VoiceTargetGroup[] = [];
+    const g = saved.generated, before = g?.engine ?? 'kokoro';
+    if (g && (before === 'elevenlabs' ? elevenReady : local(before))) groups.push({ label: tr('The voice before'), targets: [{ label: `${ENGINE_LABEL[before]} · ${nameOf(before, g.voice)}`, to: { engine: before, voice: g.voice, ...(before === 'elevenlabs' && g.eleven && { eleven: g.eleven }) } }] });
+    if (elevenReady && elevenVoices.length) groups.push({ label: tr('ElevenLabs · closest to your reading'), targets: elevenVoices.map(v => ({ label: v.name, to: { engine: 'elevenlabs', voice: v.id } })) });
+    if (local('kokoro')) groups.push({ label: tr('Kokoro · on this Mac'), targets: e.kokoro.voices.map(v => ({ label: `${voiceLabel(v)} · ${ACCENT[v.slice(0, 2)] ?? ''}`, to: { engine: 'kokoro', voice: v } })) });
+    if (local('xtts')) groups.push({ label: tr('XTTS-v2 · on this Mac'), targets: XTTS_VOICES.map(v => ({ label: v.id, to: { engine: 'xtts', voice: v.id } })) });
+    if (local('qwen')) groups.push({ label: tr('Qwen3-TTS · on this Mac'), targets: QWEN_VOICES.filter(v => v.language === 'English').map(v => ({ label: v.id.replace('_', ' '), to: { engine: 'qwen', voice: v.id } })) });
+    if (local('silero')) groups.push({ label: tr('Silero · on this Mac'), targets: SILERO_VOICES.map(v => ({ label: `${v.name} · ${v.language}`, to: { engine: 'silero', voice: v.id } })) });
+    return groups;
+  }, [mic, status?.engines, saved.generated, elevenVoices, elevenReady]);
+  const convertName = saved.convert ? nameOf(engineOf(saved.convert), saved.convert.voice ?? '') : '';
+  const setConvert = (to?: ConvertTo) => { if (convertKey(to) !== convertKey(saved.convert)) void save({ convert: to }); };
   const recordWithMic = async () => {
     setError('');
     try { await chooseEngine('mic'); } catch { return; }
@@ -135,6 +157,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
 
   /** ElevenLabs: the most characters speaking these clips can cost (cached sentences cost nothing), approved first. */
   const budgetFor = async (ids?: string[]): Promise<{ budget?: number } | null> => {
+    if (mic) return saved.convert?.engine === 'elevenlabs' ? recordingBudget(doc, ids) : {};
     if (engine !== 'elevenlabs') return {};
     const chars = rows.filter(r => !ids || ids.includes(r.clip.id)).reduce((n, r) => n + speakable(r.clip.text, { numbers: saved.numbers ?? true }).length, 0);
     return await approveCharacters(chars) ? { budget: chars } : null;
@@ -306,8 +329,16 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </div>}
           {mic ? <div className="vfield">
             <span className="field-label">{tr('Recordings')}<span>{tr('{n} of {total} lines recorded', { n: rows.filter(r => r.recorded).length, total: rows.length })}</span></span>
-            <p className="hint">{tr('Read each line into your microphone in the recording booth, as many takes as it needs, and pick the best. Lines not recorded yet keep the audio they have, so a generated voice can stand in until you replace it.')}</p>
+            <p className="hint">{tr('Read each line into your microphone in the recording studio, section by section, as many takes as it needs, and pick the best. Lines not recorded yet keep the audio they have, so a generated voice can stand in until you replace it.')}</p>
             {saved.generated && <p className="hint">{tr('To go back to {engine}, choose it above: its settings were kept.', { engine: ENGINE_LABEL[engineOf(saved.generated)] })}</p>}
+            <label className="vfield">
+              <span className="field-label">{tr('Hear your recordings as')}<span>{tr('speech to speech')}</span></span>
+              <SpeakAs value={saved.convert} groups={targets} disabled={busy} onChange={setConvert} />
+            </label>
+            <p className="hint">{saved.convert
+              ? tr('Your takes are placed in {voice}\'s voice with your reading kept: its pace, pauses, emphasis and feeling.', { voice: convertName })
+              : tr('Keep your own voice, or choose one to hear your takes in: your reading is kept (pace, pauses, emphasis, feeling) and only the voice changes.')}</p>
+            {!status?.engines?.xtts?.ready && <p className="hint">{tr('To use a voice on this Mac, install XTTS-v2 (npm run voice:setup:xtts): OpenVoice converts in its environment.')}</p>}
           </div> : engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
           <label className="vfield">
             <span className="field-label">{tr('Voice')}</span>
@@ -350,7 +381,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             {job
               ? <button className="go stop" onClick={stop}>{tr('Stop')}</button>
               : mic ? <>
-                <button className="go" onClick={() => setBooth(Math.max(0, rows.findIndex(r => !r.recorded)))} disabled={!rows.length}>{tr('Open the recording booth')}</button>
+                <button className="go" onClick={() => setBooth(Math.max(0, rows.findIndex(r => !r.recorded)))} disabled={!rows.length}>{tr('Open the recording studio')}</button>
                 {!!toPlace.length && <button className="quiet" onClick={() => generate(toPlace)} disabled={busy}>{tr('Place {n} recorded lines', { n: toPlace.length })}</button>}
               </>
               : <button className="go" onClick={() => generate()} disabled={busy || !engineStatus?.ready || !s}>{manifest?.clips.length ? tr('Generate all again') : tr('Generate voice-over')}</button>}
@@ -406,8 +437,9 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           </tbody>
         </table>
       )}
-      {booth !== null && !!boothLines.length && <RecordBooth board={doc.id} lines={boothLines} start={booth} recordings={recordings} onRecordings={setRecordings}
-        toPlace={toPlace.length} placing={!!job} onPlace={() => generate(toPlace)} onClose={() => setBooth(null)} />}
+      {booth !== null && !!boothLines.length && <RecordStudio board={doc.id} title={doc.title} lines={boothLines} start={booth} recordings={recordings} onRecordings={setRecordings}
+        toPlace={toPlace.length} placing={!!job} progress={job ? { done: job.done.length, total: job.total } : undefined} onPlace={() => generate(toPlace)} onClose={() => setBooth(null)}
+        convert={saved.convert} convertName={convertName} targets={targets} onConvert={setConvert} />}
     </section>
   );
 }

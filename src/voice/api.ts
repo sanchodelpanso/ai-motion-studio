@@ -30,6 +30,8 @@ export interface SpokenClip {
   aligned?: boolean;
   /** A recording (the `mic` engine): when the take placed was last changed, its trim or its words (RecordedTake.edited). */
   recorded?: number;
+  /** A recording heard in another voice: which (convertKey); none in the narrator's own. */
+  converted?: string;
   /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
   silences?: Silence[];
 }
@@ -134,6 +136,9 @@ export const voiceApi = {
     method: 'POST', headers: { 'Content-Type': 'audio/wav', 'X-Line-Text': encodeURIComponent(text) }, body: wav,
   }).then(r => json<{ recordings: Recordings; take: RecordedTake }>(r)),
   editTake: (board: string, edit: TakeEdit) => apiFetch('/api/voice/record/edit', send({ board, ...edit })).then(r => json<Recordings>(r)),
+  /** A take heard in the voice the board's recordings are converted to, as it would be placed; ElevenLabs credits only once for each take. */
+  convertTake: (board: string, clip: string, take: number, budget?: number, signal?: AbortSignal) =>
+    apiFetch('/api/voice/record/convert', { ...send({ board, clip, take, ...(budget !== undefined && { budget }) }), signal }).then(r => json<{ url: string; seconds: number; cached: boolean }>(r)),
 };
 
 /** A recorded take as it was recorded, before its trim; `edited` so a changed take is never a cached one. */

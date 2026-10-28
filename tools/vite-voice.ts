@@ -16,8 +16,11 @@ import { serveFile } from './serve-file.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { readBinaryBody, readBody, reply, sameOrigin } from './http.ts';
 import { CLIP_ID, addTake, editTake, readRecordings, takePath } from './voice-record.ts';
-import { takeInUse, type TakeEdit } from '../src/voice/recording.ts';
-import { DEFAULT_VOICE, boardVoiceDir, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir } from './voice.ts';
+import { takeInUse, type RecordedLine, type TakeEdit } from '../src/voice/recording.ts';
+import { conversionKey, convertTakes, convertedPath } from './voice-convert.ts';
+import { decodeWav } from './wav.ts';
+import { readFile } from 'node:fs/promises';
+import { DEFAULT_VOICE, boardVoiceDir, convertProblems, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir, voiceReference, xttsPython } from './voice.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 // A dub's clips are in its own folder (dubs/<id>/) inside the board's.
@@ -43,7 +46,16 @@ const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
  *   POST /api/voice/record/take?board=<name>&clip=<id>        a 16-bit mono WAV body, its words in X-Line-Text: a new take
  *   POST /api/voice/record/edit                               {board, clip, take, use?, trim?, discarded?, text?}
  *   GET  /api/voice/record/<board>/<clip>/<take>.wav          a take as recorded
+ *   POST /api/voice/record/convert                            {board, clip, take, budget?} that take heard in the voice of doc.voice.convert
+ *   GET  /api/voice/record/<board>/<clip>/<take>.<key>.wav    a take heard in another voice
+ * With doc.voice.convert, /generate places every take heard in that voice (speech to speech, tools/voice-convert.ts);
+ * ElevenLabs bills that by the minute, so the run says how many credits it may spend.
  */
+/** A take each line plays, whatever its words now: the narrator's voice, for OpenVoice to hear. */
+const narratorTakes = (lines: Record<string, RecordedLine>) => Object.entries(lines).flatMap(([clip, line]) => {
+  const kept = line.takes.filter(t => !t.discarded), take = kept.find(t => t.take === line.use) ?? kept.at(-1);
+  return take ? [{ clip, take }] : [];
+});
 export function voiceApi(): Plugin {
   return {
     name: 'cs-motion-voice',
@@ -108,11 +120,27 @@ export function voiceApi(): Plugin {
             if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.clip !== 'string' || !CLIP_ID.test(body.clip) || !Number.isInteger(body.take)) return reply(res, 400, { error: 'Say which storyboard, line and take.' });
             return reply(res, 200, await editTake(boardVoiceDir(body.board), { clip: body.clip, take: body.take!, trim: body.trim, use: body.use === true, discarded: typeof body.discarded === 'boolean' ? body.discarded : undefined, text: body.text }));
           }
-          const takeFile = /^\/api\/voice\/record\/([^/]+)\/([^/]+)\/(\d{1,4})\.wav$/.exec(url);
+          if (url === '/api/voice/record/convert' && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: string; clip?: string; take?: number; budget?: number };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board) || typeof body.clip !== 'string' || !CLIP_ID.test(body.clip) || !Number.isInteger(body.take)) return reply(res, 400, { error: 'Say which storyboard, line and take.' });
+            if (body.budget !== undefined && !(Number.isInteger(body.budget) && body.budget >= 0 && body.budget <= 1_000_000)) return reply(res, 400, { error: 'The credit budget must be a whole number from 0 to 1,000,000.' });
+            const doc = await readStoryboard(body.board), to = doc.voice?.convert;
+            if (!to) return reply(res, 400, { error: 'Choose a voice to hear your recordings in first.' });
+            const problems = convertProblems(to);
+            if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
+            if (to.engine === 'elevenlabs' && body.budget === undefined) return reply(res, 400, { error: 'Say how many ElevenLabs credits changing this take may spend.' });
+            const dir = boardVoiceDir(body.board), recordings = await readRecordings(dir), take = recordings.lines[body.clip]?.takes.find(t => t.take === body.take);
+            if (!take) return reply(res, 404, { error: 'No such take.' });
+            const key = conversionKey(to, take), cached = existsSync(convertedPath(dir, body.clip, take.take, key));
+            const file = (await convertTakes(dir, to, [{ clip: body.clip, take }], { reference: () => voiceReference(to), python: xttsPython(), narrator: narratorTakes(recordings.lines), budget: body.budget })).get(body.clip)!;
+            const pcm = decodeWav(await readFile(file));
+            return reply(res, 200, { url: `/api/voice/record/${encodeURIComponent(body.board)}/${encodeURIComponent(body.clip)}/${take.take}.${key}.wav`, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), cached });
+          }
+          const takeFile = /^\/api\/voice\/record\/([^/]+)\/([^/]+)\/(\d{1,4})(?:\.([a-f0-9]{16}))?\.wav$/.exec(url);
           if (takeFile && (req.method === 'GET' || req.method === 'HEAD')) {
             const board = decodeURIComponent(takeFile[1]), clip = decodeURIComponent(takeFile[2]);
             if (!BOARD.test(board) || !CLIP_ID.test(clip)) return reply(res, 400, { error: 'Not a recorded take.' });
-            const full = takePath(boardVoiceDir(board), clip, Number(takeFile[3]));
+            const full = takeFile[4] ? convertedPath(boardVoiceDir(board), clip, Number(takeFile[3]), takeFile[4]) : takePath(boardVoiceDir(board), clip, Number(takeFile[3]));
             if (!existsSync(full)) return reply(res, 404, { error: 'No such take.' });
             return await serveFile(req, res, full, 'audio/wav');
           }
@@ -130,7 +158,9 @@ export function voiceApi(): Plugin {
             const doc = await readStoryboard(body.board);
             // ElevenLabs spends the account's characters: a run must say how many it may use.
             if (engineOf(doc.voice) === 'elevenlabs' && body.budget === undefined) return reply(res, 400, { error: 'Say how many ElevenLabs characters this run may spend.' });
-            const problems = voiceProblems(engineOf(doc.voice));
+            const convert = engineOf(doc.voice) === 'mic' ? doc.voice?.convert : undefined;
+            if (convert?.engine === 'elevenlabs' && body.budget === undefined) return reply(res, 400, { error: 'Say how many ElevenLabs credits changing the voice of the takes may spend.' });
+            const problems = [...voiceProblems(engineOf(doc.voice)), ...convert ? convertProblems(convert) : []];
             if (problems.length) return reply(res, 503, { error: problems.map(p => `${p.message}${p.fix ? ` Run: ${p.fix}` : ''}`).join(' ') });
             let script;
             try { script = boardVoiceScript(doc); } catch (e) { return reply(res, 422, { error: (e as Error).message }); }
@@ -153,7 +183,7 @@ export function voiceApi(): Plugin {
             // An empty list speaks nothing new: it lays the scenes out again from the audio there is and rebuilds the track.
             if (clips && !clips.length && (voiceSource(doc) !== 'narration' || body.scene !== undefined)) return reply(res, 400, { error: 'No clips to speak.' });
             const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
-            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, budget: body.budget, newTake: body.newTake,
+            return reply(res, 202, startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, convert, budget: body.budget, newTake: body.newTake,
               ...(voiceSource(doc) === 'narration' && { timing: measuredVoiceRun(doc) }) }, undefined, undefined, () => afterVoiceRun(doc.id, body.newTake)));
           }
           if (url === '/api/voice/dub/generate' && req.method === 'POST') {

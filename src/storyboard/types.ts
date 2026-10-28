@@ -3,6 +3,7 @@ import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, typ
 // scenes can be built as a 3D shot in Blender (blender/shots/<shot>/shot.blend). The storyboard file
 // (storyboards/<id>.json) holds the plan and, per scene, the production state of its shot.
 import type { MeasuredTiming, VisualClock } from './voice-timing.ts';
+import type { ConvertTo } from '../voice/recording.ts';
 import type { Direction, SceneDirection } from './direction.ts';
 import type { MockScene } from './mock-plan.ts';
 
@@ -1064,6 +1065,8 @@ export interface VoiceSettings {
   eleven?: ElevenSettings;
   /** With the microphone (`mic`): the voice engine and its settings before it, to go back to. */
   generated?: Pick<VoiceSettings, 'engine' | 'voice' | 'speed' | 'fit' | 'instructions' | 'model' | 'eleven'>;
+  /** With the microphone: the voice the recordings are heard in, the narrator's reading kept (speech to speech); none for the narrator's own. */
+  convert?: ConvertTo;
 }
 
 export type VoiceSource = 'narration' | 'script';
@@ -1101,6 +1104,9 @@ const isDub = (x: Dub) => !!x && typeof x === 'object' && typeof x.id === 'strin
   && !!x.lines && typeof x.lines === 'object' && !Array.isArray(x.lines)
   && Object.entries(x.lines).every(([k, v]) => /^[a-z0-9][a-z0-9_-]{0,150}$/i.test(k) && typeof v === 'string' && v.length <= MAX_DUB_LINE)
   && (x.pacing === undefined || x.pacing === 'slow' || x.pacing === 'hold');
+export const isConvertTo = (v: unknown): v is ConvertTo => !!v && typeof v === 'object' && typeof (v as ConvertTo).engine === 'string'
+  && VOICE_ENGINES.includes((v as ConvertTo).engine!) && (v as ConvertTo).engine !== 'mic' && typeof (v as ConvertTo).voice === 'string' && validVoice((v as ConvertTo).engine!, (v as ConvertTo).voice!)
+  && ((v as ConvertTo).eleven === undefined || isElevenSettings((v as ConvertTo).eleven));
 export const isElevenSettings = (v: unknown): v is ElevenSettings => !!v && typeof v === 'object'
   && unit((v as ElevenSettings).stability) && unit((v as ElevenSettings).similarity) && unit((v as ElevenSettings).style)
   && typeof (v as ElevenSettings).speakerBoost === 'boolean'
@@ -1713,7 +1719,8 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script')
     || (d.voice.generated !== undefined && (!d.voice.generated || typeof d.voice.generated !== 'object' || d.voice.generated.engine === 'mic'
-      || (d.voice.generated.engine !== undefined && !VOICE_ENGINES.includes(d.voice.generated.engine)) || typeof d.voice.generated.voice !== 'string' || typeof d.voice.generated.speed !== 'number')))) {
+      || (d.voice.generated.engine !== undefined && !VOICE_ENGINES.includes(d.voice.generated.engine)) || typeof d.voice.generated.voice !== 'string' || typeof d.voice.generated.speed !== 'number'))
+    || (d.voice.convert !== undefined && !isConvertTo(d.voice.convert)))) {
     errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.dubs !== undefined && (!Array.isArray(d.dubs) || new Set(d.dubs.map(x => x?.id)).size !== d.dubs.length || !d.dubs.every(isDub))) {

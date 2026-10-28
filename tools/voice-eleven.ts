@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ELEVEN_SPEED, elevenKey, type ElevenSettings } from '../src/voice/engines.ts';
+import { STS_MODEL } from '../src/voice/recording.ts';
 import { shiftAlignment, type CharacterAlignment } from '../src/voice/alignment.ts';
 import type { ElevenQuota, ElevenVoice } from '../src/voice/api.ts';
 import { apiKey } from './api-keys.ts';
@@ -30,7 +31,7 @@ async function call(pathname: string, init: RequestInit = {}, signal?: AbortSign
     if (signal?.aborted) throw Object.assign(new Error('Stopped.'), { name: 'AbortError' });
     let response: Response | null = null;
     try {
-      response = await http(`${API}${pathname}`, { ...init, signal, headers: { 'xi-api-key': key, ...(init.body && { 'Content-Type': 'application/json' }), ...init.headers } });
+      response = await http(`${API}${pathname}`, { ...init, signal, headers: { 'xi-api-key': key, ...(typeof init.body === 'string' && { 'Content-Type': 'application/json' }), ...init.headers } });
     } catch (e) {
       if ((e as Error).name === 'AbortError' || attempt >= 4) throw e;
     }
@@ -185,6 +186,31 @@ async function speakOne(run: ElevenRun, clip: ElevenClip): Promise<{ pcm: { rate
     return { pcm, alignment: a ? { characters: a.characters, starts: a.character_start_times_seconds, ends: a.character_end_times_seconds } : null };
   }
 }
+/**
+ * Speech to speech (ElevenLabs' voice changer): a recording spoken again in one of the account's voices, its reading
+ * kept. Billed by the minute of audio (stsCredits), so callers keep what comes back.
+ */
+export async function changeVoice(voice: string, settings: ElevenSettings, wav: Buffer, signal?: AbortSignal): Promise<{ rate: number; samples: Float32Array }> {
+  for (const asked of ['pcm_24000', 'mp3_44100_128'] as const) {
+    const form = new FormData();
+    form.append('audio', new Blob([new Uint8Array(wav)], { type: 'audio/wav' }), 'take.wav');
+    form.append('model_id', STS_MODEL);
+    form.append('voice_settings', JSON.stringify({ stability: settings.stability, similarity_boost: settings.similarity, style: settings.style, use_speaker_boost: settings.speakerBoost }));
+    form.append('seed', String(parseInt(createHash('sha256').update(wav).digest('hex').slice(0, 8), 16) % 4_294_967_295));
+    const response = await call(`/v1/speech-to-speech/${encodeURIComponent(voice)}?output_format=${asked}`, { method: 'POST', body: form }, signal);
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      if (tierProblem(response.status, detail) && asked === 'pcm_24000') continue;
+      let message = detail.slice(0, 300);
+      try { const d = (JSON.parse(detail) as { detail?: string | { message?: string } }).detail; message = (typeof d === 'string' ? d : d?.message) ?? message; } catch { /* not JSON */ }
+      throw fail(response.status, `ElevenLabs could not change the voice of a take (${response.status})${message ? `: ${message}` : '.'}`);
+    }
+    const bytes = Buffer.from(await response.arrayBuffer());
+    return asked === 'pcm_24000' ? { rate: 24000, samples: fromPcm16(bytes) } : { rate: 44100, samples: fromPcm16(await decodeMp3(bytes, 44100)) };
+  }
+  throw fail(502, 'ElevenLabs gave no audio for the take.');
+}
+
 type Alignment = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
 
 function decodeMp3(bytes: Buffer, rate: number): Promise<Uint8Array> {
