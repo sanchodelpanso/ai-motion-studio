@@ -657,6 +657,8 @@ export const look2dApi = {
   remove: (name: string, look: string) => apiFetch(board(name, 'look2d/delete'), send('POST', { look })).then(r => json<StoryboardDoc>(r)),
   /** Put back one of a scene's earlier drawings (0: the one before the last run on it). */
   restore: (name: string, look: string, scene: string, index = 0) => apiFetch(board(name, 'look2d/restore'), send('POST', { look, scene, index })).then(r => json<StoryboardDoc>(r)),
+  /** The code of one of a scene's earlier drawings (0: the newest): boards come without it. */
+  earlier: (name: string, look: string, scene: string, index: number) => apiFetch(`${board(name, 'look2d/earlier')}?${new URLSearchParams({ look, scene, index: String(index) })}`).then(r => json<{ code: string; at: number }>(r)).then(r => r.code),
   /** Put back one of the look's earlier styles (0: the one before the last thing drawn anew in it). */
   restoreStyle: (name: string, look: string, index = 0) => apiFetch(board(name, 'look2d/restore-style'), send('POST', { look, index })).then(r => json<StoryboardDoc>(r)),
   /** Clear scenes from the look, to be drawn from scratch: their drawings are set aside, to put back. */

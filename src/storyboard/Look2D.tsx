@@ -204,7 +204,17 @@ function LookViewer({ doc, look, index, drawn, chosen, busy, onIndex, onClose, o
   const [back, setBack] = useState(0);
   const [error, setError] = useState('');
   useEffect(() => { setBack(0); setError(''); }, [index, look.id, versions]);
-  const shown = useMemo(() => back && here ? drawnInLook(doc, { ...look, scenes: { ...look.scenes, [scene.id]: { ...here, code: earlier[back - 1].code } } }) : drawnInLook(doc, look), [doc, look, back, index]);
+  // An earlier version's code is fetched when it is looked at: the board comes without it.
+  const wanted = back ? `${look.id}/${scene.id}/${back - 1}/${earlier[back - 1]?.at}` : '';
+  const [fetched, setFetched] = useState<{ key: string; code: string } | null>(null);
+  useEffect(() => {
+    if (!wanted) return;
+    let live = true;
+    look2dApi.earlier(doc.id, look.id, scene.id, back - 1).then(code => { if (live) setFetched({ key: wanted, code }); }, e => { if (live) setError((e as Error).message); });
+    return () => { live = false; };
+  }, [wanted]);
+  const backCode = wanted && fetched?.key === wanted ? fetched.code : undefined;
+  const shown = useMemo(() => backCode !== undefined && here ? drawnInLook(doc, { ...look, scenes: { ...look.scenes, [scene.id]: { ...here, code: backCode } } }) : drawnInLook(doc, look), [doc, look, backCode, index]);
   const keep = async () => {
     setError('');
     try { await look2dApi.restore(doc.id, look.id, scene.id, back - 1); onRefresh(); } catch (e) { setError((e as Error).message); }

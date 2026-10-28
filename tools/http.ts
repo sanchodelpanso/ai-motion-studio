@@ -11,8 +11,26 @@ export function reply(res: ServerResponse, status: number, body: unknown): true 
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
+  res.end(JSON.stringify(withoutEarlierCode(body)));
   return true;
+}
+
+type Drawings = { looks2d: { scenes?: Record<string, { earlier?: { code?: string }[] }> }[]; scenes: unknown[] };
+const isBoard = (v: unknown): v is Drawings => !!v && typeof v === 'object' && Array.isArray((v as Drawings).looks2d) && Array.isArray((v as Drawings).scenes);
+const slimmed = (doc: Drawings): Drawings => ({
+  ...doc,
+  looks2d: doc.looks2d.map(l => l.scenes ? { ...l, scenes: Object.fromEntries(Object.entries(l.scenes).map(([id, s]) => [id, s.earlier?.length ? { ...s, earlier: s.earlier.map(({ code: _, ...e }) => e) } : s])) } : l),
+});
+
+/**
+ * A board in an answer carries its scenes' earlier drawings without their code: that code is most of a big board (123
+ * of 153 MB on 2026-10-28), and the page reads the board again after every save, which ran it out of memory. One
+ * earlier drawing's code is GET …/look2d/earlier.
+ */
+function withoutEarlierCode(body: unknown): unknown {
+  if (isBoard(body)) return slimmed(body);
+  const doc = (body as { doc?: unknown } | null)?.doc;
+  return isBoard(doc) ? { ...(body as object), doc: slimmed(doc) } : body;
 }
 
 /** An error the API answers with this status. */

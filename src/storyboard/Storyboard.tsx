@@ -2,7 +2,7 @@
 // on the tab it was left on (?tab= says which, so a reload or a link keeps it).
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { tr } from '../i18n/index.ts';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { onServerEvent } from './dev-server.ts';
 import { boardApi } from './api.ts';
 import { ActivityButton, ActivityNotes, useActivity } from './Activity.tsx';
@@ -30,8 +30,21 @@ function BoardPage({ name }: { name: string }) {
   const [doc, setDoc] = useState<StoryboardDoc | null>(null);
   const [error, setError] = useState('');
 
+  // One read at a time: changes that land while the board is read make one more read after it, not one each (reads of a
+  // big board over each other ran the page out of memory).
+  const reading = useRef<{ busy: boolean; next?: string }>({ busy: false });
   const loadDoc = useCallback(async (board: string) => {
-    try { setDoc(await boardApi.read(board)); setError(''); } catch (e) { setError((e as Error).message); }
+    const r = reading.current;
+    r.next = board;
+    if (r.busy) return;
+    r.busy = true;
+    try {
+      while (r.next) {
+        const now = r.next;
+        r.next = undefined;
+        try { setDoc(await boardApi.read(now)); setError(''); } catch (e) { setError((e as Error).message); }
+      }
+    } finally { r.busy = false; }
   }, []);
   useEffect(() => { rememberOpened(name); loadDoc(name); }, [name, loadDoc]);
   useEffect(() => { if (doc) document.title = `${doc.title} · ${APP_NAME}`; }, [doc?.title]);

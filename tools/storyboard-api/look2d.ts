@@ -1,6 +1,6 @@
 // The video in a look, in 2D: tries, drawing more scenes, connecting them, and the one it is produced in.
 import { LOOK2D_AGENTS, LOOK2D_PARTS, MAX_LOOK2D_FRAMES, MAX_SEQUENCE_FRAME_CHARS, type Look2DRequest, type ShotEngine } from '../../src/storyboard/api.ts';
-import { MAX_LOOK_PICKS } from '../../src/storyboard/types.ts';
+import { MAX_LOOK_PICKS, earlierDrawings } from '../../src/storyboard/types.ts';
 import { cancelLook2DJob, clearLook2DScenes, markLook2DCurrent, composeLook2D, compactShared, editLook2DSceneCode, editLook2DShared, editLook2DStyle, setLook2DFromStills, setSceneLook, deleteLook2D, discardLook2DRun, look2DJobStatus, pauseLook2DJob, putBackClearedScene, restoreLook2DScene, restoreLook2DStyle, resumeLook2DJob, startLook2DJob, useLook2D, useSketchForScene } from '../look2d-job.ts';
 import { sketchCode } from '../chat/index.ts';
 import { stillsCode } from '../stills-store.ts';
@@ -24,6 +24,8 @@ import { reportOf, runsOf } from '../agent-profile.ts';
  *   POST  /api/storyboards/<name>/look2d/compose  {roles: {ground, things, type, motion}}: combine 2D looks by role into a new one
  *   POST  /api/storyboards/<name>/look2d/delete   {look}; …/look2d/restore {look, scene, index?}: put back one of a scene's
  *                                                 earlier drawings (0: the newest)
+ *   GET   /api/storyboards/<name>/look2d/earlier?look&scene&index  {code, at}: one of a scene's earlier drawings (0: the
+ *                                                 newest); boards come without their code (tools/http.ts)
  *   POST  /api/storyboards/<name>/look2d/from-sketch {look, scene, asset} or {look, scene, stills: true}: a sketch the
  *                                                 chat drew (an asset), or the code the chat drew the scene's stills
  *                                                 from, becomes the scene's drawing as it is, its code unchanged; the
@@ -87,6 +89,12 @@ export const look2dRoutes: Routes = async (req, res, url, query) => {
     if (!traced[2]) return reply(res, 200, await runsOf(name));
     const report = await reportOf(name, decodeURIComponent(traced[2]));
     return report === null ? reply(res, 404, { error: `No traced run "${traced[2]}" of "${name}".` }) : reply(res, 200, { run: traced[2], report });
+  }
+  const earlierOne = /^\/api\/storyboards\/([^/]+)\/look2d\/earlier$/.exec(url);
+  if (earlierOne && req.method === 'GET') {
+    const q = new URLSearchParams(query ?? ''), doc = await readStoryboard(decodeURIComponent(earlierOne[1]));
+    const s = doc.looks2d?.find(l => l.id === q.get('look'))?.scenes[q.get('scene') ?? ''], drawing = s && earlierDrawings(s)[Number(q.get('index'))];
+    return drawing ? reply(res, 200, { code: drawing.code, at: drawing.at }) : reply(res, 404, { error: 'No such earlier drawing.' });
   }
   const in2d = /^\/api\/storyboards\/([^/]+)\/look2d(?:\/(status|cancel|pause|resume|discard|use|compose|scene-look|delete|restore-style|restore|clear|put-back-cleared|current|from-stills|from-sketch|agent|style|code|shared))?$/.exec(url);
   if (in2d) {
