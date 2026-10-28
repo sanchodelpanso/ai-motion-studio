@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, History, Maximize, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
+import { Aperture, BookOpen, History, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, Timer, Undo2, Users, X } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { takeClock, visualTime } from './voice-timing.ts';
@@ -57,7 +57,7 @@ import { useCut } from '../editor/useCut.ts';
 import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } from './sketches/index.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
-import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, sceneLookOf } from './types.ts';
+import { activeTake, chapterStart, durationOf, isPause, pad2, pauseSeconds, sceneAt, shotName, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, openNotes, sceneLookOf } from './types.ts';
 
 const NO_DRAFTS: ChapterDraft[] = [];
 /** A dub's cut is never edited, so it never hands back a voice-over. */
@@ -756,6 +756,17 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const problems = doc.brief ? planProblems(doc) : [];
   const planWarning = !!problems.length && <p className="hint warn-text plan-warning">{tr('The plan has')} {problems.length} {tr(problems.length === 1 ? 'open problem' : 'open problems')}{tr(': what is produced now may have to follow later fixes. See the Plan tab.')}</p>;
   const openPlan = () => { setPlanView('overview'); openWorkspace('plan'); };
+  // The whole video's open comments, in the top row: all of them, and how many of those reviewers wrote. The icon opens
+  // the comments on the scene at the playhead when it has open ones, else on the first scene that does.
+  const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).length + reviewersOpen;
+  const commentsTitle = `${tr('Open comments in the video')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
+  const openComments = () => {
+    if (animaticPanel === 'comments') { setAnimaticPanel(''); return; }
+    const agentAt = (i: number) => sceneNotes(doc, i).some(n => !n.done), reviewersAt = (i: number) => reviewerComments(doc, doc.scenes[i].id).some(f => !f.resolved);
+    const at = agentAt(index) || reviewersAt(index) ? index : doc.scenes.findIndex((_, i) => agentAt(i) || reviewersAt(i));
+    if (at >= 0) { setCommentTab(agentAt(at) ? 'agent' : 'reviewers'); if (at !== index) pick(at); }
+    setView('look'); setInspectorOpen(false); setAnimaticPanel('comments');
+  };
   const mj = sketch.job, ml = sketch.last, sketched = doc.mockPlan?.scenes[s.id];
   const outdated = !!doc.animatic?.compiled && !!sketched && changedSinceDrawn(s, sketched.hash, doc.animatic.scenes[s.id]);
   const mockTag = mj?.drawing.includes(s.id) ? 'BEING SKETCHED NOW'
@@ -785,6 +796,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         {!!doc.look2d && <PanelToggle iconOnly panel="codex-review-panel" open={animaticPanel === 'review'} onToggle={() => toggleAnimaticPanel('review')} label={tr('Review')}
           icon={<SearchCheck />}
           busy={visualReview.running} busyTitle={tr('Reviewing…')} count={visualReview.issues} countTitle={tr('Issues in the latest reviews')} />}
+        <button type="button" className="panel-toggle head-icon" aria-expanded={animaticPanel === 'comments'} onClick={openComments}
+          aria-label={commentsTitle} data-tooltip={commentsTitle}>
+          <MessageSquare />
+          {!!commentsOpen && <span className="panel-toggle-count" title={tr('Open comments, all of them')}>{commentsOpen}</span>}
+          {!!reviewersOpen && <span className="panel-toggle-count reviewers" title={tr('Open comments from reviewers')}>{reviewersOpen}</span>}
+        </button>
           <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
           <HelpButton label={tr('About the 2D animatic workspace')} help={tr('2D animatic plays the whole video, scene after scene, with its voice, music and effects as the cut has them: the scene navigator, the scene at the playhead in its look with its visual direction around the player, and its beats under it. The frame shows the 2D, or the sketch, 3D or both. Timeline opens the cut under the player: View only plays and scrubs it, Edit changes it (drag sentences, pauses, music and effects; ⌘Z undoes), and the Inspector shows the levels and what is selected. On the right: Visual language holds the continuity rules and how things are depicted; the look chip shows the look\'s library reference and changes the look; Build draws the scenes left and connects the cuts; Review has an art director and an educator check drawn scenes: how they look, and how clearly they explain.')} />
         </div>}

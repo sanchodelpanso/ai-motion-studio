@@ -1012,6 +1012,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .panel-toggle:hover, .sb .panel-toggle:focus-visible { color: var(--text); border-color: #3A4047; }
 .sb .panel-toggle[aria-expanded="true"] { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 55%, var(--line)); }
 .sb .panel-toggle-count { min-width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--warning); color: var(--ground); font: 700 var(--text-micro) var(--mono); }
+.sb .panel-toggle-count.reviewers { background: var(--cyan); }
 .sb .panel-toggle-busy { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: sb-pulse 1s ease-in-out infinite; }
 .sb .tool-panel { z-index: 19; width: min(520px, calc(100vw - 36px - var(--chat-inset, 0px))); }
 .sb .tool-panel .specialists { display: grid; gap: 12px; min-width: 0; }
