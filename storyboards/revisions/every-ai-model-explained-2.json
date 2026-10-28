@@ -80643,6 +80643,1584 @@
           ]
         }
       ]
+    },
+    {
+      "n": 275,
+      "parent": 274,
+      "at": 1793205234772,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #1",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger wasn't a scandal or a bad quarter."
+            },
+            {
+              "id": "pn1trg2",
+              "say": "It was a free AI model, from a Chinese lab most people had never heard of."
+            },
+            {
+              "id": "pk85dbv",
+              "say": "Working out why will untangle the AI names you keep hearing, and show you which one to reach for."
+            },
+            {
+              "id": "pzj5ehc",
+              "say": "The clue is in what Nvidia sells."
+            }
+          ],
+          "after": [
+            {
+              "id": "pw9daua",
+              "say": "On the 27th of January 2025, Nvidia lost about 590 billion dollars of market value in a single day."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "p7813al",
+              "say": "No company had ever lost that much on the US stock market in one day."
+            },
+            {
+              "id": "p5hm7m4",
+              "say": "The trigger wasn't a scandal or a bad quarter."
+            },
+            {
+              "id": "pn1trg2",
+              "say": "It was a free AI model, from a Chinese lab most people had never heard of."
+            },
+            {
+              "id": "pk85dbv",
+              "say": "Working out why will untangle the AI names you keep hearing, and show you what each one is best at."
+            },
+            {
+              "id": "pzj5ehc",
+              "say": "The clue is in what Nvidia sells."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 276,
+      "parent": 275,
+      "at": 1793205256233,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #26",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piq8fwg",
+              "say": "Ask most people what the AI is, and they'll point at the app they chat with, like ChatGPT."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open up that app, and the engine doing most of the work is a separate thing: a model called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "The app is the harness, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "Microsoft's Copilot wraps the same GPT: one engine, many harnesses."
+            }
+          ],
+          "after": [
+            {
+              "id": "piq8fwg",
+              "say": "Every reply you read in ChatGPT is written by something you never see."
+            },
+            {
+              "id": "p0ay9ez",
+              "say": "Open up that app, and the engine doing most of the work is a separate thing: a model called GPT."
+            },
+            {
+              "id": "p4bglrf",
+              "say": "Engineers call the app the harness, the part you see and type into, and the model is the engine."
+            },
+            {
+              "id": "pljit3v",
+              "say": "Microsoft's Copilot wraps the same GPT: one engine, many harnesses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 277,
+      "parent": 276,
+      "at": 1793205260501,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #21",
+      "scenes": [
+        "openai-first"
+      ],
+      "changes": [
+        {
+          "scene": "openai-first",
+          "field": "narration",
+          "before": [
+            {
+              "id": "peilnbu",
+              "say": "Google invented the Transformer, but OpenAI, a San Francisco lab founded in 2015, built the hit chatbot on it first."
+            },
+            {
+              "id": "po7ldsl",
+              "say": "Its engine, GPT, is short for Generative Pre-trained Transformer."
+            },
+            {
+              "id": "pox5aa3",
+              "say": "In November 2022, OpenAI launched ChatGPT on a simple question."
+            },
+            {
+              "id": "pqs6upm",
+              "say": "What if anyone could just chat with one of these models?"
+            }
+          ],
+          "after": [
+            {
+              "id": "peilnbu",
+              "say": "Google invented the Transformer, but OpenAI, a San Francisco lab founded in 2015, built the hit chatbot on it first."
+            },
+            {
+              "id": "po7ldsl",
+              "say": "Its engine, GPT, is short for Generative Pre-trained Transformer: it writes, it's trained before you ever use it, and it's built on Google's design."
+            },
+            {
+              "id": "pox5aa3",
+              "say": "In November 2022, OpenAI launched ChatGPT on a simple question."
+            },
+            {
+              "id": "pqs6upm",
+              "say": "What if anyone could just chat with one of these models?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 278,
+      "parent": 277,
+      "at": 1793205264789,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #17",
+      "scenes": [
+        "chatgpt-users"
+      ],
+      "changes": [
+        {
+          "scene": "chatgpt-users",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pioewio",
+              "say": "Within about two months of launch, ChatGPT had an estimated 100 million users."
+            },
+            {
+              "id": "psg7uzn",
+              "say": "Every one of them was chatting with OpenAI's models."
+            }
+          ],
+          "after": [
+            {
+              "id": "pioewio",
+              "say": "Within about two months of launch, ChatGPT had an estimated 100 million users, faster than any app before it."
+            },
+            {
+              "id": "psg7uzn",
+              "say": "Every one of them was chatting with OpenAI's models."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 279,
+      "parent": 278,
+      "at": 1793205268985,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #2",
+      "scenes": [
+        "thinking-intro"
+      ],
+      "changes": [
+        {
+          "scene": "thinking-intro",
+          "field": "narration",
+          "before": [
+            {
+              "id": "puistwt",
+              "say": "To stop models from blurting out wrong answers on tricky problems, engineers taught ChatGPT to pause before answering."
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "Answering at once, it writes the answer from its first token."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "Thinking first, it writes working steps as extra tokens, checks them, fixes mistakes it finds, then answers."
+            },
+            {
+              "id": "p5khap4",
+              "say": "Each new token leans on everything already written, so the steps steady the answer."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "Those extra tokens make it slower and costlier, but better at maths, code and planning."
+            }
+          ],
+          "after": [
+            {
+              "id": "puistwt",
+              "say": "To stop models from blurting out wrong answers on tricky problems, engineers taught ChatGPT to pause before answering."
+            },
+            {
+              "id": "pn6xi2b",
+              "say": "Answering at once, it writes the answer from its first token: ten cents, the answer most people blurt out too."
+            },
+            {
+              "id": "pwibwtr",
+              "say": "Thinking first, it writes working steps as extra tokens, checks them, fixes the mistake it finds, then answers: five cents."
+            },
+            {
+              "id": "p5khap4",
+              "say": "Each new token leans on everything already written, so the steps steady the answer."
+            },
+            {
+              "id": "pa2xcwj",
+              "say": "Those extra tokens make it slower and costlier, but better at maths, code and planning."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 280,
+      "parent": 279,
+      "at": 1793205273158,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #24",
+      "scenes": [
+        "ghibli-trend"
+      ],
+      "changes": [
+        {
+          "scene": "ghibli-trend",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p9gjevr",
+              "say": "Thinking wasn’t the only feature burning extra compute: ChatGPT’s new image feature set off a craze in March 2025."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into hand-painted scenes in the style of Studio Ghibli."
+            },
+            {
+              "id": "pp10687",
+              "say": "Each image took time on OpenAI's chips, and Sam Altman, OpenAI's boss, posted that they were melting."
+            },
+            {
+              "id": "pc68f5f",
+              "say": "Chips like those are Nvidia's business."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ],
+          "after": [
+            {
+              "id": "p9gjevr",
+              "say": "In March 2025, ChatGPT’s new image feature set off a craze, and like thinking, it burned extra compute."
+            },
+            {
+              "id": "pymn4xw",
+              "say": "People turned their photos into hand-painted scenes in the style of Studio Ghibli."
+            },
+            {
+              "id": "pp10687",
+              "say": "Each image took time on OpenAI's chips, and Sam Altman, OpenAI's boss, posted that they were melting."
+            },
+            {
+              "id": "pc68f5f",
+              "say": "Chips like those are Nvidia's business."
+            },
+            {
+              "id": "pmnlykw",
+              "say": "At one point, a million new users signed up in a single hour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 281,
+      "parent": 280,
+      "at": 1793205277338,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #28",
+      "scenes": [
+        "chatgpt-badges"
+      ],
+      "changes": [
+        {
+          "scene": "chatgpt-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, pictures from GPT Image 2, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is the flip side: good at everything, it's rarely the best at any one job."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race."
+            },
+            {
+              "id": "pclose1",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pf1lkoz",
+              "say": "ChatGPT's strength is range: chat, pictures from GPT Image 2, GPT-Live voice and search, all in one place, an easy default."
+            },
+            {
+              "id": "plnd4w4",
+              "say": "Its catch is the flip side: good at everything, it's rarely the best at any one job."
+            },
+            {
+              "id": "p1n5m5y",
+              "say": "That's OpenAI's corner of the map: the app that started the race. But who was it racing?"
+            },
+            {
+              "id": "pclose1",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 282,
+      "parent": 281,
+      "at": 1793205281581,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #30",
+      "scenes": [
+        "thumbs-up"
+      ],
+      "changes": [
+        {
+          "scene": "thumbs-up",
+          "field": "narration",
+          "before": [
+            {
+              "id": "piqqpp1",
+              "say": "To build a careful model, you first have to tell it what a good answer is."
+            },
+            {
+              "id": "pqxhgzg",
+              "say": "Usually, people rate its answers, thumbs up or down."
+            },
+            {
+              "id": "p8ss18x",
+              "say": "And more often than you'd think, the pleasing answer wins more thumbs, even when it's wrong."
+            },
+            {
+              "id": "p44k9x0",
+              "say": "Because training chases the thumbs, a model rewarded this way learns to please."
+            }
+          ],
+          "after": [
+            {
+              "id": "piqqpp1",
+              "say": "To build a careful model, you first have to tell it what a good answer is."
+            },
+            {
+              "id": "pqxhgzg",
+              "say": "Usually, people rate its answers, thumbs up or down."
+            },
+            {
+              "id": "p8ss18x",
+              "say": "And researchers at Anthropic found the pleasing answer often wins more thumbs, even when it's wrong."
+            },
+            {
+              "id": "p44k9x0",
+              "say": "Because training chases the thumbs, a model rewarded this way learns to please."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 283,
+      "parent": 282,
+      "at": 1793205286017,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #18",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most. In Claude Code, it reads your files, edits them and runs the tests until they pass."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, the safeguarded Mythos."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask for a fix, you get tested code. Ask for a picture, you get only words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most. In Claude Code, it reads your files, edits them and runs the tests until they pass."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, a safeguarded version of Mythos, the model Anthropic keeps on limited access."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask for a fix, you get tested code. Ask for a picture, you get only words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick."
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 284,
+      "parent": 283,
+      "at": 1793205290529,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #22",
+      "scenes": [
+        "bard-launch"
+      ],
+      "changes": [
+        {
+          "scene": "bard-launch",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pj3zvxk",
+              "say": "In its very first ad, Bard said the Webb telescope took the very first picture of a planet beyond our solar system."
+            },
+            {
+              "id": "pmix07i",
+              "say": "It didn't: that picture was from 2004, years before Webb launched."
+            },
+            {
+              "id": "pb4njkl",
+              "say": "Astronomers spotted it within hours, and Google's market value fell about 100 billion dollars in a day: a smaller cousin of Nvidia's crash."
+            },
+            {
+              "id": "pl9g0ke",
+              "say": "Even Google's own staff called the launch rushed and botched."
+            }
+          ],
+          "after": [
+            {
+              "id": "pj3zvxk",
+              "say": "In its very first ad, Bard said the Webb telescope took the very first picture of a planet beyond our solar system."
+            },
+            {
+              "id": "pmix07i",
+              "say": "It didn't: that picture was from 2004, years before Webb launched."
+            },
+            {
+              "id": "pb4njkl",
+              "say": "Astronomers spotted it within hours, and Google's market value fell about 100 billion dollars in a day: about a sixth of Nvidia's crash."
+            },
+            {
+              "id": "pl9g0ke",
+              "say": "Even Google's own staff called the launch rushed and botched."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 285,
+      "parent": 284,
+      "at": 1793205294895,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #20",
+      "scenes": [
+        "context-window"
+      ],
+      "changes": [
+        {
+          "scene": "context-window",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pr272gp",
+              "say": "Beneath the stumbles, Gemini was built around one question: what if one model took in text, images, audio and video together?"
+            },
+            {
+              "id": "pk7xpwr",
+              "say": "Whole videos need a huge context window, the model's working memory: your question, files, chat and its reply all share it, and once it's full, the oldest tokens fall out."
+            },
+            {
+              "id": "psw94o4",
+              "say": "Gemini's window holds a million tokens: by the three-quarters rule, about 750,000 words, or eight novels at once."
+            }
+          ],
+          "after": [
+            {
+              "id": "pr272gp",
+              "say": "Beneath the stumbles, Gemini was built around one question: what if one model took in text, images, audio and video together?"
+            },
+            {
+              "id": "pk7xpwr",
+              "say": "Your question, files, chat and its own reply all share one working memory, and once it's full, the oldest tokens fall out. That memory is the model's context window, and whole videos need a huge one."
+            },
+            {
+              "id": "psw94o4",
+              "say": "Gemini's window holds a million tokens: by the three-quarters rule, about 750,000 words, or eight novels at once."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 286,
+      "parent": 285,
+      "at": 1793205298358,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #23",
+      "scenes": [
+        "comeback"
+      ],
+      "changes": [
+        {
+          "scene": "comeback",
+          "field": "narration",
+          "before": [
+            {
+              "id": "plybglx",
+              "say": "By 2025, the giant was back up, in two main sizes: Flash, fast and cheap for everyday questions, and Pro, for deep reasoning and code."
+            },
+            {
+              "id": "ptkugmg",
+              "say": "That March, Gemini 2.5 Pro went to number one on LMArena, where people vote between two answers without knowing which model wrote them."
+            },
+            {
+              "id": "p58lpdb",
+              "say": "Then an image editor nicknamed Nano Banana went viral, and took the Gemini app to the top of the App Store."
+            },
+            {
+              "id": "pn4dqs4",
+              "say": "By October, Google counted about 650 million monthly users."
+            }
+          ],
+          "after": [
+            {
+              "id": "plybglx",
+              "say": "By 2025, the giant was back up, in two main sizes: Flash, fast and cheap for everyday questions, and Pro, for deep reasoning and code."
+            },
+            {
+              "id": "ptkugmg",
+              "say": "That March, Gemini 2.5 Pro went to number one on LMArena, where people vote between two answers without knowing which model wrote them."
+            },
+            {
+              "id": "p58lpdb",
+              "say": "Then an image editor nicknamed Nano Banana went viral, and took the Gemini app to the top of the App Store."
+            },
+            {
+              "id": "pn4dqs4",
+              "say": "By October, Google counted about 650 million monthly users, roughly one person in every twelve on Earth."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 287,
+      "parent": 286,
+      "at": 1793205301854,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #16",
+      "scenes": [
+        "tpus"
+      ],
+      "changes": [
+        {
+          "scene": "tpus",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p953m7e",
+              "say": "Remember who sells the chips most AI is trained on?"
+            },
+            {
+              "id": "p6zxat8",
+              "say": "Google is the one giant that mostly doesn't buy them: it designs its own AI chips, called TPUs, and trains Gemini on those."
+            },
+            {
+              "id": "phozw4k",
+              "say": "In 2025, even Anthropic signed up to rent up to a million of them: over a gigawatt of computing."
+            }
+          ],
+          "after": [
+            {
+              "id": "p953m7e",
+              "say": "Remember who sells the chips most AI is trained on?"
+            },
+            {
+              "id": "p6zxat8",
+              "say": "Google is the one giant that mostly doesn't buy them: it designs its own AI chips, called TPUs, and trains Gemini on those."
+            },
+            {
+              "id": "phozw4k",
+              "say": "In 2025, even Anthropic signed up to rent up to a million of them: over a gigawatt of computing, about what one big power station puts out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 288,
+      "parent": 287,
+      "at": 1793205305360,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #4",
+      "scenes": [
+        "gemini-badges"
+      ],
+      "changes": [
+        {
+          "scene": "gemini-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pmh2rhq",
+              "say": "Gemini's strength is video and huge inputs, alongside your Google files."
+            },
+            {
+              "id": "pxk63qp",
+              "say": "Its catch is that the best of it assumes you already live in Google's apps."
+            },
+            {
+              "id": "pgclose",
+              "say": "That's Google's corner of the map: the inventor that tripped, more than once, and got back up."
+            },
+            {
+              "id": "pgpause",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pmh2rhq",
+              "say": "Gemini's strength is video and huge inputs, alongside your Google files."
+            },
+            {
+              "id": "pxk63qp",
+              "say": "Its catch is that the best of it assumes you already live in Google's apps."
+            },
+            {
+              "id": "pgclose",
+              "say": "That's Google's corner of the map: the inventor that tripped, more than once, and got back up."
+            },
+            {
+              "id": "pgnoname",
+              "say": "And at the edge of town, the lab that shook Nvidia still has no name."
+            },
+            {
+              "id": "pgpause",
+              "pause": "beat",
+              "seconds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 289,
+      "parent": 288,
+      "at": 1793205308805,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #9",
+      "scenes": [
+        "border"
+      ],
+      "changes": [
+        {
+          "scene": "border",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pimxxdt",
+              "say": "The flagships on this street, GPT, Claude, Gemini and Grok, are all closed-weight models."
+            },
+            {
+              "id": "ph288k3",
+              "say": "You can use them, but you can never download their weights, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            }
+          ],
+          "after": [
+            {
+              "id": "pimxxdt",
+              "say": "You can use every flagship on this street, GPT, Claude, Gemini and Grok, but you can never download their weights."
+            },
+            {
+              "id": "ph288k3",
+              "say": "They're closed-weight models, and that's where the map's main border runs."
+            },
+            {
+              "id": "p6ekqwq",
+              "say": "On the rented side, your text travels out to the maker."
+            },
+            {
+              "id": "p427e1y",
+              "say": "On the owned side, you download the weights onto your own hardware, so your text can stay in the building."
+            },
+            {
+              "id": "prrh95o",
+              "say": "These are called open-weight models."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 290,
+      "parent": 289,
+      "at": 1793205312244,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #3",
+      "scenes": [
+        "no-moat"
+      ],
+      "changes": [
+        {
+          "scene": "no-moat",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pp0vivl",
+              "say": "Inside Google, an engineer saw it coming."
+            },
+            {
+              "id": "pyx08nr",
+              "say": "A memo that leaked that May was titled, \"We have no moat, and neither does OpenAI\"."
+            },
+            {
+              "id": "p16mqrm",
+              "say": "Free models, improved by thousands of people at once, were closing the gap on any one lab."
+            }
+          ],
+          "after": [
+            {
+              "id": "pp0vivl",
+              "say": "Inside Google, an engineer saw it coming."
+            },
+            {
+              "id": "pyx08nr",
+              "say": "A memo that leaked in May 2023 was titled, \"We have no moat, and neither does OpenAI\"."
+            },
+            {
+              "id": "p16mqrm",
+              "say": "Free models, improved by thousands of people at once, were closing the gap on any one lab."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 291,
+      "parent": 290,
+      "at": 1793205315700,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #11, #15",
+      "scenes": [
+        "open-myth"
+      ],
+      "changes": [
+        {
+          "scene": "open-myth",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pnkxunf",
+              "say": "Hearing 'open', most people assume open source, and free."
+            },
+            {
+              "id": "piy3xrs",
+              "say": "Neither is quite right."
+            },
+            {
+              "id": "pe9nqvu",
+              "say": "Meta ships the trained weights, but not the fifteen trillion tokens of text they learned from."
+            },
+            {
+              "id": "p8hh6p6",
+              "say": "And its license has strings, since companies with over 700 million monthly users need Meta's permission."
+            },
+            {
+              "id": "prp6pc6",
+              "say": "Open source would allow any use, so Llama is open-weight, not open source."
+            }
+          ],
+          "after": [
+            {
+              "id": "pnkxunf",
+              "say": "Hearing 'open', most people assume open source, and free."
+            },
+            {
+              "id": "piy3xrs",
+              "say": "Fair guess: in software, open usually means both. Look in the box."
+            },
+            {
+              "id": "pe9nqvu",
+              "say": "Meta ships the trained weights, but not the fifteen trillion tokens of text they learned from, about 120 million novels' worth."
+            },
+            {
+              "id": "p8hh6p6",
+              "say": "And its license has strings, since companies with over 700 million monthly users need Meta's permission."
+            },
+            {
+              "id": "prp6pc6",
+              "say": "Open source would allow any use, so Llama is open-weight, not open source."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 292,
+      "parent": 291,
+      "at": 1793205319184,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #7",
+      "scenes": [
+        "free-to-run"
+      ],
+      "changes": [
+        {
+          "scene": "free-to-run",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pqe2l76",
+              "say": "Free to download isn't free to run, since the biggest Llama models need many expensive server chips."
+            },
+            {
+              "id": "psizes1",
+              "say": "The B counts billions of weights: an 8B model fits a laptop, 70B needs a pair of big graphics cards, and 405B a rack of servers."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ],
+          "after": [
+            {
+              "id": "pqe2l76",
+              "say": "Download the biggest Llama models for free, and you still need many expensive server chips to run them."
+            },
+            {
+              "id": "psizes1",
+              "say": "The B counts billions of weights: an 8B model fits a laptop, 70B needs a pair of big graphics cards, and 405B a rack of servers."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 293,
+      "parent": 292,
+      "at": 1793205322674,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #12",
+      "scenes": [
+        "perplexity"
+      ],
+      "changes": [
+        {
+          "scene": "perplexity",
+          "field": "narration",
+          "before": [
+            {
+              "id": "po4o8q2",
+              "say": "Perplexity was built around that gap, as an answer engine running models from OpenAI, Anthropic and others."
+            },
+            {
+              "id": "pg2xeps",
+              "say": "It searches the web first, drops the best pages into the model's context window, and answers with numbered sources."
+            },
+            {
+              "id": "prb2xmb",
+              "say": "ChatGPT, Claude and Gemini now offer search modes that work the same way."
+            },
+            {
+              "id": "p027ifi",
+              "say": "Their deep research modes go further: an agent searches in a loop for minutes, then writes a full report with sources."
+            },
+            {
+              "id": "pqhcjjn",
+              "say": "Perplexity's strength is current facts you can check."
+            },
+            {
+              "id": "pogjp9b",
+              "say": "But a link shows where to look, not that the answer is right: the glue on the pizza had a source too."
+            }
+          ],
+          "after": [
+            {
+              "id": "po4o8q2",
+              "say": "Perplexity was built around that gap: it calls itself an answer engine, but it's really a harness, running models from OpenAI, Anthropic and others."
+            },
+            {
+              "id": "pg2xeps",
+              "say": "It searches the web first, drops the best pages into the model's context window, and answers with numbered sources."
+            },
+            {
+              "id": "prb2xmb",
+              "say": "ChatGPT, Claude and Gemini now offer search modes that work the same way."
+            },
+            {
+              "id": "p027ifi",
+              "say": "Their deep research modes go further: an agent searches in a loop for minutes, then writes a full report with sources."
+            },
+            {
+              "id": "pqhcjjn",
+              "say": "Perplexity's strength is current facts you can check."
+            },
+            {
+              "id": "pogjp9b",
+              "say": "But a link shows where to look, not that the answer is right: the glue on the pizza had a source too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 294,
+      "parent": 293,
+      "at": 1793205326349,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #8",
+      "scenes": [
+        "diffusion"
+      ],
+      "changes": [
+        {
+          "scene": "diffusion",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p61suzl",
+              "say": "Not one token at a time."
+            },
+            {
+              "id": "pv8zp53",
+              "say": "Most image generators use a trick called diffusion."
+            },
+            {
+              "id": "pi8ndqf",
+              "say": "In training, real pictures are buried in random noise a little at a time, and the model learns to undo each step."
+            },
+            {
+              "id": "p1bd2hz",
+              "say": "To make a new picture, it starts from pure static and cleans it up step by step, with your prompt steering every step."
+            },
+            {
+              "id": "pj5x59z",
+              "say": "The prompt is read by a Transformer, the 2017 design again, and in many of the newest generators a Transformer does the cleaning too."
+            }
+          ],
+          "after": [
+            {
+              "id": "p61suzl",
+              "say": "You might guess it's built one token at a time, the way GPT writes."
+            },
+            {
+              "id": "pv8zp53",
+              "say": "Most image generators use a trick called diffusion."
+            },
+            {
+              "id": "pi8ndqf",
+              "say": "In training, real pictures are buried in random noise a little at a time, and the model learns to undo each step."
+            },
+            {
+              "id": "p1bd2hz",
+              "say": "To make a new picture, it starts from pure static and cleans it up step by step, with your prompt steering every step."
+            },
+            {
+              "id": "pj5x59z",
+              "say": "The prompt is read by a Transformer, the 2017 design again, and in many of the newest generators a Transformer does the cleaning too."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 295,
+      "parent": 294,
+      "at": 1793205329969,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #25",
+      "scenes": [
+        "media-owned"
+      ],
+      "changes": [
+        {
+          "scene": "media-owned",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pq11aru",
+              "say": "Pictures have an owned side too."
+            },
+            {
+              "id": "ped717c",
+              "say": "In 2022, Stable Diffusion's weights went out for anyone to download, and Black Forest Labs, started by researchers who built it, now ships open-weight Flux models."
+            },
+            {
+              "id": "prx9ruq",
+              "say": "The catch for the whole district is what these models learned from."
+            },
+            {
+              "id": "pxghdhj",
+              "say": "Getty Images sued Stability AI, and in 2024 the biggest record labels sued Suno and Udio, though some of those fights have since turned into licensing deals."
+            },
+            {
+              "id": "pd8ehv2",
+              "say": "And that coat is the other catch: a convincing picture no longer proves anything happened."
+            }
+          ],
+          "after": [
+            {
+              "id": "pq11aru",
+              "say": "Pictures have an owned side too."
+            },
+            {
+              "id": "ped717c",
+              "say": "In 2022, Stability AI put its Stable Diffusion weights out for anyone to download, and Black Forest Labs, started by researchers who built it, now ships open-weight Flux models."
+            },
+            {
+              "id": "prx9ruq",
+              "say": "The catch for the whole district is what these models learned from."
+            },
+            {
+              "id": "pxghdhj",
+              "say": "Getty Images sued Stability AI, and in 2024 the biggest record labels sued Suno and its rival Udio, though some of those fights have since turned into licensing deals."
+            },
+            {
+              "id": "pd8ehv2",
+              "say": "And that coat is the other catch: a convincing picture no longer proves anything happened."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 296,
+      "parent": 295,
+      "at": 1793205333608,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #19",
+      "scenes": [
+        "thinking"
+      ],
+      "changes": [
+        {
+          "scene": "thinking",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppipq25",
+              "say": "Back to the question we started with."
+            },
+            {
+              "id": "pir2mq0",
+              "say": "Why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "pthlab2",
+              "say": "The unnamed lab built on two breakthroughs."
+            },
+            {
+              "id": "pmddxau",
+              "say": "The first, you've already met in ChatGPT: thinking first, writing and checking working steps before the answer."
+            },
+            {
+              "id": "phiqwcw",
+              "say": "OpenAI's o-series made it famous, but all those extra tokens cost time and chips."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppipq25",
+              "say": "Back to the question we started with."
+            },
+            {
+              "id": "pir2mq0",
+              "say": "Why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "pthlab2",
+              "say": "The unnamed lab built on two breakthroughs."
+            },
+            {
+              "id": "pmddxau",
+              "say": "The first, you've already met in ChatGPT: thinking first, writing and checking working steps before the answer."
+            },
+            {
+              "id": "phiqwcw",
+              "say": "OpenAI's thinking models, the o-series starting with o1, made it famous, but all those extra tokens cost time and chips."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 297,
+      "parent": 296,
+      "at": 1793205337229,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #10, #29",
+      "scenes": [
+        "moe"
+      ],
+      "changes": [
+        {
+          "scene": "moe",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pimm7ph",
+              "say": "A Mixture of Experts model splits its weights into many blocks, called experts."
+            },
+            {
+              "id": "p03l60s",
+              "say": "For each token, a small gate switches on only a few experts and leaves the rest idle, so each token costs only the work of those few."
+            },
+            {
+              "id": "pgz7p0x",
+              "say": "And experts aren't subjects like law or maths, because training decides what each one handles."
+            },
+            {
+              "id": "pkn2nwp",
+              "say": "Mistral's Mixtral helped make the idea popular."
+            }
+          ],
+          "after": [
+            {
+              "id": "pimm7ph",
+              "say": "The fix is to split the weights into many blocks, called experts."
+            },
+            {
+              "id": "p03l60s",
+              "say": "For each token, a small gate switches on only a few experts and leaves the rest idle, so each token costs only the work of those few."
+            },
+            {
+              "id": "pgz7p0x",
+              "say": "The name suggests a law expert and a maths expert, but nobody assigns subjects: training decides what each one handles."
+            },
+            {
+              "id": "pkn2nwp",
+              "say": "That design is called a Mixture of Experts, and Mistral's Mixtral helped make it popular."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 298,
+      "parent": 297,
+      "at": 1793205340824,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #6",
+      "scenes": [
+        "deepseek-named"
+      ],
+      "changes": [
+        {
+          "scene": "deepseek-named",
+          "field": "narration",
+          "before": [
+            {
+              "id": "phib3b1",
+              "say": "That glowing territory is DeepSeek, a lab in Hangzhou backed by the hedge fund High-Flyer."
+            },
+            {
+              "id": "paryg2b",
+              "say": "Its question was what if a top model didn't need a top budget?"
+            }
+          ],
+          "after": [
+            {
+              "id": "phib3b1",
+              "say": "The lab most people had never heard of is DeepSeek, in Hangzhou, backed by the hedge fund High-Flyer."
+            },
+            {
+              "id": "paryg2b",
+              "say": "Its question was what if a top model didn't need a top budget?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 299,
+      "parent": 298,
+      "at": 1793205344464,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #13, #14",
+      "scenes": [
+        "eighteen-tiles"
+      ],
+      "changes": [
+        {
+          "scene": "eighteen-tiles",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pseaa3k",
+              "say": "Its base model, DeepSeek V3, holds 671 billion weights, split into many small experts."
+            },
+            {
+              "id": "p1e93d5",
+              "say": "Group them into eighteen equal tiles: a token doesn't fire all eighteen, or even half."
+            },
+            {
+              "id": "pnsh7gh",
+              "say": "Just one tile's worth, about 37 billion, spread over the few experts the gate picks."
+            },
+            {
+              "id": "pu8p58j",
+              "say": "You still need memory for all 671 billion, but each token takes only a 37 billion model's work."
+            },
+            {
+              "id": "p7xled5",
+              "say": "Training works the same way, so the whole run needs far fewer chip-hours."
+            }
+          ],
+          "after": [
+            {
+              "id": "pseaa3k",
+              "say": "Its base model, DeepSeek V3, holds 671 billion weights, split into many small experts."
+            },
+            {
+              "id": "p1e93d5",
+              "say": "To make counting easy, group them into eighteen equal tiles. For each token, how many fire? All eighteen? Half?"
+            },
+            {
+              "id": "pnsh7gh",
+              "say": "Just one tile's worth, about 37 billion, spread over the few experts the gate picks."
+            },
+            {
+              "id": "pu8p58j",
+              "say": "So why not just build a 37 billion model? Because each token picks its few experts from all 671 billion. You still need memory for all of them, but each token does only a 37 billion model's work."
+            },
+            {
+              "id": "p7xled5",
+              "say": "Training works the same way, so the whole run needs far fewer chip-hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 300,
+      "parent": 299,
+      "at": 1793205348025,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #27",
+      "scenes": [
+        "whole-map"
+      ],
+      "changes": [
+        {
+          "scene": "whole-map",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pj77j1f",
+              "say": "Put it all together, and that's the whole map."
+            },
+            {
+              "id": "pizk5um",
+              "say": "OpenAI asked what if anyone could just chat."
+            },
+            {
+              "id": "pq25nlk",
+              "say": "Anthropic, what if safety came first."
+            },
+            {
+              "id": "pi71a17",
+              "say": "Google, what if one model took in text, images, audio and video together."
+            },
+            {
+              "id": "pp2xfce",
+              "say": "And DeepSeek, what if a top model didn't need a top budget."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath every one of them runs the same 2017 invention: the Transformer."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the whole grid held, every card with its question, all on the 2017 base line",
+              "reason": "read",
+              "seconds": 2
+            }
+          ],
+          "after": [
+            {
+              "id": "pj77j1f",
+              "say": "Every maker on this map started from one question."
+            },
+            {
+              "id": "pizk5um",
+              "say": "OpenAI asked what if anyone could just chat."
+            },
+            {
+              "id": "pq25nlk",
+              "say": "Anthropic, what if safety came first."
+            },
+            {
+              "id": "pi71a17",
+              "say": "Google, what if one model took in text, images, audio and video together."
+            },
+            {
+              "id": "pp2xfce",
+              "say": "And DeepSeek, what if a top model didn't need a top budget."
+            },
+            {
+              "id": "pmfn3j8",
+              "say": "Underneath every one of them runs the same 2017 invention: the Transformer."
+            },
+            {
+              "id": "pmcguig",
+              "pause": "the whole grid held, every card with its question, all on the 2017 base line",
+              "reason": "read",
+              "seconds": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 301,
+      "parent": 300,
+      "at": 1793205351713,
+      "author": "creator",
+      "note": "Narration review 2026-10-28 (general narration playbook), finding #5",
+      "scenes": [
+        "close"
+      ],
+      "changes": [
+        {
+          "scene": "close",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p4owbfr",
+              "say": "So why did one free model cost Nvidia 590 billion dollars?"
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as the start of this video guessed."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern called the Jevons paradox, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it."
+            },
+            {
+              "id": "px4t1q8",
+              "say": "And the free model didn't stay the exception."
+            },
+            {
+              "id": "pg2yr4g",
+              "say": "Days after the drop, OpenAI's Sam Altman said they'd been on the wrong side of history, and that summer OpenAI released open weights too."
+            },
+            {
+              "id": "pdvtjzy",
+              "say": "Today almost every big lab releases some open weights, so most of them now stand on both sides of the border."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "One free model didn't shrink AI."
+            },
+            {
+              "id": "plt9url",
+              "say": "It made the whole map bigger."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the grid grown, blank cards all round it, the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p4owbfr",
+              "say": "Here's how the market read that 590 billion dollar day."
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as the start of this video guessed."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern called the Jevons paradox, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it."
+            },
+            {
+              "id": "px4t1q8",
+              "say": "And the free model didn't stay the exception."
+            },
+            {
+              "id": "pg2yr4g",
+              "say": "Days after the drop, OpenAI's Sam Altman said they'd been on the wrong side of history, and that summer OpenAI released open weights too."
+            },
+            {
+              "id": "pdvtjzy",
+              "say": "Today almost every big lab releases some open weights, so most of them now stand on both sides of the border."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "One free model didn't shrink AI."
+            },
+            {
+              "id": "plt9url",
+              "say": "It made the whole map bigger."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the grid grown, blank cards all round it, the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ]
+        }
+      ]
     }
   ]
 }
