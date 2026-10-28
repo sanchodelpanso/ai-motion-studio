@@ -89,3 +89,25 @@ test('lines are recorded in the booth take by take, read on with Enter, and plac
   expect(generated[0].only?.sort()).toEqual([clips[0].id, clips[1].id].sort());
   expect(errors).toEqual([]);
 });
+
+test('Record with your microphone switches a generated voice to the booth, and switching back restores the voice as it was', async ({ page }) => {
+  let doc: StoryboardDoc = { ...structuredClone(source), voice: { ...source.voice!, engine: 'kokoro', voice: 'am_michael', speed: 1.15, source: 'narration' } };
+  const patches: StoryboardDoc['voice'][] = [];
+  await page.route('**/api/storyboards', r => r.fulfill({ json: [{ name: doc.id, title: doc.title, scenes: doc.scenes.length, shots: 0 }] }));
+  await page.route(`**/api/storyboards/${doc.id}`, r => {
+    if (r.request().method() === 'PATCH') { const voice = r.request().postDataJSON().voice; patches.push(voice); doc = { ...doc, voice }; }
+    return r.fulfill({ json: doc });
+  });
+  await page.route('**/api/voice/status*', r => r.fulfill({ json: { ready: true, problems: [], voices: ['af_heart', 'am_michael'], job: null, last: null, manifest: null } }));
+  await page.route('**/api/voice/record/takes*', r => r.fulfill({ json: { lines: {} } }));
+  await page.goto(`/storyboard.html?board=${doc.id}`);
+  await page.getByRole('tab', { name: 'Voice-over', exact: true }).click();
+  await page.getByRole('button', { name: 'Record with your microphone', exact: true }).click();
+  await expect(page.getByRole('dialog').locator('.prompter-line')).toBeVisible();
+  expect(patches[0]).toMatchObject({ engine: 'mic', voice: 'you', speed: 1, generated: { engine: 'kokoro', voice: 'am_michael', speed: 1.15 } });
+  await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Voice engine' }).selectOption('kokoro');
+  await expect.poll(() => patches.length).toBe(2);
+  expect(patches[1]).toMatchObject({ engine: 'kokoro', voice: 'am_michael', speed: 1.15 });
+  expect(patches[1]).not.toHaveProperty('generated');
+});

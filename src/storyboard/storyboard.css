@@ -263,6 +263,10 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .track-out audio { width: 100%; height: 36px; }
 .sb .warn-text { color: var(--warning); font-size: var(--text-ui); margin: 0; }
 
+/* The way into recording, beside the voice engine. */
+.sb .record-entry { display: grid; gap: 6px; justify-items: start; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; }
+.sb .record-entry .quiet { display: inline-flex; align-items: center; gap: 8px; }
+.sb .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--err); }
 /* The recording booth: every line down the left, the one being read large, its takes and the trim of one below. */
 .sb .sb-modal.record-booth { width: min(1180px, calc(100vw - 32px)); height: min(860px, 92vh); max-height: none; overflow: hidden; }
 .sb .sb-modal.record-booth[open] { grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; }

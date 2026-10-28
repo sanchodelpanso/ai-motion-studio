@@ -108,6 +108,22 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   };
   const saveScript = () => { setEditing(false); if (script !== saved.script) save({ script }); };
 
+  /** Another engine, set as it was when last left for the microphone, or at its defaults. */
+  const chooseEngine = (next: VoiceEngine) => {
+    if (next === engine) return saving.current;
+    const { voice, speed, fit, instructions, model, eleven } = saved;
+    if (next === 'mic') return save({ engine: 'mic', voice: DEFAULT_VOICES.mic, speed: 1, fit: undefined, generated: { engine, voice, speed, fit, instructions, model, eleven } });
+    const back = saved.generated?.engine === next ? saved.generated : undefined;
+    return save({ engine: next, voice: back?.voice ?? DEFAULT_VOICES[next], speed: back?.speed ?? 1, fit: back?.fit, ...(back?.instructions !== undefined && { instructions: back.instructions }), generated: undefined,
+      ...(next === 'elevenlabs' ? { model: back?.model ?? saved.model ?? VOICE_MODELS.elevenlabs, eleven: back?.eleven ?? saved.eleven ?? DEFAULT_ELEVEN } : {}) });
+  };
+  const ENGINE_LABEL: Record<VoiceEngine, string> = { kokoro: 'Kokoro', qwen: 'Qwen3-TTS', silero: 'Silero', xtts: 'XTTS-v2', elevenlabs: 'ElevenLabs', mic: tr('your voice') };
+  const recordWithMic = async () => {
+    setError('');
+    try { await chooseEngine('mic'); } catch { return; }
+    setBooth(Math.max(0, rows.findIndex(r => !r.recorded)));
+  };
+
   const setSource = (next: VoiceSource) => { if (next !== source) save({ source: next }); };
   // The scenes' narration as clip blocks, to time or word by hand from there.
   const fillFromNarration = () => {
@@ -275,10 +291,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
         <div className="voice-side">
           <label className="vfield">
             <span className="field-label">{tr('Voice engine')}</span>
-            <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => {
-              const next = e.target.value as VoiceEngine;
-              save({ engine: next, voice: DEFAULT_VOICES[next], speed: 1, fit: undefined, ...(next === 'elevenlabs' ? { model: saved.model ?? VOICE_MODELS.elevenlabs, eleven: saved.eleven ?? DEFAULT_ELEVEN } : {}) });
-            }}>
+            <select aria-label={tr('Voice engine')} value={engine} disabled={busy} onChange={e => { void chooseEngine(e.target.value as VoiceEngine); }}>
               <option value="kokoro">{tr('Kokoro · fast narration')}</option>
               <option value="qwen">{tr('Qwen3-TTS · expressive delivery')}</option>
               <option value="silero">{tr('Silero · Ukrainian & multilingual')}</option>
@@ -287,9 +300,14 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <option value="mic">{tr('Your voice · recorded with a microphone')}</option>
             </select>
           </label>
+          {!mic && <div className="record-entry">
+            <button className="quiet" disabled={busy || !rows.length} onClick={recordWithMic}><i className="rec-dot" aria-hidden="true" />{tr('Record with your microphone')}</button>
+            <span className="hint">{tr('Read the narration yourself, line by line, in as many takes as each line needs. Lines you have not recorded keep this voice.')}</span>
+          </div>}
           {mic ? <div className="vfield">
             <span className="field-label">{tr('Recordings')}<span>{tr('{n} of {total} lines recorded', { n: rows.filter(r => r.recorded).length, total: rows.length })}</span></span>
             <p className="hint">{tr('Read each line into your microphone in the recording booth, as many takes as it needs, and pick the best. Lines not recorded yet keep the audio they have, so a generated voice can stand in until you replace it.')}</p>
+            {saved.generated && <p className="hint">{tr('To go back to {engine}, choose it above: its settings were kept.', { engine: ENGINE_LABEL[engineOf(saved.generated)] })}</p>}
           </div> : engine === 'elevenlabs' ? <ElevenVoiceSettings saved={saved} busy={busy} onSave={save} onError={setError} /> : <>
           <label className="vfield">
             <span className="field-label">{tr('Voice')}</span>

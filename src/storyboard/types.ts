@@ -1062,6 +1062,8 @@ export interface VoiceSettings {
   /** ElevenLabs only: the model, and how the voice is spoken (ED-16). */
   model?: string;
   eleven?: ElevenSettings;
+  /** With the microphone (`mic`): the voice engine and its settings before it, to go back to. */
+  generated?: Pick<VoiceSettings, 'engine' | 'voice' | 'speed' | 'fit' | 'instructions' | 'model' | 'eleven'>;
 }
 
 export type VoiceSource = 'narration' | 'script';
@@ -1709,7 +1711,9 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
-    || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script'))) {
+    || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script')
+    || (d.voice.generated !== undefined && (!d.voice.generated || typeof d.voice.generated !== 'object' || d.voice.generated.engine === 'mic'
+      || (d.voice.generated.engine !== undefined && !VOICE_ENGINES.includes(d.voice.generated.engine)) || typeof d.voice.generated.voice !== 'string' || typeof d.voice.generated.speed !== 'number')))) {
     errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
   }
   if (d.dubs !== undefined && (!Array.isArray(d.dubs) || new Set(d.dubs.map(x => x?.id)).size !== d.dubs.length || !d.dubs.every(isDub))) {
