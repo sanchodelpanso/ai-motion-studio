@@ -1,0 +1,163 @@
+{
+ "id": "SvOwvc2EsDA",
+ "channel": "how-money-works",
+ "title": "Why \"Entry\" Level Jobs Now Need 3-5 Years Experience",
+ "premise": "Entry-level jobs now demand years of experience not because the work actually requires it, but because companies are reacting to online application floods, creating legal cover to pass over internal candidates, testing how applicants sell themselves, and relying on managers' flawed intuitions about what predicts job performance.",
+ "central_question": "Why do entry-level jobs require three to five years of experience when they are supposed to be for beginners?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator describes a familiar, absurd job listing: a minimum-wage, no-benefits position at a mediocre firm that somehow requires a graduate degree and three years of prior experience, then bluntly asks why entry-level roles are no longer entry-level.",
+  "seconds_to_central_question": 16,
+  "why_it_works": "It taps directly into a widespread, frustrating shared experience among viewers and validates their anger before promising an insider explanation of a seemingly irrational corporate behavior."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Presents the absurd archetype of an eight-dollar-an-hour entry-level job demanding three years of experience and a master's degree, immediately posing the central question.",
+   "technique": "Opens with a hyper-relatable, infuriating paradox and punctuate it with profanity and a montage of news clips to establish cultural relevance."
+  },
+  {
+   "start": "00:34",
+   "role": "setup",
+   "summary": "Empathizes with the financial stress of job hunting and the maddening friction of repetitive online forms, multi-round interviews, and corporate ghosting.",
+   "technique": "Builds rapport with the audience by articulating their exact pain points before pivoting to the business perspective."
+  },
+  {
+   "start": "01:21",
+   "role": "complication",
+   "summary": "Argues that demanding years of experience for beginner pay is actually terrible for businesses because it filters for desperate, underperforming job-hoppers and drives up recruiting and ad costs.",
+   "technique": "Deepens the central mystery by proving that the practice hurts the companies doing it, making their behavior seem even more irrational."
+  },
+  {
+   "start": "02:51",
+   "role": "mechanism",
+   "summary": "Introduces the first reason: online job boards made applying frictionless, triggering an arms race where applicants mass-spam resumes and companies deploy clumsy forms and AI filters to cope.",
+   "technique": "Reframes corporate malice as a systemic, game-theoretic trap where both applicants and employers are rationally reacting to new technology."
+  },
+  {
+   "start": "05:06",
+   "role": "payoff",
+   "summary": "Concludes the first point by absolving corporations of blame for the application flood, then delivers the channel catchphrase and promises actionable career advice.",
+   "technique": "Uses a mid-video re-hook and title drop to maintain momentum heading into the ad break."
+  },
+  {
+   "start": "05:31",
+   "role": "sponsor",
+   "summary": "Promotes Brilliant's data analysis courses as a way to stand out in a crowded applicant pool.",
+   "technique": "Bridges directly from the problem of resume spam to skill-building as the solution."
+  },
+  {
+   "start": "06:34",
+   "role": "mechanism",
+   "summary": "Reveals the second reason: inflated requirements give companies legal and cultural cover to reject anyone they want, especially internal employees seeking promotion.",
+   "technique": "Pivots from external applicants (where ghosting already works) to expose the hidden internal politics of corporate HR."
+  },
+  {
+   "start": "07:29",
+   "role": "complication",
+   "summary": "Explains why companies avoid promoting from within despite higher performance: internal moves create a domino effect of vacancies to fill and lack probationary periods for easy firing.",
+   "technique": "Contrasts academic research showing what companies should do with the hidden operational headaches that explain what they actually do."
+  },
+  {
+   "start": "08:41",
+   "role": "payoff",
+   "summary": "Advises viewers to job-hop every two years and apply for roles even when they lack the listed experience, noting it yields a 50% pay bump over staying loyal.",
+   "technique": "Turns a cynical corporate practice into a concrete, empowering rule for the viewer's own financial self-interest."
+  },
+  {
+   "start": "09:16",
+   "role": "mechanism",
+   "summary": "Introduces the third reason: inflated requirements act as a live sales test during interviews to see how smoothly a candidate handles pushback and defends their value.",
+   "technique": "Uses a seamless transition from the viewer advice directly into the next structural point, reframing a resume gap as an interview advantage."
+  },
+  {
+   "start": "10:15",
+   "role": "reveal",
+   "summary": "Introduces a surprise fourth reason: most managers don't actually know how to hire, and decades of studies show prior experience has almost no correlation with performance in non-technical roles.",
+   "technique": "Executes a rug-pull on the viewer by admitting an assumption stated earlier in the video was false and showing the viewer fell for the exact same bias managers do."
+  },
+  {
+   "start": "11:21",
+   "role": "outro",
+   "summary": "Mentions how an inexperienced employee transformed Nintendo from a taxi and love hotel business, plugging a sister channel video and the daily newsletter.",
+   "technique": "Plants a bizarre historical curiosity gap at the very end to funnel viewers directly into another video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why do entry-level jobs demand three to five years of experience? (Planted at 00:12, paid off across four points from 02:51 to 11:20)",
+  "Why do smart managers keep using bloated, high-requirement hiring processes when they know it is bad business that attracts worse talent? (Planted at 02:47, paid off starting at 02:51)",
+  "Why do companies bother writing long lists of impossible requirements for legal cover if they can just safely ghost external applicants anyway? (Planted at 07:17, paid off at 07:25 with the reveal about blocking internal promotions)",
+  "How can a job seeker actually take advantage of absurd experience requirements for their own career? (Planted at 05:25, paid off between 08:41 and 10:14)",
+  "How did an inexperienced hire save Nintendo from remaining a taxi and love hotel company? (Planted at 11:25, left open to drive clicks to the sister channel)"
+ ],
+ "analogies": [
+  {
+   "concept": "Escalating use of resume-writing AI by applicants and resume-screening AI by employers",
+   "analogy": "An arms race and a competitive gaming meta shifting from a firm handshake to spamming attacks past spam filters",
+   "how_it_is_used": "Used during and after the explanation of Applicant Tracking Systems to frame the job market as an impersonal, evolving game with exploitable rules."
+  },
+  {
+   "concept": "Explaining away a lack of required experience during a job interview",
+   "analogy": "Working in sales",
+   "how_it_is_used": "Introduced via a business adage before explaining how handling an interviewer's objection proves soft skills needed for actual client interactions."
+  }
+ ],
+ "misconceptions": [
+  "Hiring experienced workers for entry-level pay is a clever bargain for companies — confronted early by explaining that experienced workers taking beginner roles are usually chronic underperformers outrunning their bad track records.",
+  "Companies write absurd job requirements out of pure malice or stupidity — nuanced in the first point by showing that online job boards forced companies into defensive filtering against thousands of spammed resumes.",
+  "Workers with prior experience perform better than beginners — set up as a shared assumption early in the script, then explicitly dismantled in the final beat using psychology and business studies."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The counter-incentive deepening",
+   "how": "Before answering why companies do something annoying, the narrator spends two minutes proving that the behavior is also financially ruinous for the companies themselves, turning a simple complaint into a genuine puzzle."
+  },
+  {
+   "move": "The epistemic trap (meta-reversal)",
+   "how": "In the final act, the narrator points out that he casually asserted earlier in the video that experienced workers are better, notes that the viewer accepted it without question, and uses that to show why untrained managers fall for the exact same intuition."
+  },
+  {
+   "move": "The structural bonus beat",
+   "how": "Promises three reasons at 02:49 to keep the roadmap tight, then slips in a fourth, deeper psychological reason at 10:15 to over-deliver and land the final twist."
+  },
+  {
+   "move": "Cynical truth to actionable rule",
+   "how": "Pairs explanations of cold corporate self-interest (refusing internal promotions, testing candidates with impossible specs) with blunt career advice for the viewer (job-hop every two years, apply to jobs you aren't qualified for)."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second person ('you') to address the viewer as a job seeker and third person ('companies', 'managers') to analyze corporate behavior, with occasional first person ('I') for channel commentary.",
+  "tone": "Cynical, pragmatic, conversational, and dryly analytical.",
+  "sentence_style": "Medium-to-long explanatory sentences chaining cause and effect ('which means that...'), punctuated by short, blunt verdicts ('It's bad business').",
+  "humor": "Light; relies on deadpan irony, dry cynicism about corporate dysfunction, and brief news/pop-culture clip interjections.",
+  "signature_habits": [
+   "Working the channel title ('how money works') into a mid-video thesis statement right before the sponsor break",
+   "Acknowledging his own channel persona and recurring advice ('I love making fun of dumb corporate decisions on this channel', 'I know I say it a lot')",
+   "Chaining circular economic feedback loops to show how a rational individual choice creates a collective mess"
+  ]
+ },
+ "visual_dependence": "Low; the script is completely self-sufficient audio narration, occasionally weaving in brief news reports, vox-pop interviews, and meme reaction clips ('first time?') as rhythmic punctuation.",
+ "numbers_and_evidence": "Weaves platform metrics (60M Indeed users, 200M LinkedIn users, hundreds of dollars per day for ads), salary stats (50% higher pay for job-hoppers), and academic/consulting studies (Portland State/HBR, Cornell, McKinsey, Applied Psychology Congress in Madrid) directly into arguments by naming the institution and stating the takeaway plainly without getting bogged down in methodology.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly summarizes that fresh ideas matter as much as experience, drops a bizarre historical teaser about Nintendo's past as a love hotel operator to cross-promote a second channel, and plugs the daily newsletter."
+ },
+ "transferable_lessons": [
+  "Prove that a frustrating industry practice actually hurts the companies doing it before you explain why they do it anyway; showing it is 'bad business' transforms a rant into a mystery.",
+  "Plant an intuitive assumption early in the script that the audience will nod along to, then debunk that exact assumption in the final act to let the viewer experience the cognitive bias firsthand.",
+  "Map out circular feedback loops step-by-step (e.g., easier applications -> more spam -> lower acceptance rates -> need to send more applications) so systemic problems feel inevitable rather than arbitrary.",
+  "When explaining an institution's hidden motives, immediately translate their defense mechanism into an offensive rule for the viewer (e.g., 'since requirements are a test of how you handle pushback, apply anyway and treat the gap as a sales pitch').",
+  "Look for the hidden friction behind a seemingly obvious corporate best practice—like showing how promoting one internal employee forces HR to fill three vacancies instead of one.",
+  "End by teasing a bizarre, concrete historical anomaly related to your final point to turn a standard outro plug into an irresistible curiosity gap."
+ ],
+ "weaknesses": [
+  "Promises 'three reasons' at 02:49 but introduces a 'fourth reason' at 10:15 without acknowledging the miscount.",
+  "The transition out of the sponsor read at 06:34 drops abruptly into the second reason with a jarring, vulgar phrase ('cover their ass') and no narrative bridge."
+ ],
+ "key_lines": [
+  "why the are entry-level jobs not entry level anymore",
+  "it's bad business and good company managers know it",
+  "no response is the new rejection letter"
+ ]
+}

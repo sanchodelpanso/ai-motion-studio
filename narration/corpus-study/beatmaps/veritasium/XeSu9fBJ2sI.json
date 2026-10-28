@@ -1,0 +1,202 @@
+{
+ "id": "XeSu9fBJ2sI",
+ "channel": "veritasium",
+ "title": "The Most Controversial Problem in Philosophy",
+ "premise": "A seemingly simple probability puzzle about a sleeping subject has no agreed-upon answer, and the reasoning errors it exposes also underpin big claims like the simulation hypothesis.",
+ "central_question": "When Sleeping Beauty wakes up and is asked the odds the coin was heads, should she say one half or one third?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The narrator tells viewers to withhold their like/dislike click, frames the video as a live vote on an unsolved philosophy problem, then lays out the Sleeping Beauty setup.",
+  "seconds_to_central_question": 65,
+  "why_it_works": "Turning the like/dislike buttons into a public vote converts passive watching into a personal stake — the viewer has to commit to an answer before being told it's contested, so they keep watching to see if they were 'right'"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Narrator blocks the normal engagement action and reframes it as a vote, then states the problem is unresolved after 20 years of debate.",
+   "technique": "withholds a trivial on-screen action to manufacture anticipation and signal unusual stakes"
+  },
+  {
+   "start": "00:08",
+   "role": "setup",
+   "summary": "Lays out the Sleeping Beauty experiment procedure step by step (coin flip, wake schedule, memory wipe, the one question asked).",
+   "technique": "sequential, almost legalistic rule-giving so the viewer can simulate the scenario mentally"
+  },
+  {
+   "start": "01:05",
+   "role": "question",
+   "summary": "Directly invites the viewer to pause and answer before any position is presented.",
+   "technique": "forces a prediction to create ownership of an answer, which primes the later reveal that it's contested"
+  },
+  {
+   "start": "01:08",
+   "role": "intuition",
+   "summary": "Narrator shares his own gut answer (one-third) and reasons through the three possible wake-ups.",
+   "technique": "uses his own reaction as a stand-in for the viewer's, building trust by admitting his first instinct"
+  },
+  {
+   "start": "01:35",
+   "role": "complication",
+   "summary": "Immediately shows that rephrasing the same-seeming question ('probability a fair coin gives heads' vs 'probability the coin came up heads') yields different answers.",
+   "technique": "exposes a linguistic ambiguity to destabilize the viewer's just-formed answer"
+  },
+  {
+   "start": "02:13",
+   "role": "mechanism",
+   "summary": "Presents the Halfer argument: nothing informative happens between the flip and the waking, so it should stay 1/2.",
+   "technique": "steelmans the opposing camp with a clean thought experiment (asking before vs after sleep)"
+  },
+  {
+   "start": "02:46",
+   "role": "mechanism",
+   "summary": "Presents the Thirder argument: waking up itself is new information about which of three possible wake-states she's in, giving 1/3.",
+   "technique": "reframes probability space from outcomes to observer-moments"
+  },
+  {
+   "start": "03:14",
+   "role": "analogy",
+   "summary": "Halfers counter using the Monty Hall problem to show that more possible outcomes don't mean equal likelihood.",
+   "technique": "borrows a famous counterintuitive puzzle as a rebuttal tool mid-argument"
+  },
+  {
+   "start": "03:52",
+   "role": "demonstration",
+   "summary": "Narrator suggests repeating the coin flip many times and shows the empirical wake-up frequencies land at 1/3-1/3-1/3, undercutting the Halfer's 50-25-25 split.",
+   "technique": "replaces abstract argument with a simulate-it-yourself appeal to settle a sub-point"
+  },
+  {
+   "start": "04:30",
+   "role": "recap",
+   "summary": "Delivers the actual like/dislike vote payoff line and notes both camps feel equally obviously right.",
+   "technique": "closes the opening hook loop exactly at the midpoint, then immediately reopens tension by escalating the problem"
+  },
+  {
+   "start": "05:08",
+   "role": "complication",
+   "summary": "Introduces an extreme variant: a million tails-wakeups vs one heads-wakeup, making the thirder-style reasoning feel almost forced.",
+   "technique": "amplifies the stakes of a position via an extreme-case thought experiment (the marble-bag analogy)"
+  },
+  {
+   "start": "05:41",
+   "role": "generalization",
+   "summary": "Connects the same reasoning to the simulation argument — if simulations can be copied endlessly, thirder logic implies you're probably in one.",
+   "technique": "escalates from a toy puzzle to a real philosophical claim people actually argue about, raising the perceived importance of the problem"
+  },
+  {
+   "start": "06:11",
+   "role": "reveal",
+   "summary": "Narrator states he personally doesn't buy the simulation conclusion, seeding doubt about the thirder position he'd earlier favored.",
+   "technique": "narrator reverses his own stated allegiance to model intellectual honesty and re-open the question"
+  },
+  {
+   "start": "06:19",
+   "role": "demonstration",
+   "summary": "New thought experiment: a Brazil vs Canada match with lopsided wake-up counts (1 vs 30), where naive thirder logic would make you bet on the underdog winning.",
+   "technique": "swaps abstract coin logic for a sports-betting scenario that triggers a stronger intuitive 'that can't be right' reaction"
+  },
+  {
+   "start": "07:24",
+   "role": "resolution",
+   "summary": "Shows the apparent contradiction resolves once you separate 'what maximizes correct guesses about individual wake-ups' from 'what's actually true about the coin/game outcome' — explaining why Halfers and Thirders are really answering different questions.",
+   "technique": "reframes the entire dispute as a confusion between two valid but distinct questions, rather than declaring a winner"
+  },
+  {
+   "start": "08:27",
+   "role": "payoff",
+   "summary": "Extends the logic to a cosmic-scale version: a pre-universe coin flip determining a single universe vs a multiverse, asking whether you should assume you're in the multiverse.",
+   "technique": "ends the explanatory arc on an unresolved, higher-stakes mirror of the opening puzzle rather than a stated answer"
+  },
+  {
+   "start": "09:04",
+   "role": "sponsor",
+   "summary": "Transitions to the Brilliant sponsorship pitch tied to learning probability through simulation.",
+   "technique": "sponsor read"
+  }
+ ],
+ "curiosity_gaps": [
+  "Which answer is 'correct', 1/2 or 1/3 — deliberately never resolved, paid off only by reframing it as two different valid questions around 07:24",
+  "Why does the narrator abandon his initial thirder stance — seeded at 01:08, resolved at 06:11 when he says he doesn't buy the simulation conclusion",
+  "Whether the Brazil/Canada wake-up trick reveals a flaw in thirder logic — opened at 06:19, resolved at 07:24",
+  "Whether you're in a universe or multiverse — opened and deliberately left open at the very end as the final beat"
+ ],
+ "analogies": [
+  {
+   "concept": "thirder reasoning / probability weighted by frequency of observation",
+   "analogy": "reaching into a bag with one white marble and a million black marbles",
+   "how_it_is_used": "introduced after the million-wakeups variant to make the thirder position feel intuitively compelling, briefly"
+  },
+  {
+   "concept": "unequal-probability outcomes despite equal-seeming choices",
+   "analogy": "the Monty Hall problem's two doors",
+   "how_it_is_used": "imported mid-debate as the Halfer's rebuttal tool against the thirder's 'three equal outcomes' framing"
+  },
+  {
+   "concept": "betting on individual wake-ups vs betting on the true outcome",
+   "analogy": "a lopsided Brazil vs Canada soccer match with uneven wake-up counts",
+   "how_it_is_used": "built up then deliberately broken — it's extended until it exposes that thirder logic gives wrong intuitions about the real winner, forcing a reframing"
+  },
+  {
+   "concept": "the thirder argument applied to cosmic existence",
+   "analogy": "a coin flip before the universe deciding single universe vs multiverse",
+   "how_it_is_used": "introduced at the very end as an unresolved mirror of the opening puzzle, not resolved"
+  }
+ ],
+ "misconceptions": [
+  "That the Halfer and Thirder positions are a disagreement about the same question — the video reveals they're actually answering two different questions (truth about the coin vs. correctness per wake-up)",
+  "That more possible outcomes automatically means equal probability for each — confronted directly via the Monty Hall counter-analogy",
+  "That increasing copies/wakeups should always shift belief toward the more frequent outcome — confronted by the Brazil/Canada example where this reasoning gives an intuitively wrong answer"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "engagement button as stake",
+   "how": "turns the like/dislike buttons into a literal vote mechanism tied to the problem's answer, closing the loop later in the video"
+  },
+  {
+   "move": "self-reversal",
+   "how": "narrator states his own gut answer early, then later admits he no longer believes it, modeling how the arguments actually change a reasonable person's mind"
+  },
+  {
+   "move": "escalating stakes ladder",
+   "how": "moves from an abstract coin flip, to a million-wakeup variant, to the real-world simulation hypothesis, to a sports bet, to the multiverse — each step raises what's 'really' at risk if you pick a side"
+  },
+  {
+   "move": "dueling steelmans",
+   "how": "presents the Halfer and Thirder arguments back to back with equal conviction, including each side's best counter-analogy, rather than endorsing one early"
+  },
+  {
+   "move": "deliberately unresolved ending",
+   "how": "final thought experiment (multiverse) is posed as an open question with no stated answer, inviting continued thought after the video ends"
+  }
+ ],
+ "voice": {
+  "person": "mostly 'I' for his own reasoning and reactions, 'you' when posing the puzzle or asking the viewer to imagine being Sleeping Beauty",
+  "tone": "curious, conversational, mildly self-deprecating about his own flip-flopping",
+  "sentence_style": "short declaratives mixed with direct questions to camera; frequent rhetorical questions used as transitions",
+  "humor": "light, mostly through self-aware asides like admitting his intuition was wrong",
+  "signature_habits": [
+   "restates the same question in slightly different phrasing to expose ambiguity",
+   "uses 'I mean' to pivot into a clarifying example",
+   "narrates his own belief changes in real time as a trust-building device"
+  ]
+ },
+ "visual_dependence": "medium — the written procedure and numbers carry most of the meaning through narration alone, but probability splits (50-25-25 vs 1/3-1/3-1/3) and the repeated-trial demonstration likely lean on on-screen diagrams or animated trial counts that aren't described in the transcript",
+ "numbers_and_evidence": "Uses simple round numbers (1/2, 1/3, a million wakeups, 80:20 odds, 30 wakeups) chosen for intuitive clarity rather than real data; treats repeated simulation of a coin flip as a stand-in for empirical proof rather than citing any study or expert",
+ "ending": {
+  "type": "open_question",
+  "description": "Leaves the viewer with the multiverse version of the puzzle unresolved, explicitly asking whether they'd believe they're in the multiverse, before cutting to the sponsor message."
+ },
+ "transferable_lessons": [
+  "Open by making the audience publicly commit to an answer before revealing the problem is contested, so the eventual reveal feels personal.",
+  "When a dispute looks like disagreement over the same question, show it's actually two different questions being conflated, and resolve it there instead of picking a side.",
+  "Escalate a toy thought experiment into a real-world claim people actually hold (simulation hypothesis) to justify why the puzzle matters.",
+  "Build then deliberately break your own analogy (the soccer bet) to demonstrate the limits of a line of reasoning the viewer just accepted.",
+  "Model belief change explicitly by having the narrator state and then revise his own stance, rather than just presenting both sides neutrally.",
+  "End on a structurally identical but higher-stakes unresolved version of the opening puzzle instead of a tidy answer."
+ ],
+ "weaknesses": [
+  "The pivot from the coin-flip puzzle to the simulation hypothesis and multiverse is fast and could leave viewers unclear on exactly how the probability reasoning transfers between such different scales",
+  "The 'two different questions' resolution to the Halfer/Thirder dispute arrives somewhat abruptly after a long chain of competing analogies, which may undercut the earlier vote mechanic's payoff"
+ ],
+ "key_lines": []
+}

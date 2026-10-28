@@ -1,0 +1,201 @@
+{
+ "id": "v4r71kEdYME",
+ "channel": "veritasium",
+ "title": "Why People Prefer More Pain",
+ "premise": "How we remember an experience depends mainly on its peak intensity and how it ends, not its duration, which is why people can rationally prefer a longer, objectively worse ordeal.",
+ "central_question": "Why would someone choose to repeat a painful experience that was actually longer and worse than the alternative?",
+ "hook": {
+  "type": "mystery",
+  "description": "The host runs a live cold-water hand experiment on real participants, telling them (and seemingly the viewer) a cover story about dominant vs. non-dominant hands, then explicitly states that isn't the real purpose of the study.",
+  "seconds_to_central_question": 297,
+  "why_it_works": "Watching strangers visibly suffer creates visceral curiosity, and the explicit admission of a hidden true purpose turns the viewer into an investigator trying to catch the twist before it's revealed."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Participants submerge a hand in cold water and rate discomfort live while the host withholds the real reason for the test.",
+   "technique": "cold open with a declared but unexplained deception"
+  },
+  {
+   "start": "00:30",
+   "role": "setup",
+   "summary": "Reveals this is a replication of a 1993 Kahneman and Fredrickson study and that participants were told a false cover story.",
+   "technique": "credits the source study to borrow scientific authority before the twist lands"
+  },
+  {
+   "start": "02:02",
+   "role": "complication",
+   "summary": "Explains the two trials were secretly different: the longer one added 30 extra seconds with slightly warmer water at the end.",
+   "technique": "retroactively recontextualizes footage already shown, forcing viewer to re-evaluate what they just watched"
+  },
+  {
+   "start": "03:12",
+   "role": "question",
+   "summary": "Asks participants which trial they'd rather repeat; most pick the longer, overall worse one, matching the original study's ~70% result.",
+   "technique": "poses the counterintuitive choice as a cliffhanger before explaining why it happens"
+  },
+  {
+   "start": "04:57",
+   "role": "question",
+   "summary": "Explicitly asks 'why' and pivots to a second study where students rate long and short pleasant/unpleasant videos.",
+   "technique": "stacks a second, simpler experiment onto the first to isolate the mechanism"
+  },
+  {
+   "start": "05:29",
+   "role": "mechanism",
+   "summary": "Introduces the 'experiencing self' versus 'remembering self' distinction and names duration neglect.",
+   "technique": "gives the abstract finding formal vocabulary right after the viewer has already felt it intuitively"
+  },
+  {
+   "start": "06:36",
+   "role": "analogy",
+   "summary": "Uses the Kundera line about memory making photographs, not films, to explain why only peak moments get remembered.",
+   "technique": "borrows a literary quote as a compressed, memorable restatement of the mechanism"
+  },
+  {
+   "start": "07:10",
+   "role": "demonstration",
+   "summary": "Runs the boy/girl birth-order puzzle to show how 'representativeness' distorts probability judgments.",
+   "technique": "inserts a separate, self-contained puzzle the viewer can solve wrong in real time"
+  },
+  {
+   "start": "07:44",
+   "role": "demonstration",
+   "summary": "Presents the Linda bank-teller problem to show people rate a logically impossible conjunction as more probable.",
+   "technique": "uses a named, famous thought experiment to generalize the bias beyond memory"
+  },
+  {
+   "start": "09:19",
+   "role": "aside",
+   "summary": "Jokes that eggplants are technically berries but nobody treats them that way, extending the heuristic to food categories.",
+   "technique": "comic, everyday example that lets the viewer self-recognize the bias without feeling lectured"
+  },
+  {
+   "start": "09:51",
+   "role": "mechanism",
+   "summary": "Introduces recency bias and uses the ending of 'Game of Thrones' tainting the whole show as an example.",
+   "technique": "pop-culture reference anchors an abstract cognitive term to shared personal experience"
+  },
+  {
+   "start": "10:53",
+   "role": "demonstration",
+   "summary": "Describes the 'Jen' study where adding mediocre extra years to a happy fictional life makes people judge the life as worse.",
+   "technique": "extreme, emotionally loaded hypothetical to make the ending-bias effect feel undeniable"
+  },
+  {
+   "start": "12:14",
+   "role": "reveal",
+   "summary": "Returns explicitly to the cold-water experiment and names the peak-end rule as the explanation for the earlier paradox.",
+   "technique": "closes the loop by re-applying new vocabulary to the opening footage"
+  },
+  {
+   "start": "12:59",
+   "role": "generalization",
+   "summary": "Cites a 2003 colonoscopy trial where a deliberately uncomfortable but gentler ending made patients rate the whole procedure better and return more often.",
+   "technique": "upgrades the party-trick finding into a real medical-stakes application with hard numbers"
+  },
+  {
+   "start": "14:09",
+   "role": "generalization",
+   "summary": "Points to the Ikea exit hot dog and a doctor's lollipop as everyday peak-end design tricks.",
+   "technique": "rapid-fire relatable examples to prove the rule is already all around the viewer"
+  },
+  {
+   "start": "14:42",
+   "role": "payoff",
+   "summary": "Gives direct personal advice: end workouts easy, prioritize peak moments and good endings on vacations, be extra kind when leaving a job.",
+   "technique": "converts the abstract finding into an imperative checklist the viewer can act on immediately"
+  },
+  {
+   "start": "15:15",
+   "role": "outro",
+   "summary": "States the rule plainly, then deliberately ends the video on a cute dog clip, calling back to the earlier 'pleasant video' example.",
+   "technique": "self-referential callback that uses the video's own structure as proof of its thesis"
+  }
+ ],
+ "curiosity_gaps": [
+  "What is the real purpose behind the cold-water experiment, hinted at 00:45 and fully explained by 12:14",
+  "Why would people choose to repeat the objectively longer, worse trial, raised at 03:12 and resolved via the peak-end rule by 12:14",
+  "Does this quirk of memory actually matter outside a lab, raised implicitly after the reveal and answered with the colonoscopy and Ikea examples at 12:59-14:09"
+ ],
+ "analogies": [
+  {
+   "concept": "selective memory of experiences",
+   "analogy": "memory as photographs rather than a continuous film",
+   "how_it_is_used": "introduced right after the formal 'remembering self' concept to compress it into one memorable image, not extended further"
+  },
+  {
+   "concept": "representativeness heuristic overriding known facts",
+   "analogy": "calling an eggplant a vegetable despite knowing it's botanically a berry",
+   "how_it_is_used": "introduced after the Linda problem to generalize the bias, played for humor and deliberately left unresolved to show the bias persists even when you know better"
+  },
+  {
+   "concept": "peak-end rule applied to consumer experience design",
+   "analogy": "a cheap hot dog at the Ikea exit or a lollipop after a doctor's visit",
+   "how_it_is_used": "brought in after the medical trial example as lighter, everyday proof the same rule operates in commercial design"
+  }
+ ],
+ "misconceptions": [
+  "Assuming a longer painful experience must be remembered as worse than a shorter one — confronted directly by the trial-preference result at 03:12-04:24",
+  "Assuming two birth orders of children feel equally random when one 'looks' more patterned — confronted with the boy/girl puzzle at 07:10",
+  "Assuming a detailed personal description makes a conjunction (bank teller AND feminist) more likely than the broader category alone — confronted with the Linda problem at 07:44",
+  "Assuming adding more good years to a life must make that life seem better overall — confronted with the Jen study showing added mediocre years reduce perceived life quality at 10:53"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "cover-story misdirection",
+   "how": "tells participants and viewer a false premise (dominant vs. non-dominant hand) so the real finding lands as a twist later"
+  },
+  {
+   "move": "replication-then-citation credibility stack",
+   "how": "shows his own small informal result first, then cites the original academic percentage to validate it"
+  },
+  {
+   "move": "quote drop",
+   "how": "inserts short lines from Kundera and Stephen Jay Gould to give abstract psychology an authoritative, quotable phrasing"
+  },
+  {
+   "move": "everyday translation",
+   "how": "immediately follows each named bias with a mundane relatable example (eggplants, a TV finale, a theme park snack)"
+  },
+  {
+   "move": "structural self-demonstration",
+   "how": "deliberately ends the video with a pleasant callback clip to enact the peak-end rule it just explained"
+  }
+ ],
+ "voice": {
+  "person": "mostly 'I' for his own replication and reactions, 'we' for describing universal human cognition, 'you' when giving direct life advice near the end",
+  "tone": "curious, analytical, dryly amused",
+  "sentence_style": "short declarative sentences interspersed with rhetorical questions that he then answers himself",
+  "humor": "light, self-deprecating and absurdist, especially in the eggplant/berry tangent",
+  "signature_habits": [
+   "poses a brief question then immediately answers it",
+   "uses 'I mean,' as a verbal bridge before clarifying a point",
+   "loops back explicitly to earlier footage once new vocabulary is introduced"
+  ]
+ },
+ "visual_dependence": "high — the opening section relies entirely on watching participants' real-time reactions and an on-screen discomfort scale, and later segments point at video clips (Game of Thrones, Ikea, the puppy footage) without describing their content in words",
+ "numbers_and_evidence": "pairs his own small informal replication (7 of 12 preferring the longer trial) against the original study's larger published percentage, then cites specific peer-reviewed studies by year (1993, 2001, 2003, 2008) and a concrete sample size and effect size (682 patients, 10% less unpleasant) to ground abstract psychological claims in named research.",
+ "ending": {
+  "type": "callback",
+  "description": "States the peak-and-end rule as the takeaway, then deliberately closes on a cute dog clip, mirroring the 'pleasant video' example used earlier to explain duration neglect, before handing off to the sponsor."
+ },
+ "transferable_lessons": [
+  "Open with a live demonstration whose true purpose you openly admit is hidden, so viewers watch to catch the eventual reveal.",
+  "Let the audience feel a puzzling human result before naming the theory that explains it.",
+  "Stack several small, named studies onto one idea instead of relying on a single data point.",
+  "Follow every technical term with an absurd, personal, everyday example so it isn't just jargon.",
+  "Deliberately apply your own explained mechanism to the video's structure, especially its ending.",
+  "Close with a short list of direct, actionable rules so viewers leave with something to do, not just know."
+ ],
+ "weaknesses": [
+  "The detour into the representativeness heuristic, birth-order puzzle, and Linda problem is a real but tangential Kahneman topic that delays the return to the main peak-end thread.",
+  "A dense run of quick examples late in the video (TV finales, the Jen study, Ikea hot dogs) arrives in rapid succession, which can make the connection back to the opening cold-water demo feel distant by the time it's restated."
+ ],
+ "key_lines": [
+  "that is not the true purpose of the experiment",
+  "people prefer more pain to less",
+  "memory doesn't make films, it makes photographs"
+ ]
+}

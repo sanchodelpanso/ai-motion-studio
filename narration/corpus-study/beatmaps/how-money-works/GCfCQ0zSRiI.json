@@ -1,0 +1,157 @@
+{
+ "id": "GCfCQ0zSRiI",
+ "channel": "how-money-works",
+ "title": "The Rise of CEOs... That Don't Show Up To Work.",
+ "premise": "Corporate boards and shareholders increasingly tolerate—and even reward—absentee or part-time CEOs because the modern chief executive functions primarily as a public-facing brand mascot and investor confidence signal rather than a day-to-day operational manager, while employee outrage over the double standard conveniently accelerates voluntary turnover.",
+ "central_question": "Why are boards paying CEOs hundreds of millions of dollars to work remotely or juggle multiple jobs when ordinary employees get fired for not showing up to the office?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator cites the massive surge in CEO-to-worker pay ratios, grants the conventional defense that executives are on call around the clock, and then immediately shatters that defense by pointing to a growing wave of part-time and remote CEOs—backed up by news clips of Starbucks's private-jet-commuting hire and Elon Musk's video game habit.",
+  "seconds_to_central_question": 32,
+  "why_it_works": "It triggers moral outrage and status resentment by contrasting extreme compensation with absent labor, then deepens the puzzle by showing that supposedly rational, profit-maximizing boards are willingly signing off on it."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes the massive gap between CEO and average worker pay, states the traditional justification of 24/7 dedication, and subverts it with the rise of part-time executives.",
+   "technique": "Concedes the conventional defense of a controversial group only to pull the rug out with a contradictory trend."
+  },
+  {
+   "start": "00:36",
+   "role": "demonstration",
+   "summary": "Cites news clips and concrete cases—Elon Musk's 17-hour-a-day video game habit while running six companies, and Starbucks's new CEO getting a $113 million package and a private jet commute from another state.",
+   "technique": "Stacks high-profile, specific examples to prove the opening claim is a systemic pattern among household names rather than an isolated fluke."
+  },
+  {
+   "start": "02:35",
+   "role": "complication",
+   "summary": "Highlights the hypocrisy that Starbucks, Twitter, and Victoria's Secret all allowed remote or part-time CEOs while simultaneously enforcing strict return-to-office mandates on rank-and-file staff.",
+   "technique": "Sharpens emotional stakes by juxtaposing executive perks directly against the restrictions placed on the viewer's peer group."
+  },
+  {
+   "start": "03:07",
+   "role": "question",
+   "summary": "Notes that thousands of qualified executives would happily work full-time in the office, asking why boards let top hires work remotely or split their focus across multiple companies.",
+   "technique": "Closes off the easy explanation ('maybe there's a talent shortage') to make the central question feel genuinely baffling before promising a three-part answer."
+  },
+  {
+   "start": "03:29",
+   "role": "mechanism",
+   "summary": "Introduces the first reason: CEOs are now primarily brand cheerleaders and signals to Wall Street, illustrated by Starbucks's market cap jumping $20 billion simply on the announcement of Brian Niccol's hiring.",
+   "technique": "Reframes an apparent waste of corporate money ($113M bonus) as a massive mathematical return on investment ($20B market cap gain) to show how shareholders actually think."
+  },
+  {
+   "start": "04:42",
+   "role": "history",
+   "summary": "Contrasts the anonymity of traditional industrial CEOs twenty years ago with modern consumer-tech CEOs who function as social media influencers and marketing mascots while delegating actual operations.",
+   "technique": "Uses a quick self-test quiz comparing two lists of companies so the viewer experiences firsthand how modern tech CEOs live rent-free in the public consciousness."
+  },
+  {
+   "start": "06:23",
+   "role": "sponsor",
+   "summary": "Pitches Brilliant.org as an interactive STEM learning platform, citing a personal experience with its creative coding course.",
+   "technique": "Bridges into the ad via the channel's signature catchphrase ('time to learn how money works') before pivoting to active learning."
+  },
+  {
+   "start": "07:28",
+   "role": "complication",
+   "summary": "Transitions from Mark Zuckerberg's PR makeover to UK survey data showing 93% of CEOs work hybrid or remotely while 64% of low-wage workers must be on-site, fueling severe employee resentment.",
+   "technique": "Uses a humorous pop-culture observation to re-engage the audience after the sponsor break before pivoting to hard survey data."
+  },
+  {
+   "start": "08:52",
+   "role": "reveal",
+   "summary": "Reveals the second reason: executives know the double standard angers workers, and they use that frustration alongside selective return-to-office mandates to trigger voluntary resignations without announcing stock-damaging layoffs.",
+   "technique": "Flips an apparent management failure (ruining staff morale) into an intentional, cynical corporate strategy ('a feature and not a bug')."
+  },
+  {
+   "start": "09:50",
+   "role": "mechanism",
+   "summary": "Explains the third reason: boards are stacked with allies, and rapid venture-backed scaling leaves young tech giants led by original founders who lack day-to-day management skills but cannot easily be removed.",
+   "technique": "Backs up structural economic data (S&P company age) with first-hand professional authority from the narrator's own M&A deal experience."
+  },
+  {
+   "start": "11:48",
+   "role": "outro",
+   "summary": "Teases a fourth 'bonus reason'—that the traditional CEO role is going extinct—and withholds the explanation to drive sign-ups for the narrator's free email newsletter and clicks to a related video.",
+   "technique": "Opens a fresh curiosity gap at the very end to convert video engagement into off-platform newsletter subscribers."
+  }
+ ],
+ "curiosity_gaps": [
+  "How could Elon Musk possibly run six major companies while allegedly playing 17 hours of Diablo 4 a day? (Raised at 01:05, resolved around 04:50–06:05 by explaining that celebrity founders act as figureheads while background executives and engineers do the daily operational work.)",
+  "Why would a board with tens of thousands of eager applicants let a new CEO work from another state or split time across companies? (Planted at 00:32 and sharpened at 03:14 with 'three disappointing reasons'; paid off incrementally at 03:29, 08:52, and 09:50.)",
+  "Don't CEOs realize that flaunting remote lifestyles while forcing staff into cubicles destroys company morale? (Planted at 07:55, paid off at 08:52 with the twist that they do know and use the resulting outrage to drive quiet attrition.)",
+  "Why is the role of the CEO slowly becoming extinct altogether? (Planted at 11:48 and deliberately left unresolved to push viewers to the newsletter.)"
+ ],
+ "analogies": [
+  {
+   "concept": "The modern public-company CEO's core economic function",
+   "analogy": "A celebrity endorser, social media influencer, or cheerleader",
+   "how_it_is_used": "Introduced directly as the thesis of the first main point and extended through the mid-section to contrast day-to-day management with brand representation."
+  },
+  {
+   "concept": "Mark Zuckerberg's public rebranding effort",
+   "analogy": "A technically proficient lizard person trying to pass as a human being",
+   "how_it_is_used": "Used as a brief, humorous metaphor after the sponsor break to illustrate how even deeply technical executives are forced to play the public-relations game."
+  }
+ ],
+ "misconceptions": [
+  "Being a major corporate CEO requires 24/7 operational grinding and constant fire-fighting — confronted in the opening by contrasting the traditional workaholic myth against high-profile executives who game all day, run multiple companies at once, or refuse to relocate to company headquarters.",
+  "Paying a new CEO $113 million and a private jet commute is financially reckless — confronted at 03:34 by showing the board's perspective: the mere PR signal of hiring an anti-union brand fixer boosted Starbucks's market valuation by $20 billion overnight.",
+  "Widespread employee anger over hypocritical return-to-office mandates is an unintended PR blunder by out-of-touch executives — confronted at 08:52 by explaining that companies want overpaid or average workers to quit voluntarily so the firm can avoid formal layoff announcements and severance."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical Inversion ('Feature, Not a Bug')",
+   "how": "Takes behavior that looks like incompetence or tone-deafness—flaunting remote perks while mandating office attendance—and reveals how it serves a cold financial objective (forcing stealth layoffs via voluntary attrition)."
+  },
+  {
+   "move": "The Audience Self-Test",
+   "how": "Asks the viewer directly if they can name the CEOs of massive non-consumer giants (Johnson & Johnson, Eli Lilly, ExxonMobil) versus consumer/tech giants (Apple, Meta, Nvidia, Tesla) so the audience proves the narrator's point about celebrity branding to themselves."
+  },
+  {
+   "move": "PR-Speak Translation",
+   "how": "Points out how 20 news outlets ran identical stories claiming Starbucks's new CEO is 'willing to engage with workers' and immediately punctures the corporate spin with a dismissive aside ('whatever that means')."
+  },
+  {
+   "move": "Practitioner Authority Drop",
+   "how": "Briefly steps out of the detached commentator role at 11:08 ('in my own experience working on mergers and acquisitions deals') to validate an insider claim about why boards can't easily fire startup founders."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person institutional analysis mixed with direct second-person address ('you') to align with the working viewer, plus a single first-person ('I') credential drop regarding past M&A work.",
+  "tone": "Dry, cynical, world-weary, and matter-of-factly sardonic.",
+  "sentence_style": "Medium-to-long analytical sentences that build corporate context, punctured by blunt, deadpan short clauses or rhetorical questions tainted with mild profanity.",
+  "humor": "Frequent dry, deadpan sarcasm aimed at corporate hypocrisy, executive PR spin, and workplace drudgery (e.g., 'lesser office staff', 'filling out TPS reports', 'lizard person').",
+  "signature_habits": [
+   "Working the channel name ('how money works') into the script as both a mid-roll transition and the closing sign-off.",
+   "Punctuating a buildup of absurd corporate behavior with an exasperated 'so then why/what the [bleep] is...'",
+   "Conceding the mainstream or sympathetic view of a business practice before dismantling it with 'that's the story anyway' or 'the reality is'.",
+   "Using deadpan understatement ('caused a bit of a morale problem', 'each more disappointing than the last') to describe infuriating corporate double standards."
+  ]
+ },
+ "visual_dependence": "Low. Aside from two brief early news/interview clips (00:36–01:02) that serve as audio-visual proof, the video relies entirely on the narrator's verbal argument; there are no deictic visual handoffs ('look at this chart') required to follow the logic.",
+ "numbers_and_evidence": "Quantities and sources are woven directly into the narrative spine as punchy contrasts rather than dry academic citations: e.g., 400x pay ratio and 1,460% growth since 1978, 17 hours a day of Diablo 4, $113M sign-on bonus vs. $20B market cap jump, a UK IWG survey (93% of CEOs hybrid/remote vs. 64% of <$38k workers full-time in-office, with an honest caveat that US data wasn't available), S&P data on company age, and personal M&A experience.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Rather than summarizing the three reasons, the narrator abruptly introduces a fourth 'controversial bonus reason' (that the CEO role is going extinct) and withholds the explanation to pitch his free email newsletter and a related channel video."
+ },
+ "transferable_lessons": [
+  "Steelman the conventional wisdom in your opening thirty seconds before introducing the trend that breaks it, so the central question feels earned rather thanstraw-manned.",
+  "When explaining seemingly irrational or hypocritical institutional behavior, reframe the math from the decision-maker's financial perspective (e.g., comparing a $100M pay package to a $20B stock bump).",
+  "Use a two-part audience quiz ('Can you name X? Probably not. Can you name Y? Probably yes.') to let viewers discover a cultural shift in their own heads instead of just asserting it.",
+  "Turn apparent corporate blunders into 'feature, not a bug' reveals by asking who financially benefits when employees or consumers react with frustration.",
+  "When citing a study from a different region or imperfect dataset, explicitly state the limitation in one clause and pivot immediately to why the underlying dynamic still holds.",
+  "Withhold one provocative 'bonus' angle at the end of a listicle structure to create an open curiosity gap that drives viewers to a newsletter or companion video."
+ ],
+ "weaknesses": [
+  "The promise of 'three reasons' at 03:24 is loosely signposted later on: the second and third reasons (forced attrition via resentment, friendly boards, and unfireable startup founders) bleed together between 08:52 and 10:15 without crisp structural transitions.",
+  "The ending cuts off the analytical momentum by teasing a fourth thesis ('the role of a CEO is slowly becoming extinct') SOLELY as bait for the newsletter, leaving the video itself without a thematic conclusion."
+ ],
+ "key_lines": [
+  "the pay is good but the work is hard",
+  "there are actually three reasons and they are each more disappointing",
+  "staff being frustrated at the clear double standards is a feature"
+ ]
+}

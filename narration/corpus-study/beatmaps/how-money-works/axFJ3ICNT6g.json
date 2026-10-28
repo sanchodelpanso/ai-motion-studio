@@ -1,0 +1,160 @@
+{
+ "id": "axFJ3ICNT6g",
+ "channel": "how-money-works",
+ "title": "Do Companies That Go \"Woke\" Actually Go Broke?",
+ "premise": "Corporate ideological pandering is driven by segmented digital marketing, executive self-preservation, and proven long-term brand loyalty, making shorting 'woke' companies a losing investment strategy.",
+ "central_question": "Why do profit-driven corporations keep taking polarizing political stances when it triggers massive boycotts, and can you make money betting against them?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator boldly declares that the popular political slogan about socially progressive companies failing is actually true and represents a massive, overlooked trading strategy, immediately followed by a montage of news clips showing famous marketing disasters.",
+  "seconds_to_central_question": 159,
+  "why_it_works": "It validates a popular, politically charged bias while dangling the allure of easy financial profit, pulling in both ideologues and investors before flipping the premise on its head."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Claims that socially progressive companies really do fail and frames this trend as an ignored billion-dollar trading opportunity, backed by clips of the Bud Light and Pepsi ad controversies.",
+   "technique": "Baits the viewer by agreeing with a sensational popular truism and monetizing it, then cuts to rapid-fire archival news clips for immediate cultural grounding."
+  },
+  {
+   "start": "00:34",
+   "role": "setup",
+   "summary": "Defines corporate ideological alignment and uses the Anheuser-Busch partnership with Dylan Mulvaney to show how brands alienate both conservative customers and progressive allies when they try to walk back a stance.",
+   "technique": "Uses a concrete, high-profile case study interleaved with executive earnings-call audio and pundit commentary to prove the financial damage is real ($60 million lost)."
+  },
+  {
+   "start": "02:39",
+   "role": "question",
+   "summary": "Asks why profit-maximizing corporations don't simply stay silent on politics, then announces a dual framework: three reasons companies make this mistake and three reasons betting against them fails.",
+   "technique": "Crystallizes the viewer's frustration with blunt profanity, then maps out a paired six-part structural promise (3 corporate motives matched with 3 investment counterarguments)."
+  },
+  {
+   "start": "02:56",
+   "role": "mechanism",
+   "summary": "Explains the first corporate reason: modern digital advertising and influencer sponsorships offer cheap, high-trust audience segmentation, which normally keeps contradictory brand messages separated—as seen with Apple's iPhone ads.",
+   "technique": "Demystifies a cultural outrage by reframing it as standard, rational media-buying math and market segmentation."
+  },
+  {
+   "start": "04:41",
+   "role": "complication",
+   "summary": "Contrasts safe segmentation with Gillette's polarizing ad and explains that viral algorithms break segmentation walls, exposing niche influencer posts to hostile mainstream audiences.",
+   "technique": "Identifies the exact mechanical point of failure where traditional marketing theory collides with social media virality."
+  },
+  {
+   "start": "05:45",
+   "role": "payoff",
+   "summary": "Delivers the first investment counterargument: viral outrage is unpredictable, and even worst-case boycotts like Bud Light's 15% stock dip fall within normal market volatility, before pivoting to long-term product shifts.",
+   "technique": "Closes the first loop of the structural framework by zooming out from sales drops to stock chart volatility, then raises the stakes to keep the viewer watching past the mid-roll."
+  },
+  {
+   "start": "06:41",
+   "role": "sponsor",
+   "summary": "Promotes the book-summary app Blinkist, tying it to a classic marketing book on brand positioning that informed the script.",
+   "technique": "Integrates the ad read organically by citing a specific resource on the app that directly contributed to the video's thesis."
+  },
+  {
+   "start": "07:59",
+   "role": "mechanism",
+   "summary": "Introduces the second corporate reason: ideological alignment serves individual executives and founders rather than the company itself, using Disney's cultural conformity and OceanGate's anti-establishment hiring rhetoric as proof.",
+   "technique": "Applies principal-agent theory—separating company health from manager survival—and pairs an expected culture-war example (Disney) with a shocking engineering disaster (the Titan sub)."
+  },
+  {
+   "start": "10:15",
+   "role": "payoff",
+   "summary": "Delivers the second investment counterargument: timing a short position against a culturally shifting giant like Disney is nearly impossible because broader fundamentals—like streaming losses and post-rally corrections—drive the stock, while confirmation bias blinds ideological traders.",
+   "technique": "Uses a famous market maxim and historical stock performance to expose how traders confuse fundamental business cycles with cultural payback."
+  },
+  {
+   "start": "11:13",
+   "role": "reveal",
+   "summary": "Reveals the third reason and ultimate plot twist: taking divisive stances actually increases sales, brand loyalty, and profits when executed well, demonstrated by both progressive and conservative brands like Keurig, United Airlines, and Chick-fil-A.",
+   "technique": "Subverts the opening hook completely using cross-partisan data and earnings figures to prove that polarization is a profitable feature, not a bug."
+  },
+  {
+   "start": "12:55",
+   "role": "recap",
+   "summary": "Concludes that while botched pandering hurts, ideological branding is a net-positive bet for companies and often just a smokescreen for deeper operational failures.",
+   "technique": "Synthesizes all three arguments into a sober rule of thumb for investors, stripping away the emotional culture-war framing."
+  },
+  {
+   "start": "13:26",
+   "role": "outro",
+   "summary": "Pivots to companies that don't pretend to be virtuous at all, directing viewers to a related video on unethical investing and a daily newsletter.",
+   "technique": "Plants a new, inverted curiosity gap (what about openly 'evil' companies?) to funnel viewers directly into another video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "Can you actually get rich shorting 'woke' companies like hedge funds are supposedly failing to do? (Planted at 00:00, partially debunked at 05:45, fully dismantled by 11:13)",
+  "Why do profit-obsessed corporations keep making political statements when the backlash is so obvious? (Planted at 02:39, answered in three stages at 02:56, 07:59, and 11:13)",
+  "What happens when companies go beyond mere ads and change their entire workforce and product line for ideology? (Planted at 06:21 right before the sponsor read, paid off at 07:59)"
+ ],
+ "analogies": [
+  {
+   "concept": "Ideological influencer marketing",
+   "analogy": "Apple advertising iPhones to teens using camera features and blue text bubbles while pitching the exact same device to corporate professionals using data security.",
+   "how_it_is_used": "Introduced after explaining digital ad economics to show that catering to opposing groups simultaneously is routine, rational market segmentation before showing what happens when the topic is politically explosive."
+  }
+ ],
+ "misconceptions": [
+  "Corporate ideological stances are driven by naive executives who don't understand their customers (confronted by showing it is calculated market segmentation that accidentally breached containment via viral algorithms, or cynical cover for hiring cheap, inexperienced labor).",
+  "Boycotts and sales slumps automatically make a company a profitable short trade (confronted by comparing Bud Light's 23% sales drop to its modest 15% stock dip, and showing Disney's stock is actually higher than when its perceived ideological shift began).",
+  "Taking a divisive political stance always hurts the bottom line (confronted with industry studies and earnings data from Keurig, United Airlines, and Chick-fil-A showing that polarized alignment outperforms neutrality)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Bait-and-Switch Hook",
+   "how": "Opens by stating the viewer's likely bias as an absolute fact ('companies that go woke actually do go broke') and framing it as a secret money-making glitch, only to spend the second half of the video proving why trading on it will lose you money."
+  },
+  {
+   "move": "Meta-Title Correction",
+   "how": "Pauses after showing bipartisan backlash to joke that the video should actually be titled 'Do brands that pick sides in divisive issues lose market share?' before admitting that doesn't rhyme, disarming political tribalism with self-aware humor."
+  },
+  {
+   "move": "Principal-Agent Reframing",
+   "how": "Resolves paradoxical corporate behavior by separating the incentives of the corporation from the incentives of the individual managers running it ('it works, just not for the companies')."
+  },
+  {
+   "move": "Cross-Partisan Symmetry",
+   "how": "Pairs progressive corporate controversies (Bud Light, Gillette, United Airlines) with conservative or non-traditional ones (Chick-fil-A's conservative values, OceanGate's anti-establishment hiring excuse) so the financial analysis feels objective rather than partisan."
+  },
+  {
+   "move": "Pre-Sponsor Cliffhanger",
+   "how": "Dismisses the first half of the video as 'just short-term speculation' and promises that the 'real play' is analyzing companies that change their core product, then immediately triggers the channel catchphrase and mid-roll ad."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person institutional analysis, stepping into direct second-person ('you', 'your portfolio') when warning the viewer against bad trading habits, and brief first-person ('I') for meta-jokes and the sponsor read.",
+  "tone": "Cynical, pragmatic, detached, and unsentimental.",
+  "sentence_style": "Medium-to-long analytical sentences packed with business and financial clauses, punctuated by blunt, colloquial one-liners that cut through corporate PR speak.",
+  "humor": "Light and dry; relies on deadpan cynicism about corporate motives, self-aware meta-commentary about YouTube titles, and a sudden uncensored-style profanity drop for comedic contrast.",
+  "signature_habits": [
+   "Dropping the channel's title into the script as a transitional catchphrase right before the mid-roll sponsor break and at the very end.",
+   "Translating emotional cultural controversies into cold corporate mechanisms (e.g., turning 'diversity hiring' into 'buying cheap, inexperienced labor that won't whistleblow').",
+   "Structuring the essay around symmetrical numbered lists that pair a business behavior with an investor takeaway."
+  ]
+ },
+ "visual_dependence": "Medium; the argument is fully carried by the narration and audio clips, though it relies on verbatim transitions ('said this', 'puts out this') to hand off to archival news broadcasts, earnings-call recordings, and interview clips.",
+ "numbers_and_evidence": "Weaves concrete financial metrics (Bud Light's 23% May sales slump and $60M loss vs. 15% stock drop; Mulvaney's 11.5M followers; Disney's 180,000 employees and 60% drop from 2021 highs; Keurig's $18.7B acquisition and $7.3B gross profit; United's $843M Q4 profit) alongside institutional citations (Chartered Institute of Marketing, Rolling Stone, ESG surveys) to override anecdotal outrage with hard data.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly summarizes that corporate pandering is a permanent feature of modern business before pivoting to a contrarian teaser about openly 'evil' companies to drive viewers to another video and a daily newsletter."
+ },
+ "transferable_lessons": [
+  "Hook ideological viewers by validating their gut belief as a 'hidden financial opportunity,' then use hard market data to dismantle that belief step by step.",
+  "Explain baffling corporate mistakes by separating the company's incentives from the individual manager's incentives (e.g., showing how a bad corporate strategy protects an executive from being fired).",
+  "Defuse politically toxic topics by pairing examples from opposite ends of the ideological spectrum to prove the underlying financial mechanism is universal.",
+  "Place your mid-roll sponsor break right after dismissing your first big case study as 'small stakes' and teasing the 'real play' that follows.",
+  "Contrast product sales metrics with stock price volatility to show why a public relations disaster does not automatically equal a profitable short trade.",
+  "Use a sudden, blunt colloquialism or profanity to voice the audience's exact frustration right before introducing your structured analytical thesis."
+ ],
+ "weaknesses": [
+  "The promised 'three reasons' structure blurs in the second half: while the first and second points clearly separate why companies do it from why investors shouldn't trade on it, the third point merges both into a single argument about long-term profitability.",
+  "Stretches the definition of 'woke' in the second act to include OceanGate, FTX, Theranos, and WeWork hiring young employees, which conflates startup hubris and cost-cutting with progressive politics."
+ ],
+ "key_lines": [
+  "companies that go woke actually do go broke",
+  "this brand was too woke and simultaneously not woke enough",
+  "markets can stay irrational longer than you can stay solvent"
+ ]
+}

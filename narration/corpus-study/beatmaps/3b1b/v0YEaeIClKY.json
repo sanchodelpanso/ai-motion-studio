@@ -1,0 +1,130 @@
+{
+ "id": "v0YEaeIClKY",
+ "channel": "3b1b",
+ "title": "e^(iπ) in 3.14 minutes, using dynamics | DE5",
+ "premise": "Euler's identity (e^(iπ) = -1) makes intuitive geometric sense when you treat exponential functions as physical motion where a point's velocity is determined by its current position.",
+ "central_question": "Why does raising e to an imaginary power times pi make you land on negative one?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Instead of opening with the famous equation in the title, the narrator immediately reframes the basic exponential function e^t through its defining calculus property—being its own derivative—and translates that rule into a physical particle moving along a line.",
+  "seconds_to_central_question": 117,
+  "why_it_works": "Because the title already promises e^(iπ) in 3.14 minutes, jumping straight into a crisp, visualizable physical model creates immediate momentum and trusts the viewer to follow a bottom-up construction."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "setup",
+   "summary": "Defines e^t not by repeated multiplication, but as the unique function whose derivative equals itself with a starting value of 1, then maps this onto position and velocity on a number line.",
+   "technique": "Reframes a familiar algebraic object via its defining differential property and immediately grounds it in kinematics."
+  },
+  {
+   "start": "00:33",
+   "role": "intuition",
+   "summary": "Shows that linking position directly to velocity lets you feel the runaway acceleration of e^t before computing any exact values, then introduces a scaling constant in the exponent (e^(2t)).",
+   "technique": "Separates qualitative behavior from quantitative calculation so the viewer trusts the geometric picture first."
+  },
+  {
+   "start": "01:07",
+   "role": "mechanism",
+   "summary": "Demonstrates how the chain rule scales the velocity vectors by 2 for e^(2t) and flips and shrinks them by -0.5 for e^(-0.5t), producing exponential decay toward zero.",
+   "technique": "Varies a single parameter across positive and negative values to establish a visual rule: the exponent's constant transforms the position vector into the velocity vector."
+  },
+  {
+   "start": "01:57",
+   "role": "question",
+   "summary": "Substitutes the imaginary unit i as the constant in the exponent and asks how a point must move as time progresses under e^(it).",
+   "technique": "Pivots from real numbers to the target mystery by plugging an imaginary parameter into the exact physical machine the viewer just learned to trust."
+  },
+  {
+   "start": "02:06",
+   "role": "mechanism",
+   "summary": "Applies the same chain-rule logic: multiplying position by i rotates the velocity vector 90 degrees, forcing the motion off the number line into the complex plane and generating a rotational vector field.",
+   "technique": "Treats 2D complex multiplication as a natural geometric extension of the 1D vector scaling already shown."
+  },
+  {
+   "start": "02:41",
+   "role": "reveal",
+   "summary": "Traces the unique path starting at 1 that always moves perpendicular to its position vector: a unit circle traversed at a steady speed of 1 unit per second.",
+   "technique": "Lets initial conditions and the vector field geometrically force only one possible trajectory."
+  },
+  {
+   "start": "02:58",
+   "role": "payoff",
+   "summary": "Calculates the position after pi seconds, tau seconds, and arbitrary t seconds along the unit circle, landing effortlessly on e^(iπ) = -1 and the general formula for e^(it).",
+   "technique": "Delivers the famous formula as a trivial distance-equals-rate-times-time readout of the physical model."
+  },
+  {
+   "start": "03:28",
+   "role": "outro",
+   "summary": "Validates the viewer's lingering discomfort with putting an imaginary number in an exponent, blames standard exponential notation for overemphasizing repeated multiplication, and teases the next episode.",
+   "technique": "Acknowledges a deeper philosophical objection at the end and turns it into a cliffhanger rather than derailing the tight runtime."
+  }
+ ],
+ "curiosity_gaps": [
+  "How will simple 1D motion on a number line explain the complex equation e^(iπ) promised in the title? (planted at 00:00, paid off at 02:58)",
+  "How does a point move when its velocity is i times its position? (planted at 01:57, paid off at 02:55)",
+  "Why is writing e^t a 'notational disaster' and what should replace the idea of repeated multiplication? (planted at 03:35, left open as a cliffhanger for the next video)"
+ ],
+ "analogies": [
+  {
+   "concept": "Evaluating an exponential function e^(kt) and its derivative",
+   "analogy": "A traveler's position and velocity vectors along a number line (and later in a 2D plane) as time ticks forward",
+   "how_it_is_used": "Introduced in the opening seconds right after the formal derivative property and extended continuously throughout the entire video as the core explanatory engine."
+  }
+ ],
+ "misconceptions": [
+  "That you need to know how to compute exact values of e^t before you can understand how the function behaves (confronted at 00:36 and 02:21 by showing that the velocity-position rule gives the trajectory's shape directly).",
+  "That e^t is fundamentally about the base e and repeated multiplication, which makes an imaginary exponent feel nonsensical or 'immoral' (confronted at 00:00 by defining e^t via its derivative, and explicitly called out at 03:28)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Title-as-hook delegation",
+   "how": "Relies on the video's title and 3.14-minute gimmick to establish the stakes, allowing the script to start at 00:00 with foundational mechanics without any throat-clearing."
+  },
+  {
+   "move": "Parameter stepping",
+   "how": "Tests the physical rule with k = 1, k = 2, and k = -0.5 so that plugging in k = i feels like a routine substitution rather than a conceptual leap."
+  },
+  {
+   "move": "Pre-computation intuition",
+   "how": "Repeatedly emphasizes that you don't need a formula to compute the output if you can see the vector field guiding the motion."
+  },
+  {
+   "move": "Validating lingering skepticism",
+   "how": "After completing the proof, admits that imaginary exponents still feel 'immoral' and validates the viewer's doubt to motivate a deeper follow-up."
+  }
+ ],
+ "voice": {
+  "person": "Second person ('you') to place the viewer inside the moving particle ('your position', 'your velocity'), mixed with occasional inclusive 'we' and a brief first-person 'I' at the close.",
+  "tone": "Lucid, brisk, conversational, and quietly playful.",
+  "sentence_style": "Medium-to-long sentences with conditional 'If... then...' scaffolding, punctuated by short, punchy observations and one pivotal question.",
+  "humor": "light — dry, nerdy understatement ('things getting out of hand quickly', feeling 'immoral' about imaginary exponents, calling e^t a 'notational disaster', and timing the script to 3.14 minutes).",
+  "signature_habits": [
+   "Emphasizes qualitative intuition prior to calculation ('even before knowing how to compute...')",
+   "Frames math as personal physical agency ('your position', 'how would you move')",
+   "Casually narrates visual housekeeping choices ('as usual with vector fields you shrink things down to avoid clutter')",
+   "Uses strong moral or emotional adjectives for abstract math ('immoral', 'notational disaster', 'out of control')"
+  ]
+ },
+ "visual_dependence": "high — the script constantly references attaching, flipping, squishing, rotating, and shrinking vectors on a number line and complex plane, relying on synchronized animation to make 'this equation' and 'this flipped and squished copy' intelligible.",
+ "numbers_and_evidence": "Uses concrete, easy-to-visualize test numbers (0, 1, 2, -0.5) to build the rule before introducing fundamental constants (i, pi, tau); no external experts or statistics are cited because the proof is self-contained.",
+ "ending": {
+  "type": "open_question",
+  "description": "Validates the viewer's lingering unease about what an imaginary exponent actually means, indicts standard e^t notation for misleadingly emphasizing repeated multiplication, and cuts off as the 3.14-minute timer expires to tease the next episode."
+ },
+ "transferable_lessons": [
+  "Let a strong title carry the hook so your opening sentence can dive straight into building the mental model without preamble.",
+  "Redefine a familiar concept by how it changes (its dynamics) rather than how it is calculated statically.",
+  "Step a single parameter through simple, concrete cases (1, 2, -0.5) to establish a visual rule before plugging in the weird target case (i).",
+  "Put the viewer inside the mechanism by referring to variables as 'your position' and 'your velocity'.",
+  "Validate the viewer's lingering philosophical discomfort after a proof works, and use that unresolved tension to hook them into the next installment."
+ ],
+ "weaknesses": [
+  "Assumes the viewer already knows the chain rule and that multiplying by i rotates a complex number by 90 degrees; viewers without those prerequisites may lose the thread around 02:06."
+ ],
+ "key_lines": [
+  "If your position was always e to the i t,",
+  "It's when you go around a circle of radius 1",
+  "What we write as e to the t is a bit"
+ ]
+}

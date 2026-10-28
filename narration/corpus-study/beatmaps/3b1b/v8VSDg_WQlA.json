@@ -1,0 +1,130 @@
+{
+ "id": "v8VSDg_WQlA",
+ "channel": "3b1b",
+ "title": "Nonsquare matrices as transformations between dimensions | Chapter 8, Essence of linear algebra",
+ "premise": "Non-square matrices geometrically represent linear transformations that map vectors between spaces of different dimensions, where the column count matches the input dimension and the row count matches the output dimension.",
+ "central_question": "What does a non-square matrix actually look like geometrically as a transformation?",
+ "hook": {
+  "type": "question",
+  "description": "The narrator frames the episode as a brief interlude addressing viewer questions about matrices that aren't square, pointing out that prior chapters only covered 2x2 and 3x3 cases and flattering the audience that they already have the tools to figure out what uneven dimensions mean.",
+  "seconds_to_central_question": 24,
+  "why_it_works": "It exposes a clear gap in the viewer's existing mental model while boosting their confidence that the answer is already within their reach, turning the video into a quick, gratifying puzzle rather than a heavy lesson."
+ },
+ "beats": [
+  {
+   "start": "00:11",
+   "role": "hook",
+   "summary": "The host introduces the video as a short interlude responding to viewer questions about non-square matrices, noting that previous lessons only mapped 2D-to-2D or 3D-to-3D.",
+   "technique": "Frames the topic as a viewer-driven gap in previous explanations and flatters the audience's readiness to solve it."
+  },
+  {
+   "start": "00:44",
+   "role": "intuition",
+   "summary": "He introduces transformations from 2D inputs to 3D outputs, restating the visual rules of linearity while displaying the input and output spaces side-by-side rather than morphing one into the other.",
+   "technique": "Justifies a change in visual presentation (split-screen instead of continuous animation) to enforce a conceptual distinction between incompatible vector spaces."
+  },
+  {
+   "start": "01:21",
+   "role": "mechanism",
+   "summary": "He shows how to record a 2D-to-3D transformation by tracking where the two 2D basis vectors land in 3D coordinates, resulting in three rows and two columns—a 3x2 matrix.",
+   "technique": "Reapplies a familiar procedure to a new domain so the matrix dimensions emerge naturally before naming the formal term."
+  },
+  {
+   "start": "01:57",
+   "role": "payoff",
+   "summary": "He connects the 3x2 output—a 2D plane slicing through 3D space—to prior concepts of column space and full rank, then codifies the general rule for reading a 3x2 matrix.",
+   "technique": "Synthesizes new visuals with vocabulary from the previous episode, then states a concrete decoding rule for when the viewer encounters the notation 'in the wild'."
+  },
+  {
+   "start": "02:37",
+   "role": "generalization",
+   "summary": "He flips the dimensions to a 2x3 matrix, prompting the viewer to deduce that three columns mean three basis vectors (3D input) landing in two coordinates (2D output).",
+   "technique": "Poses a direct check-for-understanding question and immediately walks through the deductive steps, adding a visceral remark about how squishing 3D to 2D would feel."
+  },
+  {
+   "start": "03:13",
+   "role": "complication",
+   "summary": "He introduces 2D-to-1D transformations onto the number line, noting that the usual 'parallel grid lines' visual breaks down when squished and replacing it with evenly spaced dots on a line.",
+   "technique": "Acknowledges where the standard visual heuristic gets messy and swaps in a cleaner, lower-dimensional visual test."
+  },
+  {
+   "start": "03:43",
+   "role": "outro",
+   "summary": "He encodes the 2D-to-1D map as a 1x2 matrix, teases its unexpected connection to the dot product for the next chapter, and invites viewers to ponder matrix multiplication across dimensions on their own.",
+   "technique": "Plants a forward curiosity gap linking a simple case to a major upcoming concept, ending with open-ended homework."
+  }
+ ],
+ "curiosity_gaps": [
+  "What do non-square matrices mean geometrically? (Planted at 00:25, paid off progressively at 01:21 for 3x2 and 02:37 for 2x3)",
+  "Why isn't the narrator animating inputs morphing directly into outputs like usual? (Planted at 01:02, paid off immediately at 01:10)",
+  "What does a 2x3 matrix represent geometrically? (Planted at 02:37, paid off at 02:44)",
+  "How do 1x2 matrices connect to the dot product? (Planted at 03:56, deferred to the next video)"
+ ],
+ "analogies": [
+  {
+   "concept": "2D vector inputs vs. 3D vector outputs",
+   "analogy": "Different species of animals living in separate, unconnected habitats",
+   "how_it_is_used": "Used briefly as a metaphor right after introducing the side-by-side split screen to stop viewers from thinking of the 2D plane as already living inside the 3D output space."
+  },
+  {
+   "concept": "A 3D-to-2D transformation (2x3 matrix)",
+   "analogy": "Physically undergoing a dimensional flattening",
+   "how_it_is_used": "Added as a quick somatic aside after the formal deduction to make dimensional collapse feel visceral."
+  }
+ ],
+ "misconceptions": [
+  "Thinking of a 2D input space as a subset embedded inside the 3D output space: confronted by refusing to animate the input morphing into the output in a single view, instead placing them side-by-side as completely unconnected spaces.",
+  "Assuming a matrix whose column space is a 2D plane inside 3D space isn't 'full rank': preempted by clarifying that full rank means the column space dimension matches the input space dimension (both 2D)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Confidence scaffolding",
+   "how": "Tells the viewer at the start that they already possess the background to solve the question themselves, framing the narration as mere 'mental momentum'."
+  },
+  {
+   "move": "Meta-visual commentary",
+   "how": "Explicitly calls out his own animation choice (using two separate viewports instead of a morphing transition), jokes about 'animation laziness', and pivots to the mathematical reason."
+  },
+  {
+   "move": "Guided reversal",
+   "how": "After explaining a 3x2 matrix, presents a 2x3 matrix as a question to the viewer so they can apply the column/row logic in reverse."
+  },
+  {
+   "move": "Heuristic repair",
+   "how": "Points out that the series' core visual rule (parallel, evenly spaced grid lines) becomes cluttered when collapsing 2D onto a 1D line, and substitutes a line of evenly spaced dots."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' for the creator/animator and direct 'you' for the viewer as an active thinker, with occasional inclusive 'we' when recalling shared series mechanics.",
+  "tone": "Warm, encouraging, unhurried, and intellectually playful.",
+  "sentence_style": "Medium-to-long conversational sentences with clear causal connectors ('since', 'so', 'notice'), punctuated by occasional direct questions and short punchy observations.",
+  "humor": "Light, self-deprecating and playfully empathetic (joking about 'animation laziness', coining 'squishification', noting a 3D-to-2D crush would 'feel very uncomfortable').",
+  "signature_habits": [
+   "Directing visual attention with 'What I have pictured here', 'What you're looking at here', and 'Notice...'",
+   "Treating formal terminology as an afterthought to the geometry ('which to use standard terminology makes it...')",
+   "Encounter framing ('if you see a [concept] out in the wild, you can know...')",
+   "Empowering sign-offs that urge the viewer to play with the ideas independently"
+  ]
+ },
+ "visual_dependence": "high; the narration relies constantly on deictic phrases ('pictured here', 'on the left', 'shown on the right', 'what you're looking at here') and expects the viewer to watch basis vectors, planes, and evenly spaced dots map between split-screen coordinate systems.",
+ "numbers_and_evidence": "Uses concrete, low-integer toy coordinates (e.g., mapping i-hat to [2, -1, -2] and j-hat to [0, 1, 1]) solely to anchor the visual example; no external data or citations are needed since the claims are purely mathematical.",
+ "ending": {
+  "type": "open_question",
+  "description": "Teases the next video's reveal connecting 1x2 matrices to the dot product, then prompts the viewer to independently contemplate what matrix multiplication and linear systems mean across different dimensions."
+ },
+ "transferable_lessons": [
+  "When changing your usual visual format, explicitly tell the audience why—turning a production choice into a conceptual lesson about the subject.",
+  "Derive the properties of a new object using rules the audience already knows before naming its formal classification.",
+  "Immediately after explaining how A maps to B, ask the audience what B mapping to A means to let them test the rule themselves.",
+  "Acknowledge when a previously taught mental model becomes messy in an extreme case, and offer a simplified substitute heuristic.",
+  "Translate abstract notation into a 'field guide' rule ('when you see X in the wild, read each part as Y') so viewers know how to decode it on sight."
+ ],
+ "weaknesses": [
+  "The rapid spoken rundown of 3D coordinates ('2, -1, -2' and '0, 1, 1') around 01:33 is merely a label for what is on screen and carries no special mathematical insight on its own."
+ ],
+ "key_lines": [
+  "The reason I'm not showing the inputs move over",
+  "2D vector inputs are very different animals",
+  "A transformation that should feel very uncomfortable"
+ ]
+}

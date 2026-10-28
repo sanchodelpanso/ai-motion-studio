@@ -1,0 +1,156 @@
+{
+ "id": "qb40J4N1fa4",
+ "channel": "3b1b",
+ "title": "Implicit differentiation, what's going on here? | Chapter 6, Essence of calculus",
+ "premise": "Implicit differentiation is not an arbitrary algebraic trick, but a multivariable way of finding which tiny two-dimensional steps on a plane keep the value of an equation unchanged.",
+ "central_question": "What does it actually mean to take the derivative of an equation with two variables, and why do we tack on dx and dy?",
+ "hook": {
+  "type": "personal_story",
+  "description": "The narrator confesses that a standard calculus procedure felt bizarre when he was a student, then walks through finding the tangent slope to a circle to show how blindly applying the rules works despite making no intuitive sense.",
+  "seconds_to_central_question": 139,
+  "why_it_works": "It validates a silent frustration most calculus students have experienced—memorizing a mechanical rule that works but feels like cheating—and promises to expose the hidden logic behind the symbol-pushing."
+ },
+ "beats": [
+  {
+   "start": "00:10",
+   "role": "hook",
+   "summary": "Introduces the problem of finding the tangent slope to a circle of radius 5 at the point (3,4), framing it around a personal confession of student confusion.",
+   "technique": "Starts with a concrete, familiar geometric object before introducing any abstract calculus notation."
+  },
+  {
+   "start": "01:17",
+   "role": "complication",
+   "summary": "Points out that because a circle is not the graph of a single function, x and y are not input and output, breaking the standard definition of a derivative.",
+   "technique": "Contrasts the current problem with the viewer's prior mental model to show why the old tool fails."
+  },
+  {
+   "start": "01:52",
+   "role": "question",
+   "summary": "Demonstrates the textbook procedure of differentiating both sides to get 2x dx + 2y dy = 0, then stops to ask what differentiating a two-variable expression actually means.",
+   "technique": "Shows the mechanical procedure working first so the mystery is not 'how to get the answer' but 'why the procedure is legal.'"
+  },
+  {
+   "start": "03:05",
+   "role": "analogy",
+   "summary": "Pivots away from the circle to a related-rates problem about a 5-meter ladder slipping down a wall at 1 meter per second.",
+   "technique": "Strategic digression: withholds the answer to the main question and switches to a physical scenario with the exact same math."
+  },
+  {
+   "start": "04:50",
+   "role": "mechanism",
+   "summary": "Solves the ladder problem by treating x(t)^2 + y(t)^2 = 5^2 as a function of time whose rate of change must be zero, applying the chain rule to find the horizontal speed.",
+   "technique": "Dismisses the brute-force algebraic isolation method in favor of differentiating the whole invariant relationship at once."
+  },
+  {
+   "start": "07:04",
+   "role": "complication",
+   "summary": "Compares the ladder equation to the circle equation, noting that the circle lacks a common time variable t, leaving dx and dy floating free.",
+   "technique": "Uses the completed physical analogy as a contrast foil to pinpoint the exact conceptual gap in the pure geometry problem."
+  },
+  {
+   "start": "07:43",
+   "role": "reveal",
+   "summary": "Reframes x^2 + y^2 as a two-variable function S that assigns a number to every point on the entire plane, where the circle is just the contour where S equals 25.",
+   "technique": "Dimensionality shift: expands the viewer's focus from the 1D curve itself to the 2D field surrounding it."
+  },
+  {
+   "start": "08:51",
+   "role": "demonstration",
+   "summary": "Takes a concrete step off the circle from (3,4) by dx = -0.02 and dy = -0.01, calculating the resulting change dS using the expression 2x dx + 2y dy.",
+   "technique": "Plugs concrete decimal numbers into abstract differentials to prove the expression is just an approximation recipe."
+  },
+  {
+   "start": "10:02",
+   "role": "payoff",
+   "summary": "Explains that staying on the circle means keeping S constant at 25, so setting dS = 0 filters for only those tiny steps (dx, dy) that move along the tangent line.",
+   "technique": "Resolves the opening mystery by reinterpreting '= 0' not as an algebraic byproduct, but as a geometric constraint."
+  },
+  {
+   "start": "10:33",
+   "role": "generalization",
+   "summary": "Applies this new mental model to a complex curve, sin(x)y^2 = x, equating the tiny changes on the left and right sides using the product rule.",
+   "technique": "Escalates complexity to a non-obvious curve to prove the intuition scales beyond simple circles."
+  },
+  {
+   "start": "12:33",
+   "role": "payoff",
+   "summary": "Uses implicit differentiation to derive the derivative of ln(x) by rewriting y = ln(x) as e^y = x and comparing nudges to both sides.",
+   "technique": "Demonstrates utility by showing how the newly understood concept unlocks a famous formula the viewer previously had to memorize."
+  },
+  {
+   "start": "14:15",
+   "role": "outro",
+   "summary": "Reveals that this entire mental model is actually a sneak peek into multivariable calculus, then teases the next video on formal limits.",
+   "technique": "Retroactive reframing: tells the viewer only at the end that they have already learned an advanced topic."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is it valid to tack dx and dy onto derivatives of two variables when neither is an input or output? (Planted at 02:29, paid off between 08:16 and 10:33)",
+  "How does a falling ladder connect to the static tangent slope of a circle? (Planted at 03:15, paid off at 07:15)",
+  "How can implicit differentiation discover brand-new derivative formulas like the natural log? (Planted at 12:33, paid off at 14:15)"
+ ],
+ "analogies": [
+  {
+   "concept": "Implicit curve x^2 + y^2 = 5^2",
+   "analogy": "A 5-meter ladder slipping down a wall where height y(t) and base distance x(t) change over time",
+   "how_it_is_used": "Introduced right after the initial mystery as a bridge; used to ground the derivatives in a familiar single-variable chain rule context (time t), then intentionally broken by removing time to force the viewer into a multivariable perspective."
+  }
+ ],
+ "misconceptions": [
+  "Curves are always graphs of functions where y is an output caused by an input x — confronted at 01:17 by showing a circle has interdependent coordinates rather than an input-output hierarchy.",
+  "Taking an implicit derivative only considers points and steps on the curve itself — confronted at 08:30 by explicitly stepping off the circle into the surrounding plane to show what 2x dx + 2y dy measures before setting it to zero."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Validate the student's confusion",
+   "how": "Opens by admitting he found the textbook rule weird as a student, turning a dry topic into a shared investigation of a pedagogical flaw."
+  },
+  {
+   "move": "Pre-empt the shortcut",
+   "how": "Acknowledges that geometry buffs already know a circle's tangent is perpendicular to the radius (00:40) and that you could isolate x(t) in the ladder problem (04:50), validating the viewer's intelligence while steering them toward a deeper method."
+  },
+  {
+   "move": "Step off the constraint to explain the constraint",
+   "how": "To explain what keeps a step on the circle (dS = 0), he first shows what happens when a step leaves the circle (dS != 0), giving meaning to the non-zero expression before zeroing it out."
+  },
+  {
+   "move": "Stealth advanced concept",
+   "how": "Teaches directional derivatives and level sets using simple algebra and geometry, only naming 'multivariable calculus' at 14:25 after the viewer has already grasped it."
+  }
+ ],
+ "voice": {
+  "person": "Conversational 'I' and 'you', frequently blending into a collaborative 'we' when walking through equations.",
+  "tone": "Warm, patient, inquisitive, demystifying",
+  "sentence_style": "Medium-to-long flowing explanatory sentences punctuated by short rhetorical check-in questions ('right?') and reassuring transitions.",
+  "humor": "Light and whimsical; personifying mathematical constants ('constants don't care about your tiny nudges in time').",
+  "signature_habits": [
+   "Referring to differentials and infinitesimal changes as 'tiny nudges' or 'a little step'",
+   "Explicitly encouraging the practice of naming expressions ('it's always nice to give names to the quantities we care about')",
+   "Using 'evidently' as a soft logical conclusion marker when an algebraic result drops out",
+   "Checking in with 'right?' after stating a subtle conceptual pivot",
+   "Reminding the viewer that derivative expressions are approximations that get truer for smaller steps"
+  ]
+ },
+ "visual_dependence": "High; the narration relies heavily on spatial deictics ('like this', 'in this picture', 'the step I drew', 'these u-shaped curves') where algebraic manipulations and 2D geometric vectors on the plane are clearly being animated in real time.",
+ "numbers_and_evidence": "Uses clean Pythagorean triples (a 3-4-5 triangle/circle/ladder) so arithmetic never distracts from the concept, and plugs in explicit tiny decimals (dx = -0.02, dy = -0.01) to make abstract differentials concrete.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Zooms out to reveal that the viewer has just learned the core intuition of multivariable calculus, restates the overarching philosophy of visualizing tiny nudges, and briefly teases the next episode on limits."
+ },
+ "transferable_lessons": [
+  "When explaining a mechanical rule students memorize blindly, perform the rule first to show it works, then make the 'why is this legal?' question your central mystery.",
+  "Use the exact same numbers across two different domains (like a 3-4-5 static circle and a 3-4-5 moving ladder) so the audience can compare the underlying concepts without doing new arithmetic.",
+  "To explain what an equation of constraint means, show what happens when you violate the constraint first (stepping off the curve) before setting the change to zero.",
+  "Acknowledge obvious shortcuts early ('you might already know...') and explicitly state why you are setting them aside so savvy viewers don't mentally tune out.",
+  "Substitute concrete tiny decimals (like -0.02) into abstract symbolic formulas to prove that the symbols represent real, calculable quantities.",
+  "Teach the intuition of an intimidating topic using familiar language first, and only reveal the scary technical label ('multivariable calculus') after the audience already understands it."
+ ],
+ "weaknesses": [
+  "The transition into the sin(x)y^2 = x example around 10:50 moves quickly through product rule mechanics without a concrete numerical anchor, relying on the viewer having watched the previous episode."
+ ],
+ "key_lines": [
+  "Now you can see why this feels a little strange, right?",
+  "Constants don't care about your tiny nudges in time.",
+  "All of this is a little sneak peek into multivariable calculus."
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "sj-sTy109yA",
+ "channel": "how-money-works",
+ "title": "I Don't Care If You Get Rich.",
+ "premise": "Accepting that content creators, employers, and strangers are completely indifferent to your financial success—and only care about what they can extract from you—protects you from three major wealth-destroying traps: over-consuming financial content, staying loyal to employers, and flexing wealth.",
+ "central_question": "Why should I remind myself that nobody cares if I get rich, and what mistakes will that mindset save me from?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator opens with a blunt confession of total indifference toward the viewer's financial success, interrupts it with a rapid-fire montage of finance gurus promising the secret to becoming a young millionaire, and then exposes how pretending to be rich to sell courses is itself the actual business model.",
+  "seconds_to_central_question": 122,
+  "why_it_works": "It creates immediate cognitive dissonance by breaking the unspoken rule of educational YouTube—that the host wants to help the audience—and validates the viewer's suspicion by turning the thesis on the narrator himself."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "The narrator bluntly admits that neither he nor anyone else cares if the viewer builds wealth, contrasting his claim with clips of finance influencers pitching get-rich-quick secrets.",
+   "technique": "Juxtaposes a cynical fourth-wall break against a montage of hyper-earnest guru promises."
+  },
+  {
+   "start": "00:26",
+   "role": "mechanism",
+   "summary": "He explains the fake-guru feedback loop, showing how faking wealth to sell financial secrets generates the actual revenue used to fund the lifestyle.",
+   "technique": "Exposes the incentive structure behind the clips just shown."
+  },
+  {
+   "start": "00:50",
+   "role": "complication",
+   "summary": "He expands the accusation from obvious scammers to all respectable creators—including himself—admitting that his own honesty is purely a calculated business decision to retain viewers and sell merchandise.",
+   "technique": "Preempts skepticism through radical self-implication, using his own profit motive as proof of the thesis."
+  },
+  {
+   "start": "01:36",
+   "role": "setup",
+   "summary": "He defines parasocial relationships, explicitly credits a popular streamer's video on the topic (complete with a clip), and pivots to why one-sided relationships become uniquely dangerous when money is involved.",
+   "technique": "Borrows a familiar internet-culture concept from a well-known creator and narrows its stakes to personal finance."
+  },
+  {
+   "start": "02:02",
+   "role": "question",
+   "summary": "He frames the rest of the video around three major financial mistakes viewers can avoid beyond obvious scams once they internalize that nobody cares about their wealth.",
+   "technique": "Plants a numbered structural roadmap to organize the argument."
+  },
+  {
+   "start": "02:13",
+   "role": "misconception",
+   "summary": "He introduces the first mistake—consuming too much financial content—explaining that because real wealth-building is slow and boring, creators peddle useless budgeting tips and side hustles just to get views.",
+   "technique": "Contrasts the boring reality of an endeavor with the entertainment incentives of media covering it."
+  },
+  {
+   "start": "03:02",
+   "role": "demonstration",
+   "summary": "He dismantles the side-hustle trend with a two-question logical test comparing side-hustle hourly pay against regular job overtime.",
+   "technique": "Gives the viewer a simple binary decision tree that collapses a popular fantasy."
+  },
+  {
+   "start": "03:33",
+   "role": "payoff",
+   "summary": "He shows how alarmist thumbnails from named finance YouTubers induce market anxiety and cites academic research proving that people who ignore financial news earn better investment returns.",
+   "technique": "Pairs specific creator call-outs and visual evidence with an empirical study to close the first point."
+  },
+  {
+   "start": "04:17",
+   "role": "sponsor",
+   "summary": "He transitions from the channel tagline into a mid-roll sponsor read for a wine subscription service.",
+   "technique": "Uses the channel's signature catchphrase as a false climax before cutting to an ad."
+  },
+  {
+   "start": "05:27",
+   "role": "misconception",
+   "summary": "He introduces the second mistake—company loyalty—arguing that employers use vague promises of career growth to avoid paying market rates, while job-hoppers earn significantly more.",
+   "technique": "Applies the core refrain to a new antagonist (employers) and anchors the claim with a striking earnings statistic."
+  },
+  {
+   "start": "06:06",
+   "role": "mechanism",
+   "summary": "He explains salary anchoring in internal promotions versus external hiring and points out the paradox that companies underpay loyal top performers despite high recruitment costs simply because inertia is cheaper.",
+   "technique": "Presents academic and industry data that seem to contradict company behavior, then resolves the paradox via cold corporate math."
+  },
+  {
+   "start": "06:58",
+   "role": "generalization",
+   "summary": "He flips the retention study using survivorship bias, arguing that mediocre workers benefit even more from frequent job-hopping because they can exit before their accumulating mistakes catch up to them.",
+   "technique": "Inverts an academic finding into a darkly pragmatic piece of advice for self-aware underperformers."
+  },
+  {
+   "start": "07:49",
+   "role": "recap",
+   "summary": "He synthesizes the first two points (influencers and employers) and reveals the third mistake: showing off wealth to strangers, which only attracts opportunists, lawsuits, and lifestyle creep.",
+   "technique": "Uses a rhythmic three-part parallel summary to pivot into a brief final point."
+  },
+  {
+   "start": "08:38",
+   "role": "outro",
+   "summary": "Instead of fully unpacking how rich people hide wealth, he directs viewers to an existing video on his channel, thanks the sponsor, and ends with a comedic clip about duping a gullible audience.",
+   "technique": "Leaves the final solution open to drive click-through to another video, punctuated by an ironic audio tag."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is a finance YouTuber admitting he doesn't care if his audience gets rich, and how is that admission supposed to save me money? (Planted at 00:00–01:17, paid off structurally at 02:02 and across the three mistakes.)",
+  "What important detail did streamer Ludwig miss in his famous video about parasocial relationships? (Planted at 01:51, paid off immediately at 01:59: the financial damage caused when parasocial figures give money advice.)",
+  "What are the three major financial mistakes that believing people care about your wealth causes? (Planted at 02:02, paid off at 02:13, 05:27, and 07:57.)",
+  "If internal hires perform better and cost thousands less to recruit, why do companies still underpay them compared to outsiders? (Planted at 06:22, paid off at 06:45: exploiting worker inertia is still cheaper on average.)",
+  "How do the smartest wealthy people use stealth wealth to solve problems instead of attracting targets? (Planted at 08:38, intentionally left unfulfilled to push viewers to another video.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Finance viewers trusting YouTubers with their financial decisions",
+   "analogy": "Twitch viewers forming one-sided parasocial bonds with gaming streamers and crediting them with saving their lives",
+   "how_it_is_used": "Introduced before the three financial mistakes to establish the psychological vulnerability, then escalated by showing that financial parasociality harms your bank account rather than just your social life."
+  }
+ ],
+ "misconceptions": [
+  "Honest, high-effort finance YouTubers genuinely care about your financial success — dismantled by the narrator using himself as Exhibit A, explaining that his honesty is just a customer-retention strategy to sell ads and hoodies.",
+  "Consuming more personal finance content and starting side hustles improves your financial well-being — refuted via a two-question hourly-wage test and a study showing that people who ignore financial media get better investment returns.",
+  "Working hard and staying loyal to an employer is the safest way to advance your career and income — countered with compensation data on job-hoppers, salary anchoring mechanics, and a survivorship-bias breakdown of corporate retention."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Self-implicating confession",
+   "how": "Includes himself in the critique of greedy influencers and openly admits to copying another creator's video concept, disarming viewer cynicism and building trust through radical transparency."
+  },
+  {
+   "move": "Litmus-test questioning",
+   "how": "Destroys the side-hustle industry in two sentences by asking whether overtime pays more per hour, and if not, why the side hustle isn't your main job."
+  },
+  {
+   "move": "Weaponized refrain",
+   "how": "Repeats the title phrase at the end of nearly every section, transforming it from an insult into a protective mantra for the viewer."
+  },
+  {
+   "move": "Data inversion via survivorship bias",
+   "how": "Takes a study showing long-term employees are high performers and flips it into advice for mediocre workers to switch jobs before their incompetence is discovered."
+  },
+  {
+   "move": "Transgressive pragmatic advice",
+   "how": "Casually advises viewers to lie about their current salary to hiring managers and outrun their own workplace mistakes, reinforcing his anti-guru, realist persona."
+  }
+ ],
+ "voice": {
+  "person": "Direct first-person ('I') addressing the viewer in second-person ('you')",
+  "tone": "Cynical, deadpan, pragmatic, and dryly conspiratorial",
+  "sentence_style": "Medium-to-long declarative sentences explaining economic incentives, punctuated by blunt, punchy refrains and occasional rhetorical questions.",
+  "humor": "Light to moderate; bone-dry irony, self-deprecation about his own greed and unoriginality, and cynical realism about slacking at work.",
+  "signature_habits": [
+   "Repeating the video's title phrase as a structural punctuation mark to close out arguments",
+   "Openly stating his own commercial motives (ad revenue, subscriber retention, merch sales) mid-explanation",
+   "Calling out specific finance creators and trends by name rather than speaking in vague abstractions",
+   "Working the channel's name into the script as a transition into the mid-roll sponsor break"
+  ]
+ },
+ "visual_dependence": "low to medium; the core argument is completely self-contained in the audio, relying on visuals mainly for fast-cut cold-open clips, a brief streamer clip, and an explicit visual reference to panic-inducing YouTube thumbnails.",
+ "numbers_and_evidence": "Blends relatable internet-cliché numbers (millionaire by 23/25, $300/day side hustles, 40 years of saving) with specific percentages and dollar figures (50% less pay for staying over 2 years, 18% outside-hire premium, $4,129 hiring cost) attributed by institution name (UNC, Cornell, University of Minnesota, Glassdoor) without getting bogged down in methodology.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After briefly introducing the third mistake (showing off wealth), he uses it as a bridge to pitch another video on his channel about stealth wealth, thanks the sponsor, and plays an ironic cartoon/movie audio clip celebrating how easily the audience bought the act."
+ },
+ "transferable_lessons": [
+  "Inoculate yourself against audience skepticism by implicating yourself in the industry flaw you are critiquing and stating your exact commercial incentive upfront.",
+  "Turn a cynical or offensive hook into a recurring protective mantra, repeating the exact phrasing at the end of each major beat to unify distinct subtopics.",
+  "Dismantle popular advice with a two-step conditional question that forces the listener to see the logical contradiction for themselves.",
+  "Take a well-known academic finding and flip it on its head using survivorship bias to give practical advice to the average or underperforming majority.",
+  "Compress the final item of a numbered list into a high-concept teaser that naturally funnels viewers into an existing video on your channel."
+ ],
+ "weaknesses": [
+  "The third mistake (flexing wealth) is rushed in under a minute at the very end, functioning more as an extended end-screen pitch for another video than a fully developed third act.",
+  "The transition into Mistake #2 after the sponsor read doesn't explicitly signpost that it is the second of the three promised mistakes, slightly blurring the three-part structure."
+ ],
+ "key_lines": [
+  "I don't care if you get rich nobody does",
+  "Good Financial advice is simple and boring but hard to follow",
+  "the age of company loyalty is over"
+ ]
+}

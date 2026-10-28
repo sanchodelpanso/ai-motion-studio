@@ -1,0 +1,215 @@
+{
+ "id": "g0amdIcZt5I",
+ "channel": "veritasium",
+ "title": "World's Strongest Magnet!",
+ "premise": "The video explains how the world's strongest continuous electromagnet (45 Tesla) works, using it as a vehicle to show the real, often counterintuitive magnetic behavior of 'non-magnetic' materials like conductors, water, and superconductors.",
+ "central_question": "How is this magnet so absurdly strong, and what can it actually do to things that aren't even supposed to be magnetic?",
+ "hook": {
+  "type": "demonstration",
+  "description": "A rapid montage states the magnet's feats one after another — sucking objects in, generating electric current, levitating non-magnetic objects — then adds that it even disrupts the camera gear filming it.",
+  "seconds_to_central_question": 30,
+  "why_it_works": "Stacking several seemingly unrelated, impressive capabilities back to back with no explanation creates several open questions at once, and the aside about it wrecking the camera signals the power is real enough to break the production itself, not just a staged trick."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Trailer-style list of the magnet's effects (attraction, induced current, levitation, camera interference) with no explanation yet.",
+   "technique": "front-loads every payoff of the video as a bare, unexplained claim so later segments land as resolutions"
+  },
+  {
+   "start": "00:30",
+   "role": "setup",
+   "summary": "Establishes the lab, its Guinness World Record, and a story about a chair getting destroyed to signal real danger.",
+   "technique": "uses a concrete mishap anecdote to establish stakes before any numbers are given"
+  },
+  {
+   "start": "01:03",
+   "role": "question",
+   "summary": "Compares Earth's field, a fridge magnet, and an MRI to the magnet's 45 Tesla, and explicitly promises to later explain why it needs two different magnet types.",
+   "technique": "anchors an extreme number on a ladder of familiar magnitudes, then plants an explicit 'I'll explain later' gap"
+  },
+  {
+   "start": "01:36",
+   "role": "mechanism",
+   "summary": "Describes the narrow bore where the max field actually occurs and the dangerous 'fringe field' that extends outward.",
+   "technique": "narrows the viewer's mental image from the whole two-story apparatus down to one centimeter, then immediately widens it back out to a danger zone"
+  },
+  {
+   "start": "03:41",
+   "role": "demonstration",
+   "summary": "A Nerf football stuffed with washers gets violently pulled across the room, visually proving the pull from the opening montage.",
+   "technique": "pays off the 'sucking objects in' claim from the hook with a visceral physical gag"
+  },
+  {
+   "start": "04:47",
+   "role": "demonstration",
+   "summary": "Ferrofluid forms spikes and climbs the container as it nears the magnet.",
+   "technique": "uses a visually dramatic material to make an invisible field gradient visible"
+  },
+  {
+   "start": "05:17",
+   "role": "history",
+   "summary": "Brief detour into lodestones in ancient Greece and the 11th-century Chinese compass.",
+   "technique": "drops a short origin story mid-demo sequence to add depth without stalling momentum"
+  },
+  {
+   "start": "06:17",
+   "role": "mechanism",
+   "summary": "Explains why only some materials are magnetic, via paired electrons, domains, and alignment.",
+   "technique": "builds the explanation in layers (electron pairing → domain alignment → bulk magnetism), each layer resolving the gap left by the last"
+  },
+  {
+   "start": "07:17",
+   "role": "demonstration",
+   "summary": "Four materials dropped near the magnet fall at different speeds; narrator says conductors fall slower and defers the explanation.",
+   "technique": "stages a visible mystery (unequal fall speeds) and explicitly withholds the mechanism to carry curiosity through the sponsor break"
+  },
+  {
+   "start": "08:57",
+   "role": "reveal",
+   "summary": "Explains eddy currents and Lenz's Law as the cause of the falling-plate mystery.",
+   "technique": "pays off the gap planted at 07:17 immediately after the sponsor interruption"
+  },
+  {
+   "start": "09:34",
+   "role": "demonstration",
+   "summary": "Narrator physically struggles to push a plate toward the magnet and pull it away, personified as the law saying 'No you don't.'",
+   "technique": "gives an abstract law a nickname and acts it out physically so each subsequent demo restates the same joke"
+  },
+  {
+   "start": "11:17",
+   "role": "demonstration",
+   "summary": "Escalates with an aluminum cylinder that won't roll, a wrapped volleyball, and potato-cannon projectiles with LEDs that change color crossing the field.",
+   "technique": "repeats the same principle across increasingly dramatic, higher-stakes setups instead of explaining it once"
+  },
+  {
+   "start": "13:33",
+   "role": "mechanism",
+   "summary": "Introduces superconductors, zero resistance, and flux pinning via engineered defects.",
+   "technique": "sets up the payoff demo (human levitation) by explaining the physics just before showing it"
+  },
+  {
+   "start": "14:09",
+   "role": "demonstration",
+   "summary": "A person stands on a magnet levitating above a ring of superconductors, including a leaf-blower stunt.",
+   "technique": "uses the narrator's own body as the test subject to raise visceral stakes"
+  },
+  {
+   "start": "15:18",
+   "role": "mechanism",
+   "summary": "Distinguishes paramagnetism (attraction, e.g. liquid oxygen) from diamagnetism (repulsion, e.g. water).",
+   "technique": "sets up a second, independent levitation mechanism distinct from eddy currents, preventing the viewer from assuming one explanation covers everything"
+  },
+  {
+   "start": "16:24",
+   "role": "demonstration",
+   "summary": "A strawberry, raspberry, and plastic object levitate via diamagnetic repulsion; mentions frogs and mice levitated in other experiments.",
+   "technique": "pays off the 'levitating non-magnetic objects' claim from the hook with escalating absurdity (fruit → living animals)"
+  },
+  {
+   "start": "17:30",
+   "role": "aside",
+   "summary": "Addresses whether strong fields harm living things, noting a temporary inner-ear spinning effect in rodents.",
+   "technique": "answers an implicit safety worry the previous beat would provoke before moving on"
+  },
+  {
+   "start": "18:00",
+   "role": "reveal",
+   "summary": "Explains why superconductors alone cap out near 20 Tesla and how combining them with a resistive Bitter magnet (callback to the 1950s inventor) reaches 45 Tesla.",
+   "technique": "pays off the gap planted at 01:03, folding in a named historical figure to make the engineering feel like a solved puzzle rather than a spec sheet"
+  },
+  {
+   "start": "20:25",
+   "role": "complication",
+   "summary": "Describes a real coil failure that destroyed three coils and cost significant money.",
+   "technique": "introduces failure/cost as proof the achievement is fragile and hard-won, not routine"
+  },
+  {
+   "start": "21:29",
+   "role": "generalization",
+   "summary": "Notes the lab's massive electricity draw and monthly cost, and its deal with the city's power grid.",
+   "technique": "uses concrete dollar and percentage figures to make the scale of the feat tangible beyond Tesla numbers"
+  },
+  {
+   "start": "22:01",
+   "role": "payoff",
+   "summary": "Closes on why extreme fields matter for materials science and predicts this period will be seen as a scientific inflection point.",
+   "technique": "zooms out from the spectacle to the stated purpose, ending on a future-facing claim rather than a recap"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the magnet need both a superconducting outer magnet and a resistive inner magnet? Raised at 01:03, paid off at 18:00.",
+  "Why do conductive but non-magnetic plates fall slower near the magnet? Raised at 07:17, paid off at 08:57 right after the sponsor break.",
+  "The opening montage's unexplained claims (sucking objects in, inducing current, levitating non-magnetic objects) are each individually resolved later (Nerf ball, eddy currents/LEDs, diamagnetic levitation)."
+ ],
+ "analogies": [
+  {
+   "concept": "Lenz's Law / eddy current resistance",
+   "analogy": "Nature personified as saying 'No you don't' whenever you try to change the flux.",
+   "how_it_is_used": "introduced once after the mechanism is explained, then reused as a punchline across every subsequent eddy-current demo"
+  },
+  {
+   "concept": "unpaired electrons causing magnetism",
+   "analogy": "electrons described as tiny individual magnets that cancel out when paired.",
+   "how_it_is_used": "introduced right before explaining domain alignment, used as a building block rather than revisited later"
+  }
+ ],
+ "misconceptions": [
+  "Assumption that only magnetic/ferromagnetic materials respond to a magnetic field — confronted by showing copper, aluminum, water, and even fruit and animals respond via eddy currents or diamagnetism.",
+  "Assumption that you could build the strongest possible magnet purely from superconductors — confronted by explaining their ~20 Tesla ceiling and the need for a hybrid design."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Promise-and-defer",
+   "how": "narrator explicitly states 'I'll explain why... in a moment' or 'I'll get into that,' flagging an open question rather than letting it pass silently"
+  },
+  {
+   "move": "Naive interviewer questions",
+   "how": "narrator asks the expert simple, viewer-voiced questions ('Can I put my finger in the bore?') so the answers double as plain-language explanations"
+  },
+  {
+   "move": "Magnitude ladder",
+   "how": "stacks familiar reference numbers (Earth's field, fridge magnet, MRI) immediately before revealing the extreme number, so it registers as enormous"
+  },
+  {
+   "move": "Escalating demo series",
+   "how": "repeats the same physical principle (eddy currents) across a sequence of demos with rising drama and stakes instead of a single illustration"
+  }
+ ],
+ "voice": {
+  "person": "I / you",
+  "tone": "curious, enthusiastic, a little giddy during physical demos",
+  "sentence_style": "short declarative sentences mixed with rhetorical questions used as scene transitions, plus exclamatory reactions during demos",
+  "humor": "light, mostly through personifying physics ('No You Don't Law') and self-deprecating struggle with the levitating plate",
+  "signature_habits": [
+   "restates technical jargon in plain language right after introducing it",
+   "turns an abstract law into a personified character for repeated demos",
+   "uses direct address ('if you have anything ferromagnetic on you') to make danger personal"
+  ]
+ },
+ "visual_dependence": "high — many lines ('look at it!', 'there you go', 'can you see that?') only make sense with the footage of objects moving, falling, or levitating, and several explanations are deliberately handed off to a demo instead of stated in words.",
+ "numbers_and_evidence": "Uses comparative magnitude figures (0.00005 to 45 Tesla), precise operational stats quoted from the facility's own physicist (47,000 amps, 500 volts, $250–300k/month, 8% of city capacity), and historical dates (3000 years ago, 11th century, 1950s) delivered via an on-camera expert rather than on-screen citations.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes by stating why 45 Tesla matters for discovering new materials and predicting this period will later be seen as a scientific inflection point, shifting from spectacle to long-term significance."
+ },
+ "transferable_lessons": [
+  "Open with a trailer-like list of every payoff the video will deliver, stated as bare unexplained facts, so each later explanation lands as a resolution.",
+  "When you defer an explanation, say so explicitly ('I'll get into that') rather than silently moving on, so the audience consciously holds the open question.",
+  "Give an abstract rule a nickname or personality so it can be restaged as a recurring joke across multiple demonstrations instead of explained once.",
+  "Before stating an extreme number, build a short ladder of familiar reference numbers so the extreme one actually registers as extreme.",
+  "Repeat the same underlying principle across escalating, increasingly dramatic demo setups rather than illustrating it a single time.",
+  "Drop a short historical anecdote into the middle of an unrelated demo sequence, then let it resurface later to resolve a technical question."
+ ],
+ "weaknesses": [
+  "The sponsor break lands right after the falling-plates cliffhanger, interrupting momentum at the most curious moment.",
+  "Overlapping interview dialogue in the fringe-field and bore sections is hard to follow without seeing the visuals.",
+  "The cost/energy segment near the end reads as a list of statistics with less narrative drive before the final big-picture line revives it."
+ ],
+ "key_lines": [
+  "the ''No You Don't'' Law",
+  "nature acts to oppose you",
+  "So how do you actually make the world's strongest magnet?"
+ ]
+}

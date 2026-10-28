@@ -1,0 +1,206 @@
+{
+ "id": "iSNsgj1OCLA",
+ "channel": "veritasium",
+ "title": "The Riddle That Seems Impossible Even If You Know The Answer",
+ "premise": "A seemingly impossible probability puzzle (100 prisoners, 50 box searches each) has a counterintuitive strategy that raises the group's success chance from near-zero to over 30% by converting independent guesses into linked loops.",
+ "central_question": "What strategy could possibly make it likely that 100 prisoners all find their own numbered slip when each can only check half the boxes?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator states the riddle still feels wrong even once you know the answer, then shows a reaction clip of someone being told the solution and reacting with disbelief, before laying out the prisoner setup.",
+  "seconds_to_central_question": 68,
+  "why_it_works": "Promising that the answer will remain unsatisfying even after being explained creates a stronger pull than promising a satisfying answer, because it frames the viewer's own skepticism as the thing being tested."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Claims the riddle feels wrong even after you know the answer and shows someone else's incredulous reaction.",
+   "technique": "pre-empts the viewer's future disbelief, making them want to test their own reaction against it"
+  },
+  {
+   "start": "00:35",
+   "role": "setup",
+   "summary": "Lays out the full prisoner/box rules in detail.",
+   "technique": "slow, literal rule-setting so the reader can later verify the solution plays fair"
+  },
+  {
+   "start": "01:08",
+   "role": "question",
+   "summary": "States the random-guess probability and asks what the best strategy is.",
+   "technique": "poses the problem as a strategy question, not a yes/no, inviting the viewer to brainstorm"
+  },
+  {
+   "start": "01:38",
+   "role": "misconception",
+   "summary": "Computes the random-strategy odds as astronomically small and compares it to picking the same grain of sand on Earth.",
+   "technique": "concrete absurd analogy to anchor just how impossible this seems, raising the bar for the reveal"
+  },
+  {
+   "start": "02:12",
+   "role": "hook",
+   "summary": "Reveals the punchline number (1 in 3) and compares the jump to scaling a millimeter to the universe, then has someone on camera confirm it's true and ask to be taught.",
+   "technique": "second cold open hook nested inside the first, using a dialogue beat to voice the viewer's own demand for proof"
+  },
+  {
+   "start": "02:46",
+   "role": "aside",
+   "summary": "Pauses to let viewers try solving it themselves and notes even the riddle's inventor needed help finding the strategy.",
+   "technique": "normalizes failure to lower viewer defensiveness before the reveal"
+  },
+  {
+   "start": "03:20",
+   "role": "reveal",
+   "summary": "States the loop strategy: start at your own number's box, then follow wherever the slip inside points.",
+   "technique": "gives the mechanical rule first, withholding the why"
+  },
+  {
+   "start": "03:51",
+   "role": "mechanism",
+   "summary": "Introduces the loop concept and shows that box arrangements naturally decompose into closed loops of varying lengths.",
+   "technique": "builds a visual/structural model before touching probability"
+  },
+  {
+   "start": "04:56",
+   "role": "mechanism",
+   "summary": "Explains that success depends entirely on whether your own loop is 50 or shorter.",
+   "technique": "reduces the complex multi-person problem to a single clean criterion"
+  },
+  {
+   "start": "05:32",
+   "role": "complication",
+   "summary": "Points out that failure isn't random individual misses but whole loops of prisoners failing together.",
+   "technique": "reframes the stakes: it's not 100 independent coin flips anymore"
+  },
+  {
+   "start": "06:06",
+   "role": "mechanism",
+   "summary": "Walks through counting permutations and loops step by step to derive the 1/100, 1/99... series.",
+   "technique": "builds the combinatorics live, treating the viewer as a co-worker through each factorial step"
+  },
+  {
+   "start": "08:51",
+   "role": "payoff",
+   "summary": "Sums the series to get 69% failure, 31% success, closing the loop on the opening promise.",
+   "technique": "delivers the number promised at the hook, paying off the first curiosity gap"
+  },
+  {
+   "start": "10:31",
+   "role": "complication",
+   "summary": "Interrupts with an on-camera skeptic challenging the core assumption that you're guaranteed to land on your own loop.",
+   "technique": "stages the viewer's likely objection as dialogue rather than asserting past it"
+  },
+  {
+   "start": "11:09",
+   "role": "mechanism",
+   "summary": "Answers the objection by showing slip-and-box pairs can't dead-end, so following them must eventually close a loop containing your number.",
+   "technique": "proof by elimination of the only alternative (a dead end), making the logic feel airtight"
+  },
+  {
+   "start": "12:19",
+   "role": "generalization",
+   "summary": "Explores variants: a friendly guard swapping two boxes to guarantee success, and a malicious guard rigging a long loop, which prisoners can counter by renumbering boxes.",
+   "technique": "stress-tests the strategy against adversarial edge cases to deepen trust in it"
+  },
+  {
+   "start": "13:21",
+   "role": "generalization",
+   "summary": "Extends to much larger prisoner counts (1000, 1 million) to show the success rate barely drops.",
+   "technique": "scales the result to reveal it's not a coincidence of the number 100"
+  },
+  {
+   "start": "14:27",
+   "role": "mechanism",
+   "summary": "Derives the asymptotic limit using an integral of 1/x, landing on 1 minus natural log of 2.",
+   "technique": "upgrades the earlier discrete sum into a clean closed-form limit for a stronger final payoff"
+  },
+  {
+   "start": "15:33",
+   "role": "big_picture",
+   "summary": "Summarizes that the strategy works by linking everyone's fate together instead of leaving each prisoner an independent coin flip.",
+   "technique": "restates the mechanism in plain, non-mathematical language as the takeaway"
+  },
+  {
+   "start": "16:41",
+   "role": "sponsor",
+   "summary": "Transitions to the Brilliant sponsorship.",
+   "technique": "sponsor read"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the solution still feel wrong even once explained — planted at 00:00, addressed throughout but explicitly revisited near the end (15:33)",
+  "What is the actual winning strategy — asked at 01:08, revealed at 03:20",
+  "Why are you guaranteed to be on your own loop — raised as an objection at 10:31, resolved at 11:09",
+  "Does the 30% success rate hold as prisoner count grows or trend to zero — raised via Matt Parker's comment at 13:53, resolved with the integral derivation by 15:00"
+ ],
+ "analogies": [
+  {
+   "concept": "probability of 1/2^100",
+   "analogy": "finding the same grain of sand among all of Earth's beaches and deserts",
+   "how_it_is_used": "introduced right after the number to make an abstract exponent viscerally small"
+  },
+  {
+   "concept": "jump from near-zero odds to 30%",
+   "analogy": "scaling a millimeter up to the diameter of the observable universe",
+   "how_it_is_used": "used immediately after the sand analogy to quantify the size of the improvement, not just the smallness of the starting odds"
+  },
+  {
+   "concept": "slip-and-box pairing",
+   "analogy": "a Lego brick unit that can't be broken apart",
+   "how_it_is_used": "introduced mid-explanation to make the no-dead-ends proof feel physical and intuitive"
+  }
+ ],
+ "misconceptions": [
+  "That each prisoner's 50% chance is independent, so the group result should resemble a normal coin-flip distribution around 50 successes — corrected by showing loop strategy makes outcomes all-or-nothing within a loop.",
+  "That starting at your own number's box doesn't guarantee you land on the loop containing your slip — raised explicitly by a skeptical guest and resolved with the dead-end proof."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "staged skepticism",
+   "how": "uses another person's spoken doubts (at 02:12 and 10:31) to voice objections the viewer is likely having, then answers them directly"
+  },
+  {
+   "move": "promise-then-delay",
+   "how": "states the final answer (31%, millimeter-to-universe comparison) long before explaining why, creating a reason to keep watching through the math"
+  },
+  {
+   "move": "escalating adversaries",
+   "how": "introduces a friendly guard and then a malicious guard to pressure-test the strategy's robustness, turning a static proof into a mini back-and-forth narrative"
+  },
+  {
+   "move": "scale stress test",
+   "how": "reruns the same calculation at 1000 and then 1,000,000 prisoners to prove the result isn't a fluke of the number 100"
+  }
+ ],
+ "voice": {
+  "person": "I for the narrator, direct you for instructions ('pretend you are one of the prisoners'), occasional we when building the math together",
+  "tone": "enthusiastic, exacting, slightly theatrical about disbelief",
+  "sentence_style": "short declarative setup sentences mixed with rhetorical questions, frequent step-by-step counting narrated like a worked example",
+  "humor": "light, mostly through reaction shots and lines like comparing the warden to sadistic",
+  "signature_habits": [
+   "restates the headline probability number multiple times with different framings",
+   "addresses the camera as if walking a single curious person through the proof",
+   "uses physical analogies (sand, millimeter-to-universe, Lego brick) to make abstract math numbers feel tangible"
+  ]
+ },
+ "visual_dependence": "high — the loop diagrams, box/slip arrangements, and the rectangle-under-a-curve integral explanation all depend on on-screen visuals the narration references but doesn't fully describe in words",
+ "numbers_and_evidence": "Builds every number live through derivation (combinatorics, series sum, integral) rather than citing outside sources; the only outside authority invoked is the riddle's original inventor and a guest mathematician used for texture, not evidence.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Wraps the math by restating in plain language that the strategy links prisoners' fates together so they fail or succeed as groups, then transitions into the sponsor segment."
+ },
+ "transferable_lessons": [
+  "State the punchline number before explaining it, so the derivation becomes the payoff for a promise already made.",
+  "Use a visceral physical comparison (grain of sand, millimeter to universe) immediately after any extreme number so scale lands emotionally, not just numerically.",
+  "Stage likely viewer objections as dialogue with a real skeptical person rather than pre-empting them in your own voice, so the rebuttal feels earned rather than defensive.",
+  "After solving the core case, stress-test the result at larger or adversarial scales to prove the insight generalizes, turning one proof into three.",
+  "End a mechanism explanation with a one-sentence plain-language restatement that drops all the math, so the takeaway survives even if the derivation didn't fully land."
+ ],
+ "weaknesses": [
+  "The permutation/loop-counting section (06:06–08:51) is dense and relies heavily on visuals not describable from narration alone, risking losing viewers without the diagram.",
+  "The malicious-guard counter-strategy (renumbering boxes) is introduced and resolved quickly without much proof, relying on the viewer's trust built up earlier rather than a fresh demonstration."
+ ],
+ "key_lines": [
+  "This feels a bit like magic.",
+  "You can only fail hard or succeed completely."
+ ]
+}

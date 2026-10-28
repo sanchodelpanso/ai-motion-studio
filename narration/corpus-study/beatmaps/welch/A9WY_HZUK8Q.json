@@ -1,0 +1,153 @@
+{
+ "id": "A9WY_HZUK8Q",
+ "channel": "welch",
+ "title": "This book should have changed mathematics forever",
+ "premise": "A 400-year-old Swiss clockmaker secretly invented logarithms and a working slide-rule-like device decades before John Napier, but because he hid his method, Napier got the credit and the name that stuck.",
+ "central_question": "What was this forgotten trick that could have changed math, and why don't we know this guy's name instead of Napier's?",
+ "hook": {
+  "type": "paradox",
+  "description": "The video opens by claiming an obscure 400-year-old book 'should have' changed mathematics forever, then shows the actual title page and starts explaining the strange number scheme hidden in it.",
+  "seconds_to_central_question": 10,
+  "why_it_works": "It frames a real historical artifact as a near-miss turning point in math history, which makes the viewer want to know both what the discovery was and why it failed to matter"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Claims the book 'should have' changed math forever and introduces Jost Bürgi's table of 'black' and 'red' numbers.",
+   "technique": "counterfactual historical framing to create stakes before any math is shown"
+  },
+  {
+   "start": "00:15",
+   "role": "mechanism",
+   "summary": "Explains how the table is built by repeatedly multiplying by 1.001, and how each black number has a matching red number (an exponent count).",
+   "technique": "builds the underlying rule from a simple generative process before revealing its use"
+  },
+  {
+   "start": "01:10",
+   "role": "question",
+   "summary": "Explicitly asks how this giant table could possibly be useful.",
+   "technique": "plants a direct curiosity gap right after the mechanism is shown but before its purpose"
+  },
+  {
+   "start": "01:30",
+   "role": "demonstration",
+   "summary": "Walks through multiplying 3191 by 2.475 using red-number addition instead of direct multiplication, landing on the same answer.",
+   "technique": "concrete worked example used as proof of the abstract claim, with the payoff ('we didn't have to multiply anything') stated explicitly"
+  },
+  {
+   "start": "02:10",
+   "role": "generalization",
+   "summary": "Extends the trick: the table also turns division into subtraction, exponentiation into multiplication, and root-finding into division, demonstrated with a square root of 5.",
+   "technique": "escalates a single trick into a general law by re-running it on a harder operation"
+  },
+  {
+   "start": "03:10",
+   "role": "reveal",
+   "summary": "Points out the circular arrangement on Bürgi's title page isn't decorative—it anticipates the circular slide rule, a device used for the next 350 years.",
+   "technique": "turns a visual detail noticed earlier into a payoff, linking the abstract math to a physical object"
+  },
+  {
+   "start": "03:40",
+   "role": "demonstration",
+   "summary": "Shows step by step how turning the circular slide rule's rings performs the same multiplication by adding red-number 'steps' while displaying black-number answers.",
+   "technique": "re-explains the same addition trick in physical/mechanical terms so the earlier logic is reinforced, not repeated"
+  },
+  {
+   "start": "05:00",
+   "role": "demonstration",
+   "summary": "Runs a division example on the slide rule, showing subtraction of positions giving the correct quotient.",
+   "technique": "mirrors the earlier division-to-subtraction claim with a second worked example for reinforcement"
+  },
+  {
+   "start": "05:40",
+   "role": "complication",
+   "summary": "Reveals Bürgi kept the method mostly secret, sharing it only with astronomer Johannes Kepler, who used it for his star-location tables.",
+   "technique": "introduces a human/historical obstacle that explains why the discovery stalled, converting the math lesson into a story"
+  },
+  {
+   "start": "06:10",
+   "role": "reveal",
+   "summary": "Quotes Kepler's own frustrated line about Bürgi hiding his discovery, then reveals that Napier independently found the same idea and published first, naming it 'logarithms'.",
+   "technique": "uses a primary-source quote for pathos, then resolves the opening paradox by naming the real cause of the historical near-miss"
+  },
+  {
+   "start": "07:00",
+   "role": "payoff",
+   "summary": "States that logarithm tables and slide rules were the dominant computing tools for 350 years until electronic calculators, and that logarithms remain essential today, including in machine learning loss functions.",
+   "technique": "widens the lens from one obscure book to the entire history of computation, then bridges to the present to justify relevance"
+  },
+  {
+   "start": "07:40",
+   "role": "sponsor",
+   "summary": "Transitions into a Brilliant sponsorship read tied to logarithms' role in neural networks and data visualization.",
+   "technique": "sponsor integration is thematically tied to the final payoff rather than a hard cut"
+  }
+ ],
+ "curiosity_gaps": [
+  "How is this giant, strange table actually useful? — answered immediately after with the multiplication example at 01:30",
+  "Why is the title page arranged in a circle? — answered at 03:10 when it's revealed to anticipate the slide rule",
+  "Why didn't this discovery change mathematics forever as promised in the hook? — answered at 05:40–06:30 via Bürgi's secrecy and Napier's independent publication"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "The standard assumption that John Napier was simply the sole/original inventor of logarithms is challenged by showing Bürgi arrived at the same idea independently and earlier, just unpublished"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "counterfactual title claim",
+   "how": "opens with 'should have changed mathematics forever' to frame the whole video as an alternate-history near-miss rather than a plain math tutorial"
+  },
+  {
+   "move": "primary source as evidence",
+   "how": "shows the actual title page and quotes Kepler's manuscript line directly to ground the historical claim in a real document rather than paraphrase"
+  },
+  {
+   "move": "trick re-demonstrated in two forms",
+   "how": "the same addition-for-multiplication logic is shown first abstractly on the table, then physically on the slide rule, reinforcing understanding through repetition in a new medium"
+  },
+  {
+   "move": "explicit restatement of the surprising result",
+   "how": "after each worked example, the narrator calls out directly that no multiplication/root-taking was actually performed, underlining the trick's payoff"
+  },
+  {
+   "move": "tragic human ending to a math story",
+   "how": "closes the historical thread on Bürgi's secrecy and Kepler's lament rather than a dry technical summary, giving the math a narrative stake"
+  }
+ ],
+ "voice": {
+  "person": "we",
+  "tone": "measured, matter-of-fact, mildly dramatic about history",
+  "sentence_style": "stepwise explanatory sentences, occasional direct rhetorical questions posed by the narrator ('how is this... useful', 'what did Bürgi do with his discovery')",
+  "humor": "none",
+  "signature_habits": [
+   "walking through arithmetic examples number by number before stating the general rule",
+   "explicitly naming the surprising absence of an operation ('we didn't have to multiply anything')",
+   "pivoting from abstract math to a physical historical artifact as the reveal"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly references specific numbers lining up on rings, rows, and columns ('looks like it's closest to...', 'we find the closest value on our outer ring') that only make sense while watching the table and slide rule diagrams move",
+ "numbers_and_evidence": "Entirely concrete worked arithmetic (specific multiplication, division, square-root examples run twice—once via table, once via slide rule) plus a direct quoted historical primary source (Kepler's manuscript line) as proof of the secrecy claim",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes by stating logarithms and the slide rule were the primary computational tools for 350 years and remain foundational today, including in modern machine learning, before pivoting into the sponsor segment",
+  "transferable_lessons": [
+   "Open with a counterfactual claim about a real artifact to turn a dry topic into a 'near-miss history' story",
+   "Prove an abstract rule with one worked numeric example, then immediately generalize it to related operations rather than just asserting the generalization",
+   "Re-demonstrate the same core trick in a second, physical form (table → mechanical device) to deepen understanding without feeling repetitive",
+   "Use a real, era-appropriate quote from a secondary historical figure to supply emotional stakes a dry math explanation can't provide",
+   "Resolve the opening paradox only at the end, using it as the hinge that connects the historical story back to the math lesson",
+   "Bridge an old, obscure technique to a modern, high-interest application (AI/ML) to justify present-day relevance before the sponsor pivot"
+  ],
+  "weaknesses": [
+   "The square-root worked example moves fast with numbers that are hard to follow by ear alone (transcript shows garbled figures like '8048'/'848'), suggesting the arithmetic is easier to follow on screen than in audio",
+   "The jump between the table-based explanation and the slide-rule explanation reuses the term 'steps' and 'red numbers' in slightly different ways, which could momentarily confuse a viewer who isn't watching closely"
+  ],
+  "key_lines": [
+   "this 400-year old book should have changed mathematics forever",
+   "notice that we didn't have to multiply anything",
+   "abandoned the child at birth and didn't raise it"
+  ]
+ },
+ "key_lines": []
+}

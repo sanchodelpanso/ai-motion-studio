@@ -1,0 +1,168 @@
+{
+ "id": "jOvKtuyX6Bg",
+ "channel": "how-money-works",
+ "title": "Yes... People ARE Angry",
+ "premise": "Incumbent politicians worldwide lost elections in 2024 because they relied on flattering macroeconomic statistics while refusing to acknowledge working-class struggles or promote their own pro-worker policies due to donor pressure and elite cultural disconnects.",
+ "central_question": "Why did telling voters that the economy is doing great fail so badly as a political strategy?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator contrasts positive headline economic indicators—like rising average incomes and low unemployment—with the harsh reality of median household stagnation, record credit card debt, and housing unaffordability, cutting directly into a montage of real-world political clips boasting about economic success.",
+  "seconds_to_central_question": 165,
+  "why_it_works": "It validates the viewer's personal financial frustration against the gaslighting of official statistics, creating immediate emotional alignment and curiosity about why leaders are so out of touch."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Contrasts stabilizing prices and high average household incomes with falling median real wages, wiped-out savings, and broken hiring systems, followed by clips of politicians bragging about job numbers.",
+   "technique": "Juxtaposes lived financial pain against tone-deaf political soundbites to create immediate validation and friction."
+  },
+  {
+   "start": "01:12",
+   "role": "setup",
+   "summary": "Frames the recent US election within a global 2024 wave where incumbents across all free democracies lost power regardless of ideology.",
+   "technique": "Zooms out from a partisan national event to a global macro trend to make the analysis feel objective and structural."
+  },
+  {
+   "start": "01:55",
+   "role": "misconception",
+   "summary": "Rebuts the government narrative that low unemployment and record stock markets mean people are thriving, explaining that workforce dropouts mask joblessness and stock gains mostly enrich the top tier.",
+   "technique": "Deconstructs headline statistics by exposing the hidden distributional inequalities underneath them."
+  },
+  {
+   "start": "02:45",
+   "role": "question",
+   "summary": "Poses the core puzzle: politicians have always exaggerated good numbers, so why has that strategy suddenly stopped working, and why didn't the incumbents run on their actual pro-worker achievements?",
+   "technique": "Pivots from an obvious observation to a counterintuitive mystery before introducing the first major analytical pillar."
+  },
+  {
+   "start": "03:00",
+   "role": "mechanism",
+   "summary": "Details how the Federal Trade Commission under Lina Khan aggressively banned non-competes, fought algorithmic price-fixing, mandated easy subscription cancellations, and blocked corporate mergers.",
+   "technique": "Provides concrete, relatable policy examples that directly affect the viewer's wallet to prove that good policies actually existed."
+  },
+  {
+   "start": "04:15",
+   "role": "complication",
+   "summary": "Explains that incumbents stayed silent about these consumer wins because wealthy donors and corporate media on both sides hated the regulator and planned to quietly remove her after the election.",
+   "technique": "Reveals the cynical incentive structure behind political silence, turning a policy success into a tragedy of donor capture."
+  },
+  {
+   "start": "05:06",
+   "role": "sponsor",
+   "summary": "Presents an ad read for the data broker removal service DeleteMe.",
+   "technique": "Uses the channel's signature catchphrase as a structural bridge into the commercial break."
+  },
+  {
+   "start": "06:06",
+   "role": "aside",
+   "summary": "Shares the narrator's personal trajectory from working-class Ohio to California high finance, noting the eerie similarity to the vice president-elect's background while keeping his own vote ambiguous.",
+   "technique": "Uses self-deprecating ethos and biographical transparency to build bipartisan credibility before tackling sensitive cultural topics."
+  },
+  {
+   "start": "07:03",
+   "role": "analogy",
+   "summary": "Uses California's multi-billion-dollar homelessness industrial complex and identity-based loan programs to illustrate how refusing to acknowledge visible everyday problems alienates even progressive voters.",
+   "technique": "Grounds abstract political alienation in a tangible local policy failure and connects it to the Channel's core philosophy."
+  },
+  {
+   "start": "08:30",
+   "role": "mechanism",
+   "summary": "Introduces the concept of 'luxury beliefs' via commentator Rob Henderson and political scientist Ruy Teixeira, showing how affluent college graduates push ideas like defunding the police that working-class minorities overwhelmingly reject.",
+   "technique": "Pairs a memorable sociological buzzword with polling data to explain class realignment without sounding purely partisan."
+  },
+  {
+   "start": "09:38",
+   "role": "payoff",
+   "summary": "Synthesizes the argument by showing that record campaign spending ($15.9 billion) forces pro-worker parties to appease wealthy donors and vocal elites rather than addressing working-class economics, though ad spending is finally hitting diminishing returns.",
+   "technique": "Brings the cultural and regulatory threads back to hard campaign finance numbers and creator-economy anecdotes."
+  },
+  {
+   "start": "11:20",
+   "role": "outro",
+   "summary": "Validates the viewer's anger regardless of how they voted, tempers extreme post-election expectations, and funnels curiosity toward a follow-up video about working-age men dropping out of the labor force.",
+   "technique": "Closes with emotional de-escalation followed by a high-curiosity hook for an adjacent demographic mystery."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why politicians have stopped getting away with hyping up macroeconomic figures (planted at 02:45, paid off across 03:00–10:15).",
+  "Why Democrats refused to campaign on their most effective pro-worker and pro-consumer achievements (planted at 02:55, paid off at 04:15).",
+  "Who the narrator actually voted for given his working-class Ohio roots and California finance career (planted at 06:40, deliberately left unresolved to maintain objectivity).",
+  "Why every viewer keeps watching the channel's animations every week (planted at 06:53, paid off immediately at 07:01 as 'the acknowledgement that there is actually a problem')."
+ ],
+ "analogies": [
+  {
+   "concept": "Political gaslighting on the economy",
+   "analogy": "Rebranding California's visible homelessness crisis as a non-issue while spending billions on unaccountable agencies",
+   "how_it_is_used": "Used mid-video as a concrete microcosm of how denying obvious problems frustrates citizens across the political spectrum."
+  },
+  {
+   "concept": "Authoritarian groupthink in progressive municipalities",
+   "analogy": "'The People's Republic of California' and 'San Francisco snow'",
+   "how_it_is_used": "Deployed briefly as ironic slang to critique local governance without derailing into a lengthy tangent."
+  }
+ ],
+ "misconceptions": [
+  "The average household making more money means typical people are doing well (corrected at 00:12 by contrasting the skewed mean with the falling median).",
+  "Low official unemployment proves the job market is healthy (corrected at 00:44 and 02:15 by pointing out labor force dropouts and white-collar layoff cycles).",
+  "All-time-high stock markets equate to broad prosperity (corrected at 02:23 by noting that equity ownership is more concentrated among the wealthy than ever).",
+  "Voters rejected economic messaging because they suddenly studied financial literacy (dismissed ironically at 02:51 before explaining donor capture and policy silence)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Mean vs. Median Split",
+   "how": "Opens by separating the average household from the median household to mathematically prove why official optimism feels like a lie to most viewers."
+  },
+  {
+   "move": "Clip Cut-In Contrast",
+   "how": "Ends a grim opening monologue by warning never to tell hurting people how grateful they should be, then immediately plays clips of politicians bragging about economic stats."
+  },
+  {
+   "move": "Hyperbolic Historical Benchmark",
+   "how": "Claims the anti-incumbent wave was so strong that even a reincarnated George Washington with a perfect campaign would have lost as an incumbent."
+  },
+  {
+   "move": "Strategic Self-Disclosure",
+   "how": "Details his upbringing in working-class Ohio and career in California investment banking, joking that he shares the exact resume of JD Vance minus the eyeliner, disarming partisan defensiveness."
+  },
+  {
+   "move": "Behind-the-Curtain Metric",
+   "how": "Shares his own YouTube channel's AdSense jump from $4 to $7 RPM during the election to make the $15.9 billion campaign spending statistic feel tangible and immediate."
+  }
+ ],
+ "voice": {
+  "person": "Mix of second person ('you') to validate viewer frustrations, first person ('I') for personal finance background and creator metrics, and collective ('we') when examining global trends.",
+  "tone": "Cynical, pragmatic, dryly empathetic, anti-establishment",
+  "sentence_style": "Long, clauses-heavy analytical sentences balanced by blunt, deadpan punchlines and conversational transitions ('all right we got to talk about it').",
+  "humor": "light — dry, cynical wit, occasional vulgarity for emphasis ('swung its regulatory dick around'), and self-deprecation ('goofy animations', 'z-list influencer').",
+  "signature_habits": [
+   "Working the channel title ('how money works') into the mid-roll transition and final sign-off.",
+   "Framing both major political parties as beholden to the same wealthy asset owners and corporate donors.",
+   "Using 'now' as a frequent transitional pivot to introduce a complication or counterargument.",
+   "Slipping in dry parenthetical jabs at elites, politicians, and himself."
+  ]
+ },
+ "visual_dependence": "low — aside from the 17-second montage of political news clips at 00:55 and a brief self-referential nod to 'my goofy animations', the entire argument is carried by the voiceover.",
+ "numbers_and_evidence": "Uses macroeconomic distinctions (mean vs. median real income since 2019), specific FTC regulatory actions, named thinkers and reports (Rob Henderson on luxury beliefs, Ruy Teixeira's 'Politics Without Winners' citing 73% vs. 20% support for police budgets), OpenSecrets campaign finance totals ($15.9 billion), and personal YouTube AdSense rates ($4 vs. $7 per 1,000 views).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Validates the viewer's election frustration while reassuring them that neither party will fulfill its best promises or worst threats, then bridges directly into a teaser for another video on working-age men leaving the workforce."
+ },
+ "transferable_lessons": [
+  "Disaggregate headline averages immediately in your hook (e.g., mean vs. median) to mathematically validate why the audience's lived experience contradicts official narratives.",
+  "State what an out-of-touch authority figure should never say, then immediately cut to archival clips of them saying exactly that.",
+  "Zoom out from a divisive national controversy to an international pattern early on to lower the viewer's partisan defenses.",
+  "Disclose your own background and biases mid-script when pivoting into culturally sensitive territory to build ethos across ideological lines.",
+  "Anchor massive, abstract spending figures (like billions in campaign ads) in a personal micro-metric from your own industry (like a sudden spike in your channel's ad rates).",
+  "Convert your sign-off into a curiosity bridge by identifying one specific demographic or sub-problem left unanswered and directing viewers to an existing video on that topic."
+ ],
+ "weaknesses": [
+  "The mid-video transition from federal antitrust regulation (Lina Khan) to California homelessness after the sponsor break feels structurally disjointed until the narrator ties both back to donor and elite incentives.",
+  "The phrase 'well into the realm of diminishing returns' is repeated verbatim within thirty seconds near the end (10:57 and 11:16), slightly dulling the punch of the campaign-spending conclusion."
+ ],
+ "key_lines": [
+  "the average household is now making more than ever before",
+  "the median household is still worse off in real terms",
+  "it's simply the acknowledgement that there is actually a problem"
+ ]
+}

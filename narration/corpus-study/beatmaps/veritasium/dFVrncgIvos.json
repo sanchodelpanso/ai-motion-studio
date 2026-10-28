@@ -1,0 +1,210 @@
+{
+ "id": "dFVrncgIvos",
+ "channel": "veritasium",
+ "title": "The Interview Question Everyone Gets Wrong",
+ "premise": "A famous Google interview brainteaser about escaping a blender at nickel size is used to show that jumping out looks physically possible but is probably biologically fatal, and that the real point of such questions isn't the answer but how you think.",
+ "central_question": "What's actually the right way to escape the blender, and is there a real physics answer to a question everyone assumed was just a silly trick?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The host poses the shrink-to-nickel-size-in-a-blender riddle and cuts to a rapid montage of random people on the street giving wildly different, mostly bad, answers",
+  "seconds_to_central_question": 34,
+  "why_it_works": "The montage of failed guesses turns the viewer into a contestant mid-thought, triggering the itch to privately test their own answer against the ones being shot down on screen"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "States the brainteaser and shows a chaotic montage of strangers' guesses, none satisfying.",
+   "technique": "crowd-sourced wrong-answer montage to establish that this is harder than it sounds"
+  },
+  {
+   "start": "01:06",
+   "role": "setup",
+   "summary": "Explains the question's origin at Google and its brutal selectivity, framing it as a real screening tool, not just internet trivia.",
+   "technique": "credentials the puzzle with a hiring statistic before trying to solve it"
+  },
+  {
+   "start": "02:12",
+   "role": "misconception",
+   "summary": "Explores the 'climb like a gecko' idea in detail, including real Van der Waals physics, then shows it fails at human scale.",
+   "technique": "builds up a plausible mechanism just to knock it down, teaching real science in the process"
+  },
+  {
+   "start": "04:32",
+   "role": "misconception",
+   "summary": "Tries the backup idea of climbing like an ant or cockroach using claws, which also proves too slow within the 60-second limit.",
+   "technique": "chains a second micro-hypothesis onto the first so the viewer feels options narrowing"
+  },
+  {
+   "start": "05:33",
+   "role": "aside",
+   "summary": "Cuts to interviews with physics grad students who themselves can't solve it, visibly stumped on camera.",
+   "technique": "uses experts' failure as a status move, implying the answer is deceptively simple"
+  },
+  {
+   "start": "06:36",
+   "role": "reveal",
+   "summary": "Delivers the 'just jump' answer via a confused back-and-forth exchange, deliberately playing up how absurd it sounds before explaining it.",
+   "technique": "stages a mini dialogue of disbelief to dramatize the reveal instead of just stating it"
+  },
+  {
+   "start": "07:14",
+   "role": "mechanism",
+   "summary": "Introduces the real biomechanics fact that animals of wildly different sizes jump to roughly the same height, citing a 17th-century scientist's finding.",
+   "technique": "grounds the surprising claim in an old historical observation to make it feel discovered rather than asserted"
+  },
+  {
+   "start": "08:18",
+   "role": "mechanism",
+   "summary": "Breaks down why: muscle strength scales with cross-sectional area (square) while weight scales with volume (cube), so small creatures are relatively far stronger.",
+   "technique": "classic square-cube law explanation, delivered with a concrete sarcomere analogy before the math"
+  },
+  {
+   "start": "09:56",
+   "role": "aside",
+   "summary": "Contrasts the real physics with how shrinking is depicted in movies, where tiny people are shown as weak and in danger.",
+   "technique": "uses pop culture as a foil to highlight the counterintuitive finding"
+  },
+  {
+   "start": "10:27",
+   "role": "complication",
+   "summary": "A guest scientist pushes back, arguing jump height alone ignores timing, force application, and lack of practice at the new scale.",
+   "technique": "introduces a credentialed skeptic to reopen the question right after it seemed settled"
+  },
+  {
+   "start": "11:32",
+   "role": "sponsor",
+   "summary": "Sponsor break for Incogni.",
+   "technique": "n/a"
+  },
+  {
+   "start": "12:35",
+   "role": "demonstration",
+   "summary": "Runs an actual simulation using the host's own measured jump height and weight, scaling it down to nickel size to test whether the jump clears the blender.",
+   "technique": "personalizes the data point (own body) to make an abstract calculation feel like a real experiment"
+  },
+  {
+   "start": "13:38",
+   "role": "complication",
+   "summary": "Adds air resistance to the simulation, showing jump height drops, and drops further if the jumper tumbles sideways mid-air.",
+   "technique": "layers successive realism corrections onto the simple model so the answer keeps shifting"
+  },
+  {
+   "start": "14:42",
+   "role": "payoff",
+   "summary": "Simulation ultimately confirms the jump clears the blender, resolving the physics debate in favor of 'just jump.'",
+   "technique": "pays off the earlier skepticism with a number, making the resolution feel earned rather than asserted"
+  },
+  {
+   "start": "15:44",
+   "role": "complication",
+   "summary": "A second twist: the G-forces needed to produce that jump are calculated at 278 G's, reframing the problem as a biological survival question instead of a mechanical one.",
+   "technique": "swaps the axis of the problem right after 'solving' it, planting a new curiosity gap"
+  },
+  {
+   "start": "16:22",
+   "role": "reveal",
+   "summary": "Biologist explains that heart, lungs, and neuron count can't be scaled down safely, so the person would likely die before completing the jump.",
+   "technique": "resolves the new gap with a grimmer, more specific answer that undercuts the earlier triumphant payoff"
+  },
+  {
+   "start": "17:26",
+   "role": "generalization",
+   "summary": "Reframes the whole exercise: Google interviewers reveal they don't actually care about the correct answer, only about how candidates reason.",
+   "technique": "retroactively reframes 20 minutes of problem-solving as not about the stated goal, a bait-and-switch on purpose"
+  },
+  {
+   "start": "19:07",
+   "role": "outro",
+   "summary": "Closes by linking silly thought experiments to real historical breakthroughs (Einstein, Euler, Schrödinger), elevating the blender question to the same category.",
+   "technique": "widens the lens from one puzzle to a universal principle about embracing ridiculous questions"
+  }
+ ],
+ "curiosity_gaps": [
+  "Opened at 00:00 with 'everyone gets wrong' — paid off at 06:36 with the jump answer",
+  "Opened at 06:36 ('just jump' sounds impossible) — paid off at 07:14-09:23 with the jump-height biomechanics explanation",
+  "Opened at 10:27 when a skeptic challenges the jump answer — paid off at 14:42 with the simulation result",
+  "Opened at 15:13-15:44 when the host's 'spidey sense' flags something still wrong — paid off at 16:22-17:00 with the biological death verdict",
+  "Opened implicitly throughout ('is this question even a good hiring tool?') — paid off at 17:56-18:34 with Google's own admission that brain teasers are a waste of time"
+ ],
+ "analogies": [
+  {
+   "concept": "muscle strength from sarcomeres",
+   "analogy": "sarcomeres as tiny springs, with length depending on springs in series and strength on springs in parallel",
+   "how_it_is_used": "introduced before the square-cube math to give an intuitive mechanical picture, then the formal scaling law is layered on top"
+  },
+  {
+   "concept": "Van der Waals adhesion",
+   "analogy": "a gecko's foot as essentially using the same weak atomic attraction that holds graphite's layers together like a stack of paper",
+   "how_it_is_used": "extended analogy used to explain the physics, then explicitly broken when an expert says it wouldn't actually work at human scale"
+  },
+  {
+   "concept": "jumping out of a tiny blender",
+   "analogy": "equated to leaping over an eight-story building",
+   "how_it_is_used": "introduced to make the 'just jump' answer feel absurd right before the video argues it's actually feasible"
+  }
+ ],
+ "misconceptions": [
+  "That a shrunk person could climb out using gecko-like stickiness; confronted by walking through the real Van der Waals mechanism and showing it's too weak at human scale.",
+  "That smaller/weaker-looking creatures (squirrels, ants) must be less capable than larger ones; confronted with the square-cube law showing they're proportionally far stronger.",
+  "That movies accurately show shrunk humans as fragile and overwhelmed by their environment; confronted by the physics suggesting they'd actually be overpowered.",
+  "That solving the jump-height physics settles the problem; confronted by the G-force and biological survival analysis showing the jumper would likely die first."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "street-interview chorus of wrong guesses",
+   "how": "opens and later revisits raw, unedited failed attempts from random people and students to make the viewer feel the problem's real difficulty before any explanation begins"
+  },
+  {
+   "move": "staged disbelief dialogue",
+   "how": "frames the jump answer as a conversation where one person refuses to believe it works, forcing the explanation to be dramatized rather than lectured"
+  },
+  {
+   "move": "successive complication stacking",
+   "how": "repeatedly reopens a 'solved' answer by adding one more layer of realism (air resistance, tumbling, G-forces, biology), each time changing the verdict"
+  },
+  {
+   "move": "credential drop mid-argument",
+   "how": "brings in a biomechanics researcher and a biologist at the exact moment their expertise is needed to adjudicate a stalled debate"
+  },
+  {
+   "move": "late reframe of the stakes",
+   "how": "reveals near the end that the correct answer was never the actual point of the interview question, undercutting the video's own 20-minute quest"
+  }
+ ],
+ "voice": {
+  "person": "Narrator mostly uses 'I' for personal research and reactions, occasionally 'we' when grouping with the viewer or research team; direct 'you' used when posing the riddle or the jump mechanics to the viewer",
+  "tone": "curious, slightly self-deprecating, playful but rigorous",
+  "sentence_style": "short declarative setup sentences followed by one specific number or fact; frequent rhetorical questions used as beat transitions",
+  "humor": "light, mostly through absurd interview answers and self-aware jabs about 'overthinking it'",
+  "signature_habits": [
+   "turns to on-camera interviews instead of narrating facts solo",
+   "uses a running simulation/model as a recurring prop to adjudicate disagreements",
+   "narrates his own doubt in first person before resolving it with data"
+  ]
+ },
+ "visual_dependence": "high — the montage of interview answers, the gecko/ant footage, the animal jump-height comparison clips, and the blender simulation all carry information (comparisons, numbers appearing on screen) that the narration only partially describes in words",
+ "numbers_and_evidence": "Numbers are introduced as concrete, surprising facts dropped mid-explanation (0.2% Google acceptance rate, 1500x horse-to-squirrel weight ratio, 86 billion neurons, 278 G's) rather than as a data dump; the simulation is run live on the host's own body measurements, and credentialed experts (biomechanics lab, a biologist, a physicist) are brought in at decision points to validate or challenge a specific claim.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Moves from the specific verdict (brain teasers don't predict job performance) to a broader claim that silly thought experiments, including famous ones from the history of science, are valuable precisely because they force new ways of thinking."
+ },
+ "transferable_lessons": [
+  "Open with real people failing at the puzzle on camera before you explain anything, so the audience feels the difficulty before the solution.",
+  "Build and knock down at least two plausible-but-wrong hypotheses before revealing the real answer, using genuine science in each failed attempt so time isn't wasted.",
+  "Stage the reveal as a disbelieving dialogue rather than a flat statement, so the 'twist' lands as a scene, not a lecture.",
+  "After the answer seems settled, add one more escalating complication (here: a second physics layer, then a biological one) to keep tension alive to the very end.",
+  "Bring in a live expert or test specifically at the moment a claim needs adjudicating, not up front, so their input resolves a visible disagreement.",
+  "End by zooming out from the narrow puzzle to a general principle, so the specific trivia question retroactively becomes evidence for a bigger idea."
+ ],
+ "weaknesses": [
+  "The middle stretch (climbing attempts) runs long with two near-identical failed-hypothesis sequences (gecko, then ant/cockroach) that cover similar ground.",
+  "The sponsor break lands awkwardly mid-cliffhanger, right as the simulation results are about to be revealed.",
+  "The final reframe that brain teasers don't matter for hiring arrives abruptly after 17 minutes spent treating the physics answer as the real point, which can feel like the video undercutting its own stakes."
+ ],
+ "key_lines": [
+  "There is this famous Google interview question that everyone gets wrong.",
+  "Just jump!",
+  "You can jump out of the freaking blender."
+ ]
+}

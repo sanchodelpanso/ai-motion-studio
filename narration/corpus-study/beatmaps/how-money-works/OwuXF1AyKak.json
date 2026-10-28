@@ -1,0 +1,173 @@
+{
+ "id": "OwuXF1AyKak",
+ "channel": "how-money-works",
+ "title": "Online Piracy's Great Comeback",
+ "premise": "Online piracy is returning not merely out of corporate greed, but because inflated valuations force Netflix to squeeze margins while broken Hollywood film economics trap legacy studios into fragmenting the streaming market.",
+ "central_question": "If everyone knows higher prices and splintered streaming services drive people back to piracy, why are media companies doing it anyway?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator recalls the early-2010s peak of file sharing, notes that faster internet and cheaper storage should have accelerated piracy but instead saw it collapse, and then rejects the obvious explanation that streaming's recent decline in quality is just simple corporate shortsightedness—claiming companies knew this would happen all along.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "It validates the viewer's existing assumption about why piracy died and returned, then immediately tells them that assumption is incomplete, triggering a need to learn the hidden corporate motive."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Recounts the massive scale of early-2010s piracy and points out the paradox that better technology coincided with piracy's sudden collapse rather than its growth.",
+   "technique": "Establishes nostalgia and striking scale statistics, then pivots on an abrupt three-word reversal."
+  },
+  {
+   "start": "00:47",
+   "role": "misconception",
+   "summary": "Summarizes the conventional wisdom—that cheap streaming killed piracy and greedy streaming brought it back—before claiming studios foresaw this outcome all along.",
+   "technique": "Flattery-then-subversion: articulates the viewer's own theory clearly, asks if it seems simple, and immediately pulls the rug out."
+  },
+  {
+   "start": "01:20",
+   "role": "question",
+   "summary": "Cuts together clips of frustrated consumers and corporate executives discussing profit margins, then frames the core inquiry into what truly drove piracy away and what is bringing it back.",
+   "technique": "Juxtaposes relatable user frustration with cold executive jargon to sharpen the tension before stating the thesis question."
+  },
+  {
+   "start": "01:46",
+   "role": "mechanism",
+   "summary": "Explains that most people prefer paying for media if it is convenient, citing research showing pirates were actually the heaviest legal buyers when friction was low.",
+   "technique": "Uses counterintuitive empirical data to reframe pirates from thieves into high-volume consumers facing a distribution problem."
+  },
+  {
+   "start": "03:01",
+   "role": "complication",
+   "summary": "Contrasts the effortless early days of on-demand streaming with today's fragmented landscape where finding a single old movie requires searching across platforms and VPNs.",
+   "technique": "Builds a concrete, escalating scenario of user friction to make the return to piracy feel like a rational consumer choice."
+  },
+  {
+   "start": "04:12",
+   "role": "complication",
+   "summary": "Rejects the 'dumb greedy companies' explanation a second time by comparing video to music streaming, where piracy remains dead because every platform carries almost every song.",
+   "technique": "Introduces a control-group comparison (music vs. film) to prove that the streaming model itself isn't the root flaw."
+  },
+  {
+   "start": "05:17",
+   "role": "sponsor",
+   "summary": "Pitches a document-scanning app through a personal anecdote about coffee-stained tax receipts.",
+   "technique": "Bridges from the channel's signature catchphrase directly into a relatable financial chore."
+  },
+  {
+   "start": "06:10",
+   "role": "mechanism",
+   "summary": "Examines Netflix's financials, showing that despite billions in profit, its half-trillion-dollar valuation requires a 57-year payback period unless it aggressively widens margins through price hikes and cost cuts.",
+   "technique": "Translates abstract valuation math into a concrete, absurd time horizon (57 years) to explain executive behavior."
+  },
+  {
+   "start": "07:32",
+   "role": "mechanism",
+   "summary": "Breaks down Netflix's stabilizing infrastructure costs and shrinking licensing catalog as rival studios pull their intellectual property to launch competing platforms.",
+   "technique": "Separates technological tailwinds from licensing headwinds to set up why catalog loss doesn't hurt the market leader."
+  },
+  {
+   "start": "08:24",
+   "role": "reveal",
+   "summary": "Reveals why Netflix doesn't mind piracy: when titles leave Netflix for rival services and get pirated instead, it starves competitors without costing Netflix anything, and historically even gave Netflix free market research.",
+   "technique": "Answers a major curiosity gap by showing how an industry-wide problem acts as a competitive weapon for the incumbent."
+  },
+  {
+   "start": "09:50",
+   "role": "complication",
+   "summary": "Shifts perspective to legacy Hollywood studios, explaining their prisoner's dilemma: consolidating back onto Netflix surrenders their investments, while competing alone worsens the user experience.",
+   "technique": "Pivots via a conversational Q&A transition to examine the other side of the market."
+  },
+  {
+   "start": "10:22",
+   "role": "mechanism",
+   "summary": "Explains why movie studios cannot copy the music industry's cooperative model: films cost vastly more to make, lack alternative revenue like touring, and lost their DVD safety net just as box office attendance stagnated.",
+   "technique": "Uses structural economic comparison to turn executive incompetence into an unavoidable industry trap."
+  },
+  {
+   "start": "11:36",
+   "role": "payoff",
+   "summary": "Shows how studios gambled on ultra-expensive blockbusters to drive streaming sign-ups, only to suffer massive box office losses and high subscriber churn that force further price hikes and push more viewers to piracy.",
+   "technique": "Closes the causal loop, connecting Hollywood's production budgets directly back to the consumer's ruined streaming experience."
+  },
+  {
+   "start": "13:10",
+   "role": "outro",
+   "summary": "Wraps up the studios' no-win situation and transitions into a call to action for the channel's Spotify feed and another video.",
+   "technique": "Uses the video's theme of ad-heavy platforms as a playful segue to plug an ad-free listening option."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why did file sharing suddenly collapse after 2012 even though internet speeds and storage got better? (Planted at 00:38, paid off superficially at 00:52 and deeper at 03:01)",
+  "Why isn't 'streaming services got greedy and worse' the real story behind piracy's return? (Planted at 01:08 and re-planted at 04:19, paid off across 04:31–12:55)",
+  "Why is music streaming immune to the piracy comeback that plagues video streaming? (Planted at 04:31, paid off at 10:26)",
+  "Why did Netflix know from day one that it would push users back to piracy and not care? (Planted at 06:19, paid off at 08:28)"
+ ],
+ "analogies": [
+  {
+   "concept": "Regulators trying to shut down decentralized torrent sites like The Pirate Bay",
+   "analogy": "Playing a game of whack-a-mole",
+   "how_it_is_used": "Introduced briefly before explaining how users downloaded backup copies of the entire site to rehost it instantly."
+  },
+  {
+   "concept": "Why Netflix secretly benefits when piracy hurts rival streaming platforms",
+   "analogy": "Amazon and retail shoplifting—Amazon doesn't endorse shoplifting, but physical theft hurts brick-and-mortar competitors far more than it hurts an online warehouse.",
+   "how_it_is_used": "Introduced after the formal explanation and academic evidence to make asymmetric competitive damage intuitively obvious."
+  }
+ ],
+ "misconceptions": [
+  "People pirate mainly because they are cheap and want free stuff: confronted with an Australian survey showing pirates actually spent more on legal media than non-pirates when convenient options existed.",
+  "Piracy returned simply because streaming executives got dumb and greedy: confronted twice by asking 'Pretty simple, right?' and then demonstrating that music streaming stayed convenient while film studios faced structural valuation and production-cost traps."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Double Strawman Fake-Out",
+   "how": "States the viewer's likely surface-level conclusion twice (at 01:05 and 04:12), asks if it sounds simple or straightforward, and immediately invalidates it to justify going deeper into the economics."
+  },
+  {
+   "move": "Plausible Deniability Euphemisms",
+   "how": "Refers to piracy through playful nautical metaphors ('frequent the high seas', 'make the trip to the bay', 'port of choice') and adds 'hypothetically, of course' to keep the tone conspiratorial and light."
+  },
+  {
+   "move": "Cross-Industry Control Group",
+   "how": "Uses the music industry—which suffered 95% piracy in the 2010s but now experiences almost none—to isolate what is uniquely broken about Hollywood movie economics."
+  },
+  {
+   "move": "Relatable Friction Escalation",
+   "how": "Walks step-by-step through the modern ordeal of trying to watch a specific 1984 movie across split seasons, search engines, and VPNs so the viewer feels the frustration before hearing the economic theory."
+  }
+ ],
+ "voice": {
+  "person": "Conversational first-person singular ('I') paired with direct second-person address ('you') that treats the viewer as a fellow frustrated consumer.",
+  "tone": "Cynical, dry, pragmatic, and conspiratorially witty.",
+  "sentence_style": "Medium-length declarative sentences punctuated by abrupt two-to-four-word reversals ('But it didn't.', 'Wrong.') and rhetorical questions that pivot between sections.",
+  "humor": "Light and dry, consisting of self-deprecating weight jokes, ironic understatement about corporate motives, and nautical euphemisms for illegal downloading.",
+  "signature_habits": [
+   "Summarizing an obvious theory and following it with 'Pretty simple, right?' before dismantling it.",
+   "Apologizing wryly before introducing hard corporate numbers or financial statements.",
+   "Using nautical slang ('high seas', 'port of choice') instead of repeating the word piracy.",
+   "Working the channel title into the thesis transition and the final sign-off."
+  ]
+ },
+ "visual_dependence": "medium; the argument is fully intelligible from audio alone, but several beats explicitly hand off to visuals—including unintroduced third-party video clips of consumers and executives (01:16–01:44), a visual demonstration of what watching a movie looked like 57 years ago ('looked like this' at 06:48), and an on-screen gag interrupted by a movie clip (07:09–07:14).",
+ "numbers_and_evidence": "Weaves punchy, memorable ratios (one-third of internet traffic, 95% of music pirated, 19 of the 20 most expensive films) with back-of-the-envelope valuation math (dividing Netflix's $500B+ market cap by $8.7B net income to get 57 years) and named academic studies (the 2023 'Pirate and Chill' paper), pausing to comment on amusing details of the sources.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Concludes that Hollywood executives are trapped in a self-defeating cycle where every attempt to recoup losses drives more viewers to piracy, then pivots on the topic of annoying ads to plug the channel's ad-free Spotify uploads and a related video."
+ },
+ "transferable_lessons": [
+  "Summarize the viewer's most likely explanation in the first minute, ask 'Seems simple, right?', and immediately reject it to earn permission for a deeper structural analysis.",
+  "Use an adjacent industry as a control group (like comparing music streaming to video streaming) to prove that a technology isn't broken—the specific business model is.",
+  "Translate abstract market valuations into absurd human timeframes by dividing market cap by annual net income to show how many decades investors would have to wait for a payoff.",
+  "Show how an industry-wide crisis can secretly benefit the market leader if the damage falls disproportionately on its rivals.",
+  "When citing academic papers or historical studies, highlight one quirky or ironic detail about the source itself to keep data-heavy passages entertaining."
+ ],
+ "weaknesses": [
+  "The cold-open montage of consumer and executive clips around 01:16–01:44 has no verbal setup or speaker attribution, which can briefly disorient listeners who aren't watching the screen.",
+  "Repeating the 'streaming got worse, pretty straightforward, right? Wrong' fake-out at 04:12 closely echoes the opening beat at 01:05, making the first four minutes feel slightly circular before the music comparison lands."
+ ],
+ "key_lines": [
+  "But then it just stopped.",
+  "It might not be streaming that's broken.",
+  "We need to become movie studios faster than movie studios"
+ ]
+}

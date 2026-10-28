@@ -1,0 +1,168 @@
+{
+ "id": "s2oql936g94",
+ "channel": "how-money-works",
+ "title": "WTF Does the Board of Directors Actually Do?",
+ "premise": "Rather than fiercely protecting shareholders and holding executives accountable as intended, modern public company boards primarily serve as lucrative, low-effort influence networks, political signals, and post-retirement rewards shaped by institutional index fund rules.",
+ "central_question": "What does a corporate board of directors actually do all day, and why do companies put people like Dana White on them?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "Starts with the seemingly bizarre news that Meta appointed UFC president Dana White to its board, then immediately argues this is normal by tracing a dizzying, circular chain of interlocking board seats across Boeing, Vanguard, Pfizer, Coca-Cola, Netflix, FX, Fox, and Qualcomm.",
+  "seconds_to_central_question": 50,
+  "why_it_works": "It takes a viral pop-culture news item and reframes it through a rapid-fire 'six degrees of separation' corporate web, triggering the viewer's suspicion of elite insider clubs before posing the blunt question of what these insiders actually do."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces Dana White joining Meta's board and maps out a circular web of interlocking directorates starting and ending at Boeing, punctuated by news clips.",
+   "technique": "Uses a breathlessly chained list of names and companies that loops back to where it started to make corporate leadership feel like an insular, self-dealing club."
+  },
+  {
+   "start": "01:02",
+   "role": "mechanism",
+   "summary": "Explains the textbook function of a board: attending quarterly briefings, advising or vetoing major projects, firing the CEO, and curbing short-term executive greed.",
+   "technique": "Establishes the idealized textbook model first ('what they are supposed to do') as a baseline that the rest of the video can systematically dismantle."
+  },
+  {
+   "start": "02:38",
+   "role": "complication",
+   "summary": "Reveals that public directors face no boss, don't technically have to show up, and earn hundreds of thousands to millions of dollars per board seat.",
+   "technique": "Contrasts the high-minded responsibility just described with the absurdly lax accountability and massive pay, planting a curiosity gap about why multiple-board hoarding recently changed."
+  },
+  {
+   "start": "03:27",
+   "role": "mechanism",
+   "summary": "Walks through how startup boards work: founders and Venture Capitalists take unpaid seats not for salary, but for inside information and the power to fire the founder.",
+   "technique": "Frames an institutional explanation as second-person career advice ('how you land a job on a board') to keep dry governance mechanics engaging."
+  },
+  {
+   "start": "05:00",
+   "role": "question",
+   "summary": "Transitions from private startups to public companies, questioning whether shareholder voting actually produces boards that represent investors.",
+   "technique": "Uses a sarcastic rhetorical question followed by the channel's signature catchphrase right before the mid-roll break to lock in retention."
+  },
+  {
+   "start": "05:17",
+   "role": "sponsor",
+   "summary": "Pitches Ground News by comparing left-wing and right-wing headlines about the Los Angeles wildfires.",
+   "technique": "Connects media literacy and uncovering hidden funding biases to the video's theme of corporate transparency."
+  },
+  {
+   "start": "06:34",
+   "role": "reveal",
+   "summary": "Uses the high average age of S&P 500 directors (63.1) to reveal their actual function: serving as a rolodex of political, regulatory, and business connections.",
+   "technique": "Anchors a cynical claim in a concrete demographic statistic, then pivots back to the opening Dana White example to pay off why he was actually chosen."
+  },
+  {
+   "start": "07:10",
+   "role": "payoff",
+   "summary": "Explains that Meta appointed Dana White both as a direct bridge to the incoming Trump administration to fend off FTC/SEC scrutiny and as a public marketing signal.",
+   "technique": "Peels back two layers of motive—first the obvious political connection, then the subtler PR motive of why Meta chose a loud celebrity over a quiet lobbyist."
+  },
+  {
+   "start": "08:25",
+   "role": "generalization",
+   "summary": "Broadens the political point to show how defense contractors hire retired generals for credibility and how regulators are implicitly bribed with cushy post-government board seats.",
+   "technique": "Escalates from legal networking to soft corruption ('something you're not really allowed to say out loud'), making the viewer feel privy to an unspoken secret."
+  },
+  {
+   "start": "09:38",
+   "role": "complication",
+   "summary": "Investigates who actually votes for public boards: giant passive index fund managers (Vanguard, BlackRock, State Street) voting on behalf of apathetic retail investors.",
+   "technique": "Preempts conspiracy theories ('lizard man rabbit hole') to establish credibility before explaining the mundane but massive structural power of index funds."
+  },
+  {
+   "start": "10:46",
+   "role": "payoff",
+   "summary": "Pays off the earlier mystery about why directors no longer hold dozens of seats: BlackRock and Vanguard banned voting for anyone on more than four boards, immediately capping S&P 500 seats at exactly four.",
+   "technique": "Delivers a delayed payoff from the 3-minute mark with a striking empirical proof of institutional power."
+  },
+  {
+   "start": "11:19",
+   "role": "complication",
+   "summary": "Argues that asset managers' ESG and diversity voting guidelines allow companies to evade real government regulation and let CEOs stack boards with compliant box-tickers.",
+   "technique": "Concedes the surface appeal of a policy ('might very well be great initiatives') before exposing its unintended perverse incentives."
+  },
+  {
+   "start": "12:30",
+   "role": "recap",
+   "summary": "Summarizes the video's findings as a cynical four-step checklist for landing a board seat, concluding that stagnant boards breed trend-chasing companies.",
+   "technique": "Returns to the satirical 'how-to guide' framing to synthesize all arguments, then bridges directly into a related video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why did Meta really put UFC boss Dana White on its board? (Planted at 00:00, paid off at 07:10)",
+  "What do corporate boards actually do if their textbook job is so minimal? (Planted at 00:50, paid off across 06:34–09:15)",
+  "Why did the practice of executives sitting on dozens of boards suddenly stop a few years ago? (Explicitly planted at 03:20, paid off at 10:46)"
+ ],
+ "analogies": [
+  {
+   "concept": "Venture capital board control clauses that allow investors to fire a startup's founder",
+   "analogy": "A 'big red button' option",
+   "how_it_is_used": "Used briefly during the startup governance section to make abstract bylaw voting rights feel visceral and high-stakes."
+  },
+  {
+   "concept": "Elderly corporate directors clinging to their positions for decades",
+   "analogy": "Holding a board seat like a US Senate seat",
+   "how_it_is_used": "Used as a quick satirical jab when discussing the 63.1-year average age of S&P 500 directors, simultaneously poking fun at aged politicians."
+  }
+ ],
+ "misconceptions": [
+  "Sitting on a board of directors is a demanding, full-time executive job — dismantled by showing directors only attend quarterly or monthly presentations and have no supervisor who can fire them.",
+  "Shareholder democracy ensures public boards fiercely check CEO pay and performance — dismantled by showing how passive index funds dominate voting and how boards act as cozy clubs.",
+  "Vanguard, BlackRock, and State Street secretly own everything in a shadowy conspiracy — nuanced by explaining they hold shares in trust for everyday passive investors who simply don't bother voting."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Circular Name-Chain",
+   "how": "Links eight executives and companies in a single breathless sentence that starts at Boeing and loops right back to Boeing, proving how insular the corporate elite is through sheer syntax."
+  },
+  {
+   "move": "Satirical Career Guide Framing",
+   "how": "Disguises systemic critique of corporate corruption as practical, second-person career advice on 'how you too can land a cushy seven-figure board gig' (used at 03:27, 09:15, and 12:30)."
+  },
+  {
+   "move": "Thinly Veiled Hypothetical",
+   "how": "Introduces a 'completely random example' of a CEO wanting to burn $46 billion on an augmented reality social platform—an obvious, deadpan dig at Mark Zuckerberg's Metaverse."
+  },
+  {
+   "move": "Conspiracy Defusal",
+   "how": "Acknowledges extreme internet theories about BlackRock and Vanguard ('lizard man rabbit hole') to sound reasonable before demonstrating that the mundane reality of proxy voting is still deeply concerning."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second-person ('you') addressing the viewer as an aspiring insider or startup founder, mixed with third-person institutional analysis.",
+  "tone": "Cynical, dry, world-weary, and matter-of-fact.",
+  "sentence_style": "Long, multi-clause explanatory sentences punctuated by short, deadpan ironic understatements.",
+  "humor": "Frequent; relies on dry sarcasm, ironic understatement ('a man who is definitely not having a midlife crisis'), and cynical asides about corporate and political hypocrisy.",
+  "signature_habits": [
+   "Dropping the channel name ('it's time to learn how money works') as a structural transition between the textbook theory and the cynical reality",
+   "Framing systemic flaws or regulatory capture as cheeky 'career tips' for the viewer",
+   "Using specific, pointedly non-random dollar figures as 'random examples' to mock real corporate blunders",
+   "Comparing corporate dysfunctions to US congressional politics as a recurring punchline"
+  ]
+ },
+ "visual_dependence": "low — the script is nearly 100% self-contained audio narration, relying on visuals only to punctuate transitions with brief news broadcast and political speech clips (at 00:52 and 07:33) and to display side-by-side headlines during the sponsor read.",
+ "numbers_and_evidence": "Selectively deploys specific figures sourced from 'company filings' and 'Fortune Magazine' (e.g., $46 billion AR spend, $397k–$4.2M Meta director pay, 63.1 average S&P 500 director age, exactly 4 board seat cap) as concrete anchors rather than overwhelming the viewer with dense charts.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Wraps up with a satirical four-step checklist for becoming a board member, notes how stagnant boards cause companies to chase mindless trends, and funnels the viewer directly into another video on why companies act dumb."
+ },
+ "transferable_lessons": [
+  "Open with a viral, seemingly bizarre news event, then prove it is actually standard operating procedure by chaining together rapid-fire examples that loop back to the start.",
+  "Structure institutional explainers into two halves: first lay out the textbook ideal ('what they are supposed to do'), then pivot at the midpoint to the cynical reality ('what they actually do').",
+  "Disguise dry structural mechanics as a tongue-in-cheek 'how-to guide' for the viewer trying to game the system.",
+  "Plant a specific anomaly early (e.g., why nobody sits on 10 boards anymore) and withhold the explanation until a later section where it serves as proof of a deeper systemic force.",
+  "Use hyper-specific real-world failures disguised as 'completely random hypothetical examples' to reward viewers who are paying attention.",
+  "Preemptively mock extreme conspiracy theories about your topic so your actual critique of institutional power sounds grounded and undeniable."
+ ],
+ "weaknesses": [
+  "The startup Venture Capital section (03:27–05:00), while informative, detours away from the central hook about massive public company boards and delays the Dana White payoff.",
+  "The late critique of ESG/diversity voting guidelines (11:30–12:20) is asserted quickly without concrete examples or data, contrasting with the well-substantiated point about the four-board limit right before it."
+ ],
+ "key_lines": [
+  "it's a great big club and you ain't in it",
+  "what the do these people actually do",
+  "well it's time to learn how money Works"
+ ]
+}

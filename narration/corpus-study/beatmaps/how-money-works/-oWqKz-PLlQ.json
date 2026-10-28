@@ -1,0 +1,174 @@
+{
+ "id": "-oWqKz-PLlQ",
+ "channel": "how-money-works",
+ "title": "WTF Do Venture Capitalists Actually Do?",
+ "premise": "Venture capital is an early-stage branch of private equity whose fee structure and fierce competition for deals incentivize managers to chase hype, skip due diligence, and offload unvetted startups onto later investors before frauds or failures come to light.",
+ "central_question": "What do venture capitalists actually do all day, and how do they get rich even when the startups they back turn out to be frauds?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator states that a massive industry is covertly taking the viewer's own money and funneling it into infamous startup disasters, then immediately asks what these managers actually do and cuts to a montage of real financial media clips bragging about massive valuations.",
+  "seconds_to_central_question": 10,
+  "why_it_works": "It triggers personal financial stakes ('your money whether you know it or not') paired with ironic juxtaposition ('promising startups' followed by notorious collapses), making the viewer question how an industry so visibly reckless keeps operating."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the massive scale of venture capital, implicates the viewer's own money in famous startup implosions, and plays a montage of media clips celebrating giant tech windfalls.",
+   "technique": "Ironic contrast between catastrophic frauds and the self-congratulatory tone of financial television."
+  },
+  {
+   "start": "00:50",
+   "role": "setup",
+   "summary": "Places venture capital inside the broader category of private equity and explains why private markets are less regulated, less liquid, and more expensive than public stocks.",
+   "technique": "Taxonomic zooming—defining the parent category first by contrasting it against the public stock apps the viewer already understands."
+  },
+  {
+   "start": "01:47",
+   "role": "mechanism",
+   "summary": "Contrasts traditional private equity strategies (buyouts and rescue funds that strip costs and fire workers) with venture capital, which funds brand-new ideas from scratch.",
+   "technique": "Rule-of-three comparison where the first two options share a grim punchline ('laying off staff and improving processes') to set up the third option as the clean-hands alternative."
+  },
+  {
+   "start": "02:32",
+   "role": "setup",
+   "summary": "Casts the viewer as a newly minted venture capital general partner who must follow a multi-step playbook to become a billionaire, beginning with Step 1: raising capital under accredited investor rules.",
+   "technique": "Second-person roleplay framing ('you wake up one day...') that turns dry regulatory criteria into instructions for a cynical game."
+  },
+  {
+   "start": "03:36",
+   "role": "complication",
+   "summary": "Reveals the regulatory loophole that allows VCs to tap regular people's retirement savings via pension funds, fulfilling the hook's claim that the viewer's money is at risk.",
+   "technique": "Sarcastic regulatory critique followed by the channel's signature title drop before breaking for the sponsor."
+  },
+  {
+   "start": "04:08",
+   "role": "sponsor",
+   "summary": "Pitches HubSpot's free business plan template by tying it to the video's theme of startup creation and sharing a brief personal admission about starting his own channel without a plan.",
+   "technique": "Thematic bridge from startup funding to business planning, softened by self-deprecation."
+  },
+  {
+   "start": "05:00",
+   "role": "mechanism",
+   "summary": "Introduces Step 2 (finding ventures) and the power-law math of VC: making 100 small bets hoping a single 1,000x winner pays for 99 total wipeouts.",
+   "technique": "Quantifying the extreme asymmetry of returns to show why individual company failures don't bother early investors."
+  },
+  {
+   "start": "05:45",
+   "role": "complication",
+   "summary": "Explains the deal-sourcing dilemma—open doors attract junk, narrow filters miss unicorns—and how low interest rates forced VCs to market themselves as thought leaders just to win deals.",
+   "technique": "Presents a double-bind trade-off, then introduces historical macro context (the 2021 boom) to show how incentives warped behavior."
+  },
+  {
+   "start": "06:34",
+   "role": "misconception",
+   "summary": "Clarifies that VCs get paid largely on assets under management rather than performance, and uses a scene from the TV show Succession to debunk the 'Shark Tank' myth that founders beg investors for cash.",
+   "technique": "Pop-culture analogy paired with a direct inversion of a popular TV trope (Shark Tank vs. Succession)."
+  },
+  {
+   "start": "07:36",
+   "role": "complication",
+   "summary": "Shows how fierce competition for deals caused VCs to abandon due diligence even on later-stage startups lest a rival firm write a faster check.",
+   "technique": "Escalation of absurdity—moving from 'cannot audit a napkin idea' to 'refusing to audit established companies because checking the books takes too long.'"
+  },
+  {
+   "start": "08:30",
+   "role": "mechanism",
+   "summary": "Moves to Step 3 (scaling the business), explaining how VCs take board seats and push for rapid user growth and product features over actual profitability to justify higher valuations.",
+   "technique": "Reveals the perverse metric substitution at the heart of the industry: trading profit for top-line growth stories."
+  },
+  {
+   "start": "09:16",
+   "role": "reveal",
+   "summary": "Explains the hot-potato dynamic: early VCs tolerated or encouraged founder lies because they could flip their shares to the next round of uncritical investors before the truth came out.",
+   "technique": "Connects the structural incentives directly to moral hazard, capping the explanation with Warren Buffett's 'swimming naked' aphorism and an audio clip on market turmoil."
+  },
+  {
+   "start": "10:15",
+   "role": "payoff",
+   "summary": "Catalogs a rogue's gallery of VC-backed founders recently convicted or indicted for massive fraud (Charlie Javice, Rishi Shah, Trevor Milton, Sam Bankman-Fried, Elizabeth Holmes) and notes how VCs quietly scrub their past praise.",
+   "technique": "Rapid-fire enumeration of concrete criminal cases that proves the systemic critique was not hypothetical."
+  },
+  {
+   "start": "11:44",
+   "role": "outro",
+   "summary": "Briefly outlines Step 4 (the big exit via IPO, SPAC, or acquisition) and uses the need for investment bankers at that stage to funnel viewers directly into another video on the channel.",
+   "technique": "Cliffhanger handoff—truncating the final step of the framework to create a seamless curiosity bridge to a sister video."
+  }
+ ],
+ "curiosity_gaps": [
+  "How is my own money ending up in reckless venture capital funds without my knowledge? (Planted at 00:00, paid off at 03:45 via the pension fund middleman loophole.)",
+  "What are the 'five simple steps' to becoming a billionaire VC? (Planted at 02:44, unfolded across the whole video, though playfully left at four steps by the end.)",
+  "Why doesn't fund performance actually matter much for how a VC gets paid? (Explicitly teased at 06:43 with 'I'll get to that later', paid off between 06:48 and 09:45 via stacked fundraising cycles and dumping shares onto later rounds.)"
+ ],
+ "analogies": [
+  {
+   "concept": "The inverted power dynamic between VCs and founders during a low-interest-rate boom",
+   "analogy": "A scene in Succession where a billionaire heir buys trendy sneakers to impress art-startup founders and still gets rejected, contrasted with Shark Tank",
+   "how_it_is_used": "Used after explaining VC fee incentives to make the abstract macro concept of 'too much capital chasing too few startups' concrete and socially vivid."
+  },
+  {
+   "concept": "High interest rates exposing fraudulent or unprofitable VC-backed startups",
+   "analogy": "Warren Buffett's famous line about the tide going out and revealing who has been swimming naked",
+   "how_it_is_used": "Used as a transitional hinge between the mechanics of growth-at-all-costs (Step 3) and the real-world wave of founder prison sentences."
+  }
+ ],
+ "misconceptions": [
+  "Ordinary people aren't exposed to VC crashes because SEC accredited-investor laws bar them from participating — confronted by showing that pension funds act as legal middlemen investing workers' retirement savings anyway.",
+  "Startups pitch and beg stony-faced VCs for money like on Shark Tank — overturned by showing that for a decade of cheap money, VCs had to pander to founders and skip audits just to win deals.",
+  "VCs only make money if the companies they pick become sustainably profitable — corrected by explaining management fees on total capital raised and the ability to offload overhyped stakes onto late-stage or public buyers before collapse."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical second-person roleplay",
+   "how": "Addresses the viewer as an aspiring billionaire general partner ('you wake up one day...', 'as a savvy venture capitalist, you...') so that unethical industry habits sound like cheerful how-to advice."
+  },
+  {
+   "move": "Deadpan rule-of-two repetition",
+   "how": "Describes two supposedly distinct private equity strategies (buyout funds and rescue funds) and ends both definitions with the exact same phrase ('by laying off staff and improving processes') to mock industry jargon."
+  },
+  {
+   "move": "Ironic juxtaposition in the hook",
+   "how": "Calls FTX, Theranos, and WeWork 'promising startups' in the opening breath to immediately establish a dry, satirical lens."
+  },
+  {
+   "move": "Intentional framework truncation",
+   "how": "Promises 'five simple steps' at 02:44 but stops at Step 4 (The Big Exit), outsourcing the final phase to a linked video on investment bankers to drive channel binge-watching."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second person ('you') casting the viewer as the VC manager, with occasional first person ('I') for structural signposting and sponsor anecdotes.",
+  "tone": "Dry, sardonic, matter-of-fact, and quietly cynical.",
+  "sentence_style": "Medium-to-long declarative sentences that build logical chains, punctuated by short, deadpan punchlines and rhetorical questions.",
+  "humor": "Frequent dry irony and institutional satire—treating regulatory loopholes, firing workers, and deleting promotional tweets after a fraud arrest as standard professional tips.",
+  "signature_habits": [
+   "Working the channel name ('learn how money works') into the thesis statement right before the first major transition.",
+   "Repeating a bureaucratic euphemism verbatim across consecutive sentences to expose what a financial practice actually does.",
+   "Giving the viewer tongue-in-cheek unethical advice ('don't ask too many questions', 'clear out your old tweets') while staying in second-person instructional character."
+  ]
+ },
+ "visual_dependence": "low — the script is almost completely self-contained audio narration interspersed with self-explanatory interview and news clips; only the final call-to-action ('watch this video') points to an on-screen element.",
+ "numbers_and_evidence": "Uses round, memorable benchmarks rather than dense charts: industry size ($250B), exact SEC accreditation thresholds ($200k/$300k income, $1M net worth), power-law return ratios (1 in 100 bets returning 1,000x), named reporting (Erin Griffith at the New York Times), real financial broadcast clips, and a roll call of five convicted founders with their maximum prison sentences.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly introduces Step 4 (cashing out via public markets or institutional sale), notes that doing so requires hiring an investment banker, and pivots directly into recommending the channel's companion video on what investment bankers do."
+ },
+ "transferable_lessons": [
+  "Cast the viewer as the questionable insider ('You are now a...') to explain perverse incentives as a logical game guide rather than a preachy lecture.",
+  "Open by connecting an elite, abstract industry to the viewer's own wallet ('takes your money whether you know it or not'), then pay off the exact mechanism of that connection a few minutes later.",
+  "Repeat a sanitized industry phrase word-for-word across different definitions to turn corporate euphemisms into a comedic motif.",
+  "Debunk a widely held mental model by contrasting two pop-culture touchstones your audience already knows (e.g., 'It is not like Shark Tank; it is like this humiliating scene in Succession').",
+  "Follow an abstract explanation of systemic moral hazard with a rapid-fire roll call of real names, companies, and prison sentences so the theory lands with undeniable weight.",
+  "Turn the final step of your numbered process into a handoff to an adjacent profession or topic to naturally funnel viewers into another video."
+ ],
+ "weaknesses": [
+  "The opening montage of uncontextualized interview audio clips (00:13–00:50 and 01:02–01:12) reads as disjointed without visual speaker labels and slightly delays the structural momentum after a very sharp 12-second hook.",
+  "At 02:44 the narrator explicitly promises 'five simple steps,' but the video ends at Step 4 without ever naming a fifth step, which can feel like an editing oversight even if it serves the cross-promotional outro.",
+  "The promise at 06:43 ('the performance part actually is not that important, but I'll get to that later') is answered diffusely across the rest of the script rather than in a single dedicated reveal."
+ ],
+ "key_lines": [
+  "takes your money whether you know it or not",
+  "make and lose billions of dollars by pretending",
+  "if you don't have the stomach for firing people all day"
+ ]
+}

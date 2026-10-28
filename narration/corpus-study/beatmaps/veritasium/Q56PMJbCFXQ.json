@@ -1,0 +1,208 @@
+{
+ "id": "Q56PMJbCFXQ",
+ "channel": "veritasium",
+ "title": "This Skyscraper Was Days From Collapsing And No One Knew",
+ "premise": "A skyscraper's chief engineer discovered after it was built and occupied that a cost-saving substitution left it able to collapse in an ordinary storm, and secretly repaired it in time to avert disaster.",
+ "central_question": "How did he fix a building that could kill thousands without anyone finding out, and how did such a flaw get built in the first place?",
+ "hook": {
+  "type": "stakes",
+  "description": "Opens by naming the real building, stating flatly that its own engineer found a fatal flaw that could topple it in a storm within weeks, then cuts to the engineer's own recorded voice describing himself as the only person on earth who knew.",
+  "seconds_to_central_question": 60,
+  "why_it_works": "It front-loads a guaranteed, specific, time-bound catastrophe (names a wind speed, a death toll, a deadline) before explaining anything, so the viewer needs the rest of the video just to find out whether/how it was averted."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "States the building will collapse in a storm within weeks and only one man knows.",
+   "technique": "cold open with a guaranteed disaster and a ticking clock"
+  },
+  {
+   "start": "01:00",
+   "role": "setup",
+   "summary": "Backstory of the church refusing to sell, forcing an unusual building footprint.",
+   "technique": "origin story that justifies the design choices that later cause the crisis"
+  },
+  {
+   "start": "02:31",
+   "role": "mechanism",
+   "summary": "Explains the stilts-at-midface idea using a chair-with-legs-at-the-midpoints analogy.",
+   "technique": "simple physical analogy to make an unintuitive structural choice visualizable"
+  },
+  {
+   "start": "03:10",
+   "role": "intuition",
+   "summary": "Engineer admits the midface stilts look unstable, then the chevron bracing sketch is introduced as the fix.",
+   "technique": "voices the viewer's own skepticism before resolving it"
+  },
+  {
+   "start": "04:45",
+   "role": "mechanism",
+   "summary": "Walks through how chevrons route gravity and wind loads to the stilts, using a phone-pushing-against-phone analogy for shear.",
+   "technique": "grounds an abstract force diagram in a tactile, relatable demo"
+  },
+  {
+   "start": "08:00",
+   "role": "demonstration",
+   "summary": "Builds a toy cart-and-pendulum model to show how a tuned mass damper cancels sway before revealing the real 400-ton concrete block.",
+   "technique": "teaches the mechanism at toy scale before cutting to the monumental real version"
+  },
+  {
+   "start": "10:46",
+   "role": "recap",
+   "summary": "Building opens to acclaim and awards, seemingly a complete success.",
+   "technique": "false resolution that sets up dramatic irony for the reveal to come"
+  },
+  {
+   "start": "11:18",
+   "role": "complication",
+   "summary": "LeMessurier learns the braces were bolted instead of welded, a change he'd approved as logical.",
+   "technique": "plants a seemingly minor fact that the story will later prove catastrophic"
+  },
+  {
+   "start": "12:25",
+   "role": "complication",
+   "summary": "A student's professor claims the design is wrong; LeMessurier dismisses it but the question lingers.",
+   "technique": "introduces an outside skeptic the expert initially rejects, seeding doubt"
+  },
+  {
+   "start": "13:59",
+   "role": "reveal",
+   "summary": "LeMessurier realizes quartering (diagonal) winds, not straight winds, are the worst case and increase forces 40%.",
+   "technique": "overturns the central technical misconception right as another project forces him to reconsider it"
+  },
+  {
+   "start": "15:34",
+   "role": "mechanism",
+   "summary": "Recalculates bolt counts at the 30th floor: only 4 bolts were used where 14 were needed.",
+   "technique": "turns the danger into one stark, memorable number comparison"
+  },
+  {
+   "start": "17:53",
+   "role": "complication",
+   "summary": "A wind tunnel test shows the real dynamic stresses are even worse than the static calculation, up to 60% higher.",
+   "technique": "escalates the stakes a second time just after the viewer thought the worst was known"
+  },
+  {
+   "start": "19:28",
+   "role": "aside",
+   "summary": "LeMessurier privately admits he considered suicide rather than face the fallout.",
+   "technique": "lets the real person's own words carry the darkest emotional beat unfiltered"
+  },
+  {
+   "start": "20:31",
+   "role": "mechanism",
+   "summary": "Secret nightly welding repairs, codenamed Project Serene, run in parallel with a hidden evacuation plan.",
+   "technique": "builds a covert-operation structure with a ticking deadline (hurricane season)"
+  },
+  {
+   "start": "25:26",
+   "role": "payoff",
+   "summary": "Hurricane Ella threatens New York as repairs are only half-finished, then veers away at the last moment.",
+   "technique": "classic suspense climax resolved by a near-miss rather than an averted strike"
+  },
+  {
+   "start": "27:42",
+   "role": "reveal",
+   "summary": "The secret surfaces publicly in 1995, and LeMessurier is praised rather than condemned for coming forward.",
+   "technique": "delayed reveal of how/when the hidden story became known, reframing the ethics"
+  },
+  {
+   "start": "28:43",
+   "role": "generalization",
+   "summary": "Tuned mass dampers spread worldwide; the video pivots to an unresolved mystery over who the whistleblowing student really was.",
+   "technique": "opens a second, smaller mystery after the main crisis resolves, to extend the story"
+  },
+  {
+   "start": "32:19",
+   "role": "outro",
+   "summary": "Closes on the broader lesson about the personal weight of engineering responsibility and ethics.",
+   "technique": "big-picture moral statement delivered through an interviewee rather than narrator summary"
+  }
+ ],
+ "curiosity_gaps": [
+  "How will LeMessurier fix the flaw without causing panic? — paid off through the Project Serene repair sequence (20:31–27:10)",
+  "How was this flaw allowed in the first place? — paid off through the bolts-not-welds and quartering-wind reveals (11:18–17:19)",
+  "Who was the mysterious student who tipped him off? — paid off at 30:44 with Lee DeCarolis's claim",
+  "Will the hurricane hit before repairs finish? — paid off at 26:37 when Hurricane Ella veers away"
+ ],
+ "analogies": [
+  {
+   "concept": "midface stilts instead of corner columns",
+   "analogy": "a chair with its legs at the midpoint of each side instead of the corners",
+   "how_it_is_used": "introduced before the technical bracing explanation to make an unstable-looking design intuitively visualizable"
+  },
+  {
+   "concept": "building shear increasing toward the base",
+   "analogy": "pushing your phone against someone else's phone",
+   "how_it_is_used": "introduced during the mechanism explanation as a tactile stand-in for an abstract cumulative force"
+  },
+  {
+   "concept": "tuned mass damper",
+   "analogy": "a toy cart with a pendulum hanging off it",
+   "how_it_is_used": "built and tested live before cutting to the real 400-ton concrete block, scaling the same idea up"
+  }
+ ],
+ "misconceptions": [
+  "That a bolted connection is simply inferior to a welded one — the video instead shows the real danger was in the calculation (wrong wind direction, wrong safety factor), not the fastener itself",
+  "That wind only pushes straight into a building's flat faces — overturned by the quartering-wind discovery that diagonal wind is the actual worst case",
+  "That a static engineering calculation fully captures real-world risk — contradicted by the wind tunnel's dynamic test showing even higher stresses"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "dual-threaded question",
+   "how": "the hook poses two separate questions (how to fix it, how it happened) that are answered on separate but interleaved timelines"
+  },
+  {
+   "move": "dramatic irony",
+   "how": "shows the building's triumphant opening and awards before revealing the hidden flaw, so the audience watches the celebration knowing what's coming"
+  },
+  {
+   "move": "escalating number drops",
+   "how": "each new finding is expressed as a sharper recalculated figure (4 vs 14 bolts, 40% then 60% increase) to make danger legible without re-explaining the physics"
+  },
+  {
+   "move": "first-person testimony for emotional peaks",
+   "how": "uses the real engineer's own archival words for the most exposed moments (fear, the suicidal thought, the martini before the phone call) instead of narrating them"
+  },
+  {
+   "move": "tension-release comic beats",
+   "how": "inserts wry humor (the newspaper strike, the 'white lies' line) right after the most dreadful revelations to reset pacing before the next escalation"
+  }
+ ],
+ "voice": {
+  "person": "Mixes a narrator addressing the viewer with 'he/his story' framing and on-the-ground segments where the correspondent speaks in first person to an interview subject",
+  "tone": "investigative, suspenseful, reverent toward engineering ethics",
+  "sentence_style": "short declarative stakes statements punctuated by long technical walk-throughs and frequent rhetorical questions",
+  "humor": "light, mostly supplied by the real engineer's own dry asides and classroom laughter in archival clips",
+  "signature_habits": [
+   "repeatedly restates the stakes in numbers (odds, bolts, percentages, tons) rather than adjectives",
+   "uses rhetorical question transitions to pivot between scenes",
+   "lets interview subjects deliver conclusions rather than having the narrator state them outright"
+  ]
+ },
+ "visual_dependence": "high — the chevron bracing, force-direction, and shear explanations are described as if the viewer is watching animated force-arrow diagrams, and the TMD concept is taught through a physical demo whose payoff ('woohoo') only makes sense on screen",
+ "numbers_and_evidence": "Danger is made legible almost entirely through concrete figures — bolt counts (4 vs 14), percentage stress increases (40%, 60%), storm probabilities (1-in-16 per year, 1-in-67-year storm), building weight (22 lb/sq ft), damper mass (400 tons), and repair costs ($4–5 million) — sourced from original engineering calculations, a real wind tunnel lab, historical weather records, and on-camera interviews with engineers and a correspondent who visited the site.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes not on the resolved crisis but on a reflection about the personal weight of professional responsibility in engineering, delivered through an interviewee rather than summarized by the narrator, with the building's continuing unresolved mysteries (the student's true identity, the firm's silence) left as an open thread."
+ },
+ "transferable_lessons": [
+  "Open by stating the disaster as already fated and time-bound before explaining anything, to manufacture dread ahead of the technical content.",
+  "Split your premise into two parallel curiosity gaps you can interleave, so suspense and explanation never have to compete for the same screen time.",
+  "Teach an abstract mechanism with a cheap hands-on demo first, then reveal the real, monumental-scale version of the same device.",
+  "Convert every escalation into a specific recalculated number so the audience can track exactly how much worse things just got, rather than describing severity in adjectives.",
+  "Let the real subject's own recorded words carry the most emotionally exposed moments instead of narrating their feelings for them.",
+  "Keep one smaller human-interest mystery unresolved through the main climax and solve it only in a coda, to extend the story past its technical resolution."
+ ],
+ "weaknesses": [
+  "The chevron/bracing force explanations are dense directional descriptions that are hard to follow without constant diagram support, risking losing viewers who aren't watching closely.",
+  "The sponsor break is dropped mid-crisis during the Project Serene secrecy narrative, deflating tension right as the repair plan is unfolding.",
+  "The final mystery over the anonymous student's identity is left genuinely ambiguous (Hartley vs. DeCarolis), undercutting the otherwise clean resolution of the main story."
+ ],
+ "key_lines": [
+  "Here I am, the only man in the world who knew this.",
+  "I thought this thing is in real trouble.",
+  "the most beautiful day that the world's ever seen"
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "uiTr3sQAmEg",
+ "channel": "how-money-works",
+ "title": "Good CEOs Should NOT be Visionaries.",
+ "premise": "Celebrity 'visionary' CEOs are usually a liability for investors and employees because their personal branding inflates stock valuations, prevents companies from pivoting or admitting failure, and stifles internal innovation through micromanagement.",
+ "central_question": "Why is having a famous, visionary CEO actually a red flag for a company?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "Opens with a montage of awkward clips of disgraced FTX founder Sam Bankman-Fried, then pivots from his fabricated 'eccentric genius' persona to argue that visionary founders actually make terrible corporate leaders and that recognizing a CEO's name is a warning sign.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "It leverages a fresh, high-profile scandal (FTX) to challenge a deeply ingrained cultural belief (that great companies require visionary geniuses at the helm), creating immediate cognitive dissonance and financial stakes for the viewer."
+ },
+ "beats": [
+  {
+   "start": "00:02",
+   "role": "Cold open scene / Hook",
+   "summary": "Plays a rapid montage of a pundit cursing and Sam Bankman-Fried fumbling through post-collapse interviews and congressional testimony.",
+   "technique": "Uses contrasting media clips as schadenfreude to establish the absurdity of the subject before the narrator even speaks."
+  },
+  {
+   "start": "00:34",
+   "role": "setup",
+   "summary": "Explains how the FTX collapse exposed the media and venture capitalists for falling for SBF's deliberately staged 'schlubby genius' persona.",
+   "technique": "Reframes a specific news event as a symptom of a broader systemic blind spot in business culture."
+  },
+  {
+   "start": "01:22",
+   "role": "question",
+   "summary": "States the core thesis—that good CEOs should never be visionaries—and poses the central question of why knowing a CEO's name is dangerous to your wallet.",
+   "technique": "Escalates a critique of one fraudster into a universal rule, incorporating the channel's signature title drop to transition into the main essay."
+  },
+  {
+   "start": "01:48",
+   "role": "mechanism",
+   "summary": "Uses Elon Musk's Twitter buyout and Tesla stock drop to show how a celebrity CEO's personal erratic choices create contagious financial risk across unrelated companies.",
+   "technique": "Pivots from an easy target (a convicted fraudster) to a harder, more polarizing target (a genuinely successful billionaire) to prove the rule still applies."
+  },
+  {
+   "start": "02:39",
+   "role": "intuition",
+   "summary": "Explains the investor trap: charismatic leaders build hype that prices perfection into the stock, leaving only massive downside risk when their unchecked egos make mistakes.",
+   "technique": "Translates psychological behavior (ego and sycophancy) into an asymmetric risk-reward equation for investors."
+  },
+  {
+   "start": "03:27",
+   "role": "complication",
+   "summary": "Examines Elizabeth Holmes and Theranos to show how tying personal identity to a world-changing vision makes it impossible to admit early R&D failure, turning normal setbacks into massive fraud.",
+   "technique": "Charitably grants that the villain likely started with good intentions in order to isolate the structural trap of the 'visionary' label."
+  },
+  {
+   "start": "04:41",
+   "role": "misconception",
+   "summary": "Exposes the 'cheap car' PR trope used by billionaires like Bezos, Buffett, Zuckerberg, and SBF to manufacture an illusion of pragmatic humility while hiding private jets and mega-estates.",
+   "technique": "Groups beloved and reviled billionaires together in a rapid-fire list to reveal a shared, manipulative PR playbook."
+  },
+  {
+   "start": "06:09",
+   "role": "mechanism",
+   "summary": "Cites a Harvard Business Review study of 136 managers showing that visionary leaders actually kill innovation by micromanaging, obsessing over trivial details, and breeding apathy downward through middle management.",
+   "technique": "Introduces academic data to prove an ironic reversal: the 'visionary' label causes the exact opposite of innovation inside the workplace."
+  },
+  {
+   "start": "07:29",
+   "role": "demonstration",
+   "summary": "Points to high turnover at Tesla and SpaceX, alongside a viral clip of Steve Jobs publicly humiliating a staffer over a malfunctioning camera onstage, to illustrate toxic visionary workplaces.",
+   "technique": "Interrupts the analytical flow with primary archival footage that viscerally demonstrates the leadership flaw just described."
+  },
+  {
+   "start": "07:59",
+   "role": "payoff",
+   "summary": "Defines what a CEO should actually do: boring, disciplined process management and empowering talented teams rather than role-playing a superhero.",
+   "technique": "Contrasts the glamorous cultural fantasy of leadership with the mundane operational reality."
+  },
+  {
+   "start": "08:33",
+   "role": "question",
+   "summary": "Raises and answers a natural objection: if visionary CEOs are so destructive, why are there so many of them running major companies?",
+   "technique": "Anticipates the viewer's survivorship-bias counterargument and resolves it using the concept of sample bias."
+  },
+  {
+   "start": "09:16",
+   "role": "outro",
+   "summary": "Briefly introduces one final flaw—that visionary egos refuse to ever scale down operations—and uses it as a cliffhanger to direct viewers to another video on the channel.",
+   "technique": "Leaves one logical thread unpulled to turn the conclusion into a bridge to an existing video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is simply knowing the name of a company's CEO a bad sign for your money? (Planted at 01:40, paid off across 01:48–03:26 via valuation hype and personal contagion risk)",
+  "How does a non-fraudulent founder turn into a criminal simply by branding themselves a visionary? (Planted at 03:45, paid off at 04:00–04:30 via the inability to admit failure without destroying personal identity)",
+  "Why do so many multi-billionaires have news articles written about them driving beat-up Toyotas and Hondas? (Planted at 05:10, paid off at 05:25–05:55 as a coordinated PR consultant tactic to mask extreme luxury)",
+  "If visionary leaders are so bad at running companies, why are they at the top of so many famous firms? (Planted at 08:33, paid off at 08:40–09:15 via sample bias in who seeks early venture capital)"
+ ],
+ "analogies": [
+  {
+   "concept": "A CEO meddling in flashy product engineering instead of managing corporate systems",
+   "analogy": "Role-playing Tony Stark",
+   "how_it_is_used": "Used after explaining the mundane reality of a CEO's actual job to mock the ego-driven desire to chase headlines."
+  }
+ ],
+ "misconceptions": [
+  "Visionary geniuses make the best CEOs: Confronted by showing how their personal volatility decouples stock prices from business fundamentals and prevents necessary pivots.",
+  "Billionaires driving cheap cars are frugal, mission-driven pragmatists: Confronted by listing the private jets, Hawaiian islands, and Bahamas compounds those same CEOs own while feeding 'humble car' stories to compliant journalists.",
+  "Visionary leaders make companies more innovative: Confronted with Harvard Business Review research showing they micromanage and induce learned helplessness across the staff."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Target escalation",
+   "how": "Starts with universally mocked frauds (SBF, Elizabeth Holmes) to get easy agreement, then applies the exact same structural critique to revered figures (Elon Musk, Warren Buffett, Steve Jobs)."
+  },
+  {
+   "move": "Charitable concession before the takedown",
+   "how": "Explicitly acknowledges Elon Musk's talent and assumes Elizabeth Holmes didn't intend to commit fraud, which makes the subsequent critique feel structural and objective rather than personal."
+  },
+  {
+   "move": "Ironic inversion",
+   "how": "Argues that exciting companies need boring managers, and that 'visionary' bosses actually make companies less creative."
+  },
+  {
+   "move": "Anticipating the survivorship-bias objection",
+   "how": "Directly asks the viewer's unspoken question near the end ('if they're so bad, why are they everywhere?') and answers it with statistical selection bias."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we', 'us') to align with the viewer as everyday observers/investors, shifting to second-person ('you', 'your') when framing investment decisions.",
+  "tone": "Dry, cynical, pragmatic, and deadpan analytical.",
+  "sentence_style": "Long, multi-clause explanatory sentences delivered at a brisk, steady clip, punctuated by blunt, aphoristic thesis statements.",
+  "humor": "Light and deadpan sarcastic—relies on dry understatement, juxtaposed lists of billionaire hypocrisy, and short archival clips that mock the subject.",
+  "signature_habits": [
+   "Weaving the channel name ('learn how money works') directly into the thesis transition sentence at the end of the hook",
+   "Inserting brief, unannounced pop-culture or news clips as comedic punctuation between major sections",
+   "Stacking rapid-fire examples of billionaires to prove a cynical PR or financial pattern",
+   "Ending by withholding the explanation of a 'final mistake' to funnel viewers directly into another video"
+  ]
+ },
+ "visual_dependence": "low — the narration is almost entirely self-sufficient essay prose; it only hands off to visuals during the cold open, the mid-video news/Steve Jobs archival clips, and the comedic outro clip, without explicitly referencing on-screen graphics.",
+ "numbers_and_evidence": "Uses broad round numbers to establish financial scale (Tesla down over 50%, $44 billion Twitter deal, 11 years in prison, eight-figure salaries) and anchors its central workplace claim in a specific Harvard Business Review study of 136 managers.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Introduces one final flaw of visionary CEOs—their refusal to scale down operations—and immediately directs the viewer to watch another specific video on the channel that covers that exact mechanism, followed by a brief sponsor thank-you and a comedic movie clip."
+ },
+ "transferable_lessons": [
+  "Bait the hook with a fresh, universally despised failure, then pivot your thesis to implicate figures the audience actually admires.",
+  "Expose a hidden PR or industry trope by listing five or six famous examples doing the exact same weirdly specific thing (like publicizing their cheap cars).",
+  "Grant your subject the most charitable possible motive early on so your critique lands on the structural incentive rather than their personal morality.",
+  "Near the end of an argument that attacks a common practice, explicitly ask 'If this is so bad, why is it everywhere?' and answer it with selection bias.",
+  "Instead of summarizing at the end, introduce one final related flaw and use it as a direct bridge to another video that answers it."
+ ],
+ "weaknesses": [
+  "The transition around 01:48 into the Elon Musk section has a slight caption/editing stumble where a sentence appears cut off.",
+  "The Harvard Business Review study is cited by title and sample size (136 managers), but the video never explains how the researchers actually defined or measured 'visionary' versus normal managers."
+ ],
+ "key_lines": [
+  "good CEOs should not be Visionaries",
+  "people are much less predictable than well-regulated companies",
+  "an exciting company with boring management is going to do much better"
+ ]
+}

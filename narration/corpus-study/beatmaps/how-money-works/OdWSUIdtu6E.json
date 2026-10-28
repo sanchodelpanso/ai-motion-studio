@@ -1,0 +1,143 @@
+{
+ "id": "OdWSUIdtu6E",
+ "channel": "how-money-works",
+ "title": "How Companies Cheated Price Fixing Laws... With Math",
+ "premise": "Corporations across retail, housing, food, healthcare, and hiring use third-party pricing and tracking algorithms as a legal shield to collude on prices and suppress wages without technically communicating directly.",
+ "central_question": "How are companies using algorithms to secretly drive up the cost of everything I buy while legally getting away with price fixing?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator asserts that invisible programs behind every app and website are actively manipulating your spending, followed by rapid-fire news clips of Amazon hiking late-night prices, flight tickets doubling in real time, and Wendy's announcing surge pricing for burgers.",
+  "seconds_to_central_question": 70,
+  "why_it_works": "It triggers consumer paranoia and loss aversion by connecting a relatable everyday annoyance—fluctuating online prices—and a viral news story (Wendy's surge pricing) to a much larger, hidden financial threat."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the omnipresence of consumer algorithms and cuts to news clips about dynamic pricing on flights, Amazon, and Wendy's burgers.",
+   "technique": "Grounds an abstract systemic issue in recent viral news and relatable consumer frustrations."
+  },
+  {
+   "start": "00:46",
+   "role": "setup",
+   "summary": "Explains that Wendy's only mistake was publicly announcing dynamic pricing, because algorithms are already quietly driving inflation across the economy.",
+   "technique": "Reframes a public corporate PR failure as merely the visible tip of an already established iceberg."
+  },
+  {
+   "start": "01:41",
+   "role": "misconception",
+   "summary": "Presents Amazon's policy requiring sellers to offer their lowest prices on its platform, which superficially sounds like a pro-consumer benefit.",
+   "technique": "Sets up a naive consumer intuition before exposing its perverse economic backfire."
+  },
+  {
+   "start": "02:02",
+   "role": "mechanism",
+   "summary": "Walks through the unit economics of an Amazon seller to show how Amazon's fulfillment fees force merchants to raise prices at Walmart and Target just to maintain parity, and how search-burying algorithms replaced formal contracts when regulators intervened.",
+   "technique": "Uses simple arithmetic ($20 item + $5 fee) to prove a counterintuitive market-wide ripple effect, then introduces the core theme of algorithmic plausible deniability."
+  },
+  {
+   "start": "03:06",
+   "role": "question",
+   "summary": "Warns that retail is the least damaging arena compared to housing, healthcare, and jobs, launching the channel's signature title drop.",
+   "technique": "Escalates the stakes across essential life categories to lock in viewer retention right before the sponsor break."
+  },
+  {
+   "start": "03:25",
+   "role": "sponsor",
+   "summary": "Promotes the focus music app Brain.fm.",
+   "technique": "Pivots from the channel tagline directly into a first-person product endorsement."
+  },
+  {
+   "start": "04:28",
+   "role": "mechanism",
+   "summary": "Examines how landlords use software like Rent Maximizer to pool competitor data and push rents up by 30%, prompting an FTC crackdown on algorithmic collusion.",
+   "technique": "Defines a legal concept (price fixing) and immediately shows how software creates a loophole around it."
+  },
+  {
+   "start": "06:16",
+   "role": "generalization",
+   "summary": "Briefly notes a Department of Justice lawsuit against meat processors using shared algorithms to control up to 90% of poultry and pork prices.",
+   "technique": "Uses a rapid-fire secondary example with massive market-share numbers to prove the housing scheme isn't an isolated anomaly."
+  },
+  {
+   "start": "06:45",
+   "role": "complication",
+   "summary": "Moves into healthcare, detailing how insurers use an algorithm called MultiPlan to coordinate lowball reimbursements for out-of-network care and dump the remaining balance onto patients.",
+   "technique": "Ratchets up the emotional and financial stakes by moving from goods where consumers have some choice to inelastic life-saving care."
+  },
+  {
+   "start": "08:52",
+   "role": "reveal",
+   "summary": "Flips from consumer spending to income, showing how 98% of Fortune 500 companies use Applicant Tracking Systems not just to filter resumes, but to calculate the exact replacement cost of employees asking for raises.",
+   "technique": "Completes a pincer movement on the viewer's wallet—showing that the same math inflating their expenses is also capping their wages."
+  },
+  {
+   "start": "10:50",
+   "role": "outro",
+   "summary": "Teases a newsletter article about welfare algorithms and recommends another video about algorithmic failures in real estate.",
+   "technique": "Uses an unresolved tangent (tax and welfare algorithms) as a call-to-action bridge for external subscription."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why did Amazon's rule requiring sellers to list their lowest prices actually make everything more expensive at other stores? (planted at 01:41, paid off at 02:18)",
+  "How did Amazon keep enforcing its price parity rule after the FTC pressured them to drop the contract clause in 2019? (planted at 02:35, paid off at 02:41)",
+  "How are algorithms attacking your rent, healthcare, and job even worse than Amazon attacks your shopping cart? (planted at 03:06, paid off progressively from 04:28 to 10:49)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Wendy's backlash stopped dynamic pricing: Viewers think mocking Wendy's saved consumers from surge pricing, when in fact Wendy's only mistake was announcing a practice that is already entrenched everywhere.",
+  "Lowest-price guarantees save shoppers money: It seems obvious that Amazon forcing sellers to offer their lowest price on Amazon lowers costs, but because of fulfillment fees, sellers instead hike their baseline prices at Target, Walmart, and their own websites.",
+  "Collusion requires a smoke-filled room: Landlords and insurers argue they aren't price fixing because they never spoke to competitors, relying on the false defense that independently obeying the same centralized computer program isn't collusion."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Escalating ladder of harm",
+   "how": "Structures the entire script as a progression from discretionary retail goods, to rent and food, to emergency healthcare, and finally to the viewer's own paycheck, explicitly stating at each transition that the previous stage was mild by comparison."
+  },
+  {
+   "move": "Good news / bad news pivot",
+   "how": "Pairs regulatory actions (like the FTC calling out landlord software) immediately with the sobering reality that nobody will be punished and the price hikes are already baked in."
+  },
+  {
+   "move": "Self-aware ironic callback",
+   "how": "Recommends the book exposing Amazon's predatory pricing, then deadpans that the cheapest place to buy the book is on Amazon—proving the exact monopoly trap he just explained."
+  },
+  {
+   "move": "The plausible deniability refrain",
+   "how": "Repeatedly highlights the 'degree of separation' excuse across industries—showing how Amazon, landlords, and insurers all blame the math to absolve executives of legal liability."
+  }
+ ],
+ "voice": {
+  "person": "Direct second person ('you', 'your rent', 'your arteries') paired with a cynical first-person guide ('I') who acknowledges his own reliance on the YouTube algorithm.",
+  "tone": "Cynical, dry, investigative, and deadpan",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by blunt, sarcastic periodic clauses and dry one-liners at the end of paragraphs.",
+  "humor": "Light to moderate dry sarcasm and dark economic irony (e.g., calling food a 'luxury good' after paying rent, 'Big Daddy Bezos', 'as a shock to absolutely nobody').",
+  "signature_habits": [
+   "Working the channel name ('learn how money works') into the thesis transition right before the sponsor read",
+   "Undermining silver linings with immediate cynical reality checks ('The good news is... The bad news is...')",
+   "Throwing in deadpan asides that treat dystopian corporate behavior as mundane inevitability"
+  ]
+ },
+ "visual_dependence": "low; the script is entirely self-contained radio-style narration that relies on spoken journalism, numbers, and news clips rather than visual demonstrations or on-screen diagrams.",
+ "numbers_and_evidence": "Anchors every industry section in named investigative journalism or institutional reports (Dana Mattioli's WSJ book, Harvard Joint Center for Housing Studies, New York Times MultiPlan investigation, DOJ lawsuits, Jobscan/Zety surveys) and pairs macro percentages (90% of chicken sales, 98.8% of Fortune 500s) with concrete micro numbers ($20 product with $5 fee, 2.5-hour drive to a rural doctor).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly summarizes the overarching motive as maximizing shareholder value, pitches a free email newsletter covering a cut topic (tax and welfare algorithms), and redirects to a related channel video."
+ },
+ "transferable_lessons": [
+  "Use a recent viral outrage (like Wendy's burger surge pricing) as a Trojan horse to introduce an invisible, systemic mechanism that viewers didn't realize was already affecting them.",
+  "Order multi-part examples along a strict gradient of personal stakes—moving from optional consumer goods to inescapable necessities (housing, healthcare) and finally to the viewer's income.",
+  "Prove counterintuitive market mechanics with toy-model arithmetic (like a $20 item plus a $5 platform fee) before zoomed-out industry statistics.",
+  "Turn cut research material into a newsletter pitch at the end by teasing a high-stakes tangent you didn't have time to cover in the main script.",
+  "Use ironic self-implication (like admitting the anti-Amazon book is cheapest on Amazon) to make your critique feel honest and inescapable rather than preachy."
+ ],
+ "weaknesses": [
+  "The promise at 03:18 to cover 'your debt and your taxes' is never fulfilled in the body of the video; taxes are only briefly mentioned at the very end as a pitch for the writer's email newsletter.",
+  "The ending lacks a true thematic synthesis or conclusion, dropping abruptly from HR salary negotiation straight into promotional plugs."
+ ],
+ "key_lines": [
+  "Wendy's only mistake was announcing their plan.",
+  "price fixing by algorithm is still price fixing",
+  "algorithms have been great tools to part you with your hard-earned money"
+ ]
+}

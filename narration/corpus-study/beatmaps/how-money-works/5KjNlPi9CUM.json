@@ -1,0 +1,139 @@
+{
+ "id": "5KjNlPi9CUM",
+ "channel": "how-money-works",
+ "title": "Why Are Companies Making You Do So Many Job Interviews Now?",
+ "premise": "Companies intentionally put job applicants through grueling, multi-round interview processes not because it identifies better talent, but because it manufactures negotiation leverage, mimics elite tech firms, insulates middle managers from blame, satisfies legal compliance, and disguises hiring freezes.",
+ "central_question": "Why are profit-driven companies wasting their own money forcing applicants through endless rounds of job interviews when it actually drives away the best candidates?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator points out a shared frustration—job interviews waste everyone's time—and turns it into an economic contradiction: companies must pay their own staff for every hour spent interviewing, and research shows marathon hiring drives away top performers, yet corporations are multiplying interview rounds anyway.",
+  "seconds_to_central_question": 12,
+  "why_it_works": "It validates the viewer's personal resentment of modern job hunting while framing a seemingly irrational corporate behavior as a calculated conspiracy with four hidden motives."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes that multi-round interviews cost businesses money and alienate top talent, yet have surged from two rounds twenty years ago to as many as seventeen today.",
+   "technique": "Frames a relatable everyday annoyance as an irrational economic paradox backed by business school research, then promises a four-part reveal."
+  },
+  {
+   "start": "01:28",
+   "role": "mechanism",
+   "summary": "Explains the first reason: dragging out interviews for twenty-four weeks exhausts unemployed candidates and jeopardizes employed ones, triggering the sunk cost fallacy so applicants accept low pay, no remote work, and stay longer once hired.",
+   "technique": "Connects macro labor statistics to individual psychological vulnerability, reframing a slow bureaucratic process as a deliberate weapon for wage suppression."
+  },
+  {
+   "start": "03:37",
+   "role": "sponsor",
+   "summary": "Pitches the creator's own free daily finance newsletter by promising stories unsuitable for the YouTube algorithm.",
+   "technique": "Uses the channel's signature catchphrase as a false climax on reason one, then pivots directly into a self-promo that leverages the narrator's authority as a former investment banker."
+  },
+  {
+   "start": "04:22",
+   "role": "misconception",
+   "summary": "Presents the second reason: ordinary managers blindly copy the grueling 15-to-25-round interview gauntlets of Google, Meta, and investment banks without offering the seven-figure salaries or facing the massive technical stakes that justify them.",
+   "technique": "Contrasts where the practice actually makes economic sense (big tech and high finance, supported by personal anecdote) with where it is cargo-culted by average businesses."
+  },
+  {
+   "start": "06:16",
+   "role": "mechanism",
+   "summary": "Introduces the third reason: HR and middle managers spend company money rather than their own, using packed interview calendars to justify larger teams and diffuse blame if a new hire fails.",
+   "technique": "Shifts the lens from company-wide profit to principal-agent misalignment inside corporate bureaucracy, punctuated by a brief external soundbite."
+  },
+  {
+   "start": "07:21",
+   "role": "complication",
+   "summary": "Shows how third-party recruitment agencies worsen the problem because recruiters want fast placements to earn commissions while hiring managers stall to sample more candidates before paying a fee.",
+   "technique": "Maps out an opposing financial incentive structure between two parties that traps the viewer in the middle with an extra interview."
+  },
+  {
+   "start": "08:30",
+   "role": "mechanism",
+   "summary": "Reveals the fourth reason: companies conduct sham interviews with external candidates just to satisfy Department of Labor mandates for foreign visas or internal promotion policies, then ghost rejected applicants to avoid legal liability.",
+   "technique": "Answers a secondary viewer frustration (why companies ghost you) as a logical byproduct of legal box-ticking."
+  },
+  {
+   "start": "09:42",
+   "role": "complication",
+   "summary": "Adds a second fourth reason: endless hiring lets companies fake growth so existing employees holding unvested restricted stock units don't panic and quit, while also testing whether departed employees' workloads can simply be absorbed by remaining staff.",
+   "technique": "Links hiring theater to corporate stock-compensation mechanics and loss aversion, showing how fake job openings manipulate current staff and investors alike."
+  },
+  {
+   "start": "11:51",
+   "role": "outro",
+   "summary": "Drops a rapid bonus reason—that appearing to create jobs buys political influence— solely as a bridge to promote a video on the creator's sister history channel and plug the newsletter again.",
+   "technique": "Withholds the explanation of a newly introduced fifth point to drive cross-channel click-through."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why would profit-obsessed corporations deliberately use an expensive hiring process that Harvard Business Review proves yields worse employees? (planted at 00:00, paid off across the four reasons)",
+  "What are the four hidden reasons businesses keep adding interview rounds? (planted at 01:21, paid off at 01:28, 04:22, 06:16, and 08:30/09:42)",
+  "Why do companies almost always ghost rejected applicants after making them do so many interviews? (planted at 00:18, paid off at 09:26 with legal liability)",
+  "How did the DuPont family use fake job creation to gain political influence and build a billion-dollar dynasty? (planted at 11:51, intentionally left unresolved to drive viewers to a sister channel)"
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "That companies conduct many interview rounds to carefully find the best candidate; in reality, marathon interviewing drives away high performers and selects for desperation.",
+  "That a slow, disorganized HR process is mere incompetence; in many cases it is a calculated negotiation tactic to trigger sunk-cost desperation and suppress starting pay.",
+  "That more interviews correlate with better job performance; outside of sales or management, interviewing skill has almost no overlap with actual job capability.",
+  "That an open job listing and active interviews mean a company is genuinely trying to hire you; often the candidate is already chosen, or the company is just projecting growth to keep RSU-locked staff from leaving."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical incentive inversion",
+   "how": "Takes what looks like corporate stupidity (wasting payroll on 17 interviews) and shows how it secretly benefits the employer or manager at the worker's expense."
+  },
+  {
+   "move": "Insider credential drop",
+   "how": "Uses his own 10-round interview experience as an investment banking associate to validate when rigorous interviewing is legitimate, making his critique of ordinary companies more credible."
+  },
+  {
+   "move": "Psychological labeling",
+   "how": "Describes an emotional trap the viewer has felt (accepting a bad offer after months of effort), names the formal behavioral economics concept ('sunk cost fallacy'), and immediately contrasts it with what bosses call it ('an effective negotiation technique')."
+  },
+  {
+   "move": "Catchphrase false-summit transition",
+   "how": "Drops the channel title ('it's time to learn how money works') after the first major point rather than in the intro, using the momentum to slide into the mid-roll sponsor read."
+  },
+  {
+   "move": "Buzzword exhaustion list",
+   "how": "Rattles off seven viral workplace terms ('great resignation, quiet quitting, quiet hiring...') only to dismiss them all in one blunt sentence as proof that nobody knew what was going on."
+  }
+ ],
+ "voice": {
+  "person": "Direct second person ('you') for the job seeker's plight, third person ('they', 'managers') for corporate actors, and occasional first person ('I', 'my') when citing his investment banking past or newsletter.",
+  "tone": "Cynical, dry, matter-of-fact, slightly conspiratorial",
+  "sentence_style": "Medium-to-long explanatory sentences chaining cause and effect ('if X, then Y, so Z'), punctured by blunt, short declarative verdicts ('That's smart.', 'It doesn't work.', 'It's a scummy tactic.').",
+  "humor": "Light; dry, deadpan sarcasm and occasional bleeped profanity to mirror workplace frustration.",
+  "signature_habits": [
+   "Naming the channel title mid-script as a transition into the sponsor segment",
+   "Translating academic or psychological concepts into blunt corporate self-interest",
+   "Contrasting elite finance/tech realities with 'regular managers at regular companies'",
+   "Numbering the structural spine explicitly ('The first reason...', 'The second reason...')",
+   "Using a 'bonus reason' at the very end as a cliffhanger bridge to another channel"
+  ]
+ },
+ "visual_dependence": "low; the narration is completely self-contained radio-style commentary, punctuated only by brief, unannounced external video clips (e.g., news broadcast snippets and a tech executive soundbite) that echo the point just made.",
+ "numbers_and_evidence": "Anchors claims with recognizable institutional sources (Harvard Business Review, Bureau of Labor Statistics, LinkedIn, US Department of Labor, CNBC) and stark ratios (3 million Google applicants vs. 7,000 hires; 24 weeks average job hunt; 17 or 15-to-25 interview rounds), blending hard macro stats with personal Wall Street anecdote.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Introduces a fifth 'bonus reason' (faking job creation for political clout) without explaining it, immediately directing the viewer to a video on his sister history channel and reminding them to sign up for his newsletter."
+ },
+ "transferable_lessons": [
+  "Reframe a universal viewer annoyance as a paradoxical business expense, then ask why profit-driven actors would willingly pay for something that seems to hurt them.",
+  "Complete your first major analytical point before running your title drop or sponsor read so the viewer is already rewarded with a high-value insight.",
+  "When explaining a widespread bad practice, first show the extreme environment where the practice actually makes rational sense, then expose how ordinary actors copy the ritual without the underlying justification.",
+  "Break monolithic institutions ('the company') into competing internal actors (HR, middle managers, external recruiters, executives) and map how each individual's selfish incentive adds friction for the outsider.",
+  "Turn your outro into a narrative bridge by introducing a 'bonus reason' that you only resolve on another video or platform."
+ ],
+ "weaknesses": [
+  "Numbering error in the back half: the script explicitly introduces 'the fourth reason' twice—once at 08:30 (legal compliance/internal hires) and again at 09:57 (hedging bets/faking growth for RSU retention).",
+  "Uncued audio clips (around 00:21 and 05:32) blend directly into the transcript without verbal setup or attribution, which can momentarily jar a listener not watching the screen."
+ ],
+ "key_lines": [
+  "nobody likes job interviews they waste a lot of time",
+  "psychologists call this the sunk cost fallacy",
+  "the third reason... is that it's not their time they are wasting"
+ ]
+}

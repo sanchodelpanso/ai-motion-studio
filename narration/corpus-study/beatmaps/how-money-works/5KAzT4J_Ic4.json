@@ -1,0 +1,175 @@
+{
+ "id": "5KAzT4J_Ic4",
+ "channel": "how-money-works",
+ "title": "How To \"Win\" A Trade War",
+ "premise": "While using trade protections to rebuild working-class prosperity is a valid goal, sudden and erratic blanket tariffs fail because reshoring manufacturing requires time, service-sector jobs remain unprotected, and policy whiplash freezes corporate investment.",
+ "central_question": "Who actually wins a trade war, and can sudden tariffs bring back good American jobs?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator argues that while free trade made the United States wealthy in aggregate, it hollowed out the domestic middle class—then pivots to declare that the bipartisan urge to fix this is currently being executed in the dumbest way imaginable.",
+  "seconds_to_central_question": 108,
+  "why_it_works": "It validates populist skepticism of globalization before subverting expectations: instead of offering a partisan defense or critique of tariffs, it promises to explain why a genuinely reasonable goal is failing due to incompetent execution."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Contrasts national wealth with worker decline under globalization, arguing that trying to claw back worker power is reasonable but currently being done with maximum stupidity.",
+   "technique": "Bait-and-switch validation: agrees with the populist premise before attacking the execution."
+  },
+  {
+   "start": "00:38",
+   "role": "setup",
+   "summary": "Uses news clips and a quick recap of the 2025 tariff announcements and rapid 48-hour delays with Canada and Mexico to ground the video in current events.",
+   "technique": "News-peg grounding followed by a zoom-out from border politics to structural economics."
+  },
+  {
+   "start": "01:55",
+   "role": "misconception",
+   "summary": "Acknowledges the standard economic critique that tariffs are just a tax passed to consumers, then pushes back to argue that tariffs could actually help workers if three major obstacles are resolved.",
+   "technique": "Steel-manning the mainstream consensus before introducing a 'hot take' complication."
+  },
+  {
+   "start": "02:38",
+   "role": "mechanism",
+   "summary": "Breaks down US reliance on Mexican auto manufacturing, contrasting low Mexican wages with total assembly costs to show how small tariffs could incentivize domestic production.",
+   "technique": "Concrete industry case study backed by wage and export statistics."
+  },
+  {
+   "start": "03:45",
+   "role": "complication",
+   "summary": "Uses automotive wiring harnesses to show why immediate tariffs backfire: domestic factories still need imported components and cannot build new supply lines in thirty days.",
+   "technique": "Single-component zoom-in to make supply chain rigidity tangible."
+  },
+  {
+   "start": "04:41",
+   "role": "question",
+   "summary": "Highlights the paralyzing uncertainty facing businesses and drops the channel catchphrase to frame the investigation into who actually wins this conflict.",
+   "technique": "Delayed title-drop transition into the mid-roll break."
+  },
+  {
+   "start": "04:53",
+   "role": "sponsor",
+   "summary": "Promotes an interactive online learning platform with a personal anecdote about taking a coding course.",
+   "technique": "Standard integrated sponsor read."
+  },
+  {
+   "start": "06:00",
+   "role": "history",
+   "summary": "Maps out the true winners (export nations, multinationals, capital owners) and losers (immobile local businesses and semi-skilled workers) of post-Cold War globalization.",
+   "technique": "Taxonomic categorization of economic actors based on global mobility."
+  },
+  {
+   "start": "07:28",
+   "role": "aside",
+   "summary": "Shares a personal memory of graduating college in Ohio where every educated peer was expected to leave for a coastal metropolis, illustrating regional brain drain.",
+   "technique": "Self-deprecating personal anecdote that humanizes macroeconomic geography."
+  },
+  {
+   "start": "08:25",
+   "role": "complication",
+   "summary": "Refutes the idea that reversing free trade simply reverses the winners and losers, examining how American consumers benefited from hyper-optimized supply chains.",
+   "technique": "Rhetorical question ('right? well no') that pivots to a paradoxical stakeholder group."
+  },
+  {
+   "start": "09:15",
+   "role": "mechanism",
+   "summary": "Explains how ultra-cheap Chinese retailers like Temu and Shein exploit the $800 de minimis customs loophole by shipping four million individual packages daily to bypass duties.",
+   "technique": "Policy loophole explainer paired with a viewer challenge to test the claim on Temu's website."
+  },
+  {
+   "start": "10:42",
+   "role": "payoff",
+   "summary": "Argues that shutting down the de minimis loophole—which briefly happened during the tariff chaos—is actually a worthwhile trade-off because worker stability matters more than cheap novelties.",
+   "technique": "Value judgment reframing: splits the 'consumer' identity from the 'worker' identity."
+  },
+  {
+   "start": "11:51",
+   "role": "complication",
+   "summary": "Points out that physical trade tariffs miss the majority of the modern economy, which is in the service sector where IT and admin jobs are outsourced digitally.",
+   "technique": "Scope expansion that reveals a massive blind spot in the central policy debate."
+  },
+  {
+   "start": "12:27",
+   "role": "reveal",
+   "summary": "Reveals that the Postal Service already reversed the de minimis ban while the script was being written, proving the video's ultimate thesis: without a coherent, stable strategy, businesses simply freeze hiring and investment.",
+   "technique": "Real-time script update used as the ultimate proof of systemic chaos."
+  },
+  {
+   "start": "13:34",
+   "role": "outro",
+   "summary": "Pitches a related video by teasing that a tiny handful of massive corporations are positioned to win no matter how the trade war plays out.",
+   "technique": "Cliffhanger bridge to another video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is a policy goal that both Bernie Sanders and Donald Trump agree on being executed in 'the stupidest way possible'? (Planted at 00:30, paid off across 03:45 and 12:27)",
+  "What are the 'three big problems' that must be solved for tariffs to actually help working Americans? (Planted at 02:30, paid off at 03:45, 11:51, and 12:27)",
+  "If reversing free trade doesn't simply swap the winners and losers, why not? (Planted at 08:25, paid off at 10:42)",
+  "How do ultra-cheap apps like Temu and Shein manage to sell goods at seemingly impossible prices? (Planted at 09:15, paid off at 09:30)"
+ ],
+ "analogies": [
+  {
+   "concept": "Reversing decades of integrated global supply chains with sudden tariffs",
+   "analogy": "Putting the genie back in the bottle",
+   "how_it_is_used": "Used as a brief idiom to introduce the first major obstacle before diving into concrete automotive supply chain mechanics."
+  }
+ ],
+ "misconceptions": [
+  "Tariffs are nothing more than a dumb invisible tax on consumers: The narrator validates the price-pass-through mechanism first, then shows how targeted tariffs can still shift domestic labor leverage when labor is only a small fraction of a product's total cost.",
+  "Manufacturing a car in the US means the whole car is made domestically: Confronted by examining wiring harnesses, which domestic factories import almost entirely from Mexico and cannot instantly replace.",
+  "Reversing free trade will automatically restore the jobs lost to globalization: Dismantled by pointing out that most Americans now work in services, where jobs are outsourced over fiber-optic cables rather than shipping containers."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The Bipartisan Horseshoe Hook",
+   "how": "Pairs ideological opposites (Donald Trump and Bernie Sanders) to prove that an underlying economic grievance has merit, disarming partisan defensiveness in the audience."
+  },
+  {
+   "move": "The Micro-Component Bottleneck",
+   "how": "Instead of talking about supply chains abstractly, isolates a single part (the automotive wiring harness) to prove why a 30-day timeline causes price spikes rather than factory construction."
+  },
+  {
+   "move": "The Real-Time Policy Whiplash",
+   "how": "Leaves a mid-production policy reversal (the USPS resuming de minimis packages while the script was being written) in the final narration, turning a production headache into empirical proof of the video's thesis on business uncertainty."
+  },
+  {
+   "move": "Consumer vs. Worker Identity Split",
+   "how": "Forces the viewer to separate their desire for cheap novelty products from their need for a stable paycheck, arguing that losing a $20 gadget is worth protecting domestic wages."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly collective 'we/us/our' when speaking as Americans, shifting to direct 'you' to address the viewer's wallet, and occasional first-person 'I' for self-deprecating anecdotes.",
+  "tone": "Cynical, pragmatic, conversational, and wryly analytical.",
+  "sentence_style": "Medium-to-long explanatory clauses punctuated by blunt, conversational transitions and dry rhetorical reversals.",
+  "humor": "Light to moderate; relies on dry sarcasm, self-deprecation, and absurd consumer examples (like astronaut-shaped Bluetooth speakers).",
+  "signature_habits": [
+   "Using ironic praise to highlight negative economic trade-offs in the opening lines",
+   "Dropping the channel title into a sentence right before the mid-roll sponsor break",
+   "Pre-empting viewer pushback with mock-authoritative policies (e.g., declaring a zero-tolerance policy on generational complaints)",
+   "Calling cheap imported retail goods 'consumer junk' to strip away their perceived value"
+  ]
+ },
+ "visual_dependence": "Low; the script is virtually self-sufficient audio commentary, relying on visuals only for two brief opening news clips and an implied data chart from the Organization of Economic Complexity.",
+ "numbers_and_evidence": "Uses sparing, high-impact statistics tied to named institutional sources (CPPI, OEC, Glassdoor, US Customs) to anchor specific case studies—such as 76% of Mexican exports going to the US, $10k–$25k Mexican auto wages, and 4 million daily de minimis packages—without overwhelming the narrative with dense math.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After concluding that policy chaos freezes business investment, the narrator introduces a final 'bonus problem'—that a few mega-corporations are rigged to win regardless—and directs viewers to watch another video on the channel to see how."
+ },
+ "transferable_lessons": [
+  "Separate the goal from the execution in your hook: validate why people want a controversial policy before explaining why the current method will backfire.",
+  "Illustrate macro supply-chain fragility by zooming in on a single, unglamorous component that domestic workers cannot do their jobs without.",
+  "When covering fast-moving news that changes while you are writing, explicitly narrate the update to prove how chaotic the environment is.",
+  "Make policy loopholes interactive by daring the viewer to go to a well-known website and find an item that violates the rule you just explained.",
+  "Conclude an investigation into a publicized policy by revealing the massive sector of the economy the policy completely ignores."
+ ],
+ "weaknesses": [
+  "Promises 'three big problems' at 02:30 to structure the argument, but never clearly numbers the second problem, leaving the viewer to infer whether it is the de minimis loophole or service-sector outsourcing before jumping to 'the final and most serious problem' at 12:35.",
+  "Takes a two-minute detour into macroeconomic history and personal Ohio backstory after the mid-roll break before reconnecting to the specific mechanics of the current tariff dispute."
+ ],
+ "key_lines": [
+  "what is good for America isn't always good for Americans",
+  "we are doing it in the stupidest way possible",
+  "most consumers can only consume because they are also workers"
+ ]
+}

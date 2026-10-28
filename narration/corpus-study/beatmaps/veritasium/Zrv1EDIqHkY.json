@@ -1,0 +1,197 @@
+{
+ "id": "Zrv1EDIqHkY",
+ "channel": "veritasium",
+ "title": "The Oldest Unsolved Problem in Math",
+ "premise": "The video traces 2000 years of math history around perfect numbers to explain why mathematicians still cannot prove or disprove whether an odd perfect number exists, and why that kind of 'useless' pursuit matters anyway.",
+ "central_question": "Do any odd perfect numbers exist, and why has nobody been able to answer that in 2000 years?",
+ "hook": {
+  "type": "mystery",
+  "description": "The narrator opens by calling this the oldest unsolved problem in math, name-drops a mathematician who ranked it among the most pressing open problems, and notes that computers have checked numbers up to 10^2200 and found nothing, before an interview clip asks why the problem is so captivating.",
+  "seconds_to_central_question": 40,
+  "why_it_works": "It stacks authority (brightest mathematicians failed), scale (an almost absurdly large search space already exhausted), and a promise of simplicity (the answer could be a single number) so the gap between 'this sounds easy' and 'nobody has solved it' pulls the viewer in before any math is explained."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "States the problem's age, difficulty, and the scale of failed computer searches without yet defining any terms.",
+   "technique": "leads with difficulty and authority before definition, using scale of effort as proof of hardness"
+  },
+  {
+   "start": "00:36",
+   "role": "question",
+   "summary": "An interview clip on why the problem fascinates people pivots into the bare statement of the actual question.",
+   "technique": "lets a subject voice the 'why it matters' before the narrator states the 'what it is'"
+  },
+  {
+   "start": "00:36",
+   "role": "setup",
+   "summary": "Defines perfect numbers using the worked example of 6 and 28, contrasted against 10, which fails the test.",
+   "technique": "pairs a positive and a negative example to sharpen a new definition"
+  },
+  {
+   "start": "01:42",
+   "role": "intuition",
+   "summary": "Lists shared surface traits of the first four known perfect numbers, like digit-length growth and alternating last digits.",
+   "technique": "invites the viewer to pattern-spot alongside the narrator before any formula is given"
+  },
+  {
+   "start": "02:15",
+   "role": "intuition",
+   "summary": "Reveals deeper structure: the numbers are sums of consecutive integers (triangular numbers) and sums of consecutive odd cubes.",
+   "technique": "stacks successive 'another thing they share' reveals to build anticipation"
+  },
+  {
+   "start": "03:25",
+   "role": "reveal",
+   "summary": "Shows that in binary, every known perfect number is a block of ones followed by zeros, which the narrator flags as the most surprising pattern.",
+   "technique": "narrator openly signals his own excitement to recalibrate what the viewer should find remarkable"
+  },
+  {
+   "start": "04:03",
+   "role": "mechanism",
+   "summary": "Walks step by step through Euclid's derivation, turning the binary pattern into a general algebraic formula for even perfect numbers.",
+   "technique": "converts an observed pattern into a proven mechanism through live algebra narration"
+  },
+  {
+   "start": "06:42",
+   "role": "complication",
+   "summary": "Introduces Nicomachus's five unproven conjectures about perfect numbers, treated as fact for over a thousand years.",
+   "technique": "plants five parallel open questions at once as a checklist for the rest of the video"
+  },
+  {
+   "start": "07:51",
+   "role": "history",
+   "summary": "Medieval and Renaissance mathematicians disprove two of the five conjectures and introduce the search for Mersenne primes.",
+   "technique": "uses named historical figures as checkpoints that resolve pieces of the earlier checklist"
+  },
+  {
+   "start": "09:30",
+   "role": "mechanism",
+   "summary": "Introduces Euler's sigma function as a new tool and shows it proving that every even perfect number must have Euclid's form.",
+   "technique": "frames a new abstraction as a 'weapon' that visibly closes a 1600-year-old gap"
+  },
+  {
+   "start": "13:17",
+   "role": "mechanism",
+   "summary": "Follows Euler's parity argument constraining what shape an odd perfect number would have to take, if one exists.",
+   "technique": "slow step-by-step algebra with direct questions ('do you see the pattern?') to keep the viewer following live"
+  },
+  {
+   "start": "15:40",
+   "role": "history",
+   "summary": "Strings together Barlow's wrong prediction, Cole's silent blackboard factorization demonstration, Robinson's computer program, GIMPS, and the published giant-prime book.",
+   "technique": "uses dramatic irony and showmanship anecdotes to keep a long technical history entertaining"
+  },
+  {
+   "start": "20:34",
+   "role": "complication",
+   "summary": "States that only 51 Mersenne primes are known and that a statistical heuristic suggests infinitely many even perfect numbers, but this is not a proof.",
+   "technique": "explicitly separates computational evidence from mathematical proof"
+  },
+  {
+   "start": "22:19",
+   "role": "mechanism",
+   "summary": "Shifts to the odd perfect number question specifically: escalating lower bounds, the 'web of conditions' strategy, and near-miss 'spoof' numbers.",
+   "technique": "reframes an apparently stalled problem as an active, strategic research program"
+  },
+  {
+   "start": "24:48",
+   "role": "reveal",
+   "summary": "A mathematician flatly states odd perfect numbers don't exist based on a heuristic, but the narrator presses him on why the same heuristic also wrongly denies large even perfect numbers.",
+   "technique": "live cross-examination of a source rather than an unchallenged quoted conclusion"
+  },
+  {
+   "start": "27:32",
+   "role": "generalization",
+   "summary": "Pulls back to argue pure, seemingly useless math (like number theory) has historically underpinned huge real breakthroughs (cryptography, general relativity), closing with encouragement to amateurs.",
+   "technique": "answers the implicit 'why should I care' objection with parallel historical precedent before ending"
+  }
+ ],
+ "curiosity_gaps": [
+  "Do odd perfect numbers exist? Planted at ~00:40, never definitively resolved; only a non-proof heuristic opinion is given near 25:00–27:00.",
+  "Nicomachus's five conjectures (07:13): two disproved by 08:23, one proved by Euler at ~13:17, one (infinitude) supported by heuristic at ~22:00 but unproven, one left ambiguous.",
+  "Mersenne's unverified claim about 2^67-1 being prime, left open for decades in the narrative until Lucas disproves it at 16:20-16:57.",
+  "'What would a proof actually look like?' raised at 22:53 and answered through the 'web of conditions' and spoof-number explanation by 24:48.",
+  "Barlow's confident claim that no larger perfect number would ever be found, immediately overturned at 16:20 for quick ironic payoff."
+ ],
+ "analogies": [
+  {
+   "concept": "perfect numbers as sums of consecutive integers",
+   "analogy": "a triangle built from stacked layers",
+   "how_it_is_used": "introduced right after the formal divisor-sum definition, mentioned once as a visual pattern, not extended or broken"
+  },
+  {
+   "concept": "the modern strategy for ruling out odd perfect numbers",
+   "analogy": "a tightening web of conditions that strains the numbers until they can't exist",
+   "how_it_is_used": "introduced to explain current research strategy and used straightforwardly, without later complication"
+  },
+  {
+   "concept": "the value of pure, application-free math research",
+   "analogy": "Edison's many failed lightbulb attempts and non-Euclidean geometry later underlying general relativity",
+   "how_it_is_used": "introduced near the end as a generalizing argument, with a second example added to reinforce the pattern rather than subvert it"
+  }
+ ],
+ "misconceptions": [
+  "That a mathematical claim unchallenged for centuries must be true — undercut when two of Nicomachus's five 'conjectures,' treated as fact for a thousand years, are later disproved.",
+  "That a statistical heuristic predicting nonexistence is reliable evidence — challenged on camera when the same heuristic logic also predicts no more large even perfect numbers, which mathematicians don't actually believe.",
+  "That research with no foreseeable real-world application is wasted effort — directly confronted near the end using cryptography and general relativity as counterexamples."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "pattern-then-mechanism",
+   "how": "shows a numerical pattern (binary form, triangular sums) purely as spectacle first, then derives why it must be true algebraically later, splitting the surprise from the proof"
+  },
+  {
+   "move": "on-camera cross-examination",
+   "how": "the narrator pushes back live on a mathematician's confident claim, asking why the same heuristic isn't applied consistently, rather than just airing an unchallenged quote"
+  },
+  {
+   "move": "dramatic irony via wrong expert predictions",
+   "how": "presents a historical figure's confident, now-false claim straight, then immediately undercuts it, injecting momentum into a long chronological stretch"
+  },
+  {
+   "move": "showmanship-as-evidence",
+   "how": "narrates Cole's silent blackboard factorization like a magic trick building to applause, dramatizing an abstract numerical result"
+  },
+  {
+   "move": "escalating scale as proxy for difficulty",
+   "how": "repeatedly updates the minimum size an odd perfect number would need (10^300 → 10^1500 → 10^2200) so the viewer feels mounting difficulty without needing the underlying technique explained"
+  }
+ ],
+ "voice": {
+  "person": "mostly 'you'/'we' during direct math walkthroughs, with occasional first-person reactions of genuine surprise",
+  "tone": "enthusiastic, reverent toward the mathematicians and history, measured when explaining proofs",
+  "sentence_style": "short declaratives mixed with direct rhetorical questions to the viewer, building sentences before a reveal",
+  "humor": "light, mainly via ironic historical quotes and the absurdity of the giant-prime-number book",
+  "signature_habits": [
+   "signals twists with 'but here's where it gets weird'-style transitions",
+   "names a historical figure's title and era before giving their specific contribution",
+   "lets real researchers' doubt and disagreement play out on camera instead of smoothing it into a single clean quote"
+  ]
+ },
+ "visual_dependence": "high — early pattern-spotting (binary conversions, divisor sums), the algebraic derivations of Euclid's and Euler's proofs, the silent blackboard demonstration, and the giant-prime-number book all require the viewer to track symbols or images the narration alone doesn't fully carry",
+ "numbers_and_evidence": "Numbers are first presented empirically as curiosities inviting pattern recognition, then explained mechanistically through derivation; historical claims are anchored to named primary sources with direct quotes (Mersenne, Descartes, Euler, Barlow); modern evidence blends brute-force computational results (exact lower bounds, digit counts) with a statistical heuristic explicitly labeled as not a proof, and on-camera researcher interviews are used as flagged opinion rather than settled fact.",
+ "ending": {
+  "type": "big_picture",
+  "description": "The video reframes the unsolved problem as an example of curiosity-driven pure math that historically produced unforeseeable breakthroughs like cryptography and general relativity, closing by encouraging viewers, including amateurs, that the problem remains genuinely approachable."
+ },
+ "transferable_lessons": [
+  "Open with the most impressive difficulty signal about the problem (age, failed geniuses, absurd search scale) before defining any terms, so difficulty itself is the hook.",
+  "Let viewers discover a pattern from small worked examples before revealing the proof that explains it, so the 'what' and 'why' land as two separate payoffs.",
+  "Break a long history into a sequence of small resolvable mysteries (one conjecture proved or disproved at a time) instead of a flat timeline, so progress always feels active.",
+  "Use confident-but-wrong historical quotes as rhythm beats — state them straight, then undercut immediately — to keep pure chronology from dragging.",
+  "When an expert interview backs a claim, show the interviewer testing the weak point live rather than cutting to an unchallenged conclusion; it reads as more credible.",
+  "If the topic has no real-world application, address that objection head-on near the end with a parallel case where equally 'useless' research later paid off."
+ ],
+ "weaknesses": [
+  "The back-to-back algebraic derivations (Euclid's formula, Euler's sigma-function parity argument) run long without a fresh hook, risking loss of viewers who can't track the symbol manipulation from narration alone.",
+  "The heuristic's inconsistency (it also denies large even perfect numbers, which are believed infinite) is raised on camera but never actually resolved — the mathematician concedes the point and the thread is simply dropped.",
+  "Nicomachus's five conjectures are introduced as a tidy checklist, but conjecture 2 (all perfect numbers are even) is effectively the central open question itself, and the video never explicitly reconciles this overlap, blurring what's open versus closed."
+ ],
+ "key_lines": [
+  "Do any odd perfect numbers exist?",
+  "But Barlow was wrong.",
+  "They don't exist."
+ ]
+}

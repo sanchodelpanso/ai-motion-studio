@@ -1,0 +1,193 @@
+{
+ "id": "vjDYfvPW4mA",
+ "channel": "veritasium",
+ "title": "What Everyone Gets Wrong About Planes",
+ "premise": "Plane doors virtually never open mid-flight not because of locks or willpower, but because cabin pressurization physics makes it nearly impossible — and that same pressurization backstory explains a chain of other plane oddities.",
+ "central_question": "Why can't anyone open a plane door mid-flight even though there's no lock stopping them?",
+ "hook": {
+  "type": "paradox",
+  "description": "States that plane doors have no locks or security of any kind, shows a real case of someone forcing one open on the ground, then notes that despite 40 million flights a year this almost never happens in the air, and asks random people why not — they guess 'self preservation' or 'common sense.'",
+  "seconds_to_central_question": 34,
+  "why_it_works": "It hands the viewer a fact that contradicts their assumption (surely something secures the door) and dismisses the obvious answer people give, creating an itch for the real mechanism."
+ },
+ "beats": [
+  {
+   "start": "00:01",
+   "role": "hook",
+   "summary": "Doors aren't locked, yet they're never opened in flight; man-on-street guesses are given and rejected.",
+   "technique": "paradox stated plainly, then crowd-sourced wrong answers used as a foil"
+  },
+  {
+   "start": "00:34",
+   "role": "question",
+   "summary": "Street interviews guess cruising altitude and why planes fly that high, mostly wrong or unsure.",
+   "technique": "turns a fact-check into a game, letting the audience silently compete with interviewees"
+  },
+  {
+   "start": "01:37",
+   "role": "mechanism",
+   "summary": "Explains thinner air at altitude means less drag, letting planes go faster on the same thrust and burn less fuel.",
+   "technique": "quantifies the claim (73% faster, a third of air density) to earn credibility before moving on"
+  },
+  {
+   "start": "02:40",
+   "role": "mechanism",
+   "summary": "Adds that cold air makes jet engines more efficient and that jet-stream tailwinds add further fuel savings.",
+   "technique": "stacks multiple independent reasons for the same claim rather than relying on one"
+  },
+  {
+   "start": "03:18",
+   "role": "complication",
+   "summary": "Pivots to the problem altitude creates: the air up there can't keep a person conscious for more than minutes.",
+   "technique": "classic 'but there's a catch' turn that converts the efficiency payoff into a new problem"
+  },
+  {
+   "start": "03:49",
+   "role": "mechanism",
+   "summary": "Lays out partial pressure of oxygen and why the body needs a pressurized cabin to survive at cruising altitude.",
+   "technique": "defines a technical term (partial pressure) only once it's needed to explain the stakes"
+  },
+  {
+   "start": "04:56",
+   "role": "history",
+   "summary": "Describes how pre-pressurization doors opened outward safely, but pressurized cabins required 'plug' shaped doors that seal inward.",
+   "technique": "before/after contrast to show cause and effect of a design change"
+  },
+  {
+   "start": "05:30",
+   "role": "reveal",
+   "summary": "Answers the hook directly: the pressure difference is so large no human is strong enough to pull the door inward, which is why no lock is needed.",
+   "technique": "delivers the payoff to the opening paradox using the mechanism just built, not stated up front"
+  },
+  {
+   "start": "06:01",
+   "role": "mechanism",
+   "summary": "Details how the 737's door geometry (gates folding, rotating inward) makes the force needed equivalent to lifting 9,000 kg.",
+   "technique": "converts an abstract force into a vivid, comparable number"
+  },
+  {
+   "start": "06:36",
+   "role": "demonstration",
+   "summary": "Uses the familiar swelling chip bag as proof cabin pressure really does drop in flight, then pivots to interview clips about flatulence as a lighter consequence.",
+   "technique": "everyday object as physical evidence, followed by comic relief that still teaches the same concept"
+  },
+  {
+   "start": "07:37",
+   "role": "complication",
+   "summary": "Raises why planes aren't pressurized fully to sea level like the ISS, setting up a second curiosity gap.",
+   "technique": "poses a comparison question (ISS vs plane) to launch the next mini-mystery"
+  },
+  {
+   "start": "07:37",
+   "role": "history",
+   "summary": "Tells the Aloha Airlines 1988 fuselage failure story caused by repeated pressurize/depressurize stress cycles.",
+   "technique": "real disaster narrative used as evidence for why engineers minimize pressurization"
+  },
+  {
+   "start": "08:58",
+   "role": "complication",
+   "summary": "Notes that even at reduced pressure, doors should be impossible to open, then cites a real 2023 case where a passenger did it anyway during final approach.",
+   "technique": "undercuts its own rule with a real counterexample to stay honest and add suspense"
+  },
+  {
+   "start": "10:05",
+   "role": "question",
+   "summary": "Shifts to the airplane-mode mystery, again using interviewees who don't know the real reason they're told to do it.",
+   "technique": "repeats the hook formula (ask the crowd, expose their uncertainty) to open a new sub-topic"
+  },
+  {
+   "start": "10:38",
+   "role": "misconception",
+   "summary": "Explains the actual FAA/FCC history and the Faraday-cage physics showing phone signals can barely interfere with ground towers anyway.",
+   "technique": "debunks a widely believed rule using physics rather than just citing authority"
+  },
+  {
+   "start": "13:58",
+   "role": "aside",
+   "summary": "Moves to why plane food and drinks taste different, citing humidity and nerve-stimulation research on tomato juice preference.",
+   "technique": "uses a quirky, relatable mystery (why tomato juice) to re-energize attention before closing"
+  },
+  {
+   "start": "16:15",
+   "role": "generalization",
+   "summary": "Zooms out to argue that deep accident investigation is what makes flying safer, tying it to media sensationalism around turbulence and climate change.",
+   "technique": "widens the specific door/phone mysteries into a broader thesis about safety and media literacy, bridging into the sponsor"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why don't plane doors need locks — opened at 05:30 after being raised at 00:01",
+  "Why don't cabins pressurize fully like the ISS — opened via the Aloha Airlines story around 07:37–08:58",
+  "Why do we still have to use airplane mode if the physics barely supports it — explored 10:05–13:26 and left partially open-ended",
+  "Why do people suddenly crave tomato juice on planes — opened and resolved 14:34–16:15"
+ ],
+ "analogies": [
+  {
+   "concept": "cabin walls blocking phone signals",
+   "analogy": "the plane body acts like a Faraday cage",
+   "how_it_is_used": "introduced after the FCC concern is explained, used to debunk the fear rather than build it up"
+  },
+  {
+   "concept": "pressurized fuselage stress",
+   "analogy": "the fuselage stretching and relaxing with every flight like a repeatedly flexed material",
+   "how_it_is_used": "introduced during the Aloha Airlines explanation to make metal fatigue intuitive"
+  }
+ ],
+ "misconceptions": [
+  "That doors are secured by locks or willpower, confronted directly with the pressure-difference physics",
+  "That planes fly high mainly to avoid weather or turbulence, corrected by revealing fuel economy as the primary driver",
+  "That phones in flight meaningfully risk overloading cell networks or crashing navigation systems, addressed with Faraday cage physics and the FCC's own 2005 admission",
+  "That airplane food simply tastes bad due to poor catering, reframed as a humidity and pressure effect on taste perception"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "crowd ignorance as a mirror",
+   "how": "uses street interview wrong guesses repeatedly so the viewer measures their own knowledge against people on screen before getting the real answer"
+  },
+  {
+   "move": "earn-then-undercut",
+   "how": "builds a confident rule (doors can't be opened, cell phones can't interfere) then immediately introduces a real exception or counterexample to add nuance and suspense"
+  },
+  {
+   "move": "disaster-as-proof",
+   "how": "uses a specific documented accident (Aloha Airlines) rather than abstract statistics to make an engineering tradeoff feel consequential"
+  },
+  {
+   "move": "zoom-out finale",
+   "how": "uses the accumulated small mysteries to pivot into a broader argument about safety culture and media coverage, which doubles as the sponsor transition"
+  }
+ ],
+ "voice": {
+  "person": "Mostly 'you' addressing the viewer directly, occasional 'we' when speaking for people in general; interview subjects speak in first person 'I'",
+  "tone": "curious, reassuring, mildly playful",
+  "sentence_style": "short declarative sentences mixed with rhetorical questions that preview the next explanation",
+  "humor": "light, mainly through interview answers (flatulence, phone rebels, food complaints) rather than narrator jokes",
+  "signature_habits": [
+   "posing a question then immediately answering it in the next sentence",
+   "following a technical explanation with a concrete, visualizable number or comparison",
+   "returning to street interview clips to punctuate a topic shift"
+  ]
+ },
+ "visual_dependence": "medium, since numbers, diagrams of door mechanisms, and demonstrations like the chip bag and pressure gauge are described precisely enough to stand with narration alone, but door geometry and interview reactions likely add nuance not fully captured in words",
+ "numbers_and_evidence": "Leans on precise physical quantities (altitudes, pressures, fuel burn rates, force in kilograms) paired with named real-world incidents (Aloha Airlines 1988, 2023 Airbus exit case) and cited studies (2015 chorda tympani study, German tomato juice survey, 2023 climate-turbulence study) to ground each claim.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots from the safety-culture point to a sponsor message about media bias in reporting the turbulence study, then asks viewers to check out the sponsor and thanks them for watching."
+ },
+ "transferable_lessons": [
+  "Open with a fact that contradicts the viewer's safety assumption, then let real people voice the wrong explanation before you correct it.",
+  "Delay the direct answer to the hook until you've built the physics needed to make it land as a payoff, not a definition.",
+  "After each mechanism, immediately attach a vivid number or comparison (force to lift 9,000 kg) so abstract physics becomes imaginable.",
+  "When a rule seems absolute, introduce a real documented exception to add nuance and keep the explanation honest.",
+  "Use one real disaster story to carry the weight of an engineering tradeoff instead of just stating statistics.",
+  "Chain several small, relatable mysteries (doors, phones, food, drinks) under one larger theme so the video keeps restarting curiosity without losing its throughline."
+ ],
+ "weaknesses": [
+  "The airplane-mode segment ends without a firm resolution, leaving the rule's justification ambiguous (interference 'maybe' from many phones) which can feel like an anticlimax after the confident door explanation.",
+  "The tomato juice segment and the final safety/media-bias argument feel loosely stitched onto the main pressurization throughline, more like a greatest-hits tour of plane trivia than one continuous argument."
+ ],
+ "key_lines": [
+  "Most plane doors aren't locked.",
+  "The real answer relies on where planes fly.",
+  "The bigger reason, of course, is money."
+ ]
+}

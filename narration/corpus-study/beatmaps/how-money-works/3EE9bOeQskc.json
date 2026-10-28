@@ -1,0 +1,155 @@
+{
+ "id": "3EE9bOeQskc",
+ "channel": "how-money-works",
+ "title": "What You Need To Know About SVB, Silvergate & Signature Bank Collapses (In 7 Minutes)",
+ "premise": "Silvergate and Silicon Valley Bank both collapsed because they carved out niches serving hyper-volatile client bases—crypto firms and tech startups—which left them vulnerable to sudden bank runs when macro conditions shifted and interest rates rose.",
+ "central_question": "How did America's second-largest bank collapse actually happen so suddenly?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator states that the second-largest bank failure in U.S. history just happened, promises a full breakdown in seven minutes, and cuts to news anchors confirming the historic scale since 2008.",
+  "seconds_to_central_question": 5,
+  "why_it_works": "It combines massive historical magnitude (largest since 2008) with a strict, low-friction time commitment (seven minutes), making the viewer feel they can quickly master an urgent, unfolding crisis."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the collapse of Silicon Valley Bank as the second-largest in American history and promises to explain the mechanics in seven minutes, backed by a news clip.",
+   "technique": "Pairs high-stakes superlatives with a time-boxed promise and third-party broadcast audio for immediate urgency."
+  },
+  {
+   "start": "00:13",
+   "role": "setup",
+   "summary": "Frames both SVB and Silvergate as smaller banks that survived alongside banking giants by catering to specialized, underserved niche markets.",
+   "technique": "Groups two separate news events under a single unifying structural thesis about competitive strategy."
+  },
+  {
+   "start": "00:40",
+   "role": "mechanism",
+   "summary": "Explains why major banks avoid cryptocurrency clients—due to expensive anti-money laundering and know-your-customer compliance—and how Silvergate stepped in to capture that market for a fee.",
+   "technique": "Explains an institution's business model by first explaining why its competitors refused to touch it."
+  },
+  {
+   "start": "01:17",
+   "role": "complication",
+   "summary": "Details Silvergate's deep ties to FTX, including a deleted homepage testimonial from Sam Bankman-Fried and a subsequent lawsuit alleging participation in fraud.",
+   "technique": "Uses an ironic detail (a scrubbed website endorsement) to illustrate reputational contagion."
+  },
+  {
+   "start": "01:40",
+   "role": "misconception",
+   "summary": "Describes Silvergate's crypto-exchange network and Bitcoin-backed loans, pointing out that the seemingly foolish Bitcoin loans weren't what killed the bank—rather, it was a crisis of trust among their depositors' own customers.",
+   "technique": "Acknowledges what looks like the obvious culprit to the viewer, then redirects to the actual systemic vulnerability."
+  },
+  {
+   "start": "02:13",
+   "role": "payoff",
+   "summary": "Traces how a 70% drop in Bitcoin and the FTX scandal triggered a depositor run, forcing Silvergate into voluntary liquidation and leaving uninsured depositors hoping asset sales cover their balances.",
+   "technique": "Punctuates the climax of the panic with a brief, comedic reaction clip before laying out the dry regulatory aftermath."
+  },
+  {
+   "start": "02:51",
+   "role": "setup",
+   "summary": "Transitions from Silvergate to the much larger Silicon Valley Bank collapse, featuring a clip of an expert noting that SVB failed for a completely different reason: mismanaging interest rate risk.",
+   "technique": "Uses a contrast pivot ('completely overshadowed by... but for different reasons') and an expert soundbite to reset the investigation."
+  },
+  {
+   "start": "03:18",
+   "role": "mechanism",
+   "summary": "Explains SVB's niche serving startups and VCs through venture debt and exclusive networking events, which caused the bank to accumulate over $200 billion in deposits from unprofitable tech companies.",
+   "technique": "Draws an explicit structural parallel to the first case study ('Just like Silvergate saw a gap...') while detailing the social perks that locked in clients."
+  },
+  {
+   "start": "04:28",
+   "role": "complication",
+   "summary": "Shows how SVB had too much cash and too few traditional borrowers, leading them to park their excess billions into low-yielding government treasuries between 2020 and 2022.",
+   "technique": "Turns an apparent triumph (200 billion in deposits) into an operational burden ('the biggest challenge... was putting that money to good use')."
+  },
+  {
+   "start": "04:55",
+   "role": "mechanism",
+   "summary": "Breaks down the two-sided balance sheet squeeze caused by rising interest rates: SVB had to pay higher interest to keep giants like Roku from leaving, while the resale value of their older, low-rate treasury bonds plummeted.",
+   "technique": "Illustrates abstract balance-sheet pressure with a concrete corporate example (Roku's $500M deposit) and plain-language bond math."
+  },
+  {
+   "start": "05:51",
+   "role": "payoff",
+   "summary": "Shows how slowing VC funding forced startups to withdraw cash, forcing SVB to sell bonds at a loss, which spooked venture capitalists into telling their portfolio companies to pull their money all at once.",
+   "technique": "Connects the slow macroeconomic bleed to the sudden psychological tipping point that caused the actual run."
+  },
+  {
+   "start": "06:16",
+   "role": "reveal",
+   "summary": "Interrupts the Saturday recording timeline with a Sunday morning breaking update: federal regulators stepped in to guarantee 100% of deposits at both SVB and a third failed institution, Signature Bank.",
+   "technique": "Leaves the original Saturday prediction intact right after the Sunday update to transparently show how fast the story mutated during production."
+  },
+  {
+   "start": "06:48",
+   "role": "outro",
+   "summary": "Pivots from bank failures to the idea that normal company failures can actually be healthy, pitching another video on the channel before ending on a comedic cartoon clip.",
+   "technique": "Bridges the current crisis into a thematic curiosity gap for another video, capped by a meme soundbite."
+  }
+ ],
+ "curiosity_gaps": [
+  "How America's 16th-largest bank managed to collapse in a matter of days (planted at 00:00, paid off at 05:51).",
+  "Why big banks refused to touch a lucrative new customer base that Silvergate eagerly captured (planted at 00:26, paid off at 00:46).",
+  "If Bitcoin-collateralized loans weren't what killed Silvergate, what actually caused its downfall (planted at 01:55, paid off at 02:13).",
+  "How holding ultra-safe U.S. government treasuries could cause a massive bank to fail (planted at 04:49, paid off at 05:24)."
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Viewers naturally assume Silvergate collapsed because lending fiat cash against volatile Bitcoin collateral is reckless; the narrator explicitly concedes those loans 'may seem dumb' before explaining they were actually profitable revenue generators and that the real culprit was a broader crisis of depositor trust.",
+  "Viewers might assume a bank flooded with $200 billion in deposits and invested in safe government treasury bonds is secure; the narrator shows that an excess of deposits without enough loan demand forced SVB into long-term bonds that became toxic when interest rates rose and depositors needed cash."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Parallel case-study architecture",
+   "how": "Analyzes a smaller, simpler collapse (Silvergate) first to establish how niche banks operate and experience runs, then applies the exact same template ('Just like Silvergate saw a gap...') to unpack the more complex balance-sheet failure of SVB."
+  },
+  {
+   "move": "Preemptive validation of viewer skepticism",
+   "how": "Calls SVB's 2020 bonds 'crappy' and admits Silvergate's Bitcoin loans 'may seem dumb,' aligning with the viewer's gut reaction before introducing the deeper financial mechanics."
+  },
+  {
+   "move": "Real-time production transparency",
+   "how": "Explicitly layers a Sunday morning update directly over the Saturday morning script rather than rewriting and hiding the seam, turning a production headache into proof of how rapidly the crisis is unfolding."
+  },
+  {
+   "move": "Concrete corporate anchoring",
+   "how": "Grounds abstract institutional deposit flight by naming a recognizable consumer brand (Roku) and calculating the exact annual interest ($20 million on $500 million) they stood to lose by staying."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person institutional explanation, shifting briefly to first-person ('I believe', 'my video') and direct second-person address in the update and outro.",
+  "tone": "Matter-of-fact, brisk, lightly sardonic, and unsentimental.",
+  "sentence_style": "Medium-to-long declarative sentences driven by cause-and-effect connectors ('because', 'so', 'which forced'), delivered at a brisk 208 WPM clip with minimal rhetorical questions.",
+  "humor": "Light and dry; relies on blunt colloquialisms ('crappy 2020 bonds', 'rug pulls') and abrupt cutaway meme clips ('We're gonna die', South Park's 'It's all gone') rather than written jokes.",
+  "signature_habits": [
+   "Opening with a strict time promise and stating the channel tagline at the end ('thanks for learning how money works').",
+   "Summarizing complex institutional motives in plain, cynical vernacular ('saw a gap in the market... for a fee').",
+   "Punctuating dry explanations of financial ruin with sudden 2-second pop-culture panic soundbites."
+  ]
+ },
+ "visual_dependence": "Low; the narration is almost entirely self-sufficient radio-style prose, handing off only briefly to external news/expert clips and short comedic reaction cutaways.",
+ "numbers_and_evidence": "Uses a few high-impact benchmark numbers rather than dense spreadsheets: rank (2nd largest ever, 16th biggest bank), scale ($200B in deposits, 70% Bitcoin drop, $250k FDIC cap), and a single illustrative back-of-the-envelope calculation (4% of Roku's $500M equals $20M).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots from the tragedy of bank failures to the claim that normal companies failing can be beneficial, directing viewers to watch another video on the channel before cutting to a comedic 'it's all gone' clip."
+ },
+ "transferable_lessons": [
+  "Pair a smaller, simpler warm-up case study with your main subject so the audience learns the structural pattern before tackling the harder mechanism.",
+  "Explain why an institution's competitors refused a market before explaining how that institution profited from it; the risk is already baked into the setup.",
+  "Call out the obvious, surface-level suspect ('which may seem dumb, were not really the problem') to disarm viewer assumptions before revealing the real mechanism.",
+  "Translate abstract interest-rate percentages into a single recognizable company's dollar loss (e.g., Roku's $500M missing out on $20M a year) so the incentive to act feels undeniable.",
+  "When breaking news changes while you are making a piece, leave the timeline seam visible to underscore the speed of events rather than pretending you knew all along."
+ ],
+ "weaknesses": [
+  "At 04:41, a likely verbal slip ('Their Venture debt desk didn't bring in revenue, but they still couldn't give out enough loans for it to make much money') muddies whether venture debt was profitable but too small in volume, or unprofitable altogether.",
+  "Leaving the Saturday morning prediction ('I believe by Monday morning...') immediately after the Sunday morning update that already confirmed Monday's outcome feels slightly jarring, as if two takes were spliced together without smoothing the transition."
+ ],
+ "key_lines": [
+  "last week America had its second largest bank collapse ever",
+  "the Bitcoin loans which may seem dumb were not really the problem",
+  "the bank fell apart because of cost on both sides"
+ ]
+}

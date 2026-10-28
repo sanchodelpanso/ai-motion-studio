@@ -1,0 +1,173 @@
+{
+ "id": "lG4VkPoG3ko",
+ "channel": "3b1b",
+ "title": "The medical test paradox, and redesigning Bayes' rule",
+ "premise": "Restructuring Bayes' rule around prior odds and the Bayes factor rather than raw probabilities makes conditional probability both trivial to compute mentally and structurally immune to the base-rate fallacy.",
+ "central_question": "Why does a 90% accurate medical test leave a positive patient with only a 1-in-11 chance of being sick, and how can we redesign the math so our intuition stops failing us?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator states that a medical test can be overwhelmingly accurate across a population yet still have an arbitrarily low probability of being right when it gives you a positive result, then frames mathematical formulas as editable design choices rather than stone tablets.",
+  "seconds_to_central_question": 55,
+  "why_it_works": "It pairs a high-stakes, counterintuitive reality (you cannot trust a '90% accurate' medical result at face value) with a bold meta-claim that standard textbook formulas are poorly designed and can be rewritten."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the paradox that a highly accurate medical test can still be a terrible predictor for an individual, and proposes treating the structure of Bayes' rule as a design problem.",
+   "technique": "Flashes the two competing mathematical formulas on screen without explaining them to plant a visual curiosity gap before retreating to a concrete example."
+  },
+  {
+   "start": "01:11",
+   "role": "demonstration",
+   "summary": "Walks through 1,000 women screened for breast cancer at 1% prevalence, counting 9 true positives against 89 false positives to show a positive test only gives a 1-in-11 chance of disease.",
+   "technique": "Uses natural frequencies (concrete headcounts out of 1,000) BEFORE introducing any probability percentages or formal jargon so the viewer experiences the math as obvious."
+  },
+  {
+   "start": "02:34",
+   "role": "setup",
+   "summary": "Maps the concrete headcounts onto the medical terms sensitivity (90%) and specificity (91%) to show how the exact same scenario suddenly sounds like a paradoxical '90% accurate' test.",
+   "technique": "Defines technical vocabulary only after the viewer already understands the underlying ratios, exposing how the vocabulary itself creates the illusion."
+  },
+  {
+   "start": "03:57",
+   "role": "history",
+   "summary": "Recounts Gerd Gigerenzer's 2006 seminar where over half of practicing gynecologists guessed a positive result meant a 9-in-10 chance of cancer, performing worse than random guessing.",
+   "technique": "Reveals mid-story that the doctors' failed test problem used the exact numbers the viewer just effortlessly solved, making the viewer feel smarter than experts while proving the real-world stakes."
+  },
+  {
+   "start": "05:44",
+   "role": "question",
+   "summary": "Challenges the viewer to mentally estimate the positive predictive value across three rapid-fire variations in prevalence and specificity without doing heavy arithmetic.",
+   "technique": "Demonstrates the promised superpower—rapid mental calculation across changing parameters—before teaching the mechanism behind it."
+  },
+  {
+   "start": "06:48",
+   "role": "misconception",
+   "summary": "Diagnoses the doctors' error as believing a test outputs a probability of disease, when in reality a test only updates a prior probability.",
+   "technique": "Reframes a static noun ('accuracy of a result') into an active verb ('strength of an update on a prior')."
+  },
+  {
+   "start": "07:50",
+   "role": "mechanism",
+   "summary": "Combines four confusing test statistics into a single ratio—sensitivity divided by false positive rate—called the Bayes factor, which acts as a simple multiplier for small priors.",
+   "technique": "Presents a 'good enough' heuristic (multiply prior probability by the Bayes factor) and validates it against a 10,000-person sample population."
+  },
+  {
+   "start": "09:57",
+   "role": "complication",
+   "summary": "Breaks the newly taught rule of thumb by applying it to a 10% prior, which absurdly predicts 100% certainty instead of the true 53% found via sample counts.",
+   "technique": "Deliberately pushes a simplified heuristic until it fails, creating disappointment ('having dared to dream...') right before rescuing it."
+  },
+  {
+   "start": "10:56",
+   "role": "reveal",
+   "summary": "Reveals that multiplying by the Bayes factor is not an approximation at all, but an exact mathematical law—if you express priors as odds (positive-to-negative ratio) rather than probabilities.",
+   "technique": "Turns a broken heuristic into an exact theorem via a change of representation (probabilities to odds)."
+  },
+  {
+   "start": "12:23",
+   "role": "payoff",
+   "summary": "Justifies why prior odds times Bayes factor works algebraically, then resolves all three rapid-fire mental math challenges from earlier in seconds.",
+   "technique": "Closes the earlier curiosity loops in rapid succession to prove the utility of the new mental tool."
+  },
+  {
+   "start": "14:40",
+   "role": "aside",
+   "summary": "Clarifies how individual context (symptoms, contacts) alters the prior beyond population prevalence, and shows how negative test results use an inverted Bayes factor.",
+   "technique": "Addresses practical edge cases to prevent the viewer from over-simplifying 'prior' as 'population average'."
+  },
+  {
+   "start": "16:15",
+   "role": "generalization",
+   "summary": "Contrasts the clean odds-and-Bayes-factor formula against the standard textbook Bayes' rule, showing how the textbook version tangles priors and test stats together and hides work inside its denominator.",
+   "technique": "Returns to the opening thesis about formula design, critiquing standard notation for coupling independent variables and praising the odds form for modularizing updates and preventing '9% false positive' confusion."
+  },
+  {
+   "start": "19:45",
+   "role": "recap",
+   "summary": "Concedes that the standard probability formula still has pedagogical merit because it directly mirrors the intuitive sample-population headcounts used to sanity-check the odds math.",
+   "technique": "Steelmans the traditional formula he just spent twenty minutes replacing, reinforcing that mathematical formulas are design trade-offs with no single objective winner."
+  },
+  {
+   "start": "20:24",
+   "role": "outro",
+   "summary": "Briefly plugs a friend's book on paradoxes to which the narrator contributed a chapter on whether math is invented or discovered.",
+   "technique": "Ties the promotional plug directly to the video's philosophical subtext (designing vs. discovering math)."
+  }
+ ],
+ "curiosity_gaps": [
+  "At [00:55], two unexplained versions of Bayes' rule are shown on screen with the claim that formulas are 'design choices'; paid off between [11:00] and [18:20] when the odds formulation is derived and compared side-by-side with the classic formula.",
+  "At [05:50], the narrator rattles off three altered scenarios (10% prevalence, 0.1% prevalence, 99% specificity) and claims you should be able to eyeball all of them in your head; paid off systematically at [08:59], [13:35], and [14:10].",
+  "At [09:57], the simple multiplication rule of thumb breaks down on a 10% prior (predicting 100% instead of 53%); paid off immediately at [10:56] by switching from probabilities to odds."
+ ],
+ "analogies": [
+  {
+   "concept": "Mathematical formulas and notation",
+   "analogy": "Engineering/product design choices with trade-offs rather than fixed natural laws",
+   "how_it_is_used": "Introduced in the opening hook to frame the entire video, then returned to in the conclusion to weigh the pros and cons of odds vs. probability."
+  },
+  {
+   "concept": "Odds vs. probabilities",
+   "analogy": "Different unit systems (like metric vs. imperial) measuring the exact same underlying quantity",
+   "how_it_is_used": "Used briefly at [11:48] right after defining odds to reassure the viewer that switching to colons doesn't change the underlying information."
+  }
+ ],
+ "misconceptions": [
+  "Test accuracy equals result accuracy: Confronted by contrasting 90% sensitivity/91% specificity with a 1-in-11 positive predictive value in a 1,000-person cohort.",
+  "Tests output your probability of having a disease: Confronted by reframing tests as operators that *multiply/update* your prior odds rather than setting a final value.",
+  "'9% false positive rate' means a 9% chance your positive test is false: Confronted late in the video by showing how percentage-based test metrics masquerade as posterior probabilities, whereas a Bayes factor of '10' cannot be mistaken for a percentage.",
+  "P(B) in the denominator of Bayes' rule makes the formula simple: Confronted at [17:28] by calling the compact notation 'disingenuous' because any real calculation forces you to expand it into true positives plus false positives."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Priming the viewer to outperform experts",
+   "how": "Walks the viewer through the 1,000-woman natural frequency problem first, then reveals that practicing gynecologists were given the exact same numbers without the 1,000-person framing and failed miserably."
+  },
+  {
+   "move": "Heuristic-break-upgrade cycle",
+   "how": "Teaches an easy approximation (multiply small prior by Bayes factor), purposefully crashes it into a high-prior counterexample (10% * 10 = 100%), dramatics the disappointment, and then upgrades the representation (to odds) so the simple rule becomes universally exact."
+  },
+  {
+   "move": "Sanity-check grounding",
+   "how": "Whenever a new symbolic rule produces a number, the narrator pauses ('take a moment to check yourself') and re-derives the exact same number using concrete headcounts of 100 or 10,000 patients."
+  },
+  {
+   "move": "Steelmanning the status quo at the end",
+   "how": "After proving why the odds formulation is superior for mental math and decoupling variables, the narrator defends the messy traditional formula as a direct symbolic encoding of intuitive sample-population counting."
+  }
+ ],
+ "voice": {
+  "person": "Collaborative 'you and I' and 'we' for exploration, shifting to direct 'you' when posing mental math challenges.",
+  "tone": "Patient, conversational, intellectually generous, quietly rigorous.",
+  "sentence_style": "Medium-to-long flowing explanatory sentences punctuated by short, grounding check-ins ('About 8.', 'Except it's not.', 'You get the point.'). Frequent rhetorical questions that model the viewer's internal monologue.",
+  "humor": "Light, dry, and understated—mostly gentle irony about mathematical dashed hopes ('having dared to dream that Bayesian updating could look as simple as multiplication, you might tear down your hopes') or understatement ('This is a bit of a problem').",
+  "signature_habits": [
+   "Explicitly signposting pedagogical intent ('Where we're going with this, by the way, is...', 'Do you see what I mean about how...')",
+   "Translating symbols into plain-English questions ('In other words, how much more likely are you to see...')",
+   "Prompting the viewer to pause and verify claims using a concrete mental picture ('take a moment to check yourself by thinking through a sample population')",
+   "Softening critiques of human error or bad notation with empathetic qualifiers ('It's sort of the softest form of a paradox', 'it's a little disingenuous')"
+  ]
+ },
+ "visual_dependence": "high; the narration relies heavily on synchronized visual groupings of 1,000 dots/icons filtering down into subsets, side-by-side algebraic manipulations, and color-coded formula terms ('what's up on the screen now', 'multiplied by this term here', 'presented with these four choices'), though the verbal explanation is thorough enough that the logic remains followable.",
+ "numbers_and_evidence": "Every abstract probability is immediately paired with concrete integer counts (1,000 women, 9 true positives, 89 false positives). Real-world psychological evidence comes from a specific cited study (Gerd Gigerenzer's 2006–2007 seminars with gynecologists), using the study's exact numerical parameters as the spine for the entire twenty-minute lesson.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Reconciles the two competing formulas as valid design trade-offs—one optimizing for modular calculation and conceptual separation, the other for sample-population intuition—before a brief, thematic book recommendation."
+ },
+ "transferable_lessons": [
+  "Solve the problem with concrete integer counts (e.g., 1,000 people) before introducing the formal percentages or terminology that make the problem seem paradoxical.",
+  "Use the exact numbers from a historical or psychological study in your warm-up example before revealing the study exists, so the audience experiences both the intuition and the shock of experts failing the exact same question.",
+  "Teach a fast rule of thumb, deliberately break it on an edge case to create tension, and then introduce a change of units or representation that makes the broken rule of thumb mathematically exact.",
+  "Critique the 'design' of standard textbook notation—such as pointing out where a compact symbol like P(B) hides messy work or tangles independent variables—to turn dry algebra into an opinionated engineering argument.",
+  "Design numerical metrics so their format prevents misinterpretation (e.g., favoring a ratio like '10' over a percentage like '9%' so users cannot confuse a test statistic with a probability of disease).",
+  "After arguing for a better mental model, steelman the traditional model by showing what intuition it preserves that your new shortcut hides."
+ ],
+ "weaknesses": [
+  "Between [14:40] and [16:15], two consecutive digressions ('And by the way...' on symptomatic priors, followed by 'As another side note...' on negative test results) interrupt the momentum right before the climactic side-by-side formula comparison.",
+  "At [00:55], gesturing to two unexplained formulas on screen while admitting 'what's up on the screen now is a little bit abstract... especially when I haven't explained either one yet' creates a slightly awkward meta-apology."
+ ],
+ "key_lines": [
+  "An accurate test is not necessarily a very predictive test."
+ ]
+}

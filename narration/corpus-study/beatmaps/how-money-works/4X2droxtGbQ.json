@@ -1,0 +1,151 @@
+{
+ "id": "4X2droxtGbQ",
+ "channel": "how-money-works",
+ "title": "Most People Alive Today Will Work Until They Die",
+ "premise": "Traditional retirement has become unattainable for most people due to high living and debt costs, the rational human preference for present happiness over uncertain future rewards, and the self-sabotaging behavioral mistakes of retail investors.",
+ "central_question": "Why are almost none of us on track to ever retire, even when we follow standard career advice?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator states bluntly that most living people will never stop working, pairs this with news clips about economic anxiety, and contrasts the conventional middle-class promise of retirement with dismal statistics on how few people—especially Millennials—have any savings.",
+  "seconds_to_central_question": 100,
+  "why_it_works": "It attacks a foundational life assumption the viewer holds—that working hard leads to eventual freedom—and uses benchmark numbers by age to trigger immediate personal comparison and financial anxiety."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Declares that retirement is now just a dream for most people and backs it up with survey data showing over half of Americans and two-thirds of Millennials are completely unprepared.",
+   "technique": "Juxtaposes the culturally promised life script against bleak survey statistics and news soundbites."
+  },
+  {
+   "start": "01:17",
+   "role": "setup",
+   "summary": "Introduces industry savings benchmarks by age and admits that even the narrator, despite a high-paying investment banking background, failed to meet them.",
+   "technique": "Uses self-deprecating personal disclosure to absolve the viewer of shame and establish that the benchmarks themselves are unrealistic."
+  },
+  {
+   "start": "02:13",
+   "role": "mechanism",
+   "summary": "Lays out the first cause: structural economic barriers like inflation, tuition outpacing wages, student loans, and housing costs.",
+   "technique": "Walks through a concrete timeline of a hypothetical 22-year-old college graduate in New York to show they would be 79 before becoming debt-free."
+  },
+  {
+   "start": "03:27",
+   "role": "sponsor",
+   "summary": "Transitions from bleak career prospects into an advertisement for online classes to build new career skills.",
+   "technique": "Thematic bridge linking the video's thesis about broken traditional careers to upskilling."
+  },
+  {
+   "start": "04:33",
+   "role": "mechanism",
+   "summary": "Introduces the second cause—psychological avoidance—and calculates the textbook compound-interest math required to fund a modest $50,000/year retirement.",
+   "technique": "Escalates the monthly cost of waiting from $100 at age 20 to $300 at 30 and $800 at 40, punctuated by a pop-culture clip mocking modest retirement funds."
+  },
+  {
+   "start": "06:40",
+   "role": "misconception",
+   "summary": "Reframes young people's spending on travel and experiences not as reckless stupidity, but as a rational calculation given mortality rates, health decline, and uncertain market futures.",
+   "technique": "Steelmans the 'irresponsible' behavior by introducing actuarial probabilities of dying or getting sick before 60."
+  },
+  {
+   "start": "08:13",
+   "role": "complication",
+   "summary": "Addresses why people can't simply balance present enjoyment and future saving: disposable income is so thin that a single annual vacation equals the entire yearly retirement contribution needed.",
+   "technique": "Anticipates a viewer objection ('why not do both?') and answers it by matching average vacation debt ($1,249) almost dollar-for-dollar to the $100/month savings target."
+  },
+  {
+   "start": "09:11",
+   "role": "mechanism",
+   "summary": "Introduces the third cause: even those who save fail because retail investors underperform the market by chasing hyped funds, YouTube gurus, day trading, and crypto frauds out of desperation.",
+   "technique": "Contrasts the 10% historical market return with the 4.25% actual average investor return, using specific cautionary examples like ARK Invest and FTX."
+  },
+  {
+   "start": "11:20",
+   "role": "complication",
+   "summary": "Explains how over-investing without cash reserves forces people to sell at market bottoms during layoffs, while panic selling and sheer boredom sabotage long-term compounding.",
+   "technique": "Presents a counterintuitive trap ('investing too much') and links macroeconomic downturns to personal liquidity crises."
+  },
+  {
+   "start": "12:24",
+   "role": "payoff",
+   "summary": "Recalculates the earlier retirement math using the realistic 4.25% investor return, revealing that a 20-year-old actually needs to save $1,500 a month instead of $100.",
+   "technique": "Pulls the rug out from under the earlier 'easy' $100/month scenario by plugging behavioral reality back into the financial formula."
+  },
+  {
+   "start": "13:10",
+   "role": "outro",
+   "summary": "Teases a fourth reason about the death of the 40-year career to funnel viewers to another video, plugs ironic workplace merchandise, and ends on a cynical joke about time travel.",
+   "technique": "Withholds a final pillar of the argument as a cliffhanger bridge to another video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why are two-thirds of Millennials—many at the peak of their careers—saving nothing despite having employer plans? (Planted at 00:50, answered in three parts across the video)",
+  "What are the three reasons almost everyone will work until they die? (Planted at 02:13, paid off at 02:15, 04:33, and 09:11)",
+  "How can 'investing too much' make someone bad at investing? (Planted at 11:20, paid off immediately at 11:25 by explaining liquidity crunches during recessions)",
+  "Why is the death of the 40-year career actually not a bad thing? (Planted at 13:10, left unresolved to drive clicks to another video)"
+ ],
+ "analogies": [
+  {
+   "concept": "Speculative retail investing in hyped stocks and crypto",
+   "analogy": "A lottery ticket that costs thousands of dollars",
+   "how_it_is_used": "Used briefly during the third section to explain why desperate young people rationally take bad financial odds when conventional paths to wealth are closed."
+  }
+ ],
+ "misconceptions": [
+  "Millennials have no savings simply because they are young and just starting out (confronted with demographic ages showing they are 27 to 42, in their prime earning years).",
+  "Spending money on travel and experiences instead of retirement is purely short-sighted recklessness (confronted by pointing out that 20% of Americans die before 60, many more are unhealthy, and future returns aren't guaranteed).",
+  "Saving $100 a month starting at age 20 is enough to retire comfortably (set up as the standard textbook math in the middle of the video, then demolished at the end by replacing theoretical 10% market returns with the 4.25% return average investors actually achieve)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Personal confession to disarm guilt",
+   "how": "The narrator admits that even while working at an investment bank making well above average pay, he failed to hit standard age-based savings multiples."
+  },
+  {
+   "move": "Cumulative timeline arithmetic",
+   "how": "Adds 20 years of student debt payoff, 7.5 years of down-payment saving, and a 30-year mortgage onto a 22-year-old graduate to arrive at age 79."
+  },
+  {
+   "move": "Bait-and-switch math",
+   "how": "Walks the viewer through the standard, achievable $100/month compound interest pitch in Act 2, then recalculates it in Act 3 with real-world investor returns to show it actually costs an impossible $1,500/month."
+  },
+  {
+   "move": "Coincidence pairing of statistics",
+   "how": "Pairs the $1,200/year needed for a 20-year-old's retirement directly with a survey showing average annual vacation debt is $1,249 to illustrate the exact trade-off people are making."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person ('most people', 'someone') mixed with direct second-person address ('you will be working until you die') and occasional first-person commentary ('I like to think', 'I pick on').",
+  "tone": "Cynical, dry, pragmatic, and darkly empathetic.",
+  "sentence_style": "Medium-to-long analytical sentences loaded with conditional clauses ('if someone...', 'assuming that...'), broken up by blunt, fatalistic punchlines.",
+  "humor": "Frequent dry, deadpan sarcasm and gallows humor—mocking comment-section flexing, Gen Z attention spans (Subway Surfers on TikTok), financial gurus, and hopeless expert advice.",
+  "signature_habits": [
+   "Working the channel name into the hook transition and outro.",
+   "Cutting in brief news clips or TV comedy quotes to voice emotional reactions or elitist attitudes.",
+   "Referring to mainstream financial educators with dismissive labels like 'personal finance Puritans' or 'people pretending to be personal finance experts'.",
+   "Undermining his own calls to action with cynical self-awareness (e.g., offering an 'equally worthless love heart reaction')."
+  ]
+ },
+ "visual_dependence": "low — the narration is completely self-sufficient like an audio essay or podcast, relying on visuals only for brief spliced-in news soundbites, TV clips (Succession), and likely background stock footage or simple text graphics for numbers.",
+ "numbers_and_evidence": "Heavily driven by named institutional surveys and studies (Bankrate, National Institute on Retirement Security, Fidelity, Trinity Study, LendingTree, DALBAR Inc.) combined with back-of-the-envelope life-path arithmetic that translates percentages into concrete ages and monthly dollar amounts.",
+ "ending": {
+  "type": "other",
+  "description": "Combines a cliffhanger redirect to another video (teasing a fourth reason), a cynical merch plug themed around never retiring, and an abrupt satirical joke mocking expert advice to 'start saving 10 years ago' with a time machine."
+ },
+ "transferable_lessons": [
+  "Disarm viewer defensiveness early by admitting how you personally failed to meet the industry standard you are critiquing.",
+  "Turn abstract macroeconomic trends into a single human timeline by adding the years required for each life milestone onto a starting age.",
+  "Present the textbook formula first so the audience understands the baseline, then recalculate the exact same scenario at the end using real-world behavioral data to deliver a mathematical twist.",
+  "Steelman 'bad' human behavior by calculating the actual odds that following the rules won't pay off (such as mortality rates before retirement age).",
+  "Connect two unrelated statistics that share the exact same dollar figure (like annual vacation debt and required annual retirement savings) to make an abstract trade-off visceral."
+ ],
+ "weaknesses": [
+  "The audio clips from news broadcasts and television shows are dropped in without setup or context, which can briefly disorient a listener who doesn't recognize the reference.",
+  "The mathematical adjustment for inflation and taxes is inconsistent: in the first calculation, a 10% nominal return is reduced to 4% for inflation and taxes, whereas in the final calculation, the 4.25% nominal investor return appears to be treated without the same reduction, slightly muddying the exact comparison."
+ ],
+ "key_lines": [
+  "most people alive today will work until they die",
+  "retirement is the career professionals Promised Land",
+  "even if you do choose to make sacrifices"
+ ]
+}

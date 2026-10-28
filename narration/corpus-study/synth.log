@@ -1,0 +1,10 @@
+story/welch: 50 of 69 beat maps -> playbooks/story/welch.md  {'cost_usd': 1.106181, 'input_tokens': 2, 'output_tokens': 9376, 'cache_creation_input_tokens': 106083, 'cache_read_input_tokens': 535}
+narration/welch: 45 of 69 beat maps -> playbooks/narration/welch.md  {'cost_usd': 1.256184, 'input_tokens': 2, 'output_tokens': 9117, 'cache_creation_input_tokens': 123994, 'cache_read_input_tokens': 535}
+narration/3b1b: 45 of 128 beat maps -> playbooks/narration/3b1b.md  {'cost_usd': 1.3599489999999999, 'input_tokens': 2, 'output_tokens': 10416, 'cache_creation_input_tokens': 132969, 'cache_read_input_tokens': 535}
+narration/how-money-works: 45 of 209 beat maps -> playbooks/narration/how-money-works.md  {'cost_usd': 1.334448, 'input_tokens': 2, 'output_tokens': 8870, 'cache_creation_input_tokens': 133612, 'cache_read_input_tokens': 535}
+story/how-money-works: 50 of 209 beat maps -> playbooks/story/how-money-works.md  {'cost_usd': 1.223279, 'input_tokens': 2, 'output_tokens': 11510, 'cache_creation_input_tokens': 114708, 'cache_read_input_tokens': 535}
+narration/veritasium: 45 of 147 beat maps -> playbooks/narration/veritasium.md  {'cost_usd': 1.465385, 'input_tokens': 2, 'output_tokens': 12218, 'cache_creation_input_tokens': 141074, 'cache_read_input_tokens': 535}
+story/3b1b: 50 of 128 beat maps -> playbooks/story/3b1b.md  {'cost_usd': 1.3089520000000001, 'input_tokens': 2, 'output_tokens': 16518, 'cache_creation_input_tokens': 112982, 'cache_read_input_tokens': 535}
+story/veritasium: 50 of 147 beat maps -> playbooks/story/veritasium.md  {'cost_usd': 1.331253, 'input_tokens': 2, 'output_tokens': 16181, 'cache_creation_input_tokens': 116336, 'cache_read_input_tokens': 535}
+narration/general -> playbooks/narration/general.md  {'cost_usd': 0.5031368, 'input_tokens': 2, 'output_tokens': 9428, 'cache_creation_input_tokens': 36138, 'cache_read_input_tokens': 2139}
+story/general -> playbooks/story/general.md  {'cost_usd': 0.5561508000000001, 'input_tokens': 2, 'output_tokens': 11012, 'cache_creation_input_tokens': 38569, 'cache_read_input_tokens': 2139}

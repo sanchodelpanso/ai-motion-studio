@@ -1,0 +1,178 @@
+{
+ "id": "zB_OApdxcno",
+ "channel": "veritasium",
+ "title": "How well do people actually understand statistics?",
+ "premise": "The more numerate and scientifically literate people are, the more they distort data analysis to protect their political identity, not less.",
+ "central_question": "Why do smart, numerate people get a simple data question wrong — and is it bias or something else?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The narrator claims a paper found a problem where being smarter makes you more likely to get it wrong, then sends a friend onto the street with a skin-cream data table to test real people on camera.",
+  "seconds_to_central_question": 38,
+  "why_it_works": "It states a flatly counterintuitive rule (intelligence causing more error) and immediately promises a live demonstration, so the viewer watches to see the paradox actually happen to real strangers."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Narrator introduces the paradox that smarter people can be more likely to get a certain kind of problem wrong and sets up a street-interview replication.",
+   "technique": "cold statement of paradox before any evidence, deferring proof"
+  },
+  {
+   "start": "00:38",
+   "role": "setup",
+   "summary": "Explains the fictitious skin-cream study design and shows the data table interviewees must judge.",
+   "technique": "uses a deliberately neutral, apolitical scenario first so the cognitive bias can't be blamed on politics yet"
+  },
+  {
+   "start": "01:13",
+   "role": "misconception",
+   "summary": "Street subjects intuitively read the biggest raw number and conclude the cream works, which is wrong once proportions are considered.",
+   "technique": "lets real people voice the wrong answer on camera instead of just describing it, making the trap feel earned"
+  },
+  {
+   "start": "01:45",
+   "role": "reveal",
+   "summary": "Reveals the correct proportional answer (cream actually made rashes worse) and introduces the study's author, Dan Kahan, and its real sample size.",
+   "technique": "pays off the first mini-puzzle quickly, then pivots to the paper's authority to earn trust before the harder claim"
+  },
+  {
+   "start": "02:23",
+   "role": "mechanism",
+   "summary": "Shows that accuracy on the question rises steadily with numeracy score, matching intuition that smarter = more accurate.",
+   "technique": "establishes a clean baseline trend specifically so it can be broken later for contrast"
+  },
+  {
+   "start": "04:05",
+   "role": "complication",
+   "summary": "States that the real point of the study wasn't numeracy at all but whether politics distorts reasoning, and swaps the scenario to gun control, a politically loaded version of the identical data.",
+   "technique": "reframes the whole first act as a setup, re-running the same experiment with one variable changed to isolate the cause"
+  },
+  {
+   "start": "05:44",
+   "role": "demonstration",
+   "summary": "Shows Republicans and Democrats reasoning aloud on camera, each group accurate when the data favors their side and inaccurate when it doesn't.",
+   "technique": "mirrors the two political groups symmetrically so neither side looks uniquely irrational"
+  },
+  {
+   "start": "06:52",
+   "role": "reveal",
+   "summary": "States that this is literally the same table as the skin-cream question, so only the political framing changed the outcome.",
+   "technique": "explicit callback line that collapses the two experiments into one proof"
+  },
+  {
+   "start": "07:23",
+   "role": "payoff",
+   "summary": "Gives the quantified twist: high-numeracy people are hurt worse by ideology (45-point drop) than low-numeracy people (25-point drop), confirming the opening paradox with numbers.",
+   "technique": "delivers the hook's claim as hard statistics only after the viewer has felt it happen on camera"
+  },
+  {
+   "start": "07:53",
+   "role": "generalization",
+   "summary": "Extends the finding beyond gun control to fracking, global warming, science literacy, and open-minded reasoning, all showing more skill correlating with more polarization.",
+   "technique": "widens scope rapidly to preempt the objection that this is a one-off quirky result"
+  },
+  {
+   "start": "08:27",
+   "role": "demonstration",
+   "summary": "A street interviewee is shown rationalizing fake-looking data as 'even' and claims they'd stay open-minded, undercutting their own stated objectivity.",
+   "technique": "uses the subject's own words against their self-image rather than the narrator asserting hypocrisy"
+  },
+  {
+   "start": "09:34",
+   "role": "mechanism",
+   "summary": "Explains the evolutionary reasoning: tribal belief is socially rational because ostracism was historically as costly as death.",
+   "technique": "reframes the 'irrational' behavior as adaptive, giving the audience a sympathetic explanation instead of condemnation"
+  },
+  {
+   "start": "10:38",
+   "role": "aside",
+   "summary": "Shifts tone from diagnosis to proposed fixes: avoid partisan language, talk local policy instead of loaded terms, and cites a real bipartisan Florida sea-level policy example.",
+   "technique": "grounds an abstract prescription in one concrete real-world case"
+  },
+  {
+   "start": "11:46",
+   "role": "generalization",
+   "summary": "Narrator admits the bias applies to himself and the viewer too, framing awareness as the only offered solution.",
+   "technique": "breaks the explainer/audience divide by including the narrator and viewer inside the flaw being described"
+  },
+  {
+   "start": "12:16",
+   "role": "sponsor",
+   "summary": "Transitions into the Ground News sponsorship segment using the FBI vs. DOJ crime-statistics discrepancy as a live example of the exact bias just explained.",
+   "technique": "sponsor read disguised as one more case study of the video's own thesis"
+  }
+ ],
+ "curiosity_gaps": [
+  "Opening claim that intelligence causes more error on this problem type — paid off at 07:23 with the 45-point statistic.",
+  "Why the study really exists if not to measure numeracy — paid off at 04:05 when politics is revealed as the true variable.",
+  "What can actually be done about this — raised at 09:34, partially answered with Kahan's suggestions from 10:38."
+ ],
+ "analogies": [
+  {
+   "concept": "losing your place in a political tribe",
+   "analogy": "being as costly as walking off a cliff",
+   "how_it_is_used": "introduced after the data to explain why tribal reasoning persists, used once, not revisited"
+  },
+  {
+   "concept": "comparing FBI and DOJ crime data",
+   "analogy": "comparing apples and oranges",
+   "how_it_is_used": "introduced during the sponsor segment to quickly justify why two reputable sources disagree"
+  }
+ ],
+ "misconceptions": [
+  "That bigger raw numbers in a table mean a stronger effect, rather than proportions — confronted immediately by walking through the correct ratio math.",
+  "That being more numerate or scientifically literate makes someone more objective about political data — confronted by showing accuracy drop as numeracy rises on ideologically charged questions.",
+  "That people believe what they believe because they've rationally weighed the evidence — confronted by showing interview subjects claim open-mindedness while visibly rationalizing motivated conclusions."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "controlled swap-out experiment on camera",
+   "how": "uses the identical statistical table twice, once neutral and once politically charged, so the viewer sees the single variable (topic) causing the behavior change"
+  },
+  {
+   "move": "street interview as evidence, not illustration",
+   "how": "lets ordinary people's unscripted answers serve as the actual data points proving the thesis, rather than just narrating findings"
+  },
+  {
+   "move": "self-indictment before prescribing",
+   "how": "narrator explicitly includes himself and the viewer among the biased before offering any fix, lowering defensiveness"
+  },
+  {
+   "move": "sympathetic reframing of the villain",
+   "how": "recasts tribal bias as evolutionarily rational rather than stupid, changing the emotional register from judgment to understanding"
+  }
+ ],
+ "voice": {
+  "person": "Mostly 'I' for the narrator's own research and framing, occasional direct 'you' when posing hypotheticals to the audience; interview subjects speak in first person as themselves.",
+  "tone": "measured, curious, mildly wry, empathetic rather than scolding",
+  "sentence_style": "short declarative sentences interspersed with rhetorical questions, frequently cutting to street interview quotes mid-explanation",
+  "humor": "light, mostly from the gap between confident interviewee answers and the correct math",
+  "signature_habits": [
+   "restates the data table's stakes before revealing the twist",
+   "uses 'well' to pivot into a result",
+   "explicitly calls back to an earlier example to prove a point ('remember, this is the exact same data')"
+  ]
+ },
+ "visual_dependence": "high — the entire argument rests on a data table the viewer must see to judge proportions, and large stretches are literally unscripted interview footage with reactions that carry meaning only visually",
+ "numbers_and_evidence": "Leads with a peer-reviewed study (named author, sample size of 1,111), presents percentages and numeracy-score trends as the core proof, then supplements with a real-world sponsor example (FBI vs. DOJ crime stats) to extend the abstract finding into current events.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After the thesis lands, the video pivots to the sponsor as a practical tool for countering the very bias just described, closing with a direct subscription pitch."
+ },
+ "transferable_lessons": [
+  "Run the same test twice with one variable changed (neutral framing vs. loaded framing) so the audience sees causation, not just correlation.",
+  "Use real unscripted subjects answering on camera as primary evidence, letting their wrong answers and self-justifications do the persuading.",
+  "State the paradox as a bald claim before any proof, then make the viewer wait through a neutral example before the politically charged twist lands.",
+  "Reframe the audience's likely flaw (bias, error, laziness) as evolutionarily or socially rational rather than stupid, so they stay receptive instead of defensive.",
+  "Include yourself and the viewer explicitly inside the critique right before offering a solution, which disarms resistance to the prescription.",
+  "Anchor an abstract statistical finding to one concrete, current real-world controversy so it doesn't stay theoretical."
+ ],
+ "weaknesses": [
+  "The middle section repeats the same table-reasoning explanation three times (skin cream, gun-increase, gun-decrease), which could feel repetitive before the payoff statistic arrives.",
+  "The pivot from 'awareness is the only real takeaway' into the sponsor segment is somewhat abrupt, leaning on the sponsor to supply the 'solution' the narrator just said doesn't really exist."
+ ],
+ "key_lines": [
+  "Rather than using their mathematical ability to come to the correct conclusion",
+  "mostly we believe what we believe to fit in with our tribe"
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "wVyu7NB7W6Y",
+ "channel": "veritasium",
+ "title": "Your phone is not as secure as you think.",
+ "premise": "The decades-old SS7 signaling protocol that still connects the world's phone networks is so poorly secured that anyone with a few thousand dollars can intercept calls, texts, two-factor codes, and track a person's location.",
+ "central_question": "How did they hack someone's phone without touching it or sending anything to it, and could the same thing happen to me?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Opens mid-experiment: Derek and the crew have already rerouted Linus Tech Tips' calls and stolen his two-factor codes without ever touching his phone, and Linus reacts live to learning this. The narrator then abruptly withholds the explanation and pivots to a seemingly unrelated trivia question about Steve Jobs and Wozniak's pre-Apple venture.",
+  "seconds_to_central_question": 30,
+  "why_it_works": "Showing the consequence (a real, visibly shocked victim) before the method creates an urgent information gap, and the line 'it could happen to you' converts curiosity into personal stakes, so viewers keep watching to find out if they're vulnerable too."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A live hack on Linus Tech Tips is shown already in progress, with his calls rerouted and his 2FA code stolen, before any explanation.",
+   "technique": "Result-first cold open that states personal stakes ('it could happen to you') before revealing method."
+  },
+  {
+   "start": "00:33",
+   "role": "question",
+   "summary": "Narration cuts away from the reveal to ask whether Apple was really Jobs and Wozniak's first venture.",
+   "technique": "Delays gratification by swapping one curiosity gap for a second, seemingly unrelated trivia hook."
+  },
+  {
+   "start": "01:07",
+   "role": "history",
+   "summary": "Tells the Blue Box story: Jobs and Wozniak built a device to make free long-distance calls, including the anecdote of prank-calling the Vatican.",
+   "technique": "Uses a vivid, almost comedic anecdote to humanize dry telecom history before the technical explanation."
+  },
+  {
+   "start": "02:23",
+   "role": "mechanism",
+   "summary": "Explains the shift from manual switchboard operators to rotary dial pulse encoding of phone numbers.",
+   "technique": "Builds a step-by-step causal chain from simple mechanism to the next one."
+  },
+  {
+   "start": "04:01",
+   "role": "complication",
+   "summary": "Long transmission lines distort the pulse signals, breaking automated long-distance switching.",
+   "technique": "Introduces an engineering obstacle to motivate the next invention, a mini problem/solution loop."
+  },
+  {
+   "start": "04:38",
+   "role": "mechanism",
+   "summary": "Touch-tone dialing solves the distance problem by sending control tones within the voice frequency range.",
+   "technique": "Closes the previous problem loop with a solution beat."
+  },
+  {
+   "start": "05:15",
+   "role": "reveal",
+   "summary": "Explains precisely how Jobs and Woz exploited the shared 2600Hz tone to trick the network into giving free long-distance calls.",
+   "technique": "Pays off the earlier Jobs/Woz curiosity gap with a concrete technical mechanism."
+  },
+  {
+   "start": "06:23",
+   "role": "setup",
+   "summary": "Notes the vulnerability was so obvious it could be triggered with a toy whistle, forcing telcos to build the SS7 protocol still used today.",
+   "technique": "Uses a historical through-line to connect 1970s phreaking directly to the modern system under investigation."
+  },
+  {
+   "start": "07:00",
+   "role": "hook",
+   "summary": "Tells the true story of Princess Latifa's escape and recapture, ending on the unanswered question of how she was found.",
+   "technique": "A true-crime mini-story functions as a second cold open, raising stakes from pranks to life-and-death consequences."
+  },
+  {
+   "start": "08:00",
+   "role": "setup",
+   "summary": "Introduces two named security researchers and a three-step attack framework (infiltrate, gain trust, attack) that structures the rest of the video.",
+   "technique": "A numbered framework gives the viewer a map for a long technical mid-section."
+  },
+  {
+   "start": "08:30",
+   "role": "mechanism",
+   "summary": "Explains SS7's closed 'walled garden' trust model, roaming, Global Titles, and that illicit access can be bought for a few thousand dollars a month.",
+   "technique": "Uses concrete dollar figures to make an abstract trust system feel tangible and corrupt."
+  },
+  {
+   "start": "12:20",
+   "role": "mechanism",
+   "summary": "Explains the IMSI number as the second piece of information attackers need before they can target someone.",
+   "technique": "Builds an explicit checklist so the viewer tracks requirements before watching the live demo."
+  },
+  {
+   "start": "13:20",
+   "role": "demonstration",
+   "summary": "Live, unscripted hack on Linus: a real incoming call is rerouted to the host, then a real 2FA text is intercepted to break into his YouTube account.",
+   "technique": "Real reactions from a known person serve as proof the exploit works, with explanation threaded in after each surprise."
+  },
+  {
+   "start": "20:08",
+   "role": "mechanism",
+   "summary": "Explains the SS7 location-tracking attack (blocked on Linus's network) and corroborates it with the real case of US Congressman Ted Lieu being tracked.",
+   "technique": "Treats a failed attempt as credibility evidence, then adds independent third-party corroboration."
+  },
+  {
+   "start": "22:48",
+   "role": "payoff",
+   "summary": "Returns to the Latifa story with the exact sequence of SS7 requests used to locate the yacht captain.",
+   "technique": "Delayed payoff of the early cold open, now explained using vocabulary built up over the whole video."
+  },
+  {
+   "start": "23:48",
+   "role": "generalization",
+   "summary": "Widens scope to criminal bank fraud, the NSO Group's Pegasus spyware, and abuse statistics like millions of tracking attempts per year.",
+   "technique": "Escalates from one case to systemic scale using numbers from multiple experts."
+  },
+  {
+   "start": "27:05",
+   "role": "complication",
+   "summary": "Explains why SS7 persists despite known risk: legacy hardware like EU emergency-call SIMs, and the economics of first-mover disadvantage in network effects.",
+   "technique": "Offers a systems-thinking explanation for why an obvious fix hasn't happened, generalizing beyond telecom."
+  },
+  {
+   "start": "29:18",
+   "role": "outro",
+   "summary": "Gives concrete personal defenses (authenticator apps, encrypted calling), then frames privacy as a philosophical question before transitioning to the sponsor.",
+   "technique": "Converts fear into actionable advice before zooming out to a values question, ending on reflection rather than more dread."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did they hack Linus without touching his phone? — fully resolved across 08:00–19:04 as the three-step attack is demonstrated",
+  "What was Jobs and Wozniak's first company? — answered almost immediately at 01:07, then the mechanism behind it is explained by 05:15",
+  "How did Sheikh Mohammed's agents find Princess Latifa's yacht? — teased at 08:00, paid off in full technical detail at 22:48",
+  "Why hasn't SS7 been replaced if everyone knows it's insecure? — raised and answered at 27:05–28:48"
+ ],
+ "analogies": [
+  {
+   "concept": "SS7's closed trust network between telecom operators",
+   "analogy": "a walled garden where only club members are let in",
+   "how_it_is_used": "introduced when explaining Global Titles and extended later with the phrase 'scaled the wall into the garden' to describe how attackers get past it"
+  },
+  {
+   "concept": "Global Titles (SS7 addressing)",
+   "analogy": "compared directly to IP addresses on the internet",
+   "how_it_is_used": "introduced right after naming Global Titles, used once to anchor the unfamiliar telecom term in a concept viewers already know"
+  }
+ ],
+ "misconceptions": [
+  "That hacking a phone requires physically touching it or installing malware — confronted immediately by the opening demo, which does neither",
+  "That SMS-based two-factor authentication is inherently secure — directly undercut by showing a live interception of a real 2FA code",
+  "That tracking a phone's location requires GPS — corrected by noting SS7 predates GPS and instead uses cell-tower based methods"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "withhold and detour",
+   "how": "Cuts away from the Linus reveal right after the cold open to tell six minutes of unrelated phone-network history before returning to explain the hack"
+  },
+  {
+   "move": "credibility via unscripted reaction",
+   "how": "Keeps Linus's genuine confusion and specific dialogue ('did she hang up on you?') in the edit as proof the exploit is real, not staged"
+  },
+  {
+   "move": "numbered framework as scaffolding",
+   "how": "Introduces 'infiltrate, gain trust, attack' once and revisits each label explicitly as the technical mid-section unfolds"
+  },
+  {
+   "move": "staged stakes escalation",
+   "how": "Moves from a friendly prank on a YouTuber, to a real abduction case, to global fraud and spyware statistics, each stage raising severity"
+  },
+  {
+   "move": "named human stakes",
+   "how": "Anchors abstract protocol flaws to specific real people (Princess Latifa, Congressman Ted Lieu) rather than hypothetical victims"
+  }
+ ],
+ "voice": {
+  "person": "Narrator uses 'we' for the Veritasium team's actions and experiments, 'I' for personal framing of the investigation, and switches to direct 'you' when giving safety advice.",
+  "tone": "curious and wry, with an undercurrent of genuine concern",
+  "sentence_style": "mixes short declarative punches with longer explanatory sentences; frequently poses a rhetorical question and then answers it in the next sentence",
+  "humor": "light, mostly carried through banter with Linus and the Pope-prank anecdote rather than the narrator's own lines",
+  "signature_habits": [
+   "asks a direct question then immediately answers it himself",
+   "opens explanatory sentences with 'So'",
+   "periodically re-anchors the viewer to the three-step framework by name"
+  ]
+ },
+ "visual_dependence": "high — the live demo section depends entirely on seeing Linus's phone screen and reactions, and the SS7/Global Title routing and location-tracking segments rely on on-screen diagrams and a map zoom that aren't described in the narration",
+ "numbers_and_evidence": "Combines archival interview footage of Jobs and Wozniak, named cybersecurity researchers (Karsten Nohl, Alexandre De Oliveira) and an investigative journalist (Crofton Black) as on-camera sources, specific dollar figures (cost of SS7 access, price of a Pegasus exploit), aggregate abuse statistics attributed to unnamed 'experts' (millions of tracking attempts per year, VIPs under constant surveillance), and a live, filmed demonstration as the primary piece of evidence.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Closes with concrete personal defenses against SS7 risk (authenticator apps, encrypted calling), then widens into a philosophical reflection on privacy as a precondition for democracy versus 'nothing to hide, nothing to fear,' before transitioning into the sponsor segment."
+ },
+ "transferable_lessons": [
+  "Open with the already-occurring consequence of a technique before explaining it, forcing the viewer to stay for the 'how.'",
+  "Run the demonstration on a real, named person and leave their unscripted reactions in the edit as living proof instead of a diagram.",
+  "Introduce a short numbered framework early and reuse its exact labels as the spine for a long technical section, so density stays navigable.",
+  "Escalate stakes in deliberate stages — personal prank, then a real case with human cost, then systemic abuse statistics — rather than opening at maximum alarm.",
+  "Plant an early teaser detour that only pays off once the viewer has the technical vocabulary to appreciate it, so the answer lands as understanding, not trivia.",
+  "End a frightening technical exposé with specific, doable personal actions before pivoting to the big philosophical question, leaving viewers with agency."
+ ],
+ "weaknesses": [
+  "The roughly six-minute detour into rotary dial and touch-tone history between the cold open and its resolution risks losing viewers who came for the modern hacking story.",
+  "The three-step framework is set up cleanly but the demo doesn't map onto it cleanly, since one of the three attacks (location tracking) could not actually be completed on Linus, blurring which step is being shown.",
+  "Key abuse statistics ('millions of tracking attempts per year') are attributed only to an unnamed 'expert,' leaving the evidentiary sourcing thin at the video's most alarming claim."
+ ],
+ "key_lines": [
+  "the worst part is it could happen to you",
+  "They will kill her.",
+  "This is why we can't have nice things."
+ ]
+}

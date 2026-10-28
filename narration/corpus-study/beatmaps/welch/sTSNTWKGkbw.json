@@ -1,0 +1,167 @@
+{
+ "id": "sTSNTWKGkbw",
+ "channel": "welch",
+ "title": "How to Science [Part 5: Mathematics]",
+ "premise": "The video reconstructs how Mersenne discovered the mathematical laws linking a vibrating string's tension and mass to its pitch, using the hypothesize-predict-test cycle, then asks whether those laws can finally explain Pythagoras's old puzzle about which string combinations sound pleasant together.",
+ "central_question": "Is there a precise mathematical rule connecting a string's tension and mass to the sound it makes, and could that rule finally explain why some string combinations just sound right together?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The video picks up mid-investigation, immediately proposing the 'obvious' guess that tension and frequency are directly proportional, then showing the data doesn't match — tension doubling only raises frequency by 1.4x, not 2x.",
+  "seconds_to_central_question": 0,
+  "why_it_works": "It skips any throat-clearing and drops the viewer straight into a mismatch between expectation and data, which creates an immediate itch to find the actual pattern hiding in the numbers."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "misconception",
+   "summary": "Proposes direct proportionality between tension and frequency as the natural guess, then shows the data contradicts it.",
+   "technique": "states the intuitive wrong answer first so its failure feels earned rather than arbitrary"
+  },
+  {
+   "start": "01:00",
+   "role": "intuition",
+   "summary": "Spots that frequency doubles when tension is 4x and triples when tension is 9x, planting the square-root idea.",
+   "technique": "turns raw numbers into a riddle the viewer can half-solve before the narrator names the answer"
+  },
+  {
+   "start": "02:30",
+   "role": "mechanism",
+   "summary": "Formalizes the guess as frequency = K times the square root of tension, explaining why introducing the constant K simplifies later math.",
+   "technique": "narrates the algebraic housekeeping explicitly, treating notation choice as part of the reasoning"
+  },
+  {
+   "start": "03:30",
+   "role": "demonstration",
+   "summary": "Uses the new formula to predict a specific untested frequency (199.8 Hz) before measuring anything.",
+   "technique": "commits to a falsifiable prediction in advance, raising stakes for the upcoming test"
+  },
+  {
+   "start": "04:30",
+   "role": "payoff",
+   "summary": "Measures the real frequency, finds close agreement, and declares Mersenne's second law confirmed.",
+   "technique": "closes the loop opened by the prediction, rewarding the earlier commitment"
+  },
+  {
+   "start": "05:30",
+   "role": "setup",
+   "summary": "Shifts to the mass-frequency relationship, recalling Galileo's guess that lighter strings vibrate faster, and proposes inverse proportionality.",
+   "technique": "reuses the same guess-formalize-test template from the tension case to build a repeatable rhythm"
+  },
+  {
+   "start": "06:30",
+   "role": "complication",
+   "summary": "Notes the mass data is limited to six guitar strings, so the doubling/tripling trick used before won't work here.",
+   "technique": "flags a change in method honestly, treating limited data as a real obstacle rather than glossing over it"
+  },
+  {
+   "start": "07:00",
+   "role": "misconception",
+   "summary": "Tests frequency = K/mass and finds errors up to 70%, a dramatic failure compared to earlier 5% agreement.",
+   "technique": "quantifies wrongness with a number, making the failure concrete rather than vague"
+  },
+  {
+   "start": "08:00",
+   "role": "mechanism",
+   "summary": "Diagnoses which part of the failed formula to keep (the inverse relationship) and which part to fix (it shrinks too fast), landing on a square root fix again.",
+   "technique": "models diagnostic reasoning out loud instead of just presenting the corrected formula"
+  },
+  {
+   "start": "09:00",
+   "role": "reveal",
+   "summary": "Retests with frequency = K divided by the square root of mass; error drops to 4.7%, and a final untested prediction confirms Mersenne's third law.",
+   "technique": "repeats the predict-then-test confirmation beat to mirror the earlier payoff structure"
+  },
+  {
+   "start": "10:00",
+   "role": "generalization",
+   "summary": "Steps back to ask whether three confirmed laws actually answer the original question of why some strings sound good together, not just when.",
+   "technique": "distinguishes descriptive correlation from causal explanation to reframe apparent success as incomplete"
+  },
+  {
+   "start": "10:30",
+   "role": "recap",
+   "summary": "Threads together the series so far: Pythagoras's ratio discovery, Benedetti's frequency hunch, and Mersenne's laws as the missing mechanical link.",
+   "technique": "names each historical contributor to turn separate episodes into one cumulative argument"
+  },
+  {
+   "start": "11:00",
+   "role": "question",
+   "summary": "Asks whether frequencies of string pairs Pythagoras found pleasant share a hidden common property, using Mersenne's laws to compute those frequencies.",
+   "technique": "plants a new, more pointed curiosity gap just before ending"
+  },
+  {
+   "start": "11:40",
+   "role": "outro",
+   "summary": "Hands the unfinished calculation to the viewer directly and points to a linked PDF for further exploration.",
+   "technique": "converts the cliffhanger into an explicit participatory task rather than resolving it on screen"
+  }
+ ],
+ "curiosity_gaps": [
+  "What relationship actually links tension and frequency, after direct proportionality is ruled out? Paid off at ~04:30 with Mersenne's second law.",
+  "What relationship links mass and frequency, after inverse proportionality fails badly? Paid off at ~09:00 with Mersenne's third law.",
+  "Do Mersenne's laws finally explain why some strings sound good together, not just when? Left open at the end, deferred to a future part/PDF."
+ ],
+ "analogies": [],
+ "misconceptions": [
+  "Tension and frequency seem like they should be directly proportional since both increase together; the data (1.4x instead of 2x) forces this guess to be dropped.",
+  "Lighter strings sounding higher-pitched suggests simple inverse proportionality between mass and frequency; tested formally and shown to be off by up to 70%."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "educated guess framing",
+   "how": "every hypothesis is explicitly labeled a 'guess' before being tested, modeling tentative scientific belief rather than asserting facts"
+  },
+  {
+   "move": "quantified failure/success",
+   "how": "percentage error (5%, 70%, 4.7%) is used as a concrete yardstick so the audience can judge a hypothesis's quality without technical background"
+  },
+  {
+   "move": "structural repetition",
+   "how": "the same guess-formalize-predict-test sequence is run twice (tension, then mass), training the viewer to recognize and anticipate the pattern"
+  },
+  {
+   "move": "cross-episode callback",
+   "how": "closes by re-naming Pythagoras, Benedetti, and Galileo's earlier contributions to show this episode's math as one piece of a larger multi-part argument"
+  },
+  {
+   "move": "homework handoff",
+   "how": "ends by assigning the viewer the next calculation and pointing to supplementary material instead of resolving the final question on screen"
+  }
+ ],
+ "voice": {
+  "person": "we (narrator and viewer as co-investigators), shifting to you only in the closing homework",
+  "tone": "measured, methodical, quietly enthusiastic about pattern-finding",
+  "sentence_style": "long explanatory sentences built from clauses, punctuated by short exclamatory asides when a pattern is spotted",
+  "humor": "none",
+  "signature_habits": [
+   "uses 'now' to pivot between reasoning steps",
+   "calls each hypothesis an 'educated guess'",
+   "cites specific percentage errors to judge hypotheses",
+   "names historical figures (Mersenne, Galileo, Pythagoras, Benedetti) as sources of each idea"
+  ]
+ },
+ "visual_dependence": "high — the narration constantly gestures at unseen tables and graphs ('a careful look at our table shows...', 'if we have a quick look at our data') and expects the viewer to read numeric data visually rather than hear it fully spelled out.",
+ "numbers_and_evidence": "Evidence comes from an on-screen experimental apparatus (adjustable string length and tension, six real guitar strings for mass) presented in data tables; hypotheses are validated or rejected using explicit percentage error between predicted and observed frequencies, with historical attributions (Mersenne, Galileo, Benedetti, Pythagoras) given for each conceptual building block.",
+ "ending": {
+  "type": "open_question",
+  "description": "The video closes by connecting the newly confirmed laws back to Pythagoras's original consonance puzzle, poses whether consonant string pairs share a hidden frequency property, and assigns the viewer to work it out using the formulas just derived, pointing to a linked PDF."
+ },
+ "transferable_lessons": [
+  "Open with the viewer's most natural guess and let the data visibly falsify it before offering the real answer.",
+  "Repeat the same investigative template (guess, formalize, predict, test) across multiple sub-problems so the audience learns the method, not just the answer.",
+  "Quantify how wrong a failed hypothesis was (not just that it failed) to make the correction feel earned.",
+  "When a fix only partly works, narrate which part of the broken model to keep and which to change, rather than jumping straight to the corrected formula.",
+  "Tie each episode's local discovery back to the series' founding question so individual results accumulate into one argument.",
+  "End on an unresolved, personally assigned question rather than a full answer to pull viewers into the next installment."
+ ],
+ "weaknesses": [
+  "The guess-formalize-predict-test cycle is run twice with very similar phrasing, which can feel repetitive without the visual data to break up the pacing.",
+  "Because the narration leans heavily on unseen tables and graphs, the audio-only experience is hard to follow in several stretches.",
+  "The resolution to the series' central question (Pythagoras's puzzle) is fully deferred, which may frustrate viewers expecting payoff within the episode."
+ ],
+ "key_lines": [
+  "we've guessed the wrong rule",
+  "now we're really getting somewhere",
+  "frequency is not inversely proportional to mass"
+ ]
+}

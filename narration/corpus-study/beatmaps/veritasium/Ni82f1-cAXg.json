@@ -1,0 +1,186 @@
+{
+ "id": "Ni82f1-cAXg",
+ "channel": "veritasium",
+ "title": "Why Super Glue Is Perfect For Gluing Skin",
+ "premise": "Super glue's extraordinary strength, instant skin-bonding, and unexpected weaknesses all stem from the electron-deficient chemistry of cyanoacrylate monomers rapidly polymerizing in the presence of trace water—a property discovered by accident that enabled medical adhesives and now promises infinitely recyclable plastics.",
+ "central_question": "How can a single drop of super glue be strong enough to lift tons and instantly bond human skin, yet fail so easily in other situations?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The host bonds two metal cylinders together with a single drop of super glue and hangs his entire body weight from them, then Rapid-fires a roadmap of mysteries: why it sets so fast, why it sticks to skin, how it saves lives, how it might fix plastic pollution, and why a glue that can lift three tons suddenly fails under other forces.",
+  "seconds_to_central_question": 10,
+  "why_it_works": "Seeing a human suspended from a single microscopic drop provides visceral visual proof of an extreme claim, immediately followed by a contrast—its surprising weakness in certain conditions—that creates cognitive dissonance."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "The narrator hangs from two metal cylinders joined by one drop of super glue and lays out the core questions of strength, skin adhesion, medical use, plastic recycling, and sudden failure.",
+   "technique": "Opens with a physical stunt followed by a multi-part roadmap that plants five distinct curiosity gaps in under forty seconds."
+  },
+  {
+   "start": "00:38",
+   "role": "history",
+   "summary": "During WWII and the 1950s, chemist Harry Coover twice rejected cyanoacrylate as a failed optical plastic because it ruined lab equipment by sticking to everything, until a ruined refractometer made him realize its value as an adhesive.",
+   "technique": "Uses a serendipity narrative twice—first as an annoying failure, then nine years later as a breakthrough—to show how framing determines value."
+  },
+  {
+   "start": "02:44",
+   "role": "mechanism",
+   "summary": "Liquid cyanoacrylate monomers seep into microscopic surface pores and polymerize into rigid solid chains that mechanically lock the two surfaces together, which is why overly smooth surfaces must be sanded first.",
+   "technique": "Starts with macroscopic mechanical locking before diving into sub-microscopic chemistry, immediately applying the concept to a practical viewer frustration."
+  },
+  {
+   "start": "03:48",
+   "role": "mechanism",
+   "summary": "The narrator and an interviewed chemist explain how electronegative nitrile and ester groups pull electrons away from a carbon double bond, leaving it positively charged and primed for an unstoppable chain reaction the moment any negative ion touches it.",
+   "technique": "Personifies the electron-deficient molecule as 'hungry' and 'looking to attack' while trading off sentences with an expert to keep dense organic chemistry dynamic."
+  },
+  {
+   "start": "05:23",
+   "role": "demonstration",
+   "summary": "Through a personal mishap of biting open a super glue tube and getting a mouthful of hardened glue, the narrator reveals that water—unlike in normal glues that dry by evaporation—is the chemical trigger that initiates polymerization.",
+   "technique": "Uses an embarrassing personal story as an organic bridge to a counterintuitive reveal: moisture causes curing rather than preventing it."
+  },
+  {
+   "start": "06:40",
+   "role": "payoff",
+   "summary": "Because ambient moisture coats almost every surface and human skin is rich in pores, moisture, and negatively charged collagen proteins, skin actually becomes chemically wired into the polymer chain itself, requiring acetone rather than soap and water to remove.",
+   "technique": "Pays off the title question by combining the mechanical pore model and chemical initiator model, then reinforces it with a cautionary medical case study."
+  },
+  {
+   "start": "08:30",
+   "role": "complication",
+   "summary": "After showing archival footage of Coover lifting two men on television, the explanation shifts to why super glue fails: its fast reaction creates short, rigid, directional chains that excel under straight tension or compression but shatter under sudden impact, shear, or peeling forces.",
+   "technique": "Contrasts peak strength (lifting an elephant in tension) with structural vulnerability (unzipping one polymer chain at a time during peeling) to resolve the opening paradox."
+  },
+  {
+   "start": "12:00",
+   "role": "complication",
+   "summary": "A live test on a polyethylene milk jug shows super glue peeling right off because chemically inert, hydrophobic plastics refuse to share electrons or hold water, which ironically makes them the exact materials needed to bottle super glue.",
+   "technique": "Turns a demonstrated material failure into a functional necessity ('how do you bottle something that sticks to everything?')."
+  },
+  {
+   "start": "13:45",
+   "role": "aside",
+   "summary": "The narrator explores how chemical additives modify curing speed: acids and gel thickeners slow it down enough to glue objects underwater, while baking soda floods the monomer with hydroxide ions to create an instant, drillable composite.",
+   "technique": "Demonstrates mastery of the mechanism by showing how hacking the initiator concentration in both directions produces opposite practical tricks."
+  },
+  {
+   "start": "15:52",
+   "role": "complication",
+   "summary": "When Coover tried using super glue to seal wounds, three medical barriers emerged: an exothermic reaction hot enough to make a cotton ball smoke at 120°C, toxic formaldehyde breakdown products, and rigid brittleness on soft human tissue.",
+   "technique": "Sets up a 'rule of three' obstacle course for medical adoption, punctuated by a dramatic live thermal camera demonstration of smoking cotton."
+  },
+  {
+   "start": "17:38",
+   "role": "reveal",
+   "summary": "All three medical flaws were solved by a single molecular tweak—lengthening the attached carbon alkyl chain—which slowed the reaction, lowered heat, eliminated toxic breakdown before healing, and created longer, flexible chains that saved soldiers' lives in Vietnam.",
+   "technique": "Delivers an elegant three-for-one engineering payoff, then validates its human stakes with a life-or-death battlefield surgery story."
+  },
+  {
+   "start": "19:50",
+   "role": "generalization",
+   "summary": "Returning to Coover's original failed goal of casting plastic, the chemist shows how heating super glue to 210°C cleanly depolymerizes it back into pure monomers, and how using polyethylene molds, a weak base (DMSO), and acetone solvent yields a tough, 93%-recyclable plastic.",
+   "technique": "Brings the narrative full circle: every earlier concept (inert plastics, initiator speed, chain length, acetone) becomes a building block to solve Coover's original 1942 problem."
+  },
+  {
+   "start": "24:03",
+   "role": "payoff",
+   "summary": "The narrator reflects on how cyanoacrylate went from a failed plastic to a revolutionary glue and back to a revolutionary plastic, arguing that innovation comes from seeing annoying roadblocks as unexpected solutions.",
+   "technique": "Zooms out from chemistry to a philosophical takeaway about scientific mindset, which seamlessly sets up the sponsor transition."
+  },
+  {
+   "start": "25:08",
+   "role": "sponsor",
+   "summary": "The narrator pitches Brilliant as a daily tool to build the same critical thinking and problem-solving habits that allowed Coover to reframe his failed experiment.",
+   "technique": "Thematic bridge that links the historical subject's mindset directly to the sponsor's value proposition."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can a single drop of glue hold a hanging human and lift three tons? (Planted at 00:00, paid off chemically at 03:48 and structurally at 09:07)",
+  "Why is a glue that can lift tons so weak in certain everyday situations? (Planted at 00:36, paid off at 09:50–12:00 via impact, shear, and peel mechanics)",
+  "What triggers super glue to solidify outside the tube while staying liquid inside? (Planted at 03:48, partially answered at 04:20, trigger revealed as water at 06:15, bottle material revealed at 13:36)",
+  "Why does super glue stick so tenaciously to skin in particular? (Planted in title and at 00:18, paid off at 07:11)",
+  "How could super glue help solve the global plastic pollution crisis? (Planted at 00:22, paid off at 19:50–23:55)",
+  "How did chemists overcome the burning heat, formaldehyde toxicity, and brittleness to make super glue safe for internal wounds? (Planted at 16:18, paid off at 17:38)"
+ ],
+ "analogies": [
+  {
+   "concept": "Electron-deficient carbon atom in cyanoacrylate monomer",
+   "analogy": "A hungry predator looking to attack anything slightly negative",
+   "how_it_is_used": "Used during the formal chemical explanation to make electromagnetic attraction feel like active, urgent behavior."
+  },
+  {
+   "concept": "Directional alignment of polymerized cyanoacrylate chains",
+   "analogy": "Wood grain and a hard hat",
+   "how_it_is_used": "Introduced right after the molecular mechanism to help viewers intuit why the solid polymer is rigid and strong along one axis but splits along another."
+  },
+  {
+   "concept": "Peeling force breaking a super glue bond",
+   "analogy": "A zipper unzipping one tooth at a time",
+   "how_it_is_used": "Used after explaining shear stress to visualize how localized force defeats a large surface area by concentrating load on individual polymer chains sequentially."
+  },
+  {
+   "concept": "Human tissue vs. cured super glue",
+   "analogy": "Squishy bags of meat and water",
+   "how_it_is_used": "Used as a humorous contrast to highlight the mechanical mismatch between rigid ethyl cyanoacrylate and living skin."
+  }
+ ],
+ "misconceptions": [
+  "Super glue dries by evaporation like white glue: Confronted via a personal story where saliva in the narrator's mouth instantly cured the glue instead of diluting it, revealing that water actually triggers polymerization.",
+  "Washing super glue off hands with soap and water will remove it: Debunked through a medical case study showing that water accelerates bonding and locks skin together, whereas acetone is needed to dissolve the polymer.",
+  "Super glue is universally strong in all directions: Corrected by contrasting its massive tensile strength with its extreme brittleness under impact, shear, and peeling forces.",
+  "Super glue sticks to everything: Disproven on camera by applying it to a polyethylene milk jug and peeling the cured film right off."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Expert sentence-weaving",
+   "how": "Instead of cutting to long talking-head blocks, the narrator and the interviewed polymer chemist finish each other's paragraphs, with the host handling structural transitions and the expert supplying vivid chemical intuitions."
+  },
+  {
+   "move": "Flaw-to-feature inversion",
+   "how": "Repeatedly shows how a frustrating limitation is actually an advantage in disguise: sticking to everything ruins lenses but makes a great glue; not sticking to polyethylene ruins repairs but gives us a bottle to store it in; depolymerizing under heat ruins high-temp use but enables closed-loop plastic recycling."
+  },
+  {
+   "move": "Callback architecture",
+   "how": "Seeds specific mechanical concepts in the first half (water initiation, short brittle chains, polyethylene inertness, acetone dissolving) and uses every single one of them in the final act to explain how researchers engineered recyclable super glue plastic."
+  },
+  {
+   "move": "Three-obstacles-one-solution",
+   "how": "Builds tension in the medical section by stacking three distinct biological hazards (thermal burns, formaldehyde toxicity, mechanical rigidity) and resolving all three simultaneously with a single molecular change (lengthening the alkyl chain)."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for stunts, demos, and personal anecdotes; inclusive 'we' and direct second-person ('you') when guiding the viewer through experiments and practical advice.",
+  "tone": "Curious, empirically grounded, conversational, and quietly marveling.",
+  "sentence_style": "Clean, medium-length declarative sentences punctuated by short causal pivots ('But why?', 'And that's why...', 'There are just two problems') and occasional conversational reactions during live demos.",
+  "humor": "Light; relies on self-deprecating personal mishaps (gluing his own mouth shut), dry understatement ('luckily it didn't glue together anything essential'), and vintage clips ('Mom is going to kill us', 1950s game show banter).",
+  "signature_habits": [
+   "Pivoting from a completed explanation to the next layer of depth with a single 'But...' question",
+   "Quantifying abstract physical properties with concrete, visual equivalents (a 5cm patch lifting an African elephant, 12 liters of blood replacing body volume twice)",
+   "Testing claims physically on camera while narrating real-time sensory observations (reading rising temperatures out loud as cotton smokes)"
+  ]
+ },
+ "visual_dependence": "high; the narration frequently relies on on-screen physical demonstrations ('Here are two metal cylinders', 'So here we have a milk bottle', '86... 93... oh my gosh, it's starting to smoke'), archival TV commercials, and 3D molecular animations where deictic phrases ('this carbon', 'pull the extra electron across the molecule') require visual tracking.",
+ "numbers_and_evidence": "Blends relatable real-world comparisons (lifting an African elephant, replacing all blood in the body twice) with precise scientific metrics (910th compound, 25 megapascals, 120 degrees on cotton, 210°C depolymerization, 93% monomer recovery), anchored by primary historical quotes from Harry Coover, peer-reviewed medical case studies, and an on-camera polymer chemist.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Synthesizes the 80-year arc of cyanoacrylate—from failed wartime plastic to accidental super glue and back to sustainable plastic—into a philosophical lesson on scientific open-mindedness, which then transitions directly into the sponsor read."
+ },
+ "transferable_lessons": [
+  "Pair an extreme opening demonstration with its exact opposite failure mode so the central question becomes a paradox of why both are true.",
+  "Introduce every technical mechanism early on so that late-video engineering breakthroughs feel like anearned synthesis of tools the viewer already understands.",
+  "When explaining invisible molecular processes, alternate every few sentences between the host's clean structural summary and the guest expert's anthropomorphic metaphors.",
+  "Turn material limitations into narrative pivots by asking how a frustrating flaw (like refusing to stick to polyethylene) solves a hidden practical problem (how to bottle the glue).",
+  "Use a personal failure or mishap to debunk an everyday misconception before introducing the formal chemistry that explains why the intuition failed.",
+  "Stack multiple seemingly unrelated engineering problems (heat, toxicity, brittleness) before revealing a single underlying tweak that solves all of them at once."
+ ],
+ "weaknesses": [
+  "The mid-video section on DIY baking soda hacks and underwater gluing (13:45–15:50) feels slightly tangential to the main narrative arc connecting skin adhesion, medical glue, and plastic recycling.",
+  "The true philosophical conclusion of the video is merged directly into the Brilliant sponsor transition, slightly muting the emotional landing of the story."
+ ],
+ "key_lines": [
+  "Once it sets, you can literally hang from that one drop.",
+  "Some of your molecules literally become part of the polymer chain."
+ ]
+}

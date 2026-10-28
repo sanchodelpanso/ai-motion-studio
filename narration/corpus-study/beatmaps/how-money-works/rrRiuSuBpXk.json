@@ -1,0 +1,175 @@
+{
+ "id": "rrRiuSuBpXk",
+ "channel": "how-money-works",
+ "title": "Non-Competes Ruined Your Career... Now They Are Banned",
+ "premise": "Although the FTC's ban on non-compete agreements removes a major tool corporations used to trap ordinary workers and suppress industry-wide wages, employers can still fight back through court challenges, broad NDAs, and illegal no-poach deals.",
+ "central_question": "Why were non-compete agreements actually used on ordinary workers, and how will companies still try to get around the FTC's new ban?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator announces that the FTC just stripped corporations of a major tool used to suppress wages, warning that non-competes have been hurting the viewer's paycheck even if they never signed one—and that corporations are already preparing to fight back.",
+  "seconds_to_central_question": 38,
+  "why_it_works": "It triggers personal financial self-interest by claiming the viewer is losing money regardless of their own contract status, while planting immediate suspense around how corporations will retaliate."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the FTC's ban on non-compete clauses, asserts that these contracts suppress everyone's wages, and cuts to brief news clips confirming the ruling.",
+   "technique": "Broadens the stakes to include viewers who have never signed a non-compete, then uses broadcast news audio for immediate real-world authority."
+  },
+  {
+   "start": "00:54",
+   "role": "setup",
+   "summary": "Defines a non-compete clause and steelmans the corporate justification for using them with high-level executives, researchers, and sales staff.",
+   "technique": "Plays devil's advocate with concrete scenarios (a CFO knowing cash-flow problems, a salesperson stealing clients) to build credibility before dismantling the argument."
+  },
+  {
+   "start": "01:47",
+   "role": "analogy",
+   "summary": "Uses the Michael Scott Paper Company storyline from The Office to illustrate how an ex-employee with client pricing knowledge can undercut an incumbent employer.",
+   "technique": "Pivots a pop-culture example from illustrating corporate risk to proving why employee mobility benefits consumers and healthy competition."
+  },
+  {
+   "start": "02:18",
+   "role": "misconception",
+   "summary": "Refutes the corporate 'free-rider' and intellectual property arguments by showing that poaching goes both ways and existing IP, trade secret, and NDA laws already protect company secrets.",
+   "technique": "Separates legitimate protection (IP law) from anti-competitive protection (blocking labor mobility) to expose the corporate excuse as hollow."
+  },
+  {
+   "start": "03:27",
+   "role": "mechanism",
+   "summary": "Explains that experienced employees leaving to start rival firms drives innovation, citing Y Combinator's CEO and FTC projections of thousands of new businesses and patents.",
+   "technique": "Pairs startup authority with macroscopic FTC forecasts to quantify the invisible economic cost of businesses that were never allowed to exist."
+  },
+  {
+   "start": "04:22",
+   "role": "context",
+   "summary": "Explains why the antitrust-focused FTC—rather than the Department of Labor—issued the ban, noting the agency's recent court losses on mergers.",
+   "technique": "Answers an implicit institutional question while foreshadowing the legal vulnerability of the FTC's ruling later in the video."
+  },
+  {
+   "start": "05:13",
+   "role": "reveal",
+   "summary": "Reframes the entire debate by asserting that non-competes were never about competition between rival companies, but about suppressing competition between a company and its own workforce.",
+   "technique": "Delivers a thesis pivot followed by the channel's signature title drop ('time to learn how money works') to launch the second act."
+  },
+  {
+   "start": "05:35",
+   "role": "sponsor",
+   "summary": "Presents a mid-roll advertisement for the interactive learning platform Brilliant.",
+   "technique": "Bridges into the ad read by calling the video 'this week's lesson.'"
+  },
+  {
+   "start": "06:58",
+   "role": "demonstration",
+   "summary": "Exposes how non-competes spread to low-wage service jobs, noting that one in six fast-food workers is bound by one despite holding zero proprietary secrets.",
+   "technique": "Uses an absurd contrast—a fry cook defecting from Five Guys to Chick-fil-A—to make the corporate 'trade secrets' defense look ridiculous."
+  },
+  {
+   "start": "08:08",
+   "role": "complication",
+   "summary": "Escalates the problem from minimum-wage workers to healthcare, revealing that 45% of doctors and nurses are locked into non-competes, inflating US medical costs by an estimated $194 billion.",
+   "technique": "Ratchets up stakes by moving from sympathetic victims (fast-food staff) to a group whose restriction directly harms the viewer's wallet and health."
+  },
+  {
+   "start": "09:16",
+   "role": "payoff",
+   "summary": "Explains how trapped workers depress job turnover and market wages across entire industries, estimating the ban will raise typical annual pay by $524 even for those without non-competes.",
+   "technique": "Pays off the opening hook's promise by explaining the exact labor-market mechanism that hurts uninvolved viewers."
+  },
+  {
+   "start": "09:44",
+   "role": "complication",
+   "summary": "Reveals three ways companies can bypass the ban: weaponizing overly broad NDAs to intimidate workers, striking secret inter-company no-poach deals, and keeping existing agreements for senior executives.",
+   "technique": "Dismantles the viewer's optimism by walking through legal and illegal workarounds in ascending order of cynicism."
+  },
+  {
+   "start": "11:46",
+   "role": "complication",
+   "summary": "Points out that the US Chamber of Commerce has already sued to block the rule, and given the FTC's losing streak in court, the ban might not survive.",
+   "technique": "Callbacks to the FTC's earlier courtroom losses to end the policy analysis on a realistic, unresolved cliffhanger."
+  },
+  {
+   "start": "12:16",
+   "role": "outro",
+   "summary": "Promotes the new YouTube channel of one of the show's own writers as a live demonstration of empowering rather than restricting employees.",
+   "technique": "Turns the standard call-to-action into a meta-proof of the video's theme by actively helping an employee build a competing venture."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can a non-compete agreement lower your wages if you have never signed one? (Planted at 00:08, paid off at 09:16)",
+  "How will Corporate America fight back and what loopholes will they use to undermine the ban? (Planted at 00:26 and 05:27, paid off at 09:44)",
+  "What is the real reason companies use non-competes if not to protect trade secrets? (Planted at 02:18, paid off at 05:13 and 06:58)",
+  "Why did the antitrust-focused FTC pass this rule instead of the Department of Labor? (Planted and answered at 04:22)"
+ ],
+ "analogies": [
+  {
+   "concept": "Ex-employees using inside client knowledge to undercut an incumbent business",
+   "analogy": "Michael Scott leaving Dunder Mifflin to start the Michael Scott Paper Company in The Office",
+   "how_it_is_used": "Introduced right after the steelman argument for corporate protection, then flipped to show that while undercutting hurts the lazy incumbent, it benefits customers and market efficiency."
+  },
+  {
+   "concept": "The absurdity of applying trade-secret protections to low-wage service workers",
+   "analogy": "Customers boycotting Five Guys for Chick-fil-A because 'Freddy the fry guy' switched jobs",
+   "how_it_is_used": "Used right after citing fast-food non-compete statistics to mock the notion that minimum-wage workers carry proprietary competitive value."
+  }
+ ],
+ "misconceptions": [
+  "Non-compete clauses only affect people who sign them — confronted in the opening and proven at 09:16 by showing how artificial low turnover suppresses market-wide wage discovery for everyone.",
+  "Companies need non-competes to protect intellectual property and prevent competitors from free-riding on training — dismantled at 02:18 by pointing out that patents, trade secret laws, and NDAs already cover IP, and companies can poach talent right back by offering decent pay.",
+  "Non-competes are mainly applied to high-earning executives or researchers with sensitive data — disproven at 06:58 with data showing 1 in 6 fast-food workers and 45% of healthcare workers are locked into them."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Steelman before demolition",
+   "how": "Explicitly plays devil's advocate for why companies might reasonably restrict a CFO or salesperson before showing how existing laws already solve those problems and how corporations abused the clauses on fry cooks."
+  },
+  {
+   "move": "Escalation of victimhood",
+   "how": "Moves from high-level executives (reasonable) to startup founders (stifled innovation) to fast-food workers (exploited labor) to doctors and nurses (harming the viewer's own healthcare costs)."
+  },
+  {
+   "move": "Cynical truth pivot",
+   "how": "Uses conversational candor ('let's be honest with one another') to strip away the official legal framing from both corporations and the FTC, reframing the issue as raw leverage over workers."
+  },
+  {
+   "move": "Thematic meta-outro",
+   "how": "Replaces self-promotion at the end by plugging a staff writer's spin-off YouTube channel, practicing the exact worker empowerment the video just argued for."
+  }
+ ],
+ "voice": {
+  "person": "Addresses the viewer directly as 'you' to emphasize personal financial impact, stepping into first-person 'I' and 'my team' only in the final outro.",
+  "tone": "Cynical, dryly pragmatic, populist yet institutional",
+  "sentence_style": "Medium-to-long explanatory sentences packed with causal clauses ('because', 'which means', 'so even if'), punctuated by blunt, conversational reality checks.",
+  "humor": "Light and deadpan sarcastic; relies on absurd hypotheticals ('Freddy the fry guy', 'senior executive cashier') and institutional irony ('the words non-compete are right there in the name').",
+  "signature_habits": [
+   "Integrating the channel name ('it's time to learn how money works') as the structural hinge between the intro and the core investigation",
+   "Using 'let's be honest' to transition from official corporate or regulatory explanations to the cynical economic reality",
+   "Translating dry regulatory rules into absurd corporate hypotheticals (like promoting every cashier to 'senior executive cashier' to dodge a salary cap)",
+   "Consistently pivoting from how a policy hurts a specific group to how it hits the viewer's own wallet ('it's bad for you')"
+  ]
+ },
+ "visual_dependence": "Low; aside from a 17-second montage of broadcast news clips at 00:36, the narration is completely self-contained and never relies on visual cues or on-screen diagrams to make sense.",
+ "numbers_and_evidence": "Weaves statistics from named institutions (FTC, S&P Market Intelligence, Johns Hopkins University, law firm Schneider Wallace) and industry figures (Y Combinator CEO Gary Tan) directly into the causal argument, always pairing macro numbers ($194B in medical costs, 8,500 new businesses) with individual stakes ($524 per worker, 1 in 6 fast-food employees).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Instead of plugging another channel video or newsletter, the narrator shouts out a staff writer's fledgling YouTube channel to prove that empowering employees is better than controlling them, followed by a brief sign-off."
+ },
+ "transferable_lessons": [
+  "Universalize a niche policy in the first 15 seconds by stating how its ripple effects cost the viewer money even if the policy doesn't directly apply to them.",
+  "Steelman your opponent's best case early using a relatable pop-culture scenario, then flip that exact same scenario to prove why their defense actually hurts consumers.",
+  "Ridicule overbroad policies by contrasting their lofty original intent (protecting executive secrets) with an absurd low-stakes reality (locking in a fast-food fry cook).",
+  "Escalate examples from sympathetic third-party victims (minimum-wage workers) to sectors where the restriction directly inflates the viewer's own living costs (healthcare).",
+  "After delivering good news about a regulatory reform, dedicate your final act to the practical loopholes and asymmetric legal threats powerful players will use to bypass it.",
+  "Turn your outro call-to-action into a real-world demonstration of your video's thesis so the ending feels like proof rather than boilerplate promotion."
+ ],
+ "weaknesses": [
+  "Wait time of nearly nine minutes before explaining the exact mechanism behind the opening claim that non-competes lower wages for people who never signed them.",
+  "The explanation of the FTC's merger history at 04:22 feels slightly tangential when introduced, even though it sets up the agency's courtroom vulnerability at 11:46."
+ ],
+ "key_lines": [
+  "that doesn't mean that Corporate America is going down without a fight",
+  "it was about competition between a company and its employees",
+  "nobody is going to stop eating at Five Guys"
+ ]
+}

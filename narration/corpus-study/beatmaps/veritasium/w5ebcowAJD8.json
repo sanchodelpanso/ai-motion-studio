@@ -1,0 +1,212 @@
+{
+ "id": "w5ebcowAJD8",
+ "channel": "veritasium",
+ "title": "I built a QR code with my bare hands to see how it works",
+ "premise": "QR codes are the endpoint of a two-century lineage of encoding tricks (Morse code, barcodes, error correction) that let humans pack dense, damage-proof information into a tiny visual pattern, and building one by hand reveals exactly how that density and resilience are achieved.",
+ "central_question": "How does a messy grid of black and white squares actually store and protect information, and why did this particular format beat out every alternative?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator admits he originally hated QR codes and was certain they'd fail, calling them ugly and meaningless, only to have reality prove him completely wrong.",
+  "seconds_to_central_question": 594,
+  "why_it_works": "A confident expert admitting he was badly wrong creates an immediate itch: if someone this engaged with technology misjudged something now everywhere, the viewer wants to know what everyone, including the narrator, was missing."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Narrator confesses he dismissed QR codes as a dead-end gimmick and was proven wrong by their ubiquity.",
+   "technique": "self-deprecating reversal that frames the whole video as the narrator correcting his own past misconception"
+  },
+  {
+   "start": "00:34",
+   "role": "history",
+   "summary": "Traces the lineage back to Samuel Morse, told through the personal tragedy that motivated him to invent fast long-distance communication.",
+   "technique": "origin story reframed as human drama rather than technical timeline"
+  },
+  {
+   "start": "02:22",
+   "role": "mechanism",
+   "summary": "Explains how Morse code's dot/dash system encoded letters by frequency of use.",
+   "technique": "concrete example (E vs. rare letters) before generalizing the rule"
+  },
+  {
+   "start": "03:58",
+   "role": "history",
+   "summary": "Shows how Morse code's dots and dashes were literally redrawn as thick and thin lines on a beach to invent the barcode.",
+   "technique": "traces direct lineage between two inventions via a vivid, almost cinematic anecdote"
+  },
+  {
+   "start": "05:05",
+   "role": "mechanism",
+   "summary": "Breaks down how a UPC barcode encodes 12 digits and uses mirrored lines so scanners can tell orientation.",
+   "technique": "builds understanding piece by piece, each design choice justified by a practical scanning problem"
+  },
+  {
+   "start": "06:12",
+   "role": "complication",
+   "summary": "Raises whether barcodes could run out, then reveals the real limiting factor is the hidden check digit for error detection.",
+   "technique": "poses a seemingly resolved question, then complicates it with a twist the viewer wouldn't have anticipated"
+  },
+  {
+   "start": "07:54",
+   "role": "complication",
+   "summary": "Introduces mad cow disease as the real-world pressure that exposed barcodes' fatal limitation: too little data capacity.",
+   "technique": "uses a stakes-driven historical crisis to motivate a technical limitation rather than stating it abstractly"
+  },
+  {
+   "start": "09:09",
+   "role": "setup",
+   "summary": "Shows failed and partial attempts (stacked barcodes, NASA's Vericode) before introducing Masahiro Hara's breakthrough.",
+   "technique": "stages a sequence of near-misses so the eventual invention feels earned, not arbitrary"
+  },
+  {
+   "start": "10:05",
+   "role": "demonstration",
+   "summary": "Begins physically building a QR code on a Go board, converting a URL into binary and placing stones square by square.",
+   "technique": "hands-on, show-your-work demonstration that turns an abstract algorithm into a literal, watchable construction"
+  },
+  {
+   "start": "12:24",
+   "role": "mechanism",
+   "summary": "Explains the position squares, alignment pattern, timing strips, and format strips that make the grid machine-readable.",
+   "technique": "labels each structural feature as it's encountered, tying function to visible design"
+  },
+  {
+   "start": "15:55",
+   "role": "question",
+   "summary": "Notices half the board is still empty after the message is encoded and asks what that remaining space is for.",
+   "technique": "plants a visible, physical curiosity gap mid-build rather than a verbal one"
+  },
+  {
+   "start": "18:02",
+   "role": "mechanism",
+   "summary": "Explains error correction levels and introduces Hamming distance using a simplified bit-flipping example before scaling to the real format string.",
+   "technique": "teaches the hard concept (Hamming distance) with an easy toy case first, then reapplies it to the real 15-bit case"
+  },
+  {
+   "start": "21:46",
+   "role": "mechanism",
+   "summary": "Walks through a simplified Reed-Solomon encoding example using a four-number message and polynomial remainders to detect and locate an error.",
+   "technique": "uses a fully worked numerical example with a deliberately injected error so the viewer watches the correction happen step by step"
+  },
+  {
+   "start": "25:33",
+   "role": "aside",
+   "summary": "Connects Reed-Solomon codes to Voyager's deep-space transmissions and scratched CDs as other real-world payoffs of the same math.",
+   "technique": "widens the lens briefly to show the abstract trick already explained has stakes far beyond the main topic"
+  },
+  {
+   "start": "26:50",
+   "role": "reveal",
+   "summary": "Pays off the earlier curiosity gap by explaining why the completed grid needs masking to avoid confusing scanners with accidental patterns.",
+   "technique": "resolves a problem the viewer watched happen (uniform white/black patches) rather than one just described"
+  },
+  {
+   "start": "28:34",
+   "role": "payoff",
+   "summary": "The hand-built QR code successfully scans, and the narrator reflects that despite understanding it now, he still finds it unfriendly to build by hand.",
+   "technique": "literal demonstration payoff plus a callback to the opening confession, showing growth without fully reversing the original complaint"
+  },
+  {
+   "start": "29:38",
+   "role": "history",
+   "summary": "Returns to mad cow disease's 2002 resurgence to show the moment QR codes finally found real adoption, then traces the open-patent decision and smartphone integration that made them ubiquitous.",
+   "technique": "closes the historical loop opened earlier, turning a planted problem into the eventual solution's origin"
+  },
+  {
+   "start": "30:52",
+   "role": "generalization",
+   "summary": "Lists COVID, mobile payments in India and China, and vaccine records as proof of how far QR codes spread, then flags scam risks.",
+   "technique": "broadens from the single invented object to its societal footprint, adding a cautionary note for balance"
+  },
+  {
+   "start": "33:29",
+   "role": "outro",
+   "summary": "States QR codes effectively can't run out of unique codes, then leaves the viewer with an unanswered trivia question about what QR stands for.",
+   "technique": "closes on reassurance about scale, then deliberately opens one final unanswered question to prompt comments"
+  }
+ ],
+ "curiosity_gaps": [
+  "Whether barcodes could run out of unique codes, opened at 06:12 and resolved at 06:45 with the check-digit explanation",
+  "Why half the Go board is empty after the message is placed, opened at 15:55 and resolved at 16:28 as reserved error-correction space",
+  "Why the finished code still can't be scanned despite being fully filled in, opened at 26:50 and resolved immediately after via masking",
+  "What QR actually stands for, raised at the very end and left deliberately unanswered"
+ ],
+ "analogies": [
+  {
+   "concept": "Hamming distance / error correction",
+   "analogy": "code words placed as vertices on a cube or hypercube, with valid messages pushed to opposite corners",
+   "how_it_is_used": "introduced before the real QR format string is discussed, using a trivial 3-bit example, then scaled up to the real 15-bit case"
+  },
+  {
+   "concept": "Reed-Solomon error correction",
+   "analogy": "sending extra numbers as polynomial coefficients chosen so the polynomial evaluates to zero at agreed points",
+   "how_it_is_used": "built from scratch with a toy four-number message and a deliberately corrupted digit, worked through to locate and fix the error before scaling to how QR codes actually do it"
+  },
+  {
+   "concept": "QR code structural layout",
+   "analogy": "a Go board with black and white stones standing in for binary digits",
+   "how_it_is_used": "used as the entire demonstration vehicle throughout, physically built up square by square rather than just described"
+  }
+ ],
+ "misconceptions": [
+  "That QR codes are an arbitrary modern design rather than a direct descendant of Morse code and barcodes, confronted by tracing the literal lineage of dots/dashes to thick/thin lines to 2D grids",
+  "That more data in a barcode-like code could be solved by simply stacking or scaling up barcodes, confronted by showing Code 49's limited gains before the 2D matrix breakthrough",
+  "That a finished, fully-encoded QR grid should be scannable as-is, confronted by revealing accidental uniform patches that require masking"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "confession-as-frame",
+   "how": "opens and closes on the narrator's personal dislike of QR codes, using it as a throughline that gets complicated rather than simply reversed"
+  },
+  {
+   "move": "crisis-as-motivation",
+   "how": "uses mad cow disease twice, first to explain why more data capacity was needed, later to show when QR codes finally got adopted, tying two separate story beats together"
+  },
+  {
+   "move": "build-don't-just-explain",
+   "how": "physically constructs a working QR code on a Go board live, so every abstract rule has an immediate visible consequence"
+  },
+  {
+   "move": "toy example before real case",
+   "how": "repeatedly solves a simplified version of a hard concept (3-bit Hamming code, 4-number Reed-Solomon message) before applying the real, larger-scale version"
+  },
+  {
+   "move": "direct-to-camera interview insert",
+   "how": "cuts to an on-camera Q&A with the inventor (Hara) and a safety question segment to lend authority and address real-world misuse"
+  }
+ ],
+ "voice": {
+  "person": "primarily 'I' for the narrator's actions and reflections, switching to 'we' when walking through math or building the code together with the viewer, occasional direct 'you' when addressing the viewer's own QR code habits",
+  "tone": "curious, self-aware, methodical, with light irreverence toward his own past wrongness",
+  "sentence_style": "mostly short declarative sentences building a sequence of steps, punctuated by rhetorical questions that pivot between sections",
+  "humor": "light, mostly self-deprecating about his own frustration building the code and his persistent dislike of it",
+  "signature_habits": [
+   "returning to a physical demonstration object (the Go board) as the anchor for abstract explanations",
+   "ending sections with a question that sets up the next one",
+   "circling back to the opening personal confession at multiple points"
+  ]
+ },
+ "visual_dependence": "high — long stretches depend entirely on watching stones placed on the Go board, masking patterns flip on screen, and polynomial calculations appear visually; narration frequently says 'see how' or references a pattern the viewer must be looking at rather than describing it in words",
+ "numbers_and_evidence": "uses concrete statistics (trillion possible barcodes, billions of registered codes, percentage of damage a QR code can tolerate) to ground abstract claims, and brings in a direct-to-camera interview with QR code inventor Hara as a primary source for design rationale and historical claims",
+ "ending": {
+  "type": "open_question",
+  "description": "After confirming QR codes are effectively inexhaustible and summarizing their spread, the video closes by asking the viewer if they know what QR stands for and what their favorite use of the code is, deliberately leaving a trivia gap unresolved."
+ },
+ "transferable_lessons": [
+  "Open with a confident wrong prediction you personally made, not a neutral fact, so correcting yourself becomes the emotional engine of the video",
+  "Trace a technology's lineage through literal physical continuity (dots and dashes becoming thick and thin lines) so each invention feels like an inevitable next step rather than a disconnected fact",
+  "Before explaining a complex algorithm at full scale, solve a toy version of it with small numbers the viewer can verify by hand",
+  "Attach each abstract design rule to a physical demonstration object so the viewer watches consequences happen rather than being told about them",
+  "Use a real crisis or practical bottleneck as the motivation for each technical limitation, rather than stating the limitation as an abstract fact",
+  "Close on an unanswered trivia question related to the topic to extend curiosity past the video's runtime"
+ ],
+ "weaknesses": [
+  "The hand-building demonstration runs very long with dense procedural detail (zigzag byte placement, masking) that risks losing viewers without the corresponding visual, since narration alone can't carry the specific grid mechanics",
+  "The Reed-Solomon polynomial walkthrough is abstract and could lose less math-comfortable viewers before it reconnects to the QR code itself",
+  "The sponsor segment interrupts the technical buildup right after error correction is introduced, breaking momentum before the payoff"
+ ],
+ "key_lines": [
+  "QR codes are a language for machines, and I am a human."
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "id": "BO6KH9ucfrY",
+ "channel": "how-money-works",
+ "title": "The Fascinating Finances of Mega Churches",
+ "premise": "Mega churches, led by the Mormon church, use their tax-exempt religious status and layered corporate structures to build enormous investment empires that operate almost entirely outside government oversight.",
+ "central_question": "How does a church end up controlling a $100 billion hedge fund and get fined for securities violations like a corporation would, while still paying no taxes?",
+ "hook": {
+  "type": "paradox",
+  "description": "The video opens by flatly stating that the Mormon church functions like one of the world's biggest hedge funds engaged in shady, opaque dealings, then immediately cites a real SEC fine for hiding stock holdings across 13 shell companies, before promising the situation 'gets a lot worse.'",
+  "seconds_to_central_question": 25,
+  "why_it_works": "It pairs an institution viewers associate with faith and charity against language normally reserved for corporate fraud, creating cognitive dissonance that demands resolution, while the explicit 'it gets worse' promise primes escalating curiosity."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "States the Mormon church acts like a massive hedge fund and was just fined by the SEC for concealing stock holdings across 13 shell companies.",
+   "technique": "opens with an institutional paradox (church vs. corporate fraud) and explicitly promises escalation ('it gets a lot worse')"
+  },
+  {
+   "start": "01:00",
+   "role": "setup",
+   "summary": "Walks through how tithing works, uses a hypothetical $100k earner to show the IRS effectively subsidizes 30% of what the church collects, then cites a Reuters/academic estimate of $7B in annual donations.",
+   "technique": "turns an abstract tax rule into a concrete dollar example the viewer can do the math on themselves"
+  },
+  {
+   "start": "02:10",
+   "role": "misconception",
+   "summary": "Clarifies that churches are tax-exempt not because they are charities, but because of a distinct religious classification in the tax code.",
+   "technique": "corrects a common assumption mid-explanation so the rest of the structure makes sense"
+  },
+  {
+   "start": "02:40",
+   "role": "mechanism",
+   "summary": "Traces the corporate chain from leftover tithe money into a trust, then into the president's holding corporation, which owns BYU, a think tank, and a Hawaiian tourist park.",
+   "technique": "builds a literal chain of ownership step by step so complexity reads as a traceable path rather than a blur"
+  },
+  {
+   "start": "03:40",
+   "role": "analogy",
+   "summary": "Compares the presiding bishop's role to Darth Vader answering to the president as Palpatine, to clarify the internal power hierarchy.",
+   "technique": "swaps dense org-chart language for a pop-culture shorthand the viewer already understands"
+  },
+  {
+   "start": "04:10",
+   "role": "mechanism",
+   "summary": "Continues down the ownership chain into Deseret Management Corporation and its for-profit subsidiaries (insurance, radio, real estate) that draw on a built-in 16 million member customer base.",
+   "technique": "shows how religious scale converts directly into free market advantage with zero advertising cost"
+  },
+  {
+   "start": "05:10",
+   "role": "reveal",
+   "summary": "Names Ensign Peak Advisors, the $40B entity at the bottom of the chain, as one of the world's biggest hedge funds and the actual subject of the SEC's accusations.",
+   "technique": "delays naming the real villain of the story until the ownership chain has fully set up why it matters"
+  },
+  {
+   "start": "05:50",
+   "role": "recap",
+   "summary": "Delivers the 'Forever 21 vs Forever 33' tax joke to summarize the core unfairness before cutting to the sponsor break.",
+   "technique": "closes an information-dense section with a punchline that compresses the argument into one memorable comparison"
+  },
+  {
+   "start": "07:40",
+   "role": "mechanism",
+   "summary": "Explains the SEC's 13F filing rule (public disclosure required above $100M in holdings) and how Ensign Peak split its assets across 13 subsidiaries specifically to dodge that threshold.",
+   "technique": "introduces the specific legal trigger only after establishing why the church wanted to hide its scale, making the evasion scheme click into place"
+  },
+  {
+   "start": "09:10",
+   "role": "payoff",
+   "summary": "Reveals the fines ($4M and $1M) amounted to under 0.003% of the church's assets, undercutting any sense that justice was served.",
+   "technique": "pays off the earlier 'got fined like a fraud' setup with a number that reframes the punishment as meaningless"
+  },
+  {
+   "start": "09:50",
+   "role": "generalization",
+   "summary": "Argues the untaxed, unspendable surplus will keep compounding, giving the church growing voting power and potential influence over companies it invests in.",
+   "technique": "extends a single scandal into a structural, ongoing concern rather than a one-time story"
+  },
+  {
+   "start": "10:10",
+   "role": "analogy",
+   "summary": "Moves to Kenneth Copeland's Eagle Mountain Church, showing private jets and a tax-free mansion funded by followers under prosperity gospel teaching.",
+   "technique": "swaps the dense corporate example for a visceral, personality-driven one to re-energize the pattern with a second case"
+  },
+  {
+   "start": "10:45",
+   "role": "aside",
+   "summary": "References John Oliver's stunt of founding his own tax-exempt church to prove how easy the loophole is to exploit.",
+   "technique": "borrows a third party's real-world experiment as proof-of-concept instead of just asserting the loophole exists"
+  },
+  {
+   "start": "11:05",
+   "role": "aside",
+   "summary": "Adds quick examples of Kris Jenner's and Mel Brooks's small churches as likely tax write-offs for the wealthy.",
+   "technique": "stacks multiple short examples back to back to suggest the pattern is systemic, not isolated to Mormonism"
+  },
+  {
+   "start": "11:25",
+   "role": "outro",
+   "summary": "Ends on a comedic preacher-character bit asking the viewers themselves to 'plant a seed' of cash, before plugging a related video on water trading.",
+   "technique": "closes by performing the exact manipulative ask it just spent the video critiquing, turning the ending into a wink at the audience"
+  }
+ ],
+ "curiosity_gaps": [
+  "'It gets a lot worse' teased at 00:00, paid off gradually through the tithe math, the ownership chain, and the $40B hedge fund reveal around 05:10",
+  "Where does the church's leftover tithe money actually go, opened at ~02:40, resolved by tracing the full corporate chain down to Ensign Peak Advisors",
+  "How did a $40B fund avoid public disclosure, opened implicitly at the hook, resolved at 07:40 with the 13F/shell company explanation",
+  "Whether you personally could exploit this loophole, raised as a rhetorical aside near 10:45 and resolved with the John Oliver example"
+ ],
+ "analogies": [
+  {
+   "concept": "the presiding bishop's authority relative to the church president",
+   "analogy": "Darth Vader answering to Palpatine",
+   "how_it_is_used": "introduced right after the formal org-chart explanation, as a one-off simplification, not extended further"
+  },
+  {
+   "concept": "the unfairness of religious tax exemption versus ordinary retail",
+   "analogy": "Forever 21 (taxed) versus a fictional 'Forever 33' church (untaxed)",
+   "how_it_is_used": "built as a punchline recap at the end of the first act to compress the argument, not referenced again afterward"
+  }
+ ],
+ "misconceptions": [
+  "That religions avoid tax because they are charities — the video corrects this directly, explaining they have their own separate religious tax classification.",
+  "That the SEC fine represents meaningful accountability — subverted by showing the fine is a negligible fraction of the church's total assets and foregone returns."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "escalating promise",
+   "how": "opens by explicitly telling the viewer the story 'gets a lot worse,' setting an expectation of mounting revelations that structures the rest of the video"
+  },
+  {
+   "move": "ownership-chain walkthrough",
+   "how": "narrates the corporate structure as a literal nested sequence (trust owns corporation owns corporation owns fund), letting complexity feel traceable rather than overwhelming"
+  },
+  {
+   "move": "disproportion reveal",
+   "how": "follows up a seemingly large punishment (an SEC fine) with the percentage of total assets it represents, to expose it as trivial"
+  },
+  {
+   "move": "case stacking",
+   "how": "after fully dissecting the Mormon church, rapidly cycles through Copeland, Kardashian, and Mel Brooks examples to imply the practice is widespread rather than exceptional"
+  },
+  {
+   "move": "self-implicating ending",
+   "how": "closes by having the narrator perform the same tithe-solicitation behavior being criticized, turning critique into dark comedy aimed at the audience itself"
+  }
+ ],
+ "voice": {
+  "person": "Mostly third person explaining institutions; narrator refers to himself as 'I' almost only during the sponsor segment, and uses 'we' once to name a concept ('we have a term for this')",
+  "tone": "dry, deadpan, sarcastic, mock-serious financial-journalism",
+  "sentence_style": "long, clause-stacked explanatory sentences for mechanism, interrupted by short punchy one-liners for jokes",
+  "humor": "frequent, via ironic understatement, pop-culture comparisons, and absurdist recap jokes",
+  "signature_habits": [
+   "frames a scandal, then says it 'gets worse' to escalate before delivering the next fact",
+   "closes an explanatory section with a compressed joke or comparison before moving on",
+   "uses sarcastic asides about tax fairness ('tight-fisted Uncle Sam effectively subsidizing...')",
+   "ends with a direct, tongue-in-cheek address to the viewer that mimics the subject's own behavior"
+  ]
+ },
+ "visual_dependence": "medium, since quoted interview and news clips (an analyst's quote, Copeland's airport comments, John Oliver's sketch) carry some content the narration only partially paraphrases, but the core financial explanation is fully self-contained in the narration",
+ "numbers_and_evidence": "Builds scale through concrete dollar figures at each step (10% tithe, $100B fund, $7B annual donations per a Reuters/University of Tampa estimate, $40B hedge fund, 13 shell companies, $100M SEC disclosure threshold, fines as a tiny percentage of assets) so each new figure escalates the disproportion between size and accountability",
+ "ending": {
+  "type": "call_to_action",
+  "description": "The narrator adopts a mock-preacher voice asking viewers to 'plant a seed' of cash, satirizing the very tithing mechanic just explained, then redirects viewers to a separate video about water trading."
+ },
+ "transferable_lessons": [
+  "Open with a single sentence that puts a trusted institution in the same language used for corporate fraud, then immediately back it with one real, verifiable penalty.",
+  "Explicitly tell the viewer the story escalates ('it gets worse') to license a long walk through dense structural detail without losing them.",
+  "Translate every abstract percentage into a dollar example on a hypothetical ordinary income so the audience can do the arithmetic themselves.",
+  "Narrate ownership or organizational hierarchies as a literal nested chain (A owns B owns C) rather than summarizing them, so complexity reads as traceable.",
+  "Undercut a seemingly big punishment by stating it as a percentage of the total at stake, turning a resolution into a new outrage.",
+  "Close a critique by having the narrator playfully perform the exact behavior being criticized, so the ending lands as both summary and punchline."
+ ],
+ "weaknesses": [
+  "The middle stretch naming multiple nested holding companies (trust, president's corporation, Deseret Management, Ensign Peak) in quick succession is dense and easy to lose track of without a visual chart.",
+  "The pivot to Copeland, Kardashian, and Mel Brooks near the end feels like a rapid list rather than a developed argument, diluting the focus built around the Mormon church case.",
+  "The sponsor read is inserted mid-explanation right after the big reveal of Ensign Peak Advisors, interrupting momentum at the story's highest-tension point."
+ ],
+ "key_lines": [
+  "sit back because it gets a lot worse",
+  "Forever 21 taxes, forever 33 no taxes",
+  "I think that the church has built an Empire by deceiving people"
+ ]
+}

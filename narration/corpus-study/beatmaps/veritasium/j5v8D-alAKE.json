@@ -1,0 +1,172 @@
+{
+ "id": "j5v8D-alAKE",
+ "channel": "veritasium",
+ "title": "This is why we can't have nice things",
+ "premise": "Companies have a long, documented history of deliberately shortening product lifespans or styling cycles to drive repeat sales, from light bulbs to cars to iPhones.",
+ "central_question": "How did this one light bulb burn for over a century while modern bulbs burn out so fast — did we used to make better bulbs on purpose, then make them worse on purpose?",
+ "hook": {
+  "type": "mystery",
+  "description": "The host stands in front of a real 120-year-old light bulb that has never stopped glowing, and poses the puzzle of how a hand-made bulb from 1901 could outlast every modern bulb by orders of magnitude.",
+  "seconds_to_central_question": 32,
+  "why_it_works": "A physical, visitable object that defies expectation (it should have died ages ago) creates an immediate itch to know the mechanism, and it's concrete enough to feel verifiable rather than abstract."
+ },
+ "beats": [
+  {
+   "start": "00:02",
+   "role": "hook",
+   "summary": "Host visits the real centenarian bulb and asks how it has lasted so long.",
+   "technique": "cold open on a tangible, verifiable artifact rather than a claim"
+  },
+  {
+   "start": "00:32",
+   "role": "setup",
+   "summary": "He recounts a friend's claim that an everlasting bulb was invented but suppressed because it was bad for business, and admits he initially thought this was absurd.",
+   "technique": "stages his own skepticism as a stand-in for the viewer's, then promises a reversal ('I was wrong')"
+  },
+  {
+   "start": "01:39",
+   "role": "mechanism",
+   "summary": "Explains the technical difficulty of early incandescent bulbs (heat, melting filaments, vacuum bulbs) and how lifespans rose steadily into the 1920s.",
+   "technique": "builds a rising trend line so the coming reversal has a clear baseline to violate"
+  },
+  {
+   "start": "02:42",
+   "role": "reveal",
+   "summary": "Introduces the 1924 Geneva meeting of light bulb executives who secretly agreed to cap bulb life at 1,000 hours.",
+   "technique": "names the conspiracy concretely (place, date, companies) to convert a rumor into documented history"
+  },
+  {
+   "start": "04:25",
+   "role": "mechanism",
+   "summary": "Details how the cartel enforced the cap with testing stations and fines for bulbs that lasted too long.",
+   "technique": "answers the 'how would they even enforce this' objection the viewer is likely already forming"
+  },
+  {
+   "start": "05:29",
+   "role": "payoff",
+   "summary": "Shows the data: average lifespan fell as planned, sales and profit margins rose, confirming the motive.",
+   "technique": "closes the loop on the opening claim using the cartel's own numbers as proof"
+  },
+  {
+   "start": "06:00",
+   "role": "misconception",
+   "summary": "Notes the cartel publicly claimed its goal was standardization (crediting the universal screw thread) while privately being driven by profit.",
+   "technique": "contrasts the cover story with the paper trail to sharpen the sense of exposed hypocrisy"
+  },
+  {
+   "start": "06:00",
+   "role": "payoff",
+   "summary": "Returns to the opening bulb and explains its longevity: pre-cartel manufacture, low wattage, and constant-on reducing thermal stress.",
+   "technique": "answers the hook directly, mid-video, then pivots the frame from 'this one bulb' to 'this is a pattern'"
+  },
+  {
+   "start": "07:07",
+   "role": "generalization",
+   "summary": "Names the practice 'planned obsolescence' and jumps to Apple, citing the viral Casey Neistat battery call and the 2017 iPhone throttling scandal and settlements.",
+   "technique": "widens scope via a labeled concept, then anchors it with a second, modern, equally concrete case"
+  },
+  {
+   "start": "08:20",
+   "role": "complication",
+   "summary": "Raises a counter-argument: Bernard London's Depression-era proposal that forced obsolescence could fight unemployment, and the satirical film 'The Man in the White Suit' about a too-durable fiber being destroyed.",
+   "technique": "steelmans the opposing view before returning to debunk-by-implication via the nylon stockings story"
+  },
+  {
+   "start": "10:50",
+   "role": "history",
+   "summary": "Describes how real 1940s nylon stocking manufacturers deliberately weakened an overly durable product, echoing the cartel.",
+   "technique": "uses a second independent historical case to make the pattern feel systemic, not a one-off"
+  },
+  {
+   "start": "11:26",
+   "role": "complication",
+   "summary": "Mentions current right-to-repair legislation as a seeming solution, then immediately undercuts it.",
+   "technique": "sets up a comforting resolution then withholds it to open a new curiosity gap ('so is it over?')"
+  },
+  {
+   "start": "11:58",
+   "role": "reveal",
+   "summary": "Argues the real lever now is the consumer's own desire for novelty, illustrated by Ford's model T philosophy versus GM's invention of yearly color/style changes under Harley Earl's 'dynamic obsolescence.'",
+   "technique": "shifts the villain from secret cartels to psychology, reframing the whole video's thesis"
+  },
+  {
+   "start": "14:13",
+   "role": "analogy",
+   "summary": "Connects GM's styling-cycle tactic directly to Apple's yearly iPhone redesigns and the fashion industry's forced novelty.",
+   "technique": "draws a straight line from a 1920s tactic to a device likely in the viewer's pocket right now"
+  },
+  {
+   "start": "15:19",
+   "role": "recap",
+   "summary": "Circles back to light bulbs, noting the shift to LEDs effectively ended the artificial scarcity because they're genuinely too good to need replacing.",
+   "technique": "callback that closes the frame opened at 00:02, giving a hopeful resolution before the sponsor read"
+  }
+ ],
+ "curiosity_gaps": [
+  "How has the bulb lasted since 1901? — answered partially at 06:00, fully folded into the cartel story by then",
+  "How could a cartel enforce bulb-shortening across competing global companies? — answered at 04:25",
+  "If right-to-repair laws pass, is planned obsolescence over? — answered (negatively) at 11:58 by pointing to consumer-driven styling obsolescence"
+ ],
+ "analogies": [
+  {
+   "concept": "GM's and Apple's yearly cosmetic redesigns",
+   "analogy": "the fashion industry, where real innovation is scarce so styles are made to expire seasonally",
+   "how_it_is_used": "introduced after the GM history to generalize the tactic beyond cars, then extended to predict iPhone edge styling will cycle back to rounded"
+  }
+ ],
+ "misconceptions": [
+  "Viewer may assume the 'everlasting bulb suppressed by business' story is an urban myth — host voices this doubt himself before confirming it is essentially true",
+  "Viewer may assume planned obsolescence is purely corporate greed — the video complicates this with the Depression-era unemployment argument and the fashion-cycle framing of consumer desire for novelty"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "self-skepticism as proxy",
+   "how": "host states he found the premise 'ridiculous' before being proven wrong, modeling the viewer's doubt so the reveal lands harder"
+  },
+  {
+   "move": "artifact-to-abstraction escalation",
+   "how": "starts with one physical bulb, expands to an industry cartel, then to a universal human/corporate behavior pattern"
+  },
+  {
+   "move": "steelmanning the opposition",
+   "how": "presents London's unemployment argument and the satirical film sympathetically before letting the nylon stocking case undercut it"
+  },
+  {
+   "move": "direct historical-to-modern bridge",
+   "how": "repeatedly snaps a decades-old tactic (cartel, GM styling) onto a present-day equivalent (Apple, iPhone) to keep stakes current"
+  }
+ ],
+ "voice": {
+  "person": "I for the host's own search/skepticism, you addressed directly in rhetorical questions and at the sponsor segment",
+  "tone": "wry, investigative, mildly indignant at corporate deception but even-handed",
+  "sentence_style": "short declarative sentences mixed with rhetorical questions that pivot each section",
+  "humor": "light, dry asides (e.g. reacting to the glowing filament, deadpan line about the screenplay Oscar nomination)",
+  "signature_habits": [
+   "poses a question then answers it himself across the cut",
+   "cites specific numbers and dates to anchor each claim",
+   "circles back to the opening image for closure"
+  ]
+ },
+ "visual_dependence": "medium; the bulb itself, test-stand footage, archival clips (Casey Neistat call, the film, GM color cars) carry evidence the narration references but doesn't over-describe, trusting the footage to do the showing",
+ "numbers_and_evidence": "heavy use of specific hard numbers (hours of filament life, sales units, fine amounts in Swiss Francs, percentage sales increases, years) presented as if pulled from historical/legal records, lending documentary authority rather than expert talking-head interviews",
+ "ending": {
+  "type": "callback",
+  "description": "Returns to the light bulb framing to note that LEDs have essentially ended the artificial-scarcity era for bulbs, before transitioning into the sponsor message."
+ },
+ "transferable_lessons": [
+  "Open on one small, physical, verifiable anomaly rather than stating the big thesis up front.",
+  "Voice your own initial disbelief in the claim before proving it true, so the audience's skepticism gets answered alongside yours.",
+  "Resolve the opening mystery only partway through, then pivot it into a bigger pattern across unrelated industries to escalate stakes.",
+  "Steelman a sympathetic counter-argument (unemployment relief) before the evidence quietly undercuts it, instead of dismissing opposition outright.",
+  "Close a long digression by returning explicitly to the opening image, so disparate historical cases feel like one continuous argument.",
+  "Use precise, sourced numbers (dates, fines, percentages) as a trust signal instead of vague claims like 'companies often do this.'"
+ ],
+ "weaknesses": [
+  "The pivot from corporate conspiracy (cartel) to consumer psychology (styling fatigue) changes the villain of the story midway, which could feel like two different videos loosely stitched together",
+  "The Depression-era counter-argument and film detour run fairly long relative to their payoff, slowing momentum before the Ford/GM section"
+ ],
+ "key_lines": [
+  "there's only different, which is apparently enough",
+  "when it is one year, we will have a perfect score"
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "id": "wt4p2oalmRY",
+ "channel": "veritasium",
+ "title": "Is spider web really stronger than steel?",
+ "premise": "Spider silk genuinely outperforms steel and Kevlar in strength-per-weight and toughness, but its molecular manufacturing process is so intricate that science still can't fully replicate it at scale.",
+ "central_question": "Is spider silk actually stronger than steel, and could it ever be used the way Spider-Man uses it?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Derek announces he's assembled the largest batch of spider silk ever gathered for a test and is about to attempt to swing from it like Spider-Man, then cuts to the attempt before any explanation.",
+  "seconds_to_central_question": 45,
+  "why_it_works": "It opens on unresolved physical risk (will the silk hold him?) rather than a fact, so the viewer needs the explanation to find out what happens, and the fictional Spider-Man reference gives the abstract material question an emotional, high-stakes framing."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Derek attempts to swing from spider silk before any context is given, then the film cuts to the Spider-Man 2 train scene as the aspirational image.",
+   "technique": "cold open on an unresolved stunt, deferring the payoff to the end"
+  },
+  {
+   "start": "00:33",
+   "role": "setup",
+   "summary": "States the viral claims (stronger than steel, 10x tougher than Kevlar) and sends Derek to a real silk research lab to test them.",
+   "technique": "turns pop-science trivia into a question that demands empirical verification"
+  },
+  {
+   "start": "01:03",
+   "role": "misconception",
+   "summary": "Corrects the assumption that a web is one material, revealing seven silk types, each with a different job.",
+   "technique": "myth-correction used to earn trust before the real claim is tested"
+  },
+  {
+   "start": "01:36",
+   "role": "mechanism",
+   "summary": "Identifies dragline (major ampullate) silk as the structural thread that is actually compared to steel.",
+   "technique": "narrows a vague headline claim to one precise, testable material"
+  },
+  {
+   "start": "02:10",
+   "role": "demonstration",
+   "summary": "Shows the physical process of collecting silk from a live spider and explains stress and strain as the two variables the test will track.",
+   "technique": "defines technical vocabulary just before it's needed, tied to a visible lab procedure"
+  },
+  {
+   "start": "03:11",
+   "role": "reveal",
+   "summary": "The sample breaks at about 600 megapascals, translated into an elephant's weight on a finger-width rope.",
+   "technique": "converts an abstract unit into an instantly intuitive physical image"
+  },
+  {
+   "start": "03:45",
+   "role": "complication",
+   "summary": "Introduces a spider with even stronger silk, then steel with higher raw strength, before correcting for density to show silk wins on strength-per-weight.",
+   "technique": "builds a numeric comparison in layers, undercutting the simple 'stronger than steel' claim with a better metric"
+  },
+  {
+   "start": "04:46",
+   "role": "complication",
+   "summary": "Argues strength alone doesn't capture performance, using a falling rock climber to introduce the need to absorb energy gradually.",
+   "technique": "analogy planted before the formal concept (toughness) is named"
+  },
+  {
+   "start": "05:48",
+   "role": "analogy",
+   "summary": "Contrasts a rigid brick wall with a stretchy web to explain why a trapping material needs to decelerate its target slowly.",
+   "technique": "extends the same stretch/absorb idea into a second concrete scenario"
+  },
+  {
+   "start": "06:21",
+   "role": "reveal",
+   "summary": "Gives toughness numbers for Kevlar, steel, ordinary dragline silk, and Darwin's bark spider silk, crowning spider silk as the toughest.",
+   "technique": "stacks four comparable numbers to build a clear ranking the viewer can visualize"
+  },
+  {
+   "start": "07:30",
+   "role": "mechanism",
+   "summary": "Explains the nanocrystal/amorphous-region structure inside the fiber using a model of rigid blocks linked by elastic cords.",
+   "technique": "physical prop analogy stands in for a molecular structure too small to show directly"
+  },
+  {
+   "start": "08:32",
+   "role": "question",
+   "summary": "Asks why, given these properties, spider silk isn't used in ropes, armor or vests, pivoting into three centuries of failed attempts to harvest or farm it.",
+   "technique": "turns the explanation into a history of obstacles rather than a static fact-list"
+  },
+  {
+   "start": "09:34",
+   "role": "complication",
+   "summary": "Explains spiders can't be farmed because they cannibalize each other, and even milking cooperative spiders yields little silk, driving up its price.",
+   "technique": "escalating obstacles that justify why synthetic alternatives were later attempted"
+  },
+  {
+   "start": "10:37",
+   "role": "history",
+   "summary": "Walks through attempts to genetically engineer silk proteins in E. coli, yeast, plants and goats, all of which failed to resemble real silk.",
+   "technique": "repeats the same setup-and-failure pattern across multiple organisms to show the problem is processing, not genetics"
+  },
+  {
+   "start": "11:44",
+   "role": "mechanism",
+   "summary": "Details the spider's own gland anatomy and chemistry (pH shifts, charge repulsion, shear forces) that assembles silk proteins into fiber.",
+   "technique": "deep technical dive justified by having just shown every shortcut attempt failed"
+  },
+  {
+   "start": "15:28",
+   "role": "aside",
+   "summary": "Tells the history of silkworm domestication, the Silk Road, and Byzantine espionage to steal silk-making secrets.",
+   "technique": "narrative digression that reframes silkworms as a proven industrial spinner before introducing them as a solution"
+  },
+  {
+   "start": "17:02",
+   "role": "mechanism",
+   "summary": "Shows Kraig BioCraft's process of injecting spider DNA into silkworm eggs using the piggyBac transposon as a natural cut-and-paste tool.",
+   "technique": "analogy (a cookbook recipe in the wrong section) used to explain gene-targeting failure in plain terms"
+  },
+  {
+   "start": "19:47",
+   "role": "complication",
+   "summary": "Reveals only 6-10% of the transgenic fiber is actually spider DNA, yet it still performs at 60% of pure spider silk's strength, and CRISPR is proposed to improve precision.",
+   "technique": "surprising ratio used to both undercut and redeem the method in the same beat"
+  },
+  {
+   "start": "21:22",
+   "role": "generalization",
+   "summary": "Lists competing companies and real-world applications already underway: clothing, body armor, and nerve repair.",
+   "technique": "widens the scope from one lab to an entire emerging industry to show stakes beyond curiosity"
+  },
+  {
+   "start": "22:29",
+   "role": "payoff",
+   "summary": "Returns to the original stunt, now with bulk transgenic silk, and Derek successfully swings and then climbs higher for a riskier second attempt that cuts his finger.",
+   "technique": "escalates the opening hook's stakes before resolving it, rewarding viewers who stayed for the explanation"
+  },
+  {
+   "start": "25:18",
+   "role": "outro",
+   "summary": "Jokes by challenging actual Spider-Man actors to try the stunt, then pivots the finger-cut into the sponsor segment on razor design.",
+   "technique": "callback humor used as a bridge into the sponsor read"
+  }
+ ],
+ "curiosity_gaps": [
+  "Will Derek's spider silk actually hold his weight when he swings? (opened 00:00, resolved partially at 23:32, fully at 24:46)",
+  "Is spider silk really stronger than steel? (opened 00:33, resolved in stages through 03:11-04:46 via specific strength)",
+  "If spider silk is so superior, why isn't it used commercially? (opened 08:32, resolved progressively through the farming and synthesis history to 21:59)",
+  "Can scientists ever recreate spider silk's natural manufacturing process? (opened 10:06, left genuinely open/ongoing through the CRISPR discussion at 20:51)"
+ ],
+ "analogies": [
+  {
+   "concept": "strength vs. toughness in materials",
+   "analogy": "a falling rock climber whose rope must stretch to absorb energy gradually rather than stop them instantly",
+   "how_it_is_used": "introduced before the formal term 'toughness' is defined, then extended to the web catching a bug"
+  },
+  {
+   "concept": "nanocrystal/amorphous protein structure",
+   "analogy": "rigid blocks connected by elastic cords",
+   "how_it_is_used": "introduced after the chemistry is named, using a physical prop on screen to make an invisible structure tangible"
+  },
+  {
+   "concept": "gene insertion landing in the wrong tissue",
+   "analogy": "putting a cookie recipe in the pasta section of a cookbook",
+   "how_it_is_used": "introduced immediately after describing the piggyBac targeting failure, used once and dropped"
+  },
+  {
+   "concept": "a web stopping a flying insect",
+   "analogy": "throwing a tennis ball at a brick wall versus a stretchy surface",
+   "how_it_is_used": "introduced to justify why stiffness alone is a bad design, extended back into the formal toughness definition"
+  }
+ ],
+ "misconceptions": [
+  "That a spiderweb is made of a single type of silk, corrected by showing seven distinct silk types with different jobs.",
+  "That 'stronger than steel' is a simple, complete comparison, corrected by introducing density-adjusted specific strength, which flips the comparison's meaning.",
+  "That razor irritation is unavoidable, addressed in the sponsor segment by attributing it to blade flex rather than facial hair itself."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "bookended stunt",
+   "how": "the swinging attempt opens the video unresolved and is replayed in an escalated, riskier form at the very end to close the loop"
+  },
+  {
+   "move": "metric correction",
+   "how": "takes the viral 'stronger than steel' claim at face value, then systematically complicates it with specific strength and toughness until the real answer is more nuanced than the headline"
+  },
+  {
+   "move": "expert soundbite validation",
+   "how": "cuts to lab researchers reacting ('That's crazy!') to externally confirm numbers the narrator just stated, lending credibility without a formal citation"
+  },
+  {
+   "move": "failure chain history",
+   "how": "lists multiple past attempts (stockings, golden cape, E. coli, yeast, plants, goats) in rapid succession, each ending in the same unresolved problem, to justify why the current approach is harder than it sounds"
+  },
+  {
+   "move": "pop-culture callback",
+   "how": "uses the Spider-Man 2 clip at the start and a direct challenge to the franchise's actors at the end to frame a materials-science topic as an answerable fantasy"
+  }
+ ],
+ "voice": {
+  "person": "Narrator speaks as 'I' in first-person field segments and occasionally addresses the viewer as 'you' during explanatory walkthroughs (e.g., describing what happens 'when you pull on the silk').",
+  "tone": "curious, enthusiastic, slightly deadpan-comic in the field segments",
+  "sentence_style": "short declarative sentences mixed with rhetorical questions and one-word reaction fragments for emphasis",
+  "humor": "light, mostly situational banter during the lab and climbing-gym scenes plus a pop-culture callback at the end",
+  "signature_habits": [
+   "restating a number immediately in an everyday equivalent (elephant weight, gold price)",
+   "posing the next section as a direct question to himself or an interviewee before answering it",
+   "returning physically to the same demonstration setup to mark act breaks"
+  ]
+ },
+ "visual_dependence": "high; the narration constantly defers to on-screen lab footage, graphs, microscope views, and physical props (egg-tray/elastic-cord model, cookbook analogy demo) that are described only loosely in words",
+ "numbers_and_evidence": "numbers come from live, filmed lab measurements (the stress/strain pull test) rather than citations, then are immediately re-expressed as physical equivalents (elephant weight, gold price per kilogram); comparative figures for steel, Kevlar, and multiple spider species are stacked sequentially to build a ranking; company and lab names are used in place of academic citations to lend authority.",
+ "ending": {
+  "type": "callback",
+  "description": "The opening swinging stunt is resolved and escalated into a second, riskier climb that draws blood, then the narrator turns the injury into a joke challenging fictional Spider-Man actors before handing off to the sponsor segment."
+ },
+ "transferable_lessons": [
+  "Open on the literal physical stunt that embodies your central claim, cut away before it resolves, and only pay it off at the very end.",
+  "When a popular claim is a flat comparison (A beats B), don't just confirm or deny it — introduce a better metric that reframes the question entirely.",
+  "Use one analogy to introduce a new concept before naming it formally, then reuse that same analogy once the terminology is defined.",
+  "Convert every unit of measurement into an immediately graspable physical equivalent the instant it's introduced, rather than leaving it abstract.",
+  "Structure a 'why don't we have this yet' section as a chronological chain of attempts and failures, each raising the stakes for the next.",
+  "Escalate the opening demonstration when you return to it at the end, so the resolution feels like a reward rather than a repeat."
+ ],
+ "weaknesses": [
+  "The deep biochemical walkthrough of the spider's silk gland (pH shifts, micelles, shear) is dense and risks losing momentum right before the pivot to silkworms.",
+  "The Silk Road and Byzantine espionage aside, while entertaining, delays the return to the central synthesis question at a point where pacing is already stretched.",
+  "The gap between the last synthesis explanation and the return to the swinging stunt is long, requiring the viewer to hold onto the original hook for over 20 minutes."
+ ],
+ "key_lines": [
+  "It's reportedly stronger than steel.",
+  "I don't know if it's going to hold my weight",
+  "Tensile strength doesn't lie."
+ ]
+}

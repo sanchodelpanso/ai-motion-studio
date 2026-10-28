@@ -1,0 +1,156 @@
+{
+ "id": "MYB0SVTGRj4",
+ "channel": "how-money-works",
+ "title": "If AI Takes All Of Our Jobs... Who's Going To Buy Everything?",
+ "premise": "AI-driven job displacement will not crash corporate profits due to a lack of working-class consumers, because businesses are already pivoting toward an economy that sells high-margin goods exclusively to wealthy asset owners while leaving everyone else behind.",
+ "central_question": "If AI takes everyone's jobs and leaves workers with no income, who is going to buy the products companies make?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator notes that while corporations have always tried to eliminate wages, AI is finally poised to replace workers en masse—raising the contradiction of how businesses expect to sell products when their customer base no longer has jobs.",
+  "seconds_to_central_question": 38,
+  "why_it_works": "It flips a familiar anxiety (losing your job to AI) into a systemic self-contradiction for the wealthy, making the viewer curious about how capitalism could survive eating its own tail."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes that businesses constantly seek to cut labor costs, frames AI as an existential acceleration of this trend, and poses the core macroeconomic paradox.",
+   "technique": "Puts the viewer in the shoes of a greedy corporate executive only to hit them with a self-defeating logical trap, followed by a montage of alarming news clips."
+  },
+  {
+   "start": "00:58",
+   "role": "setup",
+   "summary": "Presents the 'good news' for businesses: AI is already drastically reducing headcount and labor hours, from the narrator's own media company to corporate call centers.",
+   "technique": "Pairs a self-deprecating personal anecdote with hard survey statistics to prove the threat is present-day rather than theoretical."
+  },
+  {
+   "start": "02:27",
+   "role": "misconception",
+   "summary": "Introduces the 'bad news' via the famous story of Henry Ford doubling wages so workers could buy his cars, debunking his altruistic motive while validating the underlying macroeconomic truth that jobless people cannot spend.",
+   "technique": "Debunks a popular historical myth to establish cynical credibility while salvaging its core economic principle."
+  },
+  {
+   "start": "03:18",
+   "role": "reveal",
+   "summary": "Proposes the corporate escape hatch: stop selling to average workers and pivot entirely to catering to other wealthy asset owners.",
+   "technique": "Delivers the counterintuitive thesis early as cynical 'business advice' to a hypothetical industrialist, immediately promising proof from an unexpected industry."
+  },
+  {
+   "start": "03:45",
+   "role": "analogy",
+   "summary": "Explains how the free-to-play video game industry makes record profits by ignoring non-paying players and extracting millions from a tiny fraction of wealthy 'whales' who pay to dominate free users.",
+   "technique": "Uses a concrete, familiar consumer model (freemium gaming) as a structural blueprint for how the broader macroeconomy is reorganizing."
+  },
+  {
+   "start": "04:50",
+   "role": "mechanism",
+   "summary": "Connects the gaming model to macroeconomics: automation devalues human labor while inflating the value of income-producing assets, meaning future profits lie in serving asset holders.",
+   "technique": "Translates the analogy back into economic terms and drops the channel's signature catchphrase to transition into real-world proof."
+  },
+  {
+   "start": "05:37",
+   "role": "sponsor",
+   "summary": "Promotes the educational platform Brilliant, highlighting its interactive coding and problem-solving courses.",
+   "technique": "Pivots from the phrase 'learn how money works' into a standard sponsor read."
+  },
+  {
+   "start": "06:51",
+   "summary": "Contrasts a 1992 movie scene where an $80,000 BMW was the ultimate status symbol with today's booming market for $300,000 Lamborghinis, luxury groceries, and private jets.",
+   "role": "demonstration",
+   "technique": "Uses a pop-culture touchstone adjusted for inflation to make the abstract explosion of the ultra-luxury market viscerally obvious."
+  },
+  {
+   "start": "07:55",
+   "role": "mechanism",
+   "summary": "Argues that there aren't just richer billionaires, but vastly more mid-tier millionaires created by decades of asset inflation and cheap leverage rather than salaried work.",
+   "technique": "Reframes standard wealth-inequality discourse by pointing out the swelling class of asset-rich consumers who can sustain a whale-driven economy."
+  },
+  {
+   "start": "09:05",
+   "role": "complication",
+   "summary": "Introduces Universal Basic Income (UBI) as the commonly proposed policy fix for mass automation, arguing it would lock society into two resentful classes: dependent recipients and taxed business owners.",
+   "technique": "Anticipates the viewer's most likely policy counterargument and dismantles its utopian framing."
+  },
+  {
+   "start": "09:56",
+   "role": "demonstration",
+   "summary": "Examines a major recent UBI study funded by Sam Altman's organization, noting that while recipients worked less, the $1,000 monthly stipend failed to prevent inflation and rising living costs from eroding their temporary gains in mental health and food security.",
+   "technique": "Interrogates both the hidden PR motives of the study's funder and the sobering longitudinal data of the experiment itself."
+  },
+  {
+   "start": "12:12",
+   "role": "payoff",
+   "summary": "Concludes that just as outsourcing hollowed out manufacturing towns slowly enough to avoid systemic reform, AI will gradually build an automated utopia for asset owners while ordinary people must fight not to be excluded.",
+   "technique": "Draws a historical parallel to outsourcing to show that slow-moving crises rarely trigger rescue, ending on a stark warning before the outro."
+  }
+ ],
+ "curiosity_gaps": [
+  "If AI automates everyone's job, who will buy the products companies make? (Planted at 00:35, resolved at 03:18 with the reveal that companies will just sell to rich asset owners).",
+  "How do free-to-play video games prove that companies don't need middle-class consumers? (Planted at 03:38, resolved at 04:02 via the explanation of 'whales' and freemium pricing).",
+  "Can Universal Basic Income save the consumer economy when jobs disappear? (Planted at 09:05, resolved between 11:13 and 12:10 using the Texas/Illinois UBI study showing inflation quickly ate up the subsidy's benefits)."
+ ],
+ "analogies": [
+  {
+   "concept": "A bifurcated macroeconomy that relies exclusively on wealthy asset holders for revenue while treating non-spending workers as background scenery.",
+   "analogy": "Freemium video games where 'whales' spend thousands of dollars for advantages and non-paying players are only kept around so the whales have someone to show off to and defeat.",
+   "how_it_is_used": "Introduced right after the core thesis claim to make a radical macroeconomic shift immediately recognizable, then mapped directly onto asset owners versus wage earners."
+  }
+ ],
+ "misconceptions": [
+  "Henry Ford doubled factory wages out of enlightened self-interest so his workers could afford Model Ts (debunked as a myth; he just wanted to stop costly turnover and starve competitors like Dodge of talent).",
+  "Wealth inequality just means a handful of billionaires are getting richer (corrected by showing that soaring asset values and cheap credit have created a massive demographic of everyday multi-millionaires who fuel luxury consumption).",
+  "Tech CEOs warn about AI taking billions of jobs out of altruistic concern (reframed as a cynical marketing stunt to excite investors who want to fund labor-replacing tech)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical Roleplay",
+   "how": "Addresses the viewer in the first half as a 'hypothetical Titan of Industry' or 'senior corporate executive,' framing mass layoffs as 'good news' and consumer collapse as a mere business puzzle to solve."
+  },
+  {
+   "move": "Motive Interrogation",
+   "how": "Before analyzing the OpenResearch UBI study, the narrator stops to ask why an AI CEO burning millions a day would fund UBI research, concluding that fearmongering about job replacement is top-tier investor marketing."
+  },
+  {
+   "move": "Channel Title Drop",
+   "how": "Weaves the channel name ('learn how money works') into the thesis transition right before the mid-roll sponsor and again at the final sign-off."
+  },
+  {
+   "move": "Self-Deprecating Admission",
+   "how": "Admits that his own production team used Adobe's AI background remover to eliminate a part-time Photoshop cutout role, proving he isn't immune to the economic incentives he critiques."
+  }
+ ],
+ "voice": {
+  "person": "Second person ('you') shifting between a satirical corporate executive persona in the first half and the everyday worker/investor in the second half, paired with first person ('I', 'we') for channel commentary.",
+  "tone": "Cynical, dry, conversational, and unsentimental.",
+  "sentence_style": "Medium-to-long analytical sentences punctuated by blunt, colloquial punchlines and conversational transitions.",
+  "humor": "Light and deadpan; relies on dry sarcasm, mocking corporate jargon ('whatever that means'), and cynical observations about wealth and tech bros.",
+  "signature_habits": [
+   "Mocking institutional or consulting jargon immediately after quoting it",
+   "Acknowledging how bleak his conclusions are as a badge of the channel's brand ('welcome to this channel')",
+   "Using internet and finance slang ('let me cook', 'pwn', 'jacked to the tits on leverage') inside serious macroeconomic breakdowns",
+   "Working the exact phrase 'how money works' into the middle transition and final sentence"
+  ]
+ },
+ "visual_dependence": "low; the narration is completely self-contained and only hands off to external audio once (a brief montage of news clips at 00:39), while referencing internal 'goofy little animations' as decorative accompaniment rather than visual proof.",
+ "numbers_and_evidence": "Blends hard statistics from named institutions (Bureau of Labor Statistics, Grand View Research, Metrigy, Lamborghini sales records, OpenResearch) with skeptical commentary, often pausing to explain methodological quirks (like why the UBI control group got $50) or questioning the agenda behind the funding.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Compares the coming AI transition to how offshoring slowly turned American manufacturing towns into ghost towns without sparking systemic help, warning that regular people must ensure they aren't locked out of the asset-owning class, followed by a quick newsletter plug and next-video hook."
+ },
+ "transferable_lessons": [
+  "Adopt the persona of the antagonist (like a cost-cutting executive) to explain systemic incentives without sounding preachy.",
+  "Debunk a popular historical myth by throwing out the romantic story while keeping the underlying economic rule it illustrates.",
+  "Map complex macroeconomic shifts onto a consumer business model your audience already understands intimately, such as freemium gaming.",
+  "Use a dated pop-culture flex (like a luxury price tag in an old movie) adjusted for inflation to make long-term economic drift tangible.",
+  "When citing a high-profile study, analyze the financial incentives of the people who paid for the research before presenting its findings."
+ ],
+ "weaknesses": [
+  "The final conclusion tells viewers to 'make sure that they aren't excluded' from the automated future without offering concrete ways a non-wealthy worker can acquire assets when their labor is devalued.",
+  "The transition from the UBI experiment back to the main thesis about corporate revenue feels slightly abrupt, leaving the macroeconomic question of whether luxury spending alone can sustain global GDP somewhat under-examined."
+ ],
+ "key_lines": [
+  "who is going to buy all of your [ __ ]",
+  "everybody else can be kept around as entertainment",
+  "how companies are adapting to a world where nobody can afford anything"
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "FkKPsLxgpuY",
+ "channel": "veritasium",
+ "title": "I took an IQ test to explain what's wrong with them",
+ "premise": "IQ tests measure a statistically useful mix of cognitive abilities that correlates with school and career outcomes, yet they are far from a pure or fixed gauge of innate intelligence because environment, culture, motivation, and practice heavily influence the results.",
+ "central_question": "What do IQ tests actually measure, can you train to beat them, and what is the host's real IQ score?",
+ "hook": {
+  "type": "question",
+  "description": "A rapid montage of pop-culture clips obsessing over IQ scores gives way to the host questioning whether IQ is truly an objective measure of intelligence, followed by his pledge to cram for and take an official IQ test the next day.",
+  "seconds_to_central_question": 35,
+  "why_it_works": "It pairs a broad intellectual mystery (are IQ tests legitimate?) with immediate personal stakes and voyeuristic curiosity (watching a famous science communicator put his own intellect on the line and try to game the system)."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Montage of cultural references to IQ leads to the core questions of where the metric came from, what it predicts, whether it can be trained, and what the host will score on an official exam.",
+   "technique": "Combines a conceptual thesis question with a personal stunt to create two parallel narrative threads."
+  },
+  {
+   "start": "01:24",
+   "role": "history",
+   "summary": "Introduces Charles Spearman's 1904 study of student grades across subjects and explains correlation coefficients to show how positive correlations across unrelated classes led to the concept of general intelligence (g).",
+   "technique": "Presents three competing hypotheses for how student grades might relate before revealing the empirical data and teaching the math needed to interpret it."
+  },
+  {
+   "start": "04:55",
+   "role": "mechanism",
+   "summary": "Traces the birth of the Binet-Simon scale in France, its conversion into a mental-age quotient, and how modern tests average diverse task sections onto a bell curve with a mean of 100 and standard deviation of 15.",
+   "technique": "Connects historical origin directly to modern statistical standardization so the viewer understands what the number 100 or 130 actually signifies."
+  },
+  {
+   "start": "07:42",
+   "role": "demonstration",
+   "summary": "The host practices online IQ tests and breaks down the recurring rules behind vocabulary, number sequences, and Raven's progressive matrices before heading into the official testing center.",
+   "technique": "Demystifies an intimidating assessment by categorizing its puzzles into four learnable mechanical patterns, then cuts off right at the clinic door as a cliffhanger."
+  },
+  {
+   "start": "11:05",
+   "role": "payoff",
+   "summary": "Examines what IQ actually predicts in life, moving through brain size, national exam performance, military training survival in Vietnam, longevity, income, and net worth.",
+   "technique": "Builds the strongest possible empirical case FOR the validity of IQ first, steelmanning the metric before tearing down its misinterpretations later."
+  },
+  {
+   "start": "16:34",
+   "role": "complication",
+   "summary": "Pivots to ask why a metric with such strong predictive power is shunned, revealing how American eugenicists distorted Binet's diagnostic tool into a justification for forced sterilizations that inspired Nazi Germany.",
+   "technique": "Uses a sharp transitional question ('why don't we hear more about it?') to shift from statistical validation to historical tragedy."
+  },
+  {
+   "start": "19:41",
+   "role": "misconception",
+   "summary": "Challenges early assumptions that g is fixed and purely genetic by citing twin studies and introducing the distinction between fluid and crystallized intelligence.",
+   "technique": "Brings in interview clips with intelligence researchers to replace a simplistic binary (nature vs. nurture) with a nuanced scientific consensus."
+  },
+  {
+   "start": "21:05",
+   "role": "reveal",
+   "summary": "Confronts claims of racial and national IQ gaps by revealing a group of white Americans with an average IQ of 70—ordinary Americans from a century ago—introducing the Flynn Effect.",
+   "technique": "Sets up a provocative riddle that subverts genetic determinist arguments, proving that massive score differences can arise purely from environmental changes over time."
+  },
+  {
+   "start": "24:09",
+   "role": "complication",
+   "summary": "Debunks 'culture-fair' tests and shows how non-cognitive variables like cash incentives, coaching, time-pressure strategy, and test anxiety can swing scores by up to 20 points.",
+   "technique": "Stacks external confounding variables one by one to show that an IQ score is never a pure readout of raw brainpower."
+  },
+  {
+   "start": "26:28",
+   "role": "reveal",
+   "summary": "The host exits the testing center to give his post-exam impressions, then sits down with the test's author to learn his official score of 134 and inspect his wide gap between quantitative (143) and fluid (118) indices.",
+   "technique": "Resolves the personal B-story and uses the host's own uneven sub-scores as living proof that a single summary number masks big cognitive variations."
+  },
+  {
+   "start": "28:53",
+   "role": "generalization",
+   "summary": "Explores legitimate modern uses of IQ testing, including death-penalty invalidity detection, tracking cognitive decline, and uncovering gifted children from disadvantaged backgrounds whom teachers overlook.",
+   "technique": "Synthesizes the thesis and antithesis by showing how a flawed test can still serve egalitarian and clinical goals when used properly."
+  },
+  {
+   "start": "31:05",
+   "role": "outro",
+   "summary": "Rejects both ideological extremes—that IQ determines human worth or that it is completely meaningless—and callbacks to Stephen Hawking's quote before transitioning into the sponsor.",
+   "technique": "Frames the takeaway as a middle path between two vocal extremes and closes the loop on the opening montage clip."
+  },
+  {
+   "start": "32:55",
+   "role": "sponsor",
+   "summary": "Promotes Brilliant.org courses on visual data analysis, tucking in one final fact about openness to experience correlating with IQ.",
+   "technique": "Hooks the sponsor pitch directly to the preceding message that analytical skills can be actively built."
+  }
+ ],
+ "curiosity_gaps": [
+  "What is the host's official IQ score, and will it beat his old SAT-equivalent of 130? (Planted at 00:34 and 12:42, withheld across the middle of the video, paid off at 27:30–28:38)",
+  "Can cramming on online practice tests actually raise an official IQ score? (Planted at 01:07, partially explored through literature at 26:24, paid off with the host's 143 quantitative score at 27:52)",
+  "Why is a test that predicts grades, career success, and lifespan so rarely used or talked about openly? (Planted at 16:34, paid off immediately via the history of the eugenics movement at 16:45–19:40)",
+  "Who is the representative sample of white Americans whose average IQ is 70, the threshold for intellectual disability? (Planted at 21:48, paid off at 21:58 as Americans from 100 years ago via the Flynn Effect)",
+  "Why can't death-row inmates simply fail an IQ test on purpose to avoid execution? (Planted at 29:12, paid off at 29:18 with mathematical invalidity algorithms)"
+ ],
+ "analogies": [
+  {
+   "concept": "Rising IQ scores over the 20th century (the Flynn Effect)",
+   "analogy": "Increasing human height over the same century due to better childhood nutrition and healthcare",
+   "how_it_is_used": "Introduced right after the Flynn Effect to make an abstract 30-point psychometric rise feel concrete and biologically plausible without requiring genetic evolution."
+  },
+  {
+   "concept": "Arbitrariness of western geometric IQ puzzles as a universal measure of intelligence",
+   "analogy": "Testing someone on ethnobotanical knowledge, training hunting dogs, or surviving alone in a rainforest",
+   "how_it_is_used": "Used as a perspective-flipping counterexample to show that what a culture defines as 'intelligence' depends on what skills its environment demands."
+  }
+ ],
+ "misconceptions": [
+  "IQ is a fixed, purely genetic trait you are born with: Confronted by contrasting Spearman's and Goddard's historical beliefs with modern twin studies (40–70% heritability) and the malleability of intelligence through schooling.",
+  "High IQ guarantees high wealth: Confronted by showing that while IQ correlates modestly with income (r = 0.21), the top three earners in a highlighted dataset had IQs under 100, and net worth barely correlates at all.",
+  "National and racial IQ score gaps prove genetic differences in intelligence: Confronted by using the Flynn Effect to show a 30-point gap within the exact same genetic population separated only by a century of environmental change.",
+  "Visual, non-verbal geometric puzzles are 'culture-fair': Confronted by explaining that cultures without written language or formal geometry perceive shapes, categories, and 2D printed representations differently."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Personal Stunt Spine",
+   "how": "Interleaves a 34-minute academic history and literature review with vlog-style check-ins of the host practicing for, stressing over, taking, and getting the results of a real clinical IQ test."
+  },
+  {
+   "move": "Steelman Before Deconstruction",
+   "how": "Spends five full minutes (11:05–16:34) presenting the most impressive predictive correlations of IQ (school, military survival, longevity) so the later critique feels fair and earned rather than dismissive."
+  },
+  {
+   "move": "Three-Option Hypothesis Framing",
+   "how": "When introducing Spearman's research (01:41), lays out negative correlation, zero correlation, and positive correlation as three logical possibilities before revealing the data."
+  },
+  {
+   "move": "Bait-and-Switch Riddle",
+   "how": "Presents a shocking statistic—a representative group of white Americans with an average IQ of 70—letting the viewer wonder how that's possible before revealing they are simply Americans from 1920."
+  },
+  {
+   "move": "Dialectical Middle Ground",
+   "how": "Closes the argument by explicitly defining the two extreme camps (IQ determinists vs. blank-slate deniers) and positioning the video's conclusion as the sensible, evidence-based center."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for the testing journey and analytical judgments, shifting to second-person ('you') when walking through puzzle mechanics and life predictions.",
+  "tone": "Inquisitive, measured, mildly self-deprecating, and empirically rigorous.",
+  "sentence_style": "Medium-length declarative sentences punctuated by short pivoting questions ('How could this be?', 'So what caused the increase?') and conversational asides.",
+  "humor": "Light and dry; mostly self-deprecating remarks while solving practice puzzles ('Good job, science guy') or understated quips ('high IQ is literally big brain').",
+  "signature_habits": [
+   "Pauses the historical narrative to work through actual test problems step-by-step out loud",
+   "Translates every correlation coefficient (r) into the squared percentage of variance explained so the viewer grasps the real magnitude",
+   "Uses expert interviewees not just for authority, but to finish sentences or validate counterarguments in rapid back-and-forth edits",
+   "Signals major structural pivots with a single direct question after a block of evidence"
+  ]
+ },
+ "visual_dependence": "Medium; the historical and statistical segments are largely self-contained in the narration, but the puzzle-solving sequence (08:35–10:30) and data scatterplots (15:15) rely heavily on seeing the grids, rotating shapes, and outlier data points on screen.",
+ "numbers_and_evidence": "Grounds every claim in specific correlation coefficients (r = 0.64, 0.8, 0.33, 0.21), explicitly teaches the viewer early on how to square r to get variance explained, cites longitudinal sample sizes (e.g., 13,000 Scottish 11-year-olds tracked for 65–80 years, 5,478 military fatalities), and weaves in commentary from multiple psychometricians and neuroscientists.",
+ "ending": {
+  "type": "callback",
+  "description": "Synthesizes a moderate stance between ideological extremes, quotes Stephen Hawking's line from the opening montage that people who brag about their IQ are losers, and bridges the idea of self-improvement into the sponsor read."
+ },
+ "transferable_lessons": [
+  "Anchor an abstract scientific or sociological critique in a personal, high-stakes experiment where you subject yourself to the phenomenon being studied and withhold the final result until the third act.",
+  "Teach the viewer the core mathematical tool (like squaring a correlation coefficient) in the first three minutes, then reuse that exact metric throughout the script to evaluate every subsequent study.",
+  "Steelman a controversial subject by dedicating an entire section to its strongest empirical successes before introducing its historical abuses or methodological flaws.",
+  "Refute a sensitive misconception with a riddle that uses the opposing argument's own logic against itself (such as citing 1920s white Americans scoring 70 to disprove genetic explanations for group IQ gaps).",
+  "Break down intimidating tests or systems into a small taxonomy of named, repeatable patterns (like the four rules of Raven's matrices) so the audience feels sudden mastery alongside the host."
+ ],
+ "weaknesses": [
+  "The rapid multi-voice collage of expert clips occasionally blurs who is speaking and what their specific credentials are when read without visual lower-thirds.",
+  "The transition from the host anxiously entering the testing clinic at 11:04 to a 15-minute literature review leaves the personal storyline suspended for a very long stretch before resuming at 26:28."
+ ],
+ "key_lines": [
+  "People who boast about their IQ are losers.",
+  "So high IQ is literally big brain.",
+  "IQ tests appear to objectively measure intelligence, but they don't."
+ ]
+}

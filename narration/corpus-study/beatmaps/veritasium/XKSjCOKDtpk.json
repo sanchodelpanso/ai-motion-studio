@@ -1,0 +1,211 @@
+{
+ "id": "XKSjCOKDtpk",
+ "channel": "veritasium",
+ "title": "Do we know how magnets work yet?",
+ "premise": "The video traces how the mathematical convenience of 'potential' (gravitational, electric, magnetic) may actually be a physically real influence on particles, proven by the Aharonov-Bohm effect.",
+ "central_question": "Is the 'potential' physicists use just a math trick, or can it actually, physically affect particles even when there's zero field?",
+ "hook": {
+  "type": "paradox",
+  "description": "Electrons are fired through empty space with no electric, magnetic, or gravitational field present, yet flipping a switch changes their behavior anyway, which textbooks say should be impossible.",
+  "description_note": "",
+  "seconds_to_central_question": 30,
+  "why_it_works": "It directly contradicts a rule the viewer assumes is bedrock physics ('no field, no effect'), so the brain can't let the contradiction sit unresolved."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Electrons change behavior in a field-free region just by flipping a switch, which shouldn't be possible.",
+   "technique": "Opens on an unresolved contradiction instead of a definition"
+  },
+  {
+   "start": "00:30",
+   "role": "question",
+   "summary": "Frames the deeper stakes: is the abstract tool called 'potential' actually more fundamental than fields.",
+   "technique": "Elevates a technical puzzle into a worldview-level question"
+  },
+  {
+   "start": "01:05",
+   "role": "history",
+   "summary": "Backs up to the centuries-old three-body problem that Newton couldn't fully solve.",
+   "technique": "Delays the hook's answer by rooting it in a longer historical chain"
+  },
+  {
+   "start": "02:12",
+   "role": "mechanism",
+   "summary": "Explains Lagrange's trick of replacing force vectors with a scalar 'potential' landscape and its gradient.",
+   "technique": "Visual altitude-map analogy precedes the formal gradient equation"
+  },
+  {
+   "start": "05:32",
+   "role": "mechanism",
+   "summary": "Shows how plugging kinetic minus potential energy into the Euler-Lagrange equation solves hard problems like the double pendulum.",
+   "technique": "Concrete 'hard problem made easy' demonstration to sell the tool's power"
+  },
+  {
+   "start": "06:37",
+   "role": "complication",
+   "summary": "Reveals the three-body problem itself was later proven unsolvable in general, even with Lagrange's tools.",
+   "technique": "Subverts the expectation that the tool 'solved' the original problem"
+  },
+  {
+   "start": "08:12",
+   "role": "misconception",
+   "summary": "Shows magnetic field lines loop rather than start/end like gravity or charge, breaking the earlier analogy.",
+   "technique": "Uses the prior analogy's failure to motivate a new concept (curl)"
+  },
+  {
+   "start": "08:45",
+   "role": "mechanism",
+   "summary": "Introduces Thomson's curl and the magnetic vector potential via a spinning paddle-wheel-in-current analogy.",
+   "technique": "Physical analogy before formal vector calculus"
+  },
+  {
+   "start": "10:34",
+   "role": "question",
+   "summary": "Raises whether potentials, now used everywhere, actually represent anything physically real.",
+   "technique": "Pivots from 'useful tool' act to 'is it real' act"
+  },
+  {
+   "start": "11:04",
+   "role": "misconception",
+   "summary": "Shows you can add any constant to a potential without changing the resulting force, suggesting it can't be physical.",
+   "technique": "Builds the strongest case against the eventual thesis before attacking it"
+  },
+  {
+   "start": "11:38",
+   "role": "history",
+   "summary": "Tells David Bohm's story of political persecution and exile, setting up him and Aharonov as outsiders challenging orthodoxy.",
+   "technique": "Personal/human stakes inserted into a math history to sustain engagement"
+  },
+  {
+   "start": "17:09",
+   "role": "analogy",
+   "summary": "Uses the 'integral loses the constant' math analogy to explain why converting a potential to a field destroys information.",
+   "technique": "Familiar calculus example stands in for an abstract physics argument"
+  },
+  {
+   "start": "17:44",
+   "role": "mechanism",
+   "summary": "Walks through the Aharonov-Bohm thought experiment: a solenoid with zero external field but a nonzero potential.",
+   "technique": "Predicts a measurable outcome (shifted interference pattern) before showing any result"
+  },
+  {
+   "start": "24:16",
+   "role": "demonstration",
+   "summary": "Chambers' real-world attempt shows a shifted pattern but critics blame stray fields instead of the potential.",
+   "technique": "Partial confirmation deliberately left unconvincing to sustain the gap"
+  },
+  {
+   "start": "25:49",
+   "role": "payoff",
+   "summary": "Tonomura's shielded donut-magnet experiment matches the predicted phase-shifted interference pattern exactly.",
+   "technique": "Side-by-side predicted vs. actual pattern comparison delivers the visual proof"
+  },
+  {
+   "start": "27:56",
+   "role": "complication",
+   "summary": "Confirming the effect doesn't settle the argument; physicists split into camps over whether potentials or non-local fields explain it.",
+   "technique": "Resolves one gap only to open a deeper interpretive one"
+  },
+  {
+   "start": "33:56",
+   "role": "generalization",
+   "summary": "A 2022 Stanford experiment finds the same effect using gravity instead of electromagnetism.",
+   "technique": "Extends the proven mechanism to a new domain to broaden the stakes"
+  },
+  {
+   "start": "34:56",
+   "role": "outro",
+   "summary": "Closes with the idea that textbooks aren't wrong to use but physics should stay open to being overturned, and that not knowing too much helped Aharonov take the risk.",
+   "technique": "Big-picture moral plus a callback admission that ties back to the opening claim"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why electrons change behavior with zero field present (opened 00:00, paid off gradually 17:44-27:24 via the AB thought experiment and Tonomura's result)",
+  "Whether the three-body problem gets solved by Lagrange's new math (opened 01:05, paid off 06:37 as 'no, proven unsolvable')",
+  "Whether potentials are 'real' or just convenient math (opened 10:34, deliberately left split between two-then-three competing camps rather than resolved)",
+  "Whether physics textbooks need rewriting (opened 00:00 with 'textbooks are wrong,' revisited at the very end with a softer 'don't throw them out, but stay open')"
+ ],
+ "analogies": [
+  {
+   "concept": "gravitational/electric potential",
+   "analogy": "a height/altitude map with hills and wells around a mass or charge",
+   "how_it_is_used": "introduced before the formal gradient math, then extended to show how adding potentials is easier than adding force vectors"
+  },
+  {
+   "concept": "curl / magnetic vector potential",
+   "analogy": "a paddle wheel spinning in a flowing current",
+   "how_it_is_used": "introduced to make an abstract vector-calculus operator intuitive before stating B equals curl of A"
+  },
+  {
+   "concept": "gauge freedom (arbitrary constant in a potential)",
+   "analogy": "the arbitrary constant of integration in 5x^2 + C",
+   "how_it_is_used": "introduced after the physics problem is posed, used to explain in familiar math terms why swapping potential for field loses information"
+  }
+ ],
+ "misconceptions": [
+  "That fields, not potentials, must be the fundamental physical quantity because potentials are 'just' calculation shortcuts — confronted by the whole Aharonov-Bohm narrative.",
+  "That magnetic potential should behave like gravitational/electric potential — confronted by showing magnetic field lines form closed loops, requiring curl instead of gradient.",
+  "That because a potential's absolute value is arbitrary (you can add any constant) it can't have physical meaning — confronted later by showing the phase-shift (line integral) cancels that arbitrariness out.",
+  "That a confined field (inside a solenoid or torus) can't possibly affect particles outside it — directly confronted by the Aharonov-Bohm effect and Tonomura's experiment."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "cold-open then long flashback",
+   "how": "states the paradoxical result up front, then spends most of the video reconstructing 200 years of history before returning to resolve it"
+  },
+  {
+   "move": "verbatim refrain",
+   "how": "repeats the exact line about the field being zero while a potential still causes effects at both the start and the climax, stitching the structure together"
+  },
+  {
+   "move": "predict-then-reveal",
+   "how": "for each experiment (thought experiment, Chambers, Tonomura), describes the expected interference pattern before showing the actual result side by side"
+  },
+  {
+   "move": "authority-as-drama",
+   "how": "quotes Feynman, Weisskopf, and Bohr's conflicting reactions to dramatize how controversial the result was rather than just asserting it was controversial"
+  },
+  {
+   "move": "on-camera interview as verification",
+   "how": "brings in a working physicist mid-video to argue through the gauge-invariance math live, including a live-drawn flip chart, lending real-time credibility"
+  }
+ ],
+ "voice": {
+  "person": "Narrator uses 'I' for personal reactions and curiosity, 'we' for the channel's past videos and shared exploration, and addresses the viewer directly as 'you' in thought experiments.",
+  "tone": "curious, enthusiastic, reverent toward the scientists, conversational during interview cutaways",
+  "sentence_style": "alternates short declarative punches ('But most physics textbooks are wrong.') with longer sentences that walk through a visual step by step; frequent rhetorical questions to pivot sections",
+  "humor": "light — dry asides during the interview ('As one does') and wry historical details (Bohm quitting the Communist Party because meetings were boring)",
+  "signature_habits": [
+   "reuses the exact hook sentence as a structural refrain",
+   "pivots sections with 'But what if...' or 'But that raises...'",
+   "opens explanatory sentences with 'Well,'",
+   "closes on a self-deprecating personal admission that echoes the episode's theme"
+  ]
+ },
+ "visual_dependence": "high — entire stretches (potential landscapes, the paddle-wheel curl demo, the solenoid interference setup, the predicted-vs-actual fringe patterns) are narrated with 'like this' and 'look something like this,' meaning the argument is unfollowable from audio alone",
+ "numbers_and_evidence": "Uses historical dates and named scientists to anchor each development, quotes verbatim reactions from Feynman/Weisskopf/Bohr as social proof of controversy, and treats two real experiments (Chambers, then Tonomura's shielded-torus setup) plus a 2022 Stanford gravitational version as the actual empirical evidence chain, with measurements (whisker thickness, solenoid length) used only to establish plausibility, not for quantitative argument.",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes by saying textbooks shouldn't be thrown out but physics should stay open to revision, then the physicist admits he pursued the Aharonov-Bohm effect partly because he didn't yet know enough to assume it was impossible."
+ },
+ "transferable_lessons": [
+  "Open with a demonstration that flatly contradicts the audience's existing textbook assumption, before naming the topic.",
+  "Delay the hook's resolution by routing through a longer causal/historical chain, but periodically echo the hook's exact wording so the viewer tracks where they are.",
+  "Introduce any new formal tool (curl, gauge freedom) with a simple physical analogy first, and only then show the equation.",
+  "Use direct quotes from recognized authorities reacting to a result, rather than narrator commentary, to establish how surprising or controversial it really was.",
+  "Structure proof as predict-the-pattern-then-reveal-the-pattern, so the audience can judge the evidence themselves instead of being told it worked.",
+  "Let genuine unresolved scientific disagreement stand at the end instead of forcing false closure, while still giving a satisfying personal/thematic button."
+ ],
+ "weaknesses": [
+  "The Lagrange/Euler-Lagrange detour (roughly 01:05-10:34) is a long math-heavy stretch that delays the opening hook's payoff and risks losing viewers who came for the AB-effect paradox.",
+  "The sponsor break lands right before the Aharonov-Bohm result is experimentally confirmed, interrupting momentum at a high-tension point.",
+  "The live third-interpretation interview near the end (path integrals) introduces an unresolved idea on top of two already-unresolved camps, which may leave viewers less clear on the takeaway than if the ending had been simpler."
+ ],
+ "key_lines": [
+  "But most physics textbooks are wrong.",
+  "A is as real as B, realer, whatever that means.",
+  "Sometimes it's good not to know too much."
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "id": "RHAuDetWlUc",
+ "channel": "how-money-works",
+ "title": "The (Very Real) World of Corporate Espionage",
+ "premise": "Corporate espionage is a massive, lucrative industry that operates on a three-tier spectrum ranging from completely legal market consulting to brazen insider theft and covert wiretapping.",
+ "central_question": "What do corporate spies actually do, and how do people get hired and paid to steal industrial secrets?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator contrasts historical Cold War spycraft with a $600-billion modern corporate equivalent, cites news clips about Chinese technology theft, and then asks how a viewer with flexible morals could get hired to do it.",
+  "seconds_to_central_question": 50,
+  "why_it_works": "It combines massive macroeconomic stakes with personal relevance—warning corporate workers they have likely already spoken to a spy—before reframing an illicit activity as a concrete, step-by-step career guide."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes that corporate espionage costs the US up to $600 billion annually, inserts news clips on Chinese tech theft, and outlines a three-tier spectrum of spies.",
+   "technique": "Juxtaposes geopolitical spy tropes with everyday white-collar work, then uses a profanity-laced question to pivot into a mock career guide."
+  },
+  {
+   "start": "00:55",
+   "role": "mechanism",
+   "summary": "Introduces the first, completely legal tier of spying: competitive intelligence consultants who bill by the hour to deliver research decks.",
+   "technique": "Demystifies espionage by reducing it to mundane corporate deliverables like PDFs and PowerPoint presentations."
+  },
+  {
+   "start": "01:18",
+   "role": "demonstration",
+   "summary": "Walks through legal intelligence-gathering tactics: posing as a B2B buyer, tearing down rival cars, conducting fake LinkedIn recruitment interviews, and mingling at shareholder meetings.",
+   "technique": "Uses second-person roleplay ('if you become this kind of spy') to walk through concrete tactics from simplest to most elaborate."
+  },
+  {
+   "start": "02:51",
+   "role": "complication",
+   "summary": "Reveals that the hardest part of legal corporate spying is marketing the agency to clients without alerting potential target companies.",
+   "technique": "Subverts expectations by highlighting a mundane business bottleneck rather than an operational spy hazard."
+  },
+  {
+   "start": "03:07",
+   "role": "payoff",
+   "summary": "Argues that legal intelligence gathering benefits the market by aiding price discovery and exposing fraud, citing activist short-seller Hindenburg Research.",
+   "technique": "Anchors an abstract market mechanism to a recognizable real-world firm and its famous targets (Nikola, Adani)."
+  },
+  {
+   "start": "03:45",
+   "role": "setup",
+   "summary": "Teases the transition from legal consulting into illegal, high-damage espionage and delivers the channel's signature title drop.",
+   "technique": "Uses a cliffhanger pivot ('gets a lot worse') right before the mid-roll ad break to retain viewers."
+  },
+  {
+   "start": "04:01",
+   "role": "sponsor",
+   "summary": "Pitches data removal service Incogni by pivoting from corporate secrets being sold to the viewer's personal data being brokered online.",
+   "technique": "Thematic bridge that mirrors the video's topic of unauthorized intelligence gathering."
+  },
+  {
+   "start": "05:27",
+   "role": "mechanism",
+   "summary": "Introduces the second tier of espionage: getting hired inside a target company to steal trade secrets, typically orchestrated by foreign firms through layers of contractors.",
+   "technique": "Escalates legal and financial stakes by explaining why foreign entities without US operations are hardest to prosecute."
+  },
+  {
+   "start": "06:30",
+   "role": "demonstration",
+   "summary": "Details the case of Coca-Cola engineer Xiaorong You, who stole $120 million worth of BPA-free can coating formulas for a Chinese-backed venture.",
+   "technique": "zooms in on an unexpected, mundane object (aluminum can lining) to illustrate why obscure industrial chemistry commands millions in illicit grants."
+  },
+  {
+   "start": "07:53",
+   "role": "aside",
+   "summary": "Explains that companies hire former military personnel with top-secret clearances because private firms lack government-grade background check resources.",
+   "technique": "Offers a legitimate, actionable career takeaway for the viewer backed by salary premium statistics."
+  },
+  {
+   "start": "08:52",
+   "role": "mechanism",
+   "summary": "Introduces the third tier of espionage: instead of planting a mole, directly bribing existing employees or bugging facilities.",
+   "technique": "Frames the escalation as an evolutionary adaptation by spies once background checks made planting insiders too difficult."
+  },
+  {
+   "start": "09:16",
+   "role": "demonstration",
+   "summary": "Recounts Huawei's 200-million-dollar 5G bid in Denmark, where counter-intelligence discovered a bugged boardroom, a bribed director, and drone surveillance after Huawei suspiciously undercut Ericsson.",
+   "technique": "Narrates a real-world corporate bidding war like a spy thriller, starting with an economic anomaly (the last-minute undercut) and revealing the covert operation behind it."
+  },
+  {
+   "start": "10:25",
+   "role": "generalization",
+   "summary": "Points out that corporate counter-intelligence is a booming, legal career path, and notes that hundreds of similar cases go undetected.",
+   "technique": "Zooms back out from the specific anecdote to the broader industry trend and career framing."
+  },
+  {
+   "start": "10:52",
+   "role": "outro",
+   "summary": "Pivots from modern Chinese espionage to an unnamed major American private company that built its fortune selling secrets to the Nazis and Soviets, directing viewers to a sister channel.",
+   "technique": "Plants a massive historical curiosity gap as a cross-promotional call to action."
+  }
+ ],
+ "curiosity_gaps": [
+  "What Are the Three Varieties of Corporate Spies and How Do They Actually Operate? (Planted at 00:35, Paid off progressively at 00:55, 05:27, and 08:52)",
+  "How Can You Legally Spy on a Competitor and Get Paid Millions? (Planted at 00:48, Paid off between 00:55 and 02:50)",
+  "What Kind of Industrial Secret at a Soda Company Is Worth Risking Federal Espionage Charges? (Planted at 06:30, Paid off at 06:47 with BPA-free can coatings)",
+  "How Did Huawei Know Exactly How Much to Undercut Ericsson's $200M Bid at the Last Minute? (Planted at 09:50, Paid off at 10:02 with the bugged boardroom and bribed director)",
+  "Which Massive Private American Company Started by Selling Secrets to the Nazis and Soviets? (Planted at 10:55, Intentionally left unresolved to drive clicks to the sister channel)"
+ ],
+ "analogies": [
+  {
+   "concept": "Modern corporate intelligence gathering",
+   "analogy": "A new, more lucrative Cold War and being the 'James Bond of industrial patents and processes'",
+   "how_it_is_used": "Used in the hook to contrast glamorous spy fiction with mundane white-collar reality, then playfully undercut throughout the video."
+  }
+ ],
+ "misconceptions": [
+  "Corporate spying is always illegal hacking or cinematic break-ins: countered by showing that the largest tier of espionage is completely legal consulting where analysts simply ask salespeople and job applicants for information.",
+  "The hardest part of legal spying is covert tradecraft: countered by insiders reporting that the hardest part is marketing their agency to clients without tipping off targets.",
+  "High-stakes espionage only targets weapons or flashy consumer tech: countered by the Coca-Cola case, where $120M in R&D was stolen over the chemical lining inside aluminum cans."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Second-person instructional roleplay",
+   "how": "Addresses the viewer as an aspiring spy ('if you want to become the second type of corporate spy...') to turn an industry overview into an engaging, transgressive how-to guide."
+  },
+  {
+   "move": "Escalating taxonomic spine",
+   "how": "Structures the entire essay around three progressively darker tiers of legality (legal consulting, planting an insider, active bribery/bugging) so the stakes naturally rise."
+  },
+  {
+   "move": "Cynical parenthetical pivot",
+   "how": "Repeatedly follows up explanations of illegal tactics with deadpan career advice on how to profit legally from the same dynamic (e.g., getting a security clearance or working in counter-intelligence)."
+  },
+  {
+   "move": "Channel catchphrase drop",
+   "how": "Uses the channel name ('time to learn how money works') at the 4-minute mark as a structural hinge between the legal warm-up section and the illicit core of the video."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second-person ('you') addressing the viewer as a morally flexible career-seeker, with occasional third-person institutional framing and a brief first-person ('I') in the outro.",
+  "tone": "Cynical, deadpan, pragmatic, and slightly conspiratorial",
+  "sentence_style": "Medium-to-long declarative sentences delivered at a steady, brisk pace (202 wpm), punctuated by blunt, conversational transitions.",
+  "humor": "Light; dry, ironic corporate cynicism (e.g., describing not becoming a criminal as a 'small perk', or contrasting James Bond with patents and PowerPoint decks).",
+  "signature_habits": [
+   "Framing illicit or macroeconomic phenomena as personal career advice for a viewer with 'flexible morals'",
+   "Weaving the channel title ('how money works') into the transition before the first ad break and at the very end",
+   "Listing specific company names and industry verticals in rapid-fire sequences to build authority"
+  ]
+ },
+ "visual_dependence": "Low; the script is completely self-sufficient audio narration except for a 15-second montage of news broadcast clips in the opening hook, with zero deictic cues ('look at this chart') requiring visual inspection.",
+ "numbers_and_evidence": "Anchors claims with round, memorable macroeconomic figures from institutional sources (FBI's $600B annual cost, $120M R&D cost in DOJ testimony, $200M Huawei bid from Bloomberg) and specific survey numbers ($13,867 clearance salary premium, though misread/captioned as $1,867).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots from modern Chinese espionage to a teaser about a major US company trading secrets with the Nazis and Soviets, sending viewers to a sister history channel and an email newsletter."
+ },
+ "transferable_lessons": [
+  "Frame an illicit or hidden system as a step-by-step 'career guide' in the second person ('If you want to become...') to make abstract industry mechanics feel immediate and transgressive.",
+  "Organize complex phenomena along a spectrum of escalating risk or legality (e.g., three tiers from legal gray area to felony) to give an informational video built-in narrative momentum.",
+  "Illustrate massive financial stakes using an aggressively mundane object (like the chemical lining inside a soda can) rather than cliché examples.",
+  "After detailing an illegal scheme, immediately show the legal mirror-image career (like short-selling research or security-cleared hiring) to give viewers a realistic takeaway.",
+  "Use an external curiosity gap at the very end—teasing a specific, unnamed company's dark history—to drive high click-through to a secondary video or channel."
+ ],
+ "weaknesses": [
+  "The transition between the second tier (planting a mole) and third tier (approaching existing employees via fake job interviews at 08:30) creates momentary confusion because fake LinkedIn recruitment was already classified under the first, completely legal tier at 02:02.",
+  "The mid-roll sponsor read (04:01–05:27) is placed right after the channel's main title-drop hype line, stalling the momentum just as the video promises to get into the illegal spycraft."
+ ],
+ "key_lines": [
+  "what the [ __ ] do these people actually do",
+  "how do you get a job as the James Bond",
+  "the most effective tool for collecting sensitive information is by just asking"
+ ]
+}

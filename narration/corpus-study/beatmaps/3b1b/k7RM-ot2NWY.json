@@ -1,0 +1,160 @@
+{
+ "id": "k7RM-ot2NWY",
+ "channel": "3b1b",
+ "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+ "premise": "Vector coordinates are secretly instructions for scaling and adding a chosen set of basis vectors, which makes abstract concepts like linear combinations, span, and linear independence easy to visualize as geometric shapes.",
+ "central_question": "What does a pair of coordinates actually do to build a vector, and what happens if we swap out the underlying grid?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator takes a basic concept the viewer already thinks they know—2D coordinates—and asks them to stop seeing those numbers as static locations and instead treat them as active scaling factors.",
+  "seconds_to_central_question": 34,
+  "why_it_works": "Reframing an elementary concept makes the viewer realize their foundational knowledge is incomplete, creating an immediate itch to see what hidden insight they missed."
+ },
+ "beats": [
+  {
+   "start": "00:11",
+   "role": "hook",
+   "summary": "Recaps vector coordinates from the previous installment, then asks the viewer to reimagine coordinate numbers not as positions, but as scalars that stretch or squish vectors.",
+   "technique": "Defamiliarizes a known elementary concept to create fresh curiosity."
+  },
+  {
+   "start": "00:45",
+   "role": "mechanism",
+   "summary": "Introduces the unit vectors i-hat and j-hat, showing how the coordinates (3, -2) actually scale these two special vectors before adding them together.",
+   "technique": "Grounds an abstract redefinition in a concrete numerical example."
+  },
+  {
+   "start": "01:20",
+   "role": "setup",
+   "summary": "Names i-hat and j-hat the 'basis' of the coordinate system—the objects that scalars actually scale—while promising a stricter technical definition at the end.",
+   "technique": "Names the concept only after its function is clear, and plants a forward hook for the rigorous definition."
+  },
+  {
+   "start": "01:54",
+   "role": "complication",
+   "summary": "Reveals that i-hat and j-hat are arbitrary, proposing two completely different tilted vectors as a new basis and asking which 2D vectors they can reach.",
+   "technique": "Breaks an implicit assumption (that the standard grid is fixed) and pauses to let the viewer solve the resulting puzzle."
+  },
+  {
+   "start": "02:24",
+   "role": "reveal",
+   "summary": "Answers that any non-parallel pair can reach every 2D vector, proving that any numerical vector description secretly relies on a chosen basis.",
+   "technique": "Delivers the conceptual takeaway while deferring the complex math of coordinate transformations to a later video."
+  },
+  {
+   "start": "03:02",
+   "role": "intuition",
+   "summary": "Defines 'linear combination' and explains the 'linear' part visually: locking one scalar while varying the other traces a straight line.",
+   "technique": "Asks a naive etymological question and answers it with a visual heuristic rather than dry history."
+  },
+  {
+   "start": "03:36",
+   "role": "mechanism",
+   "summary": "Categorizes the three possible outcomes of varying both scalars—reaching the whole plane, being trapped on a line if the vectors align, or sitting at the origin—and names this reachable set the 'span'.",
+   "technique": "Explores boundary and edge cases first so the viewer feels the need for a single unifying term."
+  },
+  {
+   "start": "04:47",
+   "role": "aside",
+   "summary": "Explains why mathematicians switch from drawing vectors as arrows to drawing them as points when visualizing infinite collections like a plane or a line.",
+   "technique": "Solves a visual clutter problem right when the animation would become unreadable, turning a representational convention into a practical tool."
+  },
+  {
+   "start": "05:52",
+   "role": "generalization",
+   "summary": "Moves the concept of span into 3D space, using the image of turning two knobs to show how two vectors trace out a flat 2D sheet cutting through the origin.",
+   "technique": "Scales up the dimension by one step and introduces a tactile control metaphor ('turning knobs') to make multivariable input concrete."
+  },
+  {
+   "start": "07:00",
+   "role": "complication",
+   "summary": "Adds a third vector in 3D space and contrasts the two outcomes: either it lies on the existing sheet and adds nothing, or it points off the sheet and sweeps the plane through all of 3D space.",
+   "technique": "Uses spatial confinement ('trapped on that flat sheet') versus liberation ('unlocks access') to dramatize dimensionality."
+  },
+  {
+   "start": "08:05",
+   "role": "payoff",
+   "summary": "Introduces the formal terms 'linearly dependent' and 'linearly independent' to label whether a newly added vector is redundant or adds a new dimension to the span.",
+   "technique": "Introduces notoriously dry textbook vocabulary as the natural label for a visual phenomenon the viewer just watched happen."
+  },
+  {
+   "start": "09:12",
+   "role": "outro",
+   "summary": "Fulfils the earlier promise by giving the formal definition of a basis, asking the viewer to verify why it makes sense using the new vocabulary, and teases the next video on matrices.",
+   "technique": "Closes the loop on an early curiosity gap by turning the final definition into a self-test puzzle for the audience."
+  }
+ ],
+ "curiosity_gaps": [
+  "What is the strict technical definition of a basis? (Planted at 01:36, paid off as a closing puzzle at 09:12)",
+  "Which two-dimensional vectors can you reach using two arbitrary, non-standard basis vectors? (Planted at 02:18, answered immediately at 02:24 after a brief thinking prompt)",
+  "Why is a linear combination called 'linear'—what does it have to do with lines? (Planted at 03:07, answered with a visual intuition at 03:13)",
+  "What happens to the 2D sheet span in 3D space when we add a third vector? (Planted at 06:53, resolved at 07:21)"
+ ],
+ "analogies": [
+  {
+   "concept": "Varying scalars in a linear combination",
+   "analogy": "Turning two separate control knobs continuously",
+   "how_it_is_used": "Introduced after the formal definition of a 3D span to help the viewer feel how two independent inputs dynamically trace out a flat 2D surface in 3D space."
+  },
+  {
+   "concept": "Spanning 3D space with three linearly independent vectors",
+   "analogy": "Using the third vector to slide the 2D span sheet of the first two vectors, sweeping it through all of space",
+   "how_it_is_used": "Used right after introducing a third vector to compress a three-variable problem into a single rigid motion of an already-understood 2D sheet."
+  }
+ ],
+ "misconceptions": [
+  "Coordinates are just static addresses on a fixed, universal grid: confronted by showing that coordinates are actually scalars multiplying an implicit choice of basis vectors, which can be swapped out.",
+  "Vectors must always be visualized as arrows: refined by showing that while single vectors work best as arrows, collections of vectors clutter the screen and are better imagined as points at their tips."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Concept first, jargon second",
+   "how": "Always builds the complete visual geometry and edge cases of an idea (like a redundant third vector trapped on a plane) before announcing its textbook name ('linearly dependent')."
+  },
+  {
+   "move": "Visual decluttering pivot",
+   "how": "Explicitly pauses the math lesson to change the visual representation from arrows to points right when the screen becomes too crowded, teaching the viewer how mathematicians manage mental load."
+  },
+  {
+   "move": "Aesthetic check-in",
+   "how": "Pauses after building a complex 3D visualization to ask the viewer to admire the beauty of the mental image, reinforcing intrinsic enjoyment of the math."
+  },
+  {
+   "move": "Deferred technicality",
+   "how": "Brings up deeper implications (how to convert between bases, or the strict definition of a basis) and explicitly parks them for later so the current thread stays clean."
+  }
+ ],
+ "voice": {
+  "person": "Conversational first-person ('I want you to think', 'One way I like to think about it') paired with direct second-person address ('you') that treats the viewer as an active thinker.",
+  "tone": "Warm, patient, exploratory, and quietly enthusiastic.",
+  "sentence_style": "Medium-to-long flowing sentences with natural spoken qualifiers, punctuated by direct questions and explicit invitations to pause and ponder.",
+  "humor": "Light and understated, coming through casual conversational fillers ('what those scalars actually, you know, scale') and gentle understatement ('the unlucky case').",
+  "signature_habits": [
+   "Explicitly directing the viewer's mental camera ('I want you to think about...', 'conceptualize each one as...')",
+   "Sharing personal mental models with humble framing ('One way I like to think about this is...')",
+   "Calling out formal definitions with casual signposts ('Here's some more terminology', 'in this lingo')",
+   "Prompting the viewer to treat proofs and definitions as contemplative puzzles rather than facts to memorize"
+  ]
+ },
+ "visual_dependence": "High; the narration constantly relies on synchronized geometric animations ('like this', 'this single line', 'crowded') and describes continuous spatial motion (stretching arrows, sweeping sheets) that must be seen to be fully felt, though the verbal descriptions of the geometry are remarkably explicit.",
+ "numbers_and_evidence": "Uses almost no numbers after the opening concrete example of (3, -2); relies entirely on visual-geometric demonstration and spatial reasoning rather than numerical calculation or external citations.",
+ "ending": {
+  "type": "callback",
+  "description": "Returns to the deferred technical definition of 'basis' from the beginning of the video, states it using the newly learned terms 'span' and 'linearly independent', and leaves the viewer to piece together why it matches the opening intuition before teasing the next topic."
+ },
+ "transferable_lessons": [
+  "Earn every piece of jargon by animating the exact problem or edge case the word was invented to describe before you reveal the word itself.",
+  "When a visual explanation starts getting crowded, explicitly narrate a change in representation (like switching from arrows to points) so the audience learns how to simplify their own mental models.",
+  "Reframe a basic concept the audience thinks they have mastered within the first thirty seconds to create an immediate curiosity gap.",
+  "Use tactile control metaphors—like turning knobs or sweeping a flat sheet—to give viewers a physical feel for continuous mathematical variables.",
+  "Turn your conclusion into a self-test by stating a formal textbook definition at the very end and letting the viewer verify that they can now decode it effortlessly."
+ ],
+ "weaknesses": [
+  "The late section on linear dependence and independence (08:05–09:05) stacks two alternative phrasings of the same definition back-to-back at a brisk pace, which can feel slightly dense compared to the spacious pacing of the earlier 2D sections."
+ ],
+ "key_lines": [
+  "I want you to think about each coordinate as a scalar",
+  "Isn't that a beautiful mental image?",
+  "let me leave you with a puzzle before we go."
+ ]
+}

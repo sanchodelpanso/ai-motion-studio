@@ -1,0 +1,148 @@
+{
+ "id": "zjMuIxRvygQ",
+ "channel": "3b1b",
+ "title": "Quaternions and 3d rotation, explained interactively",
+ "premise": "This video acts as a conceptual launchpad for an external interactive tutorial, showing why quaternions are preferred over simpler 3D rotation methods and laying out the mysterious algebraic formula—multiplying a point on both sides using half the rotation angle—that the interactive experience will visually demystify.",
+ "central_question": "Why does rotating a 3D point with quaternions require using half the angle and multiplying from both the left and the right?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator announces a brand-new format called 'explorable videos' built on an external site with fellow creator Ben Eater, teasing it as a uniquely cool experience before asking the viewer to wait through a few minutes of essential setup context.",
+  "seconds_to_central_question": 57,
+  "why_it_works": "It combines novelty and collaborator social proof with strategic withholding: by promising an exciting interactive payoff right after a brief briefing, it turns the mathematical prerequisites into an entry ticket the viewer actively wants to collect."
+ },
+ "beats": [
+  {
+   "start": "00:02",
+   "role": "hook",
+   "summary": "The host teases a special interactive web experience created with computer engineering YouTuber Ben Eater, praising the project while holding back details so the viewer will try it firsthand.",
+   "technique": "Meta-announcement and strategic withholding that frames the video itself as a prelude to an interactive reward."
+  },
+  {
+   "start": "00:38",
+   "role": "question",
+   "summary": "Recalling the previous episode on four-dimensional numbers, the narrator asks why anyone would use such a bizarre system and answers that programmers rely on it for bug-free 3D orientation.",
+   "technique": "Validates the viewer's skepticism about abstract math using a pop-culture callback before pivoting to a concrete engineering problem."
+  },
+  {
+   "start": "01:15",
+   "role": "setup",
+   "summary": "The narrator grounds the math in everyday reality by sharing an anecdote from a former Apple engineer about quaternion code running inside hundreds of millions of smartphones.",
+   "technique": "Uses insider testimony and ubiquity in the viewer's own pocket to establish real-world stakes."
+  },
+  {
+   "start": "01:46",
+   "role": "misconception",
+   "summary": "He acknowledges that simpler tools like 3x3 matrices and three-axis Euler angles exist, explaining how programmers naturally gravitate toward rotating around three familiar axes.",
+   "technique": "Steelmans the intuitive alternative first so the viewer understands why a simpler solution seems like it should suffice."
+  },
+  {
+   "start": "02:16",
+   "role": "complication",
+   "summary": "He exposes the flaws of the simpler approaches—losing a degree of freedom when axes align in gimbal lock, plus awkwardness and numerical drift when interpolating between orientations—which quaternions cleanly avoid.",
+   "technique": "Demonstrates the failure modes of the intuitive method while offloading deep technical tangents to description links to keep pacing tight."
+  },
+  {
+   "start": "02:58",
+   "role": "analogy",
+   "summary": "To build intuition for how algebra can rotate geometry, he reviews how multiplying a 2D coordinate by a unit complex number built from cosine and sine rotates that point in the plane.",
+   "technique": "Steps down a dimension to a familiar 2D analog so the mechanics of algebraic rotation feel approachable before tackling 3D."
+  },
+  {
+   "start": "03:37",
+   "role": "mechanism",
+   "summary": "He highlights how the single rule that i squared equals negative one makes 2D rotation work, then scales the recipe up to 3D by defining a normalized rotation axis with three imaginary components.",
+   "technique": "Structural mapping from a known formula to a new one, highlighting exact parallels before introducing the twist."
+  },
+  {
+   "start": "04:15",
+   "role": "complication",
+   "summary": "While building the 3D rotation quaternion with cosine and sine just like in 2D, he drops in the surprising requirement that you must use half of the desired angle, flagging it as a mystery to be solved later.",
+   "technique": "Deliberately plants a counterintuitive rule mid-recipe and explicitly labels it as arbitrary-feeling to create a curiosity gap."
+  },
+  {
+   "start": "04:52",
+   "role": "reveal",
+   "summary": "He unveils the full 3D rotation formula—multiplying the 3D point by the quaternion on the left and its inverse on the right—and frames the goal of visualizing why this double product works.",
+   "technique": "Coins a memorable culinary metaphor ('quaternion sandwich') for a dense algebraic expression and turns its opacity into the central quest."
+  },
+  {
+   "start": "05:26",
+   "role": "outro",
+   "summary": "Rather than resolving the two algebraic mysteries inside the video, he directs viewers to the external interactive site to uncover why half-angles and two-sided multiplication are needed.",
+   "technique": "Cliffhanger call-to-action that uses unresolved mathematical tension to drive clicks to an external platform."
+  }
+ ],
+ "curiosity_gaps": [
+  "What is an 'explorable video' and how does the collaboration with Ben Eater work? (planted at 00:02, paid off externally via the call-to-action at 05:26)",
+  "Why would anyone bother with an alien-seeming 4D number system? (planted at 00:55, paid off at 01:02–02:50 via 3D orientation and avoiding gimbal lock)",
+  "Why do you have to take half of the rotation angle when constructing the quaternion? (planted at 04:31, left unresolved as the hook for the external interactive tutorial at 05:26)",
+  "Why must you multiply the point from both the left by q and the right by q-inverse instead of a single product? (planted at 04:52, left unresolved as the hook for the external interactive tutorial at 05:26)"
+ ],
+ "analogies": [
+  {
+   "concept": "3D rotation via quaternion multiplication",
+   "analogy": "2D rotation via complex number multiplication",
+   "how_it_is_used": "Introduced before the 3D formula as a lower-dimensional warm-up to make trigonometric number construction feel familiar, then intentionally broken when 3D requires half-angles and two-sided multiplication."
+  },
+  {
+   "concept": "Conjugation product (q * p * q^-1)",
+   "analogy": "A 'quaternion sandwich'",
+   "how_it_is_used": "Introduced alongside the formal left-and-right multiplication rule as a quick visual shorthand for flanking the target point with a quaternion and its inverse."
+  }
+ ],
+ "misconceptions": [
+  "Quaternions are just a convoluted mathematical curiosity with no practical advantage (confronted by showing they run on hundreds of millions of phones and solve gimbal lock and interpolation bugs).",
+  "Simpler 3x3 matrices and three-axis Euler angles are completely adequate for 3D rotations (confronted by showing how two axes can align to cause gimbal lock and how interpolating between them creates ambiguities).",
+  "Rotating in 3D with quaternions works just like 2D complex numbers using a single multiplication and the full angle (confronted by contrasting the 2D warm-up against the half-angle and two-sided 'sandwich' required in 3D)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Dimensional step-down warm-up",
+   "how": "Before presenting the intimidating 4D/3D mechanics, the narrator drops down to 2D complex numbers so the viewer can see how trigonometric components and imaginary units produce rotation in a simpler setting."
+  },
+  {
+   "move": "Empathizing with the 'black magic' feeling",
+   "how": "He twice labels the algebraic expansion of rotation products as feeling like 'black magic,' validating the learner's lack of geometric intuition so they feel motivated to see the visual breakdown."
+  },
+  {
+   "move": "Strategic offloading",
+   "how": "When gimbal lock arises, he briefly states its core mechanism (two axes lining up) and immediately points to description links rather than derailing a short teaser video with a long digression."
+  },
+  {
+   "move": "Self-interruption for a twist",
+   "how": "He states the 3D quaternion recipe as if it uses the plain angle just like 2D, then interrupts himself ('Well, actually...') to introduce the half-angle rule, maximizing surprise."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') when sharing personal excitement or anecdotes, shifting to conversational second-person ('you') during mathematical walkthroughs and inclusive 'we'/'our' when framing the learning goal.",
+  "tone": "Warm, enthusiastic, conversational, and intellectually playful.",
+  "sentence_style": "Medium-to-long flowing conversational sentences with natural qualifiers ('The thing is...', 'Well, actually...'), mixing high-level conceptual framing with step-by-step procedural walkthroughs.",
+  "humor": "light, mostly playful pop-culture visual comparisons (calling 19th-century mathematicians 'Wolverine and the old man from Home Alone') and gentle teasing ('if you can contain your excitement').",
+  "signature_habits": [
+   "Naming the learner's emotional reaction to math right as it happens ('alien-seeming', 'feel totally arbitrary', 'bit of black magic').",
+   "Using casual, tactile adjectives for elegant math ('slick method', 'snazzy way', 'quaternion sandwich').",
+   "Walking through equations as second-person hypothetical scenarios ('Let's say you have some point...')."
+  ]
+ },
+ "visual_dependence": "medium; the motivating stories and algebraic recipes are clear from audio alone, but the video clearly relies on on-screen animations to depict 3D axes aligning during gimbal lock, the 2D complex plane rotation of (4,1), and the 3D unit vector and sandwich formula.",
+ "numbers_and_evidence": "Uses a concrete personal anecdote from former Apple engineer Andy Matuszczak ('hundreds of millions of devices') for real-world credibility, and uses a specific toy coordinate (4, 1) and angle (30 degrees) to make the 2D complex rotation tangible before generalizing to symbolic variables in 3D.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Summarizes the two big unanswered mathematical questions—why half the angle is used and why you multiply on the right by the inverse—and urges the viewer to click through to eater.net/quaternions to experience the interactive explanation."
+ },
+ "transferable_lessons": [
+  "Justify an intimidating tool by first showing where the simpler, more intuitive alternative breaks down.",
+  "Warm up to a high-dimensional or complex mechanism by walking through its lower-dimensional equivalent with concrete numbers first.",
+  "Introduce a parallel formula as if it follows the exact same pattern as the warm-up, then interrupt yourself to reveal the weird exception so the viewer feels the friction.",
+  "Explicitly validate when a formula feels like 'arbitrary rules' or 'black magic' to turn the viewer's confusion into a shared mystery to solve.",
+  "Offload secondary technical rabbit holes (like gimbal lock mechanics) to external links after a one-sentence summary so your core narrative stays fast."
+ ],
+ "weaknesses": [
+  "Because the video is a trailer for an external interactive site, it does not actually deliver the geometric intuition it promises, leaving viewers who only watch the video without the payoff for the central questions.",
+  "The opening spends over 35 seconds praising a collaborator and teasing a website before introducing the mathematical topic."
+ ],
+ "key_lines": [
+  "Why on earth anyone would bother with such an alien-seeming number system.",
+  "Well, actually you take half of the angle."
+ ]
+}

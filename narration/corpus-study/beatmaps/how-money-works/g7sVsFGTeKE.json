@@ -1,0 +1,169 @@
+{
+ "id": "g7sVsFGTeKE",
+ "channel": "how-money-works",
+ "title": "Why UPS Drivers Make $170,000 Per Year And You DON'T",
+ "premise": "UPS drivers command high total compensation not because unskilled labor is suddenly overpaid, but because they work grueling overtime, generate direct measurable revenue, possess specialized operational training that makes them costly to replace, and leverage collective bargaining instead of trading pay for white-collar prestige.",
+ "central_question": "How are UPS delivery drivers making $170,000 a year when white-collar professionals earn far less?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator cites viral headlines about delivery drivers earning $170,000 a year, immediately reframing this seemingly positive news as a symptom of a broader economic trend that has quietly eroded the viewer's own earning power.",
+  "seconds_to_central_question": 18,
+  "why_it_works": "It triggers status anxiety and relative deprivation by pitting the viewer's income directly against a blue-collar job they likely assumed paid less than theirs."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the viral $170,000 UPS driver salary headline and warns that it masks an economic shift hurting the viewer. Rapid news clips establish the decoupling of productivity and middle-class wages.",
+   "technique": "Flips a 'good news' viral headline into a personal financial threat to the viewer, punctuated by authoritative news montage audio."
+  },
+  {
+   "start": "00:36",
+   "role": "setup",
+   "summary": "Recaps the Teamsters union strike threat against UPS and the resulting contract compromises over air conditioning, automation notices, and five-year wage increases.",
+   "technique": "Grounds the abstract headline in concrete labor negotiations and physical working conditions using worker interview clips."
+  },
+  {
+   "start": "01:36",
+   "role": "perspective",
+   "summary": "Compares the $71,000 median household income to the $233,000 Americans say they need to feel comfortable—noting that $233,000 matches where median wages would be if they had tracked productivity since the 1970s.",
+   "technique": "Re-anchors the viewer's sense of scale so $170,000 looks like what below-average pay should have been, rather than an absurd windfall."
+  },
+  {
+   "start": "02:18",
+   "role": "misconception",
+   "summary": "Breaks down the $170,000 figure into base hourly pay ($92k rising to $102k), pension contributions ($23k), healthcare, and mandatory overtime at $60+ per hour.",
+   "technique": "Deconstructs a sensational media number through itemized arithmetic to show the gap between cash salary and total compensation replacement value."
+  },
+  {
+   "start": "03:45",
+   "role": "complication",
+   "summary": "Explains why both the union and UPS promote the inflated $170,000 headline: the union uses it to recruit members, while UPS uses it as a carrot to retain low-paid part-time workers hoping for full-time roles.",
+   "technique": "Follows the incentives of opposing parties to show how both benefit from the same public relations exaggeration."
+  },
+  {
+   "start": "05:06",
+   "role": "mechanism",
+   "summary": "Contrasts blue-collar paid overtime with white-collar unpaid overtime, explaining that office work isn't directly tied to marginal revenue and companies use fake 'executive' titles to exploit FLSA overtime exemptions.",
+   "technique": "Pivots from analyzing the subject (UPS drivers) to diagnosing the viewer's own workplace exploitation."
+  },
+  {
+   "start": "06:21",
+   "role": "sponsor",
+   "summary": "Presents a sponsored message for Ethos life insurance, citing the cost of raising a child and the annual penalty of delaying coverage.",
+   "technique": "Bridges from the channel's catchphrase ('learn how money works') into a data-backed insurance pitch."
+  },
+  {
+   "start": "07:45",
+   "role": "mechanism",
+   "summary": "Introduces the second reason: compensation depends on negotiating power, revenue generated per employee ($191k at UPS vs. $260k at Walmart), and replaceability.",
+   "technique": "Establishes a three-variable economic formula for wages and compares corporate unit economics to show where pay ceilings come from."
+  },
+  {
+   "start": "09:05",
+   "role": "generalization",
+   "summary": "Cites surveys showing most workers never negotiate job offers even though 85% of those who ask for raises succeed, causing job-hoppers and new hires to out-earn loyal employees.",
+   "technique": "Uses statistical indictment to hold the viewer accountable for leaving money on the table."
+  },
+  {
+   "start": "09:58",
+   "role": "reveal",
+   "summary": "Reveals that UPS drivers must master 340 specific operational methods—like buckling with the left hand while starting the ignition with the right—making trained drivers twice as productive and harder to replace than college graduates.",
+   "technique": "Subverts the 'unskilled labor' assumption with a hyper-specific operational detail that proves hidden institutional value."
+  },
+  {
+   "start": "11:05",
+   "role": "complication",
+   "summary": "Explains the third reason: last-mile delivery cannot be offshored and still resists automation, meaning high current pay also acts as risk compensation against future driverless technology.",
+   "technique": "Balances the job's current immunity to offshoring against its long-term technological obsolescence risk."
+  },
+  {
+   "start": "12:04",
+   "role": "payoff",
+   "summary": "Adds a bonus fourth reason: delivery driving lacks glamour, whereas 72% of young workers willingly accept senior-sounding titles instead of pay raises.",
+   "technique": "Delivers a final psychological sting by showing that the viewer trades away cash for workplace vanity."
+  },
+  {
+   "start": "12:36",
+   "role": "outro",
+   "summary": "Teases a sister-channel video about a private company that pays managers four times market rate without fancy titles, followed by a newsletter pitch.",
+   "technique": "Plants a new curiosity gap (an unnamed company defying the trend) to funnel viewers directly to another video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is the $170,000 UPS salary headline actually bad news for the viewer? (Planted at 00:08, paid off at 01:36 and 05:06)",
+  "How is the $170,000 figure exaggerated 'not in the way that you would expect'? (Planted at 02:23, paid off at 03:27 with the total-replacement-cost breakdown)",
+  "Why is UPS management happily publicizing how much money the union forced them to pay? (Planted at 04:12, paid off at 04:28 with the part-time worker retention carrot)",
+  "How can an 'unskilled' delivery driver be harder to replace than a college graduate? (Planted at 09:58, paid off at 10:06 with the 340 operational methods)",
+  "Which massive private American company pays managers 4x market rates with zero prestige perks? (Planted at 12:36, left open as a bridge to the sister channel)"
+ ],
+ "analogies": [
+  {
+   "concept": "Extreme heat inside a delivery truck cargo bay",
+   "analogy": "Opening up a big oven and walking into it",
+   "how_it_is_used": "Delivered via an interviewed worker clip during the setup to make the union's demand for air conditioning visceral."
+  },
+  {
+   "concept": "Non-revenue-generating white-collar administrative busywork",
+   "analogy": "Filing TPS reports (cultural reference to Office Space)",
+   "how_it_is_used": "Used briefly to contrast unmeasurable office tasks against the direct marginal revenue of delivering one more physical package."
+  }
+ ],
+ "misconceptions": [
+  "Misconception: $170,000 is an absurdly high outlier wage for delivery driving. Confrontation: Shows that if median wages had kept pace with productivity since the 1970s, the average household would earn $233,000, making $170,000 below average.",
+  "Misconception: Full-time UPS drivers take home $170,000 in cash for a standard 40-hour workweek. Confrontation: Itemizes the contract to show base pay tops out at $102,000 after five years, while the rest is pension, healthcare, and 15 hours of weekly overtime.",
+  "Misconception: Delivery driving is unskilled labor that anyone can walk in and do at full speed. Confrontation: Explains UPS's 340 operational methods that double delivery speed and halve accidents, making in-house trained drivers harder to replace than generic business majors."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Adversarial Second-Person Framing",
+   "how": "Pairs every explanation of why UPS drivers succeed with a parallel critique of why 'you' fail ('three reasons why UPS drivers are making this much money and three reasons why you are not')."
+  },
+  {
+   "move": "Incentive Alignment Analysis",
+   "how": "Looks past the surface conflict between union and management to show why both sides actively amplify the same exaggerated $170k media narrative for recruitment and part-time retention."
+  },
+  {
+   "move": "Status Deflation",
+   "how": "Strips away white-collar superiority by exposing 'Sales Executive' titles and salaried exemptions as legal tricks to extract unpaid overtime and avoid paying cash."
+  },
+  {
+   "move": "The Bonus Kicker",
+   "how": "Promises three reasons at the start, fulfills them, and then drops a 'bonus fourth reason' at 12:04 to keep energy high right before the outro."
+  }
+ ],
+ "voice": {
+  "person": "Heavy, confrontational second-person ('you', 'your career') contrasted against third-person industry actors; occasional first-person only in sponsor/outro.",
+  "tone": "Cynical, unsentimental, pragmatic, lightly provocative",
+  "sentence_style": "Crisp, medium-length declarative assertions built around causal connectors ('because', 'which means') and sharp contrasts; very few rhetorical questions.",
+  "humor": "Light and dry; relies on cynical irony (e.g., trading a paycheck for a 'Sales Executive' ego boost, or inserting a brief cartoon clip mocking corporate negotiation).",
+  "signature_habits": [
+   "Directly insulting the viewer's career habits ('negotiating is also something you probably suck at') before backing it up with survey data",
+   "Translating emotional workplace culture (loyalty, titles, passion) into cold transactional mechanics",
+   "Working the channel name ('how money works') into the script as an explicit transition phrase"
+  ]
+ },
+ "visual_dependence": "low; the script is fully self-contained audio commentary interspersed with brief news clips, worker soundbites, and a short animated gag that reinforce points already stated by the narrator.",
+ "numbers_and_evidence": "Dense and methodical: pairs viral headline figures ($170k, 340k workers) with step-by-step paycheck arithmetic ($44.26/hr x 40 x 52 = $92k), corporate filings ($191k revenue per employee at UPS vs. $260k at Walmart), government data (U.S. Census Bureau, FLSA rules), and labor surveys (Bankrate, Robert Half, Pew Research).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "pivots directly from the fourth reason (workers trading pay for prestige) to a cliffhanger about a massive private company that does the exact opposite, directing viewers to a sister channel ('How History Works') and an email newsletter."
+ },
+ "transferable_lessons": [
+  "Reframe a viral news story about someone else's success or failure into a direct diagnostic of the viewer's own financial or personal blind spots.",
+  "Re-anchor shocking numbers against historical baselines (like productivity-adjusted wages) before dissecting them so the audience questions their initial assumptions.",
+  "Deconstruct headline totals on screen with simple arithmetic (hourly rate × hours + benefits + overtime) to separate media hype from contractual reality.",
+  "Ask who benefits from a popular misconception—when two opposing sides (like a union and corporate PR) both promote the same exaggerated number, explain each side's hidden incentive.",
+  "Prove that an 'unskilled' role is actually skilled by citing one hyper-specific operational micro-habit (like buckling a seatbelt with the left hand while turning the ignition with the right).",
+  "Promise N reasons in your thesis statement, then deliver an unexpected N+1 'bonus reason' in the final minute to prevent late-video drop-off and set up your cross-promotion."
+ ],
+ "weaknesses": [
+  "The promised structure ('three reasons why UPS drivers are making this much money and three reasons why you are not') blurs in the middle, where the three variables of compensation (negotiation, revenue per worker, replaceability) overlap with the main numbered reasons.",
+  "A minor audio/editing artifact leaves a fragmented phrase ('it's but most white-collar workers...') around 05:53."
+ ],
+ "key_lines": [
+  "Negotiating is also something you probably suck at.",
+  "The employee gets a small ego boost",
+  "So you probably shouldn't don the brown socks"
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "id": "PPJ6NJkmDAo",
+ "channel": "veritasium",
+ "title": "How easy is it to steal $10,000 from a locked phone?",
+ "premise": "An unpatched protocol mismatch between Apple's Express Transit feature and Visa's online verification rules allows attackers to intercept wireless signals, flip three unencrypted bits, and drain thousands of dollars from a locked iPhone without corporate fixes because both companies treat rare fraud as an acceptable business cost.",
+ "central_question": "How is it possible to charge $10,000 to someone's locked iPhone without a passcode or Face ID, and why hasn't this loophole been fixed?",
+ "hook": {
+  "type": "demonstration",
+  "description": "The host meets tech reviewer Marques Brownlee (MKBHD) and performs a live magic-trick-style stunt, placing Marques's locked iPhone on a relay device and successfully charging it $5, then escalating to $10,000 while Marques watches in disbelief.",
+  "seconds_to_central_question": 240,
+  "why_it_works": "Using a famous, tech-savvy guest as a live test subject proves the exploit is real, while escalating the stakes from $5 to $10,000 triggers visceral financial anxiety before the technical explanation even begins."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "The host places Marques Brownlee's locked iPhone on a small black device and successfully charges it $5 using a standard payment terminal.",
+   "technique": "Frames a complex cybersecurity exploit as a live parlor magic trick on a skeptical expert guest to establish immediate visual proof."
+  },
+  {
+   "start": "01:49",
+   "role": "setup",
+   "summary": "Instead of explaining the $5 charge, the host escalates the test to $10,000 and successfully runs the payment without unlocking the phone.",
+   "technique": "Withholds the explanation after the initial success to raise the emotional and financial stakes to the title's promised $10,000."
+  },
+  {
+   "start": "04:05",
+   "role": "setup",
+   "summary": "The narrator introduces the University of Surrey researchers who discovered the vulnerability in 2021 and outlines the hardware relay chain used to intercept the wireless signals.",
+   "technique": "Establishes authority through academic researchers and introduces the overarching architectural framework ('three lies' across a man-in-the-middle relay) before diving into binary details."
+  },
+  {
+   "start": "06:04",
+   "role": "mechanism",
+   "summary": "Explains the first lie: spoofing a subway turnstile's broadcast signal to trigger Apple's Express Transit Mode and flipping an offline indicator bit from 0 to 1 so the phone authorizes payment while locked.",
+   "technique": "Grounds an abstract protocol vulnerability in an everyday user convenience feature (subway tap-to-pay) before showing the exact binary bit being flipped."
+  },
+  {
+   "start": "08:23",
+   "role": "complication",
+   "summary": "Introduces the second layer of defense—high-value customer verification—and shows how the phone relies on a single binary flag from the terminal rather than the actual dollar amount to decide if Face ID is needed.",
+   "technique": "Anticipates the viewer's logical objection ('Wouldn't a subway gate reject $10,000?') and turns it into the next step of the heist."
+  },
+  {
+   "start": "10:15",
+   "role": "mechanism",
+   "summary": "Explains the third lie: modifying the phone's outgoing response bit from 0 to 1 so the payment terminal believes the customer verified the $10,000 charge on their device.",
+   "technique": "Completes the 'rule of three' structural promise ('two lies to the phone, one to the reader') and cuts back to Marques's reaction for payoff."
+  },
+  {
+   "start": "11:48",
+   "role": "question",
+   "summary": "Addresses why those transaction flags aren't encrypted (legacy terminal compatibility) and reveals that the hack only works on a specific pairing of phone and card brand.",
+   "technique": "Answers an immediate technical question while planting a new curiosity gap right before the mid-roll break."
+  },
+  {
+   "start": "12:38",
+   "role": "sponsor",
+   "summary": "The host tells a personal story about falling for an impersonation email scam when joining the channel, transitioning into an ad read for data removal service Incogni.",
+   "technique": "Bridges from high-tech exploits to low-tech social engineering via a self-deprecating personal anecdote."
+  },
+  {
+   "start": "14:17",
+   "role": "complication",
+   "summary": "Reveals that the exploit specifically requires an iPhone paired with a Visa card, contrasting Apple's design with Samsung's $0 transit cap and MasterCard's stricter verification.",
+   "technique": "Uses comparative contrast (Apple vs. Samsung, Visa vs. MasterCard) to show the bug is a design choice at the intersection of two companies rather than an unavoidable flaw."
+  },
+  {
+   "start": "15:31",
+   "role": "mechanism",
+   "summary": "Breaks down the difference between symmetric cryptography (card-to-bank) and RSA asymmetric cryptography (card-to-reader) using a simplified toy math example.",
+   "technique": "Reduces massive cryptographic prime numbers to single- and double-digit modular arithmetic (2, 3, 7, 55) so the viewer can verify the math mentally."
+  },
+  {
+   "start": "19:10",
+   "role": "reveal",
+   "summary": "Reveals the ultimate irony: the tricked iPhone actually generates and sends the cryptographic signature that would expose the tampered data, but the online Visa terminal ignores it.",
+   "technique": "Delivers the technical climax as an ironic twist—the security evidence is right there in the packet, but the terminal is programmed not to look at it."
+  },
+  {
+   "start": "20:18",
+   "role": "demonstration",
+   "summary": "Shows field tests of the hack on the host himself and on the channel's unsuspecting CFO at a pub, followed by a practical guide on how viewers can disable the setting.",
+   "technique": "Shifts from heavy math back to human reactions and real-world stakes (pickpocketing and stolen phones), then empowers the viewer with an actionable fix."
+  },
+  {
+   "start": "21:58",
+   "role": "payoff",
+   "summary": "Presents Apple's statement blaming Visa alongside an on-camera interview with a Visa representative who argues the fraud is rare in the wild and covered by zero-liability refunds.",
+   "technique": "Juxtaposes corporate PR deflection with polite but persistent journalistic pushback ('Why not make it impossible instead of improbable?')."
+  },
+  {
+   "start": "24:26",
+   "role": "generalization",
+   "summary": "Compares Visa's statistical tolerance for fraud to aviation safety, arguing that post-hoc refunds ignore the human stress of waking up to an empty bank account, before ending with a humorous snippet returning Marques's money.",
+   "technique": "Uses an ethical analogy to challenge the corporate cost-benefit mindset, ending on a thought-provoking question followed by a light comic callback."
+  }
+ ],
+ "curiosity_gaps": [
+  "Will the locked iPhone actually approve a $10,000 charge after approving the $5 test? (Planted at 01:49, paid off at 03:04)",
+  "How did the device bypass the lock screen and Face ID without touching the phone? (Planted at 03:58, paid off across 04:40–11:40)",
+  "Why is a subway transit mode willing to authorize a $10,000 charge instead of only a few dollars? (Planted at 08:30, paid off at 09:23)",
+  "Why isn't the transaction communication between the phone and reader encrypted? (Planted at 10:15, paid off at 11:48)",
+  "Which specific combination of phone brand and credit card network is vulnerable to this attack? (Planted at 12:15 before the sponsor break, paid off at 14:17)",
+  "Why haven't Apple or Visa fixed a critical vulnerability that researchers published five years ago? (Planted at 04:25, paid off at 21:58)"
+ ],
+ "analogies": [
+  {
+   "concept": "Wireless NFC relay and bit-flipping exploit",
+   "analogy": "A close-up parlor magic trick ('the nerdiest David Blaine')",
+   "how_it_is_used": "Introduced during the cold open demonstration to capture the feeling of impossibility before the hardware mechanism is revealed."
+  },
+  {
+   "concept": "Protocol manipulation across the phone and terminal",
+   "analogy": "Telling three specific lies—two to the phone, one to the reader—to lower their guards",
+   "how_it_is_used": "Introduced before the technical breakdown and extended as the structural backbone for the first half of the explanation."
+  },
+  {
+   "concept": "RSA asymmetric encryption and digital signatures",
+   "analogy": "Toy modular arithmetic using tiny numbers (raising 2 to the power of 7, dividing by 55 to get remainder 18)",
+   "how_it_is_used": "Introduced after the conceptual explanation of public/private keys to make irreversible one-way functions concrete and verifiable."
+  },
+  {
+   "concept": "Visa's acceptance of rare fraud vs. proactive engineering fixes",
+   "analogy": "Fear of flying vs. driving, and how airlines investigate every crash rather than writing off a few crashes as a cost of doing business",
+   "how_it_is_used": "Introduced in the conclusion to concede Visa's statistical point while dismantling their ethical conclusion."
+  }
+ ],
+ "misconceptions": [
+  "A locked iPhone cannot make Apple Pay transactions without Face ID, Touch ID, or a passcode—confronted via the live $10,000 theft and explained via Express Transit Mode.",
+  "An iPhone checks the actual dollar amount of a transaction to decide whether it requires biometric verification—confronted by showing the phone only reads a single binary high/low value flag sent by the reader.",
+  "All wireless data between a phone and a payment terminal is encrypted end-to-end—confronted by explaining that backward compatibility across thousands of global terminals forces initial flags to be sent in plaintext.",
+  "If a phone generates a valid cryptographic digital signature, the payment terminal will verify it—confronted by revealing that online Visa terminals ignore the asymmetric signature even when the phone sends it."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Stakes Escalation Before Explanation",
+   "how": "After proving the concept with a $5 tap, the host refuses to explain how it works until testing whether the system allows a massive $10,000 transaction."
+  },
+  {
+   "move": "Rule-of-Three Scaffolding",
+   "how": "Organizes a messy protocol exploit into 'three layers of defense' defeated by 'three lies' (two to the phone, one to the reader), giving the viewer a clear mental progress bar."
+  },
+  {
+   "move": "Anticipatory Objection Handling",
+   "how": "Explicitly voices the viewer's skepticism at each transition ('Now, you might be asking, why is this data so easy to tamper with?') to make the explanation feel like a responsive dialogue."
+  },
+  {
+   "move": "Comparative Isolation",
+   "how": "Contrasts the iPhone with Samsung and Visa with MasterCard to prove the vulnerability isn't inherent to contactless payments, isolating blame to specific engineering shortcuts."
+  },
+  {
+   "move": "Empathetic Reframing of Statistics",
+   "how": "Counters the Visa executive's reassuring macro statistic (2 cents of fraud per $100) by zooming into the micro human experience of waking up to a drained bank account before rent is due."
+  }
+ ],
+ "voice": {
+  "person": "First-person plural ('we') as an investigative team and first-person singular ('I') during live stunts and final reflections, addressing the viewer directly as 'you'.",
+  "tone": "Playfully mischievous during demonstrations, rigorously analytical during explanations, and earnestly consumer-advocating in the conclusion.",
+  "sentence_style": "Conversational, medium-length sentences punctuated by short rhetorical questions ('So, how does it work?') and punchy declarative reveals.",
+  "humor": "Light; relies on nervous situational banter, understatement ('enter a slightly larger amount'), and ambush pranks on colleagues.",
+  "signature_habits": [
+   "Pivoting between major sections with short, direct 'So, how/why...' questions that mirror the viewer's current thought",
+   "Summarizing complex technical states in plain, anthropomorphic terms ('Now, the reader's happy', 'its guard would go way back up')",
+   "Intercutting studio voiceover with reactions from real people experiencing the phenomenon firsthand"
+  ]
+ },
+ "visual_dependence": "high; relies heavily on live camera feeds of phones chiming and receipts printing during the opening stunt, binary bit-flip animations ('this bit right here', 'flipping this 0 to a 1'), hardware connection diagrams, and step-by-step arithmetic animations.",
+ "numbers_and_evidence": "Backed by live empirical demonstrations ($5 and $10,000 receipts), original academic research from University of Surrey professors Ioana Boureanu and Tom Chothia, simplified toy numbers (2, 3, 7, 55) to prove cryptographic principles, official written statements from Apple, and an on-camera interview with a Visa executive citing internal fraud rates (10 cents per $100 overall, 2 cents in-person).",
+ "ending": {
+  "type": "callback",
+  "description": "After concluding the main essay with a big-picture philosophical question about corporate responsibility and consumer stress, the video cuts back to the opening studio shoot as the host casually promises to return Marques's $10,000."
+ },
+ "transferable_lessons": [
+  "Demonstrate the impossible outcome on a credible, skeptical guest before explaining a single technical concept, and escalate the stakes of the demo once before cutting to the explanation.",
+  "Map multi-step technical exploits onto a numbered narrative framework (such as 'three defenses, three lies') so the audience always knows where they are in the mechanism.",
+  "Replace unintuitively massive numbers in math or cryptography explanations with tiny toy numbers that preserve the exact logic while allowing the viewer to follow the arithmetic in their head.",
+  "When explaining a system failure, compare the broken system directly against a competitor's working system (e.g., Apple vs. Samsung, Visa vs. MasterCard) to prove the flaw was an avoidable design choice.",
+  "Bridge into a sponsor read by holding a major mystery open ('which specific phone and card combo allows this?') and only answering it immediately after the ad finishes.",
+  "Counter corporate statistical defenses by granting their macro math on the surface, then shifting the frame to the acute emotional cost on a single human victim."
+ ],
+ "weaknesses": [
+  "The three-minute RSA modular arithmetic breakdown (16:35–19:10) slows the pacing significantly, especially since the ultimate takeaway is simply that the reader ignores the signature anyway.",
+  "Wait times during the opening dialogue with MKBHD feel slightly repetitive as they re-verify that the phone is locked before tapping."
+ ],
+ "key_lines": [
+  "And to do that, we have to tell three lies.",
+  "Without unlocking my phone is the real magic part."
+ ]
+}

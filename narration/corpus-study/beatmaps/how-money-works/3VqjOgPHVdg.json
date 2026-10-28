@@ -1,0 +1,169 @@
+{
+ "id": "3VqjOgPHVdg",
+ "channel": "how-money-works",
+ "title": "How The Adani Fraud Actually Works (Allegedly)",
+ "premise": "Hindenburg Research's short-seller report alleges that the Adani Group used concentrated family ownership, offshore shell companies, and stock-backed loans to create a self-reinforcing loop of artificially inflated stock prices.",
+ "central_question": "How did the Adani Group allegedly manipulate its own stock price to make its founder one of the richest men in the world, and are the accusations against them actually credible?",
+ "hook": {
+  "type": "stakes",
+  "description": "After brief news clips of Adani's meteoric rise, the narrator jokes that Sam Bankman-Fried's historic $8 billion crypto fraud was immediately dwarfed by the $92 billion wiped off the Adani Group's market cap following a short-seller report.",
+  "seconds_to_central_question": 260,
+  "why_it_works": "Comparing an unfamiliar international corporate scandal to a freshly infamous household name (FTX/SBF) and showing it is over ten times larger instantly establishes massive scale and urgency."
+ },
+ "beats": [
+  {
+   "start": "00:01",
+   "role": "hook",
+   "summary": "Contrasts the recent FTX collapse with the much larger $92 billion market cap loss suffered by the Adani Group after Hindenburg Research accused them of fraud.",
+   "technique": "Anchors an unfamiliar foreign subject to a famous recent scandal and uses a tenfold financial comparison to establish massive stakes."
+  },
+  {
+   "start": "00:38",
+   "role": "mechanism",
+   "summary": "Breaks down the four-step business model of activist short-selling firms: find a hidden flaw, short the stock, publish a publicized report to trigger panic, and exit at a lower price.",
+   "technique": "Explains the accuser's financial incentives first so the viewer views the upcoming allegations through a critical, strategic lens."
+  },
+  {
+   "start": "02:09",
+   "role": "history",
+   "summary": "Contrasts Bill Ackman's failed short campaign against Herbalife with Hindenburg's successful takedown of Nikola Motors to show how much a short seller's reputation matters.",
+   "technique": "Uses contrasting case studies (one failure, one success) to establish the credibility of the accuser and the risks of the trade."
+  },
+  {
+   "start": "03:38",
+   "role": "setup",
+   "summary": "Frames the current standoff in Adani stock as a high-stakes bet where either side could lose everything depending on whether the report is true or regulators intervene.",
+   "technique": "Withholds the actual mechanics of the fraud until the financial stakes for both bulls and bears are clear, ending with the channel's signature title drop."
+  },
+  {
+   "start": "04:30",
+   "role": "sponsor",
+   "summary": "The narrator shares a personal story about burnout in investment banking to transition into an ad read for BetterHelp online therapy.",
+   "technique": "Uses autobiographical vulnerability related to the channel's finance theme to make the sponsor transition feel native."
+  },
+  {
+   "start": "05:52",
+   "role": "setup",
+   "summary": "Outlines the two burdens of proof Hindenburg faces and introduces a six-point framework distilled from the lengthy technical report.",
+   "technique": "Positions the narrator as a helpful proxy who did the heavy reading alongside fellow creators, organizing a dense report into a numbered list."
+  },
+  {
+   "start": "06:23",
+   "role": "misconception",
+   "summary": "Dismisses Hindenburg's first argument—that Adani companies are 85% overvalued based on fundamentals—as weak and already priced in by Indian markets.",
+   "technique": "Concedes a point to the defense right away ('Adani 1, Hindenburg 0') to establish narrator objectivity and build trust for the points that follow."
+  },
+  {
+   "start": "07:12",
+   "role": "complication",
+   "summary": "Examines Point 2: extreme corporate leverage combined with the Adani family owning 75% of the shares and pledging a quarter of them as collateral for personal loans.",
+   "technique": "Escalates from normal business risk (corporate debt) to systemic vulnerability (insider stock-backed loans) and introduces a math breakdown of potential margin calls."
+  },
+  {
+   "start": "10:02",
+   "role": "mechanism",
+   "summary": "Explains Point 3: Indian rules require 25% public ownership to prevent illiquid price manipulation, which Hindenburg alleges Adani bypassed using offshore shell companies.",
+   "technique": "Pauses the complex corporate investigation to insert a concrete, comedic YouTube stunt by Max Fosh that illustrates how illiquid share float distorts market cap."
+  },
+  {
+   "start": "11:36",
+   "role": "complication",
+   "summary": "Details Point 4: unqualified Adani family members hold key executive roles, giving them inside information they could allegedly trade on via the offshore entities from Point 3.",
+   "technique": "Links previously separate accusations together, showing how governance failures enable the financial mechanics introduced earlier."
+  },
+  {
+   "start": "13:32",
+   "role": "history",
+   "summary": "Covers Point 5: key Adani executives have documented histories of diamond trading, customs, and tax fraud, while noting Hindenburg's bias in highlighting only flaws.",
+   "technique": "Acknowledges the rhetorical tactic ('character assassination') before validating the underlying evidence to maintain an analytical tone."
+  },
+  {
+   "start": "14:27",
+   "role": "reveal",
+   "summary": "Synthesizes Point 6: how concentrated ownership, offshore insider trading, and stock-backed loans formed a circular pump-and-borrow feedback loop that inflated the conglomerate by $200 billion.",
+   "technique": "Connects all five preceding building blocks into a single closed-loop mechanism that finally answers the title's central question."
+  },
+  {
+   "start": "15:05",
+   "role": "payoff",
+   "summary": "Analyzes the three ways Hindenburg can actually exit its short position given the tiny public float, while warning that Indian national pride might keep regulators from acting.",
+   "technique": "Circles back to Step 4 of the opening short-selling framework, showing how the fraud's mechanics ironically trap the short seller too."
+  },
+  {
+   "start": "15:52",
+   "role": "outro",
+   "summary": "Advises retail investors to stay on the sidelines when giant financial interests collide and bridges to another video on the dangers of idolizing 'genius' founders.",
+   "technique": "Extracts a broader investing caution from the specific case study and uses it as a thematic hook for another video on the channel."
+  }
+ ],
+ "curiosity_gaps": [
+  "How did the Adani fraud actually work to create $200B+ in excess value? (Planted at 00:30 and 04:20; paid off in stages from 07:12 to 15:05)",
+  "Is Hindenburg Research actually credible, or are they pulling a failed stunt like Bill Ackman? (Planted at 01:47; paid off at 03:15 with the Nikola Motors track record and scored point-by-point through 14:25)",
+  "Why is a 75% insider ownership stake so dangerous for a public stock's price? (Planted at 07:55; paid off at 08:33 via the margin call cascade and at 10:15 via the public float manipulation rule)",
+  "How will Hindenburg actually cash out of its short if the Adani family controls almost all the shares? (Planted implicitly in Step 4 at 01:35; paid off at 15:05)"
+ ],
+ "analogies": [
+  {
+   "concept": "Manipulating market capitalization through ultra-low public share float",
+   "analogy": "YouTuber Max Fosh creating a company with 10 billion shares and selling a single share on the street for £50 to claim a £500 billion valuation",
+   "how_it_is_used": "Introduced right after stating India's 25% minimum public shareholding rule to make an abstract regulatory requirement immediately intuitive and concrete."
+  }
+ ],
+ "misconceptions": [
+  "High P/E ratios and overvaluation metrics prove fraud: The narrator refutes Hindenburg's first point, explaining that fundamental overvaluation can stem from tiny profits, growth expectations, or different national exchange standards, and was already public knowledge.",
+  "A company named after its founder ('Adani Group') can be run like a private family business: The narrator repeatedly reminds the viewer that these are publicly traded companies with a legal fiduciary duty to outside shareholders, making nepotism and concentrated control a governance violation.",
+  "Short sellers only profit if their fraud accusations are proven true: The narrator explains early on that mere market panic from a well-marketed report can drop a stock long enough for the instigator to cash out, even if the allegations are overblown."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Running Scoreboard",
+   "how": "Treats the six-part investigation like a match ('Adani 1, Hindenburg 0' up to 'Adani 1, Hindenburg 3'), conceding weak points to the defense early so the eventual indictment feels earned and impartial."
+  },
+  {
+   "move": "Incentive-First Framing",
+   "how": "Spends the first four minutes explaining how short sellers make money before touching the Adani report itself, training the viewer to evaluate both the accused and the accuser critically."
+  },
+  {
+   "move": "Modular Synthesis (The 'Point 6' Snap-Together)",
+   "how": "Presents five distinct allegations (valuation, debt/pledges, offshore shells, nepotism, past criminal records) that seem like separate red flags, then reveals in Point 6 that combining Points 2, 3, and 4 creates a single self-funding stock pump."
+  },
+  {
+   "move": "Pop-Culture Clip Punctuation",
+   "how": "Drops brief 2-to-5 second clips from games, movies, and YouTube videos (Mortal Kombat's 'Round 1, Fight', Wolf of Wall Street, Max Fosh) at structural transitions to reset viewer attention during dense financial explanations."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') as a knowledgeable former investment banker and researcher, addressing the viewer directly as 'you'.",
+  "tone": "Dry, cynical, analytical, and deadpan.",
+  "sentence_style": "Medium-to-long explanatory sentences delivering dense financial logic, regularly punctured by short, dry one-liners or scoreboard updates.",
+  "humor": "Light to moderate; relies on deadpan corporate cynicism, sarcastic asides about billionaire ethics, and brief reaction clips.",
+  "signature_habits": [
+   "Working the channel name ('how money works') into the transition sentence right before the main explanation or at the end of the sponsor read",
+   "Inserting a rapid fire comparison of tech billionaires where the last item is a deadpan joke ('Zuckerberg only owns 13.6% of a soul. Oh, and also Meta')",
+   "Explicitly reminding the viewer of both sides' financial conflicts of interest rather than taking moral sides",
+   "Ending the video with a short, out-of-context movie reaction clip after the final sign-off"
+  ]
+ },
+ "visual_dependence": "low to medium; the explanatory script is fully self-contained through verbal explanations and arithmetic, relying on visuals mainly for pacing via brief news clips, movie reaction cuts, and likely simple charts or text overlays for the numbered points.",
+ "numbers_and_evidence": "Uses concrete percentages and ratios to walk through financial mechanics step-by-step (e.g., calculating that 25% pledged of 75% insider ownership equals 18.75% of total stock, nearly doubling the 25% public float). Contrasts unfamiliar Indian figures against familiar US tech founders (Bezos 10%, Musk 13.5%). Cites the Hindenburg report as the primary text while explicitly flagging its bias.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "After warning retail investors not to gamble on a battle between conflicted financial giants and cautioning against trusting 'genius' founders, the narrator pitches another video on the channel about the problem with smart people, thanks the sponsor, and cuts to a panicked clip from Margin Call."
+ },
+ "transferable_lessons": [
+  "Explain the narrator's or source's financial incentives before presenting their allegations so the audience understands the game being played on both sides.",
+  "Concede the weakest argument against your subject early on (and keep a literal or figurative score) to establish credibility before delivering the devastating evidence.",
+  "When explaining an abstract market rule (like minimum public float), illustrate why the rule exists using an absurd, concrete edge case (like selling one share out of 10 billion for £50).",
+  "Structure complex frauds as modular building blocks: introduce corporate debt, shell companies, and nepotism as separate problems first, then show in a final synthesis beat how they lock together into a single feedback loop.",
+  "Translate raw percentages into supply-and-demand impact for the viewer (e.g., showing that liquidating 18% of total shares nearly doubles the 25% public float rather than just stating the 18% figure)."
+ ],
+ "weaknesses": [
+  "Takes over four minutes of preamble on short-selling mechanics and a 90-second sponsor read before actually addressing the Adani Group's alleged fraud at [05:52].",
+  "A minor slip in company naming during the margin call calculation (switching between Adani Power and Adani Energy at [08:38]-[09:20]) slightly muddies the otherwise sharp math breakdown."
+ ],
+ "key_lines": [
+  "So far, it's Adoni 1, Hindenburg Zero.",
+  "Zuckerberg only owns 13.6% of a soul.",
+  "this is really the smoking gun that investors look for"
+ ]
+}

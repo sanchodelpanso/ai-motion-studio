@@ -1,0 +1,188 @@
+{
+ "id": "d6iQrh2TK98",
+ "channel": "veritasium",
+ "title": "Why is this number everywhere?",
+ "premise": "The number 37 is humanity's go-to 'random' number because of overlapping psychological, mathematical, and cultural reasons, all converging on roughly the same value.",
+ "central_question": "Why does everyone pick 37 when asked for a random number?",
+ "hook": {
+  "type": "demonstration",
+  "description": "A rapid montage of real strangers on the street being asked to name a random number between 1 and 100, with an uncanny number of them blurting out '37', including visible shock from the interviewer and interviewees themselves.",
+  "seconds_to_central_question": 91,
+  "why_it_works": "It lets the viewer personally notice an impossible-seeming pattern in real time, before any claim or statistic is stated, so the explanation that follows feels earned rather than asserted."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Street interviews show stranger after stranger naming 37 as their 'random' number, with visible disbelief from the crew.",
+   "technique": "shows the mystery before naming it, using repetition itself as the proof of a pattern"
+  },
+  {
+   "start": "01:31",
+   "role": "question",
+   "summary": "Names the phenomenon via existing psychology research (blue-seven effect) and the rumor that 37 is its two-digit equivalent.",
+   "technique": "borrows outside authority (named psychological effect) to legitimize an anecdotal observation"
+  },
+  {
+   "start": "02:34",
+   "role": "aside",
+   "summary": "Introduces a subculture of people obsessed with spotting 37 everywhere and a magic trick built around forcing the number.",
+   "technique": "widens the mystery from 'odd survey result' to 'a cultural phenomenon with its own community'"
+  },
+  {
+   "start": "03:44",
+   "role": "complication",
+   "summary": "Reveals the widely repeated '37 is the most common random number' claim has never actually been formally tested; only a small, inconclusive Reddit poll exists.",
+   "technique": "debunks the popular source to clear ground for the creator's own, bigger investigation"
+  },
+  {
+   "start": "04:17",
+   "role": "demonstration",
+   "summary": "Runs its own survey with 200,000 responses, showing the distribution converge live as more answers arrive.",
+   "technique": "replaces citation with self-generated, large-scale evidence to out-credential the rumor it just debunked"
+  },
+  {
+   "start": "04:56",
+   "role": "reveal",
+   "summary": "Survey results isolate 7, 73, 77 and 37 as standout choices once obvious biases (midpoint, meme numbers) are filtered out; a second survey question narrows it further to 37 and 73.",
+   "technique": "filters noise step by step live, so the answer looks discovered rather than assumed"
+  },
+  {
+   "start": "06:01",
+   "role": "question",
+   "summary": "Poses the harder question of why 37 specifically feels random, splitting the explanation into a psychological angle and a mathematical angle.",
+   "technique": "explicitly forks the explanation into two parallel threads to be resolved in sequence"
+  },
+  {
+   "start": "06:35",
+   "role": "intuition",
+   "summary": "Explains the psychological bias toward odd digits and specifically 3 and 7 as feeling less 'extreme' or 'contrived' than other digits.",
+   "technique": "uses interview soundbites as informal evidence for an intuition-based claim"
+  },
+  {
+   "start": "07:08",
+   "role": "mechanism",
+   "summary": "Explains why primes in general feel random: they're rare in everyday composite-dimension life and have no predictive formula.",
+   "technique": "builds the mathematical case from first principles rather than citing authority"
+  },
+  {
+   "start": "07:45",
+   "role": "mechanism",
+   "summary": "Develops the idea of the 'second smallest prime factor' of all integers and works toward its median value through a running probability calculation.",
+   "technique": "delays the number reveal by building a derivation the viewer can follow in real time"
+  },
+  {
+   "start": "09:00",
+   "role": "reveal",
+   "summary": "The median second-smallest prime factor across all integers turns out to be 37, delivered as a payoff to the derivation just built.",
+   "technique": "pays off a curiosity gap it opened only two minutes earlier, giving a second independent 'proof' that 37 is special"
+  },
+  {
+   "start": "10:05",
+   "role": "aside",
+   "summary": "Lists other prime-type trivia about 37 and tells a personal childhood story about a counting book that couldn't explain why 37 was 'just prime'.",
+   "technique": "mixes dry trivia with a personal anecdote to keep an emotional throughline under the math"
+  },
+  {
+   "start": "11:48",
+   "role": "mechanism",
+   "summary": "Pivots to real-life irreversible-choice problems (renting an apartment, taking a job, picking a gas station) as the setup for optimal stopping theory.",
+   "technique": "introduces an abstract math problem through relatable, low-stakes-sounding decisions before naming any formula"
+  },
+  {
+   "start": "12:56",
+   "role": "mechanism",
+   "summary": "Derives the secretary problem step by step, building a probability expression and taking its derivative to find the optimal stopping point.",
+   "technique": "walks through the actual algebra on screen so the final number arrives as a derived result, not a stated fact"
+  },
+  {
+   "start": "15:12",
+   "role": "reveal",
+   "summary": "The optimal fraction of options to explore before deciding works out to 1/e, approximately 37%, linking back to the video's central number from a completely different mathematical direction.",
+   "technique": "converges two unrelated proofs (statistics of primes, calculus of decision theory) on the same number to make the coincidence feel undeniable"
+  },
+  {
+   "start": "16:32",
+   "role": "generalization",
+   "summary": "A fast montage of '37' appearing across film, sports, and everyday objects transitions into a profile of a man who has spent decades collecting instances of the number.",
+   "technique": "uses volume of real-world coincidence as rhetorical proof, then humanizes it through a recurring character"
+  },
+  {
+   "start": "21:08",
+   "role": "payoff",
+   "summary": "Ties the three explanations (psychology, prime math, decision math) together as the reason 37 occupies outsized space in human intuition, then notes the video itself may now skew future polls toward 37.",
+   "technique": "closes the loop with a self-aware twist that turns the outro into one last small hook"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does everyone pick 37? — opened at 00:00, explicitly posed at 01:31, resolved gradually across 06:01-21:08",
+  "Is the '37 is the most common random number' claim even real? — opened 03:44, resolved by the creator's own 200k-response survey at 04:17-05:29",
+  "What makes 37 mathematically special beyond being a random-feeling prime? — opened 07:45, paid off at 09:00 with the second-prime-factor median reveal",
+  "When should you stop exploring options and commit? — opened 11:48, resolved at 15:12 with the 1/e ≈ 37% rule"
+ ],
+ "analogies": [
+  {
+   "concept": "optimal stopping / secretary problem",
+   "analogy": "renting an apartment, accepting a job offer, or picking a gas station on a road trip",
+   "how_it_is_used": "introduced before the formal math to frame an abstract probability problem in everyday irreversible-choice terms, later extended to dating and marriage after the formula is derived"
+  }
+ ],
+ "misconceptions": [
+  "That a number chosen 'randomly' by a person is actually statistically random — confronted by survey data showing massive clustering around specific digits",
+  "That all odd numbers or all primes feel equally random — confronted by digit-level breakdown showing a specific bias toward 3 and 7 over 1, 5, and 9"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "debunk-then-outdo",
+   "how": "publicly shows the popular viral claim has no real study behind it, then runs a much larger survey to replace rumor with the creator's own authoritative data"
+  },
+  {
+   "move": "double proof from unrelated domains",
+   "how": "derives 37 once from prime-factor statistics and again from optimal-stopping calculus, letting two independent paths land on the same number for extra persuasive weight"
+  },
+  {
+   "move": "coincidence montage as evidence",
+   "how": "stacks dozens of unrelated real-world '37' sightings in quick cuts to build a sense of overwhelming pattern before any statistical argument is needed"
+  },
+  {
+   "move": "self-aware closing twist",
+   "how": "notes that publishing this video will itself contaminate future random-number polls, turning the wrap-up into a small additional hook rather than a flat summary"
+  }
+ ],
+ "voice": {
+  "person": "we/I for the host and producer, you used sparingly for direct address to the viewer",
+  "tone": "curious, enthusiastic, lightly self-amused by its own obsession with the topic",
+  "sentence_style": "short declaratives and rhetorical questions in the narrative sections, longer stepwise technical sentences during derivations",
+  "humor": "light, mostly from interview reactions and a dry personal anecdote about a childhood book",
+  "signature_habits": [
+   "poses a short rhetorical question then answers it in the next beat",
+   "narrates a live-building graphic or calculation as if discovering the result alongside the viewer",
+   "returns to real people/interview clips to re-ground abstract statistical or mathematical claims"
+  ]
+ },
+ "visual_dependence": "high; survey histograms building live, on-screen equations during both derivations, and a montage of physical '37' objects all carry meaning the narration only gestures at ('here are the results as they came in')",
+ "numbers_and_evidence": "starts from informal anecdote, explicitly flags an existing claim as unverified, then supplies its own large crowd-sourced dataset (200,000 responses) as primary evidence; mathematical claims are derived from scratch on screen (prime density argument, calculus optimization) rather than cited from outside sources",
+ "ending": {
+  "type": "callback",
+  "description": "Returns to the lifelong 37-collector and his unfinished decades-old website project, folds in a closing reflection that the three explanations (psychology, prime structure, decision theory) together explain the number's grip on intuition, then notes the video may now skew future polls before handing off to the sponsor.",
+  "seconds_to_central_question": null
+ },
+ "transferable_lessons": [
+  "Open with a live, repeated demonstration of the pattern itself before naming or explaining it, so the audience feels the uncanniness firsthand.",
+  "When a popular factoid lacks real evidence, say so on screen, then replace it with your own larger experiment rather than just citing better sources.",
+  "Give the same surprising number or claim two independent proofs from unrelated domains so the coincidence feels inevitable rather than cherry-picked.",
+  "Introduce abstract formulas through ordinary, stakes-laden decisions the viewer already recognizes before showing any equation.",
+  "Anchor a statistics-heavy topic with a recurring human character whose personal obsession carries emotional weight between data segments.",
+  "Close with a self-aware twist about the video's own effect on the phenomenon it studied, rather than a flat recap."
+ ],
+ "weaknesses": [
+  "The back-to-back derivations (prime factor median, then secretary problem calculus) slow the pace considerably compared to the hook-driven opening and may lose viewers less comfortable with math.",
+  "The two mathematical arguments for 37 (prime density and optimal stopping) are presented almost as separate videos stitched together under one number, with limited connective tissue between them.",
+  "The transition from the personal collector profile into the sponsor read feels abrupt despite the 'supercharge your intuition' bridge."
+ ],
+ "key_lines": [
+  "Let me show you something unbelievable.",
+  "So why does everyone pick them?",
+  "So S over N equals 1 over e, or about 37%."
+ ]
+}

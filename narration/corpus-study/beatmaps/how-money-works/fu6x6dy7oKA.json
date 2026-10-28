@@ -1,0 +1,167 @@
+{
+ "id": "fu6x6dy7oKA",
+ "channel": "how-money-works",
+ "title": "How America Got Hooked On Useless Corporate Consulting",
+ "premise": "Elite management consulting firms profit billions despite employing inexperienced graduates and delivering questionable results because hiring them rewards politicians with lucrative post-office careers and provides corporate executives with career advancement and a shield against blame.",
+ "central_question": "Why do corporations and governments keep spending billions on management consultants if their advice is so often overpriced, inexperienced, and destructive?",
+ "hook": {
+  "type": "stakes",
+  "description": "Cold open archival clips warn that private consultants operate on profit motives rather than public interest, exacerbating national inequality, before the narrator pivots to an old adage mocking consultants and distinguishes useful technical specialists from predatory management consulting firms.",
+  "seconds_to_central_question": 120,
+  "why_it_works": "It pairs urgent societal stakes with a cynical, relatable punchline about incompetence, immediately validating the viewer's skepticism of corporate jargon while promising to expose an insider scam."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Archival clips warn of the societal harm and inequality caused by private consulting firms, followed by the narrator quipping that those who cannot teach consult.",
+   "technique": "Opens in media res with third-party voices establishing high societal stakes before cutting to a dry, punchy aphorism."
+  },
+  {
+   "start": "00:34",
+   "role": "setup",
+   "summary": "The narrator explains when consulting actually makes sense, using the concrete example of a company hiring outside specialists to install an online payment system and train staff.",
+   "technique": "Steelmans the concept first by showing a legitimate, functional version of the industry so the critique of the dysfunctional version feels fair and specific."
+  },
+  {
+   "start": "01:17",
+   "role": "complication",
+   "summary": "The focus narrows from technical specialists to the Big Three management consulting firms, which charge billions to tell executives how to do their jobs despite every leadership challenge being unique.",
+   "technique": "Draws a sharp contrast between repeatable technical tasks and non-repeatable executive strategy to expose a logical flaw in the business model."
+  },
+  {
+   "start": "02:02",
+   "role": "question",
+   "summary": "The narrator outlines what management consultants actually deliver—a slide deck of recommendations rather than a finished product—and teases both the three reasons this fails and the semi-legal tricks keeping them in business.",
+   "technique": "Plants a forward-looking curiosity gap ('semi-legal tricks') while explicitly announcing a three-part structural framework."
+  },
+  {
+   "start": "02:39",
+   "role": "mechanism",
+   "summary": "Explains the first problem: Big Three firms rarely hire experienced executives, instead recruiting fresh university graduates into grueling 'up-or-out' analyst roles because they are cheap, compliant, and chasing exit opportunities.",
+   "technique": "Inverts the viewer's assumption of expertise by tracing the perverse labor incentives of both the partners and the junior recruits."
+  },
+  {
+   "start": "04:55",
+   "role": "question",
+   "summary": "Declares that total lack of experience is actually the least troubling of the three problems, then delivers the channel's signature title drop.",
+   "technique": "Escalates tension right before an interruption by claiming the worst revelations are still ahead."
+  },
+  {
+   "start": "05:08",
+   "role": "sponsor",
+   "summary": "The narrator pitches a digital security and data-broker opt-out service using a personal anecdote about searching for a parent's career achievement.",
+   "technique": "Bridges into the ad read using a personal story about hidden actors profiting from private data."
+  },
+  {
+   "start": "06:22",
+   "role": "mechanism",
+   "summary": "Covers the second problem: because firms face no legal liability for bad advice, partners oversell their abilities and figure out the job later, illustrated by Britain spending $1.3 billion on Brexit consultants.",
+   "technique": "Pairs an structural incentive (zero liability) with a massive, concrete government failure as proof."
+  },
+  {
+   "start": "07:25",
+   "role": "complication",
+   "summary": "Details the third problem: runaway direct and indirect costs, such as 55 layers of contractors on healthcare.gov and firms hollowing out client capabilities by firing the exact maintenance staff needed to prevent future crises.",
+   "technique": "Shows how the proposed solution creates a self-perpetuating feedback loop of dependency."
+  },
+  {
+   "start": "08:40",
+   "role": "question",
+   "summary": "Pauses to ask the central question directly: with terrible results and astronomical costs, why do leaders keep hiring them? Announces three reasons.",
+   "technique": "Mirrors the earlier three-part list structure to pivot from 'why the product is broken' to 'why the customer still buys it.'"
+  },
+  {
+   "start": "08:55",
+   "role": "reveal",
+   "summary": "Reveals the first reason: the revolving door where politicians award contracts to secure million-dollar consulting jobs after leaving office, and corporate executives hire firms that also run CEO headhunting searches.",
+   "technique": "Follows the money at the individual decision-maker level rather than the organizational level, preempting the objection that CEOs already make too much to want a consulting job."
+  },
+  {
+   "start": "10:49",
+   "role": "reveal",
+   "summary": "Briefly delivers the second reason: many executives and politicians are simply unqualified and use consultants to secretly tell them how to do their jobs.",
+   "technique": "Uses pacing variation—making the second point deliberately blunt and brief for comedic punch after a complex first point."
+  },
+  {
+   "start": "11:04",
+   "role": "payoff",
+   "summary": "Explains the third and ultimate reason: liability shielding, where executives hire prestigious firms to rubber-stamp pre-made decisions so the boss takes the credit if it works and blames the consultants if it fails.",
+   "technique": "Uncovers the hidden psychological transaction behind the official business transaction."
+  },
+  {
+   "start": "12:34",
+   "role": "outro",
+   "summary": "Escalates the stakes one final time by claiming corporate consultants are tame compared to retired military generals consulting for foreign regimes, directing viewers to another video.",
+   "technique": "Uses a 'bigger fish' escalation to turn the call-to-action into an irresistible new curiosity gap."
+  }
+ ],
+ "curiosity_gaps": [
+  "What are the 'semi-legal tricks' that guarantee consulting firms aren't going anywhere? (Planted at 01:55, paid off at 08:55 with the revolving door and executive headhunting quid pro quo.)",
+  "If total lack of real-world experience is the least troubling problem, what are the worse ones? (Planted at 04:55 right before the sponsor break, paid off at 06:22 and 07:25 with zero legal liability and self-perpetuating cost spirals.)",
+  "Why do CEOs who already earn $5 million+ care about pleasing consultants who earn $500k? (Planted at 09:50, paid off immediately at 10:08 by revealing that consulting firms control executive headhunting recommendations.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Technical vs. Management Consulting",
+   "analogy": "Hiring an outside crew that only installs online payment systems day in and day out versus paying twenty-somethings to hand executives a slide deck on how to lead.",
+   "how_it_is_used": "Introduced early as a concrete baseline contrast (rather than a figurative metaphor) to show what healthy consulting looks like before exposing how management consulting violates every part of that logic."
+  }
+ ],
+ "misconceptions": [
+  "Misconception: Management consultants are seasoned industry veterans brought in for their decades of executive wisdom. Confrontation: Shows that true c-suite veterans retire rather than consult, so firms staff projects with fresh 22-year-old university graduates under an 'up-or-out' policy.",
+  "Misconception: Young grads join McKinsey and Bain for massive Wall Street-style paychecks. Confrontation: Compares their $90k–$110k salary and 80-hour weeks to more lucrative banking jobs, showing they actually take the job as a resume-building stepping stone into corporate management.",
+  "Misconception: Executives hire consultants to discover objective truth and change their strategy. Confrontation: Reveals that executives usually decide first and hire consultants afterward to manufacture data that silences board critics and provides scapegoats."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Symmetric three-by-three architecture",
+   "how": "Structures the entire investigation into two mirrored halves: 'Three reasons consulting goes wrong' followed by 'Three reasons leaders hire them anyway,' giving the viewer a clear mental roadmap."
+  },
+  {
+   "move": "Preempting the counterargument",
+   "how": "After explaining that politicians hire consultants to land $1M jobs later, the narrator immediately points out that public company CEOs already make $5M+, forcing a deeper explanation of how consultants influence CEO headhunting."
+  },
+  {
+   "move": "Pre-break escalation",
+   "how": "Closes the first act by stating that the massive flaw just spent three minutes explaining is actually the *least* troubling of the three problems, locking in retention across the title drop and ad read."
+  },
+  {
+   "move": "Absurdist repetition",
+   "how": "Mocks bureaucratic bloat on healthcare.gov by stacking uses of the word 'consult' into a tongue-twister about consultants hiring consultants to consult their consultants."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person institutional analysis, stepping into first-person ('I') only for structural signposting and the final redirect, and addressing the viewer as 'you' or inclusive 'us/our' when framing taxpayer waste.",
+  "tone": "Cynical, dry, matter-of-fact, and calmly prosecutorial.",
+  "sentence_style": "Medium-to-long explanatory clauses built around cause-and-effect chains ('since...', 'this means that...'), punctuated by blunt, deadpan summary sentences.",
+  "humor": "Light and dry; relies on corporate irony, understated cynicism ('an old favorite: streamline business operations'), and occasional blunt profanity ('work out what the hell they are doing', 'ass-covering tool').",
+  "signature_habits": [
+   "Working the channel title ('how money works') into the script at both the mid-point thesis transition and the final sign-off.",
+   "Explicitly numbering arguments ('the first is...', 'the second problem...', 'reason number three is...') to maintain rigid essayistic clarity.",
+   "Translating lofty corporate euphemisms into plain-English self-interest immediately after introducing them."
+  ]
+ },
+ "visual_dependence": "Low; the audio track is completely self-contained and never points to on-screen charts or animations, relying on visuals only for atmospheric B-roll, text reinforcement, and brief talking-head documentary clips in the first three minutes.",
+ "numbers_and_evidence": "Weaves round, high-impact financial figures ($90k–$110k junior salaries, 80-hour weeks, £1B/$1.3B Brexit fees, 55 healthcare.gov contractors, 10% of operating budgets, $527k–$1M partner pay vs. $5M CEO pay) and named institutional anchors (McKinsey, Bain, BCG, Rosie Collington's book 'The Big Con') directly into the narrative flow rather than pausing for technical data breakdowns.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots from the cynicism of corporate consulting to an even more alarming hook—retired US military generals working as consultants for foreign governments—and directs the viewer to watch that video next."
+ },
+ "transferable_lessons": [
+  "Steelman the legitimate version of an industry with a concrete, everyday hypothetical before attacking its corrupt variant so your critique feels precise rather than knee-jerk.",
+  "Mirror your structural lists across the midpoint (e.g., three reasons a system fails, followed by three reasons insiders keep using it) to turn a complaint into a complete systems analysis.",
+  "Just before a sponsor break or act transition, tell the audience that the major flaw you just unpacked is actually the least troubling item on your list.",
+  "When arguing that powerful people are bought off, explicitly calculate whether the bribe is big enough for every group involved—and if one group is already too rich, reveal the non-salary currency they are trading for.",
+  "End by introducing a higher-stakes variant of your topic (e.g., moving from corporate waste to national security threats) to make clicking your next video feel like finishing the story."
+ ],
+ "weaknesses": [
+  "The archival interview clips in the first three minutes drop in abruptly without speaker introductions or verbal context, relying entirely on visual lower-thirds that audio-only listeners will miss.",
+  "The second reason leaders hire consultants (that executives are simply unqualified) is underdeveloped at just two sentences, feeling thin compared to the detailed incentive breakdowns of reasons one and three."
+ ],
+ "key_lines": [
+  "people who can't do teach and people that can't teach consult",
+  "nobody ever got fired for hiring McKinsey",
+  "give business to consultants and the Consultants will give jobs to them"
+ ]
+}

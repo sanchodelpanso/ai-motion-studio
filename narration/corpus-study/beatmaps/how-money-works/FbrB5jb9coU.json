@@ -1,0 +1,150 @@
+{
+ "id": "FbrB5jb9coU",
+ "channel": "how-money-works",
+ "title": "Personal Finance YouTubers Have Bigger Problems Than Just FTX",
+ "premise": "The collapse of FTX is not merely an isolated crypto scandal, but a symptom of a systemic flaw in personal finance YouTube where unqualified creators give blanket investment advice and accept sponsorships from speculative financial platforms.",
+ "central_question": "Why did personal finance YouTubers push FTX so hard, and how can I tell when an influencer I trust is giving me self-serving advice?",
+ "hook": {
+  "type": "stakes",
+  "description": "A rapid-fire montage of news clips detailing the catastrophic collapse of FTX and Sam Bankman-Fried's legal troubles transitions into the narrator reframing the billion-dollar disaster as just the surface of a deeper crisis involving personal finance YouTubers.",
+  "seconds_to_central_question": 135,
+  "why_it_works": "It leverages a massive, trending news story to establish immediate urgency, then pivots to implicate specific, well-known internet personalities that the target audience likely watches and trusts."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A montage of news broadcasts highlights the sudden bankruptcy of FTX, the closure of Alameda Research, and the unprecedented failure of corporate controls.",
+   "technique": "Cold open with urgent archival news footage to establish scale and authority before the narrator even speaks."
+  },
+  {
+   "start": "00:35",
+   "role": "setup",
+   "summary": "The narrator summarizes the FTX collapse and pivots to the deeper culprit: personal finance influencers who were paid millions to direct their viewers into harmful investments.",
+   "technique": "Expands the stakes from a single company's failure to an ongoing threat to the viewer's personal finances, interspersed with clips calling out specific YouTubers by name."
+  },
+  {
+   "start": "02:19",
+   "role": "sponsor",
+   "summary": "The narrator transitions from the need for critical thinking to avoid scams into an ad read for Brilliant's quantitative finance courses.",
+   "technique": "Thematic bridge that positions the sponsor's educational product as the direct antidote to the gullibility discussed in the setup."
+  },
+  {
+   "start": "03:45",
+   "role": "mechanism",
+   "summary": "A concise breakdown of how FTX and its sister hedge fund Alameda Research operated, how they used their own illiquid token to cover massive trading losses, and how a competitor triggered their collapse.",
+   "technique": "Condenses a complex financial fraud into a brisk two-minute overview using dry sarcasm, analogies, and a brief soundbite from the fund's inexperienced CEO."
+  },
+  {
+   "start": "05:57",
+   "role": "complication",
+   "summary": "The narrator outlines the feud between critics and sponsored influencers, arguing that unqualified creators cannot give sound financial advice to millions of strangers at once.",
+   "technique": "Contrasts the backgrounds and content styles of popular entertainers (ex-realtors and magicians) against credentialed financial professionals who deliberately avoid specific recommendations."
+  },
+  {
+   "start": "08:06",
+   "role": "complication",
+   "summary": "The narrator explains how taking sponsorships from investment platforms destroys creator credibility and creates a severe conflict of interest.",
+   "technique": "Uses an everyday analogy to expose the conflict of interest, interrupted by a raw clip of an influencer apologizing, followed by a personal admission of being tempted by crypto ad money."
+  },
+  {
+   "start": "09:11",
+   "role": "misconception",
+   "summary": "The narrator dismantles the influencers' primary defense: that if sports stars and massive firms like BlackRock were fooled by FTX, YouTubers couldn't be expected to know better.",
+   "technique": "Distinguishes celebrity endorsements from trusted financial advice, then explains the mechanics of venture capital portfolio risk to show why an institutional investment is a calculated gamble, not a stamp of safety."
+  },
+  {
+   "start": "10:41",
+   "role": "payoff",
+   "summary": "The narrator proposes a strict ethical rule for finance creators: never accept sponsorships from companies offering investment products or promising financial returns.",
+   "technique": "Presents a pragmatic, actionable standard that acknowledges the business realities of running a YouTube channel while drawing a clear moral line."
+  },
+  {
+   "start": "12:12",
+   "role": "outro",
+   "summary": "The narrator wraps up by directing viewers to an older video on finance influencers, thanking the sponsor, and playing a comedic clip mocking celebrity crypto ads.",
+   "technique": "Releases tension after a serious critique with a self-referential call to action and an ironic comedic button."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why is the FTX collapse just the tip of the iceberg for everyday investors? (Planted at 01:28, paid off across 05:57-09:11)",
+  "How can viewers tell when a trusted internet personality is acting against their best interest? (Planted at 02:09, paid off at 08:06 and 10:41)",
+  "How did the world's largest crypto exchange actually collapse so quickly? (Planted at 00:35, paid off at 03:45)",
+  "Why doesn't BlackRock's investment in FTX excuse influencers who promoted the platform? (Planted at 06:11, paid off at 09:33)"
+ ],
+ "analogies": [
+  {
+   "concept": "A quantitative hedge fund claiming its trading strategy uses very little math",
+   "analogy": "A fast-food burger chain operating without any burgers",
+   "how_it_is_used": "Delivered immediately after an interview clip of the CEO to highlight the absurdity of her statement."
+  },
+  {
+   "concept": "FTX loaning customer funds to Alameda Research secured by FTX's own FTT token",
+   "analogy": "A corporation using its own stock as collateral for a margin loan, and a house of cards",
+   "how_it_is_used": "Used right after describing the crypto transaction to translate opaque crypto mechanics into standard corporate finance rules, showing why the practice is normally forbidden."
+  },
+  {
+   "concept": "A personal finance YouTuber taking sponsorship money from a cryptocurrency exchange",
+   "analogy": "A restaurant critic being sponsored by a fast-food giant",
+   "how_it_is_used": "Introduced to immediately illustrate how financial sponsorships corrupt a reviewer's objectivity."
+  }
+ ],
+ "misconceptions": [
+  "Sam Bankman-Fried's shabby wardrobe and cheap car proved he was a uniquely humble, trustworthy billionaire — confronted by pointing out that dressing down is actually a standard trope among billionaires.",
+  "Popular finance YouTubers are qualified experts giving tailored guidance — confronted by revealing their prior careers as magicians and real estate agents, and noting that real financial planners spend 90% of their time listening to individual circumstances rather than broadcasting generic picks.",
+  "Because BlackRock and celebrities like Tom Brady were involved with FTX, influencers are equally blameless — confronted by explaining that audiences don't look to athletes for financial advice, and that BlackRock's venture arm makes high-risk minority bets expecting many to fail."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Credential contrast",
+   "how": "Pairs popular influencers who have non-financial backgrounds against smaller, credentialed creators (a CFA and a portfolio manager) to show that real expertise leads to caution rather than flashy promises."
+  },
+  {
+   "move": "Disarming self-inclusion",
+   "how": "Admits that he also relies on sponsorships and has been tempted by lucrative crypto offers, which prevents his critique from sounding sanctimonious and sets up his ethical rule as realistic."
+  },
+  {
+   "move": "Externalizing the detail",
+   "how": "Keeps the pacing tight by deliberately capping the FTX breakdown at two minutes and explicitly referring viewers to another creator's 26-minute video for deep technical mechanics."
+  },
+  {
+   "move": "Audio punctuation",
+   "how": "Inserts micro-clips of other creators and movies mid-argument (such as an influencer swearing in apology or a two-word demand) to break up the monologue and let subjects indict themselves."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') addressing the viewer directly ('you'), occasionally shifting to address the offending influencers directly ('come on guys').",
+  "tone": "Dry, skeptical, pragmatic, and measured.",
+  "sentence_style": "Medium-to-long analytical sentences with clear causal connectors, punctuated by short, deadpan observations and brief external audio clips.",
+  "humor": "Light and deadpan; relies on dry sarcasm, understated irony, and pop-culture soundbites rather than written jokes.",
+  "signature_habits": [
+   "Working the channel's name into the script as a thematic mission statement at transition points",
+   "Explicitly disclaiming drama or gatekeeping right before delivering a sharp critique",
+   "Establishing personal authority casually as a former financial professional",
+   "Recommending peer channels by name when their expertise exceeds the scope of the current video"
+  ]
+ },
+ "visual_dependence": "Low; the argument is fully intelligible through audio alone, relying on the narrator's voiceover and self-contained audio clips from news broadcasts, interviews, and comedy films.",
+ "numbers_and_evidence": "Avoids dense charts or statistics in favor of structural financial logic and round order-of-magnitude figures (billions lost, half a million a year in sponsorships, 28 years old with two years of experience, a 90/10 listening-to-advising ratio). Evidence comes from named real-world entities (BlackRock, Sequoia, Jane Street) and direct audio quotes from key players.",
+ "ending": {
+  "type": "other",
+  "description": "Combines a call to action directing viewers to a previous video on the same topic, a brief sponsor thank-you incorporating the channel title, and a closing comedic television clip mocking Matt Damon's crypto commercial."
+ },
+ "transferable_lessons": [
+  "Use a massive breaking news event as a trojan horse to examine a deeper, chronic flaw in an industry.",
+  "Time-box background explanations of current events (e.g., a strict two-minute summary) and refer viewers to deeper sources so your core argument doesn't get bogged down.",
+  "Demonstrate why popular figures are wrong by contrasting their behavior with how credentialed professionals actually operate in the real world.",
+  "When critiquing peers for ethical lapses, admit your own exposure to the same temptations to build credibility and avoid sounding self-righteous.",
+  "Dismantle 'everyone else was fooled too' defenses by explaining the hidden institutional mechanics (like venture capital risk models) that separate institutional gambles from retail advice.",
+  "Use 2-to-5-second archival audio clips as rhythmic punchlines or mid-sentence interruptions rather than playing long, momentum-killing segments."
+ ],
+ "weaknesses": [
+  "The sponsor transition occurs very early (at 02:19), interrupting the momentum right after the central thesis is introduced and before the promised explanation of FTX begins.",
+  "The central premise—that influencers should not take sponsorships from investment platforms—is straightforward enough that the final two minutes feel slightly repetitive as the narrator restates what kinds of sponsors are acceptable."
+ ],
+ "key_lines": [
+  "it's just the tip of the iceberg",
+  "so it's time to learn how money Works",
+  "you wouldn't listen to a food critic sponsored by McDonald's"
+ ]
+}

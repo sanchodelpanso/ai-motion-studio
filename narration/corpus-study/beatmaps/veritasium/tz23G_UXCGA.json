@@ -1,0 +1,225 @@
+{
+ "id": "tz23G_UXCGA",
+ "channel": "veritasium",
+ "title": "Something is jamming GPS over Europe. Here's what we found",
+ "premise": "A years-long forensic investigation traces a mysterious, continent-wide GPS signal disruption to a Russian military satellite constellation, using the hunt as a vehicle to explain how satellite navigation actually works and why it's dangerously fragile.",
+ "central_question": "Something up in space is jamming GPS across Europe — what is it, and is someone doing it on purpose?",
+ "hook": {
+  "type": "mystery",
+  "description": "A GPS expert receives an anonymous tip pointing him to two specific days and times buried in years-old, publicly available monitoring data. He's skeptical anyone could have missed something this obvious, then finds a synchronized, continent-wide signal drop that nobody has explained.",
+  "seconds_to_central_question": 258,
+  "why_it_works": "It frames the viewer as a co-investigator handed the same clue the professor got, and undercuts the obvious dismissal ('surely someone already found this') before confirming the anomaly is real, which converts skepticism into curiosity."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A professor gets a tip to check specific timestamps in old public GPS data and finds a real, synchronized anomaly.",
+   "technique": "secondhand tip-off plus a built-in skeptic's objection that gets disproven on screen"
+  },
+  {
+   "start": "00:31",
+   "role": "setup",
+   "summary": "The anomaly turns out to recur 75 times since 2019 and maps to a blast radius centered near Kaliningrad.",
+   "technique": "escalates scale of the mystery by widening the data before naming a suspect"
+  },
+  {
+   "start": "01:38",
+   "role": "misconception",
+   "summary": "The obvious explanation — ground-based jamming from the heavily militarized Kaliningrad exclave — is proposed, then ruled out by signal range math.",
+   "technique": "stages a plausible villain, then kills it with a concrete physical limit (tower range vs. continental scale)"
+  },
+  {
+   "start": "02:40",
+   "role": "mechanism",
+   "summary": "Geometry of the horizon shows the source must be at least 1,200 km up, ruling out anything ground-based.",
+   "technique": "uses a simple deductive constraint to force the mystery off the ground and into space"
+  },
+  {
+   "start": "03:12",
+   "role": "complication",
+   "summary": "The sun is considered as a natural cause, then eliminated by mismatched timing, bandwidth, and geographic footprint.",
+   "technique": "checklist-style elimination of a second suspect to make the eventual answer feel earned"
+  },
+  {
+   "start": "04:18",
+   "role": "question",
+   "summary": "With natural causes ruled out, the video states the real driving question: is this a satellite doing it on purpose or by accident?",
+   "technique": "names the central question explicitly, then immediately detours instead of answering it"
+  },
+  {
+   "start": "04:53",
+   "role": "mechanism",
+   "summary": "A long explainer breaks from the mystery to cover how GPS trilateration, atomic clocks, quasar-anchored ground stations, and relativity/atmosphere corrections actually produce a position.",
+   "technique": "uses the unanswered mystery as license for an extended first-principles tutorial, justified as 'you need this to understand what's being attacked'"
+  },
+  {
+   "start": "10:40",
+   "role": "mechanism",
+   "summary": "The signal's power is shown to be absurdly weak by the time it reaches a phone, which is why it's so easy to drown out with noise.",
+   "technique": "a vivid physical analogy (faint light bulb two Earth-diameters away) to make an abstract power figure feel visceral before defining jamming"
+  },
+  {
+   "start": "11:52",
+   "role": "complication",
+   "summary": "Back on the case: the interference clusters on weekday business hours in Europe, which argues against a random equipment failure.",
+   "technique": "returns to the mystery frame explicitly ('mystery novel... the butler in the kitchen') and uses a pattern-in-the-data twist to argue for human intent"
+  },
+  {
+   "start": "14:00",
+   "role": "aside",
+   "summary": "Sponsor segment uses the real-world media confusion around a prior GPS jamming incident as its pitch angle.",
+   "technique": "sponsor read grafted onto the story's own theme (competing narratives/uncertainty) instead of a hard cut"
+  },
+  {
+   "start": "15:38",
+   "role": "mechanism",
+   "summary": "Researchers build a geometric filter (must be visible to all affected stations at once) that narrows 15,000 satellites down to 14 suspects.",
+   "technique": "shows the investigative method itself as the drama, turning elimination logic into suspense"
+  },
+  {
+   "start": "17:15",
+   "role": "complication",
+   "summary": "An Algerian satellite looks like a perfect match on paper, but closer data analysis shows it was itself a jamming victim, not the source.",
+   "technique": "classic false-lead reversal: builds confidence in a wrong answer, then overturns it with a specific disconfirming detail"
+  },
+  {
+   "start": "19:35",
+   "role": "complication",
+   "summary": "The single-satellite assumption itself is questioned, threatening to blow the suspect list back open to 100+ candidates; the team goes public at a conference for help.",
+   "technique": "raises the stakes by undermining the investigation's own foundation right when it seemed close, then introduces new collaborators"
+  },
+  {
+   "start": "21:38",
+   "role": "reveal",
+   "summary": "After a dead-end tracking attempt, an email with raw radio data from two stations arrives out of nowhere, finally giving them what they need.",
+   "technique": "personal, almost disbelieving quote ('like it had come right out of my dreams') to mark the turning point emotionally, not just factually"
+  },
+  {
+   "start": "22:43",
+   "role": "mechanism",
+   "summary": "Using time-difference-of-arrival between two stations, they construct a precise hyperboloid in space that the true source must lie on.",
+   "technique": "introduces a new, more rigorous technique and visualizes it as a shape, raising the bar for proof right before the reveal"
+  },
+  {
+   "start": "25:04",
+   "role": "reveal",
+   "summary": "Only one satellite, Russia's Cosmos 2546, part of a missile-warning constellation, matches the hyperboloid to within 200 meters.",
+   "technique": "delivers the named answer only after every rival explanation has been visibly exhausted"
+  },
+  {
+   "start": "26:47",
+   "role": "generalization",
+   "summary": "Rather than declaring intent proven, the narrator weighs two competing theories — a jamming capability test vs. covert comms — citing an independent team with a different read.",
+   "technique": "refuses false certainty by presenting a live disagreement between sources instead of picking a tidy villain"
+  },
+  {
+   "start": "29:29",
+   "role": "payoff",
+   "summary": "Zooms out to how deeply GPS underpins finance, shipping, logistics, and daily apps, and what a real deployment of this capability would mean.",
+   "technique": "converts a niche technical finding into a universal stakes statement by listing everyday dependencies"
+  },
+  {
+   "start": "31:45",
+   "role": "recap",
+   "summary": "Covers real fixes already being built elsewhere (fiber time distribution, eLoran, quantum/magnetic positioning) as the practical answer to the fragility just demonstrated.",
+   "technique": "pairs the scary finding with a solutions beat so the ending isn't purely alarming"
+  },
+  {
+   "start": "32:57",
+   "role": "outro",
+   "summary": "Pivots to a related phenomenon, GPS spoofing, as an explicit hook for a future video, then credits the researchers and thanks the viewer.",
+   "technique": "cliffhanger sequel tease plus direct crediting of primary sources to close on credibility and anticipation rather than resolution"
+  }
+ ],
+ "curiosity_gaps": [
+  "What is causing the synchronized GPS signal drop? — resolved around 04:18 as 'must be a satellite'",
+  "Is it intentional or accidental? — explicitly raised at 04:18, never fully closed, deliberately left as the video's open question at the end",
+  "Which satellite/who is responsible? — resolved at 25:04 (Cosmos 2546, Russian missile-warning system)",
+  "Why is the jamming signal offset from the real GPS frequency instead of right on top of it? — raised and left as a competing-theories discussion around 26:47-28:58"
+ ],
+ "analogies": [
+  {
+   "concept": "GPS signal power loss over distance",
+   "analogy": "an old-fashioned light bulb seen from two Earth-diameters away",
+   "how_it_is_used": "introduced right after the formal wattage figure to make an abstract exponent (10^-16 watts) emotionally concrete, not extended further"
+  },
+  {
+   "concept": "jamming",
+   "analogy": "yelling loudly over someone whispering",
+   "how_it_is_used": "introduced immediately before explaining jamming mechanics, used once as a quick intuition-setter rather than developed in depth"
+  },
+  {
+   "concept": "ground station positioning",
+   "analogy": "early explorers navigating by the stars",
+   "how_it_is_used": "introduced after the quasar-based measurement is explained, as a callback framing device ('we're always navigating by the stars, just via GPS') to make the system feel poetic rather than purely technical"
+  }
+ ],
+ "misconceptions": [
+  "That three satellites are enough to fix a GPS position — corrected by introducing clock drift as a fourth unknown requiring a fourth satellite",
+  "That a continent-wide disruption must come from a powerful ground transmitter — corrected by the horizon-geometry argument forcing the source into space",
+  "That an irregular, short-lived disruption could be solar in origin — corrected by mismatched timing, bandwidth, and geographic spread",
+  "That tracking down a jamming satellite works like tracking a ground jammer by signal strength — corrected by explaining that satellite geometry at 1,200km makes that intuition unreliable"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "detective-story framing",
+   "how": "explicitly compares the investigation to a mystery novel with suspects and clues, then structures the middle act as suspect elimination"
+  },
+  {
+   "move": "false lead and reversal",
+   "how": "builds up the Algerian satellite as a near-perfect match before undercutting it with a specific piece of contradicting data"
+  },
+  {
+   "move": "mystery pause for a tutorial",
+   "how": "stops the active investigation for several minutes to teach GPS fundamentals, justified by the need to understand what's being attacked"
+  },
+  {
+   "move": "withheld named reveal",
+   "how": "confirms early that 'it's a satellite' but withholds the specific satellite's identity for roughly 20 more minutes"
+  },
+  {
+   "move": "refusing closure on motive",
+   "how": "ends the central intentional-vs-accidental question with competing expert theories instead of a single answer"
+  },
+  {
+   "move": "sequel tease as ending",
+   "how": "pivots to a related unresolved phenomenon (spoofing) to convert the ending into a hook for a future video"
+  }
+ ],
+ "voice": {
+  "person": "Narrator uses 'I' and 'we' when embedded in the research team's perspective (quoting Humphreys directly) and switches to second-person 'you'/'your phone' during the technical explainer sections aimed at the general viewer",
+  "tone": "measured, investigative, quietly awestruck at technical elegance and at the scale of the stakes",
+  "sentence_style": "short declarative sentences punctuated by direct questions ('So, what was causing this?'), frequent 'So,' sentence starters marking each new deductive step",
+  "humor": "light — mostly dry asides, e.g. questioning what kind of amplifier conveniently fails during European business hours",
+  "signature_habits": [
+   "restates the current state of the mystery as a transition ('which brings us back to...')",
+   "answers his own rhetorical questions in the following sentence",
+   "lets expert soundbites carry the emotional beats (doubt, excitement, embarrassment at a coding error) instead of narrating emotion himself"
+  ]
+ },
+ "visual_dependence": "high — the narration leans on maps of the affected stations across Europe, animated trilateration/sphere diagrams, the hyperboloid shape in 3D, and orbital paths that are described only abstractly in words ('a curve... a warped surface') and depend on the visuals to be legible",
+ "numbers_and_evidence": "the script is built almost entirely on precise, investigation-grade figures (75 recurrence days, 1,200 km altitude floor, 15,000 satellites narrowed to 14, 139 microseconds, 200-meter match) presented as forensic proof points, paired with direct quotes from the two primary researchers (Humphreys and Clements) and a second independent team, used to adjudicate between rival theories rather than as mere decoration",
+ "ending": {
+  "type": "open_question",
+  "description": "The video declines to settle whether the jamming is a deliberate weapons test or disguised communications, pivots to the broader fragility of global GPS dependence and real fixes being built elsewhere, then teases GPS spoofing as a follow-up topic before crediting the researchers and thanking the viewer."
+ },
+ "transferable_lessons": [
+  "Open with a secondhand tip and a built-in skeptical objection ('surely this was already found') so confirming the anomaly feels like a small victory before the real mystery starts.",
+  "Explicitly name the genre you're borrowing (detective story) and structure the middle act as a visible suspect-elimination process rather than a flat chronology.",
+  "Use an unanswered mystery as the excuse to teach foundational mechanics the audience needs — frame the pause as 'you need this to understand the attack,' not as a tangent.",
+  "Plant at least one confident-looking false lead and reverse it with a specific disconfirming data point, not a vague dismissal, to prolong tension credibly.",
+  "Withhold the named answer long after you've confirmed the category of answer (it's a satellite, but which one?) to stretch suspense without lying to the viewer.",
+  "Resist tidy resolution on motive when the real evidence doesn't support it — present competing expert theories as the ending instead of manufacturing certainty."
+ ],
+ "weaknesses": [
+  "The multi-minute GPS fundamentals explainer (roughly 5:25–10:40) halts the investigation's momentum for a long stretch, risking viewer impatience to know 'who did it'",
+  "The sponsor break lands immediately after a strong cliffhanger (random vs. intentional), which blunts the pacing at a key tension point",
+  "The ending offers two unresolved competing theories (test vs. covert comms) which, combined with the spoofing tease, can read as trailing off rather than landing a clear final point"
+ ],
+ "key_lines": [
+  "So, we had ourselves a mystery on our hands.",
+  "This was not the attacker.",
+  "I can no longer say this is accidental with confidence."
+ ]
+}

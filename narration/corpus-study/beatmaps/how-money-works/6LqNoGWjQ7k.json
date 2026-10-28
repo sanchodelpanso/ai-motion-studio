@@ -1,0 +1,165 @@
+{
+ "id": "6LqNoGWjQ7k",
+ "channel": "how-money-works",
+ "title": "WTF Do CEOs Actually Do All Day?",
+ "premise": "Because a large company's CEO has almost unchecked authority except for the board's power to fire them, their day-to-day job boils down to four exclusive responsibilities: setting strategic direction, designing spending frameworks, acting as the public salesperson, and modeling corporate culture.",
+ "central_question": "What do chief executives actually do with their time all day to justify making millions of dollars?",
+ "hook": {
+  "type": "question",
+  "description": "The narrator contrasts the massive financial stakes and multimillion-dollar paychecks of CEOs with the mundane reality that they are still just employees commuting to work, culminating in a blunt, profanity-laced question about how they spend their days, followed by a montage of real CEO media clips.",
+  "seconds_to_central_question": 24,
+  "why_it_works": "It taps into universal workplace curiosity and class resentment—everyone knows how much executives get paid and sees their high-profile blunders or launches, creating an immediate itch to know what happens behind closed doors during a normal workday."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Contrasts the massive impact and pay of CEOs with their status as regular employees, asking what they actually do all day before cutting to clips of Elon Musk, Sam Bankman-Fried, and Tim Cook.",
+   "technique": "Juxtaposes extreme stakes with relatable employee status, punctuated by a blunt question and a rapid-fire montage of recognizable public figures."
+  },
+  {
+   "start": "00:46",
+   "role": "mechanism",
+   "summary": "Explains the corporate power structure: a CEO answers only to the board of directors, meaning their sole existential imperative—unless they hold special voting shares like Mark Zuckerberg—is to keep stock prices rising so they don't get fired.",
+   "technique": "Gives a provocative literal answer first ('whatever they want') and then bounds it by explaining the governance constraints."
+  },
+  {
+   "start": "01:55",
+   "role": "setup",
+   "summary": "Acknowledges that 'making the stock price go up' is too vague to explain a daily schedule, then puts the viewer into a second-person roleplay scenario where they wake up in the body of a Fortune 500 CEO and must survive the day across four exclusive tasks.",
+   "technique": "Uses a 'Freaky Friday' second-person hypothetical to turn abstract management theory into an active survival guide."
+  },
+  {
+   "start": "02:18",
+   "role": "mechanism",
+   "summary": "Introduces the first exclusive task—choosing company direction—and compares hands-on information gathering with top-down reliance on senior managers and financial reports.",
+   "technique": "Presents two competing management archetypes and evaluates the scaling limits of the more popular one."
+  },
+  {
+   "start": "03:25",
+   "role": "complication",
+   "summary": "Clarifies that monumental strategic pivots happen rarely in a career, so the daily reality of strategy is mostly just talking to trusted people to stay informed for when a big decision arrives.",
+   "technique": "Demystifies a glamorous responsibility by translating a career-level duty into its mundane daily equivalent."
+  },
+  {
+   "start": "04:08",
+   "role": "sponsor",
+   "summary": "Pitches a HubSpot report on AI marketing trends by framing it as the kind of trusted industry research a CEO needs to stay ahead.",
+   "technique": "Thematic bridge that stays inside the second-person CEO roleplay to introduce the sponsor."
+  },
+  {
+   "start": "05:31",
+   "role": "mechanism",
+   "summary": "Introduces the second task—controlling how company money is spent—and explains how CEOs delegate their spending authority through tiered approval frameworks rather than approving thousands of daily transactions themselves.",
+   "technique": "Contrasts an extreme historical outlier ($202B acquisition) with micro-transactions (booking a flight) to show why a system is necessary."
+  },
+  {
+   "start": "07:03",
+   "role": "complication",
+   "summary": "Shows how a CEO can manipulate the expense framework by adding bureaucratic friction to cut costs, while warning that over-tightening causes missed opportunities.",
+   "technique": "Frames an administrative rule as a sneaky behavioral lever with a double-edged tradeoff."
+  },
+  {
+   "start": "07:45",
+   "role": "mechanism",
+   "summary": "Introduces the third task—acting as the company's public face to investors and customers—highlighting both the stock-price benefit and the self-serving career benefit of media exposure.",
+   "technique": "Pairs an official corporate duty with the cynical personal incentive driving executives to do it."
+  },
+  {
+   "start": "09:16",
+   "role": "mechanism",
+   "summary": "Introduces the fourth and most important task—dictating internal daily operations and workplace culture—contrasting high-pressure, high-pay environments like investment banking and hospitals with perk-heavy tech offices.",
+   "technique": "Blends personal industry backstory with cross-industry comparisons to show that culture must match compensation."
+  },
+  {
+   "start": "10:59",
+   "role": "payoff",
+   "summary": "Explains that a CEO actually enforces culture by visibly leading by example because employees watch the top closely and resent hypocrisy, even if the board isn't watching.",
+   "technique": "Resolves the paradox of unchecked power: nobody in the building can fire you, yet everyone in the building judges you."
+  },
+  {
+   "start": "12:08",
+   "role": "reveal",
+   "summary": "Presents empirical data from a Harvard Business Review study tracking 27 CEOs over 60,000 hours, breaking down their 62.5-hour workweeks into exact percentages of meetings, people management, and strategy.",
+   "technique": "Delivers hard quantitative data at the end to validate the qualitative framework built throughout the video."
+  },
+  {
+   "start": "12:55",
+   "role": "outro",
+   "summary": "Pivots from general CEO duties to a teaser about the Koch brothers for a sister channel, followed by a newsletter call to action.",
+   "technique": "Cross-promotional cliffhanger hook into another video."
+  }
+ ],
+ "curiosity_gaps": [
+  "What do CEOs actually do all day to justify millions in pay? (Planted at 00:24, partially answered via 4-part framework starting at 02:18, empirically paid off with time-tracking data at 12:08)",
+  "If 'make the green line go up' is too vague, what are the four concrete tasks only a CEO can do? (Planted at 01:49 and 03:54, paid off sequentially at 02:18, 05:31, 07:45, and 09:16)",
+  "How do you actually change corporate culture across thousands of people once you decide what environment you want? (Planted at 10:59, paid off immediately via the 'leading by example' mechanism)"
+ ],
+ "analogies": [
+  {
+   "concept": "The career advantage a sitting Fortune 500 CEO has when being recruited by other boards",
+   "analogy": "An incumbent president running for re-election",
+   "how_it_is_used": "Used briefly after explaining executive PR teams to show how free media attention compounds just by holding the office."
+  }
+ ],
+ "misconceptions": [
+  "CEOs have bosses inside the company who manage their daily work — corrected early by explaining that they answer only to the board, and in rare dual-class share structures like Meta's, cannot even be voted out.",
+  "Hands-on CEOs who work the store floor and take sales calls are always better than detached executives who read reports — complicated by showing that hands-on management hits a size ceiling where details blind the CEO to the bigger picture.",
+  "CEOs spend their days making dramatic, company-altering decisions — corrected by noting they make very few big decisions in an entire career and mostly just gather opinions so they are ready when a decision arises.",
+  "Setting the tone and culture of a business is just 'wishy-washy HR' fluff — confronted at the climax with time-use data showing that people, relationships, and culture make up the bulk of a CEO's actual hours."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "The 'Freaky Friday' second-person roleplay",
+   "how": "Has the viewer imagine waking up inside the body of a Fortune 500 CEO trying not to get caught, turning dry corporate governance into an immediate personal problem."
+  },
+  {
+   "move": "Cynical realism paired with textbook theory",
+   "how": "Repeatedly explains the noble corporate reason for an action (e.g., doing media interviews to boost stock price) alongside the selfish personal motive (using PR to get poached by a bigger company)."
+  },
+  {
+   "move": "Firsthand industry credential drop",
+   "how": "Briefly mentions his own past working in investment banking ('getting the tap on the shoulder' if you didn't wear a suit and work weekends) to ground the discussion of workplace culture in lived reality."
+  },
+  {
+   "move": "Famous decision rapid-fire",
+   "how": "Alludes to iconic real-world executive moves without naming the companies (rebranding to X.com, removing the headphone jack, pivoting from books to everything) so the viewer gets the pleasure of recognizing the references."
+  },
+  {
+   "move": "Delayed empirical validation",
+   "how": "Holds back the Harvard Business Review time-tracking study until the very end so the percentages feel like a satisfying scorecard confirming the four-part story rather than a dry spreadsheet up front."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly second person ('you wake up... as a CEO') blended with authoritative third person and brief first-person asides ('I have to make this video...', 'I used to work in Investment Banking').",
+  "tone": "Cynical, pragmatic, conversational, insider-casual.",
+  "sentence_style": "Medium-length, brisk declarative sentences with clear causal connectors ('because', 'so', 'unless'), punctuated by occasional blunt slang or profanity for contrast.",
+  "humor": "Light and dry; relies on deadpan cynicism ('make green line go up', 'unnecessary [__]', self-deprecating nod to rival channel Good Work) rather than setups and punchlines.",
+  "signature_habits": [
+   "Dropping casual profanity or internet shorthand ('make green line go up', 'wishy-washy HR [__]') right after explaining a formal business concept",
+   "Structuring the script around a numbered list ('the first task...', 'the second thing...') while explicitly reminding the viewer of the roleplay premise",
+   "Working the channel name ('learn how money works') into transitions and sign-offs"
+  ]
+ },
+ "visual_dependence": "low — the narration is completely self-contained and radio-friendly; aside from three short archival soundbites of famous executives talking (00:28, 06:55, 08:01, 09:30), the script never points to on-screen charts or animations.",
+ "numbers_and_evidence": "Uses extreme outlier trivia early on for scale (only 1 S&P 500 CEO can't be fired; $202 billion Vodafone acquisition), cites an Oxford Saïd Business School finding qualitatively in the middle, and saves dense statistical breakdowns (HBR study of 27 CEOs, $13.1B average revenue, 60,000 hours, 62.5 hours/week, exact task percentages) for the final two minutes.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Concludes the main argument by validating the importance of corporate culture with HBR study data, then immediately pivots into a dramatic teaser about the Koch brothers to funnel viewers to a sister channel and an email newsletter."
+ },
+ "transferable_lessons": [
+  "Turn an abstract institutional role into a second-person survival scenario ('Imagine you wake up tomorrow as X and have to not get fired') to make dry governance rules feel urgent.",
+  "When explaining any job or institution, state its single ruthless survival metric first ('don't get fired by the board / make green line go up') before breaking down daily tasks.",
+  "Pair every official rationale with the hidden personal incentive—explain both why an action helps the organization and how it selfishly advances the individual's career.",
+  "Use unnamed pop-culture or business allusions ('remove a headphone jack', 'pivot from selling books to selling everything') to let the audience mentally fill in the blanks and feel smart.",
+  "Save your most comprehensive statistical breakdown for the final act so it serves as empirical proof of the qualitative story you just told, rather than front-loading a wall of percentages."
+ ],
+ "weaknesses": [
+  "Real-world executive soundbites (like Elon Musk announcing a gigafactory in Mexico at 06:55) are dropped into the audio track abruptly without verbal setup or follow-up commentary.",
+  "A minor transcription or slip-of-the-tongue error occurs at 05:57 ('acquire Management' instead of Mannesmann) and 07:32 ('delete making' instead of 'delegate making'), showing slightly rushed voiceover delivery.",
+  "The transition at 12:55 into the Koch brothers cross-promotion is jarring and unconnected to the preceding conclusion about CEO time management."
+ ],
+ "key_lines": [
+  "make green line go up is a simple objective"
+ ]
+}

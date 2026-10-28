@@ -1,0 +1,174 @@
+{
+ "id": "JukGECU6mnI",
+ "channel": "how-money-works",
+ "title": "Why Billionaires Try So Hard To Look \"Poor\"",
+ "premise": "Ultra-wealthy executives spend millions on public relations to fabricate a frugal, relatable image because it builds investor trust, helps sell products, and suppresses worker wage demands.",
+ "central_question": "Why are billionaires spending millions of dollars to pretend they live like ordinary, frugal people?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator points out the absurdity that the ultra-rich spend millions of dollars on PR firms just to convince the public that they live cheap, ordinary lives, then plays a rapid montage of famous billionaires bragging about their modest cars, tiny houses, and basic clothes.",
+  "seconds_to_central_question": 20,
+  "why_it_works": "It weaponizes cognitive dissonance—spending millions to look poor makes no intuitive sense—and immediately validates that this is a real, widespread phenomenon through undeniable clips of famous figures doing the exact same routine."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces the paradox of billionaires paying PR teams millions to look average, backed by a supercut of famous executives flexing their cheap cars, modest homes, and lack of gadgets.",
+   "technique": "Juxtaposes a cynical thesis statement with a rapid-fire montage of primary-source clips that prove the trope exists."
+  },
+  {
+   "start": "00:55",
+   "role": "demonstration",
+   "summary": "Uses disgraced crypto founder Sam Bankman-Fried's calculated swap from sports cars to a beat-up sedan and messy hair as an extreme case study of manufactured frugality.",
+   "technique": "Anchors the abstract PR concept in a notorious, proven fraud before expanding the accusation to legitimate business leaders."
+  },
+  {
+   "start": "01:45",
+   "role": "setup",
+   "summary": "Forecasts a three-part framework explaining why non-criminal executives also fake this folksy persona, promising the viewer immunity to the manipulation.",
+   "technique": "Signposts a three-reason structure and frames the explanation as a practical defense mechanism for the audience."
+  },
+  {
+   "start": "02:02",
+   "role": "misconception",
+   "summary": "Distinguishes quiet 'stealth wealth' from billionaires loudly bragging about cheap habits in media interviews, coining the term 'poverty peacocking' as Reason 1.",
+   "technique": "Defines a familiar cultural buzzword only to reject it, replacing it with a punchier custom label."
+  },
+  {
+   "start": "02:51",
+   "role": "mechanism",
+   "summary": "Cites a 2012 economic study linking flashy executive lifestyles to corporate fraud and self-dealing, explaining why investors reward CEOs who appear personally frugal.",
+   "technique": "Brings in academic data to show that the PR stunt is a rational response to what institutional investors actually look for."
+  },
+  {
+   "start": "03:25",
+   "role": "reveal",
+   "summary": "Exposes the reality behind the frugal myths of famous tech and finance titans: security convoys, custom-tailored luxury t-shirts, hidden mansions, and private jets.",
+   "technique": "Uses a rapid rule-of-three debunking pattern ('X does Y, but actually Z') before dropping the channel's signature catchphrase."
+  },
+  {
+   "start": "04:01",
+   "role": "sponsor",
+   "summary": "Pitches a pre-alcohol probiotic supplement using a personal anecdote about weeknight drinking and a brief biological explanation of gut enzymes.",
+   "technique": "Bridges from the channel title drop into a scripted personal problem-solution ad read."
+  },
+  {
+   "start": "05:06",
+   "role": "mechanism",
+   "summary": "Introduces Reason 2—sales—by noting that most of the world's thousands of billionaires stay completely anonymous, meaning famous ones choose visibility to move products.",
+   "technique": "Uses the silent majority of unknown billionaires as a baseline to prove that billionaire fame is always a deliberate marketing choice."
+  },
+  {
+   "start": "06:16",
+   "role": "demonstration",
+   "summary": "Deconstructs a tabloid story about a billionaire's wife complaining about a $4 coffee at an exclusive retreat, exposing it as a planted PR leak.",
+   "technique": "Performs a cynical close-reading of a seemingly trivial news item to show how media manipulation works in the wild."
+  },
+  {
+   "start": "07:10",
+   "role": "generalization",
+   "summary": "Connects billionaire relatability PR to online get-rich-quick course sellers who fake both wealth and humble origins to hook buyers.",
+   "technique": "Scales the principle down the economic ladder to show how the exact same psychological trick operates on social media."
+  },
+  {
+   "start": "07:45",
+   "role": "complication",
+   "summary": "Pivots from explaining the PR trick to showing how it actively harms ordinary people—first by gulling them into buying fake courses, and second by guilting them over small pleasures.",
+   "technique": "Raises the personal stakes for the viewer by shifting from 'why they do it' to 'how it hurts your wallet.'"
+  },
+  {
+   "start": "09:16",
+   "role": "payoff",
+   "summary": "Reveals Reason 3: faking frugality helps family offices and company owners deflect private-equity-style scrutiny and suppress worker demands for higher pay.",
+   "technique": "Turns the earlier observation about worker income versus frugality into the final, most systemic motive of the video."
+  },
+  {
+   "start": "11:13",
+   "role": "outro",
+   "summary": "Teases a specific media billionaire who mastered this game to funnel viewers to a sister channel, followed by a newsletter plug.",
+   "technique": "Opens a fresh curiosity gap about a famous mogul at the very end to drive cross-channel click-through."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why do billionaires spend millions on PR to look poor in an era that celebrates flexing wealth? (Planted at 00:00, answered in three stages at 02:02, 05:06, and 09:16)",
+  "What are the three reasons legitimate business leaders copy the same folksy act as a convicted fraudster? (Planted at 01:45, paid off across the body of the video, completing at 09:16)",
+  "How does a billionaire's harmless lie about driving a cheap car actually damage the personal finances of regular people? (Planted at 07:45, paid off between 07:55 and 09:15)",
+  "Which single billionaire stands above all the rest at manipulating public perception? (Planted at 11:13, withheld to drive clicks to a sister channel)"
+ ],
+ "analogies": [
+  {
+   "concept": "Loudly publicizing one's modest habits and cheap purchases in the press",
+   "analogy": "Poverty peacocking (inverted animal mating display)",
+   "how_it_is_used": "Introduced after rejecting the term 'stealth wealth' to give the viewer a sticky, satirical label for performative humility."
+  },
+  {
+   "concept": "An ultra-exclusive annual media and tech conference in Sun Valley",
+   "analogy": "Summer camp for billionaires",
+   "how_it_is_used": "Borrowed nickname used briefly to highlight the absurdity of someone complaining about a $4 coffee in such an elite setting."
+  },
+  {
+   "concept": "Individual billionaires employing massive PR and wealth-management apparatus",
+   "analogy": "People becoming corporations (inverting the legal trope that corporations are people)",
+   "how_it_is_used": "Quoted near the conclusion to summarize why wealthy families now require full-scale corporate media relations departments."
+  }
+ ],
+ "misconceptions": [
+  "Billionaires who wear hoodies and drive old cars are practicing 'stealth wealth' (confronted at 02:02 by pointing out that doing press tours about your cheap car is the exact opposite of stealth).",
+  "Famous billionaires just happen to be in the public eye because of how rich they are (confronted at 05:15 by showing that over 2,500 billionaires live in total anonymity, so any billionaire you recognize is famous on purpose).",
+  "Leaked anecdotes about billionaires being cheap are candid moments caught by reporters (confronted at 06:35 by explaining that no guest at an elite retreat would leak a private chat about a $4 coffee unless it was a planted PR move).",
+  "Everyday financial struggles are primarily caused by reckless spending on small luxuries (confronted at 08:40 by arguing that billionaire frugality myths are weaponized to guilt workers and distract them from low wages)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Guilt by association opener",
+   "how": "Starts the explanation with a universally reviled fraudster before pivoting to respected CEOs, tainting the latters' folksy habits by showing they use the exact same playbook."
+  },
+  {
+   "move": "Myth-vs-reality rapid fire",
+   "how": "Lines up three iconic billionaire frugality tropes in a row and immediately punctures each one with a concrete, verifiable luxury fact."
+  },
+  {
+   "move": "Recursive irony",
+   "how": "Describes YouTube course hustlers with a dizzying nesting doll phrase—broke people cosplaying as wealthy people cosplaying as humble people—to expose the absurdity of online wealth signaling."
+  },
+  {
+   "move": "The structural bridge",
+   "how": "Uses a tangential point about personal finance (people need higher wages, not more frugality) as a seamless launchpad into the third main thesis point (billionaires fake frugality to suppress wage demands)."
+  }
+ ],
+ "voice": {
+  "person": "Addresses the viewer directly as 'you' and builds solidarity against the ultra-rich with 'you or me' and 'us', stepping into 'I' mainly to deliver cynical asides, channel plugs, or the sponsor read.",
+  "tone": "Cynical, dryly sardonic, populist, and matter-of-fact",
+  "sentence_style": "Medium-to-long declarative explanations punctuated by blunt, short punchlines that undercut corporate spin.",
+  "humor": "Light to moderate; relies on deadpan irony, sarcastic parentheticals, and bathos (contrasting grand PR narratives with mundane or sleazy realities).",
+  "signature_habits": [
+   "Working the channel name into a thesis statement right before the mid-roll sponsor break",
+   "Using mild profanity (bleeped or unbleeped) as a blunt instrument to dismiss corporate PR as nonsense",
+   "Introducing a cynical media reading with a mock-apology for spoiling the illusion",
+   "Stacking parallel examples in threes (three billionaires, three reasons) to make systemic claims feel airtight"
+  ]
+ },
+ "visual_dependence": "low to medium; the core essay is fully intelligible as audio alone, though it relies on found-footage interview supercuts in the opening and brief expert/interview clips to break up the narrator's voice.",
+ "numbers_and_evidence": "Weaves in institutional studies and financial press reports (NBER, Forbes, Ernst & Young, Barron's, Wall Street Journal, New York Post) with specific figures ($75,000 car threshold, 2,640 billionaires, $4 coffee) to ground cynical claims in mainstream financial journalism.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Wraps the final analytical point with an epigram about people becoming corporations, then immediately pivots into a cliffhanger pitch for a video about Rupert Murdoch on a sister channel and a free daily newsletter."
+ },
+ "transferable_lessons": [
+  "Prove a cultural trope exists by opening with a rapid-fire montage of subjects saying the exact same thing before you analyze why they say it.",
+  "Start with an extreme, undeniable villain who used a tactic maliciously, then show how 'respectable' figures use the exact same mechanism.",
+  "Reject a popular buzzword early on and coin your own sharper, slightly mocking term for the phenomenon to give your argument conceptual ownership.",
+  "Use the 'silent baseline' argument: point to the thousands of people in a group who stay invisible to prove that the famous ones are seeking attention on purpose.",
+  "Turn a side tangent about how the topic affects the viewer into the logical bridge that reveals your final, deepest argument."
+ ],
+ "weaknesses": [
+  "The transition into the third reason around the eight-minute mark wanders into a lengthy detour about YouTube course grifters that dilutes the focus on actual billionaires.",
+  "There is no true conclusion or synthesis at the end; once the third point finishes, the script immediately pivots into cross-promotional plugs."
+ ],
+ "key_lines": [
+  "billionaires are not like you or me",
+  "It's not stealth wealth, so let's call it poverty peacocking",
+  "poor people pretending to be rich people pretending to be poor people"
+ ]
+}

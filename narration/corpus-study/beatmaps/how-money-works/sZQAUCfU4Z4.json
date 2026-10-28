@@ -1,0 +1,173 @@
+{
+ "id": "sZQAUCfU4Z4",
+ "channel": "how-money-works",
+ "title": "The Dumbest Business Idea in History",
+ "premise": "The corporate obsession with maximizing short-term shareholder value is a legally unmandated, self-destructive practice driven by misaligned executive stock compensation and shrinking investor holding periods.",
+ "central_question": "Why do corporations keep prioritizing short-term stock prices when it ruins companies and ultimately hurts the shareholders themselves?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator blames shareholder primacy for widespread corporate disasters, reveals that the very CEO who popularized the doctrine later called it the dumbest idea in the world, and claims it actually hurts shareholders, followed by a montage of conflicting media clips and a promise to explain why your job sucks.",
+  "seconds_to_central_question": 52,
+  "why_it_works": "It attacks a universally accepted rule of capitalism with a double irony—its own creator disavowed it, and it harms its intended beneficiaries—before grounding the abstract economics in the viewer's personal frustration with their own job."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Lists the societal damages of maximizing shareholder value, notes that its chief pioneer later disowned it, and asserts that it even harms shareholders, backed by news clips and a direct appeal to dissatisfied workers.",
+   "technique": "Stacks a high-stakes indictment with an ironic authority reversal, then pivots to personal relevance ('if you hate your job')."
+  },
+  {
+   "start": "00:58",
+   "role": "history",
+   "summary": "Recounts the 1916 clash where Henry Ford tried to reinvest massive profits into higher wages and cheaper cars, prompting minority shareholders to sue him for withholding dividends.",
+   "technique": "Uses an origin-story narrative to make an abstract legal doctrine concrete through a famous historical figure."
+  },
+  {
+   "start": "02:02",
+   "role": "misconception",
+   "summary": "Clarifies that while the court sided with the minority shareholders, it did not create a legal requirement to maximize stock price, because the business judgment rule still gives executives wide latitude.",
+   "technique": "States a pervasive corporate myth and immediately dismantles it by citing the actual legal standard."
+  },
+  {
+   "start": "02:32",
+   "role": "complication",
+   "summary": "Reveals that Ford's generosity was actually a ruthless tactic to starve competitors of labor and undercut their prices, and that the suing shareholders were the Dodge brothers, who used the court-ordered payout to build a rival car company.",
+   "technique": "Double subverts the historical anecdote: strips away the protagonist's halo, then drops an ironic twist showing how the legal victory hurt Ford's shareholders."
+  },
+  {
+   "start": "03:22",
+   "role": "setup",
+   "summary": "Forecasts a structured breakdown of three reasons people still subscribe to shareholder primacy and three reasons it guarantees failure, capped by the channel's signature title drop.",
+   "technique": "Signposts the essay's roadmap after a three-minute cold open to lock in structural expectations."
+  },
+  {
+   "start": "03:40",
+   "role": "sponsor",
+   "summary": "Presents an ad read for the personal data removal service DeleteMe.",
+   "technique": "Places the sponsor break immediately after the structural cliffhanger so viewers stay for the promised list."
+  },
+  {
+   "start": "04:41",
+   "role": "mechanism",
+   "summary": "Contrasts the 1960s—when CEOs earned modest salaries and aimed for steady survival—with the 1990s shift toward stock-option pay that caused executive compensation to skyrocket and aligned leaders with short-term stock pumps.",
+   "technique": "Uses a before-and-after historical contrast anchored by a stark pay-ratio jump (20x to 380x) to explain how incentives broke."
+  },
+  {
+   "start": "06:06",
+   "role": "mechanism",
+   "summary": "Introduces the first failure mode: because CEOs average only seven years on the job and chase annual stock bonuses, they gut compliance, safety, and risk management to inflate quarterly numbers.",
+   "technique": "Puts the viewer in the second person ('if you are a CEO') to walk through how rational self-interest leads to reckless corporate behavior."
+  },
+  {
+   "start": "07:21",
+   "role": "demonstration",
+   "summary": "Fires off four rapid examples of catastrophic risk-cutting—Silicon Valley Bank, Lehman Brothers, Boeing, and HSBC—noting that while victims and shareholders lost billions, the executives walked away rich.",
+   "technique": "Rapid-fire case-study stacking followed by a darkly ironic punchline that flips the moral hierarchy on its head."
+  },
+  {
+   "start": "08:38",
+   "role": "demonstration",
+   "summary": "Presents the second failure mode—hollowing out the actual business—through a deep dive into Jack Welch at GE, who fired tens of thousands, outsourced manufacturing, financialized the company, and promoted his methods on his own TV network.",
+   "technique": "Uses a single biographical archetype to embody a systemic corporate trend."
+  },
+  {
+   "start": "10:15",
+   "role": "payoff",
+   "summary": "Shows the aftermath of Welch's reign: GE's stock collapsed 70% while the broader market quadrupled, product quality and talent eroded, Welch himself called shareholder primacy stupid, and his miraculous earnings streak was exposed as accounting fraud.",
+   "technique": "Closes the loop on the opening hook's mystery quote while using suspiciously precise statistics (hitting estimates to the penny 89% of the time) as proof of manipulation."
+  },
+  {
+   "start": "12:04",
+   "role": "question",
+   "summary": "Voices the viewer's lingering objection: if short-termism destroys value for the very shareholders who control the board, why do shareholders still allow it?",
+   "technique": "Explicitly voices the audience's counterargument to pivot from executive incentives to investor behavior."
+  },
+  {
+   "start": "12:20",
+   "role": "reveal",
+   "summary": "Explains the third reason: average stock holding periods have fallen from five years in 1975 to under one year today due to frictionless trading apps, household financial precarity, and tax rules, meaning today's shareholders don't stick around for long-term consequences.",
+   "technique": "Resolves the central paradox by redefining who 'the shareholder' actually is—a short-term trader rather than a long-term owner."
+  },
+  {
+   "start": "13:37",
+   "role": "outro",
+   "summary": "Briefly notes that alternative leadership models exist, plugs a free newsletter op-ed on those alternatives, and directs viewers to a darker related video about nursing home monetization.",
+   "technique": "Withholds the positive counterexamples to drive newsletter sign-ups and uses a high-stakes topical escalate to funnel viewers to another video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Who was the 1960s/80s CEO who championed shareholder value only to later call it the dumbest idea in the world? (Planted at 00:11, paid off with Jack Welch at 08:49 and 11:04)",
+  "How did the 1916 Ford lawsuit actually backfire on Ford's shareholders? (Planted at 01:49, paid off at 02:58 when the plaintiffs are revealed as the Dodge brothers)",
+  "What are the three reasons companies still do this and fail? (Planted at 03:22, unpacked across 06:06, 08:38, and 12:20)",
+  "If short-termism hurts shareholders, why don't the shareholders who appoint the board stop it? (Planted at 00:24 and re-asked at 12:04, paid off at 12:20)"
+ ],
+ "analogies": [
+  {
+   "concept": "Cutting essential risk management and compliance departments to boost short-term quarterly profits while exposing the firm to existential collapse",
+   "analogy": "Picking up pennies in front of a steamroller",
+   "how_it_is_used": "Introduced before the formal explanation at 06:06 to label the strategy, then brought back at 08:29 after four corporate disaster examples to land the punchline ('you get smushed all for a few dollars')."
+  }
+ ],
+ "misconceptions": [
+  "Executives have a strict legal mandate to maximize immediate stock price (debunked at 02:13 by explaining that the Dodge v. Ford ruling actually upheld the business judgment rule, allowing leaders to prioritize long-term company health).",
+  "Henry Ford raised wages and lowered Model T prices out of altruism for workers and families (debunked at 02:32 by showing his press quotes first, then revealing it was a predatory strategy to monopolize labor and crush competing automakers).",
+  "Jack Welch's 20-year run of beating earnings forecasts was brilliant operational management (debunked at 11:25 by showing how hitting estimates to the exact penny 89% of the time was actually SEC-sanctioned creative accounting)."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Cynical hierarchy inversion",
+   "how": "Lists tragic human costs (lost jobs, savings, and lives) and then deadpans 'but worse than all of that, the shareholders lost billions,' using corporate morality's own warped priorities for dark irony while proving the thesis."
+  },
+  {
+   "move": "Second-person corruption walkthrough",
+   "how": "Addresses the viewer as 'you' in the CEO chair ('If you are a CEO with a multi-million dollar bonus package...'), walking through why rational self-interest makes long-term investment useless and compliance-cutting irresistible."
+  },
+  {
+   "move": "Catch-22 aphorism",
+   "how": "Summarizes the thankless nature of risk and cybersecurity teams with symmetrical phrasing: when things go well, leadership asks why they exist; when things go badly, leadership asks the exact same question."
+  },
+  {
+   "move": "Conspiratorial aside",
+   "how": "Drops a suggestive correlation—that the year Jack Welch took over GE was the exact year worker wages stopped tracking productivity—and immediately backs off with 'make of that what you would.'"
+  },
+  {
+   "move": "Delayed identity reveal",
+   "how": "Narrates the entire 1916 Ford shareholder lawsuit without naming the plaintiffs until the climax of the story, revealing them as John and Horace Dodge to maximize the irony."
+  }
+ ],
+ "voice": {
+  "person": "Predominantly third-person historical/analytical, shifting to second-person ('you') to hook frustrated workers or roleplay as a greedy CEO, and first-person ('I') only when plugging a creator friend, sponsor, or newsletter.",
+  "tone": "Cynical, dry, authoritative, and wryly conversational.",
+  "sentence_style": "Medium-to-long explanatory sentences punctuated by short, deadpan punchlines and rhetorical questions at structural transitions.",
+  "humor": "Light and bone-dry; relies on ironic understatement (calling 'terrible' the harshest insult a regulator knows) and satirical adoption of corporate greed.",
+  "signature_habits": [
+   "Working the channel name ('how money works') into the end of the intro and the final line of the video.",
+   "Stacking three escalating consequences and topping them with an ironic fourth item ('bad for leaders, bad for workers, bad for the country, and bad for shareholders').",
+   "Using deadpan understatements to transition from massive financial scandals to the lack of executive accountability."
+  ]
+ },
+ "visual_dependence": "Low; the narration is completely self-contained and radio-friendly, relying on external audio only once (a 23-second montage of news and interview clips at 00:29) and likely leaning on background stock charts without ever verbally pointing to them.",
+ "numbers_and_evidence": "Weaves round, memorable contrast ratios and percentages directly into the narrative prose (CEO pay jumping from 20x to 60x to 380x worker pay; GE stock rising from $6 to $370 then dropping 70% during a 400% bull market; holding periods falling from 5 years to under 1 year) and attributes them conversationally in-sentence to institutions like the Economic Policy Institute, BLS, Fortune, and business school dean Roger Martin.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly acknowledges that better corporate leadership exists, withholds those examples for his free email newsletter, and pitches a grim follow-up video on private equity in nursing homes before closing with the channel catchphrase."
+ },
+ "transferable_lessons": [
+  "Attack a sacred cow by quoting its creator's regret: open your critique of a widespread practice by showing that the person who pioneered it later disavowed it, withholding their name until the middle of the video to maintain a curiosity gap.",
+  "Use roleplay to explain bad incentives: instead of moralizing about why decision-makers act destructively, put the viewer in their shoes using second-person ('If you are a CEO...') to show how the reward structure makes destructive choices rational.",
+  "Withhold the names of historical antagonists until the payoff: when telling an origin story, introduce opponents generically ('minority shareholders') and reveal their famous identity ('the Dodge brothers') only after their actions have played out.",
+  "Use suspiciously perfect statistics to prove manipulation: when arguing that a metric was gamed, cite the exact frequency of perfection (e.g., hitting forecasts to the exact penny in 41 of 46 quarters) so the math itself acts as the punchline.",
+  "Preempt the viewer's logical objection to launch your final act: once you prove a system hurts the people in charge, explicitly ask why those people still allow it, then resolve the paradox by showing how the group's composition or time horizon has changed."
+ ],
+ "weaknesses": [
+  "Promises a symmetrical 'three reasons people still believe in it and three reasons companies fail' structure at 03:22, but actually delivers a historical interlude followed by a blended three-part list where the first two points are failure modes and the third is why investors tolerate it.",
+  "Mispstates the historical chronology in the opening hook by calling Jack Welch a champion of shareholder value 'in the 60s,' before correctly dating his GE tenure to 1981–2001 later in the script.",
+  "Withholds the constructive counterexamples at the very end to bait newsletter sign-ups, leaving the main essay entirely negative without showing how a modern public company can actually escape short-termism."
+ ],
+ "key_lines": [
+  "worst of all maximizing shareholder value isn't even good for the shareholders",
+  "if you hate your job here is a history lesson for you",
+  "picking up pennies in front of a steamroller"
+ ]
+}

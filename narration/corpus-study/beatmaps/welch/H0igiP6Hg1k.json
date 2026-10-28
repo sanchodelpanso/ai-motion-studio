@@ -1,0 +1,180 @@
+{
+ "id": "H0igiP6Hg1k",
+ "channel": "welch",
+ "title": "Self Driving Cars [S1E2: ALVINN]",
+ "premise": "A grad student at Carnegie Mellon replaced hand-coded vision pipelines with a small neural network that learned to steer directly from images and human driving data, launching the end-to-end approach to self-driving cars.",
+ "central_question": "How did a neural network learn to drive a car just by watching a human do it, with no one programming what to look for?",
+ "hook": {
+  "type": "mystery",
+  "description": "The episode opens by reminding viewers of an unresolved puzzle from the previous episode: how a team drove across the entire US almost fully autonomously less than a decade after a clunky early project, and promises to explain the method that made it possible.",
+  "seconds_to_central_question": 60,
+  "why_it_works": "It treats this as episode 2 of a serial, so it leans on an unresolved cliffhanger from the last video and a stated 'let's get to the bottom of this' framing, which trades on accumulated curiosity rather than building suspense from zero."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "recap",
+   "summary": "Reminds the viewer of the prior episode's unsolved mystery (the 98% autonomous US crossing) and sets up a trip back to 1980s CMU to find the answer.",
+   "technique": "serialized cliffhanger recap used as a hook"
+  },
+  {
+   "start": "00:20",
+   "role": "setup",
+   "summary": "Introduces CMU's Navlab vehicle and notes that one student's approach proved more robust than other contemporary vision algorithms.",
+   "technique": "foreshadowing a 'winning' method before explaining it"
+  },
+  {
+   "start": "01:00",
+   "role": "recap",
+   "summary": "Walks back through the prior episode's ALV pipeline (segment road pixels, find boundaries, project to world space, compute steering) to set a baseline.",
+   "technique": "re-explaining old material as a contrast point for the new idea"
+  },
+  {
+   "start": "02:10",
+   "role": "reveal",
+   "summary": "Reframes the entire driving problem as one abstract math function: image pixels in, single steering angle out.",
+   "technique": "abstraction that collapses a complex engineered system into one simple mental model"
+  },
+  {
+   "start": "02:50",
+   "role": "history",
+   "summary": "Notes that in the same year, Hinton published backpropagation, reviving interest in neural networks, which the student later encountered.",
+   "technique": "parallel historical timeline used to motivate the key idea"
+  },
+  {
+   "start": "03:20",
+   "role": "mechanism",
+   "summary": "Introduces the core idea via the inventor's own quoted explanation: let the network figure out steering by watching how a human reacts.",
+   "technique": "quoting the originator to deliver the pivotal idea instead of stating it plainly"
+  },
+  {
+   "start": "03:50",
+   "role": "mechanism",
+   "summary": "Defines supervised learning for this task: paired images and human steering angles, with held-out test laps.",
+   "technique": "plain restatement of jargon in concrete, task-specific terms"
+  },
+  {
+   "start": "04:20",
+   "role": "mechanism",
+   "summary": "Describes the ALVIN network architecture in detail: downsampled blue-channel pixels, weighted connections to four hidden units, then to an output angle.",
+   "technique": "step-by-step construction of a visual, numeric model so the viewer can watch it built"
+  },
+  {
+   "start": "06:00",
+   "role": "demonstration",
+   "summary": "Shows weights as colored heatmap images starting as random noise, then trains the network while plotting the loss curve and comparing predicted vs human steering on a test lap.",
+   "technique": "live visual demonstration that turns an abstract training process into something watchable and verifiable"
+  },
+  {
+   "start": "08:00",
+   "role": "payoff",
+   "summary": "Confirms the network's predictions converge to match the human driver's steering on the test lap.",
+   "technique": "payoff of the demonstration beat, proof-by-visualization"
+  },
+  {
+   "start": "08:10",
+   "role": "reveal",
+   "summary": "Inspects the learned weights after training and finds they resemble lane-marker detectors, despite never being told what lane markers are.",
+   "technique": "second, deeper reveal nested inside the first payoff, rewarding continued attention"
+  },
+  {
+   "start": "09:00",
+   "role": "history",
+   "summary": "Traces the real-world legacy: ALVIN drove at 1 mph, then 70 mph on Navlab 2, then resurfaces in a 2016 NVIDIA deep learning system.",
+   "technique": "rapid historical montage showing an idea's long tail of influence"
+  },
+  {
+   "start": "09:40",
+   "role": "complication",
+   "summary": "Points out that steering is only half the problem (no gas/brake yet) and names the overall approach 'end-to-end' learning.",
+   "technique": "immediately undercutting the just-achieved success to open a new gap"
+  },
+  {
+   "start": "10:00",
+   "role": "complication",
+   "summary": "Cuts to two industry experts flatly stating end-to-end deep learning isn't viable for production self-driving cars.",
+   "technique": "authority voices used to contradict the narrative's own momentum"
+  },
+  {
+   "start": "10:40",
+   "role": "outro",
+   "summary": "Returns to the opening mystery, reveals the twist that the inventor himself did NOT use this method to cross the US, and poses new questions for next episode.",
+   "technique": "reopening the original cliffhanger with a contradiction to force a sequel"
+  }
+ ],
+ "curiosity_gaps": [
+  "How did they cross the US 98% autonomously in 1995? — opened at 00:00, explicitly left unresolved at the end to carry into episode 3",
+  "How did ALVIN actually learn to steer without being told what to look for? — opened around 03:20, paid off at 08:10 when the weights reveal lane-marker patterns",
+  "If end-to-end learning works so well, why didn't they use it for the real cross-country drive? — opened at 09:40–10:00 via expert skepticism, left as the explicit hook for the next episode"
+ ],
+ "analogies": [
+  {
+   "concept": "the whole self-driving steering problem",
+   "analogy": "a single giant math function that takes an image and spits out one number",
+   "how_it_is_used": "introduced early as a simplifying frame before any neural network detail, then reused throughout to let the viewer compare the old hand-coded approach and the new learned approach as two solutions to the same function"
+  },
+  {
+   "concept": "neural network weights",
+   "analogy": "colored heatmap images (yellow for positive, purple for negative)",
+   "how_it_is_used": "introduced as a visualization tool before training, then revisited after training as evidence the network learned a real pattern (lane markers), turning an abstract parameter set into a before/after visual proof"
+  }
+ ],
+ "misconceptions": [
+  "Implicit assumption that more capable AI methods (end-to-end deep learning) must be the path to production self-driving cars; the video confronts this directly at the end by playing contradicting expert soundbites after building up the method's apparent success."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "serialized cliffhanger",
+   "how": "opens by referencing last episode's unresolved question and closes by deepening rather than resolving it, explicitly promising answers 'next time'"
+  },
+  {
+   "move": "quote the inventor at the pivotal moment",
+   "how": "instead of narrating the key insight himself, the narrator cuts to Dean Pomerleau's own words describing the idea of letting the network 'figure it out'"
+  },
+  {
+   "move": "undercut your own success",
+   "how": "right after proving the method works (steering learned, lane detectors emerged), the narrator immediately points out it's only half the problem and then plays expert quotes dismissing the whole approach"
+  },
+  {
+   "move": "visual proof over verbal claim",
+   "how": "rather than asserting the network learned something meaningful, the narrator has the viewer watch the weight heatmaps go from random noise to lane-marker-like patterns"
+  },
+  {
+   "move": "reframe before building",
+   "how": "collapses the engineered pipeline into an abstract input/output function before introducing the neural network, so the new approach reads as just another way to fill in the same box"
+  }
+ ],
+ "voice": {
+  "person": "uses 'I' for personal commentary and framing, switches to 'we' when walking through the construction of the model and running the experiment together with the viewer",
+  "tone": "measured, curious, methodical, lightly enthusiastic",
+  "sentence_style": "long, run-on explanatory sentences mixed with short rhetorical questions like 'now here's where it gets interesting' or 'but why'",
+  "humor": "none",
+  "signature_habits": [
+   "frequent verbal signposting such as 'now here's where it gets interesting' or 'remarkably'",
+   "restating technical jargon immediately in plain terms",
+   "ending on a direct unresolved question posed to the viewer"
+  ]
+ },
+ "visual_dependence": "high — the entire training and weight-visualization sequence depends on the viewer watching heatmaps and plotted curves evolve on screen; narration repeatedly says things like 'notice' and 'if we have a look at the weights' to hand control of the explanation to the visuals",
+ "numbers_and_evidence": "Concrete technical numbers (64x60 pixel downsampling, 3,840 inputs, four hidden units, specific vehicle speeds like 1 mph then 70 mph) are used to ground the abstract neural network in something measurable; authority is established via direct quotes from the method's inventor and two named industry executives rather than from narration alone.",
+ "ending": {
+  "type": "open_question",
+  "description": "Reveals that the very inventor of the successful learning method did not use it for the famous cross-country drive, and poses the unresolved questions of why not and how the real drive was actually done, explicitly deferring answers to the next episode."
+ },
+ "transferable_lessons": [
+  "Open a new episode by restating last episode's unresolved mystery rather than a fresh hook, to carry momentum across a series.",
+  "Before introducing a technical method, collapse the whole problem into one abstract input/output frame so later competing solutions can be compared on equal footing.",
+  "Deliver the pivotal idea in the original inventor's own words instead of paraphrasing it, to lend it authenticity and simplicity.",
+  "Pair every abstract training process with a visual proof the viewer can watch converge (loss curve, predictions overlaying ground truth) rather than asserting success.",
+  "After proving a method works, immediately introduce a complication or contradicting expert opinion so success doesn't read as the end of the story.",
+  "End on a reversal (the inventor didn't use his own breakthrough for the headline achievement) to force curiosity into the next episode."
+ ],
+ "weaknesses": [
+  "The architecture walkthrough (downsampling, weight multiplication, hidden units) is dense and purely verbal in places, likely hard to follow without pausing on the visuals.",
+  "The pivot to 'end-to-end' terminology and the two expert soundbites near the end feels abrupt, arriving right after the technical payoff with little transition."
+ ],
+ "key_lines": [
+  "why don't we just try and let the network figure it out",
+  "I do not believe in end-to-end deep learning is a solution"
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "id": "w-DVTHH1ux8",
+ "channel": "how-money-works",
+ "title": "50% Of AI Data Centers Have Quietly Been Cancelled Or \"Delayed\"",
+ "premise": "Behind the record-breaking capital spending and chip sales of the AI boom lies a dangerous physical and financial bottleneck: half of planned data centers are stalled by power shortages, forcing tech giants to stockpile rapidly depreciating GPUs in warehouses.",
+ "central_question": "If tech companies are buying tens of billions of dollars worth of Nvidia chips every year, where are they all going when half the data centers meant to house them aren't even built?",
+ "hook": {
+  "type": "paradox",
+  "description": "The narrator contrasts the staggering scale of AI infrastructure spending—surpassing the Apollo program and US single-family home construction—with the reality that zero AI software companies have turned a profit and over half of this year's planned data centers have been delayed or canceled.",
+  "seconds_to_central_question": 115,
+  "why_it_works": "It weaponizes cognitive dissonance: the viewer already knows AI spending is massive and Nvidia is booming, so learning that the physical buildings to hold those chips aren't actually being built creates an immediate accounting mystery."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes the massive $400 billion scale of 2025 AI capital expenditure using historical and housing-market comparisons, then notes that no AI company except hardware suppliers like Nvidia has turned a profit in four years.",
+   "technique": "Stacks increasingly relatable scale comparisons before undercutting the entire sum with a single missing fundamental (profit)."
+  },
+  {
+   "start": "01:24",
+   "role": "complication",
+   "summary": "Challenges the cliché 'selling shovels in a gold rush' defense of Nvidia by revealing that over half of the data centers meant to open this year have been delayed or canceled.",
+   "technique": "Invokes a cliché the audience trusts, then breaks its physical premise."
+  },
+  {
+   "start": "01:55",
+   "role": "question",
+   "summary": "Stacks three logical contradictions—insatiable chip demand alongside rising inventory, six-year accounting depreciation for yearly-obsolete chips, and missing grid power—followed by a rapid montage of news and executive clips.",
+   "technique": "Rapid-fire paradox stacking punctuated by a cold audio montage to prove the crisis is unfolding in real time."
+  },
+  {
+   "start": "02:56",
+   "role": "setup",
+   "summary": "Tempers sensationalism by admitting a YouTube video won't outsmart Wall Street on the most analyzed stock in history, then frames the investigation around three fundamental questions facing Nvidia.",
+   "technique": "Self-deprecating credibility check that lowers viewer skepticism before laying out a three-part roadmap."
+  },
+  {
+   "start": "03:32",
+   "role": "mechanism",
+   "summary": "Investigates the first question—where the chips are going—by comparing Nvidia's claimed 10 GW of annual GPU shipments against Goldman Sachs and Sightline Climate data showing only 7.7 GW of existing capacity and 6.3 GW actually under construction.",
+   "technique": "Pits a CEO's boast directly against on-the-ground physical capacity arithmetic."
+  },
+  {
+   "start": "05:25",
+   "role": "complication",
+   "summary": "Tightens the math by granting the most generous possible assumptions for construction and upgrades, then revealing that non-compute overhead (cooling, networking) eats roughly half a data center's wattage—making it physically impossible to plug in 10 GW of new GPUs.",
+   "technique": "Steelmans the opposing case with maximum generosity, then uses a technical definition detail to prove the math still fails."
+  },
+  {
+   "start": "07:12",
+   "role": "sponsor",
+   "summary": "Pitches personal finance platform Monarch Money, transitioning via the channel's title catchphrase about tracking where money goes.",
+   "technique": "Thematic bridge tying corporate accounting chaos to personal budget tracking."
+  },
+  {
+   "start": "08:30",
+   "role": "analogy",
+   "summary": "Introduces the second problem (power bottlenecks) by explaining why data centers are suddenly measured in gigawatts rather than compute speed, comparing his 15-watt Mac Mini to his 150-watt old gaming PC.",
+   "technique": "Uses a personal, mundane consumer tech comparison to make an industrial unit of measurement intuitive."
+  },
+  {
+   "start": "09:42",
+   "role": "mechanism",
+   "summary": "Explains that cheap electrical infrastructure (<10% of build cost, like transformers) is the real bottleneck due to price spikes and tariffs, triggering a 'bullwhip effect' where companies hoard GPUs in warehouses just to keep their place in line, leaving completed Santa Clara facilities sitting dark.",
+   "technique": "Pairs a formal supply-chain concept (bullwhip effect) with a concrete, ironic geographic example right next to Nvidia's HQ."
+  },
+  {
+   "start": "11:32",
+   "role": "reveal",
+   "summary": "Points to Nvidia's latest financial report showing its own inventory has quadrupled since 2024 alongside slower customer payments—an anomaly ironically spotted first by an LLM market algorithm.",
+   "technique": "Reveals the smoking gun hidden inside a seemingly triumphant earnings report."
+  },
+  {
+   "start": "12:29",
+   "role": "complication",
+   "summary": "Distinguishes between power capacity and ongoing energy costs, showing how grid strain and a natural-gas price spike from war in Iran are doubling operating costs for off-grid gas-turbine data centers.",
+   "technique": "Pivots from a capital-expenditure problem to an operating-expense squeeze using geopolitical news."
+  },
+  {
+   "start": "13:24",
+   "role": "mechanism",
+   "summary": "Introduces the third problem: big tech companies depreciate AI chips over six years to inflate paper profits, even though the hardware is operationally viable for closer to three.",
+   "technique": "Translates dry corporate tax accounting into a clear mechanism for artificially propping up stock hype."
+  },
+  {
+   "start": "14:27",
+   "role": "payoff",
+   "summary": "Synthesizes all three problems: Nvidia's annual release cycle makes warehoused chips obsolete before their buildings get power, while rising energy costs make running older chips more expensive than the revenue they generate, turning multi-million-dollar racks into e-waste.",
+   "technique": "Converges the three separate threads (warehousing, energy costs, depreciation) into a single death-spiral scenario."
+  },
+  {
+   "start": "16:10",
+   "role": "outro",
+   "summary": "Concedes that irrational markets can persist as long as financing flows, but warns that the private credit firms bankrolling data centers (like Blue Owl and BlackRock) are now hitting their own crisis, teeing up the next video.",
+   "technique": "Acknowledges the main counterargument ('markets stay irrational'), then undercuts it with a cliffhanger into an adjacent financial sector."
+  }
+ ],
+ "curiosity_gaps": [
+  "How can tech companies spend record sums on data centers while cancelling or delaying half of them? (Planted at 01:40, paid off at 10:17 via the bullwhip effect and warehouse hoarding.)",
+  "Where are Nvidia's 10 gigawatts of shipped GPUs actually going if global data center capacity isn't big enough to plug them in? (Planted at 03:32, paid off at 10:17–11:32 with buyer warehousing and Nvidia's quadrupled inventory.)",
+  "Why are computer facilities suddenly being measured in electrical watts instead of processing power? (Planted at 08:30, paid off at 09:20 when grid power is revealed as the primary industry bottleneck.)",
+  "Why did critics attack Nvidia over accounting depreciation when Nvidia doesn't even own the depreciating hardware? (Planted at 14:27, paid off at 14:46 by showing that honest accounting at Microsoft/Meta would crush GPU orders.)"
+ ],
+ "analogies": [
+  {
+   "concept": "$400 billion in single-year AI CapEx",
+   "analogy": "Nine inflation-adjusted Manhattan Projects, two Apollo programs, or the entire US single-family home construction market.",
+   "how_it_is_used": "Stacked at the very beginning to make an abstract macroeconomic figure visceral before introducing the thesis."
+  },
+  {
+   "concept": "Nvidia profiting regardless of whether AI software makes money",
+   "analogy": "Selling pickaxes and shovels during a gold rush.",
+   "how_it_is_used": "Introduced as an overused cliché the audience already knows, then broken by asking what happens when the miners stop digging holes and just pile up shovels."
+  },
+  {
+   "concept": "Why gigawatts are a flawed metric for computing output",
+   "analogy": "Comparing a 15-watt modern Mac Mini to a 150-watt 15-year-old gaming PC, or comparing FPS in Cyberpunk 2077.",
+   "how_it_is_used": "Used before the formal infrastructure explanation to ground industrial power metrics in personal PC-building intuition."
+  }
+ ],
+ "misconceptions": [
+  "Nvidia is immune to an AI bubble because it sells the physical 'shovels' — confronted by showing that shovel buyers are stockpiling unpowered chips in warehouses and Nvidia's own inventory has quadrupled.",
+  "'21.5 GW of announced data centers' means 21.5 GW of incoming GPU demand — confronted by showing less than a third is under construction, 'under construction' can mean an empty concrete slab, and roughly half of a facility's wattage goes to cooling and overhead rather than chips.",
+  "Advanced semiconductor manufacturing is the bottleneck of the AI boom — confronted by showing that mundane electrical transformers (<10% of build cost) and local utility grid hookups are what actually hold up launches."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Generous Steelman Arithmetic",
+   "how": "Repeatedly grants the most optimistic possible assumptions for the AI bull case ('Even if we generously assume... and then generously assume...') only to show the numbers still fail to add up."
+  },
+  {
+   "move": "Expectation Tempering",
+   "how": "Explicitly tells the audience that a YouTube video won't uncover a secret Wall Street missed on the most analyzed stock in history, which paradoxically makes the subsequent synthesis feel more trustworthy and grounded."
+  },
+  {
+   "move": "Causal Convergence",
+   "how": "Presents supply bottlenecks, energy prices, and accounting depreciation as three separate listicle items, then reveals in the final act that the first two actively accelerate the third."
+  },
+  {
+   "move": "The Ironic Detail",
+   "how": "Highlights dark humor in the facts—such as two finished data centers sitting unpowered down the street from Nvidia's headquarters, or an AI algorithm being the first to spot Nvidia's inventory problem."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for dry asides and personal anecdotes, shifting to inclusive first-person plural ('we') when walking through financial math and direct second-person ('you') when addressing viewer fatigue with AI hype.",
+  "tone": "Dry, skeptical, conversational, analytical",
+  "sentence_style": "Medium-to-long explanatory clauses punctuated by short, deadpan punchlines and transitional fragments ('Which sounds bad. But it gets worse.').",
+  "humor": "Light and deadpan—relies on understated irony, self-deprecation about PC RAM prices, and dry potshots at corporate jargon ('strategic acquisitions like podcasts').",
+  "signature_habits": [
+   "Working the channel name ('learn how money works') into transitions before the sponsor read and at the sign-off",
+   "Inserting brief conversational hesitations ('uh') before sarcastic understatement",
+   "Escalating between sections with variations of 'which sounds bad, but it gets worse'",
+   "Briefly breaking into first-person consumer tech or previous-video callbacks ('not to yank my own crank here')"
+  ]
+ },
+ "visual_dependence": "low — Aside from a 20-second montage of news and interview clips around 02:30 and the final end-screen callout, the argument is carried entirely by verbal prose and spoken arithmetic with no 'look at this chart' handoffs.",
+ "numbers_and_evidence": "Numbers are translated immediately into physical ratios or historical equivalents rather than left as raw dollar figures. Sources are named explicitly in the prose—combining institutional heavyweights (Goldman Sachs, International Energy Agency, Bloomberg, CNBC) with specialized investigative researchers (Sightline Climate, journalist Ed Zitron, investor Michael Burry)—while openly acknowledging where private company data is opaque.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Briefly zooming out to how private credit keeps irrational markets afloat, the narrator reveals that major AI lenders like Blue Owl and BlackRock's credit arm are now hitting turmoil, funneling the viewer directly into another video on private credit."
+ },
+ "transferable_lessons": [
+  "Attack a popular market cliché by testing its physical logistics: if everyone repeats the 'selling shovels in a gold rush' trope, count the actual holes in the ground and compare them to the number of shovels shipped.",
+  "Do 'generous math' to dismantle hype: grant the opposing argument every optimistic assumption in a row, then show that a single unglamorous technical constraint (like cooling overhead) still breaks the equation.",
+  "Disarm viewer cynicism on over-covered topics by openly admitting you aren't breaking secret news before organizing public facts that rarely get connected in the same room.",
+  "Structure multi-part explanations as converging multipliers rather than isolated list items: show in the final act how Problem A (warehousing delays) and Problem B (energy costs) actively worsen Problem C (hardware obsolescence).",
+  "Anchor macro bottlenecks in micro hardware: explain a hundred-billion-dollar industrial grid crisis by focusing on a mundane, sub-10%-cost component like a transformer or a two-building example right down the street from the company's headquarters."
+ ],
+ "weaknesses": [
+  "The news-clip montage around 02:30 drops in abruptly without verbal framing, reading as fragmented sentence shards if the viewer isn't closely watching the cutaways.",
+  "The headline claim ('50% of data centers cancelled or delayed') is asserted in the hook and audio clips, whereas the body of the script investigates a slightly different metric (6.3 GW under construction out of 21.5 GW announced through 2027) without explicitly reconciling the two statistics."
+ ],
+ "key_lines": [
+  "Logically, it's very difficult for both of those things to be true",
+  "These companies can't keep up with demand for new chips.",
+  "And yet, their inventories are growing."
+ ]
+}

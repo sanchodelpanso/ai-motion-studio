@@ -1,0 +1,156 @@
+{
+ "id": "b0h7pRbk4AI",
+ "channel": "how-money-works",
+ "title": "Being Single Is Now An Unaffordable Luxury",
+ "premise": "Staying single carries severe economic disadvantages compared to marriage because couples not only split fixed household costs much more effectively than roommates, but also benefit from career and workplace dynamics that boost household earnings—an advantage increasingly gated behind the rising cost of dating.",
+ "central_question": "Why is staying single becoming so financially punishing, and how do married couples end up earning and saving so much more?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "The narrator invokes the relatable holiday cliché of a prying relative asking when you will finally get married, then flips the annoyance on its head by claiming that relative is actually looking out for your financial survival because singlehood has become an expensive luxury.",
+  "seconds_to_central_question": 95,
+  "why_it_works": "It transforms a universally dreaded social annoyance into an urgent personal finance warning, triggering both status comparison with coupled peers and curiosity about hidden economic forces."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Opens with the familiar holiday scenario of an intrusive aunt asking about your marriage plans, then reframes her nagging as sound economic concern.",
+   "technique": "Subverts a relatable cultural trope into an unexpected financial warning."
+  },
+  {
+   "start": "00:25",
+   "role": "setup",
+   "summary": "Outlines the thesis: rising living costs punish single people, married couples causally earn more money, and expensive dating locks lower earners out of these benefits.",
+   "technique": "Stacks escalating stakes by moving from obvious expense-splitting to surprising income disparities and systemic traps."
+  },
+  {
+   "start": "01:36",
+   "role": "sponsor",
+   "summary": "Pitches a budgeting and subscription-cancellation app, weaving in personal anecdotes about leaving investment banking and ordering too much takeout.",
+   "technique": "Bridges the video's cost-of-living theme directly into the sponsor's value proposition using self-deprecating personal details."
+  },
+  {
+   "start": "02:50",
+   "role": "mechanism",
+   "summary": "Breaks down how couples split fixed living expenses while explaining why having roommates fails to replicate the stability and depth of a romantic partnership.",
+   "technique": "Anticipates the viewer's most obvious counterargument ('just get roommates') and systematically dismantles it with practical examples."
+  },
+  {
+   "start": "04:05",
+   "role": "demonstration",
+   "summary": "Uses U.S. federal poverty thresholds to prove that supporting a two-person household costs only 35% more than supporting a single individual.",
+   "technique": "Anchors an abstract cost-of-living argument in official government figures to quantify the exact scale of the efficiency gap."
+  },
+  {
+   "start": "04:55",
+   "role": "complication",
+   "summary": "Transitions from saving money to earning money, introducing a subtle teaser that marriage significantly alters career income—for better or worse.",
+   "technique": "Plants a secondary curiosity gap with a brief parenthetical warning ('or maybe a lot less') before introducing the main study."
+  },
+  {
+   "start": "05:08",
+   "role": "mechanism",
+   "summary": "Introduces longitudinal data from the Bureau of Labor Statistics showing that married men earn 44% more than single men—an advantage larger than a college degree—and unpacks four competing theories for why.",
+   "technique": "Enumerates four distinct hypotheses ranging from selection bias to unpaid domestic labor and illegal workplace favoritism."
+  },
+  {
+   "start": "08:06",
+   "role": "reveal",
+   "summary": "Pays off the earlier teaser by revealing that married women actually earn 10% less than comparable single women due to employer bias, while noting that combined couple income still beats singlehood.",
+   "technique": "Delivers a sharp statistical reversal that complicates the narrative, then preemptively defuses comment-section arguments to keep focus on the household total."
+  },
+  {
+   "start": "09:05",
+   "role": "aside",
+   "summary": "Addresses why same-sex couples are missing from the findings, explaining how the 1979 cohort's age and the 2015 legalization timeline prevented data collection.",
+   "technique": "Preempts viewer questions about inclusivity by explaining the historical and methodological limits of longitudinal data."
+  },
+  {
+   "start": "09:38",
+   "role": "payoff",
+   "summary": "Synthesizes the catch-22: marriage is a massive wealth builder, but a 40% spike in dating costs over the past decade locks the people who most need those savings out of the market.",
+   "technique": "Frames the conclusion as an economic paradox using a housing market analogy."
+  },
+  {
+   "start": "10:12",
+   "role": "outro",
+   "summary": "Pivots from the earlier college degree comparison to pitch another channel video, thanks the sponsor, and closes with a comedic clip from The Office.",
+   "technique": "Turns a mid-video statistical benchmark into a seamless call-to-action for another video before ending on an ironic pop-culture punchline."
+  }
+ ],
+ "curiosity_gaps": [
+  "How does marriage causally make people earn higher salaries rather than just attracting wealthier people? (Planted at 00:46, paid off across 05:30–08:05)",
+  "Why did the narrator slip in that finding a partner might also make you earn 'a lot less' money? (Planted at 05:04, paid off at 08:06 with the data on married women)",
+  "What happens to same-sex couples in these marriage income studies? (Raised and immediately answered at 09:05)"
+ ],
+ "analogies": [
+  {
+   "concept": "The financial catch-22 of modern marriage",
+   "analogy": "Buying a house—an asset that secures your long-term financial future but has a barrier to entry that is increasingly unaffordable for average people.",
+   "how_it_is_used": "Introduced in the final payoff beat to crystallize the irony of needing money in order to access a money-saving institution."
+  },
+  {
+   "concept": "The rising cost of dating",
+   "analogy": "An increasingly expensive paywall locking away the financial benefits of a partnership.",
+   "how_it_is_used": "Used briefly in the conclusion to frame romantic courtship in modern subscription/software terms."
+  }
+ ],
+ "misconceptions": [
+  "Rich people simply get married more often (selection bias): Confronted in the setup and unpacked in the four theories, showing that while wedding costs create some sample bias, workplace perceptions and domestic division of labor actively boost married men's careers.",
+  "Single people can easily replicate a couple's savings by getting roommates: Confronted at 03:07 by highlighting roommate turnover costs, furniture replacement, and the inability to share bedrooms—plus the fact that couples can also get roommates and split a single room's share.",
+  "Married women earn less only because they leave the workforce to raise children: Confronted at 08:17 by clarifying that the 10% wage penalty persists even after researchers control for stay-at-home mothers and compare women working equivalent hours."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Channel-title thesis drop",
+   "how": "Works the channel name ('learn how money works') directly into the end of the intro setup as a transition into the main analysis."
+  },
+  {
+   "move": "Delayed caveat",
+   "how": "Presents the dramatic 44% marriage wage premium for men first to build intrigue, while dropping a three-word hint ('or a lot less') that holds back the opposite reality for women until three minutes later."
+  },
+  {
+   "move": "Comment-section preemption",
+   "how": "Explicitly acknowledges potential outrage over gender wage discrimination ('before I start a big fight in the comment section') and missing LGBTQ+ data, validating the viewer's objections before steering back to the core math."
+  },
+  {
+   "move": "Cynical parenthetical",
+   "how": "Follows up earnest sociological theories (e.g., married men work harder out of an instinct to provide) with deadpan cynical alternatives (e.g., they just stay at the office to avoid their spouse and kids)."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for dry personal asides and former investment banker credentials; second-person ('you') to address the viewer's wallet; inclusive first-person plural ('we') when walking through evidence.",
+  "tone": "Pragmatic, deadpan, slightly cynical, and analytical.",
+  "sentence_style": "Medium-to-long explanatory sentences delivered at a brisk clip, frequently punctuated by dry, conversational clauses that undercut formal economic findings.",
+  "humor": "Light and deadpan; relies on cynical workplace truths, topical digs at disgraced tech figures, and self-deprecating remarks about San Francisco rent and personal spending.",
+  "signature_habits": [
+   "Weaving the channel's exact name into the intro thesis statement and final sign-off",
+   "Dropping casual references to his past career in investment banking or living in expensive cities",
+   "Appending a cynical, real-world motive immediately after stating an idealized academic theory",
+   "Directly addressing the audience's likely arguments in the comments section to keep the scope narrow"
+  ]
+ },
+ "visual_dependence": "low — the script is completely self-contained audio exposition that never points to the screen, relying instead on stock footage, simple text/chart overlays for statistics, and an unannounced comedic reaction clip at the very end.",
+ "numbers_and_evidence": "Uses specific, memorable benchmarks rather than overwhelming spreadsheets: contrasts HHS single vs. couple poverty lines ($13,590 vs. $18,310 to yield the 35% figure), cites the 12,686-person 1979 National Longitudinal Survey of Youth for the +44% male / -10% female marriage gap, and references a Time article for the 40% decade rise in dating costs.",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Pivots from the statistic that marriage beats a college degree into a direct plug for another video about better investments than college, followed by an unannounced comedy clip from The Office about singlehood."
+ },
+ "transferable_lessons": [
+  "Hook viewers by taking an annoying, universally recognized social cliché and arguing that the annoying person actually has a mathematically valid point.",
+  "Defeat the viewer's most obvious counterargument in your very first body section (like explaining why roommates don't equal a partner) to earn credibility for the rest of the video.",
+  "Translate abstract efficiency advantages into concrete government thresholds (like comparing one-person and two-person poverty lines) so the audience feels the exact percentage difference.",
+  "When a dataset shows opposite outcomes for different groups, withhold one group's result behind a brief verbal teaser ('or maybe a lot less') to create a mid-video reveal.",
+  "Preemptively answer methodological blind spots in your data (such as why a 1979 cohort lacks data on legal same-sex marriage) so viewers don't dismiss your research in the comments.",
+  "Turn a comparative benchmark used mid-video (like comparing an effect size to a college degree) into the bridge for your end-screen video recommendation."
+ ],
+ "weaknesses": [
+  "In the first body beat (02:58), a caption/script slip says the cost of housing and utilities is 'higher for a couple versus a single person, but it's not doable' (likely meaning 'not double'), which briefly muddies the basic math.",
+  "The abrupt transition at the very end into an unintroduced quote from The Office (Ryan Howard's 'every day I get a little more desperate') reads strangely in pure text/audio if the viewer doesn't recognize the visual clip."
+ ],
+ "key_lines": [
+  "being single is becoming an unaffordable luxury for a lot of people",
+  "married men earn on average 44 more than men who are not",
+  "being married is kind of like buying a house"
+ ]
+}

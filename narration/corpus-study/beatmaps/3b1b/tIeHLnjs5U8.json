@@ -1,0 +1,160 @@
+{
+ "id": "tIeHLnjs5U8",
+ "channel": "3b1b",
+ "title": "Backpropagation calculus | Deep Learning Chapter 4",
+ "premise": "The calculus of backpropagation is simply the multivariable chain rule applied along a network's computational graph, translating tiny nudges in weights and biases into cascading nudges in the final cost.",
+ "central_question": "How do you actually write down and compute the calculus equations that tell a neural network how to adjust its weights and biases?",
+ "hook": {
+  "type": "other",
+  "description": "The narrator sets expectations by framing the video as a formal sequel to the previous intuitive installment, validating that the math can feel confusing, encouraging viewers to pause, and promising a machine-learning perspective on the chain rule that feels different from standard calculus class.",
+  "seconds_to_central_question": 46,
+  "why_it_works": "It disarms math anxiety upfront while appealing to the viewer's desire for insider mastery—specifically, learning how machine learning practitioners mentally model derivatives differently than textbook calculus."
+ },
+ "beats": [
+  {
+   "start": "00:04",
+   "role": "hook",
+   "summary": "Frames the video as the formal calculus companion to Part 3, normalizes confusion, and promises an applied machine-learning take on the chain rule.",
+   "technique": "Expectation-setting and psychological reassurance before heavy technical content."
+  },
+  {
+   "start": "00:34",
+   "role": "setup",
+   "summary": "Strips away complexity by introducing a toy network with just one neuron per layer, narrowing the immediate goal to finding how sensitive the cost is to the final layer's connection.",
+   "technique": "Extreme simplification (1D toy model) to isolate the core mechanism before adding indices."
+  },
+  {
+   "start": "01:05",
+   "role": "setup",
+   "summary": "Defines notation for layer activations, target output, the single-example cost function, weights, biases, and the intermediate weighted sum z.",
+   "technique": "Just-in-time notation building, explaining why superscripts are used instead of subscripts to preempt confusion."
+  },
+  {
+   "start": "02:10",
+   "role": "intuition",
+   "summary": "Groups the flood of new symbols into a causal chain leading to the cost, suggesting the viewer picture each variable as a point on its own number line.",
+   "technique": "Zooming out from algebra to a mental model (causal dependency tree and number lines) to prevent symbol overload."
+  },
+  {
+   "start": "02:41",
+   "role": "mechanism",
+   "summary": "Translates the partial derivative ∂C/∂w into physical intuition: the ratio of a tiny nudge in cost to a tiny 0.01 nudge in weight, rippled through intermediate variables z and a.",
+   "technique": "Physicalizing abstract notation ('tiny nudge') to make the chain rule feel like a mechanical chain reaction."
+  },
+  {
+   "start": "03:45",
+   "role": "mechanism",
+   "summary": "Evaluates the three constituent derivatives of the chain rule explicitly and translates each algebraic result back into plain-English meaning about network behavior.",
+   "technique": "Alternating between symbolic evaluation and immediate qualitative interpretation ('sit back and remind yourself of what they all mean')."
+  },
+  {
+   "start": "05:03",
+   "role": "generalization",
+   "summary": "Connects the derivative to Hebbian learning ('neurons that fire together wire together') and scales the single-example derivative up to the full averaged cost gradient.",
+   "technique": "Callback to earlier conceptual intuition followed by zooming out to the macro optimization picture."
+  },
+  {
+   "start": "05:40",
+   "role": "payoff",
+   "summary": "Shows that solving for the weight derivative already did over half the work, quickly deriving the sensitivity to bias and to the previous layer's activation—revealing how the backward pass iterates.",
+   "technique": "Demonstrating mathematical leverage: reusing existing intermediate terms to unlock the rest of the algorithm effortlessly."
+  },
+  {
+   "start": "06:51",
+   "role": "complication",
+   "summary": "Anticipates the viewer's skepticism that a multi-neuron network will be exponentially harder, then introduces subscript indices k and j for a full layer.",
+   "technique": "Raising a natural objection ('you might think this is an overly simple example') only to deflate it."
+  },
+  {
+   "start": "08:04",
+   "role": "reveal",
+   "summary": "Shows that the weight derivative in a multi-neuron layer is virtually identical to the toy model, except that sensitivity to a previous activation now sums across multiple outgoing paths.",
+   "technique": "Structural comparison: holding the equation template constant so the single genuine change (summing over paths) stands out clearly."
+  },
+  {
+   "start": "09:13",
+   "role": "outro",
+   "summary": "Congratulates the viewer for grasping the core math of backpropagation and reassures them that taking time to digest the layers of complexity is completely normal.",
+   "technique": "Validation and encouragement to close a dense technical lesson."
+  }
+ ],
+ "curiosity_gaps": [
+  "How do machine learning practitioners think about the chain rule differently from introductory calculus courses? (Planted at 00:22, paid off between 02:10 and 03:45 via the computational graph / cascading nudges view.)",
+  "Why are layer indices written as superscripts in parentheses instead of normal subscripts? (Planted at 01:13, paid off at 06:58 when subscripts k and j are introduced for individual neurons within a layer.)",
+  "Won't moving from a single-neuron-per-layer toy network to a real multi-neuron network make the calculus exponentially more complicated? (Planted at 06:41, paid off at 06:51–09:05 by showing only the path-summation step changes.)"
+ ],
+ "analogies": [
+  {
+   "concept": "Variables in a neural network's forward pass",
+   "analogy": "Sliders on individual little number lines",
+   "how_it_is_used": "Introduced right after defining the algebraic equations (02:34) to remind the viewer that all the indexed symbols are just plain numbers that can be nudged up or down."
+  },
+  {
+   "concept": "Differentials / partial derivatives (∂w, ∂C)",
+   "analogy": "A tiny physical nudge (e.g., changing w by 0.01) causing a chain reaction of nudges",
+   "how_it_is_used": "Used continuously from 02:50 to 05:00 to replace limit-based calculus definitions with tangible cause-and-effect ratios."
+  },
+  {
+   "concept": "The ∂z/∂w = a^(L-1) term in the gradient",
+   "analogy": "Hebbian plasticity ('neurons that fire together wire together')",
+   "how_it_is_used": "Used after computing the derivative (05:03) to link a dry algebraic factor back to a memorable neuroscience adage introduced in the previous video."
+  }
+ ],
+ "misconceptions": [
+  "Superscripts like a^(L) represent exponents — preempted immediately at 01:13 by explicitly stating they are layer indices so subscripts can be saved for later.",
+  "Going from a 1-neuron-per-layer network to a full multi-neuron network makes the calculus exponentially more complicated — confronted at 06:41 and dismantled by showing the equations stay nearly identical except for summing over multiple influence paths."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Permission to pause",
+   "how": "Explicitly tells the viewer when the screen is crowded with symbols (00:13, 03:52, 08:25) and invites them to pause and ponder rather than rushing ahead."
+  },
+  {
+   "move": "Formula-to-English translation",
+   "how": "Never leaves a derived expression as pure algebra; immediately translates `2(a - y)` and `a^(L-1)` into intuitive statements about proportional error and neuron strength (04:08, 04:41)."
+  },
+  {
+   "move": "Toy-to-general scaffolding",
+   "how": "Spends the first two-thirds of the video solving a degenerate 1-neuron-per-layer case completely so that the general multi-neuron case requires learning only one new idea (summing over paths)."
+  },
+  {
+   "move": "Effort-to-payoff reassurance",
+   "how": "After a grueling derivation of the first partial derivative, reassures the viewer at 05:40 that 'it's more than 50% of the work' because the remaining derivatives reuse the exact same chain structure."
+  }
+ ],
+ "voice": {
+  "person": "Conversational blend of inclusive 'we/our' for the shared mathematical journey, first-person 'I' for notation choices and personal study habits, and direct 'you' when prompting the viewer to visualize or pause.",
+  "tone": "Patient, empathetic, lucid, and quietly encouraging.",
+  "sentence_style": "Medium-to-long spoken sentences with natural conversational clauses, punctuated by short grounding questions ('All of these are just numbers, right?') and deliberate meta-commentary on cognitive load.",
+  "humor": "none",
+  "signature_habits": [
+   "Explicitly coaching the viewer to 'pause and ponder' or 'sit back and remind yourself what they all mean' after symbol-heavy steps",
+   "Calling incremental changes 'some tiny nudge' instead of differentials or infinitesimals",
+   "Apologizing for or justifying notation choices before the viewer can get annoyed by them",
+   "Using phrases like 'Now I don't know about you, but...' to empathize with getting lost in formulas"
+  ]
+ },
+ "visual_dependence": "high, as the narration constantly relies on deictic references ('this del w term', 'on screen right now, there's a lot of symbols', 'each one as having its own little number line') where visual diagrams of computational graphs, number-line nudges, and color-coded chain rule terms carry the structural explanation.",
+ "numbers_and_evidence": "Uses concrete miniature numerical examples ('3 weights and 3 biases', '0 or 1', 'a change by 0.01') purely to anchor abstract symbols in reality; relies on direct mathematical derivation rather than external data or citations.",
+ "ending": {
+  "type": "summary",
+  "description": "Congratulates the viewer ('pat yourself on the back'), summarizes how these chain rule expressions form the gradient components that let networks learn by stepping downhill, and normalizes needing time to digest the complexity."
+ },
+ "transferable_lessons": [
+  "Strip a multidimensional system down to a 1-dimensional toy version first so the audience masters the mechanism before dealing with indexing notation.",
+  "Justify unusual notation choices the exact second you introduce them, explaining what future problem the notation is saving them from.",
+  "After every algebraic derivation, force a pause to translate the resulting formula back into a plain-English statement about physical or system behavior.",
+  "Replace abstract calculus language with tactile verbs like 'nudge' and concrete numbers like '0.01' to make derivatives feel mechanical.",
+  "When transitioning from a toy model to the general case, keep the visual and algebraic layout identical so the audience only has to spot the single new difference.",
+  "Explicitly acknowledge when the screen is crowded with symbols and give the audience permission to pause, reducing cognitive panic."
+ ],
+ "weaknesses": [
+  "Contains no standalone narrative hook; opens as a pure textbook continuation ('The hard assumption here is that you've watched part 3'), which alienates casual viewers who haven't seen the prior installment.",
+  "Extremely high dependence on visual pointing ('this del z del w term', 'this initial derivative') makes the audio track difficult to follow without looking directly at the screen."
+ ],
+ "key_lines": [
+  "All of these are just numbers, right?",
+  "Think of it as meaning some tiny nudge to W.",
+  "What we want is their ratio."
+ ]
+}

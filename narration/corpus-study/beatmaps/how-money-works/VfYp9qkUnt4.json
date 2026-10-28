@@ -1,0 +1,164 @@
+{
+ "id": "VfYp9qkUnt4",
+ "channel": "how-money-works",
+ "title": "jUsT BUiLd MorE hOusEs!!",
+ "premise": "Building more houses has not solved the housing crisis because residential construction has uniquely lost productivity since the 1980s, private equity and venture capital interventions have worsened costs or collapsed, and macroeconomic headwinds have trapped new inventory in the wrong cities.",
+ "central_question": "Why hasn't building more houses actually made homes affordable, and why is every attempt to fix home construction failing?",
+ "hook": {
+  "type": "counterintuitive_claim",
+  "description": "After a supercut of politicians demanding more home construction, the narrator reveals that America actually has more houses than ever before and is already in a building boom—yet hundreds of thousands of new homes sit empty while companies trying to build affordable ones are doomed to fail.",
+  "seconds_to_central_question": 50,
+  "why_it_works": "It immediately invalidates the viewer's most basic assumption about supply and demand ('just build more'), creating cognitive dissonance that can only be resolved by learning why high supply isn't lowering prices."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A montage of clips calling for more homebuilding is countered by the revelation that America is already building heavily, yet new luxury units sit vacant and affordable housing startups are failing.",
+   "technique": "Juxtaposes a ubiquitous public talking point against contradicting reality to invalidate the obvious solution."
+  },
+  {
+   "start": "01:41",
+   "role": "complication",
+   "summary": "Following a montage of news clips on construction woes, the narrator shifts focus from recent post-pandemic inflation to a deeper structural problem: residential construction has become less productive since 1987.",
+   "technique": "Acknowledges the surface-level explanation (recent inflation) and sets it aside to introduce a multi-decade statistical anomaly."
+  },
+  {
+   "start": "03:04",
+   "role": "mechanism",
+   "summary": "The narrator explains that construction now yields only 80% as much output per labor hour as in 1987, noting that even a Federal Reserve investigation couldn't blame the drop on higher building quality.",
+   "technique": "Preempts the viewer's natural counterargument (maybe houses are just better now) using an authoritative institution's failed hypothesis."
+  },
+  {
+   "start": "03:54",
+   "role": "mechanism",
+   "summary": "Private equity firms roll up local trade businesses like plumbers and electricians under their original brands, loading them with acquisition debt and creating hidden local monopolies that inflate costs.",
+   "technique": "Illustrates a macro financial trend through a concrete consumer scenario (calling three plumbers who are secretly the same company)."
+  },
+  {
+   "start": "05:52",
+   "role": "sponsor",
+   "summary": "The narrator transitions from a teaser about tech-bro housing solutions into an advertisement for the business management platform Odoo.",
+   "technique": "Bridges into the ad read right after planting a major curiosity gap about Silicon Valley's intervention."
+  },
+  {
+   "start": "07:13",
+   "role": "mechanism",
+   "summary": "To explain why other sectors grew productive while construction stagnated, the narrator breaks down the two drivers of US productivity: automation/software scalability and outsourcing low-margin manufacturing overseas.",
+   "technique": "Steps back to establish a general economic baseline (the service pyramid) before showing why the target industry violates it."
+  },
+  {
+   "start": "09:00",
+   "role": "complication",
+   "summary": "Because houses must be built on-site, construction couldn't be outsourced overseas—though the narrator hints at a domestic equivalent to be discussed later—prompting venture capitalists to try moving houses into factories.",
+   "technique": "Plants a secondary open loop ('we kind of have outsourced it') while pivoting back to the main narrative thread."
+  },
+  {
+   "start": "09:42",
+   "role": "intuition",
+   "summary": "The narrator steelmans the pitch for prefabricated factory homes, explaining how standardization, weather protection, automation, and brand premiums could theoretically revolutionize construction.",
+   "technique": "Builds up the logical and financial appeal of a solution before revealing its total failure."
+  },
+  {
+   "start": "10:38",
+   "role": "reveal",
+   "summary": "A wave of billions-backed prefab startups—like Katerra and Veev—collapsed into bankruptcy because factories are wildly expensive to run and buyers view the output as glorified mobile homes.",
+   "technique": "Rattles off a rapid-fire graveyard of failed billion-dollar startups to prove the failure is systemic, not isolated."
+  },
+  {
+   "start": "11:36",
+   "role": "complication",
+   "summary": "With institutional VCs burned, newer prefab companies like Boxabl are using crowdfunding loopholes and tenuous celebrity hype to raise hundreds of millions from retail investors despite tiny sales.",
+   "technique": "Escalates the stakes by showing how a failed VC thesis has mutated into a trap for ordinary retail investors."
+  },
+  {
+   "start": "12:51",
+   "role": "reveal",
+   "summary": "Returning to the earlier outsourcing teaser, the narrator explains that construction relied on undocumented immigrant labor to keep wages low, and immigration crackdowns measurably drive up building costs.",
+   "technique": "Closes the previously planted curiosity gap and backs a politically sensitive claim with historical study data from 2005–2013."
+  },
+  {
+   "start": "13:57",
+   "role": "mechanism",
+   "summary": "Tariffs on materials like copper and high interest rates compound on builders via land 'holding costs,' creating a feedback loop where tariff-driven inflation keeps interest rates and building costs elevated.",
+   "technique": "Introduces a specific industry term ('holding costs') and traces a compounding causal chain."
+  },
+  {
+   "start": "15:02",
+   "role": "payoff",
+   "summary": "Remote-work boomtowns in Texas, Colorado, and Florida now have a glut of homes just as workers are forced back to expensive coastal hubs where new construction is too costly to build.",
+   "technique": "Synthesizes all preceding supply and cost mechanisms into a final geographic irony that directly answers the title."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why are dozens of well-funded startups trying to build affordable medium-density homes almost guaranteed to fail? (Planted at 00:50, paid off at 10:38–12:30)",
+  "Why has residential construction become 20% less productive per labor hour since 1987 while every other industry surged? (Planted at 02:02, paid off across 03:54–09:20)",
+  "What is the 'tech bro' solution to the construction productivity crisis and why hasn't outside investment worked? (Planted at 05:58 before the sponsor, paid off at 09:30–12:30)",
+  "How did the US 'sort of' outsource on-site construction jobs if houses have to be built where they stand? (Planted at 09:20, paid off at 12:51)"
+ ],
+ "analogies": [
+  {
+   "concept": "Residential construction productivity and standardization",
+   "analogy": "Automotive manufacturing (building cars on automated assembly lines and branding models with badges)",
+   "how_it_is_used": "Introduced early to explain labor productivity metrics, then extended in the second half to show why Silicon Valley assumed houses could be built and branded like cars—before breaking the analogy by showing factories are too costly and buyers treat prefab homes like mobile homes."
+  }
+ ],
+ "misconceptions": [
+  "Misconception: We have a housing crisis simply because we aren't building enough homes. Confronted right in the hook by showing total and per-capita housing is at historic highs, alongside hundreds of thousands of vacant new units.",
+  "Misconception: Construction takes longer per house today because modern houses are built to much higher quality standards. Confronted by citing a Federal Reserve investigation that tested this exact excuse and found zero evidence of improved build quality.",
+  "Misconception: Getting three independent quotes from local tradespeople ensures competitive pricing. Confronted by showing how private equity roll-ups keep legacy local branding so homeowners unknowingly solicit three bids from the same parent company.",
+  "Misconception: High US productivity growth means American workers have become vastly better at making things. Confronted by explaining the 'service pyramid'—showing that the US simply offshored low-output extraction and manufacturing jobs while keeping high-revenue corporate roles."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Good news / bad news pivot",
+   "how": "Repeatedly introduces an encouraging market response ('The good news is...') only to immediately undercut it with a harsh financial reality ('The bad news is...'), used both for prefab startups at 00:50 and VC skepticism shifting risk onto retail investors at 11:51."
+  },
+  {
+   "move": "Steelman before teardown",
+   "how": "Spends a full minute earnestly laying out the engineering and branding advantages of factory-built housing as if pitching it to investors, making the abrupt transition ('The problem is it hasn't worked') land with much greater comedic and analytical punch."
+  },
+  {
+   "move": "Self-aware channel callback",
+   "how": "Feigns suspense about the culprit behind declining trade productivity before deadpanning that longtime viewers already know the answer is private equity."
+  },
+  {
+   "move": "Ironic reassurance",
+   "how": "Uses sarcastic comfort phrases ('But don't worry, the tech bros have a solution' or 'a cool trick that definitely didn't have any unintended consequences') to signal skepticism during transitions."
+  }
+ ],
+ "voice": {
+  "person": "Collective first-person ('we', 'us Americans') for economic trends, shifting to second-person ('you') for consumer pain points and occasional first-person ('I') for dry editorial asides.",
+  "tone": "Cynical, dryly witty, conversational, and analytically grounded.",
+  "sentence_style": "Medium-length explanatory sentences punctuated by short, deadpan punchlines and conversational transitions ('Okay, so...', 'Well, the good news is...').",
+  "humor": "Frequent dry sarcasm and dark economic irony (e.g., joking about soundproofing a 30-year mortgage 'coffin', mocking 'avocado toast' tropes, and calling trendy collectibles 'glorious consumer slop').",
+  "signature_habits": [
+   "Working the channel title into the thesis transition before the mid-roll sponsor",
+   "Using 'good news / bad news' parallel structures to frame market failures",
+   "Slipping sarcastic qualifiers into otherwise dry economic definitions",
+   "Citing rival or peer YouTube channels directly when they have covered a sub-topic thoroughly"
+  ]
+ },
+ "visual_dependence": "low — Aside from three brief archival news/interview montages that illustrate public sentiment and housing complaints, the verbal script is completely self-sufficient and never relies on 'look at this chart' handoffs.",
+ "numbers_and_evidence": "Anchors each major claim with a specific institutional source (Bureau of Labor Statistics, Federal Reserve, Harvard Joint Center for Housing Studies, Pew Research, company filings) paired with memorable, rounded comparison ratios (3x in autos, 30x in commercial equipment, 80% in construction, $2.4M per Apple employee) rather than dense tables of figures.",
+ "ending": {
+  "type": "summary",
+  "description": "Delivers a sharp one-sentence synthesis of the geographic mismatch—that America did build more houses, 'just in the dumbest way possible'—and immediately funnels viewers into a related video on the channel."
+ },
+ "transferable_lessons": [
+  "Open by steelmanning the most popular, common-sense slogan on your topic with a supercut of people saying it, then immediately show the data proving we are already doing it and failing.",
+  "Preempt the audience's most likely counterargument by citing an official investigation that tried to prove that exact excuse and came up empty.",
+  "Translate abstract market consolidation into a concrete consumer headache, such as calling three local contractors for competitive quotes without realizing one firm owns all three.",
+  "When explaining why a seemingly brilliant disruption failed, spend a full beat pitching the idea as persuasively as its founders did before listing the bankruptcies.",
+  "Plant an explicit open loop when transitioning between causes ('we haven't outsourced these jobs—although we kind of have, and we'll get to that later') to maintain momentum across multi-part explanations.",
+  "Cap a multi-factor explanation by showing how the factors collide geographically or temporally, turning a list of separate problems into a single ironic conclusion."
+ ],
+ "weaknesses": [
+  "The montage of news clips around 01:02–01:41 strings together disconnected soundbites (home warranties, Australian factory homes, supply cost stats) without clear context before the narrator resumes speaking.",
+  "The transition out of the Odoo sponsor read at 07:13 jumps straight into 'two main reasons why American productivity has grown' without briefly re-anchoring the viewer to the pre-roll question about tech-bro solutions."
+ ],
+ "key_lines": [
+  "Well, we've been trying.",
+  "Goldman Sachs is technically now the largest HVAC company in America."
+ ]
+}

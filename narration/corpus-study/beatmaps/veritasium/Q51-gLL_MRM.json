@@ -1,0 +1,191 @@
+{
+ "id": "Q51-gLL_MRM",
+ "channel": "veritasium",
+ "title": "How To Earthquake-Proof A House",
+ "premise": "Japan responded to the deadly 1995 Kobe earthquake by building the world's largest shake table to scientifically test and improve how buildings survive earthquakes.",
+ "central_question": "How do you actually make a building survive an earthquake?",
+ "hook": {
+  "type": "demonstration",
+  "description": "Opens on a massive machine (E-Defense) that can shake a 10-story building with the force of history's worst earthquakes, stated as fact before any explanation of why it exists.",
+  "seconds_to_central_question": 34,
+  "why_it_works": "Scale and spectacle (a machine that can throw a skyscraper around) create immediate 'what is this and why' curiosity before any context is given"
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Introduces E-Defense as an almost absurdly powerful machine without yet explaining its purpose.",
+   "technique": "lead with the wonder-object before the backstory"
+  },
+  {
+   "start": "00:34",
+   "role": "history",
+   "summary": "Flashes back to the 1995 Kobe earthquake, noting it struck a region not thought to be at risk.",
+   "technique": "origin story reframed as the 'why' behind the opening image"
+  },
+  {
+   "start": "01:39",
+   "role": "complication",
+   "summary": "States the human toll and cost, then reveals the government's response was to build the shake table itself.",
+   "technique": "turns tragedy into direct causal link to the hook object, closing the first gap"
+  },
+  {
+   "start": "02:13",
+   "role": "demonstration",
+   "summary": "Correspondent Petr is on-site watching a live test, including an anticlimactic 'white noise' run that looks like nothing happens.",
+   "technique": "embeds a mini-mystery (why run a test that does nothing?) inside the field footage"
+  },
+  {
+   "start": "03:47",
+   "role": "reveal",
+   "summary": "Engineer explains white noise is used to find a structure's natural frequency and detect damage.",
+   "technique": "pays off the on-camera confusion with an expert's mechanism explanation"
+  },
+  {
+   "start": "04:19",
+   "role": "mechanism",
+   "summary": "Breaks down the physical engineering of the table: actuators, hydraulics, nitrogen tanks, universal joints.",
+   "technique": "systematic tour from the whole table down to each component, using concrete size/weight numbers as texture"
+  },
+  {
+   "start": "07:35",
+   "role": "mechanism",
+   "summary": "Explains how real earthquakes are recorded via seismometers/geophones to produce the exact signals fed into the table.",
+   "technique": "closes the loop between 'how we simulate earthquakes' and 'how we measure real ones'"
+  },
+  {
+   "start": "08:38",
+   "role": "aside",
+   "summary": "Explains the logarithmic magnitude scale and typical frequency/severity of earthquakes at different magnitudes.",
+   "technique": "inserts a short explainer digression to recalibrate the viewer's intuition about magnitude numbers before using them later"
+  },
+  {
+   "start": "09:42",
+   "role": "demonstration",
+   "summary": "Visits the Akashi Kaikyo Bridge, revealing the 1995 earthquake physically shifted the ground enough to lengthen the bridge's final design by 80cm.",
+   "technique": "uses a concrete, almost unbelievable detail (a bridge built longer because of an earthquake) as a vivid real-world proof point"
+  },
+  {
+   "start": "10:13",
+   "role": "demonstration",
+   "summary": "Describes E-Defense's first-ever test: two matching traditional houses, one reinforced, shaken at Kobe-quake levels.",
+   "technique": "controlled side-by-side comparison as a visual/narrative proof of the core claim"
+  },
+  {
+   "start": "11:22",
+   "role": "payoff",
+   "summary": "Gives the before/after building-code statistic: pre-1981 vs post-1981 houses had roughly a 30x difference in collapse rate.",
+   "technique": "caps the house-test demonstration with a hard number that quantifies the solution's effectiveness"
+  },
+  {
+   "start": "11:57",
+   "role": "complication",
+   "summary": "Shifts focus from structural collapse to indoor injury from falling furniture, showing E-Defense tests furnished rooms too.",
+   "technique": "widens the problem scope just as the viewer thinks it's solved, adding a secondary curiosity gap"
+  },
+  {
+   "start": "14:40",
+   "role": "demonstration",
+   "summary": "Returns to live footage of the table replaying the actual Kobe earthquake signal, with visible shock from the crew.",
+   "technique": "delivers the hook's implicit promise (feel the real disaster) as an emotional payoff beat"
+  },
+  {
+   "start": "15:44",
+   "role": "complication",
+   "summary": "Engineer contrasts short violent quakes (Kobe) with long-duration ones (2011 Tohoku) and a hypothesized future mega-quake.",
+   "technique": "introduces a new, larger-scale threat to prevent the story from feeling 'solved'"
+  },
+  {
+   "start": "16:20",
+   "role": "stakes",
+   "summary": "Cites a 70% probability estimate of a future magnitude-8 Tokai earthquake and projected casualty numbers.",
+   "technique": "uses probabilistic forecasting language to make an abstract future threat feel measured and real"
+  },
+  {
+   "start": "17:28",
+   "role": "generalization",
+   "summary": "Notes that modern buildings mostly survive now, so the frontier has shifted to keeping them functional (power, water) after a quake.",
+   "technique": "reframes 'solved problem' into 'next problem,' extending the narrative arc instead of ending on resolution"
+  },
+  {
+   "start": "18:33",
+   "role": "outro",
+   "summary": "Closes on the theme that Japan chose to invest in preparation rather than wait and hope.",
+   "technique": "zooms out from engineering specifics to a broader statement of values/thesis"
+  }
+ ],
+ "curiosity_gaps": [
+  "Why does the shake table run a test (white noise) that visibly does nothing? — resolved ~03:47 by the natural-frequency explanation",
+  "Why does the opening emphasize the machine's power before explaining its origin? — resolved ~00:34-01:39 via the Kobe backstory",
+  "How much does reinforcement actually help? — resolved ~11:22-11:57 with the 30x collapse-rate statistic",
+  "If new buildings don't collapse, what's left to fix? — resolved ~17:28 with the shift to functional loss (utilities) after quakes"
+ ],
+ "analogies": [
+  {
+   "concept": "shake table testing with white noise",
+   "analogy": "like a doctor checking a patient's vitals across a range before and after stress, to detect hidden damage",
+   "how_it_is_used": "implied rather than stated outright; the engineer's explanation substitutes for a formal analogy, letting the viewer infer the diagnostic parallel"
+  }
+ ],
+ "misconceptions": [
+  "Viewer/correspondent assumption that a dramatic test should produce visible destruction immediately — corrected when the white-noise test is explained as a diagnostic step, not a destructive one",
+  "Implicit assumption that modern engineering has 'solved' earthquake safety — corrected by the pivot to utility/functional failure as the next unsolved problem"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "cold open with unexplained spectacle",
+   "how": "shows the shake table's scale before any context, forcing the viewer to want the backstory"
+  },
+  {
+   "move": "field-reporter naivety as proxy for viewer",
+   "how": "Petr's on-the-ground confusion and anticipation (wanting a wall to fall) mirrors what the audience expects, then gets corrected by the expert"
+  },
+  {
+   "move": "number recontextualization",
+   "how": "magnitude scale, g-forces, and probability stats are each briefly explained before being reused later so they land as meaningful rather than abstract"
+  },
+  {
+   "move": "escalating scope",
+   "how": "narrows from a city-wide disaster to a single wall test to a single house test to indoor furniture, then widens back out to a future mega-quake and national building codes"
+  },
+  {
+   "move": "unresolved ending on purpose",
+   "how": "frames the current engineering frontier (functional continuity, not just survival) as still open, avoiding a falsely tidy conclusion"
+  }
+ ],
+ "voice": {
+  "person": "I/we for the host's own framing and Shopify story, 'you' used sparingly for direct address, with large stretches handed over to Petr's first-person field narration and the engineer's direct quotes",
+  "tone": "curious, measured, respectful of the engineers and the disaster's human cost",
+  "sentence_style": "short declarative sentences mixed with the field correspondent's more casual, run-on spoken style; frequent short transitional sentences bridging segments",
+  "humor": "light, mostly through Petr's candid asides (admitting he wanted something to visibly break)",
+  "signature_habits": [
+   "returns to a key number or stat right after introducing a concept to anchor it",
+   "uses direct quotes from engineers rather than paraphrasing technical claims",
+   "closes sections with a quantified takeaway before moving to the next topic"
+  ]
+ },
+ "visual_dependence": "high — long stretches (the facility tour, the live shake tests, the bridge visit) depend entirely on footage the narration only lightly describes, with reactions ('oh my God', 'wow') standing in for visual description",
+ "numbers_and_evidence": "Mixes historical disaster statistics (death toll, economic cost), engineering specs (table size, actuator force, pressures), and government/expert data (building code collapse rates, earthquake probability forecasts), almost always sourced to either the on-camera engineers or stated as established fact without named studies",
+ "ending": {
+  "type": "big_picture",
+  "description": "Concludes that Japan's choice to invest heavily in earthquake research and preparedness, rather than wait for disaster, is the real lesson of the story."
+ },
+ "transferable_lessons": [
+  "Open with the most spectacular artifact of your subject before explaining what it is or why it exists, so curiosity about origin drives the next act.",
+  "Use an on-the-ground correspondent's unfiltered expectation (wanting destruction) as a stand-in for the viewer's own naive expectation, then let an expert correct it.",
+  "When introducing technical thresholds (magnitude scale, g-force), immediately tie them to a felt comparison (jet fighter g-forces, imperceptible vs damaging) so abstract units carry weight on reuse.",
+  "Prove a claim with a controlled, visual before/after comparison (two identical houses, one modified) rather than only citing statistics.",
+  "Resist ending on a tidy 'problem solved' note — show the frontier has simply moved (from collapse to post-quake functionality) to keep the subject feeling alive and ongoing.",
+  "Let field footage carry emotional payoff (the live Kobe-signal replay) only after the mechanism has been fully explained, so the moment lands with earned understanding."
+ ],
+ "weaknesses": [
+  "The mid-video detour into the magnitude scale and general earthquake statistics interrupts the facility-tour momentum and isn't tightly bound to the immediate narrative",
+  "The sponsor break sits awkwardly between two emotionally weighty segments (furniture-injury data and the live Kobe quake replay), diluting momentum",
+  "Field-footage dialogue is sometimes left in with minimal narrative framing, requiring the viewer to infer context from fragmented conversation"
+ ],
+ "key_lines": [
+  "This is the world's largest earthquake simulator.",
+  "Let's hope at least one wall falls down.",
+  "Japan didn't simply wait for more earthquakes to happen."
+ ]
+}

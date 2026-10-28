@@ -1,0 +1,152 @@
+{
+ "id": "HxdHVEzRp4A",
+ "channel": "how-money-works",
+ "title": "Strikes Just Shut Down America's Most Important Ports... WTF Happens Now? (Never mind it’s over)",
+ "premise": "The 2024 US dockworker strike appears on the surface to be an opportunistic pre-election cash grab by already well-paid workers, but it is fundamentally an existential standoff over port automation that places the economy and the White House in a no-win bind while mirroring how corporations ruthlessly pursue their own self-interest.",
+ "central_question": "Why are dockworkers shutting down America's ports right before an election, are their demands actually greedy, and how badly will this hurt the economy?",
+ "hook": {
+  "type": "stakes",
+  "description": "The narrator announces that 45,000 dockworkers just shut down 36 major US ports for the first time since 1977, connects the stoppage to trillions in trade and everyday online shopping, notes the suspicious pre-election timing and accusations of greed by high-earning workers, ask the core question, and cuts to dramatic TV news clips from the picket lines.",
+  "seconds_to_central_question": 34,
+  "why_it_works": "It combines immediate personal relevance (inflation and cheap consumer deliveries) with moral outrage and ideological tension—asking whether union workers earning well above average are holding the economy hostage right before a presidential election."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Establishes the scale of the port shutdown, its threat to inflation and everyday shopping, and the controversial accusation that high-paid workers are staging an opportunistic pre-election hold-up.",
+   "technique": "Escalates from macro statistics to personal consumer impact, injects political controversy, poses the central question, and punctuates it with broadcast news clips."
+  },
+  {
+   "start": "00:54",
+   "role": "setup",
+   "summary": "Introduces the two opposing sides—the International Longshoremen's Association and the US Maritime Alliance—and lays out the union's demand for a 77% pay raise alongside evidence that many workers already make up to $200,000 with overtime.",
+   "technique": "Uses a reluctant concession against the narrator's usual pro-labor stance to build credibility before dropping shocking income figures."
+  },
+  {
+   "start": "01:58",
+   "role": "misconception",
+   "summary": "Reframes the 77% raise and $200,000 income by breaking the raise down to 9% annually over six years, factoring in recent inflation, comparing wages to historical productivity growth, and noting a rejected 50% compromise offer.",
+   "technique": "Deconstructs a sensational headline number into an annualized rate and turns the viewer's wage envy into a pro-union argument."
+  },
+  {
+   "start": "03:00",
+   "role": "complication",
+   "summary": "Reveals that pay is actually secondary to the union's demand for a total ban on automation, explaining that US ports already lag behind European and Asian rivals in efficiency and cost.",
+   "technique": "Pivots from the resolved-feeling pay dispute to a deeper, non-negotiable structural conflict."
+  },
+  {
+   "start": "03:54",
+   "role": "mechanism",
+   "summary": "Explains the economic risk of resisting automation—shippers diverting cargo to Mexican and Canadian ports—while showing why workers fear rapid advances in AI and robotics make their old contract language obsolete.",
+   "technique": "Places both sides in an irreconcilable bind before using the channel's signature catchphrase to transition to the broader economic fallout."
+  },
+  {
+   "start": "04:42",
+   "role": "sponsor",
+   "summary": "Promotes Brilliant as an interactive learning platform for math, data analysis, programming, and AI.",
+   "technique": "Standard mid-roll sponsor break placed at the cliffhanger between the causes of the strike and its global consequences."
+  },
+  {
+   "start": "05:38",
+   "role": "mechanism",
+   "summary": "Breaks down what the struck ports actually handle ($5 billion daily), why land or air freight cannot easily replace ocean shipping, and how companies prepared ahead of time—leaving specific imports like bananas and foreign auto parts most vulnerable.",
+   "technique": "Tempers doomsday expectations with logistical nuance, using specific everyday examples (bananas, car assembly, and corporate excuse-making for holiday price hikes) to make supply chain mechanics concrete."
+  },
+  {
+   "start": "07:31",
+   "role": "complication",
+   "summary": "Explains the political trap facing the Biden-Harris administration, which can legally force workers back under the 1947 Taft-Hartley Act to prevent pre-election consumer pain, but only by betraying its pro-union campaign platform.",
+   "technique": "Frames the strike as a calculated political chess move where every option available to the White House carries a steep electoral penalty."
+  },
+  {
+   "start": "08:30",
+   "role": "payoff",
+   "summary": "Weighs public backlash against the long-term reality of automation, connects the port strike to the Hollywood writers' strike over AI, and concludes that if corporations ruthlessly automate for profit, workers are equally justified in being greedy in return.",
+   "technique": "Acknowledges audience pushback via a community poll, then flips the moral judgment by equating union greed with standard corporate behavior."
+  },
+  {
+   "start": "09:42",
+   "role": "outro",
+   "summary": "Notes that the breaking news story may change rapidly, pitches the channel's free newsletter for updates, and teases another video about who corporations will sell to if automation replaces all jobs.",
+   "technique": "Future-proofs a topical video against breaking news and opens a new macro-economic curiosity gap to drive click-through to a related video."
+  }
+ ],
+ "curiosity_gaps": [
+  "Why are dockworkers striking right now and what happens next? (Planted at 00:34, answered progressively across the whole video)",
+  "How could the shipping alliance possibly have a fair point in rejecting a union's wage demands? (Planted at 01:09, paid off immediately at 01:15 with the 77% raise demand and $200,000 overtime salaries)",
+  "If a 77% pay increase isn't the biggest sticking point in negotiations, what is? (Planted at 03:00, paid off at 03:07 with the demand to ban automation)",
+  "What does shutting down this supply chain actually mean for everyone else in the world? (Planted at 04:36 right before the sponsor read, paid off from 05:38 to 07:30)",
+  "If automation replaces all workers, who will companies sell their products to—and what is their disturbing solution? (Planted at 09:57 as a hook into another video)"
+ ],
+ "analogies": [
+  {
+   "concept": "Port dockworkers fighting to ban automated cranes and loaders",
+   "analogy": "Hollywood screenwriters striking against AI content creation",
+   "how_it_is_used": "Introduced near the end (09:16) as a real-world parallel to generalize the dockworkers' resistance into a broader labor trend across white- and blue-collar industries."
+  },
+  {
+   "concept": "Unions acting greedily and obstructing efficiency to protect pay and headcount",
+   "analogy": "Corporations replacing entire workforces with machines and calling it 'good business'",
+   "how_it_is_used": "Used in the final synthesis (09:22) as a moral mirror to neutralize criticism of the union's demands."
+  }
+ ],
+ "misconceptions": [
+  "That dockworkers are underpaid blue-collar laborers—complicated early on by showing top base pay is over $81,000 and a third of workers clear $200,000 with overtime.",
+  "That a 77% wage demand is an absurd overnight windfall—corrected by explaining it is an opening negotiation offer spread over six years (roughly 9% compounded annually) following an inflation spike and decades of wages lagging behind productivity.",
+  "That a port strike will immediately cause across-the-board food and retail shortages—corrected by noting that companies front-loaded inventory for months and America produces most staple foods domestically, leaving mainly imported perishables (like bananas) and manufacturing sub-components exposed."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "Reluctant ideological concession",
+   "how": "The narrator, known for skeptical critiques of corporate power, explicitly remarks on how surprising it is for him to agree with the employer consortium ('I can't believe I'm going to say this'), immediately earning listener trust for being objective."
+  },
+  {
+   "move": "Reframing viewer resentment",
+   "how": "When comparing the union's 9% annual raise demand to the viewer's likely much smaller raise, he pivots from validating resentment to suggesting that the viewer should join a union too."
+  },
+  {
+   "move": "Preempting comment-section anger",
+   "how": "Explicitly admits that presenting both sides of a labor dispute guarantees making everyone angry, and cites his own channel's community poll to show he is aware of viewer skepticism."
+  },
+  {
+   "move": "Moral symmetry flip",
+   "how": "Concedes the critics' charge ('yes they are probably a bit greedy') instead of denying it, then redefines greed as the rational mirror image of how corporations operate."
+  }
+ ],
+ "voice": {
+  "person": "First-person singular ('I') for commentary and meta-observations, direct second-person ('you') to poke at the viewer's wallet and workplace resentment, and occasional inclusive first-person plural ('we') for societal norms.",
+  "tone": "Dry, pragmatic, slightly cynical, analytically balanced",
+  "sentence_style": "Long, information-dense explanatory clauses running at a brisk ~200 words per minute, punctured by short, conversational asides that deliver a punchline or pivot.",
+  "humor": "light — dry, cynical wit aimed at consumer habits ('buy some junk off Temu'), corporate opportunism, and self-aware commentary on internet outrage.",
+  "signature_habits": [
+   "Working the channel title ('how money works') into the mid-video transition and the final sign-off sentence",
+   "Making reluctant admissions that go against expected ideological priors to signal fairness",
+   "Addressing the viewer's personal paycheck or shopping habits to ground macroeconomic statistics",
+   "Adding a cynical coda about how corporations will use a crisis as an excuse to raise prices even if their costs aren't affected"
+  ]
+ },
+ "visual_dependence": "low — Aside from a 20-second montage of TV news clips in the opening minute, the script is completely self-contained audio commentary that requires no visual inspection to follow.",
+ "numbers_and_evidence": "Weaves concrete numbers into nearly every paragraph (45,000 workers, 36 ports, 1977, 77% vs 50% over 6 years, 9% yearly, $39/hr, $81,000 base, $200,000 with overtime, 20 men vs 1 man, $5 billion daily cargo, 76% of bananas, 10 million cars, 1947 Taft-Hartley Act) and attributes claims explicitly to news outlets, industry groups, and academics (Associated Press, CBS, PBS, Waterfront Commission, Texas A&M supply chain expert, American Farm Bureau).",
+ "ending": {
+  "type": "call_to_action",
+  "description": "Acknowledges that the breaking news story may be resolved by the time viewers watch, pitches his email newsletter for ongoing updates, and uses a dystopian follow-up question about full automation to funnel viewers into another video ending on the channel's title phrase."
+ },
+ "transferable_lessons": [
+  "Signal objectivity early by reluctantly conceding a strong point to the side your audience expects you to oppose ('I can't believe I'm saying this, but they might have a point').",
+  "Defuse sensational headline percentages by translating them into annualized rates and comparing them against inflation or productivity baselines.",
+  "Turn audience envy into perspective: when quoting a high salary or raise that might alienate viewers, explicitly compare it to the viewer's own paycheck and reframe the gap as a benchmark rather than an injustice.",
+  "Ground abstract supply chain or macro-economic shocks in one specific item in the grocery cart (like 76% of bananas) and one industrial bottleneck (like foreign bolts and sensors for domestic cars).",
+  "Resolve a polarized debate with a moral symmetry flip: concede the flaw in the side you are defending ('yes, they are being greedy'), then show it is the exact same behavior we reward in their opponents ('we just call it good business').",
+  "When covering fast-moving breaking news, explicitly acknowledge in the outro that the situation may have changed by upload time (and even update the video title afterward) while using the core tension to tee up an evergreen follow-up video."
+ ],
+ "weaknesses": [
+  "Because the video tackled a live standoff without waiting for resolution, the strike ended almost immediately after publication—forcing the creator to append '(Never mind it's over)' to the title and rendering the immediate supply-chain dread moot.",
+  "A few long, multi-clause sentences in the middle section pack too many qualifications together without rhythmic breaks, relying heavily on fast delivery to stay engaging."
+ ],
+ "key_lines": [
+  "so why are these workers striking and what the happens now",
+  "I can't believe I'm going to say this but they might",
+  "yes they are probably a bit greedy"
+ ]
+}

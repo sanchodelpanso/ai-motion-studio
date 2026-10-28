@@ -1,0 +1,213 @@
+{
+ "id": "tRaq4aYPzCc",
+ "channel": "veritasium",
+ "title": "What happens if you just keep squaring?",
+ "premise": "Infinite-digit numbers that extend to the left of the decimal point (p-adic numbers) form a fully consistent, alternative number system that can solve problems, like parts of Fermat's Last Theorem, that ordinary real numbers cannot touch.",
+ "central_question": "Is there actually a number that, written out, squares to itself forever — and if so, what kind of number is that, and is it 'real'?",
+ "hook": {
+  "type": "puzzle",
+  "description": "The narrator squares 5, then squares the result, then squares that, and points out that each answer's last digits keep matching the previous number, as if the digits are converging toward some infinite number that squares to itself.",
+  "seconds_to_central_question": 70,
+  "why_it_works": "It's a small, verifiable arithmetic trick the viewer can redo by hand in seconds, so the pattern feels self-discovered rather than told, and it ends on a claim ('a number that is its own square') that sounds impossible, creating an itch to find out how that could be true."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "Repeated squaring of 5 reveals digits that stabilize instead of changing, implying an infinite-digit number that squares to itself.",
+   "technique": "lets the viewer compute alongside the narrator before naming what's happening"
+  },
+  {
+   "start": "01:10",
+   "role": "question",
+   "summary": "Narrator names the apparent absurdity (infinite digits going left looks like infinity) and states the video's goal: proving such numbers are legitimate and useful.",
+   "technique": "states the viewer's likely objection out loud, then promises to answer it"
+  },
+  {
+   "start": "01:45",
+   "role": "mechanism",
+   "summary": "Defines 10-adic numbers and shows addition and multiplication work digit-by-digit exactly like ordinary arithmetic.",
+   "technique": "builds the system's legitimacy by testing it against operations the viewer already trusts"
+  },
+  {
+   "start": "02:24",
+   "role": "demonstration",
+   "summary": "Hand-computes a 10-adic expansion for 1/7 using long multiplication, showing fractions appear without a division symbol.",
+   "technique": "concrete worked example instead of asserting the result abstractly"
+  },
+  {
+   "start": "04:11",
+   "role": "analogy",
+   "summary": "Revisits the classic 0.999...=1 proof, then flips the digits' direction to show an infinite string of 9s to the left equals -1.",
+   "technique": "reuses a familiar algebraic trick and mirrors it to produce a new, startling twin result"
+  },
+  {
+   "start": "07:02",
+   "role": "complication",
+   "summary": "Returns to the self-squaring number and shows it breaks the rule that a product of nonzero terms can't equal zero, undermining factoring.",
+   "technique": "lets the earlier hook number cause a genuine problem rather than being purely celebratory"
+  },
+  {
+   "start": "08:41",
+   "role": "mechanism",
+   "summary": "Explains that base 10 being composite (2x5) is the root cause of these zero-divisor numbers.",
+   "technique": "traces the flaw to a structural cause rather than treating it as a quirk"
+  },
+  {
+   "start": "09:13",
+   "role": "reveal",
+   "summary": "Switching to a prime base fixes the problem, introducing p-adic numbers as the 'real' version mathematicians use.",
+   "technique": "fix follows directly from the diagnosed cause, making the pivot feel earned"
+  },
+  {
+   "start": "10:35",
+   "role": "history",
+   "summary": "Traces Pythagorean triples back to a Babylonian tablet, then to Fermat's famous margin note and Fermat's Last Theorem.",
+   "technique": "stacks historical pedigree to raise the stakes of an abstract number system"
+  },
+  {
+   "start": "12:48",
+   "role": "setup",
+   "summary": "Introduces a second, solvable Diophantus problem (three squares summing to a square) as the test case for p-adic methods.",
+   "technique": "swaps in a tractable problem to demonstrate the technique before returning to the unsolvable one"
+  },
+  {
+   "start": "14:24",
+   "role": "mechanism",
+   "summary": "Explains Hensel's method of building a solution digit-by-digit using modular arithmetic, illustrated with a clock analogy.",
+   "technique": "introduces modular arithmetic through a familiar everyday object before applying it symbolically"
+  },
+  {
+   "start": "17:09",
+   "role": "demonstration",
+   "summary": "Walks through solving the equation mod 3, then mod 9, then mod 27, finding each digit of the answer in turn.",
+   "technique": "repeats the same procedure at increasing precision so the pattern of the method becomes visible"
+  },
+  {
+   "start": "22:38",
+   "role": "reveal",
+   "summary": "The solution turns out to be a 3-adic number made entirely of 1s, which looks meaningless as an infinite sum until treated as a geometric series.",
+   "technique": "withholds interpretation of a derived object until the next beat supplies the tool to decode it"
+  },
+  {
+   "start": "23:09",
+   "role": "payoff",
+   "summary": "Applying the geometric series formula despite a ratio that should diverge still yields a working answer, -1/2, which checks out when substituted back into the original equation.",
+   "technique": "deliberately breaks a rule the viewer expects (series convergence) and immediately verifies the 'wrong' answer works"
+  },
+  {
+   "start": "25:15",
+   "role": "mechanism",
+   "summary": "Visualizes p-adic numbers as an infinite branching tree and redefines distance so that agreement in high-value digit places means numbers are close, inverting the normal sense of big and small.",
+   "technique": "uses a visual metaphor and an inserted expert dialogue to make an inverted definition feel intuitive rather than arbitrary"
+  },
+  {
+   "start": "28:55",
+   "role": "generalization",
+   "summary": "States the three abstract axioms any valid absolute value must satisfy and notes p-adic norms are among the only solutions, alongside the real and trivial norms.",
+   "technique": "elevates the one-off trick to a theorem-level guarantee, giving it mathematical legitimacy beyond this example"
+  },
+  {
+   "start": "30:33",
+   "role": "payoff",
+   "summary": "Reveals that Andrew Wiles's actual proof of Fermat's Last Theorem relied on p-adic numbers and a technique nicknamed the 'three, five trick.'",
+   "technique": "pays off the historical curiosity gap opened in the Fermat beat with a concrete modern connection"
+  },
+  {
+   "start": "31:04",
+   "role": "generalization",
+   "summary": "Closes with a quote comparing real numbers to the sun and p-adics to unseen stars, framing p-adics as equally important but overlooked.",
+   "technique": "ends on a memorable external quote that reframes the whole topic as a metaphor"
+  }
+ ],
+ "curiosity_gaps": [
+  "What does the self-squaring infinite-digit number actually mean? — opened at 00:00, substantively addressed through 01:45–09:13 as the number system is built and then fixed with primes",
+  "Why does moving terms to zero and factoring break down here? — opened at 07:02, resolved at 08:41–09:13",
+  "How can a divergent-looking geometric series (ratio 3) still equal a finite, correct answer? — opened at 23:39, resolved at 25:15–28:24",
+  "How was Fermat's Last Theorem actually proved, 358 years later? — opened at 12:48, resolved at 30:33"
+ ],
+ "analogies": [
+  {
+   "concept": "Infinite digits to the left representing -1 or other negatives",
+   "analogy": "The 0.999...=1 proof for infinite digits to the right of the decimal",
+   "how_it_is_used": "introduced as the familiar case first, then mirrored by flipping digit direction to derive the new, less intuitive p-adic result"
+  },
+  {
+   "concept": "Modular arithmetic for building p-adic digits",
+   "analogy": "A 12-hour clock resetting after 12",
+   "how_it_is_used": "introduced before the formal modular equations to make 'numbers resetting' intuitive"
+  },
+  {
+   "concept": "Geometry/distance of p-adic numbers",
+   "analogy": "An infinite branching tree (viewed from above as a Sierpinski gasket)",
+   "how_it_is_used": "introduced after the numbers are already defined, used to visually justify why distance works backward from intuition"
+  },
+  {
+   "concept": "The relative importance of real numbers vs. p-adics",
+   "analogy": "The sun blocking out the stars during the day",
+   "how_it_is_used": "used only at the very end as a closing, non-technical summary image, not extended further"
+  }
+ ],
+ "misconceptions": [
+  "That infinite digits going left of the decimal point can only mean 'infinity' — confronted directly right after the hook and spent the rest of the video disproving",
+  "That a geometric series with a ratio greater than 1 must diverge — confronted at 23:39 by computing the 'impossible' sum and then verifying it solves the original equation",
+  "That 'bigger' numbers (more digits, higher place value) are intuitively larger — overturned by the p-adic distance definition where agreement in high-place digits means numbers are close"
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "voicing the skeptic",
+   "how": "narrator says 'I bet you're thinking...' and articulates the viewer's doubt before answering it, used right after the hook"
+  },
+  {
+   "move": "break-then-fix structure",
+   "how": "builds the 10-adic system, lets it visibly fail (zero divisors breaking factoring), then shows switching to a prime base fixes exactly that failure"
+  },
+  {
+   "move": "historical stacking",
+   "how": "layers Babylonian tablets, Diophantus, Fermat's margin note, Hensel, and Wiles in sequence to make an abstract number system feel historically consequential"
+  },
+  {
+   "move": "inserted expert dialogue",
+   "how": "at the hardest conceptual turn (redefining size/distance), cuts to a mathematician explaining the idea aloud in conversation rather than having the narrator state it alone"
+  },
+  {
+   "move": "verify the impossible",
+   "how": "after deriving a result that seems to violate a known rule (divergent series), immediately substitutes it back into the original equation to prove it actually works"
+  }
+ ],
+ "voice": {
+  "person": "Narrator uses 'I' for his own reasoning and surprise, 'we' for shared problem-solving steps, and direct imperative 'you' instructions throughout ('take the number 5', 'let's try squaring')",
+  "tone": "curious, methodical, quietly awed at the counterintuitive results",
+  "sentence_style": "short declarative steps chained with 'so' and 'well', interspersed with rhetorical questions the narrator immediately answers himself",
+  "humor": "light, mostly self-deprecating asides (e.g., admitting he'd never thought about why we set equations to zero before making the video)",
+  "signature_habits": [
+   "opens many sentences with 'Well,' before delivering the answer to a question just posed",
+   "asks a rhetorical question then resolves it himself in the same breath",
+   "narrates arithmetic step-by-step as if solving it live with the viewer",
+   "uses 'so let's...' to pivot into the next computation"
+  ]
+ },
+ "visual_dependence": "high — nearly every beat depends on on-screen digit-by-digit arithmetic, graphs of equation solutions, the Babylonian tablet, and the tree/Sierpinski visualization; the narration frequently just states a result that the visual carries the actual computation for",
+ "numbers_and_evidence": "Evidence is built almost entirely through live, step-by-step arithmetic the viewer can verify by hand (long multiplication, modular reduction), supplemented by historical artifacts (a 2000 BC Babylonian tablet) and authority appeals (citing that over a dozen Fields Medalists have used p-adics, and quoting mathematician Kazuya Kato and an on-camera expert at the hardest conceptual pivot).",
+ "ending": {
+  "type": "big_picture",
+  "description": "Closes with Kato's sun-and-stars quote reframing p-adics as an equally important but normally invisible mathematical world, then pivots to the sponsor segment."
+ },
+ "transferable_lessons": [
+  "Open with a small arithmetic trick the viewer can redo themselves that produces an impossible-sounding result, and only name the concept after the result lands.",
+  "When introducing an abstract rule change, first show the old system literally breaking under the new object, then introduce the fix as a direct response to that specific break.",
+  "Reuse a proof technique the audience already trusts (like the 0.999...=1 algebra trick), then flip one assumption to generate a new, surprising twin result instead of inventing a new technique from scratch.",
+  "Plant a famous, high-stakes historical problem early (Fermat's Last Theorem) purely as a curiosity hook, and only pay it off at the very end once the machinery to understand the real solution exists.",
+  "When a result seems to violate an intuitive rule (like series divergence), don't just assert it works — substitute it back into the original problem on screen to verify it before moving on.",
+  "Bring in an outside voice (an interview clip) specifically at the single hardest conceptual inversion in the video, not throughout, so it lands as reinforcement rather than narration crutch."
+ ],
+ "weaknesses": [
+  "The extended mod-3/mod-9/mod-27 derivation (roughly 17:09–22:38) is dense symbolic bookkeeping that risks losing viewers who aren't tracking each coefficient closely, even with visual support.",
+  "Several side-digressions (the clock analogy, the formal absolute-value axioms) are well-motivated individually but stack up and extend an already long (33-minute) video without being essential to the core payoff."
+ ],
+ "key_lines": [
+  "The number is its own square.",
+  "P-adics are the real tool.",
+  "Real numbers are like the sun"
+ ]
+}

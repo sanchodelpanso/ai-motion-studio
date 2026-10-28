@@ -1,0 +1,203 @@
+{
+ "id": "YSJY3DvnybE",
+ "channel": "veritasium",
+ "title": "The Secret Spy Tech Inside Every Credit Card",
+ "premise": "The security and speed features inside a modern credit card (magnetic stripe, chip, contactless) all trace back to Cold War spy technology, and understanding that lineage shows both how secure the card really is and where it can still be beaten.",
+ "central_question": "What's actually happening inside my credit card when I tap or insert it, and could someone use that same technology to steal from me?",
+ "hook": {
+  "type": "demonstration",
+  "description": "A card is dissolved in acetone on camera until its plastic melts away, exposing a hidden metal frame (antenna) and chip inside; the stripped-down card is then tapped on a reader and still works.",
+  "description_note": "",
+  "seconds_to_central_question": 61,
+  "why_it_works": "It performs visible violence on a mundane object everyone owns and reveals an unexpected internal structure, planting a 'what is that and why does it still work' gap before any explanation is given, which the narrator then explicitly weaponizes by promising a CIA-linked backstory and a live theft attempt."
+ },
+ "beats": [
+  {
+   "start": "00:00",
+   "role": "hook",
+   "summary": "A credit card is dissolved in acetone, exposing its antenna and chip, and the stripped card is shown still completing a tap payment.",
+   "technique": "Destructive physical demo that turns an everyday object into a visible mystery object before naming what it is."
+  },
+  {
+   "start": "01:01",
+   "role": "setup",
+   "summary": "The narrator frames the episode as uncovering every hidden feature of the credit card and teases a two-part series ending in an attempt to steal $10,000 from a public figure's locked phone.",
+   "technique": "Explicit series-level stakes escalation used to justify watching through a long video and set up a later cliffhanger."
+  },
+  {
+   "start": "01:17",
+   "role": "history",
+   "summary": "Soviet schoolchildren gift a carved wooden seal to the US ambassador in 1945; it secretly contains a battery-free listening bug that goes undetected inside his office for years.",
+   "technique": "Cold open into historical narrative told like a spy thriller, withholding the mechanism until later."
+  },
+  {
+   "start": "02:43",
+   "role": "reveal",
+   "summary": "After repeated failed sweeps, inspectors finally tear open the plaque itself and discover the bug, nicknamed 'The Thing.'",
+   "technique": "Slow-burn detective pacing where each failed search raises tension before the physical reveal."
+  },
+  {
+   "start": "03:16",
+   "role": "demonstration",
+   "summary": "Experts recreate the bug's resonance effect with radio equipment, explain amplitude modulation using a tuning-fork and AM-radio analogy, and add color about inventor Leon Theremin and the CIA's decision to stay silent.",
+   "technique": "Hands-on physical demo paired with layered analogies to make an invisible RF phenomenon tangible, plus a character aside for texture without breaking the throughline."
+  },
+  {
+   "start": "06:26",
+   "role": "history",
+   "summary": "A parallel story begins: post-war consumer spending booms, and Bank of America launches the first universal credit card, which solves convenience but creates slow, fraud-prone transactions.",
+   "technique": "Cutting to an unrelated historical thread run in parallel with the spy story, setting up a later convergence."
+  },
+  {
+   "start": "08:33",
+   "role": "history",
+   "summary": "Facing its own card-cloning vulnerability for staff IDs, the CIA brings in an IBM engineer who invents the magnetic stripe, famously inspired by his wife's ironing suggestion.",
+   "technique": "Converging the two storylines so the spy-tech thread and the commerce thread produce the same invention."
+  },
+  {
+   "start": "10:12",
+   "role": "sponsor",
+   "summary": "Sponsor segment for an eSIM travel app.",
+   "technique": "Sponsor read placed right after a tidy-seeming resolution, before the narration reopens the magnetic stripe's weakness."
+  },
+  {
+   "start": "11:51",
+   "role": "complication",
+   "summary": "A demo shows magnetic stripes can be read and rewritten with simple tools, and a reformed professional fraudster describes running a large-scale card-skimming operation that caused massive financial losses.",
+   "technique": "Physical proof-of-concept demo plus a criminal testimonial used for shock value and credibility rather than statistics alone."
+  },
+  {
+   "start": "13:28",
+   "role": "mechanism",
+   "summary": "The EMV chip is explained as a tiny computer that uses a secret key to generate a unique code per transaction, which the bank verifies without ever transmitting the key itself.",
+   "technique": "Step-by-step cause-and-effect walkthrough that explicitly numbers the reasons the new system is more secure."
+  },
+  {
+   "start": "15:36",
+   "role": "payoff",
+   "summary": "UK fraud statistics show chip-and-PIN sharply cutting counterfeit fraud, while the US lags until the Target data breach forces nationwide adoption.",
+   "technique": "Hard numbers used as empirical proof that the explained mechanism actually worked, with a real incident dramatizing the lag."
+  },
+  {
+   "start": "17:09",
+   "role": "complication",
+   "summary": "The added security of chip-and-PIN comes at a cost: transactions take longer, costing enormous aggregate time, and even small checkout friction measurably reduces spending.",
+   "technique": "Turning yesterday's solution into today's problem to keep the narrative moving toward a new invention."
+  },
+  {
+   "start": "18:14",
+   "role": "history",
+   "summary": "Reverse-engineering the Soviet bug's flaw, the CIA builds a sturdier version that harvests radio power instead of relying on resonance, which later inspires an engineer to invent RFID toll tags.",
+   "technique": "Reconnecting the long-dormant spy-tech thread to pay off the earlier setup and justify the jump to RFID."
+  },
+  {
+   "start": "20:28",
+   "role": "mechanism",
+   "summary": "RFID and then NFC are explained as power-harvesting and modulation systems nearly identical to the spy bugs, demonstrated with a battery-free chip whose LED lights up only when near a reader.",
+   "technique": "A simple visual proxy (an LED) stands in for an otherwise invisible electromagnetic process."
+  },
+  {
+   "start": "22:37",
+   "role": "history",
+   "summary": "Contactless cards launch in the mid-2000s but adopt slowly until the 2020 pandemic makes touch-free payment suddenly desirable, causing adoption to spike.",
+   "technique": "Using a shared cultural memory (COVID) to explain an adoption curve instead of abstract market dynamics."
+  },
+  {
+   "start": "23:41",
+   "role": "misconception",
+   "summary": "A handheld device easily pulls a card's number and expiry through a pocket, which looks alarming, but the narration clarifies the chip's secret key is never exposed, so real fraud requires the CVV or close-range repeated 'ghost tapping' limited by transaction caps.",
+   "technique": "Staging a scary-looking hack demo, then deliberately defusing it with the technical reason it's less dangerous than it appears."
+  },
+  {
+   "start": "26:20",
+   "role": "generalization",
+   "summary": "An expert argues that turning on bank payment notifications and moving cards into a phone's mobile wallet is the single highest-impact thing an ordinary viewer can do to reduce fraud risk.",
+   "technique": "Zooming out from the technical deep-dive to one concrete, personally actionable recommendation delivered through an authority figure."
+  },
+  {
+   "start": "27:28",
+   "role": "outro",
+   "summary": "The video ends with a teaser clip of an attempt to steal $10,000 from a locked phone via a payment terminal, cutting away right as something unexplained happens.",
+   "technique": "Unresolved cliffhanger ending designed to pull viewers into a second video rather than closing the loop here."
+  }
+ ],
+ "curiosity_gaps": [
+  "What is the metal frame revealed by dissolving the card? — answered almost immediately as 'the antenna.'",
+  "How did a bug with no power source work and stay hidden for years? — paid off with the resonance/modulation demo around 03:16-04:52.",
+  "Will a handheld NFC reader actually let someone steal from your card through your pocket? — raised at 23:41, resolved by 25:16 with the explanation that the secret key can't be extracted.",
+  "Can they really steal $10,000 from a locked phone? — raised at ~01:10 and again at 27:28, deliberately left unresolved for the next video."
+ ],
+ "analogies": [
+  {
+   "concept": "resonant cavity in the Soviet bug",
+   "analogy": "a tuning fork for radio",
+   "how_it_is_used": "introduced during the live demo to make an abstract resonance frequency physically intuitive, then referenced again later as 'this electronic tuning fork.'"
+  },
+  {
+   "concept": "amplitude modulation used by the bug",
+   "analogy": "AM radio",
+   "how_it_is_used": "introduced right after the mechanism is explained, used to anchor an unfamiliar spy technique to a familiar everyday technology."
+  }
+ ],
+ "misconceptions": [
+  "That skimming a card's NFC signal through a pocket is equivalent to cloning it for fraud; the video confronts this by explaining the chip's secret key never leaves the card, so the pulled number alone is of limited use.",
+  "That contactless payment is less secure than chip-and-PIN because it doesn't require contact; the video clarifies the underlying cryptographic process is identical, only the physical medium differs."
+ ],
+ "rhetorical_moves": [
+  {
+   "move": "parallel-track history",
+   "how": "the Cold War spy-bug story and the rise of the credit card industry are told as separate strands and later shown to share the same inventions."
+  },
+  {
+   "move": "solve-then-reveal-new-problem loop",
+   "how": "each fix (magnetic stripe, chip-and-PIN, contactless) solves the prior problem but is immediately shown to create a new cost, driving the story to the next invention."
+  },
+  {
+   "move": "staged scare followed by technical de-escalation",
+   "how": "a hack demo is shown working convincingly, then the narration explains precisely why the result is less exploitable than it looks."
+  },
+  {
+   "move": "authority-via-practitioner",
+   "how": "a former fraudster and a security researcher are used as first-person sources instead of cited statistics, giving claims lived credibility."
+  },
+  {
+   "move": "serialized cliffhanger",
+   "how": "the video repeatedly references a future $10,000 theft attempt and ends without resolving it, pushing viewers to a second installment."
+  }
+ ],
+ "voice": {
+  "person": "Narrator mostly uses 'we' during on-camera demos with the production team and experts, switches to direct 'you' when giving the viewer practical security advice, and uses 'I' during personal hands-on tests like the pickpocket demo.",
+  "tone": "curious, measured enthusiasm with dry humor during risky demos",
+  "sentence_style": "short declarative sentences chained by cause-and-effect ('so', 'that's because', 'but'), interspersed with rhetorical 'what if' questions that mimic an inventor's thought process",
+  "humor": "light, mostly in off-the-cuff banter during physical demos (joking with the card, reacting to risky tests)",
+  "signature_habits": [
+   "posing a 'what if' question to voice an inventor's reasoning before revealing their solution",
+   "pivoting complications with a single word 'but' to launch the next problem",
+   "cutting to an unscripted expert soundbite right after making a technical claim to validate it"
+  ]
+ },
+ "visual_dependence": "high: physical demos (acetone dissolve, iron filings on tape, resonance test, LED-lit chip, Flipper Zero scan) are described in narration only loosely ('watch', 'you'll see it light up', 'right there'), and the payoff of several beats depends on seeing the demo rather than hearing a full verbal description.",
+ "numbers_and_evidence": "Fraud-cost figures (e.g., annual losses in the 1960s and 2000s), before/after percentage drops in counterfeit fraud after chip-and-PIN, a named data-breach incident (Target) as a forcing event, and friction-cost estimates (aggregate hours lost, checkout conversion lift) are used throughout to turn each technological change into a measurable before/after story, often paired with a live expert or former criminal as a human source of credibility rather than a citation.",
+ "ending": {
+  "type": "open_question",
+  "description": "After a practical safety tip is delivered through an expert, the video cuts to a teaser of an unresolved attempt to steal $10,000 from a locked phone, ending on a confused reaction rather than a resolution."
+ },
+ "transferable_lessons": [
+  "Open with a visibly destructive or strange demo on an everyday object so the audience sees a mystery before hearing any explanation.",
+  "Run two seemingly unrelated historical storylines in parallel and reveal only partway through that they converge on the same invention.",
+  "Treat every solved problem as the seed of the next one, so the story keeps moving forward on its own cause-and-effect logic instead of stalling in summary.",
+  "When a 'hack' demo looks scary, immediately follow it with the specific technical reason it's less dangerous than it appears, to keep the explanation credible rather than sensational.",
+  "Use a reformed practitioner or first-person source instead of a citation when you need the audience to feel the stakes of a technical claim.",
+  "End a long-form piece on an unresolved stunt tied to a bigger future payoff rather than summarizing, to carry momentum into a sequel."
+ ],
+ "weaknesses": [
+  "The frequent cross-cutting between the 1950s CIA storyline, the parallel banking history, and present-day demos occasionally jumps timelines abruptly, which can disorient a viewer tracking multiple threads at once.",
+  "The sponsor break lands right after the magnetic stripe's security flaw has been raised but not yet explained, interrupting momentum at a tense point.",
+  "The video's biggest promised payoff, the $10,000 phone theft attempt, is deferred entirely to a second video, which may feel like a bait-and-switch for viewers expecting resolution within this episode."
+ ],
+ "key_lines": [
+  "You still have $20. You gotta believe.",
+  "The Americans nicknamed the bug 'The Thing.'",
+  "This is just one of the technologies hidden inside a credit card."
+ ]
+}
