@@ -758,8 +758,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const openPlan = () => { setPlanView('overview'); openWorkspace('plan'); };
   // The whole video's open comments, in the top row: all of them, and how many of those reviewers wrote. The icon opens
   // the comments on the scene at the playhead when it has open ones, else on the first scene that does.
-  const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).length + reviewersOpen;
-  const commentsTitle = `${tr('Open comments in the video')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
+  // your own comments and reviewers' comments are counted apart, one badge each
+  const reviewersOpen = reviewerComments(doc).filter(f => !f.resolved).length, commentsOpen = openNotes(doc).length;
+  const commentsTitle = `${tr('Your open comments')}: ${commentsOpen}${reviewersOpen ? ` · ${tr('from reviewers')}: ${reviewersOpen}` : ''}`;
   const openComments = () => {
     if (animaticPanel === 'comments') { setAnimaticPanel(''); return; }
     const agentAt = (i: number) => sceneNotes(doc, i).some(n => !n.done), reviewersAt = (i: number) => reviewerComments(doc, doc.scenes[i].id).some(f => !f.resolved);
@@ -799,7 +800,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         <button type="button" className="panel-toggle head-icon" aria-expanded={animaticPanel === 'comments'} onClick={openComments}
           aria-label={commentsTitle} data-tooltip={commentsTitle}>
           <MessageSquare />
-          {!!commentsOpen && <span className="panel-toggle-count" title={tr('Open comments, all of them')}>{commentsOpen}</span>}
+          {!!commentsOpen && <span className="panel-toggle-count" title={tr('Your open comments')}>{commentsOpen}</span>}
           {!!reviewersOpen && <span className="panel-toggle-count reviewers" title={tr('Open comments from reviewers')}>{reviewersOpen}</span>}
         </button>
           <button type="button" className="panel-toggle head-icon" onClick={() => openPerspectives()} aria-label={tr('Perspectives')} data-tooltip={tr('Perspectives: every way a scene can be seen. Re-stage a scene in one from Build scene.')}><Aperture /></button>
