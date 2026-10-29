@@ -579,11 +579,21 @@ export const newBoardApi = {
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */
 export interface FindingRequest {
-  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: import('./types.ts').FindingAnchor };
+  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: import('./types.ts').FindingAnchor; shorten?: import('./types.ts').ShortenAsk };
   reply?: { id: string; text: string };
+  retarget?: { id: string; seconds: number; text?: string };
   resolve?: { id: string; why?: string };
   reopen?: string;
   remove?: string;
+}
+
+/** What shortening did: each sentence before and after, how long it runs now (null when it waits to be spoken), and
+ *  the synced words that went with a rewrite. */
+export interface ShortenDone {
+  doc: StoryboardDoc;
+  lines: { scene: string; part: string; was: string; say: string; asked: number; before: number; after: number | null; tries: number }[];
+  voiced: boolean;
+  lost: { scene: string; said: string }[];
 }
 
 /** A scene rewritten from a note: the edit that would make it, not saved yet. */
@@ -600,6 +610,8 @@ export const planApi = {
   rewrite: (name: string, scene: string, note: string) => apiFetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
   revisions: (name: string) => apiFetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
+  /** The sentences dragged shorter in the Editor, rewritten to fit, put into the plan and spoken again (tools/shorten.ts). */
+  shorten: (name: string) => apiFetch(board(name, 'shorten'), send('POST', {})).then(r => json<ShortenDone>(r)),
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
   preparation: (name: string) => apiFetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
   prepare: (name: string) => apiFetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),

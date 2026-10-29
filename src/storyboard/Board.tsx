@@ -18,7 +18,7 @@ import { HelpButton, PanelToggle, SceneStrip, SidePanel, ViewToolbar, WorkspaceR
 import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
-import { boardApi, chapterDraftApi, stillsApi } from './api.ts';
+import { boardApi, chapterDraftApi, planApi, stillsApi } from './api.ts';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import ReviewerComments, { CommentTabs, reviewerComments, type CommentTab } from './ReviewerComments.tsx';
@@ -408,6 +408,35 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // A dub plays its own audio; the board's analysis (pauses, words) is of the board's voice.
   const cut = useCut({ doc: play, voice: dubbed ? dubbed.voice : voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis: dubbed ? null : analysis, onReplace, onVoice: dubbed ? NO_VOICE : voice.setManifest });
   const program = cut.program;
+  // Sentences dragged shorter in the Editor: each a comment on its narration line that the agent rewrites to fit, all of
+  // them at once from the toolbar (tools/shorten.ts).
+  const shortenAsks = (doc.review?.findings ?? []).filter(f => f.shorten && !f.resolved);
+  const [shortening, setShortening] = useState<{ busy: boolean; said?: string; error?: string }>({ busy: false });
+  const askShorter = async (clip: string, seconds: number | null) => {
+    const [scene, part] = clip.split('__'), s = doc.scenes.find(x => x.id === scene), item = s?.narration.findIndex(n => n.id === part) ?? -1;
+    const n = s?.narration[item], length = program.clips.find(c => c.clip === clip)?.length ?? 0;
+    if (!s || !n || !('say' in n)) return;
+    const open = shortenAsks.find(f => f.scenes?.[0] === scene && f.shorten!.part === part);
+    if (seconds === null && !open) return;
+    const text = seconds === null ? '' : `${tr('Shorten this sentence to run about')} ${seconds.toFixed(1)} s (${tr('it runs')} ${length.toFixed(1)} s ${tr('now')}).`;
+    try {
+      setShortening({ busy: false });
+      onReplace(await planApi.findings(doc.id, seconds === null ? { resolve: { id: open!.id, why: tr('Let go in the Editor.') } }
+        : open ? { retarget: { id: open.id, seconds, text } }
+        : { add: { kind: 'note', text, scenes: [scene], anchor: { section: 'narration', item, quote: n.say }, shorten: { part, seconds } } }));
+    } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
+  };
+  const runShorten = async () => {
+    setShortening({ busy: true });
+    try {
+      const r = await planApi.shorten(doc.id);
+      onReplace(r.doc);
+      const fits = r.lines.filter(l => l.after !== null && l.after <= l.asked * 1.1).length;
+      setShortening({ busy: false, said: r.voiced
+        ? `${tr('Shortened')} ${r.lines.length}: ${fits} ${tr('fit their time')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
+        : `${tr('Shortened')} ${r.lines.length}: ${tr('speak them again in the Voice tab')}` });
+    } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
+  };
   /**
    * The Inspector, opened only from its button: beside the 2D scene player, as tall as the video, in turn with the
    * scene's Comments and Build (so opening it shifts nothing); over the page's right for the sketch, 3D and Compare.
@@ -999,6 +1028,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
       <EditorTimeline doc={cut.doc} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
+        onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         statuses={animaticStatuses} onBeat={(scene, k) => setBeatAsk(a => ({ scene, k, n: (a?.n ?? 0) + 1 }))}
         lead={dub && dubbed ? <>
           <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
@@ -1006,6 +1036,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </> : <>
           <ModeSwitch value={editorMode} onChange={setMode} />
           <span className="hint" title={program.edited ? tr('The cut has edits') : tr('The cut as laid out, before any edit')}>{timecodeTenths(program.duration)}{program.edited ? ` · ${tr('edited')}` : ''}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
+          {(shortenAsks.length > 0 || shortening.busy) && <button type="button" className="go" disabled={shortening.busy} onClick={() => void runShorten()}
+            title={tr('The agent rewrites each sentence you dragged shorter to fit its time, puts it into the plan (undo it from the plan\'s history), and speaks it again.')}>
+            {shortening.busy ? tr('Shortening…') : `${tr('Shorten')} ${shortenAsks.length} ${shortenAsks.length === 1 ? tr('sentence') : tr('sentences')}`}</button>}
+          {shortening.said && !shortening.busy && <span className="hint" role="status">{shortening.said}</span>}
+          {shortening.error && <span className="error" role="alert">{shortening.error}</span>}
         </>}
         trail={editing && <>
           <span className="editor-history" role="group" aria-label={tr('History')}>

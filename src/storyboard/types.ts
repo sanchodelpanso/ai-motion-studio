@@ -705,6 +705,8 @@ export function frameAreaWords(a: FrameArea): string {
 }
 /** A reply; `by` and `invite` name a guest who wrote it through an invite link (the creator's own have neither). */
 export interface FindingReply { id: string; text: string; at: number; by?: string; invite?: string }
+/** The sentence to shorten (a narration part of the comment's scene) and the seconds it should run when spoken. */
+export interface ShortenAsk { part: string; seconds: number }
 
 /** Something the creator noticed reviewing the plan. An open factual finding blocks acceptance. */
 export interface Finding {
@@ -718,6 +720,8 @@ export interface Finding {
   scenes?: string[];
   /** A document-style comment anchored to part of a scene. */
   anchor?: FindingAnchor;
+  /** A sentence dragged shorter in the Editor: the agent rewrites it to run this long spoken (tools/shorten.ts). */
+  shorten?: ShortenAsk;
   replies?: FindingReply[];
   at: number;
   /** A comment a guest wrote through an invite link: the name they gave, and the invite's id. */
@@ -1680,6 +1684,7 @@ const isAsset = (a: Partial<StoryAsset>) => !!a && typeof a.id === 'string' && A
 const isFinding = (f: Partial<Finding>) => !!f && typeof f.id === 'string' && NOTE_ID.test(f.id) && FINDING_KINDS.includes(f.kind as FindingKind)
   && typeof f.text === 'string' && f.text.length <= MAX_NOTE_CHARS && typeof f.at === 'number'
   && (f.misconception === undefined || Number.isInteger(f.misconception)) && (f.scenes === undefined || strings(f.scenes))
+  && (f.shorten === undefined || (!!f.shorten && typeof f.shorten.part === 'string' && typeof f.shorten.seconds === 'number' && f.shorten.seconds > 0 && f.shorten.seconds < 600))
   && (f.resolved === undefined || (!!f.resolved && typeof f.resolved.at === 'number'));
 const isReview = (r: Partial<BoardReview>) => !!r && Number.isInteger(r.revision) && r.revision! >= 0 && Array.isArray(r.findings) && r.findings.every(isFinding)
   && new Set(r.findings.map(f => f.id)).size === r.findings.length

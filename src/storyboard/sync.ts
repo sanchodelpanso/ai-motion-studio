@@ -34,6 +34,10 @@ export interface SyncAnchor {
   lead?: number;
   by: 'hand' | 'model';
   confidence?: number;
+  /** Its word is gone from the sentence (reworded or removed): its moment rides free until it is anchored again. */
+  lost?: boolean;
+  /** The words either side of it when it was last found (bare), so a short word is only found again where it was. */
+  near?: [string, string];
 }
 /** What the last solve did. Written for the creator and the report, never read back. */
 export interface SyncSolved {
@@ -248,6 +252,25 @@ export function solveSync({ moments, anchors, duration, drawn, limits = SYNC }: 
     };
   }
   throw new Error('The sync did not settle.');
+}
+
+const bare = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
+/**
+ * Each anchor on its word in the narration as it is now (`says`, the sentences by part id): the word where it was, else
+ * the same word nearest its old place in the sentence, else set aside as lost. A lost anchor whose word is back is found.
+ */
+export function reattachAnchors(anchors: SyncAnchor[], says: Map<string, string>): SyncAnchor[] {
+  return anchors.map(a => {
+    const words = (says.get(a.part) ?? '').split(/\s+/).filter(Boolean), want = bare(a.said);
+    const beside = (i: number): [string, string] => [bare(words[i - 1] ?? ''), bare(words[i + 1] ?? '')];
+    const { lost: _, ...found } = a;
+    if (want && bare(words[a.word] ?? '') === want) return { ...found, said: words[a.word], near: beside(a.word) };
+    // Elsewhere in the sentence, a short word ("one", "it") counts only beside a word it stood beside before: the
+    // same word in another phrase is not where the animation belongs.
+    const fits = (i: number) => bare(words[i]) === want && (want.length >= 5 || !a.near || beside(i).some((w, k) => !!w && w === a.near![k]));
+    const at = words.map((_, i) => i).filter(fits).sort((x, y) => Math.abs(x - a.word) - Math.abs(y - a.word))[0];
+    return at === undefined ? { ...a, lost: true } : { ...found, word: at, said: words[at], near: beside(at) };
+  });
 }
 
 /**

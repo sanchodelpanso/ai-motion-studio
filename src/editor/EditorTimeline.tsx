@@ -9,7 +9,7 @@ import { tr } from '../i18n/index.ts';
 import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
 import { beatSpots, landingWords, type BeatMove, type BeatSpot } from '../storyboard/edit.ts';
-import { narrationScript, voiceSource } from '../storyboard/narration.ts';
+import { narrationClipId, narrationScript, voiceSource } from '../storyboard/narration.ts';
 import { readUI, writeUI } from '../storyboard/ui-state.tsx';
 import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } from './program.ts';
 import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
@@ -62,7 +62,7 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onBeat, statuses, lead, trail }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** What each scene is in the 2D, as the scene strip says it: a line under it. */
   statuses?: (SceneStatus | undefined)[];
@@ -82,6 +82,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   onCancelEdit(): void;
   /** A beat dragged to land with another part of the narration, asked when it is let go: a change to the plan, not the cut. */
   onMoveBeat?(move: BeatMove): void;
+  /** A sentence's edge dragged in: the seconds it should run, asked of the agent as a comment (null lets the ask go). */
+  onShorten?(clip: string, seconds: number | null): void;
   /** Moved by the player's loop, as are the clock readout and the scroll that follows the playhead. */
   playhead: Ref<HTMLDivElement>;
   clock: Ref<HTMLSpanElement>;
@@ -99,6 +101,10 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   /** Where to scroll once the content is drawn at the zoom the scroll was worked out for. */
   const pendingScroll = useRef<{ scroll: number; zoom: number } | null>(null);
   const silences = useMemo(() => layoutSilences(doc), [doc]);
+  // Sentences dragged shorter, waiting for the agent to rewrite them to fit (tools/shorten.ts): the seconds each should run.
+  const asks = useMemo(() => new Map((doc.review?.findings ?? []).filter(f => f.shorten && !f.resolved && f.scenes?.length === 1)
+    .map(f => [narrationClipId(f.scenes![0], f.shorten!.part), f.shorten!.seconds] as [string, number])), [doc.review]);
+  const [aim, setAim] = useState<{ clip: string; seconds: number } | null>(null);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
   const words = zoom >= WORDS && !!analysis;
@@ -416,6 +422,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   /** Dragging a sentence: along the timeline it lengthens or shortens the silence before it, and everything after moves
    *  with it; with Alt (or on a script's voice-over) it slips alone. Its edges trim it. */
   const dragClip = (e: ReactPointerEvent, c: VoiceClipPlacement, what: 'body' | 'in' | 'out') => {
+    if (what !== 'body' && onShorten && laidOut && !e.altKey) return dragAim(e, c, what);
     const edit = doc.edit?.clips?.[c.clip] ?? {}, trimIn = edit.trimIn ?? 0, trimOut = edit.trimOut ?? 0, offset = edit.offset ?? 0;
     const before = silenceBefore(doc, silences, c.clip);
     drag(e, { kind: 'clip', clip: c.clip }, (dt, alt) => {
@@ -424,6 +431,26 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
       if (alt || !laidOut || !before) return [{ op: 'clip', clip: c.clip, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }];
       return [{ op: 'sceneGap', scene: before.scene, key: before.key, seconds: ms3(clamp(before.seconds + dt, 0, 60)) }];
     }, what === 'body' ? c.start : what === 'out' ? c.start + c.length : null);
+  };
+  /** Dragging a sentence's edge in sets how long it should run: let go, a comment asks the agent to rewrite it to fit (Alt
+   *  trims its audio instead). Dragged back out to its whole length, the ask is let go. */
+  const dragAim = (e: ReactPointerEvent, c: VoiceClipPlacement, what: 'in' | 'out') => {
+    if (e.button !== 0 || readOnly) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, from = asks.get(c.clip) ?? c.length;
+    (e.currentTarget as HTMLElement).setPointerCapture(id);
+    const at = (ev: PointerEvent) => clamp(from + (what === 'out' ? 1 : -1) * (ev.clientX - x0) / zoom, .5, c.length);
+    const move = (ev: PointerEvent) => { if (ev.pointerId === id) setAim({ clip: c.clip, seconds: at(ev) }); };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      setAim(null);
+      if (ev.type !== 'pointerup' || Math.abs(ev.clientX - x0) <= 3) return;
+      const seconds = at(ev);
+      onShorten?.(c.clip, seconds >= c.length - .1 ? null : Math.round(seconds * 10) / 10);
+    };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   };
   /** Dragging a music cue moves it (free of its section from then on); its ends and its fades are dragged at its edges and corners. */
   const dragMusic = (e: ReactPointerEvent, c: MusicCue, what: 'body' | 'in' | 'out' | 'fadeIn' | 'fadeOut') => {
@@ -647,10 +674,17 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
               const on = selected?.kind === 'clip' && selected.clip === c.clip, text = sentence(doc, c.clip);
               return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}`} style={span(c.start, c.start + c.length)}
                 {...pressable(on)} aria-label={`${tr('Sentence')}: ${text}`}
-                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${how(laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.'))}`}
+                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${asks.has(c.clip) ? ` · ${tr('to be shortened to')} ${asks.get(c.clip)!.toFixed(1)} s` : ''}${how(onShorten && laidOut
+                  ? tr('Drag to move it and what follows (Alt: it alone); drag an edge in to set how long it should run, and the agent rewrites it to fit (Alt: trim its audio).')
+                  : laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.'))}`}
                 onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter' && !readOnly) onSelect({ kind: 'clip', clip: c.clip }); }}>
-                {!readOnly && <><i className="editor-handle in" onPointerDown={e => dragClip(e, c, 'in')} title={tr('Trim its start')} />
-                  <i className="editor-handle out" onPointerDown={e => dragClip(e, c, 'out')} title={tr('Trim its end')} /></>}
+                {(() => {
+                  const want = aim?.clip === c.clip ? aim.seconds : asks.get(c.clip);
+                  return want !== undefined && want < c.length - .05 && <span className={`editor-shorten${aim?.clip === c.clip ? ' live' : ''}`} style={{ left: `${want / c.length * 100}%` }}>
+                    <b>{`→ ${want.toFixed(1)} s`}</b></span>;
+                })()}
+                {!readOnly && <><i className="editor-handle in" onPointerDown={e => dragClip(e, c, 'in')} title={onShorten && laidOut ? tr('Drag in: how long it should run (Alt: trim its start)') : tr('Trim its start')} />
+                  <i className="editor-handle out" onPointerDown={e => dragClip(e, c, 'out')} title={onShorten && laidOut ? tr('Drag in: how long it should run (Alt: trim its end)') : tr('Trim its end')} /></>}
               </div>;
             })}
             {program.clips.flatMap(c => c.gaps.filter(g => grabbable(c.start + g.at, c.start + g.at + g.length) || [selected, held].some(x => x?.kind === 'gap' && x.clip === c.clip && x.anchor === g.anchor)).map(g => {

@@ -10,7 +10,7 @@ import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
-import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, isPause, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type ShortenAsk, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
@@ -317,8 +317,10 @@ export function discardPreparation(board: string, proposalId: string) {
 
 /** A change to a board's findings: one added, one settled or reopened, one removed. */
 export interface FindingChange {
-  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor };
+  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor; shorten?: ShortenAsk };
   reply?: { id: string; text: string };
+  /** An open shorten comment given a new length (dragged again in the Editor), and its words for it. */
+  retarget?: { id: string; seconds: number; text?: string };
   /** Written by a guest through an invite (tools/vite-share.ts): their name and the invite, kept on what is added. */
   guest?: { by: string; invite?: string };
   resolve?: { id: string; why?: string };
@@ -343,8 +345,15 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
         || (a.anchor.quote !== undefined && (typeof a.anchor.quote !== 'string' || a.anchor.quote.length > MAX_NOTE_CHARS))
         || (a.anchor.at !== undefined && !(typeof a.anchor.at === 'number' && a.anchor.at >= 0 && a.anchor.at < 36000))
         || (a.anchor.area !== undefined && !isFrameArea(a.anchor.area)))) throw fail(400, 'A comment anchor needs a scene, a known section, and an optional item, quote, moment and part of the frame.');
+      // A sentence dragged shorter in the Editor: a spoken part of the comment's one scene, and how long it should run.
+      if (a.shorten !== undefined) {
+        const scene = a.scenes?.length === 1 ? doc.scenes.find(x => x.id === a.scenes![0]) : undefined;
+        if (!scene || a.anchor?.section !== 'narration' || !scene.narration.some(n => n.id === a.shorten!.part && !isPause(n))
+          || !(typeof a.shorten.seconds === 'number' && a.shorten.seconds > 0 && a.shorten.seconds < 600)) throw fail(400, 'A shorten comment names one scene, a sentence of its narration and the seconds it should run.');
+      }
       findings = [...findings, {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: a.kind, text: a.text.trim(), at: Date.now(),
+        ...(a.shorten && { shorten: { part: a.shorten.part, seconds: Math.round(a.shorten.seconds * 100) / 100 } }),
         ...(a.kind === 'misconception' && { misconception: a.misconception, addressed: a.addressed !== false }),
         ...(a.scenes?.length && { scenes: a.scenes }),
         ...(a.anchor && { anchor: { ...a.anchor, ...(a.anchor.quote?.trim() && { quote: a.anchor.quote.trim() }) } }),
@@ -356,6 +365,11 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
       const id = find(change.reply.id), text = typeof change.reply.text === 'string' ? change.reply.text.trim() : '';
       if (!text || text.length > MAX_NOTE_CHARS) throw fail(400, `A reply needs text in at most ${MAX_NOTE_CHARS} characters.`);
       findings = findings.map(f => f.id === id ? { ...f, replies: [...(f.replies ?? []), { id: randomUUID(), text, at: Date.now(), ...(change.guest && { by: change.guest.by, ...(change.guest.invite && { invite: change.guest.invite }) }) }] } : f);
+    }
+    if (change.retarget) {
+      const id = find(change.retarget.id), seconds = change.retarget.seconds, text = typeof change.retarget.text === 'string' ? change.retarget.text.trim() : '';
+      if (!findings.find(f => f.id === id)?.shorten || !(typeof seconds === 'number' && seconds > 0 && seconds < 600) || text.length > MAX_NOTE_CHARS) throw fail(400, 'Give a shorten comment its new seconds, and its words in at most the comment length.');
+      findings = findings.map(f => f.id === id ? { ...f, shorten: { ...f.shorten!, seconds: Math.round(seconds * 100) / 100 }, ...(text && { text }) } : f);
     }
     if (change.resolve) {
       const id = find(change.resolve.id), why = typeof change.resolve.why === 'string' ? change.resolve.why.trim().slice(0, MAX_NOTE_CHARS) : '';

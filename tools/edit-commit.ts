@@ -16,6 +16,7 @@ import { mixVoice } from './mixdown.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { boardVoiceDir, readVoiceManifest, voiceJobStatus } from './voice.ts';
 import { takeFiles, type TakeOf } from './voice-eleven.ts';
+import { resyncBoard } from './voice-sync.ts';
 import { decodeWav, encodeWav } from './wav.ts';
 import { fail } from './http.ts';
 
@@ -36,6 +37,9 @@ export function commitCut(board: string, change: (doc: StoryboardDoc) => Storybo
   const run = (queues.get(board) ?? Promise.resolve()).catch(() => undefined).then(() => commit(board, change, voice, voiceRun));
   queues.set(board, run);
   run.finally(() => { if (queues.get(board) === run) queues.delete(board); }).catch(() => undefined);
+  // Voice-synced scenes follow the cut once it is saved (src/storyboard/sync.ts); not waited for, so the Editor saves at
+  // once. A voice run waits for them in afterVoiceRun.
+  if (!voiceRun) run.then(() => resyncBoard(board)).catch(e => console.error(`[sync] ${board}: ${(e as Error).message}`));
   return run;
 }
 
@@ -110,7 +114,10 @@ export async function withSilences(board: string, voice: VoiceManifest): Promise
  */
 export async function afterVoiceRun(board: string, newTake: string[] = []) {
   const doc = await readStoryboard(board).catch(() => null);
-  if (!doc?.edit) return;
-  const picked = newTake.filter(id => doc.edit?.clips?.[id]?.take !== undefined);
-  await commitCut(board, d => picked.length ? { ...d, edit: applyEditOps(d.edit, picked.map(clip => ({ op: 'clip', clip, set: { take: null } }))) } : d, { voiceRun: true });
+  if (doc?.edit) {
+    const picked = newTake.filter(id => doc.edit?.clips?.[id]?.take !== undefined);
+    await commitCut(board, d => picked.length ? { ...d, edit: applyEditOps(d.edit, picked.map(clip => ({ op: 'clip', clip, set: { take: null } }))) } : d, { voiceRun: true });
+  }
+  // Voice-synced scenes are solved again on the new voice before the run counts as done.
+  await resyncBoard(board).catch(e => console.error(`[sync] ${board}: ${(e as Error).message}`));
 }

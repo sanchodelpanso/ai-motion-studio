@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { animaticSource } from './animatic.ts';
-import { SYNC, anchorAt, bakeSync, clipWord, eventKey, groupMoments, solveSync, splitMoments, stripSync, type SolveMoment, type SyncEvent } from './sync.ts';
+import { SYNC, anchorAt, bakeSync, clipWord, eventKey, groupMoments, reattachAnchors, solveSync, splitMoments, stripSync, type SolveMoment, type SyncEvent } from './sync.ts';
 
 const moment = (id: string, from: number, to: number, events: [number, number][] = [[from, to]]): SolveMoment =>
   ({ id, from, to, events: events.map(([a, b]) => ({ key: eventKey(a, b), from: a, to: b })) });
@@ -171,4 +171,29 @@ test('kit: a camera move and a pop moved earlier play there, not at their drawn 
   // translate(W/2, H/2), then translate(-x, -y): the move has finished by 4 s, and so has the pop
   assert.equal(at[1], -100);
   assert.ok(Math.abs(at[2] - 1) < 1e-9);
+});
+
+test('anchors find their words again in a reworded sentence, or are set aside as lost', () => {
+  const anchors = [
+    { moment: 'a', part: 'p1', word: 3, said: 'snapped.', by: 'hand' as const },
+    { moment: 'b', part: 'p1', word: 1, said: 'single', by: 'hand' as const },
+    { moment: 'c', part: 'p2', word: 0, said: 'Gone', by: 'hand' as const },
+  ];
+  const says = new Map([['p1', 'A line on the market snapped.'], ['p2', 'Something else.']]);
+  const [a, b, c] = reattachAnchors(anchors, says);
+  assert.deepEqual([a.word, a.said, a.lost], [5, 'snapped.', undefined]);
+  assert.equal(b.lost, true);
+  assert.equal(c.lost, true);
+  const back = reattachAnchors([{ ...anchors[1], lost: true }], new Map([['p1', 'A single line.']]));
+  assert.deepEqual([back[0].word, back[0].lost], [1, undefined]);
+});
+
+test('a short word is only found again beside a word it stood beside, not in another phrase', () => {
+  const one = { moment: 'm', part: 'p', word: 16, said: 'one', by: 'hand' as const };
+  const [found] = reattachAnchors([one], new Map([['p', 'In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market.']]));
+  assert.deepEqual(found.near, ['nearly', 'percent']);
+  const [cut] = reattachAnchors([found], new Map([['p', 'In one day, Nvidia lost about 590 billion dollars, the largest one-day drop in US history.']]));
+  assert.equal(cut.lost, true);
+  const [kept] = reattachAnchors([found], new Map([['p', 'Nvidia lost 590 billion, nearly one percent of the market.']]));
+  assert.deepEqual([kept.word, kept.lost], [5, undefined]);
 });

@@ -3113,6 +3113,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-item.clip.edited { border-color: color-mix(in oklab, var(--cyan) 75%, transparent); }
 .sb .editor-item.clip.selected { border: 1.5px solid var(--cyan); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cyan) 35%, transparent); }
 .sb .editor-item.clip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+/* A sentence dragged shorter: what it is to lose is hatched from where it should end, with the length it should run. */
+.sb .editor-shorten { position: absolute; top: 0; bottom: 0; right: 0; border-left: 2px dashed var(--warning); pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--warning) 22%, transparent) 4px 6px); }
+.sb .editor-shorten.live { border-left-style: solid; }
+.sb .editor-shorten b { position: absolute; left: 3px; top: 1px; padding: 0 3px; border-radius: 3px; font: 600 10px/14px var(--mono, ui-monospace, monospace);
+  color: var(--text); background: color-mix(in oklab, var(--warning) 30%, var(--panel, #fff)); white-space: nowrap; }
 .sb .editor-handle { position: absolute; top: 0; bottom: 0; width: 6px; cursor: ew-resize; z-index: 1; }
 .sb .editor-handle.in { left: 0; }
 .sb .editor-handle.out { right: 0; }
