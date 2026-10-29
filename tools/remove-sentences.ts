@@ -63,10 +63,13 @@ export function sentencesOut(doc: StoryboardDoc, clips: string[]): { change: Rec
 }
 
 /** Takes out the sentences of the given voice-over clips (`<scene>__<part>`); see the top of this file. */
-export function removeSentences(board: string, clips: string[]) {
+export async function removeSentences(board: string, clips: string[]) {
+  // A request that names no sentence is refused before it counts as work on the board.
+  const asked = await readStoryboard(board);
+  if (voiceSource(asked) !== 'narration') throw fail(400, 'Only a board laid out from its narration takes sentences out here.');
+  sentencesOut(asked, clips);
   return during(board, 'Taking sentences out', async () => {
     const doc = await readStoryboard(board);
-    if (voiceSource(doc) !== 'narration') throw fail(400, 'Only a board laid out from its narration takes sentences out here.');
     const { change, said } = sentencesOut(doc, clips);
     const note = `Took out ${said.length} ${said.length === 1 ? 'sentence' : 'sentences'} in the Editor: ${said.join(', ')}`;
     const revised = (await reviseByHand(board, { revision: doc.review?.revision ?? 0, note: note.slice(0, 1000), change })).doc;
