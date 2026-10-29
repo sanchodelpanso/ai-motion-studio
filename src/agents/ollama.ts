@@ -49,6 +49,8 @@ export interface ChatRequest {
   /** Soft reasoning depth for MLX Qwen3.8; does not shorten the final-answer token allowance. */
   reasoningEffort?: 'low' | 'medium' | 'xhigh';
   signal?: AbortSignal;
+  /** What the call is for, in the usage log (renders/claude-usage.jsonl): "motion:sequence scene@take". */
+  job?: string;
   onToken?(delta: string, text: string): void;
   /** Reasoning as it streams, for models that think before answering. */
   onThinking?(delta: string, text: string): void;

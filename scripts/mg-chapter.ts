@@ -7,6 +7,7 @@ import path from 'node:path';
 import { resolveDefs, sequenceDefs } from '../src/mg/validate.ts';
 import { KIT_DEFS } from '../src/mg/kit.ts';
 import { existsSync } from 'node:fs';
+import { mergeSpend, type Spend } from '../src/agents/spend.ts';
 import { checkComponent, writeComponent } from '../tools/motion/component-agent.ts';
 import { closeMgPage } from '../tools/motion/page.ts';
 import { writeSequence } from '../tools/motion/sequence-agent.ts';
@@ -23,7 +24,7 @@ if (!board || !chapter) throw new Error('Usage: npm run mg:chapter -- <board> <c
 
 const doc = await readStoryboard(board), scenes = doc.scenes.filter(s => s.chapter === chapter);
 if (!scenes.length) throw new Error(`"${doc.title}" has no chapter "${chapter}" (${[...new Set(doc.scenes.map(s => s.chapter))].join(', ')}).`);
-let cost = 0;
+let cost = 0, spend: Spend | undefined;
 const keys: string[] = [];
 try {
   for (const [i, scene] of scenes.entries()) {
@@ -49,7 +50,7 @@ try {
     } else {
       console.log(`\n${key}: the sequence agent writes it…`);
       const r = await writeSequence({ board, scene: scene.id, take, model }, line => console.log(`  ${line}`));
-      cost += r.cost;
+      cost += r.cost; spend = mergeSpend(spend, r.spend);
       for (const p of r.problems) console.log(`  ${p.level}: ${p.where}: ${p.message}`);
       if (r.problems.some(p => p.level === 'error')) throw new Error(`${key} still has errors: look at it in the Motion graph workspace, then run this again.`);
       console.log(`  saved ($${r.cost.toFixed(2)}).`);
@@ -83,13 +84,13 @@ try {
       }
       console.log(`\n${j.type}${j.key ? ` (${j.key})` : ''}: the component job writes it…`);
       const r = await writeComponent({ board, type: j.type, key: j.key, model }, line => console.log(`  ${line}`));
-      cost += r.cost;
+      cost += r.cost; spend = mergeSpend(spend, r.spend);
       for (const p of r.problems) console.log(`  ${p.level}: ${p.where}: ${p.message}`);
       console.log(`  saved ${r.file} ($${r.cost.toFixed(2)}).`);
     }
   }
 } finally {
   await closeMgPage();
-  console.log(`\nChapter "${chapter}", take ${take}: ${keys.join(', ')}. Spent $${cost.toFixed(2)} this run.`);
+  console.log(`\nChapter "${chapter}", take ${take}: ${keys.join(', ')}. This run: ${spend ? `${spend.calls} calls, ${spend.tokens.toLocaleString('en')} tokens (${spend.cached.toLocaleString('en')} read from the cache, ${spend.output.toLocaleString('en')} written)` : 'no model calls'} · ≈ $${cost.toFixed(2)} at API prices.`);
 }
 process.exit(0);

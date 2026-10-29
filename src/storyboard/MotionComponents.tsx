@@ -10,6 +10,7 @@ import { evaluate } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { KIT_DEFS } from '../mg/kit.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
+import { andSpend } from '../agents/spend.ts';
 import type { Timing } from '../mg/time.ts';
 import type { ComponentDef, Instance, MotionSceneView, MotionView, Value } from '../mg/types.ts';
 import { resolveDefs, sequenceDefs } from '../mg/validate.ts';
@@ -71,7 +72,7 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
       try {
         const r = await motionApi.component(doc.id, e.type, e.own);
         const errs = r.problems.filter(p => p.level === 'error'), warns = r.problems.filter(p => p.level === 'warning');
-        setNote({ text: `${e.type}: ${tr('saved')}${r.cost ? ` ($${r.cost.toFixed(2)})` : ''}${errs.length ? ` · ${errs.length} ${tr('errors left')}: ${errs[0].message}` : ''}${warns.length ? ` · ${warns[0].message}` : ''}`, error: errs.length > 0 });
+        setNote({ text: `${e.type}: ${tr('saved')}${andSpend(r.cost, r.spend)}${errs.length ? ` · ${errs.length} ${tr('errors left')}: ${errs[0].message}` : ''}${warns.length ? ` · ${warns[0].message}` : ''}`, error: errs.length > 0 });
       } catch (err) { setNote({ text: `${e.type}: ${(err as Error).message}`, error: true }); break; }
     }
     setBusy(null); compiled.current.clear(); await load();
@@ -132,6 +133,7 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
           <p>{e.def.about}</p>
           <p className="mg-kv"><span>{tr('placed')}</span> {e.uses.length ? `${e.uses.length} ${tr('nodes')}, ${tr('in')} ${[...new Set(e.uses.map(u => u.key))].length} ${tr('scenes')}` : tr('by no scene')} · {e.own ? `${tr('a type of')} ${e.own} ${tr('itself')}` : tr('the board\'s type')}{e.def.extends ? ` · ${tr('extends')} ${e.def.extends}` : ''}</p>
           <p className="mg-kv"><span>{tr('channels')}</span> {Object.keys(e.def.channels).join(', ') || '—'}</p>
+          {e.def.made && <p className="mg-kv"><span>{tr('code by')}</span> {e.def.made.model ?? e.def.made.by}{andSpend(e.def.made.cost, e.def.made.spend)}</p>}
           {e.uses.length > 0 && <p className="mg-kv mgc-uses"><span>{tr('nodes')}</span> {e.uses.map(u => `${u.node.id} (${u.key})`).join(', ')}</p>}
           {e.sheet && <button type="button" className="mgc-sheet" onClick={() => setBig(e.sheet!)} aria-label={`${tr('Specimen sheet of')} ${e.type}`}><img src={e.sheet} alt="" /></button>}
           <div className="mgc-actions">

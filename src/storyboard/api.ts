@@ -175,10 +175,10 @@ export const motionApi = {
   source: (board: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source`).then(r => json<{ source: string; missing: string[] }>(r)),
   /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
   write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
-    .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
+    .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
   /** The component job writes a type's code in the look (key: the take whose own type it is); answers once it is saved. */
   component: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/component`, send('POST', { type, key }))
-    .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
+    .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
   /** Ops on a scene's graph, kept by hand (MG-12): the scene comes back solved, with the ops that undo them. */
   ops: (board: string, key: string, ops: Op[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/ops`, send('POST', { key, ops }))
     .then(r => json<{ view: MotionSceneView; inverse: Op[] }>(r)),

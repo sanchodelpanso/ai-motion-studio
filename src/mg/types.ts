@@ -2,6 +2,7 @@
 // and the clips that drive them, as data, each node described in words; how each component looks is canvas code in
 // the look, written after the graph and apart from it. A graph plays before any code exists: the wireframe view
 // (wireframe.ts) draws every node as its box.
+import type { Spend } from '../agents/spend.ts';
 import type { Transition } from '../storyboard/animatic.ts';
 
 /** A param's or a key's value: numbers, text, choices, and lists of them (a camera view is [x, y, zoom]). */
@@ -18,12 +19,15 @@ export interface Sequence {
   instances: Instance[];
   clips: Clip[];
   /** Component types this sequence defines for itself (the local tier), on top of the board's; one may shadow a board type. */
-  components?: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] } }>;
+  components?: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
   /** How it opens from the scene before (MG-11): a transition and its length; left out, the storyboard's camera note's. */
   transition?: { kind: Transition; length: number };
   /** Who wrote it, when, and what it cost, for a take an agent wrote. */
-  made?: { by: string; model?: string; at: number; cost?: number; notes?: string };
+  made?: Made & { notes?: string };
 }
+
+/** Who wrote something (an agent's take, a type's code), when, and what its model calls used: tokens, and the estimate at API prices. */
+export interface Made { by: string; model?: string; at: number; cost?: number; spend?: Spend }
 
 /** A node: one thing on screen in one scene. Nodes live only in their scene; what they are an instance of is shared. */
 export interface Instance {
@@ -115,6 +119,8 @@ export interface ComponentDef {
   channels: Record<string, ChannelSpec>;
   extends?: string;
   parts?: Part[];
+  /** Who wrote its code, and what that used (kept with the board's or a take's type). */
+  made?: Made;
 }
 export interface ParamSpec { kind: 'text' | 'number' | 'choice' | 'asset' | 'list'; default?: Value; about?: string }
 /**
@@ -148,7 +154,7 @@ export interface MotionDoc {
   /** The look the components' code is written in: one of the board's (its looks2d id), or a library look at a version. */
   look: string | { library: string; version: string };
   /** The components its scenes place: their vocabulary, and their code in the look once the component job wrote it. */
-  components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] } }>;
+  components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
   sequences: Record<string, Sequence>;
   /**
    * The take each scene plays in the video, by scene id: drawn from its graph wherever the video plays (src/mg/playback.ts).

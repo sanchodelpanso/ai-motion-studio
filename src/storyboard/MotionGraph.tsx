@@ -12,6 +12,7 @@ import { compileComponents, paintFlat, type CompiledComponents } from '../mg/fla
 import { keyOps, moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
 import { applyOps, refused, type Op } from '../mg/ops.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
+import { andSpend } from '../agents/spend.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
 import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
@@ -128,7 +129,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     setAgent(a => ({ ...a, busy: true, note: tr('The agent is writing the scene as a graph: about two minutes…'), error: false }));
     motionApi.write(doc.id, scene, agent.fresh).then(r => {
       const errs = r.problems.filter(p => p.level === 'error').length;
-      setAgent(a => ({ ...a, busy: false, note: `${tr('Saved as')} ${r.key}${r.cost ? ` ($${r.cost.toFixed(2)})` : ''}${errs ? ` · ${errs} ${tr('errors left, listed on the right')}` : ''}`, error: errs > 0 }));
+      setAgent(a => ({ ...a, busy: false, note: `${tr('Saved as')} ${r.key}${andSpend(r.cost, r.spend)}${errs ? ` · ${errs} ${tr('errors left, listed on the right')}` : ''}`, error: errs > 0 }));
       motionApi.view(doc.id).then(v => { setData(v); setSceneId(r.key); setT(0); setSelected(null); });
     }, e => setAgent(a => ({ ...a, busy: false, note: (e as Error).message, error: true })));
   };
@@ -296,7 +297,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
         <button type="button" className={`btn ghost${eye === 'world' ? ' on' : ''}`} aria-pressed={eye === 'world'} onClick={() => setEye('world')}>{tr('Whole stage')}</button>
       </div>}
       {mode !== 'graph' && <label className="mg-check"><input type="checkbox" checked={alone} disabled={!selected} onChange={e => setAlone(e.target.checked)} /> {tr('Selected node alone')}</label>}
-      <span className="mg-meta">{data.look ? `${tr('Look')}: ${data.look}` : ''} · {sv.seq.instances.length} {tr('nodes')} · {sv.seq.clips.length} {tr('clips')}{sv.seq.made ? ` · ${tr('written by')} ${sv.seq.made.model ?? sv.seq.made.by}${sv.seq.made.cost ? `, $${sv.seq.made.cost.toFixed(2)}` : ''}` : ''}</span>
+      <span className="mg-meta">{data.look ? `${tr('Look')}: ${data.look}` : ''} · {sv.seq.instances.length} {tr('nodes')} · {sv.seq.clips.length} {tr('clips')}{sv.seq.made ? ` · ${tr('written by')} ${sv.seq.made.model ?? sv.seq.made.by}${andSpend(sv.seq.made.cost, sv.seq.made.spend)}` : ''}</span>
       <button type="button" className="btn ghost" disabled={!history.undo.length || edit.busy} onClick={undo} title={`${tr('Undo')} (⌘Z)${history.undo.length ? `: ${history.undo.at(-1)!.label}` : ''}`}>{tr('Undo')}</button>
       <button type="button" className="btn ghost" disabled={!history.redo.length || edit.busy} onClick={redo} title={`${tr('Redo')} (⇧⌘Z)${history.redo.length ? `: ${history.redo.at(-1)!.label}` : ''}`}>{tr('Redo')}</button>
       <button type="button" className="btn ghost" onClick={() => { setCompiled(null); load(); }}>{tr('Reload')}</button>

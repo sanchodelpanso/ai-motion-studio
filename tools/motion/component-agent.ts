@@ -12,6 +12,7 @@ import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import type { SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
 import type { ComponentDef, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
 import { channelOf, resolveDefs, sequenceDefs, type Problem } from '../../src/mg/validate.ts';
+import { addSpend, type Spend } from '../../src/agents/spend.ts';
 import { extractCode } from '../../src/storyboard/animatic.ts';
 import { readyAssets } from '../../src/storyboard/assets.ts';
 import { engineClient } from '../engine-client.ts';
@@ -133,8 +134,9 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
   const { motion, def, uses, look, base, draw } = await setup(r);
   const chat = engineClient(engine, { effort: r.effort, json: false });
-  let cost = 0;
-  const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages }); cost += reply.cost ?? 0; return reply.content; };
+  let cost = 0, spend: Spend | undefined;
+  const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
+  const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
 
   const messages: ChatMessage[] = [{ role: 'user', content: componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code } }) }];
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
@@ -167,10 +169,11 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   await writeFile(codePath(r.board, file), `${code.trim()}\n`);
   await saveSheet(r, sheet);
   const latest = await readMotion(r.board) ?? motion;
-  if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file } };
-  else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file } };
+  const made = { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }) };
+  if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file }, made };
+  else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file }, made };
   await writeMotion(r.board, latest);
-  return { file, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null, problems, cost: Math.round(cost * 10000) / 10000 };
+  return { file, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null, problems, cost: Math.round(cost * 10000) / 10000, spend };
 }
 
 /** A type's code as it is kept, for the workspace. */

@@ -31,6 +31,17 @@
    },
    "code": {
     "file": "cpu-chip.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793317744996,
+    "spend": {
+     "tokens": 58719,
+     "cached": 0,
+     "output": 9644,
+     "calls": 2
+    }
    }
   },
   "memory-row": {
@@ -101,6 +112,17 @@
    },
    "code": {
     "file": "memory-row.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793317852509,
+    "spend": {
+     "tokens": 59735,
+     "cached": 0,
+     "output": 10582,
+     "calls": 2
+    }
    }
   },
   "op-arrow": {
@@ -138,6 +160,17 @@
    },
    "code": {
     "file": "op-arrow.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793317896770,
+    "spend": {
+     "tokens": 52785,
+     "cached": 0,
+     "output": 3774,
+     "calls": 2
+    }
    }
   },
   "data-ribbon": {
@@ -175,6 +208,17 @@
    },
    "code": {
     "file": "data-ribbon.js"
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793317931079,
+    "spend": {
+     "tokens": 49266,
+     "cached": 0,
+     "output": 2194,
+     "calls": 2
+    }
    }
   },
   "cube-field": {
@@ -1252,7 +1296,13 @@
     "model": "claude-opus-5-5",
     "at": 1793317305099,
     "cost": 0.594,
-    "notes": "The scene fades up on one isometric group. A cyan-rimmed processor chip at upper left opens, and a single diagonal row of 16 memory boxes (0x00–0x0F) rises out of the floor one box after another, running down-right across about 60% of the frame. Three flat instruction panels, MOVE, ADD and STORE, sit in the free space above the row, each with a leader down to the boxes it acts on. Each sentence lights its panel peach, then a peach value ribbon does the work: 7 moves from the chip into 0x02, 0x02 and 0x06 combine into 12 under ADD, and 12 is stored into 0x0B. Each written box cools from peach to mint, and there is only one peach focus at a time while the camera drifts slowly in."
+    "notes": "The scene fades up on one isometric group. A cyan-rimmed processor chip at upper left opens, and a single diagonal row of 16 memory boxes (0x00–0x0F) rises out of the floor one box after another, running down-right across about 60% of the frame. Three flat instruction panels, MOVE, ADD and STORE, sit in the free space above the row, each with a leader down to the boxes it acts on. Each sentence lights its panel peach, then a peach value ribbon does the work: 7 moves from the chip into 0x02, 0x02 and 0x06 combine into 12 under ADD, and 12 is stored into 0x0B. Each written box cools from peach to mint, and there is only one peach focus at a time while the camera drifts slowly in.",
+    "spend": {
+     "tokens": 42536,
+     "cached": 0,
+     "output": 21147,
+     "calls": 2
+    }
    }
   },
   "billions-of-steps@v1": {
@@ -2183,7 +2233,13 @@
     "model": "claude-opus-5-5",
     "at": 1793317418940,
     "cost": 0.3148,
-    "notes": "Opening on a cut, the scene rebuilds the last picture: chip, sixteen memory boxes and the MOVE, ADD and STORE panels. It quickly replays the three steps, one peach focus at a time, while 'nothing at the bottom is fancier than that' is spoken. On 'Every', that whole picture shrinks to a small seed at the centre and its boxes multiply into a carpet of tiny cubes. The cubes then gather into four cube-built systems in the four corners, each rising on its own word: a voxel gamepad, a columned bank linked to smaller branches, a server rack under a flat browser window, and a layered neural network. On 'billions', a mint wash of ticking cubes runs through all four. On 'one after another', the tiny seed row at the centre runs MOVE, ADD and STORE again, one word per step, so the big systems are seen to be made of those same steps."
+    "notes": "Opening on a cut, the scene rebuilds the last picture: chip, sixteen memory boxes and the MOVE, ADD and STORE panels. It quickly replays the three steps, one peach focus at a time, while 'nothing at the bottom is fancier than that' is spoken. On 'Every', that whole picture shrinks to a small seed at the centre and its boxes multiply into a carpet of tiny cubes. The cubes then gather into four cube-built systems in the four corners, each rising on its own word: a voxel gamepad, a columned bank linked to smaller branches, a server rack under a flat browser window, and a layered neural network. On 'billions', a mint wash of ticking cubes runs through all four. On 'one after another', the tiny seed row at the centre runs MOVE, ADD and STORE again, one word per step, so the big systems are seen to be made of those same steps.",
+    "spend": {
+     "tokens": 21186,
+     "cached": 0,
+     "output": 12113,
+     "calls": 1
+    }
    }
   },
   "the-question@v1": {
@@ -2506,7 +2562,13 @@
     "model": "claude-opus-5-5",
     "at": 1793317474593,
     "cost": 0.1958,
-    "notes": "A fresh cut: the cyan-rimmed processor rises alone at the bottom centre of the navy floor. Its lid opens on 'chip' and its core pulses peach once on 'simple steps'. Above it, dozens of flat language name-slips pile up into a loose heap. Each slip is coloured in a language's material and carries unreadable glyph bars instead of words, so the only words on screen are the question. The pile trickles in, then surges on 'hundreds'. On 'Why not…' every slip slides and shrinks into one empty dashed slot marked '?'. 'Why not one?' draws on above the slot, and the slot takes the single peach light while the pause holds."
+    "notes": "A fresh cut: the cyan-rimmed processor rises alone at the bottom centre of the navy floor. Its lid opens on 'chip' and its core pulses peach once on 'simple steps'. Above it, dozens of flat language name-slips pile up into a loose heap. Each slip is coloured in a language's material and carries unreadable glyph bars instead of words, so the only words on screen are the question. The pile trickles in, then surges on 'hundreds'. On 'Why not…' every slip slides and shrinks into one empty dashed slot marked '?'. 'Why not one?' draws on above the slot, and the slot takes the single peach light while the pause holds.",
+    "spend": {
+     "tokens": 16122,
+     "cached": 0,
+     "output": 5570,
+     "calls": 1
+    }
    }
   },
   "two-axes@v1": {
@@ -3019,7 +3081,13 @@
     "model": "claude-opus-5-5",
     "at": 1793317557021,
     "cost": 0.2543,
-    "notes": "The scene opens on a cut to one large isometric board on the navy floor, its bottom corner the origin. The machine axis runs from the origin up the front-right edge, and the human axis runs up the front-left edge, so the empty top corner is where both run high. Each axis draws on with a single peach head on its word. The cyan machine axis then cools to its material and the human axis cools to mint, and only after each has settled does its exact label draw on flat below its edge. On 'Every' the ten names land one after another as faint plain chips in a column to the right of the board, so no position is given away, and on 'no single spot' a single soft peach light sweeps the board once while the camera keeps drifting."
+    "notes": "The scene opens on a cut to one large isometric board on the navy floor, its bottom corner the origin. The machine axis runs from the origin up the front-right edge, and the human axis runs up the front-left edge, so the empty top corner is where both run high. Each axis draws on with a single peach head on its word. The cyan machine axis then cools to its material and the human axis cools to mint, and only after each has settled does its exact label draw on flat below its edge. On 'Every' the ten names land one after another as faint plain chips in a column to the right of the board, so no position is given away, and on 'no single spot' a single soft peach light sweeps the board once while the camera keeps drifting.",
+    "spend": {
+     "tokens": 19492,
+     "cached": 0,
+     "output": 8200,
+     "calls": 1
+    }
    }
   },
   "layers@v1": {
@@ -3542,7 +3610,13 @@
     "model": "claude-opus-5-5",
     "at": 1793317649705,
     "cost": 0.2877,
-    "notes": "The scene cuts to a fresh ground floor: the cyan-rimmed chip with a short memory row beside it, opened on 'bare chip'. A mint glass outline slides down onto the chip. Eight tiny step pieces appear on the chip and tick in peach under the outline. The glass then frosts over the steps, and on 'bigger pieces' one larger block rises on its top face. A peach ribbon runs across that floor into a rising wall, which flashes red. A second glass outline then slides down to stack above the wall. On 'The bottom floor first' the upper stack dims, the camera drifts down onto the chip and its core lights, handing over to machine code."
+    "notes": "The scene cuts to a fresh ground floor: the cyan-rimmed chip with a short memory row beside it, opened on 'bare chip'. A mint glass outline slides down onto the chip. Eight tiny step pieces appear on the chip and tick in peach under the outline. The glass then frosts over the steps, and on 'bigger pieces' one larger block rises on its top face. A peach ribbon runs across that floor into a rising wall, which flashes red. A second glass outline then slides down to stack above the wall. On 'The bottom floor first' the upper stack dims, the camera drifts down onto the chip and its core lights, handing over to machine code.",
+    "spend": {
+     "tokens": 21939,
+     "cached": 0,
+     "output": 9353,
+     "calls": 1
+    }
    }
   }
  }

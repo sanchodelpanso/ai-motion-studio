@@ -2,6 +2,7 @@
 // (src/mg/sequence-prompt.ts); the graph is checked (validate, every anchor on the word it names, the clips solved on
 // the voice) and sent back with what is wrong, at most REPAIRS times. It is kept as a take beside the scene,
 // "<scene>@<take>", so the Motion graph workspace shows it next to any other; nothing else of the board changes.
+import { addSpend, type Spend } from '../../src/agents/spend.ts';
 import { engineClient } from '../engine-client.ts';
 import { evaluate } from '../../src/mg/evaluate.ts';
 import { readSequenceReply, sequencePrompt, type PromptPart } from '../../src/mg/sequence-prompt.ts';
@@ -109,13 +110,13 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   const n = Object.keys(motion.sequences).filter(k => k.startsWith(`${scene.id}@agent-`)).length + 1, key = `${scene.id}@${r.take ?? `agent-${n}`}`;
 
   const chat = engineClient(engine, { effort: r.effort, json: false });
-  let cost = 0;
+  let cost = 0, spend: Spend | undefined;
   const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs, before }) }];
   let result: { sequence: Sequence; notes: string } | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${key}…`);
-    const reply = await chat.chat({ model, messages });
-    cost += reply.cost ?? 0;
+    const reply = await chat.chat({ model, messages, job: `motion:sequence ${key}` });
+    cost += reply.cost ?? 0; spend = addSpend(spend, reply);
     messages.push({ role: 'assistant', content: reply.content });
     try { result = readSequenceReply(extractJson(reply.content), scene.id); }
     catch (e) {
@@ -132,7 +133,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   if (!result) throw new Error(`No usable graph came back: ${problems.map(p => p.message).join(' ')}`);
   // Saved even with errors left, so they can be looked at in the workspace (it lists them and does not play it).
   const latest = await readMotion(r.board) ?? motion;
-  latest.sequences[key] = { ...result.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, notes: result.notes } };
+  latest.sequences[key] = { ...result.sequence, made: { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }), notes: result.notes } };
   await writeMotion(r.board, latest);
-  return { key, problems, cost };
+  return { key, problems, cost, spend };
 }
