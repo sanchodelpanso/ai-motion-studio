@@ -39,7 +39,8 @@ export const motionRoutes: Routes = async (req, res, url) => {
   const pl = /^\/api\/storyboards\/([^/]+)\/motion\/play$/.exec(url);
   if (pl) {
     const board = decodeURIComponent(pl[1]);
-    if (req.method === 'GET') return reply(res, 200, await motionPlay(await readStoryboard(board)));
+    // (asked for by anything the video's drawing draws, a look's preview of a stand-in board too: none chosen there)
+    if (req.method === 'GET') return reply(res, 200, await readMotion(board) ? await motionPlay(await readStoryboard(board)) : { scenes: [], left: [] });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
     const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; key?: unknown };
     if (typeof body.scene !== 'string' || !(typeof body.key === 'string' || body.key === null)) return reply(res, 400, { error: '{scene, key}: the scene, and the take it plays (null: its drawing).' });

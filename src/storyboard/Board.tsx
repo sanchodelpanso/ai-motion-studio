@@ -1185,9 +1185,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
       <ViewToolbar helpLabel={tr('About the Objects workspace')}
-        help={tr('Objects are what a scene graph look draws with: the look\'s ready-made objects, plus objects made once for the things this video talks about. The same object is reused in every scene.')} />
+        help={tr('The motion graph\'s components: every type its scenes place, with its code in the look and the nodes that place it, and every scene\'s nodes. Any of them can be drawn on its own and timed. A scene graph look\'s objects follow below.')} />
         {workspace === 'objects' && <MotionComponents doc={doc} />}
-        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} onReplace={onReplace} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
+        {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
       </div>
 
       <div id="workspace-panel-assets" role="tabpanel" aria-labelledby="workspace-tab-assets" hidden={workspace !== 'assets'}>

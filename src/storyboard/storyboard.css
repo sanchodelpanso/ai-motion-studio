@@ -2190,83 +2190,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 /* Objects review: the candidates as boxes on the scene, where their code draws. */
 .sb .object-review { display: grid; gap: 10px; }
 .sb .object-review-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.sb .review-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
-.sb .review-tabs button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); font-size: var(--text-caption); font-family: var(--mono); cursor: pointer; }
-.sb .review-tabs button.on { border-color: var(--cyan); color: var(--text); }
-/* The Objects screen of a canvas look: the review fills the viewport, as the 2D animatic does; nothing scrolls but the list. */
-.sb .board-workspace:has(#workspace-panel-objects:not([hidden]) .objects-fit) { padding-bottom: 12px; }
-.sb .objects-fit { height: var(--fit-h, calc(100dvh - 150px)); display: flex; flex-direction: column; gap: 8px; }
-/* Its help button sits at the end of the toolbar's row, not on a row of its own. */
-.sb #workspace-panel-objects:has(.objects-fit) { position: relative; }
-.sb #workspace-panel-objects:has(.objects-fit) > .view-toolbar { position: absolute; top: 16px; right: 0; margin: 0; padding: 0; z-index: 3; }
-.sb #workspace-panel-objects:has(.objects-fit) .objects-fit { padding-top: 16px; }
-.sb .objects-toolbar { padding-right: 44px; }
-.sb .objects-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.sb .objects-toolbar .view-toolbar { margin: 0; padding: 0; border: 0; }
-.sb .objects-toolbar .vfield { display: inline-flex; align-items: center; gap: 8px; }
-.sb .objects-toolbar .quiet.on { border-color: var(--cyan); color: var(--text); }
-.sb .objects-toolbar-status { flex: 1 1 200px; min-width: 0; }
-.sb .objects-toolbar-status .run-line { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sb .objects-fit > .error { flex: none; margin: 0; }
-.sb .objects-empty { flex: 1; }
 .sb .objects-cards { display: grid; gap: 12px; }
-.sb .scan-find { height: 28px; width: 180px; }
-.sb .scan-list { flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 22px; padding-right: 4px; }
-.sb .scan-group { display: grid; gap: 10px; }
-.sb .scan-group > .hint { margin: 0; }
-.sb .scan-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-.sb .scan-differs { font-family: var(--mono); font-size: var(--text-caption); color: var(--warning); }
-.sb .scan-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.sb .scan-card { display: grid; gap: 4px; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
-.sb .scan-pic { aspect-ratio: 8 / 5; border-radius: 4px; background: var(--ground); display: grid; place-items: center; overflow: hidden; }
-.sb .scan-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.sb .scan-pic .hint { font-size: var(--text-micro); margin: 0; padding: 6px; text-align: center; }
-.sb .scan-name { font-size: var(--text-caption); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sb .scan-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; font-family: var(--mono); font-size: var(--text-micro); color: var(--soft); }
-.sb .scan-meta .on { color: var(--cyan); }
-.sb .scan-card { position: relative; }
-.sb .scan-card.picked { border-color: var(--cyan); }
-.sb .scan-card.standard { border-color: var(--ok); }
-.sb .scan-card.left { opacity: .55; }
-.sb .scan-pick { position: absolute; top: 12px; left: 12px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--panel); cursor: pointer; }
-.sb .scan-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 4px; }
-.sb .scan-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.sb .scan-actions .quiet { height: 24px; padding: 0 8px; font-size: var(--text-micro); }
-.sb .scan-head-actions { margin-left: auto; display: inline-flex; gap: 6px; }
-.sb .scan-picked { padding: 8px 10px; border: 1px solid var(--cyan); border-radius: 8px; background: var(--panel2); }
-.sb .scan-sub { margin: 8px 0 0; font-family: var(--mono); font-size: var(--text-caption); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-.sb .scan-group.suggested { padding: 10px; border: 1px dashed var(--line); border-radius: 8px; }
-.sb .scan-inline { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-caption); }
-.sb .scan-detail { display: grid; gap: 10px; }
-.sb .scan-drawn { display: grid; gap: 8px; }
-.sb .scan-drawn-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; }
-.sb .scan-code { margin: 0; max-height: 360px; overflow: auto; padding: 8px; border-radius: 6px; background: var(--ground); font-size: var(--text-micro); white-space: pre-wrap; word-break: break-word; }
-.sb .scan-failed ul { margin: 4px 0 0; }
-.sb .scan-name-form { display: inline-flex; align-items: center; gap: 6px; }
-.sb .scan-name-form input { height: 28px; width: 200px; }
-.sb .scan-card.group { border-color: var(--ok); margin: 0 8px 8px 0; box-shadow: 4px 4px 0 -1px var(--panel), 4px 4px 0 0 var(--line), 8px 8px 0 -1px var(--panel), 8px 8px 0 0 var(--line); }
-.sb .scan-card.group.open { box-shadow: none; margin: 0; }
-.sb .scan-meta .warn { color: var(--warning); }
-.sb .scan-standing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.sb .scan-standing button { height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); font-size: var(--text-caption); cursor: pointer; }
-.sb .scan-standing button.on { border-color: var(--cyan); color: var(--text); }
-.sb .scan-standing .hint { flex: 1 1 320px; margin: 0; }
 .sb .badge.standing.open { color: var(--warning); border-color: var(--warning); }
 .sb .badge.standing.merge { color: var(--cyan); border-color: var(--cyan); }
 .sb .badge.standing.merged { color: var(--ok); border-color: var(--ok); }
-.sb .scan-decide { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
-.sb .scan-decide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.sb .scan-decide-row .hint { flex: 1 1 200px; margin: 0; }
-.sb .scan-why { margin: 0; font-size: var(--text-caption); color: var(--soft); }
-.sb .scan-why .field-label { display: block; margin-bottom: 2px; }
-.sb .scan-object { display: grid; grid-template-columns: minmax(190px, 240px) 1fr; gap: 12px; align-items: start; }
-.sb .scan-states { display: grid; gap: 6px; min-width: 0; }
-.sb .scan-state-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.sb .scan-state { display: grid; gap: 3px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
-@media (max-width: 700px) { .sb .scan-object { grid-template-columns: 1fr; } }
-.sb .scan-note { width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: var(--text-caption); }
-.sb .objects-fit .object-review { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.sb .objects-fit .object-review > * { flex: none; }
 .sb .review-main { flex: 1 1 auto !important; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 12px; }
 .sb .review-stage { min-height: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; }
 /* The frame as large as its box allows at 16:9. */
@@ -2279,7 +2206,6 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .review-side-foot button.link { font: var(--text-caption) var(--mono); color: var(--muted); padding: 0; background: none; border: 0; cursor: pointer; text-decoration: underline dotted; }
 .sb .review-side-foot .hint, .sb .review-side-foot .error { margin: 0; }
 @media (max-width: 1000px) {
-  .sb .objects-fit { height: auto; }
   .sb .review-main { grid-template-columns: 1fr; }
   .sb .review-fitbox { container-type: inline-size; }
   .sb .review-fitbox .review-frame { width: 100%; }

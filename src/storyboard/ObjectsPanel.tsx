@@ -1,6 +1,7 @@
-// Objects: what the video's look draws with. A canvas look's are in CanvasObjects.tsx; a scene graph look's are here. The objects made for this video (prefabs its scenes added),
-// the look's own and the shared kit's, each drawn in the look, with the scenes that use it. Everything here is the
-// storyboard's own copy; an object worth keeping for other videos is moved to the global look from here.
+// A scene graph look's objects, in the Objects workspace below the motion graph's components: the objects made for
+// this video (prefabs its scenes added), the look's own and the shared kit's, each drawn in the look, with the scenes
+// that use it. Everything here is the storyboard's own copy; an object worth keeping for other videos is moved to the
+// global look from here. A canvas look has none here: its scenes are being replaced by motion graphs.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { lang, tr } from '../i18n/index.ts';
 import { sgLooksApi } from '../sg/api.ts';
@@ -8,7 +9,6 @@ import { evaluate } from '../sg/evaluate.ts';
 import { boardTheme, isGraphCode } from '../sg/look.ts';
 import { measureIn, paintFrame } from '../sg/paint.ts';
 import type { Entity, Prefab, SceneDoc } from '../sg/types.ts';
-import { CanvasObjects } from './CanvasObjects.tsx';
 import { pad2, type GraphLook, type Look2D, type StoryboardDoc } from './types.ts';
 
 /** Which scenes use each prefab, by scene index, read from the scenes drawn in the look. */
@@ -63,18 +63,16 @@ function ObjectCard({ g, name, prefab, uses, doc, children }: { g: GraphLook; na
   </div>;
 }
 
-export function ObjectsPanel({ doc, onRefresh, onReplace, onOpenLook }: { doc: StoryboardDoc; onRefresh(): void; onReplace(doc: StoryboardDoc): void; onOpenLook?(): void }) {
-  // Every 2D look: a scene graph look's objects are its prefabs, a canvas look's are the library's (CanvasObjects).
-  const looks = (doc.looks2d ?? []).filter(l => l.graph || Object.keys(l.scenes).length);
+export function ObjectsPanel({ doc, onRefresh }: { doc: StoryboardDoc; onRefresh(): void }) {
+  // The scene graph looks: their objects are their prefabs.
+  const looks = (doc.looks2d ?? []).filter(l => l.graph);
   const [pick, setPick] = useState(() => looks.find(l => l.id === doc.look2d)?.id ?? looks[0]?.id ?? '');
   const look = looks.find(l => l.id === pick) ?? looks[0];
   const [busy, setBusy] = useState(''), [error, setError] = useState(''), [note, setNote] = useState('');
   const uses = useMemo(() => look?.graph ? usesOf(doc, look) : new Map<string, number[]>(), [doc, look]);
   const picker = looks.length > 1 && <div className="view-toolbar"><label className="vfield"><span className="field-label">{tr('Look')}</span>
-    <select value={look!.id} onChange={e => setPick(e.target.value)}>{looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.graph ? '' : tr(' · canvas')}{l.id === doc.look2d ? tr(' · produced in it') : ''}</option>)}</select></label></div>;
-  if (look && !look.graph) return <CanvasObjects key={look.id} doc={doc} look={look} picker={picker} />;
-  if (!look?.graph) return <div className="workspace-empty"><h2>{tr('No objects yet')}</h2><p>{tr('Objects are what a scene graph look draws with. Try or produce this video in a look drawn as a scene graph (Look & style), and the look\'s objects, and any made for this video, are shown here.')}</p>
-    {onOpenLook && <button type="button" className="go" onClick={onOpenLook}>{tr('Open Look & style')}</button>}</div>;
+    <select value={look!.id} onChange={e => setPick(e.target.value)}>{looks.map(l => <option key={l.id} value={l.id}>{l.name}{l.library ? ` ${l.library.version}` : ''}{l.id === doc.look2d ? tr(' · produced in it') : ''}</option>)}</select></label></div>;
+  if (!look?.graph) return null;
   const g = look.graph, own = Object.entries(g.objects), theirs = Object.entries(g.theme.prefabs), kit = Object.entries(g.kit.prefabs);
   const promote = async (name: string) => {
     if (!confirm(`Move "${name}" to the global look ${g.from}? Every video drawn in that look from now on can use it. This storyboard keeps its own copy.`)) return;
