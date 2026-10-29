@@ -3683,6 +3683,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mg-guide text { fill: var(--accent); pointer-events: none; }
 .mg-clip-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; font-size: var(--text-caption); }
 .mg-clip-edit input { width: 64px; }
+.mg-stage canvas.mg-movable { cursor: grab; }
+.mg-mode { margin: 4px 0 0; font: var(--text-label) var(--mono); color: var(--muted); }
+.mg-fields { display: grid; gap: 6px; }
+.mg-field { display: grid; gap: 2px; font-size: var(--text-caption); }
+.mg-field span { font: var(--text-label) var(--mono); color: var(--muted); }
+.mg-field input, .mg-field textarea { width: 100%; font: inherit; }
 /* The Editor's Graph lane: the nodes of the scene at the playhead drawn from its motion graph, their clips to retime. */
 .graph-lane { pointer-events: none; }
 .graph-lane > * { pointer-events: auto; }

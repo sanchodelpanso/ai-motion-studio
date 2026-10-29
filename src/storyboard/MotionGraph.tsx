@@ -13,7 +13,7 @@ import { moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie }
 import { applyOps, refused, type Op } from '../mg/ops.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
-import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, View } from '../mg/types.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
 import { channelOf } from '../mg/validate.ts';
 import { hitAt, paintWireframe, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
@@ -194,10 +194,33 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       hits.current = paintWireframe(c, frame, { mode: mode === 'render' ? 'camera' : eye, world, selected, only });
     }
   }, [mode, eye, frame, world, selected, alone, compiled, sv, t]);
-  const clickStage = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const id = hitAt(hits.current, (e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height);
-    setSelected(id && id.includes('/') && !layers.has(id) ? id.split('/')[0] : id); setClipSel(null);
+  // A click selects the node under it; a node dragged on the stage moves its place for the whole scene (Layout:
+  // its `at`), kept as ops when let go. A node its keys move shows where it rests; its keys are retimed on the timeline.
+  const pressStage = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const r = e.currentTarget.getBoundingClientRect(), k = W / r.width;
+    const hit = hitAt(hits.current, (e.clientX - r.left) * k, (e.clientY - r.top) * k);
+    const id = hit && hit.includes('/') && !layers.has(hit) ? hit.split('/')[0] : hit;
+    setSelected(id); setClipSel(null);
+    const node = id ? sv?.seq.instances.find(n => n.id === id) : undefined;
+    if (!node || node.type === 'camera' || !sv || errors.length || edit.busy || e.button !== 0 || !frame) return;
+    // canvas px to the node's own px: the view's zoom, and the scale of every group it sits in
+    let scale = (mode === 'wire' && eye === 'world' ? world : frame.view)[2];
+    for (let p = node.parent; p;) { const g = sv.seq.instances.find(n => n.id === p); scale *= g?.at.sc ?? 1; p = g?.parent; }
+    const x0 = e.clientX, y0 = e.clientY, at = node.at;
+    const keyed = sv.seq.clips.some(c => c.target === node.id && c.verb === 'keys' && (c.channel === 'at.x' || c.channel === 'at.y'));
+    let ops: Op[] | null = null;
+    const move = (ev: PointerEvent) => {
+      if (!ops && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
+      const x = Math.round((at.x + (ev.clientX - x0) * k / scale) * 10) / 10, y = Math.round((at.y + (ev.clientY - y0) * k / scale) * 10) / 10;
+      ops = [{ op: 'set', path: `instances.${node.id}.at.x`, value: x }, { op: 'set', path: `instances.${node.id}.at.y`, value: y }];
+      setDraft(preview(ops));
+      setEdit({ note: `${tr('Layout')}: ${node.id} ${tr('at')} ${x}, ${y} ${tr('for the whole scene')}${keyed ? ` · ${tr('its keys move it too: retime them on the timeline')}` : ''}` });
+    };
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (ops) void commit(ops, `${node.id}: ${tr('placed at')} ${(ops[0] as { value: number }).value}, ${(ops[1] as { value: number }).value}`);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
   };
 
   // Playing, with the scene's voice.
@@ -277,7 +300,8 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       <div className="mg-stage">
         {mode === 'graph'
           ? <NodeGraph sv={sv} layers={layers} selected={selected} onSelect={id => { setSelected(id); setClipSel(null); }} />
-          : <canvas ref={canvas} width={W} height={H} onClick={clickStage} aria-label={tr('The scene at the playhead: click a node to select it')} />}
+          : <canvas ref={canvas} width={W} height={H} onPointerDown={pressStage} className={retime ? 'mg-movable' : undefined} aria-label={tr('The scene at the playhead: click a node to select it, drag it to move its place for the whole scene')} />}
+        {mode !== 'graph' && retime && <p className="mg-mode">{tr('Layout')} · {tr('a node dragged here moves for the whole scene')}</p>}
         {mode === 'render' && compiled?.error && <p className="mg-note err">{compiled.error}</p>}
         {mode === 'render' && !!compiled?.missing.length && <p className="mg-note">{tr('No code yet, drawn as boxes')}: {compiled.missing.join(', ')}</p>}
         {!frame && errors.length > 0 && <p className="mg-note err">{tr('The graph has errors, listed on the right; it plays once they are fixed.')}</p>}
@@ -298,6 +322,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
         {!selected && sv.seq.made?.notes && <section><p className="mg-kv"><span>{tr('staging')}</span> {sv.seq.made.notes}</p></section>}
         {(node || nodeLayer) && selected !== camId && <NodeDetails node={node} layer={nodeLayer} id={selected!} sv={sv} data={data} typeOf={typeOf} codeState={codeState}
           clipSel={clipSel} onClip={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />}
+        {node && node.type !== 'camera' && retime && <NodeFields node={node} def={typeOf(node.type)} retime={retime} />}
       </aside>
     </div>
 
@@ -324,6 +349,40 @@ function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip, 
     </>}
     <ClipList clips={sv.seq.clips.filter(c => c.target === id)} sv={sv} selected={clipSel} onSelect={onClip} retime={retime} />
   </section>;
+}
+
+/**
+ * A node's description and params, edited in place (MG-12): a typo in a label is a param edit, drawn by the component
+ * as it is; a description changed is what its code is written from, so the component is written again in Objects.
+ */
+function NodeFields({ node, def, retime }: { node: Instance; def?: ComponentDef; retime: Retime }) {
+  const specs: Record<string, ParamSpec> = { ...Object.fromEntries(Object.keys(node.params ?? {}).map(k => [k, { kind: 'text' as const }])), ...def?.params };
+  return <section className="mg-fields">
+    <h3>{tr('Edit')}</h3>
+    <Field label={tr('description')} value={node.about} long onSet={v => retime.drop([{ op: 'set', path: `instances.${node.id}.about`, value: v }], `${node.id}: ${tr('description')}`)}
+      hint={tr('Its component\'s code is written from the descriptions: write it again in Objects to draw a changed one.')} />
+    {Object.entries(specs).map(([k, spec]) => {
+      const v = node.params?.[k] ?? spec.default, json = spec.kind === 'list' || (v !== undefined && typeof v === 'object');
+      return <Field key={k} label={k} value={v === undefined ? '' : json ? JSON.stringify(v) : String(v)} hint={spec.about}
+        onSet={text => {
+          let value: Value;
+          try { value = spec.kind === 'number' ? Number(text) : json ? JSON.parse(text) as Value : text; } catch { return; }
+          if (spec.kind === 'number' && !Number.isFinite(value as number)) return;
+          retime.drop([{ op: 'set', path: `instances.${node.id}.params.${k}`, value }], `${node.id}: ${k}`);
+        }} />;
+    })}
+  </section>;
+}
+/** One value edited in place: sent on Enter or when left, once (the blur after an Enter does not send it again). */
+function Field({ label, value, long, hint, onSet }: { label: string; value: string; long?: boolean; hint?: string; onSet(v: string): void }) {
+  const [v, setV] = useState(value), sent = useRef(value);
+  useEffect(() => { setV(value); sent.current = value; }, [value]);
+  const set = () => { if (v !== value && v !== sent.current) { sent.current = v; onSet(v); } };
+  return <label className="mg-field" title={hint}>
+    <span>{label}</span>
+    {long ? <textarea value={v} rows={3} onChange={e => setV(e.target.value)} onBlur={set} />
+      : <input value={v} onChange={e => setV(e.target.value)} onBlur={set} onKeyDown={e => { if (e.key === 'Enter') set(); if (e.key === 'Escape') setV(value); }} />}
+  </label>;
 }
 
 function ClipList({ clips, sv, selected, onSelect, retime }: { clips: Clip[]; sv: MotionSceneView; selected: string | null; onSelect(c: Clip): void; retime: Retime | null }) {
