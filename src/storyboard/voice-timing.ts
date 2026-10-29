@@ -132,6 +132,16 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
         if (source > points.at(-1)![0] && source < durationOf(was)) points.push([source, next.start]);
       } });
       points.push([durationOf(was), d]);
+      // A sentence taken out takes its time out of the picture with it: what showed while it was said (and the breath
+      // before it) is jumped over, or for the scene's last, run through in its ending, so the sentences either side
+      // play as fast as before instead of being squeezed into what is left.
+      const before = was.voiceTiming, kept = new Set(was.narration.map(n => n.id));
+      before?.parts.forEach((p, k) => {
+        if (kept.has(p.id)) return;
+        const next = before.parts.slice(k + 1).find(q => kept.has(q.id)), prev = before.parts.slice(0, k).reverse().find(q => kept.has(q.id));
+        const to = next ? newParts.get(next.id)?.start : prev && newParts.get(prev.id) ? Math.min(d, newParts.get(prev.id)!.end + Math.max(0, p.start - prev.end)) : undefined;
+        if (to !== undefined) insertPoint(points, [p.start, milliseconds(to)]);
+      });
       const silences = silencePoints(was, parts, d);
       for (const p of silences) insertPoint(points, p);
       // An unanchored cue stays [time, text]: an undefined third element would be saved as null, which no board accepts.

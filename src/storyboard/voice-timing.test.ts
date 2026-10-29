@@ -142,3 +142,17 @@ test('unanchored cues survive measured voice as [time, text], and a board saved 
   assert.deepEqual(read.doc!.scenes[0].beats, next.scenes[0].beats);
   assert.equal(contentHash(read.doc!.scenes[0]), contentHash(next.scenes[0]));
 });
+
+test('a sentence taken out takes its stretch of the picture with it, and the sentences either side play as fast as before', () => {
+  const doc = fixture(), laid = applyMeasuredVoice(doc, recordings(doc)), was = laid.scenes[0];
+  // m3 ("The shares move.", 3.456 s) taken out from between the pause and "Done.", its cue moved onto "Done.".
+  const cut = { ...laid, scenes: laid.scenes.map((s, k) => k ? s : { ...s, narration: s.narration.filter(n => n.id !== 'm3'), beats: [[0, 'Arrive', { part: 'm1' }], [8, 'Move', { part: 'm4' }]] as typeof s.beats }) };
+  const now = applyMeasuredVoice(cut, recordings(doc)).scenes[0];
+  const part = (s: typeof was, id: string) => s.voiceTiming!.parts.find(p => p.id === id)!;
+  const near = (a: number, b: number) => Math.abs(a - b) < 0.002;
+  // Up to where m3 began, the picture plays as it did.
+  for (const t of [0.5, 2, part(was, 'm3').start - 0.01]) assert.ok(near(visualTime(now, 'original-code', t).seconds, visualTime(was, 'original-code', t).seconds), `at ${t}`);
+  // "Done." shows what it showed before: the picture under m3 is jumped over.
+  const done = part(now, 'm4').start + 0.3;
+  assert.ok(near(visualTime(now, 'original-code', done).seconds, visualTime(was, 'original-code', part(was, 'm4').start + 0.3).seconds));
+});
