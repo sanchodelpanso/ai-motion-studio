@@ -61,7 +61,8 @@ export function motionScene(p: PlayedScene): MotionScene {
 export async function loadMotionPlayback(board: string, { fresh = false } = {}) {
   const had = boards.get(board);
   if (had && had !== 'loading' && !fresh) return had.scenes;
-  boards.set(board, 'loading');
+  // fetched again, the takes it had keep playing (and the Graph lane keeps showing) until the new ones are here
+  if (!had || had === 'loading') boards.set(board, 'loading');
   const scenes = new Map<string, MotionScene>();
   try {
     const res = await fetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`);

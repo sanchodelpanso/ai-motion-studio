@@ -2,7 +2,8 @@
 // from its motion graph (a take chosen to play), its nodes, a row each, with their clips where they play in the cut.
 // A clip dragged moves its moment, snapping to the voice's words (less the sync's lead), the other clips' edges and the
 // playhead (⌥: free seconds, Shift: no snapping); its end dragged stretches the moment. While dragging, the scene is
-// drawn from the graph solved at once; let go, the change is kept as ops (src/mg/ops.ts) and can be undone here.
+// drawn from the graph solved at once; let go, the change is kept as ops (src/mg/ops.ts), a step of the Editor's own
+// history: ⌘Z undoes it as it does the cut's edits (useCut).
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { tr } from '../i18n/index.ts';
 import { moveOps, momentOf, spokenWords, stretchOps, type SpokenWord, type Tie } from '../mg/edit.ts';
@@ -12,6 +13,7 @@ import type { Timing } from '../mg/time.ts';
 import type { Clip, Sequence } from '../mg/types.ts';
 import { typeColour } from '../mg/wireframe.ts';
 import { motionApi } from '../storyboard/api.ts';
+import type { GraphStep } from './useCut.ts';
 import { SYNC } from '../storyboard/sync.ts';
 
 export const GRAPH_ROW = 14, GRAPH_HEAD = 16;
@@ -23,34 +25,30 @@ export function graphRows(seq: Sequence): string[] {
 }
 export const graphHeight = (seq: Sequence | undefined) => seq ? GRAPH_HEAD + graphRows(seq).length * GRAPH_ROW : 0;
 
-/** What was done in the Graph lane, per board, to undo and redo: the ops that undo each step, with what it was. */
-interface Step { key: string; ops: Op[]; label: string }
-const histories = new Map<string, { undo: Step[]; redo: Step[] }>();
-const historyOf = (board: string) => { let h = histories.get(board); if (!h) { h = { undo: [], redo: [] }; histories.set(board, h); } return h; };
-
 const verbText = (c: Clip) => c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} ${c.from ?? '·'} → ${c.to ?? 1}` : c.verb;
 
-export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, time, onSeek }: {
+export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, time, onSeek, onStep }: {
   board: string; graph: MotionScene; start: number; zoom: number; top: number; readOnly: boolean; snap: boolean; time(): number; onSeek(t: number): void;
+  /** A change kept: the step that undoes it, for the Editor's history. */
+  onStep?(step: GraphStep): void;
 }) {
   const [draft, setDraft] = useState<{ seq: Sequence; timing: Timing } | null>(null);
   const [guide, setGuide] = useState<{ at: number; label: string } | null>(null);
   const [state, setState] = useState<{ busy?: boolean; note?: string; error?: boolean }>({});
-  const [, bump] = useState(0);
   const p = graph.played, seq = draft?.seq ?? p.seq, solved = (draft?.timing ?? graph.timing).solved;
-  const rows = graphRows(p.seq), history = historyOf(board);
+  const rows = graphRows(p.seq);
   const words = spokenWords(p.parts, p.numbers);
 
-  // Kept: the scene comes back solved by the server, and the players draw it as it is now.
-  const keep = async (ops: Op[], label: string, to: 'undo' | 'redo' | 'new') => {
+  // Kept: the scene comes back solved by the server, the players draw it as it is now, and ⌘Z can undo it.
+  const keep = async (ops: Op[], label: string) => {
     setState({ busy: true, note: `${label}…` });
     try {
-      const r = await motionApi.ops(board, p.key, ops), step = { key: p.key, ops: r.inverse, label };
-      if (to === 'undo') { history.undo.pop(); history.redo.push(step); } else if (to === 'redo') { history.redo.pop(); history.undo.push(step); } else { history.undo.push(step); history.redo = []; }
+      const r = await motionApi.ops(board, p.key, ops);
+      onStep?.({ graph: true, key: p.key, ops: r.inverse, label });
       await loadMotionPlayback(board, { fresh: true });
-      setState({ note: to === 'undo' ? `${tr('Undone')}: ${label}` : to === 'redo' ? `${tr('Redone')}: ${label}` : label });
+      setState({ note: `${label} · ${tr('⌘Z undoes it')}` });
     } catch (e) { graph.preview(null); setState({ note: (e as Error).message, error: true }); }
-    setDraft(null); bump(n => n + 1); onSeek(time());
+    setDraft(null); onSeek(time());
   };
 
   const drag = (e: ReactPointerEvent, c: Clip, end: boolean) => {
@@ -91,7 +89,7 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
     const done = (ok: boolean) => {
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('keydown', esc);
       setGuide(null);
-      if (ok && last) void keep(last.ops, last.label, 'new');
+      if (ok && last) void keep(last.ops, last.label);
       else { graph.preview(null); setDraft(null); onSeek(time()); }
     };
     const up = () => done(true);
@@ -99,20 +97,10 @@ export function GraphLanes({ board, graph, start, zoom, top, readOnly, snap, tim
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('keydown', esc);
   };
 
-  const step = (which: 'undo' | 'redo') => {
-    const s = history[which].at(-1);
-    if (!s || state.busy) return;
-    if (s.key !== p.key) { setState({ note: tr('That step was made on another take: open it in the Motion graph workspace.'), error: true }); return; }
-    void keep(s.ops, s.label, which);
-  };
   const x = (t: number) => (start + t) * zoom;
   return <div className="editor-row graph-lane" style={{ top, height: GRAPH_HEAD + rows.length * GRAPH_ROW }}>
     <div className="graph-head" style={{ left: x(0) }} onPointerDown={e => e.stopPropagation()}>
       <span className="editor-label">{tr('Drawn from its graph')} · {p.key}</span>
-      {!readOnly && <>
-        <button type="button" className="quiet" disabled={!history.undo.length || state.busy} onClick={() => step('undo')} title={history.undo.length ? `${tr('Undo')}: ${history.undo.at(-1)!.label}` : tr('Undo')}>{tr('Undo')}</button>
-        <button type="button" className="quiet" disabled={!history.redo.length || state.busy} onClick={() => step('redo')} title={history.redo.length ? `${tr('Redo')}: ${history.redo.at(-1)!.label}` : tr('Redo')}>{tr('Redo')}</button>
-      </>}
       {state.note && <span className={`graph-note${state.error ? ' err' : ''}`} role="status">{state.note}</span>}
     </div>
     {rows.map((id, r) => <span key={id} className="graph-name" style={{ left: x(0) + 2, top: GRAPH_HEAD + r * GRAPH_ROW }}>{id}</span>)}
