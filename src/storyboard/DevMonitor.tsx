@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { spendLine } from '../agents/spend.ts';
 import type { ModelRun, ModelRunSummary } from '../agents/telemetry.ts';
 import type { Activity } from './api.ts';
+import { StopButton } from './Activity.tsx';
 import { SettingsMenu, TopBar } from './AppChrome.tsx';
 import { DistillPanel, EvalComparePanel } from './DistillPanel.tsx';
 import './dev-monitor.css';
@@ -85,10 +86,13 @@ export function DevMonitor({ board }: { board?: string }) {
         const open = openJob === job.id || feed.jobs.length === 1;
         const show = (key: string) => { setSelected(key); consoleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
         return <article key={job.id} className={`dev-job${open ? ' open' : ''}`}>
-        <button type="button" className="dev-job-head" aria-expanded={open} onClick={() => setOpenJob(open ? '' : job.id)}>
-          <b>{job.title}</b><span className="badge">Running</span>{!!going.length && <span className="dev-state running">{going.length} model call{going.length === 1 ? '' : 's'} going</span>}
-          <span className="dev-job-more">{feed.jobs.length === 1 ? '' : open ? 'Hide details' : 'Details'}</span>
-        </button>
+        <div className="dev-job-top">
+          <button type="button" className="dev-job-head" aria-expanded={open} onClick={() => setOpenJob(open ? '' : job.id)}>
+            <b>{job.title}</b><span className="badge">Running</span>{!!going.length && <span className="dev-state running">{going.length} model call{going.length === 1 ? '' : 's'} going</span>}
+            <span className="dev-job-more">{feed.jobs.length === 1 ? '' : open ? 'Hide details' : 'Details'}</span>
+          </button>
+          <StopButton a={job} />
+        </div>
         <p>{[job.board, job.phase, job.started && seconds(job.started, now), spendLine(job.cost, job.usage)].filter(Boolean).join(' · ')}<RunUse from={job.started} /></p>
         {job.progress && <p>{job.progress.done}{job.progress.of ? ` / ${job.progress.of}` : ''} {job.progress.unit}</p>}
         {!!job.scenes?.length && <p>{job.done?.length ?? 0} / {job.scenes.length} scenes{job.drawing?.length ? ` · ${job.drawing.length} in hand` : ''} · {job.failed?.length ?? 0} failed</p>}

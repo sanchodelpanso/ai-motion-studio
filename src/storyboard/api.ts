@@ -140,6 +140,8 @@ export interface Activity {
   calls?: string;
   /** It ended with work left that can be carried on: paused, stopped, out of the engine's allowance, or cut off. */
   paused?: boolean;
+  /** While it runs, where it can be stopped: the route it is POSTed to (a cancel or stop route) and what to send. */
+  stop?: { path: string; body?: Record<string, unknown> };
 }
 
 export interface ActivityStatus { running: Activity[]; finished: Activity[] }
@@ -162,6 +164,8 @@ export const boardApi = {
   remove: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
   activity: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+  /** Stop running work by the route it names (Activity.stop). */
+  stop: (a: Activity) => a.stop ? apiFetch(a.stop.path, send('POST', a.stop.body ?? {})).then(r => json<{ ok?: boolean }>(r)) : Promise.reject(new Error('This work cannot be stopped from here.')),
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */

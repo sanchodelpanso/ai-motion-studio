@@ -2333,4 +2333,6 @@ export const RU: Record<string, string> = {
   "You can’t undo this.": "Это нельзя отменить.",
   "Delete the chapter draft": "Удалить черновик главы",
   "Delete this chapter draft and its takes?": "Удалить этот черновик главы и его дубли?",
+  "Stopping…": "Останавливается…",
+  "It had already ended.": "Она уже закончилась.",
 };

@@ -444,4 +444,6 @@ export const UK: Record<string, string> = {
   "You can’t undo this.": "Це не можна скасувати.",
   "Delete the chapter draft": "Видалити чернетку розділу",
   "Delete this chapter draft and its takes?": "Видалити цю чернетку розділу та її дублі?",
+  "Stopping…": "Зупиняється…",
+  "It had already ended.": "Вона вже закінчилася.",
 };
