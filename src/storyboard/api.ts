@@ -1,4 +1,5 @@
 import type { BoardPreview } from './board-preview.ts';
+import type { MotionView } from '../mg/types.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ObjectMarks, ObjectScan, SceneTrace, SuggestRequest, TraceCode } from './object-scan.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
@@ -162,6 +163,15 @@ export const boardApi = {
   remove: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
   activity: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+};
+
+/** The board's motion graph (docs/motion-graph-plan.md): its scenes as nodes and clips, and its components compiled to draw one. */
+export const motionApi = {
+  view: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion`).then(r => json<MotionView>(r)),
+  source: (board: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source`).then(r => json<{ source: string; missing: string[] }>(r)),
+  /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
+  write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
+    .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */

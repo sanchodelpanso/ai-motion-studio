@@ -5,6 +5,7 @@ import { assetRoutes } from './storyboard-api/assets.ts';
 import { boardRoutes } from './storyboard-api/boards.ts';
 import { exploreRoutes } from './storyboard-api/explore.ts';
 import { look2dRoutes } from './storyboard-api/look2d.ts';
+import { motionRoutes } from './storyboard-api/motion.ts';
 import { lookTestRoutes } from './storyboard-api/look-tests.ts';
 import { newBoardRoutes } from './storyboard-api/new-board.ts';
 import { objectRoutes } from './storyboard-api/objects.ts';
@@ -13,7 +14,7 @@ import { reviewRoutes } from './storyboard-api/review.ts';
 import { shotRoutes } from './storyboard-api/shots.ts';
 import { stillsRoutes } from './storyboard-api/stills.ts';
 
-const ROUTES: Routes[] = [boardRoutes, newBoardRoutes, publishingRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
+const ROUTES: Routes[] = [boardRoutes, newBoardRoutes, publishingRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, motionRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
 
 /**
  * Storyboards and everything made from them: the plan and its review, the sketch, 2D looks, stills, assets,

@@ -1,0 +1,3188 @@
+{
+ "version": 1,
+ "look": {
+  "library": "neon-hud-glass",
+  "version": "v1"
+ },
+ "components": {
+  "processor": {
+   "about": "A CPU die seen front-on: a glass square with pins on every side, whose lid lifts off the core where its register sits",
+   "size": [
+    324,
+    324
+   ],
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the die and its pins drawing on"
+    },
+    "open": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the lid lifting off the core"
+    },
+    "pulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the core flashing white-hot as it executes (at rest at 0 and 1)"
+    }
+   },
+   "code": {
+    "file": "processor.js"
+   }
+  },
+  "memory-row": {
+   "about": "A row of memory boxes with their addresses, each holding a value; the values written to it change them in order",
+   "size": [
+    1344,
+    150
+   ],
+   "params": {
+    "count": {
+     "kind": "number",
+     "default": 16
+    },
+    "pitch": {
+     "kind": "number",
+     "default": 84,
+     "about": "px from one box's centre to the next"
+    },
+    "values": {
+     "kind": "text",
+     "about": "each box's value before any write, '0' resting dim"
+    },
+    "writes": {
+     "kind": "text",
+     "about": "[box, value] for each write, in order"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the boxes drawing on, left to right"
+    },
+    "writes": {
+     "kind": "number",
+     "default": 0,
+     "about": "how many of the writes have happened; a fraction is the next one landing"
+    }
+   },
+   "code": {
+    "file": "memory-row.js"
+   }
+  },
+  "token": {
+   "about": "A number on its way between the processor and memory, the size of a memory box",
+   "size": [
+    60,
+    72
+   ],
+   "params": {
+    "text": {
+     "kind": "text"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "its outline drawing on, then its number"
+    },
+    "flash": {
+     "kind": "progress",
+     "default": 0,
+     "about": "a white-hot flash (at rest at 0 and 1)"
+    }
+   },
+   "code": {
+    "file": "token.js"
+   }
+  },
+  "op-arrow": {
+   "about": "An instruction: arrows from where its data comes from to where it goes, and its name in a bracketed readout",
+   "size": [
+    1600,
+    900
+   ],
+   "params": {
+    "op": {
+     "kind": "text"
+    },
+    "paths": {
+     "kind": "number",
+     "about": "[x0, y0, x1, y1] for each arrow, frame px from the origin"
+    },
+    "label": {
+     "kind": "number",
+     "about": "[x, y] of the name's readout"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the arrows drawing on, then the name"
+    }
+   },
+   "code": {
+    "file": "op-arrow.js"
+   }
+  },
+  "mark": {
+   "about": "Brackets snapping onto a target, or the amber focus on the one thing selected",
+   "size": [
+    100,
+    100
+   ],
+   "params": {
+    "w": {
+     "kind": "number"
+    },
+    "h": {
+     "kind": "number"
+    },
+    "kind": {
+     "kind": "choice",
+     "default": "live",
+     "about": "live: cyan brackets; select: the look's amber focus"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the brackets snapping in"
+    }
+   },
+   "code": {
+    "file": "mark.js"
+   }
+  },
+  "reticle": {
+   "about": "The look's targeting reticle, turning slowly",
+   "size": [
+    440,
+    440
+   ],
+   "params": {
+    "r": {
+     "kind": "number",
+     "default": 70
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "its arcs drawing on"
+    }
+   },
+   "code": {
+    "file": "reticle.js"
+   }
+  }
+ },
+ "sequences": {
+  "silicon-truth": {
+   "scene": "silicon-truth",
+   "length": 13,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "The camera: close on the chip, then pulling back as it opens to show the whole memory row.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       315,
+       1.6
+      ]
+     }
+    },
+    {
+     "id": "aim",
+     "type": "reticle",
+     "about": "A thin cyan targeting reticle round the chip, its arcs turning slowly, gone when the chip opens.",
+     "at": {
+      "x": 800,
+      "y": 300
+     },
+     "box": [
+      -240,
+      -240,
+      480,
+      480
+     ],
+     "params": {
+      "r": 230
+     }
+    },
+    {
+     "id": "cpu",
+     "type": "processor",
+     "about": "A CPU die seen front-on: a glass square with ten pins on every side and a chamfered corner. Its lid lifts off to show the core with traces out to the pins and the register's socket in the middle; the core flashes white-hot when it executes.",
+     "means": "every processor, in a phone or a data centre",
+     "at": {
+      "x": 800,
+      "y": 300
+     }
+    },
+    {
+     "id": "memory",
+     "type": "memory-row",
+     "about": "A row of 16 glass memory boxes with their addresses 0x00 to 0x0F under them. Zeros rest dim; a value is lit. 0x05 holds 5 from the start; each write flashes its box white-hot.",
+     "means": "16 memory boxes, 0x00 to 0x0F",
+     "at": {
+      "x": 800,
+      "y": 650
+     },
+     "box": [
+      -660,
+      -36,
+      1320,
+      106
+     ],
+     "params": {
+      "count": 16,
+      "pitch": 84,
+      "values": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [
+       [
+        3,
+        "7"
+       ],
+       [
+        10,
+        "12"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "op-move",
+     "type": "op-arrow",
+     "about": "The MOVE instruction: an arrow drawing on from the chip down to box 0x03, with MOVE in a bracketed readout beside it.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      422,
+      470,
+      378,
+      132
+     ],
+     "params": {
+      "op": "MOVE",
+      "paths": [
+       [
+        800,
+        470,
+        422,
+        602
+       ]
+      ],
+      "label": [
+       556,
+       520
+      ]
+     }
+    },
+    {
+     "id": "op-add",
+     "type": "op-arrow",
+     "about": "The ADD instruction: two arrows from boxes 0x03 and 0x05 up into the chip, with ADD in a bracketed readout.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      422,
+      470,
+      396,
+      132
+     ],
+     "params": {
+      "op": "ADD",
+      "paths": [
+       [
+        422,
+        602,
+        782,
+        470
+       ],
+       [
+        590,
+        602,
+        818,
+        470
+       ]
+      ],
+      "label": [
+       520,
+       520
+      ]
+     }
+    },
+    {
+     "id": "op-store",
+     "type": "op-arrow",
+     "about": "The STORE instruction: an arrow from the chip down to box 0x0A, with STORE in a bracketed readout.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      800,
+      470,
+      262,
+      132
+     ],
+     "params": {
+      "op": "STORE",
+      "paths": [
+       [
+        800,
+        470,
+        1010,
+        602
+       ]
+      ],
+      "label": [
+       1010,
+       520
+      ]
+     }
+    },
+    {
+     "id": "read-a",
+     "type": "mark",
+     "about": "Cyan corner brackets snapping onto box 0x03 as ADD reads it.",
+     "at": {
+      "x": 422,
+      "y": 650
+     },
+     "box": [
+      -42,
+      -48,
+      84,
+      96
+     ],
+     "params": {
+      "w": 84,
+      "h": 96
+     }
+    },
+    {
+     "id": "read-b",
+     "type": "mark",
+     "about": "Cyan corner brackets snapping onto box 0x05 as ADD reads it.",
+     "at": {
+      "x": 590,
+      "y": 650
+     },
+     "box": [
+      -42,
+      -48,
+      84,
+      96
+     ],
+     "params": {
+      "w": 84,
+      "h": 96
+     }
+    },
+    {
+     "id": "target",
+     "type": "mark",
+     "about": "Amber focus brackets with edge ticks snapping onto box 0x0A, the one thing selected.",
+     "means": "over there",
+     "at": {
+      "x": 1010,
+      "y": 650
+     },
+     "box": [
+      -36,
+      -42,
+      72,
+      84
+     ],
+     "params": {
+      "w": 72,
+      "h": 84,
+      "kind": "select"
+     }
+    },
+    {
+     "id": "seven",
+     "type": "token",
+     "about": "A lit glass box holding 7, the size of a memory box, travelling from the chip's register down into 0x03.",
+     "means": "this number",
+     "at": {
+      "x": 800,
+      "y": 300
+     },
+     "params": {
+      "text": "7"
+     }
+    },
+    {
+     "id": "copy-a",
+     "type": "token",
+     "about": "A copy of 0x03's 7 rising from its box into the chip's register.",
+     "at": {
+      "x": 422,
+      "y": 650
+     },
+     "params": {
+      "text": "7"
+     }
+    },
+    {
+     "id": "copy-b",
+     "type": "token",
+     "about": "A copy of 0x05's 5 rising from its box into the chip's register.",
+     "at": {
+      "x": 590,
+      "y": 650
+     },
+     "params": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "sum",
+     "type": "token",
+     "about": "A lit glass box holding 12, appearing in the register with a white-hot flash as 7 and 5 merge, then travelling down into 0x0A.",
+     "means": "the result",
+     "at": {
+      "x": 800,
+      "y": 300
+     },
+     "params": {
+      "text": "12"
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "cpu-in",
+     "target": "cpu",
+     "verb": "enter",
+     "length": 1,
+     "moment": "chip",
+     "by": "model",
+     "start": {
+      "at": 0
+     }
+    },
+    {
+     "id": "aim-in",
+     "target": "aim",
+     "verb": "enter",
+     "length": 0.8,
+     "moment": "chip",
+     "by": "model",
+     "start": {
+      "with": "cpu-in",
+      "offset": 0.2
+     }
+    },
+    {
+     "id": "open",
+     "target": "cpu",
+     "verb": "drive",
+     "channel": "open",
+     "ease": "eio",
+     "length": 1,
+     "moment": "opens",
+     "by": "model",
+     "start": {
+      "part": "pudj943",
+      "word": 12,
+      "said": "only",
+      "by": "model",
+      "at": 3
+     }
+    },
+    {
+     "id": "pull-back",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        315,
+        1.6
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        450,
+        1
+       ],
+       "eio"
+      ]
+     ],
+     "length": 1.6,
+     "moment": "opens",
+     "by": "model",
+     "start": {
+      "with": "open"
+     }
+    },
+    {
+     "id": "aim-out",
+     "target": "aim",
+     "verb": "exit",
+     "length": 0.5,
+     "moment": "opens",
+     "by": "model",
+     "start": {
+      "with": "open"
+     }
+    },
+    {
+     "id": "row-in",
+     "target": "memory",
+     "verb": "enter",
+     "length": 1.2,
+     "moment": "opens",
+     "by": "model",
+     "start": {
+      "with": "open",
+      "offset": 0.4
+     }
+    },
+    {
+     "id": "move-in",
+     "target": "op-move",
+     "verb": "enter",
+     "length": 0.5,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 0,
+      "said": "Move",
+      "by": "model",
+      "at": 6.7
+     }
+    },
+    {
+     "id": "seven-in",
+     "target": "seven",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "with": "move-in"
+     }
+    },
+    {
+     "id": "seven-x",
+     "target": "seven",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       800
+      ],
+      [
+       1,
+       422,
+       "eio"
+      ]
+     ],
+     "length": 1,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "with": "move-in",
+      "offset": 0.5
+     }
+    },
+    {
+     "id": "seven-y",
+     "target": "seven",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       300
+      ],
+      [
+       1,
+       650,
+       "eio"
+      ]
+     ],
+     "length": 1,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "with": "seven-x"
+     }
+    },
+    {
+     "id": "write-7",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 1,
+     "length": 0.4,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "after": "seven-x"
+     }
+    },
+    {
+     "id": "seven-out",
+     "target": "seven",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "length": 0.25,
+     "moment": "move",
+     "by": "model",
+     "start": {
+      "with": "write-7",
+      "offset": 0.15
+     }
+    },
+    {
+     "id": "move-out",
+     "target": "op-move",
+     "verb": "exit",
+     "length": 0.4,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 0,
+      "said": "Add",
+      "by": "model",
+      "at": 9.3
+     }
+    },
+    {
+     "id": "add-in",
+     "target": "op-add",
+     "verb": "enter",
+     "length": 0.5,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "move-out"
+     }
+    },
+    {
+     "id": "read-a-in",
+     "target": "read-a",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "add-in"
+     }
+    },
+    {
+     "id": "read-b-in",
+     "target": "read-b",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "add-in",
+      "offset": 0.1
+     }
+    },
+    {
+     "id": "copy-a-in",
+     "target": "copy-a",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "add-in",
+      "offset": 0.2
+     }
+    },
+    {
+     "id": "copy-b-in",
+     "target": "copy-b",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "add-in",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "copy-a-x",
+     "target": "copy-a",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       422
+      ],
+      [
+       1,
+       762,
+       "eio"
+      ]
+     ],
+     "length": 0.8,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "add-in",
+      "offset": 0.5
+     }
+    },
+    {
+     "id": "copy-a-y",
+     "target": "copy-a",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       650
+      ],
+      [
+       1,
+       300,
+       "eio"
+      ]
+     ],
+     "length": 0.8,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "copy-a-x"
+     }
+    },
+    {
+     "id": "copy-b-x",
+     "target": "copy-b",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       590
+      ],
+      [
+       1,
+       838,
+       "eio"
+      ]
+     ],
+     "length": 0.8,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "copy-a-x"
+     }
+    },
+    {
+     "id": "copy-b-y",
+     "target": "copy-b",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       650
+      ],
+      [
+       1,
+       300,
+       "eio"
+      ]
+     ],
+     "length": 0.8,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "with": "copy-a-x"
+     }
+    },
+    {
+     "id": "copy-a-out",
+     "target": "copy-a",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "length": 0.25,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x"
+     }
+    },
+    {
+     "id": "copy-b-out",
+     "target": "copy-b",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "length": 0.25,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x"
+     }
+    },
+    {
+     "id": "sum-in",
+     "target": "sum",
+     "verb": "enter",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x"
+     }
+    },
+    {
+     "id": "sum-flash",
+     "target": "sum",
+     "verb": "drive",
+     "channel": "flash",
+     "length": 0.4,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x"
+     }
+    },
+    {
+     "id": "cpu-pulse",
+     "target": "cpu",
+     "verb": "drive",
+     "channel": "pulse",
+     "length": 0.5,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x"
+     }
+    },
+    {
+     "id": "read-a-out",
+     "target": "read-a",
+     "verb": "exit",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x",
+      "gap": 0.2
+     }
+    },
+    {
+     "id": "read-b-out",
+     "target": "read-b",
+     "verb": "exit",
+     "length": 0.3,
+     "moment": "add",
+     "by": "model",
+     "start": {
+      "after": "copy-a-x",
+      "gap": 0.2
+     }
+    },
+    {
+     "id": "add-out",
+     "target": "op-add",
+     "verb": "exit",
+     "length": 0.4,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "part": "ptvl608",
+      "word": 0,
+      "said": "Store",
+      "by": "model",
+      "at": 11.2
+     }
+    },
+    {
+     "id": "store-in",
+     "target": "op-store",
+     "verb": "enter",
+     "length": 0.5,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "with": "add-out"
+     }
+    },
+    {
+     "id": "sum-x",
+     "target": "sum",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       800
+      ],
+      [
+       1,
+       1010,
+       "eio"
+      ]
+     ],
+     "length": 0.9,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "with": "add-out",
+      "offset": 0.4
+     }
+    },
+    {
+     "id": "sum-y",
+     "target": "sum",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       300
+      ],
+      [
+       1,
+       650,
+       "eio"
+      ]
+     ],
+     "length": 0.9,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "with": "sum-x"
+     }
+    },
+    {
+     "id": "write-12",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 1,
+     "to": 2,
+     "length": 0.4,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "after": "sum-x"
+     }
+    },
+    {
+     "id": "sum-out",
+     "target": "sum",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "length": 0.25,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "with": "write-12",
+      "offset": 0.15
+     }
+    },
+    {
+     "id": "target-in",
+     "target": "target",
+     "verb": "enter",
+     "length": 0.35,
+     "moment": "store",
+     "by": "model",
+     "start": {
+      "with": "write-12",
+      "offset": 0.1
+     }
+    }
+   ]
+  },
+  "silicon-truth@agent-1": {
+   "scene": "silicon-truth",
+   "length": 13.013,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Starts slightly pushed in on the chip and eases back to the full layout as the scene fades up. It holds still through the instructions, then drifts a touch right as the result is stored.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1.18
+      ]
+     }
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "A square glass processor die at frame centre, 300 px across, with thin cyan edges, a faint fill, an inner silicon square and pin ticks on all sides. On 'processor' it opens: the pins retract, the lid parts, and its outline stretches into a dim 940 × 150 frame around the memory row.",
+     "means": "every processor, at its most concrete",
+     "at": {
+      "x": 800,
+      "y": 480
+     },
+     "params": {
+      "frameW": 940,
+      "frameH": 150
+     }
+    },
+    {
+     "id": "memory",
+     "type": "memory-row",
+     "about": "Sixteen glass cells in one row across the centre, each with its address beneath, 0x00 to 0x0F. Cell 0x06 already holds 5. Write 1 puts 7 into 0x02, the ADD read lights 0x02 and 0x06, and write 2 puts 12 into 0x0C. Cell centres sit at x = 380 + 56 × index.",
+     "means": "memory boxes the processor works on",
+     "at": {
+      "x": 800,
+      "y": 500
+     },
+     "params": {
+      "initial": [
+       [
+        "0x06",
+        "5"
+       ]
+      ],
+      "writeList": [
+       [
+        "0x02",
+        "7"
+       ],
+       [
+        "0x0C",
+        "12"
+       ]
+      ],
+      "readCells": [
+       "0x02",
+       "0x06"
+      ]
+     }
+    },
+    {
+     "id": "opMove",
+     "type": "op-arrow",
+     "about": "The MOVE marker standing above cell 0x02, its arrowhead just over the cell top. It pulses on 'Move'.",
+     "means": "the move instruction",
+     "at": {
+      "x": 492,
+      "y": 380
+     },
+     "params": {
+      "label": "MOVE"
+     }
+    },
+    {
+     "id": "opAdd",
+     "type": "op-arrow",
+     "about": "The ADD marker standing above cell 0x04, midway between 0x02 and 0x06. The two read packets meet on its shaft. It pulses on 'Add'.",
+     "means": "the add instruction",
+     "at": {
+      "x": 604,
+      "y": 380
+     },
+     "params": {
+      "label": "ADD"
+     }
+    },
+    {
+     "id": "opStore",
+     "type": "op-arrow",
+     "about": "The STORE marker standing above cell 0x0C. It pulses on 'Store'.",
+     "means": "the store instruction",
+     "at": {
+      "x": 1052,
+      "y": 380
+     },
+     "params": {
+      "label": "STORE"
+     }
+    },
+    {
+     "id": "num7",
+     "type": "value-token",
+     "about": "The number 7, appearing just under the MOVE label on the shaft. It slides straight down into cell 0x02 and dissolves into it as the cell takes the value.",
+     "means": "this number",
+     "at": {
+      "x": 492,
+      "y": 360,
+      "a": 1
+     },
+     "params": {
+      "text": "7"
+     }
+    },
+    {
+     "id": "linkA",
+     "type": "signal-link",
+     "about": "A dim cyan track from the top of cell 0x02 up and right to a merge point on the ADD shaft. A bright packet runs along it carrying the 7.",
+     "means": "reading the first box",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "from": [
+       492,
+       468
+      ],
+      "to": [
+       604,
+       420
+      ]
+     }
+    },
+    {
+     "id": "linkB",
+     "type": "signal-link",
+     "about": "A dim cyan track from the top of cell 0x06 up and left to the same merge point on the ADD shaft. A bright packet runs along it carrying the 5.",
+     "means": "reading the second box",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "from": [
+       716,
+       468
+      ],
+      "to": [
+       604,
+       420
+      ]
+     }
+    },
+    {
+     "id": "sum12",
+     "type": "value-token",
+     "about": "The number 12, born at the merge point on the ADD shaft where the two packets meet. On STORE it arcs up and across to the right and drops into cell 0x0C, dissolving as the cell takes the value.",
+     "means": "the result",
+     "at": {
+      "x": 604,
+      "y": 420
+     },
+     "params": {
+      "text": "12"
+     }
+    },
+    {
+     "id": "sel",
+     "type": "focus-brackets",
+     "about": "The single amber bracket set. It first snaps onto 0x02 as the 7 lands, then stretches to span 0x02 through 0x06 while they are added, and finally narrows and jumps onto 0x0C as the 12 is stored.",
+     "means": "the box this instruction changes",
+     "at": {
+      "x": 492,
+      "y": 500
+     },
+     "params": {
+      "h": 74
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "camOpen",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1.18
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        460,
+        1
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 2.4,
+     "moment": "fade-up",
+     "by": "model"
+    },
+    {
+     "id": "chipIn",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "with": "camOpen",
+      "offset": 0.1
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "fade-up",
+     "by": "model"
+    },
+    {
+     "id": "chipOpen",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "start": {
+      "part": "pudj943",
+      "word": 3,
+      "said": "processor,",
+      "by": "model",
+      "at": 0.99
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "reveal",
+     "by": "model"
+    },
+    {
+     "id": "memIn",
+     "target": "memory",
+     "verb": "enter",
+     "start": {
+      "with": "chipOpen",
+      "offset": 0.6
+     },
+     "length": 1.2,
+     "ease": "eout",
+     "moment": "reveal",
+     "by": "model"
+    },
+    {
+     "id": "moveIn",
+     "target": "opMove",
+     "verb": "enter",
+     "start": {
+      "part": "pudj943",
+      "word": 16,
+      "said": "simple",
+      "by": "model",
+      "at": 5.26
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "slots",
+     "by": "model"
+    },
+    {
+     "id": "addIn",
+     "target": "opAdd",
+     "verb": "enter",
+     "start": {
+      "with": "moveIn",
+      "offset": 0.15
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "slots",
+     "by": "model"
+    },
+    {
+     "id": "storeIn",
+     "target": "opStore",
+     "verb": "enter",
+     "start": {
+      "with": "moveIn",
+      "offset": 0.3
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "slots",
+     "by": "model"
+    },
+    {
+     "id": "movePulse",
+     "target": "opMove",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 0,
+      "said": "Move",
+      "by": "model",
+      "at": 6.66
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "num7In",
+     "target": "num7",
+     "verb": "enter",
+     "start": {
+      "with": "movePulse",
+      "offset": 0.1
+     },
+     "length": 0.4,
+     "ease": "bout",
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "num7Drop",
+     "target": "num7",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       360
+      ],
+      [
+       1,
+       500,
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pk4gwt0",
+      "word": 3,
+      "said": "into",
+      "by": "model",
+      "at": 7.54
+     },
+     "length": 0.9,
+     "moment": "move-travel",
+     "by": "model"
+    },
+    {
+     "id": "write1",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pk4gwt0",
+      "word": 6,
+      "said": "box.",
+      "by": "model",
+      "at": 8.42
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "move-land",
+     "by": "model"
+    },
+    {
+     "id": "num7Out",
+     "target": "num7",
+     "verb": "exit",
+     "start": {
+      "with": "write1",
+      "offset": 0.05
+     },
+     "length": 0.25,
+     "moment": "move-land",
+     "by": "model"
+    },
+    {
+     "id": "selIn",
+     "target": "sel",
+     "verb": "enter",
+     "start": {
+      "with": "write1"
+     },
+     "length": 0.3,
+     "ease": "bout",
+     "moment": "move-land",
+     "by": "model"
+    },
+    {
+     "id": "addPulse",
+     "target": "opAdd",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 0,
+      "said": "Add",
+      "by": "model",
+      "at": 9.21
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "readOn",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pnrsx5f",
+      "word": 1,
+      "said": "these",
+      "by": "model",
+      "at": 9.39
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "add-read",
+     "by": "model"
+    },
+    {
+     "id": "selSpanX",
+     "target": "sel",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       492
+      ],
+      [
+       1,
+       604,
+       "eout"
+      ]
+     ],
+     "start": {
+      "with": "readOn"
+     },
+     "length": 0.3,
+     "moment": "add-read",
+     "by": "model"
+    },
+    {
+     "id": "selSpanW",
+     "target": "sel",
+     "verb": "drive",
+     "channel": "span",
+     "from": 62,
+     "to": 286,
+     "start": {
+      "with": "readOn"
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "add-read",
+     "by": "model"
+    },
+    {
+     "id": "linkAIn",
+     "target": "linkA",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 2,
+      "said": "two",
+      "by": "model",
+      "at": 9.63
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "add-flow",
+     "by": "model"
+    },
+    {
+     "id": "linkBIn",
+     "target": "linkB",
+     "verb": "enter",
+     "start": {
+      "with": "linkAIn"
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "add-flow",
+     "by": "model"
+    },
+    {
+     "id": "linkAFlow",
+     "target": "linkA",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "linkAIn",
+      "offset": 0.15
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "add-flow",
+     "by": "model"
+    },
+    {
+     "id": "linkBFlow",
+     "target": "linkB",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "linkAIn",
+      "offset": 0.15
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "add-flow",
+     "by": "model"
+    },
+    {
+     "id": "sumIn",
+     "target": "sum12",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 4,
+      "said": "together.",
+      "by": "model",
+      "at": 10.32
+     },
+     "length": 0.4,
+     "ease": "bout",
+     "moment": "add-merge",
+     "by": "model"
+    },
+    {
+     "id": "linkAOut",
+     "target": "linkA",
+     "verb": "exit",
+     "start": {
+      "with": "sumIn",
+      "offset": 0.2
+     },
+     "length": 0.3,
+     "moment": "add-merge",
+     "by": "model"
+    },
+    {
+     "id": "linkBOut",
+     "target": "linkB",
+     "verb": "exit",
+     "start": {
+      "with": "sumIn",
+      "offset": 0.2
+     },
+     "length": 0.3,
+     "moment": "add-merge",
+     "by": "model"
+    },
+    {
+     "id": "readOff",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "sumIn",
+      "offset": 0.3
+     },
+     "length": 0.4,
+     "ease": "eio",
+     "moment": "add-merge",
+     "by": "model"
+    },
+    {
+     "id": "storePulse",
+     "target": "opStore",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "ptvl608",
+      "word": 0,
+      "said": "Store",
+      "by": "model",
+      "at": 11.11
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "sumMoveX",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       604
+      ],
+      [
+       1,
+       1052,
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "ptvl608",
+      "word": 2,
+      "said": "result",
+      "by": "model",
+      "at": 11.5
+     },
+     "length": 0.85,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "sumMoveY",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       420
+      ],
+      [
+       0.5,
+       370,
+       "eout"
+      ],
+      [
+       1,
+       500,
+       "ein"
+      ]
+     ],
+     "start": {
+      "with": "sumMoveX"
+     },
+     "length": 0.85,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "camStore",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        460,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        820,
+        460,
+        1.02
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "sumMoveX"
+     },
+     "length": 0.9,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "write2",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "part": "ptvl608",
+      "word": 4,
+      "said": "there.",
+      "by": "model",
+      "at": 12.15
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "store-land",
+     "by": "model"
+    },
+    {
+     "id": "sumOut",
+     "target": "sum12",
+     "verb": "exit",
+     "start": {
+      "with": "write2",
+      "offset": 0.05
+     },
+     "length": 0.25,
+     "moment": "store-land",
+     "by": "model"
+    },
+    {
+     "id": "selToStoreX",
+     "target": "sel",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       604
+      ],
+      [
+       1,
+       1052,
+       "eout"
+      ]
+     ],
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.3,
+     "moment": "store-land",
+     "by": "model"
+    },
+    {
+     "id": "selToStoreW",
+     "target": "sel",
+     "verb": "drive",
+     "channel": "span",
+     "from": 286,
+     "to": 62,
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "store-land",
+     "by": "model"
+    }
+   ],
+   "components": {
+    "chip": {
+     "about": "A processor package seen slightly from above: a square glass wireframe die with a smaller inner square for the silicon, thin cyan edges with bloom, a faint inner fill, and short pin ticks along all four sides. As it opens, the pins retract, the lid outline splits along its middle and slides apart, and the outer edge stretches into a thin, dim rectangular frame that settles around the memory row.",
+     "size": [
+      300,
+      300
+     ],
+     "params": {
+      "frameW": {
+       "kind": "number",
+       "default": 940,
+       "about": "width of the dim frame the outline becomes when fully open"
+      },
+      "frameH": {
+       "kind": "number",
+       "default": 150,
+       "about": "height of that frame"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "edges draw on with a white-hot travelling head while the whole thing fades up from black"
+      },
+      "open": {
+       "kind": "progress",
+       "default": 0,
+       "about": "0 = closed chip; 1 = pins gone, lid parted, outline become a dim thin frame of frameW × frameH at 30% brightness"
+      }
+     }
+    },
+    "memory-row": {
+     "about": "A horizontal row of 16 glass cells, each 50 × 60 px with 6 px gaps (890 px overall), centred on the origin. Every cell has thin cyan edges and a faint inner fill. Under each cell its address sits in small monospaced small-caps type, 44 px below the cell centre: 0x00 to 0x0F. A value, when present, glows in the cell centre in HUD type at size 26. Empty cells are dim. Cells holding a value are live cyan. A fresh write flashes the cell white-hot and the value pops in.",
+     "size": [
+      890,
+      110
+     ],
+     "params": {
+      "initial": {
+       "kind": "list",
+       "default": [
+        [
+         "0x06",
+         "5"
+        ]
+       ],
+       "about": "cells holding a value at rest before any write: address and value"
+      },
+      "writeList": {
+       "kind": "list",
+       "default": [
+        [
+         "0x02",
+         "7"
+        ],
+        [
+         "0x0C",
+         "12"
+        ]
+       ],
+       "about": "the writes in order: write n puts its value into its cell"
+      },
+      "readCells": {
+       "kind": "list",
+       "default": [
+        "0x02",
+        "0x06"
+       ],
+       "about": "the cells the read channel lights"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "cells draw on left to right with a bright head; addresses count up 0x00 to 0x0F as each cell appears; the initial 5 fades in at the end"
+      },
+      "writes": {
+       "kind": "number",
+       "default": 0,
+       "about": "number of writes done so far. Crossing each integer flashes that cell white-hot, then settles it live cyan with its new value"
+      },
+      "read": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the readCells brighten from cyan towards white-hot and their bloom widens, as if being read"
+      }
+     }
+    },
+    "op-arrow": {
+     "about": "An instruction marker: a label in glowing monospaced small-caps (size 24) sits at the top, and below it a thin vertical cyan shaft runs down to a chevron arrowhead that points at the memory row, about 180 px tall overall. When dim, it shows thin lines at 35% brightness with little bloom. A pulse sends a white-hot head down the shaft, flares the label and arrowhead, and adds a brief chromatic split. It then settles at about 60% brightness.",
+     "size": [
+      120,
+      180
+     ],
+     "params": {
+      "label": {
+       "kind": "text",
+       "default": "MOVE",
+       "about": "the instruction name shown"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "label scans in left to right and the shaft draws downward, at dim brightness"
+      },
+      "pulse": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the fire: the bright head travels top to bottom, the glow peaks near 0.4, and at 1 the marker rests at 60% brightness"
+      }
+     }
+    },
+    "value-token": {
+     "about": "A single number floating free in glowing HUD type at size 30, live cyan with a strong bloom and a short fading trail behind it when it moves. A small pair of thin cyan corner ticks hugs it so it reads as a piece of data in transit.",
+     "size": [
+      60,
+      50
+     ],
+     "params": {
+      "text": {
+       "kind": "text",
+       "default": "7",
+       "about": "the value carried"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "pops in from a white-hot point and expands to full size"
+      }
+     }
+    },
+    "signal-link": {
+     "about": "A thin cyan link from one point to another, drawn as a faint dim track. A bright packet with a short trail runs along it, in the look's flow 'packet' mode, from its start point to its end point.",
+     "size": [
+      10,
+      10
+     ],
+     "params": {
+      "from": {
+       "kind": "list",
+       "default": [
+        0,
+        0
+       ],
+       "about": "start point, frame px"
+      },
+      "to": {
+       "kind": "list",
+       "default": [
+        0,
+        0
+       ],
+       "about": "end point, frame px"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the dim track draws on from start to end; 0 = not drawn"
+      },
+      "flow": {
+       "kind": "progress",
+       "default": 0,
+       "about": "position of the bright packet along the track; at 1 it has arrived and flares out"
+      }
+     }
+    },
+    "focus-brackets": {
+     "about": "The one amber selection: four amber corner brackets with small mid-edge ticks that snap in from outside around a target. Their width can stretch to span several cells. This is the only amber in the frame.",
+     "size": [
+      62,
+      74
+     ],
+     "params": {
+      "h": {
+       "kind": "number",
+       "default": 74,
+       "about": "height of the bracketed area"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "brackets snap in from 1.6× size outside, landing with a small overshoot"
+      },
+      "span": {
+       "kind": "number",
+       "default": 62,
+       "about": "width of the bracketed area in px"
+      }
+     }
+    }
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793294585790,
+    "cost": 0.2822,
+    "notes": "The scene fades up on a single glass chip floating in the void. On 'processor' the chip unfolds into one row of 16 glass memory cells, 0x00 to 0x0F, and three dim instruction arrows (MOVE, ADD, STORE) draw on above the row as 'simple instructions' is spoken. Each sentence then fires its arrow: a 7 slides down the MOVE shaft into 0x02; the values in 0x02 and 0x06 send packets up into the ADD shaft, where they merge into 12; on STORE the 12 arcs across and lands in 0x0C. One amber bracket set marks the box being changed and holds still after each write."
+   }
+  },
+  "silicon-truth@agent-2": {
+   "scene": "silicon-truth",
+   "length": 13.013,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Opens tight on the chip, then eases back and up to frame the chip and the full memory row as the chip opens. It then holds still.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1.2
+      ]
+     }
+    },
+    {
+     "id": "stage",
+     "type": "group",
+     "about": "Holds everything in the scene so the whole display fades up from black as one. Starts fully transparent.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "a": 0
+     },
+     "box": [
+      0,
+      0,
+      1600,
+      900
+     ]
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "The processor: a cyan glass wireframe chip with pin ticks, a split glass lid and a die grid inside. It starts centred and full size, opens its lid, then rises to the top centre at 0.55 scale. From there it stays the dim-cyan source that every instruction arrow leaves from.",
+     "means": "The processor that carries out instructions.",
+     "at": {
+      "x": 800,
+      "y": 450
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "memory",
+     "type": "memory-row",
+     "about": "A row of 16 glass memory cells labelled 0x00–0x0F underneath, centred at the frame's lower middle. All cells hold a dim '0' except 0x07, which holds a live cyan '5'. Write 1 puts '7' in 0x03; write 2 puts '12' in 0x0C. Read lights 0x03 and 0x07.",
+     "means": "Memory: numbered boxes the processor reads and writes.",
+     "at": {
+      "x": 800,
+      "y": 520
+     },
+     "box": [
+      -445,
+      -32,
+      890,
+      104
+     ],
+     "params": {
+      "values": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [
+       [
+        3,
+        "7"
+       ],
+       [
+        12,
+        "12"
+       ]
+      ],
+      "reads": [
+       3,
+       7
+      ]
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "moveOp",
+     "type": "op-arrow",
+     "about": "The MOVE instruction: a cyan line from the chip's bottom edge down to cell 0x03, ending in a chevron above it. The word MOVE sits right-aligned just left of the line's lower leg.",
+     "means": "Move a number into a memory box.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -320,
+      0,
+      330,
+      160
+     ],
+     "params": {
+      "text": "MOVE",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        -252,
+        120
+       ],
+       [
+        -252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       -266,
+       80
+      ],
+      "labelAlign": "right"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "addOp",
+     "type": "op-arrow",
+     "about": "The ADD instruction: a cyan line from the chip down to a fork at (660, 400), splitting into two branches with chevrons above cells 0x03 and 0x07. The word ADD sits right-aligned above-left of the fork. Packets travel up both branches into the fork when it flows.",
+     "means": "Add two boxes together.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -260,
+      0,
+      270,
+      160
+     ],
+     "params": {
+      "text": "ADD",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        -140,
+        80
+       ]
+      ],
+      "branches": [
+       [
+        -252,
+        158
+       ],
+       [
+        -28,
+        158
+       ]
+      ],
+      "labelAt": [
+       -162,
+       46
+      ],
+      "labelAlign": "right"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "storeOp",
+     "type": "op-arrow",
+     "about": "The STORE instruction: a cyan line from the chip's bottom edge down to cell 0x0C, ending in a chevron above it. The word STORE sits left-aligned just right of the line's lower leg.",
+     "means": "Store the result in another box.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -10,
+      0,
+      380,
+      160
+     ],
+     "params": {
+      "text": "STORE",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        252,
+        120
+       ],
+       [
+        252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       266,
+       80
+      ],
+      "labelAlign": "left"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "num7",
+     "type": "value-token",
+     "about": "A glass tile holding '7'. It appears at the chip's bottom edge and slides down along the MOVE line into cell 0x03, where it is absorbed.",
+     "means": "The number being moved.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "params": {
+      "text": "7"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "sum12",
+     "type": "value-token",
+     "about": "A glass tile holding '12'. It is born at the ADD fork with a white-hot flash when the two packets meet, then flies down under the STORE arrow into cell 0x0C.",
+     "means": "The result of 7 + 5.",
+     "at": {
+      "x": 660,
+      "y": 400
+     },
+     "params": {
+      "text": "12"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "sel",
+     "type": "select-brackets",
+     "about": "Amber corner brackets that snap round the box that just changed. They mark 0x03 after MOVE and 0x0C after STORE.",
+     "means": "This box just changed.",
+     "at": {
+      "x": 548,
+      "y": 520
+     },
+     "parent": "stage"
+    }
+   ],
+   "clips": [
+    {
+     "id": "fadeUp",
+     "target": "stage",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       "eout"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 0.8,
+     "moment": "open-scene",
+     "by": "model"
+    },
+    {
+     "id": "chipIn",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "with": "fadeUp"
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "open-scene",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 3,
+      "said": "processor,",
+      "by": "model",
+      "at": 0.99
+     },
+     "length": 0.6,
+     "moment": "processor",
+     "by": "model"
+    },
+    {
+     "id": "chipOpen",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 4,
+      "said": "in",
+      "by": "model",
+      "at": 1.87
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "chipRise",
+     "target": "chip",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       450
+      ],
+      [
+       1,
+       250,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipOpen",
+      "offset": 0.3
+     },
+     "length": 1.1,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "chipShrink",
+     "target": "chip",
+     "verb": "keys",
+     "channel": "at.sc",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.55,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipRise"
+     },
+     "length": 1.1,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "camBack",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        400,
+        1
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipRise"
+     },
+     "length": 1.2,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "memIn",
+     "target": "memory",
+     "verb": "enter",
+     "start": {
+      "with": "chipOpen",
+      "offset": 0.7
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "memScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 16,
+      "said": "simple",
+      "by": "model",
+      "at": 5.26
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "simple",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse2",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "memScan"
+     },
+     "length": 0.5,
+     "moment": "simple",
+     "by": "model"
+    },
+    {
+     "id": "moveIn",
+     "target": "moveOp",
+     "verb": "enter",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 0,
+      "said": "Move",
+      "by": "model",
+      "at": 6.66
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "movePulse",
+     "target": "moveOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "moveIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "num7In",
+     "target": "num7",
+     "verb": "enter",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 1,
+      "said": "this",
+      "by": "model",
+      "at": 6.94
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "move-token",
+     "by": "model"
+    },
+    {
+     "id": "num7X",
+     "target": "num7",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       800
+      ],
+      [
+       0.25,
+       800
+      ],
+      [
+       0.8,
+       548,
+       "eio"
+      ],
+      [
+       1,
+       548
+      ]
+     ],
+     "start": {
+      "part": "pk4gwt0",
+      "word": 3,
+      "said": "into",
+      "by": "model",
+      "at": 7.55
+     },
+     "length": 0.9,
+     "moment": "move-travel",
+     "by": "model"
+    },
+    {
+     "id": "num7Y",
+     "target": "num7",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       320
+      ],
+      [
+       0.25,
+       360,
+       "eio"
+      ],
+      [
+       0.8,
+       440,
+       "eio"
+      ],
+      [
+       1,
+       520,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "num7X"
+     },
+     "length": 0.9,
+     "moment": "move-travel",
+     "by": "model"
+    },
+    {
+     "id": "write1",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pk4gwt0",
+      "word": 6,
+      "said": "box.",
+      "by": "model",
+      "at": 8.42
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "num7Out",
+     "target": "num7",
+     "verb": "exit",
+     "start": {
+      "with": "write1"
+     },
+     "length": 0.2,
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "selIn1",
+     "target": "sel",
+     "verb": "enter",
+     "start": {
+      "with": "write1"
+     },
+     "length": 0.3,
+     "ease": "expo",
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "addIn",
+     "target": "addOp",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 0,
+      "said": "Add",
+      "by": "model",
+      "at": 9.21
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "addPulse",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "addIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "moveOut",
+     "target": "moveOp",
+     "verb": "exit",
+     "start": {
+      "with": "addIn"
+     },
+     "length": 0.4,
+     "ease": "ein",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "selOut1",
+     "target": "sel",
+     "verb": "exit",
+     "start": {
+      "with": "addIn"
+     },
+     "length": 0.25,
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "memRead",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pnrsx5f",
+      "word": 2,
+      "said": "two",
+      "by": "model",
+      "at": 9.63
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "read",
+     "by": "model"
+    },
+    {
+     "id": "addFlow",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "memRead",
+      "offset": 0.3
+     },
+     "length": 0.55,
+     "ease": "eio",
+     "moment": "read",
+     "by": "model"
+    },
+    {
+     "id": "sumIn",
+     "target": "sum12",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 4,
+      "said": "together.",
+      "by": "model",
+      "at": 10.32
+     },
+     "length": 0.4,
+     "ease": "bout",
+     "moment": "sum",
+     "by": "model"
+    },
+    {
+     "id": "memReadOff",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "sumIn"
+     },
+     "length": 0.4,
+     "moment": "sum",
+     "by": "model"
+    },
+    {
+     "id": "storeIn",
+     "target": "storeOp",
+     "verb": "enter",
+     "start": {
+      "part": "ptvl608",
+      "word": 0,
+      "said": "Store",
+      "by": "model",
+      "at": 11.11
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "storePulse",
+     "target": "storeOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "storeIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "addOut",
+     "target": "addOp",
+     "verb": "exit",
+     "start": {
+      "with": "storeIn"
+     },
+     "length": 0.4,
+     "ease": "ein",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "sumX",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       660
+      ],
+      [
+       1,
+       1052,
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "ptvl608",
+      "word": 2,
+      "said": "result",
+      "by": "model",
+      "at": 11.5
+     },
+     "length": 0.75,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "sumY",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       400
+      ],
+      [
+       0.5,
+       380,
+       "eout"
+      ],
+      [
+       1,
+       520,
+       "ein"
+      ]
+     ],
+     "start": {
+      "with": "sumX"
+     },
+     "length": 0.75,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "write2",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "part": "ptvl608",
+      "word": 4,
+      "said": "there.",
+      "by": "model",
+      "at": 12.15
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "sumOut",
+     "target": "sum12",
+     "verb": "exit",
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.2,
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "selJump",
+     "target": "sel",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       1052
+      ],
+      [
+       1,
+       1052
+      ]
+     ],
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.05,
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "selIn2",
+     "target": "sel",
+     "verb": "enter",
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.3,
+     "ease": "expo",
+     "moment": "write-store",
+     "by": "model"
+    }
+   ],
+   "components": {
+    "chip": {
+     "about": "A processor package seen at a slight tilt, drawn as a glass wireframe square slab (like wireBox, low depth) with thin cyan bright edges, a faint inner fill and bloom. Short pin ticks line all four sides. A glass lid covers the top, split by a faint centre seam; under it is a dim die grid of fine cyan lines. On 'open' the lid's two halves slide apart left and right and fade, uncovering the die grid. On 'pulse' a white-hot flash runs round the outline and the die grid lights briefly, then settles back to cyan.",
+     "size": [
+      240,
+      240
+     ],
+     "params": {},
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Outline, pins and lid draw on with a white-hot travelling head; bloom fades up."
+      },
+      "pulse": {
+       "kind": "progress",
+       "default": 0,
+       "about": "One flash: 0→0.5 brightens to white-hot, 0.5→1 settles back to cyan."
+      },
+      "open": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Lid halves part and fade (0 closed, 1 fully open); the die grid brightens from dim to cyan as it is uncovered."
+      }
+     }
+    },
+    "memory-row": {
+     "about": "A horizontal row of 16 glass cells (glassCell, 50×64 px each, 6 px gaps, 890 px overall) with thin cyan edges, faint inner fill and bloom. Each cell shows its value in monospaced glowing type, and a tiny dim address label ('0x00' … '0x0F') sits 20 px under it. Cells start in state 'dim' showing '0', except 0x07, which is 'live' and shows '5'. A write flashes its cell white-hot (P.hot), swaps in the new value, and leaves the cell 'live' cyan.",
+     "size": [
+      890,
+      104
+     ],
+     "params": {
+      "values": {
+       "kind": "list",
+       "default": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "about": "Initial value text per cell, index 0..15."
+      },
+      "writes": {
+       "kind": "list",
+       "default": [
+        [
+         3,
+         "7"
+        ],
+        [
+         12,
+         "12"
+        ]
+       ],
+       "about": "Ordered writes [cell index, new value]; the writes channel applies them one by one."
+      },
+      "reads": {
+       "kind": "list",
+       "default": [
+        3,
+        7
+       ],
+       "about": "Cells lit by the read channel."
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Cells draw on from the centre outward, each outline traced by a white-hot head; address labels fade up just after their cell."
+      },
+      "scan": {
+       "kind": "progress",
+       "default": 0,
+       "about": "A narrow white-hot sweep travels left to right across all 16 cells, brightening each edge as it passes, then leaves them as they were."
+      },
+      "writes": {
+       "kind": "number",
+       "default": 0,
+       "about": "How many writes have landed (0, 1, 2). Through each fractional step the target cell flashes white-hot, its value swaps, and it settles to 'live' cyan."
+      },
+      "read": {
+       "kind": "progress",
+       "default": 0,
+       "about": "The cells in 'reads' brighten to near white-hot edges with stronger bloom (1). They fall back to live cyan at 0."
+      }
+     }
+    },
+    "op-arrow": {
+     "about": "An instruction: a thin glowing cyan vector polyline (hudPath) running from the chip's bottom edge down to its target cell(s). It ends in a small chevron arrowhead just above each target cell top, and an optional fork splits it into two branches. Its word (MOVE, ADD or STORE) sits beside it in monospaced small-caps glowing type (hudText, size 26). On pulse the word and line flash white-hot with a slight chromatic split, then settle to cyan.",
+     "size": [
+      520,
+      160
+     ],
+     "params": {
+      "text": {
+       "kind": "text",
+       "default": "MOVE",
+       "about": "The instruction word shown."
+      },
+      "path": {
+       "kind": "list",
+       "default": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         40
+        ],
+        [
+         -252,
+         120
+        ],
+        [
+         -252,
+         158
+        ]
+       ],
+       "about": "Main polyline points, local px from the node's origin (the chip's bottom edge)."
+      },
+      "branches": {
+       "kind": "list",
+       "default": [],
+       "about": "Optional end points; each draws a branch with its own chevron from the path's last point (the fork)."
+      },
+      "labelAt": {
+       "kind": "list",
+       "default": [
+        -266,
+        80
+       ],
+       "about": "Local position of the label."
+      },
+      "labelAlign": {
+       "kind": "choice",
+       "default": "right",
+       "about": "left | right: which side of labelAt the text extends from."
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Line draws on from the chip with a white-hot head; branches and chevrons draw in the last 30 %; the label reveals left→right at the end."
+      },
+      "pulse": {
+       "kind": "progress",
+       "default": 0,
+       "about": "One flash of the label and line: up to white-hot by 0.4, back to cyan by 1."
+      },
+      "flow": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Bright packets with short trails travel up each branch from the cells to the fork (0 at the cells, 1 arrived and absorbed). Used only by forked arrows."
+      }
+     }
+    },
+    "value-token": {
+     "about": "A number in flight: a small glass tile (44×36 px) with bright cyan edges, faint inner fill and bloom, holding a number in glowing monospaced type. It has a short fading motion trail when it moves.",
+     "size": [
+      44,
+      36
+     ],
+     "params": {
+      "text": {
+       "kind": "text",
+       "default": "7",
+       "about": "The number shown."
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "Edges draw on and the number fades up with a brief white-hot flash at 1; in reverse it shrinks to a point of light as it is absorbed into a cell."
+      }
+     }
+    },
+    "select-brackets": {
+     "about": "Amber corner brackets (brackets/focus) round one memory cell, sized 66×80 px, with mid-edge ticks. They are the frame's single amber selection mark.",
+     "size": [
+      66,
+      80
+     ],
+     "params": {},
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "The four corners snap in from 30 px outside to hug the cell, the ticks blink on at the end."
+      }
+     }
+    }
+   },
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793294835367,
+    "cost": 0.3267,
+    "notes": "The scene fades up on one glass wireframe chip, centred and close. As the narrator names phones and data centres, the chip's lid splits open and the chip rises and shrinks to the top centre. A row of 16 glass memory boxes (0x00–0x0F) draws on below it while the camera eases back. Each instruction is a glowing vector arrow drawn from the chip down to its box(es), with its word pulsing on that word of the voice: MOVE carries a 7 into 0x03; ADD pulls packets up from 0x03 and 0x07 into a fork, where a 12 appears; STORE flies that 12 into 0x0C. One amber bracket snaps onto each box the moment it changes."
+   }
+  }
+ }
+}

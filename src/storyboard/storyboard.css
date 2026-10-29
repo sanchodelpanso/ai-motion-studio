@@ -3664,3 +3664,85 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .nh-put:hover:not(:disabled) { border-color: var(--cyan); }
 .sb .nh-put:disabled { opacity: .5; cursor: default; }
 @media (max-width: 900px) { .sb .narration-history { grid-template-columns: minmax(0, 1fr); } .sb .nh-scenes { max-height: 240px; } .sb .nh-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Motion graph workspace (MotionGraph.tsx) ── */
+.mg { display: grid; gap: 12px; min-width: 0; }
+.mg-empty { display: grid; gap: 8px; justify-items: start; padding: 32px 4px; }
+.mg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.mg-scene { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--text-caption); }
+.mg-scene select { max-width: 320px; }
+.mg-seg { display: flex; gap: 4px; }
+.mg-check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-caption); }
+.mg-meta { margin-left: auto; color: var(--faint); font: var(--text-label) var(--mono); }
+.mg-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 12px; align-items: start; }
+@media (max-width: 980px) { .mg-main { grid-template-columns: minmax(0, 1fr); } }
+.mg-stage { position: relative; min-width: 0; display: grid; gap: 6px; }
+.mg-stage canvas { width: 100%; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--line); border-radius: 8px; background: #111418; cursor: crosshair; }
+.mg-note { margin: 0; color: var(--muted); font-size: var(--text-caption); }
+.mg-note.err { color: var(--err); }
+.mg-side { display: grid; gap: 10px; min-width: 0; max-height: 72vh; overflow: auto; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.mg-side section { display: grid; gap: 8px; min-width: 0; }
+.mg-side h3 { margin: 0; font-size: var(--text-heading); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.mg-side p { margin: 0; font-size: var(--text-ui); line-height: 1.45; overflow-wrap: anywhere; }
+.mg-type { color: var(--muted); font: var(--text-label) var(--mono); }
+.mg-kv { color: var(--ink); }
+.mg-kv > span { display: inline-block; min-width: 82px; color: var(--muted); font: var(--text-label) var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.mg-kv code { font: var(--text-caption) var(--mono); overflow-wrap: anywhere; }
+.mg-params { display: grid; gap: 3px; }
+.mg-channels { display: grid; gap: 4px; }
+.mg-ch { display: grid; grid-template-columns: 70px minmax(0, 1fr) 44px; align-items: center; gap: 8px; font: var(--text-caption) var(--mono); }
+.mg-ch span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.mg-ch i { display: block; height: 6px; border-radius: 3px; background: var(--motion); min-width: 1px; }
+.mg-ch b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.mg-clips { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mg-clips button { width: 100%; display: grid; gap: 1px; text-align: left; padding: 6px 8px; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--panel-2); }
+.mg-clips li.on button { border-color: var(--accent); }
+.mg-clips b { font: 500 var(--text-caption) var(--mono); }
+.mg-clips span { font-size: var(--text-caption); }
+.mg-clips small { color: var(--muted); font: var(--text-label) var(--mono); font-variant-numeric: tabular-nums; }
+.mg-problems ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--text-caption); }
+.mg-problems li.error { color: var(--err); }
+.mg-problems li.warning { color: var(--warn); }
+.mg-graph { overflow: auto; max-height: 72vh; border: 1px solid var(--line); border-radius: 8px; background: #111418; }
+.mg-graph svg { display: block; width: 100%; height: auto; }
+.mg-edge { fill: none; stroke: var(--control-line); stroke-width: 1.5; }
+.mg-edge.timed { stroke: var(--faint); stroke-dasharray: 4 4; opacity: .55; }
+.mg-edge.timed.on { stroke: var(--accent-soft); opacity: 1; }
+.mg-arrowhead { fill: var(--faint); }
+.mg-node { cursor: pointer; }
+.mg-node rect { fill: var(--panel-2); stroke-width: 1.5; }
+.mg-node.on rect { stroke: var(--accent); stroke-width: 2.5; }
+.mg-node:focus-visible rect { stroke: var(--accent-soft); stroke-width: 2.5; }
+.mg-node:focus { outline: none; }
+.mg-node-id { fill: var(--ink); font: 600 13px var(--mono); }
+.mg-node-type { fill: var(--muted); font: 11px var(--mono); }
+.mg-node-about { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mg-timeline { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
+.mg-transport { display: flex; align-items: center; gap: 12px; }
+.mg-transport input { flex: 1; min-width: 80px; }
+.mg-time { font: var(--text-caption) var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); min-width: 110px; }
+.mg-tl-scroll { overflow-x: auto; }
+.mg-tl-scroll svg { display: block; width: 100%; user-select: none; }
+.mg-tick { stroke: var(--line-soft); stroke-width: .6; }
+.mg-tick.major { stroke: var(--line); stroke-width: 1; }
+.mg-tl-text { fill: var(--muted); font: 10.5px var(--mono); }
+.mg-tl-text.voice { fill: var(--reveal); font-weight: 500; }
+.mg-tl-text.row { fill: var(--ink); cursor: pointer; }
+.mg-part { fill: var(--reveal); fill-opacity: .16; }
+.mg-part.pause { fill: none; stroke: var(--reveal); stroke-opacity: .5; stroke-dasharray: 3 3; }
+.mg-word { stroke: var(--reveal); stroke-opacity: .6; stroke-width: .8; }
+.mg-row { fill: transparent; cursor: pointer; }
+.mg-row:hover { fill: #ffffff08; }
+.mg-row.on { fill: #e8603c1a; }
+.mg-laid { fill: none; stroke: var(--faint); stroke-dasharray: 3 2; }
+.mg-anchor { fill: none; stroke: var(--reveal); stroke-width: 1; stroke-opacity: .65; }
+.mg-clip { cursor: pointer; }
+.mg-clip.on { stroke: var(--ink); stroke-width: 1.5; }
+.mg-head { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+/* (the app's global svg and section rules are for icons and pages: the graph and the timeline are drawings) */
+.sb .mg-tl-scroll svg, .sb .mg-graph svg { width: 100%; height: auto; fill: none; stroke: none; stroke-width: 1; }
+.sb .mg-side section { margin: 0; }
+.mg-laid { stroke-width: 1; }
+.mg-part.pause { stroke-width: 1; }
+.mg-graph-legend { margin: 0; padding: 8px 12px 0; color: var(--faint); font: var(--text-label) var(--mono); }
+.mg-agent { gap: 8px 12px; }

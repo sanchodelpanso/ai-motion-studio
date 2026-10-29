@@ -26,6 +26,7 @@ import { AnimaticScene, AnimaticTechnical, BUILD_ICON, BuildPanel, ChapterBuild,
 import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
+import MotionGraph from './MotionGraph.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
@@ -1132,6 +1133,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <ViewToolbar helpLabel={tr('About the Thumbnails workspace')}
         help={tr('Describe the thumbnail and pick an art direction: a model draws it as a still 1600 × 900 frame in that look\'s style. Each run adds versions; nothing is replaced.')} />
       {workspace === 'thumbnails' && <ThumbnailPanel doc={doc} onRefresh={onRefresh} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
+      </div>
+
+      <div id="workspace-panel-motion" role="tabpanel" aria-labelledby="workspace-tab-motion" hidden={workspace !== 'motion'}>
+      <ViewToolbar helpLabel={tr('About the Motion graph workspace')}
+        help={tr('A scene as its graph: nodes, each described in words, and the clips that move them on the voice. Graph shows the nodes; Wireframe plays them as boxes before any code exists; Render draws the nodes whose components have code in the look.')} />
+      {workspace === 'motion' && <MotionGraph doc={doc} index={index} onPick={pick} />}
       </div>
 
       <div id="workspace-panel-tags" role="tabpanel" aria-labelledby="workspace-tab-tags" hidden={workspace !== 'tags'}>

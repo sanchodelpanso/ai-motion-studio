@@ -1,6 +1,6 @@
 **Motion graph — every scene as components on one clock**
 
-Status: **Design, 29 October 2026, for the creator's review.** Checked against `main` at `732766b`, where voice sync steps 1–4 (VS-11) are built and its three-scene trial waits for the creator's OK. Nothing in this plan is built. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
+Status: **Design, 29 October 2026, for the creator's review.** Checked against `main` at `732766b`, where voice sync steps 1–4 (VS-11) are built and its three-scene trial waits for the creator's OK. Phase 0 step 1 is built on the `motion-graph` branch (MG-17); nothing else is. MG-18 decision 1 is taken: "Every Programming Language Explained" is the first video in the motion graph. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
 
 It answers the five points of the request:
 
@@ -813,6 +813,10 @@ flowchart LR
 
 0. **Prove it.** Nothing that plays changes.
    1. Lift SC01 (`nvidia-drop`) by hand: its sequence as JSON, its helpers wrapped as components with nothing changed inside, a minimal evaluator and the flat path. Pixel-diff it against the legacy drawing at 20 frames. It must be 0.00% at 1:1.
+      - *Built (29 October):* `src/mg` (the document, timing through `solveSync`, `evaluate`, the flat path), SC01 in `storyboards/motion/every-ai-model-explained-2.json` with its components beside it, and `npm run mg:parity`.
+      - *Timing:* the 25 clips, from their layout and their words, solve to the 25 windows baked into the drawing, to the millisecond.
+      - *Pixels:* 19 of the 20 frames are identical, 0 px. The 20th (16.14 s) differs because the drawing has a bug the graph does not: under voice sync the kit's `camera()` lets the hold after the pull-back start at its drawn time (16.1 s), so V2's camera jumps to the end of the pull-back at 16.1 s instead of easing on to 17.023 s. They match again from 17.02 s, as the ease settles. V2 is left as it plays.
+      - *Found:* the shared `value-chart` kit calls `calendarMonth`, which only SC01's own code defines, so the component carries it. `crashToChip` ran five windows on the scene's time; they are channels now, and only its head changed.
    2. A compositor spike: SC01's layers as surfaces composited in WebGL2, and V2's heaviest wide city frame as one legacy layer. Measure redraws, copies to the GPU and composite time on this Mac and on the M1 Air build. Tilt one card in 3D. Choose Three.js or raw WebGL2.
    3. **Stop for the creator's OK.**
 1. **Drag on today's code** (V2). It builds on VS-11 steps 1–4, built in `732766b`.

@@ -1,0 +1,148 @@
+// The motion graph on disk (MG-15): storyboards/motion/<board>.json and its components' code beside it in
+// storyboards/motion/<board>/, and a sequence's timing solved on the board's voice, the words found as voice sync
+// finds them (tools/voice-sync.ts).
+import { existsSync, readFileSync } from 'node:fs';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
+import { componentsSource } from '../../src/mg/flat.ts';
+import { isWord, solveTiming, type Timing } from '../../src/mg/time.ts';
+import { resolveDefs, sequenceDefs, validate } from '../../src/mg/validate.ts';
+import { transitionOf } from '../../src/storyboard/animatic.ts';
+import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
+import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionView, WordRef } from '../../src/mg/types.ts';
+import { narrationClipId } from '../../src/storyboard/narration.ts';
+import { SYNC, anchorAt, clipWord } from '../../src/storyboard/sync.ts';
+import { durationOf, isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
+import { alignmentWords } from '../../src/voice/alignment.ts';
+import { readLibraryLook, versionOf } from '../look-library-store.ts';
+import { STORYBOARDS_DIR } from '../storyboard-store.ts';
+import { alignFile, boardVoiceDir } from '../voice.ts';
+
+export const motionPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.json`);
+const codeDir = (board: string) => path.join(STORYBOARDS_DIR, 'motion', board);
+
+export async function readMotion(board: string): Promise<MotionDoc | null> {
+  try { return JSON.parse(await readFile(motionPath(board), 'utf8')) as MotionDoc; } catch { return null; }
+}
+export async function writeMotion(board: string, motion: MotionDoc) {
+  await mkdir(path.dirname(motionPath(board)), { recursive: true });
+  const tmp = `${motionPath(board)}.${process.pid}.tmp`;
+  await writeFile(tmp, `${JSON.stringify(motion, null, 1)}\n`);
+  await rename(tmp, motionPath(board));
+}
+/** The sequence kept under a key: a scene's id, or "<scene>@<take>". */
+function sequenceAt(motion: MotionDoc | null, key: string) {
+  const seq = motion?.sequences[key];
+  if (!seq) throw Object.assign(new Error(`No motion graph "${key}".`), { status: 404 });
+  return seq;
+}
+
+/**
+ * Every component a board's graph can place, the kit's and the board's, and the code of those the component job has
+ * written in its look (a variant's names its base; a component made of parts needs none).
+ */
+export async function componentsOf(board: string, motion: MotionDoc): Promise<{ defs: Record<string, ComponentDef>; codes: ComponentCode[] }> {
+  const own = Object.entries(motion.components).map(([type, { code, ...def }]) => ({ def: { type, ...def } as ComponentDef, code }));
+  const codes = await Promise.all(own.filter(o => o.code).map(async ({ def, code }) =>
+    ({ type: def.type, base: def.extends, uses: code!.uses, code: await readFile(path.join(codeDir(board), code!.file), 'utf8') })));
+  return { defs: { ...KIT_DEFS, ...Object.fromEntries(own.map(o => [o.def.type, o.def])) }, codes: [...KIT_CODE, ...codes] };
+}
+
+/** The look's code the components run in: its style, and the shared kits they may use (a library look has none). */
+export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc): Promise<{ style: string; shared: Record<string, string> }> {
+  if (typeof motion.look === 'string') {
+    const look = doc.looks2d?.find(l => l.id === motion.look);
+    if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
+    return { style: look.style, shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
+  }
+  const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
+  if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
+  return { style, shared: {} };
+}
+
+/** The voice time a word ref's moment lands on in a scene: its word's start in its part, less the lead (VS-05). */
+export function wordAtIn(doc: StoryboardDoc, sceneId: string) {
+  const scene = doc.scenes.find(s => s.id === sceneId);
+  if (!scene) throw new Error(`"${doc.title}" has no scene "${sceneId}".`);
+  const says = new Map(scene.narration.flatMap(n => isPause(n) ? [] : [[n.id, n.say] as [string, string]]));
+  return (ref: WordRef): number | null => {
+    const part = scene.voiceTiming?.parts.find(p => p.id === ref.part), file = path.join(boardVoiceDir(doc.id), alignFile(narrationClipId(sceneId, ref.part)));
+    if (!part || !existsSync(file)) return null;
+    const words = alignmentWords(JSON.parse(readFileSync(file, 'utf8')));
+    return anchorAt(part.start, words, clipWord(says.get(ref.part) ?? '', ref.word, doc.voice?.numbers ?? true), ref.edge ?? 'start', ref.lead ?? SYNC.lead);
+  };
+}
+
+/** A sequence's clips on its scene's voice as it is now (key: the scene's id, or "<scene>@<take>"). */
+export function timingOf(doc: StoryboardDoc, motion: MotionDoc, key: string): Timing {
+  const seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
+  if (!scene) throw new Error(`"${doc.title}" has no scene "${seq.scene}".`);
+  return solveTiming(seq, scene.voiceTiming ? { duration: durationOf(scene), wordAt: wordAtIn(doc, seq.scene) } : undefined);
+}
+
+/** A scene's sentences on its voice, each with its words' times in scene seconds where its clip is aligned. */
+export function voiceWords(doc: StoryboardDoc, sceneId: string): MotionPart[] {
+  const scene = doc.scenes.find(s => s.id === sceneId);
+  return (scene?.voiceTiming?.parts ?? []).map(p => {
+    const n = scene!.narration.find(x => x.id === p.id);
+    if (!n || isPause(n)) return { id: p.id, start: p.start, end: p.end, pause: n && isPause(n) ? n.pause : '', words: [] };
+    const file = path.join(boardVoiceDir(doc.id), alignFile(narrationClipId(sceneId, p.id)));
+    const words = existsSync(file) ? alignmentWords(JSON.parse(readFileSync(file, 'utf8'))) : [];
+    return { id: p.id, start: p.start, end: p.end, say: n.say, words: words.map(w => ({ text: w.text, start: ms(p.start + w.start), end: ms(p.start + w.end) })) };
+  });
+}
+const ms = (v: number) => Math.round(v * 1000) / 1000;
+
+/** Everything the Motion graph workspace shows of a board: its components, and each scene's graph on its voice. */
+export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
+  const motion = await readMotion(doc.id);
+  if (!motion) return { look: null, defs: {}, coded: [], scenes: [] };
+  const { defs, codes } = await componentsOf(doc.id, motion);
+  const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
+  const scenes = Object.entries(motion.sequences).flatMap(([key, seq]) => {
+    const scene = doc.scenes.find(s => s.id === seq.scene);
+    if (!scene) return [];
+    const problems = validate(seq, defs);
+    let timing: Timing | null = null;
+    try { timing = timingOf(doc, motion, key); } catch (e) { problems.push({ level: 'error', where: 'timing', message: (e as Error).message }); }
+    const wordAt = wordAtIn(doc, seq.scene);
+    const anchors = Object.fromEntries(seq.clips.flatMap(c => isWord(c.start) ? [[c.id, wordAt(c.start)]] : []));
+    for (const [id, a] of Object.entries(anchors)) if (a === null) problems.push({ level: 'warning', where: `clip ${id}`, message: 'its word is not found in the voice: it plays where it is laid out.' });
+    for (const d of timing?.dropped ?? []) problems.push({ level: 'warning', where: `moment ${d.moment}`, message: `left its word: ${d.why}.` });
+    return [{
+      key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: scene.title, duration: durationOf(scene), seq, problems, anchors,
+      laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts: voiceWords(doc, seq.scene),
+    }];
+  });
+  return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)) };
+}
+
+/** The look's components compiled for one scene (its transition in), to draw it in full; and the types with no code yet. */
+export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ source: string; missing: string[] }> {
+  const motion = await readMotion(doc.id), seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
+  if (!scene) throw Object.assign(new Error(`"${doc.title}" has no scene "${seq.scene}".`), { status: 404 });
+  const { defs, codes: all } = await componentsOf(doc.id, motion!), look = await lookCodeOf(doc, motion!), resolved = resolveDefs(sequenceDefs(defs, seq));
+  // A type the sequence defines for itself has no code yet, even where a board type of its name has.
+  const codes = all.filter(k => !(k.type in (seq.components ?? {}))), coded = new Set(codes.map(k => k.type));
+  const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
+  return { source: componentsSource(look.style, codes, look.shared, transitionOf(scene)), missing };
+}
+
+/** A scene's sentences with their words numbered as anchors count them (on the text's spaces), each with its voice time. */
+export function sayWords(doc: StoryboardDoc, sceneId: string): PromptPart[] {
+  const scene = doc.scenes.find(s => s.id === sceneId);
+  return (scene?.voiceTiming?.parts ?? []).map(p => {
+    const n = scene!.narration.find(x => x.id === p.id);
+    if (!n || isPause(n)) return { id: p.id, start: p.start, end: p.end, pause: n && isPause(n) ? n.pause : '', words: [] };
+    const file = path.join(boardVoiceDir(doc.id), alignFile(narrationClipId(sceneId, p.id)));
+    const spoken = existsSync(file) ? alignmentWords(JSON.parse(readFileSync(file, 'utf8'))) : [];
+    return {
+      id: p.id, start: p.start, end: p.end, say: n.say,
+      words: n.say.split(/\s+/).filter(Boolean).map((text, i) => {
+        const w = spoken[Math.min(clipWord(n.say, i, doc.voice?.numbers ?? true), spoken.length - 1)];
+        return { i, text, t: w ? ms(p.start + w.start) : null };
+      }),
+    };
+  });
+}
