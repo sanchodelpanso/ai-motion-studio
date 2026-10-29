@@ -1,6 +1,6 @@
 **Motion graph — every scene as components on one clock**
 
-Status: **Design, 29 October 2026, for the creator's review; status as of 30 October.** On the `motion-graph` branch (MG-17), the creator chose to build the agents before the editing. Built: phase 0 step 1 (SC01 with pixel parity). Of phase 2: the schema and validator, timing, the evaluator and flat path, the kit (`group`, `camera`, `text`, `media`, `tag`, `flow` with its arrowhead, `focus`, `placeholder`; tag, flow and focus resolve the nodes they point at), and the one engine facade for 2D: a take chosen to play is drawn from its graph wherever the video plays (src/mg/playback.ts). Of phase 3: ops checked as batches with undo and a log, hand clips as fixed points of the solver, retiming on the Motion graph workspace's timeline and on the Editor's (its Graph lane, and a Motion lane worked out from the clips), the Inspector's length, ease, params and description, and Layout drags on the stage. Of phase 4: the sequence agent, the component agent, the component check and specimen sheets, a chapter run, and the pilot (chapter "open", take `pilot`), not yet judged. In Objects, every component and every scene's nodes are drawn on their own and timed. Not built: `legacy-scene` and slots, Animate-mode keys on the stage, one undo for the cut and the graph, the Transitions lane, thumbnails from graphs, phase 0's WebGL spike, phase 1, and phases 5–7. MG-18 decision 1 is taken: "Every Programming Language Explained" is the first video in the motion graph. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
+Status: **Design, 29 October 2026, for the creator's review; status as of 30 October.** On the `motion-graph` branch (MG-17), the creator chose to build the agents before the editing. Built: phase 0 step 1 (SC01 with pixel parity). Of phase 2: the schema and validator, timing, the evaluator and flat path, the kit (`group`, `camera`, `text`, `media`, `tag`, `flow` with its arrowhead, `focus`, `placeholder`; tag, flow and focus resolve the nodes they point at), and the one engine facade for 2D: a take chosen to play is drawn from its graph wherever the video plays (src/mg/playback.ts). Of phase 3: ops checked as batches with undo and a log, hand clips as fixed points of the solver, retiming on the Motion graph workspace's timeline and on the Editor's (its Graph lane, and a Motion lane worked out from the clips), the Inspector's length, ease, params and description, and Layout drags on the stage. Of phase 4: the sequence agent, the component agent, the component check and specimen sheets, a chapter run, and the pilot (chapter "open", take `pilot`), not yet judged. In Objects, every component and every scene's nodes are drawn on their own and timed. Not built: slots, Animate-mode keys on the stage, one undo for the cut and the graph, the Transitions lane, thumbnails from graphs, phase 0's WebGL spike, phase 1, and phases 5–7. MG-18 decision 1 is taken: "Every Programming Language Explained" is the first video in the motion graph. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
 
 It answers the five points of the request:
 
@@ -382,7 +382,7 @@ export const anchors = (p, ch) => ({ peak: [215, -64], pill: [298, 0] });
 
 **Where components live**, as in Figma's libraries:
 
-- **Kit** (every look, provided by the engine): `text`, `media` (a picture or a clip, for real logos and footage), `tag`, `flow`, `focus`, `arrow`, `group`, `camera`, `placeholder`, `legacy-scene`.
+- **Kit** (every look, provided by the engine): `text`, `media` (a picture or a clip, for real logos and footage), `tag`, `flow`, `focus`, `arrow`, `group`, `camera`, `placeholder`.
 - **Look:** the look's own vocabulary, such as Prompt Paper's card, chip, app window, phone, engine card, token block and city.
 - **Board:** what this video needs (`value-chart`, `china-map`).
 - **Local:** a one-off inside one sequence (`local:crash-to-chip`). It follows the same contract, but no other scene can use it until it is promoted.
@@ -756,7 +756,7 @@ flowchart LR
 
 **MG-14 · Legacy boards and migration**
 
-- **V2 and every board drawn so far keep playing.** Each scene becomes a sequence with one `legacy-scene` instance. Its surface is today's full frame from `draw(c, s, d)`, and its timing is the voice sync window table (`__sync`). Nothing about V2 changes unless the creator wants it to.
+- **V2 and every board drawn so far keep playing** in the engine they were drawn in, as they play today. *Decided by the creator (30 October):* the two are never mixed. New videos are made only as motion graphs, so there is no `legacy-scene` component and no video plays old scenes inside a graph.
 - **Phase 1, the bridge:** the timeline shows a legacy scene's events (VS-04's extractor, `tools/look2d/events.ts`) as clips on one object lane. Dragging or trimming one writes a hand window into its `__sync` table, which the kit's `__warp` already plays. So V2 gets drag-to-retime before the new engine exists. The limits:
   - an event in a loop or with computed windows shows once per distinct window;
   - hand-written time math (6 terms on V2) is "unmanaged", as in VS-04, and cannot be dragged.
@@ -787,7 +787,7 @@ flowchart LR
 | Copying canvases into textures is slow | Phase 0 measures it on V2's heaviest frames, on this Mac and the M1 Air. Surfaces are cached by key. Big components use tiles and levels of detail. |
 | Text blurs under zoom | It is redrawn at the next scale step. Checked on the city's labels. |
 | WebGL pixels differ from Canvas pixels | A flat-path parity test per kind of frame. Colours pass through. Placement is to exact pixels. |
-| Two engines during the change | One player facade. A legacy scene is just a component. |
+| Two engines during the change | One player facade (drawSketch): a scene plays its drawing or its graph, never both in one video, since new videos are made only as graphs. |
 | An agent and the creator edit at once | Per-property merging. Hand beats model. Every op is logged. |
 | Building restarts the API mid-run | New code in new folders, behind a board flag, edited when no job runs. |
 | Voice sync built twice | One solver (`src/storyboard/sync.ts`) and one alignment. The motion graph calls them. |
@@ -827,7 +827,7 @@ flowchart LR
    - ops, undo and the log;
    - the evaluator and the flat path;
    - the component registry and loading code on demand;
-   - the kit (`text`, `media`, `tag`, `flow`, `focus`, `group`, `camera`, `placeholder`, `legacy-scene`);
+   - the kit (`text`, `media`, `tag`, `flow`, `focus`, `group`, `camera`, `placeholder`);
    - one engine facade for the Animatic, Review, the Editor, the export and agents' frames.
 3. **Editing:**
    - object lanes, word snapping, moments and ripple;
