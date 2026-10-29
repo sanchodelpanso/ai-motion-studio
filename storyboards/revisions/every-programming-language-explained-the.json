@@ -1,0 +1,5522 @@
+{
+  "board": "every-programming-language-explained-the",
+  "revisions": [
+    {
+      "n": 0,
+      "parent": null,
+      "at": 1793257894060,
+      "author": "plan",
+      "scenes": [],
+      "changes": [],
+      "plan": [
+        {
+          "id": "silicon-truth",
+          "title": "What a chip actually does",
+          "short": "Silicon",
+          "start": 0,
+          "end": 15.5,
+          "category": "hook",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Fade up from black"
+          },
+          "narration": [
+            {
+              "id": "pudj943",
+              "say": "Deep down, every processor, in your phone or in a data centre, only carries out very simple instructions."
+            },
+            {
+              "id": "pk4gwt0",
+              "say": "Move this number into that memory box."
+            },
+            {
+              "id": "pnrsx5f",
+              "say": "Add these two boxes together."
+            },
+            {
+              "id": "ptvl608",
+              "say": "Store the result over there."
+            }
+          ],
+          "visuals": [
+            "0.0s A chip opens to a row of 16 memory boxes, addresses 0x00 to 0x0F",
+            "8.0s A number moves into one box under the MOVE arrow",
+            "11.1s Two boxes combine under the ADD arrow",
+            "13.3s The result lands in a third box under the STORE arrow"
+          ],
+          "motion": [],
+          "onScreen": [
+            "MOVE",
+            "ADD",
+            "STORE"
+          ],
+          "composition": "",
+          "purpose": "Open on the concrete truth at the bottom of every computer",
+          "assumes": [
+            "a processor carries out operations on data in memory"
+          ],
+          "establishes": [
+            "at the bottom, a processor only carries out very simple instructions on memory boxes"
+          ],
+          "link": "If the bottom is this simple, everything we use must be built from these steps.",
+          "keep": [
+            "16 memory boxes, addressed 0x00 to 0x0F",
+            "MOVE, ADD and STORE pulse in that order, each with its sentence",
+            "Each instruction visibly changes a memory box"
+          ],
+          "thumb": 0.7806451612903226,
+          "beats": [
+            [
+              0,
+              "A chip opens to a row of 16 memory boxes, addresses 0x00 to 0x0F",
+              {
+                "part": "pudj943",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              8,
+              "A number moves into one box under the MOVE arrow",
+              {
+                "part": "pk4gwt0",
+                "attend": "instruction"
+              }
+            ],
+            [
+              11.1,
+              "Two boxes combine under the ADD arrow",
+              {
+                "part": "pnrsx5f",
+                "attend": "instruction"
+              }
+            ],
+            [
+              13.3,
+              "The result lands in a third box under the STORE arrow",
+              {
+                "part": "ptvl608",
+                "attend": "instruction"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8,
+              "MOVE",
+              {
+                "part": "pk4gwt0"
+              }
+            ],
+            [
+              11.1,
+              "ADD",
+              {
+                "part": "pnrsx5f"
+              }
+            ],
+            [
+              13.3,
+              "STORE",
+              {
+                "part": "ptvl608"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "billions-of-steps",
+          "title": "Billions of tiny steps",
+          "short": "Billions",
+          "start": 15.5,
+          "end": 30,
+          "category": "hook",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbm22iv",
+              "say": "Nothing at the bottom is fancier than that."
+            },
+            {
+              "id": "pa0l1tt",
+              "say": "Every video game you've played, every bank transfer, every website and every AI model comes down to billions of those tiny steps, one after another."
+            }
+          ],
+          "visuals": [
+            "0.0s The three instructions repeat on the 16 boxes",
+            "3.5s The boxes multiply into millions and form a game engine, a banking network, a server rack and a neural network"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Connect the simple steps to everything the viewer uses",
+          "assumes": [
+            "the three instructions just shown"
+          ],
+          "establishes": [
+            "games, banking, websites and AI all reduce to billions of these steps"
+          ],
+          "link": "That raises the question of why we need so many languages on top.",
+          "keep": [
+            "The big systems are visibly built out of the same small steps",
+            "Game, bank, website and AI are each recognisable"
+          ],
+          "thumb": 0.3103448275862069,
+          "beats": [
+            [
+              0,
+              "The three instructions repeat on the 16 boxes",
+              {
+                "part": "pbm22iv",
+                "attend": "instruction"
+              }
+            ],
+            [
+              3.5,
+              "The boxes multiply into millions and form a game engine, a banking network, a server rack and a neural network",
+              {
+                "part": "pa0l1tt",
+                "attend": "instruction"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "the-question",
+          "title": "Why not one language?",
+          "short": "Question",
+          "start": 30,
+          "end": 49.5,
+          "category": "hook",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p844gfu",
+              "say": "So here's the puzzle."
+            },
+            {
+              "id": "p0b35ay",
+              "say": "If every chip, at the bottom, only does simple steps like these, why did people invent hundreds of programming languages on top?"
+            },
+            {
+              "id": "prjpl07",
+              "say": "Why not design one great language and use it for everything?"
+            },
+            {
+              "id": "pn5rqtp",
+              "pause": "the question holds on screen; the viewer tries an answer",
+              "reason": "predict",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "1.8s Dozens of language names pile up above the chip",
+            "11.5s All the names collapse toward a single empty slot marked with a question mark",
+            "16.3s The question holds"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Why not one?"
+          ],
+          "composition": "",
+          "purpose": "Pose the question the video answers",
+          "assumes": [
+            "everything reduces to simple chip steps"
+          ],
+          "establishes": [
+            "the question: why hundreds of languages, and not one"
+          ],
+          "link": "To answer it we need a way to compare languages, which the next scene gives.",
+          "keep": [
+            "The question is readable during the pause",
+            "No answer or axis is shown yet"
+          ],
+          "thumb": 0.6410256410256411,
+          "beats": [
+            [
+              1.8,
+              "Dozens of language names pile up above the chip",
+              {
+                "part": "p0b35ay",
+                "attend": "layer"
+              }
+            ],
+            [
+              11.5,
+              "All the names collapse toward a single empty slot marked with a question mark",
+              {
+                "part": "prjpl07",
+                "attend": "layer"
+              }
+            ],
+            [
+              16.3,
+              "The question holds",
+              {
+                "part": "pn5rqtp",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              11.5,
+              "Why not one?",
+              {
+                "part": "prjpl07"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "two-axes",
+          "title": "A map with two directions",
+          "short": "The map",
+          "start": 49.5,
+          "end": 86.5,
+          "category": "hook",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phsyf4g",
+              "say": "Instead of a list of names, picture a map with two directions."
+            },
+            {
+              "id": "pawkgch",
+              "say": "One is machine speed and control: how fast the code runs, and how directly it commands the hardware."
+            },
+            {
+              "id": "p7lk2gy",
+              "say": "The other is human speed and safety: how fast a person can write it, and how hard it is to get wrong."
+            },
+            {
+              "id": "pqkgzgh",
+              "say": "Every language in this video lands somewhere on this map."
+            },
+            {
+              "id": "pajkada",
+              "say": "By the end, you'll be able to say why no single spot wins, and which spot a game, a website or a data project needs."
+            }
+          ],
+          "visuals": [
+            "0.0s An empty two-axis map unfolds",
+            "5.1s The horizontal axis labels itself",
+            "12.8s The vertical axis labels itself",
+            "22.1s Ten language names appear faintly beside the map, not yet placed: C, C++, C#, Rust, Java, Go, PHP, JS, TypeScript, Python"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Machine speed & hardware control",
+            "Human speed & safety guardrails"
+          ],
+          "composition": "",
+          "purpose": "Plant the trade-off map that the whole video fills in",
+          "assumes": [
+            "the question of why many languages exist"
+          ],
+          "establishes": [
+            "languages can be placed by machine speed and control against human speed and safety"
+          ],
+          "link": "To place each language, we will build the stack ourselves, starting at the chip.",
+          "keep": [
+            "The axis labels read exactly: Machine speed & hardware control; Human speed & safety guardrails",
+            "The ten names sit beside the map unplaced, so no position is given away"
+          ],
+          "thumb": 0.372972972972973,
+          "beats": [
+            [
+              0,
+              "An empty two-axis map unfolds",
+              {
+                "part": "phsyf4g",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              5.1,
+              "The horizontal axis labels itself",
+              {
+                "part": "pawkgch",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              12.8,
+              "The vertical axis labels itself",
+              {
+                "part": "p7lk2gy",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              22.1,
+              "Ten language names appear faintly beside the map, not yet placed: C, C++, C#, Rust, Java, Go, PHP, JS, TypeScript, Python",
+              {
+                "part": "pqkgzgh",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.1,
+              "Machine speed & hardware control",
+              {
+                "part": "pawkgch"
+              }
+            ],
+            [
+              12.8,
+              "Human speed & safety guardrails",
+              {
+                "part": "p7lk2gy"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "layers",
+          "title": "Each language is a layer",
+          "short": "Layers",
+          "start": 86.5,
+          "end": 110,
+          "category": "hook",
+          "chapter": "open",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4ov5sx",
+              "say": "To see why, we'll build the stack ourselves, starting at the bare chip."
+            },
+            {
+              "id": "pb0f9ak",
+              "say": "Each language is a layer on top of the one below."
+            },
+            {
+              "id": "ph4mdr1",
+              "say": "A layer hides the fiddly detail underneath, so you can think in bigger pieces."
+            },
+            {
+              "id": "pfaogtc",
+              "say": "And every time programmers hit a wall, someone added a new layer."
+            },
+            {
+              "id": "pfcm5gt",
+              "say": "The bottom floor first."
+            }
+          ],
+          "visuals": [
+            "0.0s The chip and its memory boxes form the ground floor",
+            "5.7s An empty layer outline rests on the chip",
+            "10.4s The layer covers many small steps with one larger block",
+            "16.5s A wall rises, then a new layer outline stacks above it"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Introduce abstraction layers and the wall-then-layer pattern",
+          "assumes": [
+            "the trade-off map"
+          ],
+          "establishes": [
+            "a language is a layer that hides detail beneath it",
+            "new layers appear when programmers hit a wall"
+          ],
+          "link": "The first layer sits directly on the chip's own numbers.",
+          "keep": [
+            "Layers stack upward from the chip",
+            "A layer visibly covers many small steps with fewer, bigger ones"
+          ],
+          "thumb": 0.48510638297872344,
+          "beats": [
+            [
+              0,
+              "The chip and its memory boxes form the ground floor",
+              {
+                "part": "p4ov5sx",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              5.7,
+              "An empty layer outline rests on the chip",
+              {
+                "part": "pb0f9ak",
+                "attend": "layer"
+              }
+            ],
+            [
+              10.4,
+              "The layer covers many small steps with one larger block",
+              {
+                "part": "ph4mdr1",
+                "attend": "layer"
+              }
+            ],
+            [
+              16.5,
+              "A wall rises, then a new layer outline stacks above it",
+              {
+                "part": "pfaogtc",
+                "attend": "layer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "machine-code",
+          "title": "Machine code",
+          "short": "Machine code",
+          "start": 110,
+          "end": 128,
+          "category": "wall",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgfuwtt",
+              "say": "Right on the chip, instructions are just numbers: patterns of ones and zeros called machine code."
+            },
+            {
+              "id": "p1embt0",
+              "say": "You can write a program this way, number by number."
+            },
+            {
+              "id": "pbrdzpr",
+              "say": "It gives you total control, and it's miserable to read."
+            },
+            {
+              "id": "pb7halg",
+              "pause": "a short run of machine code fills the memory boxes one by one",
+              "reason": "observe",
+              "seconds": 2
+            }
+          ],
+          "visuals": [
+            "0.0s Binary patterns such as 10110000 route values into memory boxes",
+            "11.5s The binary stream grows dense and hard to follow",
+            "15.9s The boxes fill slot by slot"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Machine code"
+          ],
+          "composition": "",
+          "purpose": "Show the first wall: raw machine code is total control but unreadable",
+          "assumes": [
+            "simple chip instructions"
+          ],
+          "establishes": [
+            "machine code is numbers the chip runs directly"
+          ],
+          "link": "A thin readable layer over these numbers is where C comes in.",
+          "keep": [
+            "The machine code is ones and zeros landing in memory boxes",
+            "The routing looks slow and fiddly"
+          ],
+          "thumb": 0.6944444444444444,
+          "beats": [
+            [
+              0,
+              "Binary patterns such as 10110000 route values into memory boxes",
+              {
+                "part": "pgfuwtt",
+                "attend": "instruction"
+              }
+            ],
+            [
+              11.5,
+              "The binary stream grows dense and hard to follow",
+              {
+                "part": "pbrdzpr",
+                "attend": "instruction"
+              }
+            ],
+            [
+              15.9,
+              "The boxes fill slot by slot",
+              {
+                "part": "pb7halg",
+                "attend": "memory-box"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Machine code",
+              {
+                "part": "pgfuwtt"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c-arrives",
+          "title": "C: the first thin layer",
+          "short": "C",
+          "start": 128,
+          "end": 147,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pl58zuj",
+              "say": "In the early 1970s, Dennis Ritchie at Bell Labs built a thin layer over that: the language C."
+            },
+            {
+              "id": "pc5jao5",
+              "say": "It grew up alongside Unix, the operating system he and Ken Thompson were building."
+            },
+            {
+              "id": "pjapwqy",
+              "say": "Most of the languages in this video borrow their look from C."
+            }
+          ],
+          "visuals": [
+            "0.0s A thin cyan layer labelled C slides over the hardware rail",
+            "7.8s Unix appears beside C, joined to it",
+            "13.8s Faint lines run from C to several of the language names beside the map"
+          ],
+          "motion": [],
+          "onScreen": [
+            "C · early 1970s · Bell Labs",
+            "Unix"
+          ],
+          "composition": "",
+          "purpose": "Introduce C and its origin",
+          "assumes": [
+            "machine code is hard to write"
+          ],
+          "establishes": [
+            "C is a thin layer over machine code, built by Dennis Ritchie at Bell Labs in the early 1970s"
+          ],
+          "link": "Next, how thin that layer really is.",
+          "keep": [
+            "The C layer is visibly thin, in cyan",
+            "Dennis Ritchie and Bell Labs are named"
+          ],
+          "thumb": 0.46315789473684216,
+          "beats": [
+            [
+              0,
+              "A thin cyan layer labelled C slides over the hardware rail",
+              {
+                "part": "pl58zuj",
+                "attend": "layer"
+              }
+            ],
+            [
+              7.8,
+              "Unix appears beside C, joined to it",
+              {
+                "part": "pc5jao5",
+                "attend": "layer"
+              }
+            ],
+            [
+              13.8,
+              "Faint lines run from C to several of the language names beside the map",
+              {
+                "part": "pjapwqy",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "C · early 1970s · Bell Labs",
+              {
+                "part": "pl58zuj"
+              }
+            ],
+            [
+              7.8,
+              "Unix",
+              {
+                "part": "pc5jao5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c-maps",
+          "title": "You can see the box",
+          "short": "Thin",
+          "start": 147,
+          "end": 163.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p7mfujf",
+              "say": "Look how thin the layer is."
+            },
+            {
+              "id": "pznz12l",
+              "say": "A line of C that sets a score to 100 asks for one memory box, names it score, and puts 100 inside."
+            },
+            {
+              "id": "przj7cl",
+              "say": "You can still see the box underneath the name."
+            }
+          ],
+          "visuals": [
+            "2.7s int score = 100; appears and one memory box below lights up holding 100",
+            "12.5s The box shows through the thin layer under the word score"
+          ],
+          "motion": [],
+          "onScreen": [
+            "int score = 100;"
+          ],
+          "composition": "",
+          "purpose": "Show that a line of C maps almost directly onto memory",
+          "assumes": [
+            "C is a thin layer"
+          ],
+          "establishes": [
+            "a C variable is a named memory box"
+          ],
+          "link": "Other languages put far more between you and that box.",
+          "keep": [
+            "The line of code and its single memory box are visibly linked",
+            "The box holds 100"
+          ],
+          "thumb": 0.8181818181818182,
+          "beats": [
+            [
+              2.7,
+              "int score = 100; appears and one memory box below lights up holding 100",
+              {
+                "part": "pznz12l",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              12.5,
+              "The box shows through the thin layer under the word score",
+              {
+                "part": "przj7cl",
+                "attend": "memory-box"
+              }
+            ]
+          ],
+          "type": [
+            [
+              2.7,
+              "int score = 100;",
+              {
+                "part": "pznz12l"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cushion",
+          "title": "The thick cushion",
+          "short": "Cushion",
+          "start": 163.5,
+          "end": 184.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p3fz1fx",
+              "say": "Languages like Python and JavaScript work differently."
+            },
+            {
+              "id": "p9gatqz",
+              "say": "They put a thick cushion between you and the chip."
+            },
+            {
+              "id": "pu1x3l0",
+              "say": "One part of that cushion translates your code while it runs."
+            },
+            {
+              "id": "p1wron5",
+              "say": "Another part, called a garbage collector, keeps track of which memory boxes you've stopped using and clears them for you."
+            }
+          ],
+          "visuals": [
+            "3.1s A thick amber block sits above the thin C layer",
+            "7.4s Inside the block, one line of code is translated into many small steps",
+            "12.3s A sweeper clears memory boxes that are no longer used"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Garbage collector"
+          ],
+          "composition": "",
+          "purpose": "Introduce the high-level cushion: a runtime translator and a garbage collector",
+          "assumes": [
+            "C maps closely to memory"
+          ],
+          "establishes": [
+            "high-level languages translate code while it runs",
+            "a garbage collector frees unused memory automatically"
+          ],
+          "link": "Those helpers are convenient, and the next scene shows what they cost.",
+          "keep": [
+            "Thin cyan C and thick amber cushion are seen together for comparison",
+            "The garbage collector clears only boxes no longer in use"
+          ],
+          "thumb": 0.4,
+          "beats": [
+            [
+              3.1,
+              "A thick amber block sits above the thin C layer",
+              {
+                "part": "p9gatqz",
+                "attend": "layer"
+              }
+            ],
+            [
+              7.4,
+              "Inside the block, one line of code is translated into many small steps",
+              {
+                "part": "pu1x3l0",
+                "attend": "layer"
+              }
+            ],
+            [
+              12.3,
+              "A sweeper clears memory boxes that are no longer used",
+              {
+                "part": "p1wron5",
+                "attend": "garbage-collector"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.3,
+              "Garbage collector",
+              {
+                "part": "p1wron5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "middleman",
+          "title": "Middlemen cost time",
+          "short": "Speed",
+          "start": 184.5,
+          "end": 203.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p4i1fnh",
+              "say": "That's wonderfully convenient, and it costs time."
+            },
+            {
+              "id": "pg97avp",
+              "say": "Every one of those helpers is extra work the chip has to do besides your actual job."
+            },
+            {
+              "id": "pqig9c3",
+              "say": "C has almost no cushion, so its instructions reach the hardware with very little in between."
+            },
+            {
+              "id": "p5e2jv0",
+              "say": "Fewer middlemen, more speed."
+            }
+          ],
+          "visuals": [
+            "3.0s A task passes through each helper in the cushion while a stopwatch runs",
+            "10.4s The same task goes straight through the thin C layer into a memory box",
+            "18.5s The two paths sit side by side: the long one and the short one"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show the speed side of the trade-off",
+          "assumes": [
+            "the cushion translates and collects garbage"
+          ],
+          "establishes": [
+            "cushion helpers cost running time; C's thin layer is fast"
+          ],
+          "link": "Speed has a price in C, which the next scene shows.",
+          "keep": [
+            "The same task takes both paths, so they compare fairly",
+            "The cushion path has more steps than the C path"
+          ],
+          "thumb": 0.6,
+          "beats": [
+            [
+              3,
+              "A task passes through each helper in the cushion while a stopwatch runs",
+              {
+                "part": "pg97avp",
+                "attend": "layer"
+              }
+            ],
+            [
+              10.4,
+              "The same task goes straight through the thin C layer into a memory box",
+              {
+                "part": "pqig9c3",
+                "attend": "layer"
+              }
+            ],
+            [
+              18.5,
+              "The two paths sit side by side: the long one and the short one",
+              {
+                "part": "p5e2jv0",
+                "at": "end",
+                "attend": "layer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "manual-memory",
+          "title": "You clean up yourself",
+          "short": "Manual memory",
+          "start": 203.5,
+          "end": 222.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pfi95lv",
+              "say": "The catch is that C doesn't clean up after you."
+            },
+            {
+              "id": "peqv000",
+              "say": "When you need memory, you ask for it, and when you're done, you have to hand it back yourself."
+            },
+            {
+              "id": "pa853l1",
+              "say": "Programs keep track of boxes with pointers: values that hold the address of a box."
+            }
+          ],
+          "visuals": [
+            "4.3s Code requests two boxes, uses them, then releases them by hand",
+            "12.5s A pointer, ptr, holds the address 0x04 and aims at that box"
+          ],
+          "motion": [],
+          "onScreen": [
+            "*ptr → 0x04"
+          ],
+          "composition": "",
+          "purpose": "Introduce manual memory management and pointers",
+          "assumes": [
+            "C has no garbage collector"
+          ],
+          "establishes": [
+            "in C you request and free memory yourself",
+            "a pointer holds a box's address"
+          ],
+          "link": "With pointers in hand, one small slip shows the danger.",
+          "keep": [
+            "Requesting and releasing memory are both done by the code, with no sweeper present",
+            "The pointer shows an address, 0x04"
+          ],
+          "thumb": 0.7105263157894737,
+          "beats": [
+            [
+              4.3,
+              "Code requests two boxes, uses them, then releases them by hand",
+              {
+                "part": "peqv000",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              12.5,
+              "A pointer, ptr, holds the address 0x04 and aims at that box",
+              {
+                "part": "pa853l1",
+                "attend": "pointer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              12.5,
+              "*ptr → 0x04",
+              {
+                "part": "pa853l1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "memory-bug",
+          "title": "One box too far",
+          "short": "Memory bug",
+          "start": 222.5,
+          "end": 243.5,
+          "category": "wall",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pofikvs",
+              "say": "Here a pointer is aimed at box four."
+            },
+            {
+              "id": "p6kwf7p",
+              "say": "The program writes a bit too much, and the extra spills into box five, which belonged to something else."
+            },
+            {
+              "id": "pbigqed",
+              "pause": "box five's value is overwritten",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "pg6ckug",
+              "say": "Nothing stopped it."
+            },
+            {
+              "id": "pcului0",
+              "say": "Mistakes like this crash programs, and attackers use them to break into systems."
+            }
+          ],
+          "visuals": [
+            "0.0s The pointer aims at box 0x04",
+            "3.5s The write runs past 0x04 into 0x05",
+            "11.9s Box 0x05's old value is replaced; it turns red",
+            "15.3s The rail cracks red"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show a memory mistake and its consequence",
+          "assumes": [
+            "pointers aim at boxes"
+          ],
+          "establishes": [
+            "in C nothing stops a write spilling into a neighbouring box",
+            "such bugs cause crashes and security holes"
+          ],
+          "link": "Even with this risk, C stays everywhere speed matters most.",
+          "keep": [
+            "Boxes 0x04 and 0x05 are adjacent and both stay in view",
+            "Box 0x05 visibly changes from its own value to a wrong one",
+            "No check appears anywhere along the path"
+          ],
+          "thumb": 0.6142857142857143,
+          "beats": [
+            [
+              0,
+              "The pointer aims at box 0x04",
+              {
+                "part": "pofikvs",
+                "attend": "pointer"
+              }
+            ],
+            [
+              3.5,
+              "The write runs past 0x04 into 0x05",
+              {
+                "part": "p6kwf7p",
+                "attend": "pointer"
+              }
+            ],
+            [
+              11.9,
+              "Box 0x05's old value is replaced; it turns red",
+              {
+                "part": "pbigqed",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              15.3,
+              "The rail cracks red",
+              {
+                "part": "pcului0",
+                "attend": "memory-box"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              15.3,
+              "a short crack",
+              {
+                "part": "pcului0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c-everywhere",
+          "title": "C is still everywhere",
+          "short": "C today",
+          "start": 243.5,
+          "end": 262.5,
+          "category": "world",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p65jlfu",
+              "say": "Even so, after fifty years C is still everywhere that software must be small, fast and close to the metal."
+            },
+            {
+              "id": "p5ds5bo",
+              "say": "The cores of Windows, macOS and Linux lean heavily on it."
+            },
+            {
+              "id": "p74k59p",
+              "say": "So do the chips in car brakes, microwave controllers and NASA's Mars rovers."
+            }
+          ],
+          "visuals": [
+            "8.6s The C rail branches into three operating system kernels",
+            "13.4s Further branches reach a brake chip, a microwave controller and a Mars rover"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Windows · macOS · Linux"
+          ],
+          "composition": "",
+          "purpose": "Show where C runs today",
+          "assumes": [
+            "C is fast and risky"
+          ],
+          "establishes": [
+            "C runs operating system cores, embedded chips and spacecraft"
+          ],
+          "link": "Placing C on the map turns this into a position.",
+          "keep": [
+            "Each use is recognisable and connected back to the C rail"
+          ],
+          "thumb": 0.7578947368421053,
+          "beats": [
+            [
+              8.6,
+              "The C rail branches into three operating system kernels",
+              {
+                "part": "p5ds5bo",
+                "attend": "layer"
+              }
+            ],
+            [
+              13.4,
+              "Further branches reach a brake chip, a microwave controller and a Mars rover",
+              {
+                "part": "p74k59p",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              8.6,
+              "Windows · macOS · Linux",
+              {
+                "part": "p5ds5bo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "c-on-map",
+          "title": "C on the map",
+          "short": "Map: C",
+          "start": 262.5,
+          "end": 273.5,
+          "category": "map",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwgr0l2",
+              "say": "On our map, C sits far out on machine speed and control, and low on human safety."
+            },
+            {
+              "id": "pu55m06",
+              "say": "One tiny mistake and nothing catches it."
+            }
+          ],
+          "visuals": [
+            "0.0s C moves from beside the map to the far right, low down"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Place C on the trade-off map",
+          "assumes": [
+            "C is fast with no safety net"
+          ],
+          "establishes": [
+            "C: high machine speed, low human safety"
+          ],
+          "link": "Speed was fine, but the next wall was size.",
+          "keep": [
+            "C is placed far right and low",
+            "The other names stay unplaced"
+          ],
+          "thumb": 0.09090909090909091,
+          "beats": [
+            [
+              0,
+              "C moves from beside the map to the far right, low down",
+              {
+                "part": "pwgr0l2",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "scale-wall",
+          "title": "The wall of scale",
+          "short": "Scale",
+          "start": 273.5,
+          "end": 292,
+          "category": "wall",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppb58r0",
+              "say": "By the 1980s, programmers hit the next wall: scale."
+            },
+            {
+              "id": "pb4o43q",
+              "say": "Programs grew to hundreds of thousands of lines, and in plain C any piece of data could be touched by any piece of code."
+            },
+            {
+              "id": "pj63i84",
+              "say": "No one could hold that map in their head."
+            }
+          ],
+          "visuals": [
+            "4.0s One file grows to 1,000 lines, then 100,000, with wires from every function to every piece of data",
+            "14.5s The tangled tower sways like a stack of toothpicks"
+          ],
+          "motion": [],
+          "onScreen": [
+            "100,000+ lines"
+          ],
+          "composition": "",
+          "purpose": "Show why large programs in plain C became unmanageable",
+          "assumes": [
+            "C programs touch memory directly"
+          ],
+          "establishes": [
+            "in huge C programs any code can touch any data"
+          ],
+          "link": "The fix was a new way to group code and data.",
+          "keep": [
+            "The wires connect without any grouping",
+            "The growth in line count is readable"
+          ],
+          "thumb": 0.8378378378378378,
+          "beats": [
+            [
+              4,
+              "One file grows to 1,000 lines, then 100,000, with wires from every function to every piece of data",
+              {
+                "part": "pb4o43q",
+                "attend": "layer"
+              }
+            ],
+            [
+              14.5,
+              "The tangled tower sways like a stack of toothpicks",
+              {
+                "part": "pj63i84",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4,
+              "100,000+ lines",
+              {
+                "part": "pb4o43q"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "objects",
+          "title": "Objects and classes",
+          "short": "Objects",
+          "start": 292,
+          "end": 318,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "plbep07",
+              "say": "The fix was to put things in boxes of a different kind."
+            },
+            {
+              "id": "pqdtsin",
+              "say": "An object bundles some data with the functions allowed to work on it."
+            },
+            {
+              "id": "piopa1f",
+              "say": "A class is the blueprint for making objects of one kind, like a template for every player in a game."
+            },
+            {
+              "id": "p3dgsdr",
+              "say": "Outside code talks to the object through its functions instead of reaching into its data."
+            }
+          ],
+          "visuals": [
+            "5.2s A cage closes around one cluster of data and its functions",
+            "10.8s A player class stamps out three player objects",
+            "19.5s An outside wire is rerouted to call a function instead of touching the data"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Object = data + functions",
+            "Class: Player"
+          ],
+          "composition": "",
+          "purpose": "Introduce objects and classes",
+          "assumes": [
+            "the tangle of ungrouped code"
+          ],
+          "establishes": [
+            "an object bundles data with its functions; a class is the template"
+          ],
+          "link": "C++ is the language that brought this to C.",
+          "keep": [
+            "Each object holds both data and functions",
+            "Outside access goes only through functions"
+          ],
+          "thumb": 0.4538461538461539,
+          "beats": [
+            [
+              5.2,
+              "A cage closes around one cluster of data and its functions",
+              {
+                "part": "pqdtsin",
+                "attend": "object"
+              }
+            ],
+            [
+              10.8,
+              "A player class stamps out three player objects",
+              {
+                "part": "piopa1f",
+                "attend": "object"
+              }
+            ],
+            [
+              19.5,
+              "An outside wire is rerouted to call a function instead of touching the data",
+              {
+                "part": "p3dgsdr",
+                "attend": "object"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.2,
+              "Object = data + functions",
+              {
+                "part": "pqdtsin"
+              }
+            ],
+            [
+              10.8,
+              "Class: Player",
+              {
+                "part": "piopa1f"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cpp",
+          "title": "C++: C, one better",
+          "short": "C++",
+          "start": 318,
+          "end": 340.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwfhxuv",
+              "say": "In 1983, Bjarne Stroustrup's extension of C, built to add classes, got the name C plus plus."
+            },
+            {
+              "id": "pgghjrb",
+              "say": "In C, plus plus means add one, so the name is a programmer's joke: C, one better."
+            },
+            {
+              "id": "p6ucu8f",
+              "say": "It kept C's direct path to the hardware, so organizing a huge program didn't mean giving up speed."
+            }
+          ],
+          "visuals": [
+            "0.0s The object cages lock onto the cyan C rail",
+            "7.4s x++ turns 5 into 6, then ++ attaches to C",
+            "14.7s The organized objects still sit directly on the hardware rail"
+          ],
+          "motion": [],
+          "onScreen": [
+            "C++ · 1983 · Bjarne Stroustrup",
+            "x++ : 5 → 6"
+          ],
+          "composition": "",
+          "purpose": "Introduce C++ and its name",
+          "assumes": [
+            "objects and classes"
+          ],
+          "establishes": [
+            "C++ (1983, Bjarne Stroustrup) adds classes to C and keeps its direct path to hardware"
+          ],
+          "link": "That pairing of scale and speed decides where C++ runs.",
+          "keep": [
+            "The C++ objects rest directly on the C rail, with no cushion between",
+            "x++ visibly adds one"
+          ],
+          "thumb": 0.37333333333333335,
+          "beats": [
+            [
+              0,
+              "The object cages lock onto the cyan C rail",
+              {
+                "part": "pwfhxuv",
+                "attend": "object"
+              }
+            ],
+            [
+              7.4,
+              "x++ turns 5 into 6, then ++ attaches to C",
+              {
+                "part": "pgghjrb",
+                "attend": "layer"
+              }
+            ],
+            [
+              14.7,
+              "The organized objects still sit directly on the hardware rail",
+              {
+                "part": "p6ucu8f",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "C++ · 1983 · Bjarne Stroustrup",
+              {
+                "part": "pwfhxuv"
+              }
+            ],
+            [
+              7.4,
+              "x++ : 5 → 6",
+              {
+                "part": "pgghjrb"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "cpp-world",
+          "title": "Where C++ runs",
+          "short": "C++ today",
+          "start": 340.5,
+          "end": 359,
+          "category": "world",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppxjqsj",
+              "say": "That combination of scale and horsepower is why C plus plus runs the Unreal game engine, the engine inside Google Chrome, and much of high-speed trading, where a microsecond matters."
+            },
+            {
+              "id": "p8dl66h",
+              "say": "It is also why its memory risks are the same as C's."
+            }
+          ],
+          "visuals": [
+            "0.0s C++ objects assemble into a game engine, a browser engine and a trading order book",
+            "13.2s Boxes 0x04 and 0x05 reappear under the C++ objects"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Unreal · Chrome · trading"
+          ],
+          "composition": "",
+          "purpose": "Show C++ uses and carry its memory risk forward",
+          "assumes": [
+            "C++ gives both scale and speed"
+          ],
+          "establishes": [
+            "C++ runs game engines, browser engines and trading systems",
+            "C++ shares C's memory risks"
+          ],
+          "link": "That shared risk is the wall Rust was built against.",
+          "keep": [
+            "The three uses are distinct and recognisable",
+            "Boxes 0x04 and 0x05 return, unprotected"
+          ],
+          "thumb": 0.7675675675675675,
+          "beats": [
+            [
+              0,
+              "C++ objects assemble into a game engine, a browser engine and a trading order book",
+              {
+                "part": "ppxjqsj",
+                "attend": "object"
+              }
+            ],
+            [
+              13.2,
+              "Boxes 0x04 and 0x05 reappear under the C++ objects",
+              {
+                "part": "p8dl66h",
+                "attend": "memory-box"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Unreal · Chrome · trading",
+              {
+                "part": "ppxjqsj"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "rust-wall",
+          "title": "The old trade-off",
+          "short": "Trade-off",
+          "start": 359,
+          "end": 377.5,
+          "category": "wall",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "poxjqt7",
+              "say": "Which brings back that spilled box."
+            },
+            {
+              "id": "pspt6t0",
+              "say": "For decades it felt like a law of nature: if you want the speed of C and C plus plus, you accept that people will eventually make memory mistakes."
+            },
+            {
+              "id": "pgwtmjd",
+              "say": "Garbage collectors fix it, but cost speed."
+            }
+          ],
+          "visuals": [
+            "0.0s The overflow from 0x04 into 0x05 replays",
+            "2.6s Two options sit side by side: fast and risky, safe and slow",
+            "15.4s The amber garbage collector appears on the safe side only"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Frame the speed-or-safety choice Rust challenges",
+          "assumes": [
+            "memory bugs in C and C++",
+            "garbage collectors cost speed"
+          ],
+          "establishes": [
+            "the long-held belief: speed means manual memory and its mistakes"
+          ],
+          "link": "Rust attacks this trade-off before the program runs.",
+          "keep": [
+            "The same 0x04 into 0x05 overflow as before",
+            "Exactly two options shown, each with its cost"
+          ],
+          "thumb": 0.1945945945945946,
+          "beats": [
+            [
+              0,
+              "The overflow from 0x04 into 0x05 replays",
+              {
+                "part": "poxjqt7",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              2.6,
+              "Two options sit side by side: fast and risky, safe and slow",
+              {
+                "part": "pspt6t0",
+                "attend": "layer"
+              }
+            ],
+            [
+              15.4,
+              "The amber garbage collector appears on the safe side only",
+              {
+                "part": "pgwtmjd",
+                "attend": "garbage-collector"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "compile-time",
+          "title": "Catching it before it runs",
+          "short": "Compile time",
+          "start": 377.5,
+          "end": 404,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pkkmomo",
+              "say": "Rust, which reached its first stable version in 2015, attacks that trade-off at a different moment."
+            },
+            {
+              "id": "pehkxpy",
+              "say": "Before any program runs, a tool called a compiler translates it into machine code."
+            },
+            {
+              "id": "pmebrba",
+              "say": "C and C plus plus compile too, but Rust's compiler also checks how the program uses memory."
+            },
+            {
+              "id": "pha6vz5",
+              "say": "That moment is called compile time, and a mistake caught there never reaches a user."
+            }
+          ],
+          "visuals": [
+            "6.8s Code passes through a compiler and comes out as machine code, before a run switch",
+            "12.8s A gate is added inside the compiler, before the run switch",
+            "20.1s A timeline marks compile time before run time"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Rust · 2015",
+            "Compile time → run time"
+          ],
+          "composition": "",
+          "purpose": "Introduce compilers and compile-time checks",
+          "assumes": [
+            "the speed-or-safety trade-off"
+          ],
+          "establishes": [
+            "a compiler translates code before it runs",
+            "Rust's compiler also checks memory use at compile time"
+          ],
+          "link": "Rust's checker has a name and one rule, shown next.",
+          "keep": [
+            "The check sits before the run switch, never after it",
+            "Compile time and run time are labelled in order"
+          ],
+          "thumb": 0.5207547169811321,
+          "beats": [
+            [
+              6.8,
+              "Code passes through a compiler and comes out as machine code, before a run switch",
+              {
+                "part": "pehkxpy",
+                "attend": "compiler"
+              }
+            ],
+            [
+              12.8,
+              "A gate is added inside the compiler, before the run switch",
+              {
+                "part": "pmebrba",
+                "attend": "compiler"
+              }
+            ],
+            [
+              20.1,
+              "A timeline marks compile time before run time",
+              {
+                "part": "pha6vz5",
+                "attend": "compiler"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Rust · 2015",
+              {
+                "part": "pkkmomo"
+              }
+            ],
+            [
+              20.1,
+              "Compile time → run time",
+              {
+                "part": "pha6vz5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "borrow-predict",
+          "title": "Two hands on one box",
+          "short": "Predict",
+          "start": 404,
+          "end": 423.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pyfxeg8",
+              "say": "Rust's checker is called the borrow checker."
+            },
+            {
+              "id": "p9p07pk",
+              "say": "Here's a program where two parts of the code can both change the same memory box at the same time."
+            },
+            {
+              "id": "prwnctd",
+              "say": "In C, that compiles happily."
+            },
+            {
+              "id": "pggskp3",
+              "say": "What does Rust do with it?"
+            },
+            {
+              "id": "pkt2h5s",
+              "pause": "the code waits at the borrow checker gate, both arrows on one box; the verdict is hidden",
+              "reason": "predict",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s An orange gate labelled borrow checker stands before the run switch",
+            "3.0s Two arrows point at the same changeable memory box",
+            "11.6s The same code passes straight through a C compiler",
+            "16.4s The code holds at the borrow checker gate"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Borrow checker"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer predict what the borrow checker does",
+          "assumes": [
+            "compile-time checks"
+          ],
+          "establishes": [
+            "the setup: two parts of the code can change the same box at once"
+          ],
+          "link": "The answer is the borrow checker's verdict.",
+          "keep": [
+            "Two arrows on one box are clearly visible",
+            "The gate shows no verdict, colour or label until the pause ends"
+          ],
+          "thumb": 0.6461538461538462,
+          "beats": [
+            [
+              0,
+              "An orange gate labelled borrow checker stands before the run switch",
+              {
+                "part": "pyfxeg8",
+                "attend": "borrow-checker"
+              }
+            ],
+            [
+              3,
+              "Two arrows point at the same changeable memory box",
+              {
+                "part": "p9p07pk",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              11.6,
+              "The same code passes straight through a C compiler",
+              {
+                "part": "prwnctd",
+                "attend": "compiler"
+              }
+            ],
+            [
+              16.4,
+              "The code holds at the borrow checker gate",
+              {
+                "part": "pkt2h5s",
+                "attend": "borrow-checker"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Borrow checker",
+              {
+                "part": "pyfxeg8"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "borrow-reveal",
+          "title": "Refused at the door",
+          "short": "Ownership",
+          "start": 423.5,
+          "end": 449.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pskjthw",
+              "say": "It refuses to build it at all."
+            },
+            {
+              "id": "prd8ho1",
+              "say": "The program never runs, so the mistake can't happen."
+            },
+            {
+              "id": "paeiboi",
+              "say": "The rule is ownership: each box has one owner, and only one part of the code may change it at a time."
+            },
+            {
+              "id": "p6bp4ka",
+              "say": "Rewrite the code to follow that rule, and the checker lets it through to run at full speed, with no garbage collector."
+            }
+          ],
+          "visuals": [
+            "0.0s The gate flashes red: rejected at compile time",
+            "3.0s The run switch stays off",
+            "6.9s The code rewires so only one arrow holds the box",
+            "16.5s The gate turns green and data shoots down the cyan rail; no sweeper appears"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Rejected at compile time",
+            "One owner at a time"
+          ],
+          "composition": "",
+          "purpose": "Reveal the verdict and the ownership rule",
+          "assumes": [
+            "the two-arrow program"
+          ],
+          "establishes": [
+            "Rust refuses to build unsafe code",
+            "ownership: one owner, one changer at a time",
+            "accepted code runs at full speed without a garbage collector"
+          ],
+          "link": "That guarantee has one honest limit.",
+          "keep": [
+            "Rejection happens before the run switch",
+            "Exactly one arrow on the box after the fix",
+            "No garbage collector appears on the accepted path"
+          ],
+          "thumb": 0.3038461538461539,
+          "beats": [
+            [
+              0,
+              "The gate flashes red: rejected at compile time",
+              {
+                "part": "pskjthw",
+                "attend": "borrow-checker"
+              }
+            ],
+            [
+              3,
+              "The run switch stays off",
+              {
+                "part": "prd8ho1",
+                "attend": "compiler"
+              }
+            ],
+            [
+              6.9,
+              "The code rewires so only one arrow holds the box",
+              {
+                "part": "paeiboi",
+                "attend": "memory-box"
+              }
+            ],
+            [
+              16.5,
+              "The gate turns green and data shoots down the cyan rail; no sweeper appears",
+              {
+                "part": "p6bp4ka",
+                "attend": "borrow-checker"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              0,
+              "a firm refusal tone",
+              {
+                "part": "pskjthw"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Rejected at compile time",
+              {
+                "part": "pskjthw"
+              }
+            ],
+            [
+              6.9,
+              "One owner at a time",
+              {
+                "part": "paeiboi"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "unsafe-caveat",
+          "title": "The unsafe footnote",
+          "short": "Unsafe",
+          "start": 449.5,
+          "end": 465,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p6btvoj",
+              "say": "One honest footnote."
+            },
+            {
+              "id": "puk6vqz",
+              "say": "That guarantee covers what Rust calls safe code."
+            },
+            {
+              "id": "pq8tbx9",
+              "say": "Rust also lets you mark a block as unsafe, to do things the checker can't verify, and memory bugs can still live in there."
+            }
+          ],
+          "visuals": [
+            "1.3s Most of the program glows green as checked",
+            "4.9s One marked block sits outside the gate's view"
+          ],
+          "motion": [],
+          "onScreen": [
+            "unsafe { … }"
+          ],
+          "composition": "",
+          "purpose": "State the limit of Rust's guarantee",
+          "assumes": [
+            "the borrow checker's guarantee"
+          ],
+          "establishes": [
+            "the guarantee covers safe Rust; unsafe blocks can still hold memory bugs"
+          ],
+          "link": "Even within safe code, the checker's strictness has a cost, shown next.",
+          "keep": [
+            "The unsafe block is visibly outside the checker's coverage"
+          ],
+          "thumb": 0.3806451612903226,
+          "beats": [
+            [
+              1.3,
+              "Most of the program glows green as checked",
+              {
+                "part": "puk6vqz",
+                "attend": "borrow-checker"
+              }
+            ],
+            [
+              4.9,
+              "One marked block sits outside the gate's view",
+              {
+                "part": "pq8tbx9",
+                "attend": "borrow-checker"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.9,
+              "unsafe { … }",
+              {
+                "part": "pq8tbx9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "fighting-compiler",
+          "title": "Fighting the compiler",
+          "short": "The price",
+          "start": 465,
+          "end": 481.5,
+          "category": "mechanism",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p8e5h4s",
+              "say": "The running joke is that learning Rust means fighting the compiler."
+            },
+            {
+              "id": "pll2fa3",
+              "say": "You write code, it says no, you fix it, it says no again."
+            },
+            {
+              "id": "pc02dyg",
+              "say": "That's the price: you spend human time up front instead of hunting crashes later."
+            }
+          ],
+          "visuals": [
+            "4.8s Code bounces off the gate twice before passing",
+            "10.4s A clock of writing time grows while the crash count stays at zero"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show Rust's cost: learning and writing time",
+          "assumes": [
+            "the borrow checker rejects code"
+          ],
+          "establishes": [
+            "Rust trades human time up front for fewer crashes later"
+          ],
+          "link": "Many developers think the price is worth it, and the record shows how far that has gone.",
+          "keep": [
+            "At least two rejections before acceptance",
+            "Writing time grows; crashes stay at zero"
+          ],
+          "thumb": 0.6909090909090909,
+          "beats": [
+            [
+              4.8,
+              "Code bounces off the gate twice before passing",
+              {
+                "part": "pll2fa3",
+                "attend": "borrow-checker"
+              }
+            ],
+            [
+              10.4,
+              "A clock of writing time grows while the crash count stays at zero",
+              {
+                "part": "pc02dyg",
+                "attend": "compiler"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "rust-world",
+          "title": "Rust in the world",
+          "short": "Rust today",
+          "start": 481.5,
+          "end": 508,
+          "category": "world",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "ppmq1v7",
+              "say": "Developers seem to think it's worth it."
+            },
+            {
+              "id": "p2a9j1e",
+              "say": "Stack Overflow's yearly survey ranked Rust the most loved or admired language every year from 2016 to 2024."
+            },
+            {
+              "id": "pv0xdjf",
+              "say": "Microsoft has begun rewriting parts of Windows in it, and the Linux kernel now accepts Rust code."
+            },
+            {
+              "id": "pdcx3or",
+              "say": "In February 2024, a White House office published a report urging memory-safe languages, as guidance rather than a binding rule."
+            }
+          ],
+          "visuals": [
+            "3.0s Nine survey years, 2016 to 2024, each marked with Rust on top",
+            "10.7s Cyan pipes in Windows and Linux are swapped for orange Rust pipes",
+            "18.0s A report labelled guidance appears beside the pipes"
+          ],
+          "motion": [],
+          "onScreen": [
+            "2016–2024",
+            "ONCD report · Feb 2024 · guidance"
+          ],
+          "composition": "",
+          "purpose": "Give Rust's documented reception and adoption",
+          "assumes": [
+            "Rust's guarantee and its cost"
+          ],
+          "establishes": [
+            "Rust ranked most loved or admired 2016 to 2024; used in Windows and Linux; the ONCD 2024 report urges memory-safe languages as guidance"
+          ],
+          "link": "Now Rust can be placed on the map.",
+          "keep": [
+            "Nine years, 2016 to 2024",
+            "The report is marked as guidance, not a directive"
+          ],
+          "thumb": 0.4415094339622641,
+          "beats": [
+            [
+              3,
+              "Nine survey years, 2016 to 2024, each marked with Rust on top",
+              {
+                "part": "p2a9j1e",
+                "attend": "layer"
+              }
+            ],
+            [
+              10.7,
+              "Cyan pipes in Windows and Linux are swapped for orange Rust pipes",
+              {
+                "part": "pv0xdjf",
+                "attend": "layer"
+              }
+            ],
+            [
+              18,
+              "A report labelled guidance appears beside the pipes",
+              {
+                "part": "pdcx3or",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3,
+              "2016–2024",
+              {
+                "part": "p2a9j1e"
+              }
+            ],
+            [
+              18,
+              "ONCD report · Feb 2024 · guidance",
+              {
+                "part": "pdcx3or"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "rust-on-map",
+          "title": "Rust on the map",
+          "short": "Map: Rust",
+          "start": 508,
+          "end": 521,
+          "category": "map",
+          "chapter": "metal",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "px12nl1",
+              "say": "On the map, Rust sits as far out on machine speed as C, but much higher on safety."
+            },
+            {
+              "id": "p3ncbx8",
+              "say": "It pays for that in learning time rather than running time."
+            }
+          ],
+          "visuals": [
+            "0.0s C++ is placed beside C, then Rust rises above them at the same speed"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Place Rust relative to C",
+          "assumes": [
+            "Rust's speed, safety and learning cost"
+          ],
+          "establishes": [
+            "Rust: as fast as C, much safer, paid in learning time"
+          ],
+          "link": "The bottom floor is built; the next wall comes from different chips.",
+          "keep": [
+            "C, C++ and Rust sit at the same far-right speed",
+            "Rust is clearly higher than C and C++"
+          ],
+          "thumb": 0.07692307692307693,
+          "beats": [
+            [
+              0,
+              "C++ is placed beside C, then Rust rises above them at the same speed",
+              {
+                "part": "px12nl1",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "chip-wall",
+          "title": "Different chips, different code",
+          "short": "Chips",
+          "start": 521,
+          "end": 544,
+          "category": "wall",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pd4u93m",
+              "say": "Now the middle floors, where companies run their business software."
+            },
+            {
+              "id": "p98v7yr",
+              "say": "In the 1990s, companies bought all sorts of computers, and their chips spoke different machine code."
+            },
+            {
+              "id": "pupikx4",
+              "say": "A C plus plus program compiled for one kind of chip simply wouldn't run on another."
+            },
+            {
+              "id": "p3krix5",
+              "say": "Every new device meant compiling, and often rewriting, all over again."
+            }
+          ],
+          "visuals": [
+            "4.3s Three chips side by side with square, triangular and hexagonal sockets",
+            "11.3s A program built for square sockets bounces off the triangular chip",
+            "18.2s Three separate builds, one for each chip"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show the portability wall",
+          "assumes": [
+            "compilers translate into one chip's machine code"
+          ],
+          "establishes": [
+            "a program compiled for one chip won't run on another"
+          ],
+          "link": "Java's answer was to compile for a chip that doesn't exist.",
+          "keep": [
+            "Three chips with visibly different sockets",
+            "One build fits only its own chip"
+          ],
+          "thumb": 0.5347826086956522,
+          "beats": [
+            [
+              4.3,
+              "Three chips side by side with square, triangular and hexagonal sockets",
+              {
+                "part": "p98v7yr",
+                "attend": "instruction"
+              }
+            ],
+            [
+              11.3,
+              "A program built for square sockets bounces off the triangular chip",
+              {
+                "part": "pupikx4",
+                "attend": "compiler"
+              }
+            ],
+            [
+              18.2,
+              "Three separate builds, one for each chip",
+              {
+                "part": "p3krix5",
+                "attend": "compiler"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "java-origin",
+          "title": "Java arrives",
+          "short": "Java",
+          "start": 544,
+          "end": 561,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "psbqb6e",
+              "say": "In 1995, James Gosling's team at Sun Microsystems released Java."
+            },
+            {
+              "id": "pc0ue06",
+              "say": "It was first called Oak, after a tree outside Gosling's window, and was renamed when that name turned out to be taken."
+            },
+            {
+              "id": "pduxi3l",
+              "say": "Its promise was write once, run anywhere."
+            }
+          ],
+          "visuals": [
+            "0.0s Java's name appears over the three chips",
+            "4.4s Oak is crossed out and replaced by Java",
+            "13.9s One program is aimed at all three chips"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Java · 1995 · Sun Microsystems",
+            "Write once, run anywhere"
+          ],
+          "composition": "",
+          "purpose": "Introduce Java and its promise",
+          "assumes": [
+            "the portability wall"
+          ],
+          "establishes": [
+            "Java (1995, Sun, James Gosling) promised write once, run anywhere"
+          ],
+          "link": "The promise rests on an imaginary computer.",
+          "keep": [
+            "One program aimed at all three chips"
+          ],
+          "thumb": 0.31764705882352945,
+          "beats": [
+            [
+              0,
+              "Java's name appears over the three chips",
+              {
+                "part": "psbqb6e",
+                "attend": "layer"
+              }
+            ],
+            [
+              4.4,
+              "Oak is crossed out and replaced by Java",
+              {
+                "part": "pc0ue06",
+                "attend": "layer"
+              }
+            ],
+            [
+              13.9,
+              "One program is aimed at all three chips",
+              {
+                "part": "pduxi3l",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Java · 1995 · Sun Microsystems",
+              {
+                "part": "psbqb6e"
+              }
+            ],
+            [
+              13.9,
+              "Write once, run anywhere",
+              {
+                "part": "pduxi3l"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "bytecode",
+          "title": "An imaginary computer",
+          "short": "Bytecode",
+          "start": 561,
+          "end": 582,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p3dipv6",
+              "say": "The trick is an imaginary computer."
+            },
+            {
+              "id": "pmlndi6",
+              "say": "Java doesn't compile your code for a real chip."
+            },
+            {
+              "id": "p1hqavm",
+              "say": "It compiles it for the Java Virtual Machine, a computer that exists only as software, into instructions called bytecode."
+            },
+            {
+              "id": "p5m73v9",
+              "say": "That bytecode is identical whether you built it on Windows, a Mac or Linux."
+            }
+          ],
+          "visuals": [
+            "2.6s The arrow to a real chip is crossed out",
+            "6.6s The compiler outputs one bytecode file aimed at a software computer",
+            "14.9s Bytecode built on three systems comes out identical"
+          ],
+          "motion": [],
+          "onScreen": [
+            "JVM: Java Virtual Machine"
+          ],
+          "composition": "",
+          "purpose": "Introduce the virtual machine and bytecode",
+          "assumes": [
+            "compilers target one chip"
+          ],
+          "establishes": [
+            "Java compiles to bytecode for the JVM; the bytecode is the same on every operating system"
+          ],
+          "link": "Each real device then needs something to run that bytecode.",
+          "keep": [
+            "One bytecode, identical across Windows, Mac and Linux"
+          ],
+          "thumb": 0.3619047619047619,
+          "beats": [
+            [
+              2.6,
+              "The arrow to a real chip is crossed out",
+              {
+                "part": "pmlndi6",
+                "attend": "compiler"
+              }
+            ],
+            [
+              6.6,
+              "The compiler outputs one bytecode file aimed at a software computer",
+              {
+                "part": "p1hqavm",
+                "attend": "bytecode"
+              }
+            ],
+            [
+              14.9,
+              "Bytecode built on three systems comes out identical",
+              {
+                "part": "p5m73v9",
+                "attend": "bytecode"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6.6,
+              "JVM: Java Virtual Machine",
+              {
+                "part": "p1hqavm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "jvm-predict",
+          "title": "A brand new chip",
+          "short": "Predict",
+          "start": 582,
+          "end": 601,
+          "category": "mechanism",
+          "chapter": "middle",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgh4xh2",
+              "say": "Each device installs its own JVM, which translates the same bytecode for its particular chip."
+            },
+            {
+              "id": "p8u185w",
+              "say": "Now suppose a brand new kind of chip comes out."
+            },
+            {
+              "id": "px3gbpg",
+              "say": "To run your Java program on it, what has to change?"
+            },
+            {
+              "id": "p4n93k7",
+              "pause": "three devices run the same bytecode; a fourth, new chip sits empty",
+              "reason": "predict",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "0.0s An amber JVM container sits on each of the three chips with a matching adapter underneath",
+            "6.6s A fourth chip with a new socket shape appears, empty",
+            "15.8s Hold: three running, one empty"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Have the viewer predict what must change for a new chip",
+          "assumes": [
+            "identical bytecode"
+          ],
+          "establishes": [
+            "each device runs a JVM that translates bytecode for its own chip"
+          ],
+          "link": "The answer shows what the JVM layer buys.",
+          "keep": [
+            "The insides of the three JVMs are identical; only their adapters differ",
+            "The fourth chip has neither a JVM nor the program until the pause ends"
+          ],
+          "thumb": 0.39999999999999997,
+          "beats": [
+            [
+              0,
+              "An amber JVM container sits on each of the three chips with a matching adapter underneath",
+              {
+                "part": "pgh4xh2",
+                "attend": "jvm"
+              }
+            ],
+            [
+              6.6,
+              "A fourth chip with a new socket shape appears, empty",
+              {
+                "part": "p8u185w",
+                "attend": "jvm"
+              }
+            ],
+            [
+              15.8,
+              "Hold: three running, one empty",
+              {
+                "part": "p4n93k7",
+                "attend": "jvm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "jvm-reveal",
+          "title": "Only a new JVM",
+          "short": "JVM",
+          "start": 601,
+          "end": 620,
+          "category": "mechanism",
+          "chapter": "middle",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwcp9gz",
+              "say": "Only one thing: someone writes a JVM for that chip."
+            },
+            {
+              "id": "pyfuk5v",
+              "say": "Your program, and every other Java program, runs on it unchanged."
+            },
+            {
+              "id": "piy6ia1",
+              "say": "The JVM is also a cushion, with its own garbage collector, so Java gives up some speed for that safety and reach."
+            }
+          ],
+          "visuals": [
+            "0.0s A JVM with a new adapter lands on the fourth chip",
+            "4.4s The same bytecode runs on all four",
+            "9.3s Inside the JVM, a garbage collector sweeps"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Reveal the answer and the JVM's cost",
+          "assumes": [
+            "the new chip setup"
+          ],
+          "establishes": [
+            "porting means writing a JVM for the chip; programs run unchanged",
+            "the JVM is a cushion with a garbage collector, trading some speed"
+          ],
+          "link": "The same strict structure brings Java's best-known complaint.",
+          "keep": [
+            "The bytecode is unchanged on the fourth chip",
+            "The JVM is amber, a cushion layer"
+          ],
+          "thumb": 0.28421052631578947,
+          "beats": [
+            [
+              0,
+              "A JVM with a new adapter lands on the fourth chip",
+              {
+                "part": "pwcp9gz",
+                "attend": "jvm"
+              }
+            ],
+            [
+              4.4,
+              "The same bytecode runs on all four",
+              {
+                "part": "pyfuk5v",
+                "attend": "bytecode"
+              }
+            ],
+            [
+              9.3,
+              "Inside the JVM, a garbage collector sweeps",
+              {
+                "part": "piy6ia1",
+                "attend": "garbage-collector"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "java-wordy",
+          "title": "Wordy Java",
+          "short": "Boilerplate",
+          "start": 620,
+          "end": 633,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "poy5l7m",
+              "say": "The usual complaint about Java is that it's wordy."
+            },
+            {
+              "id": "pf548aa",
+              "say": "Printing hello takes one line in Python and a small formal structure in Java."
+            },
+            {
+              "id": "p3whx4c",
+              "say": "Developers groan about all that boilerplate."
+            }
+          ],
+          "visuals": [
+            "4.0s One line of Python beside six lines of Java, both printing Hello"
+          ],
+          "motion": [],
+          "onScreen": [
+            "print(\"Hello\")",
+            "public static void main(String[] args)"
+          ],
+          "composition": "",
+          "purpose": "Show Java's verbosity",
+          "assumes": [
+            "Java's strict structure"
+          ],
+          "establishes": [
+            "Java needs more structure than Python for simple tasks"
+          ],
+          "link": "Big companies see that structure as a feature.",
+          "keep": [
+            "Both programs print the same word",
+            "The line counts are visibly 1 against 6"
+          ],
+          "thumb": 0.38461538461538464,
+          "beats": [
+            [
+              4,
+              "One line of Python beside six lines of Java, both printing Hello",
+              {
+                "part": "pf548aa",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4,
+              "print(\"Hello\")",
+              {
+                "part": "pf548aa"
+              }
+            ],
+            [
+              7.2,
+              "public static void main(String[] args)",
+              {
+                "part": "pf548aa"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "java-strict",
+          "title": "Strict on purpose",
+          "short": "Java today",
+          "start": 633,
+          "end": 654.5,
+          "category": "world",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgwcbmy",
+              "say": "Big companies see it the other way."
+            },
+            {
+              "id": "pi3hjh3",
+              "say": "With hundreds of engineers working on one banking system for a decade, a strict, predictable language keeps everyone's code readable."
+            },
+            {
+              "id": "pdun2sr",
+              "say": "And old Java code usually keeps running on new JVMs, which is why it still powers banks, airlines and many Android apps."
+            }
+          ],
+          "visuals": [
+            "3.1s Many contributors add code that keeps the same rigid shape",
+            "11.8s Java containers join into a banking ledger, an airline booking system and Android apps"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show why strictness suits big organizations",
+          "assumes": [
+            "Java is wordy and portable"
+          ],
+          "establishes": [
+            "Java's strictness keeps large teams' code readable; old Java usually keeps running"
+          ],
+          "link": "Microsoft answered Java with a language of its own.",
+          "keep": [
+            "The code from many authors looks uniform",
+            "Banks, airlines and Android apps are recognisable"
+          ],
+          "thumb": 0.5953488372093023,
+          "beats": [
+            [
+              3.1,
+              "Many contributors add code that keeps the same rigid shape",
+              {
+                "part": "pi3hjh3",
+                "attend": "layer"
+              }
+            ],
+            [
+              11.8,
+              "Java containers join into a banking ledger, an airline booking system and Android apps",
+              {
+                "part": "pdun2sr",
+                "attend": "jvm"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "csharp",
+          "title": "C#: Microsoft's answer",
+          "short": "C#",
+          "start": 654.5,
+          "end": 676,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pidj4ur",
+              "say": "Microsoft watched Java's success and, around 2000, launched its own language in the same style: C sharp."
+            },
+            {
+              "id": "pgtd9sw",
+              "say": "Its working name was Cool, short for C-like object oriented language."
+            },
+            {
+              "id": "pshylix",
+              "say": "The sharp sign is a musical note, and some read it as four plus signs stacked, one step past C plus plus."
+            }
+          ],
+          "visuals": [
+            "0.0s C# appears beside Java on the middle floor",
+            "7.3s Cool is stamped, then crossed out",
+            "12.0s Four plus signs slide into a grid that forms the sharp sign"
+          ],
+          "motion": [],
+          "onScreen": [
+            "C# · 2000 · Microsoft",
+            "COOL: C-like Object-Oriented Language"
+          ],
+          "composition": "",
+          "purpose": "Introduce C# and its name",
+          "assumes": [
+            "Java and its runtime"
+          ],
+          "establishes": [
+            "C# (around 2000, Microsoft), code-named Cool; the name nods to a musical sharp"
+          ],
+          "link": "Like Java, C# runs on a runtime, and that shapes where it shows up.",
+          "keep": [
+            "C# sits beside Java, not on the bare-metal floor"
+          ],
+          "thumb": 0.386046511627907,
+          "beats": [
+            [
+              0,
+              "C# appears beside Java on the middle floor",
+              {
+                "part": "pidj4ur",
+                "attend": "layer"
+              }
+            ],
+            [
+              7.3,
+              "Cool is stamped, then crossed out",
+              {
+                "part": "pgtd9sw",
+                "attend": "layer"
+              }
+            ],
+            [
+              12,
+              "Four plus signs slide into a grid that forms the sharp sign",
+              {
+                "part": "pshylix",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "C# · 2000 · Microsoft",
+              {
+                "part": "pidj4ur"
+              }
+            ],
+            [
+              7.3,
+              "COOL: C-like Object-Oriented Language",
+              {
+                "part": "pgtd9sw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "csharp-unity",
+          "title": "C# and Unity",
+          "short": "Unity",
+          "start": 676,
+          "end": 698,
+          "category": "world",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p17f6m2",
+              "say": "Like Java, C sharp runs on a runtime with a garbage collector."
+            },
+            {
+              "id": "pk6qhju",
+              "say": "It's behind lots of Windows and business software, and above all the Unity game engine, which builds a large share of mobile and indie games."
+            },
+            {
+              "id": "p8rftmq",
+              "say": "If you've played a phone game, there's a good chance it ran C sharp."
+            }
+          ],
+          "visuals": [
+            "0.0s An amber runtime with its sweeper sits under C#",
+            "5.2s C# powers a Unity cube that spawns many mobile game scenes, beside Windows app icons"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Unity"
+          ],
+          "composition": "",
+          "purpose": "Show C#'s runtime and main uses",
+          "assumes": [
+            "C# resembles Java"
+          ],
+          "establishes": [
+            "C# runs on a garbage-collected runtime; it powers Windows software and Unity games"
+          ],
+          "link": "That puts Java and C# in the same region of the map.",
+          "keep": [
+            "C# has an amber cushion underneath, like Java"
+          ],
+          "thumb": 0.2818181818181818,
+          "beats": [
+            [
+              0,
+              "An amber runtime with its sweeper sits under C#",
+              {
+                "part": "p17f6m2",
+                "attend": "garbage-collector"
+              }
+            ],
+            [
+              5.2,
+              "C# powers a Unity cube that spawns many mobile game scenes, beside Windows app icons",
+              {
+                "part": "pk6qhju",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.2,
+              "Unity",
+              {
+                "part": "pk6qhju"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "middle-on-map",
+          "title": "Java and C# on the map",
+          "short": "Map: Java, C#",
+          "start": 698,
+          "end": 707.5,
+          "category": "map",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv74ke2",
+              "say": "On the map, Java and C sharp sit in the middle: fast enough for serious work, with a safety cushion underneath."
+            }
+          ],
+          "visuals": [
+            "0.0s Java and C# are placed near the centre, left of C and C++"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Place Java and C#",
+          "assumes": [
+            "both use a garbage-collected runtime"
+          ],
+          "establishes": [
+            "Java and C#: middle on both axes"
+          ],
+          "link": "Google hit a different wall with the same kind of code.",
+          "keep": [
+            "Java and C# sit left of the bare-metal group and higher than C"
+          ],
+          "thumb": 0.10526315789473684,
+          "beats": [
+            [
+              0,
+              "Java and C# are placed near the centre, left of C and C++",
+              {
+                "part": "pv74ke2",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "go-wall",
+          "title": "Slow builds, many dialects",
+          "short": "Go's wall",
+          "start": 707.5,
+          "end": 726.5,
+          "category": "wall",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pyk6521",
+              "say": "Around 2007 at Google, a new wall appeared."
+            },
+            {
+              "id": "ppk8kv0",
+              "say": "Builds of its huge C plus plus programs could take the better part of an hour."
+            },
+            {
+              "id": "pcsbb2p",
+              "say": "And older languages had piled up so many features that ten programmers would solve one problem ten different ways."
+            }
+          ],
+          "visuals": [
+            "3.5s A build progress bar crawls at 2%",
+            "10.6s Ten differently shaped paths do the same task"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show the wall that led to Go",
+          "assumes": [
+            "compiling takes time"
+          ],
+          "establishes": [
+            "huge builds were slow; feature-heavy languages allow many ways to write one thing"
+          ],
+          "link": "Go was designed against both problems.",
+          "keep": [
+            "All ten paths reach the same result"
+          ],
+          "thumb": 0.6105263157894737,
+          "beats": [
+            [
+              3.5,
+              "A build progress bar crawls at 2%",
+              {
+                "part": "ppk8kv0",
+                "attend": "compiler"
+              }
+            ],
+            [
+              10.6,
+              "Ten differently shaped paths do the same task",
+              {
+                "part": "pcsbb2p",
+                "attend": "layer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "go-design",
+          "title": "Go: small on purpose",
+          "short": "Go",
+          "start": 726.5,
+          "end": 745.5,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pla1pui",
+              "say": "Robert Griesemer, Rob Pike and Ken Thompson, the co-creator of Unix, designed Go, released in 2009."
+            },
+            {
+              "id": "ph9tb2e",
+              "say": "The goals were fast builds, fast programs, and code that any colleague can read."
+            },
+            {
+              "id": "pp2q37o",
+              "say": "Go keeps the language deliberately small and formats everyone's code the same way."
+            }
+          ],
+          "visuals": [
+            "0.0s A single clean turquoise pipeline labelled Go appears",
+            "7.1s The build bar fills quickly",
+            "13.3s The ten tangled paths collapse into one"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Go · 2009 · Google"
+          ],
+          "composition": "",
+          "purpose": "Introduce Go's design goals",
+          "assumes": [
+            "slow builds and many styles"
+          ],
+          "establishes": [
+            "Go (released 2009) aims at fast builds, fast programs and readable code, with a small language"
+          ],
+          "link": "Go's other big idea suits servers handling many requests.",
+          "keep": [
+            "Ten paths become one",
+            "The build finishes visibly faster than before"
+          ],
+          "thumb": 0.4263157894736842,
+          "beats": [
+            [
+              0,
+              "A single clean turquoise pipeline labelled Go appears",
+              {
+                "part": "pla1pui",
+                "attend": "layer"
+              }
+            ],
+            [
+              7.1,
+              "The build bar fills quickly",
+              {
+                "part": "ph9tb2e",
+                "attend": "compiler"
+              }
+            ],
+            [
+              13.3,
+              "The ten tangled paths collapse into one",
+              {
+                "part": "pp2q37o",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Go · 2009 · Google",
+              {
+                "part": "pla1pui"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "goroutines",
+          "title": "Goroutines",
+          "short": "Goroutines",
+          "start": 745.5,
+          "end": 759.5,
+          "category": "mechanism",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pidyguy",
+              "say": "Its standout idea suits servers, which handle many requests at the same moment."
+            },
+            {
+              "id": "ptk6vxo",
+              "say": "Go lets a program split into thousands of lightweight tasks, called goroutines, that run side by side cheaply."
+            }
+          ],
+          "visuals": [
+            "0.0s Requests arrive at a server together",
+            "5.9s Inside the Go pipe, one thread splits into thousands of fine threads that run without jamming"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Goroutines"
+          ],
+          "composition": "",
+          "purpose": "Introduce lightweight concurrency",
+          "assumes": [
+            "servers handle many requests"
+          ],
+          "establishes": [
+            "goroutines let a Go program run thousands of light tasks side by side"
+          ],
+          "link": "That is why so much cloud infrastructure is written in Go.",
+          "keep": [
+            "Many tasks run at the same time",
+            "The pipe does not jam"
+          ],
+          "thumb": 0.4928571428571429,
+          "beats": [
+            [
+              0,
+              "Requests arrive at a server together",
+              {
+                "part": "pidyguy",
+                "attend": "server"
+              }
+            ],
+            [
+              5.9,
+              "Inside the Go pipe, one thread splits into thousands of fine threads that run without jamming",
+              {
+                "part": "ptk6vxo",
+                "attend": "goroutine"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.9,
+              "Goroutines",
+              {
+                "part": "ptk6vxo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "go-world",
+          "title": "Go runs the cloud plumbing",
+          "short": "Go today",
+          "start": 759.5,
+          "end": 776.5,
+          "category": "world",
+          "chapter": "middle",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pv0k2ev",
+              "say": "That's why the cloud's plumbing is full of Go."
+            },
+            {
+              "id": "pplxdju",
+              "say": "Docker and Kubernetes, the tools that package and run many modern web apps on servers, are both written in Go."
+            },
+            {
+              "id": "pvcm39m",
+              "say": "On the map, Go sits near Java, nudged toward simplicity."
+            }
+          ],
+          "visuals": [
+            "3.9s Go pipelines form container cranes labelled Docker and Kubernetes",
+            "12.6s Go is placed near Java, slightly higher"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Docker · Kubernetes"
+          ],
+          "composition": "",
+          "purpose": "Show Go's uses and place it on the map",
+          "assumes": [
+            "Go's design and goroutines"
+          ],
+          "establishes": [
+            "Docker and Kubernetes are written in Go; Go sits near Java, toward simplicity"
+          ],
+          "link": "From the servers, we move to the screen in front of you.",
+          "keep": [
+            "Go is placed close to Java, slightly higher",
+            "Earlier placements stay"
+          ],
+          "thumb": 0.7999999999999999,
+          "beats": [
+            [
+              3.9,
+              "Go pipelines form container cranes labelled Docker and Kubernetes",
+              {
+                "part": "pplxdju",
+                "attend": "layer"
+              }
+            ],
+            [
+              12.6,
+              "Go is placed near Java, slightly higher",
+              {
+                "part": "pvcm39m",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.9,
+              "Docker · Kubernetes",
+              {
+                "part": "pplxdju"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "web-turn",
+          "title": "Up to the screen",
+          "short": "Web",
+          "start": 776.5,
+          "end": 790.5,
+          "category": "myth",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pdpqzc2",
+              "say": "Now step out of the server room to the screen in front of you."
+            },
+            {
+              "id": "p1b3rzw",
+              "say": "The first two tools here, HTML and CSS, aren't really programming languages, and the reason is worth seeing."
+            }
+          ],
+          "visuals": [
+            "0.0s A browser window rises above the server floor",
+            "6.1s The labels HTML and CSS appear on the empty window"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Move to the web and flag that HTML and CSS are not programming languages",
+          "assumes": [
+            "websites load from servers into a browser"
+          ],
+          "establishes": [
+            "HTML and CSS are web tools, but not programming languages"
+          ],
+          "link": "Building a page with them shows why.",
+          "keep": [
+            "The browser sits above the servers in the tower"
+          ],
+          "thumb": 0.5071428571428571,
+          "beats": [
+            [
+              0,
+              "A browser window rises above the server floor",
+              {
+                "part": "pdpqzc2",
+                "attend": "web-page"
+              }
+            ],
+            [
+              6.1,
+              "The labels HTML and CSS appear on the empty window",
+              {
+                "part": "p1b3rzw",
+                "attend": "web-page"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "html",
+          "title": "HTML: the skeleton",
+          "short": "HTML",
+          "start": 790.5,
+          "end": 807,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pti1gyj",
+              "say": "HTML, created by Tim Berners-Lee as part of the World Wide Web in 1991, labels what each part of a page is."
+            },
+            {
+              "id": "pvf2pbw",
+              "say": "This is a heading, this is a paragraph, this is an image, this is a button."
+            }
+          ],
+          "visuals": [
+            "0.0s Bare wireframe boxes snap into the window",
+            "9.6s Header, paragraph, image and button boxes each gain a tag"
+          ],
+          "motion": [],
+          "onScreen": [
+            "HTML · 1991",
+            "<h1> <p> <img> <button>"
+          ],
+          "composition": "",
+          "purpose": "Show HTML as structure",
+          "assumes": [
+            "what a web page looks like"
+          ],
+          "establishes": [
+            "HTML labels what each part of a page is"
+          ],
+          "link": "Structure alone looks bare, which is CSS's job.",
+          "keep": [
+            "Four parts: heading, paragraph, image, button",
+            "No colour or styling yet"
+          ],
+          "thumb": 0.6424242424242425,
+          "beats": [
+            [
+              0,
+              "Bare wireframe boxes snap into the window",
+              {
+                "part": "pti1gyj",
+                "attend": "web-page"
+              }
+            ],
+            [
+              9.6,
+              "Header, paragraph, image and button boxes each gain a tag",
+              {
+                "part": "pvf2pbw",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "HTML · 1991",
+              {
+                "part": "pti1gyj"
+              }
+            ],
+            [
+              9.6,
+              "<h1> <p> <img> <button>",
+              {
+                "part": "pvf2pbw"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "css",
+          "title": "CSS: the paint",
+          "short": "CSS",
+          "start": 807,
+          "end": 818.5,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pl6bn10",
+              "say": "On its own, that looks like plain text stacked on a white page."
+            },
+            {
+              "id": "pqqqm21",
+              "say": "CSS is the paint and the layout: colours, fonts, spacing, dark mode."
+            }
+          ],
+          "visuals": [
+            "0.0s The page renders as plain black text on white",
+            "6.0s Styling sweeps across: colours, fonts, rounded corners"
+          ],
+          "motion": [],
+          "onScreen": [
+            "CSS"
+          ],
+          "composition": "",
+          "purpose": "Show CSS as appearance",
+          "assumes": [
+            "HTML structure"
+          ],
+          "establishes": [
+            "CSS sets colours, fonts and layout"
+          ],
+          "link": "The page now looks finished, so test whether it does anything.",
+          "keep": [
+            "Same four parts before and after styling"
+          ],
+          "thumb": 0.6086956521739131,
+          "beats": [
+            [
+              0,
+              "The page renders as plain black text on white",
+              {
+                "part": "pl6bn10",
+                "attend": "web-page"
+              }
+            ],
+            [
+              6,
+              "Styling sweeps across: colours, fonts, rounded corners",
+              {
+                "part": "pqqqm21",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "type": [
+            [
+              6,
+              "CSS",
+              {
+                "part": "pqqqm21"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "no-logic",
+          "title": "The button that does nothing",
+          "short": "No logic",
+          "start": 818.5,
+          "end": 830.5,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p7am339",
+              "say": "Now click the button."
+            },
+            {
+              "id": "pmpcrzh",
+              "pause": "the click lands; nothing happens",
+              "reason": "observe",
+              "seconds": 2
+            },
+            {
+              "id": "p43gugx",
+              "say": "Nothing happens."
+            },
+            {
+              "id": "pwjnfwn",
+              "say": "HTML and CSS describe the page, but they can't calculate, make decisions or respond to you."
+            }
+          ],
+          "visuals": [
+            "0.0s A cursor moves to the button",
+            "1.8s The click lands; nothing changes on the page",
+            "4.8s Behind the button, there is no wiring at all"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show why HTML and CSS are not programming languages",
+          "assumes": [
+            "a styled page"
+          ],
+          "establishes": [
+            "HTML and CSS cannot calculate, decide or respond"
+          ],
+          "link": "Making a page act needs code, and that code lives in two places.",
+          "keep": [
+            "The page stays exactly the same after the click",
+            "Behind the button there is visibly nothing"
+          ],
+          "thumb": 0.2333333333333333,
+          "beats": [
+            [
+              0,
+              "A cursor moves to the button",
+              {
+                "part": "p7am339",
+                "attend": "web-page"
+              }
+            ],
+            [
+              1.8,
+              "The click lands; nothing changes on the page",
+              {
+                "part": "pmpcrzh",
+                "attend": "web-page"
+              }
+            ],
+            [
+              4.8,
+              "Behind the button, there is no wiring at all",
+              {
+                "part": "pwjnfwn",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "sfx": [
+            [
+              1.8,
+              "a click",
+              {
+                "part": "pmpcrzh"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "front-back",
+          "title": "Front end and back end",
+          "short": "Two halves",
+          "start": 830.5,
+          "end": 844,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pqwdr5y",
+              "say": "Making a site act takes code in two places."
+            },
+            {
+              "id": "pgzww9z",
+              "say": "The front end runs inside your browser, on your device."
+            },
+            {
+              "id": "pjzqzja",
+              "say": "The back end runs on the company's server, out of sight."
+            }
+          ],
+          "visuals": [
+            "4.1s The browser side is labelled front end",
+            "8.5s A dashed line runs back to a server labelled back end"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Front end",
+            "Back end"
+          ],
+          "composition": "",
+          "purpose": "Introduce front end and back end",
+          "assumes": [
+            "pages load from servers"
+          ],
+          "establishes": [
+            "front-end code runs in the browser; back-end code runs on the server"
+          ],
+          "link": "The back end comes first, where PHP sits.",
+          "keep": [
+            "Browser and server both in view, joined by the line",
+            "Each side is labelled"
+          ],
+          "thumb": 0.7037037037037037,
+          "beats": [
+            [
+              4.1,
+              "The browser side is labelled front end",
+              {
+                "part": "pgzww9z",
+                "attend": "web-page"
+              }
+            ],
+            [
+              8.5,
+              "A dashed line runs back to a server labelled back end",
+              {
+                "part": "pjzqzja",
+                "attend": "server"
+              }
+            ]
+          ],
+          "type": [
+            [
+              4.1,
+              "Front end",
+              {
+                "part": "pgzww9z"
+              }
+            ],
+            [
+              8.5,
+              "Back end",
+              {
+                "part": "pjzqzja"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "php",
+          "title": "PHP builds the page",
+          "short": "PHP",
+          "start": 844,
+          "end": 860,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pf3wprp",
+              "say": "On the back end of a huge number of sites sits PHP."
+            },
+            {
+              "id": "pbs9gar",
+              "say": "When you log in, PHP checks your password against the database, pulls your posts, and assembles a page just for you before sending it."
+            }
+          ],
+          "visuals": [
+            "0.0s The server is labelled PHP",
+            "5.3s Password check, then posts fetched, then a page assembled on a belt and sent to the browser"
+          ],
+          "motion": [],
+          "onScreen": [
+            "PHP · 1994"
+          ],
+          "composition": "",
+          "purpose": "Show what PHP does on the back end",
+          "assumes": [
+            "front end and back end"
+          ],
+          "establishes": [
+            "PHP checks logins, fetches data and assembles a page before sending it"
+          ],
+          "link": "PHP's beginnings were far more modest than that job.",
+          "keep": [
+            "The order is check, fetch, assemble, send",
+            "The finished page travels to the browser"
+          ],
+          "thumb": 0.39375,
+          "beats": [
+            [
+              0,
+              "The server is labelled PHP",
+              {
+                "part": "pf3wprp",
+                "attend": "server"
+              }
+            ],
+            [
+              5.3,
+              "Password check, then posts fetched, then a page assembled on a belt and sent to the browser",
+              {
+                "part": "pbs9gar",
+                "attend": "server"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "PHP · 1994",
+              {
+                "part": "pf3wprp"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "php-origin",
+          "title": "Tools that snowballed",
+          "short": "PHP story",
+          "start": 860,
+          "end": 888,
+          "category": "world",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pzrijr3",
+              "say": "It started in 1994 as a few small tools Rasmus Lerdorf wrote for his personal home page, including one to track visitors."
+            },
+            {
+              "id": "pf3f8w5",
+              "say": "Other people picked them up, and the tools snowballed into a language."
+            },
+            {
+              "id": "p9jxfaq",
+              "say": "Today WordPress runs on it, which helps make PHP the server language of most websites where that language is known."
+            },
+            {
+              "id": "p087m19",
+              "say": "Its nineties quirks get roasted constantly, and it keeps working anyway."
+            }
+          ],
+          "visuals": [
+            "0.0s A small home page with a visitor counter",
+            "9.5s The tool spreads to more and more servers",
+            "14.6s A ring chart of sites with a known server language, the PHP share the largest, with WordPress marked"
+          ],
+          "motion": [],
+          "onScreen": [
+            "WordPress"
+          ],
+          "composition": "",
+          "purpose": "Give PHP's origin and reach",
+          "assumes": [
+            "what PHP does"
+          ],
+          "establishes": [
+            "PHP began in 1994 as Rasmus Lerdorf's home-page tools; WordPress makes it the most common known server language"
+          ],
+          "link": "Back in the browser, the front end needs its own language.",
+          "keep": [
+            "The ring chart counts only sites whose server language is known",
+            "The PHP share is visibly the largest"
+          ],
+          "thumb": 0.375,
+          "beats": [
+            [
+              0,
+              "A small home page with a visitor counter",
+              {
+                "part": "pzrijr3",
+                "attend": "server"
+              }
+            ],
+            [
+              9.5,
+              "The tool spreads to more and more servers",
+              {
+                "part": "pf3f8w5",
+                "attend": "server"
+              }
+            ],
+            [
+              14.6,
+              "A ring chart of sites with a known server language, the PHP share the largest, with WordPress marked",
+              {
+                "part": "p9jxfaq",
+                "attend": "server"
+              }
+            ]
+          ],
+          "type": [
+            [
+              14.6,
+              "WordPress",
+              {
+                "part": "p9jxfaq"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "js-life",
+          "title": "JavaScript wakes the page",
+          "short": "JavaScript",
+          "start": 888,
+          "end": 903.5,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pkw026u",
+              "say": "Back in the browser, JavaScript is what makes the page respond."
+            },
+            {
+              "id": "puvcud2",
+              "say": "Pop-up windows, dropdown menus, feeds that load more as you scroll, a form that flags a mistyped email: that's JavaScript running on your device."
+            }
+          ],
+          "visuals": [
+            "0.0s A yellow JavaScript chip snaps into the browser and wires the button",
+            "4.9s A pop-up, a dropdown, a scrolling feed and an email warning each light up in turn"
+          ],
+          "motion": [],
+          "onScreen": [
+            "JavaScript"
+          ],
+          "composition": "",
+          "purpose": "Show JavaScript as front-end behaviour",
+          "assumes": [
+            "HTML and CSS can't respond"
+          ],
+          "establishes": [
+            "JavaScript runs in the browser and makes pages respond"
+          ],
+          "link": "To see how much depends on it, switch it off.",
+          "keep": [
+            "JavaScript is in the browser, on the front-end side",
+            "The same button from before now responds"
+          ],
+          "thumb": 0.3806451612903226,
+          "beats": [
+            [
+              0,
+              "A yellow JavaScript chip snaps into the browser and wires the button",
+              {
+                "part": "pkw026u",
+                "attend": "web-page"
+              }
+            ],
+            [
+              4.9,
+              "A pop-up, a dropdown, a scrolling feed and an email warning each light up in turn",
+              {
+                "part": "puvcud2",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "JavaScript",
+              {
+                "part": "pkw026u"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "js-off",
+          "title": "Switch it off",
+          "short": "JS off",
+          "start": 903.5,
+          "end": 919.5,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pxa4i27",
+              "say": "So what happens if you switch it off in your browser settings?"
+            },
+            {
+              "id": "pbg86n7",
+              "pause": "the toggle is about to flip; the page is still live",
+              "reason": "predict",
+              "seconds": 2
+            },
+            {
+              "id": "pqbnj7u",
+              "say": "Much of the modern web stops responding."
+            },
+            {
+              "id": "p0ukigw",
+              "say": "Menus jam, feeds freeze, and many pages just sit there like screenshots."
+            }
+          ],
+          "visuals": [
+            "0.0s A toggle reads JavaScript: on",
+            "7.5s The toggle flips off and the wiring goes dark",
+            "10.6s Menu, feed and button stop; flip it on and they return"
+          ],
+          "motion": [],
+          "onScreen": [
+            "JavaScript: OFF"
+          ],
+          "composition": "",
+          "purpose": "Have the viewer predict the effect of disabling JavaScript",
+          "assumes": [
+            "JavaScript drives page behaviour"
+          ],
+          "establishes": [
+            "without JavaScript, much of the web stops responding"
+          ],
+          "link": "A language this central was built in a remarkable hurry.",
+          "keep": [
+            "The page stays live through the pause",
+            "Afterwards the same page is shown off and then on"
+          ],
+          "thumb": 0.53125,
+          "beats": [
+            [
+              0,
+              "A toggle reads JavaScript: on",
+              {
+                "part": "pxa4i27",
+                "attend": "web-page"
+              }
+            ],
+            [
+              7.5,
+              "The toggle flips off and the wiring goes dark",
+              {
+                "part": "pqbnj7u",
+                "attend": "web-page"
+              }
+            ],
+            [
+              10.6,
+              "Menu, feed and button stop; flip it on and they return",
+              {
+                "part": "p0ukigw",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.5,
+              "JavaScript: OFF",
+              {
+                "part": "pqbnj7u"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "js-ten-days",
+          "title": "Built in ten days",
+          "short": "Ten days",
+          "start": 919.5,
+          "end": 933.5,
+          "category": "world",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p8nfp4v",
+              "say": "Netscape, the leading browser company in 1995, wanted that kind of language fast."
+            },
+            {
+              "id": "p636c6s",
+              "say": "In May 1995, it gave Brendan Eich the job, and he built the first version in about ten days."
+            }
+          ],
+          "visuals": [
+            "5.7s A ten-day calendar fills, day by day"
+          ],
+          "motion": [],
+          "onScreen": [
+            "May 1995 · ~10 days"
+          ],
+          "composition": "",
+          "purpose": "Give JavaScript's origin",
+          "assumes": [
+            "JavaScript's role"
+          ],
+          "establishes": [
+            "Brendan Eich built JavaScript's first version in about ten days in May 1995 at Netscape"
+          ],
+          "link": "Its name causes the most common mix-up, cleared up next.",
+          "keep": [
+            "Ten days, counted out"
+          ],
+          "thumb": 0.4785714285714286,
+          "beats": [
+            [
+              5.7,
+              "A ten-day calendar fills, day by day",
+              {
+                "part": "p636c6s",
+                "attend": "web-page"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.7,
+              "May 1995 · ~10 days",
+              {
+                "part": "p636c6s"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "java-js-myth",
+          "title": "JavaScript is not Java",
+          "short": "Not Java",
+          "start": 933.5,
+          "end": 956,
+          "category": "myth",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pbwww7g",
+              "say": "Its name makes most newcomers assume JavaScript is a small version of Java."
+            },
+            {
+              "id": "p9rjwpy",
+              "say": "It isn't."
+            },
+            {
+              "id": "ppy9ari",
+              "say": "They're unrelated languages."
+            },
+            {
+              "id": "p3aezoc",
+              "say": "Java compiles to bytecode for the JVM, while JavaScript runs inside the browser, and its official standard is called ECMAScript."
+            },
+            {
+              "id": "p1pvekg",
+              "say": "The name was chosen in 1995, while Java was the hottest word in tech."
+            }
+          ],
+          "visuals": [
+            "0.0s JavaScript appears as a small branch of Java",
+            "5.6s The branch snaps; the two stand apart",
+            "7.8s Java sits on the JVM on the middle floor; JavaScript sits in the browser, labelled ECMAScript"
+          ],
+          "motion": [],
+          "onScreen": [
+            "ECMAScript"
+          ],
+          "composition": "",
+          "purpose": "Correct the Java and JavaScript confusion",
+          "assumes": [
+            "Java and the JVM",
+            "JavaScript runs in the browser"
+          ],
+          "establishes": [
+            "Java and JavaScript are unrelated; JavaScript's standard is ECMAScript"
+          ],
+          "link": "Its rushed birth left one catch that matters for big apps.",
+          "keep": [
+            "The mistaken family link is shown first, then broken",
+            "Java on the JVM and JavaScript in the browser are seen at the same time"
+          ],
+          "thumb": 0.29333333333333333,
+          "beats": [
+            [
+              0,
+              "JavaScript appears as a small branch of Java",
+              {
+                "part": "pbwww7g",
+                "attend": "layer"
+              }
+            ],
+            [
+              5.6,
+              "The branch snaps; the two stand apart",
+              {
+                "part": "p9rjwpy",
+                "attend": "layer"
+              }
+            ],
+            [
+              7.8,
+              "Java sits on the JVM on the middle floor; JavaScript sits in the browser, labelled ECMAScript",
+              {
+                "part": "p3aezoc",
+                "attend": "jvm"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.8,
+              "ECMAScript",
+              {
+                "part": "p3aezoc"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "js-forgiving",
+          "title": "Too forgiving",
+          "short": "The catch",
+          "start": 956,
+          "end": 982.5,
+          "category": "wall",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pej5zto",
+              "say": "Because it was made fast for small scripts, JavaScript is very forgiving."
+            },
+            {
+              "id": "p9esogl",
+              "say": "Say a checkout adds price plus tax, and by mistake the tax arrives as the word twenty."
+            },
+            {
+              "id": "ptaj7fm",
+              "say": "JavaScript doesn't complain."
+            },
+            {
+              "id": "p59c3p9",
+              "say": "It glues the word onto the price, and the total becomes a piece of text instead of a number."
+            },
+            {
+              "id": "p6va6pd",
+              "say": "Somewhere downstream, the checkout breaks, far from the real cause."
+            }
+          ],
+          "visuals": [
+            "5.2s Total = Price + Tax, with Price 100 and Tax holding the text \"twenty\"",
+            "13.9s The total reads \"100twenty\" and travels on",
+            "22.2s Three steps later the checkout sparks red"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Total = Price + Tax",
+            "\"100twenty\""
+          ],
+          "composition": "",
+          "purpose": "Show JavaScript's silent type mistake with the checkout example",
+          "assumes": [
+            "JavaScript runs in the browser"
+          ],
+          "establishes": [
+            "JavaScript silently joins text to a number, and the error surfaces later"
+          ],
+          "link": "TypeScript was built to catch exactly this.",
+          "keep": [
+            "Price is 100; tax is the word twenty",
+            "The failure happens visibly later than the mistake"
+          ],
+          "thumb": 0.5622641509433962,
+          "beats": [
+            [
+              5.2,
+              "Total = Price + Tax, with Price 100 and Tax holding the text \"twenty\"",
+              {
+                "part": "p9esogl",
+                "attend": "checkout"
+              }
+            ],
+            [
+              13.9,
+              "The total reads \"100twenty\" and travels on",
+              {
+                "part": "p59c3p9",
+                "attend": "checkout"
+              }
+            ],
+            [
+              22.2,
+              "Three steps later the checkout sparks red",
+              {
+                "part": "p6va6pd",
+                "attend": "checkout"
+              }
+            ]
+          ],
+          "type": [
+            [
+              5.2,
+              "Total = Price + Tax",
+              {
+                "part": "p9esogl"
+              }
+            ],
+            [
+              13.9,
+              "\"100twenty\"",
+              {
+                "part": "p59c3p9"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript adds labels",
+          "short": "TypeScript",
+          "start": 982.5,
+          "end": 1004,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgnlclu",
+              "say": "In 2012 Microsoft released TypeScript to catch exactly this."
+            },
+            {
+              "id": "paunmuc",
+              "say": "It adds static types: labels saying what kind of data each value must be, a number, a piece of text, and so on."
+            },
+            {
+              "id": "pqo10lt",
+              "say": "Plug text into a slot labelled number, and your editor flags it while you type, before anything runs."
+            }
+          ],
+          "visuals": [
+            "0.0s A TypeScript layer snaps over the JavaScript wiring",
+            "3.9s Each pipe gains a collar: number only, or text only",
+            "13.8s \"twenty\" turns red at the number-only collar in the editor; changed to 20, it turns green"
+          ],
+          "motion": [],
+          "onScreen": [
+            "TypeScript · 2012",
+            "tax: number"
+          ],
+          "composition": "",
+          "purpose": "Introduce static types via TypeScript",
+          "assumes": [
+            "the checkout mistake"
+          ],
+          "establishes": [
+            "TypeScript (2012, Microsoft) adds static types and flags mismatches while you type"
+          ],
+          "link": "What happens to those labels when the code ships is the clever part.",
+          "keep": [
+            "The flag appears in the editor, before the run switch",
+            "Same checkout values as before: price 100, tax twenty, then 20"
+          ],
+          "thumb": 0.22790697674418606,
+          "beats": [
+            [
+              0,
+              "A TypeScript layer snaps over the JavaScript wiring",
+              {
+                "part": "pgnlclu",
+                "attend": "type-label"
+              }
+            ],
+            [
+              3.9,
+              "Each pipe gains a collar: number only, or text only",
+              {
+                "part": "paunmuc",
+                "attend": "type-label"
+              }
+            ],
+            [
+              13.8,
+              "\"twenty\" turns red at the number-only collar in the editor; changed to 20, it turns green",
+              {
+                "part": "pqo10lt",
+                "attend": "type-label"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "TypeScript · 2012",
+              {
+                "part": "pgnlclu"
+              }
+            ],
+            [
+              3.9,
+              "tax: number",
+              {
+                "part": "paunmuc"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ts-erased",
+          "title": "Labels stripped at build",
+          "short": "Erased",
+          "start": 1004,
+          "end": 1023,
+          "category": "mechanism",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pf18c95",
+              "say": "TypeScript doesn't replace JavaScript."
+            },
+            {
+              "id": "pbx6bua",
+              "say": "It sits on top of it."
+            },
+            {
+              "id": "poo2o8i",
+              "say": "When you build the project, TypeScript checks the labels, then strips them off and outputs plain JavaScript that every browser can run."
+            },
+            {
+              "id": "px1mjiu",
+              "say": "So the checking happens while you write, not while the page runs."
+            }
+          ],
+          "visuals": [
+            "4.3s The labels are checked, then peel away, leaving plain yellow JavaScript",
+            "13.8s A timeline marks the check while writing; the running page has no collars"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show that TypeScript compiles to plain JavaScript with types removed",
+          "assumes": [
+            "TypeScript type labels"
+          ],
+          "establishes": [
+            "TypeScript checks at build, then outputs plain JavaScript with no type checks"
+          ],
+          "link": "With the web floor built, the web languages go on the map.",
+          "keep": [
+            "After the build, no type label remains on the running code",
+            "Writing time and run time are told apart"
+          ],
+          "thumb": 0.7789473684210527,
+          "beats": [
+            [
+              4.3,
+              "The labels are checked, then peel away, leaving plain yellow JavaScript",
+              {
+                "part": "poo2o8i",
+                "attend": "type-label"
+              }
+            ],
+            [
+              13.8,
+              "A timeline marks the check while writing; the running page has no collars",
+              {
+                "part": "px1mjiu",
+                "attend": "type-label"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "web-on-map",
+          "title": "The web on the map",
+          "short": "Map: web",
+          "start": 1023,
+          "end": 1032.5,
+          "category": "map",
+          "chapter": "web",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pgk5sv3",
+              "say": "On the map, JavaScript and PHP sit high on human speed, and TypeScript climbs higher on safety without leaving the browser."
+            }
+          ],
+          "visuals": [
+            "0.0s JS and PHP are placed left and high; TypeScript is placed just above JS"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Place JavaScript, PHP and TypeScript",
+          "assumes": [
+            "the web languages"
+          ],
+          "establishes": [
+            "JS and PHP: high human speed; TypeScript higher on safety"
+          ],
+          "link": "One floor remains, at the very top of the stack.",
+          "keep": [
+            "TypeScript sits directly above JavaScript",
+            "All earlier placements stay"
+          ],
+          "thumb": 0.10526315789473684,
+          "beats": [
+            [
+              0,
+              "JS and PHP are placed left and high; TypeScript is placed just above JS",
+              {
+                "part": "pgk5sv3",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "python-intro",
+          "title": "Python at the top",
+          "short": "Python",
+          "start": 1032.5,
+          "end": 1052,
+          "category": "mechanism",
+          "chapter": "top",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pml5lgm",
+              "say": "At the top of the stack sits Python, released by Guido van Rossum in 1991 and named after Monty Python, not the snake."
+            },
+            {
+              "id": "pnguxg0",
+              "say": "It drops most of the braces and semicolons, so a line that renames every file in a folder reads almost like English."
+            }
+          ],
+          "visuals": [
+            "0.0s A bright top floor labelled Python",
+            "10.0s A cluttered C++ loop beside one line of Python doing the same job"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Python · 1991",
+            "for file in folder: rename(file)"
+          ],
+          "composition": "",
+          "purpose": "Introduce Python and its readability",
+          "assumes": [
+            "high-level cushion languages"
+          ],
+          "establishes": [
+            "Python (1991, Guido van Rossum) reads close to English"
+          ],
+          "link": "Readability alone doesn't explain its reach; libraries do.",
+          "keep": [
+            "Both code blocks do the same job",
+            "Python's line is readable"
+          ],
+          "thumb": 0.5641025641025641,
+          "beats": [
+            [
+              0,
+              "A bright top floor labelled Python",
+              {
+                "part": "pml5lgm",
+                "attend": "layer"
+              }
+            ],
+            [
+              10,
+              "A cluttered C++ loop beside one line of Python doing the same job",
+              {
+                "part": "pnguxg0",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              0,
+              "Python · 1991",
+              {
+                "part": "pml5lgm"
+              }
+            ],
+            [
+              10,
+              "for file in folder: rename(file)",
+              {
+                "part": "pnguxg0"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "libraries",
+          "title": "Libraries",
+          "short": "Libraries",
+          "start": 1052,
+          "end": 1065.5,
+          "category": "mechanism",
+          "chapter": "top",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pshvwq6",
+              "say": "Its power comes from libraries: big toolkits that experts already built and anyone can plug in."
+            },
+            {
+              "id": "pqcf8pe",
+              "say": "Pandas and NumPy for crunching data, Django for websites, PyTorch for training AI models."
+            }
+          ],
+          "visuals": [
+            "0.0s Three closed modules lower toward the Python floor",
+            "7.2s Each module plugs in with its label"
+          ],
+          "motion": [],
+          "onScreen": [
+            "NumPy · Pandas · Django · PyTorch"
+          ],
+          "composition": "",
+          "purpose": "Introduce libraries",
+          "assumes": [
+            "Python's simplicity"
+          ],
+          "establishes": [
+            "libraries are pre-built toolkits for data, web and AI"
+          ],
+          "link": "Libraries matter even more because Python has a famous weakness.",
+          "keep": [
+            "The modules stay closed; their insides are not shown yet"
+          ],
+          "thumb": 0.6074074074074074,
+          "beats": [
+            [
+              0,
+              "Three closed modules lower toward the Python floor",
+              {
+                "part": "pshvwq6",
+                "attend": "library"
+              }
+            ],
+            [
+              7.2,
+              "Each module plugs in with its label",
+              {
+                "part": "pqcf8pe",
+                "attend": "library"
+              }
+            ]
+          ],
+          "type": [
+            [
+              7.2,
+              "NumPy · Pandas · Django · PyTorch",
+              {
+                "part": "pqcf8pe"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "python-slow",
+          "title": "Slow, yet everywhere",
+          "short": "Predict",
+          "start": 1065.5,
+          "end": 1092.5,
+          "category": "myth",
+          "chapter": "top",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p1bvp2y",
+              "say": "The famous catch is that plain Python is slow."
+            },
+            {
+              "id": "p3c2o1m",
+              "say": "The cushion that makes it easy means each step of a loop goes through the translator, one item at a time."
+            },
+            {
+              "id": "phaauih",
+              "say": "Many newcomers conclude that a slow language must be useless for serious work."
+            },
+            {
+              "id": "py163sf",
+              "say": "Yet Python runs much of the AI boom."
+            },
+            {
+              "id": "pw0bagb",
+              "say": "How can both be true?"
+            },
+            {
+              "id": "pp3esvb",
+              "pause": "a slow Python loop sits beside a single NumPy call on a million numbers; the module stays closed",
+              "reason": "predict",
+              "seconds": 3
+            }
+          ],
+          "visuals": [
+            "3.8s A Python loop carries numbers one at a time through the amber translator",
+            "12.8s A useless stamp hovers over Python",
+            "18.4s AI systems light up above the Python floor",
+            "23.9s Hold: slow loop beside the closed NumPy module"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Set up the slow-language misconception and ask the viewer to predict",
+          "assumes": [
+            "the cushion costs speed",
+            "libraries"
+          ],
+          "establishes": [
+            "plain Python loops are slow, step by step"
+          ],
+          "link": "The answer is inside the library.",
+          "keep": [
+            "NumPy stays closed until the pause ends",
+            "The loop visibly handles one item at a time"
+          ],
+          "thumb": 0.7185185185185184,
+          "beats": [
+            [
+              3.8,
+              "A Python loop carries numbers one at a time through the amber translator",
+              {
+                "part": "p3c2o1m",
+                "attend": "layer"
+              }
+            ],
+            [
+              12.8,
+              "A useless stamp hovers over Python",
+              {
+                "part": "phaauih",
+                "attend": "layer"
+              }
+            ],
+            [
+              18.4,
+              "AI systems light up above the Python floor",
+              {
+                "part": "py163sf",
+                "attend": "library"
+              }
+            ],
+            [
+              23.9,
+              "Hold: slow loop beside the closed NumPy module",
+              {
+                "part": "pp3esvb",
+                "attend": "library"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "python-reveal",
+          "title": "The C inside",
+          "short": "C inside",
+          "start": 1092.5,
+          "end": 1116.5,
+          "category": "myth",
+          "chapter": "top",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pps1j4j",
+              "say": "Look inside NumPy."
+            },
+            {
+              "id": "p5n3ei5",
+              "say": "Its core is written in C."
+            },
+            {
+              "id": "pn7dmca",
+              "say": "One line of Python hands a million numbers to that C code, which loops over all of them itself, with no Python step per number."
+            },
+            {
+              "id": "pqfe146",
+              "say": "PyTorch does the same with C plus plus, often on graphics chips."
+            },
+            {
+              "id": "pgcnyco",
+              "say": "Python steers, and the basement does the heavy lifting."
+            }
+          ],
+          "visuals": [
+            "0.0s The NumPy module opens",
+            "1.3s Its insides are cyan C, wired to the bare-metal floor",
+            "3.9s One Python call sends a million numbers through the C loop at once; the translator is bypassed",
+            "20.1s The useless stamp falls away"
+          ],
+          "motion": [],
+          "onScreen": [
+            "1,000,000 numbers · one call"
+          ],
+          "composition": "",
+          "purpose": "Correct the misconception: libraries hand the heavy work to C and C++",
+          "assumes": [
+            "the slow loop"
+          ],
+          "establishes": [
+            "NumPy's core is C; one Python call runs a C loop over all elements"
+          ],
+          "link": "That puts Python on the map with borrowed speed.",
+          "keep": [
+            "The inside of NumPy is cyan, joined to the bottom floor",
+            "No Python step appears per number in the library path",
+            "The slow loop stays in view for comparison"
+          ],
+          "thumb": 0.2041666666666667,
+          "beats": [
+            [
+              0,
+              "The NumPy module opens",
+              {
+                "part": "pps1j4j",
+                "attend": "library"
+              }
+            ],
+            [
+              1.3,
+              "Its insides are cyan C, wired to the bare-metal floor",
+              {
+                "part": "p5n3ei5",
+                "attend": "library"
+              }
+            ],
+            [
+              3.9,
+              "One Python call sends a million numbers through the C loop at once; the translator is bypassed",
+              {
+                "part": "pn7dmca",
+                "attend": "library"
+              }
+            ],
+            [
+              20.1,
+              "The useless stamp falls away",
+              {
+                "part": "pgcnyco",
+                "attend": "layer"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.9,
+              "1,000,000 numbers · one call",
+              {
+                "part": "pn7dmca"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "python-on-map",
+          "title": "Python on the map",
+          "short": "Map: Python",
+          "start": 1116.5,
+          "end": 1127.5,
+          "category": "map",
+          "chapter": "top",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pyj8oiy",
+              "say": "On the map, Python sits highest on human speed and lowest on raw machine speed, and its libraries borrow speed from the bottom floor."
+            }
+          ],
+          "visuals": [
+            "0.0s Python is placed top left; a line runs from it to C and C++"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Place Python and complete the map",
+          "assumes": [
+            "Python's speed and libraries"
+          ],
+          "establishes": [
+            "Python: highest human speed, lowest raw speed, with borrowed speed from libraries"
+          ],
+          "link": "With every language placed, the whole map answers the opening question.",
+          "keep": [
+            "All ten languages are now placed",
+            "The link from Python to C and C++ is visible"
+          ],
+          "thumb": 0.09090909090909091,
+          "beats": [
+            [
+              0,
+              "Python is placed top left; a line runs from it to C and C++",
+              {
+                "part": "pyj8oiy",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "whole-map",
+          "title": "No one wins the corner",
+          "short": "Whole map",
+          "start": 1127.5,
+          "end": 1148,
+          "category": "close",
+          "chapter": "close",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pr5q20m",
+              "say": "Now look at the whole map."
+            },
+            {
+              "id": "pee9etl",
+              "say": "No language sits alone in the top right corner, because each step toward the machine costs human effort, and each cushion costs speed."
+            },
+            {
+              "id": "p3w7kwa",
+              "say": "Phone apps, databases and old bank mainframes have their own specialists too, like Swift, Kotlin, SQL and COBOL."
+            }
+          ],
+          "visuals": [
+            "0.0s The full tower beside the complete map",
+            "2.6s The top right corner stays empty; Rust's learning cost is noted",
+            "12.6s Side wings light up with those four names"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Reassemble the whole and state the trade-off",
+          "assumes": [
+            "all ten placements"
+          ],
+          "establishes": [
+            "each step toward the machine costs human effort; each cushion costs speed"
+          ],
+          "link": "The viewer can now use the map to choose.",
+          "keep": [
+            "All ten placements held as one stable picture",
+            "The top right corner stays empty"
+          ],
+          "thumb": 0.175609756097561,
+          "beats": [
+            [
+              0,
+              "The full tower beside the complete map",
+              {
+                "part": "pr5q20m",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              2.6,
+              "The top right corner stays empty; Rust's learning cost is noted",
+              {
+                "part": "pee9etl",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              12.6,
+              "Side wings light up with those four names",
+              {
+                "part": "p3w7kwa",
+                "attend": "layer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "pick-quiz",
+          "title": "Choose the tool",
+          "short": "Choose",
+          "start": 1148,
+          "end": 1168.5,
+          "category": "practice",
+          "chapter": "close",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "phx91zf",
+              "say": "Try placing two jobs."
+            },
+            {
+              "id": "pbknlvo",
+              "say": "A new phone game, and a team analysing a big spreadsheet of sales data."
+            },
+            {
+              "id": "pwp8wrq",
+              "pause": "two job cards beside the map, with no answer shown",
+              "reason": "predict",
+              "seconds": 3
+            },
+            {
+              "id": "pwtnq4o",
+              "say": "For the game, C sharp in Unity."
+            },
+            {
+              "id": "prfwmlp",
+              "say": "For the data, Python with Pandas, because the heavy lifting is already done in C."
+            }
+          ],
+          "visuals": [
+            "1.7s Two job cards appear: phone game, sales data",
+            "10.9s The game card links to C#",
+            "14.0s The data card links to Python, with the line down to C"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Phone game · Sales data"
+          ],
+          "composition": "",
+          "purpose": "Let the viewer choose languages for two jobs",
+          "assumes": [
+            "the complete map"
+          ],
+          "establishes": [
+            "jobs map to points on the trade-off"
+          ],
+          "link": "A harder case tests the TypeScript mechanism itself.",
+          "keep": [
+            "No link appears from either card until the pause ends"
+          ],
+          "thumb": 0.5804878048780489,
+          "beats": [
+            [
+              1.7,
+              "Two job cards appear: phone game, sales data",
+              {
+                "part": "pbknlvo",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              10.9,
+              "The game card links to C#",
+              {
+                "part": "pwtnq4o",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              14,
+              "The data card links to Python, with the line down to C",
+              {
+                "part": "prfwmlp",
+                "attend": "library"
+              }
+            ]
+          ],
+          "type": [
+            [
+              1.7,
+              "Phone game · Sales data",
+              {
+                "part": "pbknlvo"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "changed-case",
+          "title": "The tax that arrives late",
+          "short": "New case",
+          "start": 1168.5,
+          "end": 1203,
+          "category": "practice",
+          "chapter": "close",
+          "hero": true,
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p756jck",
+              "say": "One last case we haven't seen."
+            },
+            {
+              "id": "ptdda0f",
+              "say": "A TypeScript checkout gets the tax from another company's server while the page is running, and it arrives as the word twenty."
+            },
+            {
+              "id": "pyc7umr",
+              "say": "Does TypeScript stop it?"
+            },
+            {
+              "id": "pwdkdhr",
+              "pause": "the TypeScript checkout runs as the word twenty arrives from a server",
+              "reason": "predict",
+              "seconds": 4
+            },
+            {
+              "id": "pdn56lx",
+              "say": "No."
+            },
+            {
+              "id": "p1hv890",
+              "say": "The labels were stripped off at build time, so the running code is plain JavaScript, and it glues the text on just as before."
+            },
+            {
+              "id": "p9w8ori",
+              "say": "Data that arrives while the page runs needs its own check in the code."
+            }
+          ],
+          "visuals": [
+            "2.6s A server sends \"twenty\" into the running checkout",
+            "18.2s The running code has no collars; \"100twenty\" forms again",
+            "28.5s A check written in the code catches the value at the door"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Apply the TypeScript mechanism to an unseen case",
+          "assumes": [
+            "TypeScript strips its types at build",
+            "JavaScript glues text to numbers"
+          ],
+          "establishes": [
+            "TypeScript can't check data that arrives at run time; it needs its own check"
+          ],
+          "link": "The same question of checks matters most for code written by AI.",
+          "keep": [
+            "The value arrives while the page runs, not while the code is written",
+            "No sign of the outcome before the pause ends",
+            "Price is 100, the same as before"
+          ],
+          "thumb": 0.5565217391304348,
+          "beats": [
+            [
+              2.6,
+              "A server sends \"twenty\" into the running checkout",
+              {
+                "part": "ptdda0f",
+                "attend": "checkout"
+              }
+            ],
+            [
+              18.2,
+              "The running code has no collars; \"100twenty\" forms again",
+              {
+                "part": "p1hv890",
+                "attend": "type-label"
+              }
+            ],
+            [
+              28.5,
+              "A check written in the code catches the value at the door",
+              {
+                "part": "p9w8ori",
+                "attend": "checkout"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "vibe-coding",
+          "title": "A layer above Python",
+          "short": "Vibe coding",
+          "start": 1203,
+          "end": 1216,
+          "category": "world",
+          "chapter": "close",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "pwyho22",
+              "say": "One more layer is forming above Python."
+            },
+            {
+              "id": "p5gwc4b",
+              "say": "Since 2025, people call it vibe coding: describing a program in plain English and letting an AI model write the code underneath."
+            }
+          ],
+          "visuals": [
+            "0.0s A canopy forms above the top floor",
+            "3.1s An English request flows in and code streams down into TypeScript, Python and Rust"
+          ],
+          "motion": [],
+          "onScreen": [
+            "Vibe coding"
+          ],
+          "composition": "",
+          "purpose": "Introduce AI-written code as a new top layer",
+          "assumes": [
+            "the full stack"
+          ],
+          "establishes": [
+            "vibe coding: describing software in English and letting an AI write the code"
+          ],
+          "link": "AI still makes mistakes, so the checks below matter.",
+          "keep": [
+            "The AI layer sits above the existing floors; none is removed"
+          ],
+          "thumb": 0.3153846153846154,
+          "beats": [
+            [
+              0,
+              "A canopy forms above the top floor",
+              {
+                "part": "pwyho22",
+                "attend": "ai-model"
+              }
+            ],
+            [
+              3.1,
+              "An English request flows in and code streams down into TypeScript, Python and Rust",
+              {
+                "part": "p5gwc4b",
+                "attend": "ai-model"
+              }
+            ]
+          ],
+          "type": [
+            [
+              3.1,
+              "Vibe coding",
+              {
+                "part": "p5gwc4b"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ai-catch",
+          "title": "Checks still matter",
+          "short": "AI mistakes",
+          "start": 1216,
+          "end": 1240,
+          "category": "world",
+          "chapter": "close",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "puij4kj",
+              "say": "AI models still make subtle mistakes."
+            },
+            {
+              "id": "pydd8pc",
+              "say": "When one writes code that misuses memory or puts text where a number belongs, the same checkers from Rust and TypeScript can flag it before it runs, and someone who can read the code has to judge what they can't."
+            },
+            {
+              "id": "px1wyw1",
+              "say": "The layers underneath don't vanish."
+            },
+            {
+              "id": "pfizzld",
+              "say": "They just get written faster."
+            }
+          ],
+          "visuals": [
+            "2.6s A faulty wire from the AI turns red at the borrow checker and at a type collar; a person inspects another wire",
+            "19.7s All floors stay in place beneath the canopy"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Show that AI code still passes through the layers and their checks",
+          "assumes": [
+            "the borrow checker and type labels"
+          ],
+          "establishes": [
+            "checkers flag some AI mistakes before running; people must read the rest; the layers remain"
+          ],
+          "link": "With the whole tower built, the opening question can be answered.",
+          "keep": [
+            "The flags appear before the run switch",
+            "Every floor is still present"
+          ],
+          "thumb": 0.8624999999999999,
+          "beats": [
+            [
+              2.6,
+              "A faulty wire from the AI turns red at the borrow checker and at a type collar; a person inspects another wire",
+              {
+                "part": "pydd8pc",
+                "attend": "borrow-checker"
+              }
+            ],
+            [
+              19.7,
+              "All floors stay in place beneath the canopy",
+              {
+                "part": "px1wyw1",
+                "attend": "layer"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "close-answer",
+          "title": "Why hundreds of languages",
+          "short": "Answer",
+          "start": 1240,
+          "end": 1266,
+          "category": "close",
+          "chapter": "close",
+          "camera": {
+            "shot": "",
+            "angle": "",
+            "move": "",
+            "transition": "Cut"
+          },
+          "narration": [
+            {
+              "id": "p6j1qb5",
+              "say": "So why are there hundreds of programming languages?"
+            },
+            {
+              "id": "p0ftldo",
+              "say": "Because every layer trades machine speed and control against human speed and safety, and different jobs need different points on that trade."
+            },
+            {
+              "id": "pwh1is4",
+              "say": "A kernel sits near the chip, a web page lives in the browser, and data work sits where humans move fastest."
+            },
+            {
+              "id": "p0ytwov",
+              "say": "Tell me your first programming language in the comments."
+            }
+          ],
+          "visuals": [
+            "0.0s The opening question returns over the full tower",
+            "3.5s The complete map, both axes lit",
+            "22.1s Kernel, web page and data cards light their places on the map"
+          ],
+          "motion": [],
+          "onScreen": [],
+          "composition": "",
+          "purpose": "Answer the opening question with the trade-off",
+          "assumes": [
+            "everything above"
+          ],
+          "establishes": [
+            "languages coexist because jobs need different points on the speed and safety trade-off"
+          ],
+          "link": "The video ends here.",
+          "keep": [
+            "The same question as the opening, worded the same",
+            "The complete map and tower are held as one picture"
+          ],
+          "thumb": 0.17307692307692307,
+          "beats": [
+            [
+              0,
+              "The opening question returns over the full tower",
+              {
+                "part": "p6j1qb5",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              3.5,
+              "The complete map, both axes lit",
+              {
+                "part": "p0ftldo",
+                "attend": "tradeoff-map"
+              }
+            ],
+            [
+              22.1,
+              "Kernel, web page and data cards light their places on the map",
+              {
+                "part": "pwh1is4",
+                "at": "end",
+                "attend": "tradeoff-map"
+              }
+            ]
+          ]
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "9aaca40f3200",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "at": 1793257894058,
+        "cost": 1.3099382
+      }
+    }
+  ]
+}

@@ -4,6 +4,196 @@
   "at": 1791847917072,
   "versions": [
     {
+      "id": "v3",
+      "at": 1793258900844,
+      "from": "v1",
+      "ask": "Palette: Graphite Amber",
+      "notes": "\n\nPalette: Graphite Amber (restrained near-monochrome night desk with one warm amber signal). The colours are now #1C1C1D for bg, #232324 for bg2, #A8A8A6 for ink, #E0A43A for muted, #4A4A4C for dim, #111112 for shadow, #161514 for deep: where the words above name a colour, the colour in that role here is meant.",
+      "refs": [
+        "refs/screenshot-2026-10-13-at-01-32-28-1791847965187.png"
+      ],
+      "spec": {
+        "family": "flat",
+        "medium": "Hairline vector technical illustration: isometric line drawings of soft, rounded product-like objects, each centred on a pale rounded card like a figure plate in a design manual",
+        "palette": {
+          "paper": "#1C1C1D",
+          "inks": [
+            {
+              "color": "#4A4A4C",
+              "role": "main hairline outlines of every object"
+            },
+            {
+              "color": "#E0A43A",
+              "role": "emphasis lines, dots, active parts, the one thing that changes"
+            },
+            {
+              "color": "#A8A8A6",
+              "role": "monospace corner labels and readouts"
+            },
+            {
+              "color": "#232324",
+              "role": "near-white fill on object faces, so lines occlude cleanly"
+            },
+            {
+              "color": "#161514",
+              "role": "warm surround behind the cards"
+            }
+          ],
+          "limit": 4
+        },
+        "texture": "none; a clean vector surface with only a very faint soft vignette on the surround",
+        "shading": "No tonal shading. Form is read from outlines alone. Faces are flat near-white, and a top face is only separated from a side face by a hairline and a slight rounded chamfer.",
+        "shadows": "Barely there. A soft, wide, low-opacity warm-grey drop shadow (#D9D7D3) sits under each card. Under objects there is only a ghost floor outline or a very faint blurred pale-grey footprint, never a dark cast shadow.",
+        "line": "Uniform hairlines about 1px at 1080p, mid-grey, with round joins. Edges have rounded fillets, so corners show doubled parallel lines. Hidden edges are sometimes dotted. Detail such as ruled text lines, dot grids and tick rings is drawn in the same weight, just denser.",
+        "camera": {
+          "projection": "isometric",
+          "note": "Fixed at azimuth 45°, elevation 30° (true isometric). The object sits slightly below centre, small on the card, filling 40–55% of the card width. Any moments that break isometric keep the same hairline treatment."
+        },
+        "composition": "One object or assembly per card, centred, with generous empty space on all sides (at least 40% blank). Repetition is the main source of density: grids of pucks, rows of tiles, stacked folders. Nothing touches the card edge except labels.",
+        "type": "Small monospace, grey, often all caps, letter-spaced, about 1.2% of frame height. It sits only in the card's four corners: 'Fig N.N' top-left, a short title top-right, an instruction bottom-left and a state readout bottom-right in lowercase, such as 'rest' or 'gap 5.0'. Type is never placed over the drawing except as tiny engraved marks on objects.",
+        "signatures": [
+          "Every object is drawn only in thin uniform grey hairlines on near-white faces, with no colour and no tonal shading",
+          "Objects are seen in true isometric (az 45°, el 30°), sitting small and centred on a large rounded pale card with a soft drop shadow",
+          "Tiny grey monospace labels sit in the four card corners: a figure number, a title, an instruction and a lowercase state readout",
+          "Forms are soft, rounded, product-like trays, pucks, tiles and slabs with filleted edges that show as doubled lines",
+          "Detail and density come from repeating identical small parts in grids, rows and stacks"
+        ],
+        "avoid": [
+          "colour fills or hue-coded parts",
+          "black or heavy outlines, variable brush line",
+          "tonal gradients, cel shading, cast shadows",
+          "paper grain, halftone or texture",
+          "wide-angle dramatic perspective as a default",
+          "expressive cartoon characters with faces and limbs",
+          "bold display type or type set large over the image",
+          "busy compositions that crowd the card edges"
+        ]
+      },
+      "applications": [
+        {
+          "id": "a-model-is-a-function",
+          "title": "A Model Is a Function",
+          "perspective": "typography-led title card",
+          "domain": "Every Type of AI Model Explained",
+          "brief": "An almost empty card shows the title in large mono type, with a tiny isometric rounded box labelled 'f' below it. A small dot slides in along a hairline from the left, the box lid blinks, and a small cube exits right while the corner labels type themselves in.",
+          "d": 5,
+          "beats": [
+            [
+              0,
+              "Blank card fades up; 'Fig 1.1' types in top-left"
+            ],
+            [
+              1,
+              "Title types in letter by letter, centred above a small 'f' box"
+            ],
+            [
+              2.4,
+              "A dot travels along the left hairline into the box; the lid lifts 2px and settles"
+            ],
+            [
+              3.6,
+              "A small cube slides out right; bottom-right readout changes from 'rest' to 'out'"
+            ]
+          ],
+          "type": [
+            [
+              0.2,
+              "FIG 1.1"
+            ],
+            [
+              1,
+              "A MODEL IS"
+            ]
+          ]
+        },
+        {
+          "id": "billions-of-knobs",
+          "title": "Billions of Knobs",
+          "perspective": "chart or data graphic",
+          "domain": "Every Type of AI Model Explained",
+          "brief": "Five isometric trays sit in a stepped row, left to right. Each holds more and smaller pucks: 9, then 36, then 144, then 400, until the last tray is a dense crowd of about 900 hairline pucks. The trays fill in sequence as small axis labels appear under them.",
+          "d": 7,
+          "beats": [
+            [
+              0,
+              "Five empty rounded trays draw on in sequence"
+            ],
+            [
+              1.2,
+              "Tray one pops in a 3×3 of pucks; label '1M' appears below"
+            ],
+            [
+              2.8,
+              "Trays two to four fill in rippling waves, each puck rising from the tray floor"
+            ],
+            [
+              4.8,
+              "The last tray floods with about 900 tiny pucks in a diagonal wave; label '1T'; hold"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "PARAMETERS"
+            ],
+            [
+              1.2,
+              "1M"
+            ]
+          ]
+        },
+        {
+          "id": "models-with-tools",
+          "title": "Models With Tools",
+          "perspective": "wide establishing shot",
+          "domain": "Every Type of AI Model Explained",
+          "brief": "This is the video's closing idea. A tiny model puck sits at the centre of a vast empty card, and hairline leaders run out to four tiny tools near the edges: a calculator, a folder tray, a browser slab and a clock. The camera slowly pulls back to widen the space while pulses travel out along each line in turn.",
+          "d": 8,
+          "beats": [
+            [
+              0,
+              "Tight on the lone puck in empty space"
+            ],
+            [
+              1.5,
+              "Slow pull-out; four leaders draw outward to the tool objects"
+            ],
+            [
+              3.5,
+              "A dot pulse runs puck → calculator → puck, then → folder → puck"
+            ],
+            [
+              6,
+              "The pull-out completes with everything small in the huge white field; the readout says 'done'"
+            ]
+          ],
+          "type": [
+            [
+              0.3,
+              "AGENTS"
+            ],
+            [
+              3.5,
+              "PLAN · ACT · CHECK"
+            ]
+          ]
+        }
+      ],
+      "sketch": {
+        "style": "/* RECIPE\n- One pale rounded card fills the frame (background draws it, cornerLabels() writes its four corners). The subject sits centred and slightly low, 40–55% of the card's width, and at least 40% of the card stays empty.\n- Draw everything in true isometric (az 45°, el 30°) with slab(), puck(), cube(), knobTray(), modelBox(), tool() and modelPuck(). Faces are #232324 with #4A4A4C hairlines; never use kit box() fills.\n- Show one object or one assembly per frame. Density comes from repeating identical parts (pucks, keys, folders, ticks), never from variety.\n- A beat runs appear → act → focus → hold. Lines draw on and faces fade in over 0.7 s. One part acts by turning #E0A43A or moving. focus() brackets draw on over 0.4 s. Then the whole frame stays dead still.\n- A change of state is the one changing part in P.active, with the lowercase readout bottom-right following it ('rest' → 'active').\n- A comparison is identical objects in a stepped row on one floor line at one scale, differing only in count. A quantity is more, smaller, repeated parts.\n- Type is tiny grey mono: in the card corners, or as tag() labels on hairline leaders, with clear space around them. Use large type only when a scene asks for a title.\n- Never use colour, darker fills, heavy or black lines, tonal shading, cast shadows, texture, bouncy pops, dramatic perspective, or anything crowding the card edge.\n*/\n\nconst P = {\n  bg: '#1C1C1D', bg2: '#232324', ink: '#A8A8A6', ind: '#232324',\n  muted: '#E0A43A', dim: '#4A4A4C', shadow: '#111112', deep: '#161514',\n  accent: '#E0A43A', warn: '#A8A8A6',\n  line: '#4A4A4C',      // main hairline outlines of every object\n  active: '#E0A43A',    // emphasis lines, dots, active parts, the one thing that changes\n  label: '#A8A8A6',     // monospace corner labels and readouts\n  face: '#232324',      // near-white fill on object faces\n  surround: '#161514',  // warm surround behind the cards\n  card: '#1C1C1D'       // the card itself\n};\n\nconst LOOK = {\n  shadow: false,\n  r: 14,\n  line: { col: '#4A4A4C', lw: 1.3 },\n  font: '\"JetBrains Mono\", \"DM Mono\", monospace',\n  weight: 400,\n  mono: '\"DM Mono\", \"JetBrains Mono\", monospace'\n};\n\nconst ISO_C = 0.8660254, ISO_S = 0.5, HAIR = 1.3;\n\n// isoPt(u, v, z = 0): screen offset [dx, dy] of a floor point u (down-right), v (down-left), height z; multiply by sc and add to an object's floor centre\nfunction isoPt(u, v, z = 0) { return [(u - v) * ISO_C, (u + v) * ISO_S - z]; }\n\nfunction _rrPath(c, x, y, w, h, r) {\n  r = Math.max(0, Math.min(r, w / 2, h / 2));\n  c.moveTo(x + r, y);\n  c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);\n  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();\n}\n\nfunction _mono(c, text, x, y, o = {}) {\n  const size = o.size ?? 14;\n  c.font = FM(size, 400);\n  if ('letterSpacing' in c) c.letterSpacing = (size * (o.ls ?? .1)).toFixed(1) + 'px';\n  c.fillStyle = o.col ?? P.label; c.textAlign = o.align ?? 'left'; c.textBaseline = 'middle';\n  c.fillText(text, x, y);\n}\n\n// onTop(c, x, y, sc, fn, a = 1): runs fn(c) in the flat plane of a top face whose centre projects to x, y; fn draws in local units (u right-down, v left-down)\nfunction onTop(c, x, y, sc, fn, a = 1) {\n  if (a <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  c.translate(x, y); c.transform(ISO_C, ISO_S, -ISO_C, ISO_S, 0, 0); c.scale(sc, sc);\n  c.lineWidth = HAIR * 1.15 / sc; c.strokeStyle = P.line; c.fillStyle = P.line;\n  c.lineJoin = 'round'; c.lineCap = 'round';\n  fn(c);\n  c.restore();\n}\n\nfunction background(c, s) {\n  c.fillStyle = P.surround; c.fillRect(0, 0, W, H);\n  const g = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * 1.05);\n  g.addColorStop(0, P.surround); g.addColorStop(1, P.shadow);\n  c.save(); c.globalAlpha = .35; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();\n  card(c, W / 2, H / 2 - 2, 1460, 824);\n}\n\n// card(c, x, y, w, h, o = {}): a pale rounded figure card centred on x, y with its soft wide warm drop shadow; o: {a, r}\nfunction card(c, x, y, w, h, o = {}) {\n  const a = o.a ?? 1; if (a <= 0) return;\n  c.save(); c.globalAlpha *= a;\n  c.shadowColor = P.shadow; c.shadowBlur = 60; c.shadowOffsetY = 18;\n  c.beginPath(); rr(c, x - w / 2, y - h / 2, w, h, o.r ?? 26);\n  c.fillStyle = P.card; c.fill();\n  c.restore();\n}\n\n// cornerLabels(c, {fig, title, hint, state, p = 1, a = 1, size = 14, box = [x, y, w, h]}): the four tiny mono labels in a card's corners (default: the background card); p types them in\nfunction cornerLabels(c, o = {}) {\n  const a = o.a ?? 1; if (a <= 0) return;\n  const [bx, by, bw, bh] = o.box ?? [W / 2, H / 2 - 2, 1460, 824];\n  const p = clamp(o.p ?? 1), size = o.size ?? 14;\n  const cut = (t) => t ? t.slice(0, Math.ceil(t.length * p)) : '';\n  const L = bx - bw / 2 + 40, R = bx + bw / 2 - 40, T = by - bh / 2 + 40, B = by + bh / 2 - 38;\n  c.save(); c.globalAlpha *= a;\n  _mono(c, cut(o.fig), L, T, { size });\n  _mono(c, cut(o.title), R, T, { size, align: 'right' });\n  _mono(c, cut(o.hint), L, B, { size });\n  _mono(c, cut(o.state), R, B, { size, align: 'right' });\n  c.restore();\n}\n\n// slab(c, x, y, w, d, h, sc = 1, o = {}): a rounded isometric slab or box; x, y = screen point of its footprint centre on the floor; w along u, d along v, h up (local px × sc); o: {a, p draw-on, r fillet, ch chamfer, line, ghost floor outline, top: (k) => detail on the top face}\nfunction slab(c, x, y, w, d, h, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = o.p ?? 1;\n  if (a <= 0 || p <= 0 || sc <= 0) return;\n  const ww = w * sc, dd = d * sc, hh = h * sc;\n  const r = Math.max(0, Math.min((o.r ?? 10) * sc, ww / 2 - .5, dd / 2 - .5));\n  const ch = Math.max(0, Math.min((o.ch ?? 3) * sc, hh * .4));\n  const n = 4, N = n + 1, sg = [[1, 1], [-1, 1], [-1, -1], [1, -1]], pts = [];\n  for (let q = 0; q < 4; q++) for (let k = 0; k <= n; k++) {\n    const t = (q + k / n) * Math.PI / 2;\n    pts.push([sg[q][0] * (ww / 2 - r) + r * Math.cos(t), sg[q][1] * (dd / 2 - r) + r * Math.sin(t)]);\n  }\n  const front = [...pts.slice(3 * N + n / 2), ...pts.slice(0, N + n / 2 + 1)];\n  const back = pts.slice(N + n / 2, 3 * N + n / 2 + 1);\n  const pr = (q, z) => [x + (q[0] - q[1]) * ISO_C, y + (q[0] + q[1]) * ISO_S - z];\n  const poly = (list, z, move = true) => list.forEach((q, i) => {\n    const [X, Y] = pr(q, z); (i === 0 && move) ? c.moveTo(X, Y) : c.lineTo(X, Y);\n  });\n  const vert = (q, z0, z1) => { const [X, Y] = pr(q, z0); c.moveTo(X, Y); c.lineTo(X, Y - (z1 - z0)); };\n  c.save(); c.globalAlpha *= a; c.lineWidth = HAIR; c.lineJoin = 'round'; c.lineCap = 'round';\n  if (o.ghost && p >= 1) {\n    c.save(); c.globalAlpha *= .55; c.setLineDash([1.5, 4.5]); c.strokeStyle = P.line; c.beginPath();\n    const gs = 1 + 14 * sc / Math.min(ww, dd);\n    pts.forEach((q, i) => { const [X, Y] = pr([q[0] * gs, q[1] * gs], 0); i ? c.lineTo(X, Y) : c.moveTo(X, Y); });\n    c.closePath(); c.stroke(); c.restore();\n  }\n  c.save(); c.globalAlpha *= clamp(p * 1.6);\n  c.beginPath(); poly(front, 0); poly(back, hh, false); c.closePath();\n  c.fillStyle = P.face; c.fill(); c.restore();\n  c.beginPath(); poly(pts, hh); c.closePath(); poly(front, 0);\n  if (ch > .8) poly(front, hh - ch);\n  vert(front[0], 0, hh); vert(front[front.length - 1], 0, hh);\n  if (r > 4 && hh - ch > 1) { vert(pts[0], 0, hh - ch); vert(pts[n], 0, hh - ch); }\n  if (p < 1) { const L = (ww + dd) * 2.2 + hh * 2; c.setLineDash([L * p, L]); }\n  c.strokeStyle = o.line ?? P.line; c.stroke(); c.setLineDash([]);\n  if (o.top && p > .5) onTop(c, x, y - hh, sc, o.top, clamp(p * 2 - 1));\n  c.restore();\n}\n\nfunction _puckBody(c, x, y, rx, ry, h) {\n  c.moveTo(x - rx, y - h);\n  c.ellipse(x, y - h, rx, ry, 0, Math.PI, Math.PI * 2);\n  c.lineTo(x + rx, y);\n  c.ellipse(x, y, rx, ry, 0, 0, Math.PI);\n  c.closePath();\n}\nfunction _puckEdges(c, x, y, rx, ry, h, ch) {\n  c.moveTo(x + rx, y - h); c.ellipse(x, y - h, rx, ry, 0, 0, Math.PI * 2);\n  c.moveTo(x + rx, y - h); c.lineTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, Math.PI); c.lineTo(x - rx, y - h);\n  if (ch > .8 && rx > 6) { c.moveTo(x + rx, y - h + ch); c.ellipse(x, y - h + ch, rx, ry, 0, 0, Math.PI); }\n}\n\n// puck(c, x, y, r, h, sc = 1, o = {}): a rounded isometric puck (cylinder) of radius r, height h; x, y = floor centre; o: {a, p, line, ghost, top: (k) => detail on its top face}\nfunction puck(c, x, y, r, h, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = o.p ?? 1;\n  if (a <= 0 || p <= 0 || sc <= 0) return;\n  const R = r * sc, Hh = h * sc, rx = R * 1.2247, ry = R * .7071, ch = Math.min(3 * sc, Hh * .35);\n  c.save(); c.globalAlpha *= a; c.lineWidth = HAIR; c.lineJoin = 'round'; c.lineCap = 'round';\n  if (o.ghost && p >= 1) {\n    c.save(); c.globalAlpha *= .55; c.setLineDash([1.5, 4.5]); c.strokeStyle = P.line;\n    c.beginPath(); c.ellipse(x, y, rx + 8, ry + 4.6, 0, 0, Math.PI * 2); c.stroke(); c.restore();\n  }\n  c.save(); c.globalAlpha *= clamp(p * 1.6);\n  c.beginPath(); _puckBody(c, x, y, rx, ry, Hh); c.fillStyle = P.face; c.fill(); c.restore();\n  c.beginPath(); _puckEdges(c, x, y, rx, ry, Hh, ch);\n  if (p < 1) { const L = rx * 7 + Hh * 2; c.setLineDash([L * p, L]); }\n  c.strokeStyle = o.line ?? P.line; c.stroke(); c.setLineDash([]);\n  if (o.top && p > .5) onTop(c, x, y - Hh, sc, o.top, clamp(p * 2 - 1));\n  c.restore();\n}\n\n// cube(c, x, y, s = 40, sc = 1, o = {}): a small rounded isometric cube of side s on floor point x, y; o as slab\nfunction cube(c, x, y, s = 40, sc = 1, o = {}) {\n  slab(c, x, y, s, s, s, sc, { r: s * .2, ch: s * .06, ...o });\n}\n\n// knobTray(c, x, y, n, sc = 1, o = {}): a 240-wide rounded tray holding an n × n grid of pucks (smaller as n grows); x, y = floor centre; o: {a, p tray draw-on, fill 0→1 pucks rising in back-to-front, line}\nfunction knobTray(c, x, y, n, sc = 1, o = {}) {\n  const a = o.a ?? 1; if (a <= 0 || sc <= 0) return;\n  const S = 240, T = 16, inner = 204, f = clamp(o.fill ?? 1);\n  slab(c, x, y, S, S, T, sc, { a, p: o.p ?? 1, r: 20, ch: 3, ghost: true, line: o.line,\n    top: (k) => { k.beginPath(); _rrPath(k, -S / 2 + 10, -S / 2 + 10, S - 20, S - 20, 12); k.stroke(); } });\n  if (f <= 0 || n < 1 || (o.p ?? 1) <= 0) return;\n  const pitch = inner / n, pr = pitch * .36, ph = Math.max(2, pitch * .5), N = n * n, win = Math.max(1, N * .06);\n  const rx0 = pr * 1.2247 * sc, ry0 = pr * .7071 * sc;\n  c.save(); c.globalAlpha *= a; c.lineWidth = HAIR; c.lineJoin = 'round'; c.lineCap = 'round';\n  let idx = 0;\n  for (let k = 0; k <= 2 * (n - 1); k++) {\n    const list = [];\n    for (let i = Math.max(0, k - n + 1); i <= Math.min(k, n - 1); i++) {\n      const g = clamp((f * (N + win) - idx) / win); idx++;\n      if (g <= 0) continue;\n      const j = k - i, u = -inner / 2 + (i + .5) * pitch, v = -inner / 2 + (j + .5) * pitch, e = eout(g);\n      list.push([x + (u - v) * ISO_C * sc, y + ((u + v) * ISO_S - (T - 3)) * sc, lerp(.55, 1, e), ph * sc * e]);\n    }\n    if (!list.length) continue;\n    c.beginPath(); for (const [X, Y, m, hh] of list) _puckBody(c, X, Y, rx0 * m, ry0 * m, hh);\n    c.fillStyle = P.face; c.fill();\n    c.beginPath(); for (const [X, Y, m, hh] of list) _puckEdges(c, X, Y, rx0 * m, ry0 * m, hh, Math.min(2 * sc, hh * .35));\n    c.strokeStyle = o.line ?? P.line; c.stroke();\n  }\n  c.restore();\n}\n\n// modelBox(c, x, y, sc = 1, o = {}): the rounded box with a lid engraved with a letter; x, y = floor centre; o: {a, p, label = 'f', blink 0→1 (lid lifts and turns P.active)}\nfunction modelBox(c, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = o.p ?? 1, b = clamp(o.blink ?? 0), lit = b > .05;\n  slab(c, x, y, 120, 120, 64, sc, { a, p, r: 16, ch: 3, ghost: true });\n  slab(c, x, y - (64 + 12 * b) * sc, 120, 120, 14, sc, { a, p, r: 16, ch: 3, line: lit ? P.active : P.line,\n    top: (k) => {\n      k.font = FM(44, 400); k.textAlign = 'center'; k.textBaseline = 'middle';\n      k.fillStyle = lit ? P.active : P.label; k.fillText(o.label ?? 'f', 0, 2);\n    } });\n}\n\n// tool(c, kind, x, y, sc = 1, o = {}): one of the model's tools; kind 'calc' | 'folders' | 'browser' | 'clock'; x, y = floor centre; o: {a, p, line (P.active when reached)}\nfunction tool(c, kind, x, y, sc = 1, o = {}) {\n  const a = o.a ?? 1, p = o.p ?? 1, line = o.line ?? P.line, base = { a, p, line };\n  if (a <= 0 || p <= 0 || sc <= 0) return;\n  if (kind === 'calc') {\n    slab(c, x, y, 92, 132, 18, sc, { ...base, r: 14, ghost: true, top: (k) => {\n      k.strokeStyle = line; k.beginPath(); _rrPath(k, -34, -54, 68, 26, 6);\n      for (let row = 0; row < 4; row++) for (let col = 0; col < 3; col++) _rrPath(k, -32 + col * 23, -18 + row * 19, 18, 14, 4);\n      k.stroke();\n      k.strokeStyle = P.active; k.beginPath(); k.moveTo(8, -41); k.lineTo(26, -41); k.stroke();\n    } });\n  } else if (kind === 'folders') {\n    const T = 20;\n    slab(c, x, y, 124, 112, T, sc, { ...base, r: 14, ghost: true, top: (k) => {\n      k.strokeStyle = line; k.beginPath(); _rrPath(k, -54, -48, 108, 96, 9); k.stroke();\n    } });\n    for (let i = 0; i < 4; i++) {\n      const u = -36 + i * 24, [fx, fy] = isoPt(u, 0, T - 2), [tx, ty] = isoPt(u, -28 + i * 18, T - 2 + 64);\n      slab(c, x + fx * sc, y + fy * sc, 6, 94, 64, sc, { ...base, r: 3, ch: 1.5 });\n      slab(c, x + tx * sc, y + ty * sc, 6, 22, 9, sc, { ...base, r: 3, ch: 1 });\n      const [sx, sy] = isoPt(u + 3, 0, T - 2), la = a * clamp(p * 2 - 1);\n      if (la > 0) {\n        c.save(); c.globalAlpha *= la; c.translate(x + sx * sc, y + sy * sc);\n        c.transform(-ISO_C, ISO_S, 0, -1, 0, 0); c.scale(sc, sc);\n        c.strokeStyle = line; c.lineWidth = HAIR * 1.1 / sc; c.lineCap = 'round'; c.beginPath();\n        for (let l = 0; l < 4; l++) { c.moveTo(-34, 16 + l * 10); c.lineTo(l === 3 ? 4 : 34, 16 + l * 10); }\n        c.stroke(); c.restore();\n      }\n    }\n  } else if (kind === 'browser') {\n    slab(c, x, y, 156, 112, 10, sc, { ...base, r: 12, ghost: true, top: (k) => {\n      k.strokeStyle = line; k.beginPath(); _rrPath(k, -68, -46, 136, 92, 7);\n      k.moveTo(-68, -32); k.lineTo(68, -32); _rrPath(k, -36, -42, 80, 6, 3);\n      for (let l = 0; l < 6; l++) { k.moveTo(-58, -20 + l * 10); k.lineTo(l % 3 === 2 ? -10 : 8, -20 + l * 10); }\n      _rrPath(k, 20, -22, 40, 44, 4); k.stroke();\n      k.fillStyle = P.active; k.beginPath();\n      for (let i = 0; i < 3; i++) { k.moveTo(-58 + i * 7 + 2, -39); k.arc(-58 + i * 7, -39, 2, 0, Math.PI * 2); }\n      k.fill();\n    } });\n  } else {\n    puck(c, x, y, 52, 14, sc, { ...base, ghost: true, top: (k) => {\n      k.strokeStyle = line; k.beginPath(); k.arc(0, 0, 44, 0, Math.PI * 2);\n      for (let i = 0; i < 60; i++) {\n        const t = i / 60 * Math.PI * 2, r0 = i % 5 ? 39 : 34;\n        k.moveTo(Math.cos(t) * 42, Math.sin(t) * 42); k.lineTo(Math.cos(t) * r0, Math.sin(t) * r0);\n      }\n      k.moveTo(0, 0); k.lineTo(Math.cos(-2.1) * 20, Math.sin(-2.1) * 20);\n      k.moveTo(0, 0); k.lineTo(Math.cos(-.5) * 30, Math.sin(-.5) * 30);\n      k.stroke();\n      k.fillStyle = P.active; k.beginPath(); k.arc(0, 0, 2.6, 0, Math.PI * 2); k.fill();\n    } });\n  }\n}\n\n// modelPuck(c, x, y, sc = 1, o = {}): the model as a small puck with a 3 × 3 dot grid on its face; x, y = floor centre; o: {a, p, line}\nfunction modelPuck(c, x, y, sc = 1, o = {}) {\n  puck(c, x, y, 40, 22, sc, { ghost: true, ...o, top: (k) => {\n    k.strokeStyle = o.line ?? P.line; k.beginPath(); k.arc(0, 0, 31, 0, Math.PI * 2); k.stroke();\n    k.fillStyle = P.active; k.beginPath();\n    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {\n      const u = (i - 1) * 13, v = (j - 1) * 13; k.moveTo(u + 2.6, v); k.arc(u, v, 2.6, 0, Math.PI * 2);\n    }\n    k.fill();\n  } });\n}\n\n// appear(s, t, d = .7): lines draw on (p), faces fade in (a), a barely-there settle in scale (sc); multiply sc into a helper's sc\nfunction appear(s, t, d = .7) {\n  const q = seg(s, t, t + d);\n  return { a: eout(clamp(q * 1.8)), sc: lerp(.97, 1, eout(q)), p: eio(q) };\n}\n\n// vanish(s, t, d = .5): the same, falling 1 → 0 from t\nfunction vanish(s, t, d = .5) {\n  const q = seg(s, t, t + d);\n  return { a: 1 - ein(q), sc: lerp(1, .98, q), p: 1 - eio(q) };\n}\n\n// focus(c, x, y, w, h, p): four hairline corner brackets in P.active round a w × h area centred on x, y, drawing on as p goes 0 → 1\nfunction focus(c, x, y, w, h, p) {\n  if (p <= 0) return;\n  const q = eio(clamp(p)), g = 16;\n  const x0 = x - w / 2 - g, x1 = x + w / 2 + g, y0 = y - h / 2 - g, y1 = y + h / 2 + g;\n  const L = Math.min(26, (x1 - x0) / 3, (y1 - y0) / 3) * q;\n  c.save(); c.globalAlpha *= clamp(q * 2); c.strokeStyle = P.active; c.lineWidth = HAIR; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.beginPath();\n  for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]]) {\n    c.moveTo(cx + sx * L, cy); c.lineTo(cx, cy); c.lineTo(cx, cy + sy * L);\n  }\n  c.stroke(); c.restore();\n}\n\n// tag(c, text, x, y, o = {}): a tiny mono label on a card-coloured clear plate centred on x, y; o: {to: [x, y] hairline leader ending in a P.active dot, p leader draw-on, a, sc, size = 14}\nfunction tag(c, text, x, y, o = {}) {\n  const a = o.a ?? 1, sc = o.sc ?? 1; if (a <= 0 || sc <= 0) return;\n  const size = o.size ?? 14;\n  c.save(); c.globalAlpha *= a;\n  c.font = FM(size, 400);\n  if ('letterSpacing' in c) c.letterSpacing = (size * .1).toFixed(1) + 'px';\n  const tw = c.measureText(text).width, pw = tw + 20, ph = size + 14;\n  if (o.to) {\n    const [tx, ty] = o.to, lp = clamp(o.p ?? 1);\n    c.strokeStyle = P.line; c.lineWidth = HAIR; c.lineCap = 'round';\n    c.beginPath(); c.moveTo(x, y); c.lineTo(lerp(x, tx, lp), lerp(y, ty, lp)); c.stroke();\n    if (lp >= 1) { c.fillStyle = P.active; c.beginPath(); c.arc(tx, ty, 2.5, 0, Math.PI * 2); c.fill(); }\n  }\n  c.translate(x, y); c.scale(sc, sc);\n  c.fillStyle = P.card; c.beginPath(); _rrPath(c, -pw / 2, -ph / 2, pw, ph, ph / 2); c.fill();\n  _mono(c, text, 0, 1, { size, align: 'center' });\n  c.restore();\n}\n\n// flow(c, x0, y0, x1, y1, p, o = {}): a hairline link; o.mode 'draw' (default: the line draws on with a P.active dot at its tip) or 'pulse' (the line is there, a P.active dot with a short trail travels along it at p); o: {a, dash (dotted), bend (px of arc), col}\nfunction flow(c, x0, y0, x1, y1, p, o = {}) {\n  const a = o.a ?? 1; if (a <= 0) return;\n  const bend = o.bend ?? 0, pulse = o.mode === 'pulse', q = clamp(p);\n  const at = (t) => bend ? qpt(x0, y0, x1, y1, bend, t) : [lerp(x0, x1, t), lerp(y0, y1, t)];\n  const span = (t0, t1) => {\n    const n = bend ? 28 : 1; c.beginPath();\n    for (let i = 0; i <= n; i++) { const [X, Y] = at(lerp(t0, t1, i / n)); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }\n    c.stroke();\n  };\n  c.save(); c.globalAlpha *= a; c.lineWidth = HAIR; c.lineCap = 'round'; c.lineJoin = 'round';\n  c.strokeStyle = o.col ?? P.line;\n  if (o.dash) c.setLineDash([1.5, 5]);\n  if (pulse) span(0, 1); else if (q > 0) span(0, q);\n  c.setLineDash([]);\n  const vis = pulse ? (q > 0 && q < 1 ? clamp(q * 10) * clamp((1 - q) * 10) : 0) : (q > 0 ? clamp((1 - q) * 6) : 0);\n  if (vis > 0) {\n    c.globalAlpha *= vis; c.strokeStyle = P.active; c.fillStyle = P.active;\n    if (pulse) span(Math.max(0, q - .1), q);\n    const [X, Y] = at(q);\n    c.beginPath(); c.arc(X, Y, 3.5, 0, Math.PI * 2); c.fill();\n    c.beginPath(); c.arc(X, Y, 8, 0, Math.PI * 2); c.stroke();\n  }\n  c.restore();\n}",
+        "scenes": {
+          "a-model-is-a-function": "function draw(c, s, d) {\n  const X = 800, Y = 560, SC = 1.25;\n\n  // 0.2 s: the figure number types in, top-left\n  if (s >= 0.2) cornerLabels(c, { fig: 'FIG 1.1', p: seg(s, 0.2, 0.6) });\n\n  // bottom-right readout: 'rest' arrives with the box and changes to 'out' at 3.6 s\n  if (s >= 1.0) {\n    const ra = eout(seg(s, 1.0, 1.5));\n    const sw = seg(s, 3.6, 3.8);\n    if (sw < 1) cornerLabels(c, { state: 'rest', a: ra * (1 - sw) });\n    if (sw > 0) cornerLabels(c, { state: 'out', a: sw });\n  }\n\n  // 1.0 s: the title types in letter by letter, centred above the box\n  if (s >= 1.0) {\n    const t = 'A MODEL IS';\n    const n = Math.min(t.length, Math.floor((s - 1.0) * 12.5) + 1);\n    const size = 44;\n    c.save();\n    c.font = FM(size, 400);\n    if ('letterSpacing' in c) c.letterSpacing = (size * 0.2).toFixed(1) + 'px';\n    const w = c.measureText(t).width - size * 0.2;\n    c.fillStyle = P.label;\n    c.textAlign = 'left';\n    c.textBaseline = 'middle';\n    c.fillText(t.slice(0, n), X - w / 2, 290);\n    c.restore();\n  }\n\n  // 1.0 s: the input hairline and the 'f' box draw on\n  if (s >= 1.0) {\n    const ap = appear(s, 1.0);\n    const [ux, uy] = isoPt(-300, 0);\n    const x0 = X + ux * SC, y0 = Y + uy * SC;\n    c.save();\n    c.globalAlpha *= ap.a;\n    c.strokeStyle = P.line;\n    c.lineWidth = 1.3;\n    c.lineCap = 'round';\n    c.beginPath();\n    c.moveTo(x0, y0);\n    c.lineTo(lerp(x0, X, ap.p), lerp(y0, Y, ap.p));\n    c.stroke();\n    c.restore();\n\n    // 2.4 s: a dot travels along the left hairline into the box\n    if (s >= 2.4 && s < 3.2) flow(c, x0, y0, X, Y, eio(seg(s, 2.4, 3.1)), { mode: 'pulse' });\n\n    // the lid lifts 2px and settles\n    const q = seg(s, 2.9, 3.4);\n    const peak = 2 / (12 * SC);\n    const b = (q <= 0 || q >= 1) ? 0 : (q < 0.35 ? eout(q / 0.35) : 1 - eio((q - 0.35) / 0.65)) * peak;\n    modelBox(c, X, Y, SC * ap.sc, { a: ap.a, p: ap.p, blink: b });\n  }\n\n  // 3.6 s: a small cube slides out to the right\n  if (s >= 3.6) {\n    const ca = appear(s, 3.6);\n    const u = lerp(80, 220, eout(seg(s, 3.6, 4.3)));\n    const [cx, cy] = isoPt(u, 0);\n    cube(c, X + cx * SC, Y + cy * SC, 40, SC * ca.sc, { a: ca.a, p: ca.p, line: P.active });\n  }\n}",
+          "billions-of-knobs": "// Scene 02: Billions of Knobs. Five identical trays in a stepped row, with puck counts growing left to right.\nconst TR_SC = .34;\nconst TR_Y = 492;\nconst TR_X = [480, 640, 800, 960, 1120];\nconst TR_N = [3, 7, 13, 21, 30];               // 9 → 49 → 169 → 441 → 900 pucks\nconst TR_FILL = [[1.2, 1.75], [2.8, 3.6], [3.2, 4.05], [3.6, 4.5], [4.8, 6.1]];\n\nfunction draw(c, s, d) {\n  // corner title, typed in at 0.3 s\n  if (s >= .3) cornerLabels(c, { title: 'PARAMETERS', p: seg(s, .3, .75) });\n\n  // five empty trays draw on in sequence, then fill on their beats\n  for (let i = 0; i < 5; i++) {\n    const ap = appear(s, i * .2);\n    if (ap.a <= 0) continue;\n    const [f0, f1] = TR_FILL[i];\n    knobTray(c, TR_X[i], TR_Y, TR_N[i], TR_SC * ap.sc, {\n      a: ap.a, p: ap.p, fill: seg(s, f0, f1)\n    });\n  }\n\n  // labels below the first and last trays\n  const ly = TR_Y + 92;\n  if (s >= 1.2) {\n    const t1 = appear(s, 1.2, .4);\n    tag(c, '1M', TR_X[0], ly, { a: t1.a, size: 15 });\n  }\n  if (s >= 4.8) {\n    const t5 = appear(s, 4.8, .4);\n    tag(c, '1T', TR_X[4], ly, { a: t5.a, size: 15 });\n  }\n}",
+          "models-with-tools": "function draw(c, s, d) {\n  // Pull-out: hairlines stay hairline because we scale positions and sc, not the canvas.\n  const z = lerp(3.2, 1, eio(seg(s, 1.5, 6)));\n  const CX = 800, CY = 500, BASE = .6;\n  const at = (ox, oy) => [CX + ox * z, CY + oy * z];\n\n  const tools = [\n    { kind: 'calc',    off: [-290, -70] },\n    { kind: 'folders', off: [ 290, -70] },\n    { kind: 'browser', off: [-250, 130] },\n    { kind: 'clock',   off: [ 250, 130] }\n  ];\n  const [px, py] = at(0, 0);\n\n  // Leaders draw outward, staggered, from 1.5 s.\n  tools.forEach((t, i) => {\n    const [tx, ty] = at(t.off[0], t.off[1]);\n    const lp = eio(seg(s, 1.5 + i * .2, 2.3 + i * .2));\n    if (lp > 0) flow(c, px, py, tx, ty, lp, { dash: true });\n  });\n\n  // Tool lights while the pulse is at it.\n  const lit = (kind) =>\n    (kind === 'calc' && s >= 4.1 && s < 4.75) ||\n    (kind === 'folders' && s >= 5.35 && s < 6.0);\n\n  const drawTool = (t, i) => {\n    const ap = appear(s, 2.0 + i * .2);\n    if (ap.a <= 0) return;\n    const [tx, ty] = at(t.off[0], t.off[1]);\n    tool(c, t.kind, tx, ty, BASE * z * ap.sc, {\n      a: ap.a, p: ap.p, line: lit(t.kind) ? P.active : P.line\n    });\n  };\n\n  // Back row, then the model puck, then the front row.\n  drawTool(tools[0], 0);\n  drawTool(tools[1], 1);\n  modelPuck(c, px, py, BASE * z, { line: (s >= 3.5 && s < 6) ? P.active : P.line });\n  drawTool(tools[2], 2);\n  drawTool(tools[3], 3);\n\n  // Pulse: puck → calculator → puck, then → folder → puck.\n  const [cx1, cy1] = at(tools[0].off[0], tools[0].off[1]);\n  const [fx1, fy1] = at(tools[1].off[0], tools[1].off[1]);\n  const legs = [\n    [3.5, 4.1, px, py, cx1, cy1],\n    [4.1, 4.7, cx1, cy1, px, py],\n    [4.75, 5.35, px, py, fx1, fy1],\n    [5.35, 5.95, fx1, fy1, px, py]\n  ];\n  for (const [t0, t1, x0, y0, x1, y1] of legs) {\n    if (s > t0 && s < t1) flow(c, x0, y0, x1, y1, eio(seg(s, t0, t1)), { mode: 'pulse', dash: true });\n  }\n\n  // Corner type, fixed to the card.\n  const state = s < 3.5 ? 'rest' : (s < 6 ? 'active' : 'done');\n  cornerLabels(c, { fig: 'Fig 3.1', state });\n  if (s >= .3) cornerLabels(c, { title: 'AGENTS', p: seg(s, .3, .8) });\n  if (s >= 3.5) cornerLabels(c, { hint: 'PLAN · ACT · CHECK', p: seg(s, 3.5, 4.1) });\n}"
+        },
+        "at": 1793258900845,
+        "engine": "claude",
+        "model": "claude-opus-5-5",
+        "failed": [],
+        "cost": 1.7546864
+      }
+    },
+    {
       "id": "v2",
       "at": 1791890204102,
       "from": "v1",
@@ -376,7 +566,87 @@
         "model": "claude-opus-5-5",
         "failed": [],
         "cost": 1.7546864
-      }
+      },
+      "palettes": [
+        {
+          "name": "Graphite Amber",
+          "mood": "Restrained near-monochrome night desk with one warm amber signal",
+          "colors": {
+            "#F4F4F3": "#1C1C1D",
+            "#FAFAFA": "#232324",
+            "#6B6B6B": "#A8A8A6",
+            "#8E8E8E": "#E0A43A",
+            "#BDBDBD": "#4A4A4C",
+            "#D9D7D3": "#111112",
+            "#ECEAE6": "#161514"
+          }
+        },
+        {
+          "name": "Harbour Night",
+          "mood": "Cool navy calm with a crisp cyan beacon",
+          "colors": {
+            "#F4F4F3": "#13202E",
+            "#FAFAFA": "#1A2938",
+            "#6B6B6B": "#9DB2C6",
+            "#8E8E8E": "#3FD6D0",
+            "#BDBDBD": "#3A4F64",
+            "#D9D7D3": "#0A121B",
+            "#ECEAE6": "#0F1923"
+          }
+        },
+        {
+          "name": "Pine Ember",
+          "mood": "Quiet forest dusk lit by a glowing coral spark",
+          "colors": {
+            "#F4F4F3": "#142219",
+            "#FAFAFA": "#1B2C21",
+            "#6B6B6B": "#A3BBA8",
+            "#8E8E8E": "#FF7A59",
+            "#BDBDBD": "#3B5444",
+            "#D9D7D3": "#0A140E",
+            "#ECEAE6": "#101B14"
+          }
+        },
+        {
+          "name": "Aubergine Rose",
+          "mood": "Velvety plum evening with a vivid pink pulse",
+          "colors": {
+            "#F4F4F3": "#221628",
+            "#FAFAFA": "#2B1D32",
+            "#6B6B6B": "#BEA8C6",
+            "#8E8E8E": "#FF6FAE",
+            "#BDBDBD": "#50405A",
+            "#D9D7D3": "#130B17",
+            "#ECEAE6": "#1B1120"
+          }
+        },
+        {
+          "name": "Umber Sky",
+          "mood": "Warm earthy study with a cool sky-blue highlight",
+          "colors": {
+            "#F4F4F3": "#241D15",
+            "#FAFAFA": "#2D251B",
+            "#6B6B6B": "#C2B29C",
+            "#8E8E8E": "#6EC3F2",
+            "#BDBDBD": "#54493B",
+            "#D9D7D3": "#15100A",
+            "#ECEAE6": "#1D1711"
+          }
+        },
+        {
+          "name": "Oxblood Mint",
+          "mood": "Deep wine-dark richness cut by a fresh mint accent",
+          "colors": {
+            "#F4F4F3": "#261416",
+            "#FAFAFA": "#301B1D",
+            "#6B6B6B": "#CBA9A9",
+            "#8E8E8E": "#5EE0A8",
+            "#BDBDBD": "#5A3C3F",
+            "#D9D7D3": "#160A0B",
+            "#ECEAE6": "#1F0F11"
+          }
+        }
+      ]
     }
   ]
 }

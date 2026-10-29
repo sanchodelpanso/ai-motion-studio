@@ -448,7 +448,123 @@
         "model": "claude-opus-5-5",
         "failed": [],
         "cost": 2.2822405999999997
-      }
+      },
+      "palettes": [
+        {
+          "name": "Midnight Cobalt",
+          "mood": "Cool blue-black lab bench at night, crisp and clinical",
+          "colors": {
+            "#D8D7D4": "#16181D",
+            "#E3E1DC": "#20232A",
+            "#6E6E6C": "#C9CDD4",
+            "#A8A9A7": "#6B717C",
+            "#C4C3C0": "#2C3038",
+            "#B3B0AA": "#0E1014",
+            "#9C9D9B": "#555A64",
+            "#CC4F2A": "#3D7BFF",
+            "#8A5A3E": "#C2453A",
+            "#FFA126": "#5FD4FF",
+            "#2B2B2B": "#08090B",
+            "#F4F2EE": "#3A3F49",
+            "#8E8F8D": "#474C55"
+          }
+        },
+        {
+          "name": "Carbon Lime",
+          "mood": "Matte carbon hardware with one electric green signal",
+          "colors": {
+            "#D8D7D4": "#141513",
+            "#E3E1DC": "#1F201D",
+            "#6E6E6C": "#C8C9C3",
+            "#A8A9A7": "#6C6E68",
+            "#C4C3C0": "#2B2C29",
+            "#B3B0AA": "#0C0D0B",
+            "#9C9D9B": "#575953",
+            "#CC4F2A": "#B5E61D",
+            "#8A5A3E": "#D9643A",
+            "#FFA126": "#F2E94E",
+            "#2B2B2B": "#070807",
+            "#F4F2EE": "#3A3B37",
+            "#8E8F8D": "#484A45"
+          }
+        },
+        {
+          "name": "Plum Neon",
+          "mood": "Velvety violet dusk with a hot pink pulse",
+          "colors": {
+            "#D8D7D4": "#1A1520",
+            "#E3E1DC": "#251E2C",
+            "#6E6E6C": "#D3CADB",
+            "#A8A9A7": "#75697F",
+            "#C4C3C0": "#30283A",
+            "#B3B0AA": "#100C14",
+            "#9C9D9B": "#5F5469",
+            "#CC4F2A": "#FF3D8B",
+            "#8A5A3E": "#E0A030",
+            "#FFA126": "#B48CFF",
+            "#2B2B2B": "#0A080C",
+            "#F4F2EE": "#40364A",
+            "#8E8F8D": "#4D4357"
+          }
+        },
+        {
+          "name": "Graphite Teal",
+          "mood": "Restrained near-monochrome graphite, one quiet teal light",
+          "colors": {
+            "#D8D7D4": "#121414",
+            "#E3E1DC": "#1C1F1F",
+            "#6E6E6C": "#BFC4C3",
+            "#A8A9A7": "#676C6B",
+            "#C4C3C0": "#282C2B",
+            "#B3B0AA": "#0B0C0C",
+            "#9C9D9B": "#535857",
+            "#CC4F2A": "#19C3B0",
+            "#8A5A3E": "#A86450",
+            "#FFA126": "#7FE8DA",
+            "#2B2B2B": "#070808",
+            "#F4F2EE": "#363A3A",
+            "#8E8F8D": "#454A49"
+          }
+        },
+        {
+          "name": "Forest Gold",
+          "mood": "Deep green instrument panel, calm with a gilded focus",
+          "colors": {
+            "#D8D7D4": "#131A16",
+            "#E3E1DC": "#1C2520",
+            "#6E6E6C": "#C6D1CA",
+            "#A8A9A7": "#687A70",
+            "#C4C3C0": "#26322B",
+            "#B3B0AA": "#0B100D",
+            "#9C9D9B": "#54655B",
+            "#CC4F2A": "#E8C547",
+            "#8A5A3E": "#D9573F",
+            "#FFA126": "#9CF0B0",
+            "#2B2B2B": "#060907",
+            "#F4F2EE": "#34433A",
+            "#8E8F8D": "#43524A"
+          }
+        },
+        {
+          "name": "Ember Walnut",
+          "mood": "Warm dark walnut studio, cosy with a bright yellow cue",
+          "colors": {
+            "#D8D7D4": "#1C1716",
+            "#E3E1DC": "#282120",
+            "#6E6E6C": "#D8CDC9",
+            "#A8A9A7": "#7A6D69",
+            "#C4C3C0": "#352D2B",
+            "#B3B0AA": "#110D0C",
+            "#9C9D9B": "#645854",
+            "#CC4F2A": "#FFD23F",
+            "#8A5A3E": "#C2563A",
+            "#FFA126": "#FF9E6B",
+            "#2B2B2B": "#0A0807",
+            "#F4F2EE": "#453A37",
+            "#8E8F8D": "#544845"
+          }
+        }
+      ]
     }
   ]
 }
