@@ -118,3 +118,63 @@ export async function benchComponent(c: CanvasRenderingContext2D, { draw, def, p
   });
   return { frames: frames.length, draw: stats(ms), first, strip };
 }
+
+/** The same frames through the GPU compositor (compositor.ts): where the time goes, and how close it draws. */
+export interface GLBenchResult {
+  frames: number; renderer: string;
+  /** ms a frame, all of it (keys, repaints, uploads, the composite), and each step. */
+  total: Stats; repaint: Stats; upload: Stats; composite: Stats; evaluate: Stats;
+  /** Surfaces drawn again per frame on average, of how many; and the first frame. */
+  repainted: number; surfaces: number; first: number;
+  /** Pixels that differ visibly from the 2D path's frame at three moments (share of the frame). */
+  differ: { t: number; share: number }[];
+  strip: Shot[];
+}
+/** A scene's nodes over its time through the GPU compositor; `tilt` turns one node in 3D, to see it. */
+export async function benchGL({ seq, timing, defs, made, duration, only, fps = 30, tilt, onProgress }: {
+  seq: Sequence; timing: Timing; defs: Record<string, ComponentDef>; made: CompiledComponents; duration: number; only?: Set<string>; fps?: number;
+  tilt?: { id: string; angle: number }; onProgress?: (done: number) => void;
+}): Promise<GLBenchResult> {
+  const { Compositor } = await import('./compositor.ts');
+  const glc = document.createElement('canvas'); glc.width = W; glc.height = H;
+  const comp = new Compositor(glc), gl = comp.gl, info = gl.getExtension('WEBGL_debug_renderer_info');
+  const renderer = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+  const times = Array.from({ length: Math.max(1, Math.floor(duration * fps)) }, (_, i) => i / fps);
+  const total: number[] = [], repaint: number[] = [], upload: number[] = [], composite: number[] = [], ev: number[] = [];
+  let first = 0, repainted = 0, surfaces = 0;
+  try {
+    for (const [i, t] of times.entries()) {
+      await breathe(i, times.length, onProgress);
+      let a = performance.now();
+      const frame = evaluate(seq, t, { timing, defs });
+      ev.push(performance.now() - a);
+      a = performance.now();
+      const s = comp.frame(frame, made, { t, duration, only, tilt });
+      const ms = performance.now() - a;
+      if (i === 0) { first = ms; continue; }
+      total.push(ms); repaint.push(s.redrawMs); upload.push(s.uploadMs); composite.push(s.compositeMs);
+      repainted += s.redrawn; surfaces = Math.max(surfaces, s.surfaces);
+    }
+    // how close: the 2D path's frame and the compositor's at three moments
+    const flat = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    flat.canvas.width = W; flat.canvas.height = H;
+    const differ = [.25, .5, .75].map(q => {
+      const t = Math.round(duration * q * fps) / fps, frame = evaluate(seq, t, { timing, defs });
+      comp.frame(frame, made, { t, duration, only });
+      clear(flat); made.frame(flat, t, duration, k => paintFlat(k, frame, made, { only }));
+      const x = flat.getImageData(0, 0, W, H).data, y = comp.pixels();
+      let n = 0;
+      for (let k = 0; k < x.length; k += 4) if (Math.abs(x[k] - y[k]) > 24 || Math.abs(x[k + 1] - y[k + 1]) > 24 || Math.abs(x[k + 2] - y[k + 2]) > 24) n++;
+      return { t, share: n / (W * H) };
+    });
+    const strip = [.2, .4, .6, .8].map(q => {
+      const t = Math.round(duration * q * fps) / fps;
+      comp.frame(evaluate(seq, t, { timing, defs }), made, { t, duration, only, tilt });
+      const k = document.createElement('canvas'); k.width = 320; k.height = 180;
+      k.getContext('2d')!.drawImage(glc, 0, 0, 320, 180);
+      return { label: `${t.toFixed(2)} s${tilt ? ' · tilted' : ''}`, url: k.toDataURL('image/jpeg', .82) };
+    });
+    return { frames: times.length, renderer, total: stats(total), repaint: stats(repaint), upload: stats(upload), composite: stats(composite), evaluate: stats(ev),
+      repainted: repainted / Math.max(1, total.length), surfaces, first, differ, strip };
+  } finally { comp.dispose(); }
+}

@@ -15,6 +15,9 @@ export interface CompiledComponents {
   components: Record<string, ComponentDraw>;
   /** The kit's __frame: the background, the transition in from `prev`, `paint` for the scene, then the look's finish. */
   frame(c: CanvasRenderingContext2D, s: number, d: number, paint: (c: CanvasRenderingContext2D) => void, prev?: CanvasImageSource | null): void;
+  /** The look's background alone, and its finish alone (what goes over everything), for a compositor that lays them apart. */
+  background(c: CanvasRenderingContext2D, s: number): void;
+  finish(c: CanvasRenderingContext2D, s: number): void;
 }
 
 /**
@@ -34,7 +37,9 @@ export function componentsSource(style: string, codes: ComponentCode[], shared: 
   const visit = (k: ComponentCode) => { if (seen.has(k.type)) return; seen.add(k.type); const b = k.base && byType.get(k.base); if (b) visit(b); ordered.push(k); };
   codes.forEach(visit);
   return `"use strict";\n${ANIMATIC_KIT}\n${style}\n;const __components = {};\n${ordered.map(one).join('')}`
-    + `return { components: __components, frame: function (c, s, d, paint, prev) { __now = s; __frame(c, s, d, ${JSON.stringify(transition)}, paint, prev); } };`;
+    + `return { components: __components, frame: function (c, s, d, paint, prev) { __now = s; __frame(c, s, d, ${JSON.stringify(transition)}, paint, prev); },`
+    + ` background: function (c, s) { __now = s; c.fillStyle = P.deep; c.fillRect(0, 0, W, H); c.save(); background(c, s); c.restore(); },`
+    + ` finish: function (c, s) { __now = s; if (typeof overlay === 'function') { c.save(); overlay(c, s); c.restore(); } } };`;
 }
 
 export const compileComponents = (source: string) => new Function(source)() as CompiledComponents;
@@ -55,10 +60,11 @@ function scratchAt(depth: number, w: number, h: number) {
  * the opacity of its whole picture, as a surface's is in the compositor: it is drawn on a canvas of its own and laid
  * down at that opacity, so it fades as one, whatever alpha its component's code sets. A component made of parts is
  * drawn by them; one with no code yet is drawn by `missing` (the wireframe's box), or, without it, is an error.
- * `only` draws just those layers (and what is inside them), each where it is in the scene.
+ * `only` draws just those layers (and what is inside them), each where it is in the scene. `placed` leaves the camera
+ * out: each layer is drawn where its own transform puts it, for a compositor that places it (compositor.ts).
  */
 export function paintFlat(c: CanvasRenderingContext2D, frame: FrameState, compiled: CompiledComponents,
-  env: { start?: number; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void; only?: Set<string> } = {}) {
+  env: { start?: number; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void; only?: Set<string>; placed?: boolean } = {}) {
   const x: DrawExtras = { t: ambient(frame, env) };
   const [vx, vy, zoom] = frame.view;
   const shown = (l: LayerState): boolean => !env.only || env.only.has(l.id) || l.children.some(shown);
@@ -68,7 +74,7 @@ export function paintFlat(c: CanvasRenderingContext2D, frame: FrameState, compil
     if (!(l.at.a > 0) || !(inside || shown(l))) return;
     const whole = inside || !env.only || env.only.has(l.id);
     c.save();
-    if (top && l.space === 'world') { c.translate(800, 450); c.scale(zoom, zoom); c.translate(-vx, -vy); }
+    if (top && l.space === 'world' && !env.placed) { c.translate(800, 450); c.scale(zoom, zoom); c.translate(-vx, -vy); }
     c.translate(l.at.x, l.at.y);
     if (l.at.rot) c.rotate(l.at.rot);
     if (l.at.sc !== 1) c.scale(l.at.sc, l.at.sc);

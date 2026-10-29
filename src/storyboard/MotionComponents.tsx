@@ -5,7 +5,7 @@
 // measured: how long a frame takes to draw in this browser, and a strip of what it draws (src/mg/bench.ts).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
-import { benchComponent, benchNodes, placeBox, sweep, W, H, type BenchResult, type Stats } from '../mg/bench.ts';
+import { benchComponent, benchGL, benchNodes, placeBox, sweep, W, H, type BenchResult, type GLBenchResult, type Stats } from '../mg/bench.ts';
 import { evaluate } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { KIT_DEFS } from '../mg/kit.ts';
@@ -190,6 +190,9 @@ function Bench({ target, data, compiledFor, onClose, onUse }: {
   const [live, setLive] = useState<{ ms: number; label: string } | null>(null);
   const [result, setResult] = useState<BenchResult | null>(null);
   const [measuring, setMeasuring] = useState<number | null>(null);
+  // the same frames through the GPU compositor (MG-17 phase 0.2), optionally with one node tilted in 3D
+  const [gl, setGl] = useState<GLBenchResult | null>(null);
+  const [tilt, setTilt] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => { let gone = false; compiledFor(key).then(m => !gone && setMade(m), e => !gone && setError((e as Error).message)); return () => { gone = true; }; }, [key, compiledFor]);
 
@@ -246,6 +249,16 @@ function Bench({ target, data, compiledFor, onClose, onUse }: {
     setMeasuring(null);
   };
 
+  const measureGL = async () => {
+    if (!made || target.kind !== 'nodes') return;
+    setPlaying(false); setMeasuring(0); setGl(null); setError('');
+    try {
+      // (a group is not a surface: its children are)
+      const first = target.ids.find(id => sv.seq.instances.find(n => n.id === id)?.type !== 'group') ?? sv.seq.instances.find(n => n.type !== 'camera' && n.type !== 'group')?.id;
+      setGl(await benchGL({ seq: sv.seq, timing, defs: data.defs, made: made.made, duration: sv.duration, only, tilt: tilt && first ? { id: first, angle: .45 } : undefined, onProgress: setMeasuring }));
+    } catch (e) { setError((e as Error).message); }
+    setMeasuring(null);
+  };
   const what = target.kind === 'component'
     ? `${target.entry.type}${target.entry.own ? ` (${target.entry.own})` : ''}, ${tr('as')} ${use!.node.id} ${tr('has it')}`
     : `${target.ids.length ? target.ids.join(', ') : tr('the whole scene')} · ${sceneName(sv)}`;
@@ -258,6 +271,10 @@ function Bench({ target, data, compiledFor, onClose, onUse }: {
       </label>}
       <button type="button" className="btn ghost" onClick={() => setPlaying(p => !p)} disabled={measuring !== null}>{playing ? tr('Pause') : tr('Play')}</button>
       <button type="button" className="btn" onClick={() => void measure()} disabled={!made || measuring !== null}>{measuring !== null ? `${tr('Measuring')}… ${Math.round(measuring * 100)}%` : tr('Measure every frame')}</button>
+      {target.kind === 'nodes' && <>
+        <button type="button" className="btn ghost" onClick={() => void measureGL()} disabled={!made || measuring !== null} title={tr('The same frames through the GPU compositor: each node drawn once into a surface and laid down by WebGL, drawn again only when its content changes')}>{tr('Measure with the GPU compositor')}</button>
+        <label className="mg-check" title={tr('Tilts the first ticked node (or the scene\'s first) 25° in 3D in the compositor\'s strip')}><input type="checkbox" checked={tilt} onChange={e => setTilt(e.target.checked)} /> {tr('tilt one node in 3D')}</label>
+      </>}
       <button type="button" className="btn ghost" onClick={onClose}>{tr('Close')}</button>
     </div>
     {error && <p className="mg-note err">{error}</p>}
@@ -288,5 +305,22 @@ function Bench({ target, data, compiledFor, onClose, onUse }: {
       </div>
     </div>
     {result && <div className="mgc-strip">{result.strip.map((s, i) => <figure key={i}><img src={s.url} alt="" /><figcaption>{s.label}</figcaption></figure>)}</div>}
+    {gl && <div className="mgc-gl">
+      <h4>{tr('GPU compositor')} · {gl.renderer}</h4>
+      <table className="mgc-stats">
+        <thead><tr><th>ms {tr('a frame')}</th><th>{tr('median')}</th><th>p95</th><th>{tr('max')}</th><th>{tr('mean')}</th></tr></thead>
+        <tbody>
+          {result?.draw && row(tr('2D canvas, as now'), result.draw)}
+          {row(tr('GPU compositor, all of it'), gl.total)}
+          {row(tr('… repainting surfaces'), gl.repaint)}
+          {row(tr('… uploading them to the GPU'), gl.upload)}
+          {row(tr('… compositing'), gl.composite)}
+        </tbody>
+      </table>
+      <p className="mg-kv"><span>{tr('repainted')}</span> {gl.repainted.toFixed(2)} {tr('of')} {gl.surfaces} {tr('surfaces a frame on average (a group\'s children are surfaces; the background and finish only when they change with time)')} · {tr('the first frame')} {ms(gl.first)} ms</p>
+      <p className="mg-kv"><span>{tr('differs')}</span> {gl.differ.map(d => `${(d.share * 100).toFixed(2)}% ${tr('at')} ${d.t.toFixed(1)} s`).join(' · ')} {tr('from the 2D canvas (filtering at edges, and drawing past a node\'s box is cut at its margin)')}</p>
+      {!result && <p className="hint">{tr('Measure every frame too, to compare with the 2D canvas.')}</p>}
+      <div className="mgc-strip">{gl.strip.map((s, i) => <figure key={i}><img src={s.url} alt="" /><figcaption>{s.label}</figcaption></figure>)}</div>
+    </div>}
   </div>;
 }
