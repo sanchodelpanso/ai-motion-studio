@@ -1,0 +1,73 @@
+// The motion graph in the video (docs/motion-graph-plan.md, MG-17 phase 2's one engine facade): a scene whose take is
+// chosen to play (the motion graph's `play`) is drawn from its graph wherever the video plays, the Animatic, the
+// Editor, Review and the export, all of which draw through drawSketch. A board's chosen takes are fetched once, solved
+// on the voice by the server and with the look's components compiled, and kept here; each becomes an AnimaticScene, so
+// the players need not know a scene is a graph. Until they are fetched, or where none is chosen, scenes play as before.
+import type { AnimaticScene } from '../storyboard/animatic.ts';
+import { evaluate } from './evaluate.ts';
+import { compileComponents, paintFlat } from './flat.ts';
+import type { ComponentDef, Sequence } from './types.ts';
+import { typeColour } from './wireframe.ts';
+
+/** A scene's chosen take as the server sends it: its graph, its windows on the voice, and its components' code. */
+export interface PlayedScene {
+  scene: string; key: string; duration: number;
+  seq: Sequence; laid: [string, [number, number]][]; solved: [string, [number, number]][];
+  defs: Record<string, ComponentDef>;
+  /** The look's components for the scene, its transition in included (componentsSource). */
+  source: string;
+}
+/** A scene drawn from its graph: an AnimaticScene that says which take it is. */
+export type MotionScene = AnimaticScene & { motion: string };
+
+const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number } | 'loading'>();
+let generation = 0;
+const listeners = new Set<() => void>();
+/** Bumped whenever a board's chosen takes change, so what was drawn from the old ones is drawn again. */
+export const motionGeneration = () => generation;
+export function onMotionPlayback(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }
+
+/** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
+export function motionScene(p: PlayedScene): MotionScene {
+  const made = compileComponents(p.source), timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(p.seq, s, { timing, defs: p.defs }), made, {
+    // a node whose component has no code yet shows where it is, as the workspace's wireframe has it
+    missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
+  });
+  return {
+    motion: p.key,
+    frame: (c, s, d, prev) => made.frame(c, s, d, k => paint(k, s), prev),
+    draw: (c, s) => paint(c, s),
+    background: (c, s) => made.frame(c, s, p.duration, () => {}),
+    palette: {},
+  };
+}
+
+/** The chosen takes of a board, fetched and compiled (again, when `fresh`). A take that does not compile plays as before. */
+export async function loadMotionPlayback(board: string, { fresh = false } = {}) {
+  const had = boards.get(board);
+  if (had && had !== 'loading' && !fresh) return had.scenes;
+  boards.set(board, 'loading');
+  const scenes = new Map<string, MotionScene>();
+  try {
+    const res = await fetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`);
+    const body = res.ok ? await res.json() as { scenes: PlayedScene[] } : { scenes: [] };
+    for (const p of body.scenes) {
+      try { scenes.set(p.scene, motionScene(p)); } catch (e) { console.warn(`[motion graph] ${p.key} does not compile: ${(e as Error).message}`); }
+    }
+  } catch { /* no API here: the scenes play as before */ }
+  boards.set(board, { scenes, at: Date.now() });
+  generation++;
+  listeners.forEach(fn => fn());
+  return scenes;
+}
+
+/**
+ * The scene drawn from its graph, if its take is chosen to play: null while the board's are fetched (the first ask
+ * starts it) and for every other scene.
+ */
+export function playedMotionScene(board: string, sceneId: string): MotionScene | null {
+  const b = boards.get(board);
+  if (b === undefined && typeof fetch === 'function' && typeof location !== 'undefined') { void loadMotionPlayback(board); return null; }
+  return b && b !== 'loading' ? b.scenes.get(sceneId) ?? null : null;
+}

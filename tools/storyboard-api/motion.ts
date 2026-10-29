@@ -4,7 +4,7 @@ import { componentRunning, writeComponent } from '../motion/component-agent.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
-import { componentsOf, logOps, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
+import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 
 /**
@@ -20,6 +20,10 @@ import { readStoryboard } from '../storyboard-store.ts';
  *   POST  /api/storyboards/<name>/motion/ops              {key, ops}: ops on a scene's graph, by hand (src/mg/ops.ts),
  *                                                         checked as a batch and logged; answers the scene solved again
  *                                                         and the ops that undo them, or 422 with where it is refused
+ *   GET   /api/storyboards/<name>/motion/play             the takes chosen to play in the video, solved and with their
+ *                                                         components' code, for every player (src/mg/playback.ts)
+ *   POST  /api/storyboards/<name>/motion/play             {scene, key}: that take plays the scene in the video; key null:
+ *                                                         the scene plays its drawing again
  *   POST  /api/storyboards/<name>/motion/share            {key, types?}: a take's own types made the board's, with their
  *                                                         code and sheets; says which stayed the take's and why
  */
@@ -32,6 +36,26 @@ const inTurn = <T>(board: string, job: () => Promise<T>): Promise<T> => {
 };
 
 export const motionRoutes: Routes = async (req, res, url) => {
+  const pl = /^\/api\/storyboards\/([^/]+)\/motion\/play$/.exec(url);
+  if (pl) {
+    const board = decodeURIComponent(pl[1]);
+    if (req.method === 'GET') return reply(res, 200, await motionPlay(await readStoryboard(board)));
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; key?: unknown };
+    if (typeof body.scene !== 'string' || !(typeof body.key === 'string' || body.key === null)) return reply(res, 400, { error: '{scene, key}: the scene, and the take it plays (null: its drawing).' });
+    const { scene, key } = body as { scene: string; key: string | null };
+    return inTurn(board, async () => {
+      const motion = await readMotion(board);
+      if (!motion) return reply(res, 404, { error: 'This storyboard has no motion graph.' });
+      if (key !== null && motion.sequences[key]?.scene !== scene) return reply(res, 400, { error: `"${key}" is not a take of ${scene}.` });
+      const play = { ...motion.play };
+      if (key === null) delete play[scene]; else play[scene] = key;
+      motion.play = play;
+      if (!Object.keys(play).length) delete motion.play;
+      await writeMotion(board, motion);
+      return reply(res, 200, { play });
+    });
+  }
   const o = /^\/api\/storyboards\/([^/]+)\/motion\/ops$/.exec(url);
   if (o) {
     const board = decodeURIComponent(o[1]);

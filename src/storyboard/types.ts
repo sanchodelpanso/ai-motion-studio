@@ -816,6 +816,8 @@ export interface Animatic {
   compiled?: boolean;
   /** Drawn in a scene graph look: its scenes that are graphs (JSON) draw with this; the rest run on `style`. */
   graph?: GraphLook;
+  /** Drawn as the video plays it (drawnInLook with video): only there does a scene whose motion graph take is chosen play from its graph. */
+  video?: boolean;
   /** Scenes drawn in a look of their own (sceneLooks), by scene id: their code is in `scenes`, and runs on this style. */
   styles?: Record<string, { look: string; style: string }>;
   /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */

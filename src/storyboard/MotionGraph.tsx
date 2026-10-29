@@ -11,6 +11,7 @@ import { cameraOf, evaluate, REFERENCE_VIEW } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
 import { applyOps, refused, type Op } from '../mg/ops.ts';
+import { loadMotionPlayback } from '../mg/playback.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
 import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, View } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
@@ -89,13 +90,26 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     try {
       const r = await motionApi.ops(doc.id, sv.key, ops);
       setData(d => d && { ...d, scenes: d.scenes.map(x => x.key === r.view.key ? r.view : x) });
+      // a take the video plays: the players draw it as it is now
+      if (data?.play?.[sv.scene] === sv.key) void loadMotionPlayback(doc.id, { fresh: true });
       setHistory(h => to === 'undo' ? { ...h, undo: h.undo.slice(0, -1), redo: [...h.redo, { ops: r.inverse, label }] }
         : to === 'redo' ? { ...h, redo: h.redo.slice(0, -1), undo: [...h.undo, { ops: r.inverse, label }] }
         : { ...h, undo: [...h.undo, { ops: r.inverse, label }], redo: [] });
       setEdit({ note: to === 'undo' ? `${tr('Undone')}: ${label}` : to === 'redo' ? `${tr('Redone')}: ${label}` : label });
     } catch (e) { setEdit({ note: (e as Error).message, error: true }); }
     setDraft(null);
-  }, [sv, doc.id]);
+  }, [sv, doc.id, data?.play]);
+  // The take this scene plays in the video, or its drawing again.
+  const choosePlay = async (on: boolean) => {
+    if (!sv) return;
+    setEdit({ note: on ? tr('Playing this take in the video…') : tr('Playing the scene\'s drawing again…'), busy: true });
+    try {
+      const r = await motionApi.play(doc.id, sv.scene, on ? sv.key : null);
+      setData(d => d && { ...d, play: r.play });
+      await loadMotionPlayback(doc.id, { fresh: true });
+      setEdit({ note: on ? `${sv.key} ${tr('plays scene')} ${sv.index + 1} ${tr('in the video: the Animatic, the Editor, Review and the export draw it from its graph')}` : `${tr('Scene')} ${sv.index + 1} ${tr('plays its drawing again')}` });
+    } catch (e) { setEdit({ note: (e as Error).message, error: true }); }
+  };
   const undo = useCallback(() => { const u = history.undo.at(-1); if (u && !edit.busy) void commit(u.ops, u.label, 'undo'); }, [history, edit.busy, commit]);
   const redo = useCallback(() => { const u = history.redo.at(-1); if (u && !edit.busy) void commit(u.ops, u.label, 'redo'); }, [history, edit.busy, commit]);
   useEffect(() => {
@@ -232,8 +246,11 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     <div className="mg-bar">
       <label className="mg-scene">{tr('Scene')}
         <select value={sv.key} onChange={e => pickScene(e.target.value)}>
-          {data.scenes.map(s => <option key={s.key} value={s.key}>{String(s.index + 1).padStart(2, '0')} · {s.title}{s.key !== s.scene ? ` · ${tr('take')} ${s.key.split('@')[1]}` : ''}</option>)}
+          {data.scenes.map(s => <option key={s.key} value={s.key}>{String(s.index + 1).padStart(2, '0')} · {s.title}{s.key !== s.scene ? ` · ${tr('take')} ${s.key.split('@')[1]}` : ''}{data.play?.[s.scene] === s.key ? ` · ▶ ${tr('in the video')}` : ''}</option>)}
         </select>
+      </label>
+      <label className="mg-check" title={tr('Wherever the video plays (the Animatic, the Editor, Review, the export), this scene is drawn from this take\'s graph instead of its drawing.')}>
+        <input type="checkbox" checked={data.play?.[sv.scene] === sv.key} disabled={!!edit.busy || errors.length > 0} onChange={e => void choosePlay(e.target.checked)} /> {tr('Plays in the video')}
       </label>
       <div className="mg-seg" role="group" aria-label={tr('View')}>
         {([['graph', tr('Graph')], ['wire', tr('Wireframe')], ['render', tr('Render')]] as const).map(([m, label]) =>

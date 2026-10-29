@@ -9,6 +9,7 @@ import { benchComponent, benchNodes, placeBox, sweep, W, H, type BenchResult, ty
 import { evaluate } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import { KIT_DEFS } from '../mg/kit.ts';
+import { loadMotionPlayback } from '../mg/playback.ts';
 import type { Timing } from '../mg/time.ts';
 import type { ComponentDef, Instance, MotionSceneView, MotionView, Value } from '../mg/types.ts';
 import { resolveDefs, sequenceDefs } from '../mg/validate.ts';
@@ -74,6 +75,8 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
       } catch (err) { setNote({ text: `${e.type}: ${(err as Error).message}`, error: true }); break; }
     }
     setBusy(null); compiled.current.clear(); await load();
+    // the video draws with the new code too
+    void loadMotionPlayback(doc.id, { fresh: true });
   };
   // A take's own type made the board's: every scene may place it, and its code is written once for all of them.
   const share = async (e: Entry) => {

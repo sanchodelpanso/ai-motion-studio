@@ -3,6 +3,7 @@
 // muxes it with the voice-over into an MP4. Nothing drops, and the tab can sit in the background meanwhile.
 import { loadAssetImages } from './asset-images.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
+import { loadMotionPlayback } from '../mg/playback.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
 import { activeTake, durationOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
@@ -143,6 +144,8 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   await Promise.all(SKETCH_FONTS.map(f => document.fonts.load(f))).catch(() => undefined);
   // The pictures pic() draws (the video's logos and photos) must be in hand before the first frame.
   await loadAssetImages(doc).catch(() => undefined);
+  // scenes played from their motion graph: fetched before the first frame, so none is drawn the old way
+  await loadMotionPlayback(doc.id, { fresh: true }).catch(() => undefined);
   const { id, cues } = await videoApi.start({ board: doc.id, width, height, fps, from, to, subtitles: settings.subtitles, label: settings.label,
     ...(settings.volume !== undefined && { volume: settings.volume }), music: settings.music, effects: settings.effects, ...(settings.review && { review: true }), ...(quality === 'low' && { audioKbps: SMALL_AUDIO_KBPS }), ...(settings.dub && { dub: settings.dub }) });
   const lines = settings.review ? reviewLines(doc, from, to, cues) : [];

@@ -10,6 +10,7 @@ import { wordAtOf } from '../../src/mg/edit.ts';
 import { isWord, solveTiming, type Timing } from '../../src/mg/time.ts';
 import { resolveDefs, sequenceDefs, validate } from '../../src/mg/validate.ts';
 import { transitionOf } from '../../src/storyboard/animatic.ts';
+import type { PlayedScene } from '../../src/mg/playback.ts';
 import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
 import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionSceneView, MotionView, WordRef } from '../../src/mg/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
@@ -119,7 +120,24 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
   const { defs, codes } = await componentsOf(doc.id, motion);
   const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
   const scenes = Object.keys(motion.sequences).flatMap(key => sceneView(doc, motion, key, defs, codes) ?? []);
-  return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)) };
+  return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)), play: motion.play ?? {} };
+}
+
+/**
+ * The takes chosen to play in the video, for every player (src/mg/playback.ts): each solved on its voice, with the
+ * look's components compiled for its scene. One with errors is left out, and says why: its scene plays as before.
+ */
+export async function motionPlay(doc: StoryboardDoc): Promise<{ scenes: PlayedScene[]; left: { scene: string; key: string; why: string }[] }> {
+  const motion = await readMotion(doc.id), scenes: PlayedScene[] = [], left: { scene: string; key: string; why: string }[] = [];
+  if (!motion?.play) return { scenes, left };
+  const { defs, codes } = await componentsOf(doc.id, motion), resolved = resolveDefs(defs);
+  for (const [scene, key] of Object.entries(motion.play)) {
+    const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
+    const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
+    if (!view || error) { left.push({ scene, key, why: `${error!.where}: ${error!.message}` }); continue; }
+    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source });
+  }
+  return { scenes, left };
 }
 
 /** One sequence as the workspace shows it: solved on its voice, with its problems, the types with code and their sheets. */

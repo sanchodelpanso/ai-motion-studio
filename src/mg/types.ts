@@ -147,6 +147,11 @@ export interface MotionDoc {
   /** The components its scenes place: their vocabulary, and their code in the look once the component job wrote it. */
   components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] } }>;
   sequences: Record<string, Sequence>;
+  /**
+   * The take each scene plays in the video, by scene id: drawn from its graph wherever the video plays (src/mg/playback.ts).
+   * A scene not named here plays its drawing as before.
+   */
+  play?: Record<string, string>;
 }
 
 /** The camera: the point at the centre of the frame and the zoom, as the kit's camera() keys have it. */
@@ -195,4 +200,8 @@ export interface MotionSceneView {
   sheets: Record<string, string>;
 }
 /** A board's motion graph for the workspace: the look its components are written in, their vocabulary, which have code, and its scenes. */
-export interface MotionView { look: string | null; defs: Record<string, ComponentDef>; coded: string[]; scenes: MotionSceneView[] }
+export interface MotionView {
+  look: string | null; defs: Record<string, ComponentDef>; coded: string[]; scenes: MotionSceneView[];
+  /** The take each scene plays in the video, by scene id (the motion graph's `play`). */
+  play?: Record<string, string>;
+}
