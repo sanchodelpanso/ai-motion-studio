@@ -439,6 +439,22 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         : `${tr('Shortened')} ${r.lines.length}: ${tr('speak them again in the Voice tab')}` });
     } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
   };
+  // A voice-over clip deleted in the Editor: its sentence taken out of the plan (undone from the plan's history, not
+  // ⌘Z, so it asks first) and the voice laid out again without it (tools/remove-sentences.ts).
+  const [removing, setRemoving] = useState<{ busy: boolean; said?: string; error?: string }>({ busy: false });
+  const removeSentence = async (clip: string) => {
+    const k = clip.lastIndexOf('__'), scene = doc.scenes.find(s => s.id === clip.slice(0, k)), part = scene?.narration.find(n => n.id === clip.slice(k + 2));
+    if (!scene || !part || isPause(part) || removing.busy) return;
+    if (!window.confirm(`${tr('Take this sentence out of the narration?')}\n\n“${part.say}”\n\n${tr('It goes from the plan as a new revision (put it back from the plan\'s history, not with ⌘Z), and the voice-over is laid out again without it.')}`)) return;
+    setRemoving({ busy: true });
+    selectInCut(null);
+    try {
+      const r = await planApi.removeSentences(doc.id, [clip]);
+      onReplace(r.doc);
+      void voice.refresh();
+      setRemoving({ busy: false, said: `${tr('Took out')} ${r.removed} ${r.removed === 1 ? tr('sentence') : tr('sentences')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}` });
+    } catch (e) { setRemoving({ busy: false, error: (e as Error).message }); }
+  };
   /**
    * The Inspector, opened only from its button: beside the 2D scene player, as tall as the video, in turn with the
    * scene's Comments and Build (so opening it shifts nothing); over the page's right for the sketch, 3D and Compare.
@@ -685,7 +701,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const inspectorBody = <>
     {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
     {cut.selected
-      ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error} />
+      ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error}
+        onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined} />
       : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
         onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
   </>;
@@ -1031,6 +1048,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <EditorTimeline doc={cut.doc} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
+        onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
         statuses={animaticStatuses} onBeat={(scene, k) => setBeatAsk(a => ({ scene, k, n: (a?.n ?? 0) + 1 }))}
         lead={dub && dubbed ? <>
           <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
@@ -1043,6 +1061,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
             {shortening.busy ? tr('Shortening…') : `${tr('Shorten')} ${shortenAsks.length} ${shortenAsks.length === 1 ? tr('sentence') : tr('sentences')}`}</button>}
           {shortening.said && !shortening.busy && <span className="hint" role="status">{shortening.said}</span>}
           {shortening.error && <span className="error" role="alert">{shortening.error}</span>}
+          {removing.busy && <span className="hint" role="status">{tr('Taking the sentence out…')}</span>}
+          {removing.said && !removing.busy && <span className="hint" role="status">{removing.said}</span>}
+          {removing.error && <span className="error" role="alert">{removing.error}</span>}
         </>}
         trail={editing && <>
           <span className="editor-history" role="group" aria-label={tr('History')}>

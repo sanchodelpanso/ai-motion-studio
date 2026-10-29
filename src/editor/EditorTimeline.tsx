@@ -64,10 +64,12 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
+  /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
+  onRemoveSentence?(clip: string): void;
   /** What each scene is in the 2D, as the scene strip says it: a line under it. */
   statuses?: (SceneStatus | undefined)[];
   /** The page's own controls in the timeline's one row of tools: first (viewing or editing), and last (history, Inspector). */
@@ -141,8 +143,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly, lanes });
-  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly, lanes };
+  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence });
+  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -583,6 +585,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
       const frame = e.key === ',' ? -1 / EDIT_FPS : e.key === '.' ? 1 / EDIT_FPS : 0;
       const by = frame ? Math.sign(frame) : e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = frame ? 1 / EDIT_FPS : e.shiftKey ? 0.01 : 0.05;
       const reset = e.key === 'Delete' || e.key === 'Backspace';
+      if (reset && e.shiftKey && selected.kind === 'clip' && live.current.onRemoveSentence) { e.preventDefault(); live.current.onRemoveSentence(selected.clip); return; }
       if (!by && !reset) return;
       let op: EditOp | null = null;
       const doc = live.current.doc;

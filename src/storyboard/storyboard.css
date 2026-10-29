@@ -3106,6 +3106,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .cut-summary dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 6px 0 14px; font-size: var(--text-ui); }
 .sb .cut-summary dt { color: var(--muted); }
 .sb .cut-summary dd { margin: 0; font-family: var(--mono); font-size: var(--text-caption); color: var(--text); }
+.sb .cut-summary .quiet.danger { color: var(--err); }
 .sb .analysis-progress { display: grid; gap: 6px; margin: 6px 0 12px; }
 .sb .analysis-progress progress { width: 100%; height: 6px; accent-color: var(--cyan); }
 .sb .fader { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 8px; margin: 2px 0; font-size: var(--text-caption); color: var(--soft); }

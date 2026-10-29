@@ -9,6 +9,7 @@ import { activityOf, during } from '../activity.ts';
 import { sgActivity, sgEnded } from '../vite-sg.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from '../specialist-review.ts';
 import { shortenSentences } from '../shorten.ts';
+import { removeSentences } from '../remove-sentences.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, reviseByHand, startRegeneration, type HandRevision } from '../plan-regenerate.ts';
 import { sceneForPrompt } from '../../src/storyboard/generate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from '../scene-versions.ts';
@@ -25,6 +26,8 @@ import { ENGINES } from './common.ts';
  *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
  *   POST  /api/storyboards/<name>/shorten    the sentences dragged shorter in the Editor rewritten to fit and spoken again
+ *   POST  /api/storyboards/<name>/remove-sentences  {clips} the sentences of voice-over clips deleted in the Editor taken out
+ *                                            of the plan (one revision), the voice laid out again (tools/remove-sentences.ts)
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
  *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
@@ -120,6 +123,10 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       return reply(res, 200, await changeFindings(name, change));
     }
     if (what === 'shorten') return reply(res, 200, await shortenSentences(name));
+    if (what === 'remove-sentences') {
+      if (!Array.isArray(body.clips) || !body.clips.length || body.clips.length > 200 || !body.clips.every(c => typeof c === 'string')) return reply(res, 400, { error: 'Say which sentences: {clips: ["<scene>__<part>", …]}.' });
+      return reply(res, 200, await removeSentences(name, body.clips as string[]));
+    }
     if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
     if (what === 'specialists/run') {
       const kind = body.kind === undefined ? undefined : ALL_SPECIALISTS.find(k => k === body.kind);
