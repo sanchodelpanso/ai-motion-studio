@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SKETCH_FONTS, drawSketch } from '../storyboard/sketches/index.ts';
 import { durationOf, type StoryboardDoc } from '../storyboard/types.ts';
-import { codeKey } from '../storyboard/voice-timing.ts';
+import { codeKey, sceneRetime } from '../storyboard/voice-timing.ts';
 import { MOTION_RATE, type SceneMotion } from './motion.ts';
 
 const W = 128, H = 72;
@@ -34,11 +34,12 @@ function save(board: string, keys: string[]) {
   try { localStorage.setItem(`${STORE}.${board}`, JSON.stringify(Object.fromEntries(keys.flatMap(k => cache.has(k) ? [[k, encode(cache.get(k)!)]] : [])))); } catch { /* storage full or off */ }
 }
 
-/** What a scene's frames depend on: its drawing, its look's style, its length and its clocks. */
+/** What a scene's frames depend on: its drawing, its look's style, its length, its clocks and its hand retime. */
 function sceneKey(doc: StoryboardDoc, index: number) {
   const s = doc.scenes[index], code = doc.animatic?.scenes[s.id] ?? '', style = doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style ?? '';
-  const clock = s.visualClocks?.find(c => c.code === codeKey(code));
-  return [VERSION, s.id, durationOf(s).toFixed(3), codeKey(code), codeKey(style), JSON.stringify(s.camera?.transition ?? null), clock ? codeKey(JSON.stringify(clock)) : '', s.dubClock ? codeKey(JSON.stringify(s.dubClock)) : ''].join('|');
+  const clock = s.visualClocks?.find(c => c.code === codeKey(code)), retime = sceneRetime(doc, s, code);
+  return [VERSION, s.id, durationOf(s).toFixed(3), codeKey(code), codeKey(style), JSON.stringify(s.camera?.transition ?? null), clock ? codeKey(JSON.stringify(clock)) : '', s.dubClock ? codeKey(JSON.stringify(s.dubClock)) : '',
+    retime ? codeKey(JSON.stringify(retime)) : ''].join('|');
 }
 
 /**

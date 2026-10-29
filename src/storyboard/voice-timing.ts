@@ -64,9 +64,22 @@ function sampleClock(clock: { points: [number, number][]; fill?: 'stretch' }, se
   return sampled;
 }
 
-export function visualTime(scene: StoryScene, code: string, seconds: number) {
+/** What a hand retime of a scene (SceneEdit.retime) was made on: the scene's voice as laid out, and its drawing. */
+export const retimeKey = (scene: StoryScene, code: string) =>
+  ({ voice: codeKey(`${scene.voiceTiming?.duration ?? durationOf(scene)}|${JSON.stringify(scene.voiceTiming?.parts ?? [])}`), code: codeKey(code) });
+/** The scene's hand retime while it is laid out and drawn as when it was made; after that it lapses. */
+export function sceneRetime(doc: StoryboardDoc, scene: StoryScene, code: string): [number, number][] | undefined {
+  const r = doc.edit?.scenes?.[scene.id]?.retime;
+  if (!r || !code) return undefined;
+  const key = retimeKey(scene, code);
+  return r.voice === key.voice && r.code === key.code ? r.points : undefined;
+}
+
+export function visualTime(scene: StoryScene, code: string, seconds: number, retime?: [number, number][]) {
   // A dub plays the board's scene slowed where its speech runs longer: back to the board's time first, then on as there.
   if (scene.dubClock) seconds = sampleClock(scene.dubClock, seconds);
+  // Animations played longer by hand: the scene's own time remapped first, then on through its drawing's clock.
+  if (retime) seconds = mapTime(seconds, retime);
   const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
   if (!clock) return { seconds, duration: scene.dubClock?.duration ?? durationOf(scene) };
   return { seconds: sampleClock(clock, seconds), duration: clock.duration };

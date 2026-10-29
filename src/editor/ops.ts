@@ -107,7 +107,7 @@ export function describeOp(o: EditOp): string {
     case 'duck': return o.duck.on === false ? 'Ducking off' : `Ducking${o.duck.amount !== undefined ? ` ${signed(o.duck.amount, 'dB')}` : ''}`;
     case 'clip': return o.reset ? `Sentence ${o.clip.split('__').pop()} as spoken` : `Sentence ${o.clip.split('__').pop()}: ${Object.keys(o.set ?? {}).join(', ')}`;
     case 'gap': return o.keep === null ? 'Pause as spoken' : `Pause to ${Math.round(o.keep * 1000)} ms`;
-    case 'scene': return o.reset ? `Scene ${o.scene} as laid out` : o.set?.duration === null ? `Scene ${o.scene} at its natural length` : o.set?.duration !== undefined ? `Scene ${o.scene} to ${o.set.duration.toFixed(2)} s` : `Scene ${o.scene}: ${Object.keys(o.set ?? {}).join(', ')}`;
+    case 'scene': return o.reset ? `Scene ${o.scene} as laid out` : o.set?.retime === null ? `Scene ${o.scene}'s animations as drawn` : o.set?.retime ? `An animation of ${o.scene} played longer` : o.set?.duration === null ? `Scene ${o.scene} at its natural length` : o.set?.duration !== undefined ? `Scene ${o.scene} to ${o.set.duration.toFixed(2)} s` : `Scene ${o.scene}: ${Object.keys(o.set ?? {}).join(', ')}`;
     case 'sceneGap': return o.seconds === null ? `The ${keyName(o.key)} of ${o.scene} as laid out` : `The ${keyName(o.key)} of ${o.scene} to ${o.seconds.toFixed(2)} s`;
     case 'music': return `Music ${o.cue.asset.split('/').pop()}${o.cue.anchor ? ' over its section' : ` ${o.cue.start.toFixed(1)}–${o.cue.end.toFixed(1)} s`}`;
     case 'musicRemove': return 'Music cue taken out';

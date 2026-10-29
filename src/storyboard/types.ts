@@ -1183,6 +1183,12 @@ export interface SceneEdit {
    * "breath:<part id>", the silence before the first sentence as "lead", and the scene's ending as "tail".
    */
   gaps?: Record<string, number>;
+  /**
+   * Animations played longer by hand, over the still time beside them (src/editor/retime.ts): [scene seconds as
+   * played, as laid out] points. Kept only while the scene is laid out on the voice and drawn with the drawing it was
+   * made on (retimeKey); after either changes, it lapses and the scene plays as laid out.
+   */
+  retime?: { points: [number, number][]; voice: string; code: string };
 }
 /** A stretch of the video by what it holds: a scene, or a chapter (from its first scene to its last). */
 export interface SectionRef { scene?: string; chapter?: string }
@@ -1232,9 +1238,12 @@ export function editErrors(raw: unknown): string[] {
   }
   const ranges = (v: unknown) => v === undefined || (Array.isArray(v) && v.every(r => record(r) && typeof r.from === 'string' && typeof r.to === 'string' && finite(r.length) && (r.length as number) > 0 && (r.length as number) <= 3600));
   const seconds = (v: unknown) => v === undefined || (record(v) && Object.values(v).every(x => finite(x) && (x as number) >= 0 && (x as number) <= 60));
+  const retime = (v: unknown) => v === undefined || (record(v) && typeof v.voice === 'string' && typeof v.code === 'string' && Array.isArray(v.points)
+    && v.points.length >= 2 && v.points.length <= 400 && v.points.every((p, i, all) => Array.isArray(p) && p.length === 2 && finite(p[0]) && finite(p[1])
+      && p[0] >= 0 && p[1] >= 0 && p[0] <= 3600 && p[1] <= 3600 && (i === 0 || (p[0] >= all[i - 1][0] && p[1] >= all[i - 1][1]))));
   if (e.scenes !== undefined && !(record(e.scenes) && Object.values(e.scenes).every(s => record(s) && optionalNumber(s.duration, 0.1, 3600)
-    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges) && seconds(s.gaps)))) {
-    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges? [{from, to, length}], gaps? {<key>: seconds}}.');
+    && (s.fill === undefined || s.fill === 'hold' || s.fill === 'stretch') && ranges(s.ranges) && seconds(s.gaps) && retime(s.retime)))) {
+    errors.push('edit.scenes must map scene ids to {duration?, fill? "hold" or "stretch", ranges? [{from, to, length}], gaps? {<key>: seconds}, retime? {points, voice, code}}.');
   }
   const keys = [e.clips, e.scenes, e.effects, ...Object.values(e.clips ?? {}).map(c => (c as ClipEdit)?.gaps), ...Object.values(e.scenes ?? {}).map(s => (s as SceneEdit)?.gaps)];
   if (keys.some(r => r && Object.keys(r).some(k => k === '__proto__' || k === 'constructor' || k === 'prototype'))) errors.push('edit has a key that is not allowed.');

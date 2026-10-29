@@ -15,6 +15,8 @@ import { sectionSpan, wordsOnTimeline, type Program, type VoiceClipPlacement } f
 import { decodePeaks, levelFor, type AudioAnalysis, type BoardAnalysis, type PeakLevel } from './analysis.ts';
 import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './cut.ts';
 import { LONG_STILL, cutStill, type MotionSpan } from './motion.ts';
+import { lengthenMotion } from './retime.ts';
+import { retimeKey, sceneRetime } from '../storyboard/voice-timing.ts';
 import type { EditCut } from './Inspector.tsx';
 import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
@@ -481,6 +483,14 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     e.stopPropagation();
     onSeek(m.start);
     setStill(s => readOnly || m.kind !== 'still' ? null : s && s.scene === m.scene && s.start === m.start ? s : { scene: m.scene, start: m.start, end: m.end, cutIn: 0, cutOut: 0 });
+    setGrow(g => {
+      if (readOnly || m.kind === 'still') return null;
+      if (g && g.scene === m.scene && g.start === m.start) return g;
+      // The still time either side of it in its scene: what it can be played longer over.
+      const beside = (at: number, edge: 'start' | 'end') => (motion ?? []).find(x => x.scene === m.scene && x.kind === 'still' && Math.abs(x[edge] - at) < 0.01);
+      const before = beside(m.start, 'end'), after = beside(m.end, 'start');
+      return { scene: m.scene, start: m.start, end: m.end, before: before ? before.end - before.start : 0, after: after ? after.end - after.start : 0, addIn: 0, addOut: 0 };
+    });
   };
   const dragStillEdge = (e: ReactPointerEvent, which: 'in' | 'out') => {
     if (e.button !== 0 || !picked) return;
@@ -499,13 +509,43 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const marked: [number, number][] = picked ? ([[picked.start, picked.start + picked.cutIn], [picked.end - picked.cutOut, picked.end]] as [number, number][]).filter(([a, b]) => b - a > 0.005) : [];
   const plan = marked.length ? cutStill(doc, program, silences, motion ?? [], marked) : null;
   const applyCut = () => { if (plan?.ops.length) onEdit(plan.ops); setStill(null); };
-  // Enter applies the cut marked; Escape lets go of it.
+  /** A moving stretch picked on the Motion lane. While editing, its edges are dragged out over the still time beside it
+   *  in its scene, and on Apply what moved plays slower, over all of that (src/editor/retime.ts); the voice stays. */
+  const [grow, setGrow] = useState<{ scene: string; start: number; end: number; before: number; after: number; addIn: number; addOut: number } | null>(null);
+  const growing = !readOnly && grow && motion?.some(m => m.kind !== 'still' && m.scene === grow.scene && Math.abs(m.start - grow.start) < 0.01 && Math.abs(m.end - grow.end) < 0.01) ? grow : null;
+  const dragGrowEdge = (e: ReactPointerEvent, which: 'in' | 'out') => {
+    if (e.button !== 0 || !growing) return;
+    e.stopPropagation();
+    e.preventDefault();
+    const el = e.currentTarget as HTMLElement, id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, was = growing;
+    el.setPointerCapture(id);
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== id) return;
+      const dt = (ev.clientX - x0) / zoom;
+      setGrow(g => g && (which === 'in' ? { ...g, addIn: clamp(was.addIn - dt, 0, g.before) } : { ...g, addOut: clamp(was.addOut + dt, 0, g.after) }));
+    };
+    const up = (ev: PointerEvent) => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  };
+  const growScene = growing ? doc.scenes.find(s => s.id === growing.scene) : undefined, growCode = growScene ? doc.animatic?.scenes[growScene.id] ?? '' : '';
+  const retimed = growScene ? sceneRetime(doc, growScene, growCode) : undefined;
+  const added = growing ? growing.addIn + growing.addOut : 0;
+  const applyGrow = () => {
+    const at = growing && program.scenes.find(s => s.scene === growing.scene);
+    if (!growing || !at || !growScene || added < 0.01) return;
+    const from = growing.start - at.start, to = growing.end - at.start;
+    const points = lengthenMotion(retimed, at.end - at.start, from, to, from - growing.addIn, to + growing.addOut);
+    onEdit([{ op: 'scene', scene: growing.scene, set: { retime: points ? { points, ...retimeKey(growScene, growCode) } : null } }]);
+    setGrow(null);
+  };
+  // Enter applies the cut marked, or plays the stretch picked longer; Escape lets go of it.
   useEffect(() => {
-    if (!picked) return;
+    if (!picked && !growing) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select')) return;
-      if (e.key === 'Escape') { e.preventDefault(); setStill(null); }
+      if (e.key === 'Escape') { e.preventDefault(); setStill(null); setGrow(null); }
       else if (e.key === 'Enter' && plan?.ops.length) { e.preventDefault(); applyCut(); }
+      else if (e.key === 'Enter' && growing && added >= 0.01) { e.preventDefault(); applyGrow(); }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -587,6 +627,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const laneHeight = (id: Lane) => lanes.list.find(l => l.id === id)!.height;
   const percent = (level: number) => level < 0.01 ? tr('under 1%') : `${Math.round(level * 100)}%`;
   const cutBarAt = picked && ((picked.start + picked.end) / 2 / d > 0.8 ? { right: `${(1 - picked.end / d) * 100}%` } : { left: pct(picked.start) });
+  const growBarAt = growing && ((growing.start + growing.end) / 2 / d > 0.8 ? { right: `${(1 - (growing.end + growing.addOut) / d) * 100}%` } : { left: pct(growing.start - growing.addIn) });
 
   return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('The cut\'s timeline')}>
     <div className="editor-tools">
@@ -641,9 +682,10 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
             {(motion ?? []).filter(m => near(m.start, m.end)).map(m => {
               const seconds = m.end - m.start, long = m.kind === 'still' && seconds >= LONG_STILL, when = `${timecodeTenths(m.start)}–${timecodeTenths(m.end)}`;
               const on = !!picked && picked.scene === m.scene && picked.start === m.start;
+              const out = !!growing && growing.scene === m.scene && growing.start === m.start;
               const title = m.kind === 'still' ? `${tr('Nothing moves')} · ${seconds.toFixed(1)} s · ${when}${how(tr('Click to pick it, then drag its edges in to mark what to cut and Apply (only the silence under it goes).'))}`
-                : `${m.kind === 'busy' ? tr('A lot changes at once') : tr('Moving')} · ${seconds.toFixed(1)} s · ${when}\n${tr('About {p} of the frame changes every quarter second', { p: percent(m.level) })}`;
-              return <div key={`${m.scene}@${m.start}`} className={`editor-motion ${m.kind}${long ? ' long' : ''}${on ? ' selected' : ''}`} style={{ ...span(m.start, m.end), '--level': Math.min(1, 0.25 + m.level * 6) } as CSSProperties}
+                : `${m.kind === 'busy' ? tr('A lot changes at once') : tr('Moving')} · ${seconds.toFixed(1)} s · ${when}\n${tr('About {p} of the frame changes every quarter second', { p: percent(m.level) })}${how(tr('Click to pick it, then drag its edges out over the still time beside it and Apply: it plays slower, and the voice stays as it is.'))}`;
+              return <div key={`${m.scene}@${m.start}`} className={`editor-motion ${m.kind}${long ? ' long' : ''}${on || out ? ' selected' : ''}`} style={{ ...span(m.start, m.end), '--level': Math.min(1, 0.25 + m.level * 6) } as CSSProperties}
                 title={title} onPointerDown={e => pickMotion(e, m)}>
                 {long && <span className="editor-label">{seconds.toFixed(1)} s</span>}
                 {on && picked && <>
@@ -651,6 +693,12 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
                   {picked.cutOut > 0 && <i className="editor-cut-part out" style={{ width: `${picked.cutOut / seconds * 100}%` }} />}
                   <i className="editor-handle in" style={{ left: `${picked.cutIn / seconds * 100}%` }} title={tr('Drag in to cut from its start')} onPointerDown={e => dragStillEdge(e, 'in')} />
                   <i className="editor-handle out" style={{ right: `${picked.cutOut / seconds * 100}%` }} title={tr('Drag in to cut from its end')} onPointerDown={e => dragStillEdge(e, 'out')} />
+                </>}
+                {out && growing && <>
+                  {growing.addIn > 0 && <i className="editor-grow-part in" style={{ width: `${growing.addIn / seconds * 100}%` }} />}
+                  {growing.addOut > 0 && <i className="editor-grow-part out" style={{ width: `${growing.addOut / seconds * 100}%` }} />}
+                  {growing.before > 0.05 && <i className="editor-handle in" style={{ left: `${-growing.addIn / seconds * 100}%` }} title={tr('Drag out to start it earlier, slower')} onPointerDown={e => dragGrowEdge(e, 'in')} />}
+                  {growing.after > 0.05 && <i className="editor-handle out" style={{ right: `${-growing.addOut / seconds * 100}%` }} title={tr('Drag out to end it later, slower')} onPointerDown={e => dragGrowEdge(e, 'out')} />}
                 </>}
               </div>;
             })}
@@ -732,6 +780,16 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
             <button type="button" className="quiet" onClick={() => setStill({ ...picked, cutIn: picked.end - picked.start, cutOut: 0 })}>{tr('Mark all of it')}</button>
             <button type="button" className="go" disabled={!plan?.ops.length} onClick={applyCut} title={tr('Cut it (Enter); ⌘Z undoes')}>{tr('Apply')}</button>
             <button type="button" className="quiet" onClick={() => setStill(null)} title={tr('Let go of it (Escape)')}>{tr('Cancel')}</button>
+          </div>}
+          {growing && growBarAt && <div className="editor-cut-bar" role="group" aria-label={tr('Play the animation longer')} style={{ top: TOP.motion + laneHeight('motion') + 2, ...growBarAt }} onPointerDown={e => e.stopPropagation()}>
+            <span>{growing.before + growing.after <= 0.05 ? tr('Nothing stands still beside it to play it over')
+              : added < 0.01 ? tr('Drag its edges out over the still time beside it')
+              : tr('Plays over {s} s, was {w} s ({k}× slower)', { s: (growing.end - growing.start + added).toFixed(1), w: (growing.end - growing.start).toFixed(1), k: ((growing.end - growing.start + added) / (growing.end - growing.start)).toFixed(2) })}</span>
+            <button type="button" className="quiet" disabled={growing.after <= 0.05} onClick={() => setGrow({ ...growing, addOut: growing.after })}>{tr('Over all the still after it')}</button>
+            {retimed && <button type="button" className="quiet" onClick={() => { onEdit([{ op: 'scene', scene: growing.scene, set: { retime: null } }]); setGrow(null); }}
+              title={tr('Every animation of this scene played longer by hand plays as drawn again')}>{tr('Play as drawn')}</button>}
+            <button type="button" className="go" disabled={added < 0.01} onClick={applyGrow} title={tr('Play it longer (Enter); ⌘Z undoes')}>{tr('Apply')}</button>
+            <button type="button" className="quiet" onClick={() => setGrow(null)} title={tr('Let go of it (Escape)')}>{tr('Cancel')}</button>
           </div>}
           {guide !== null && <div className="editor-guide" style={{ left: pct(guide) }} aria-hidden="true" />}
           <div className="editor-playhead" ref={playhead} aria-hidden="true" />
