@@ -431,6 +431,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     try {
       const r = await planApi.shorten(doc.id);
       onReplace(r.doc);
+      // The sentences were spoken again on the server: the page's voice-over is the one from before them until read again.
+      if (r.voiced) void voice.refresh();
       const fits = r.lines.filter(l => l.after !== null && l.after <= l.asked * 1.1).length;
       setShortening({ busy: false, said: r.voiced
         ? `${tr('Shortened')} ${r.lines.length}: ${fits} ${tr('fit their time')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
