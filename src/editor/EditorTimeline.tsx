@@ -440,7 +440,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     e.preventDefault();
     const id = e.pointerId, x0 = e.clientX, zoom = live.current.zoom, from = asks.get(c.clip) ?? c.length;
     (e.currentTarget as HTMLElement).setPointerCapture(id);
-    const at = (ev: PointerEvent) => clamp(from + (what === 'out' ? 1 : -1) * (ev.clientX - x0) / zoom, .5, c.length);
+    // No shorter than 40% of what it runs: past that a rewrite is a different sentence, not a shorter one.
+    const at = (ev: PointerEvent) => clamp(from + (what === 'out' ? 1 : -1) * (ev.clientX - x0) / zoom, Math.max(.5, c.length * .4), c.length);
     const move = (ev: PointerEvent) => { if (ev.pointerId === id) setAim({ clip: c.clip, seconds: at(ev) }); };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== id) return;

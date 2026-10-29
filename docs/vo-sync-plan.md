@@ -276,3 +276,32 @@ Steps 1–4 of VS-11 are built. Where the build differs from the design above:
 - **Where SC01 still stands still:** 8.9–10.2 s and 11.9–13.1 s ("…590 billion dollars—the largest one-day drop in US history"), 14.3–15.3 s, 17.1–22.6 s ("a crash that size takes a scandal or a collapsed quarter. Instead, the trigger was a free AI model, quietly released by a"), and 24.0–25.6 s.
   - The narration there names nothing the drawing shows. A sync cannot fill it: the drawing needs a beat of its own for those words.
 - **Known gap until step 6:** a voice job or an Editor edit re-lays the cut and gives every drawing a clock again, synced ones too. A synced scene then falls back to sentence-level sync until it is solved again.
+
+---
+
+**VS-14 · Re-solving, and shortening a sentence from the Editor (29 October 2026)**
+
+**Re-solve after a change (VS-11 step 6) is built** (tools/voice-sync.ts).
+- **When it runs:** after every voice job (awaited, so the job only counts as done once synced scenes are back on their words) and after every Editor commit (in the background, so the Editor saves at once).
+- **What triggers a scene:** a synced scene is solved again when its voice, its drawing or a clock changed since its last solve.
+- **What it does:**
+  - Each anchor finds its word again (`reattachAnchors`). A short word such as "one" or "it" counts only beside a word it stood beside before, so it can't jump into another phrase; otherwise it is set aside as `lost`.
+  - The scene's new clips are aligned.
+  - The windows are baked again, and the clocks the layout gave it are dropped.
+- **Saving:** all re-solved scenes go in one write. No drawing versions pile up, because only the generated block changes.
+- **Speed:** SC01, SC27 and SC46 took 5.2 s.
+
+**Shortening a sentence**, at the creator's request.
+- **The drag:** in the Editor, dragging a sentence's edge in sets how long it should run.
+  - The sentence's tail shows hatched, with the target, for example "→ 4.2 s".
+  - Letting go writes a comment on that narration line (`Finding.shorten: {part, seconds}`), in the same thread as the beat panel's comments.
+  - Dragging again moves the target (`retarget`), and dragging back out to the full length lets it go.
+  - A drag stops at 40% of the sentence's length.
+  - Alt-drag still trims the audio.
+- **The button:** "Shorten N sentences" in the Editor's toolbar runs every open request (tools/shorten.ts, `POST /api/storyboards/<board>/shorten`):
+  1. One model call rewrites them all, on the board's engine, model and effort. Each sentence gets a character budget from its own clip's pace in this voice, and the words its animations land on in their phrases ("nearly [one] percent").
+  2. The rewrites go straight into the plan as one revision, which is undone from the plan's history.
+  3. The changed sentences are spoken again with the board's voice (local engines only; with the mic or ElevenLabs, they wait in the Voice tab) and measured. A sentence still more than 10% over its time gets one more try.
+  4. Each comment is resolved with what it became and how long it runs.
+  5. Synced scenes are re-solved on the new words.
+- **Checked end to end** on a test board, which was put back afterwards. A 7.0 s sentence asked to run 5 s was rewritten and spoken in 19 s, and runs 4.3 s.
