@@ -17,7 +17,7 @@ export interface Sequence {
   instances: Instance[];
   clips: Clip[];
   /** Component types this sequence defines for itself (the local tier), on top of the board's; one may shadow a board type. */
-  components?: Record<string, Omit<ComponentDef, 'type'>>;
+  components?: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] } }>;
   /** Who wrote it, when, and what it cost, for a take an agent wrote. */
   made?: { by: string; model?: string; at: number; cost?: number; notes?: string };
 }
@@ -189,6 +189,10 @@ export interface MotionSceneView {
   anchors: Record<string, number | null>;
   parts: MotionPart[];
   problems: { level: 'error' | 'warning'; where: string; message: string }[];
+  /** The types this sequence places whose code is written (the board's, or its own). */
+  coded: string[];
+  /** Each type's specimen sheet, where the component job drew one (a page path). */
+  sheets: Record<string, string>;
 }
 /** A board's motion graph for the workspace: the look its components are written in, their vocabulary, which have code, and its scenes. */
 export interface MotionView { look: string | null; defs: Record<string, ComponentDef>; coded: string[]; scenes: MotionSceneView[] }

@@ -18,6 +18,7 @@
     "mg:parity": "node --import tsx scripts/mg-parity.ts",
     "mg:frames": "node --import tsx scripts/mg-frames.ts",
     "mg:sequence": "node --import tsx scripts/mg-sequence.ts",
+    "mg:component": "node --import tsx scripts/mg-component.ts",
     "objects:scan": "node --import tsx scripts/objects-scan.ts",
     "objects:marks": "node --import tsx scripts/objects-marks.ts",
     "voice": "node --import tsx scripts/voice.ts",

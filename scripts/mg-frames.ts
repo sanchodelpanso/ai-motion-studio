@@ -9,7 +9,7 @@ import { componentsSource } from '../src/mg/flat.ts';
 import { transitionOf } from '../src/storyboard/animatic.ts';
 import { readyAssets } from '../src/storyboard/assets.ts';
 import { durationOf } from '../src/storyboard/types.ts';
-import { componentsOf, lookCodeOf, readMotion, timingOf } from '../tools/motion/store.ts';
+import { codesFor, componentsOf, lookCodeOf, readMotion, timingOf } from '../tools/motion/store.ts';
 import { RENDERS_DIR } from '../tools/paths.ts';
 import { readStoryboard } from '../tools/storyboard-store.ts';
 import { ensureStudio } from '../tools/studio-server.ts';
@@ -19,14 +19,14 @@ const flag = (name: string) => { const i = args.indexOf(name); return i >= 0 ? a
 const at = flag('--at'), every = Number(flag('--every') ?? .5), width = Number(flag('--width') ?? 960);
 const [board, sceneId] = args;
 if (!board || !sceneId) throw new Error('Usage: npm run mg:frames -- <board> <scene> [--every 0.5] [--at 1,2.5] [--width 960]');
-const doc = await readStoryboard(board), motion = await readMotion(board), scene = doc.scenes.find(s => s.id === sceneId);
-if (!motion?.sequences[sceneId] || !scene) throw new Error(`storyboards/motion/${board}.json has no sequence for "${sceneId}".`);
+const doc = await readStoryboard(board), motion = await readMotion(board), scene = doc.scenes.find(s => s.id === motion?.sequences[sceneId]?.scene);
+if (!motion?.sequences[sceneId] || !scene) throw new Error(`storyboards/motion/${board}.json has no sequence "${sceneId}".`);
 const seq = motion.sequences[sceneId], d = durationOf(scene), timing = timingOf(doc, motion, sceneId);
 console.log(`Timing: ${seq.clips.length} clips${timing.dropped.length ? `; dropped: ${timing.dropped.map(x => `${x.moment} (${x.why})`).join('; ')}` : ', every anchor kept'}.`);
 for (const c of seq.clips) console.log(`  ${c.id.padEnd(14)} ${timing.laid.get(c.id)!.map(v => v.toFixed(3)).join('–').padEnd(14)} → ${timing.solved.get(c.id)!.map(v => v.toFixed(3)).join('–')}`);
 
 const times = at ? at.split(',').map(Number) : Array.from({ length: Math.floor(d / every) + 1 }, (_, i) => Math.round(i * every * 1000) / 1000).filter(t => t <= d);
-const { defs, codes } = await componentsOf(board, motion), look = await lookCodeOf(doc, motion);
+const { defs } = await componentsOf(board, motion), codes = await codesFor(board, motion, sceneId), look = await lookCodeOf(doc, motion);
 const input: FramesInput = {
   components: componentsSource(look.style, codes, look.shared, transitionOf(scene)),
   seq, defs, laid: [...timing.laid], solved: [...timing.solved], d, times, assets: readyAssets(doc), width,

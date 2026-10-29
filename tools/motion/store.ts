@@ -1,7 +1,7 @@
 // The motion graph on disk (MG-15): storyboards/motion/<board>.json and its components' code beside it in
 // storyboards/motion/<board>/, and a sequence's timing solved on the board's voice, the words found as voice sync
 // finds them (tools/voice-sync.ts).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
@@ -18,6 +18,7 @@ import { alignmentWords } from '../../src/voice/alignment.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { STORYBOARDS_DIR } from '../storyboard-store.ts';
 import { alignFile, boardVoiceDir } from '../voice.ts';
+import { RENDERS_DIR } from '../paths.ts';
 
 export const motionPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.json`);
 const codeDir = (board: string) => path.join(STORYBOARDS_DIR, 'motion', board);
@@ -48,6 +49,23 @@ export async function componentsOf(board: string, motion: MotionDoc): Promise<{ 
     ({ type: def.type, base: def.extends, uses: code!.uses, code: await readFile(path.join(codeDir(board), code!.file), 'utf8') })));
   return { defs: { ...KIT_DEFS, ...Object.fromEntries(own.map(o => [o.def.type, o.def])) }, codes: [...KIT_CODE, ...codes] };
 }
+
+/**
+ * The code a sequence's components draw with: the board's, less the types the sequence defines for itself, and those
+ * of its own types whose code is written (key: a scene's id, or "<scene>@<take>").
+ */
+export async function codesFor(board: string, motion: MotionDoc, key: string): Promise<ComponentCode[]> {
+  const seq = sequenceAt(motion, key), own = seq.components ?? {};
+  const local = await Promise.all(Object.entries(own).filter(([, d]) => d.code).map(async ([type, d]) =>
+    ({ type, base: d.extends, uses: d.code!.uses, code: await readFile(path.join(codeDir(board), d.code!.file), 'utf8') })));
+  return [...(await componentsOf(board, motion)).codes.filter(k => !(k.type in own)), ...local];
+}
+/** Where a type's code is kept: beside the board's motion graph, or in its sequence's folder for a sequence's own type. */
+export function codeFile(type: string, key?: string) {
+  const name = `${type.replace(/^local:/, 'local-').replace(/[^\w.-]+/g, '-')}.js`;
+  return key ? `${key}/${name}` : name;
+}
+export const codePath = (board: string, file: string) => path.join(codeDir(board), file);
 
 /** The look's code the components run in: its style, and the shared kits they may use (a library look has none). */
 export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc): Promise<{ style: string; shared: Record<string, string> }> {
@@ -110,7 +128,13 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
     const anchors = Object.fromEntries(seq.clips.flatMap(c => isWord(c.start) ? [[c.id, wordAt(c.start)]] : []));
     for (const [id, a] of Object.entries(anchors)) if (a === null) problems.push({ level: 'warning', where: `clip ${id}`, message: 'its word is not found in the voice: it plays where it is laid out.' });
     for (const d of timing?.dropped ?? []) problems.push({ level: 'warning', where: `moment ${d.moment}`, message: `left its word: ${d.why}.` });
-    return [{
+    const own = seq.components ?? {};
+    const coded = [...codes.map(k => k.type).filter(t => !(t in own)), ...Object.keys(own).filter(t => own[t].code)];
+    const sheets = Object.fromEntries([...new Set(seq.instances.map(n => n.type))].flatMap(t => {
+      const where = t in own ? key : undefined;
+      return existsSync(sheetFile(doc.id, t, where)) ? [[t, `${sheetUrl(doc.id, t, where)}?v=${Math.round(statSync(sheetFile(doc.id, t, where)).mtimeMs)}`]] : [];
+    }));
+    return [{ coded, sheets,
       key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: scene.title, duration: durationOf(scene), seq, problems, anchors,
       laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts: voiceWords(doc, seq.scene),
     }];
@@ -122,9 +146,9 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
 export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ source: string; missing: string[] }> {
   const motion = await readMotion(doc.id), seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
   if (!scene) throw Object.assign(new Error(`"${doc.title}" has no scene "${seq.scene}".`), { status: 404 });
-  const { defs, codes: all } = await componentsOf(doc.id, motion!), look = await lookCodeOf(doc, motion!), resolved = resolveDefs(sequenceDefs(defs, seq));
-  // A type the sequence defines for itself has no code yet, even where a board type of its name has.
-  const codes = all.filter(k => !(k.type in (seq.components ?? {}))), coded = new Set(codes.map(k => k.type));
+  const { defs } = await componentsOf(doc.id, motion!), look = await lookCodeOf(doc, motion!), resolved = resolveDefs(sequenceDefs(defs, seq));
+  // A type the sequence defines for itself draws with its own code, never a board type's of the same name.
+  const codes = await codesFor(doc.id, motion!, key), coded = new Set(codes.map(k => k.type));
   const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
   return { source: componentsSource(look.style, codes, look.shared, transitionOf(scene)), missing };
 }
@@ -146,3 +170,8 @@ export function sayWords(doc: StoryboardDoc, sceneId: string): PromptPart[] {
     };
   });
 }
+
+/** Where a type's specimen sheet is kept, and the path pages load it from (a sequence's own type under its key). */
+export const sheetFile = (board: string, type: string, key?: string) => path.join(RENDERS_DIR, 'mg-components', board, key ?? '_board', `${type.replace(/[^\w.-]+/g, '-')}.png`);
+// (Vite serves files by their path as written: "@" stays as it is, "%40" would not be found)
+export const sheetUrl = (board: string, type: string, key?: string) => `/renders/mg-components/${encodeURIComponent(board)}/${encodeURIComponent(key ?? '_board').replace(/%40/g, '@')}/${encodeURIComponent(type.replace(/[^\w.-]+/g, '-'))}.png`;

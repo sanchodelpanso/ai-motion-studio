@@ -27,6 +27,7 @@ import ExportPanel from './ExportPanel.tsx';
 import ThumbnailPanel from './ThumbnailPanel.tsx';
 import TagExplorer from './TagExplorer.tsx';
 import MotionGraph from './MotionGraph.tsx';
+import MotionComponents from './MotionComponents.tsx';
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
@@ -1162,6 +1163,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
       <ViewToolbar helpLabel={tr('About the Objects workspace')}
         help={tr('Objects are what a scene graph look draws with: the look\'s ready-made objects, plus objects made once for the things this video talks about. The same object is reused in every scene.')} />
+        {workspace === 'objects' && <MotionComponents doc={doc} />}
         {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} onReplace={onReplace} onOpenLook={() => { setLookView('2d'); openWorkspace('look'); }} />}
       </div>
 

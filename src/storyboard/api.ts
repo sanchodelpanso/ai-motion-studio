@@ -172,6 +172,9 @@ export const motionApi = {
   /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
   write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
     .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
+  /** The component job writes a type's code in the look (key: the take whose own type it is); answers once it is saved. */
+  component: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/component`, send('POST', { type, key }))
+    .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */

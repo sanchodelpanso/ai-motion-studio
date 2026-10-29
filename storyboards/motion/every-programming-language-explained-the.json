@@ -1877,6 +1877,9 @@
        "default": 0,
        "about": "0 = closed chip; 1 = pins gone, lid parted, outline become a dim thin frame of frameW × frameH at 30% brightness"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/chip.js"
      }
     },
     "memory-row": {
@@ -1935,6 +1938,9 @@
        "default": 0,
        "about": "the readCells brighten from cyan towards white-hot and their bloom widens, as if being read"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/memory-row.js"
      }
     },
     "op-arrow": {
@@ -1961,6 +1967,9 @@
        "default": 0,
        "about": "the fire: the bright head travels top to bottom, the glow peaks near 0.4, and at 1 the marker rests at 60% brightness"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/op-arrow.js"
      }
     },
     "value-token": {
@@ -1982,6 +1991,9 @@
        "default": 0,
        "about": "pops in from a white-hot point and expands to full size"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/value-token.js"
      }
     },
     "signal-link": {
@@ -2019,6 +2031,9 @@
        "default": 0,
        "about": "position of the bright packet along the track; at 1 it has arrived and flares out"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/signal-link.js"
      }
     },
     "focus-brackets": {
@@ -2045,6 +2060,9 @@
        "default": 62,
        "about": "width of the bracketed area in px"
       }
+     },
+     "code": {
+      "file": "silicon-truth@agent-1/focus-brackets.js"
      }
     }
    },

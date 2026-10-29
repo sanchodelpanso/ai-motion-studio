@@ -168,7 +168,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   const own = sv.seq.components ?? {};
   const typeOf = (type: string) => (own[type] ? { ...own[type], type } : data.defs[type]);
   const codeState = (type: string) => type === 'camera' || type === 'group' ? tr('kit') : typeOf(type)?.parts ? tr('made of parts')
-    : own[type] ? tr('this scene\'s own type, no code yet') : data.coded.includes(type) ? tr('code written') : tr('no code yet');
+    : sv.coded.includes(type) ? (own[type] ? tr('this scene\'s own type, code written') : tr('code written')) : own[type] ? tr('this scene\'s own type, no code yet') : tr('no code yet');
 
   return <div className="mg">
     <div className="mg-bar">
