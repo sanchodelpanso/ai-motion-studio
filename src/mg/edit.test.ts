@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SYNC } from '../storyboard/sync.ts';
-import { moveOps, spokenWords, stretchOps, wordAtOf } from './edit.ts';
+import { keyOps, moveOps, spokenWords, stretchOps, wordAtOf } from './edit.ts';
 import { KIT_DEFS } from './kit.ts';
 import { applyOps, refused, type Op } from './ops.ts';
 import { solveTiming } from './time.ts';
@@ -82,4 +82,19 @@ test('an edge dragged stretches the whole moment about its start, which stays on
   assert.equal(t2.solved.get('in')![0], a0);
   assert.equal(t2.solved.get('k1')![1], Math.round((a0 + (e - a0) * 2) * 1000) / 1000);
   assert.equal(Math.round((t2.solved.get('in')![1] - a0) * 1000) / 1000, Math.round((timing.solved.get('in')![1] - a0) * 2000) / 1000);
+});
+
+test('a node keyed at the playhead: a key in the keys clip running there, else a move into it set by hand', () => {
+  const s = scene(), timing = solveTiming(s, env);
+  // nothing keys it yet: a 0.6 s move into 5 s, from where it rests, x and y as one moment
+  const r = apply(s, keyOps(s, timing, 'card', 5, { 'at.x': 300, 'at.y': 40 })!);
+  const made = r.seq.clips.filter(c => c.verb === 'keys');
+  assert.equal(made.length, 2);
+  assert.ok(made.every(c => c.by === 'hand' && c.moment === 'card-key-1'));
+  assert.deepEqual(made.find(c => c.channel === 'at.x')!.keys, [[0, 0], [1, 300, 'eio']]);
+  const t2 = solveTiming(r.seq, env);
+  assert.deepEqual(t2.solved.get('card-key-1-x'), [4.4, 5]);
+  // keyed again inside that move: a key added at its fraction, the move kept where it is
+  const k = apply(r.seq, keyOps(r.seq, t2, 'card', 4.7, { 'at.x': 100, 'at.y': 0 })!).seq.clips.find(c => c.id === 'card-key-1-x')!;
+  assert.deepEqual(k.keys, [[0, 0], [.5, 100, 'eio'], [1, 300, 'eio']]);
 });

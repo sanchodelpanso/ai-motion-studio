@@ -1,6 +1,7 @@
 // Checks a sequence against the components it places, and resolves what components inherit (MG-07): a variant takes
 // its base's params, channels and size; a higher-level component is made of parts. A graph is checked with no code at
 // all: every problem is listed, so the views can show them, and evaluate refuses a graph with errors.
+import { TRANSITIONS } from '../storyboard/animatic.ts';
 import { KIT_DEFS, POINTING } from './kit.ts';
 
 /** The points of a node's box another node can point at (the kit's tag, flow and focus). */
@@ -82,6 +83,8 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
     }
   }
 
+  if (seq.transition && (!(TRANSITIONS as readonly string[]).includes(seq.transition.kind) || !(seq.transition.length >= 0 && seq.transition.length <= 3)))
+    err('transition', `is ${JSON.stringify(seq.transition)}: one of ${TRANSITIONS.join(', ')}, 0–3 s long.`);
   const camera = cameras[0]?.id ?? 'camera';
   for (const clip of seq.clips) {
     const where = `clip ${clip.id}`;

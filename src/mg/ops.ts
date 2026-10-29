@@ -8,7 +8,7 @@ export type Op =
   /** A node, at its place in the drawing order (the end when left out). */
   | { op: 'add'; instance: Instance; index?: number }
   | { op: 'remove'; id: string }
-  /** A value by its path, "instances.<id>.params.text", "clips.<id>.length", "length"; no value removes it. */
+  /** A value by its path, "instances.<id>.params.text", "clips.<id>.length", "length", "transition"; no value removes it. */
   | { op: 'set'; path: string; value?: Value }
   /** A clip added, or put in place of the one with its id. */
   | { op: 'clip'; clip: Clip; index?: number }
@@ -23,8 +23,8 @@ const clone = <T>(v: T): T => v === undefined ? v : structuredClone(v);
 /** The object a path names, and the key of the value in it: "clips.drop.length" is the clip drop, "length". */
 function locate(seq: Sequence, path: string): { obj: Json; key: string; what: string } {
   const [head, id, ...rest] = path.split('.');
-  if (head === 'length' && id === undefined) return { obj: seq as unknown as Json, key: 'length', what: 'the sequence' };
-  if (head !== 'instances' && head !== 'clips') throw new Error(`"${path}" names nothing: a path starts with instances.<id>, clips.<id> or is length.`);
+  if ((head === 'length' || head === 'transition') && id === undefined) return { obj: seq as unknown as Json, key: head, what: 'the sequence' };
+  if (head !== 'instances' && head !== 'clips') throw new Error(`"${path}" names nothing: a path starts with instances.<id>, clips.<id>, or is length or transition.`);
   const list = (head === 'instances' ? seq.instances : seq.clips) as unknown as Json[], item = list.find(x => x.id === id);
   if (!item) throw new Error(`"${path}": the sequence has no ${head === 'instances' ? 'node' : 'clip'} "${id}".`);
   if (!rest.length) throw new Error(`"${path}": a whole ${head === 'instances' ? 'node' : 'clip'} is changed with add or clip, not set.`);

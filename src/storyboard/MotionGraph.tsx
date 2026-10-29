@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { cameraOf, evaluate, REFERENCE_VIEW } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
-import { moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
+import { keyOps, moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
 import { applyOps, refused, type Op } from '../mg/ops.ts';
 import { loadMotionPlayback } from '../mg/playback.ts';
 import { isWord, solveTiming, type Timing } from '../mg/time.ts';
@@ -62,6 +62,8 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   const [draft, setDraft] = useState<{ seq: MotionSceneView['seq']; timing: Timing } | null>(null);
   const [history, setHistory] = useState<{ key: string; undo: { ops: Op[]; label: string }[]; redo: { ops: Op[]; label: string }[] }>({ key: '', undo: [], redo: [] });
   const [edit, setEdit] = useState<{ note: string; error?: boolean; busy?: boolean }>({ note: '' });
+  // What a node dragged on the stage changes: its place for the whole scene, or a key at the playhead.
+  const [stageMode, setStageMode] = useState<'layout' | 'animate'>('layout');
 
   const load = useCallback(() => {
     setError('');
@@ -194,8 +196,9 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       hits.current = paintWireframe(c, frame, { mode: mode === 'render' ? 'camera' : eye, world, selected, only });
     }
   }, [mode, eye, frame, world, selected, alone, compiled, sv, t]);
-  // A click selects the node under it; a node dragged on the stage moves its place for the whole scene (Layout:
-  // its `at`), kept as ops when let go. A node its keys move shows where it rests; its keys are retimed on the timeline.
+  // A click selects the node under it. Dragged on the stage, a node moves its place for the whole scene (Layout: its
+  // `at`), or is keyed where it is put at the playhead (Animate: a key in the keys clip running there, else a short
+  // move into it, set by hand). Kept as ops when let go.
   const pressStage = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect(), k = W / r.width;
     const hit = hitAt(hits.current, (e.clientX - r.left) * k, (e.clientY - r.top) * k);
@@ -206,19 +209,28 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     // canvas px to the node's own px: the view's zoom, and the scale of every group it sits in
     let scale = (mode === 'wire' && eye === 'world' ? world : frame.view)[2];
     for (let p = node.parent; p;) { const g = sv.seq.instances.find(n => n.id === p); scale *= g?.at.sc ?? 1; p = g?.parent; }
-    const x0 = e.clientX, y0 = e.clientY, at = node.at;
+    const x0 = e.clientX, y0 = e.clientY, at = node.at, animate = stageMode === 'animate';
     const keyed = sv.seq.clips.some(c => c.target === node.id && c.verb === 'keys' && (c.channel === 'at.x' || c.channel === 'at.y'));
-    let ops: Op[] | null = null;
+    // where it is now, at the playhead, as saved
+    const now = layersById(saved ? evaluate(sv.seq, t, { timing: saved, defs: data!.defs }) : null).get(node.id)?.at ?? { ...at, sc: 1, rot: 0, a: 1 };
+    let ops: Op[] | null = null, label = '';
     const move = (ev: PointerEvent) => {
       if (!ops && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 4) return;
-      const x = Math.round((at.x + (ev.clientX - x0) * k / scale) * 10) / 10, y = Math.round((at.y + (ev.clientY - y0) * k / scale) * 10) / 10;
-      ops = [{ op: 'set', path: `instances.${node.id}.at.x`, value: x }, { op: 'set', path: `instances.${node.id}.at.y`, value: y }];
+      const dx = (ev.clientX - x0) * k / scale, dy = (ev.clientY - y0) * k / scale, r1 = (v: number) => Math.round(v * 10) / 10;
+      if (animate) {
+        ops = keyOps(sv.seq, saved!, node.id, t, { 'at.x': r1(now.x + dx), 'at.y': r1(now.y + dy) });
+        if (!ops) { setEdit({ note: tr('No room for a move into the playhead here: a keys clip ends right before it.'), error: true }); return; }
+        label = `${node.id}: ${tr('keyed at')} ${r1(now.x + dx)}, ${r1(now.y + dy)} ${tr('at')} ${t.toFixed(2)} s`;
+      } else {
+        ops = [{ op: 'set', path: `instances.${node.id}.at.x`, value: r1(at.x + dx) }, { op: 'set', path: `instances.${node.id}.at.y`, value: r1(at.y + dy) }];
+        label = `${node.id}: ${tr('placed at')} ${r1(at.x + dx)}, ${r1(at.y + dy)}`;
+      }
       setDraft(preview(ops));
-      setEdit({ note: `${tr('Layout')}: ${node.id} ${tr('at')} ${x}, ${y} ${tr('for the whole scene')}${keyed ? ` · ${tr('its keys move it too: retime them on the timeline')}` : ''}` });
+      setEdit({ note: animate ? `${tr('Animate')}: ${label}` : `${tr('Layout')}: ${label} ${tr('for the whole scene')}${keyed ? ` · ${tr('its keys move it too: drag it in Animate to change them')}` : ''}` });
     };
     const up = () => {
       removeEventListener('pointermove', move); removeEventListener('pointerup', up);
-      if (ops) void commit(ops, `${node.id}: ${tr('placed at')} ${(ops[0] as { value: number }).value}, ${(ops[1] as { value: number }).value}`);
+      if (ops) void commit(ops, label);
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   };
@@ -301,7 +313,13 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
         {mode === 'graph'
           ? <NodeGraph sv={sv} layers={layers} selected={selected} onSelect={id => { setSelected(id); setClipSel(null); }} />
           : <canvas ref={canvas} width={W} height={H} onPointerDown={pressStage} className={retime ? 'mg-movable' : undefined} aria-label={tr('The scene at the playhead: click a node to select it, drag it to move its place for the whole scene')} />}
-        {mode !== 'graph' && retime && <p className="mg-mode">{tr('Layout')} · {tr('a node dragged here moves for the whole scene')}</p>}
+        {mode !== 'graph' && retime && <div className="mg-mode">
+          <div className="mg-seg" role="group" aria-label={tr('What dragging a node changes')}>
+            <button type="button" className={`btn ghost${stageMode === 'layout' ? ' on' : ''}`} aria-pressed={stageMode === 'layout'} onClick={() => setStageMode('layout')}>{tr('Layout')}</button>
+            <button type="button" className={`btn ghost${stageMode === 'animate' ? ' on' : ''}`} aria-pressed={stageMode === 'animate'} onClick={() => setStageMode('animate')}>{tr('Animate')}</button>
+          </div>
+          <span>{stageMode === 'layout' ? tr('A node dragged here moves for the whole scene.') : `${tr('A node dragged here is keyed where you put it, at')} ${t.toFixed(2)} s.`}</span>
+        </div>}
         {mode === 'render' && compiled?.error && <p className="mg-note err">{compiled.error}</p>}
         {mode === 'render' && !!compiled?.missing.length && <p className="mg-note">{tr('No code yet, drawn as boxes')}: {compiled.missing.join(', ')}</p>}
         {!frame && errors.length > 0 && <p className="mg-note err">{tr('The graph has errors, listed on the right; it plays once they are fixed.')}</p>}

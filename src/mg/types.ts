@@ -2,6 +2,7 @@
 // and the clips that drive them, as data, each node described in words; how each component looks is canvas code in
 // the look, written after the graph and apart from it. A graph plays before any code exists: the wireframe view
 // (wireframe.ts) draws every node as its box.
+import type { Transition } from '../storyboard/animatic.ts';
 
 /** A param's or a key's value: numbers, text, choices, and lists of them (a camera view is [x, y, zoom]). */
 export type Value = number | string | boolean | null | Value[] | { [k: string]: Value };
@@ -18,6 +19,8 @@ export interface Sequence {
   clips: Clip[];
   /** Component types this sequence defines for itself (the local tier), on top of the board's; one may shadow a board type. */
   components?: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] } }>;
+  /** How it opens from the scene before (MG-11): a transition and its length; left out, the storyboard's camera note's. */
+  transition?: { kind: Transition; length: number };
   /** Who wrote it, when, and what it cost, for a take an agent wrote. */
   made?: { by: string; model?: string; at: number; cost?: number; notes?: string };
 }

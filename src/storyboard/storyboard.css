@@ -3684,7 +3684,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mg-clip-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; font-size: var(--text-caption); }
 .mg-clip-edit input { width: 64px; }
 .mg-stage canvas.mg-movable { cursor: grab; }
-.mg-mode { margin: 4px 0 0; font: var(--text-label) var(--mono); color: var(--muted); }
+.mg-mode { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: var(--text-label) var(--mono); color: var(--muted); }
 .mg-fields { display: grid; gap: 6px; }
 .mg-field { display: grid; gap: 2px; font-size: var(--text-caption); }
 .mg-field span { font: var(--text-label) var(--mono); color: var(--muted); }
@@ -3703,6 +3703,16 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .graph-clip-end:hover { background: color-mix(in srgb, var(--ink) 40%, transparent); }
 .graph-guide { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--accent); pointer-events: none; z-index: 3; }
 .graph-guide span { position: absolute; top: 0; left: 4px; font: var(--text-micro) var(--mono); color: var(--accent); white-space: nowrap; }
+/* The Editor's Transitions lane: each scene's transition in at the cut before it; a graph's own is changed here. */
+.transitions-lane { pointer-events: none; }
+.transitions-lane > * { pointer-events: auto; }
+.transition-item { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 30%, transparent); }
+.transition-item.own { background: color-mix(in srgb, var(--accent) 45%, transparent); cursor: pointer; }
+.transition-item.on { outline: 1.5px solid var(--accent); }
+.transition-item .editor-label { font-size: var(--text-micro); padding-left: 4px; white-space: nowrap; overflow: hidden; }
+.transition-pick { position: absolute; top: 100%; left: 0; z-index: 5; font-size: var(--text-caption); }
+.transition-note { position: absolute; top: 0; font: var(--text-micro) var(--mono); color: var(--muted); white-space: nowrap; pointer-events: none; }
+.transition-note.err { color: var(--warn); }
 .mg-head { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
 /* (the app's global svg and section rules are for icons and pages: the graph and the timeline are drawings) */
 .sb .mg-tl-scroll svg, .sb .mg-graph svg { width: 100%; height: auto; fill: none; stroke: none; stroke-width: 1; }

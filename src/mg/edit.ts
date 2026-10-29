@@ -6,7 +6,7 @@
 import { SYNC, clipWord } from '../storyboard/sync.ts';
 import type { Op } from './ops.ts';
 import { isWord, layout, type Timing, type Window } from './time.ts';
-import type { Clip, MotionPart, Sequence, TimeRef, WordRef } from './types.ts';
+import type { Clip, MotionPart, Sequence, TimeRef, Value, WordRef } from './types.ts';
 
 /** A word of the narration, as an anchor names it, with when it is spoken (scene seconds, before any lead). */
 export interface SpokenWord { part: string; word: number; said: string; t: number }
@@ -127,6 +127,45 @@ export function stretchOps(seq: Sequence, timing: Timing, words: SpokenWord[], c
   const clips = momentOf(seq, clipId), [sf] = spanOf(clips, timing.solved), e = timing.solved.get(clipId)![1];
   const scale = Math.max(.05, end - sf) / Math.max(.01, e - sf);
   return placeMoment(seq, timing, words, clipId, { start: sf, scale, tie: 'keep' });
+}
+
+/**
+ * The ops that key a node's place channels at `t` (Animate on the stage): a key in the keys clip running at t (changed
+ * when one is within 1% of it), else a move of up to 0.6 s into t from where it is, set by hand, x and y as one moment.
+ * Null when a keys clip ends too close before t for a move to fit.
+ */
+export function keyOps(seq: Sequence, timing: Timing, id: string, t: number, values: Record<string, number>): Op[] | null {
+  const ops: Op[] = [], made: Clip[] = [], r3 = (v: number) => Math.round(v * 1000) / 1000;
+  let n = 1;
+  while (seq.clips.some(c => c.moment === `${id}-key-${n}` || c.id.startsWith(`${id}-key-${n}`))) n++;
+  for (const [channel, value] of Object.entries(values)) {
+    const mine = seq.clips.filter(c => c.target === id && c.verb === 'keys' && c.channel === channel);
+    const running = mine.find(c => { const w = timing.solved.get(c.id); return w && w[0] <= t && t <= w[1]; });
+    if (running) {
+      const [a, b] = timing.solved.get(running.id)!, f = r3(b > a ? (t - a) / (b - a) : 1), keys = (running.keys ?? []).map(k => [...k] as typeof k);
+      const near = keys.findIndex(k => Math.abs(k[0] - f) < .01);
+      if (near >= 0) keys[near] = [keys[near][0], value, keys[near][2]]; else keys.splice(keys.findIndex(k => k[0] > f) < 0 ? keys.length : keys.findIndex(k => k[0] > f), 0, [f, value, 'eio']);
+      ops.push({ op: 'set', path: `clips.${running.id}.keys`, value: keys as unknown as Value });
+      continue;
+    }
+    const before = Math.max(0, ...mine.map(c => timing.solved.get(c.id)?.[1] ?? 0).filter(e => e <= t));
+    const from = Math.max(before, t - .6);
+    if (t - from < .1) return null;
+    // from where it was when the move starts, to where it is put
+    made.push({ id: `${id}-key-${n}-${channel === 'at.x' ? 'x' : 'y'}`, target: id, verb: 'keys', channel, start: { at: r3(from) }, length: r3(t - from), moment: `${id}-key-${n}`, by: 'hand', keys: [[0, valueAt(seq, timing, id, channel, from)], [1, value, 'eio']] });
+  }
+  for (const c of made) ops.push({ op: 'clip', clip: c });
+  return ops;
+}
+/** A node's place channel at `t`, as the graph has it (its rest, or what its keys clips set by then). */
+function valueAt(seq: Sequence, timing: Timing, id: string, channel: string, t: number): number {
+  const node = seq.instances.find(n => n.id === id)!, rest = (node.at as unknown as Record<string, number>)[channel.slice(3)] ?? 0;
+  let v = rest;
+  for (const c of seq.clips.filter(c => c.target === id && c.verb === 'keys' && c.channel === channel).sort((a, b) => timing.solved.get(a.id)![0] - timing.solved.get(b.id)![0])) {
+    const w = timing.solved.get(c.id)!;
+    if (w[1] <= t) v = Number(c.keys!.at(-1)![1]);
+  }
+  return v;
 }
 
 /** Where a moment is laid out before any solve, to check a drag's ops against (they must lay out). */

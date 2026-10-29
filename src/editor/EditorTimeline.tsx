@@ -17,6 +17,7 @@ import { clipParts, layoutSilences, type ClipGap, type LayoutSilence } from './c
 import { LONG_STILL, cutStill, type MotionSpan } from './motion.ts';
 import { retimeMotion } from './retime.ts';
 import { GraphLanes, graphHeight } from './GraphLanes.tsx';
+import { TransitionsLane } from './TransitionsLane.tsx';
 import type { MotionScene } from '../mg/playback.ts';
 import { retimeKey, sceneRetime } from '../storyboard/voice-timing.ts';
 import type { EditCut } from './Inspector.tsx';
@@ -25,7 +26,7 @@ import type { GraphStep, Selection } from './useCut.ts';
 import { EDIT_FPS, clampZoom, columnPeaks, fitZoom, frameTimecode, maxZoom, rulerStep, scrollFor, sliderFromZoom, zoomFromSlider } from './timeline-math.ts';
 
 /** The lanes, top to bottom. The ruler is drawn; the others hold items (the scenes outlined by chapter). */
-const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['motion', 'Motion'], ['graph', 'Graph'], ['beats', 'Cues'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
+const LANE_NAMES = [['ruler', ''], ['scenes', 'Scenes'], ['transitions', 'Transitions'], ['motion', 'Motion'], ['graph', 'Graph'], ['beats', 'Cues'], ['voice', 'Voice'], ['music', 'Music'], ['effects', 'Effects']] as const;
 type Lane = typeof LANE_NAMES[number][0];
 const GAP = 2;
 /** How tall a lane with nothing in it is: folded, it only keeps its name. */
@@ -41,7 +42,7 @@ interface Lanes { list: { id: Lane; label: string; height: number; empty: boolea
  * scene at the playhead when it is drawn from its motion graph, and an empty lane folds.
  */
 function laneLayout(empty: Partial<Record<Lane, boolean>>, words: boolean, graph = 0): Lanes {
-  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, motion: 18, graph, beats: 18, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
+  const heights: Record<Lane, number> = { ruler: 22, scenes: 26, transitions: 16, motion: 18, graph, beats: 18, voice: words ? 30 + WORD_ROW : 30, music: 24, effects: 22 };
   const list = LANE_NAMES.map(([id, label]) => ({ id, label, empty: !!empty[id], height: empty[id] ? FOLDED : heights[id] }));
   const top = {} as Record<Lane, number>;
   let y = 0;
@@ -124,8 +125,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
   const words = zoom >= WORDS && !!analysis;
   const graph = graphs?.get(doc.scenes[index]?.id ?? '');
-  const lanes = useMemo(() => laneLayout({ motion: !motion?.length && !motionPending, graph: !graph, beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words, graphHeight(graph?.played.seq)),
-    [!motion?.length && !motionPending, !beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words, graph]);
+  const lanes = useMemo(() => laneLayout({ transitions: !graphs?.size, motion: !motion?.length && !motionPending, graph: !graph, beats: !beatCount, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words, graphHeight(graph?.played.seq)),
+    [!graphs?.size, !motion?.length && !motionPending, !beatCount, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words, graph]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */
   const [snap, setSnap] = useState(() => readUI<boolean>('', 'editor.snap', true, v => typeof v === 'boolean'));
@@ -652,10 +653,10 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const longStills = (motion ?? []).filter(m => m.kind === 'still' && m.end - m.start >= LONG_STILL).length;
-  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length, motion: motionPending ? '…' : longStills || undefined, graph: graph?.played.seq.instances.length,
+  const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length, transitions: graphs?.size || undefined, motion: motionPending ? '…' : longStills || undefined, graph: graph?.played.seq.instances.length,
     beats: beatCount, voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
   /** Why a folded lane has nothing in it, on its name. */
-  const emptyWhy: Partial<Record<Lane, string>> = { motion: tr('No scene drawn in 2D to measure yet.'), graph: tr('The scene at the playhead plays its drawing. A take chosen to play in the Motion graph workspace shows its nodes here, to retime.'), beats: tr('No beats or on-screen cues planned.'), voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
+  const emptyWhy: Partial<Record<Lane, string>> = { transitions: tr('No scene is drawn from a motion graph yet: its transition in is set here.'), motion: tr('No scene drawn in 2D to measure yet.'), graph: tr('The scene at the playhead plays its drawing. A take chosen to play in the Motion graph workspace shows its nodes here, to retime.'), beats: tr('No beats or on-screen cues planned.'), voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
     music: tr('No music yet. Make or upload a track in Sound, then place it from the Inspector.'), effects: tr('No sound effects made yet.') };
   const laneHeight = (id: Lane) => lanes.list.find(l => l.id === id)!.height;
   const percent = (level: number) => level < 0.01 ? tr('under 1%') : `${Math.round(level * 100)}%`;
@@ -711,6 +712,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
               </div>;
             })}
           </div>
+          {!!graphs?.size && <TransitionsLane board={doc.id} doc={doc} program={program} graphs={graphs} zoom={zoom} top={TOP.transitions} height={laneHeight('transitions')} readOnly={readOnly} time={time} onSeek={onSeek} onStep={onGraphStep} />}
           <div className="editor-row motion-lane" style={{ top: TOP.motion, height: laneHeight('motion') }}>
             {(motion ?? []).filter(m => near(m.start, m.end)).map(m => {
               const seconds = m.end - m.start, long = m.kind === 'still' && seconds >= LONG_STILL, when = `${timecodeTenths(m.start)}–${timecodeTenths(m.end)}`;

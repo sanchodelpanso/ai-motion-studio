@@ -203,7 +203,7 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
       const code = doc.animatic?.scenes[s.id] ?? '', clock = (generated as MotionScene).motion ? { seconds: t * d, duration: d } : visualTime(s, code, t * d, sceneRetime(doc, s, code));
       // Only the opening needs the scene before (every transition in is over within its first 0.6 s). It is drawn
       // before Inspect starts listing, so none of its parts are listed as this scene's.
-      const prev = joined && index > 0 && clock.seconds < 0.6 ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;
+      const prev = joined && index > 0 && clock.seconds < ((generated as MotionScene).motion ? Math.max(.6, (generated as MotionScene).inFor) : 0.6) ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;
       if (outTree) (globalThis as any).__TREE = outTree;
       generated.frame(c, clock.seconds, clock.duration, prev);
       drawn = true;

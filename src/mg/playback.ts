@@ -4,7 +4,7 @@
 // on the voice by the server and with the look's components compiled, and kept here; each becomes an AnimaticScene, so
 // the players need not know a scene is a graph. Until they are fetched, or where none is chosen, scenes play as before.
 import { useEffect, useState } from 'react';
-import type { AnimaticScene } from '../storyboard/animatic.ts';
+import { transitionLength, type AnimaticScene, type SceneTransition } from '../storyboard/animatic.ts';
 import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
@@ -19,6 +19,8 @@ export interface PlayedScene {
   defs: Record<string, ComponentDef>;
   /** The look's components for the scene, its transition in included (componentsSource). */
   source: string;
+  /** Its transition in as it plays (its own, or the storyboard's), for the players and the Transitions lane. */
+  transition?: SceneTransition;
   /** Its voice's sentences and words (scene seconds), and whether numbers are spoken as words: what retiming snaps to. */
   parts: MotionPart[]; numbers: boolean;
 }
@@ -26,7 +28,7 @@ export interface PlayedScene {
  * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
  * `preview` draws it from another state of its graph (solved here, at once) while a clip is dragged; null goes back.
  */
-export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; timing: Timing; shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void };
+export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; /** How long its transition in runs: the scene before shows through it that long. */ inFor: number; timing: Timing; shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void };
 
 const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number } | 'loading'>();
 let generation = 0;
@@ -44,7 +46,7 @@ export function motionScene(p: PlayedScene): MotionScene {
     missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
   });
   return {
-    motion: p.key, played: p, timing,
+    motion: p.key, played: p, timing, inFor: p.transition ? transitionLength(p.transition) : .6,
     shown: () => now,
     preview: seq => {
       now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing };
@@ -91,11 +93,11 @@ export function useMotionPlayback(board: string): Map<string, MotionScene> {
 const EMPTY = new Map<string, MotionScene>();
 
 /**
- * The scene drawn from its graph, if its take is chosen to play: null while the board's are fetched (the first ask
- * starts it) and for every other scene.
+ * The scene drawn from its graph, if its take is chosen to play and the board's takes are loaded (a page that plays the
+ * video loads them: useMotionPlayback, or loadMotionPlayback before an export); null for every other scene, and for
+ * boards nothing loaded, such as the stand-ins look previews draw.
  */
 export function playedMotionScene(board: string, sceneId: string): MotionScene | null {
   const b = boards.get(board);
-  if (b === undefined && typeof fetch === 'function' && typeof location !== 'undefined') { void loadMotionPlayback(board); return null; }
   return b && b !== 'loading' ? b.scenes.get(sceneId) ?? null : null;
 }

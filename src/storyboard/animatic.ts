@@ -12,6 +12,13 @@ import { beatsOf, durationOf, narrationLine, pad2, themeOf, timecode, type Cue, 
 /** The transitions a scene can open on, as the kit draws them (__frame). */
 export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch'] as const;
 export type Transition = typeof TRANSITIONS[number];
+/** A scene's transition in: its kind at the kit's length for it, or with a length of its own (a motion graph's, MG-11). */
+export type SceneTransition = Transition | { kind: Transition; length: number };
+/** How long a transition in runs, in seconds, as the kit's __frame plays it. */
+export function transitionLength(t: SceneTransition): number {
+  if (typeof t === 'object') return t.kind === 'cut' ? 0 : t.length;
+  return t === 'cut' ? 0 : t === 'fade' ? .6 : t === 'dissolve' || t === 'slide' || t === 'clock' ? .5 : .32;
+}
 
 /** The colours every style's palette has, which the kit draws with. */
 export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow', 'deep', 'accent', 'warn'] as const;
@@ -363,8 +370,10 @@ function grain(c, s, o = {}) {
 // A scene opens on its transition. Given the previous scene's last frame (prev, an image of the whole frame), a
 // wipe, iris, clock, whip, slide or dissolve shows it where this scene has not arrived yet; without it, the deep
 // colour is under the scene.
-function __frame(c, s, d, tr, draw, prev) {
-  const p = seg(s, 0, tr === 'fade' ? .6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? .5 : .32), on = p < 1;
+function __frame(c, s, d, given, draw, prev) {
+  // a transition is its kind, at the kit's length for it, or {kind, length} at a length of its own
+  const tr = given && typeof given === 'object' ? given.kind : given;
+  const p = seg(s, 0, given && typeof given === 'object' && given.length > 0 ? given.length : tr === 'fade' ? .6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? .5 : .32), on = p < 1;
   const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve');
   const ri = lerp(0, 960, eout(p)), xw = W * eout(p), sweep = eio(p) * Math.PI * 2;
   const ox = !on ? 0 : tr === 'whip' ? (1 - expo(p)) * (join ? W : 760) : tr === 'slide' ? (1 - eio(p)) * W : 0;

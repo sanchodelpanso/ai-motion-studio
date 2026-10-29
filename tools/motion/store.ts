@@ -135,7 +135,8 @@ export async function motionPlay(doc: StoryboardDoc): Promise<{ scenes: PlayedSc
     const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
     const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
     if (!view || error) { left.push({ scene, key, why: `${error!.where}: ${error!.message}` }); continue; }
-    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true });
+    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true,
+      transition: view.seq.transition ?? transitionOf(doc.scenes.find(s => s.id === scene)!) });
   }
   return { scenes, left };
 }
@@ -171,7 +172,7 @@ export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ s
   // A type the sequence defines for itself draws with its own code, never a board type's of the same name.
   const codes = await codesFor(doc.id, motion!, key), coded = new Set(codes.map(k => k.type));
   const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
-  return { source: componentsSource(look.style, codes, look.shared, transitionOf(scene)), missing };
+  return { source: componentsSource(look.style, codes, look.shared, seq.transition ?? transitionOf(scene)), missing };
 }
 
 /** A scene's sentences with their words numbered as anchors count them (on the text's spaces), each with its voice time. */

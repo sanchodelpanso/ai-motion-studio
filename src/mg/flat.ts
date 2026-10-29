@@ -1,7 +1,7 @@
 // The flat path (MG-10): every layer drawn straight into one Canvas 2D by its component's code, under the camera for
 // world layers. It is the reference the WebGL compositor is checked against, and the fallback where there is no GPU.
 // The components run in the motion kit and the look's style, as scenes do (ANIMATIC_KIT, animaticSource).
-import { ANIMATIC_KIT, type Transition } from '../storyboard/animatic.ts';
+import { ANIMATIC_KIT, type SceneTransition } from '../storyboard/animatic.ts';
 import { ambient } from './evaluate.ts';
 import type { ComponentCode, FrameState, LayerState, Value } from './types.ts';
 
@@ -21,7 +21,7 @@ export interface CompiledComponents {
  * The look's components as the body of a function that returns CompiledComponents: the kit and the style once, then
  * each component in a scope of its own (after the shared kits it uses), so their helpers' names never meet.
  */
-export function componentsSource(style: string, codes: ComponentCode[], shared: Record<string, string>, transition: Transition): string {
+export function componentsSource(style: string, codes: ComponentCode[], shared: Record<string, string>, transition: SceneTransition): string {
   const one = (k: ComponentCode) => {
     const missing = (k.uses ?? []).filter(id => !(id in shared));
     if (missing.length) throw new Error(`Component "${k.type}" uses shared code the look does not have: ${missing.join(', ')}.`);
