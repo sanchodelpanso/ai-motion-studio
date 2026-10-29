@@ -616,7 +616,7 @@ export const planApi = {
   revisions: (name: string) => apiFetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
   /** The sentences dragged shorter or commented on in the Editor, rewritten, put into the plan and spoken again (tools/shorten.ts). */
-  shorten: (name: string) => apiFetch(board(name, 'shorten'), send('POST', {})).then(r => json<ShortenDone>(r)),
+  shorten: (name: string, engine?: { engine: ShotEngine; model: string; effort?: string }) => apiFetch(board(name, 'shorten'), send('POST', engine ?? {})).then(r => json<ShortenDone>(r)),
   /** The sentences of these voice-over clips taken out of the plan, and the voice laid out again (tools/remove-sentences.ts). */
   removeSentences: (name: string, clips: string[]) => apiFetch(board(name, 'remove-sentences'), send('POST', { clips })).then(r => json<{ doc: StoryboardDoc; removed: number; lost: unknown[] }>(r)),
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */

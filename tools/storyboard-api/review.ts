@@ -25,7 +25,8 @@ import { ENGINES } from './common.ts';
  *   GET   /api/storyboards/<name>/revisions  the plan's revision log
  *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
- *   POST  /api/storyboards/<name>/shorten    the sentences dragged shorter in the Editor rewritten to fit and spoken again
+ *   POST  /api/storyboards/<name>/shorten    {engine?, model?, effort?} the sentences dragged shorter or commented on in the
+ *                                            Editor rewritten and spoken again, on the engine chosen in the top bar
  *   POST  /api/storyboards/<name>/remove-sentences  {clips} the sentences of voice-over clips deleted in the Editor taken out
  *                                            of the plan (one revision), the voice laid out again (tools/remove-sentences.ts)
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
@@ -122,7 +123,10 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       const { guest: _, ...change } = body as FindingChange;
       return reply(res, 200, await changeFindings(name, change));
     }
-    if (what === 'shorten') return reply(res, 200, await shortenSentences(name));
+    if (what === 'shorten') {
+      if (body.engine !== undefined && (!ENGINES.includes(body.engine as ShotEngine) || typeof body.model !== 'string' || !body.model)) return reply(res, 400, { error: 'Choose an engine (ollama, claude, codex or gemini) and a model.' });
+      return reply(res, 200, await shortenSentences(name, body.engine === undefined ? undefined : { engine: body.engine as ShotEngine, model: body.model as string, ...(typeof body.effort === 'string' && body.effort && { effort: body.effort }) }));
+    }
     if (what === 'remove-sentences') {
       if (!Array.isArray(body.clips) || !body.clips.length || body.clips.length > 200 || !body.clips.every(c => typeof c === 'string')) return reply(res, 400, { error: 'Say which sentences: {clips: ["<scene>__<part>", …]}.' });
       return reply(res, 200, await removeSentences(name, body.clips as string[]));

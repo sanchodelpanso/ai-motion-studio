@@ -19,6 +19,7 @@ import { show3d } from './features.ts';
 import AnimaticPanel, { sketchSceneStatuses, useSketch } from './AnimaticPanel.tsx';
 import StillsPanel, { stillAt, stillsSceneStatuses } from './StillsPanel.tsx';
 import { boardApi, chapterDraftApi, planApi, stillsApi } from './api.ts';
+import { ENGINE_LABEL, useEngine } from './engine.tsx';
 import TitleEditor from './TitleEditor.tsx';
 import { Look2DTries, lookSceneStatuses, useLook2D } from './Look2D.tsx';
 import ReviewerComments, { CommentTabs, reviewerComments, type CommentTab } from './ReviewerComments.tsx';
@@ -434,6 +435,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // C on a sentence of the timeline: the Inspector opened on it, its comment box focused.
   const [commentFocus, setCommentFocus] = useState(0);
   const [shortening, setShortening] = useState<{ busy: boolean; said?: string; error?: string }>({ busy: false });
+  // Rewrite runs on the engine chosen in the top bar, as every run does.
+  const engine = useEngine({ tools: false });
   const askShorter = async (clip: string, seconds: number | null) => {
     const [scene, part] = clip.split('__'), s = doc.scenes.find(x => x.id === scene), item = s?.narration.findIndex(n => n.id === part) ?? -1;
     const n = s?.narration[item], length = program.clips.find(c => c.clip === clip)?.length ?? 0;
@@ -451,7 +454,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   const runShorten = async () => {
     setShortening({ busy: true });
     try {
-      const r = await planApi.shorten(doc.id);
+      const r = await planApi.shorten(doc.id, { engine: engine.engine, model: engine.model, ...(engine.effort && { effort: engine.effort }) });
       onReplace(r.doc);
       // The sentences were spoken again on the server: the page's voice-over is the one from before them until read again.
       if (r.voiced) void voice.refresh();
@@ -1087,7 +1090,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <ModeSwitch value={editorMode} onChange={setMode} />
           <span className="hint" title={program.edited ? tr('The cut has edits') : tr('The cut as laid out, before any edit')}>{timecodeTenths(program.duration)}{program.edited ? ` · ${tr('edited')}` : ''}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
           {(sentenceAsks > 0 || shortening.busy) && <button type="button" className="go" disabled={shortening.busy} onClick={() => void runShorten()}
-            title={tr('The agent rewrites each sentence you dragged shorter or commented on: their words only, the pictures, pauses and beats stay as they are. They go into the plan as one revision (undo it from the plan\'s history) and are spoken again.')}>
+            title={`${tr('The agent rewrites each sentence you dragged shorter or commented on: their words only, the pictures, pauses and beats stay as they are. They go into the plan as one revision (undo it from the plan\'s history) and are spoken again.')} ${tr('On')} ${ENGINE_LABEL[engine.engine]} · ${engine.model}${engine.effort ? ` · ${engine.effort}` : ''}.`}>
             {shortening.busy ? tr('Rewriting…') : `${tr('Rewrite')} ${sentenceAsks} ${sentenceAsks === 1 ? tr('sentence') : tr('sentences')}`}</button>}
           {shortening.said && !shortening.busy && <span className="hint" role="status">{shortening.said}</span>}
           {shortening.error && <span className="error" role="alert">{shortening.error}</span>}

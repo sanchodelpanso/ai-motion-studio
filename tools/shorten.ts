@@ -7,6 +7,8 @@
 // The comments are then resolved, and voice-synced scenes follow their new words (tools/voice-sync.ts, which the voice
 // run calls when it is done).
 import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
+import { GEMINI_DEFAULT_MODEL } from '../src/agents/gemini.ts';
+import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson, sceneForPrompt } from '../src/storyboard/generate.ts';
 import { boardVoiceScript, narrationClipId } from '../src/storyboard/narration.ts';
 import { SHORTEN_SYSTEM, readShortenReply, shortenBudget, shortenRequest, type ShortenLine } from '../src/storyboard/shorten.ts';
@@ -70,11 +72,16 @@ export async function linesOf(doc: StoryboardDoc): Promise<ShortenLine[]> {
   });
 }
 
-/** One model call for all the lines, on the board's engine, model and effort. */
-export async function rewrite(doc: StoryboardDoc, lines: ShortenLine[]) {
-  const engine = doc.guidance?.engine === 'codex' ? 'codex' : doc.guidance?.engine === 'ollama' ? 'ollama' : 'claude';
-  const reply = await clientFor(engine, doc.guidance?.effort ?? 'medium').chat({
-    model: doc.guidance?.model ?? (engine === 'codex' ? CODEX_DEFAULT_MODEL : engine === 'ollama' ? 'qwen3:8b' : 'opus'),
+/** Who rewrites: the engine, model and effort chosen in the top bar. */
+export interface RewriteEngine { engine: ShotEngine; model: string; effort?: string }
+
+/** One model call for all the lines, on the engine chosen in the top bar (else the one the board was planned with). */
+export async function rewrite(doc: StoryboardDoc, lines: ShortenLine[], chosen?: RewriteEngine) {
+  const engine: ShotEngine = chosen?.engine ?? (doc.guidance?.engine as ShotEngine | undefined) ?? 'claude';
+  const model = chosen?.model ?? doc.guidance?.model ?? (engine === 'codex' ? CODEX_DEFAULT_MODEL : engine === 'gemini' ? GEMINI_DEFAULT_MODEL : engine === 'ollama' ? 'qwen3:8b' : 'opus');
+  const effort = chosen ? chosen.effort : doc.guidance?.effort ?? (engine === 'ollama' ? undefined : 'medium');
+  const reply = await clientFor(engine, effort).chat({
+    model,
     messages: [{ role: 'system', content: SHORTEN_SYSTEM }, { role: 'user', content: shortenRequest(doc.title, lines) }],
     temperature: .4, numCtx: 32768, numPredict: 4000,
   });
@@ -108,7 +115,7 @@ function speak(doc: StoryboardDoc, ids: string[]) {
 }
 
 /** Runs every open shorten and sentence comment of the board (see the top of this file). */
-export function shortenSentences(board: string) {
+export function shortenSentences(board: string, engine?: RewriteEngine) {
   return during(board, 'Rewriting sentences', async () => {
     let doc = await readStoryboard(board);
     let lines = await linesOf(doc);
@@ -117,7 +124,7 @@ export function shortenSentences(board: string) {
     const voiced = LOCAL.includes(engineOf(doc.voice)), numbers = doc.voice?.numbers ?? true;
     const results = new Map<string, Shortened>();
     for (let round = 1; round <= 2 && lines.length; round++) {
-      const says = await rewrite(doc, lines);
+      const says = await rewrite(doc, lines, engine);
       doc = await apply(board, doc, lines, says, round);
       if (voiced) await speak(doc, lines.map(l => narrationClipId(l.scene, l.part)));
       const clips = new Map(((await readVoiceManifest(boardVoiceDir(board)))?.clips ?? []).map(c => [c.id, c] as [string, SpokenClip]));
