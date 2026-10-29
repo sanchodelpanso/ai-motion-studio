@@ -64,8 +64,10 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
+  /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
+  drawnCode?(scene: string): string;
   /** What each scene is in the 2D, as the scene strip says it: a line under it. */
   statuses?: (SceneStatus | undefined)[];
   /** The page's own controls in the timeline's one row of tools: first (viewing or editing), and last (history, Inspector). */
@@ -527,7 +529,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     const up = (ev: PointerEvent) => { if (ev.pointerId !== id) return; window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   };
-  const growScene = growing ? doc.scenes.find(s => s.id === growing.scene) : undefined, growCode = growScene ? doc.animatic?.scenes[growScene.id] ?? '' : '';
+  const codeOf = (scene: string) => drawnCode?.(scene) || doc.animatic?.scenes[scene] || '';
+  const growScene = growing ? doc.scenes.find(s => s.id === growing.scene) : undefined, growCode = growScene ? codeOf(growScene.id) : '';
   const retimed = growScene ? sceneRetime(doc, growScene, growCode) : undefined;
   const added = growing ? growing.addIn + growing.addOut : 0;
   const applyGrow = () => {
@@ -672,7 +675,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
               return <div key={s.scene} className={`editor-item scene${scene.chapter ? ' in-chapter' : ''}${st ? ` tone-${st.tone}` : ''}${i === index ? ' on' : ''}${on ? ' selected' : ''}${asked !== undefined ? ' fitted' : ''}`} style={{ ...span(s.start, s.end), '--cat': doc.categories[scene.category]?.color } as CSSProperties}
                 title={`${chapter ? `${tr('Chapter')} ${chapter.n} · ${chapter.name}: ${chapter.title}\n` : ''}${pad2(i + 1)} ${scene.title} · ${timecodeTenths(s.start)}–${timecodeTenths(s.end)} · ${(s.end - s.start).toFixed(2)} s${asked !== undefined ? ` (${tr('length set')})` : ''}${st ? `\n${st.label}` : ''}\n${voiced && !readOnly ? tr('Drag its end to change its length; double-click to zoom to it.') : tr('Double-click to zoom to it.')}`}
                 onPointerDown={() => { if (!readOnly) onSelect({ kind: 'scene', scene: s.scene }); }} onDoubleClick={() => zoomToSpan(s.start, s.end)}>
-                <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}</span>
+                <span className="editor-label"><span className="n">{pad2(i + 1)}</span> {scene.short || scene.title}{asked !== undefined && <span className="n"> ↔</span>}{sceneRetime(doc, scene, codeOf(s.scene)) && <span className="n" title={tr('An animation in it plays longer, set by hand on the Motion lane')}> ⏵ {tr('slower')}</span>}</span>
                 {voiced && !readOnly && <i className="editor-handle out" title={tr('Drag to change the scene\'s length')}
                   onPointerDown={e => drag(e, { kind: 'scene', scene: s.scene }, dt => [{ op: 'scene', scene: s.scene, set: { duration: ms3(Math.max(0.5, s.end - s.start + dt)) } }], s.end)} />}
               </div>;
