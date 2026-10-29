@@ -70,7 +70,7 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
     const doc = await readStoryboard(decodeURIComponent(form[1])), s = doc.scenes.find(x => x.id === decodeURIComponent(form[2]));
     return s ? reply(res, 200, sceneForPrompt(s)) : reply(res, 404, { error: `No scene "${form[2]}".` });
   }
-  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|remove-sentences|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
   if (sub) {
     const name = decodeURIComponent(sub[1]), what = sub[2];
     if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
