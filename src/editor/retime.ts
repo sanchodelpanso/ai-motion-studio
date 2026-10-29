@@ -1,8 +1,9 @@
-// Animations played longer by hand: a moving stretch on the Motion lane dragged out over the still time beside it.
-// The scene's own time is remapped before its drawing's clock (SceneEdit.retime, read in visualTime), so what moved
-// from `from` to `to` now plays from `start` to `end`, slower; the still frames it takes over showed the same picture
-// anyway. Either side of it the scene plays as laid out, jumping over the still time it took (the same frame).
-// Its narration and its length stay as they are.
+// Animations moved or played longer by hand: a moving stretch on the Motion lane dragged (or its edges dragged out)
+// into the still time beside it. The scene's own time is remapped before its drawing's clock (SceneEdit.retime, read
+// in visualTime), so what moved from `from` to `to` now plays from `start` to `end`; the still frames it takes over
+// showed the same picture anyway. Moved later, it holds its first frame (the still before it) until it starts; moved
+// earlier, its last frame (the still after it) from where it ends. Either side the scene plays as laid out, jumping
+// over the still time it took. Its narration and its length stay as they are.
 import { mapTime } from '../storyboard/voice-timing.ts';
 
 /**
@@ -38,12 +39,14 @@ function after(points: RetimePoints, x: number): number {
  * `start` to `end` (all as played now: the Motion lane measures the scene with `old` applied). Undefined when the
  * result is the scene as laid out.
  */
-export function lengthenMotion(old: RetimePoints | undefined, d: number, from: number, to: number, start: number, end: number): RetimePoints | undefined {
+export function retimeMotion(old: RetimePoints | undefined, d: number, from: number, to: number, start: number, end: number): RetimePoints | undefined {
   // On the millisecond grid the points are kept on, so a jump's time is the time the points are read at.
   [d, from, to, start, end] = [d, from, to, start, end].map(ms3);
-  // New time as played → time as played before this drag: as it was up to `start`, then the motion slowed, then a jump
-  // back onto the time as it was at `end`.
-  const g: RetimePoints = [[0, 0], [start, start], [start, from], [end, to], [end, end], [d, d]];
+  // New time as played → time as played before this drag: as it was up to where the motion was or now is (whichever
+  // first), holding its first frame until it starts, the motion over [start, end], its last frame until it was due to
+  // end, then back onto the time as it was.
+  const first = Math.min(start, from), last = Math.max(end, to);
+  const g: RetimePoints = [[0, 0], [first, first], [start, from], [end, to], [last, last], [d, d]];
   const f = old ?? [[0, 0], [d, d]];
   const ts = [...new Set([...g.map(([t]) => t), ...f.map(([x]) => mapTime(x, g.map(([a, b]): [number, number] => [b, a])))].map(ms3))]
     .filter(t => t >= 0 && t <= d).sort((a, b) => a - b);
