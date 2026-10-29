@@ -87208,6 +87208,1682 @@
           ]
         }
       ]
+    },
+    {
+      "n": 304,
+      "parent": 303,
+      "at": 1793235307867,
+      "author": "creator",
+      "note": "Comment 342: 3.5 s more after the catch, to show a vector cat Claude can draw beside a photo it cannot.",
+      "scenes": [
+        "claude-badges"
+      ],
+      "changes": [
+        {
+          "scene": "claude-badges",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most: about 36 percent of requests, more than teaching and science put together. In Claude Code, it's the same loop from before, on your files, until every test passes."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, a safeguarded version of Mythos, the model Anthropic keeps on limited access."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask for a fix, you get tested code. Ask for a picture, you get only words: that's the catch."
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick. So where was the company that invented the design they both run on?"
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ],
+          "after": [
+            {
+              "id": "pcave25",
+              "say": "Three months after that cave, Claude coded seven hours straight on a real codebase. By autumn, it built a whole app in thirty hours, alone."
+            },
+            {
+              "id": "pjig95i",
+              "say": "Code is what people ask Claude for most: about 36 percent of requests, more than teaching and science put together. In Claude Code, it's the same loop from before, on your files, until every test passes."
+            },
+            {
+              "id": "p39o0d5",
+              "say": "You pick the engine: Haiku up to Opus 5.5, or Fable, a safeguarded version of Mythos, the model Anthropic keeps on limited access."
+            },
+            {
+              "id": "poteakp",
+              "say": "Ask for a fix, you get tested code. Ask for a picture, you get only words: that's the catch."
+            },
+            {
+              "id": "psxohec",
+              "pause": "the catch shown: Claude draws a cat as vector code (a low-poly cat of lines and shapes), but a photo of a cat it cannot make",
+              "seconds": 3.5
+            },
+            {
+              "id": "pxyhifp",
+              "say": "That's Anthropic's corner of the map: the coders' pick. So where was the company that invented the design they both run on?"
+            },
+            {
+              "id": "p86lo17",
+              "pause": "Anthropic's territory card held in silence, its two pills on it",
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "visuals",
+          "before": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath",
+            "1.6s The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview",
+            "2.7s The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed",
+            "5.1s The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black",
+            "8.4s '30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail",
+            "10.4s The editor panes and the to-do fade, leaving the finished app on the screen",
+            "13.0s The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey",
+            "22.6s Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill",
+            "31.0s 'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure",
+            "37.4s 'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'",
+            "40.6s Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it",
+            "40.9s 'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands",
+            "41.2s The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city",
+            "41.4s Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+          ],
+          "after": [
+            "0.0s Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath",
+            "1.6s The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview",
+            "2.7s The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed",
+            "5.1s The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black",
+            "8.4s '30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail",
+            "10.4s The editor panes and the to-do fade, leaving the finished app on the screen",
+            "13.0s The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey",
+            "22.7s Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill",
+            "31.0s 'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure",
+            "37.4s 'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'",
+            "40.6s Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it",
+            "40.9s 'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands",
+            "41.2s The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city",
+            "41.4s Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              1.606,
+              "The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview"
+            ],
+            [
+              2.704,
+              "The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed"
+            ],
+            [
+              5.068,
+              "The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black"
+            ],
+            [
+              8.436,
+              "'30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail"
+            ],
+            [
+              10.36,
+              "The editor panes and the to-do fade, leaving the finished app on the screen"
+            ],
+            [
+              13.002,
+              "The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey"
+            ],
+            [
+              22.65,
+              "Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill"
+            ],
+            [
+              30.971,
+              "'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure"
+            ],
+            [
+              37.381,
+              "'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'"
+            ],
+            [
+              40.623,
+              "Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it"
+            ],
+            [
+              40.936,
+              "'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands"
+            ],
+            [
+              41.238,
+              "The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city"
+            ],
+            [
+              41.43,
+              "Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opens on scene 24's last frame, same view3d: gamepad, cable and right panels slide off; the monitor stays with the 3D mascot on top; the rail stays. A white editor wipes down over the game. An hours meter, 0 to 30 h, beneath"
+            ],
+            [
+              1.6,
+              "The editor fills the screen in four panes: file tree, code, live preview, terminal. Claude's to-do list (seven tasks) rises on the right. Files appear, App.tsx types in, npm run dev opens the preview"
+            ],
+            [
+              2.7,
+              "The meter reaches 7 h; 'Opus 4 · May 2025 · 7 h' pins on the rail. The mascot wakes. Messages.tsx types in; the preview gains sidebar, channels, messages; npm test 4 failing, one line edited, 31 passed"
+            ],
+            [
+              5.1,
+              "The meter runs on toward 30 h: server/socket.ts types in, the preview's composer sends 'ship it at 5?', npm test 126 passed, build ok. The to-do ticks off task by task, the current one solid black"
+            ],
+            [
+              8.4,
+              "'30+ h · no human stepping in' stamps; 'Sonnet 4.5 · Sep 2025 · 30 h' pins on the rail"
+            ],
+            [
+              10.4,
+              "The editor panes and the to-do fade, leaving the finished app on the screen"
+            ],
+            [
+              13,
+              "The monitor shrinks to a thumbnail at the left as 'WHAT PEOPLE ASK CLAUDE FOR' rises: code 36% solid ink, teaching 12% and science 7% grey"
+            ],
+            [
+              22.7,
+              "Terminal card 'CLAUDE CODE · ~/shop-app': typed 'fix the failing checkout tests', 'Read 14 files · ran tests · edited 3', a diff, a black '212 tests passed' pill"
+            ],
+            [
+              31,
+              "'HOW CLAUDE CODE WORKS' card beside the terminal: read files → edit → run tests → repeat, a highlight going round, then 'until every test passes'. No revenue figure"
+            ],
+            [
+              37.4,
+              "'MODEL' picker: Haiku, Sonnet, Opus, Opus 5.5, Fable 5.1, Mythos; settles on Opus 5.5 (solid black); Fable 5.1 'safeguarded', Mythos greyed 'limited access'"
+            ],
+            [
+              40.6,
+              "Cards clear to paper. 'WHAT CLAUDE HANDS BACK': mascot in the middle; 'fix the checkout bug' flows in, a diff with a black 'tests pass' chip flows out; the orange Strength pill lands under it"
+            ],
+            [
+              40.9,
+              "'draw me a cat' flows in; out come only text tokens (<svg>, <circle/>, </svg>) beside an empty dashed picture frame, struck through; 'Catch: no image generation' lands"
+            ],
+            [
+              41.2,
+              "The hands-back card's contents fade off as scene 16's flat Anthropic card (blank tiles) takes its place on the same spot; then scene 16's fold plays backwards: the tiles lift, the card tilts up into its isometric view and the three orange towers rise beside OpenAI's campus in the city"
+            ],
+            [
+              41.4,
+              "Hold on the city: OpenAI and Anthropic side by side, the dashed path between them; silence"
+            ]
+          ]
+        },
+        {
+          "scene": "claude-badges",
+          "field": "type",
+          "before": [
+            [
+              2.704,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              8.436,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              13.002,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              22.65,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              30.971,
+              "How Claude Code works: read files → edit → run tests → repeat · until every test passes"
+            ],
+            [
+              37.381,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              40.623,
+              "What Claude hands back: fix the checkout bug → tests pass"
+            ],
+            [
+              40.895,
+              "Strength: code & long, careful work"
+            ],
+            [
+              40.936,
+              "draw me a cat → <svg> … words and code only"
+            ],
+            [
+              41.127,
+              "Catch: no image generation"
+            ],
+            [
+              41.299,
+              "Anthropic · the coders' pick"
+            ]
+          ],
+          "after": [
+            [
+              2.7,
+              "Opus 4 · May 2025 · 7 h"
+            ],
+            [
+              8.4,
+              "Sonnet 4.5 · Sep 2025 · 30+ h · no human stepping in"
+            ],
+            [
+              13,
+              "What people ask Claude for: code 36% · teaching 12% · science 7%"
+            ],
+            [
+              22.7,
+              "Claude Code: fix the failing checkout tests · 212 tests passed"
+            ],
+            [
+              31,
+              "How Claude Code works: read files → edit → run tests → repeat · until every test passes"
+            ],
+            [
+              37.4,
+              "Haiku · Sonnet · Opus · Opus 5.5 · Fable 5.1 safeguarded · Mythos limited access"
+            ],
+            [
+              40.6,
+              "What Claude hands back: fix the checkout bug → tests pass"
+            ],
+            [
+              40.9,
+              "Strength: code & long, careful work"
+            ],
+            [
+              40.9,
+              "draw me a cat → <svg> … words and code only"
+            ],
+            [
+              41.1,
+              "Catch: no image generation"
+            ],
+            [
+              41.3,
+              "Anthropic · the coders' pick"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 305,
+      "parent": 304,
+      "at": 1793235309954,
+      "author": "creator",
+      "note": "'builders' read as construction workers: developers (same fix as SC62).",
+      "scenes": [
+        "free-to-run"
+      ],
+      "changes": [
+        {
+          "scene": "free-to-run",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pqe2l76",
+              "say": "Download the biggest Llama models for free, and you still need many expensive server chips to run them."
+            },
+            {
+              "id": "psizes1",
+              "say": "The B counts billions of weights: an 8B model fits a laptop, 70B needs a pair of big graphics cards, and 405B a rack of servers."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of builders."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ],
+          "after": [
+            {
+              "id": "pqe2l76",
+              "say": "Download the biggest Llama models for free, and you still need many expensive server chips to run them."
+            },
+            {
+              "id": "psizes1",
+              "say": "The B counts billions of weights: an 8B model fits a laptop, 70B needs a pair of big graphics cards, and 405B a rack of servers."
+            },
+            {
+              "id": "p2s2xkr",
+              "say": "Llama's strength is choice, with sizes from small to huge and a vast community of developers."
+            },
+            {
+              "id": "ptpj3uy",
+              "say": "Its catch is that license, and a gap behind the best rented models on the hardest tests."
+            }
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "onScreen",
+          "before": [
+            "Free to download ≠ free to run",
+            "biggest Llama · 405B · about 800 GB",
+            "The B counts billions of weights",
+            "8B · a laptop",
+            "70B · two big graphics cards",
+            "405B",
+            "Llama · Meta · in short",
+            "Strength: Choice of sizes, and a vast community of builders",
+            "Catch: The license, and a gap behind the best rented models on the hardest tests"
+          ],
+          "after": [
+            "Free to download ≠ free to run",
+            "Strength: Choice of sizes, and a vast community of builders",
+            "Catch: The license, and a gap behind the best rented models on the hardest tests"
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On scene 40's stage under 'Free to download ≠ free to run', Meta's engine is tagged 'biggest Llama · 405B · about 800 GB'; its weights stream as dots toward a laptop whose 16 GB memory bar fills and won't fit"
+            ],
+            [
+              5.363,
+              "Under 'The B counts billions of weights', eye level: a laptop under 8B ('a laptop'), a workstation tower under 70B ('two big graphics cards'), racks of servers under 405B, each with its weight cubes above"
+            ],
+            [
+              20.27,
+              "In the same view the machines step left and Llama's verdict card stands beside them ('Llama · Meta · in short'), then the camera pulls back to the hub on the free bank with the card held over it"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On scene 40's stage under 'Free to download ≠ free to run', Meta's engine is tagged 'biggest Llama · 405B · about 800 GB'; its weights stream as dots toward a laptop whose 16 GB memory bar fills and won't fit"
+            ],
+            [
+              5.4,
+              "Under 'The B counts billions of weights', eye level: a laptop under 8B ('a laptop'), a workstation tower under 70B ('two big graphics cards'), racks of servers under 405B, each with its weight cubes above"
+            ],
+            [
+              20.3,
+              "In the same view the machines step left and Llama's verdict card stands beside them ('Llama · Meta · in short'), then the camera pulls back to the hub on the free bank with the card held over it"
+            ]
+          ]
+        },
+        {
+          "scene": "free-to-run",
+          "field": "type",
+          "before": [
+            [
+              0.518,
+              "Free to download ≠ free to run"
+            ],
+            [
+              14.126,
+              "Strength: Choice of sizes, and a vast community of builders",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              19.473,
+              "Catch: The license, and a gap behind the best rented models on the hardest tests",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0.5,
+              "Free to download ≠ free to run"
+            ],
+            [
+              14.1,
+              "Strength: Choice of sizes, and a vast community of builders",
+              {
+                "part": "p2s2xkr"
+              }
+            ],
+            [
+              19.5,
+              "Catch: The license, and a gap behind the best rented models on the hardest tests",
+              {
+                "part": "ptpj3uy"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 306,
+      "parent": 305,
+      "at": 1793235311988,
+      "author": "creator",
+      "note": "Comment 360: the 2.5 s silence over the model's page heard as a missing line; now narrated.",
+      "scenes": [
+        "hugging-face"
+      ],
+      "changes": [
+        {
+          "scene": "hugging-face",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p15bqln",
+              "say": "Where do all these owned models live?"
+            },
+            {
+              "id": "pc5izm3",
+              "say": "Mostly on Hugging Face, a site that works like a public library for models, well over a million of them."
+            },
+            {
+              "id": "phfopen",
+              "pause": "one model's page opens: its files and the download button",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "pk7ipee",
+              "say": "Many are a base like Llama, retrained a little for one job, which is called fine-tuning."
+            },
+            {
+              "id": "phftune",
+              "pause": "the fine-tuned copies come out one job at a time",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "p1jbrmy",
+              "say": "One base, thousands of variations."
+            }
+          ],
+          "after": [
+            {
+              "id": "p15bqln",
+              "say": "Where do all these owned models live?"
+            },
+            {
+              "id": "pc5izm3",
+              "say": "Mostly on Hugging Face, a site that works like a public library for models, well over a million of them."
+            },
+            {
+              "id": "piri9e2",
+              "say": "Open any model's page, and its weights are right there to download."
+            },
+            {
+              "id": "pk7ipee",
+              "say": "Many are a base like Llama, retrained a little for one job, which is called fine-tuning."
+            },
+            {
+              "id": "phftune",
+              "pause": "the fine-tuned copies come out one job at a time",
+              "reason": "observe",
+              "seconds": 2.5
+            },
+            {
+              "id": "p1jbrmy",
+              "say": "One base, thousands of variations."
+            }
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Hugging Face's library rises beside the hub"
+            ],
+            [
+              1.762,
+              "Down onto its roof, which becomes the site's page"
+            ],
+            [
+              6.137,
+              "One model's page opens: files and a download button"
+            ],
+            [
+              8.452,
+              "On the same page, Llama's base is fine-tuned for medicine, law, Korean and code"
+            ],
+            [
+              16.249,
+              "The copies branch into a tree; back up over the free bank"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Hugging Face's library rises beside the hub"
+            ],
+            [
+              1.8,
+              "Down onto its roof, which becomes the site's page"
+            ],
+            [
+              6.1,
+              "One model's page opens: files and a download button"
+            ],
+            [
+              8.5,
+              "On the same page, Llama's base is fine-tuned for medicine, law, Korean and code"
+            ],
+            [
+              16.2,
+              "The copies branch into a tree; back up over the free bank"
+            ]
+          ]
+        },
+        {
+          "scene": "hugging-face",
+          "field": "type",
+          "before": [
+            [
+              1.795,
+              "Hugging Face · 1,000,000+ models",
+              {
+                "part": "pc5izm3"
+              }
+            ],
+            [
+              9.952,
+              "Fine-tuning: retrain a little for one job",
+              {
+                "part": "pk7ipee"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.8,
+              "Hugging Face · 1,000,000+ models",
+              {
+                "part": "pc5izm3"
+              }
+            ],
+            [
+              10,
+              "Fine-tuning: retrain a little for one job",
+              {
+                "part": "pk7ipee"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 307,
+      "parent": 306,
+      "at": 1793235314054,
+      "author": "creator",
+      "note": "Comment 376: no second mention of the 2017 Transformer here; the time goes to how words map onto the picture.",
+      "scenes": [
+        "diffusion"
+      ],
+      "changes": [
+        {
+          "scene": "diffusion",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p61suzl",
+              "say": "You might guess it's built one token at a time, the way GPT writes."
+            },
+            {
+              "id": "pv8zp53",
+              "say": "Most image generators use a trick called diffusion."
+            },
+            {
+              "id": "pi8ndqf",
+              "say": "In training, real pictures are buried in random noise a little at a time, and the model learns to undo each step."
+            },
+            {
+              "id": "p1bd2hz",
+              "say": "To make a new picture, it starts from pure static and cleans it up step by step, like wiping fog off a window, with your prompt steering what appears behind the glass at every step."
+            },
+            {
+              "id": "pj5x59z",
+              "say": "The prompt is read by a Transformer, the 2017 design again, and in many of the newest generators a Transformer does the cleaning too."
+            }
+          ],
+          "after": [
+            {
+              "id": "p61suzl",
+              "say": "You might guess it's built one token at a time, the way GPT writes."
+            },
+            {
+              "id": "pv8zp53",
+              "say": "Most image generators use a trick called diffusion."
+            },
+            {
+              "id": "pi8ndqf",
+              "say": "In training, real pictures are buried in random noise a little at a time, and the model learns to undo each step."
+            },
+            {
+              "id": "p1bd2hz",
+              "say": "To make a new picture, it starts from pure static and cleans it up step by step, like wiping fog off a window, with your prompt steering what appears behind the glass at every step."
+            },
+            {
+              "id": "pj5x59z",
+              "say": "How do words steer it? Every training picture came with its caption, so the model learned which shapes go with which words."
+            },
+            {
+              "id": "pfeuoki",
+              "say": "Then, at every step, each word of your prompt pulls the static toward its shapes: 'puffer' toward a puffy white coat, 'Pope' toward a white cap."
+            }
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Opening on the scene before's hold: chapter 2's GPT reads the prompt as tokens, 'Pope Francis in a white', and drops 'puffer' into the next slot: 'one token at a time'; then it is struck through",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              3.788,
+              "The question on Midjourney's engine turns into 'diffusion'; the prompt, the engine and the picture move down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              6.729,
+              "Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              12.826,
+              "The Pope picture turns to pure static; five violet pulses run from the prompt through the engine, each clearing a fifth of it, step 1 to 5",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              22.787,
+              "The training row goes; chapter 3's look inside the Transformer reads the prompt, attention heaviest on 'white', 'puffer' and 'coat'; chapter 3's paper lands beside it, then a copy lands on the engine",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Opening on the scene before's hold: chapter 2's GPT reads the prompt as tokens, 'Pope Francis in a white', and drops 'puffer' into the next slot: 'one token at a time'; then it is struck through",
+              {
+                "part": "p61suzl"
+              }
+            ],
+            [
+              3.8,
+              "The question on Midjourney's engine turns into 'diffusion'; the prompt, the engine and the picture move down to become the generating row",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              6.7,
+              "Training row above it: a picture of an astronaut hatching from an egg sinks into static across five frames, '+ noise' over each step; arrows run back the other way: 'learn to undo each step'",
+              {
+                "part": "pi8ndqf"
+              }
+            ],
+            [
+              12.8,
+              "The Pope picture turns to pure static; five violet pulses run from the prompt through the engine, each clearing a fifth of it, step 1 to 5",
+              {
+                "part": "p1bd2hz"
+              }
+            ],
+            [
+              22.8,
+              "The training row goes; chapter 3's look inside the Transformer reads the prompt, attention heaviest on 'white', 'puffer' and 'coat'; chapter 3's paper lands beside it, then a copy lands on the engine",
+              {
+                "part": "pj5x59z"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "diffusion",
+          "field": "type",
+          "before": [
+            [
+              3.788,
+              "diffusion",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              6.729,
+              "learn to undo each step",
+              {
+                "part": "pi8ndqf"
+              }
+            ]
+          ],
+          "after": [
+            [
+              3.8,
+              "diffusion",
+              {
+                "part": "pv8zp53"
+              }
+            ],
+            [
+              6.7,
+              "learn to undo each step",
+              {
+                "part": "pi8ndqf"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 308,
+      "parent": 307,
+      "at": 1793235316115,
+      "author": "creator",
+      "note": "Comment 378: the 'ask which engine is inside' ending (and its on-screen question) replaced by what borrowing means.",
+      "scenes": [
+        "engine-or-harness"
+      ],
+      "changes": [
+        {
+          "scene": "engine-or-harness",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pv9ec9s",
+              "say": "Now look at who owns the engines."
+            },
+            {
+              "id": "py4v5qo",
+              "say": "Midjourney, ElevenLabs and Suno each train their own, the way Anthropic trains Claude."
+            },
+            {
+              "id": "pky2yt2",
+              "say": "Others mostly borrow theirs: many popular video apps simply run Veo, Seedance or Kling inside."
+            },
+            {
+              "id": "pum5tio",
+              "say": "So when a new app goes viral, ask which engine is inside."
+            }
+          ],
+          "after": [
+            {
+              "id": "pv9ec9s",
+              "say": "Now look at who owns the engines."
+            },
+            {
+              "id": "py4v5qo",
+              "say": "Midjourney, ElevenLabs and Suno each train their own, the way Anthropic trains Claude."
+            },
+            {
+              "id": "pky2yt2",
+              "say": "Others mostly borrow theirs: many popular video apps simply run Veo, Seedance or Kling inside."
+            },
+            {
+              "id": "pum5tio",
+              "say": "That's why so many new video apps feel alike: underneath, it's the same few engines."
+            }
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them in the media district east of Google; the cards shrink onto the roofs as the camera tilts up over the lot",
+              {
+                "part": "pv9ec9s",
+                "attend": "map"
+              }
+            ],
+            [
+              1.794,
+              "Midjourney's, ElevenLabs' and Suno's studios turn see-through, an engine of its own glowing in each; flat, their logos line up beside Anthropic's and Claude: 'train their own'",
+              {
+                "part": "py4v5qo",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.475,
+              "The camera eases over the lot's sound stages; Veo's, Seedance's and Kling's engines light in turn, and copies of them run out along arcs to app icons all round the district",
+              {
+                "part": "pky2yt2",
+                "attend": "map"
+              }
+            ],
+            [
+              12.169,
+              "The arcs tuck away and every wall closes again: from outside you can't tell; 'Which engine is inside?' over the district",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Behind the two cards the city appears from straight above, ElevenLabs' and Suno's roofs under them in the media district east of Google; the cards shrink onto the roofs as the camera tilts up over the lot",
+              {
+                "part": "pv9ec9s",
+                "attend": "map"
+              }
+            ],
+            [
+              1.8,
+              "Midjourney's, ElevenLabs' and Suno's studios turn see-through, an engine of its own glowing in each; flat, their logos line up beside Anthropic's and Claude: 'train their own'",
+              {
+                "part": "py4v5qo",
+                "attend": "territory"
+              }
+            ],
+            [
+              6.5,
+              "The camera eases over the lot's sound stages; Veo's, Seedance's and Kling's engines light in turn, and copies of them run out along arcs to app icons all round the district",
+              {
+                "part": "pky2yt2",
+                "attend": "map"
+              }
+            ],
+            [
+              12.2,
+              "The arcs tuck away and every wall closes again: from outside you can't tell; 'Which engine is inside?' over the district",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "engine-or-harness",
+          "field": "type",
+          "before": [
+            [
+              1.794,
+              "Train their own",
+              {
+                "part": "py4v5qo"
+              }
+            ],
+            [
+              12.169,
+              "Which engine is inside?",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ],
+          "after": [
+            [
+              1.8,
+              "Train their own",
+              {
+                "part": "py4v5qo"
+              }
+            ],
+            [
+              12.2,
+              "Which engine is inside?",
+              {
+                "part": "pum5tio"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 309,
+      "parent": 308,
+      "at": 1793235318147,
+      "author": "creator",
+      "note": "Comments 399, 400 and the narration notes: opening tied to SC61's open weights; 'builders' gone; Kimi (K3, largest open-weight model; K3.1 Pro near Opus 5.5 on coding) and GLM (GLM-5.x, top open coding model, 1M tokens) as of Oct 2026.",
+      "scenes": [
+        "chinese-wave"
+      ],
+      "changes": [
+        {
+          "scene": "chinese-wave",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pvk3d2x",
+              "say": "DeepSeek had company on the owned side."
+            },
+            {
+              "id": "p2uj6wd",
+              "say": "Alibaba's Qwen comes in dozens of sizes and is among the most popular bases for builders."
+            },
+            {
+              "id": "pt8vfv0",
+              "say": "Moonshot AI's Kimi is known for long documents, and Zhipu's GLM for coding and for using tools like web search."
+            },
+            {
+              "id": "pa68x9q",
+              "say": "Their own hosted apps follow the same Chinese rules."
+            }
+          ],
+          "after": [
+            {
+              "id": "pvk3d2x",
+              "say": "DeepSeek wasn't the only Chinese lab giving its weights away."
+            },
+            {
+              "id": "p2uj6wd",
+              "say": "Alibaba's Qwen comes in dozens of sizes, and it's one of the most popular bases for fine-tuning your own model."
+            },
+            {
+              "id": "pt8vfv0",
+              "say": "Moonshot AI's Kimi is the largest open-weight model ever released, and its newest version codes almost as well as Claude Opus 5.5."
+            },
+            {
+              "id": "pb6vmbs",
+              "say": "And Zhipu's GLM is one of the strongest open models for coding, reading up to a million tokens at once."
+            },
+            {
+              "id": "pa68x9q",
+              "say": "Their own hosted apps follow the same Chinese rules."
+            }
+          ]
+        },
+        {
+          "scene": "chinese-wave",
+          "field": "onScreen",
+          "before": [
+            "Alibaba · Qwen · many sizes",
+            "Kimi · long documents",
+            "GLM · coding & tools",
+            "chats stored in China",
+            "Hosted apps: Chinese content & data rules"
+          ],
+          "after": [
+            "Alibaba · Qwen · many sizes",
+            "Kimi · long documents · GLM · coding & tools",
+            "Hosted apps: Chinese content & data rules"
+          ]
+        },
+        {
+          "scene": "chinese-wave",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Top-down on DeepSeek's dashed lot by the river; the city fades back to a pale wash",
+              {
+                "part": "pvk3d2x",
+                "attend": "territory"
+              }
+            ],
+            [
+              1.961,
+              "A flat Qwen card (Alibaba) stands over the faded city: nested engine blocks of growing size, 'many sizes'",
+              {
+                "part": "p2uj6wd",
+                "attend": "territory"
+              }
+            ],
+            [
+              7.364,
+              "A Kimi card joins it, a long page with a 'read' pill, 'long documents'; then a GLM card, a code window and a search magnifier, 'coding & tools'",
+              {
+                "part": "pt8vfv0",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.331,
+              "The cards turn into three hosted app windows (Qwen, Kimi, GLM), each with a red China outline and 'chats stored in China'; one shared pill spans them: 'Hosted apps: Chinese content & data rules'",
+              {
+                "part": "pa68x9q",
+                "attend": "app"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Top-down on DeepSeek's dashed lot by the river; the city fades back to a pale wash",
+              {
+                "part": "pvk3d2x",
+                "attend": "territory"
+              }
+            ],
+            [
+              2,
+              "A flat Qwen card (Alibaba) stands over the faded city: nested engine blocks of growing size, 'many sizes'",
+              {
+                "part": "p2uj6wd",
+                "attend": "territory"
+              }
+            ],
+            [
+              7.4,
+              "A Kimi card joins it, a long page with a 'read' pill, 'long documents'; then a GLM card, a code window and a search magnifier, 'coding & tools'",
+              {
+                "part": "pt8vfv0",
+                "attend": "territory"
+              }
+            ],
+            [
+              14.3,
+              "The cards turn into three hosted app windows (Qwen, Kimi, GLM), each with a red China outline and 'chats stored in China'; one shared pill spans them: 'Hosted apps: Chinese content & data rules'",
+              {
+                "part": "pa68x9q",
+                "attend": "app"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "chinese-wave",
+          "field": "type",
+          "before": [
+            [
+              1.961,
+              "Alibaba · Qwen · many sizes",
+              {
+                "part": "p2uj6wd"
+              }
+            ],
+            [
+              7.364,
+              "Kimi · long documents · GLM · coding & tools",
+              {
+                "part": "pt8vfv0"
+              }
+            ],
+            [
+              14.331,
+              "Hosted apps: Chinese content & data rules",
+              {
+                "part": "pa68x9q"
+              }
+            ]
+          ],
+          "after": [
+            [
+              2,
+              "Alibaba · Qwen · many sizes",
+              {
+                "part": "p2uj6wd"
+              }
+            ],
+            [
+              7.4,
+              "Kimi · long documents · GLM · coding & tools",
+              {
+                "part": "pt8vfv0"
+              }
+            ],
+            [
+              14.3,
+              "Hosted apps: Chinese content & data rules",
+              {
+                "part": "pa68x9q"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 310,
+      "parent": 309,
+      "at": 1793235320164,
+      "author": "creator",
+      "note": "Narration note: a last line that ends the video, keeping the opening promise to untangle the names.",
+      "scenes": [
+        "close"
+      ],
+      "changes": [
+        {
+          "scene": "close",
+          "field": "narration",
+          "before": [
+            {
+              "id": "p4owbfr",
+              "say": "Here's how the market read that 590 billion dollar day."
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as we guessed at the start."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it. Economists call it the Jevons paradox, and Microsoft's Satya Nadella posted exactly that."
+            },
+            {
+              "id": "px4t1q8",
+              "say": "And the free model didn't stay the exception."
+            },
+            {
+              "id": "pg2yr4g",
+              "say": "Days after the drop, OpenAI's Sam Altman said they'd been on the wrong side of history, and that summer OpenAI released open weights too."
+            },
+            {
+              "id": "pdvtjzy",
+              "say": "Today almost every big lab releases some open weights, so most of them now stand on both sides of the border."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "One free model didn't shrink AI."
+            },
+            {
+              "id": "plt9url",
+              "say": "It made the whole map bigger."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the grid grown, blank cards all round it, the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ],
+          "after": [
+            {
+              "id": "p4owbfr",
+              "say": "Here's how the market read that 590 billion dollar day."
+            },
+            {
+              "id": "ppfe1if",
+              "say": "Thinking models and Mixture of Experts let DeepSeek's open-weight model rival the best."
+            },
+            {
+              "id": "pggxk3d",
+              "say": "And its training bill looked tiny, so investors doubted how many chips AI would really need."
+            },
+            {
+              "id": "pjb7i7r",
+              "say": "Yet within months, Nvidia was worth more than ever: the first company valued at four trillion dollars."
+            },
+            {
+              "id": "p20723i",
+              "say": "Cheaper models meant more AI, running on more chips, just as we guessed at the start."
+            },
+            {
+              "id": "p2inx7j",
+              "say": "It's an old pattern, first spotted with coal in 1865: when something gets cheaper to use, we use far more of it. Economists call it the Jevons paradox, and Microsoft's Satya Nadella posted exactly that."
+            },
+            {
+              "id": "px4t1q8",
+              "say": "And the free model didn't stay the exception."
+            },
+            {
+              "id": "pg2yr4g",
+              "say": "Days after the drop, OpenAI's Sam Altman said they'd been on the wrong side of history, and that summer OpenAI released open weights too."
+            },
+            {
+              "id": "pdvtjzy",
+              "say": "Today almost every big lab releases some open weights, so most of them now stand on both sides of the border."
+            },
+            {
+              "id": "py4xeu8",
+              "say": "One free model didn't shrink AI."
+            },
+            {
+              "id": "plt9url",
+              "say": "It made the whole map bigger, and now you know how to read it."
+            },
+            {
+              "id": "pcpxcdw",
+              "pause": "the grid grown, blank cards all round it, the discussion prompt on screen",
+              "reason": "read",
+              "seconds": 2.5
+            }
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "onScreen",
+          "before": [
+            "A free model should mean more AI, running on more of those chips. · It was right ✓",
+            "Jul 2025 · Nvidia first company worth $4 trillion",
+            "Jevons paradox · 1865: cheaper to use → used far more",
+            "'Jevons paradox strikes again!' · Satya Nadella, 27 Jan 2025",
+            "'I personally think we have been on the wrong side of history here and need to figure out a different open source strategy' · Sam Altman, 31 Jan 2025",
+            "open weights: gpt-oss · Gemma · older Grok weights · Llama · Mistral · DeepSeek · Qwen · Kimi · GLM · Stable Diffusion · Flux",
+            "Which name joins the map next?"
+          ],
+          "after": [
+            "Jul 2025 · Nvidia first company worth $4 trillion",
+            "Jevons paradox · 1865: cheaper to use → used far more",
+            "'Jevons paradox strikes again!' · Satya Nadella, 27 Jan 2025",
+            "'I personally think we have been on the wrong side of history here and need to figure out a different open source strategy' · Sam Altman, 31 Jan 2025",
+            "open weights: gpt-oss · Gemma · older Grok weights · Llama · Mistral · DeepSeek · Qwen · Kimi · GLM · Stable Diffusion · Flux",
+            "Which name joins the map next?"
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The grid dims; DeepSeek's card lifts out of it and grows on the left, and scene 1's Nvidia value card rises on the right with its drop drawn",
+              {
+                "part": "p4owbfr",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              3.713,
+              "On DeepSeek's card one tile in eighteen lights blue; 'thinking first' and 'Mixture of Experts' pills, then 'R1 rivals o1'",
+              {
+                "part": "ppfe1if",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              8.547,
+              "'$5.6M · V3's final run' and four chips with 'how many chips?'; a red arrow runs to the card's −$590B",
+              {
+                "part": "pggxk3d",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              13.512,
+              "Nvidia's line climbs past its old peak to $4T",
+              {
+                "part": "pjb7i7r",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              19.279,
+              "DeepSeek's card goes back into the grid; scene 1's guess comes back as a card, 'A free model should mean more AI, running on more of those chips.', stamped 'It was right ✓', and a row of chips lights across the frame",
+              {
+                "part": "p20723i",
+                "attend": "chips"
+              }
+            ],
+            [
+              23.735,
+              "A coal card '1865 · Jevons paradox', then Satya Nadella's dated post",
+              {
+                "part": "p2inx7j",
+                "attend": "chips"
+              }
+            ],
+            [
+              37.016,
+              "The cards clear and the grid comes back to full strength",
+              {
+                "part": "px4t1q8",
+                "attend": "map"
+              }
+            ],
+            [
+              39.282,
+              "Sam Altman's dated quote card, with OpenAI's logo, rises over the grid, then folds into ChatGPT's card as a sage 'open weights · gpt-oss' tag",
+              {
+                "part": "pg2yr4g",
+                "attend": "map"
+              }
+            ],
+            [
+              47.278,
+              "Sage open-weights tags stamp onto card after card: Gemma, older Grok weights, Llama, Mistral, DeepSeek, Qwen · Kimi · GLM, Stable Diffusion · Flux; Claude's card stays untagged",
+              {
+                "part": "pdvtjzy",
+                "attend": "map"
+              }
+            ],
+            [
+              53.493,
+              "DeepSeek's card takes an ink ring",
+              {
+                "part": "py4xeu8",
+                "attend": "map"
+              }
+            ],
+            [
+              55.496,
+              "The camera pulls back and blank cards slide in all round the grid",
+              {
+                "part": "plt9url",
+                "attend": "map"
+              }
+            ],
+            [
+              56.874,
+              "The final frame holds with the discussion prompt",
+              {
+                "part": "pcpxcdw",
+                "attend": "map"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The grid dims; DeepSeek's card lifts out of it and grows on the left, and scene 1's Nvidia value card rises on the right with its drop drawn",
+              {
+                "part": "p4owbfr",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              3.7,
+              "On DeepSeek's card one tile in eighteen lights blue; 'thinking first' and 'Mixture of Experts' pills, then 'R1 rivals o1'",
+              {
+                "part": "ppfe1if",
+                "attend": "deepseek"
+              }
+            ],
+            [
+              8.5,
+              "'$5.6M · V3's final run' and four chips with 'how many chips?'; a red arrow runs to the card's −$590B",
+              {
+                "part": "pggxk3d",
+                "attend": "cost-bars"
+              }
+            ],
+            [
+              13.5,
+              "Nvidia's line climbs past its old peak to $4T",
+              {
+                "part": "pjb7i7r",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              19.3,
+              "DeepSeek's card goes back into the grid; scene 1's guess comes back as a card, 'A free model should mean more AI, running on more of those chips.', stamped 'It was right ✓', and a row of chips lights across the frame",
+              {
+                "part": "p20723i",
+                "attend": "chips"
+              }
+            ],
+            [
+              23.7,
+              "A coal card '1865 · Jevons paradox', then Satya Nadella's dated post",
+              {
+                "part": "p2inx7j",
+                "attend": "chips"
+              }
+            ],
+            [
+              37,
+              "The cards clear and the grid comes back to full strength",
+              {
+                "part": "px4t1q8",
+                "attend": "map"
+              }
+            ],
+            [
+              39.3,
+              "Sam Altman's dated quote card, with OpenAI's logo, rises over the grid, then folds into ChatGPT's card as a sage 'open weights · gpt-oss' tag",
+              {
+                "part": "pg2yr4g",
+                "attend": "map"
+              }
+            ],
+            [
+              47.3,
+              "Sage open-weights tags stamp onto card after card: Gemma, older Grok weights, Llama, Mistral, DeepSeek, Qwen · Kimi · GLM, Stable Diffusion · Flux; Claude's card stays untagged",
+              {
+                "part": "pdvtjzy",
+                "attend": "map"
+              }
+            ],
+            [
+              53.5,
+              "DeepSeek's card takes an ink ring",
+              {
+                "part": "py4xeu8",
+                "attend": "map"
+              }
+            ],
+            [
+              55.5,
+              "The camera pulls back and blank cards slide in all round the grid",
+              {
+                "part": "plt9url",
+                "attend": "map"
+              }
+            ],
+            [
+              56.9,
+              "The final frame holds with the discussion prompt",
+              {
+                "part": "pcpxcdw",
+                "attend": "map"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "close",
+          "field": "type",
+          "before": [
+            [
+              13.512,
+              "Jul 2025 · Nvidia first company worth $4 trillion",
+              {
+                "part": "pjb7i7r"
+              }
+            ],
+            [
+              23.735,
+              "Jevons paradox · 1865: cheaper to use → used far more",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              30.286,
+              "'Jevons paradox strikes again!' · Satya Nadella, 27 Jan 2025",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              39.282,
+              "'I personally think we have been on the wrong side of history here and need to figure out a different open source strategy' · Sam Altman, 31 Jan 2025",
+              {
+                "part": "pg2yr4g"
+              }
+            ],
+            [
+              47.278,
+              "open weights: gpt-oss · Gemma · older Grok weights · Llama · Mistral · DeepSeek · Qwen · Kimi · GLM · Stable Diffusion · Flux",
+              {
+                "part": "pdvtjzy"
+              }
+            ],
+            [
+              56.874,
+              "Which name joins the map next?",
+              {
+                "part": "pcpxcdw"
+              }
+            ]
+          ],
+          "after": [
+            [
+              13.5,
+              "Jul 2025 · Nvidia first company worth $4 trillion",
+              {
+                "part": "pjb7i7r"
+              }
+            ],
+            [
+              23.7,
+              "Jevons paradox · 1865: cheaper to use → used far more",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              30.3,
+              "'Jevons paradox strikes again!' · Satya Nadella, 27 Jan 2025",
+              {
+                "part": "p2inx7j"
+              }
+            ],
+            [
+              39.3,
+              "'I personally think we have been on the wrong side of history here and need to figure out a different open source strategy' · Sam Altman, 31 Jan 2025",
+              {
+                "part": "pg2yr4g"
+              }
+            ],
+            [
+              47.3,
+              "open weights: gpt-oss · Gemma · older Grok weights · Llama · Mistral · DeepSeek · Qwen · Kimi · GLM · Stable Diffusion · Flux",
+              {
+                "part": "pdvtjzy"
+              }
+            ],
+            [
+              56.9,
+              "Which name joins the map next?",
+              {
+                "part": "pcpxcdw"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 311,
+      "parent": 310,
+      "at": 1793238190092,
+      "author": "creator",
+      "note": "Comment 368 follow-up: the line names the question now on screen (who won the 2026 World Cup), not 'this morning's news'.",
+      "scenes": [
+        "blind-spot"
+      ],
+      "changes": [
+        {
+          "scene": "blind-spot",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pvatqds",
+              "say": "Rented or owned, every model shares one blind spot, because its knowledge stops where its training data ended."
+            },
+            {
+              "id": "pqu1obu",
+              "say": "Ask a bare model about this morning's news and it may guess, or confidently make something up."
+            }
+          ],
+          "after": [
+            {
+              "id": "pvatqds",
+              "say": "Rented or owned, every model shares one blind spot, because its knowledge stops where its training data ended."
+            },
+            {
+              "id": "pqu1obu",
+              "say": "Ask a bare model who won the 2026 World Cup, and it may guess, or confidently make something up."
+            }
+          ]
+        },
+        {
+          "scene": "blind-spot",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "On scene 44's stage the laptop and Mistral's engine slide away; two bare models rise, a grey rented one and a green owned one",
+              {
+                "part": "pvatqds"
+              }
+            ],
+            [
+              2.071,
+              "A wall rises in front of them built of what they read: a course of page stacks for each year, 2020 Lockdowns to 2024 Paris Olympics, capped 'Training cutoff'; this morning's news stands on three pages beyond it"
+            ],
+            [
+              6.008,
+              "In a chat window on the right: 'What's in this morning's news?'; each model reaches for today and is stopped at the wall; one answers with a guess, the other makes something up, stamped 'guess' and 'made up'",
+              {
+                "part": "pqu1obu"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "On scene 44's stage the laptop and Mistral's engine slide away; two bare models rise, a grey rented one and a green owned one",
+              {
+                "part": "pvatqds"
+              }
+            ],
+            [
+              2.1,
+              "A wall rises in front of them built of what they read: a course of page stacks for each year, 2020 Lockdowns to 2024 Paris Olympics, capped 'Training cutoff'; this morning's news stands on three pages beyond it"
+            ],
+            [
+              6,
+              "In a chat window on the right: 'What's in this morning's news?'; each model reaches for today and is stopped at the wall; one answers with a guess, the other makes something up, stamped 'guess' and 'made up'",
+              {
+                "part": "pqu1obu"
+              }
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
