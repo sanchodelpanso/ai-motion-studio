@@ -583,7 +583,7 @@ export const newBoardApi = {
 
 /** A finding to add, settle, reopen or remove (tools/plan-review.ts). */
 export interface FindingRequest {
-  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: import('./types.ts').FindingAnchor; shorten?: import('./types.ts').ShortenAsk };
+  add?: { kind: 'factual' | 'misconception' | 'note'; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: import('./types.ts').FindingAnchor; shorten?: import('./types.ts').ShortenAsk; reword?: import('./types.ts').RewordAsk };
   reply?: { id: string; text: string };
   retarget?: { id: string; seconds: number; text?: string };
   resolve?: { id: string; why?: string };
@@ -591,11 +591,12 @@ export interface FindingRequest {
   remove?: string;
 }
 
-/** What shortening did: each sentence before and after, how long it runs now (null when it waits to be spoken), and
- *  the synced words that went with a rewrite. */
+/** What rewording did: each sentence before and after, the seconds it was asked to run (null when only commented on),
+ *  how many comments it had, how long it runs now (null when it waits to be spoken), and the synced words that went
+ *  with a rewrite. */
 export interface ShortenDone {
   doc: StoryboardDoc;
-  lines: { scene: string; part: string; was: string; say: string; asked: number; before: number; after: number | null; tries: number }[];
+  lines: { scene: string; part: string; was: string; say: string; asked: number | null; notes: number; before: number; after: number | null; tries: number }[];
   voiced: boolean;
   lost: { scene: string; said: string }[];
 }
@@ -614,7 +615,7 @@ export const planApi = {
   rewrite: (name: string, scene: string, note: string) => apiFetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
   revisions: (name: string) => apiFetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
-  /** The sentences dragged shorter in the Editor, rewritten to fit, put into the plan and spoken again (tools/shorten.ts). */
+  /** The sentences dragged shorter or commented on in the Editor, rewritten, put into the plan and spoken again (tools/shorten.ts). */
   shorten: (name: string) => apiFetch(board(name, 'shorten'), send('POST', {})).then(r => json<ShortenDone>(r)),
   /** The sentences of these voice-over clips taken out of the plan, and the voice laid out again (tools/remove-sentences.ts). */
   removeSentences: (name: string, clips: string[]) => apiFetch(board(name, 'remove-sentences'), send('POST', { clips })).then(r => json<{ doc: StoryboardDoc; removed: number; lost: unknown[] }>(r)),

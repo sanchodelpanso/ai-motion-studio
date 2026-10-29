@@ -2,7 +2,7 @@
 // analysis found in the voice); otherwise whatever is selected on the timeline: a sentence, a pause inside one, or a
 // silence of the layout.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Star, X } from 'lucide-react';
+import { MessageSquare, Play, Star, X } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { DEFAULT_DUCK, EDIT_BUSES, isPause, pad2, partText, pauseSeconds, timecode, timecodeTenths, type EditBus, type StoryboardDoc, type StoryEdit, type StoryScene } from '../storyboard/types.ts';
 import { voiceSource } from '../storyboard/narration.ts';
@@ -115,11 +115,15 @@ const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
 
 /** What the Inspector shows for what is selected on the timeline. */
-export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence }: {
+export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence, onComment, commentFocus }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; sound: SoundStatus | null; selected: Selection;
   onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
   /** A sentence taken out of the narration (it asks first); left out while it cannot be. */
   onRemoveSentence?(clip: string): void;
+  /** A comment written on a sentence for the agent to reword it by, or one taken back; left out while it cannot be. */
+  onComment?: SentenceComment;
+  /** Changed to focus a sentence's comment box (C on the timeline). */
+  commentFocus?: number;
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
@@ -127,16 +131,18 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
       : selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
       : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
       : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
-      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} />
+      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} onComment={onComment} commentFocus={commentFocus} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }
 
-function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove }: {
+type SentenceComment = (clip: string, change: { text: string } | { remove: string }) => Promise<void>;
+
+function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove, onComment, commentFocus }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; clip: string; onEdit: EditCut; onSelect(selection: Selection | null): void;
-  onRemove?(clip: string): void;
+  onRemove?(clip: string): void; onComment?: SentenceComment; commentFocus?: number;
 }) {
   const c = program.clips.find(x => x.clip === clip), spoken = voice?.clips.find(x => x.id === clip);
   if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
@@ -146,6 +152,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
   return <>
     <div className="field-label">{tr('Sentence')}<span>{pad2(n + 1)} · {timecodeTenths(c.start)} · {c.length.toFixed(2)} s</span></div>
     <p className="said">“{spoken.text}”</p>
+    {voiceSource(doc) === 'narration' && <SentenceComments doc={doc} clip={clip} onComment={onComment} focus={commentFocus} />}
     <Fader label={tr('Level')} value={e.gain ?? 0} min={-24} max={12} reset={0} format={formatDb} onChange={(v, p) => set('gain', v, p)} />
     <Fader label={tr('Fade in')} value={e.fadeIn ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeIn', v, p)} />
     <Fader label={tr('Fade out')} value={e.fadeOut ?? 0} min={0} max={2} step={0.01} reset={0} format={ms} onChange={(v, p) => set('fadeOut', v, p)} />
@@ -164,6 +171,42 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
     {onRemove && voiceSource(doc) === 'narration' && <button type="button" className="quiet danger" onClick={() => onRemove(clip)}
       title={tr('Takes the sentence out of the narration as a new plan revision (⇧⌫ on the timeline); the voice-over is laid out again without it')}>{tr('Take this sentence out')}</button>}
   </>;
+}
+
+/**
+ * What the creator asks of a sentence's words: comments for the agent ("Nvidia is said too often") and the length it was
+ * dragged shorter to. Rewrite on the timeline does them all at once, the sentence's words only (tools/shorten.ts).
+ */
+function SentenceComments({ doc, clip, onComment, focus }: { doc: StoryboardDoc; clip: string; onComment?: SentenceComment; focus?: number }) {
+  const { scene, part } = clipParts(clip);
+  const mine = (doc.review?.findings ?? []).filter(f => !f.resolved && f.scenes?.length === 1 && f.scenes[0] === scene && (f.reword ?? f.shorten)?.part === part);
+  const notes = mine.filter(f => f.reword), shorten = mine.find(f => f.shorten)?.shorten;
+  const [text, setText] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { setText(''); setError(''); }, [clip]);
+  useEffect(() => { if (focus) box.current?.focus(); }, [focus, clip]);
+  const send = async (change: { text: string } | { remove: string }) => {
+    if (!onComment || busy) return;
+    setBusy(true); setError('');
+    try { await onComment(clip, change); if ('text' in change) setText(''); } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  };
+  const add = () => { const t = text.trim(); if (t) void send({ text: t }); };
+  return <div className="sentence-comments">
+    <div className="field-label">{tr('For the agent')}<span>{tr('rewords this sentence')}</span></div>
+    {(!!notes.length || shorten) && <ul className="sentence-notes">
+      {shorten && <li><span>{tr('Shorten to')} {shorten.seconds.toFixed(1)} s</span></li>}
+      {notes.map(f => <li key={f.id}><MessageSquare className="glyph" aria-hidden /><span>{f.text}</span>
+        {onComment && <button type="button" className="quiet icon" disabled={busy} onClick={() => void send({ remove: f.id })} aria-label={tr('Take this comment back')} title={tr('Take this comment back')}><X className="glyph" /></button>}</li>)}
+    </ul>}
+    {onComment && <form onSubmit={e => { e.preventDefault(); add(); }}>
+      <textarea ref={box} rows={2} value={text} disabled={busy} maxLength={2000} placeholder={tr('e.g. “Nvidia” is said too often here')} aria-label={tr('Comment on this sentence')}
+        onChange={e => setText(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); add(); } if (e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
+      <button type="submit" className="quiet" disabled={busy || !text.trim()} title={tr('⌘↩')}>{tr('Comment')}</button>
+    </form>}
+    {!!mine.length && <p className="hint">{tr('Rewrite on the timeline changes its words by these, nothing else: pictures, pauses and beats stay as they are.')}</p>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </div>;
 }
 
 /** The takes of an ElevenLabs sentence: listen, star to keep, pick the one that plays, or speak it again. */

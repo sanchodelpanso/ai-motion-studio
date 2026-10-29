@@ -1,14 +1,16 @@
-// Shortens the sentences the creator dragged shorter in the Editor. Each open shorten comment (Finding.shorten) names a
-// sentence and the seconds it should run. One model call rewrites them all to fit, at a character budget from each
-// sentence's own pace in this voice (src/storyboard/shorten.ts). The rewrites go straight into the plan as one revision,
-// undone from the plan's history. The changed sentences are spoken again with the board's voice and measured, and a
-// sentence still more than 10% over its time gets one more try. The comments are then resolved, and voice-synced scenes
-// follow their new words (tools/voice-sync.ts, which the voice run calls when it is done).
+// Rewords the sentences the creator asked about in the Editor: dragged shorter (Finding.shorten, the seconds it should
+// run) or commented on (Finding.reword, "Nvidia is said too often"), or both. One model call rewrites them all, a
+// shortened one at a character budget from its own pace in this voice (src/storyboard/shorten.ts). Only their words
+// change: each keeps its part id and place, and the scene's pauses, beats and pictures are left as they are. The
+// rewrites go straight into the plan as one revision, undone from the plan's history. The changed sentences are spoken
+// again with the board's voice and measured, and a shortened one still more than 10% over its time gets one more try.
+// The comments are then resolved, and voice-synced scenes follow their new words (tools/voice-sync.ts, which the voice
+// run calls when it is done).
 import { CODEX_DEFAULT_MODEL } from '../src/agents/codex.ts';
 import { extractJson, sceneForPrompt } from '../src/storyboard/generate.ts';
 import { boardVoiceScript, narrationClipId } from '../src/storyboard/narration.ts';
 import { SHORTEN_SYSTEM, readShortenReply, shortenBudget, shortenRequest, type ShortenLine } from '../src/storyboard/shorten.ts';
-import { isPause, type StoryboardDoc } from '../src/storyboard/types.ts';
+import { isPause, type Finding, type StoryboardDoc } from '../src/storyboard/types.ts';
 import type { SpokenClip } from '../src/voice/api.ts';
 import { engineOf } from '../src/voice/engines.ts';
 import { pickClips, speakable } from '../src/voice/script.ts';
@@ -26,14 +28,27 @@ import { readSyncStore, resyncBoard } from './voice-sync.ts';
 const LOCAL = ['kokoro', 'qwen', 'silero', 'xtts'];
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-export interface Shortened { scene: string; part: string; was: string; say: string; asked: number; before: number; after: number | null; tries: number }
+export interface Shortened { scene: string; part: string; was: string; say: string; asked: number | null; notes: number; before: number; after: number | null; tries: number }
 
-/** The sentences the open shorten comments ask about, each with its neighbours, its budget and the words it keeps. */
+/** The open asks of the Editor on one sentence: a length, comments, or both. */
+const asksOf = (doc: StoryboardDoc) => {
+  const by = new Map<string, { scene: string; part: string; shorten?: Finding; notes: Finding[] }>();
+  for (const f of doc.review?.findings ?? []) {
+    const part = f.shorten?.part ?? f.reword?.part;
+    if (!part || f.resolved || f.scenes?.length !== 1) continue;
+    const id = narrationClipId(f.scenes[0], part), ask = by.get(id) ?? { scene: f.scenes[0], part, notes: [] };
+    if (f.shorten) ask.shorten = f; else ask.notes.push(f);
+    by.set(id, ask);
+  }
+  return by;
+};
+
+/** The sentences the open asks are about, each with its neighbours, its comments, its budget and the words it keeps. */
 export async function linesOf(doc: StoryboardDoc): Promise<ShortenLine[]> {
   const manifest = await readVoiceManifest(boardVoiceDir(doc.id)), store = await readSyncStore(doc.id), numbers = doc.voice?.numbers ?? true;
-  return (doc.review?.findings ?? []).filter(f => f.shorten && !f.resolved && f.scenes?.length === 1).flatMap(f => {
-    const scene = doc.scenes.find(s => s.id === f.scenes![0]);
-    const spoken = scene?.narration.filter(n => !isPause(n)) ?? [], i = spoken.findIndex(n => n.id === f.shorten!.part), n = spoken[i];
+  return [...asksOf(doc)].flatMap(([id, f]) => {
+    const scene = doc.scenes.find(s => s.id === f.scene);
+    const spoken = scene?.narration.filter(n => !isPause(n)) ?? [], i = spoken.findIndex(n => n.id === f.part), n = spoken[i];
     if (!scene || !n || isPause(n)) return [];
     const clip = manifest?.clips.find(c => c.id === narrationClipId(scene.id, n.id) && c.text === speakable(n.say, { numbers }));
     const seconds = clip?.seconds ?? n.say.split(/\s+/).length / 2.4;
@@ -42,9 +57,14 @@ export async function linesOf(doc: StoryboardDoc): Promise<ShortenLine[]> {
     const keep = (store?.scenes[scene.id]?.anchors ?? []).filter(a => a.part === n.id && !a.lost && words[a.word])
       .map(a => [words[a.word - 1], `[${words[a.word]}]`, words[a.word + 1]].filter(Boolean).join(' '));
     const prev = spoken[i - 1], next = spoken[i + 1];
+    const asked = f.shorten?.shorten!.seconds;
+    // A comment's replies are part of what it asks.
+    const notes = f.notes.map(x => [x.text, ...(x.replies ?? []).map(r => r.text)].join(' '));
     return [{
-      id: f.id, scene: scene.id, part: n.id, title: scene.title, say: n.say, seconds: r2(seconds), asked: f.shorten!.seconds, keep: [...new Set(keep)],
-      limit: shortenBudget(n.say, clip ?? { text: '', seconds }, f.shorten!.seconds, numbers),
+      id, findings: [...(f.shorten ? [f.shorten.id] : []), ...f.notes.map(x => x.id)], scene: scene.id, part: n.id, title: scene.title, say: n.say,
+      seconds: r2(seconds), keep: [...new Set(keep)],
+      ...(asked !== undefined && { asked, limit: shortenBudget(n.say, clip ?? { text: '', seconds }, asked, numbers) }),
+      ...(notes.length && { notes, passage: spoken.map(x => isPause(x) ? '' : x.say).join(' ') }),
       ...(prev && !isPause(prev) && { before: prev.say }), ...(next && !isPause(next) && { after: next.say }),
     }];
   });
@@ -68,7 +88,9 @@ async function apply(board: string, doc: StoryboardDoc, lines: ShortenLine[], sa
     const scene = doc.scenes.find(s => s.id === id)!, mine = lines.filter(l => l.scene === id);
     change[id] = { narration: sceneForPrompt(scene).narration.map(n => { const l = mine.find(x => x.part === n.id); return l && 'say' in n ? { ...n, say: says.get(l.id)! } : n; }) };
   }
-  const note = `${round > 1 ? 'Shortened further' : 'Shortened'} ${lines.length} ${lines.length === 1 ? 'sentence' : 'sentences'} dragged shorter in the Editor`;
+  const of = (n: number) => `${n} ${n === 1 ? 'sentence' : 'sentences'}`, short = lines.filter(l => l.asked !== undefined).length, noted = lines.filter(l => l.notes?.length).length;
+  const note = round > 1 ? `Shortened further ${of(lines.length)} dragged shorter in the Editor`
+    : [short && `shortened ${of(short)} dragged shorter`, noted && `reworded ${of(noted)} by comments`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase()) + ' in the Editor';
   return (await reviseByHand(board, { revision: doc.review?.revision ?? 0, note, change })).doc;
 }
 
@@ -80,17 +102,18 @@ function speak(doc: StoryboardDoc, ids: string[]) {
   const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
   return new Promise<void>((resolve, reject) => {
     const job = startVoiceJob(doc.id, { script, clips, voice, speed, fit, numbers, engine, instructions, model, eleven, timing: measuredVoiceRun(doc) },
-      () => { const last = voiceJobStatus().last; if (last?.id === job.id && last.error) reject(new Error(`Speaking the shortened sentences: ${last.error}`)); else resolve(); },
+      () => { const last = voiceJobStatus().last; if (last?.id === job.id && last.error) reject(new Error(`Speaking the rewritten sentences: ${last.error}`)); else resolve(); },
       undefined, () => afterVoiceRun(doc.id));
   });
 }
 
-/** Runs every open shorten comment of the board (see the top of this file). */
+/** Runs every open shorten and sentence comment of the board (see the top of this file). */
 export function shortenSentences(board: string) {
-  return during(board, 'Shortening sentences', async () => {
+  return during(board, 'Rewriting sentences', async () => {
     let doc = await readStoryboard(board);
     let lines = await linesOf(doc);
-    if (!lines.length) throw fail(400, 'No sentence is waiting to be shortened: drag a sentence shorter in the Editor first.');
+    const asked = lines;
+    if (!lines.length) throw fail(400, 'No sentence is waiting to be rewritten: drag a sentence shorter or comment on one in the Editor first.');
     const voiced = LOCAL.includes(engineOf(doc.voice)), numbers = doc.voice?.numbers ?? true;
     const results = new Map<string, Shortened>();
     for (let round = 1; round <= 2 && lines.length; round++) {
@@ -103,14 +126,20 @@ export function shortenSentences(board: string) {
       for (const l of lines) {
         const say = says.get(l.id)!, clip = clips.get(narrationClipId(l.scene, l.part));
         const after = voiced && clip && clip.text === speakable(say, { numbers }) ? r2(clip.seconds) : null, first = results.get(l.id);
-        results.set(l.id, { scene: l.scene, part: l.part, was: first?.was ?? l.say, say, asked: l.asked, before: first?.before ?? l.seconds, after, tries: round });
-        if (after !== null && after > l.asked * 1.1) again.push({ ...l, say, seconds: after, limit: shortenBudget(say, clip!, l.asked, numbers), tried: { say, seconds: after } });
+        results.set(l.id, { scene: l.scene, part: l.part, was: first?.was ?? l.say, say, asked: l.asked ?? null, notes: first?.notes ?? l.notes?.length ?? 0, before: first?.before ?? l.seconds, after, tries: round });
+        // Only the length is tried again; the comments were done the first time.
+        if (l.asked !== undefined && after !== null && after > l.asked * 1.1) {
+          const { notes: _, passage: __, ...line } = l;
+          again.push({ ...line, say, seconds: after, limit: shortenBudget(say, clip!, l.asked, numbers), tried: { say, seconds: after } });
+        }
       }
       lines = again;
     }
-    for (const [id, r] of results) {
-      const how = r.after !== null ? `it runs ${r.after.toFixed(1)} s (asked ${r.asked} s, it ran ${r.before.toFixed(1)} s)` : `asked ${r.asked} s; speak it again in the Voice tab`;
-      await changeFindings(board, { resolve: { id, why: `Shortened to "${r.say}": ${how}.`.slice(0, 2000) } });
+    for (const l of asked) {
+      const r = results.get(l.id)!;
+      const how = r.after === null ? (r.asked !== null ? `asked ${r.asked} s; speak it again in the Voice tab` : 'speak it again in the Voice tab')
+        : r.asked !== null ? `it runs ${r.after.toFixed(1)} s (asked ${r.asked} s, it ran ${r.before.toFixed(1)} s)` : `it runs ${r.after.toFixed(1)} s (it ran ${r.before.toFixed(1)} s)`;
+      for (const id of l.findings) await changeFindings(board, { resolve: { id, why: `${r.asked !== null ? 'Shortened' : 'Reworded'} to "${r.say}": ${how}.`.slice(0, 2000) } });
     }
     const synced = await resyncBoard(board);
     return { doc: await readStoryboard(board), lines: [...results.values()], voiced, lost: synced.lost };

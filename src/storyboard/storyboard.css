@@ -3126,6 +3126,17 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-shorten { position: absolute; top: 0; bottom: 0; right: 0; border-left: 2px dashed var(--warning); pointer-events: none;
   background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--warning) 22%, transparent) 4px 6px); }
 .sb .editor-shorten.live { border-left-style: solid; }
+/* A sentence waiting for Rewrite (dragged shorter, commented on): a badge at its start saying which, with × to let it go. */
+.sb .editor-item.clip.waiting { border-color: color-mix(in oklab, var(--warning) 70%, transparent); }
+.sb .editor-wait { position: absolute; left: 7px; top: 2px; z-index: 2; display: flex; align-items: center; gap: 2px; height: 14px; padding: 0 2px; border-radius: 3px;
+  color: var(--text); background: color-mix(in oklab, var(--warning) 35%, var(--panel, #fff)); cursor: default; }
+.sb .editor-wait > svg { width: 10px; height: 10px; }
+.sb .editor-wait button { display: grid; place-items: center; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 2px; color: inherit; background: none; cursor: pointer; }
+.sb .editor-wait button:hover { background: color-mix(in oklab, var(--text) 18%, transparent); }
+.sb .editor-wait button svg { width: 9px; height: 9px; }
+.sb .editor-wait.busy { animation: editor-wait 1.1s ease-in-out infinite alternate; }
+@keyframes editor-wait { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .sb .editor-wait.busy { animation: none; } }
 .sb .editor-shorten b { position: absolute; left: 3px; top: 1px; padding: 0 3px; border-radius: 3px; font: 600 10px/14px var(--mono, ui-monospace, monospace);
   color: var(--text); background: color-mix(in oklab, var(--warning) 30%, var(--panel, #fff)); white-space: nowrap; }
 .sb .editor-handle { position: absolute; top: 0; bottom: 0; width: 6px; cursor: ew-resize; z-index: 1; }
@@ -3143,6 +3154,18 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 /* The Inspector for what is selected. */
 .sb .cut-summary .back { margin: 0 0 8px; padding: 0 6px; font-size: var(--text-caption); }
 .sb .cut-summary .said { margin: 4px 0 10px; font-size: var(--text-ui); line-height: 1.45; color: var(--text); }
+/* A sentence's comments for the agent, in the Inspector: what is asked of its words, and a box to ask more. */
+.sb .sentence-comments { display: grid; gap: 6px; margin: 0 0 14px; }
+.sb .sentence-comments .field-label { margin: 0; }
+.sb .sentence-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .sentence-notes li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px; padding: 5px 6px 5px 8px; border-radius: 6px;
+  font-size: var(--text-caption); line-height: 1.4; color: var(--text); background: color-mix(in oklab, var(--warning) 12%, transparent); }
+.sb .sentence-notes li > span:only-child { grid-column: 1 / -1; color: var(--soft); }
+.sb .sentence-notes .glyph { width: 12px; height: 12px; margin-top: 2px; color: var(--soft); }
+.sb .sentence-notes button { padding: 0 2px; line-height: 1; }
+.sb .sentence-comments form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
+.sb .sentence-comments textarea { min-height: 0; padding: 6px 8px; font-size: var(--text-caption); }
+.sb .sentence-comments .hint { margin: 0; }
 .sb .cut-summary .hint.warn { color: var(--warning); }
 .sb .cut-summary .gap-list, .sb .cut-summary .takes { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 2px; }
 .sb .cut-summary .gap-list button { width: 100%; justify-content: flex-start; text-align: left; font: var(--text-caption) var(--mono); }

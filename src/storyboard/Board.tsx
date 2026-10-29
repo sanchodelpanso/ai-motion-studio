@@ -408,9 +408,31 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // A dub plays its own audio; the board's analysis (pauses, words) is of the board's voice.
   const cut = useCut({ doc: play, voice: dubbed ? dubbed.voice : voice.status?.manifest ?? null, sound: sound.status?.manifest ?? null, analysis: dubbed ? null : analysis, onReplace, onVoice: dubbed ? NO_VOICE : voice.setManifest });
   const program = cut.program;
-  // Sentences dragged shorter in the Editor: each a comment on its narration line that the agent rewrites to fit, all of
-  // them at once from the toolbar (tools/shorten.ts).
+  // Sentences dragged shorter in the Editor, or commented on there: each a comment on its narration line that the agent
+  // rewrites by, all of them at once from the toolbar, their words only (tools/shorten.ts).
   const shortenAsks = (doc.review?.findings ?? []).filter(f => f.shorten && !f.resolved);
+  const sentenceAsks = new Set((doc.review?.findings ?? []).filter(f => (f.shorten || f.reword) && !f.resolved && f.scenes?.length === 1)
+    .map(f => `${f.scenes![0]}__${(f.shorten ?? f.reword)!.part}`)).size;
+  /** A comment on one sentence, for the agent to reword it by; or one taken back. */
+  const commentSentence = async (clip: string, change: { text: string } | { remove: string }) => {
+    const k = clip.lastIndexOf('__'), scene = clip.slice(0, k), part = clip.slice(k + 2), s = doc.scenes.find(x => x.id === scene), item = s?.narration.findIndex(n => n.id === part) ?? -1;
+    const n = s?.narration[item];
+    if (!s || !n || !('say' in n)) throw new Error(tr('This sentence is not in the plan any more.'));
+    setShortening({ busy: false });
+    onReplace(await planApi.findings(doc.id, 'remove' in change ? { remove: change.remove }
+      : { add: { kind: 'note', text: change.text, scenes: [scene], anchor: { section: 'narration', item, quote: n.say }, reword: { part } } }));
+  };
+  /** × on a waiting sentence's badge: its shorten ask let go and its comments taken back; it is not rewritten. */
+  const cancelAsks = async (clip: string) => {
+    const k = clip.lastIndexOf('__'), scene = clip.slice(0, k), part = clip.slice(k + 2);
+    const mine = (doc.review?.findings ?? []).filter(f => !f.resolved && f.scenes?.length === 1 && f.scenes[0] === scene && (f.shorten ?? f.reword)?.part === part);
+    setShortening({ busy: false });
+    try {
+      for (const f of mine) onReplace(await planApi.findings(doc.id, f.shorten ? { resolve: { id: f.id, why: tr('Let go in the Editor.') } } : { remove: f.id }));
+    } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
+  };
+  // C on a sentence of the timeline: the Inspector opened on it, its comment box focused.
+  const [commentFocus, setCommentFocus] = useState(0);
   const [shortening, setShortening] = useState<{ busy: boolean; said?: string; error?: string }>({ busy: false });
   const askShorter = async (clip: string, seconds: number | null) => {
     const [scene, part] = clip.split('__'), s = doc.scenes.find(x => x.id === scene), item = s?.narration.findIndex(n => n.id === part) ?? -1;
@@ -433,10 +455,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       onReplace(r.doc);
       // The sentences were spoken again on the server: the page's voice-over is the one from before them until read again.
       if (r.voiced) void voice.refresh();
-      const fits = r.lines.filter(l => l.after !== null && l.after <= l.asked * 1.1).length;
+      const timed = r.lines.filter(l => l.asked !== null), fits = timed.filter(l => l.after !== null && l.after <= l.asked! * 1.1).length;
+      const did = `${tr('Rewrote')} ${r.lines.length} ${r.lines.length === 1 ? tr('sentence') : tr('sentences')}`;
       setShortening({ busy: false, said: r.voiced
-        ? `${tr('Shortened')} ${r.lines.length}: ${fits} ${tr('fit their time')}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
-        : `${tr('Shortened')} ${r.lines.length}: ${tr('speak them again in the Voice tab')}` });
+        ? `${did}${timed.length ? ` · ${fits}/${timed.length} ${tr('fit their time')}` : ''}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
+        : `${did}: ${tr('speak them again in the Voice tab')}` });
     } catch (e) { setShortening({ busy: false, error: (e as Error).message }); }
   };
   // A voice-over clip deleted in the Editor: its sentence taken out of the plan (undone from the plan's history, not
@@ -702,7 +725,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
     {cut.proposal && <ProposalPanel proposal={cut.proposal} on={cut.proposalOn} onTick={cut.tick} onAccept={cut.accept} onReject={cut.reject} />}
     {cut.selected
       ? <SelectionInspector board={doc.id} doc={cut.doc} program={program} voice={cut.voice} sound={sound.status} selected={cut.selected} onEdit={cut.editCut} onSelect={selectInCut} error={cut.error}
-        onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined} />
+        onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
+        onComment={editing && !shortening.busy ? commentSentence : undefined} commentFocus={commentFocus} />
       : <CutSummary board={doc.id} doc={cut.doc} saved={doc.edit} voice={cut.voice} sound={sound.status} program={program} analysis={analysis} analysisError={analysisError} time={currentTime}
         onEdit={cut.editCut} onSelect={selectInCut} onSound={sound.refresh} onPropose={cut.propose} error={cut.error} />}
   </>;
@@ -1049,6 +1073,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}
+        onCommentSentence={editing && !shortening.busy ? clip => {
+          selectInCut({ kind: 'clip', clip });
+          if (!inspectorOpen) toggleInspector();
+          setCommentFocus(n => n + 1);
+        } : undefined}
+        onCancelAsks={editing && !shortening.busy ? clip => void cancelAsks(clip) : undefined} rewriting={shortening.busy}
         statuses={animaticStatuses} onBeat={(scene, k) => setBeatAsk(a => ({ scene, k, n: (a?.n ?? 0) + 1 }))}
         lead={dub && dubbed ? <>
           <span className="dub-badge" title={tr('The cut as the dub plays it. Edit the cut in the original language; the dub follows it.')}>{dub.language} · {tr('view only')}</span>
@@ -1056,9 +1086,9 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </> : <>
           <ModeSwitch value={editorMode} onChange={setMode} />
           <span className="hint" title={program.edited ? tr('The cut has edits') : tr('The cut as laid out, before any edit')}>{timecodeTenths(program.duration)}{program.edited ? ` · ${tr('edited')}` : ''}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
-          {(shortenAsks.length > 0 || shortening.busy) && <button type="button" className="go" disabled={shortening.busy} onClick={() => void runShorten()}
-            title={tr('The agent rewrites each sentence you dragged shorter to fit its time, puts it into the plan (undo it from the plan\'s history), and speaks it again.')}>
-            {shortening.busy ? tr('Shortening…') : `${tr('Shorten')} ${shortenAsks.length} ${shortenAsks.length === 1 ? tr('sentence') : tr('sentences')}`}</button>}
+          {(sentenceAsks > 0 || shortening.busy) && <button type="button" className="go" disabled={shortening.busy} onClick={() => void runShorten()}
+            title={tr('The agent rewrites each sentence you dragged shorter or commented on: their words only, the pictures, pauses and beats stay as they are. They go into the plan as one revision (undo it from the plan\'s history) and are spoken again.')}>
+            {shortening.busy ? tr('Rewriting…') : `${tr('Rewrite')} ${sentenceAsks} ${sentenceAsks === 1 ? tr('sentence') : tr('sentences')}`}</button>}
           {shortening.said && !shortening.busy && <span className="hint" role="status">{shortening.said}</span>}
           {shortening.error && <span className="error" role="alert">{shortening.error}</span>}
           {removing.busy && <span className="hint" role="status">{tr('Taking the sentence out…')}</span>}

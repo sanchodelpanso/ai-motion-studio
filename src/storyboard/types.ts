@@ -707,6 +707,8 @@ export function frameAreaWords(a: FrameArea): string {
 export interface FindingReply { id: string; text: string; at: number; by?: string; invite?: string }
 /** The sentence to shorten (a narration part of the comment's scene) and the seconds it should run when spoken. */
 export interface ShortenAsk { part: string; seconds: number }
+/** The sentence a comment from the Editor is about (a narration part of the comment's scene): the agent rewords it by the comment. */
+export interface RewordAsk { part: string }
 
 /** Something the creator noticed reviewing the plan. An open factual finding blocks acceptance. */
 export interface Finding {
@@ -722,6 +724,9 @@ export interface Finding {
   anchor?: FindingAnchor;
   /** A sentence dragged shorter in the Editor: the agent rewrites it to run this long spoken (tools/shorten.ts). */
   shorten?: ShortenAsk;
+  /** A comment on one sentence in the Editor ("Nvidia is said too often"): the agent rewords that sentence by it, its
+   *  words only (tools/shorten.ts runs both kinds together). */
+  reword?: RewordAsk;
   replies?: FindingReply[];
   at: number;
   /** A comment a guest wrote through an invite link: the name they gave, and the invite's id. */

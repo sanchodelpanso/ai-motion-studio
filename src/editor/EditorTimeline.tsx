@@ -4,7 +4,7 @@
 // when something changes; scenes, cues, clips and the picture's still and moving stretches are elements over it, each
 // with its name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
-import { ZoomIn, ZoomOut } from 'lucide-react';
+import { MessageSquare, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { beatsOf, isPause, pad2, timecodeTenths, type MusicCue, type StoryboardDoc, type StoryScene } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
@@ -64,12 +64,18 @@ export function silenceBefore(doc: StoryboardDoc, silences: LayoutSilence[], cli
   return { scene: id, key, seconds: s ? s.end - s.start : 0 };
 }
 
-export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence }: {
+export function EditorTimeline({ doc, program, analysis, motion, motionPending = 0, index, onSeek, playhead, clock, meter, follow, time, readOnly = false, selected, onSelect, onEdit, onCancelEdit, onMoveBeat, onShorten, onBeat, statuses, lead, trail, drawnCode, onRemoveSentence, onCommentSentence, onCancelAsks, rewriting = false }: {
   doc: StoryboardDoc; program: Program; analysis: BoardAnalysis | null; index: number;
   /** The 2D code each scene plays with in the video (its look's drawing): what a hand retime is made on. */
   drawnCode?(scene: string): string;
   /** A sentence taken out of the narration (⇧⌫ on a selected clip; it asks first); left out while it cannot be. */
   onRemoveSentence?(clip: string): void;
+  /** A comment to write on a sentence, for the agent to reword it by (C on a selected clip): the Inspector opened on it. */
+  onCommentSentence?(clip: string): void;
+  /** A sentence's waiting asks let go: its length and its comments (× on its badge); left out while they cannot be. */
+  onCancelAsks?(clip: string): void;
+  /** The waiting sentences are being rewritten now: their badges say so. */
+  rewriting?: boolean;
   /** What each scene is in the 2D, as the scene strip says it: a line under it. */
   statuses?: (SceneStatus | undefined)[];
   /** The page's own controls in the timeline's one row of tools: first (viewing or editing), and last (history, Inspector). */
@@ -110,6 +116,15 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
   // Sentences dragged shorter, waiting for the agent to rewrite them to fit (tools/shorten.ts): the seconds each should run.
   const asks = useMemo(() => new Map((doc.review?.findings ?? []).filter(f => f.shorten && !f.resolved && f.scenes?.length === 1)
     .map(f => [narrationClipId(f.scenes![0], f.shorten!.part), f.shorten!.seconds] as [string, number])), [doc.review]);
+  // Sentences commented on, waiting for the agent to reword them by (tools/shorten.ts): what each comment says.
+  const notes = useMemo(() => {
+    const by = new Map<string, string[]>();
+    for (const f of doc.review?.findings ?? []) if (f.reword && !f.resolved && f.scenes?.length === 1) {
+      const id = narrationClipId(f.scenes[0], f.reword.part);
+      by.set(id, [...(by.get(id) ?? []), f.text]);
+    }
+    return by;
+  }, [doc.review]);
   const [aim, setAim] = useState<{ clip: string; seconds: number } | null>(null);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const beatCount = doc.scenes.reduce((n, s) => n + beatsOf(s).length + (s.type?.length ?? 0), 0);
@@ -143,8 +158,8 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
     });
   }, []);
   useEffect(() => () => cancelAnimationFrame(viewFrame.current), []);
-  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence });
-  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence };
+  const live = useRef({ zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence });
+  live.current = { zoom, doc, program, analysis, width, silences, selected, readOnly, lanes, onRemoveSentence, onCommentSentence };
 
   // ---- drawing, on demand ----
   const frame = useRef(0);
@@ -586,6 +601,7 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
       const by = frame ? Math.sign(frame) : e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = frame ? 1 / EDIT_FPS : e.shiftKey ? 0.01 : 0.05;
       const reset = e.key === 'Delete' || e.key === 'Backspace';
       if (reset && e.shiftKey && selected.kind === 'clip' && live.current.onRemoveSentence) { e.preventDefault(); live.current.onRemoveSentence(selected.clip); return; }
+      if (e.code === 'KeyC' && !e.shiftKey && selected.kind === 'clip' && live.current.onCommentSentence) { e.preventDefault(); live.current.onCommentSentence(selected.clip); return; }
       if (!by && !reset) return;
       let op: EditOp | null = null;
       const doc = live.current.doc;
@@ -744,12 +760,19 @@ export function EditorTimeline({ doc, program, analysis, motion, motionPending =
           <div className="editor-row" style={{ top: TOP.voice, height: laneHeight('voice') }}>
             {program.clips.filter(c => near(c.start, c.start + c.length) || [selected, held].some(x => x?.kind === 'clip' && x.clip === c.clip)).map(c => {
               const on = selected?.kind === 'clip' && selected.clip === c.clip, text = sentence(doc, c.clip);
-              return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}`} style={span(c.start, c.start + c.length)}
-                {...pressable(on)} aria-label={`${tr('Sentence')}: ${text}`}
-                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${asks.has(c.clip) ? ` · ${tr('to be shortened to')} ${asks.get(c.clip)!.toFixed(1)} s` : ''}${how(onShorten && laidOut
-                  ? tr('Drag to move it and what follows (Alt: it alone); drag an edge in to set how long it should run, and the agent rewrites it to fit (Alt: trim its audio).')
+              const said = notes.get(c.clip);
+              return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}${said || asks.has(c.clip) ? ' waiting' : ''}`} style={span(c.start, c.start + c.length)}
+                {...pressable(on)} aria-label={`${tr('Sentence')}: ${text}${said ? ` · ${said.length} ${said.length === 1 ? tr('comment') : tr('comments')}` : ''}`}
+                title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${asks.has(c.clip) ? ` · ${tr('to be shortened to')} ${asks.get(c.clip)!.toFixed(1)} s` : ''}${said ? said.map(x => `\n💬 ${x}`).join('') : ''}${how(onShorten && laidOut
+                  ? `${tr('Drag to move it and what follows (Alt: it alone); drag an edge in to set how long it should run, and the agent rewrites it to fit (Alt: trim its audio).')}${onCommentSentence ? ` ${tr('C when selected: comment on it for the agent to reword it.')}` : ''}`
                   : laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.'))}`}
                 onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter' && !readOnly) onSelect({ kind: 'clip', clip: c.clip }); }}>
+                {(said || asks.has(c.clip)) && <span className={`editor-wait${rewriting ? ' busy' : ''}`}
+                  title={`${rewriting ? tr('Being rewritten now') : tr('Waits for Rewrite')}:${asks.has(c.clip) ? ` ${tr('shorten to')} ${asks.get(c.clip)!.toFixed(1)} s` : ''}${said ? said.map(x => `\n💬 ${x}`).join('') : ''}`}>
+                  {asks.has(c.clip) && <Scissors aria-hidden />}{said && <MessageSquare aria-hidden />}
+                  {!rewriting && onCancelAsks && !readOnly && <button type="button" aria-label={tr('Cancel what this sentence waits for')} title={tr('Cancel: it is not rewritten')}
+                    onPointerDown={e => { e.stopPropagation(); e.preventDefault(); }} onClick={e => { e.stopPropagation(); onCancelAsks(c.clip); }}><X /></button>}
+                </span>}
                 {(() => {
                   const want = aim?.clip === c.clip ? aim.seconds : asks.get(c.clip);
                   return want !== undefined && want < c.length - .05 && <span className={`editor-shorten${aim?.clip === c.clip ? ' live' : ''}`} style={{ left: `${want / c.length * 100}%` }}>

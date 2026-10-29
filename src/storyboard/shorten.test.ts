@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readShortenReply, shortenBudget, shortenRequest, type ShortenLine } from './shorten.ts';
 
-const line = (o: Partial<ShortenLine> = {}): ShortenLine => ({ id: 'f1', scene: 's1', part: 'p1', title: 'Scene', say: 'A sentence that runs long.', limit: 40, seconds: 6, asked: 4, keep: [], ...o });
+const line = (o: Partial<ShortenLine> = {}): ShortenLine => ({ id: 'f1', findings: ['f1'], scene: 's1', part: 'p1', title: 'Scene', say: 'A sentence that runs long.', limit: 40, seconds: 6, asked: 4, keep: [], ...o });
 
 test('the budget comes from the clip\'s own pace: two thirds of the time is about two thirds of the characters', () => {
   const say = 'Normally, a crash that size takes a scandal or a collapsed quarter.';
@@ -26,6 +26,15 @@ test('the model is given each line with its limit, its neighbours and the words 
   assert.deepEqual(req.lines[0], { id: 'f1', scene: 'Scene', before: 'Before.', text: 'A sentence that runs long.', after: 'After.', limit: 40, keep: ['market [snapped.]'] });
   assert.equal(req.lines[1].tried, 'Shorter.');
   assert.equal(req.lines[1].mustRun, '4 s');
+});
+
+test('a commented sentence is sent with its notes and its scene\'s passage, and no limit when it was not dragged shorter', () => {
+  const req = JSON.parse(shortenRequest('Video', [line({ limit: undefined, asked: undefined, notes: ['Nvidia is said too often'], passage: 'Nvidia sells chips. Nvidia wins.' })]));
+  assert.deepEqual(req.lines[0].notes, ['Nvidia is said too often']);
+  assert.equal(req.lines[0].passage, 'Nvidia sells chips. Nvidia wins.');
+  assert.equal('limit' in req.lines[0], false);
+  // A shortened one without comments carries no passage.
+  assert.equal('passage' in JSON.parse(shortenRequest('Video', [line({ passage: 'x' })])).lines[0], false);
 });
 
 test('the reply must have a sentence for every line asked', () => {

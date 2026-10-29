@@ -200,6 +200,68 @@ test('pauses and sentences are edited on the timeline, heard while dragged, save
   expect(errors).toEqual([]);
 });
 
+test('C on a sentence opens its comment box; a waiting sentence has a badge whose × cancels it, and Rewrite sends the rest to the agent', async ({ page, request }) => {
+  const { clips } = await voicedBoard(page, request);
+  // The board as the page was given it, and the comments and rewrites it asks for, answered here.
+  let shown: StoryboardDoc | null = null;
+  page.on('response', async r => { if (r.request().method() === 'GET' && r.url().endsWith(`/api/storyboards/${BOARD}`)) shown = await r.json(); });
+  const asked: unknown[] = [];
+  await page.route(`**/api/storyboards/${BOARD}/findings`, async r => {
+    const change = r.request().postDataJSON() as { add?: Record<string, unknown>; remove?: string };
+    asked.push(change);
+    const was = shown!.review?.findings ?? [];
+    const findings = change.add ? [...was, { ...change.add, id: `c${asked.length}`, at: 1 }] : was.filter(f => f.id !== change.remove);
+    shown = { ...shown!, review: { revision: 0, ...shown!.review, findings } as StoryboardDoc['review'] };
+    await r.fulfill({ json: shown });
+  });
+  let rewrites = 0;
+  await page.route(`**/api/storyboards/${BOARD}/shorten`, r => {
+    rewrites++;
+    const { scene, part } = { scene: clips[1].id.split('__')[0], part: clips[1].id.split('__')[1] };
+    return r.fulfill({ json: { doc: { ...shown!, review: { ...shown!.review!, findings: [] } }, voiced: false, lost: [],
+      lines: [{ scene, part, was: 'a', say: 'b', asked: null, notes: 1, before: 1.5, after: null, tries: 1 }] } });
+  });
+  const errors = await openEditor(page);
+  await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });
+  await page.keyboard.press('Home');
+  await page.keyboard.press('Shift+Z');
+  const second = page.locator('.editor-item.clip').nth(1), cb = (await second.boundingBox())!;
+  await page.mouse.move(cb.x + cb.width / 4, cb.y + 8);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(second).toHaveClass(/selected/);
+  await page.keyboard.press('c');
+  const box = page.getByRole('textbox', { name: 'Comment on this sentence' });
+  await expect(box).toBeFocused();
+  await box.fill('Nvidia is said too often');
+  await page.keyboard.press('ControlOrMeta+Enter');
+  await expect.poll(() => asked.length).toBe(1);
+  expect(asked[0]).toMatchObject({ add: { kind: 'note', text: 'Nvidia is said too often', scenes: [clips[1].id.split('__')[0]], anchor: { section: 'narration' }, reword: { part: clips[1].id.split('__')[1] } } });
+  await expect(second).toHaveClass(/waiting/);
+  await expect(page.locator('.sentence-notes')).toContainText('Nvidia is said too often');
+  await expect(second.locator('.editor-wait')).toHaveAttribute('title', /Waits for Rewrite:\n💬 Nvidia is said too often/);
+  // Another sentence commented on, then let go from its badge: taken back, and nothing waits on it.
+  const third = page.locator('.editor-item.clip').nth(2), tb = (await third.boundingBox())!;
+  await page.mouse.move(tb.x + tb.width / 4, tb.y + 8);
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.keyboard.press('c');
+  await box.fill('Too long a word here');
+  await page.keyboard.press('ControlOrMeta+Enter');
+  await expect(third.locator('.editor-wait')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Rewrite 2 sentences' })).toBeVisible();
+  await third.getByRole('button', { name: 'Cancel what this sentence waits for' }).click();
+  await expect.poll(() => asked.length).toBe(3);
+  expect(asked[2]).toEqual({ remove: 'c2' });
+  await expect(third.locator('.editor-wait')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Rewrite 1 sentence' }).click();
+  await expect.poll(() => rewrites).toBe(1);
+  await expect(page.getByRole('status').filter({ hasText: 'Rewrote 1 sentence' })).toBeVisible();
+  await expect(second).not.toHaveClass(/waiting/);
+  await expect(second.locator('.editor-wait')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test('music from the library is placed over a scene, follows it, and fades in by its corner', async ({ page, request }) => {
   let doc = await (await request.get(`/api/storyboards/${BOARD}`)).json() as StoryboardDoc;
   const sent: EditOp[][] = [];

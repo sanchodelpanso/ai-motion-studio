@@ -10,7 +10,7 @@ import path from 'node:path';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { applySceneEdit, planChanges, retime, sceneChanges, type SceneEdit } from '../src/storyboard/edit.ts';
 import { extractJson, normalizeScene, planTokens, repairPrompt, rewritePrompt } from '../src/storyboard/generate.ts';
-import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, isPause, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type ShortenAsk, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
+import { BOARD_NAME, FINDING_KINDS, MAX_NOTE_CHARS, isFrameArea, isPause, carryProduction, durationOf, type CommentSection, type Finding, type FindingAnchor, type FindingKind, type Revision, type RevisionLog, type RewordAsk, type ShortenAsk, type StoryboardDoc, type StoryScene } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
 import { hold } from './busy.ts';
 import { earlierVideos, loadGuidance, readGuidanceSnapshot } from './learning.ts';
@@ -317,7 +317,7 @@ export function discardPreparation(board: string, proposalId: string) {
 
 /** A change to a board's findings: one added, one settled or reopened, one removed. */
 export interface FindingChange {
-  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor; shorten?: ShortenAsk };
+  add?: { kind: FindingKind; text: string; misconception?: number; addressed?: boolean; scenes?: string[]; anchor?: FindingAnchor; shorten?: ShortenAsk; reword?: RewordAsk };
   reply?: { id: string; text: string };
   /** An open shorten comment given a new length (dragged again in the Editor), and its words for it. */
   retarget?: { id: string; seconds: number; text?: string };
@@ -351,9 +351,15 @@ export function changeFindings(board: string, change: FindingChange): Promise<St
         if (!scene || a.anchor?.section !== 'narration' || !scene.narration.some(n => n.id === a.shorten!.part && !isPause(n))
           || !(typeof a.shorten.seconds === 'number' && a.shorten.seconds > 0 && a.shorten.seconds < 600)) throw fail(400, 'A shorten comment names one scene, a sentence of its narration and the seconds it should run.');
       }
+      // A comment on one sentence in the Editor: a spoken part of the comment's one scene.
+      if (a.reword !== undefined) {
+        const scene = a.scenes?.length === 1 ? doc.scenes.find(x => x.id === a.scenes![0]) : undefined;
+        if (a.shorten !== undefined || !scene || a.anchor?.section !== 'narration' || typeof a.reword?.part !== 'string' || !scene.narration.some(n => n.id === a.reword!.part && !isPause(n))) throw fail(400, 'A sentence comment names one scene and a sentence of its narration.');
+      }
       findings = [...findings, {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, kind: a.kind, text: a.text.trim(), at: Date.now(),
         ...(a.shorten && { shorten: { part: a.shorten.part, seconds: Math.round(a.shorten.seconds * 100) / 100 } }),
+        ...(a.reword && { reword: { part: a.reword.part } }),
         ...(a.kind === 'misconception' && { misconception: a.misconception, addressed: a.addressed !== false }),
         ...(a.scenes?.length && { scenes: a.scenes }),
         ...(a.anchor && { anchor: { ...a.anchor, ...(a.anchor.quote?.trim() && { quote: a.anchor.quote.trim() }) } }),
