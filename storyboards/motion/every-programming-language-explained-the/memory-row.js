@@ -1,93 +1,77 @@
-function _mrRect(cx, cy, w, h) {
-  const W2 = w / 2, H2 = h / 2;
-  return [[cx - W2, cy - H2], [cx + W2, cy - H2], [cx + W2, cy + H2], [cx - W2, cy + H2]];
-}
-
 function draw(c, p, ch, x) {
-  const inn = clamp(ch.in ?? 0);
-  if (inn <= 0) return;
+  const n = Math.max(0, Math.round(p.count ?? 16));
+  const inn = clamp(ch.in ?? 1);
+  if (inn <= 0 || n <= 0) return;
 
-  const N = 16, CW = 50, CH = 64, GAP = 6, TOT = N * CW + (N - 1) * GAP;
-  const defVals = ["0","0","0","0","0","0","0","5","0","0","0","0","0","0","0","0"];
-  const vals0 = Array.isArray(p.values) ? p.values : defVals;
-  const writes = Array.isArray(p.writes) ? p.writes : [[3, "7"], [12, "12"]];
-  const reads = Array.isArray(p.reads) ? p.reads : [3, 7];
+  const vals = Array.isArray(p.values) ? p.values : [];
+  const addI = (Array.isArray(p.addIndices) ? p.addIndices : [2, 6]).map(Number);
+  const moveI = Math.round(p.moveIndex ?? 2), storeI = Math.round(p.storeIndex ?? 11);
+  const moveV = String(p.moveValue ?? '7'), storeV = String(p.storeValue ?? '12');
+  const mv = clamp(ch.move ?? 0), ad = clamp(ch.add ?? 0), sv = clamp(ch.store ?? 0);
 
-  // vertical placement: cells at the top of the box, address labels beneath
-  const boxTop = (Array.isArray(p.box) && typeof p.box[1] === 'number') ? p.box[1] : -32;
-  const cy = boxTop + CH / 2;
-  const ly = cy + CH / 2 + 20;
-
-  const scan = clamp(ch.scan ?? 0);
-  const wN = Math.max(0, ch.writes ?? 0);
-  const rd = eio(clamp(ch.read ?? 0));
-
-  // per-cell value / state / flash
-  const vals = [], state = [], flash = [];
-  for (let i = 0; i < N; i++) {
-    const v = vals0[i] != null ? String(vals0[i]) : '0';
-    vals.push(v); state.push(v !== '0' ? 'live' : 'dim'); flash.push(0);
-  }
-  writes.forEach((wr, j) => {
-    if (!Array.isArray(wr)) return;
-    const idx = wr[0] | 0;
-    if (idx < 0 || idx >= N) return;
-    const f = clamp(wN - j);
-    if (f <= 0) return;
-    if (f >= 0.5) { vals[idx] = String(wr[1]); state[idx] = 'live'; }
-    if (f < 1) flash[idx] = Math.max(flash[idx], Math.sin(Math.PI * f));
-  });
-
-  const sx = lerp(-TOT / 2 - 30, TOT / 2 + 30, scan);
-  const scanOn = scan > 0 && scan < 1;
+  // short rows sit in tighter boxes: smaller cubes keep the row inside them
+  const S = n <= 10 ? 29 : 44, TALL = Math.round(S * .55), GAP = 52;
+  const ADDR = .06, RISE = n > 1 ? .26 : 1 - ADDR;
+  const st = n > 1 ? (1 - RISE - ADDR) / (n - 1) : 0;
 
   c.save();
-  for (let i = 0; i < N; i++) {
-    const cx = -TOT / 2 + CW / 2 + i * (CW + GAP);
-    const d = Math.abs(i - 7.5);
-    const start = (d - 0.5) / 7 * 0.55;
-    const pk = clamp((inn - start) / 0.45);
-    if (pk <= 0) continue;
+  for (let i = 0; i < n; i++) {
+    const bi = clamp((inn - i * st) / RISE);
+    if (bi <= 0) continue;
 
-    const fl = flash[i];
-    glassCell(c, cx, cy, 1, { w: CW, h: CH, text: vals[i], state: state[i], flash: fl * 0.9, in: pk });
+    let texts = [[String(vals[i] ?? ''), 1]], mint = 0, heat = 0, rim = 0;
+    const write = (w, v) => {
+      if (w <= 0) return;
+      const d = clamp((w - .12) / .08);
+      texts = texts.map(([t, a]) => [t, a * (1 - d)]);
+      texts.push([v, d]);
+      heat = Math.max(heat, w < .2 ? eio(w / .2) : 1 - eio(clamp((w - .2) / .8)));
+      mint = lerp(mint, 1, eio(clamp((w - .2) / .8)));
+    };
+    if (i === moveI) write(mv, moveV);
+    if (ad > 0 && addI.includes(i)) {
+      rim = ad < .15 ? eout(ad / .15) : 1 - eio(clamp((ad - .15) / .85));
+      mint = lerp(mint, .45, eio(clamp(ad / .7)));
+    }
+    if (i === storeI) write(sv, storeV);
 
-    const pts = _mrRect(cx, cy, CW, CH);
+    const u = (i - (n - 1) / 2) * GAP, [bx, by] = isoPt(u, 0);
+    const [ox, oy] = isoPt(0, 0, -TALL / 2);
+    const body = mix(mix(P.idle, P.done, mint), P.now, heat);
+    const sl = slab(c, bx + ox, by + oy, S, S, TALL, { col: body, glow: clamp(heat + rim * .35), glowCol: P.now, in: bi });
+    const zt = sl.z + sl.h;
 
-    // write flash: white-hot edge
-    if (fl > 0) hudPath(c, pts, 1, { col: P.hot, a: fl, lw: 1.5, closed: true, head: false, bloom: 1.8, split: fl > 0.6 });
-
-    // read: near white-hot edges, stronger bloom
-    if (rd > 0 && reads.indexOf(i) >= 0) {
-      const col = mixHex(P.live, P.hot, 0.8 * rd);
-      c.save(); c.globalAlpha = 0.18 * rd * pk; c.fillStyle = P.live; c.shadowColor = P.live; c.shadowBlur = 30 * rd;
-      c.fillRect(cx - CW / 2, cy - CH / 2, CW, CH); c.restore();
-      hudPath(c, pts, 1, { col, a: rd * pk, lw: 1.5 + 0.5 * rd, closed: true, head: false, bloom: 1 + 1.5 * rd, split: rd > 0.7 });
-      hudText(c, vals[i], cx, cy, { size: 18, col: mixHex(P.live, P.hot, 0.7 * rd), align: 'center', a: rd * clamp(pk * 2 - 1), bloom: 1 + rd });
+    if (rim > 0) {
+      const T = [sl.P3(-S / 2, -S / 2, zt), sl.P3(S / 2, -S / 2, zt), sl.P3(S / 2, S / 2, zt), sl.P3(-S / 2, S / 2, zt)];
+      const B = [null, sl.P3(S / 2, -S / 2, sl.z), sl.P3(S / 2, S / 2, sl.z), sl.P3(-S / 2, S / 2, sl.z)];
+      const path = () => {
+        c.beginPath(); c.moveTo(...T[0]); for (let k = 1; k < 4; k++) c.lineTo(...T[k]); c.closePath();
+        for (let k = 1; k < 4; k++) { c.moveTo(...T[k]); c.lineTo(...B[k]); }
+      };
+      c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+      c.globalCompositeOperation = 'lighter';
+      path(); c.lineWidth = 7; c.strokeStyle = rgba(P.now, .18 * rim); c.stroke();
+      c.globalCompositeOperation = 'source-over';
+      path(); c.lineWidth = 1.8; c.strokeStyle = rgba(P.now, .95 * rim); c.stroke();
+      c.restore();
     }
 
-    // scan: brighten edges as the sweep passes
-    if (scanOn) {
-      const e = clamp(1 - Math.abs(cx - sx) / 48);
-      if (e > 0) hudPath(c, pts, 1, { col: mixHex(P.live, P.hot, e), a: e * pk, lw: 1.5, closed: true, head: false, bloom: 1 + e });
+    const ta = clamp(bi * 2 - 1);
+    if (ta > 0) {
+      const txt = mix(mix(P.ink, P.ind, clamp(mint * 2)), P.ind, heat);
+      const [tx, ty] = sl.P3(0, 0, zt);
+      for (const [t, a] of texts) {
+        if (t === '' || a <= 0) continue;
+        isoText(c, t, tx, ty, { face: 'top', size: S * .4, col: txt, a: a * ta, weight: 500 });
+      }
     }
 
-    // address label fades up just after its cell
-    const la = clamp((pk - 0.5) / 0.5);
-    if (la > 0) {
-      const lab = '0x' + i.toString(16).toUpperCase().padStart(2, '0');
-      hudText(c, lab, cx, ly, { size: 11, col: P.muted, align: 'center', a: la * 0.6, bloom: 0.3 });
+    const aa = clamp((inn - i * st - RISE) / ADDR);
+    if (aa > 0) {
+      const addr = '0x' + i.toString(16).toUpperCase().padStart(2, '0');
+      const [ax, ay] = sl.P3(0, S / 2, sl.z + sl.h / 2);
+      isoText(c, addr, ax, ay + .5, { face: 'left', size: S * .2, col: mix(P.muted, P.ind, mint * .6), track: S * .03, weight: 500, a: aa });
     }
-  }
-
-  // the sweep itself
-  if (scanOn) {
-    const ea = clamp(scan / 0.06) * clamp((1 - scan) / 0.06);
-    hudPath(c, [[sx, cy - CH / 2 - 8], [sx, cy + CH / 2 + 8]], 1, { col: P.hot, a: ea * inn, lw: 1.5, head: false, bloom: 1.6, split: true });
-    c.save();
-    c.globalAlpha = 0.12 * ea * inn; c.fillStyle = P.live;
-    c.fillRect(sx - 14, cy - CH / 2, 14, CH);
-    c.restore();
   }
   c.restore();
 }
