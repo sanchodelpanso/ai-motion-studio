@@ -135,7 +135,7 @@ export async function motionPlay(doc: StoryboardDoc): Promise<{ scenes: PlayedSc
     const view = motion.sequences[key] ? sceneView(doc, motion, key, defs, codes) : null;
     const error = view ? view.problems.find(p => p.level === 'error') : { where: key, message: 'there is no such take' };
     if (!view || error) { left.push({ scene, key, why: `${error!.where}: ${error!.message}` }); continue; }
-    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source });
+    scenes.push({ scene, key, duration: view.duration, seq: view.seq, laid: view.laid, solved: view.solved, defs: resolved, source: (await motionSource(doc, key)).source, parts: view.parts, numbers: doc.voice?.numbers ?? true });
   }
   return { scenes, left };
 }

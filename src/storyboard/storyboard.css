@@ -3683,6 +3683,20 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mg-guide text { fill: var(--accent); pointer-events: none; }
 .mg-clip-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; font-size: var(--text-caption); }
 .mg-clip-edit input { width: 64px; }
+/* The Editor's Graph lane: the nodes of the scene at the playhead drawn from its motion graph, their clips to retime. */
+.graph-lane { pointer-events: none; }
+.graph-lane > * { pointer-events: auto; }
+.graph-head { position: absolute; top: 0; height: 15px; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--text-micro); }
+.graph-head .quiet { height: 14px; padding: 0 6px; font-size: var(--text-micro); line-height: 1; }
+.graph-note { color: var(--muted); } .graph-note.err { color: var(--warn); }
+.graph-name { position: absolute; height: 14px; line-height: 14px; font: var(--text-micro) var(--mono); color: var(--muted); pointer-events: none; z-index: 2; white-space: nowrap; }
+.graph-clip { position: absolute; border-radius: 3px; opacity: .8; }
+.graph-clip.movable { cursor: grab; }
+.graph-clip.hand { outline: 1.5px solid var(--accent); opacity: 1; }
+.graph-clip-end { position: absolute; top: 0; right: -2px; width: 6px; height: 100%; cursor: ew-resize; }
+.graph-clip-end:hover { background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.graph-guide { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--accent); pointer-events: none; z-index: 3; }
+.graph-guide span { position: absolute; top: 0; left: 4px; font: var(--text-micro) var(--mono); color: var(--accent); white-space: nowrap; }
 .mg-head { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
 /* (the app's global svg and section rules are for icons and pages: the graph and the timeline are drawings) */
 .sb .mg-tl-scroll svg, .sb .mg-graph svg { width: 100%; height: auto; fill: none; stroke: none; stroke-width: 1; }

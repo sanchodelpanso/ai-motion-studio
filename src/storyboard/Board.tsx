@@ -53,7 +53,8 @@ import { ProposalPanel } from '../editor/AssistPanel.tsx';
 import { editPoints, frameTimecode, nextEditPoint, stepFrames } from '../editor/timeline-math.ts';
 import { useAnalysis } from '../editor/useAnalysis.ts';
 import { useMotion } from '../editor/useMotion.ts';
-import { motionSpans } from '../editor/motion.ts';
+import { clipMotion, motionSpans } from '../editor/motion.ts';
+import { useMotionPlayback } from '../mg/playback.ts';
 import { useVoiceStatus } from './voice-state.ts';
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { useCut } from '../editor/useCut.ts';
@@ -681,9 +682,12 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
   // What moves in the picture along the cut, for the timeline's Motion lane: the 2D as the video draws it (the mock
   // before there is a look), measured while the timeline shows and the video is paused.
   const motionDoc = useMemo(() => produced ? drawnInLook(cut.doc, produced, { video: true }) : cut.doc.animatic ? cut.doc : null, [cut.doc, produced]);
-  const motionDrawn = useCallback((id: string) => produced ? !!produced.scenes[id] || !!motionDoc?.animatic?.styles?.[id] : !!motionDoc?.animatic?.scenes[id], [produced, motionDoc]);
+  // A scene drawn from its motion graph is not measured: what moves in it is known from its clips.
+  const graphs = useMotionPlayback(doc.id);
+  const motionDrawn = useCallback((id: string) => !graphs.has(id) && (produced ? !!produced.scenes[id] || !!motionDoc?.animatic?.styles?.[id] : !!motionDoc?.animatic?.scenes[id]), [produced, motionDoc, graphs]);
   const measured = useMotion(doc.id, motionDoc, motionDrawn, { on: timelineShown, paused: playing, near: index });
-  const motion = useMemo(() => motionSpans(measured.scenes), [measured.scenes]), motionPending = measured.pending;
+  const motion = useMemo(() => motionSpans([...measured.scenes, ...cut.doc.scenes.flatMap(s => { const g = graphs.get(s.id); return g ? [clipMotion(s.id, s.start, s.end, g.timing.solved.values())] : []; })].sort((a, b) => a.start - b.start)),
+    [measured.scenes, cut.doc.scenes, graphs]), motionPending = measured.pending;
 
   // Canvas text does not wait for the storyboard's faces: draw again once they have loaded.
   useEffect(() => {
@@ -1047,7 +1051,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
         </section>
         </div>
         {timelineShown && <section id="animatic-timeline" className="cut-panel" aria-label={tr('Timeline')}>
-      <EditorTimeline doc={cut.doc} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
+      <EditorTimeline doc={cut.doc} graphs={graphs} drawnCode={id => motionDoc?.animatic?.scenes[id] ?? ''} program={program} analysis={analysis} motion={motion} motionPending={motionPending} index={index} onSeek={seek} playhead={editorPlayhead} clock={editorClock} meter={editorMeter} follow={editorFollow} time={currentTime}
         readOnly={!editing} selected={editing ? cut.selected : null} onSelect={selectInCut} onEdit={cut.editCut} onCancelEdit={cut.cancelDraft} onMoveBeat={setBeatMove}
         onShorten={editing && !shortening.busy ? (clip, seconds) => void askShorter(clip, seconds) : undefined}
         onRemoveSentence={editing && !removing.busy ? clip => void removeSentence(clip) : undefined}

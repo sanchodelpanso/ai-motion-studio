@@ -3,10 +3,13 @@
 // Editor, Review and the export, all of which draw through drawSketch. A board's chosen takes are fetched once, solved
 // on the voice by the server and with the look's components compiled, and kept here; each becomes an AnimaticScene, so
 // the players need not know a scene is a graph. Until they are fetched, or where none is chosen, scenes play as before.
+import { useEffect, useState } from 'react';
 import type { AnimaticScene } from '../storyboard/animatic.ts';
+import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
-import type { ComponentDef, Sequence } from './types.ts';
+import { solveTiming, type Timing } from './time.ts';
+import type { ComponentDef, MotionPart, Sequence } from './types.ts';
 import { typeColour } from './wireframe.ts';
 
 /** A scene's chosen take as the server sends it: its graph, its windows on the voice, and its components' code. */
@@ -16,9 +19,14 @@ export interface PlayedScene {
   defs: Record<string, ComponentDef>;
   /** The look's components for the scene, its transition in included (componentsSource). */
   source: string;
+  /** Its voice's sentences and words (scene seconds), and whether numbers are spoken as words: what retiming snaps to. */
+  parts: MotionPart[]; numbers: boolean;
 }
-/** A scene drawn from its graph: an AnimaticScene that says which take it is. */
-export type MotionScene = AnimaticScene & { motion: string };
+/**
+ * A scene drawn from its graph: an AnimaticScene that says which take it is, with the graph and windows it was sent.
+ * `preview` draws it from another state of its graph (solved here, at once) while a clip is dragged; null goes back.
+ */
+export type MotionScene = AnimaticScene & { motion: string; played: PlayedScene; timing: Timing; shown(): { seq: Sequence; timing: Timing }; preview(seq: Sequence | null): void };
 
 const boards = new Map<string, { scenes: Map<string, MotionScene>; at: number } | 'loading'>();
 let generation = 0;
@@ -29,13 +37,19 @@ export function onMotionPlayback(fn: () => void) { listeners.add(fn); return () 
 
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
 export function motionScene(p: PlayedScene): MotionScene {
-  const made = compileComponents(p.source), timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
-  const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(p.seq, s, { timing, defs: p.defs }), made, {
+  const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  let now = { seq: p.seq, timing };
+  const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }), made, {
     // a node whose component has no code yet shows where it is, as the workspace's wireframe has it
     missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },
   });
   return {
-    motion: p.key,
+    motion: p.key, played: p, timing,
+    shown: () => now,
+    preview: seq => {
+      now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing };
+      generation++;
+    },
     frame: (c, s, d, prev) => made.frame(c, s, d, k => paint(k, s), prev),
     draw: (c, s) => paint(c, s),
     background: (c, s) => made.frame(c, s, p.duration, () => {}),
@@ -61,6 +75,19 @@ export async function loadMotionPlayback(board: string, { fresh = false } = {}) 
   listeners.forEach(fn => fn());
   return scenes;
 }
+
+/** The board's scenes drawn from their graphs, by scene id, kept up to date (fetched on first use). */
+export function useMotionPlayback(board: string): Map<string, MotionScene> {
+  const [, bump] = useState(0);
+  useEffect(() => {
+    const off = onMotionPlayback(() => bump(n => n + 1));
+    if (!boards.has(board)) void loadMotionPlayback(board);
+    return off;
+  }, [board]);
+  const b = boards.get(board);
+  return b && b !== 'loading' ? b.scenes : EMPTY;
+}
+const EMPTY = new Map<string, MotionScene>();
 
 /**
  * The scene drawn from its graph, if its take is chosen to play: null while the board's are fetched (the first ask
