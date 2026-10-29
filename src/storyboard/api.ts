@@ -591,12 +591,13 @@ export interface FindingRequest {
   remove?: string;
 }
 
-/** What rewording did: each sentence before and after, the seconds it was asked to run (null when only commented on),
- *  how many comments it had, how long it runs now (null when it waits to be spoken), and the synced words that went
- *  with a rewrite. */
+/** What rewriting the narration did: each sentence reworded, before and after, the seconds it was asked to run (null
+ *  when not dragged shorter), how many comments it had, how long it runs now (null when it waits to be spoken); the
+ *  sentences taken out; and the synced words that went with it. */
 export interface ShortenDone {
   doc: StoryboardDoc;
   lines: { scene: string; part: string; was: string; say: string; asked: number | null; notes: number; before: number; after: number | null; tries: number }[];
+  removed: { scene: string; part: string; was: string }[];
   voiced: boolean;
   lost: { scene: string; said: string }[];
 }
@@ -615,7 +616,7 @@ export const planApi = {
   rewrite: (name: string, scene: string, note: string) => apiFetch(board(name, 'rewrite'), send('POST', { scene, note })).then(r => json<SceneRewrite>(r)),
   revisions: (name: string) => apiFetch(board(name, 'revisions')).then(r => json<RevisionLog>(r)),
   findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
-  /** The sentences dragged shorter or commented on in the Editor, rewritten, put into the plan and spoken again (tools/shorten.ts). */
+  /** The narration rewritten by every sentence dragged shorter or commented on in the Editor, put into the plan and spoken again (tools/shorten.ts). */
   shorten: (name: string, engine?: { engine: ShotEngine; model: string; effort?: string }) => apiFetch(board(name, 'shorten'), send('POST', engine ?? {})).then(r => json<ShortenDone>(r)),
   /** The sentences of these voice-over clips taken out of the plan, and the voice laid out again (tools/remove-sentences.ts). */
   removeSentences: (name: string, clips: string[]) => apiFetch(board(name, 'remove-sentences'), send('POST', { clips })).then(r => json<{ doc: StoryboardDoc; removed: number; lost: unknown[] }>(r)),

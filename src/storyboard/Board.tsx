@@ -459,7 +459,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
       // The sentences were spoken again on the server: the page's voice-over is the one from before them until read again.
       if (r.voiced) void voice.refresh();
       const timed = r.lines.filter(l => l.asked !== null), fits = timed.filter(l => l.after !== null && l.after <= l.asked! * 1.1).length;
-      const did = `${tr('Rewrote')} ${r.lines.length} ${r.lines.length === 1 ? tr('sentence') : tr('sentences')}`;
+      const did = `${tr('Rewrote')} ${r.lines.length} ${r.lines.length === 1 ? tr('sentence') : tr('sentences')}${r.removed.length ? ` · ${tr('took out')} ${r.removed.length}` : ''}`;
       setShortening({ busy: false, said: r.voiced
         ? `${did}${timed.length ? ` · ${fits}/${timed.length} ${tr('fit their time')}` : ''}${r.lost.length ? ` · ${r.lost.length} ${tr('synced words gone')}` : ''}`
         : `${did}: ${tr('speak them again in the Voice tab')}` });
@@ -1090,7 +1090,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
           <ModeSwitch value={editorMode} onChange={setMode} />
           <span className="hint" title={program.edited ? tr('The cut has edits') : tr('The cut as laid out, before any edit')}>{timecodeTenths(program.duration)}{program.edited ? ` · ${tr('edited')}` : ''}{analysis?.pending ? ` · ${tr('analysing the audio')} ${analysis.total - analysis.pending}/${analysis.total}` : ''}</span>
           {(sentenceAsks > 0 || shortening.busy) && <button type="button" className="go" disabled={shortening.busy} onClick={() => void runShorten()}
-            title={`${tr('The agent rewrites each sentence you dragged shorter or commented on: their words only, the pictures, pauses and beats stay as they are. They go into the plan as one revision (undo it from the plan\'s history) and are spoken again.')} ${tr('On')} ${ENGINE_LABEL[engine.engine]} · ${engine.model}${engine.effort ? ` · ${engine.effort}` : ''}.`}>
+            title={`${tr('The agent reads the whole narration with every sentence you dragged shorter or commented on, and changes the sentences near them as asked: rewords, merges or takes them out. Pictures and pauses stay; a cue on a sentence taken out moves to the next. It goes into the plan as one revision (undo it from the plan\'s history) and is spoken again.')} ${tr('On')} ${ENGINE_LABEL[engine.engine]} · ${engine.model}${engine.effort ? ` · ${engine.effort}` : ''}.`}>
             {shortening.busy ? tr('Rewriting…') : `${tr('Rewrite')} ${sentenceAsks} ${sentenceAsks === 1 ? tr('sentence') : tr('sentences')}`}</button>}
           {shortening.said && !shortening.busy && <span className="hint" role="status">{shortening.said}</span>}
           {shortening.error && <span className="error" role="alert">{shortening.error}</span>}

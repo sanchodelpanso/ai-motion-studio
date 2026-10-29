@@ -17,7 +17,7 @@ import { resyncBoard } from './voice-sync.ts';
 type PromptCue = { says?: string; at?: string };
 
 /** The scenes laid out again from the audio there is, the track rebuilt, synced scenes solved; resolves when done. */
-function relay(doc: StoryboardDoc) {
+export function relay(doc: StoryboardDoc) {
   const { voice, speed, fit, numbers, engine, instructions, model, eleven } = doc.voice ?? { voice: DEFAULT_VOICE, speed: 1, fit: undefined, numbers: true, engine: undefined, instructions: undefined, model: undefined, eleven: undefined };
   return new Promise<void>((resolve, reject) => {
     const job = startVoiceJob(doc.id, { script: boardVoiceScript(doc), clips: [], voice, speed, fit, numbers, engine, instructions, model, eleven, timing: measuredVoiceRun(doc) },

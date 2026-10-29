@@ -219,7 +219,7 @@ test('C on a sentence opens its comment box; a waiting sentence has a badge whos
     rewrites++;
     const { scene, part } = { scene: clips[1].id.split('__')[0], part: clips[1].id.split('__')[1] };
     return r.fulfill({ json: { doc: { ...shown!, review: { ...shown!.review!, findings: [] } }, voiced: false, lost: [],
-      lines: [{ scene, part, was: 'a', say: 'b', asked: null, notes: 1, before: 1.5, after: null, tries: 1 }] } });
+      removed: [], lines: [{ scene, part, was: 'a', say: 'b', asked: null, notes: 1, before: 1.5, after: null, tries: 1 }] } });
   });
   const errors = await openEditor(page);
   await page.locator('.editor-viewport').click({ position: { x: 5, y: 10 } });

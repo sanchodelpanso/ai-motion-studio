@@ -192,19 +192,19 @@ function SentenceComments({ doc, clip, onComment, focus }: { doc: StoryboardDoc;
   };
   const add = () => { const t = text.trim(); if (t) void send({ text: t }); };
   return <div className="sentence-comments">
-    <div className="field-label">{tr('For the agent')}<span>{tr('rewords this sentence')}</span></div>
+    <div className="field-label">{tr('For the agent')}<span>{tr('on Rewrite')}</span></div>
     {(!!notes.length || shorten) && <ul className="sentence-notes">
       {shorten && <li><span>{tr('Shorten to')} {shorten.seconds.toFixed(1)} s</span></li>}
       {notes.map(f => <li key={f.id}><MessageSquare className="glyph" aria-hidden /><span>{f.text}</span>
         {onComment && <button type="button" className="quiet icon" disabled={busy} onClick={() => void send({ remove: f.id })} aria-label={tr('Take this comment back')} title={tr('Take this comment back')}><X className="glyph" /></button>}</li>)}
     </ul>}
     {onComment && <form onSubmit={e => { e.preventDefault(); add(); }}>
-      <textarea ref={box} rows={2} value={text} disabled={busy} maxLength={2000} placeholder={tr('e.g. “Nvidia” is said too often here')} aria-label={tr('Comment on this sentence')}
+      <textarea ref={box} rows={2} value={text} disabled={busy} maxLength={2000} placeholder={tr('e.g. “Nvidia” is said too often · connect this and the next')} aria-label={tr('Comment on this sentence')}
         onChange={e => setText(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); add(); } if (e.key === 'Escape') (e.target as HTMLElement).blur(); }} />
       <button type="submit" className="quiet" disabled={busy || !text.trim()} title={tr('⌘↩')}>{tr('Comment')}</button>
     </form>}
-    {!!mine.length && <p className="hint">{tr('Rewrite on the timeline changes its words by these, nothing else: pictures, pauses and beats stay as they are.')}</p>}
+    {!!mine.length && <p className="hint">{tr('Rewrite on the timeline reads these against the whole narration: this sentence and the two either side may be reworded, merged or taken out. Pictures and pauses stay.')}</p>}
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }
