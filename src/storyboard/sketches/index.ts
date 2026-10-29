@@ -1,4 +1,4 @@
-import { codeKey, visualTime } from '../voice-timing.ts';
+import { codeKey, sceneRetime, visualTime } from '../voice-timing.ts';
 // 2D animatics: flat blocking drawn per scene, which the 3D shots are built from. A storyboard's scenes draw
 // from the animatic a model wrote for it (`animatic`, compiled here with the motion kit), else from the
 // hand-made one it names in `sketch`, else as text cards.
@@ -192,7 +192,7 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
   let drawn = false;
   if (generated) {
     try {
-      const clock = visualTime(s, doc.animatic!.scenes[s.id], t * d);
+      const code = doc.animatic!.scenes[s.id], clock = visualTime(s, code, t * d, sceneRetime(doc, s, code));
       // Only the opening needs the scene before (every transition in is over within its first 0.6 s). It is drawn
       // before Inspect starts listing, so none of its parts are listed as this scene's.
       const prev = joined && index > 0 && clock.seconds < 0.6 ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;

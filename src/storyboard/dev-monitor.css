@@ -86,6 +86,9 @@
 .dev-state.done { color: var(--ok); }
 .dev-state.paused, .dev-state.partial, .dev-state.stopped { color: var(--warning); }
 @media (max-width: 800px) { .dev-past li { grid-template-columns: 1fr; } .dev-past li small, .dev-past li p { grid-column: 1; } }
+.dev-job-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.dev-job-top .dev-job-head { flex: 1; width: auto; min-width: 0; }
+.dev-job-top .stop-error { flex-basis: 100%; font-size: var(--text-caption); }
 .dev-job-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .dev-job-head .badge { margin-left: 0; }
 .dev-job-more { margin-left: auto; font-size: var(--text-caption); color: var(--cyan); }

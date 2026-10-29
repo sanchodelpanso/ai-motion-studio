@@ -8000,6 +8000,126 @@
         "how": "upload",
         "at": 1793270005191
       }
+    },
+    {
+      "id": "dark-iso-glass-ref-inside-the-chip",
+      "name": "Dark Iso Glass ref · Inside the chip",
+      "kind": "illustration",
+      "description": "Look reference (Ch1 stills B): the chip cut open with labelled parts (control unit, cache, registers, glowing ALU) beside 16 numbered memory boxes; a numbered MOVE/ADD/STORE data path, a program panel with a clock, a legend for mint (done) and peach (now).",
+      "scenes": [
+        "silicon-truth"
+      ],
+      "format": "png",
+      "query": "Dark Iso Glass ref · Inside the chip",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793291285860,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/dark-iso-glass-ref-inside-the-chip-mvtrbvxr.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2206286,
+        "how": "upload",
+        "at": 1793291285871,
+        "transparent": true
+      }
+    },
+    {
+      "id": "dark-iso-glass-ref-zoom-into-anything",
+      "name": "Dark Iso Glass ref · Zoom into anything",
+      "kind": "illustration",
+      "description": "Look reference (Ch1 stills B): a game, a bank, a server rack and a neural net built on plinths of tiny cubes, each with a magnifier lens that finds the same MOVE/ADD/STORE cells inside; illustrative step counts under each, one glowing chip feeding them all.",
+      "scenes": [
+        "billions-of-steps"
+      ],
+      "format": "png",
+      "query": "Dark Iso Glass ref · Zoom into anything",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793291330588,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/dark-iso-glass-ref-zoom-into-anything-mvtrcug4.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2223961,
+        "how": "upload",
+        "at": 1793291330597,
+        "transparent": true
+      }
+    },
+    {
+      "id": "dark-iso-glass-ref-why-not-one",
+      "name": "Dark Iso Glass ref · Why not one?",
+      "kind": "illustration",
+      "description": "Look reference (Ch1 stills B): dozens of language name tags funnel down into one empty dashed glass slot with a glowing peach '?', above a chip with MOVE/ADD/STORE tags; bracketed side notes HUNDREDS / ONE? / ONE CHIP explain the puzzle.",
+      "scenes": [
+        "the-question"
+      ],
+      "format": "png",
+      "query": "Dark Iso Glass ref · Why not one?",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793291365986,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/dark-iso-glass-ref-why-not-one-mvtrdlrf.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2127826,
+        "how": "upload",
+        "at": 1793291365995,
+        "transparent": true
+      }
+    },
+    {
+      "id": "dark-iso-glass-ref-a-map-with-two-direct",
+      "name": "Dark Iso Glass ref · A map with two directions",
+      "kind": "illustration",
+      "description": "Look reference (Ch1 stills B): the language map as a flat isometric game board with two glowing arrows from one corner, peach 'Machine speed & hardware control' and mint 'Human speed & safety guardrails', each explained with line icons; ten language pieces wait on a tray.",
+      "scenes": [
+        "two-axes"
+      ],
+      "format": "png",
+      "query": "Dark Iso Glass ref · A map with two directions",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793291402995,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/dark-iso-glass-ref-a-map-with-two-direct-mvtreebg.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2182348,
+        "how": "upload",
+        "at": 1793291403005,
+        "transparent": true
+      }
+    },
+    {
+      "id": "dark-iso-glass-ref-a-layer-hides-the-det",
+      "name": "Dark Iso Glass ref · A layer hides the detail",
+      "kind": "illustration",
+      "description": "Look reference (Ch1 stills B): a ground floor of chip and tiny step cubes under a frosted glass Layer 1 with a peeled corner, one big mint block 'total = a + b' on top, a brick wall with a dashed next layer above; a 2D column of panels shows 1 line becoming 4 steps becoming bits.",
+      "scenes": [
+        "layers"
+      ],
+      "format": "png",
+      "query": "Dark Iso Glass ref · A layer hides the detail",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793291443880,
+      "file": {
+        "src": "scenes/assets/every-programming-language-explained-the/dark-iso-glass-ref-a-layer-hides-the-det-mvtrf9v4.png",
+        "mime": "image/png",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2178291,
+        "how": "upload",
+        "at": 1793291443889,
+        "transparent": true
+      }
     }
   ],
   "stills": {

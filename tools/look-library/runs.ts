@@ -98,6 +98,7 @@ export function lookActivity(names: Map<string, string>): ActivityStatus {
     phase: j.kind === 'sketch' ? (j.phase === 'style' ? 'writing the style' : 'drawing') : j.phase,
     ...(j.kind === 'sketch' && j.phase !== 'style' && { progress: { done: j.done.length + j.failed.length, of: j.todo.length, unit: 'applications' } }),
     ...(j.failed.length && { failed: [...j.failed] }),
+    stop: { path: `/api/library/looks/${encodeURIComponent(j.look)}/cancel` },
   }));
   const finished: Activity[] = [...lasts.values()].sort((a, b) => b.finished - a.finished).map(l => ({
     id: l.id, kind: 'look2d', title: title(l.kind, l.look, l.version), finished: l.finished, ok: l.ok, seconds: l.seconds,

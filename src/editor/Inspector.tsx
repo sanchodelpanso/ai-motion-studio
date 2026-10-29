@@ -115,9 +115,11 @@ const signedMs = (s: number) => `${s > 0 ? '+' : s < 0 ? '−' : ''}${Math.round
 const SILENCE_NAMES: Record<LayoutSilence['kind'], string> = { lead: 'Silence before the first sentence', breath: 'Breath between sentences', pause: 'Written pause', tail: 'Ending of the scene' };
 
 /** What the Inspector shows for what is selected on the timeline. */
-export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error }: {
+export function SelectionInspector({ board, doc, program, voice, sound, selected, onEdit, onSelect, error, onRemoveSentence }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; sound: SoundStatus | null; selected: Selection;
   onEdit: EditCut; onSelect(selection: Selection | null): void; error: string;
+  /** A sentence taken out of the narration (it asks first); left out while it cannot be. */
+  onRemoveSentence?(clip: string): void;
 }) {
   return <div className="cut-summary">
     <button type="button" className="quiet back" onClick={() => onSelect(null)}>← {tr('The whole cut')}</button>
@@ -125,15 +127,16 @@ export function SelectionInspector({ board, doc, program, voice, sound, selected
       : selected.kind === 'music' ? <MusicInspector board={board} doc={doc} program={program} library={sound?.manifest?.library ?? []} cue={selected.cue} onEdit={onEdit} />
       : selected.kind === 'effect' ? <EffectInspector board={board} doc={doc} program={program} effects={sound?.manifest?.effects ?? []} id={selected.id} onEdit={onEdit} />
       : selected.kind === 'scene' ? <SceneInspector doc={doc} voice={voice} scene={selected.scene} onEdit={onEdit} />
-      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} />
+      : selected.kind === 'clip' ? <ClipInspector board={board} doc={doc} program={program} voice={voice} clip={selected.clip} onEdit={onEdit} onSelect={onSelect} onRemove={onRemoveSentence} />
       : selected.kind === 'gap' ? <GapInspector program={program} clip={selected.clip} anchor={selected.anchor} onEdit={onEdit} />
       : <SilenceInspector doc={doc} scene={selected.scene} silenceKey={selected.key} onEdit={onEdit} />}
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }
 
-function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect }: {
+function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onRemove }: {
   board: string; doc: StoryboardDoc; program: Program; voice: VoiceManifest | null; clip: string; onEdit: EditCut; onSelect(selection: Selection | null): void;
+  onRemove?(clip: string): void;
 }) {
   const c = program.clips.find(x => x.clip === clip), spoken = voice?.clips.find(x => x.id === clip);
   if (!c || !spoken) return <p className="hint">{tr('This sentence is not in the cut any more.')}</p>;
@@ -158,6 +161,8 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect }: {
     {!!c.unmatched.length && <p className="hint warn">{c.unmatched.length} {c.unmatched.length === 1 ? tr('pause edit no longer matches: the sentence was spoken differently.') : tr('pause edits no longer match: the sentence was spoken differently.')}</p>}
     {spoken.engine === 'elevenlabs' && <TakeList board={board} clip={clip} text={spoken.text} playing={spoken.take ?? 0} built={voice?.built} onEdit={onEdit} />}
     <button type="button" className="quiet" disabled={!doc.edit?.clips?.[clip]} onClick={() => onEdit([{ op: 'clip', clip, reset: true }])}>{tr('Undo every change to this sentence')}</button>
+    {onRemove && voiceSource(doc) === 'narration' && <button type="button" className="quiet danger" onClick={() => onRemove(clip)}
+      title={tr('Takes the sentence out of the narration as a new plan revision (⇧⌫ on the timeline); the voice-over is laid out again without it')}>{tr('Take this sentence out')}</button>}
   </>;
 }
 

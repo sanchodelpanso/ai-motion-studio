@@ -9,6 +9,7 @@ import { activityOf, during } from '../activity.ts';
 import { sgActivity, sgEnded } from '../vite-sg.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from '../specialist-review.ts';
 import { shortenSentences } from '../shorten.ts';
+import { removeSentences } from '../remove-sentences.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, reviseByHand, startRegeneration, type HandRevision } from '../plan-regenerate.ts';
 import { sceneForPrompt } from '../../src/storyboard/generate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from '../scene-versions.ts';
@@ -25,6 +26,8 @@ import { ENGINES } from './common.ts';
  *   GET   /api/storyboards/<name>/activity   everything running for it, and how each kind of work last ended
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
  *   POST  /api/storyboards/<name>/shorten    the sentences dragged shorter in the Editor rewritten to fit and spoken again
+ *   POST  /api/storyboards/<name>/remove-sentences  {clips} the sentences of voice-over clips deleted in the Editor taken out
+ *                                            of the plan (one revision), the voice laid out again (tools/remove-sentences.ts)
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
  *   POST  /api/storyboards/<name>/prepare    a plan from before planning v5 prepared for review: entities, links, anchors
  *   POST  /api/storyboards/<name>/prepare/accept   {revision}: keep it as one revision · /prepare/discard: drop it
@@ -67,7 +70,7 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
     const doc = await readStoryboard(decodeURIComponent(form[1])), s = doc.scenes.find(x => x.id === decodeURIComponent(form[2]));
     return s ? reply(res, 200, sceneForPrompt(s)) : reply(res, 404, { error: `No scene "${form[2]}".` });
   }
-  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|remove-sentences|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
   if (sub) {
     const name = decodeURIComponent(sub[1]), what = sub[2];
     if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
@@ -120,6 +123,10 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
       return reply(res, 200, await changeFindings(name, change));
     }
     if (what === 'shorten') return reply(res, 200, await shortenSentences(name));
+    if (what === 'remove-sentences') {
+      if (!Array.isArray(body.clips) || !body.clips.length || body.clips.length > 200 || !body.clips.every(c => typeof c === 'string')) return reply(res, 400, { error: 'Say which sentences: {clips: ["<scene>__<part>", …]}.' });
+      return reply(res, 200, await removeSentences(name, body.clips as string[]));
+    }
     if (what === 'prepare') return reply(res, 200, await during(name, 'Preparing the plan for review', () => prepareForReview(name)));
     if (what === 'specialists/run') {
       const kind = body.kind === undefined ? undefined : ALL_SPECIALISTS.find(k => k === body.kind);

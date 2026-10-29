@@ -124304,6 +124304,1924 @@
         "effort": "by hand",
         "at": 1793277861332
       }
+    },
+    {
+      "n": 315,
+      "parent": 314,
+      "at": 1793289099579,
+      "author": "review",
+      "note": "Regenerated from 0 of 0 review notes; also: By hand: Shortened 1 sentence dragged shorter in the Editor",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, a single line on the US stock market snapped."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Normally, a crash that size takes a scandal or a collapsed quarter."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Tracing how a free model shook a hardware giant will untangle every AI name you keep hearing, and show you what each one is best at."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "It starts with what Nvidia sells."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, a single line on the US stock market snapped."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Normally, a crash that size takes a scandal or a collapsed quarter."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Tracing how it hit Nvidia explains each AI name."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "It starts with what Nvidia sells."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+            "2.8s The line snaps and plunges vertically in red to $2.9T",
+            "5.6s The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+            "6.1s As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+            "15.4s As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+            "19.0s A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+            "32.6s Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+          ],
+          "after": [
+            "0.0s As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+            "2.8s The line snaps and plunges vertically in red to $2.9T",
+            "5.6s The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+            "7.1s As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+            "17.0s As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+            "22.1s A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+            "35.4s Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              2.797,
+              "The line snaps and plunges vertically in red to $2.9T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              5.593,
+              "The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              6.143,
+              "As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+              {
+                "part": "pyv8020"
+              }
+            ],
+            [
+              15.353,
+              "As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+              {
+                "part": "p4xp73j"
+              }
+            ],
+            [
+              19.004,
+              "A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+              {
+                "part": "p5z22cr"
+              }
+            ],
+            [
+              32.576,
+              "Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below",
+              {
+                "part": "pgwnqts"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              2.7,
+              "The line snaps and plunges vertically in red to $2.9T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              5.4,
+              "The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              6.9,
+              "As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+              {
+                "part": "pyv8020"
+              }
+            ],
+            [
+              16.5,
+              "As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+              {
+                "part": "p4xp73j"
+              }
+            ],
+            [
+              21.5,
+              "A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+              {
+                "part": "p5z22cr"
+              }
+            ],
+            [
+              34.4,
+              "Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below",
+              {
+                "part": "pgwnqts"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "NVIDIA market value · 27 Jan 2025",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              1.864,
+              "$3.5T before",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              3.729,
+              "$2.9T after",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              5.593,
+              "−$590B · Source: market close data · in one day",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              6.143,
+              "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%",
+              {
+                "part": "pyv8020"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "NVIDIA market value · 27 Jan 2025",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              1.8,
+              "$3.5T before",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              3.6,
+              "$2.9T after",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              5.4,
+              "−$590B · Source: market close data · in one day",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              6.9,
+              "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%",
+              {
+                "part": "pyv8020"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"ppjf0z3\",\"say\":\"On January 27th, 2025, a single line on the US stock market snapped.\"},{\"id\":\"pu7vstf\",\"pause\":\"the dropped value held beside its level before, with the date and amount\",\"reason\":\"observe\",\"seconds\":1.5},{\"id\":\"pyv8020\",\"say\":\"In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market.\"},{\"id\":\"p4xp73j\",\"say\":\"Normally, a crash that size takes a scandal or a collapsed quarter.\"},{\"id\":\"p5z22cr\",\"say\":\"Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of.\"},{\"id\":\"pzdieim\",\"say\":\"Tracing how a free model shook a hardware giant will untangle every AI name you keep hearing, and show you what each one is best at.\"},{\"id\":\"pgwnqts\",\"say\":\"It starts with what Nvidia sells.\"}]",
+            "duration": 34.599,
+            "parts": [
+              {
+                "id": "ppjf0z3",
+                "start": 0,
+                "end": 5.593
+              },
+              {
+                "id": "pu7vstf",
+                "start": 5.593,
+                "end": 6.143
+              },
+              {
+                "id": "pyv8020",
+                "start": 6.143,
+                "end": 15.173
+              },
+              {
+                "id": "p4xp73j",
+                "start": 15.353,
+                "end": 18.824
+              },
+              {
+                "id": "p5z22cr",
+                "start": 19.004,
+                "end": 25.516
+              },
+              {
+                "id": "pzdieim",
+                "start": 25.696,
+                "end": 32.396
+              },
+              {
+                "id": "pgwnqts",
+                "start": 32.576,
+                "end": 34.249
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visualClocks",
+          "before": [],
+          "after": null
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "duration",
+          "before": 34.6,
+          "after": 36.9
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              34.599
+            ],
+            [
+              "the-question",
+              34.599,
+              53.78
+            ],
+            [
+              "app-not-model",
+              53.78,
+              75.24
+            ],
+            [
+              "tokens",
+              75.24,
+              89.917
+            ],
+            [
+              "next-token",
+              89.917,
+              105.798
+            ],
+            [
+              "weights",
+              105.798,
+              121.877
+            ],
+            [
+              "raw-to-chat",
+              121.877,
+              142.295
+            ],
+            [
+              "transformer",
+              142.295,
+              163.454
+            ],
+            [
+              "openai-first",
+              163.454,
+              189.984
+            ],
+            [
+              "early-mistakes",
+              189.984,
+              210.885
+            ],
+            [
+              "chatgpt-users",
+              210.885,
+              221.373
+            ],
+            [
+              "everyday-friend",
+              221.373,
+              238.698
+            ],
+            [
+              "thinking-intro",
+              238.698,
+              267.384
+            ],
+            [
+              "ghibli-trend",
+              267.384,
+              291.204
+            ],
+            [
+              "chatgpt-badges",
+              291.204,
+              313.228
+            ],
+            [
+              "anthropic",
+              313.228,
+              334.4
+            ],
+            [
+              "thumbs-up",
+              334.4,
+              358.516
+            ],
+            [
+              "rule-book",
+              358.516,
+              373.564
+            ],
+            [
+              "claude-3-family",
+              373.564,
+              395.915
+            ],
+            [
+              "golden-gate",
+              395.915,
+              415.147
+            ],
+            [
+              "artifacts",
+              415.147,
+              434.431
+            ],
+            [
+              "computer-use",
+              434.431,
+              453.706
+            ],
+            [
+              "claude-loop",
+              453.706,
+              473.454
+            ],
+            [
+              "pokemon",
+              473.454,
+              486.714
+            ],
+            [
+              "claude-badges",
+              486.714,
+              530.798
+            ],
+            [
+              "code-red",
+              530.798,
+              546.075
+            ],
+            [
+              "bard-launch",
+              546.075,
+              572.353
+            ],
+            [
+              "glue-pizza",
+              572.353,
+              594.448
+            ],
+            [
+              "context-window",
+              594.448,
+              621.448
+            ],
+            [
+              "notebooklm",
+              621.448,
+              635.32
+            ],
+            [
+              "comeback",
+              635.32,
+              659.988
+            ],
+            [
+              "tpus",
+              659.988,
+              677.372
+            ],
+            [
+              "gemini-badges",
+              677.372,
+              696.408
+            ],
+            [
+              "grok",
+              696.408,
+              711.447
+            ],
+            [
+              "grok-record",
+              711.447,
+              737.427
+            ],
+            [
+              "border",
+              737.427,
+              762.727
+            ],
+            [
+              "llama-leak",
+              762.727,
+              778.504
+            ],
+            [
+              "llama",
+              778.504,
+              795.211
+            ],
+            [
+              "no-moat",
+              795.211,
+              813.721
+            ],
+            [
+              "open-myth",
+              813.721,
+              835.507
+            ],
+            [
+              "free-to-run",
+              835.507,
+              855.555
+            ],
+            [
+              "hugging-face",
+              855.555,
+              877.836
+            ],
+            [
+              "mistral",
+              877.836,
+              892.06
+            ],
+            [
+              "mistral-border",
+              892.06,
+              913.691
+            ],
+            [
+              "blind-spot",
+              913.691,
+              926.935
+            ],
+            [
+              "perplexity",
+              926.935,
+              956.745
+            ],
+            [
+              "pope-coat",
+              956.745,
+              979.987
+            ],
+            [
+              "diffusion",
+              979.987,
+              1008.856
+            ],
+            [
+              "video-gen",
+              1008.856,
+              1038.882
+            ],
+            [
+              "sound-gen",
+              1038.882,
+              1058.974
+            ],
+            [
+              "engine-or-harness",
+              1058.974,
+              1081.279
+            ],
+            [
+              "media-owned",
+              1081.279,
+              1107.682
+            ],
+            [
+              "thinking",
+              1107.682,
+              1133.589
+            ],
+            [
+              "dense-cost",
+              1133.589,
+              1147.451
+            ],
+            [
+              "moe",
+              1147.451,
+              1173.692
+            ],
+            [
+              "deepseek-named",
+              1173.692,
+              1186.256
+            ],
+            [
+              "eighteen-tiles",
+              1186.256,
+              1218.745
+            ],
+            [
+              "r1",
+              1218.745,
+              1242.786
+            ],
+            [
+              "why-nvidia",
+              1242.786,
+              1268.057
+            ],
+            [
+              "receipt",
+              1268.057,
+              1294.255
+            ],
+            [
+              "deepseek-badges",
+              1294.255,
+              1309.768
+            ],
+            [
+              "chinese-wave",
+              1309.768,
+              1333.743
+            ],
+            [
+              "whole-map",
+              1333.743,
+              1358.678
+            ],
+            [
+              "close",
+              1358.678,
+              1412.966
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              36.9
+            ],
+            [
+              "the-question",
+              36.9,
+              56.081
+            ],
+            [
+              "app-not-model",
+              56.081,
+              77.541
+            ],
+            [
+              "tokens",
+              77.541,
+              92.218
+            ],
+            [
+              "next-token",
+              92.218,
+              108.099
+            ],
+            [
+              "weights",
+              108.099,
+              124.178
+            ],
+            [
+              "raw-to-chat",
+              124.178,
+              144.596
+            ],
+            [
+              "transformer",
+              144.596,
+              165.755
+            ],
+            [
+              "openai-first",
+              165.755,
+              192.285
+            ],
+            [
+              "early-mistakes",
+              192.285,
+              213.186
+            ],
+            [
+              "chatgpt-users",
+              213.186,
+              223.674
+            ],
+            [
+              "everyday-friend",
+              223.674,
+              240.999
+            ],
+            [
+              "thinking-intro",
+              240.999,
+              269.685
+            ],
+            [
+              "ghibli-trend",
+              269.685,
+              293.505
+            ],
+            [
+              "chatgpt-badges",
+              293.505,
+              315.529
+            ],
+            [
+              "anthropic",
+              315.529,
+              336.701
+            ],
+            [
+              "thumbs-up",
+              336.701,
+              360.817
+            ],
+            [
+              "rule-book",
+              360.817,
+              375.865
+            ],
+            [
+              "claude-3-family",
+              375.865,
+              398.216
+            ],
+            [
+              "golden-gate",
+              398.216,
+              417.448
+            ],
+            [
+              "artifacts",
+              417.448,
+              436.732
+            ],
+            [
+              "computer-use",
+              436.732,
+              456.007
+            ],
+            [
+              "claude-loop",
+              456.007,
+              475.755
+            ],
+            [
+              "pokemon",
+              475.755,
+              489.015
+            ],
+            [
+              "claude-badges",
+              489.015,
+              533.099
+            ],
+            [
+              "code-red",
+              533.099,
+              548.376
+            ],
+            [
+              "bard-launch",
+              548.376,
+              574.654
+            ],
+            [
+              "glue-pizza",
+              574.654,
+              596.749
+            ],
+            [
+              "context-window",
+              596.749,
+              623.749
+            ],
+            [
+              "notebooklm",
+              623.749,
+              637.621
+            ],
+            [
+              "comeback",
+              637.621,
+              662.289
+            ],
+            [
+              "tpus",
+              662.289,
+              679.673
+            ],
+            [
+              "gemini-badges",
+              679.673,
+              698.709
+            ],
+            [
+              "grok",
+              698.709,
+              713.748
+            ],
+            [
+              "grok-record",
+              713.748,
+              739.728
+            ],
+            [
+              "border",
+              739.728,
+              765.028
+            ],
+            [
+              "llama-leak",
+              765.028,
+              780.805
+            ],
+            [
+              "llama",
+              780.805,
+              797.512
+            ],
+            [
+              "no-moat",
+              797.512,
+              816.022
+            ],
+            [
+              "open-myth",
+              816.022,
+              837.808
+            ],
+            [
+              "free-to-run",
+              837.808,
+              857.856
+            ],
+            [
+              "hugging-face",
+              857.856,
+              880.137
+            ],
+            [
+              "mistral",
+              880.137,
+              894.361
+            ],
+            [
+              "mistral-border",
+              894.361,
+              915.992
+            ],
+            [
+              "blind-spot",
+              915.992,
+              929.236
+            ],
+            [
+              "perplexity",
+              929.236,
+              959.046
+            ],
+            [
+              "pope-coat",
+              959.046,
+              982.288
+            ],
+            [
+              "diffusion",
+              982.288,
+              1011.157
+            ],
+            [
+              "video-gen",
+              1011.157,
+              1041.183
+            ],
+            [
+              "sound-gen",
+              1041.183,
+              1061.275
+            ],
+            [
+              "engine-or-harness",
+              1061.275,
+              1083.58
+            ],
+            [
+              "media-owned",
+              1083.58,
+              1109.983
+            ],
+            [
+              "thinking",
+              1109.983,
+              1135.89
+            ],
+            [
+              "dense-cost",
+              1135.89,
+              1149.752
+            ],
+            [
+              "moe",
+              1149.752,
+              1175.993
+            ],
+            [
+              "deepseek-named",
+              1175.993,
+              1188.557
+            ],
+            [
+              "eighteen-tiles",
+              1188.557,
+              1221.046
+            ],
+            [
+              "r1",
+              1221.046,
+              1245.087
+            ],
+            [
+              "why-nvidia",
+              1245.087,
+              1270.358
+            ],
+            [
+              "receipt",
+              1270.358,
+              1296.556
+            ],
+            [
+              "deepseek-badges",
+              1296.556,
+              1312.069
+            ],
+            [
+              "chinese-wave",
+              1312.069,
+              1336.044
+            ],
+            [
+              "whole-map",
+              1336.044,
+              1360.979
+            ],
+            [
+              "close",
+              1360.979,
+              1415.267
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1412.966,
+          "after": 1415.267
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1793289098596
+      }
+    },
+    {
+      "n": 316,
+      "parent": 315,
+      "at": 1793295053786,
+      "author": "review",
+      "note": "Regenerated from 0 of 0 review notes; also: By hand: Took out 1 sentence in the Editor: \"See that split, and you see the same engine everywhere—in…\"",
+      "scenes": [
+        "app-not-model"
+      ],
+      "changes": [
+        {
+          "scene": "app-not-model",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pi7373h",
+              "say": "When you type into ChatGPT, it feels like talking straight to the AI."
+            },
+            {
+              "id": "pf9sw45",
+              "say": "But peel the app apart: the buttons, the chat window and the history are just the shell—what engineers call the harness."
+            },
+            {
+              "id": "ptzj30v",
+              "say": "Underneath, a separate piece of math does the work: the engine, a model called GPT."
+            },
+            {
+              "id": "p8ouply",
+              "say": "See that split, and you see the same engine everywhere—in ChatGPT, and inside Microsoft’s Copilot."
+            }
+          ],
+          "after": [
+            {
+              "id": "pi7373h",
+              "say": "When you type into ChatGPT, it feels like talking straight to the AI."
+            },
+            {
+              "id": "pf9sw45",
+              "say": "But peel the app apart: the buttons, the chat window and the history are just the shell—what engineers call the harness."
+            },
+            {
+              "id": "ptzj30v",
+              "say": "Underneath, a separate piece of math does the work: the engine, a model called GPT."
+            }
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "visuals",
+          "before": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "4.0s The app opens and the GPT model slides out beside the phone: a white top with an ink node network over a black base with a 'GPT' pill",
+            "10.4s The view turns isometric: the phone lifts apart into stacked layers floating above the GPT stack, the harness on top and the model engine below",
+            "15.3s The GPT stack grows to the centre; the phone's layers stand left and a Copilot app's layers right, two harnesses with dashed arrows from the one engine to each"
+          ],
+          "after": [
+            "0.0s The ChatGPT app, labelled as 'the AI?'",
+            "5.7s The app opens and the GPT model slides out beside the phone: a white top with an ink node network over a black base with a 'GPT' pill",
+            "14.9s The view turns isometric: the phone lifts apart into stacked layers floating above the GPT stack, the harness on top and the model engine below",
+            "21.0s The GPT stack grows to the centre; the phone's layers stand left and a Copilot app's layers right, two harnesses with dashed arrows from the one engine to each"
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "pi7373h",
+                "attend": "app"
+              }
+            ],
+            [
+              4.007,
+              "The app opens and the GPT model slides out beside the phone: a white top with an ink node network over a black base with a 'GPT' pill",
+              {
+                "part": "pf9sw45",
+                "attend": "model"
+              }
+            ],
+            [
+              10.429,
+              "The view turns isometric: the phone lifts apart into stacked layers floating above the GPT stack, the harness on top and the model engine below",
+              {
+                "part": "ptzj30v",
+                "attend": "model"
+              }
+            ],
+            [
+              15.33,
+              "The GPT stack grows to the centre; the phone's layers stand left and a Copilot app's layers right, two harnesses with dashed arrows from the one engine to each",
+              {
+                "part": "p8ouply",
+                "attend": "model"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "The ChatGPT app, labelled as 'the AI?'",
+              {
+                "part": "pi7373h",
+                "attend": "app"
+              }
+            ],
+            [
+              5.4,
+              "The app opens and the GPT model slides out beside the phone: a white top with an ink node network over a black base with a 'GPT' pill",
+              {
+                "part": "pf9sw45",
+                "attend": "model"
+              }
+            ],
+            [
+              14.2,
+              "The view turns isometric: the phone lifts apart into stacked layers floating above the GPT stack, the harness on top and the model engine below",
+              {
+                "part": "ptzj30v",
+                "attend": "model"
+              }
+            ],
+            [
+              19.9,
+              "The GPT stack grows to the centre; the phone's layers stand left and a Copilot app's layers right, two harnesses with dashed arrows from the one engine to each",
+              {
+                "part": "ptzj30v",
+                "at": "end",
+                "attend": "model"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "type",
+          "before": [
+            [
+              4.007,
+              "ChatGPT (app) → GPT (model)",
+              {
+                "part": "pf9sw45"
+              }
+            ]
+          ],
+          "after": [
+            [
+              5.4,
+              "ChatGPT (app) → GPT (model)",
+              {
+                "part": "pf9sw45"
+              }
+            ]
+          ]
+        },
+        {
+          "scene": "app-not-model",
+          "field": "voiceTiming",
+          "before": {
+            "signature": "[{\"id\":\"pi7373h\",\"say\":\"When you type into ChatGPT, it feels like talking straight to the AI.\"},{\"id\":\"pf9sw45\",\"say\":\"But peel the app apart: the buttons, the chat window and the history are just the shell—what engineers call the harness.\"},{\"id\":\"ptzj30v\",\"say\":\"Underneath, a separate piece of math does the work: the engine, a model called GPT.\"},{\"id\":\"p8ouply\",\"say\":\"See that split, and you see the same engine everywhere—in ChatGPT, and inside Microsoft’s Copilot.\"}]",
+            "duration": 21.46,
+            "parts": [
+              {
+                "id": "pi7373h",
+                "start": 0,
+                "end": 3.827
+              },
+              {
+                "id": "pf9sw45",
+                "start": 4.007,
+                "end": 10.249
+              },
+              {
+                "id": "ptzj30v",
+                "start": 10.429,
+                "end": 15.15
+              },
+              {
+                "id": "p8ouply",
+                "start": 15.33,
+                "end": 21.11
+              }
+            ]
+          },
+          "after": null
+        },
+        {
+          "scene": "app-not-model",
+          "field": "visualClocks",
+          "before": [
+            {
+              "code": "dfxi1l",
+              "duration": 26.700000000000003,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5.4,
+                  4.007
+                ],
+                [
+                  14.2,
+                  10.429
+                ],
+                [
+                  20.4,
+                  15.33
+                ],
+                [
+                  26.700000000000003,
+                  21.46
+                ]
+              ],
+              "fill": "stretch"
+            }
+          ],
+          "after": null
+        },
+        {
+          "scene": "app-not-model",
+          "field": "duration",
+          "before": 21.5,
+          "after": 20.4
+        },
+        {
+          "scene": "$board",
+          "field": "timeline",
+          "before": [
+            [
+              "nvidia-drop",
+              0,
+              30.608
+            ],
+            [
+              "the-question",
+              30.608,
+              49.789
+            ],
+            [
+              "app-not-model",
+              49.789,
+              71.249
+            ],
+            [
+              "tokens",
+              71.249,
+              85.926
+            ],
+            [
+              "next-token",
+              85.926,
+              101.807
+            ],
+            [
+              "weights",
+              101.807,
+              117.886
+            ],
+            [
+              "raw-to-chat",
+              117.886,
+              138.304
+            ],
+            [
+              "transformer",
+              138.304,
+              159.463
+            ],
+            [
+              "openai-first",
+              159.463,
+              185.993
+            ],
+            [
+              "early-mistakes",
+              185.993,
+              206.894
+            ],
+            [
+              "chatgpt-users",
+              206.894,
+              217.382
+            ],
+            [
+              "everyday-friend",
+              217.382,
+              234.707
+            ],
+            [
+              "thinking-intro",
+              234.707,
+              263.393
+            ],
+            [
+              "ghibli-trend",
+              263.393,
+              287.213
+            ],
+            [
+              "chatgpt-badges",
+              287.213,
+              309.237
+            ],
+            [
+              "anthropic",
+              309.237,
+              330.409
+            ],
+            [
+              "thumbs-up",
+              330.409,
+              354.525
+            ],
+            [
+              "rule-book",
+              354.525,
+              369.573
+            ],
+            [
+              "claude-3-family",
+              369.573,
+              391.924
+            ],
+            [
+              "golden-gate",
+              391.924,
+              411.156
+            ],
+            [
+              "artifacts",
+              411.156,
+              430.44
+            ],
+            [
+              "computer-use",
+              430.44,
+              449.715
+            ],
+            [
+              "claude-loop",
+              449.715,
+              469.463
+            ],
+            [
+              "pokemon",
+              469.463,
+              482.723
+            ],
+            [
+              "claude-badges",
+              482.723,
+              526.807
+            ],
+            [
+              "code-red",
+              526.807,
+              542.084
+            ],
+            [
+              "bard-launch",
+              542.084,
+              568.362
+            ],
+            [
+              "glue-pizza",
+              568.362,
+              590.457
+            ],
+            [
+              "context-window",
+              590.457,
+              617.457
+            ],
+            [
+              "notebooklm",
+              617.457,
+              631.329
+            ],
+            [
+              "comeback",
+              631.329,
+              655.997
+            ],
+            [
+              "tpus",
+              655.997,
+              673.381
+            ],
+            [
+              "gemini-badges",
+              673.381,
+              692.417
+            ],
+            [
+              "grok",
+              692.417,
+              707.456
+            ],
+            [
+              "grok-record",
+              707.456,
+              733.436
+            ],
+            [
+              "border",
+              733.436,
+              758.736
+            ],
+            [
+              "llama-leak",
+              758.736,
+              774.513
+            ],
+            [
+              "llama",
+              774.513,
+              791.22
+            ],
+            [
+              "no-moat",
+              791.22,
+              809.73
+            ],
+            [
+              "open-myth",
+              809.73,
+              831.516
+            ],
+            [
+              "free-to-run",
+              831.516,
+              851.564
+            ],
+            [
+              "hugging-face",
+              851.564,
+              873.845
+            ],
+            [
+              "mistral",
+              873.845,
+              888.069
+            ],
+            [
+              "mistral-border",
+              888.069,
+              909.7
+            ],
+            [
+              "blind-spot",
+              909.7,
+              922.944
+            ],
+            [
+              "perplexity",
+              922.944,
+              952.754
+            ],
+            [
+              "pope-coat",
+              952.754,
+              975.996
+            ],
+            [
+              "diffusion",
+              975.996,
+              1004.865
+            ],
+            [
+              "video-gen",
+              1004.865,
+              1034.891
+            ],
+            [
+              "sound-gen",
+              1034.891,
+              1054.983
+            ],
+            [
+              "engine-or-harness",
+              1054.983,
+              1077.288
+            ],
+            [
+              "media-owned",
+              1077.288,
+              1103.691
+            ],
+            [
+              "thinking",
+              1103.691,
+              1129.598
+            ],
+            [
+              "dense-cost",
+              1129.598,
+              1143.46
+            ],
+            [
+              "moe",
+              1143.46,
+              1169.701
+            ],
+            [
+              "deepseek-named",
+              1169.701,
+              1182.265
+            ],
+            [
+              "eighteen-tiles",
+              1182.265,
+              1214.754
+            ],
+            [
+              "r1",
+              1214.754,
+              1238.795
+            ],
+            [
+              "why-nvidia",
+              1238.795,
+              1264.066
+            ],
+            [
+              "receipt",
+              1264.066,
+              1290.264
+            ],
+            [
+              "deepseek-badges",
+              1290.264,
+              1305.777
+            ],
+            [
+              "chinese-wave",
+              1305.777,
+              1329.752
+            ],
+            [
+              "whole-map",
+              1329.752,
+              1354.687
+            ],
+            [
+              "close",
+              1354.687,
+              1408.975
+            ]
+          ],
+          "after": [
+            [
+              "nvidia-drop",
+              0,
+              30.608
+            ],
+            [
+              "the-question",
+              30.608,
+              49.789
+            ],
+            [
+              "app-not-model",
+              49.789,
+              70.189
+            ],
+            [
+              "tokens",
+              70.189,
+              84.866
+            ],
+            [
+              "next-token",
+              84.866,
+              100.747
+            ],
+            [
+              "weights",
+              100.747,
+              116.826
+            ],
+            [
+              "raw-to-chat",
+              116.826,
+              137.244
+            ],
+            [
+              "transformer",
+              137.244,
+              158.403
+            ],
+            [
+              "openai-first",
+              158.403,
+              184.933
+            ],
+            [
+              "early-mistakes",
+              184.933,
+              205.834
+            ],
+            [
+              "chatgpt-users",
+              205.834,
+              216.322
+            ],
+            [
+              "everyday-friend",
+              216.322,
+              233.647
+            ],
+            [
+              "thinking-intro",
+              233.647,
+              262.333
+            ],
+            [
+              "ghibli-trend",
+              262.333,
+              286.153
+            ],
+            [
+              "chatgpt-badges",
+              286.153,
+              308.177
+            ],
+            [
+              "anthropic",
+              308.177,
+              329.349
+            ],
+            [
+              "thumbs-up",
+              329.349,
+              353.465
+            ],
+            [
+              "rule-book",
+              353.465,
+              368.513
+            ],
+            [
+              "claude-3-family",
+              368.513,
+              390.864
+            ],
+            [
+              "golden-gate",
+              390.864,
+              410.096
+            ],
+            [
+              "artifacts",
+              410.096,
+              429.38
+            ],
+            [
+              "computer-use",
+              429.38,
+              448.655
+            ],
+            [
+              "claude-loop",
+              448.655,
+              468.403
+            ],
+            [
+              "pokemon",
+              468.403,
+              481.663
+            ],
+            [
+              "claude-badges",
+              481.663,
+              525.747
+            ],
+            [
+              "code-red",
+              525.747,
+              541.024
+            ],
+            [
+              "bard-launch",
+              541.024,
+              567.302
+            ],
+            [
+              "glue-pizza",
+              567.302,
+              589.397
+            ],
+            [
+              "context-window",
+              589.397,
+              616.397
+            ],
+            [
+              "notebooklm",
+              616.397,
+              630.269
+            ],
+            [
+              "comeback",
+              630.269,
+              654.937
+            ],
+            [
+              "tpus",
+              654.937,
+              672.321
+            ],
+            [
+              "gemini-badges",
+              672.321,
+              691.357
+            ],
+            [
+              "grok",
+              691.357,
+              706.396
+            ],
+            [
+              "grok-record",
+              706.396,
+              732.376
+            ],
+            [
+              "border",
+              732.376,
+              757.676
+            ],
+            [
+              "llama-leak",
+              757.676,
+              773.453
+            ],
+            [
+              "llama",
+              773.453,
+              790.16
+            ],
+            [
+              "no-moat",
+              790.16,
+              808.67
+            ],
+            [
+              "open-myth",
+              808.67,
+              830.456
+            ],
+            [
+              "free-to-run",
+              830.456,
+              850.504
+            ],
+            [
+              "hugging-face",
+              850.504,
+              872.785
+            ],
+            [
+              "mistral",
+              872.785,
+              887.009
+            ],
+            [
+              "mistral-border",
+              887.009,
+              908.64
+            ],
+            [
+              "blind-spot",
+              908.64,
+              921.884
+            ],
+            [
+              "perplexity",
+              921.884,
+              951.694
+            ],
+            [
+              "pope-coat",
+              951.694,
+              974.936
+            ],
+            [
+              "diffusion",
+              974.936,
+              1003.805
+            ],
+            [
+              "video-gen",
+              1003.805,
+              1033.831
+            ],
+            [
+              "sound-gen",
+              1033.831,
+              1053.923
+            ],
+            [
+              "engine-or-harness",
+              1053.923,
+              1076.228
+            ],
+            [
+              "media-owned",
+              1076.228,
+              1102.631
+            ],
+            [
+              "thinking",
+              1102.631,
+              1128.538
+            ],
+            [
+              "dense-cost",
+              1128.538,
+              1142.4
+            ],
+            [
+              "moe",
+              1142.4,
+              1168.641
+            ],
+            [
+              "deepseek-named",
+              1168.641,
+              1181.205
+            ],
+            [
+              "eighteen-tiles",
+              1181.205,
+              1213.694
+            ],
+            [
+              "r1",
+              1213.694,
+              1237.735
+            ],
+            [
+              "why-nvidia",
+              1237.735,
+              1263.006
+            ],
+            [
+              "receipt",
+              1263.006,
+              1289.204
+            ],
+            [
+              "deepseek-badges",
+              1289.204,
+              1304.717
+            ],
+            [
+              "chinese-wave",
+              1304.717,
+              1328.692
+            ],
+            [
+              "whole-map",
+              1328.692,
+              1353.627
+            ],
+            [
+              "close",
+              1353.627,
+              1407.915
+            ]
+          ]
+        },
+        {
+          "scene": "$board",
+          "field": "duration",
+          "before": 1408.975,
+          "after": 1407.915
+        }
+      ],
+      "guidance": {
+        "prompt": 7,
+        "hash": "b247f4dda690",
+        "cards": [
+          "p01@1",
+          "p02@1",
+          "p03@1",
+          "p05@1",
+          "p06@1",
+          "p07@1",
+          "p08@1",
+          "p09@1"
+        ],
+        "engine": "hand",
+        "model": "hand",
+        "effort": "by hand",
+        "at": 1793295052788
+      }
     }
   ]
 }

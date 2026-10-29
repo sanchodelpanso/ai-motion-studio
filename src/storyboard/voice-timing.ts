@@ -64,9 +64,22 @@ function sampleClock(clock: { points: [number, number][]; fill?: 'stretch' }, se
   return sampled;
 }
 
-export function visualTime(scene: StoryScene, code: string, seconds: number) {
+/** What a hand retime of a scene (SceneEdit.retime) was made on: the scene's voice as laid out, and its drawing. */
+export const retimeKey = (scene: StoryScene, code: string) =>
+  ({ voice: codeKey(`${scene.voiceTiming?.duration ?? durationOf(scene)}|${JSON.stringify(scene.voiceTiming?.parts ?? [])}`), code: codeKey(code) });
+/** The scene's hand retime while it is laid out and drawn as when it was made; after that it lapses. */
+export function sceneRetime(doc: StoryboardDoc, scene: StoryScene, code: string): [number, number][] | undefined {
+  const r = doc.edit?.scenes?.[scene.id]?.retime;
+  if (!r || !code) return undefined;
+  const key = retimeKey(scene, code);
+  return r.voice === key.voice && r.code === key.code ? r.points : undefined;
+}
+
+export function visualTime(scene: StoryScene, code: string, seconds: number, retime?: [number, number][]) {
   // A dub plays the board's scene slowed where its speech runs longer: back to the board's time first, then on as there.
   if (scene.dubClock) seconds = sampleClock(scene.dubClock, seconds);
+  // Animations played longer by hand: the scene's own time remapped first, then on through its drawing's clock.
+  if (retime) seconds = mapTime(seconds, retime);
   const clock = code ? scene.visualClocks?.find(c => c.code === codeKey(code)) : undefined;
   if (!clock) return { seconds, duration: scene.dubClock?.duration ?? durationOf(scene) };
   return { seconds: sampleClock(clock, seconds), duration: clock.duration };
@@ -119,6 +132,16 @@ export function applyMeasuredVoice(doc: StoryboardDoc, clips: SpokenClip[], { se
         if (source > points.at(-1)![0] && source < durationOf(was)) points.push([source, next.start]);
       } });
       points.push([durationOf(was), d]);
+      // A sentence taken out takes its time out of the picture with it: what showed while it was said (and the breath
+      // before it) is jumped over, or for the scene's last, run through in its ending, so the sentences either side
+      // play as fast as before instead of being squeezed into what is left.
+      const before = was.voiceTiming, kept = new Set(was.narration.map(n => n.id));
+      before?.parts.forEach((p, k) => {
+        if (kept.has(p.id)) return;
+        const next = before.parts.slice(k + 1).find(q => kept.has(q.id)), prev = before.parts.slice(0, k).reverse().find(q => kept.has(q.id));
+        const to = next ? newParts.get(next.id)?.start : prev && newParts.get(prev.id) ? Math.min(d, newParts.get(prev.id)!.end + Math.max(0, p.start - prev.end)) : undefined;
+        if (to !== undefined) insertPoint(points, [p.start, milliseconds(to)]);
+      });
       const silences = silencePoints(was, parts, d);
       for (const p of silences) insertPoint(points, p);
       // An unanchored cue stays [time, text]: an undefined third element would be saved as null, which no board accepts.

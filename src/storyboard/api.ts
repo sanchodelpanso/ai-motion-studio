@@ -141,6 +141,8 @@ export interface Activity {
   calls?: string;
   /** It ended with work left that can be carried on: paused, stopped, out of the engine's allowance, or cut off. */
   paused?: boolean;
+  /** While it runs, where it can be stopped: the route it is POSTed to (a cancel or stop route) and what to send. */
+  stop?: { path: string; body?: Record<string, unknown> };
 }
 
 export interface ActivityStatus { running: Activity[]; finished: Activity[] }
@@ -163,6 +165,8 @@ export const boardApi = {
   remove: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}`, { method: 'DELETE' }).then(r => json<{ removed: string[] }>(r)),
   /** Everything running for it, and how each kind of work last ended. */
   activity: (name: string) => apiFetch(`/api/storyboards/${encodeURIComponent(name)}/activity`).then(r => json<ActivityStatus>(r)),
+  /** Stop running work by the route it names (Activity.stop). */
+  stop: (a: Activity) => a.stop ? apiFetch(a.stop.path, send('POST', a.stop.body ?? {})).then(r => json<{ ok?: boolean }>(r)) : Promise.reject(new Error('This work cannot be stopped from here.')),
 };
 
 /** The board's motion graph (docs/motion-graph-plan.md): its scenes as nodes and clips, and its components compiled to draw one. */
@@ -625,6 +629,8 @@ export const planApi = {
   findings: (name: string, change: FindingRequest) => apiFetch(board(name, 'findings'), send('POST', change)).then(r => json<StoryboardDoc>(r)),
   /** The sentences dragged shorter in the Editor, rewritten to fit, put into the plan and spoken again (tools/shorten.ts). */
   shorten: (name: string) => apiFetch(board(name, 'shorten'), send('POST', {})).then(r => json<ShortenDone>(r)),
+  /** The sentences of these voice-over clips taken out of the plan, and the voice laid out again (tools/remove-sentences.ts). */
+  removeSentences: (name: string, clips: string[]) => apiFetch(board(name, 'remove-sentences'), send('POST', { clips })).then(r => json<{ doc: StoryboardDoc; removed: number; lost: unknown[] }>(r)),
   /** A plan from before planning v5 prepared for review: entities, links, anchors, pause reasons. Proposed, not saved. */
   preparation: (name: string) => apiFetch(board(name, 'prepare')).then(r => json<{ proposal: Preparation | null }>(r)),
   prepare: (name: string) => apiFetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),

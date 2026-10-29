@@ -713,9 +713,13 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .activity-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .sb .activity-item { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--ground); font-size: var(--text-ui); }
 .sb .activity-item.running { border-color: color-mix(in oklab, var(--cyan) 35%, var(--line)); }
-.sb .activity-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sb .activity-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .sb .activity-head b { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sb .activity-head .mono { font-size: var(--text-caption); color: var(--muted); flex: none; }
+.sb .activity-head .stop-error { flex-basis: 100%; font-size: var(--text-caption); }
+.sb .btn-sm.stop { flex: none; }
+.sb .btn-sm.stop:hover:not(:disabled) { border-color: var(--err); color: var(--err); }
+.sb .btn-sm.stop:disabled { color: var(--muted); cursor: default; }
 .sb .activity-head .mark { font-style: normal; width: 1em; text-align: center; flex: none; }
 .sb .activity-item.ok .mark { color: var(--ok); }
 .sb .activity-item.warn .mark { color: var(--warning); }
@@ -3070,6 +3074,10 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .editor-motion.selected { z-index: 3; overflow: visible; box-shadow: inset 0 0 0 1.5px var(--cyan); }
 .sb .editor-motion .editor-handle { top: -2px; bottom: -2px; width: 6px; margin: 0 -3px; border-radius: 2px; background: var(--cyan); cursor: ew-resize; touch-action: none; }
 .sb .editor-cut-part { position: absolute; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--err) 45%, transparent) 0 3px, color-mix(in oklab, var(--err) 18%, transparent) 3px 6px); }
+/* A moving stretch picked to move or play longer: where it will play, dragged as a whole or by its edges, until Apply. */
+.sb .editor-grow-target { position: absolute; top: 0; bottom: 0; z-index: 1; border-radius: 3px; cursor: grab; touch-action: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cyan) 60%, transparent); }
+.sb .editor-grow-target:active { cursor: grabbing; }
+.sb .editor-grow-target.moved { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--cyan) 45%, transparent) 0 3px, color-mix(in oklab, var(--cyan) 15%, transparent) 3px 6px); box-shadow: inset 0 0 0 1.5px var(--cyan); }
 .sb .editor-cut-part.in { left: 0; }
 .sb .editor-cut-part.out { right: 0; }
 .sb .editor-cut-bar { position: absolute; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 4px 5px 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); box-shadow: 0 6px 18px #0009; white-space: nowrap; font-size: var(--text-caption); color: var(--text); cursor: default; }
@@ -3102,6 +3110,7 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .cut-summary dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 6px 0 14px; font-size: var(--text-ui); }
 .sb .cut-summary dt { color: var(--muted); }
 .sb .cut-summary dd { margin: 0; font-family: var(--mono); font-size: var(--text-caption); color: var(--text); }
+.sb .cut-summary .quiet.danger { color: var(--err); }
 .sb .analysis-progress { display: grid; gap: 6px; margin: 6px 0 12px; }
 .sb .analysis-progress progress { width: 100%; height: 6px; accent-color: var(--cyan); }
 .sb .fader { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 8px; margin: 2px 0; font-size: var(--text-caption); color: var(--soft); }

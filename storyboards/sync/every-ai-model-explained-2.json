@@ -334,75 +334,115 @@
      "part": "ppjf0z3",
      "word": 2,
      "said": "27th,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "january",
+      "2025"
+     ]
     },
     {
      "moment": "m1300",
      "part": "ppjf0z3",
      "word": 3,
      "said": "2025,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "27th",
+      "a"
+     ]
     },
     {
      "moment": "m3600",
      "part": "ppjf0z3",
      "word": 12,
      "said": "snapped.",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "market",
+      ""
+     ]
     },
     {
      "moment": "m8900",
      "part": "pyv8020",
      "word": 6,
      "said": "590",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "about",
+      "billion"
+     ]
     },
     {
      "moment": "m11000",
      "part": "pyv8020",
      "word": 9,
      "said": "largest",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "dollarsthe",
+      "oneday"
+     ]
     },
     {
      "moment": "m12000",
      "part": "pyv8020",
      "word": 16,
      "said": "one",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "nearly",
+      "percent"
+     ]
     },
     {
      "moment": "m15000",
      "part": "p4xp73j",
      "word": 0,
      "said": "Normally,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "a"
+     ]
     },
     {
      "moment": "m16100",
      "part": "p5z22cr",
      "word": 12,
      "said": "Chinese",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "a",
+      "lab"
+     ]
     },
     {
      "moment": "m16600",
      "part": "pzdieim",
      "word": 0,
      "said": "Tracing",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "how"
+     ]
     },
     {
      "moment": "m25100",
      "part": "pgwnqts",
      "word": 1,
      "said": "starts",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "it",
+      "with"
+     ]
     }
    ],
    "solved": {
-    "at": 1793285616242,
-    "voice": "qncaqu",
+    "at": 1793295146415,
+    "voice": "1rmqrqh",
     "moved": [
      {
       "moment": "m500",
@@ -469,8 +509,8 @@
      },
      {
       "moment": "m25100",
-      "from": 32.607,
-      "to": 34.407,
+      "from": 28.616,
+      "to": 30.416,
       "k": 1,
       "anchored": true
      }
@@ -905,109 +945,169 @@
      "part": "p6sqf5b",
      "word": 2,
      "said": "ad,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "first",
+      "in"
+     ]
     },
     {
      "moment": "m1500",
      "part": "p6sqf5b",
      "word": 6,
      "said": "asked",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "2023",
+      "what"
+     ]
     },
     {
      "moment": "m1950",
      "part": "p6sqf5b",
      "word": 10,
      "said": "discoveries",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "telescope",
+      "you"
+     ]
     },
     {
      "moment": "m2200",
      "part": "pvvmqf1",
      "word": 0,
      "said": "Bard",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "proudly"
+     ]
     },
     {
      "moment": "m3000",
      "part": "pvvmqf1",
      "word": 5,
      "said": "took",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "webb",
+      "the"
+     ]
     },
     {
      "moment": "m4800",
      "part": "pvvmqf1",
      "word": 13,
      "said": "outside",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "planet",
+      "our"
+     ]
     },
     {
      "moment": "m6050",
      "part": "pbly9wk",
      "word": 1,
      "said": "didn't.",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "it",
+      ""
+     ]
     },
     {
      "moment": "m10250",
      "part": "pd1ic08",
      "word": 4,
      "said": "dates",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "photo",
+      "from"
+     ]
     },
     {
      "moment": "m11750",
      "part": "plm6f46",
      "word": 0,
      "said": "Within",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "hours"
+     ]
     },
     {
      "moment": "m12650",
      "part": "plm6f46",
      "word": 2,
      "said": "Alphabet",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "hours",
+      "lost"
+     ]
     },
     {
      "moment": "m14350",
      "part": "plm6f46",
      "word": 6,
      "said": "billion",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "100",
+      "dollars"
+     ]
     },
     {
      "moment": "m15700",
      "part": "plm6f46",
      "word": 9,
      "said": "value—a",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "of",
+      "sixth"
+     ]
     },
     {
      "moment": "m16600",
      "part": "plm6f46",
      "word": 12,
      "said": "Nvidia's",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "of",
+      "later"
+     ]
     },
     {
      "moment": "m18450",
      "part": "plm6f46",
      "word": 15,
      "said": "Google's",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "crashand",
+      "own"
+     ]
     },
     {
      "moment": "m19350",
      "part": "plm6f46",
      "word": 20,
      "said": "launch",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "the",
+      "rushed"
+     ]
     }
    ],
    "solved": {
-    "at": 1793285616344,
+    "at": 1793295146513,
     "voice": "q3q3p5",
     "moved": [
      {
@@ -1833,116 +1933,180 @@
      "part": "poh6gk1",
      "word": 10,
      "said": "search",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "a",
+      "harness"
+     ]
     },
     {
      "moment": "m2600",
      "part": "poh6gk1",
      "word": 15,
      "said": "OpenAI,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "from",
+      "anthropic"
+     ]
     },
     {
      "moment": "m3400",
      "part": "poh6gk1",
      "word": 16,
      "said": "Anthropic",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "openai",
+      "and"
+     ]
     },
     {
      "moment": "m4200",
      "part": "poh6gk1",
      "word": 18,
      "said": "others.",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "and",
+      ""
+     ]
     },
     {
      "moment": "m5300",
      "part": "pk9r0pd",
      "word": 0,
      "said": "It",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "searches"
+     ]
     },
     {
      "moment": "m8500",
      "part": "pk9r0pd",
      "word": 9,
      "said": "passages",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "best",
+      "into"
+     ]
     },
     {
      "moment": "m10500",
      "part": "pk9r0pd",
      "word": 14,
      "said": "window",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "context",
+      "as"
+     ]
     },
     {
      "moment": "m11500",
      "part": "pk9r0pd",
      "word": 16,
      "said": "numbered",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "as",
+      "notes"
+     ]
     },
     {
      "moment": "m13000",
      "part": "p8s7blq",
      "word": 0,
      "said": "ChatGPT,",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "claude"
+     ]
     },
     {
      "moment": "m13700",
      "part": "p8s7blq",
      "word": 1,
      "said": "Claude",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "chatgpt",
+      "and"
+     ]
     },
     {
      "moment": "m14400",
      "part": "p8s7blq",
      "word": 3,
      "said": "Gemini",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "and",
+      "now"
+     ]
     },
     {
      "moment": "m16600",
      "part": "p8s7blq",
      "word": 10,
      "said": "Deep",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "plus",
+      "research"
+     ]
     },
     {
      "moment": "m20700",
      "part": "p8s7blq",
      "word": 20,
      "said": "writes",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "then",
+      "a"
+     ]
     },
     {
      "moment": "m22450",
      "part": "pb77h5n",
      "word": 0,
      "said": "Perplexity's",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "",
+      "strength"
+     ]
     },
     {
      "moment": "m25450",
      "part": "pb0jca2",
      "word": 1,
      "said": "catch",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "its",
+      "we"
+     ]
     },
     {
      "moment": "m28500",
      "part": "pb0jca2",
      "word": 16,
      "said": "not",
-     "by": "hand"
+     "by": "hand",
+     "near": [
+      "from",
+      "that"
+     ]
     }
    ],
    "solved": {
-    "at": 1793285617249,
+    "at": 1793295147405,
     "voice": "ri5mb4",
     "moved": [
      {

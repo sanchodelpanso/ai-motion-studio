@@ -144,11 +144,27 @@ function Failures({ a, doc, max = 8 }: { a: Activity; doc: StoryboardDoc | null;
 // Work that never calls Claude (a video rendered, a voice, stills from an image model) shows no use of its window.
 const claudeKind = (a: Activity) => a.kind !== 'render' && a.kind !== 'voice' && a.kind !== 'stills';
 
+/** Stops running work by the route it names; says so until the run is gone from the list, and why not if it fails. */
+export function StopButton({ a, className = '' }: { a: Activity; className?: string }) {
+  const [stopping, setStopping] = useState(false);
+  const [error, setError] = useState('');
+  if (!a.stop) return null;
+  const stop = () => {
+    setStopping(true); setError('');
+    boardApi.stop(a).then(r => { if (r.ok === false) { setStopping(false); setError(tr('It had already ended.')); } },
+      e => { setStopping(false); setError((e as Error).message); });
+  };
+  return <>
+    <button type="button" className={`btn-sm stop ${className}`} disabled={stopping} onClick={stop} title={`${tr('Stop')}: ${a.title}`}>{stopping ? tr('Stopping…') : tr('Stop')}</button>
+    {error && <span className="error stop-error" role="alert">{error}</span>}
+  </>;
+}
+
 function Running({ a, doc, now }: { a: Activity; doc: StoryboardDoc | null; now: number }) {
   const part = share(a), line = progressLine(a, doc);
   const done = new Set(a.done), drawing = new Set(a.drawing), failed = new Set(a.failed?.map(f => f.scene));
   return <li className="activity-item running">
-    <div className="activity-head"><i className="dot" aria-hidden="true" /><b>{a.title}</b><span className="mono">{a.started ? took((now - a.started) / 1000) : ''}</span></div>
+    <div className="activity-head"><i className="dot" aria-hidden="true" /><b>{a.title}</b><span className="mono">{a.started ? took((now - a.started) / 1000) : ''}</span><StopButton a={a} /></div>
     {(a.phase || line) && <p className="hint">{[a.phase, line].filter(Boolean).join(' · ')}{claudeKind(a) && <RunUse from={a.started} />}</p>}
     {part !== null && <div className="activity-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(part * 100)}><i style={{ width: `${Math.min(100, part * 100)}%` }} /></div>}
     {a.scenes && a.scenes.length > 1 && <ol className="activity-scenes" aria-label={tr('Its scenes')}>

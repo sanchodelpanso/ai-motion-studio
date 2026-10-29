@@ -224,6 +224,7 @@ export async function sgActivity(): Promise<Activity[]> {
   }
   for (const j of (await jobs()).filter(j => j.alive)) out.push({ id: `sg-revise-${j.pid}`, kind: 'rewrite', title: j.kind === 'look' ? `Rewriting ${j.theme} as a scene graph` : `Revising ${j.theme} / ${j.app}`, started: Date.parse(j.started),
     phase: j.kind === 'look' ? (j.stage === 'scene' ? 'step 2 of 2: one showcase scene redrawn as the look\'s worked example' : 'step 1 of 2: the style rewritten as a theme') : j.note.slice(0, 80),
-    ...(j.kind === 'look' && { progress: { done: j.stage === 'scene' ? 1 : 0, of: 2, unit: 'steps' } }), log: j.tail, calls: j.theme });
+    ...(j.kind === 'look' && { progress: { done: j.stage === 'scene' ? 1 : 0, of: 2, unit: 'steps' } }), log: j.tail, calls: j.theme,
+    stop: { path: '/api/dev/sg/stop', body: { theme: j.theme, ...(j.kind !== 'look' && { app: j.app }) } } });
   return out;
 }
