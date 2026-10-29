@@ -3,6 +3,7 @@
 // components' code. Seeking is playing: nothing is kept between calls.
 import type { Timing, Window } from './time.ts';
 import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, Sequence, Transform, Value, View } from './types.ts';
+import { POINTING } from './kit.ts';
 import { channelOf, resolveDefs, sequenceDefs, validate } from './validate.ts';
 
 // The motion kit's eases (ANIMATIC_KIT in src/storyboard/animatic.ts), the same arithmetic, so a lifted scene draws
@@ -122,11 +123,65 @@ export function evaluate(seq: Sequence, t: number, env: Env): FrameState {
       children: [...partsOf(inst.id, d, params, ch), ...seq.instances.filter(i => i.parent === inst.id).map(layer)],
     };
   };
-  return {
-    t,
-    view: value(camId, 'view', (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW) as View,
-    layers: seq.instances.filter(i => !i.parent && i.type !== 'camera').map(layer),
-  };
+  const layers = seq.instances.filter(i => !i.parent && i.type !== 'camera').map(layer);
+  resolvePointing(layers);
+  return { t, view: value(camId, 'view', (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW) as View, layers };
+}
+
+/** A 2D affine transform, [a, b, c, d, e, f] as a canvas has it. */
+type Affine = [number, number, number, number, number, number];
+const times = (m: Affine, n: Affine): Affine => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+const onto = (m: Affine, [x, y]: [number, number]): [number, number] => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+function inverse(m: Affine): Affine {
+  const det = m[0] * m[3] - m[1] * m[2] || 1e-9;
+  return [m[3] / det, -m[1] / det, -m[2] / det, m[0] / det, (m[2] * m[5] - m[3] * m[4]) / det, (m[1] * m[4] - m[0] * m[5]) / det];
+}
+/** A layer's own transform, as paintFlat applies it: translate, rotate, scale. */
+const own = (at: Required<Transform>): Affine => {
+  const c = Math.cos(at.rot) * at.sc, s = Math.sin(at.rot) * at.sc;
+  return [c, s, -s, c, at.x, at.y];
+};
+/** A point of a box by its anchor's name. */
+export function anchorOf([x, y, w, h]: [number, number, number, number], name = 'center'): [number, number] {
+  const ax = name.endsWith('left') ? x : name.endsWith('right') ? x + w : x + w / 2;
+  const ay = name.startsWith('top') ? y : name.startsWith('bottom') ? y + h : y + h / 2;
+  return [ax, ay];
+}
+/**
+ * The kit's tag, flow and focus, pointed at other nodes: where those are now (their anchors, or their bounds for
+ * focus), in the pointing node's own px, as params _to, _from and _rect, so its code draws to them.
+ */
+function resolvePointing(layers: LayerState[]) {
+  const world = new Map<string, Affine>(), all = new Map<string, LayerState>();
+  const walk = (l: LayerState, parent: Affine) => { const m = times(parent, own(l.at)); world.set(l.id, m); all.set(l.id, l); l.children.forEach(k => walk(k, m)); };
+  layers.forEach(l => walk(l, [1, 0, 0, 1, 0, 0]));
+  for (const l of all.values()) {
+    if (!POINTING.has(l.type)) continue;
+    const back = inverse(world.get(l.id)!);
+    const target = (ref: Value | undefined) => {
+      if (typeof ref !== 'string') return null;
+      const dot = ref.indexOf('.'), id = dot < 0 ? ref : ref.slice(0, dot), t = all.get(id);
+      return t ? { t, anchor: dot < 0 ? 'center' : ref.slice(dot + 1), m: times(back, world.get(id)!) } : null;
+    };
+    const point = (ref: Value | undefined): [number, number] | undefined => {
+      const g = target(ref);
+      return g ? onto(g.m, anchorOf(g.t.box, g.anchor)) : undefined;
+    };
+    const extra: Record<string, Value> = {};
+    if (l.type === 'focus') {
+      const g = target(l.params.to);
+      if (g) {
+        const [x, y, w, h] = g.t.box, pts = ([[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as [number, number][]).map(p => onto(g.m, p));
+        const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        extra._rect = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+      }
+    } else {
+      const to = point(l.params.to), from = point(l.params.from);
+      if (to) extra._to = to;
+      if (from) extra._from = from;
+    }
+    l.params = { ...l.params, ...extra };
+  }
 }
 
 /** The ambient clock a frame's components run their own motion on (x.t): program seconds. */

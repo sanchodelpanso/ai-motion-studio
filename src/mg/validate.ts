@@ -1,7 +1,10 @@
 // Checks a sequence against the components it places, and resolves what components inherit (MG-07): a variant takes
 // its base's params, channels and size; a higher-level component is made of parts. A graph is checked with no code at
 // all: every problem is listed, so the views can show them, and evaluate refuses a graph with errors.
-import { KIT_DEFS } from './kit.ts';
+import { KIT_DEFS, POINTING } from './kit.ts';
+
+/** The points of a node's box another node can point at (the kit's tag, flow and focus). */
+export const ANCHORS = ['center', 'top', 'bottom', 'left', 'right', 'topleft', 'topright', 'bottomleft', 'bottomright'];
 import { layout } from './time.ts';
 import type { ComponentDef, Sequence } from './types.ts';
 
@@ -69,6 +72,13 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
       if (!byId.has(n.parent)) err(`node ${n.id}`, `is inside "${n.parent}", which is not a node of the scene.`);
       for (let p = byId.get(n.parent), k = 0; p && k <= seq.instances.length; p = p.parent ? byId.get(p.parent) : undefined, k++)
         if (p.id === n.id) { err(`node ${n.id}`, 'is inside itself.'); break; }
+    }
+    // the kit's tag, flow and focus point at other nodes
+    if (POINTING.has(n.type)) for (const k of n.type === 'flow' ? ['from', 'to'] : ['to']) {
+      const ref = n.params?.[k];
+      if (typeof ref !== 'string' || !ref) err(`node ${n.id}`, `a ${n.type} needs "${k}": the node it points at ("id" or "id.anchor").`);
+      else if (!byId.has(ref.split('.')[0]) || ref.split('.')[0] === n.id) err(`node ${n.id}`, `points ${k} "${ref}", which is not another node of the scene.`);
+      else if (ref.includes('.') && !ANCHORS.includes(ref.slice(ref.indexOf('.') + 1))) err(`node ${n.id}`, `points ${k} "${ref}": an anchor is one of ${ANCHORS.join(', ')}.`);
     }
   }
 

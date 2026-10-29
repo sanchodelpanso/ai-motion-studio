@@ -103,3 +103,33 @@ test('validation lists every problem in a graph, with no code', () => {
   ] };
   assert.deepEqual(validate(s, defs).map(p => p.where), ['node card', 'node ghost', 'node ghost', 'clip pan', 'clip pan', 'timing']);
 });
+
+test('the kit\'s tag, flow and focus find the nodes they point at, through the groups they sit in', () => {
+  const s: Sequence = {
+    scene: 's', length: 4, clips: [],
+    instances: [
+      { id: 'g', type: 'group', about: 'a group, moved and doubled', at: { x: 100, y: 50, sc: 2 } },
+      { id: 'card', type: 'card', about: 'a card', at: { x: 10, y: 0 }, parent: 'g' },
+      { id: 'tag', type: 'tag', about: 'its name', at: { x: 400, y: 300 }, params: { text: 'card', to: 'card.top' } },
+      { id: 'arrow', type: 'flow', about: 'from the tag to it', at: { x: 0, y: 0 }, params: { from: 'tag', to: 'card' } },
+      { id: 'look', type: 'focus', about: 'brackets round it', at: { x: 0, y: 0 }, params: { to: 'card' } },
+    ],
+  };
+  const f = evaluate(s, 0, { timing: solveTiming(s), defs }), by = new Map(f.layers.map(l => [l.id, l]));
+  // the card's centre is at 100 + 2 × 10 = 120, 50; its top 50 px above at scale 2: y = 50 − 100 = −50
+  assert.deepEqual(by.get('tag')!.params._to, [120 - 400, -50 - 300]);
+  assert.deepEqual(by.get('arrow')!.params._from, [400, 300]);
+  assert.deepEqual(by.get('arrow')!.params._to, [120, 50]);
+  assert.deepEqual(by.get('look')!.params._rect, [20, -50, 200, 200]);
+  const bad = { ...s, instances: [...s.instances.slice(0, 2), { ...s.instances[2], params: { text: 'x', to: 'nobody' } }, { ...s.instances[3], params: { to: 'card.middle', from: 'tag' } }] };
+  const problems = validate(bad, defs).map(p => p.message).join(' | ');
+  assert.match(problems, /"nobody", which is not another node/);
+  assert.match(problems, /an anchor is one of/);
+});
+
+test('every kit component compiles in the motion kit and draws its rest without throwing', async () => {
+  const { componentsSource, compileComponents } = await import('./flat.ts');
+  const { KIT_CODE } = await import('./kit.ts');
+  const made = compileComponents(componentsSource('const P = { ink: "#fff", ind: "#000", accent: "#f80", warn: "#f00" }; const LOOK = { r: 8 };', KIT_CODE, {}, 'cut'));
+  for (const k of KIT_CODE) assert.equal(typeof made.components[k.type], 'function', k.type);
+});

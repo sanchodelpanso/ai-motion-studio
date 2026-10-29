@@ -3,6 +3,7 @@
 // and the component types it needs are named with their params and channels, for the component job to draw later.
 // This file writes its brief and reads its reply; tools/motion/sequence-agent.ts runs it.
 import { KIT_DEFS } from './kit.ts';
+import { ANCHORS } from './validate.ts';
 import type { ComponentDef, Sequence } from './types.ts';
 import type { StoryboardDoc, StoryScene } from '../storyboard/types.ts';
 
@@ -87,7 +88,9 @@ The frame is 1600 × 900 px; (0, 0) is its top left. Everything is a node:
 - space: "screen" for something fixed to the frame whatever the camera does (rare); "world" by default.
 The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view": [x, y, zoom] } }, view being the frame's centre on the stage and the zoom when the scene starts ([800, 450, 1] shows the frame as laid out).
 
-Component types say what a kind of thing is in any scene, its params and its channels. Kit types, always there: ${Object.values(KIT_DEFS).map(k => `${k.type} (${k.about})`).join('; ')}.
+Component types say what a kind of thing is in any scene, its params and its channels. Kit types, always there, drawn in the look by the engine (no code to write): place them like any type.
+${Object.values(KIT_DEFS).filter(k => k.type !== 'camera').map(k => defLine(k.type, k)).join('\n')}
+tag, flow and focus point at other nodes by id ("to": "chart", or "chart.top" for a point of its box: ${ANCHORS.join(', ')}), and follow them as they move.
 ${own.length ? `Types the video already has (reuse them, with these exact params and channels, wherever they fit):\n${own.map(([t, k]) => defLine(t, k)).join('\n')}\n` : ''}Define every other type you need under "components": { "<type>": { "about", "size": [w, h], "params": { "<name>": { "kind": "text" | "number" | "choice" | "asset" | "list", "default"?, "about"? } }, "channels": { "<name>": { "kind": "progress" | "number", "default", "about" } } } }.
 - One type per kind of thing, reused by every node of that kind: four numbers moving about are four nodes of one "token" type, not four types.
 - A channel is every motion a word could land on: "in" (its entrance, 0 = not drawn, 1 = whole), and its own ("open", "lit", "drop", "writes"). 0 and 1 are rest states: at 0 it is before, at 1 after. A number channel can count steps (writes: 0, 1, 2 = values written so far).

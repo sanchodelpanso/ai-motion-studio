@@ -6,7 +6,8 @@ import { ambient } from './evaluate.ts';
 import type { ComponentCode, FrameState, LayerState, Value } from './types.ts';
 
 /** What a component's code is handed besides its params and channels (MG-07): the ambient clock, for now. */
-export interface DrawExtras { t: number }
+/** What a draw is given besides its params and channels: the ambient clock, and its node's box (its own px). */
+export interface DrawExtras { t: number; box?: [number, number, number, number] }
 export type ComponentDraw = (c: CanvasRenderingContext2D, p: Record<string, Value>, ch: Record<string, number>, x: DrawExtras) => void;
 
 /** What compiling a look's components gives: each component's draw, and the frame with the look's background and finish. */
@@ -78,7 +79,7 @@ export function paintFlat(c: CanvasRenderingContext2D, frame: FrameState, compil
       k.setTransform(c.getTransform());
       into = k;
     }
-    if (whole) draw(into, l.params, l.ch, x);
+    if (whole) draw(into, l.params, l.ch, { ...x, box: l.box });
     for (const k of l.children) paint(into, k, false, depth + 1, whole);
     if (into !== c) {
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= l.at.a;
