@@ -1043,6 +1043,14 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .beat-plan-list li.lands { color: var(--text); }
 .sb .beat-plan-list li small { display: block; font-size: var(--text-caption); color: var(--muted, var(--soft)); }
 .sb .beat-plan-list li.note-done { opacity: .6; }
+.sb .beat-plan-line-text { display: flex; align-items: flex-start; gap: 6px; }
+.sb .beat-plan-line-text > span { flex: 1; }
+.sb .beat-plan-line-text .scene-icon-action { flex: none; width: 26px; height: 26px; margin-top: -2px; opacity: 0; }
+.sb .beat-plan-line-text .scene-icon-action svg { width: 14px; height: 14px; }
+.sb .beat-plan-line:hover .scene-icon-action, .sb .beat-plan-line .scene-icon-action:focus-visible, .sb .beat-plan-line .scene-icon-action[aria-expanded="true"] { opacity: 1; }
+@media (hover: none) { .sb .beat-plan-line-text .scene-icon-action { opacity: 1; } }
+.sb .beat-plan-line-comments { list-style: none; margin: 6px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--cyan); display: grid; gap: 4px; color: var(--text); font-size: var(--text-caption); }
+.sb .beat-plan-line-composer { margin-top: 6px; display: grid; gap: 6px; }
 .sb .beat-plan-comment { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: var(--text-ui); }
 .sb .stage-scroll { flex: 1; min-height: 0; overflow: auto; }
 .sb .toolbar-icon.warn { color: var(--warning); border-color: color-mix(in oklab, var(--warning) 45%, var(--line)); cursor: pointer; }

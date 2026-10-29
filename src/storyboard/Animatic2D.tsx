@@ -1043,14 +1043,17 @@ function StaleBadge({ doc, sceneId, since, drawnFor, label, tone, onReplace }: {
  * visual director staged it. A comment is an edit note over the beat's stretch (to the next beat), the same notes the
  * Comments panel lists and Apply in 2D follows.
  */
-function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onComments }: {
+function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onComments, onReplace }: {
   doc: StoryboardDoc; index: number; beat: number; staging?: string; building: boolean; onBuild(): void;
-  onPatch(patch: StoryboardPatch): unknown; onComments(open?: boolean): void;
+  onPatch(patch: StoryboardPatch): unknown; onComments(open?: boolean): void; onReplace(doc: StoryboardDoc): void;
 }) {
   const scene = doc.scenes[index], beats = beatsOf(scene), cue = beats[beat];
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  /** The narration line being commented on (its id), and the comment being written. */
+  const [line, setLine] = useState<string | null>(null);
+  const [lineText, setLineText] = useState('');
   if (!cue) return null;
   const [from, label, anchor] = cue, to = beats[beat + 1]?.[0] ?? durationOf(scene);
   const inside = ([t]: [number, ...unknown[]]) => t >= from - 0.01 && t < to - 0.01;
@@ -1070,14 +1073,43 @@ function BeatPlan({ doc, index, beat, staging, building, onBuild, onPatch, onCom
       setText(''); onComments(true);
     } catch (e) { setError((e as Error).message); } finally { setSaving(false); }
   };
+  // Narration comments are the plan's comments on the line (the same threads the Plan workspace lists and applies to
+  // the narration), not edit notes on the picture.
+  const lineComments = (i: number, say: string) => (doc.review?.findings ?? []).filter(f => !f.resolved && f.scenes?.includes(scene.id)
+    && f.anchor?.section === 'narration' && (f.anchor.item === i || (f.anchor.item === undefined && !!f.anchor.quote && say.includes(f.anchor.quote))));
+  const addLine = async (i: number, say: string) => {
+    if (!lineText.trim()) return;
+    setSaving(true); setError('');
+    try {
+      onReplace(await planApi.findings(doc.id, { add: { kind: 'note', text: lineText.trim(), scenes: [scene.id], anchor: { section: 'narration', item: i, quote: say } } }));
+      setLine(null); setLineText('');
+    } catch (e) { setError((e as Error).message); } finally { setSaving(false); }
+  };
   return <>
     <p className="scene-block-label">{tr('Beat')} {pad2(beat + 1)} · {from.toFixed(1)}–{to.toFixed(1)} s</p>
     <h3>{label}</h3>
-    {!!spoken.length && <><div className="field-label"><Tip label="Narration" tip="What is said while this beat is on screen; the part it lands with is marked" /></div>
-      <ul className="beat-plan-list">{spoken.map(n => <li key={n.id} className={n.id === anchor?.part ? 'lands' : undefined}>
-        {isPause(n) ? <em>{tr('Pause')}{n.seconds ? ` · ${n.seconds} s` : ''}: {n.pause}</em> : n.say}
-        {n.id === anchor?.part && <small>{anchor.at === 'end' ? tr('the beat lands as this ends') : tr('the beat lands as this starts')}</small>}
-      </li>)}</ul></>}
+    {!!spoken.length && <><div className="field-label"><Tip label="Narration" tip="What is said while this beat is on screen; the part it lands with is marked. Comment on a line to have its words changed in the plan." /></div>
+      <ul className="beat-plan-list">{spoken.map(n => {
+        const i = scene.narration.indexOf(n), said = isPause(n) ? null : n.say, comments = said === null ? [] : lineComments(i, said);
+        return <li key={n.id} className={`beat-plan-line${n.id === anchor?.part ? ' lands' : ''}`}>
+          <span className="beat-plan-line-text">
+            <span>{isPause(n) ? <em>{tr('Pause')}{n.seconds ? ` · ${n.seconds} s` : ''}: {n.pause}</em> : n.say}</span>
+            {said !== null && <button type="button" className="scene-icon-action" aria-label={tr('Comment on this line')} data-tooltip={tr('Comment')}
+              aria-expanded={line === n.id} onClick={() => { setLine(l => l === n.id ? null : n.id); setLineText(''); setError(''); }}><MessageSquare /></button>}
+          </span>
+          {n.id === anchor?.part && <small>{anchor.at === 'end' ? tr('the beat lands as this ends') : tr('the beat lands as this starts')}</small>}
+          {!!comments.length && <ul className="beat-plan-line-comments">{comments.map(f => <li key={f.id}>{f.by && <b>{f.by}: </b>}{f.text}
+            {!!f.replies?.length && <small>{f.replies.length} {f.replies.length === 1 ? tr('reply') : tr('replies')}</small>}</li>)}</ul>}
+          {line === n.id && said !== null && <div className="beat-plan-line-composer">
+            <textarea className="beat-plan-comment" rows={2} autoFocus value={lineText} placeholder={tr('What should change in this line?')} onChange={e => setLineText(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void addLine(i, said); if (e.key === 'Escape') setLine(null); }} />
+            <div className="actions">
+              <button type="button" className="go" disabled={!lineText.trim() || saving} onClick={() => void addLine(i, said)}>{tr('Comment')}</button>
+              <button type="button" className="quiet" onClick={() => setLine(null)}>{tr('Cancel')}</button>
+            </div>
+          </div>}
+        </li>;
+      })}</ul></>}
     {anchor?.attend && <><div className="field-label"><Tip label="The eye goes to" tip="The thing in the frame this beat puts attention on" /></div><p className="aside-text">{name(anchor.attend)}</p></>}
     {!!typed.length && <><div className="field-label"><Tip label="On-screen text" tip="Words that appear in this stretch" /></div>
       <ul className="beat-plan-list">{typed.map(([t, words], i) => <li key={i}>{words}<small>{t.toFixed(1)} s</small></li>)}</ul></>}
@@ -1217,7 +1249,7 @@ export function AnimaticScene({ doc, index, run, review, clock, sound, onPatch, 
 
   const asideBody = !aside ? null : aside.kind === 'try' ? <TryLookPanel doc={doc} index={index} run={run} onReplace={onReplace} />
     : aside.kind === 'beat'
-    ? <BeatPlan key={`${scene.id}-${aside.beat}`} doc={doc} index={index} beat={aside.beat} staging={x?.beats[aside.beat]} building={building} onBuild={onBuild} onPatch={onPatch} onComments={onComments} />
+    ? <BeatPlan key={`${scene.id}-${aside.beat}`} doc={doc} index={index} beat={aside.beat} staging={x?.beats[aside.beat]} building={building} onBuild={onBuild} onPatch={onPatch} onComments={onComments} onReplace={onReplace} />
     : !x ? <p className="brief-empty">{tr('No visual direction has been written for this scene yet.')}</p>
     : aside.kind === 'view' ? <ViewAside view={x.view} why={x.why} restage={!!look?.direction && look.staging !== 'keep' ? onBuild : undefined} />
     : aside.kind === 'composition' ? <p className="aside-text"><Colored text={x.composition} /></p>
