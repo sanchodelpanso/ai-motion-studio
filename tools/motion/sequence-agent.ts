@@ -3,16 +3,18 @@
 // the voice) and sent back with what is wrong, at most REPAIRS times. It is kept as a take beside the scene,
 // "<scene>@<take>", so the Motion graph workspace shows it next to any other; nothing else of the board changes.
 import { engineClient } from '../engine-client.ts';
+import { evaluate } from '../../src/mg/evaluate.ts';
 import { readSequenceReply, sequencePrompt, type PromptPart } from '../../src/mg/sequence-prompt.ts';
 import { isWord, solveTiming } from '../../src/mg/time.ts';
-import type { MotionDoc, Sequence } from '../../src/mg/types.ts';
+import type { ComponentDef, LayerState, MotionDoc, Sequence, View } from '../../src/mg/types.ts';
 import { sequenceDefs, validate, type Problem } from '../../src/mg/validate.ts';
 import { extractJson } from '../../src/storyboard/generate.ts';
 import { durationOf } from '../../src/storyboard/types.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { componentsOf, readMotion, sayWords, wordAtIn, writeMotion } from './store.ts';
+import { componentsOf, readMotion, sayWords, timingOf, wordAtIn, writeMotion } from './store.ts';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
+import type { StoryboardDoc } from '../../src/storyboard/types.ts';
 
 /** Sends back a graph with errors, at most this many times. */
 const REPAIRS = 2;
@@ -23,6 +25,8 @@ export interface SequenceRequest {
   take?: string;
   /** Without the board's component types: the agent names every type itself. */
   fresh?: boolean;
+  /** The graph of the scene before, to carry on from: left out, the scene before's take of the same name, else its own graph. */
+  after?: string;
   /** The look, for a board with no motion graph yet. */
   look?: { library: string; version: string };
   engine?: string; model?: string; effort?: string;
@@ -31,8 +35,9 @@ export interface SequenceRequest {
 const bare = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
 
 /** What is wrong with a sequence for its scene: validation, and every word start on the word it names. */
-function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: PromptPart[], wordAt: ReturnType<typeof wordAtIn>, duration: number): Problem[] {
+function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: PromptPart[], wordAt: ReturnType<typeof wordAtIn>, duration: number, offered: boolean): Problem[] {
   const out = validate(seq, defs);
+  if (offered) for (const t of Object.keys(seq.components ?? {})) if (t in defs) out.push({ level: 'error', where: `type ${t}`, message: 'the video already has a type of that name: place that one, or extend it under a new name.' });
   for (const c of seq.clips) {
     const ref = c.start;
     if (!ref || !isWord(ref)) continue;
@@ -58,6 +63,20 @@ function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: 
   return out;
 }
 
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+/** How a sequence ends: the camera's view and every node still drawn, a line each, for the scene after to carry on from. */
+function endOf(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>): { key: string; view: View; nodes: string[] } {
+  const seq = motion.sequences[key], scene = doc.scenes.find(s => s.id === seq.scene)!, d = durationOf(scene);
+  const frame = evaluate(seq, d - .001, { timing: timingOf(doc, motion, key), defs });
+  const line = (l: LayerState, inside?: string): string[] => {
+    if (l.at.a <= .01 || (l.ch.in ?? 1) <= .01 || l.type === 'camera') return [];
+    const chs = Object.entries(l.ch).filter(([k]) => k !== 'in').map(([k, v]) => `${k} ${r3(v)}`).join(', ');
+    const own = `${l.id} (${l.type}) at (${r3(l.at.x)}, ${r3(l.at.y)})${l.at.sc !== 1 ? ` scale ${r3(l.at.sc)}` : ''}${l.at.rot ? ` rot ${r3(l.at.rot)}` : ''}${l.at.a < 1 ? ` opacity ${r3(l.at.a)}` : ''}${inside ? ` inside ${inside}` : ''}, box ${JSON.stringify(l.box)}${Object.keys(l.params).length ? `, params ${JSON.stringify(l.params)}` : ''}${chs ? `, channels ${chs}` : ''}: ${l.about.split(/(?<=\.)\s/)[0]}`;
+    return [own, ...(l.composite ? [] : l.children.flatMap(c => line(c, l.id)))];
+  };
+  return { key, view: frame.view.map(r3) as View, nodes: frame.layers.flatMap(l => line(l)) };
+}
+
 const running = new Map<string, string>();
 /** The scene the agent is writing for a board, if it is writing one. */
 export const sequenceRunning = (board: string) => running.get(board) ?? null;
@@ -79,11 +98,19 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, spec: v.spec, style: v.sketch?.style ?? '' }; })();
   const { defs } = await componentsOf(r.board, motion);
   const parts = sayWords(doc, scene.id), wordAt = wordAtIn(doc, scene.id), duration = durationOf(scene);
+  const prev = doc.scenes[doc.scenes.indexOf(scene) - 1];
+  const afterKey = r.after ?? (prev && [r.take && `${prev.id}@${r.take}`, prev.id].find(k => k && motion.sequences[k]));
+  let before: ReturnType<typeof endOf> | undefined;
+  if (afterKey) {
+    if (!motion.sequences[afterKey]) throw new Error(`No motion graph "${afterKey}" to carry on from.`);
+    try { before = endOf(doc, motion, afterKey, defs); log(`Carrying on from ${afterKey}: ${before.nodes.length} nodes on screen at its end.`); }
+    catch (e) { log(`${afterKey} could not be read to carry on from: ${(e as Error).message}`); }
+  }
   const n = Object.keys(motion.sequences).filter(k => k.startsWith(`${scene.id}@agent-`)).length + 1, key = `${scene.id}@${r.take ?? `agent-${n}`}`;
 
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0;
-  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs }) }];
+  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs, before }) }];
   let result: { sequence: Sequence; notes: string } | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${key}…`);
@@ -96,7 +123,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       messages.push({ role: 'user', content: `That reply could not be used: ${(e as Error).message} Reply again with the whole JSON object, nothing else.` });
       continue;
     }
-    problems = problemsOf(result.sequence, defs, parts, wordAt, duration);
+    problems = problemsOf(result.sequence, defs, parts, wordAt, duration, !r.fresh);
     const errors = problems.filter(p => p.level === 'error');
     log(`${result.sequence.instances.length} nodes, ${result.sequence.clips.length} clips, ${Object.keys(result.sequence.components ?? {}).length} types of its own; ${errors.length} errors, ${problems.length - errors.length} warnings.`);
     if (!errors.length) break;

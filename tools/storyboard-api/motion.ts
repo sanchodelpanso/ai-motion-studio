@@ -2,7 +2,9 @@
 import { readBody, reply, type Routes } from '../http.ts';
 import { componentRunning, writeComponent } from '../motion/component-agent.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
-import { motionSource, motionView } from '../motion/store.ts';
+import { shareTypes } from '../motion/share.ts';
+import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
+import { componentsOf, logOps, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
 
 /**
@@ -15,8 +17,39 @@ import { readStoryboard } from '../storyboard-store.ts';
  *   POST  /api/storyboards/<name>/motion/component        {type, key?}: the component job writes a type's code in the look
  *                                                         (key: the take whose own type it is), checked on its specimen
  *                                                         sheet; answers when it is saved. GET says which type it is writing
+ *   POST  /api/storyboards/<name>/motion/ops              {key, ops}: ops on a scene's graph, by hand (src/mg/ops.ts),
+ *                                                         checked as a batch and logged; answers the scene solved again
+ *                                                         and the ops that undo them, or 422 with where it is refused
+ *   POST  /api/storyboards/<name>/motion/share            {key, types?}: a take's own types made the board's, with their
+ *                                                         code and sheets; says which stayed the take's and why
  */
+/** Ops on one board's graph one batch at a time, so two drags never read the same graph. */
+const queues = new Map<string, Promise<unknown>>();
+const inTurn = <T>(board: string, job: () => Promise<T>): Promise<T> => {
+  const next = (queues.get(board) ?? Promise.resolve()).catch(() => {}).then(job);
+  queues.set(board, next);
+  return next;
+};
+
 export const motionRoutes: Routes = async (req, res, url) => {
+  const o = /^\/api\/storyboards\/([^/]+)\/motion\/ops$/.exec(url);
+  if (o) {
+    const board = decodeURIComponent(o[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { key?: unknown; ops?: unknown };
+    if (typeof body.key !== 'string' || !Array.isArray(body.ops)) return reply(res, 400, { error: '{key, ops}: the sequence and its ops.' });
+    const { key } = body, ops = body.ops as Op[];
+    return inTurn(board, async () => {
+      const doc = await readStoryboard(board), motion = await readMotion(board), seq = motion?.sequences[key];
+      if (!motion || !seq) return reply(res, 404, { error: `No motion graph "${key}".` });
+      const { defs, codes } = await componentsOf(board, motion), r = applyOps(seq, ops, { by: 'hand', defs });
+      if (refused(r)) return reply(res, 422, r);
+      motion.sequences[key] = r.seq;
+      await writeMotion(board, motion);
+      await logOps(board, { key, by: 'hand', ops, inverse: r.inverse });
+      return reply(res, 200, { view: sceneView(doc, motion, key, defs, codes), inverse: r.inverse });
+    });
+  }
   const w = /^\/api\/storyboards\/([^/]+)\/motion\/write$/.exec(url);
   if (w) {
     const board = decodeURIComponent(w[1]);
@@ -35,6 +68,16 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const body = JSON.parse((await readBody(req)) || '{}') as { type?: unknown; key?: unknown };
     if (typeof body.type !== 'string') return reply(res, 400, { error: '{type, key?}: the component type to write.' });
     return reply(res, 200, await writeComponent({ board, type: body.type, key: typeof body.key === 'string' && body.key ? body.key : undefined }));
+  }
+  const s = /^\/api\/storyboards\/([^/]+)\/motion\/share$/.exec(url);
+  if (s) {
+    const board = decodeURIComponent(s[1]);
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
+    if (componentRunning(board)) return reply(res, 409, { error: `The component job is writing ${componentRunning(board)}: share types once it is done.` });
+    const body = JSON.parse((await readBody(req)) || '{}') as { key?: unknown; types?: unknown };
+    if (typeof body.key !== 'string') return reply(res, 400, { error: '{key, types?}: the take whose types become the board\'s.' });
+    const types = Array.isArray(body.types) ? body.types.filter((t): t is string => typeof t === 'string') : undefined;
+    return reply(res, 200, await shareTypes(board, body.key, types));
   }
   const m = /^\/api\/storyboards\/([^/]+)\/motion(?:\/([^/]+)\/source)?$/.exec(url);
   if (!m) return false;

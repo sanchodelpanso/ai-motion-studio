@@ -15,6 +15,8 @@ export interface SequencePromptInput {
   look: { name: string; notes?: string; spec?: unknown; style: string };
   /** The board's component types it may reuse; a fresh take sees none. */
   components: Record<string, ComponentDef>;
+  /** How the scene before ends in its graph, when it has one: the camera's view and each node still on screen, in a line. */
+  before?: { key: string; view: [number, number, number]; nodes: string[] };
 }
 
 /** The look's recipe (the comment its style opens with) and what each of its helpers depicts, from the style's comments. */
@@ -33,7 +35,7 @@ export function lookVocabulary(style: string): { recipe: string; helpers: string
 const defLine = (type: string, d: Omit<ComponentDef, 'type'>) =>
   `- ${type}: ${d.about} Size ${d.size.join(' × ')}. Params: ${Object.entries(d.params ?? {}).map(([k, p]) => `${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})`).join(', ') || 'none'}. Channels: ${Object.entries(d.channels).map(([k, c]) => `${k} (${c.kind}, rests at ${c.default}: ${c.about})`).join('; ') || 'none'}.`;
 
-export function sequencePrompt({ doc, scene, parts, look, components }: SequencePromptInput): string {
+export function sequencePrompt({ doc, scene, parts, look, components, before }: SequencePromptInput): string {
   const i = doc.scenes.findIndex(s => s.id === scene.id), prev = doc.scenes[i - 1], next = doc.scenes[i + 1];
   const { recipe, helpers } = lookVocabulary(look.style);
   const d = Math.round((scene.end - scene.start) * 1000) / 1000;
@@ -51,7 +53,11 @@ ${scene.composition ? `Composition: ${scene.composition}\n` : ''}Camera: ${[scen
 Before it: ${prev ? `"${prev.title}", which ends on: ${(prev.visuals ?? []).at(-1) ?? prev.title}` : 'nothing: the video opens on this scene.'}
 After it: ${next ? `"${next.title}": ${(next.visuals ?? [])[0] ?? ''}` : 'nothing: the video ends here.'}
 What the viewer learns: ${(scene.establishes ?? []).join('; ') || '(not given)'}
-
+${before ? `
+How the scene before ends in its graph (${before.key}): the camera at view ${JSON.stringify(before.view)}, and on screen:
+${before.nodes.map(n => `- ${n}`).join('\n') || '- (nothing)'}
+When this scene opens on a cut, compose it afresh as the storyboard says. When it carries on the same picture (no cut, a match, or the storyboard keeps something on screen), start those things where they end above, as nodes of this scene with the same type, params and place, so nothing jumps across the join.
+` : ''}
 The narration, every word numbered as anchors count them, with the time it is spoken (scene seconds):
 ${voice}
 
@@ -86,7 +92,7 @@ ${own.length ? `Types the video already has (reuse them, with these exact params
 - One type per kind of thing, reused by every node of that kind: four numbers moving about are four nodes of one "token" type, not four types.
 - A channel is every motion a word could land on: "in" (its entrance, 0 = not drawn, 1 = whole), and its own ("open", "lit", "drop", "writes"). 0 and 1 are rest states: at 0 it is before, at 1 after. A number channel can count steps (writes: 0, 1, 2 = values written so far).
 - A type may extend another ("extends": "<type>": a variant with more params or channels), or be made of parts ("parts": [nodes of other types inside it, each with "wire": { "<part channel>": "<its channel>" }]) when it is several things that always go together.
-- Name types by what they are ("memory-row", "op-arrow"), never by the scene.
+- Name types by what they are ("memory-row", "op-arrow"), never by the scene.${own.length ? '\n- Never define a type with the name of one the video already has: to vary one, extend it under a new name.' : ''}
 
 Clips make things happen. Each: { "id", "target" (a node id, "camera" for the camera), "verb", "start", "length" (seconds), "ease"?, "moment", "by": "model" }.
 - verb "enter" (drives "in" 0 → 1), "exit" (1 → 0), "drive" (a channel: "channel", "from"?, "to"?, 0 → 1 by default; leave "from" out to carry on from where it is), "keys" (a property: "channel" "at.x", "at.y", "at.sc", "at.rot" or "at.a", or "view" on the camera; "keys": [[fraction of the clip, value, ease into it?], …], e.g. [[0, 800], [1, 422, "eio"]]).

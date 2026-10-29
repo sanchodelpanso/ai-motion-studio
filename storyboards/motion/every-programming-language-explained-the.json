@@ -5,182 +5,622 @@
   "version": "v1"
  },
  "components": {
-  "processor": {
-   "about": "A CPU die seen front-on: a glass square with pins on every side, whose lid lifts off the core where its register sits",
+  "chip": {
+   "about": "A processor package seen at a slight tilt, drawn as a glass wireframe square slab (like wireBox, low depth) with thin cyan bright edges, a faint inner fill and bloom. Short pin ticks line all four sides. A glass lid covers the top, split by a faint centre seam; under it is a dim die grid of fine cyan lines. On 'open' the lid's two halves slide apart left and right and fade, uncovering the die grid. On 'pulse' a white-hot flash runs round the outline and the die grid lights briefly, then settles back to cyan.",
    "size": [
-    324,
-    324
+    240,
+    240
    ],
+   "params": {},
    "channels": {
     "in": {
      "kind": "progress",
-     "default": 1,
-     "about": "the die and its pins drawing on"
-    },
-    "open": {
-     "kind": "progress",
      "default": 0,
-     "about": "the lid lifting off the core"
+     "about": "Outline, pins and lid draw on with a white-hot travelling head; bloom fades up."
     },
     "pulse": {
      "kind": "progress",
      "default": 0,
-     "about": "the core flashing white-hot as it executes (at rest at 0 and 1)"
+     "about": "One flash: 0→0.5 brightens to white-hot, 0.5→1 settles back to cyan."
+    },
+    "open": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Lid halves part and fade (0 closed, 1 fully open); the die grid brightens from dim to cyan as it is uncovered."
     }
    },
    "code": {
-    "file": "processor.js"
+    "file": "chip.js"
    }
   },
   "memory-row": {
-   "about": "A row of memory boxes with their addresses, each holding a value; the values written to it change them in order",
+   "about": "A horizontal row of 16 glass cells (glassCell, 50×64 px each, 6 px gaps, 890 px overall) with thin cyan edges, faint inner fill and bloom. Each cell shows its value in monospaced glowing type, and a tiny dim address label ('0x00' … '0x0F') sits 20 px under it. Cells start in state 'dim' showing '0', except 0x07, which is 'live' and shows '5'. A write flashes its cell white-hot (P.hot), swaps in the new value, and leaves the cell 'live' cyan.",
    "size": [
-    1344,
-    150
+    890,
+    104
    ],
    "params": {
-    "count": {
-     "kind": "number",
-     "default": 16
-    },
-    "pitch": {
-     "kind": "number",
-     "default": 84,
-     "about": "px from one box's centre to the next"
-    },
     "values": {
-     "kind": "text",
-     "about": "each box's value before any write, '0' resting dim"
+     "kind": "list",
+     "default": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "5",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "about": "Initial value text per cell, index 0..15."
     },
     "writes": {
-     "kind": "text",
-     "about": "[box, value] for each write, in order"
+     "kind": "list",
+     "default": [
+      [
+       3,
+       "7"
+      ],
+      [
+       12,
+       "12"
+      ]
+     ],
+     "about": "Ordered writes [cell index, new value]; the writes channel applies them one by one."
+    },
+    "reads": {
+     "kind": "list",
+     "default": [
+      3,
+      7
+     ],
+     "about": "Cells lit by the read channel."
     }
    },
    "channels": {
     "in": {
      "kind": "progress",
-     "default": 1,
-     "about": "the boxes drawing on, left to right"
+     "default": 0,
+     "about": "Cells draw on from the centre outward, each outline traced by a white-hot head; address labels fade up just after their cell."
+    },
+    "scan": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A narrow white-hot sweep travels left to right across all 16 cells, brightening each edge as it passes, then leaves them as they were."
     },
     "writes": {
      "kind": "number",
      "default": 0,
-     "about": "how many of the writes have happened; a fraction is the next one landing"
+     "about": "How many writes have landed (0, 1, 2). Through each fractional step the target cell flashes white-hot, its value swaps, and it settles to 'live' cyan."
+    },
+    "read": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The cells in 'reads' brighten to near white-hot edges with stronger bloom (1). They fall back to live cyan at 0."
     }
    },
    "code": {
     "file": "memory-row.js"
    }
   },
-  "token": {
-   "about": "A number on its way between the processor and memory, the size of a memory box",
+  "op-arrow": {
+   "about": "An instruction: a thin glowing cyan vector polyline (hudPath) running from the chip's bottom edge down to its target cell(s). It ends in a small chevron arrowhead just above each target cell top, and an optional fork splits it into two branches. Its word (MOVE, ADD or STORE) sits beside it in monospaced small-caps glowing type (hudText, size 26). On pulse the word and line flash white-hot with a slight chromatic split, then settle to cyan.",
    "size": [
-    60,
-    72
+    520,
+    160
    ],
    "params": {
     "text": {
-     "kind": "text"
+     "kind": "text",
+     "default": "MOVE",
+     "about": "The instruction word shown."
+    },
+    "path": {
+     "kind": "list",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       -252,
+       120
+      ],
+      [
+       -252,
+       158
+      ]
+     ],
+     "about": "Main polyline points, local px from the node's origin (the chip's bottom edge)."
+    },
+    "branches": {
+     "kind": "list",
+     "default": [],
+     "about": "Optional end points; each draws a branch with its own chevron from the path's last point (the fork)."
+    },
+    "labelAt": {
+     "kind": "list",
+     "default": [
+      -266,
+      80
+     ],
+     "about": "Local position of the label."
+    },
+    "labelAlign": {
+     "kind": "choice",
+     "default": "right",
+     "about": "left | right: which side of labelAt the text extends from."
     }
    },
    "channels": {
     "in": {
-     "kind": "progress",
-     "default": 1,
-     "about": "its outline drawing on, then its number"
-    },
-    "flash": {
      "kind": "progress",
      "default": 0,
-     "about": "a white-hot flash (at rest at 0 and 1)"
-    }
-   },
-   "code": {
-    "file": "token.js"
-   }
-  },
-  "op-arrow": {
-   "about": "An instruction: arrows from where its data comes from to where it goes, and its name in a bracketed readout",
-   "size": [
-    1600,
-    900
-   ],
-   "params": {
-    "op": {
-     "kind": "text"
+     "about": "Line draws on from the chip with a white-hot head; branches and chevrons draw in the last 30 %; the label reveals left→right at the end."
     },
-    "paths": {
-     "kind": "number",
-     "about": "[x0, y0, x1, y1] for each arrow, frame px from the origin"
-    },
-    "label": {
-     "kind": "number",
-     "about": "[x, y] of the name's readout"
-    }
-   },
-   "channels": {
-    "in": {
+    "pulse": {
      "kind": "progress",
-     "default": 1,
-     "about": "the arrows drawing on, then the name"
+     "default": 0,
+     "about": "One flash of the label and line: up to white-hot by 0.4, back to cyan by 1."
+    },
+    "flow": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Bright packets with short trails travel up each branch from the cells to the fork (0 at the cells, 1 arrived and absorbed). Used only by forked arrows."
     }
    },
    "code": {
     "file": "op-arrow.js"
    }
   },
-  "mark": {
-   "about": "Brackets snapping onto a target, or the amber focus on the one thing selected",
+  "value-token": {
+   "about": "A number in flight: a small glass tile (44×36 px) with bright cyan edges, faint inner fill and bloom, holding a number in glowing monospaced type. It has a short fading motion trail when it moves.",
    "size": [
-    100,
-    100
+    44,
+    36
    ],
    "params": {
-    "w": {
-     "kind": "number"
-    },
-    "h": {
-     "kind": "number"
-    },
-    "kind": {
-     "kind": "choice",
-     "default": "live",
-     "about": "live: cyan brackets; select: the look's amber focus"
+    "text": {
+     "kind": "text",
+     "default": "7",
+     "about": "The number shown."
     }
    },
    "channels": {
     "in": {
      "kind": "progress",
-     "default": 1,
-     "about": "the brackets snapping in"
+     "default": 0,
+     "about": "Edges draw on and the number fades up with a brief white-hot flash at 1; in reverse it shrinks to a point of light as it is absorbed into a cell."
     }
    },
    "code": {
-    "file": "mark.js"
+    "file": "value-token.js"
    }
   },
-  "reticle": {
-   "about": "The look's targeting reticle, turning slowly",
+  "select-brackets": {
+   "about": "Amber corner brackets (brackets/focus) round one memory cell, sized 66×80 px, with mid-edge ticks. They are the frame's single amber selection mark.",
    "size": [
-    440,
-    440
+    66,
+    80
+   ],
+   "params": {},
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The four corners snap in from 30 px outside to hug the cell, the ticks blink on at the end."
+    }
+   },
+   "code": {
+    "file": "select-brackets.js"
+   }
+  },
+  "step-swarm": {
+   "about": "A large pictogram built entirely of hundreds of tiny glass cells (each about 8 × 10 px). Each cell is a miniature of the memory-row cell, with thin cyan edges, a faint inner fill and soft bloom, packed on a fine grid with 2 px gaps. Thin dim cyan hairlines link parts of the figure, and there is no text anywhere. Param 'shape' picks the figure, which has to read at a glance. 'game': a gamepad silhouette (wide body with two grips, a d-pad cross on the left, four round buttons in a diamond on the right, two small thumbstick rings) with a tiny wireframe screen floating above it showing a blocky jumping figure on a platform. 'bank': a classical bank façade (triangular pediment, four columns, three steps) with a round coin outline above it. Three hairline links run from it to three small cell-cluster nodes, so it reads as a network of transfers. 'web': a tall server rack (a thin wireBox chassis, slight yaw) filled with eight stacked 1U units. Each unit is a strip of cells with two tiny status lights at its right end, and a small browser-window outline (tab bar, address bar, two text-line strips) floats beside the rack's top. 'ai': a neural network of four layers of node clusters (3, 5, 5, 2 nodes from left to right), each node a small round clump of cells, with dense hairline links between neighbouring layers. While the figure runs, white-hot flashes (P.hot) ripple through its cells, each flash being one tiny step. Everything stays cyan; nothing is amber or magenta.",
+   "size": [
+    380,
+    300
    ],
    "params": {
-    "r": {
-     "kind": "number",
-     "default": 70
+    "shape": {
+     "kind": "choice",
+     "default": "game",
+     "about": "game | bank | web | ai: which pictogram the cells form."
+    },
+    "from": {
+     "kind": "list",
+     "default": [
+      0,
+      0
+     ],
+     "about": "Point (px, relative to this node's origin) that the cells stream out of: the centre of the shrunken core."
     }
    },
    "channels": {
     "in": {
      "kind": "progress",
-     "default": 1,
-     "about": "its arcs drawing on"
+     "default": 0,
+     "about": "The cells stream out of 'from' as a narrowing ribbon of light points, fly to their slots and lock in from the core side outward. Each cell flashes white-hot as it lands, then settles to cyan. Hairlines draw on last, with a white-hot head. At 0 nothing is drawn; at 1 the figure is whole."
+    },
+    "run": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Ongoing work. From 0 to 1, about 40 waves of white-hot step-flashes ripple through the cells in the figure's own order: across the gamepad, down the bank's columns and out along its links, down the rack unit by unit with the status lights blinking, and left to right through the network's layers. At 0 and at 1 the figure is calm and cyan."
+    },
+    "surge": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Intensity. At 0 the flashes are sparse; at 1 nearly every cell flickers at once, edges brighten towards white with stronger bloom and a slight chromatic split, so the figure seems to shimmer with billions of steps."
     }
    },
    "code": {
-    "file": "reticle.js"
+    "file": "step-swarm.js"
+   }
+  },
+  "step-link": {
+   "about": "A thin, dim cyan vector line (hudPath, low bloom) running from the edge of the shrunken core to one step-swarm. It is the track along which the core's steps feed that system. On 'flow', a string of small bright cell-shaped packets with short trails runs along it from the core end to the far end.",
+   "size": [
+    92,
+    120
+   ],
+   "params": {
+    "path": {
+     "kind": "list",
+     "default": [
+      [
+       0,
+       0
+      ],
+      [
+       -92,
+       -120
+      ]
+     ],
+     "about": "Points relative to the node's origin, which is the core end."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The line draws on from the core end with a white-hot travelling head."
+    },
+    "flow": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One stream of about six packets travels from the core end (0) to the swarm (1), where they are absorbed with a small flash. No packets are visible at 0 or at 1."
+    }
+   },
+   "code": {
+    "file": "step-link.js"
+   }
+  },
+  "name-pile": {
+   "about": "A heap of dozens of small glass name-plates, each standing for one programming language, piled in loose overlapping tiers that widen upward like a stack of cards above the chip. Each plate is a thin-edged translucent glass rectangle (between 90 and 170 px wide and 34 px tall, with a faint inner fill and soft bloom). Inside, a row of 2–5 short glowing dash strokes stands in for a name, so no readable letters appear. Front plates are bright cyan; plates further back are dimmer and thinner with less bloom, for depth. All plates stay cyan, never amber or magenta.",
+   "size": [
+    760,
+    460
+   ],
+   "params": {
+    "max": {
+     "kind": "number",
+     "default": 48,
+     "about": "How many plate slots the heap has."
+    },
+    "target": {
+     "kind": "list",
+     "default": [
+      0,
+      -40
+     ],
+     "about": "Point, in the node's own px, that every plate flies to on collapse."
+    }
+   },
+   "channels": {
+    "count": {
+     "kind": "number",
+     "default": 0,
+     "about": "How many plates have landed (0…max). Each new plate drops in from above with a white-hot edge flash, settles onto the heap with a tiny bounce, then cools to cyan. Fractional values show the next plate mid-drop."
+    },
+    "collapse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "All plates shrink, brighten to white-hot and stream inward along short curved trails to 'target', merging into one point of light there (0 = heap whole, 1 = nothing left)."
+    }
+   },
+   "code": {
+    "file": "name-pile.js"
+   }
+  },
+  "question-slot": {
+   "about": "A single empty glass slot the size of one wide name-plate (300 × 110 px): a translucent glass rectangle with thin bright cyan edges, a faint inner fill and bloom, and a dim dashed inner outline showing it is unfilled. A large glowing cyan question mark in monospaced vector strokes sits at its centre, with a slight chromatic split. Its 'focus' channel snaps amber corner brackets with mid-edge ticks around it; these brackets are the frame's single amber mark.",
+   "size": [
+    300,
+    110
+   ],
+   "params": {},
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Edges draw on from the centre outward with a white-hot travelling head, then the question mark strokes draw on. At 0 nothing is drawn."
+    },
+    "focus": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Amber corner brackets snap in from 30 px outside to hug the slot; the mid-edge ticks blink on at the end."
+    },
+    "pulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One flash: by 0.5 the question mark and edges brighten to white-hot, by 1 they settle back to cyan."
+    }
+   },
+   "code": {
+    "file": "question-slot.js"
+   }
+  },
+  "title-text": {
+   "about": "A line of large outlined vector type in the monospaced small-caps HUD face (outlineText): thin glowing cyan strokes with bloom and no fill. It is revealed left to right behind a white-hot scan line.",
+   "size": [
+    560,
+    70
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": "Why not one?"
+    },
+    "size": {
+     "kind": "number",
+     "default": 60
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The scan line sweeps left to right, revealing the strokes, and a brief white-hot flash settles to cyan at 1."
+    }
+   },
+   "code": {
+    "file": "title-text.js"
+   }
+  },
+  "tick-gauge": {
+   "about": "A vertical tick-mark scale on the left title-safe edge (tickScale) with no labels: 40 short horizontal ticks on a thin dim cyan spine. Lit ticks glow from the bottom up, ramping from dim to cyan to white-hot at the top as more are lit, and unlit ticks stay faint.",
+   "size": [
+    40,
+    500
+   ],
+   "params": {
+    "n": {
+     "kind": "number",
+     "default": 40
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The spine draws on bottom to top with a white-hot head, and the dim ticks fade up behind it."
+    },
+    "lit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Fraction of ticks lit, from the bottom (0 = none, 1 = all, with the topmost white-hot). Driving it down unlights them from the top."
+    }
+   },
+   "code": {
+    "file": "tick-gauge.js"
+   }
+  },
+  "axis-map": {
+   "about": "An empty two-axis trade-off plane drawn as glowing HUD vector lines on the void. The horizontal axis runs along the bottom edge from the origin at bottom-left to a small chevron arrowhead at the right. The vertical axis runs up the left edge from the same origin to a chevron arrowhead at the top. Each axis carries about 12 short tick marks. A very dim, fine dashed cyan grid (6 × 5 cells, low bloom, thin lines) fills the quadrant, and four small dim corner brackets mark its outer corners. Everything is cyan: unlit axes are dim and thin, and lit axes are bright cyan with bloom and a slight chromatic split. There is no text in it.",
+   "size": [
+    640,
+    540
+   ],
+   "params": {},
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The map unfolds from the origin. Both axes draw out from the bottom-left corner with white-hot heads (right and up), still dim. Then the dashed grid lines extend across the quadrant row by row and column by column, and the corner brackets snap in last. At 0 nothing is drawn."
+    },
+    "xaxis": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The horizontal axis lights from dim to live bright cyan, with a white-hot head running from the origin to the arrowhead. Its ticks blink on in order and the arrowhead flashes white-hot at 1, then settles to cyan."
+    },
+    "yaxis": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The vertical axis lights from dim to live bright cyan, with a white-hot head running from the origin up to the arrowhead. Its ticks blink on in order and the arrowhead flashes white-hot at 1, then settles to cyan."
+    },
+    "xpulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One bright packet with a short trail travels along the horizontal axis from the origin (0) to the arrowhead (1), brightening each tick as it passes. Nothing is visible at 0 or 1."
+    },
+    "ypulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One bright packet with a short trail travels up the vertical axis from the origin (0) to the arrowhead (1), brightening each tick as it passes. Nothing is visible at 0 or 1."
+    },
+    "sweep": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A soft diagonal scan line travels across the empty plane from the origin corner to the far top-right corner, briefly brightening the dashed grid it crosses. Nothing is visible at 0 or 1."
+    },
+    "probe": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A small dim cyan crosshair reticle (about 36 px) fades in near the plane's centre, then glides between four empty spots inside the quadrant, pausing briefly at each and never locking on. It fades out by 1. It carries no text and leaves no mark."
+    }
+   },
+   "code": {
+    "file": "axis-map.js"
+   }
+  },
+  "axis-label": {
+   "about": "A single line of monospaced small-caps glowing HUD type (hudText) in cyan with soft bloom, set in a thin bracketed readout strip with a small end tick at each side. It names one axis of the map. Size 600 × 40, with type about 26 px.",
+   "size": [
+    600,
+    40
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": "Machine speed & hardware control",
+     "about": "The exact label text."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The end ticks snap out from the centre, then the type reveals left to right behind a white-hot scan head and settles to cyan."
+    },
+    "pulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One flash: by 0.5 the type brightens to white-hot with a slight chromatic split, and by 1 it settles back to cyan."
+    }
+   },
+   "code": {
+    "file": "axis-label.js"
+   }
+  },
+  "name-tag": {
+   "about": "A small faint glass name tag (150 × 40 px): a translucent rectangle with thin dim cyan edges, a faint inner fill and low bloom. It holds one language name in monospaced small-caps HUD type (size 22). It rests faint at about half brightness, so it reads as waiting, not placed. It stays cyan.",
+   "size": [
+    150,
+    40
+   ],
+   "params": {
+    "text": {
+     "kind": "text",
+     "default": "C",
+     "about": "The language name shown."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Edges draw on with a white-hot head and the name fades up with a brief flash, then cools to the faint resting state."
+    },
+    "pulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One soft brightening: by 0.5 the edges and name rise to bright cyan, and by 1 they fall back to faint."
+    }
+   },
+   "code": {
+    "file": "name-tag.js"
+   }
+  },
+  "layer-slab": {
+   "about": "One abstraction layer: a wide, low glass slab seen at a slight downward tilt. Its front face is a translucent rectangle with thin bright cyan edges, a faint inner fill and bloom, and a thin parallelogram top face recedes behind it in dimmer, thinner lines. Small corner brackets mark the four front corners. When param 'blocks' is above 0, its 'cover' channel slides that many larger glass blocks across the front face. The blocks are evenly sized, a little brighter than the slab and separated by 10 px gaps, and together they span the inner width. The slab stays cyan with no text; with blocks 0 it is just an empty outline.",
+   "size": [
+    720,
+    110
+   ],
+   "params": {
+    "blocks": {
+     "kind": "number",
+     "default": 0,
+     "about": "How many large blocks the cover channel lays over the face (0 = an empty outline)."
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The front edges draw on from the centre of the bottom edge outward and up with a white-hot travelling head. The top face and corner brackets follow, and the slab drops the last 12 px into place with a tiny settle. At 0 nothing is drawn."
+    },
+    "pulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One flash of the slab's outline: up to white-hot by 0.5, back to cyan by 1."
+    },
+    "cover": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The large blocks slide in from the left edge one after another, each growing to its full width and locking in with a white-hot edge flash before it cools to cyan. At 1 every block sits in place over the face."
+    },
+    "blockpulse": {
+     "kind": "progress",
+     "default": 0,
+     "about": "A slow brightening runs through the large blocks left to right, each rising to near white-hot and falling back to cyan in turn. It is calm at 0 and at 1."
+    }
+   },
+   "code": {
+    "file": "layer-slab.js"
+   }
+  },
+  "step-row": {
+   "about": "A row of twelve tiny glass step tiles (40 × 28 px each, 12 px gaps), each a miniature memory cell with thin cyan edges, a faint inner fill and soft bloom. They hold no text, and they stand for the many small machine steps. While running, single tiles flash white-hot in quick, busy succession. When hidden they sink to faint, thin, bloomless outlines, as if seen through glass beneath the blocks covering them.",
+   "size": [
+    620,
+    40
+   ],
+   "params": {},
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The tiles pop on left to right, each outline traced by a white-hot head with a brief flash as it closes."
+    },
+    "run": {
+     "kind": "progress",
+     "default": 0,
+     "about": "Busy work: from 0 to 1 about 30 single-tile white-hot flashes skitter along the row in a fidgety, uneven order. The row is calm at 0 and at 1."
+    },
+    "hide": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The tiles dim from live cyan to faint, thin outlines with almost no bloom (1 = fully dimmed), left to right, following the blocks sliding over them."
+    }
+   },
+   "code": {
+    "file": "step-row.js"
+   }
+  },
+  "wall-barrier": {
+   "about": "A wall that programmers hit: a low, wide glass band of brick courses drawn as thin dim cyan vector lines. It has three staggered rows of brick outlines, low bloom and a faint inner fill, with a brighter cyan top edge. It reads as an obstacle sitting on the layer below. Its single fault moment flashes the whole wall hot magenta from a bright impact point at the centre of its bottom edge; that is the frame's one magenta mark.",
+   "size": [
+    720,
+    80
+   ],
+   "params": {},
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "The wall rises from its bottom edge. The brick courses draw on row by row upward and the top edge sweeps across with a white-hot head. At 0 nothing is drawn."
+    },
+    "hit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "One impact. A small bright packet climbs up from below into the centre of the bottom edge by 0.3, and the wall flashes hot magenta with a slight chromatic split and a ripple through the bricks. By 1 it has settled back to dim cyan."
+    }
+   },
+   "code": {
+    "file": "wall-barrier.js"
    }
   }
  },
@@ -1083,7 +1523,187 @@
       "offset": 0.1
      }
     }
-   ]
+   ],
+   "components": {
+    "processor": {
+     "about": "A CPU die seen front-on: a glass square with pins on every side, whose lid lifts off the core where its register sits",
+     "size": [
+      324,
+      324
+     ],
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "the die and its pins drawing on"
+      },
+      "open": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the lid lifting off the core"
+      },
+      "pulse": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the core flashing white-hot as it executes (at rest at 0 and 1)"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/processor.js"
+     }
+    },
+    "memory-row": {
+     "about": "A row of memory boxes with their addresses, each holding a value; the values written to it change them in order",
+     "size": [
+      1344,
+      150
+     ],
+     "params": {
+      "count": {
+       "kind": "number",
+       "default": 16
+      },
+      "pitch": {
+       "kind": "number",
+       "default": 84,
+       "about": "px from one box's centre to the next"
+      },
+      "values": {
+       "kind": "text",
+       "about": "each box's value before any write, '0' resting dim"
+      },
+      "writes": {
+       "kind": "text",
+       "about": "[box, value] for each write, in order"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "the boxes drawing on, left to right"
+      },
+      "writes": {
+       "kind": "number",
+       "default": 0,
+       "about": "how many of the writes have happened; a fraction is the next one landing"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/memory-row.js"
+     }
+    },
+    "token": {
+     "about": "A number on its way between the processor and memory, the size of a memory box",
+     "size": [
+      60,
+      72
+     ],
+     "params": {
+      "text": {
+       "kind": "text"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "its outline drawing on, then its number"
+      },
+      "flash": {
+       "kind": "progress",
+       "default": 0,
+       "about": "a white-hot flash (at rest at 0 and 1)"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/token.js"
+     }
+    },
+    "op-arrow": {
+     "about": "An instruction: arrows from where its data comes from to where it goes, and its name in a bracketed readout",
+     "size": [
+      1600,
+      900
+     ],
+     "params": {
+      "op": {
+       "kind": "text"
+      },
+      "paths": {
+       "kind": "number",
+       "about": "[x0, y0, x1, y1] for each arrow, frame px from the origin"
+      },
+      "label": {
+       "kind": "number",
+       "about": "[x, y] of the name's readout"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "the arrows drawing on, then the name"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/op-arrow.js"
+     }
+    },
+    "mark": {
+     "about": "Brackets snapping onto a target, or the amber focus on the one thing selected",
+     "size": [
+      100,
+      100
+     ],
+     "params": {
+      "w": {
+       "kind": "number"
+      },
+      "h": {
+       "kind": "number"
+      },
+      "kind": {
+       "kind": "choice",
+       "default": "live",
+       "about": "live: cyan brackets; select: the look's amber focus"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "the brackets snapping in"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/mark.js"
+     }
+    },
+    "reticle": {
+     "about": "The look's targeting reticle, turning slowly",
+     "size": [
+      440,
+      440
+     ],
+     "params": {
+      "r": {
+       "kind": "number",
+       "default": 70
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 1,
+       "about": "its arcs drawing on"
+      }
+     },
+     "code": {
+      "file": "silicon-truth/reticle.js"
+     }
+    }
+   }
   },
   "silicon-truth@agent-1": {
    "scene": "silicon-truth",
@@ -3200,6 +3820,4019 @@
     "at": 1793294835367,
     "cost": 0.3267,
     "notes": "The scene fades up on one glass wireframe chip, centred and close. As the narrator names phones and data centres, the chip's lid splits open and the chip rises and shrinks to the top centre. A row of 16 glass memory boxes (0x00–0x0F) draws on below it while the camera eases back. Each instruction is a glowing vector arrow drawn from the chip down to its box(es), with its word pulsing on that word of the voice: MOVE carries a 7 into 0x03; ADD pulls packets up from 0x03 and 0x07 into a fork, where a 12 appears; STORE flies that 12 into 0x0C. One amber bracket snaps onto each box the moment it changes."
+   }
+  },
+  "silicon-truth@pilot": {
+   "scene": "silicon-truth",
+   "length": 13.013,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Opens tight on the chip, then eases back and up to frame the chip and the full memory row as the chip opens. It then holds still.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1.2
+      ]
+     }
+    },
+    {
+     "id": "stage",
+     "type": "group",
+     "about": "Holds everything in the scene so the whole display fades up from black as one. Starts fully transparent.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "a": 0
+     },
+     "box": [
+      0,
+      0,
+      1600,
+      900
+     ]
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "The processor: a cyan glass wireframe chip with pin ticks, a split glass lid and a die grid inside. It starts centred and full size, opens its lid, then rises to the top centre at 0.55 scale. From there it stays the dim-cyan source that every instruction arrow leaves from.",
+     "means": "The processor that carries out instructions.",
+     "at": {
+      "x": 800,
+      "y": 450
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "memory",
+     "type": "memory-row",
+     "about": "A row of 16 glass memory cells labelled 0x00–0x0F underneath, centred at the frame's lower middle. All cells hold a dim '0' except 0x07, which holds a live cyan '5'. Write 1 puts '7' in 0x03; write 2 puts '12' in 0x0C. Read lights 0x03 and 0x07.",
+     "means": "Memory: numbered boxes the processor reads and writes.",
+     "at": {
+      "x": 800,
+      "y": 520
+     },
+     "box": [
+      -445,
+      -32,
+      890,
+      104
+     ],
+     "params": {
+      "values": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [
+       [
+        3,
+        "7"
+       ],
+       [
+        12,
+        "12"
+       ]
+      ],
+      "reads": [
+       3,
+       7
+      ]
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "moveOp",
+     "type": "op-arrow",
+     "about": "The MOVE instruction: a cyan line from the chip's bottom edge down to cell 0x03, ending in a chevron above it. The word MOVE sits right-aligned just left of the line's lower leg.",
+     "means": "Move a number into a memory box.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -320,
+      0,
+      330,
+      160
+     ],
+     "params": {
+      "text": "MOVE",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        -252,
+        120
+       ],
+       [
+        -252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       -266,
+       80
+      ],
+      "labelAlign": "right"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "addOp",
+     "type": "op-arrow",
+     "about": "The ADD instruction: a cyan line from the chip down to a fork at (660, 400), splitting into two branches with chevrons above cells 0x03 and 0x07. The word ADD sits right-aligned above-left of the fork. Packets travel up both branches into the fork when it flows.",
+     "means": "Add two boxes together.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -260,
+      0,
+      270,
+      160
+     ],
+     "params": {
+      "text": "ADD",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        -140,
+        80
+       ]
+      ],
+      "branches": [
+       [
+        -252,
+        158
+       ],
+       [
+        -28,
+        158
+       ]
+      ],
+      "labelAt": [
+       -162,
+       46
+      ],
+      "labelAlign": "right"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "storeOp",
+     "type": "op-arrow",
+     "about": "The STORE instruction: a cyan line from the chip's bottom edge down to cell 0x0C, ending in a chevron above it. The word STORE sits left-aligned just right of the line's lower leg.",
+     "means": "Store the result in another box.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "box": [
+      -10,
+      0,
+      380,
+      160
+     ],
+     "params": {
+      "text": "STORE",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        252,
+        120
+       ],
+       [
+        252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       266,
+       80
+      ],
+      "labelAlign": "left"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "num7",
+     "type": "value-token",
+     "about": "A glass tile holding '7'. It appears at the chip's bottom edge and slides down along the MOVE line into cell 0x03, where it is absorbed.",
+     "means": "The number being moved.",
+     "at": {
+      "x": 800,
+      "y": 320
+     },
+     "params": {
+      "text": "7"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "sum12",
+     "type": "value-token",
+     "about": "A glass tile holding '12'. It is born at the ADD fork with a white-hot flash when the two packets meet, then flies down under the STORE arrow into cell 0x0C.",
+     "means": "The result of 7 + 5.",
+     "at": {
+      "x": 660,
+      "y": 400
+     },
+     "params": {
+      "text": "12"
+     },
+     "parent": "stage"
+    },
+    {
+     "id": "sel",
+     "type": "select-brackets",
+     "about": "Amber corner brackets that snap round the box that just changed. They mark 0x03 after MOVE and 0x0C after STORE.",
+     "means": "This box just changed.",
+     "at": {
+      "x": 548,
+      "y": 520
+     },
+     "parent": "stage"
+    }
+   ],
+   "clips": [
+    {
+     "id": "fadeUp",
+     "target": "stage",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1,
+       "eout"
+      ]
+     ],
+     "start": {
+      "at": 0
+     },
+     "length": 0.8,
+     "moment": "open-scene",
+     "by": "model"
+    },
+    {
+     "id": "chipIn",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "with": "fadeUp"
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "open-scene",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 3,
+      "said": "processor,",
+      "by": "model",
+      "at": 0.99
+     },
+     "length": 0.6,
+     "moment": "processor",
+     "by": "model"
+    },
+    {
+     "id": "chipOpen",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 4,
+      "said": "in",
+      "by": "model",
+      "at": 1.87
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "chipRise",
+     "target": "chip",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       450
+      ],
+      [
+       1,
+       250,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipOpen",
+      "offset": 0.3
+     },
+     "length": 1.1,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "chipShrink",
+     "target": "chip",
+     "verb": "keys",
+     "channel": "at.sc",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.55,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipRise"
+     },
+     "length": 1.1,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "camBack",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1.2
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        400,
+        1
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "chipRise"
+     },
+     "length": 1.2,
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "memIn",
+     "target": "memory",
+     "verb": "enter",
+     "start": {
+      "with": "chipOpen",
+      "offset": 0.7
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "chip-opens",
+     "by": "model"
+    },
+    {
+     "id": "memScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pudj943",
+      "word": 16,
+      "said": "simple",
+      "by": "model",
+      "at": 5.26
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "simple",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse2",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "memScan"
+     },
+     "length": 0.5,
+     "moment": "simple",
+     "by": "model"
+    },
+    {
+     "id": "moveIn",
+     "target": "moveOp",
+     "verb": "enter",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 0,
+      "said": "Move",
+      "by": "model",
+      "at": 6.66
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "movePulse",
+     "target": "moveOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "moveIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "move",
+     "by": "model"
+    },
+    {
+     "id": "num7In",
+     "target": "num7",
+     "verb": "enter",
+     "start": {
+      "part": "pk4gwt0",
+      "word": 1,
+      "said": "this",
+      "by": "model",
+      "at": 6.94
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "move-token",
+     "by": "model"
+    },
+    {
+     "id": "num7X",
+     "target": "num7",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       800
+      ],
+      [
+       0.25,
+       800
+      ],
+      [
+       0.8,
+       548,
+       "eio"
+      ],
+      [
+       1,
+       548
+      ]
+     ],
+     "start": {
+      "part": "pk4gwt0",
+      "word": 3,
+      "said": "into",
+      "by": "model",
+      "at": 7.55
+     },
+     "length": 0.9,
+     "moment": "move-travel",
+     "by": "model"
+    },
+    {
+     "id": "num7Y",
+     "target": "num7",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       320
+      ],
+      [
+       0.25,
+       360,
+       "eio"
+      ],
+      [
+       0.8,
+       440,
+       "eio"
+      ],
+      [
+       1,
+       520,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "num7X"
+     },
+     "length": 0.9,
+     "moment": "move-travel",
+     "by": "model"
+    },
+    {
+     "id": "write1",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pk4gwt0",
+      "word": 6,
+      "said": "box.",
+      "by": "model",
+      "at": 8.42
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "num7Out",
+     "target": "num7",
+     "verb": "exit",
+     "start": {
+      "with": "write1"
+     },
+     "length": 0.2,
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "selIn1",
+     "target": "sel",
+     "verb": "enter",
+     "start": {
+      "with": "write1"
+     },
+     "length": 0.3,
+     "ease": "expo",
+     "moment": "write-move",
+     "by": "model"
+    },
+    {
+     "id": "addIn",
+     "target": "addOp",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 0,
+      "said": "Add",
+      "by": "model",
+      "at": 9.21
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "addPulse",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "addIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "moveOut",
+     "target": "moveOp",
+     "verb": "exit",
+     "start": {
+      "with": "addIn"
+     },
+     "length": 0.4,
+     "ease": "ein",
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "selOut1",
+     "target": "sel",
+     "verb": "exit",
+     "start": {
+      "with": "addIn"
+     },
+     "length": 0.25,
+     "moment": "add",
+     "by": "model"
+    },
+    {
+     "id": "memRead",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pnrsx5f",
+      "word": 2,
+      "said": "two",
+      "by": "model",
+      "at": 9.63
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "read",
+     "by": "model"
+    },
+    {
+     "id": "addFlow",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "memRead",
+      "offset": 0.3
+     },
+     "length": 0.55,
+     "ease": "eio",
+     "moment": "read",
+     "by": "model"
+    },
+    {
+     "id": "sumIn",
+     "target": "sum12",
+     "verb": "enter",
+     "start": {
+      "part": "pnrsx5f",
+      "word": 4,
+      "said": "together.",
+      "by": "model",
+      "at": 10.32
+     },
+     "length": 0.4,
+     "ease": "bout",
+     "moment": "sum",
+     "by": "model"
+    },
+    {
+     "id": "memReadOff",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "sumIn"
+     },
+     "length": 0.4,
+     "moment": "sum",
+     "by": "model"
+    },
+    {
+     "id": "storeIn",
+     "target": "storeOp",
+     "verb": "enter",
+     "start": {
+      "part": "ptvl608",
+      "word": 0,
+      "said": "Store",
+      "by": "model",
+      "at": 11.11
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "storePulse",
+     "target": "storeOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "storeIn",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "addOut",
+     "target": "addOp",
+     "verb": "exit",
+     "start": {
+      "with": "storeIn"
+     },
+     "length": 0.4,
+     "ease": "ein",
+     "moment": "store",
+     "by": "model"
+    },
+    {
+     "id": "sumX",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       660
+      ],
+      [
+       1,
+       1052,
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "ptvl608",
+      "word": 2,
+      "said": "result",
+      "by": "model",
+      "at": 11.5
+     },
+     "length": 0.75,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "sumY",
+     "target": "sum12",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       400
+      ],
+      [
+       0.5,
+       380,
+       "eout"
+      ],
+      [
+       1,
+       520,
+       "ein"
+      ]
+     ],
+     "start": {
+      "with": "sumX"
+     },
+     "length": 0.75,
+     "moment": "store-travel",
+     "by": "model"
+    },
+    {
+     "id": "write2",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "part": "ptvl608",
+      "word": 4,
+      "said": "there.",
+      "by": "model",
+      "at": 12.15
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "sumOut",
+     "target": "sum12",
+     "verb": "exit",
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.2,
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "selJump",
+     "target": "sel",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       1052
+      ],
+      [
+       1,
+       1052
+      ]
+     ],
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.05,
+     "moment": "write-store",
+     "by": "model"
+    },
+    {
+     "id": "selIn2",
+     "target": "sel",
+     "verb": "enter",
+     "start": {
+      "with": "write2"
+     },
+     "length": 0.3,
+     "ease": "expo",
+     "moment": "write-store",
+     "by": "model"
+    }
+   ],
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793294835367,
+    "cost": 0.3267,
+    "notes": "The scene fades up on one glass wireframe chip, centred and close. As the narrator names phones and data centres, the chip's lid splits open and the chip rises and shrinks to the top centre. A row of 16 glass memory boxes (0x00–0x0F) draws on below it while the camera eases back. Each instruction is a glowing vector arrow drawn from the chip down to its box(es), with its word pulsing on that word of the voice: MOVE carries a 7 into 0x03; ADD pulls packets up from 0x03 and 0x07 into a fork, where a 12 appears; STORE flies that 12 into 0x0C. One amber bracket snaps onto each box the moment it changes. (copied from silicon-truth@agent-2)"
+   }
+  },
+  "billions-of-steps@pilot": {
+   "scene": "billions-of-steps",
+   "length": 12.313,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Holds the full frame still. On \"billions\" it eases back slightly so the four systems and the core sit inside a wider dark void.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "core",
+     "type": "group",
+     "about": "Holds the chip, the memory row and the three instruction arrows so they shrink and move together. Its children are placed relative to its origin, and its scale pivots on that origin.",
+     "means": "The tiny-step machine everything is built from.",
+     "at": {
+      "x": 800,
+      "y": 400,
+      "sc": 1
+     },
+     "box": [
+      -445,
+      -216,
+      890,
+      404
+     ]
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "The processor: a cyan glass wireframe chip with pin ticks, a split glass lid and a die grid inside. The lid stays fully open from the start, and it pulses white-hot on each run of steps.",
+     "means": "The processor doing the steps.",
+     "at": {
+      "x": 0,
+      "y": -150,
+      "sc": 0.55
+     },
+     "box": [
+      -120,
+      -120,
+      240,
+      240
+     ],
+     "parent": "core"
+    },
+    {
+     "id": "memory",
+     "type": "memory-row",
+     "about": "The same row of 16 glass memory cells labelled 0x00–0x0F, centred under the chip. Its writes land again and again as the three instructions repeat, cell 0x03 becoming 7 and cell 0x0C becoming 12, and its scan sweeps across it when the steps blur together.",
+     "means": "Memory, the 16 boxes.",
+     "at": {
+      "x": 0,
+      "y": 120
+     },
+     "box": [
+      -445,
+      -32,
+      890,
+      104
+     ],
+     "params": {
+      "values": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [
+       [
+        3,
+        "7"
+       ],
+       [
+        12,
+        "12"
+       ]
+      ],
+      "reads": [
+       3,
+       7
+      ]
+     },
+     "parent": "core"
+    },
+    {
+     "id": "moveOp",
+     "type": "op-arrow",
+     "about": "The MOVE instruction, shown as a line only with no word: a thin cyan line from the chip's bottom edge down and left to cell 0x03, ending in a chevron above it. It flashes white-hot on each pulse.",
+     "means": "Step one: put a number in a box.",
+     "at": {
+      "x": 0,
+      "y": -80
+     },
+     "box": [
+      -262,
+      0,
+      272,
+      160
+     ],
+     "params": {
+      "text": "",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        -252,
+        120
+       ],
+       [
+        -252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       -266,
+       80
+      ],
+      "labelAlign": "right"
+     },
+     "parent": "core"
+    },
+    {
+     "id": "addOp",
+     "type": "op-arrow",
+     "about": "The ADD instruction, shown as a line only with no word: a cyan line from the chip's bottom that forks at 70 px into two branches ending in chevrons above cells 0x03 and 0x07. On 'flow', bright packets run up both branches to the fork.",
+     "means": "Step two: add two boxes.",
+     "at": {
+      "x": 0,
+      "y": -80
+     },
+     "box": [
+      -262,
+      0,
+      272,
+      160
+     ],
+     "params": {
+      "text": "",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        70
+       ]
+      ],
+      "branches": [
+       [
+        [
+         0,
+         70
+        ],
+        [
+         -252,
+         125
+        ],
+        [
+         -252,
+         158
+        ]
+       ],
+       [
+        [
+         0,
+         70
+        ],
+        [
+         -28,
+         125
+        ],
+        [
+         -28,
+         158
+        ]
+       ]
+      ],
+      "labelAt": [
+       14,
+       40
+      ],
+      "labelAlign": "left"
+     },
+     "parent": "core"
+    },
+    {
+     "id": "storeOp",
+     "type": "op-arrow",
+     "about": "The STORE instruction, shown as a line only with no word: a cyan line from the chip's bottom edge down and right to cell 0x0C, ending in a chevron above it. It flashes white-hot on each pulse.",
+     "means": "Step three: put the result in a box.",
+     "at": {
+      "x": 0,
+      "y": -80
+     },
+     "box": [
+      -10,
+      0,
+      380,
+      160
+     ],
+     "params": {
+      "text": "",
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        252,
+        120
+       ],
+       [
+        252,
+        158
+       ]
+      ],
+      "branches": [],
+      "labelAt": [
+       266,
+       80
+      ],
+      "labelAlign": "left"
+     },
+     "parent": "core"
+    },
+    {
+     "id": "game",
+     "type": "step-swarm",
+     "about": "Top-left quadrant: a gamepad with a tiny jumping-figure screen above it, made of hundreds of tiny cyan glass cells that stream out of the core. White-hot step-flashes ripple across it while it runs.",
+     "means": "Video games.",
+     "at": {
+      "x": 330,
+      "y": 240
+     },
+     "params": {
+      "shape": "game",
+      "from": [
+       470,
+       210
+      ]
+     }
+    },
+    {
+     "id": "bank",
+     "type": "step-swarm",
+     "about": "Top-right quadrant: a columned bank façade with a coin above it, linked by hairlines to three small nodes, all made of tiny cyan glass cells from the core. Flashes run down the columns and out along the links.",
+     "means": "Bank transfers.",
+     "at": {
+      "x": 1270,
+      "y": 240
+     },
+     "params": {
+      "shape": "bank",
+      "from": [
+       -470,
+       210
+      ]
+     }
+    },
+    {
+     "id": "web",
+     "type": "step-swarm",
+     "about": "Bottom-left quadrant: a server rack of eight stacked units with blinking status lights and a small browser-window outline beside it, all made of tiny cyan glass cells from the core.",
+     "means": "Websites.",
+     "at": {
+      "x": 330,
+      "y": 670
+     },
+     "params": {
+      "shape": "web",
+      "from": [
+       470,
+       -220
+      ]
+     }
+    },
+    {
+     "id": "ai",
+     "type": "step-swarm",
+     "about": "Bottom-right quadrant: a four-layer neural network (3, 5, 5, 2 nodes) whose nodes are clumps of tiny cyan glass cells joined by dense hairlines. Flashes run left to right through the layers.",
+     "means": "AI models.",
+     "at": {
+      "x": 1270,
+      "y": 670
+     },
+     "params": {
+      "shape": "ai",
+      "from": [
+       -470,
+       -220
+      ]
+     }
+    },
+    {
+     "id": "linkGame",
+     "type": "step-link",
+     "about": "A dim cyan feed line from the core's upper-left edge to the gamepad swarm, carrying packets of steps outward.",
+     "at": {
+      "x": 612,
+      "y": 410
+     },
+     "box": [
+      -92,
+      -120,
+      92,
+      120
+     ],
+     "params": {
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        -92,
+        -120
+       ]
+      ]
+     }
+    },
+    {
+     "id": "linkBank",
+     "type": "step-link",
+     "about": "A dim cyan feed line from the core's upper-right edge to the bank swarm, carrying packets of steps outward.",
+     "at": {
+      "x": 988,
+      "y": 410
+     },
+     "box": [
+      0,
+      -120,
+      92,
+      120
+     ],
+     "params": {
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        92,
+        -120
+       ]
+      ]
+     }
+    },
+    {
+     "id": "linkWeb",
+     "type": "step-link",
+     "about": "A dim cyan feed line from the core's lower-left edge to the server-rack swarm, carrying packets of steps outward.",
+     "at": {
+      "x": 612,
+      "y": 500
+     },
+     "box": [
+      -92,
+      0,
+      92,
+      120
+     ],
+     "params": {
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        -92,
+        120
+       ]
+      ]
+     }
+    },
+    {
+     "id": "linkAi",
+     "type": "step-link",
+     "about": "A dim cyan feed line from the core's lower-right edge to the neural-network swarm, carrying packets of steps outward.",
+     "at": {
+      "x": 988,
+      "y": 500
+     },
+     "box": [
+      0,
+      0,
+      92,
+      120
+     ],
+     "params": {
+      "path": [
+       [
+        0,
+        0
+       ],
+       [
+        92,
+        120
+       ]
+      ]
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "chipIn",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "part": "pbm22iv",
+      "word": 0,
+      "said": "Nothing",
+      "by": "model",
+      "at": 0
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "chipOpen",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "from": 1,
+     "to": 1,
+     "start": {
+      "with": "chipIn"
+     },
+     "length": 0.1,
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "memIn",
+     "target": "memory",
+     "verb": "enter",
+     "start": {
+      "with": "chipIn"
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "moveIn",
+     "target": "moveOp",
+     "verb": "enter",
+     "start": {
+      "with": "chipIn",
+      "offset": 0.1
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "addIn",
+     "target": "addOp",
+     "verb": "enter",
+     "start": {
+      "with": "chipIn",
+      "offset": 0.15
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "storeIn",
+     "target": "storeOp",
+     "verb": "enter",
+     "start": {
+      "with": "chipIn",
+      "offset": 0.2
+     },
+     "length": 0.35,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "c1Chip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "pbm22iv",
+      "word": 3,
+      "said": "bottom",
+      "by": "model",
+      "at": 0.6
+     },
+     "length": 0.3,
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1Move",
+     "target": "moveOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c1Chip"
+     },
+     "length": 0.3,
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1Write1",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "c1Move",
+      "gap": -0.1
+     },
+     "length": 0.25,
+     "ease": "eout",
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1AddFlow",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "after": "c1Write1"
+     },
+     "length": 0.3,
+     "ease": "eio",
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1Read",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "c1AddFlow"
+     },
+     "length": 0.3,
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1Store",
+     "target": "storeOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "after": "c1AddFlow"
+     },
+     "length": 0.3,
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1Write2",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 1,
+     "to": 2,
+     "start": {
+      "after": "c1Store",
+      "gap": -0.1
+     },
+     "length": 0.25,
+     "ease": "eout",
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c1ReadOff",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "read",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "with": "c1Write2"
+     },
+     "length": 0.25,
+     "moment": "cycle1",
+     "by": "model"
+    },
+    {
+     "id": "c2Chip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "pbm22iv",
+      "word": 6,
+      "said": "than",
+      "by": "model",
+      "at": 1.7
+     },
+     "length": 0.15,
+     "moment": "cycle2",
+     "by": "model"
+    },
+    {
+     "id": "c2Move",
+     "target": "moveOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c2Chip"
+     },
+     "length": 0.15,
+     "moment": "cycle2",
+     "by": "model"
+    },
+    {
+     "id": "c2Writes",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "writes",
+     "from": 0,
+     "to": 2,
+     "start": {
+      "with": "c2Chip",
+      "offset": 0.05
+     },
+     "length": 0.45,
+     "moment": "cycle2",
+     "by": "model"
+    },
+    {
+     "id": "c2AddFlow",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "c2Chip",
+      "offset": 0.12
+     },
+     "length": 0.15,
+     "moment": "cycle2",
+     "by": "model"
+    },
+    {
+     "id": "c2Store",
+     "target": "storeOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c2Chip",
+      "offset": 0.27
+     },
+     "length": 0.15,
+     "moment": "cycle2",
+     "by": "model"
+    },
+    {
+     "id": "c3Scan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "part": "pbm22iv",
+      "word": 7,
+      "said": "that.",
+      "by": "model",
+      "at": 1.95
+     },
+     "length": 0.35,
+     "moment": "cycle3",
+     "by": "model"
+    },
+    {
+     "id": "c3Chip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c3Scan"
+     },
+     "length": 0.2,
+     "moment": "cycle3",
+     "by": "model"
+    },
+    {
+     "id": "c3Move",
+     "target": "moveOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c3Scan"
+     },
+     "length": 0.12,
+     "moment": "cycle3",
+     "by": "model"
+    },
+    {
+     "id": "c3AddFlow",
+     "target": "addOp",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "c3Scan",
+      "offset": 0.1
+     },
+     "length": 0.12,
+     "moment": "cycle3",
+     "by": "model"
+    },
+    {
+     "id": "c3Store",
+     "target": "storeOp",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "c3Scan",
+      "offset": 0.2
+     },
+     "length": 0.12,
+     "moment": "cycle3",
+     "by": "model"
+    },
+    {
+     "id": "coreShrink",
+     "target": "core",
+     "verb": "keys",
+     "channel": "at.sc",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.42,
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pa0l1tt",
+      "word": 0,
+      "said": "Every",
+      "by": "model",
+      "at": 2.37
+     },
+     "length": 0.8,
+     "moment": "shrink",
+     "by": "model"
+    },
+    {
+     "id": "coreDrop",
+     "target": "core",
+     "verb": "keys",
+     "channel": "at.y",
+     "keys": [
+      [
+       0,
+       400
+      ],
+      [
+       1,
+       450,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "coreShrink"
+     },
+     "length": 0.8,
+     "moment": "shrink",
+     "by": "model"
+    },
+    {
+     "id": "gameIn",
+     "target": "game",
+     "verb": "enter",
+     "start": {
+      "part": "pa0l1tt",
+      "word": 1,
+      "said": "video",
+      "by": "model",
+      "at": 2.7
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "game",
+     "by": "model"
+    },
+    {
+     "id": "linkGameIn",
+     "target": "linkGame",
+     "verb": "enter",
+     "start": {
+      "with": "gameIn"
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "game",
+     "by": "model"
+    },
+    {
+     "id": "linkGameFlow",
+     "target": "linkGame",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "gameIn",
+      "offset": 0.2
+     },
+     "length": 0.9,
+     "moment": "game",
+     "by": "model"
+    },
+    {
+     "id": "gameScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "with": "gameIn"
+     },
+     "length": 0.5,
+     "moment": "game",
+     "by": "model"
+    },
+    {
+     "id": "gameRun",
+     "target": "game",
+     "verb": "drive",
+     "channel": "run",
+     "start": {
+      "after": "gameIn"
+     },
+     "length": 8.75,
+     "moment": "game",
+     "by": "model"
+    },
+    {
+     "id": "bankIn",
+     "target": "bank",
+     "verb": "enter",
+     "start": {
+      "part": "pa0l1tt",
+      "word": 6,
+      "said": "bank",
+      "by": "model",
+      "at": 4.45
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "bank",
+     "by": "model"
+    },
+    {
+     "id": "linkBankIn",
+     "target": "linkBank",
+     "verb": "enter",
+     "start": {
+      "with": "bankIn"
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "bank",
+     "by": "model"
+    },
+    {
+     "id": "linkBankFlow",
+     "target": "linkBank",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "bankIn",
+      "offset": 0.2
+     },
+     "length": 0.9,
+     "moment": "bank",
+     "by": "model"
+    },
+    {
+     "id": "bankScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "with": "bankIn"
+     },
+     "length": 0.5,
+     "moment": "bank",
+     "by": "model"
+    },
+    {
+     "id": "bankRun",
+     "target": "bank",
+     "verb": "drive",
+     "channel": "run",
+     "start": {
+      "after": "bankIn"
+     },
+     "length": 7,
+     "moment": "bank",
+     "by": "model"
+    },
+    {
+     "id": "webIn",
+     "target": "web",
+     "verb": "enter",
+     "start": {
+      "part": "pa0l1tt",
+      "word": 9,
+      "said": "website",
+      "by": "model",
+      "at": 5.75
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "web",
+     "by": "model"
+    },
+    {
+     "id": "linkWebIn",
+     "target": "linkWeb",
+     "verb": "enter",
+     "start": {
+      "with": "webIn"
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "web",
+     "by": "model"
+    },
+    {
+     "id": "linkWebFlow",
+     "target": "linkWeb",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "webIn",
+      "offset": 0.2
+     },
+     "length": 0.9,
+     "moment": "web",
+     "by": "model"
+    },
+    {
+     "id": "webScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "with": "webIn"
+     },
+     "length": 0.5,
+     "moment": "web",
+     "by": "model"
+    },
+    {
+     "id": "webRun",
+     "target": "web",
+     "verb": "drive",
+     "channel": "run",
+     "start": {
+      "after": "webIn"
+     },
+     "length": 5.7,
+     "moment": "web",
+     "by": "model"
+    },
+    {
+     "id": "aiIn",
+     "target": "ai",
+     "verb": "enter",
+     "start": {
+      "part": "pa0l1tt",
+      "word": 12,
+      "said": "AI",
+      "by": "model",
+      "at": 6.8
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "ai",
+     "by": "model"
+    },
+    {
+     "id": "linkAiIn",
+     "target": "linkAi",
+     "verb": "enter",
+     "start": {
+      "with": "aiIn"
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "ai",
+     "by": "model"
+    },
+    {
+     "id": "linkAiFlow",
+     "target": "linkAi",
+     "verb": "drive",
+     "channel": "flow",
+     "start": {
+      "with": "aiIn",
+      "offset": 0.2
+     },
+     "length": 0.9,
+     "moment": "ai",
+     "by": "model"
+    },
+    {
+     "id": "aiScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "with": "aiIn"
+     },
+     "length": 0.5,
+     "moment": "ai",
+     "by": "model"
+    },
+    {
+     "id": "aiRun",
+     "target": "ai",
+     "verb": "drive",
+     "channel": "run",
+     "start": {
+      "after": "aiIn"
+     },
+     "length": 4.65,
+     "moment": "ai",
+     "by": "model"
+    },
+    {
+     "id": "camBack",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        450,
+        0.92
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pa0l1tt",
+      "word": 17,
+      "said": "billions",
+      "by": "model",
+      "at": 8.4
+     },
+     "length": 1.2,
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "gameSurge",
+     "target": "game",
+     "verb": "drive",
+     "channel": "surge",
+     "start": {
+      "with": "camBack"
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "bankSurge",
+     "target": "bank",
+     "verb": "drive",
+     "channel": "surge",
+     "start": {
+      "with": "camBack",
+      "offset": 0.05
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "webSurge",
+     "target": "web",
+     "verb": "drive",
+     "channel": "surge",
+     "start": {
+      "with": "camBack",
+      "offset": 0.1
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "aiSurge",
+     "target": "ai",
+     "verb": "drive",
+     "channel": "surge",
+     "start": {
+      "with": "camBack",
+      "offset": 0.15
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "billionsChip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "camBack"
+     },
+     "length": 0.4,
+     "moment": "billions",
+     "by": "model"
+    },
+    {
+     "id": "tinyScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "part": "pa0l1tt",
+      "word": 20,
+      "said": "tiny",
+      "by": "model",
+      "at": 9.3
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "tiny",
+     "by": "model"
+    },
+    {
+     "id": "tinyChip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "tinyScan"
+     },
+     "length": 0.4,
+     "moment": "tiny",
+     "by": "model"
+    },
+    {
+     "id": "chainGame",
+     "target": "linkGame",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pa0l1tt",
+      "word": 22,
+      "said": "one",
+      "by": "model",
+      "at": 10.25
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "moment": "chain",
+     "by": "model"
+    },
+    {
+     "id": "chainBank",
+     "target": "linkBank",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "chainGame",
+      "gap": -0.2
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "moment": "chain",
+     "by": "model"
+    },
+    {
+     "id": "chainWeb",
+     "target": "linkWeb",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "chainBank",
+      "gap": -0.2
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "moment": "chain",
+     "by": "model"
+    },
+    {
+     "id": "chainAi",
+     "target": "linkAi",
+     "verb": "drive",
+     "channel": "flow",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "chainWeb",
+      "gap": -0.2
+     },
+     "length": 0.5,
+     "ease": "eio",
+     "moment": "chain",
+     "by": "model"
+    },
+    {
+     "id": "chainChip",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "chainGame"
+     },
+     "length": 0.3,
+     "moment": "chain",
+     "by": "model"
+    },
+    {
+     "id": "chainScan",
+     "target": "memory",
+     "verb": "drive",
+     "channel": "scan",
+     "start": {
+      "with": "chainGame"
+     },
+     "length": 1.4,
+     "ease": "eio",
+     "moment": "chain",
+     "by": "model"
+    }
+   ],
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793304322610,
+    "cost": 0.3908,
+    "notes": "A cut opens straight on the familiar chip, 16-cell memory row and three instruction arrows (MOVE, ADD and STORE, now with no words). On \"bottom\" they run once at normal pace, faster on \"than\", and in a blur on \"that\". On \"Every\" the whole core shrinks to the centre of the frame. Then, on each noun, a swarm of hundreds of tiny copies of those same memory cells streams out of the core along a link and locks into a recognisable pictogram in one quadrant: a gamepad, a bank, a server rack and a neural network. On \"billions\" every swarm surges with step-flashes while the camera eases back. On \"one after another\" packets leave the core for each system in turn, then everything holds still."
+   }
+  },
+  "the-question@pilot": {
+   "scene": "the-question",
+   "length": 15.721,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Static frame on the whole layout. It eases in a touch toward the slot as the names collapse, then holds dead still.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "The processor, low in the centre of the frame: a cyan glass wireframe chip with pin ticks, a split glass lid and a die grid inside. Its lid opens to show the die grid when 'bottom' is said, and it flashes white-hot on 'chip', on 'steps' and on 'hundreds'.",
+     "means": "The single machine at the bottom that every language must run on.",
+     "at": {
+      "x": 800,
+      "y": 690,
+      "sc": 0.6
+     }
+    },
+    {
+     "id": "steps",
+     "type": "memory-row",
+     "about": "The row of 16 glass memory cells (0x00–0x0F) at half scale, just under the chip. It holds dim zeros with a live '5' at 0x07, plus the two values the previous scene wrote. A white-hot scan sweeps across it on 'simple steps', and cells 0x03 and 0x07 brighten on 'these'.",
+     "means": "The simple steps the chip does.",
+     "at": {
+      "x": 800,
+      "y": 820,
+      "sc": 0.5
+     },
+     "box": [
+      -445,
+      -32,
+      890,
+      104
+     ],
+     "params": {
+      "values": [
+       "0",
+       "0",
+       "0",
+       "7",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "12",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [],
+      "reads": [
+       3,
+       7
+      ]
+     }
+    },
+    {
+     "id": "pile",
+     "type": "name-pile",
+     "about": "Dozens of wordless glass name-plates, each with dash strokes in place of a name, heaping up in tiers above the chip. Front plates are bright cyan and back plates dimmer. The heap grows plate by plate, bursts larger on 'hundreds', then collapses inward into the slot.",
+     "means": "The hundreds of programming languages people invented on top of the chip.",
+     "at": {
+      "x": 800,
+      "y": 370
+     },
+     "box": [
+      -380,
+      -230,
+      760,
+      460
+     ],
+     "params": {
+      "max": 48,
+      "target": [
+       0,
+       -40
+      ]
+     }
+    },
+    {
+     "id": "gauge",
+     "type": "tick-gauge",
+     "about": "An unlabelled vertical tick scale on the left edge whose ticks light from the bottom as the heap of names grows. It reaches white-hot at the top on 'hundreds', then drains to a single lit tick as the names collapse into one.",
+     "means": "How many languages there are.",
+     "at": {
+      "x": 140,
+      "y": 450
+     },
+     "params": {
+      "n": 40
+     }
+    },
+    {
+     "id": "slot",
+     "type": "question-slot",
+     "about": "One empty glass slot with a dashed inner outline and a large glowing cyan question mark, sitting where the heap's names converge, above the chip. Amber corner brackets snap round it on 'one'.",
+     "means": "The single language that would replace them all, which does not exist yet.",
+     "at": {
+      "x": 800,
+      "y": 330
+     }
+    },
+    {
+     "id": "question",
+     "type": "title-text",
+     "about": "The words 'Why not one?' in large outlined cyan vector type, centred under the slot and revealed by a white-hot scan line. It stays readable through the pause.",
+     "means": "The question the video answers.",
+     "at": {
+      "x": 800,
+      "y": 480
+     },
+     "params": {
+      "text": "Why not one?",
+      "size": 60
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "chipIn",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "at": 0.1
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "stepsIn",
+     "target": "steps",
+     "verb": "enter",
+     "start": {
+      "with": "chipIn",
+      "offset": 0.2
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "gaugeIn",
+     "target": "gauge",
+     "verb": "enter",
+     "start": {
+      "after": "chipIn",
+      "gap": 0
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "pileA",
+     "target": "pile",
+     "verb": "drive",
+     "channel": "count",
+     "from": 0,
+     "to": 14,
+     "start": {
+      "part": "p0b35ay",
+      "word": 0,
+      "said": "If",
+      "by": "model",
+      "at": 1.23
+     },
+     "length": 3.6,
+     "ease": "linear",
+     "moment": "pile",
+     "by": "model"
+    },
+    {
+     "id": "gaugeA",
+     "target": "gauge",
+     "verb": "drive",
+     "channel": "lit",
+     "from": 0,
+     "to": 0.3,
+     "start": {
+      "with": "pileA"
+     },
+     "length": 3.6,
+     "moment": "pile",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse1",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "p0b35ay",
+      "word": 2,
+      "said": "chip,",
+      "by": "model",
+      "at": 1.94
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "chip",
+     "by": "model"
+    },
+    {
+     "id": "chipOpen",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p0b35ay",
+      "word": 5,
+      "said": "bottom,",
+      "by": "model",
+      "at": 3
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "moment": "bottom",
+     "by": "model"
+    },
+    {
+     "id": "stepsScan",
+     "target": "steps",
+     "verb": "drive",
+     "channel": "scan",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p0b35ay",
+      "word": 8,
+      "said": "simple",
+      "by": "model",
+      "at": 4.07
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "steps",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse2",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "stepsScan",
+      "offset": 0.35
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "steps",
+     "by": "model"
+    },
+    {
+     "id": "stepsRead",
+     "target": "steps",
+     "verb": "drive",
+     "channel": "read",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p0b35ay",
+      "word": 11,
+      "said": "these,",
+      "by": "model",
+      "at": 5.14
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "these",
+     "by": "model"
+    },
+    {
+     "id": "stepsReadOff",
+     "target": "steps",
+     "verb": "drive",
+     "channel": "read",
+     "from": 1,
+     "to": 0,
+     "start": {
+      "after": "stepsRead",
+      "gap": 0.6
+     },
+     "length": 0.4,
+     "ease": "eio",
+     "moment": "these",
+     "by": "model"
+    },
+    {
+     "id": "pileB",
+     "target": "pile",
+     "verb": "drive",
+     "channel": "count",
+     "from": 14,
+     "to": 24,
+     "start": {
+      "part": "p0b35ay",
+      "word": 12,
+      "said": "why",
+      "by": "model",
+      "at": 5.49
+     },
+     "length": 1.4,
+     "moment": "why",
+     "by": "model"
+    },
+    {
+     "id": "gaugeB",
+     "target": "gauge",
+     "verb": "drive",
+     "channel": "lit",
+     "from": 0.3,
+     "to": 0.5,
+     "start": {
+      "with": "pileB"
+     },
+     "length": 1.4,
+     "moment": "why",
+     "by": "model"
+    },
+    {
+     "id": "pileC",
+     "target": "pile",
+     "verb": "drive",
+     "channel": "count",
+     "from": 24,
+     "to": 48,
+     "start": {
+      "part": "p0b35ay",
+      "word": 16,
+      "said": "hundreds",
+      "by": "model",
+      "at": 6.91
+     },
+     "length": 1.3,
+     "ease": "eout",
+     "moment": "hundreds",
+     "by": "model"
+    },
+    {
+     "id": "gaugeC",
+     "target": "gauge",
+     "verb": "drive",
+     "channel": "lit",
+     "from": 0.5,
+     "to": 1,
+     "start": {
+      "with": "pileC"
+     },
+     "length": 1.3,
+     "ease": "eout",
+     "moment": "hundreds",
+     "by": "model"
+    },
+    {
+     "id": "chipPulse3",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "pileC",
+      "offset": 0.1
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "hundreds",
+     "by": "model"
+    },
+    {
+     "id": "collapse",
+     "target": "pile",
+     "verb": "drive",
+     "channel": "collapse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "prjpl07",
+      "word": 0,
+      "said": "Why",
+      "by": "model",
+      "at": 9.22
+     },
+     "length": 1,
+     "ease": "ein",
+     "moment": "collapse",
+     "by": "model"
+    },
+    {
+     "id": "gaugeDrain",
+     "target": "gauge",
+     "verb": "drive",
+     "channel": "lit",
+     "from": 1,
+     "to": 0.025,
+     "start": {
+      "with": "collapse"
+     },
+     "length": 1,
+     "ease": "ein",
+     "moment": "collapse",
+     "by": "model"
+    },
+    {
+     "id": "camPush",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        440,
+        1.04
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "collapse"
+     },
+     "length": 1.1,
+     "moment": "collapse",
+     "by": "model"
+    },
+    {
+     "id": "slotIn",
+     "target": "slot",
+     "verb": "enter",
+     "start": {
+      "with": "collapse",
+      "offset": 0.6
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "collapse",
+     "by": "model"
+    },
+    {
+     "id": "slotFocus",
+     "target": "slot",
+     "verb": "drive",
+     "channel": "focus",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "prjpl07",
+      "word": 3,
+      "said": "one",
+      "by": "model",
+      "at": 10.13
+     },
+     "length": 0.3,
+     "ease": "expo",
+     "moment": "one",
+     "by": "model"
+    },
+    {
+     "id": "slotPulse1",
+     "target": "slot",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "slotFocus"
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "one",
+     "by": "model"
+    },
+    {
+     "id": "questionIn",
+     "target": "question",
+     "verb": "enter",
+     "start": {
+      "part": "prjpl07",
+      "word": 4,
+      "said": "great",
+      "by": "model",
+      "at": 10.44
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "moment": "text",
+     "by": "model"
+    },
+    {
+     "id": "slotPulse2",
+     "target": "slot",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "prjpl07",
+      "word": 10,
+      "said": "everything?",
+      "by": "model",
+      "at": 12.27
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "everything",
+     "by": "model"
+    }
+   ],
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793304396560,
+    "cost": 0.2349,
+    "notes": "Hard cut to a fresh, sparse composition. The chip sits low in the centre on a small memory row, which stands for the 'simple steps'. Above the chip, dozens of wordless glass name-plates heap up, and a bare left-edge tick gauge lights up as their count climbs. On 'Why not design one', every plate collapses into a single empty glass slot holding a question mark. Amber brackets snap onto the slot on 'one', and 'Why not one?' scans in beneath it, then the frame holds dead still through the pause, with no answer and no axis."
+   }
+  },
+  "two-axes@pilot": {
+   "scene": "two-axes",
+   "length": 26.772,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "A static frame on the map and the name column, which eases in very slightly during the closing line.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "map",
+     "type": "axis-map",
+     "about": "The empty trade-off plane, left of centre. Its origin is at the bottom-left corner (360, 710), the horizontal axis runs right to x 1000, and the vertical axis runs up to y 170. Thin cyan vector axes with ticks and chevrons sit over a very dim dashed grid. There is no text in it.",
+     "means": "The map every language in the video will be placed on: machine speed and control against human speed and safety.",
+     "at": {
+      "x": 680,
+      "y": 440
+     },
+     "box": [
+      -320,
+      -270,
+      640,
+      540
+     ]
+    },
+    {
+     "id": "xlabel",
+     "type": "axis-label",
+     "about": "The horizontal axis's label, centred just under the bottom axis in cyan small-caps HUD type. It reads exactly 'Machine speed & hardware control'.",
+     "means": "How fast code runs and how directly it commands the hardware.",
+     "at": {
+      "x": 680,
+      "y": 762
+     },
+     "box": [
+      -300,
+      -20,
+      600,
+      40
+     ],
+     "params": {
+      "text": "Machine speed & hardware control"
+     }
+    },
+    {
+     "id": "ylabel",
+     "type": "axis-label",
+     "about": "The vertical axis's label, rotated to read bottom-to-top along the outside of the left axis in cyan small-caps HUD type. It reads exactly 'Human speed & safety guardrails'.",
+     "means": "How fast a person can write code and how hard it is to get wrong.",
+     "at": {
+      "x": 318,
+      "y": 440,
+      "rot": -1.5708
+     },
+     "box": [
+      -300,
+      -20,
+      600,
+      40
+     ],
+     "params": {
+      "text": "Human speed & safety guardrails"
+     }
+    },
+    {
+     "id": "n-c",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'C', top of the left column beside the map.",
+     "means": "C, not yet placed.",
+     "at": {
+      "x": 1190,
+      "y": 280
+     },
+     "params": {
+      "text": "C"
+     }
+    },
+    {
+     "id": "n-cpp",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'C++', in the left column.",
+     "means": "C++, not yet placed.",
+     "at": {
+      "x": 1190,
+      "y": 350
+     },
+     "params": {
+      "text": "C++"
+     }
+    },
+    {
+     "id": "n-cs",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'C#', in the left column.",
+     "means": "C#, not yet placed.",
+     "at": {
+      "x": 1190,
+      "y": 420
+     },
+     "params": {
+      "text": "C#"
+     }
+    },
+    {
+     "id": "n-rust",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'Rust', in the left column.",
+     "means": "Rust, not yet placed.",
+     "at": {
+      "x": 1190,
+      "y": 490
+     },
+     "params": {
+      "text": "Rust"
+     }
+    },
+    {
+     "id": "n-java",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'Java', bottom of the left column.",
+     "means": "Java, not yet placed.",
+     "at": {
+      "x": 1190,
+      "y": 560
+     },
+     "params": {
+      "text": "Java"
+     }
+    },
+    {
+     "id": "n-go",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'Go', top of the right column.",
+     "means": "Go, not yet placed.",
+     "at": {
+      "x": 1360,
+      "y": 280
+     },
+     "params": {
+      "text": "Go"
+     }
+    },
+    {
+     "id": "n-php",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'PHP', in the right column.",
+     "means": "PHP, not yet placed.",
+     "at": {
+      "x": 1360,
+      "y": 350
+     },
+     "params": {
+      "text": "PHP"
+     }
+    },
+    {
+     "id": "n-js",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'JS', in the right column.",
+     "means": "JavaScript, not yet placed.",
+     "at": {
+      "x": 1360,
+      "y": 420
+     },
+     "params": {
+      "text": "JS"
+     }
+    },
+    {
+     "id": "n-ts",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'TypeScript', in the right column.",
+     "means": "TypeScript, not yet placed.",
+     "at": {
+      "x": 1360,
+      "y": 490
+     },
+     "params": {
+      "text": "TypeScript"
+     }
+    },
+    {
+     "id": "n-py",
+     "type": "name-tag",
+     "about": "A faint glass tag reading 'Python', bottom of the right column.",
+     "means": "Python, not yet placed.",
+     "at": {
+      "x": 1360,
+      "y": 560
+     },
+     "params": {
+      "text": "Python"
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "map-in",
+     "target": "map",
+     "verb": "enter",
+     "start": {
+      "at": 0
+     },
+     "length": 1.4,
+     "ease": "eout",
+     "moment": "unfold",
+     "by": "model"
+    },
+    {
+     "id": "x-lite",
+     "target": "map",
+     "verb": "drive",
+     "channel": "xaxis",
+     "start": {
+      "part": "pawkgch",
+      "word": 2,
+      "said": "machine",
+      "by": "model",
+      "at": 3.95
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "moment": "x-axis",
+     "by": "model"
+    },
+    {
+     "id": "x-label-in",
+     "target": "xlabel",
+     "verb": "enter",
+     "start": {
+      "with": "x-lite",
+      "offset": 0.2
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "x-axis",
+     "by": "model"
+    },
+    {
+     "id": "x-run",
+     "target": "map",
+     "verb": "drive",
+     "channel": "xpulse",
+     "start": {
+      "part": "pawkgch",
+      "word": 7,
+      "said": "fast",
+      "by": "model",
+      "at": 5.75
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "x-fast",
+     "by": "model"
+    },
+    {
+     "id": "x-label-flash-1",
+     "target": "xlabel",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "after": "x-run",
+      "gap": -0.2
+     },
+     "length": 0.5,
+     "moment": "x-fast",
+     "by": "model"
+    },
+    {
+     "id": "x-run-2",
+     "target": "map",
+     "verb": "drive",
+     "channel": "xpulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pawkgch",
+      "word": 13,
+      "said": "directly",
+      "by": "model",
+      "at": 7.45
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "x-direct",
+     "by": "model"
+    },
+    {
+     "id": "x-label-flash-2",
+     "target": "xlabel",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pawkgch",
+      "word": 17,
+      "said": "hardware.",
+      "by": "model",
+      "at": 8.85
+     },
+     "length": 0.6,
+     "moment": "x-hardware",
+     "by": "model"
+    },
+    {
+     "id": "y-lite",
+     "target": "map",
+     "verb": "drive",
+     "channel": "yaxis",
+     "start": {
+      "part": "p7lk2gy",
+      "word": 3,
+      "said": "human",
+      "by": "model",
+      "at": 10.25
+     },
+     "length": 0.7,
+     "ease": "eio",
+     "moment": "y-axis",
+     "by": "model"
+    },
+    {
+     "id": "y-label-in",
+     "target": "ylabel",
+     "verb": "enter",
+     "start": {
+      "with": "y-lite",
+      "offset": 0.2
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "y-axis",
+     "by": "model"
+    },
+    {
+     "id": "y-run",
+     "target": "map",
+     "verb": "drive",
+     "channel": "ypulse",
+     "start": {
+      "part": "p7lk2gy",
+      "word": 8,
+      "said": "fast",
+      "by": "model",
+      "at": 11.75
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "y-fast",
+     "by": "model"
+    },
+    {
+     "id": "y-label-flash-1",
+     "target": "ylabel",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "after": "y-run",
+      "gap": -0.2
+     },
+     "length": 0.5,
+     "moment": "y-fast",
+     "by": "model"
+    },
+    {
+     "id": "y-run-2",
+     "target": "map",
+     "verb": "drive",
+     "channel": "ypulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p7lk2gy",
+      "word": 16,
+      "said": "hard",
+      "by": "model",
+      "at": 14.05
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "y-hard",
+     "by": "model"
+    },
+    {
+     "id": "y-label-flash-2",
+     "target": "ylabel",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p7lk2gy",
+      "word": 21,
+      "said": "wrong.",
+      "by": "model",
+      "at": 15.1
+     },
+     "length": 0.6,
+     "moment": "y-wrong",
+     "by": "model"
+    },
+    {
+     "id": "c-in",
+     "target": "n-c",
+     "verb": "enter",
+     "start": {
+      "part": "pqkgzgh",
+      "word": 0,
+      "said": "Every",
+      "by": "model",
+      "at": 15.76
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "cpp-in",
+     "target": "n-cpp",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.12
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "cs-in",
+     "target": "n-cs",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.24
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "rust-in",
+     "target": "n-rust",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.36
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "java-in",
+     "target": "n-java",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.48
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "go-in",
+     "target": "n-go",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.6
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "php-in",
+     "target": "n-php",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.72
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "js-in",
+     "target": "n-js",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.84
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "ts-in",
+     "target": "n-ts",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 0.96
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "py-in",
+     "target": "n-py",
+     "verb": "enter",
+     "start": {
+      "with": "c-in",
+      "offset": 1.08
+     },
+     "length": 0.45,
+     "ease": "eout",
+     "moment": "names",
+     "by": "model"
+    },
+    {
+     "id": "map-sweep",
+     "target": "map",
+     "verb": "drive",
+     "channel": "sweep",
+     "start": {
+      "part": "pqkgzgh",
+      "word": 6,
+      "said": "somewhere",
+      "by": "model",
+      "at": 17.7
+     },
+     "length": 1.2,
+     "ease": "eio",
+     "moment": "somewhere",
+     "by": "model"
+    },
+    {
+     "id": "map-probe",
+     "target": "map",
+     "verb": "drive",
+     "channel": "probe",
+     "start": {
+      "part": "pajkada",
+      "word": 8,
+      "said": "why",
+      "by": "model",
+      "at": 21.35
+     },
+     "length": 2.6,
+     "ease": "linear",
+     "moment": "no-spot",
+     "by": "model"
+    },
+    {
+     "id": "names-pulse-c",
+     "target": "n-c",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "part": "pajkada",
+      "word": 17,
+      "said": "game,",
+      "by": "model",
+      "at": 24.05
+     },
+     "length": 0.6,
+     "moment": "needs",
+     "by": "model"
+    },
+    {
+     "id": "names-pulse-js",
+     "target": "n-js",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "names-pulse-c",
+      "offset": 0.6
+     },
+     "length": 0.6,
+     "moment": "needs",
+     "by": "model"
+    },
+    {
+     "id": "names-pulse-py",
+     "target": "n-py",
+     "verb": "drive",
+     "channel": "pulse",
+     "start": {
+      "with": "names-pulse-c",
+      "offset": 1.3
+     },
+     "length": 0.6,
+     "moment": "needs",
+     "by": "model"
+    },
+    {
+     "id": "cam-push",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        790,
+        450,
+        1.03
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pajkada",
+      "word": 0,
+      "said": "By",
+      "by": "model",
+      "at": 19.1
+     },
+     "length": 7.3,
+     "moment": "close",
+     "by": "model"
+    }
+   ],
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793304479795,
+    "cost": 0.268,
+    "notes": "Hard cut to an empty glass trade-off plane in the left-centre of the void. Its two axes are dim at first, and each one lights and labels itself with a white-hot head on 'machine' and on 'human', then a packet runs along it on 'fast'. The ten language names fade in faintly as an unplaced column of glass tags to the right of the map on 'Every language'. A scan sweeps the empty plane on 'somewhere on this map', and a probe reticle wanders it without settling on 'no single spot wins', while the camera eases in slightly to the end."
+   }
+  },
+  "layers@pilot": {
+   "scene": "layers",
+   "length": 16.777,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "Opens on the full frame showing the whole stack area. At the end it eases down and in onto the chip and memory row (the ground floor).",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "mem",
+     "type": "memory-row",
+     "about": "The 16-cell glass memory row at the very bottom, centred, scaled to 0.9. It is the base of the ground floor: dim cells showing '0' and cell 0x07 live showing '5', with tiny dim address labels beneath.",
+     "means": "Raw memory, the bottom of the stack together with the chip.",
+     "at": {
+      "x": 800,
+      "y": 800,
+      "sc": 0.9
+     },
+     "params": {
+      "values": [
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "writes": [],
+      "reads": []
+     }
+    },
+    {
+     "id": "chip",
+     "type": "chip",
+     "about": "The processor package, scaled to 0.55 (about 132 px), centred just above the memory row. It is a cyan glass wireframe slab with pin ticks and a split lid over a dim die grid.",
+     "means": "The bare chip: the ground floor the layers stack on.",
+     "at": {
+      "x": 800,
+      "y": 645,
+      "sc": 0.55
+     }
+    },
+    {
+     "id": "layer1",
+     "type": "layer-slab",
+     "about": "The first abstraction layer, a wide cyan glass slab resting on top of the chip, with its bottom edge just above the chip's lid. It is empty at first; later three larger glass blocks slide over its face, covering the twelve tiny step tiles inside it.",
+     "means": "A language layer that hides fiddly detail beneath bigger pieces.",
+     "at": {
+      "x": 800,
+      "y": 520
+     },
+     "params": {
+      "blocks": 3
+     }
+    },
+    {
+     "id": "steps",
+     "type": "step-row",
+     "about": "Twelve tiny cyan glass step tiles in a row, centred inside the first layer's front face. They flicker with busy single-step flashes, then dim to faint outlines as the three large blocks slide over them, four tiles under each block.",
+     "means": "The many small machine steps a layer hides.",
+     "at": {
+      "x": 800,
+      "y": 520
+     }
+    },
+    {
+     "id": "wall",
+     "type": "wall-barrier",
+     "about": "A low, wide dim-cyan brick wall that rises from the top of the first layer. It takes a single magenta impact flash from below, then settles back to dim cyan and stays as the next floor's footing.",
+     "means": "The wall programmers hit with the current layer.",
+     "at": {
+      "x": 800,
+      "y": 415
+     }
+    },
+    {
+     "id": "layer2",
+     "type": "layer-slab",
+     "about": "A second abstraction layer: the same wide cyan glass slab as an empty outline with no blocks, settling on top of the wall.",
+     "means": "The new layer someone added to get past the wall.",
+     "at": {
+      "x": 800,
+      "y": 305
+     },
+     "params": {
+      "blocks": 0
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "chip-in",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "at": 0.1
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "ground",
+     "by": "model"
+    },
+    {
+     "id": "mem-in",
+     "target": "mem",
+     "verb": "enter",
+     "start": {
+      "with": "chip-in",
+      "offset": 0.3
+     },
+     "length": 0.9,
+     "ease": "eout",
+     "moment": "ground",
+     "by": "model"
+    },
+    {
+     "id": "mem-scan",
+     "target": "mem",
+     "verb": "drive",
+     "channel": "scan",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p4ov5sx",
+      "word": 6,
+      "said": "stack",
+      "by": "model",
+      "at": 1.55
+     },
+     "length": 0.9,
+     "ease": "eio",
+     "moment": "stack",
+     "by": "model"
+    },
+    {
+     "id": "chip-open",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "open",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "p4ov5sx",
+      "word": 11,
+      "said": "bare",
+      "by": "model",
+      "at": 2.95
+     },
+     "length": 0.6,
+     "ease": "eio",
+     "moment": "bare-chip",
+     "by": "model"
+    },
+    {
+     "id": "chip-pulse1",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "chip-open",
+      "offset": 0.35
+     },
+     "length": 0.6,
+     "moment": "bare-chip",
+     "by": "model"
+    },
+    {
+     "id": "layer1-in",
+     "target": "layer1",
+     "verb": "enter",
+     "start": {
+      "part": "pb0f9ak",
+      "word": 0,
+      "said": "Each",
+      "by": "model",
+      "at": 3.65
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "layer-one",
+     "by": "model"
+    },
+    {
+     "id": "layer1-pulse",
+     "target": "layer1",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pb0f9ak",
+      "word": 4,
+      "said": "layer",
+      "by": "model",
+      "at": 4.65
+     },
+     "length": 0.6,
+     "moment": "layer-word",
+     "by": "model"
+    },
+    {
+     "id": "chip-pulse2",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pb0f9ak",
+      "word": 10,
+      "said": "below.",
+      "by": "model",
+      "at": 6.1
+     },
+     "length": 0.5,
+     "moment": "below",
+     "by": "model"
+    },
+    {
+     "id": "steps-in",
+     "target": "steps",
+     "verb": "enter",
+     "start": {
+      "part": "ph4mdr1",
+      "word": 0,
+      "said": "A",
+      "by": "model",
+      "at": 6.55
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "steps",
+     "by": "model"
+    },
+    {
+     "id": "steps-run",
+     "target": "steps",
+     "verb": "drive",
+     "channel": "run",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "ph4mdr1",
+      "word": 2,
+      "said": "hides",
+      "by": "model",
+      "at": 7.2
+     },
+     "length": 1.8,
+     "moment": "fiddly",
+     "by": "model"
+    },
+    {
+     "id": "layer1-cover",
+     "target": "layer1",
+     "verb": "drive",
+     "channel": "cover",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "ph4mdr1",
+      "word": 6,
+      "said": "underneath,",
+      "by": "model",
+      "at": 8.4
+     },
+     "length": 1,
+     "ease": "eio",
+     "moment": "cover",
+     "by": "model"
+    },
+    {
+     "id": "steps-hide",
+     "target": "steps",
+     "verb": "drive",
+     "channel": "hide",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "layer1-cover",
+      "offset": 0.2
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "moment": "cover",
+     "by": "model"
+    },
+    {
+     "id": "blocks-pulse",
+     "target": "layer1",
+     "verb": "drive",
+     "channel": "blockpulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "ph4mdr1",
+      "word": 12,
+      "said": "bigger",
+      "by": "model",
+      "at": 10.25
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "moment": "bigger",
+     "by": "model"
+    },
+    {
+     "id": "wall-in",
+     "target": "wall",
+     "verb": "enter",
+     "start": {
+      "part": "pfaogtc",
+      "word": 1,
+      "said": "every",
+      "by": "model",
+      "at": 11.45
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "wall-rise",
+     "by": "model"
+    },
+    {
+     "id": "wall-hit",
+     "target": "wall",
+     "verb": "drive",
+     "channel": "hit",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pfaogtc",
+      "word": 6,
+      "said": "wall,",
+      "by": "model",
+      "at": 12.9
+     },
+     "length": 0.6,
+     "moment": "hit-wall",
+     "by": "model"
+    },
+    {
+     "id": "layer2-in",
+     "target": "layer2",
+     "verb": "enter",
+     "start": {
+      "part": "pfaogtc",
+      "word": 8,
+      "said": "added",
+      "by": "model",
+      "at": 13.5
+     },
+     "length": 0.8,
+     "ease": "eout",
+     "moment": "new-layer",
+     "by": "model"
+    },
+    {
+     "id": "layer2-pulse",
+     "target": "layer2",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pfaogtc",
+      "word": 11,
+      "said": "layer.",
+      "by": "model",
+      "at": 14.4
+     },
+     "length": 0.5,
+     "moment": "new-layer-word",
+     "by": "model"
+    },
+    {
+     "id": "cam-down",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        800,
+        690,
+        1.45
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "part": "pfcm5gt",
+      "word": 0,
+      "said": "The",
+      "by": "model",
+      "at": 14.95
+     },
+     "length": 1.3,
+     "moment": "bottom-floor",
+     "by": "model"
+    },
+    {
+     "id": "layer2-dim",
+     "target": "layer2",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.3,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "cam-down"
+     },
+     "length": 0.9,
+     "moment": "bottom-floor",
+     "by": "model"
+    },
+    {
+     "id": "wall-dim",
+     "target": "wall",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.3,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "cam-down"
+     },
+     "length": 0.9,
+     "moment": "bottom-floor",
+     "by": "model"
+    },
+    {
+     "id": "layer1-dim",
+     "target": "layer1",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.35,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "cam-down",
+      "offset": 0.1
+     },
+     "length": 0.9,
+     "moment": "bottom-floor",
+     "by": "model"
+    },
+    {
+     "id": "steps-dim",
+     "target": "steps",
+     "verb": "keys",
+     "channel": "at.a",
+     "keys": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.35,
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "cam-down",
+      "offset": 0.1
+     },
+     "length": 0.9,
+     "moment": "bottom-floor",
+     "by": "model"
+    },
+    {
+     "id": "chip-pulse3",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pulse",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "part": "pfcm5gt",
+      "word": 2,
+      "said": "floor",
+      "by": "model",
+      "at": 15.45
+     },
+     "length": 0.6,
+     "moment": "floor",
+     "by": "model"
+    },
+    {
+     "id": "mem-scan2",
+     "target": "mem",
+     "verb": "drive",
+     "channel": "scan",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "with": "chip-pulse3",
+      "offset": 0.3
+     },
+     "length": 0.8,
+     "ease": "eio",
+     "moment": "floor",
+     "by": "model"
+    }
+   ],
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793304580785,
+    "cost": 0.3058,
+    "notes": "Fresh composition on the cut. The ground floor (a small chip sitting just above a 16-cell memory row) fills the bottom of the centre third, and the stack builds straight upward from it. First comes a wide glass layer slab resting on the chip, whose row of twelve tiny flickering steps is covered by three larger glass blocks. Then a dim brick wall rises on the slab, takes one magenta impact flash on 'wall', and a second empty slab settles on top of it. On 'The bottom floor first' the upper floors dim and the camera eases down onto the chip and memory, handing over to the machine-code scene."
    }
   }
  }

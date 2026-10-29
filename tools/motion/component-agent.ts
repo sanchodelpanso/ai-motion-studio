@@ -17,7 +17,7 @@ import { readyAssets } from '../../src/storyboard/assets.ts';
 import { engineClient } from '../engine-client.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
-import { mgPage } from './page.ts';
+import { mgPageAlive, readyMgPage } from './page.ts';
 import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, writeMotion } from './store.ts';
 
 /** Sends back code that fails its checks, at most this many times. */
@@ -66,8 +66,8 @@ export async function writeComponent(r: ComponentRequest, log: (line: string) =>
   try { return await write(r, log); } finally { running.delete(r.board); }
 }
 
-async function write(r: ComponentRequest, log: (line: string) => void) {
-  const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
+/** Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base. */
+async function setup(r: ComponentRequest) {
   const doc = await readStoryboard(r.board), motion = await readMotion(r.board);
   if (!motion) throw new Error('This storyboard has no motion graph.');
   const seq = r.key ? motion.sequences[r.key] : undefined;
@@ -88,24 +88,53 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   const base = def.extends ? codes.find(k => k.type === def.extends) : undefined;
   if (def.extends && !base) throw new Error(`"${r.type}" extends "${def.extends}", which has no code yet: write that one first.`);
 
-  const chat = engineClient(engine, { effort: r.effort, json: false });
-  let cost = 0;
-  const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages }); cost += reply.cost ?? 0; return reply.content; };
-  const page = await mgPage();
   const draw = async (code: string): Promise<SpecimenResult> => {
     const input: SpecimenInput = {
       components: componentsSource(lookCode.style, [...KIT_CODE, ...(base ? [base] : []), { type: r.type, base: def.extends, code }], lookCode.shared, 'cut'),
       type: r.type, def, samples: uses.slice(0, 4).map(u => ({ label: u.id, params: u.params, box: u.box })), assets: readyAssets(doc),
     };
-    try { return await page.evaluate(i => window.__mg!.specimens(JSON.parse(i) as SpecimenInput), JSON.stringify(input)); }
-    catch (e) { return { sheet: '', errors: [(e as Error).message.split('\n')[0]], impure: [], readsTime: [] }; }
+    // the page gone (reloaded, crashed) is not the code's fault: it is drawn again once the page is back, and the job
+    // stops rather than send the code back if it does not come back
+    for (let tries = 0; ; tries++) {
+      const page = await readyMgPage();
+      try { return await page.evaluate(i => window.__mg!.specimens(JSON.parse(i) as SpecimenInput), JSON.stringify(input)); }
+      catch (e) {
+        const why = (e as Error).message.split('\n')[0];
+        if (await mgPageAlive(page)) return { sheet: '', errors: [why], impure: [], readsTime: [] };
+        if (tries) throw new Error(`The render page stopped while drawing ${r.type}'s specimens: ${why}`);
+      }
+    }
   };
-  const problemsOf = (code: string, s: SpecimenResult | null): Problem[] => [
-    ...codeProblems(code).map(m => ({ level: 'error' as const, where: 'code', message: m })),
-    ...(s?.errors ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: m })),
-    ...(s?.impure ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: `${m} draws differently twice with the same params and channels.` })),
-    ...(s?.readsTime ?? []).map(m => ({ level: 'warning' as const, where: 'specimen', message: `${m} changes with the ambient clock alone (fine only for its own idle motion).` })),
-  ];
+  return { doc, motion, def, uses, look, base, draw };
+}
+
+const problemsOf = (code: string, s: SpecimenResult | null): Problem[] => [
+  ...codeProblems(code).map(m => ({ level: 'error' as const, where: 'code', message: m })),
+  ...(s?.errors ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: m })),
+  ...(s?.impure ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: `${m} draws differently twice with the same params and channels.` })),
+  ...(s?.readsTime ?? []).map(m => ({ level: 'warning' as const, where: 'specimen', message: `${m} changes with the ambient clock alone (fine only for its own idle motion).` })),
+];
+async function saveSheet(r: ComponentRequest, sheet: SpecimenResult | null) {
+  if (!sheet?.sheet) return;
+  await mkdir(path.dirname(sheetFile(r.board, r.type, r.key)), { recursive: true });
+  await writeFile(sheetFile(r.board, r.type, r.key), Buffer.from(sheet.sheet.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
+}
+
+/** A type's code as it is kept, drawn again on its specimen sheet, with no model: the sheet is saved when it passes. */
+export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' | 'key'>) {
+  const { motion, draw } = await setup(r), file = (r.key ? motion.sequences[r.key].components![r.type] : motion.components[r.type])?.code?.file;
+  if (!file) throw new Error(`"${r.type}" has no code yet.`);
+  const code = await readFile(codePath(r.board, file), 'utf8'), sheet = codeProblems(code).length ? null : await draw(code), problems = problemsOf(code, sheet);
+  if (!problems.some(p => p.level === 'error')) await saveSheet(r, sheet);
+  return { file, problems, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null };
+}
+
+async function write(r: ComponentRequest, log: (line: string) => void) {
+  const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
+  const { motion, def, uses, look, base, draw } = await setup(r);
+  const chat = engineClient(engine, { effort: r.effort, json: false });
+  let cost = 0;
+  const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages }); cost += reply.cost ?? 0; return reply.content; };
 
   const messages: ChatMessage[] = [{ role: 'user', content: componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code } }) }];
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
@@ -136,10 +165,7 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
   const file = codeFile(r.type, r.key);
   await mkdir(path.dirname(codePath(r.board, file)), { recursive: true });
   await writeFile(codePath(r.board, file), `${code.trim()}\n`);
-  if (sheet?.sheet) {
-    await mkdir(path.dirname(sheetFile(r.board, r.type, r.key)), { recursive: true });
-    await writeFile(sheetFile(r.board, r.type, r.key), Buffer.from(sheet.sheet.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
-  }
+  await saveSheet(r, sheet);
   const latest = await readMotion(r.board) ?? motion;
   if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file } };
   else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file } };

@@ -54,7 +54,9 @@ export interface SolveEnv {
 
 /**
  * The layout, with each moment that has a word moved onto it and every moment's length fitted to the room before
- * the next (solveSync, VS-07). Without a voice, every clip plays where the layout puts it.
+ * the next (solveSync, VS-07). Without a voice, every clip plays where the layout puts it. A moment with a clip timed
+ * by hand is a fixed point (MG-08): it plays on its word, or at its seconds, at its own length, and the model's
+ * moments are fitted round it.
  */
 export function solveTiming(seq: Sequence, env?: SolveEnv): Timing {
   const laid = layout(seq);
@@ -64,15 +66,19 @@ export function solveTiming(seq: Sequence, env?: SolveEnv): Timing {
     const id = c.moment ?? c.id;
     moments.set(id, [...moments.get(id) ?? [], c]);
   }
+  const hand = (clips: Clip[]) => clips.some(c => c.by === 'hand');
   const anchors = [...moments].flatMap(([moment, clips]) => {
     const ref = clips.map(c => c.start).find(isWord);
     const at = ref && env.wordAt(ref);
-    return ref && at != null ? [{ moment, at, edge: ref.edge ?? 'start', weight: ref.by === 'hand' ? 3 : 1.5 }] : [];
+    if (ref && at != null) return [{ moment, at, edge: ref.edge ?? 'start' as const, weight: hand(clips) ? 1e6 : ref.by === 'hand' ? 3 : 1.5 }];
+    // put at seconds by hand: those seconds are where it plays, not a place in the drawing
+    const secs = hand(clips) ? clips.map(c => c.start).find((s): s is { at: number } => 'at' in s && !isWord(s)) : undefined;
+    return secs ? [{ moment, at: Math.min(...clips.map(c => laid.get(c.id)![0])), edge: 'start' as const, weight: 1e6 }] : [];
   });
   const r = solveSync({
     moments: [...moments].map(([id, clips]) => {
       const events = clips.map(c => ({ key: c.id, from: laid.get(c.id)![0], to: laid.get(c.id)![1] }));
-      return { id, from: Math.min(...events.map(e => e.from)), to: Math.max(...events.map(e => e.to)), events };
+      return { id, from: Math.min(...events.map(e => e.from)), to: Math.max(...events.map(e => e.to)), events, fixed: hand(clips) };
     }),
     anchors, duration: env.duration, drawn: seq.length,
   });

@@ -1,5 +1,6 @@
 import type { BoardPreview } from './board-preview.ts';
-import type { MotionView } from '../mg/types.ts';
+import type { Op } from '../mg/ops.ts';
+import type { MotionSceneView, MotionView } from '../mg/types.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
 import type { ObjectMarks, ObjectScan, SceneTrace, SuggestRequest, TraceCode } from './object-scan.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
@@ -179,6 +180,12 @@ export const motionApi = {
   /** The component job writes a type's code in the look (key: the take whose own type it is); answers once it is saved. */
   component: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/component`, send('POST', { type, key }))
     .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number }>(r)),
+  /** Ops on a scene's graph, kept by hand (MG-12): the scene comes back solved, with the ops that undo them. */
+  ops: (board: string, key: string, ops: Op[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/ops`, send('POST', { key, ops }))
+    .then(r => json<{ view: MotionSceneView; inverse: Op[] }>(r)),
+  /** A take's own types (all of them, or those named) made the board's, for every scene to place. */
+  share: (board: string, key: string, types?: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/share`, send('POST', { key, types }))
+    .then(r => json<{ shared: string[]; kept: { type: string; why: string }[] }>(r)),
 };
 
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */

@@ -2,13 +2,18 @@
 // any component has code. Graph shows the nodes, what is inside what and what is timed from what; Wireframe plays
 // every node as its box, through the camera or from the world with the camera's frame on it; Render draws the nodes
 // whose components have code in the look, the rest as boxes, and can draw the selected node alone. Clicking a node
-// anywhere shows its description, its channels now and its clips.
+// anywhere shows its description, its channels now and its clips. On the timeline a clip is retimed by hand (MG-12):
+// dragged, its moment moves and lands on the word it is dropped on; its end dragged, the moment stretches. The page
+// solves at once while dragging, and sends the change as ops when it is dropped; ⌘Z undoes it.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { cameraOf, evaluate, REFERENCE_VIEW } from '../mg/evaluate.ts';
 import { compileComponents, paintFlat, type CompiledComponents } from '../mg/flat.ts';
-import { isWord, type Timing } from '../mg/time.ts';
-import type { Clip, ComponentDef, FrameState, Instance, LayerState, MotionSceneView, MotionView, View } from '../mg/types.ts';
+import { moveOps, spokenWords, stretchOps, wordAtOf, type SpokenWord, type Tie } from '../mg/edit.ts';
+import { applyOps, refused, type Op } from '../mg/ops.ts';
+import { isWord, solveTiming, type Timing } from '../mg/time.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, View } from '../mg/types.ts';
+import { SYNC } from './sync.ts';
 import { channelOf } from '../mg/validate.ts';
 import { hitAt, paintWireframe, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
 import { motionApi } from './api.ts';
@@ -31,6 +36,12 @@ const startText = (c: Clip) => {
   const s = c.start;
   return isWord(s) ? `on “${s.said}” (${s.part}, word ${s.word})` : 'with' in s ? `with ${s.with}${s.offset ? ` + ${s.offset} s` : ''}` : 'after' in s ? `after ${s.after}${s.gap ? ` + ${s.gap} s` : ''}` : `at ${s.at} s`;
 };
+/** What retiming needs: the graph as saved and solved, its words, and where a drag's ops go while dragging and when dropped. */
+interface Retime {
+  words: SpokenWord[]; seq: MotionSceneView['seq']; timing: Timing; busy: boolean;
+  drag(ops: Op[] | null): void; drop(ops: Op[], label: string): void;
+}
+const EASES: Ease[] = ['linear', 'ein', 'eout', 'eio', 'expo', 'bout'];
 const verbText = (c: Clip) => c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} ${c.from ?? '·'} → ${c.to ?? 1}` : c.verb;
 
 export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc; index: number; onPick(i: number): void }) {
@@ -46,6 +57,10 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   const [alone, setAlone] = useState(false);
   const [compiled, setCompiled] = useState<{ scene: string; made: CompiledComponents | null; missing: string[]; error?: string } | null>(null);
   const [agent, setAgent] = useState<{ busy: boolean; fresh: boolean; note: string; error?: boolean }>({ busy: false, fresh: false, note: '' });
+  // Retiming: the graph as it is being dragged, solved at once; what was done, to undo and redo, per scene
+  const [draft, setDraft] = useState<{ seq: MotionSceneView['seq']; timing: Timing } | null>(null);
+  const [history, setHistory] = useState<{ key: string; undo: { ops: Op[]; label: string }[]; redo: { ops: Op[]; label: string }[] }>({ key: '', undo: [], redo: [] });
+  const [edit, setEdit] = useState<{ note: string; error?: boolean; busy?: boolean }>({ note: '' });
 
   const load = useCallback(() => {
     setError('');
@@ -56,6 +71,42 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   // The scene: the one picked on the board when it has a graph, else the first with one.
   const sv: MotionSceneView | undefined = data?.scenes.find(s => s.key === sceneId) ?? data?.scenes.find(s => s.index === index) ?? data?.scenes[0];
   useEffect(() => { if (sv && sv.key !== sceneId) { setSceneId(sv.key); setT(0); setSelected(null); setClipSel(null); } }, [sv, sceneId]);
+  useEffect(() => { if (sv && history.key !== sv.key) { setHistory({ key: sv.key, undo: [], redo: [] }); setDraft(null); setEdit({ note: '' }); } }, [sv, history.key]);
+  const numbers = doc.voice?.numbers ?? true;
+  const words = useMemo(() => sv ? spokenWords(sv.parts, numbers) : [], [sv, numbers]);
+  const solveEnv = useMemo(() => sv && sv.parts.some(p => p.words.length) ? { duration: sv.duration, wordAt: wordAtOf(sv.parts, numbers) } : undefined, [sv, numbers]);
+  /** The ops applied to the graph as saved and solved at once, for the preview; null when they are refused. */
+  const preview = useCallback((ops: Op[]) => {
+    if (!sv || !data) return null;
+    const r = applyOps(sv.seq, ops, { by: 'hand', defs: data.defs });
+    if (refused(r)) return null;
+    try { return { seq: r.seq, timing: solveTiming(r.seq, solveEnv) }; } catch { return null; }
+  }, [sv, data, solveEnv]);
+  /** Ops sent to be kept: the scene comes back solved by the server, and what undoes them goes on the undo list. */
+  const commit = useCallback(async (ops: Op[], label: string, to: 'undo' | 'redo' | 'new' = 'new') => {
+    if (!sv || !ops.length) { setDraft(null); return; }
+    setEdit({ note: `${label}…`, busy: true });
+    try {
+      const r = await motionApi.ops(doc.id, sv.key, ops);
+      setData(d => d && { ...d, scenes: d.scenes.map(x => x.key === r.view.key ? r.view : x) });
+      setHistory(h => to === 'undo' ? { ...h, undo: h.undo.slice(0, -1), redo: [...h.redo, { ops: r.inverse, label }] }
+        : to === 'redo' ? { ...h, redo: h.redo.slice(0, -1), undo: [...h.undo, { ops: r.inverse, label }] }
+        : { ...h, undo: [...h.undo, { ops: r.inverse, label }], redo: [] });
+      setEdit({ note: to === 'undo' ? `${tr('Undone')}: ${label}` : to === 'redo' ? `${tr('Redone')}: ${label}` : label });
+    } catch (e) { setEdit({ note: (e as Error).message, error: true }); }
+    setDraft(null);
+  }, [sv, doc.id]);
+  const undo = useCallback(() => { const u = history.undo.at(-1); if (u && !edit.busy) void commit(u.ops, u.label, 'undo'); }, [history, edit.busy, commit]);
+  const redo = useCallback(() => { const u = history.redo.at(-1); if (u && !edit.busy) void commit(u.ops, u.label, 'redo'); }, [history, edit.busy, commit]);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || (e.target as Element)?.closest?.('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      if (e.shiftKey) redo(); else undo();
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [undo, redo]);
   // The sequence agent: the scene written anew as a take beside it, opened when it is saved.
   const writeTake = (scene: string) => {
     setAgent(a => ({ ...a, busy: true, note: tr('The agent is writing the scene as a graph: about two minutes…'), error: false }));
@@ -71,20 +122,22 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     if (s) onPick(s.index);
   };
 
-  const timing: Timing | null = useMemo(() => sv ? { laid: new Map(sv.laid), solved: new Map(sv.solved), dropped: sv.dropped } : null, [sv]);
+  const saved: Timing | null = useMemo(() => sv ? { laid: new Map(sv.laid), solved: new Map(sv.solved), dropped: sv.dropped } : null, [sv]);
+  const timing = draft?.timing ?? saved, seq = draft?.seq ?? sv?.seq;
   const errors = sv?.problems.filter(p => p.level === 'error') ?? [];
   const frameAt = useCallback((at: number): FrameState | null => {
-    if (!sv || !timing || !data || errors.length) return null;
+    if (!seq || !timing || !data || errors.length) return null;
     // (evaluate adds the sequence's own types to the board's)
-    try { return evaluate(sv.seq, at, { timing, defs: data.defs }); } catch { return null; }
-  }, [sv, timing, data, errors.length]);
+    try { return evaluate(seq, at, { timing, defs: data.defs }); } catch { return null; }
+  }, [seq, timing, data, errors.length]);
   const frame = useMemo(() => frameAt(t), [frameAt, t]);
+  // the whole stage as saved: it does not jump about while a clip is dragged
   const world = useMemo<View>(() => {
-    if (!sv) return REFERENCE_VIEW;
+    if (!sv || !saved || !data || errors.length) return REFERENCE_VIEW;
     const fs: FrameState[] = [];
-    for (let at = 0; at <= sv.duration; at += .5) { const f = frameAt(at); if (f) fs.push(f); }
+    for (let at = 0; at <= sv.duration; at += .5) { try { fs.push(evaluate(sv.seq, at, { timing: saved, defs: data.defs })); } catch { /* drawn as it can be */ } }
     return worldView(fs);
-  }, [sv, frameAt]);
+  }, [sv, saved, data, errors.length]);
   const layers = useMemo(() => layersById(frame), [frame]);
 
   // Render: the look's components compiled for the scene, once.
@@ -163,6 +216,11 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   if (!sv) return <div className="mg-empty"><p>{tr('No scene of this storyboard is a motion graph yet.')}</p><p className="hint">{tr('A scene becomes one when its graph is written to storyboards/motion/{board}.json.', { board: doc.id })}</p></div>;
 
   const camera = cameraOf(sv.seq), camId = camera?.id ?? 'camera';
+  const retime: Retime | null = saved && !errors.length ? {
+    words, seq: sv.seq, timing: saved, busy: !!edit.busy,
+    drag: ops => setDraft(ops ? preview(ops) : null),
+    drop: (ops, label) => void commit(ops, label),
+  } : null;
   const node = selected ? sv.seq.instances.find(n => n.id === selected) : undefined;
   const nodeLayer = selected ? layers.get(selected) : undefined;
   const own = sv.seq.components ?? {};
@@ -187,12 +245,15 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
       </div>}
       {mode !== 'graph' && <label className="mg-check"><input type="checkbox" checked={alone} disabled={!selected} onChange={e => setAlone(e.target.checked)} /> {tr('Selected node alone')}</label>}
       <span className="mg-meta">{data.look ? `${tr('Look')}: ${data.look}` : ''} · {sv.seq.instances.length} {tr('nodes')} · {sv.seq.clips.length} {tr('clips')}{sv.seq.made ? ` · ${tr('written by')} ${sv.seq.made.model ?? sv.seq.made.by}${sv.seq.made.cost ? `, $${sv.seq.made.cost.toFixed(2)}` : ''}` : ''}</span>
+      <button type="button" className="btn ghost" disabled={!history.undo.length || edit.busy} onClick={undo} title={`${tr('Undo')} (⌘Z)${history.undo.length ? `: ${history.undo.at(-1)!.label}` : ''}`}>{tr('Undo')}</button>
+      <button type="button" className="btn ghost" disabled={!history.redo.length || edit.busy} onClick={redo} title={`${tr('Redo')} (⇧⌘Z)${history.redo.length ? `: ${history.redo.at(-1)!.label}` : ''}`}>{tr('Redo')}</button>
       <button type="button" className="btn ghost" onClick={() => { setCompiled(null); load(); }}>{tr('Reload')}</button>
     </div>
     <div className="mg-bar mg-agent">
       <button type="button" className="btn" disabled={agent.busy} onClick={() => writeTake(sv.scene)}>{agent.busy ? tr('Writing…') : tr('Write a take with the agent')}</button>
       <label className="mg-check"><input type="checkbox" checked={agent.fresh} disabled={agent.busy} onChange={e => setAgent(a => ({ ...a, fresh: e.target.checked }))} /> {tr('Without the board\'s component types')}</label>
       {agent.note && <span className={`mg-note${agent.error ? ' err' : ''}`} role="status">{agent.note}</span>}
+      {edit.note && <span className={`mg-note${edit.error ? ' err' : ''}`} role="status">{edit.note}</span>}
     </div>
 
     <div className="mg-main">
@@ -215,22 +276,22 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
           <h3>{camId} <span className="mg-type">camera</span></h3>
           {camera && <p>{camera.about}</p>}
           <p className="mg-kv"><span>{tr('view')}</span> [{(frame?.view ?? REFERENCE_VIEW).map(v => v.toFixed(v < 10 ? 3 : 1)).join(', ')}]</p>
-          <ClipList clips={sv.seq.clips.filter(c => c.target === camId)} sv={sv} selected={clipSel} onSelect={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} />
+          <ClipList clips={sv.seq.clips.filter(c => c.target === camId)} sv={sv} selected={clipSel} onSelect={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />
         </section>}
         {!selected && sv.seq.made?.notes && <section><p className="mg-kv"><span>{tr('staging')}</span> {sv.seq.made.notes}</p></section>}
         {(node || nodeLayer) && selected !== camId && <NodeDetails node={node} layer={nodeLayer} id={selected!} sv={sv} data={data} typeOf={typeOf} codeState={codeState}
-          clipSel={clipSel} onClip={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} />}
+          clipSel={clipSel} onClip={c => { setClipSel(c.id); setT((sv.solved.find(([id]) => id === c.id)?.[1][0] ?? t) + .001); }} retime={retime} />}
       </aside>
     </div>
 
-    <Timeline sv={sv} t={t} playing={playing} selected={selected} clipSel={clipSel} camId={camId}
+    <Timeline sv={sv} t={t} playing={playing} selected={selected} clipSel={clipSel} camId={camId} retime={retime} shown={draft}
       onSeek={v => { setPlaying(false); setT(v); }} onPlay={() => setPlaying(p => !p)}
       onSelect={(id, clip) => { setSelected(id); setClipSel(clip ?? null); }} />
   </div>;
 }
 
-function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip }: {
-  node?: Instance; layer?: LayerState; id: string; sv: MotionSceneView; data: MotionView; typeOf(type: string): ComponentDef | undefined; codeState(type: string): string; clipSel: string | null; onClip(c: Clip): void;
+function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip, retime }: {
+  node?: Instance; layer?: LayerState; id: string; sv: MotionSceneView; data: MotionView; typeOf(type: string): ComponentDef | undefined; codeState(type: string): string; clipSel: string | null; onClip(c: Clip): void; retime: Retime | null;
 }) {
   const type = node?.type ?? layer?.type ?? '', def = typeOf(type);
   return <section>
@@ -244,21 +305,43 @@ function NodeDetails({ node, layer, id, sv, typeOf, codeState, clipSel, onClip }
       {Object.keys(layer.ch).length > 0 && <div className="mg-channels">{Object.entries(layer.ch).map(([k, v]) =>
         <div key={k} className="mg-ch" title={def?.channels[k]?.about}><span>{k}</span><i style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /><b>{fmt(v)}</b></div>)}</div>}
     </>}
-    <ClipList clips={sv.seq.clips.filter(c => c.target === id)} sv={sv} selected={clipSel} onSelect={onClip} />
+    <ClipList clips={sv.seq.clips.filter(c => c.target === id)} sv={sv} selected={clipSel} onSelect={onClip} retime={retime} />
   </section>;
 }
 
-function ClipList({ clips, sv, selected, onSelect }: { clips: Clip[]; sv: MotionSceneView; selected: string | null; onSelect(c: Clip): void }) {
+function ClipList({ clips, sv, selected, onSelect, retime }: { clips: Clip[]; sv: MotionSceneView; selected: string | null; onSelect(c: Clip): void; retime: Retime | null }) {
   if (!clips.length) return <p className="hint">{tr('No clips: it rests as it is placed.')}</p>;
   const solved = new Map(sv.solved), laid = new Map(sv.laid);
   return <ol className="mg-clips">{clips.map(c => {
     const w = solved.get(c.id), l = laid.get(c.id);
     return <li key={c.id} className={selected === c.id ? 'on' : ''}><button type="button" onClick={() => onSelect(c)}>
       <b>{c.id}</b> <span>{verbText(c)}{c.ease ? `, ${c.ease}` : ''}</span>
-      <small>{startText(c)}{c.moment ? ` · ${tr('moment')} ${c.moment}` : ''}</small>
+      <small>{startText(c)}{c.moment ? ` · ${tr('moment')} ${c.moment}` : ''} · {c.by === 'hand' ? tr('timed by hand') : tr('timed by the model')}</small>
       {w && <small>{w[0].toFixed(2)}–{w[1].toFixed(2)} s{l && (l[0] !== w[0] || l[1] !== w[1]) ? ` (${tr('laid out at')} ${l[0].toFixed(2)}–${l[1].toFixed(2)})` : ''}</small>}
-    </button></li>;
+    </button>
+    {selected === c.id && retime && w && <ClipTiming clip={c} w={w} retime={retime} />}
+    </li>;
   })}</ol>;
+}
+
+/** The selected clip's timing in the Inspector: how long it plays (its moment stretching with it) and its ease. */
+function ClipTiming({ clip, w, retime }: { clip: Clip; w: [number, number]; retime: Retime }) {
+  const [len, setLen] = useState((w[1] - w[0]).toFixed(2));
+  useEffect(() => setLen((w[1] - w[0]).toFixed(2)), [w]);
+  // (one change at a time: Enter sends it, and the blur that follows must not send it again while it is saved)
+  const apply = () => {
+    if (retime.busy) return;
+    const v = Number(len);
+    if (!(v > .04) || Math.abs(v - (w[1] - w[0])) < .005) { setLen((w[1] - w[0]).toFixed(2)); return; }
+    retime.drop(stretchOps(retime.seq, retime.timing, retime.words, clip.id, w[0] + v), `${clip.id}: ${tr('plays')} ${v.toFixed(2)} s`);
+  };
+  return <div className="mg-clip-edit">
+    <label>{tr('plays')} <input type="number" min={.05} step={.05} value={len} onChange={e => setLen(e.target.value)} onBlur={apply} onKeyDown={e => { if (e.key === 'Enter') apply(); }} /> s</label>
+    <label>{tr('ease')} <select value={clip.ease ?? 'linear'} disabled={retime.busy} onChange={e => retime.drop([{ op: 'set', path: `clips.${clip.id}.ease`, value: e.target.value }], `${clip.id}: ${tr('ease')} ${e.target.value}`)}>
+      {EASES.map(x => <option key={x} value={x}>{x}</option>)}
+    </select></label>
+    {clip.moment && <span className="hint">{tr('Its moment stretches with it.')}</span>}
+  </div>;
 }
 
 /** The nodes as a graph: what is inside what (solid), and which node's clips are timed from which (dashed). */
@@ -324,28 +407,84 @@ function NodeGraph({ sv, layers, selected, onSelect }: { sv: MotionSceneView; la
   </svg></div>;
 }
 
-/** The voice and every node's clips on the scene's clock, with the playhead. */
-function Timeline({ sv, t, playing, selected, clipSel, camId, onSeek, onPlay, onSelect }: {
+/**
+ * The voice and every node's clips on the scene's clock, with the playhead. A clip dragged moves its moment and snaps
+ * to the words (less the sync's lead), the other clips' edges and the playhead; dropped on a word it lands on it, between
+ * words it stays tied to the nearest; with ⌥ it goes to free seconds and does not snap. Its end dragged stretches the
+ * moment. Esc while dragging puts it back.
+ */
+function Timeline({ sv, t, playing, selected, clipSel, camId, retime, shown, onSeek, onPlay, onSelect }: {
   sv: MotionSceneView; t: number; playing: boolean; selected: string | null; clipSel: string | null; camId: string;
+  retime: Retime | null; shown: { seq: MotionSceneView['seq']; timing: Timing } | null;
   onSeek(t: number): void; onPlay(): void; onSelect(id: string, clip?: string): void;
 }) {
   const LABEL = 150, TW = 1200, ROW = 20, VOICE = 50, D = sv.duration, X = (s: number) => LABEL + (s / D) * (TW - LABEL - 6);
+  const PX = D / (TW - LABEL - 6), SNAP = 7 * PX;
   const rows = useMemo(() => {
     const out: { id: string; depth: number }[] = [{ id: camId, depth: 0 }];
     const walk = (p: string | undefined, depth: number) => sv.seq.instances.filter(n => (n.parent ?? undefined) === p && n.type !== 'camera').forEach(n => { out.push({ id: n.id, depth }); walk(n.id, depth + 1); });
     walk(undefined, 0);
     return out;
   }, [sv, camId]);
-  const solved = new Map(sv.solved), laid = new Map(sv.laid);
+  const clips = shown?.seq.clips ?? sv.seq.clips;
+  const solved = shown?.timing.solved ?? new Map(sv.solved), laid = new Map(sv.laid);
   const top = 26 + VOICE, height = top + rows.length * ROW + 8;
   const svg = useRef<SVGSVGElement>(null);
-  const seekAt = (clientX: number) => { const r = svg.current!.getBoundingClientRect(), x = (clientX - r.left) * TW / r.width; onSeek(Math.max(0, Math.min(D, (x - LABEL) / (TW - LABEL - 6) * D))); };
+  const [guide, setGuide] = useState<{ at: number; label: string } | null>(null);
+  const secAt = (clientX: number) => { const r = svg.current!.getBoundingClientRect(), x = (clientX - r.left) * TW / r.width; return (x - LABEL) / (TW - LABEL - 6) * D; };
+  const seekAt = (clientX: number) => onSeek(Math.max(0, Math.min(D, secAt(clientX))));
   const colour = (c: Clip) => c.target === camId ? 'var(--camera)' : c.verb === 'keys' ? 'var(--proposed)' : c.verb === 'enter' || c.verb === 'exit' ? 'var(--reveal)' : 'var(--motion)';
+
+  // Dragging a clip: its moment moved (by its body) or stretched (by its end), solved at once, sent when dropped.
+  const grab = (e: React.PointerEvent, c: Clip, end: boolean) => {
+    e.stopPropagation();
+    onSelect(c.target, c.id);
+    if (!retime || retime.busy || e.button !== 0) return;
+    const base = retime.timing.solved.get(c.id);
+    if (!base) return;
+    const own = new Set((c.moment ? retime.seq.clips.filter(x => x.moment === c.moment) : [c]).map(x => x.id));
+    const edges = [...retime.timing.solved].filter(([id]) => !own.has(id)).flatMap(([, w]) => w);
+    const x0 = e.clientX;
+    let last: { ops: Op[]; label: string } | null = null;
+    const move = (ev: PointerEvent) => {
+      if (Math.abs(ev.clientX - x0) < 3 && !last) return;
+      const free = ev.altKey, want = (end ? base[1] : base[0]) + (secAt(ev.clientX) - secAt(x0));
+      // the nearest of the words, the other clips' edges and the playhead, unless ⌥ is held
+      const marks: { at: number; word?: SpokenWord; label: string }[] = free ? [] : [
+        ...retime.words.map(w => ({ at: end ? w.t : w.t - SYNC.lead, word: w, label: `“${w.said}”` })),
+        ...edges.map(at => ({ at, label: tr('a clip\'s edge') })), { at: t, label: tr('the playhead') },
+      ];
+      const snap = marks.reduce<typeof marks[number] | null>((b, m) => Math.abs(m.at - want) <= SNAP && (!b || Math.abs(m.at - want) < Math.abs(b.at - want)) ? m : b, null);
+      const at = Math.max(0, Math.min(D, snap ? snap.at : want));
+      let ops: Op[], label: string;
+      if (end) {
+        ops = stretchOps(retime.seq, retime.timing, retime.words, c.id, Math.max(base[0] + .05, at));
+        label = `${c.moment ?? c.id}: ${tr('ends')} ${snap?.word ? `${tr('on')} ${snap.label}` : `${tr('at')} ${at.toFixed(2)} s`}`;
+      } else {
+        const tie: Tie = free ? 'free' : snap?.word ? { word: snap.word } : 'nearest';
+        ops = moveOps(retime.seq, retime.timing, retime.words, c.id, at - base[0], tie);
+        label = `${c.moment ?? c.id}: ${free ? `${tr('at')} ${at.toFixed(2)} s, ${tr('free of the voice')}` : snap?.word ? `${tr('on')} ${snap.label}` : `${tr('tied to the nearest word')}, ${at.toFixed(2)} s`}`;
+      }
+      last = { ops, label };
+      retime.drag(ops);
+      setGuide({ at, label: snap ? snap.label : free ? `${at.toFixed(2)} s` : '' });
+    };
+    const done = (keep: boolean) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('keydown', esc);
+      setGuide(null);
+      if (keep && last) retime.drop(last.ops, last.label); else retime.drag(null);
+    };
+    const up = () => done(true);
+    const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') done(false); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('keydown', esc);
+  };
+
   return <div className="mg-timeline">
     <div className="mg-transport">
       <button type="button" className="btn" onClick={onPlay}>{playing ? tr('Pause') : tr('Play with voice')}</button>
       <span className="mg-time">{t.toFixed(2)} / {D.toFixed(2)} s</span>
       <input type="range" min={0} max={D} step={0.01} value={t} onChange={e => onSeek(Number(e.target.value))} aria-label={tr('Playhead')} />
+      {retime && <span className="hint">{tr('Drag a clip onto a word to move its moment there; drag its end to stretch it; ⌥ for free seconds; Esc puts it back.')}</span>}
     </div>
     <div className="mg-tl-scroll"><svg ref={svg} viewBox={`0 0 ${TW} ${height}`} style={{ minWidth: 900 }}
       onPointerDown={e => { if ((e.target as Element).closest('[data-clip],[data-row]')) return; seekAt(e.clientX); const move = (ev: PointerEvent) => seekAt(ev.clientX); const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); }; addEventListener('pointermove', move); addEventListener('pointerup', up); }}>
@@ -365,19 +504,22 @@ function Timeline({ sv, t, playing, selected, clipSel, camId, onSeek, onPlay, on
           <text x={6 + r.depth * 12} y={y + 14} className="mg-tl-text row" data-row onClick={() => onSelect(r.id)}>{r.id}</text>
         </g>;
       })}
-      {sv.seq.clips.map(c => {
+      {clips.map(c => {
         const i = rows.findIndex(r => r.id === c.target), w = solved.get(c.id), l = laid.get(c.id);
         if (i < 0 || !w) return null;
-        const y = top + i * ROW, moved = l && (l[0] !== w[0] || l[1] !== w[1]), anchor = sv.anchors[c.id];
+        const y = top + i * ROW, moved = !shown && l && (l[0] !== w[0] || l[1] !== w[1]), anchor = shown ? null : sv.anchors[c.id];
+        const x = X(w[0]), wide = Math.max(3, X(w[1]) - X(w[0]));
         return <g key={c.id}>
           {moved && <rect x={X(l[0])} y={y + 4} width={Math.max(2, X(l[1]) - X(l[0]))} height={ROW - 8} rx={3} className="mg-laid" />}
-          {anchor != null && isWord(c.start) && <path className="mg-anchor" d={`M${X(anchor + (c.start.lead ?? .15))} 46 V${y + ROW / 2} H${X(w[0])}`}><title>{`“${c.start.said}”`}</title></path>}
-          <rect x={X(w[0])} y={y + 4} width={Math.max(3, X(w[1]) - X(w[0]))} height={ROW - 8} rx={3} data-clip
-            className={`mg-clip${clipSel === c.id ? ' on' : ''}`} style={{ fill: colour(c) }} onClick={() => onSelect(c.target, c.id)}>
-            <title>{`${c.id}: ${verbText(c)} · ${startText(c)} · ${w[0].toFixed(2)}–${w[1].toFixed(2)} s · channel ${c.target === camId ? 'view' : channelOf(c)}`}</title>
+          {anchor != null && isWord(c.start) && <path className="mg-anchor" d={`M${X(anchor + (c.start.lead ?? SYNC.lead))} 46 V${y + ROW / 2} H${X(w[0])}`}><title>{`“${c.start.said}”`}</title></path>}
+          <rect x={x} y={y + 4} width={wide} height={ROW - 8} rx={3} data-clip
+            className={`mg-clip${clipSel === c.id ? ' on' : ''}${c.by === 'hand' ? ' hand' : ''}${retime ? ' movable' : ''}`} style={{ fill: colour(c) }} onPointerDown={e => grab(e, c, false)}>
+            <title>{`${c.id}: ${verbText(c)} · ${startText(c)} · ${w[0].toFixed(2)}–${w[1].toFixed(2)} s · channel ${c.target === camId ? 'view' : channelOf(c)}${c.by === 'hand' ? ` · ${tr('timed by hand')}` : ''}`}</title>
           </rect>
+          {retime && <rect x={x + wide - 4} y={y + 4} width={6} height={ROW - 8} className="mg-clip-end" data-clip onPointerDown={e => grab(e, c, true)}><title>{tr('Drag to stretch its moment')}</title></rect>}
         </g>;
       })}
+      {guide && <g className="mg-guide"><line x1={X(guide.at)} x2={X(guide.at)} y1={18} y2={height} />{guide.label && <text x={X(guide.at) + 4} y={26} className="mg-tl-text">{guide.label}</text>}</g>}
       <line x1={X(t)} x2={X(t)} y1={18} y2={height} className="mg-head" />
     </svg></div>
   </div>;

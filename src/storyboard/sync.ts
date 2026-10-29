@@ -113,7 +113,8 @@ export function splitMoments(moments: SyncMoment[], events: SyncEvent[], ids: st
   return out;
 }
 
-export interface SolveMoment { id: string; from: number; to: number; events: { key: string; from: number; to: number }[] }
+/** A moment of the drawing; a fixed one (timed by hand, VS-06) is a fixed point: it plays at its anchor at its own length. */
+export interface SolveMoment { id: string; from: number; to: number; events: { key: string; from: number; to: number }[]; fixed?: boolean }
 /** A moment's edge on a voice time: `at` already has the lead taken off. */
 export interface SolveAnchor { moment: string; at: number; edge: 'start' | 'end'; weight: number }
 export interface SolveResult {
@@ -142,11 +143,13 @@ function through(points: [number, number][], x: number): number {
  * proportion between their anchored neighbours. Lengths stay within SYNC.shortest–SYNC.longest of the drawn ones, a
  * moment is lengthened only to keep a still stretch under SYNC.still, and every moment ends before the scene does.
  * Where anchors cannot all be kept (they cross, or a moment cannot fit between two of them), the lighter one is let go.
+ * A fixed moment is never stretched or squeezed: the free moment after it starts later, an anchored one lets go of its
+ * word, and only two fixed moments may overlap.
  */
 export function solveSync({ moments, anchors, duration, drawn, limits = SYNC }: { moments: SolveMoment[]; anchors: SolveAnchor[]; duration: number; drawn: number; limits?: typeof SYNC }): SolveResult {
   const ordered = [...moments].sort((a, b) => a.from - b.from || a.to - b.to);
   const len = (m: SolveMoment) => Math.max(0, m.to - m.from);
-  const pinned = (m: SolveMoment) => m.from <= .02;
+  const pinned = (m: SolveMoment) => m.from <= .02 && !m.fixed;
   const dropped: SolveResult['dropped'] = [];
   const active = new Map<string, SolveAnchor>();
   for (const a of anchors) {
@@ -196,13 +199,19 @@ export function solveSync({ moments, anchors, duration, drawn, limits = SYNC }: 
       const end = next ? start.get(next.id)! + Math.max(0, m.to - next.from) : duration - limits.end;
       const room = end - S;
       if (L <= room) continue;
+      if (m.fixed) {
+        // what comes after a fixed moment gives way: a free one starts later, an anchored one lets go of its word
+        if (next && !next.fixed && kept.has(next.id) && active.has(next.id)) { conflict = next.id; dropped.push({ moment: next.id, why: `${m.id}, timed by hand, runs into it` }); }
+        else if (next && !next.fixed) start.set(next.id, S + L - Math.max(0, m.to - next.from));
+        continue;
+      }
       if (room / L >= minK(m)) { k.set(m.id, room / L); continue; }
       // A free moment has no word to keep: it starts earlier instead, as far as the moment before it allows.
       if (!kept.has(m.id)) {
         const prev = ordered[i - 1], earliest = prev ? start.get(prev.id)! + limits.gap : 0, S2 = Math.max(earliest, end - L);
         if (S2 < S && (end - S2) / L >= minK(m)) { start.set(m.id, S2); k.set(m.id, Math.min(1, (end - S2) / L)); continue; }
       }
-      const squeeze = [m, next].filter((x): x is SolveMoment => !!x && active.has(x.id) && kept.has(x.id));
+      const squeeze = [m, next].filter((x): x is SolveMoment => !!x && !x.fixed && active.has(x.id) && kept.has(x.id));
       if (!squeeze.length) {
         if (!next) start.set(m.id, Math.max(0, duration - limits.end - L * minK(m)));
         // (two free moments squeezed by anchors further out run as short as they may, and overlap a little)
@@ -234,7 +243,7 @@ export function solveSync({ moments, anchors, duration, drawn, limits = SYNC }: 
     }, null);
     for (const s of stills().out) {
       const m = s.from > 0 ? owner(s.from) : null;
-      if (!m || !(len(m) > 0)) continue;
+      if (!m || !(len(m) > 0) || m.fixed) continue;
       const kk = k.get(m.id)!, grown = Math.min(len(m) * limits.longest, len(m) * kk + (s.to - s.from - limits.still));
       if (grown > len(m) * kk) k.set(m.id, grown / len(m));
     }

@@ -2,17 +2,18 @@
 // storyboards/motion/<board>/, and a sequence's timing solved on the board's voice, the words found as voice sync
 // finds them (tools/voice-sync.ts).
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
+import { wordAtOf } from '../../src/mg/edit.ts';
 import { isWord, solveTiming, type Timing } from '../../src/mg/time.ts';
 import { resolveDefs, sequenceDefs, validate } from '../../src/mg/validate.ts';
 import { transitionOf } from '../../src/storyboard/animatic.ts';
 import type { PromptPart } from '../../src/mg/sequence-prompt.ts';
-import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionView, WordRef } from '../../src/mg/types.ts';
+import type { ComponentCode, ComponentDef, MotionDoc, MotionPart, MotionSceneView, MotionView, WordRef } from '../../src/mg/types.ts';
 import { narrationClipId } from '../../src/storyboard/narration.ts';
-import { SYNC, anchorAt, clipWord } from '../../src/storyboard/sync.ts';
+import { clipWord } from '../../src/storyboard/sync.ts';
 import { durationOf, isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { alignmentWords } from '../../src/voice/alignment.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
@@ -31,6 +32,11 @@ export async function writeMotion(board: string, motion: MotionDoc) {
   const tmp = `${motionPath(board)}.${process.pid}.tmp`;
   await writeFile(tmp, `${JSON.stringify(motion, null, 1)}\n`);
   await rename(tmp, motionPath(board));
+}
+/** Every op kept on a board's graph, one JSON line each, with what undoes it (MG-15: revisions log ops, not copies). */
+export const opsLogPath = (board: string) => path.join(STORYBOARDS_DIR, 'motion', `${board}.ops.jsonl`);
+export async function logOps(board: string, entry: { key: string; by: 'hand' | 'model'; ops: unknown[]; inverse: unknown[] }) {
+  await appendFile(opsLogPath(board), `${JSON.stringify({ at: Date.now(), ...entry })}\n`);
 }
 /** The sequence kept under a key: a scene's id, or "<scene>@<take>". */
 function sequenceAt(motion: MotionDoc | null, key: string) {
@@ -80,16 +86,10 @@ export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc): Promise
 }
 
 /** The voice time a word ref's moment lands on in a scene: its word's start in its part, less the lead (VS-05). */
-export function wordAtIn(doc: StoryboardDoc, sceneId: string) {
-  const scene = doc.scenes.find(s => s.id === sceneId);
-  if (!scene) throw new Error(`"${doc.title}" has no scene "${sceneId}".`);
-  const says = new Map(scene.narration.flatMap(n => isPause(n) ? [] : [[n.id, n.say] as [string, string]]));
-  return (ref: WordRef): number | null => {
-    const part = scene.voiceTiming?.parts.find(p => p.id === ref.part), file = path.join(boardVoiceDir(doc.id), alignFile(narrationClipId(sceneId, ref.part)));
-    if (!part || !existsSync(file)) return null;
-    const words = alignmentWords(JSON.parse(readFileSync(file, 'utf8')));
-    return anchorAt(part.start, words, clipWord(says.get(ref.part) ?? '', ref.word, doc.voice?.numbers ?? true), ref.edge ?? 'start', ref.lead ?? SYNC.lead);
-  };
+export function wordAtIn(doc: StoryboardDoc, sceneId: string): (ref: WordRef) => number | null {
+  if (!doc.scenes.some(s => s.id === sceneId)) throw new Error(`"${doc.title}" has no scene "${sceneId}".`);
+  // from the words the workspace is sent, as the page finds them, so a clip dropped plays where it was seen
+  return wordAtOf(voiceWords(doc, sceneId), doc.voice?.numbers ?? true);
 }
 
 /** A sequence's clips on its scene's voice as it is now (key: the scene's id, or "<scene>@<take>"). */
@@ -118,28 +118,31 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
   if (!motion) return { look: null, defs: {}, coded: [], scenes: [] };
   const { defs, codes } = await componentsOf(doc.id, motion);
   const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
-  const scenes = Object.entries(motion.sequences).flatMap(([key, seq]) => {
-    const scene = doc.scenes.find(s => s.id === seq.scene);
-    if (!scene) return [];
-    const problems = validate(seq, defs);
-    let timing: Timing | null = null;
-    try { timing = timingOf(doc, motion, key); } catch (e) { problems.push({ level: 'error', where: 'timing', message: (e as Error).message }); }
-    const wordAt = wordAtIn(doc, seq.scene);
-    const anchors = Object.fromEntries(seq.clips.flatMap(c => isWord(c.start) ? [[c.id, wordAt(c.start)]] : []));
-    for (const [id, a] of Object.entries(anchors)) if (a === null) problems.push({ level: 'warning', where: `clip ${id}`, message: 'its word is not found in the voice: it plays where it is laid out.' });
-    for (const d of timing?.dropped ?? []) problems.push({ level: 'warning', where: `moment ${d.moment}`, message: `left its word: ${d.why}.` });
-    const own = seq.components ?? {};
-    const coded = [...codes.map(k => k.type).filter(t => !(t in own)), ...Object.keys(own).filter(t => own[t].code)];
-    const sheets = Object.fromEntries([...new Set(seq.instances.map(n => n.type))].flatMap(t => {
-      const where = t in own ? key : undefined;
-      return existsSync(sheetFile(doc.id, t, where)) ? [[t, `${sheetUrl(doc.id, t, where)}?v=${Math.round(statSync(sheetFile(doc.id, t, where)).mtimeMs)}`]] : [];
-    }));
-    return [{ coded, sheets,
-      key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: scene.title, duration: durationOf(scene), seq, problems, anchors,
-      laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts: voiceWords(doc, seq.scene),
-    }];
-  });
+  const scenes = Object.keys(motion.sequences).flatMap(key => sceneView(doc, motion, key, defs, codes) ?? []);
   return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)) };
+}
+
+/** One sequence as the workspace shows it: solved on its voice, with its problems, the types with code and their sheets. */
+export function sceneView(doc: StoryboardDoc, motion: MotionDoc, key: string, defs: Record<string, ComponentDef>, codes: ComponentCode[]): MotionSceneView | null {
+  const seq = sequenceAt(motion, key), scene = doc.scenes.find(s => s.id === seq.scene);
+  if (!scene) return null;
+  const problems = validate(seq, defs);
+  let timing: Timing | null = null;
+  try { timing = timingOf(doc, motion, key); } catch (e) { problems.push({ level: 'error', where: 'timing', message: (e as Error).message }); }
+  const wordAt = wordAtIn(doc, seq.scene);
+  const anchors = Object.fromEntries(seq.clips.flatMap(c => isWord(c.start) ? [[c.id, wordAt(c.start)]] : []));
+  for (const [id, a] of Object.entries(anchors)) if (a === null) problems.push({ level: 'warning', where: `clip ${id}`, message: 'its word is not found in the voice: it plays where it is laid out.' });
+  for (const d of timing?.dropped ?? []) problems.push({ level: 'warning', where: `moment ${d.moment}`, message: `left its word: ${d.why}.` });
+  const own = seq.components ?? {};
+  const coded = [...codes.map(k => k.type).filter(t => !(t in own)), ...Object.keys(own).filter(t => own[t].code)];
+  const sheets = Object.fromEntries([...new Set(seq.instances.map(n => n.type))].flatMap(t => {
+    const where = t in own ? key : undefined;
+    return existsSync(sheetFile(doc.id, t, where)) ? [[t, `${sheetUrl(doc.id, t, where)}?v=${Math.round(statSync(sheetFile(doc.id, t, where)).mtimeMs)}`]] : [];
+  }));
+  return { coded, sheets,
+    key, scene: seq.scene, index: doc.scenes.indexOf(scene), title: scene.title, duration: durationOf(scene), seq, problems, anchors,
+    laid: timing ? [...timing.laid] : [], solved: timing ? [...timing.solved] : [], dropped: timing?.dropped ?? [], parts: voiceWords(doc, seq.scene),
+  };
 }
 
 /** The look's components compiled for one scene (its transition in), to draw it in full; and the types with no code yet. */

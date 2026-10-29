@@ -50,6 +50,16 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
     }
     setBusy(null); setCompiled(null); await load();
   };
+  // A take's own type made the board's: every scene may place it, and its code is written once for all of them.
+  const share = async (types?: string[]) => {
+    if (!sv) return;
+    setBusy('share');
+    try {
+      const r = await motionApi.share(doc.id, sv.key, types);
+      setNote({ text: `${r.shared.length ? `${tr('Now the board\'s')}: ${r.shared.join(', ')}` : tr('Nothing shared')}${r.kept.length ? ` · ${r.kept.map(k => `${k.type} ${tr('stays')}: ${k.why}`).join('; ')}` : ''}`, error: !r.shared.length });
+    } catch (e) { setNote({ text: (e as Error).message, error: true }); }
+    setBusy(null); setCompiled(null); await load();
+  };
 
   // One node, or a group of them, drawn alone where it is in the scene.
   useEffect(() => {
@@ -86,6 +96,7 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
         </select>
       </label>
       <button type="button" className="btn" disabled={!!busy || !missing.length} onClick={() => void write(missing)}>{tr('Write every missing component')} ({missing.length})</button>
+      {types.some(x => x.own) && <button type="button" className="btn ghost" disabled={!!busy} onClick={() => void share()} title={tr('Every scene may then place them; their code is written once, for every node that uses them.')}>{tr('Make this take\'s types the board\'s')}</button>}
       {data.look && <span className="mg-meta">{tr('Look')}: {data.look}</span>}
     </div>
     {note && <p className={`mg-note${note.error ? ' err' : ''}`} role="status">{note.text}</p>}
@@ -100,6 +111,7 @@ export default function MotionComponents({ doc }: { doc: StoryboardDoc }) {
         <p className="mg-kv"><span>{tr('channels')}</span> {Object.keys(x.def?.channels ?? {}).join(', ') || '—'}</p>
         {x.sheet && <button type="button" className="mgc-sheet" onClick={() => setBig(x.sheet!)} aria-label={`${tr('Specimen sheet of')} ${x.type}`}><img src={x.sheet} alt="" /></button>}
         {!x.parts && <button type="button" className="btn ghost" disabled={!!busy} onClick={() => void write([x.type])}>{busy === x.type ? tr('Writing…') : x.coded ? tr('Write it again') : tr('Write its code')}</button>}
+        {x.own && <button type="button" className="btn ghost" disabled={!!busy} onClick={() => void share([x.type])}>{tr('Make it the board\'s')}</button>}
       </article>)}
     </div>
     {big && <div className="mgc-big" role="dialog" aria-label={tr('Specimen sheet')} onClick={() => setBig(null)}><img src={big} alt={tr('Specimen sheet')} /></div>}

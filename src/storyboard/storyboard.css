@@ -3747,6 +3747,16 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .mg-anchor { fill: none; stroke: var(--reveal); stroke-width: 1; stroke-opacity: .65; }
 .mg-clip { cursor: pointer; }
 .mg-clip.on { stroke: var(--ink); stroke-width: 1.5; }
+.mg-clip.movable { cursor: grab; }
+.mg-clip.movable:active { cursor: grabbing; }
+/* timed by hand: the solver keeps it where it was put */
+.mg-clip.hand { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: none; }
+.mg-clip-end { fill: transparent; cursor: ew-resize; }
+.mg-clip-end:hover { fill: var(--ink); fill-opacity: .35; }
+.mg-guide line { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 2; pointer-events: none; }
+.mg-guide text { fill: var(--accent); pointer-events: none; }
+.mg-clip-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 8px; font-size: var(--text-caption); }
+.mg-clip-edit input { width: 64px; }
 .mg-head { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
 /* (the app's global svg and section rules are for icons and pages: the graph and the timeline are drawings) */
 .sb .mg-tl-scroll svg, .sb .mg-graph svg { width: 100%; height: auto; fill: none; stroke: none; stroke-width: 1; }

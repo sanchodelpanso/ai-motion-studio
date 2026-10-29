@@ -1,6 +1,6 @@
 **Motion graph — every scene as components on one clock**
 
-Status: **Design, 29 October 2026, for the creator's review.** Checked against `main` at `732766b`, where voice sync steps 1–4 (VS-11) are built and its three-scene trial waits for the creator's OK. Phase 0 step 1 is built on the `motion-graph` branch (MG-17); nothing else is. MG-18 decision 1 is taken: "Every Programming Language Explained" is the first video in the motion graph. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
+Status: **Design, 29 October 2026, for the creator's review.** Checked against `main` at `732766b`, where voice sync steps 1–4 (VS-11) are built and its three-scene trial waits for the creator's OK. On the `motion-graph` branch (MG-17), the creator chose to build the agents before the editing: phase 0 step 1 is built; of phase 2, the schema, validator, timing, evaluator and flat path (the kit has only `group` and `camera`; no ops or undo, and graphs play only in the Motion graph workspace); of phase 3, ops with undo and their log, hand clips as fixed points of the solver, and retiming on the Motion graph workspace's timeline (drag onto a word, stretch a moment, ⌥ for seconds) with the Inspector's length and ease; of phase 4, the sequence agent, the component agent, the component check and specimen sheets, and the pilot's graphs and code (chapter "open", take `pilot`), not yet judged. Phase 0's WebGL spike, phase 1, the player facade (graphs in the Editor, Animatic and export), the canvas gizmos and the Editor's object lanes are not started. MG-18 decision 1 is taken: "Every Programming Language Explained" is the first video in the motion graph. Section IDs (MG-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in MG-17.
 
 It answers the five points of the request:
 
@@ -834,7 +834,9 @@ flowchart LR
    - the Inspector built from the schemas;
    - selection and gizmos on the canvas, and the outliner;
    - the worked-out Motion lane, and the Transitions lane.
+   - *Built first in the Motion graph workspace (29 October),* until graphs play in the Editor: `src/mg/ops.ts` (ops checked as a batch, their inverses, a model refused on what was set by hand), `src/mg/edit.ts` (a drag as ops: onto a word, tied to the nearest at its offset, or ⌥ free seconds; an end stretching the moment about its start), POST `…/motion/ops` with `storyboards/motion/<board>.ops.jsonl`, and fixed moments in `solveSync`. Ripple is always on, through `after` and `with`.
 4. **Agents and the pilot:**
+   - *The pilot (29 October):* `npm run mg:chapter` wrote chapter "open" as take `pilot` (scene 1 is `silicon-truth@agent-2`), each scene carrying on from how the one before ends and making its new types the board's: 5 graphs and 17 types, every one passing its specimen check, about $9 in all. Scenes 2–5 had no word alignment; aligned, every anchor finds its word.
    - the sequence agent, the component agent, the component check and specimen sheets;
    - the chat's tools;
    - the pilot: chapter 1 of "Every Programming Language Explained", placeholders first, then the art.

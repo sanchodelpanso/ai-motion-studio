@@ -17,4 +17,17 @@ async function open(): Promise<Page> {
   return p;
 }
 export const mgPage = () => (page ??= open().catch(e => { page = undefined; throw e; }));
+/**
+ * The page, ready to draw. A page that reloaded under a job (a file of the checkout changed) is waited for, and one
+ * that does not come back is opened again; one that cannot be opened throws, never to be taken for a drawing's fault.
+ */
+export async function readyMgPage(): Promise<Page> {
+  const p = await mgPage();
+  if (await p.waitForFunction(() => window.__mg?.ready === true, null, { timeout: 30_000 }).then(() => true, () => false)) return p;
+  await p.close().catch(() => {});
+  page = undefined;
+  return mgPage();
+}
+/** Whether the page is still there to draw: a call that failed while it was not is the page's fault, not the code's. */
+export const mgPageAlive = (p: Page) => p.evaluate(() => window.__mg?.ready === true).catch(() => false);
 export async function closeMgPage() { await browser?.close(); browser = undefined; page = undefined; }
