@@ -62,7 +62,20 @@ export const DRIVE_HELPERS = 'Where a helper takes o.in (its entrance, 0..1), o.
  */
 export const ANIMATIC_KIT = `const W = 1600, H = 900;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const seg = (s, a, b) => b > a ? clamp((s - a) / (b - a)) : s >= a ? 1 : 0;
+// Voice sync (src/storyboard/sync.ts): a scene whose code sets __sync plays each animation in the window its sync gives
+// it, found by the window it was drawn in, in scene seconds (a call on a clock of its own, s - t, by that clock's
+// offset). __now is the scene's time, set before it draws. Without __sync every helper is as it always was.
+let __sync = null, __now = 0;
+const __seg0 = (s, a, b) => b > a ? clamp((s - a) / (b - a)) : s >= a ? 1 : 0;
+function __warp(s, a, b) {
+  if (__sync === null) return s;
+  const o = __now - s, w = __sync.get(Math.round((a + o) * 1000) + ',' + Math.round((b + o) * 1000));
+  if (!w) return s;
+  const a1 = w[0] - o, b1 = w[1] - o;
+  return s <= a1 ? a + s - a1 : s >= b1 ? b + s - b1 : a + (s - a1) * (b - a) / (b1 - a1);
+}
+const seg = (s, a, b) => __seg0(__warp(s, a, b), a, b);
+const since = (s, t, t1 = t) => __warp(s, t, t1) - t;
 const lerp = (a, b, p) => a + (b - a) * p;
 const ein = p => p * p * p;
 const eout = p => 1 - Math.pow(1 - p, 3);
@@ -70,10 +83,10 @@ const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 const expo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
 const bout = p => { const k = 1.70158; return 1 + (k + 1) * Math.pow(p - 1, 3) + k * Math.pow(p - 1, 2); };
 const elastic = p => p <= 0 ? 0 : p >= 1 ? 1 : Math.pow(2, -10 * p) * Math.sin((p * 10 - .75) * 2 * Math.PI / 3) + 1;
-const pop = (s, t, d = .35) => s < t ? 0 : bout(seg(s, t, t + d));
+const pop = (s, t, d = .35) => { const u = __warp(s, t, t + d); return u < t ? 0 : bout(__seg0(u, t, t + d)); };
 const fade = (s, t, d = .3) => 1 - seg(s, t, t + d);
-const land = (s, t, k = .2) => s < t ? 0 : k * Math.exp(-(s - t) * 9) * Math.cos((s - t) * 24);
-const shake = (s, t, amp = 14, d = .3) => s < t || s > t + d ? 0 : amp * (1 - (s - t) / d) * Math.sin((s - t) * 70);
+const land = (s, t, k = .2) => { const u = __warp(s, t, t + .5); return u < t ? 0 : k * Math.exp(-(u - t) * 9) * Math.cos((u - t) * 24); };
+const shake = (s, t, amp = 14, d = .3) => { const u = __warp(s, t, t + d); return u < t || u > t + d ? 0 : amp * (1 - (u - t) / d) * Math.sin((u - t) * 70); };
 const count = (s, t0, t1, from, to) => Math.round(lerp(from, to, eio(seg(s, t0, t1))));
 // A physical spring (src/sg/spring.ts has the same formulas). Declared as functions, so a style's own
 // function of the same name replaces them instead of failing to compile.
@@ -103,6 +116,7 @@ function measureSpring(o) {
 }
 function spring(s, t, o) {
   const q = __spr(o);
+  if (__sync !== null) s = __warp(s, t, t + (q.dur || measureSpring(o)));
   if (!(s > t)) return q.from;
   let e = s - t;
   if (q.dur) { if (e >= q.dur) return q.to; e *= measureSpring(o) / q.dur; }
@@ -181,7 +195,7 @@ function dot(c, x, y, r, o = {}) {
 }
 function kin(c, text, x, y, s, t0, o = {}) {
   const { size = 64, col = P.ink, align = 'center', hl = [], hlCol = P.accent, out = Infinity, stagger = .07, plate = false } = o;
-  if (s < t0 || s > out + .25) return;
+  if (__warp(s, t0, t0 + .3) < t0 || __warp(s, out, out + .25) > out + .25) return;
   const words = String(text).split(' ');
   c.save(); c.font = FD(size); c.textBaseline = 'middle'; c.textAlign = 'center';
   const ga = c.globalAlpha, sp = size * .3, ws = words.map(w => c.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
@@ -203,9 +217,10 @@ function kin(c, text, x, y, s, t0, o = {}) {
 }
 function typeOn(c, text, x, y, s, t0, o = {}) {
   const { size = 34, col = P.ink, cps = 28, mono = true, align = 'left', caret = true, weight } = o;
-  if (s < t0) return;
   text = String(text);
-  const n = Math.min(text.length, Math.floor((s - t0) * cps)), shown = text.slice(0, n);
+  const u = __warp(s, t0, t0 + text.length / cps);
+  if (u < t0) return;
+  const n = Math.min(text.length, Math.floor((u - t0) * cps)), shown = text.slice(0, n);
   c.save(); c.font = (mono ? FM : FD)(size, weight); c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle';
   const tw = c.measureText(text).width;
   __node(c, 'text', align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x, y - size * .6, tw, size * 1.2, text);
@@ -291,8 +306,9 @@ function camera(c, s, keys) {
   let x = keys[0][1], y = keys[0][2], z = keys[0][3] ?? 1;
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1], b = keys[i];
-    if (s <= a[0]) break;
-    const p = eio(seg(s, a[0], b[0]));
+    const q = seg(s, a[0], b[0]);
+    if (__sync === null ? s <= a[0] : q <= 0) break;
+    const p = eio(q);
     x = lerp(a[1], b[1], p); y = lerp(a[2], b[2], p); z = lerp(a[3] ?? 1, b[3] ?? 1, p);
   }
   c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-x, -y);
@@ -403,7 +419,8 @@ export function animaticSource(style: string, code: string, transition: Transiti
   const mid = '\nconst __draw = (function () {\n';
   const source = `${head}${style}${mid}${code}\n;return typeof draw === 'function' ? draw : null;\n})();\n`
     + `if (!__draw) throw new Error('The scene defines no function draw(c, s, d).');\n`
-    + `return { draw: __draw, background: background, palette: P, frame: function (c, s, d, prev) { __frame(c, s, d, ${JSON.stringify(transition)}, __draw, prev); } };`;
+    // The scene's time is kept for the voice sync (__warp) before each draw.
+    + `return { draw: function (c, s, d) { __now = s; return __draw(c, s, d); }, background: background, palette: P, frame: function (c, s, d, prev) { __now = s; __frame(c, s, d, ${JSON.stringify(transition)}, __draw, prev); } };`;
   const styleLine = lineCount(head);
   // `mid` starts by ending the style's last line.
   return { source, styleLine, codeLine: styleLine + lineCount(style) + lineCount(mid) - 2 };
@@ -450,6 +467,7 @@ Time and numbers
 - land(s, t, k = .2): a squash that rings out after a landing at t: pass it as sq
 - shake(s, t, amp = 14, d = .3): an offset that shakes after an impact at t
 - count(s, t0, t1, from, to): a whole number ticking from → to between t0 and t1
+- since(s, t, t1 = t): the seconds since t (below 0 before it), for motion that runs on from a moment, such as a loop that starts at t; give the window t..t1 of the animation it belongs to, so it moves with that animation
 - spring(s, t, o): 0 before t, then a physical spring toward 1, which overshoots and settles when it is bouncy. o is a preset ('smooth' never overshoots, 'snappy' barely, 'bouncy', 'heavy' slow with weight) or {damping = 10, stiffness = 100, mass = 1, dur, from = 0, to = 1, clamp}; with dur it is fitted to land exactly at t + dur, so it has settled before the next beat or a hold. Drive a scale, a position or a progress with it: box(c, x, y, w, h, {sc: spring(s, 2, 'bouncy')}), lerp(x0, x1, spring(s, 3, {preset: 'snappy', dur: .5}))
 - measureSpring(o): the seconds the spring o takes to settle (ignoring dur)
 - hash(a, b): a stable pseudo-random number 0–1 for integers a, b

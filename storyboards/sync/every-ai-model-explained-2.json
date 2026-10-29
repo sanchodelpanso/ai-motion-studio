@@ -1,0 +1,2079 @@
+{
+ "scenes": {
+  "nvidia-drop": {
+   "code": "oqrs7r",
+   "drawn": 44,
+   "events": [
+    {
+     "key": "500,900",
+     "from": 0.5,
+     "to": 0.9,
+     "name": "marketValueChart.pick",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 470,
+     "moment": "m500"
+    },
+    {
+     "key": "1300,1800",
+     "from": 1.3,
+     "to": 1.8,
+     "name": "marketValueChart.cal",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 469,
+     "moment": "m1300"
+    },
+    {
+     "key": "1300,2100",
+     "from": 1.3,
+     "to": 2.1,
+     "name": "marketValueChart.dateK",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 471,
+     "moment": "m1300"
+    },
+    {
+     "key": "1900,3100",
+     "from": 1.9,
+     "to": 3.1,
+     "name": "marketValueChart.line",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 472,
+     "moment": "m1300"
+    },
+    {
+     "key": "3600,4300",
+     "from": 3.6,
+     "to": 4.3,
+     "name": "marketValueChart.drop",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 473,
+     "moment": "m3600"
+    },
+    {
+     "key": "4300,4800",
+     "from": 4.3,
+     "to": 4.8,
+     "name": "marketValueChart.after",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 474,
+     "moment": "m3600"
+    },
+    {
+     "key": "8900,9400",
+     "from": 8.9,
+     "to": 9.4,
+     "name": "marketValueChart.foot",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 478,
+     "moment": "m8900"
+    },
+    {
+     "key": "8900,9500",
+     "from": 8.9,
+     "to": 9.5,
+     "name": "marketValueChart.gap",
+     "note": "8.9 · the gap labelled beside before and after",
+     "line": 476,
+     "moment": "m8900"
+    },
+    {
+     "key": "9200,9700",
+     "from": 9.2,
+     "to": 9.7,
+     "name": "marketValueChart.pill",
+     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
+     "line": 477,
+     "moment": "m8900"
+    },
+    {
+     "key": "11000,12000",
+     "from": 11,
+     "to": 12,
+     "name": "slide",
+     "line": 453,
+     "moment": "m11000"
+    },
+    {
+     "key": "11300,11900",
+     "from": 11.3,
+     "to": 11.9,
+     "name": "marketShareCard.in",
+     "note": "11.0 · the whole-market card joins it",
+     "line": 483,
+     "moment": "m11000"
+    },
+    {
+     "key": "12000,12900",
+     "from": 12,
+     "to": 12.9,
+     "name": "marketShareCard.slice",
+     "note": "11.0 · the whole-market card joins it",
+     "line": 484,
+     "moment": "m11000"
+    },
+    {
+     "key": "12400,12900",
+     "from": 12.4,
+     "to": 12.9,
+     "name": "marketShareCard.loss",
+     "note": "11.0 · the whole-market card joins it",
+     "line": 485,
+     "moment": "m11000"
+    },
+    {
+     "key": "15000,16100",
+     "from": 15,
+     "to": 16.1,
+     "name": "camera",
+     "note": "Note 3: at the light-up the camera eases out to frame the three cards as a triangle",
+     "line": 458,
+     "moment": "m15000"
+    },
+    {
+     "key": "15600,16100",
+     "from": 15.6,
+     "to": 16.1,
+     "name": "territory.in",
+     "line": 493,
+     "moment": "m15000"
+    },
+    {
+     "key": "16100,16900",
+     "from": 16.1,
+     "to": 16.9,
+     "name": "territory.lit",
+     "line": 494,
+     "moment": "m15000"
+    },
+    {
+     "key": "16200,16800",
+     "from": 16.2,
+     "to": 16.8,
+     "name": "chinaMap.in",
+     "line": 496,
+     "moment": "m15000"
+    },
+    {
+     "key": "16600,17800",
+     "from": 16.6,
+     "to": 17.8,
+     "name": "pulseTrace",
+     "line": 498,
+     "moment": "m16600"
+    },
+    {
+     "key": "25100,26000",
+     "from": 25.1,
+     "to": 26,
+     "name": "ext",
+     "line": 413,
+     "moment": "m25100"
+    },
+    {
+     "key": "25100,26900",
+     "from": 25.1,
+     "to": 26.9,
+     "name": "camera",
+     "note": "Note 3: at the light-up the camera eases out to frame the three cards as a triangle",
+     "line": 458,
+     "moment": "m25100"
+    },
+    {
+     "key": "25400,26000",
+     "from": 25.4,
+     "to": 26,
+     "name": "boardA",
+     "line": 415,
+     "moment": "m25100"
+    },
+    {
+     "key": "25400,26600",
+     "from": 25.4,
+     "to": 26.6,
+     "name": "draw",
+     "note": "15.0 · one small territory lights up, unnamed, holding China's flag-filled outline it fades as the camera closes on the chip, so the last frame is the chip alon",
+     "line": 490,
+     "moment": "m25100"
+    },
+    {
+     "key": "25800,26800",
+     "from": 25.8,
+     "to": 26.8,
+     "name": "fan",
+     "line": 415,
+     "moment": "m25100"
+    },
+    {
+     "key": "25950,26250",
+     "from": 25.95,
+     "to": 26.25,
+     "name": "bend",
+     "line": 415,
+     "moment": "m25100"
+    },
+    {
+     "key": "26500,26800",
+     "from": 26.5,
+     "to": 26.8,
+     "name": "viaA",
+     "line": 415,
+     "moment": "m25100"
+    }
+   ],
+   "moments": [
+    {
+     "id": "m500",
+     "from": 0.5,
+     "to": 0.9,
+     "events": [
+      "500,900"
+     ],
+     "name": "marketValueChart.pick"
+    },
+    {
+     "id": "m1300",
+     "from": 1.3,
+     "to": 3.1,
+     "events": [
+      "1300,1800",
+      "1300,2100",
+      "1900,3100"
+     ],
+     "name": "marketValueChart.cal, marketValueChart.dateK, marketValueChart.line"
+    },
+    {
+     "id": "m3600",
+     "from": 3.6,
+     "to": 4.8,
+     "events": [
+      "3600,4300",
+      "4300,4800"
+     ],
+     "name": "marketValueChart.drop, marketValueChart.after"
+    },
+    {
+     "id": "m8900",
+     "from": 8.9,
+     "to": 9.7,
+     "events": [
+      "8900,9400",
+      "8900,9500",
+      "9200,9700"
+     ],
+     "name": "marketValueChart.foot, marketValueChart.gap, marketValueChart.pill"
+    },
+    {
+     "id": "m11000",
+     "from": 11,
+     "to": 12,
+     "events": [
+      "11000,12000",
+      "11300,11900"
+     ],
+     "name": "slide, marketShareCard.in"
+    },
+    {
+     "id": "m12000",
+     "from": 12,
+     "to": 12.9,
+     "events": [
+      "12000,12900",
+      "12400,12900"
+     ],
+     "name": "marketShareCard.slice, marketShareCard.loss"
+    },
+    {
+     "id": "m15000",
+     "from": 15,
+     "to": 16.1,
+     "events": [
+      "15000,16100",
+      "15600,16100"
+     ],
+     "name": "camera, territory.in"
+    },
+    {
+     "id": "m16100",
+     "from": 16.1,
+     "to": 16.9,
+     "events": [
+      "16100,16900",
+      "16200,16800"
+     ],
+     "name": "territory.lit, chinaMap.in"
+    },
+    {
+     "id": "m16600",
+     "from": 16.6,
+     "to": 17.8,
+     "events": [
+      "16600,17800"
+     ],
+     "name": "pulseTrace"
+    },
+    {
+     "id": "m25100",
+     "from": 25.1,
+     "to": 26.9,
+     "events": [
+      "25100,26000",
+      "25100,26900",
+      "25400,26000",
+      "25400,26600",
+      "25800,26800",
+      "25950,26250",
+      "26500,26800"
+     ],
+     "name": "ext, camera, boardA +4"
+    }
+   ],
+   "anchors": [
+    {
+     "moment": "m500",
+     "part": "ppjf0z3",
+     "word": 2,
+     "said": "27th,",
+     "by": "hand"
+    },
+    {
+     "moment": "m1300",
+     "part": "ppjf0z3",
+     "word": 3,
+     "said": "2025,",
+     "by": "hand"
+    },
+    {
+     "moment": "m3600",
+     "part": "ppjf0z3",
+     "word": 12,
+     "said": "snapped.",
+     "by": "hand"
+    },
+    {
+     "moment": "m8900",
+     "part": "pyv8020",
+     "word": 6,
+     "said": "590",
+     "by": "hand"
+    },
+    {
+     "moment": "m11000",
+     "part": "pyv8020",
+     "word": 9,
+     "said": "largest",
+     "by": "hand"
+    },
+    {
+     "moment": "m12000",
+     "part": "pyv8020",
+     "word": 16,
+     "said": "one",
+     "by": "hand"
+    },
+    {
+     "moment": "m15000",
+     "part": "p4xp73j",
+     "word": 0,
+     "said": "Normally,",
+     "by": "hand"
+    },
+    {
+     "moment": "m16100",
+     "part": "p5z22cr",
+     "word": 12,
+     "said": "Chinese",
+     "by": "hand"
+    },
+    {
+     "moment": "m16600",
+     "part": "pzdieim",
+     "word": 0,
+     "said": "Tracing",
+     "by": "hand"
+    },
+    {
+     "moment": "m25100",
+     "part": "pgwnqts",
+     "word": 1,
+     "said": "starts",
+     "by": "hand"
+    }
+   ],
+   "solved": {
+    "at": 1793281978521,
+    "voice": "12lr1xt",
+    "moved": [
+     {
+      "moment": "m500",
+      "from": 0.552,
+      "to": 0.952,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m1300",
+      "from": 1.494,
+      "to": 3.982,
+      "k": 1.382,
+      "anchored": true
+     },
+     {
+      "moment": "m3600",
+      "from": 4.982,
+      "to": 6.875,
+      "k": 1.578,
+      "anchored": true
+     },
+     {
+      "moment": "m8900",
+      "from": 7.875,
+      "to": 9.155,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m11000",
+      "from": 10.258,
+      "to": 11.858,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m12000",
+      "from": 13.141,
+      "to": 14.263,
+      "k": 1.247,
+      "anchored": true
+     },
+     {
+      "moment": "m15000",
+      "from": 15.263,
+      "to": 17.023,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m16100",
+      "from": 22.661,
+      "to": 23.941,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m16600",
+      "from": 25.606,
+      "to": 27.526,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m25100",
+      "from": 32.607,
+      "to": 34.407,
+      "k": 1,
+      "anchored": true
+     }
+    ],
+    "dropped": [],
+    "still": [
+     [
+      8.9,
+      10.2
+     ],
+     [
+      11.9,
+      13.1
+     ],
+     [
+      14.3,
+      15.3
+     ],
+     [
+      17.1,
+      22.6
+     ],
+     [
+      24,
+      25.6
+     ]
+    ]
+   }
+  },
+  "bard-launch": {
+   "code": "dtsvam",
+   "drawn": 28.300000000000068,
+   "events": [
+    {
+     "key": "300,1420",
+     "from": 0.3,
+     "to": 1.42,
+     "name": "S.group.field",
+     "line": 1782,
+     "moment": "m300"
+    },
+    {
+     "key": "1500,1900",
+     "from": 1.5,
+     "to": 1.9,
+     "name": "S.group.sent",
+     "line": 1782,
+     "moment": "m1500"
+    },
+    {
+     "key": "1600,2000",
+     "from": 1.6,
+     "to": 2,
+     "name": "S.group.meta",
+     "line": 1782,
+     "moment": "m1500"
+    },
+    {
+     "key": "1950,2300",
+     "from": 1.95,
+     "to": 2.3,
+     "name": "S.group.think",
+     "line": 1783,
+     "moment": "m1500"
+    },
+    {
+     "key": "1950,3000",
+     "from": 1.95,
+     "to": 3,
+     "name": "S.group.spin",
+     "line": 1783,
+     "moment": "m1500"
+    },
+    {
+     "key": "2200,3100",
+     "from": 2.2,
+     "to": 3.1,
+     "name": "S.group.ans",
+     "line": 1783,
+     "moment": "m1500"
+    },
+    {
+     "key": "3000,4700",
+     "from": 3,
+     "to": 4.7,
+     "name": "S.group.claim",
+     "line": 1783,
+     "moment": "m3000"
+    },
+    {
+     "key": "4800,5400",
+     "from": 4.8,
+     "to": 5.4,
+     "name": "fr",
+     "note": "the claim ringed while it holds, before the strike",
+     "line": 1793,
+     "moment": "m4800"
+    },
+    {
+     "key": "6050,6350",
+     "from": 6.05,
+     "to": 6.35,
+     "name": "fr",
+     "note": "the claim ringed while it holds, before the strike",
+     "line": 1793,
+     "moment": "m6050"
+    },
+    {
+     "key": "6150,6750",
+     "from": 6.15,
+     "to": 6.75,
+     "name": "S.group.strike",
+     "line": 1783,
+     "moment": "m6050"
+    },
+    {
+     "key": "6700,7300",
+     "from": 6.7,
+     "to": 7.3,
+     "name": "S.group.photo",
+     "line": 1783,
+     "moment": "m6050"
+    },
+    {
+     "key": "10250,10600",
+     "from": 10.25,
+     "to": 10.6,
+     "name": "S.group.replies",
+     "line": 1784,
+     "moment": "m10250"
+    },
+    {
+     "key": "10650,11000",
+     "from": 10.65,
+     "to": 11,
+     "name": "S.group.replies",
+     "line": 1784,
+     "moment": "m10250"
+    },
+    {
+     "key": "11050,11400",
+     "from": 11.05,
+     "to": 11.4,
+     "name": "S.group.replies",
+     "line": 1784,
+     "moment": "m10250"
+    },
+    {
+     "key": "11750,12250",
+     "from": 11.75,
+     "to": 12.25,
+     "name": "replyOut",
+     "line": 1779,
+     "moment": "m11750"
+    },
+    {
+     "key": "11900,13000",
+     "from": 11.9,
+     "to": 13,
+     "name": "pull",
+     "line": 1777,
+     "moment": "m11750"
+    },
+    {
+     "key": "12650,13200",
+     "from": 12.65,
+     "to": 13.2,
+     "name": "S.chart.in",
+     "line": 1787,
+     "moment": "m12650"
+    },
+    {
+     "key": "13000,13400",
+     "from": 13,
+     "to": 13.4,
+     "name": "S.link",
+     "line": 1786,
+     "moment": "m12650"
+    },
+    {
+     "key": "13000,13900",
+     "from": 13,
+     "to": 13.9,
+     "name": "S.chart.line",
+     "line": 1787,
+     "moment": "m12650"
+    },
+    {
+     "key": "13950,14350",
+     "from": 13.95,
+     "to": 14.35,
+     "name": "S.chart.drop",
+     "line": 1787,
+     "moment": "m12650"
+    },
+    {
+     "key": "14350,14700",
+     "from": 14.35,
+     "to": 14.7,
+     "name": "S.chart.gap",
+     "line": 1787,
+     "moment": "m14350"
+    },
+    {
+     "key": "14650,15000",
+     "from": 14.65,
+     "to": 15,
+     "name": "S.chart.pill",
+     "line": 1787,
+     "moment": "m14350"
+    },
+    {
+     "key": "15700,16250",
+     "from": 15.7,
+     "to": 16.25,
+     "name": "S.bars.in",
+     "line": 1788,
+     "moment": "m15700"
+    },
+    {
+     "key": "16000,16500",
+     "from": 16,
+     "to": 16.5,
+     "name": "S.bars.goog",
+     "line": 1788,
+     "moment": "m15700"
+    },
+    {
+     "key": "16600,17200",
+     "from": 16.6,
+     "to": 17.2,
+     "name": "S.bars.nv",
+     "line": 1788,
+     "moment": "m16600"
+    },
+    {
+     "key": "17200,17600",
+     "from": 17.2,
+     "to": 17.6,
+     "name": "S.bars.nvGap",
+     "line": 1788,
+     "moment": "m16600"
+    },
+    {
+     "key": "18450,18850",
+     "from": 18.45,
+     "to": 18.85,
+     "name": "S.notes.src",
+     "line": 1789,
+     "moment": "m18450"
+    },
+    {
+     "key": "19350,19750",
+     "from": 19.35,
+     "to": 19.75,
+     "name": "S.notes.notes",
+     "line": 1789,
+     "moment": "m19350"
+    },
+    {
+     "key": "19950,20350",
+     "from": 19.95,
+     "to": 20.35,
+     "name": "S.notes.notes",
+     "line": 1789,
+     "moment": "m19350"
+    },
+    {
+     "key": "20450,20850",
+     "from": 20.45,
+     "to": 20.85,
+     "name": "S.notes.notes",
+     "line": 1789,
+     "moment": "m19350"
+    }
+   ],
+   "moments": [
+    {
+     "id": "m300",
+     "from": 0.3,
+     "to": 1.42,
+     "events": [
+      "300,1420"
+     ],
+     "name": "S.group.field"
+    },
+    {
+     "id": "m1500",
+     "from": 1.5,
+     "to": 2,
+     "events": [
+      "1500,1900",
+      "1600,2000"
+     ],
+     "name": "S.group.sent, S.group.meta"
+    },
+    {
+     "id": "m1950",
+     "from": 1.95,
+     "to": 3,
+     "events": [
+      "1950,2300",
+      "1950,3000"
+     ],
+     "name": "S.group.think, S.group.spin"
+    },
+    {
+     "id": "m2200",
+     "from": 2.2,
+     "to": 3.1,
+     "events": [
+      "2200,3100"
+     ],
+     "name": "S.group.ans"
+    },
+    {
+     "id": "m3000",
+     "from": 3,
+     "to": 4.7,
+     "events": [
+      "3000,4700"
+     ],
+     "name": "S.group.claim"
+    },
+    {
+     "id": "m4800",
+     "from": 4.8,
+     "to": 5.4,
+     "events": [
+      "4800,5400"
+     ],
+     "name": "fr"
+    },
+    {
+     "id": "m6050",
+     "from": 6.05,
+     "to": 7.3,
+     "events": [
+      "6050,6350",
+      "6150,6750",
+      "6700,7300"
+     ],
+     "name": "fr, S.group.strike, S.group.photo"
+    },
+    {
+     "id": "m10250",
+     "from": 10.25,
+     "to": 11.4,
+     "events": [
+      "10250,10600",
+      "10650,11000",
+      "11050,11400"
+     ],
+     "name": "S.group.replies"
+    },
+    {
+     "id": "m11750",
+     "from": 11.75,
+     "to": 13,
+     "events": [
+      "11750,12250",
+      "11900,13000"
+     ],
+     "name": "replyOut, pull"
+    },
+    {
+     "id": "m12650",
+     "from": 12.65,
+     "to": 14.35,
+     "events": [
+      "12650,13200",
+      "13000,13400",
+      "13000,13900",
+      "13950,14350"
+     ],
+     "name": "S.chart.in, S.link, S.chart.line +1"
+    },
+    {
+     "id": "m14350",
+     "from": 14.35,
+     "to": 15,
+     "events": [
+      "14350,14700",
+      "14650,15000"
+     ],
+     "name": "S.chart.gap, S.chart.pill"
+    },
+    {
+     "id": "m15700",
+     "from": 15.7,
+     "to": 16.5,
+     "events": [
+      "15700,16250",
+      "16000,16500"
+     ],
+     "name": "S.bars.in, S.bars.goog"
+    },
+    {
+     "id": "m16600",
+     "from": 16.6,
+     "to": 17.6,
+     "events": [
+      "16600,17200",
+      "17200,17600"
+     ],
+     "name": "S.bars.nv, S.bars.nvGap"
+    },
+    {
+     "id": "m18450",
+     "from": 18.45,
+     "to": 18.85,
+     "events": [
+      "18450,18850"
+     ],
+     "name": "S.notes.src"
+    },
+    {
+     "id": "m19350",
+     "from": 19.35,
+     "to": 20.85,
+     "events": [
+      "19350,19750",
+      "19950,20350",
+      "20450,20850"
+     ],
+     "name": "S.notes.notes"
+    }
+   ],
+   "anchors": [
+    {
+     "moment": "m300",
+     "part": "p6sqf5b",
+     "word": 2,
+     "said": "ad,",
+     "by": "hand"
+    },
+    {
+     "moment": "m1500",
+     "part": "p6sqf5b",
+     "word": 6,
+     "said": "asked",
+     "by": "hand"
+    },
+    {
+     "moment": "m1950",
+     "part": "p6sqf5b",
+     "word": 10,
+     "said": "discoveries",
+     "by": "hand"
+    },
+    {
+     "moment": "m2200",
+     "part": "pvvmqf1",
+     "word": 0,
+     "said": "Bard",
+     "by": "hand"
+    },
+    {
+     "moment": "m3000",
+     "part": "pvvmqf1",
+     "word": 5,
+     "said": "took",
+     "by": "hand"
+    },
+    {
+     "moment": "m4800",
+     "part": "pvvmqf1",
+     "word": 13,
+     "said": "outside",
+     "by": "hand"
+    },
+    {
+     "moment": "m6050",
+     "part": "pbly9wk",
+     "word": 1,
+     "said": "didn't.",
+     "by": "hand"
+    },
+    {
+     "moment": "m10250",
+     "part": "pd1ic08",
+     "word": 4,
+     "said": "dates",
+     "by": "hand"
+    },
+    {
+     "moment": "m11750",
+     "part": "plm6f46",
+     "word": 0,
+     "said": "Within",
+     "by": "hand"
+    },
+    {
+     "moment": "m12650",
+     "part": "plm6f46",
+     "word": 2,
+     "said": "Alphabet",
+     "by": "hand"
+    },
+    {
+     "moment": "m14350",
+     "part": "plm6f46",
+     "word": 6,
+     "said": "billion",
+     "by": "hand"
+    },
+    {
+     "moment": "m15700",
+     "part": "plm6f46",
+     "word": 9,
+     "said": "value—a",
+     "by": "hand"
+    },
+    {
+     "moment": "m16600",
+     "part": "plm6f46",
+     "word": 12,
+     "said": "Nvidia's",
+     "by": "hand"
+    },
+    {
+     "moment": "m18450",
+     "part": "plm6f46",
+     "word": 15,
+     "said": "Google's",
+     "by": "hand"
+    },
+    {
+     "moment": "m19350",
+     "part": "plm6f46",
+     "word": 20,
+     "said": "launch",
+     "by": "hand"
+    }
+   ],
+   "solved": {
+    "at": 1793281969344,
+    "voice": "hvmkgo",
+    "moved": [
+     {
+      "moment": "m300",
+      "from": 0.592,
+      "to": 2.257,
+      "k": 1.487,
+      "anchored": true
+     },
+     {
+      "moment": "m1500",
+      "from": 3.257,
+      "to": 3.757,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m1950",
+      "from": 4.46,
+      "to": 5.584,
+      "k": 1.07,
+      "anchored": true
+     },
+     {
+      "moment": "m2200",
+      "from": 6.584,
+      "to": 7.512,
+      "k": 1.031,
+      "anchored": true
+     },
+     {
+      "moment": "m3000",
+      "from": 8.512,
+      "to": 10.212,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m4800",
+      "from": 10.48,
+      "to": 11.13,
+      "k": 1.083,
+      "anchored": true
+     },
+     {
+      "moment": "m6050",
+      "from": 12.13,
+      "to": 13.854,
+      "k": 1.379,
+      "anchored": true
+     },
+     {
+      "moment": "m10250",
+      "from": 14.854,
+      "to": 16.004,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m11750",
+      "from": 16.563,
+      "to": 17.813,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m12650",
+      "from": 17.585,
+      "to": 18.988,
+      "k": 0.825,
+      "anchored": true
+     },
+     {
+      "moment": "m14350",
+      "from": 18.988,
+      "to": 19.638,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m15700",
+      "from": 19.829,
+      "to": 20.629,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m16600",
+      "from": 21.232,
+      "to": 22.232,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m18450",
+      "from": 22.895,
+      "to": 23.295,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m19350",
+      "from": 24.098,
+      "to": 25.598,
+      "k": 1,
+      "anchored": true
+     }
+    ],
+    "dropped": [],
+    "still": []
+   }
+  },
+  "perplexity": {
+   "code": "zet54v",
+   "drawn": 37.5,
+   "events": [
+    {
+     "key": "0,800",
+     "from": 0,
+     "to": 0.8,
+     "name": "old",
+     "line": 3114,
+     "moment": "m0"
+    },
+    {
+     "key": "200,1800",
+     "from": 0.2,
+     "to": 1.8,
+     "name": "e",
+     "line": 2848,
+     "moment": "m0"
+    },
+    {
+     "key": "300,1400",
+     "from": 0.3,
+     "to": 1.4,
+     "name": "cutoffWorld.wallSink",
+     "line": 3122,
+     "moment": "m0"
+    },
+    {
+     "key": "500,2300",
+     "from": 0.5,
+     "to": 2.3,
+     "name": "towerK",
+     "line": 3114,
+     "moment": "m0"
+    },
+    {
+     "key": "1000,1800",
+     "from": 1,
+     "to": 1.8,
+     "name": "feedIn",
+     "line": 3115,
+     "moment": "m0"
+    },
+    {
+     "key": "1000,3600",
+     "from": 1,
+     "to": 3.6,
+     "name": "fi",
+     "line": 2880,
+     "moment": "m0"
+    },
+    {
+     "key": "1700,2200",
+     "from": 1.7,
+     "to": 2.2,
+     "name": "nk",
+     "note": "its name over the mast",
+     "line": 3143,
+     "moment": "m1700"
+    },
+    {
+     "key": "2000,2600",
+     "from": 2,
+     "to": 2.6,
+     "name": "pplxTower.sigA",
+     "line": 3129,
+     "moment": "m1700"
+    },
+    {
+     "key": "2600,3200",
+     "from": 2.6,
+     "to": 3.2,
+     "name": "push.f",
+     "line": 3132,
+     "moment": "m1700"
+    },
+    {
+     "key": "3000,3400",
+     "from": 3,
+     "to": 3.4,
+     "name": "push.f",
+     "line": 3134,
+     "moment": "m1700"
+    },
+    {
+     "key": "3400,4000",
+     "from": 3.4,
+     "to": 4,
+     "name": "push.f",
+     "line": 3132,
+     "moment": "m3400"
+    },
+    {
+     "key": "3800,4200",
+     "from": 3.8,
+     "to": 4.2,
+     "name": "push.f",
+     "line": 3134,
+     "moment": "m3400"
+    },
+    {
+     "key": "4200,4800",
+     "from": 4.2,
+     "to": 4.8,
+     "name": "push.f",
+     "line": 3132,
+     "moment": "m3400"
+    },
+    {
+     "key": "4500,5000",
+     "from": 4.5,
+     "to": 5,
+     "name": "ek",
+     "line": 3145,
+     "moment": "m3400"
+    },
+    {
+     "key": "4600,5000",
+     "from": 4.6,
+     "to": 5,
+     "name": "push.f",
+     "line": 3134,
+     "moment": "m3400"
+    },
+    {
+     "key": "5300,5700",
+     "from": 5.3,
+     "to": 5.7,
+     "name": "ek",
+     "line": 3145,
+     "moment": "m5300"
+    },
+    {
+     "key": "5300,6300",
+     "from": 5.3,
+     "to": 6.3,
+     "name": "e",
+     "line": 2910,
+     "moment": "m5300"
+    },
+    {
+     "key": "6300,6700",
+     "from": 6.3,
+     "to": 6.7,
+     "name": "since",
+     "note": "(a belt that fits in the frame: the scanner's six lanes, pages coming on at its left end and leaving at its right)",
+     "line": 2882,
+     "moment": "m5300"
+    },
+    {
+     "key": "6500,6900",
+     "from": 6.5,
+     "to": 6.9,
+     "name": "tk",
+     "note": "the scanner's tag, and the 2D card of what it keeps: a page cut into chunks, each a vector, a point",
+     "line": 3148,
+     "moment": "m5300"
+    },
+    {
+     "key": "6500,7300",
+     "from": 6.5,
+     "to": 7.3,
+     "name": "e",
+     "line": 2954,
+     "moment": "m5300"
+    },
+    {
+     "key": "6600,7100",
+     "from": 6.6,
+     "to": 7.1,
+     "name": "vk",
+     "line": 2924,
+     "moment": "m5300"
+    },
+    {
+     "key": "7000,7700",
+     "from": 7,
+     "to": 7.7,
+     "name": "p",
+     "line": 2939,
+     "moment": "m7000"
+    },
+    {
+     "key": "7600,8200",
+     "from": 7.6,
+     "to": 8.2,
+     "name": "xk",
+     "line": 3150,
+     "moment": "m7000"
+    },
+    {
+     "key": "7700,11700",
+     "from": 7.7,
+     "to": 11.7,
+     "name": "since",
+     "line": 2964,
+     "moment": "m7000"
+    },
+    {
+     "key": "8500,8950",
+     "from": 8.5,
+     "to": 8.95,
+     "name": "qk",
+     "line": 2968,
+     "moment": "m8500"
+    },
+    {
+     "key": "8750,9150",
+     "from": 8.75,
+     "to": 9.15,
+     "name": "nk",
+     "note": "its name over the mast",
+     "line": 3143,
+     "moment": "m8500"
+    },
+    {
+     "key": "8800,9150",
+     "from": 8.8,
+     "to": 9.15,
+     "name": "xk",
+     "line": 3150,
+     "moment": "m8500"
+    },
+    {
+     "key": "8850,9200",
+     "from": 8.85,
+     "to": 9.2,
+     "name": "nk",
+     "line": 2968,
+     "moment": "m8500"
+    },
+    {
+     "key": "8850,9550",
+     "from": 8.85,
+     "to": 9.55,
+     "name": "low",
+     "line": 2848,
+     "moment": "m8500"
+    },
+    {
+     "key": "9150,9450",
+     "from": 9.15,
+     "to": 9.45,
+     "name": "pk",
+     "line": 3167,
+     "moment": "m8500"
+    },
+    {
+     "key": "9150,9650",
+     "from": 9.15,
+     "to": 9.65,
+     "name": "ctxWindow",
+     "line": 3180,
+     "moment": "m8500"
+    },
+    {
+     "key": "9250,9550",
+     "from": 9.25,
+     "to": 9.55,
+     "name": "pk",
+     "line": 3167,
+     "moment": "m8500"
+    },
+    {
+     "key": "9350,9650",
+     "from": 9.35,
+     "to": 9.65,
+     "name": "pk",
+     "line": 3167,
+     "moment": "m8500"
+    },
+    {
+     "key": "9450,9950",
+     "from": 9.45,
+     "to": 9.95,
+     "name": "flyK",
+     "line": 3115,
+     "moment": "m8500"
+    },
+    {
+     "key": "9750,10250",
+     "from": 9.75,
+     "to": 10.25,
+     "name": "flyK",
+     "line": 3115,
+     "moment": "m8500"
+    },
+    {
+     "key": "10050,10550",
+     "from": 10.05,
+     "to": 10.55,
+     "name": "flyK",
+     "line": 3115,
+     "moment": "m8500"
+    },
+    {
+     "key": "10500,11900",
+     "from": 10.5,
+     "to": 11.9,
+     "name": "ak",
+     "line": 3181,
+     "moment": "m10500"
+    },
+    {
+     "key": "11500,11800",
+     "from": 11.5,
+     "to": 11.8,
+     "name": "srcPill",
+     "line": 3187,
+     "moment": "m11500"
+    },
+    {
+     "key": "11650,11950",
+     "from": 11.65,
+     "to": 11.95,
+     "name": "srcPill",
+     "line": 3187,
+     "moment": "m11500"
+    },
+    {
+     "key": "11800,12100",
+     "from": 11.8,
+     "to": 12.1,
+     "name": "srcPill",
+     "line": 3187,
+     "moment": "m11500"
+    },
+    {
+     "key": "12150,12550",
+     "from": 12.15,
+     "to": 12.55,
+     "name": "ctxA",
+     "note": "---- the context window, the answer with its sources ----",
+     "line": 3179,
+     "moment": "m11500"
+    },
+    {
+     "key": "12250,12650",
+     "from": 12.25,
+     "to": 12.65,
+     "name": "pplxTower.sigA",
+     "line": 3129,
+     "moment": "m11500"
+    },
+    {
+     "key": "12250,13000",
+     "from": 12.25,
+     "to": 13,
+     "name": "side",
+     "line": 2848,
+     "moment": "m11500"
+    },
+    {
+     "key": "12400,12900",
+     "from": 12.4,
+     "to": 12.9,
+     "name": "k",
+     "line": 3193,
+     "moment": "m11500"
+    },
+    {
+     "key": "12550,13050",
+     "from": 12.55,
+     "to": 13.05,
+     "name": "k",
+     "line": 3193,
+     "moment": "m11500"
+    },
+    {
+     "key": "12700,13200",
+     "from": 12.7,
+     "to": 13.2,
+     "name": "k",
+     "line": 3193,
+     "moment": "m11500"
+    },
+    {
+     "key": "13000,13350",
+     "from": 13,
+     "to": 13.35,
+     "name": "chatWin",
+     "line": 3194,
+     "moment": "m11500"
+    },
+    {
+     "key": "13700,14050",
+     "from": 13.7,
+     "to": 14.05,
+     "name": "chatWin",
+     "line": 3194,
+     "moment": "m13700"
+    },
+    {
+     "key": "14400,14750",
+     "from": 14.4,
+     "to": 14.75,
+     "name": "chatWin",
+     "line": 3194,
+     "moment": "m14400"
+    },
+    {
+     "key": "16600,17000",
+     "from": 16.6,
+     "to": 17,
+     "name": "a",
+     "line": 3193,
+     "moment": "m16600"
+    },
+    {
+     "key": "16700,17300",
+     "from": 16.7,
+     "to": 17.3,
+     "name": "deepK",
+     "note": "---- the chatbots' search modes, and deep research ----",
+     "line": 3191,
+     "moment": "m16600"
+    },
+    {
+     "key": "17300,20700",
+     "from": 17.3,
+     "to": 20.7,
+     "name": "since",
+     "line": 3048,
+     "moment": "m16600"
+    },
+    {
+     "key": "20700,21500",
+     "from": 20.7,
+     "to": 21.5,
+     "name": "rep",
+     "line": 3048,
+     "moment": "m20700"
+    },
+    {
+     "key": "22450,22800",
+     "from": 22.45,
+     "to": 22.8,
+     "name": "deepOut",
+     "note": "---- the chatbots' search modes, and deep research ----",
+     "line": 3191,
+     "moment": "m22450"
+    },
+    {
+     "key": "22750,23350",
+     "from": 22.75,
+     "to": 23.35,
+     "name": "ck",
+     "line": 3208,
+     "moment": "m22450"
+    },
+    {
+     "key": "22900,23350",
+     "from": 22.9,
+     "to": 23.35,
+     "name": "verdict.rows.a",
+     "line": 3215,
+     "moment": "m22450"
+    },
+    {
+     "key": "25450,25900",
+     "from": 25.45,
+     "to": 25.9,
+     "name": "verdict.rows.a",
+     "line": 3216,
+     "moment": "m25450"
+    },
+    {
+     "key": "28500,29000",
+     "from": 28.5,
+     "to": 29,
+     "name": "stageA",
+     "line": 3116,
+     "moment": "m28500"
+    },
+    {
+     "key": "28900,29800",
+     "from": 28.9,
+     "to": 29.8,
+     "name": "sh",
+     "line": 3208,
+     "moment": "m28500"
+    },
+    {
+     "key": "29000,30400",
+     "from": 29,
+     "to": 30.4,
+     "name": "p",
+     "line": 2982,
+     "moment": "m28500"
+    },
+    {
+     "key": "29300,29800",
+     "from": 29.3,
+     "to": 29.8,
+     "name": "draw",
+     "line": 3211,
+     "moment": "m28500"
+    }
+   ],
+   "moments": [
+    {
+     "id": "m0",
+     "from": 0,
+     "to": 3.6,
+     "events": [
+      "0,800",
+      "200,1800",
+      "300,1400",
+      "500,2300",
+      "1000,1800",
+      "1000,3600"
+     ],
+     "name": "old, e, cutoffWorld.wallSink +3"
+    },
+    {
+     "id": "m1700",
+     "from": 1.7,
+     "to": 2.6,
+     "events": [
+      "1700,2200",
+      "2000,2600"
+     ],
+     "name": "nk, pplxTower.sigA"
+    },
+    {
+     "id": "m2600",
+     "from": 2.6,
+     "to": 3.4,
+     "events": [
+      "2600,3200",
+      "3000,3400"
+     ],
+     "name": "push.f"
+    },
+    {
+     "id": "m3400",
+     "from": 3.4,
+     "to": 4.2,
+     "events": [
+      "3400,4000",
+      "3800,4200"
+     ],
+     "name": "push.f"
+    },
+    {
+     "id": "m4200",
+     "from": 4.2,
+     "to": 5,
+     "events": [
+      "4200,4800",
+      "4500,5000",
+      "4600,5000"
+     ],
+     "name": "push.f, ek"
+    },
+    {
+     "id": "m5300",
+     "from": 5.3,
+     "to": 7.3,
+     "events": [
+      "5300,5700",
+      "5300,6300",
+      "6300,6700",
+      "6500,6900",
+      "6500,7300",
+      "6600,7100"
+     ],
+     "name": "ek, e, since +2"
+    },
+    {
+     "id": "m7000",
+     "from": 7,
+     "to": 11.7,
+     "events": [
+      "7000,7700",
+      "7600,8200",
+      "7700,11700"
+     ],
+     "name": "p, xk, since"
+    },
+    {
+     "id": "m8500",
+     "from": 8.5,
+     "to": 10.55,
+     "events": [
+      "8500,8950",
+      "8750,9150",
+      "8800,9150",
+      "8850,9200",
+      "8850,9550",
+      "9150,9450",
+      "9150,9650",
+      "9250,9550",
+      "9350,9650",
+      "9450,9950",
+      "9750,10250",
+      "10050,10550"
+     ],
+     "name": "qk, nk, xk +4"
+    },
+    {
+     "id": "m10500",
+     "from": 10.5,
+     "to": 11.9,
+     "events": [
+      "10500,11900"
+     ],
+     "name": "ak"
+    },
+    {
+     "id": "m11500",
+     "from": 11.5,
+     "to": 13.2,
+     "events": [
+      "11500,11800",
+      "11650,11950",
+      "11800,12100",
+      "12150,12550",
+      "12250,12650",
+      "12250,13000",
+      "12400,12900",
+      "12550,13050",
+      "12700,13200"
+     ],
+     "name": "srcPill, ctxA, pplxTower.sigA +2"
+    },
+    {
+     "id": "m13000",
+     "from": 13,
+     "to": 13.35,
+     "events": [
+      "13000,13350"
+     ],
+     "name": "chatWin"
+    },
+    {
+     "id": "m13700",
+     "from": 13.7,
+     "to": 14.05,
+     "events": [
+      "13700,14050"
+     ],
+     "name": "chatWin"
+    },
+    {
+     "id": "m14400",
+     "from": 14.4,
+     "to": 14.75,
+     "events": [
+      "14400,14750"
+     ],
+     "name": "chatWin"
+    },
+    {
+     "id": "m16600",
+     "from": 16.6,
+     "to": 20.7,
+     "events": [
+      "16600,17000",
+      "16700,17300",
+      "17300,20700"
+     ],
+     "name": "a, deepK, since"
+    },
+    {
+     "id": "m20700",
+     "from": 20.7,
+     "to": 21.5,
+     "events": [
+      "20700,21500"
+     ],
+     "name": "rep"
+    },
+    {
+     "id": "m22450",
+     "from": 22.45,
+     "to": 23.35,
+     "events": [
+      "22450,22800",
+      "22750,23350",
+      "22900,23350"
+     ],
+     "name": "deepOut, ck, verdict.rows.a"
+    },
+    {
+     "id": "m25450",
+     "from": 25.45,
+     "to": 25.9,
+     "events": [
+      "25450,25900"
+     ],
+     "name": "verdict.rows.a"
+    },
+    {
+     "id": "m28500",
+     "from": 28.5,
+     "to": 30.4,
+     "events": [
+      "28500,29000",
+      "28900,29800",
+      "29000,30400",
+      "29300,29800"
+     ],
+     "name": "stageA, sh, p +1"
+    }
+   ],
+   "anchors": [
+    {
+     "moment": "m1700",
+     "part": "poh6gk1",
+     "word": 10,
+     "said": "search",
+     "by": "hand"
+    },
+    {
+     "moment": "m2600",
+     "part": "poh6gk1",
+     "word": 15,
+     "said": "OpenAI,",
+     "by": "hand"
+    },
+    {
+     "moment": "m3400",
+     "part": "poh6gk1",
+     "word": 16,
+     "said": "Anthropic",
+     "by": "hand"
+    },
+    {
+     "moment": "m4200",
+     "part": "poh6gk1",
+     "word": 18,
+     "said": "others.",
+     "by": "hand"
+    },
+    {
+     "moment": "m5300",
+     "part": "pk9r0pd",
+     "word": 0,
+     "said": "It",
+     "by": "hand"
+    },
+    {
+     "moment": "m8500",
+     "part": "pk9r0pd",
+     "word": 9,
+     "said": "passages",
+     "by": "hand"
+    },
+    {
+     "moment": "m10500",
+     "part": "pk9r0pd",
+     "word": 14,
+     "said": "window",
+     "by": "hand"
+    },
+    {
+     "moment": "m11500",
+     "part": "pk9r0pd",
+     "word": 16,
+     "said": "numbered",
+     "by": "hand"
+    },
+    {
+     "moment": "m13000",
+     "part": "p8s7blq",
+     "word": 0,
+     "said": "ChatGPT,",
+     "by": "hand"
+    },
+    {
+     "moment": "m13700",
+     "part": "p8s7blq",
+     "word": 1,
+     "said": "Claude",
+     "by": "hand"
+    },
+    {
+     "moment": "m14400",
+     "part": "p8s7blq",
+     "word": 3,
+     "said": "Gemini",
+     "by": "hand"
+    },
+    {
+     "moment": "m16600",
+     "part": "p8s7blq",
+     "word": 10,
+     "said": "Deep",
+     "by": "hand"
+    },
+    {
+     "moment": "m20700",
+     "part": "p8s7blq",
+     "word": 20,
+     "said": "writes",
+     "by": "hand"
+    },
+    {
+     "moment": "m22450",
+     "part": "pb77h5n",
+     "word": 0,
+     "said": "Perplexity's",
+     "by": "hand"
+    },
+    {
+     "moment": "m25450",
+     "part": "pb0jca2",
+     "word": 1,
+     "said": "catch",
+     "by": "hand"
+    },
+    {
+     "moment": "m28500",
+     "part": "pb0jca2",
+     "word": 16,
+     "said": "not",
+     "by": "hand"
+    }
+   ],
+   "solved": {
+    "at": 1793281975958,
+    "voice": "1pq4svh",
+    "moved": [
+     {
+      "moment": "m0",
+      "from": 0,
+      "to": 3.6,
+      "k": 1,
+      "anchored": false
+     },
+     {
+      "moment": "m1700",
+      "from": 2.872,
+      "to": 3.772,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m2600",
+      "from": 4.574,
+      "to": 5.355,
+      "k": 0.976,
+      "anchored": true
+     },
+     {
+      "moment": "m3400",
+      "from": 5.355,
+      "to": 6.135,
+      "k": 0.975,
+      "anchored": true
+     },
+     {
+      "moment": "m4200",
+      "from": 6.135,
+      "to": 6.815,
+      "k": 0.85,
+      "anchored": true
+     },
+     {
+      "moment": "m5300",
+      "from": 6.815,
+      "to": 8.385,
+      "k": 0.785,
+      "anchored": true
+     },
+     {
+      "moment": "m7000",
+      "from": 8.085,
+      "to": 12.405,
+      "k": 0.919,
+      "anchored": false
+     },
+     {
+      "moment": "m8500",
+      "from": 9.205,
+      "to": 11.042,
+      "k": 0.896,
+      "anchored": true
+     },
+     {
+      "moment": "m10500",
+      "from": 10.992,
+      "to": 12.255,
+      "k": 0.902,
+      "anchored": true
+     },
+     {
+      "moment": "m11500",
+      "from": 11.855,
+      "to": 13.4,
+      "k": 0.909,
+      "anchored": true
+     },
+     {
+      "moment": "m13000",
+      "from": 13.2,
+      "to": 13.55,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m13700",
+      "from": 14.263,
+      "to": 14.613,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m14400",
+      "from": 14.624,
+      "to": 15.184,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m16600",
+      "from": 16.931,
+      "to": 20.382,
+      "k": 0.842,
+      "anchored": true
+     },
+     {
+      "moment": "m20700",
+      "from": 20.382,
+      "to": 21.182,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m22450",
+      "from": 21.284,
+      "to": 22.724,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m25450",
+      "from": 24.349,
+      "to": 25.069,
+      "k": 1.6,
+      "anchored": true
+     },
+     {
+      "moment": "m28500",
+      "from": 28.468,
+      "to": 29.761,
+      "k": 0.681,
+      "anchored": true
+     }
+    ],
+    "dropped": [],
+    "still": []
+   }
+  }
+ }
+}

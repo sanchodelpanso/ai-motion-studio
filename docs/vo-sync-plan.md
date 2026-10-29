@@ -1,6 +1,6 @@
 **Voice sync — every animation on its word**
 
-Status: **Design, 29 October 2026; revised the same day after the creator's decisions (VS-12).** Checked against `main` at `18d77e9`. Nothing is built yet. Section IDs (VS-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in VS-11.
+Status: **Design, 29 October 2026; revised the same day after the creator's decisions (VS-12). Steps 1–4 of VS-11 built the same day; the hand trial on SC01, SC27 and SC46 waits for the creator's OK (VS-13).** Checked against `main` at `8db86fd`. Where the build differs from the design above, VS-13 says so. Section IDs (VS-xx) are stable, so comments can refer to them. Like the other plans, it carries no time estimates; the build order is in VS-11.
 
 The revision:
 
@@ -244,3 +244,35 @@ Steps 1–3 change nothing that plays. Edits under `src/` and `tools/` restart t
    - Correct this if that is not what was meant.
 4. **What is anchored:** nearly every moment; free stretches are rare (VS-06).
 5. **Scope:** AI Explained V2 only.
+
+---
+
+**VS-13 · As built, and the hand trial (29 October 2026)**
+
+Steps 1–4 of VS-11 are built. Where the build differs from the design above:
+
+- **Events come from the kit, not from renumbered `seg(` calls (VS-04, VS-05).** Much of a scene's timing is outside its own `seg` calls. `camera()` turns keyframes into windows, and `kin`, `typeOn`, `pop`, `land`, `shake` and `spring` all keep time inside the kit. So the kit's time helpers now go through one lookup, `__warp`. When a scene's code sets the table `__sync`, each helper plays the window that the table gives for the window it was drawn in, in scene seconds (a call on a clock of its own, `s - t`, by that clock's offset). Without a table, every helper takes the same path as before, so frames are bit-identical (tested).
+  - The extractor records every window the helpers are asked about, by running the drawing (tools/look2d/events.ts).
+  - The bake is one generated block at the top of the scene's own code. No other line changes, and stripping the block gives the drawing as drawn.
+  - `camera()` breaks on its eased progress, not its raw keyframe time, when a table is set. `kin` and `typeOn` guard their start on their windows.
+- **One new kit helper, `since(s, t, t1)`.** It returns the seconds since `t` and follows the window `t..t1` when a sync moves it. It is for motion that runs on from a moment, such as a loop or a belt. It is listed in the kit's docs for new drawings.
+- **Names come from rolldown's parser.** The repo's TypeScript is 7.0 (the native compiler), whose package has no JavaScript API. `rolldown/parseAst` gives an ESTree tree. Comments are read from the lines above.
+- **Frozen frames are measured, not inferred.** A stretch counts as frozen only where the drawing, run with its sync, draws identical frames. Frames are hashed every 0.1 s on the canvas that draws nothing. A loop, a pulse or a belt counts as motion.
+- **Pause cuts (VS-07 step 5) are made only where they clear a stretch.** A frozen stretch over the limit is cut only if the silences in it can take the whole overshoot, down to the Editor's floors. Breaths are not shaved for no visible gain. Cuts go through the Editor's `sceneGap` op, so they show there and can be undone.
+- **The sync data lives in `storyboards/sync/<board>.json`, not on each scene (VS-05).** That file holds the events, moments, anchors and the last solve. The board is 160 MB already.
+- **Alignment runs in the XTTS environment (VS-03).** It already had torch 2.14 and torchaudio 2.11, so no new environment was needed. The model is wav2vec2 base 960h (360 MB, downloaded once). Words from it are labelled `aligned`. 16 clips took 2.2 s, including loading the model. Only the trial scenes' clips are aligned so far.
+- **Raw time in a drawing is rewritten once, by hand (VS-04).** SC46 had six such lines: the scanner's belt clock, its fade, the pipe's point count, the deep-research loop, and the deep-panel and city guards. Each now goes through `seg` or `since`. All 1,126 frames (30 a second) draw identically to before with no sync.
+
+**The trial.** There were 41 hand anchors: SC01 10, SC27 15, SC46 16. In a few cases a word names an event inside a moment, such as SC01's 1% slice after its card slides in. That event and the ones after it become a moment of their own, for that word (`splitMoments`).
+
+| | SC01 | SC27 | SC46 |
+|---|---|---|---|
+| Moments landed on their word | 10 of 10 | 15 of 15 | 16 of 16 |
+| Frozen stretches over 1 s left | 5 | none | none |
+| Pause cuts | the 1.5 s visual pause after "snapped." to 0.55 s (scene 35.55 → 34.60 s) | none | none |
+| Cut into the scene | (first scene) | identical | 0.06%, as before the sync |
+| Cut out of the scene | 0.00% | identical | 0.84%, as before the sync |
+
+- **Where SC01 still stands still:** 8.9–10.2 s and 11.9–13.1 s ("…590 billion dollars—the largest one-day drop in US history"), 14.3–15.3 s, 17.1–22.6 s ("a crash that size takes a scandal or a collapsed quarter. Instead, the trigger was a free AI model, quietly released by a"), and 24.0–25.6 s.
+  - The narration there names nothing the drawing shows. A sync cannot fill it: the drawing needs a beat of its own for those words.
+- **Known gap until step 6:** a voice job or an Editor edit re-lays the cut and gives every drawing a clock again, synced ones too. A synced scene then falls back to sentence-level sync until it is solved again.

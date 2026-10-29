@@ -214,7 +214,7 @@ export function loudness({ rate, samples }: Pcm): { lufs: number | null; peak: n
 /** Everything about one file of audio. With text, it is a voice clip and gets words: exact from an alignment, else estimated. */
 export function analysePcm(pcm: Pcm, { text, alignment, levels = text === undefined ? LONG_LEVELS : CLIP_LEVELS }: { text?: string; alignment?: CharacterAlignment | null; levels?: number[] } = {}): AudioAnalysis {
   const duration = pcm.samples.length / pcm.rate, runs = findSilences(pcm);
-  const exact = alignment ? alignmentWords(alignment).map(w => ({ ...w, start: ms(Math.min(duration, w.start)), end: ms(Math.min(duration, w.end)), source: 'elevenlabs' as const })) : undefined;
+  const exact = alignment ? alignmentWords(alignment).map(w => ({ ...w, start: ms(Math.min(duration, w.start)), end: ms(Math.min(duration, w.end)), source: alignment.source ?? 'elevenlabs' })) : undefined;
   let silences = classifySilences(runs, exact), words: AnalysedWord[] | undefined = exact;
   if (text !== undefined && !exact) {
     words = estimateWords(text, silences, duration);

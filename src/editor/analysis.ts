@@ -11,7 +11,7 @@ export type SilenceKind = 'edge' | 'word' | 'phrase';
 export interface Silence { anchor: string; kind: SilenceKind; start: number; end: number }
 
 /** Where a word's timing came from: the engine's own alignment, or spread over the speech by the analysis. */
-export type WordSource = 'elevenlabs' | 'estimated' | 'whisper';
+export type WordSource = 'elevenlabs' | 'estimated' | 'whisper' | 'aligned';
 export interface AnalysedWord { text: string; start: number; end: number; source: WordSource }
 
 /** Min/max pairs, one to every `bucket` samples, as signed bytes (−127…127) in base64. */
