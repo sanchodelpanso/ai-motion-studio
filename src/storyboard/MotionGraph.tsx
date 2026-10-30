@@ -20,7 +20,7 @@ import { channelOf } from '../mg/validate.ts';
 import { hitAt, paintWireframe, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
 import { motionApi } from './api.ts';
 import { loadAssetImages } from './asset-images.ts';
-import { narrationClipId } from './narration.ts';
+import { useScenePlay } from './useScenePlay.ts';
 import type { StoryboardDoc } from './types.ts';
 
 type Mode = 'graph' | 'wire' | 'render';
@@ -39,7 +39,7 @@ const startText = (c: Clip) => {
   return isWord(s) ? `on “${s.said}” (${s.part}, word ${s.word})` : 'with' in s ? `with ${s.with}${s.offset ? ` + ${s.offset} s` : ''}` : 'after' in s ? `after ${s.after}${s.gap ? ` + ${s.gap} s` : ''}` : `at ${s.at} s`;
 };
 /** What retiming needs: the graph as saved and solved, its words, and where a drag's ops go while dragging and when dropped. */
-interface Retime {
+export interface Retime {
   words: SpokenWord[]; seq: MotionSceneView['seq']; timing: Timing; busy: boolean;
   drag(ops: Op[] | null): void; drop(ops: Op[], label: string): void;
 }
@@ -237,29 +237,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   };
 
   // Playing, with the scene's voice.
-  const voice = useRef<{ audio: HTMLAudioElement[]; timers: number[] }>({ audio: [], timers: [] });
-  const stopVoice = () => { voice.current.audio.forEach(a => a.pause()); voice.current.timers.forEach(clearTimeout); voice.current = { audio: [], timers: [] }; };
-  useEffect(() => {
-    if (!playing || !sv) return;
-    const from = t >= sv.duration - .02 ? 0 : t, t0 = performance.now();
-    for (const p of sv.parts) {
-      if (p.pause || p.end <= from) continue;
-      const a = new Audio(`/renders/voice/${encodeURIComponent(doc.id)}/clip-${narrationClipId(sv.scene, p.id)}.wav`);
-      voice.current.audio.push(a);
-      if (p.start <= from) { a.currentTime = from - p.start; void a.play().catch(() => {}); }
-      else voice.current.timers.push(window.setTimeout(() => void a.play().catch(() => {}), (p.start - from) * 1000));
-    }
-    let raf = 0;
-    const step = () => {
-      const now = from + (performance.now() - t0) / 1000;
-      if (now >= sv.duration) { setT(sv.duration); setPlaying(false); return; }
-      setT(now); raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => { cancelAnimationFrame(raf); stopVoice(); };
-    // (t is where playing starts, read once)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, sv, doc.id]);
+  useScenePlay(doc.id, sv, playing, t, setT, setPlaying);
 
   if (error) return <div className="mg-empty"><p>{tr('The motion graph could not be read.')}</p><p className="hint">{error}</p><button type="button" className="btn" onClick={load}>{tr('Try again')}</button></div>;
   if (!data) return <div className="mg-empty"><p className="hint">{tr('Reading the motion graph…')}</p></div>;
@@ -508,7 +486,7 @@ function NodeGraph({ sv, layers, selected, onSelect }: { sv: MotionSceneView; la
  * words it stays tied to the nearest; with ⌥ it goes to free seconds and does not snap. Its end dragged stretches the
  * moment. Esc while dragging puts it back.
  */
-function Timeline({ sv, t, playing, selected, clipSel, camId, retime, shown, onSeek, onPlay, onSelect }: {
+export function Timeline({ sv, t, playing, selected, clipSel, camId, retime, shown, onSeek, onPlay, onSelect }: {
   sv: MotionSceneView; t: number; playing: boolean; selected: string | null; clipSel: string | null; camId: string;
   retime: Retime | null; shown: { seq: MotionSceneView['seq']; timing: Timing } | null;
   onSeek(t: number): void; onPlay(): void; onSelect(id: string, clip?: string): void;

@@ -1189,8 +1189,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace }: Props) {
 
       <div id="workspace-panel-objects" role="tabpanel" aria-labelledby="workspace-tab-objects" hidden={workspace !== 'objects'}>
       <ViewToolbar helpLabel={tr('About the Objects workspace')}
-        help={tr('The motion graph\'s components: every type its scenes place, with its code in the look and the nodes that place it, and every scene\'s nodes. Any of them can be drawn on its own and timed. A scene graph look\'s objects follow below.')} />
-        {workspace === 'objects' && <MotionComponents doc={doc} />}
+        help={tr('The motion graph\'s components: every type its scenes place as a still of one of its nodes; click one for what its code is written from, its sheet and its nodes. Nodes by scene plays each scene with its nodes on a timeline. Anything drawn live opens at the bottom, and can be timed. A scene graph look\'s objects follow below.')} />
+        {workspace === 'objects' && <MotionComponents doc={doc} index={index} onPick={pick} />}
         {workspace === 'objects' && <ObjectsPanel doc={doc} onRefresh={onRefresh} />}
       </div>
 

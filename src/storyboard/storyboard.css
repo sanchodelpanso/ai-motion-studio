@@ -3726,34 +3726,44 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .mgc { margin: 0 0 24px; display: grid; gap: 12px; }
 .mgc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .mgc-head h2 { margin: 0; font-size: var(--text-heading); }
-.mgc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
-.mgc-type { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.mgc-type header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.mgc-type header b { font: 600 var(--text-ui) var(--mono); overflow-wrap: anywhere; }
-.mgc-type p { margin: 0; font-size: var(--text-caption); line-height: 1.45; overflow-wrap: anywhere; }
-.mgc-type > .btn { justify-self: start; }
 .mgc-state { font: var(--text-label) var(--mono); white-space: nowrap; }
 .mgc-state.ok { color: var(--ok); } .mgc-state.none { color: var(--warn); } .mgc-state.parts { color: var(--muted); }
+.mgc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Components: a grid of stills, one frame of each drawn at rest */
+.mgc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.mgc-tile, .mgc-node-tile { display: grid; gap: 4px; align-content: start; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.mgc-tile:hover, .mgc-node-tile:hover { border-color: var(--line-strong, var(--muted)); }
+.mgc-tile.on { border-color: var(--accent); }
+.mgc-preview { aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: #111418; display: grid; place-items: center; }
+.mgc-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mgc-preview-none { font: var(--text-label) var(--mono); color: var(--muted); }
+.mgc-tile-name { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.mgc-tile-name b { font: 600 var(--text-caption) var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mgc-tile-meta { font: var(--text-label) var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The component's details, on the right */
+.mgc-detail { display: grid; gap: 8px; font-size: var(--text-caption); line-height: 1.45; }
+.mgc-detail p { margin: 0; overflow-wrap: anywhere; }
+.mgc-detail .field-label { margin: 6px 0 0; }
+.mgc-node-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+/* What is drawn live, in a drawer along the bottom (clear of the details on the right while they are open) */
+.sb .mgc-dock { position: fixed; z-index: 17; left: calc(64px + 18px); right: calc(18px + var(--chat-inset, 0px)); bottom: 18px; max-height: min(62vh, 760px); overflow: auto; border-radius: 11px; box-shadow: 0 20px 70px rgba(0,0,0,.55); }
+.sb .mgc.with-detail .mgc-dock { right: calc(min(390px, calc(100vw - 36px - var(--chat-inset, 0px))) + 30px + var(--chat-inset, 0px)); }
+.sb .mgc.with-dock { padding-bottom: min(62vh, 760px); }
+.mgc-bench-why { margin: 0; }
+/* Nodes by scene, as the 2D animatic is laid out */
+/* (one column as wide as the workspace: the scene strip scrolls in it rather than widening it) */
+.mgn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mgn > * { min-width: 0; }
+.sb .mgn-row { min-height: 0; flex: none; }
+.mgn-stage { flex: 1; min-width: 0; }
+.mgn-stage canvas { width: 100%; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--line); border-radius: 8px; background: #111418; cursor: pointer; }
+.mgn-node { display: grid; gap: 8px; font-size: var(--text-caption); line-height: 1.45; }
+.mgn-node p { margin: 0; }
+@media (max-width: 900px) { .sb .mgn-row { flex-direction: column; } .sb .mgn-row > .stage-aside { width: auto; } }
 .mgc-sheet { display: block; border: 1px solid var(--line-soft); border-radius: 6px; overflow: hidden; }
 .mgc-sheet img { display: block; width: 100%; }
 .mgc-big { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: #000c; cursor: zoom-out; }
 .mgc-big img { max-width: 100%; max-height: 100%; border-radius: 6px; }
-.mgc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.mgc-uses { color: var(--muted); }
-.mgc-scenes { display: grid; gap: 8px; }
-.mgc-scene { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
-.mgc-scene > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 12px; cursor: pointer; }
-.mgc-scene-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
-.mgc-nodes { width: 100%; border-collapse: collapse; font-size: var(--text-caption); }
-.mgc-nodes th { text-align: left; font: var(--text-label) var(--mono); color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line-soft); }
-.mgc-nodes td { padding: 5px 8px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
-.mgc-nodes tr.on td { background: var(--panel-2); }
-.mgc-nodes td b { font: 500 var(--text-caption) var(--mono); }
-.mgc-nodes small { color: var(--muted); }
-.mgc-code { font: var(--text-label) var(--mono); white-space: nowrap; }
-.mgc-code.ok { color: var(--ok); } .mgc-code.none { color: var(--warn); }
-.mgc-about { color: var(--muted); max-width: 52ch; line-height: 1.4; }
-@media (max-width: 760px) { .mgc-about { display: none; } }
 .mgc-bench { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--panel); }
 .mgc-bench-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .mgc-bench-head h3 { margin: 0; flex: 1 1 260px; font-size: var(--text-ui); overflow-wrap: anywhere; }
