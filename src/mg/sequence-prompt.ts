@@ -18,6 +18,8 @@ export interface SequencePromptInput {
   components: Record<string, ComponentDef>;
   /** How the scene before ends in its graph, when it has one: the camera's view and each node still on screen, in a line. */
   before?: { key: string; view: [number, number, number]; nodes: string[] };
+  /** The scene's stills the creator settled (the chat's set_stills): when each holds and what it shows; their pictures go with the brief. */
+  stills?: { t: number; prompt: string }[];
 }
 
 /** The look's recipe (the comment its style opens with) and what each of its helpers depicts, from the style's comments. */
@@ -36,7 +38,7 @@ export function lookVocabulary(style: string): { recipe: string; helpers: string
 const defLine = (type: string, d: Omit<ComponentDef, 'type'>) =>
   `- ${type}: ${d.about} Size ${d.size.join(' × ')}. Params: ${Object.entries(d.params ?? {}).map(([k, p]) => `${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})`).join(', ') || 'none'}. Channels: ${Object.entries(d.channels).map(([k, c]) => `${k} (${c.kind}, rests at ${c.default}: ${c.about})`).join('; ') || 'none'}.`;
 
-export function sequencePrompt({ doc, scene, parts, look, components, before }: SequencePromptInput): string {
+export function sequencePrompt({ doc, scene, parts, look, components, before, stills }: SequencePromptInput): string {
   const i = doc.scenes.findIndex(s => s.id === scene.id), prev = doc.scenes[i - 1], next = doc.scenes[i + 1];
   const { recipe, helpers } = lookVocabulary(look.style);
   const d = Math.round((scene.end - scene.start) * 1000) / 1000;
@@ -62,7 +64,10 @@ When this scene opens on a cut, compose it afresh as the storyboard says. When i
 The narration, every word numbered as anchors count them, with the time it is spoken (scene seconds):
 ${voice}
 
-What is shown, as the storyboard has it (times are the plan's, before the voice):
+${stills?.length ? `The scene's stills, settled with the creator (their pictures are attached, in this order): the design of its key moments. Stage the graph so the picture at each of these moments looks like its still (what is on screen, where, how big), drawn in the look:
+${stills.map((s, i) => `- picture ${i + 1}, from ${s.t} s: ${s.prompt}`).join('\n')}
+
+` : ''}What is shown, as the storyboard has it (times are the plan's, before the voice):
 ${list(scene.visuals)}
 Beats:
 ${list((scene.beats ?? []).map(b => [b[0], b[1]]))}

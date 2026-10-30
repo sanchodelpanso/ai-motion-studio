@@ -3,7 +3,10 @@
 // the voice) and sent back with what is wrong, at most REPAIRS times. It is kept as a take beside the scene,
 // "<scene>@<take>", so the Motion graph workspace shows it next to any other; nothing else of the board changes.
 import { addSpend, type Spend } from '../../src/agents/spend.ts';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { engineClient } from '../engine-client.ts';
+import { STILLS_DIR } from '../stills-store.ts';
 import { evaluate } from '../../src/mg/evaluate.ts';
 import { readSequenceReply, sequencePrompt, type PromptPart } from '../../src/mg/sequence-prompt.ts';
 import { isWord, solveTiming } from '../../src/mg/time.ts';
@@ -109,9 +112,13 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   }
   const n = Object.keys(motion.sequences).filter(k => k.startsWith(`${scene.id}@agent-`)).length + 1, key = `${scene.id}@${r.take ?? `agent-${n}`}`;
 
+  // the stills settled for the scene: their pictures go with the brief, as its design
+  const frames = doc.stills?.scenes[scene.id]?.frames ?? [];
+  const pictures = (await Promise.all(frames.map(f => readFile(path.join(STILLS_DIR, r.board, f.file)).then(b => ({ t: f.t, prompt: f.prompt, b64: b.toString('base64') }), () => null)))).filter(x => !!x);
+  if (pictures.length) log(`With ${pictures.length} still${pictures.length > 1 ? 's' : ''} of the scene as its design.`);
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
-  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs, before }) }];
+  const messages: ChatMessage[] = [{ role: 'user', content: sequencePrompt({ doc, scene, parts, look, components: r.fresh ? {} : defs, before, stills: pictures.map(p => ({ t: p.t, prompt: p.prompt })) }), ...(pictures.length && { images: pictures.map(p => p.b64) }) }];
   let result: { sequence: Sequence; notes: string } | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${key}…`);

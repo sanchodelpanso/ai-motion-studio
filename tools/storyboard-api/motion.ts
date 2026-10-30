@@ -3,6 +3,8 @@ import { readBody, reply, type Routes } from '../http.ts';
 import { componentRunning, writeComponent } from '../motion/component-agent.ts';
 import { sequenceRunning, writeSequence } from '../motion/sequence-agent.ts';
 import { shareTypes } from '../motion/share.ts';
+import { componentsJobStatus, startComponentsJob } from '../motion/components-job.ts';
+import { isWord } from '../../src/mg/time.ts';
 import { applyOps, refused, type Op } from '../../src/mg/ops.ts';
 import { componentsOf, logOps, motionPlay, motionSource, motionView, readMotion, sceneView, writeMotion } from '../motion/store.ts';
 import { readStoryboard } from '../storyboard-store.ts';
@@ -11,12 +13,18 @@ import { readStoryboard } from '../storyboard-store.ts';
  *   GET   /api/storyboards/<name>/motion                  the board's graphs: components, and each scene's nodes and
  *                                                         clips solved on its voice, with its problems (MotionView)
  *   GET   /api/storyboards/<name>/motion/<scene>/source   the look's components compiled for that scene, to draw it in full
+ *   GET   /api/storyboards/<name>/motion/<key>/summary    a take's graph in short, for the chat: its nodes (what each is, where,
+ *                                                         whether its type has code), its clips with their windows and words,
+ *                                                         and its problems
  *   POST  /api/storyboards/<name>/motion/write            {scene, fresh?, take?, engine?, model?}: the sequence agent writes
  *                                                         the scene as a new take, and answers when it is saved; GET says
  *                                                         which scene it is writing, if any
  *   POST  /api/storyboards/<name>/motion/component        {type, key?}: the component job writes a type's code in the look
  *                                                         (key: the take whose own type it is), checked on its specimen
  *                                                         sheet; answers when it is saved. GET says which type it is writing
+ *   POST  /api/storyboards/<name>/motion/components       {key, engine?, model?, effort?}: the code of every type the take
+ *                                                         places that has none, written one after another in the background
+ *                                                         (each about a minute); GET says which it is on, and how the last ended
  *   POST  /api/storyboards/<name>/motion/ops              {key, ops}: ops on a scene's graph, by hand (src/mg/ops.ts),
  *                                                         checked as a batch and logged; answers the scene solved again
  *                                                         and the ops that undo them, or 422 with where it is refused
@@ -80,10 +88,10 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const board = decodeURIComponent(w[1]);
     if (req.method === 'GET') return reply(res, 200, { running: sequenceRunning(board) });
     if (req.method !== 'POST') return reply(res, 405, { error: 'Use POST.' });
-    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; fresh?: unknown; take?: unknown; engine?: unknown; model?: unknown };
+    const body = JSON.parse((await readBody(req)) || '{}') as { scene?: unknown; fresh?: unknown; take?: unknown; engine?: unknown; model?: unknown; effort?: unknown };
     if (typeof body.scene !== 'string') return reply(res, 400, { error: '{scene}: the id of the scene to write.' });
     const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
-    return reply(res, 200, await writeSequence({ board, scene: body.scene, fresh: body.fresh === true, take: str(body.take), engine: str(body.engine), model: str(body.model) }));
+    return reply(res, 200, await writeSequence({ board, scene: body.scene, fresh: body.fresh === true, take: str(body.take), engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
   }
   const k = /^\/api\/storyboards\/([^/]+)\/motion\/component$/.exec(url);
   if (k) {
@@ -93,6 +101,31 @@ export const motionRoutes: Routes = async (req, res, url) => {
     const body = JSON.parse((await readBody(req)) || '{}') as { type?: unknown; key?: unknown };
     if (typeof body.type !== 'string') return reply(res, 400, { error: '{type, key?}: the component type to write.' });
     return reply(res, 200, await writeComponent({ board, type: body.type, key: typeof body.key === 'string' && body.key ? body.key : undefined }));
+  }
+  const cj = /^\/api\/storyboards\/([^/]+)\/motion\/components$/.exec(url);
+  if (cj) {
+    const board = decodeURIComponent(cj[1]);
+    if (req.method === 'GET') return reply(res, 200, componentsJobStatus(board));
+    if (req.method !== 'POST') return reply(res, 405, { error: 'Use GET or POST.' });
+    const body = JSON.parse((await readBody(req)) || '{}') as { key?: unknown; engine?: unknown; model?: unknown; effort?: unknown };
+    if (typeof body.key !== 'string') return reply(res, 400, { error: '{key}: the take ("<scene>@<take>") whose types to write.' });
+    const str = (v: unknown) => (typeof v === 'string' && v ? v : undefined);
+    return reply(res, 200, await startComponentsJob(board, body.key, { engine: str(body.engine), model: str(body.model), effort: str(body.effort) }));
+  }
+  const sm = /^\/api\/storyboards\/([^/]+)\/motion\/([^/]+)\/summary$/.exec(url);
+  if (sm) {
+    if (req.method !== 'GET') return reply(res, 405, { error: 'Use GET.' });
+    const view = await motionView(await readStoryboard(decodeURIComponent(sm[1]))), key = decodeURIComponent(sm[2]), sv = view.scenes.find(x => x.key === key);
+    if (!sv) return reply(res, 404, { error: `No motion graph "${key}". Takes: ${view.scenes.map(x => x.key).join(', ')}.` });
+    const solved = new Map(sv.solved), cut = (t: string, n: number) => t.length > n ? `${t.slice(0, n - 1)}…` : t;
+    return reply(res, 200, {
+      key, scene: sv.scene, title: sv.title, seconds: sv.duration, look: view.look, playsInTheVideo: view.play?.[sv.scene] === key,
+      problems: sv.problems.map(p => `${p.level} · ${p.where}: ${p.message}`),
+      nodes: sv.seq.instances.map(n => ({ id: n.id, type: n.type, ...(n.parent && { in: n.parent }), at: [n.at.x, n.at.y], about: cut(n.about, 220), code: n.type === 'camera' || n.type === 'group' || sv.coded.includes(n.type) })),
+      clips: sv.seq.clips.map(c => ({ id: c.id, node: c.target, does: c.verb === 'keys' ? `keys ${c.channel}` : c.verb === 'drive' ? `${c.channel} → ${c.to ?? 1}` : c.verb, plays: solved.get(c.id), ...(isWord(c.start) && { on: c.start.said }), ...(c.moment && { moment: c.moment }), ...(c.by === 'hand' && { byHand: true }) })),
+      types: [...new Set(sv.seq.instances.map(n => n.type))].filter(t => t !== 'camera' && t !== 'group').map(t => ({ type: t, code: sv.coded.includes(t), about: cut(view.defs[t]?.about ?? sv.seq.components?.[t]?.about ?? '', 160) })),
+      ...(sv.seq.transition && { transition: sv.seq.transition }),
+    });
   }
   const s = /^\/api\/storyboards\/([^/]+)\/motion\/share$/.exec(url);
   if (s) {
