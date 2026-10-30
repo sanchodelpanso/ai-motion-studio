@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { benchComponent, benchGL, benchNodes, placeBox, sweep, W, H, type BenchResult, type GLBenchResult, type Stats } from '../mg/bench.ts';
 import { evaluate } from '../mg/evaluate.ts';
+import { Compositor, type View3D } from '../mg/compositor.ts';
 import { paintFlat, type CompiledComponents } from '../mg/flat.ts';
 import type { Timing } from '../mg/time.ts';
 import type { ComponentDef, Instance, MotionSceneView, MotionView, Value } from '../mg/types.ts';
@@ -22,6 +23,12 @@ export type CompiledFor = (key: string) => Promise<{ made: CompiledComponents; m
 export const sceneName = (s: MotionSceneView) => `${String(s.index + 1).padStart(2, '0')} · ${s.title}${s.key !== s.scene ? ` · ${tr('take')} ${s.key.split('@')[1]}` : ''}`;
 const ms = (v: number) => v < 10 ? v.toFixed(2) : v.toFixed(1);
 export const timingOf = (s: MotionSceneView): Timing => ({ laid: new Map(s.laid), solved: new Map(s.solved), dropped: s.dropped });
+
+/** The live view's own camera, over the picture: moved (frame px), zoomed and turned about the frame's centre. */
+interface Cam { x: number; y: number; zoom: number; rot: number }
+const AT_REST: Cam = { x: 0, y: 0, zoom: 1, rot: 0 };
+const FLAT3D: View3D = { rx: -.3, ry: .4, spread: 50, zoom: .75, x: 0, y: 0 };
+const isRest = (c: Cam) => c.x === 0 && c.y === 0 && c.zoom === 1 && c.rot === 0;
 
 /**
  * What is drawn on its own, playing live with each frame's time, and measured on request: every frame drawn and timed
@@ -44,7 +51,14 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
   // the same frames through the GPU compositor (MG-17 phase 0.2), optionally with one node tilted in 3D
   const [gl, setGl] = useState<GLBenchResult | null>(null);
   const [tilt, setTilt] = useState(false);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), glCanvas = useRef<HTMLCanvasElement>(null), comp = useRef<Compositor | null>(null);
+  // the live view's camera: free in 2D (pan, zoom, turn), or the frame's layers as cards in 3D (orbit), for nodes
+  const [cam, setCam] = useState<Cam>(AT_REST);
+  const [mode, setMode] = useState<'2d' | '3d'>('2d');
+  const [orbit, setOrbit] = useState<View3D>(FLAT3D);
+  const view = useRef({ cam, mode, orbit });
+  view.current = { cam, mode, orbit };
+  useEffect(() => () => { comp.current?.dispose(); comp.current = null; }, []);
   useEffect(() => { let gone = false; compiledFor(key).then(m => !gone && setMade(m), e => !gone && setError((e as Error).message)); return () => { gone = true; }; }, [key, compiledFor]);
 
   const timing = useMemo(() => timingOf(sv), [sv]);
@@ -58,18 +72,35 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
   const paint = useCallback((at: number) => {
     const c = canvas.current?.getContext('2d', { willReadFrequently: true });
     if (!c || !made) return;
-    const a = performance.now();
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+    const a = performance.now(), { cam: v, mode: m, orbit: o } = view.current;
     let label = '';
+    const missing = (k: CanvasRenderingContext2D, l: { box: [number, number, number, number]; type: string }) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); };
     try {
-      if (frames && use && draw) {
-        const f = frames[Math.min(frames.length - 1, Math.floor(at * 30))];
-        // (on the look's background mid-way through a scene, past its transition in)
-        made.made.frame(c, 30, 60, k => { k.save(); placeBox(k, use.box); draw(k, use.params, f.ch, { t: at }); k.restore(); });
-        label = f.label;
-      } else if (!frames) {
-        const frame = evaluate(sv.seq, at, { timing, defs: data.defs });
-        made.made.frame(c, at, sv.duration, k => paintFlat(k, frame, made.made, { only, missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); } }));
+      if (m === '3d' && !frames && glCanvas.current) {
+        // the frame's layers as cards in depth, orbited (the GPU compositor)
+        comp.current ??= new Compositor(glCanvas.current);
+        comp.current.frame(evaluate(sv.seq, at, { timing, defs: data.defs }), made.made, { t: at, duration: sv.duration, only, missing, view3d: o });
+        setLive(l => ({ ms: l ? l.ms * .9 + (performance.now() - a) * .1 : performance.now() - a, label: `${tr('3D layers')}` }));
+        return;
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+      // what is drawn, under the live view's camera when it has moved (the look's background stays, its finish goes over)
+      const content = (k: CanvasRenderingContext2D) => {
+        if (frames && use && draw) {
+          const f = frames[Math.min(frames.length - 1, Math.floor(at * 30))];
+          k.save(); placeBox(k, use.box); draw(k, use.params, f.ch, { t: at, box: use.box }); k.restore();
+          label = f.label;
+        } else if (!frames) paintFlat(k, evaluate(sv.seq, at, { timing, defs: data.defs }), made.made, { only, missing });
+      };
+      // (a component on the look's background mid-way through a scene, past its transition in)
+      const s = frames ? 30 : at;
+      if (isRest(v)) made.made.frame(c, s, frames ? 60 : sv.duration, content);
+      else {
+        made.made.background(c, s);
+        c.save(); c.translate(W / 2 + v.x, H / 2 + v.y); c.rotate(v.rot); c.scale(v.zoom, v.zoom); c.translate(-W / 2, -H / 2);
+        content(c);
+        c.restore();
+        made.made.finish(c, s);
       }
       c.getImageData(0, 0, 1, 1);
       setLive(l => ({ ms: l ? l.ms * .9 + (performance.now() - a) * .1 : performance.now() - a, label }));
@@ -85,7 +116,39 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     // (t is where playing starts, read once)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, measuring, made, paint, length]);
-  useEffect(() => { if (!playing) paint(t); }, [playing, t, paint]);
+  useEffect(() => { if (!playing) paint(t); }, [playing, t, paint, cam, mode, orbit]);
+
+  // The live view's camera by hand: the wheel zooms about the cursor (pinch too), a drag pans (Shift: turns), a double
+  // click puts it back. In 3D a drag orbits the layers and Shift-drag moves them.
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), k = W / r.width, f = Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015));
+      if (view.current.mode === '3d') { setOrbit(o => ({ ...o, zoom: Math.min(6, Math.max(.2, o.zoom * f)) })); return; }
+      const sx = (e.clientX - r.left) * k - W / 2, sy = (e.clientY - r.top) * k - H / 2;
+      // the point under the cursor stays under it
+      setCam(c => { const z = Math.min(20, Math.max(.1, c.zoom * f)), g = z / c.zoom; return { ...c, zoom: z, x: (1 - g) * sx + g * c.x, y: (1 - g) * sy + g * c.y }; });
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, []);
+  const dragView = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const r = e.currentTarget.getBoundingClientRect(), k = W / r.width, x0 = e.clientX, y0 = e.clientY, c0 = view.current.cam, o0 = view.current.orbit, turn = e.shiftKey;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a0 = Math.atan2(y0 - cy, x0 - cx);
+    const move = (ev: PointerEvent) => {
+      const dx = (ev.clientX - x0) * k, dy = (ev.clientY - y0) * k;
+      if (view.current.mode === '3d') setOrbit(turn ? { ...o0, x: o0.x + dx, y: o0.y + dy } : { ...o0, ry: o0.ry + dx * .0018, rx: Math.min(1.4, Math.max(-1.4, o0.rx - dy * .0018)) });
+      else if (turn) setCam({ ...c0, rot: c0.rot + Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0 });
+      else setCam({ ...c0, x: c0.x + dx, y: c0.y + dy });
+    };
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  };
+  const resetView = () => { setCam(AT_REST); setOrbit(FLAT3D); };
 
   const measure = async () => {
     if (!made) return;
@@ -133,7 +196,23 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     {target.kind === 'component' && <p className="hint mgc-bench-why">{tr('A test loop of what it can do, not its scene: a second at rest, then each channel from 0 to 1 in turn')} ({Object.keys(target.entry.def.channels).join(', ') || tr('none')}). {tr('The label under the picture says where it is.')}</p>}
     <div className="mgc-bench-main">
       <div className="mgc-bench-stage">
-        <canvas ref={canvas} width={W} height={H} aria-label={what} />
+        <div ref={stage} className={`mgc-bench-view${mode === '3d' ? ' in-3d' : ''}`} onPointerDown={dragView} onDoubleClick={resetView}
+          title={mode === '3d' ? tr('Drag to orbit the layers, Shift-drag to move them, the wheel to zoom; double-click puts it back') : tr('Drag to pan, Shift-drag to turn, the wheel (or a pinch) to zoom; double-click puts it back')}>
+          <canvas ref={canvas} width={W} height={H} aria-label={what} hidden={mode === '3d'} />
+          <canvas ref={glCanvas} width={W} height={H} aria-label={`${what}: ${tr('its layers in 3D')}`} hidden={mode !== '3d'} />
+        </div>
+        <div className="mgc-cam">
+          <div className="mg-seg" role="group" aria-label={tr('View')}>
+            <button type="button" className={`btn ghost${mode === '2d' ? ' on' : ''}`} aria-pressed={mode === '2d'} onClick={() => setMode('2d')}>{tr('Free camera')}</button>
+            <button type="button" className={`btn ghost${mode === '3d' ? ' on' : ''}`} aria-pressed={mode === '3d'} disabled={!!frames} onClick={() => setMode('3d')}
+              title={frames ? tr('For nodes and scenes: a component on its own is one layer') : tr('The frame\'s layers as cards pulled apart in depth, to orbit: what is over what, not a 3D model (the drawings are flat)')}>{tr('3D layers')}</button>
+          </div>
+          {mode === '2d'
+            ? <span className="mg-time">{Math.round(cam.zoom * 100)}% · {Math.round(cam.rot * 180 / Math.PI)}°</span>
+            : <label className="mg-check">{tr('apart')} <input type="range" min={0} max={240} step={5} value={orbit.spread} onChange={e => setOrbit(o => ({ ...o, spread: Number(e.target.value) }))} aria-label={tr('How far apart the layers are')} /></label>}
+          <button type="button" className="btn ghost" onClick={resetView} disabled={mode === '2d' && isRest(cam)}>{tr('Reset view')}</button>
+          <span className="hint">{mode === '3d' ? tr('drag orbits · Shift-drag moves · wheel zooms') : tr('drag pans · Shift-drag turns · wheel zooms')}</span>
+        </div>
         <div className="mg-transport">
           <span className="mg-time">{t.toFixed(2)} / {length.toFixed(2)} s{live?.label ? ` · ${live.label}` : ''}</span>
           <input type="range" min={0} max={length} step={1 / 30} value={t} onChange={e => { setPlaying(false); setT(Number(e.target.value)); }} aria-label={tr('Playhead')} />

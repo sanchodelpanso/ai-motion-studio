@@ -44,11 +44,18 @@ const m4 = (rows: number[][]): M4 => { const o = new Float32Array(16); for (let 
 const translate = (x: number, y: number) => m4([[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, 0], [0, 0, 0, 1]]);
 const scale = (s: number) => m4([[s, 0, 0, 0], [0, s, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]);
 const rotateZ = (a: number) => m4([[Math.cos(a), -Math.sin(a), 0, 0], [Math.sin(a), Math.cos(a), 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]);
+const rotateX = (a: number) => m4([[1, 0, 0, 0], [0, Math.cos(a), -Math.sin(a), 0], [0, Math.sin(a), Math.cos(a), 0], [0, 0, 0, 1]]);
+const translate3 = (x: number, y: number, z: number) => m4([[1, 0, 0, x], [0, 1, 0, y], [0, 0, 1, z], [0, 0, 0, 1]]);
 const rotateY = (a: number) => m4([[Math.cos(a), 0, Math.sin(a), 0], [0, 1, 0, 0], [-Math.sin(a), 0, Math.cos(a), 0], [0, 0, 0, 1]]);
 /** Frame px to clip space, with a perspective about the frame's centre (flat where z is 0: the same as the 2D path). */
 const PROJECT = m4([[1 / 800, 0, 0, -1], [0, -1 / 450, 0, 1], [0, 0, 0, 0], [0, 0, -1 / FOCAL, 1]]);
 
 interface Surface { canvas: HTMLCanvasElement; tex: WebGLTexture; key: string; rect: [number, number, number, number] }
+/**
+ * The frame seen in 3D (Objects' live view): the surfaces as cards pulled apart in depth, `spread` px apart in the
+ * order they are laid down, the whole stack turned (rx, ry, radians) and zoomed and moved about the frame's centre.
+ */
+export interface View3D { rx: number; ry: number; spread: number; zoom: number; x: number; y: number }
 export interface CompositeStats {
   /** Surfaces drawn again this frame (of all), and the time each step took, in ms. */
   redrawn: number; surfaces: number; keyMs: number; redrawMs: number; uploadMs: number; compositeMs: number;
@@ -127,17 +134,18 @@ export class Compositor {
    * One frame composited: the look's background (drawn again each frame, it may move), then each top-level node's
    * surface, drawn again only when its content or its scale step changed. `tilt` turns one node in 3D about its origin.
    */
-  frame(frame: FrameState, made: CompiledComponents, { t, duration, start, only, tilt, missing }: {
-    t: number; duration: number; start?: number; only?: Set<string>; tilt?: { id: string; angle: number }; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void;
+  frame(frame: FrameState, made: CompiledComponents, { t, duration, start, only, tilt, missing, view3d }: {
+    t: number; duration: number; start?: number; only?: Set<string>; tilt?: { id: string; angle: number }; missing?: (c: CanvasRenderingContext2D, l: LayerState) => void; view3d?: View3D;
   }): CompositeStats {
     const gl = this.gl, stats: CompositeStats = { redrawn: 0, surfaces: 0, keyMs: 0, redrawMs: 0, uploadMs: 0, compositeMs: 0 };
     const [vx, vy, zoom] = frame.view, camera = mul(translate(800, 450), mul(scale(zoom), translate(-vx, -vy)));
+    /** What is laid down, in order: each surface, its matrix in frame px (projected when drawn), its opacity. */
     const draws: { s: Surface; m: M4; a: number }[] = [];
     void duration;
     // the look's background under everything, drawn again only if it changes with time
     this.moving ??= { base: this.changes((c, s) => made.background(c, s)), top: this.changes((c, s) => made.finish(c, s)) };
     this.whole(this.base, (c, s) => made.background(c, s), t, this.moving.base, stats);
-    draws.push({ s: this.base, m: PROJECT, a: 1 });
+    draws.push({ s: this.base, m: translate(0, 0), a: 1 });
     let a = 0;
 
     // the surfaces: each top-level node, or a group's children through its transform and opacity
@@ -178,15 +186,20 @@ export class Compositor {
       }
       let m = placedM;
       if (tilt?.id === l.id) m = mul(m, rotateY(tilt.angle));
-      draws.push({ s, m: mul(PROJECT, m), a: alpha });
+      draws.push({ s, m, a: alpha });
     }
     // the look's finish over everything
     this.whole(this.top, (c, s) => made.finish(c, s), t, this.moving.top, stats);
-    draws.push({ s: this.top, m: PROJECT, a: 1 });
+    draws.push({ s: this.top, m: translate(0, 0), a: 1 });
     a = performance.now();
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
-    for (const d of draws) this.quad(d.s, d.m, d.a);
+    // seen in 3D: each card its own depth, the stack turned about the frame's centre (the finish, a film, stays flat)
+    const turned = view3d && mul(translate3(800 + view3d.x, 450 + view3d.y, 0), mul(scale(view3d.zoom), mul(rotateX(view3d.rx), mul(rotateY(view3d.ry), translate3(-800, -450, 0)))));
+    if (turned) {
+      gl.clearColor(.04, .05, .07, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      draws.forEach((d, i) => { if (d.s !== this.top) this.quad(d.s, mul(PROJECT, mul(turned, mul(translate3(0, 0, i * view3d!.spread), d.m))), d.a); });
+    } else for (const d of draws) this.quad(d.s, mul(PROJECT, d.m), d.a);
     // waits for the GPU, so the time is what compositing costs
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     stats.compositeMs = performance.now() - a;

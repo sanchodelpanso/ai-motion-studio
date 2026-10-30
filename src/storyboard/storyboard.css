@@ -3750,6 +3750,12 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .mgc.with-detail .mgc-dock { right: calc(min(390px, calc(100vw - 36px - var(--chat-inset, 0px))) + 30px + var(--chat-inset, 0px)); }
 .sb .mgc.with-dock { padding-bottom: min(62vh, 760px); }
 .mgc-bench-why { margin: 0; }
+.mgc-bench-view { position: relative; cursor: grab; touch-action: none; }
+.mgc-bench-view:active { cursor: grabbing; }
+.mgc-bench-view canvas { width: 100%; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--line); border-radius: 8px; background: #111418; }
+.mgc-bench-view canvas[hidden] { display: none; }
+.mgc-cam { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.mgc-cam .hint { margin: 0; }
 /* Nodes by scene, as the 2D animatic is laid out */
 /* (one column as wide as the workspace: the scene strip scrolls in it rather than widening it) */
 .mgn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
