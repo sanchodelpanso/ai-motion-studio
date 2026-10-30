@@ -6,6 +6,7 @@ import { addSpend, type Spend } from '../../src/agents/spend.ts';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { engineClient } from '../engine-client.ts';
+import { is3d, readLook3d } from './looks3d.ts';
 import { STILLS_DIR } from '../stills-store.ts';
 import { evaluate } from '../../src/mg/evaluate.ts';
 import { readSequenceReply, sequencePrompt, type PromptPart } from '../../src/mg/sequence-prompt.ts';
@@ -54,7 +55,8 @@ function problemsOf(seq: Sequence, defs: Parameters<typeof validate>[1], parts: 
   // Every node shows where it draws: a box too small to see is a node drawn from somewhere else (a link between two
   // points placed at the frame's corner), which needs its box.
   const all = sequenceDefs(defs, seq);
-  for (const n of seq.instances) {
+  // (in a 3D world, nodes are placed in world units: no box to see on a frame)
+  if (seq.dim !== '3d') for (const n of seq.instances) {
     if (n.type === 'camera' || n.type === 'group' || !all[n.type]) continue;
     const [w, h] = n.box ? [n.box[2], n.box[3]] : all[n.type].size ?? [0, 0];
     if (!(w * (n.at?.sc ?? 1) >= 16 && h * (n.at?.sc ?? 1) >= 16)) out.push({ level: 'error', where: `node ${n.id}`, message: `draws in a box of ${w} × ${h} px round its origin, too small to see where it is: give it "box": [x, y, w, h] covering where it draws, in its own px from its origin.` });
@@ -97,7 +99,9 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
   if (!scene) throw new Error(`"${doc.title}" has no scene "${r.scene}".`);
   const motion: MotionDoc = await readMotion(r.board) ?? (r.look ? { version: 1, look: r.look, components: {}, sequences: {} } : (() => { throw new Error('This board has no motion graph yet: say which library look it is in ({library, version}).'); })());
   // The look as the brief describes it: its words, palette, recipe and what its helpers depict.
-  const look = typeof motion.look === 'string'
+  const look = is3d(motion)
+    ? await (async () => { const l = await readLook3d((motion.look as { library: string }).library); return { name: l.name, notes: l.notes, style: l.style, dim: '3d' as const }; })()
+    : typeof motion.look === 'string'
     ? (() => { const l = doc.looks2d?.find(x => x.id === motion.look); if (!l) throw new Error(`No look ${motion.look}.`); return { name: l.name, notes: l.notes, spec: l.spec, style: l.style }; })()
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, spec: v.spec, style: v.sketch?.style ?? '' }; })();
   const { defs } = await componentsOf(r.board, motion);
@@ -131,6 +135,7 @@ async function write(r: SequenceRequest, log: (line: string) => void) {
       messages.push({ role: 'user', content: `That reply could not be used: ${(e as Error).message} Reply again with the whole JSON object, nothing else.` });
       continue;
     }
+    if ('dim' in look) result.sequence.dim = '3d';
     problems = problemsOf(result.sequence, defs, parts, wordAt, duration, !r.fresh);
     const errors = problems.filter(p => p.level === 'error');
     log(`${result.sequence.instances.length} nodes, ${result.sequence.clips.length} clips, ${Object.keys(result.sequence.components ?? {}).length} types of its own; ${errors.length} errors, ${problems.length - errors.length} warnings.`);

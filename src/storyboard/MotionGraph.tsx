@@ -17,7 +17,8 @@ import { isWord, solveTiming, type Timing } from '../mg/time.ts';
 import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, MotionSceneView, MotionView, ParamSpec, Value, View } from '../mg/types.ts';
 import { SYNC } from './sync.ts';
 import { channelOf } from '../mg/validate.ts';
-import { hitAt, paintWireframe, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
+import { hitAt, paintWireframe, paintWorld3d, typeColour, worldView, type Hit } from '../mg/wireframe.ts';
+import { Renderer3D, compile3D } from '../mg/render3d.ts';
 import { motionApi } from './api.ts';
 import { loadAssetImages } from './asset-images.ts';
 import { useScenePlay } from './useScenePlay.ts';
@@ -57,7 +58,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
   const [selected, setSelected] = useState<string | null>(null);
   const [clipSel, setClipSel] = useState<string | null>(null);
   const [alone, setAlone] = useState(false);
-  const [compiled, setCompiled] = useState<{ scene: string; made: CompiledComponents | null; missing: string[]; error?: string } | null>(null);
+  const [compiled, setCompiled] = useState<{ scene: string; made: CompiledComponents | null; r3?: Renderer3D; missing: string[]; error?: string } | null>(null);
   const [agent, setAgent] = useState<{ busy: boolean; fresh: boolean; note: string; error?: boolean }>({ busy: false, fresh: false, note: '' });
   // Retiming: the graph as it is being dragged, solved at once; what was done, to undo and redo, per scene
   const [draft, setDraft] = useState<{ seq: MotionSceneView['seq']; timing: Timing } | null>(null);
@@ -163,11 +164,18 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     let gone = false;
     Promise.all([motionApi.source(doc.id, sv.key), loadAssetImages(doc)]).then(([{ source, missing }]) => {
       if (gone) return;
+      // a 3D world is built and drawn by Three.js on a canvas of its own, laid into the stage
+      if (sv.seq.dim === '3d') {
+        try { const glc = document.createElement('canvas'); glc.width = W; glc.height = H; setCompiled({ scene: sv.key, made: null, r3: new Renderer3D(glc, compile3D(source)), missing }); }
+        catch (e) { setCompiled({ scene: sv.key, made: null, missing, error: (e as Error).message }); }
+        return;
+      }
       try { setCompiled({ scene: sv.key, made: compileComponents(source), missing }); }
       catch (e) { setCompiled({ scene: sv.key, made: null, missing, error: (e as Error).message }); }
     }, e => !gone && setCompiled({ scene: sv.key, made: null, missing: [], error: (e as Error).message }));
     return () => { gone = true; };
   }, [mode, sv, compiled?.scene, doc]);
+  useEffect(() => () => compiled?.r3?.dispose(), [compiled]);
 
   // Drawing the stage.
   const canvas = useRef<HTMLCanvasElement>(null), hits = useRef<Hit[]>([]);
@@ -177,6 +185,12 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
     if (!frame) return;
     const only = alone && selected ? new Set([selected]) : null;
+    if (sv.seq.dim === '3d') {
+      // a 3D world: drawn by its renderer, or seen from above as footprints (to pick by in both)
+      if (mode === 'render' && compiled?.r3) { compiled.r3.frame(only ? { ...frame, layers: frame.layers.filter(l => only.has(l.id)) } : frame); c.drawImage(compiled.r3.canvas, 0, 0, W, H); hits.current = []; }
+      else hits.current = paintWorld3d(c, frame, { selected, only });
+      return;
+    }
     if (mode === 'render' && compiled?.made) {
       const made = compiled.made;
       made.frame(c, t, sv.duration, k => paintFlat(k, frame, made, {
@@ -206,7 +220,8 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
     const id = hit && hit.includes('/') && !layers.has(hit) ? hit.split('/')[0] : hit;
     setSelected(id); setClipSel(null);
     const node = id ? sv?.seq.instances.find(n => n.id === id) : undefined;
-    if (!node || node.type === 'camera' || !sv || errors.length || edit.busy || e.button !== 0 || !frame) return;
+    // (a 3D world's nodes are moved on the ground: not by this 2D drag)
+    if (!node || node.type === 'camera' || !sv || sv.seq.dim === '3d' || errors.length || edit.busy || e.button !== 0 || !frame) return;
     // canvas px to the node's own px: the view's zoom, and the scale of every group it sits in
     let scale = (mode === 'wire' && eye === 'world' ? world : frame.view)[2];
     for (let p = node.parent; p;) { const g = sv.seq.instances.find(n => n.id === p); scale *= g?.at.sc ?? 1; p = g?.parent; }
@@ -270,7 +285,7 @@ export default function MotionGraph({ doc, index, onPick }: { doc: StoryboardDoc
         {([['graph', tr('Graph')], ['wire', tr('Wireframe')], ['render', tr('Render')]] as const).map(([m, label]) =>
           <button key={m} type="button" className={`btn ghost${mode === m ? ' on' : ''}`} aria-pressed={mode === m} onClick={() => setMode(m)}>{label}</button>)}
       </div>
-      {mode === 'wire' && <div className="mg-seg" role="group" aria-label={tr('Seen')}>
+      {mode === 'wire' && sv.seq.dim !== '3d' && <div className="mg-seg" role="group" aria-label={tr('Seen')}>
         <button type="button" className={`btn ghost${eye === 'camera' ? ' on' : ''}`} aria-pressed={eye === 'camera'} onClick={() => setEye('camera')}>{tr('Through the camera')}</button>
         <button type="button" className={`btn ghost${eye === 'world' ? ' on' : ''}`} aria-pressed={eye === 'world'} onClick={() => setEye('world')}>{tr('Whole stage')}</button>
       </div>}

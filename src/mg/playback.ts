@@ -8,6 +8,7 @@ import { transitionLength, type AnimaticScene, type SceneTransition } from '../s
 import { wordAtOf } from './edit.ts';
 import { evaluate } from './evaluate.ts';
 import { compileComponents, paintFlat } from './flat.ts';
+import { Renderer3D, compile3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, MotionPart, Sequence } from './types.ts';
 import { typeColour } from './wireframe.ts';
@@ -39,6 +40,7 @@ export function onMotionPlayback(fn: () => void) { listeners.add(fn); return () 
 
 /** A take as a scene the players draw: each frame is its graph evaluated at that second on the voice. */
 export function motionScene(p: PlayedScene): MotionScene {
+  if (p.seq.dim === '3d') return motionScene3d(p);
   const made = compileComponents(p.source), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
   let now = { seq: p.seq, timing };
   const paint = (c: CanvasRenderingContext2D, s: number) => paintFlat(c, evaluate(now.seq, s, { timing: now.timing, defs: p.defs }), made, {
@@ -55,6 +57,30 @@ export function motionScene(p: PlayedScene): MotionScene {
     frame: (c, s, d, prev) => made.frame(c, s, d, k => paint(k, s), prev),
     draw: (c, s) => paint(c, s),
     background: (c, s) => made.frame(c, s, p.duration, () => {}),
+    palette: {},
+  };
+}
+
+/**
+ * A 3D take as a scene the players draw (MG-19): its world built and drawn by Three.js on a canvas of its own, which
+ * each frame is laid into the player's frame. (A transition in shows as a fade from black, for now.)
+ */
+function motionScene3d(p: PlayedScene): MotionScene {
+  const glc = document.createElement('canvas'); glc.width = 1600; glc.height = 900;
+  const r = new Renderer3D(glc, compile3D(p.source)), timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] };
+  let now = { seq: p.seq, timing };
+  const paint = (c: CanvasRenderingContext2D, s: number) => { r.frame(evaluate(now.seq, s, { timing: now.timing, defs: p.defs })); c.drawImage(glc, 0, 0, 1600, 900); };
+  const fadeIn = p.transition && (typeof p.transition === 'object' ? p.transition.kind : p.transition) !== 'cut' ? transitionLength(p.transition) : 0;
+  return {
+    motion: p.key, played: p, timing, inFor: fadeIn,
+    shown: () => now,
+    preview: seq => { now = seq ? { seq, timing: solveTiming(seq, { duration: p.duration, wordAt: wordAtOf(p.parts, p.numbers) }) } : { seq: p.seq, timing }; generation++; },
+    frame: (c, s) => {
+      paint(c, s);
+      if (fadeIn && s < fadeIn) { c.save(); c.globalAlpha = 1 - s / fadeIn; c.fillStyle = '#000'; c.fillRect(0, 0, 1600, 900); c.restore(); }
+    },
+    draw: (c, s) => paint(c, s),
+    background: () => {},
     palette: {},
   };
 }

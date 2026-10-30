@@ -14,7 +14,8 @@ import type { MotionView } from '../mg/types.ts';
 import { resolveDefs, sequenceDefs } from '../mg/validate.ts';
 import { motionApi } from './api.ts';
 import { loadAssetImages } from './asset-images.ts';
-import { Bench, sceneName, type Entry, type Target } from './MotionBench.tsx';
+import { Bench, sceneName, type CompiledFor, type Entry, type Target } from './MotionBench.tsx';
+import { compile3D } from '../mg/render3d.ts';
 import { MotionNodes } from './MotionNodes.tsx';
 import { Preview, forgetStills } from './MotionPreview.tsx';
 import { SidePanel } from './Navigation.tsx';
@@ -34,6 +35,8 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
   const [target, setTarget] = useState<Target | null>(null);
 
   const load = useCallback(() => motionApi.view(doc.id).then(setData, () => setData(null)), [doc.id]);
+  const dataRef = useRef(data);
+  dataRef.current = data;
   useEffect(() => { void load(); }, [load]);
 
   // Every type the graphs place, with the nodes that place it.
@@ -85,12 +88,15 @@ export default function MotionComponents({ doc, index, onPick }: { doc: Storyboa
   };
 
   // The look's components compiled for a scene, once, and how long that took.
-  const compiled = useRef(new Map<string, Promise<{ made: CompiledComponents; ms: number }>>());
+  const compiled = useRef(new Map<string, ReturnType<CompiledFor>>());
   const compiledFor = useCallback((key: string) => {
     let p = compiled.current.get(key);
     if (!p) {
       p = Promise.all([motionApi.source(doc.id, key), loadAssetImages(doc)]).then(([{ source }]) => {
-        const a = performance.now(), made = compileComponents(source);
+        const a = performance.now();
+        // a 3D world's components are Three.js code in its 3D look
+        if (dataRef.current?.scenes.find(s => s.key === key)?.seq.dim === '3d') return { made: null as unknown as CompiledComponents, made3d: compile3D(source), ms: performance.now() - a };
+        const made = compileComponents(source);
         return { made, ms: performance.now() - a };
       });
       p.catch(() => compiled.current.delete(key));

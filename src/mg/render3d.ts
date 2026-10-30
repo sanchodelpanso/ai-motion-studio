@@ -4,7 +4,7 @@
 // sun and sky, and helpers its components build with (setup, and whatever its code defines). Deterministic: no
 // randomness but the look's seeded one, so a frame is the same whenever it is drawn.
 import * as THREE from 'three';
-import type { ComponentCode, FrameState, LayerState, Value } from './types.ts';
+import type { FrameState, LayerState, Value } from './types.ts';
 
 /** A 3D component's code: build its object from its params; update it from its channels (and the ambient clock x.t). */
 export interface Component3D {
@@ -17,13 +17,7 @@ export interface Compiled3D {
   setup?(scene: THREE.Scene, renderer: THREE.WebGLRenderer): void;
 }
 
-/** A 3D look's style, then each component in a scope of its own, as one function of THREE that returns them. */
-export function look3dSource(style: string, codes: ComponentCode[]): string {
-  const one = (k: ComponentCode) => `__components[${JSON.stringify(k.type)}] = (function () {\n${k.code}\n;return { build: typeof build === 'function' ? build : null, update: typeof update === 'function' ? update : null };\n})();\n`
-    + `if (!__components[${JSON.stringify(k.type)}].build) throw new Error(${JSON.stringify(`3D component "${k.type}" defines no function build(p, x).`)});\n`;
-  return `"use strict";\n${style}\n;const __components = { group: { build: function () { return new THREE.Group(); }, update: null } };\n${codes.filter(k => k.type !== 'group').map(one).join('')}`
-    + `return { components: __components, setup: typeof setup === 'function' ? setup : null };`;
-}
+export { look3dSource } from './source3d.ts';
 export const compile3D = (source: string) => new Function('THREE', source)(THREE) as Compiled3D;
 
 interface Built { obj: THREE.Object3D; key: string; alpha: number }
@@ -79,6 +73,9 @@ export class Renderer3D {
     this.camera.lookAt(v[3], v[4], v[5]);
     this.renderer.render(this.scene, this.camera);
   }
+
+  /** The object built for a node, once a frame has placed it. */
+  objectOf(id: string): THREE.Object3D | undefined { return this.built.get(id)?.obj; }
 
   dispose() {
     for (const b of this.built.values()) dispose(b.obj);

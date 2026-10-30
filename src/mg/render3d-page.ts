@@ -3,13 +3,17 @@
 // comes back as a JPEG, with how long it took to draw.
 import { evaluate } from './evaluate.ts';
 import { KIT_DEFS } from './kit.ts';
+import * as THREE from 'three';
+import type { SpecimenResult } from './render-page.ts';
 import { Renderer3D, compile3D, look3dSource } from './render3d.ts';
 import { solveTiming } from './time.ts';
-import type { ComponentCode, ComponentDef, Sequence } from './types.ts';
+import type { ComponentCode, ComponentDef, LayerState, Sequence, Value, View3D } from './types.ts';
 
 export interface Frames3DInput { style: string; codes: ComponentCode[]; seq: Sequence; defs: Record<string, ComponentDef>; times: number[]; width?: number; height?: number }
 export interface Frame3D { t: number; jpeg: string; ms: number; error?: string }
-declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]> } } }
+/** A 3D component on its own (MG-07's check, in 3D): each node at rest, and every channel at 0, ½ and 1, seen from three-quarters. */
+export interface Specimen3DInput { style: string; codes: ComponentCode[]; type: string; def: ComponentDef; samples: { label: string; params: Record<string, Value> }[] }
+declare global { interface Window { __mg3d?: { ready: boolean; frames(input: Frames3DInput): Promise<Frame3D[]>; specimens(input: Specimen3DInput): Promise<SpecimenResult> } } }
 
 window.__mg3d = {
   ready: true,
@@ -28,5 +32,60 @@ window.__mg3d = {
         } catch (e) { return { t, ms: 0, jpeg: '', error: (e as Error).message }; }
       });
     } finally { r.dispose(); }
+  },
+  async specimens({ style, codes, type, def, samples }) {
+    const CW = 400, CH = 225, GAP = 10, LABEL = 22;
+    const canvas = document.createElement('canvas'); canvas.width = CW * 2; canvas.height = CH * 2;
+    const r = new Renderer3D(canvas, compile3D(look3dSource(style, codes)));
+    const rest = Object.fromEntries(Object.entries(def.channels).map(([k, c]) => [k, k === 'in' ? 1 : c.default]));
+    const full = Object.fromEntries(Object.entries(def.channels).map(([k, c]) => [k, c.kind === 'number' ? Math.max(1, c.default) : 1]));
+    const base = samples[0] ?? { label: type, params: {} };
+    const rows = [
+      { label: 'at rest', cells: (samples.length ? samples : [base]).slice(0, 4).map(n => ({ label: n.label, params: n.params, ch: { ...full, ...rest, ...Object.fromEntries(Object.keys(def.channels).filter(k => k !== 'in').map(k => [k, 1])) } })) },
+      ...Object.entries(def.channels).map(([k, c]) => ({ label: k, cells: (c.kind === 'number' ? [0, .5, 1, 2] : [0, .5, 1]).map(v => ({ label: `${k} ${v}`, params: base.params, ch: { ...full, [k]: v } })) })),
+    ];
+    const layer = (params: Record<string, Value>, ch: Record<string, number>): LayerState => ({ id: 'it', type, about: '', box: [0, 0, 0, 0], params, ch, at: { x: 0, y: 0, z: 0, sc: 1, rot: 0, rx: 0, rz: 0, a: 1 }, space: 'world', composite: false, children: [] });
+    // each node seen whole: the camera fitted to it at rest, from three-quarters above
+    const fit = (params: Record<string, Value>): View3D => {
+      r.frame({ t: 0, view: [800, 450, 1], layers: [layer(params, full)] });
+      const o = r.objectOf('it'), b = o ? new THREE.Box3().setFromObject(o) : new THREE.Box3();
+      const c = b.isEmpty() ? new THREE.Vector3() : b.getCenter(new THREE.Vector3()), size = b.isEmpty() ? Math.max(...def.size, 4) : b.getSize(new THREE.Vector3()).length();
+      const d = new THREE.Vector3(1, .95, 1.25).normalize().multiplyScalar(size * 1.45 + 6);
+      return [c.x + d.x, c.y + d.y, c.z + d.z, c.x, c.y, c.z, 30];
+    };
+    const draw = (params: Record<string, Value>, ch: Record<string, number>, view: View3D, t: number) => {
+      r.frame({ t, view: [800, 450, 1], view3d: view, layers: [layer(params, ch)] });
+      const k = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+      k.canvas.width = CW; k.canvas.height = CH; k.drawImage(canvas, 0, 0, CW, CH);
+      return k;
+    };
+    const same = (a: CanvasRenderingContext2D, b: CanvasRenderingContext2D) => { const x = a.getImageData(0, 0, CW, CH).data, y = b.getImageData(0, 0, CW, CH).data; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; };
+    const cols = Math.max(...rows.map(x => x.cells.length)), sheet = document.createElement('canvas');
+    sheet.width = 130 + cols * (CW + GAP); sheet.height = rows.length * (CH + LABEL + GAP) + GAP;
+    const sc = sheet.getContext('2d')!;
+    sc.fillStyle = '#16181c'; sc.fillRect(0, 0, sheet.width, sheet.height);
+    const errors: string[] = [], impure: string[] = [], readsTime: string[] = [];
+    try {
+      rows.forEach((row, ri) => {
+        const y = GAP + ri * (CH + LABEL + GAP);
+        sc.fillStyle = '#e9eaec'; sc.font = '600 15px monospace'; sc.textBaseline = 'middle'; sc.fillText(row.label, 12, y + LABEL + CH / 2);
+        row.cells.forEach((cell, i) => {
+          const x = 130 + i * (CW + GAP);
+          sc.fillStyle = '#9aa2ad'; sc.font = '500 13px monospace'; sc.fillText(cell.label, x, y + LABEL / 2);
+          try {
+            const view = fit(cell.params), a = draw(cell.params, cell.ch, view, 0);
+            sc.drawImage(a.canvas, x, y + LABEL);
+            if (ri === 0 || cell.label.endsWith(' 0.5')) {
+              if (!same(a, draw(cell.params, cell.ch, view, 0))) impure.push(cell.label);
+              if (!same(a, draw(cell.params, cell.ch, view, 7.3))) readsTime.push(cell.label);
+            }
+          } catch (e) {
+            errors.push(`${cell.label}: ${(e as Error).message}`);
+            sc.fillStyle = '#ff8f7a'; sc.fillText((e as Error).message.slice(0, 48), x + 8, y + LABEL + CH / 2);
+          }
+        });
+      });
+    } finally { r.dispose(); }
+    return { sheet: sheet.toDataURL('image/png'), errors, impure, readsTime };
   },
 };

@@ -156,8 +156,11 @@ export interface ComponentCode {
  */
 export interface MotionDoc {
   version: 1;
-  /** The look the components' code is written in: one of the board's (its looks2d id), or a library look at a version. */
-  look: string | { library: string; version: string };
+  /**
+   * The look the components' code is written in: one of the board's (its looks2d id), a library look at a version, or a
+   * 3D look (dim "3d": library/looks3d/<library>), whose scenes are 3D worlds.
+   */
+  look: string | { library: string; version: string; dim?: '3d' };
   /** The components its scenes place: their vocabulary, and their code in the look once the component job wrote it. */
   components: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
   sequences: Record<string, Sequence>;

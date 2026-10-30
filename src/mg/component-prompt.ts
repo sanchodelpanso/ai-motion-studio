@@ -64,3 +64,50 @@ export function codeProblems(code: string): string[] {
     if (re.test(code)) out.push(`It ${what}.`);
   return out;
 }
+
+/** The component job in a 3D world (MG-19): the type's Three.js code in the 3D look, from its description and its nodes. */
+export function component3dPrompt({ type, def, uses, look, examples }: Omit<ComponentPromptInput, 'base'> & { examples: { type: string; code: string }[] }): string {
+  const params = Object.entries(def.params ?? {}).map(([k, p]) => `- ${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})${p.about ? `: ${p.about}` : ''}`).join('\n') || '- (none)';
+  const channels = Object.entries(def.channels).map(([k, c]) => `- ${k} (${c.kind}, rests at ${c.default}): ${c.about}`).join('\n') || '- (none)';
+  return `You write the code for one component of an explainer video set in a 3D world, in the video's 3D look, as JavaScript with Three.js. The video's scenes are graphs of nodes; every node of type "${type}" is built and moved by your code, in every scene that places one.
+
+# The component: ${type}
+${def.about}
+Its footprint at scale 1: ${def.size.join(' × ')} world units (about a metre each), centred on its origin, standing on y = 0 (y is up).
+Params:
+${params}
+Channels:
+${channels}
+
+# Every node that places it
+${uses.map(u => `- ${u.id} (scene ${u.scene}): ${u.about}\n  params: ${JSON.stringify(u.params)}${u.driven.length ? `\n  its clips: ${u.driven.join('; ')}` : ''}`).join('\n') || '- (none yet)'}
+
+# The contract
+- Define \`function build(p, x)\`: it returns a THREE.Object3D (a THREE.Group of meshes) for a node with params p, standing on y = 0 round its origin, about its footprint. Keep in obj.userData what update needs (the meshes it shows or moves, their places along a path).
+- Define \`function update(obj, p, ch, x)\`: it sets the object from its channels, every frame: what shows, how far it has risen, drawn on or grown. Cheap: never make geometry or materials in update; only set visible, scale, position, rotation, an InstancedMesh's count.
+- The engine places, turns, scales and fades the whole object from the node's transform: do not move obj itself; move its parts.
+- Pure: the same p and ch give the same picture. No Math.random (rng(seed) from the look gives steady noise; seed it from a param), no Date, nothing kept outside obj. x.t (the ambient clock, seconds) only for the thing's own idle motion, never for anything a channel times.
+- 0 and 1 are rest states: at in = 0 (or a channel's 0) nothing of it shows; at 1 it is whole. Between, it comes in the way the look's recipe says (rising out of the ground, drawing on along its length, growing), smoothly.
+- Build in the look: its palette P (colours only from P), its materials (mat(P.role)), and its helpers (call one that builds what you need instead of building it again). Low-poly and flat-shaded; the engine makes every mesh cast and take shadows.
+- Match the nodes' descriptions: parts, proportions, colours by role, states.
+
+# The look: ${look.name}
+${look.notes ?? ''}
+Its code, which runs before yours (THREE is in scope; call its helpers):
+\`\`\`js
+${look.style}
+\`\`\`
+${examples.length ? `\n# Two of the look's own components, for the form\n${examples.slice(0, 2).map(e => `${e.type}:\n\`\`\`js\n${e.code}\n\`\`\``).join('\n')}\n` : ''}
+Reply with the code in one \`\`\`js block and nothing else.`;
+}
+
+/** What is wrong with a 3D component's code before it is built: no build, or something the contract rules out. */
+export function code3dProblems(code: string): string[] {
+  const out: string[] = [];
+  if (!/\bfunction\s+build\s*\(/.test(code)) out.push('It defines no `function build(p, x)`.');
+  for (const [re, what] of [[/\bDate\b|\bperformance\s*\./, 'reads the clock (Date, performance): time comes only as x.t'], [/Math\.random/, 'uses Math.random: use rng(seed)'], [/\b(window|document|globalThis|localStorage)\b/, 'touches the page (window, document…)'], [/\bfunction\s+setup\s*\(/, 'redefines the look\'s setup']] as const)
+    if (re.test(code)) out.push(`It ${what}.`);
+  const upd = /function\s+update\s*\([^)]*\)\s*\{([\s\S]*?)\n\}/.exec(code)?.[1] ?? '';
+  if (/new\s+THREE\.\w*(Geometry|Material)\b/.test(upd)) out.push('It makes geometry or materials in update: build them once, in build, and only set them in update.');
+  return out;
+}

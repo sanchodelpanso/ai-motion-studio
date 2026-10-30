@@ -856,6 +856,21 @@ Edits under `src/` and `tools/` restart the API, so they are made when no job is
 
 ---
 
+**MG-19 · 3D worlds**
+
+*Asked for by the creator (30 October):* scenes built as real 3D worlds through the same pipeline as production (a still, the graph, the code), with a reference picture of farmland seen from the air as a circuit board.
+
+- **The graph is the same graph.** A sequence marked `dim: "3d"` places its nodes in world units (x across, y up, z towards the camera's side; `rot` turns a node about the vertical, `rx` and `rz` tip it) and its camera is a 3D view (`view3d`: eye, target, lens), keyed like any channel. Timing, moments, words, ops, the Editor and undo are unchanged.
+- **3D components** are Three.js code in the 3D look: `build(p, x)` makes a node's object once from its params, `update(obj, p, ch, x)` sets it from its channels every frame (what shows, how far it has risen, drawn on or grown). The contract is 2D's: pure, rest states at 0 and 1, every timed motion a channel. The engine places, turns, scales and fades the whole object from the node's transform.
+- **3D looks** live in `library/looks3d/<id>/`: `look.json` (name, notes), `look.js` (palette, materials, sun and sky, the helpers components build with) and `examples/` (its own components and an example scene, as a 2D look has its showcase). A motion graph names one as `{ library, version, dim: "3d" }`. The first is Circuit Fields, made by hand from the reference.
+- **The renderer** (`src/mg/render3d.ts`) draws with soft sun shadows and filmic tone, deterministically. The look's example scene (88 nodes) draws in 4–9 ms a frame on the M4 Max.
+- **The agents:** the sequence agent gets a 3D brief (world units, the 3D camera, the look's recipe); the component agent gets the 3D contract, the whole look and two of its examples, and its code is checked on a 3D specimen sheet (each node at rest and every channel at 0, ½ and 1, from three-quarters, with the purity and clock checks).
+- **Where it shows:** the players draw a 3D take that plays in the video (its own canvas laid into the frame); the Motion graph workspace's Render draws it and its Wireframe shows the world from above (footprints, paths, the camera); in Objects its stills, its live view (where the free camera orbits the 3D camera) and its Nodes by scene play in 3D.
+- **Not yet:** labels and the 2D kit (text, tags, flows) in a 3D world; picking and dragging nodes on the 3D picture; 3D transitions beyond a fade; a 3D look made by an agent from reference pictures.
+- *The proof:* a lab storyboard, `circuit-fields-lab`, one scene describing the reference, written by the agents: the graph (15 nodes, 20 clips, 9 types, $0.24), then the code of its 9 types.
+
+---
+
 **MG-18 · Decisions for the creator**
 
 1. **The first video.** "Every Programming Language Explained" in the motion graph from its first scene *(recommended)*, or drawn as canvas scenes as before, with the phase 1 bridge only.

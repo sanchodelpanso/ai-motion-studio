@@ -20,6 +20,7 @@
     "mg:sequence": "node --import tsx scripts/mg-sequence.ts",
     "mg:component": "node --import tsx scripts/mg-component.ts",
     "mg:chapter": "node --import tsx scripts/mg-chapter.ts",
+    "mg:components": "node --import tsx scripts/mg-components.ts",
     "mg3d:demo": "node --import tsx scripts/mg3d-demo.ts",
     "mg3d:frames": "node --import tsx scripts/mg3d-frames.ts",
     "voice": "node --import tsx scripts/voice.ts",

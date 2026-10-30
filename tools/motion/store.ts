@@ -18,6 +18,8 @@ import { clipWord } from '../../src/storyboard/sync.ts';
 import { durationOf, isPause, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { alignmentWords } from '../../src/voice/alignment.ts';
 import { readLibraryLook, versionOf } from '../look-library-store.ts';
+import { is3d, readLook3d } from './looks3d.ts';
+import { look3dSource } from '../../src/mg/source3d.ts';
 import { STORYBOARDS_DIR } from '../storyboard-store.ts';
 import { alignFile, boardVoiceDir } from '../voice.ts';
 import { RENDERS_DIR } from '../paths.ts';
@@ -81,6 +83,7 @@ export async function lookCodeOf(doc: StoryboardDoc, motion: MotionDoc): Promise
     if (!look) throw new Error(`"${doc.title}" has no look ${motion.look}.`);
     return { style: look.style, shared: Object.fromEntries(Object.entries(look.shared ?? {}).map(([id, k]) => [id, k.code])) };
   }
+  if (motion.look.dim === '3d') return { style: (await readLook3d(motion.look.library)).style, shared: {} };
   const { library, version } = motion.look, style = versionOf(await readLibraryLook(library), version).sketch?.style;
   if (!style) throw new Error(`The library look ${library} ${version} has no style drawn.`);
   return { style, shared: {} };
@@ -118,7 +121,8 @@ export async function motionView(doc: StoryboardDoc): Promise<MotionView> {
   const motion = await readMotion(doc.id);
   if (!motion) return { look: null, defs: {}, coded: [], scenes: [] };
   const { defs, codes } = await componentsOf(doc.id, motion);
-  const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
+  const look = typeof motion.look === 'string' ? doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look
+    : motion.look.dim === '3d' ? `${(await readLook3d(motion.look.library).catch(() => null))?.name ?? motion.look.library} (3D)` : `${(await readLibraryLook(motion.look.library).catch(() => null))?.name ?? motion.look.library} ${motion.look.version}`;
   const scenes = Object.keys(motion.sequences).flatMap(key => sceneView(doc, motion, key, defs, codes) ?? []);
   return { look, defs: resolveDefs(defs), coded: codes.map(k => k.type), scenes: scenes.sort((a, b) => a.index - b.index || a.key.localeCompare(b.key)), play: motion.play ?? {} };
 }
@@ -172,6 +176,8 @@ export async function motionSource(doc: StoryboardDoc, key: string): Promise<{ s
   // A type the sequence defines for itself draws with its own code, never a board type's of the same name.
   const codes = await codesFor(doc.id, motion!, key), coded = new Set(codes.map(k => k.type));
   const missing = [...new Set(seq.instances.map(n => n.type))].filter(t => !coded.has(t) && !resolved[t]?.parts && t !== 'camera');
+  // a 3D world compiles its components in the 3D look, without the 2D kit's code (its group is built in)
+  if (seq.dim === '3d' || is3d(motion!)) return { source: look3dSource(look.style, codes.filter(k => !(k.type in KIT_DEFS))), missing: missing.filter(t => t !== 'group') };
   return { source: componentsSource(look.style, codes, look.shared, seq.transition ?? transitionOf(scene)), missing };
 }
 

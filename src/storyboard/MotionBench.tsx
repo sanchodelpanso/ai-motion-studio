@@ -8,6 +8,8 @@ import { benchComponent, benchGL, benchNodes, placeBox, sweep, W, H, type BenchR
 import { evaluate } from '../mg/evaluate.ts';
 import { Compositor, type View3D } from '../mg/compositor.ts';
 import { paintFlat, type CompiledComponents } from '../mg/flat.ts';
+import { Renderer3D, type Compiled3D } from '../mg/render3d.ts';
+import { ORBIT_REST, fitView, layerOf, orbit as orbitView, type Orbit } from './mg3d-view.ts';
 import type { Timing } from '../mg/time.ts';
 import type { ComponentDef, Instance, MotionSceneView, MotionView, Value } from '../mg/types.ts';
 import { typeColour } from '../mg/wireframe.ts';
@@ -18,7 +20,8 @@ export interface Entry { type: string; own?: string; def: ComponentDef; coded: b
 export type Target =
   | { kind: 'component'; entry: Entry; use: number }
   | { kind: 'nodes'; key: string; ids: string[] };
-export type CompiledFor = (key: string) => Promise<{ made: CompiledComponents; ms: number }>;
+/** The look's components compiled for a scene: its 2D components (made), or a 3D world's (made3d, MG-19). */
+export type CompiledFor = (key: string) => Promise<{ made: CompiledComponents; made3d?: Compiled3D; ms: number }>;
 
 export const sceneName = (s: MotionSceneView) => `${String(s.index + 1).padStart(2, '0')} · ${s.title}${s.key !== s.scene ? ` · ${tr('take')} ${s.key.split('@')[1]}` : ''}`;
 const ms = (v: number) => v < 10 ? v.toFixed(2) : v.toFixed(1);
@@ -41,7 +44,7 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
 }) {
   const key = target.kind === 'component' ? target.entry.uses[target.use].key : target.key;
   const sv = data.scenes.find(s => s.key === key)!;
-  const [made, setMade] = useState<{ made: CompiledComponents; ms: number } | null>(null);
+  const [made, setMade] = useState<Awaited<ReturnType<CompiledFor>> | null>(null);
   const [error, setError] = useState('');
   const [playing, setPlaying] = useState(true);
   const [t, setT] = useState(0);
@@ -56,8 +59,12 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
   const [cam, setCam] = useState<Cam>(AT_REST);
   const [mode, setMode] = useState<'2d' | '3d'>('2d');
   const [orbit, setOrbit] = useState<View3D>(FLAT3D);
-  const view = useRef({ cam, mode, orbit });
-  view.current = { cam, mode, orbit };
+  // a 3D world (MG-19): drawn by its own renderer, its free camera turning the 3D camera itself
+  const [orb, setOrb] = useState<Orbit>(ORBIT_REST);
+  const r3 = useRef<Renderer3D | null>(null), fitted = useRef<ReturnType<typeof fitView> | null>(null);
+  const view = useRef({ cam, mode, orbit, orb, world3d: false });
+  view.current = { cam, mode, orbit, orb, world3d: !!made?.made3d };
+  useEffect(() => () => { r3.current?.dispose(); r3.current = null; }, []);
   useEffect(() => () => { comp.current?.dispose(); comp.current = null; }, []);
   useEffect(() => { let gone = false; compiledFor(key).then(m => !gone && setMade(m), e => !gone && setError((e as Error).message)); return () => { gone = true; }; }, [key, compiledFor]);
 
@@ -76,6 +83,23 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     let label = '';
     const missing = (k: CanvasRenderingContext2D, l: { box: [number, number, number, number]; type: string }) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); };
     try {
+      if (made.made3d) {
+        // a 3D world: its renderer draws on a canvas of its own, laid into the picture; the free camera orbits
+        if (!r3.current) { const g = document.createElement('canvas'); g.width = W; g.height = H; r3.current = new Renderer3D(g, made.made3d); }
+        const r = r3.current, ob = view.current.orb;
+        if (frames && use && target.kind === 'component') {
+          const f = frames[Math.min(frames.length - 1, Math.floor(at * 30))];
+          fitted.current ??= fitView(r, target.entry.type, use.params, target.entry.def);
+          r.frame({ t: at, view: [800, 450, 1], view3d: orbitView(fitted.current, ob), layers: [layerOf(target.entry.type, use.params, f.ch)] });
+          label = f.label;
+        } else {
+          const frame = evaluate(sv.seq, at, { timing, defs: data.defs });
+          r.frame({ ...frame, layers: only ? frame.layers.filter(l => only.has(l.id)) : frame.layers, view3d: orbitView(frame.view3d ?? [0, 60, 80, 0, 0, 0, 35], ob) });
+        }
+        c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(r.canvas, 0, 0, W, H);
+        setLive(l => ({ ms: l ? l.ms * .9 + (performance.now() - a) * .1 : performance.now() - a, label }));
+        return;
+      }
       if (m === '3d' && !frames && glCanvas.current) {
         // the frame's layers as cards in depth, orbited (the GPU compositor)
         comp.current ??= new Compositor(glCanvas.current);
@@ -116,7 +140,7 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     // (t is where playing starts, read once)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, measuring, made, paint, length]);
-  useEffect(() => { if (!playing) paint(t); }, [playing, t, paint, cam, mode, orbit]);
+  useEffect(() => { if (!playing) paint(t); }, [playing, t, paint, cam, mode, orbit, orb]);
 
   // The live view's camera by hand: the wheel zooms about the cursor (pinch too), a drag pans (Shift: turns), a double
   // click puts it back. In 3D a drag orbits the layers and Shift-drag moves them.
@@ -127,6 +151,7 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = el.getBoundingClientRect(), k = W / r.width, f = Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015));
+      if (view.current.world3d) { setOrb(o => ({ ...o, zoom: Math.min(8, Math.max(.15, o.zoom * f)) })); return; }
       if (view.current.mode === '3d') { setOrbit(o => ({ ...o, zoom: Math.min(6, Math.max(.2, o.zoom * f)) })); return; }
       const sx = (e.clientX - r.left) * k - W / 2, sy = (e.clientY - r.top) * k - H / 2;
       // the point under the cursor stays under it
@@ -137,10 +162,12 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
   }, []);
   const dragView = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    const r = e.currentTarget.getBoundingClientRect(), k = W / r.width, x0 = e.clientX, y0 = e.clientY, c0 = view.current.cam, o0 = view.current.orbit, turn = e.shiftKey;
+    const r = e.currentTarget.getBoundingClientRect(), k = W / r.width, x0 = e.clientX, y0 = e.clientY, c0 = view.current.cam, o0 = view.current.orbit, b0 = view.current.orb, turn = e.shiftKey;
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2, a0 = Math.atan2(y0 - cy, x0 - cx);
     const move = (ev: PointerEvent) => {
       const dx = (ev.clientX - x0) * k, dy = (ev.clientY - y0) * k;
+      // a 3D world: a drag orbits the camera about what it looks at, Shift-drag moves that across the ground
+      if (view.current.world3d) { setOrb(turn ? { ...b0, x: b0.x - dx * .15 / b0.zoom, z: b0.z - dy * .15 / b0.zoom } : { ...b0, yaw: b0.yaw - dx * .004, pitch: b0.pitch - dy * .003 }); return; }
       if (view.current.mode === '3d') setOrbit(turn ? { ...o0, x: o0.x + dx, y: o0.y + dy } : { ...o0, ry: o0.ry + dx * .0018, rx: Math.min(1.4, Math.max(-1.4, o0.rx - dy * .0018)) });
       else if (turn) setCam({ ...c0, rot: c0.rot + Math.atan2(ev.clientY - cy, ev.clientX - cx) - a0 });
       else setCam({ ...c0, x: c0.x + dx, y: c0.y + dy });
@@ -148,7 +175,7 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
     const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   };
-  const resetView = () => { setCam(AT_REST); setOrbit(FLAT3D); };
+  const resetView = () => { setCam(AT_REST); setOrbit(FLAT3D); setOrb(ORBIT_REST); };
 
   const measure = async () => {
     if (!made) return;
@@ -204,14 +231,16 @@ export function Bench({ target, data, compiledFor, onClose, onUse, onScene }: {
         <div className="mgc-cam">
           <div className="mg-seg" role="group" aria-label={tr('View')}>
             <button type="button" className={`btn ghost${mode === '2d' ? ' on' : ''}`} aria-pressed={mode === '2d'} onClick={() => setMode('2d')}>{tr('Free camera')}</button>
-            <button type="button" className={`btn ghost${mode === '3d' ? ' on' : ''}`} aria-pressed={mode === '3d'} disabled={!!frames} onClick={() => setMode('3d')}
+            <button type="button" className={`btn ghost${mode === '3d' ? ' on' : ''}`} aria-pressed={mode === '3d'} disabled={!!frames || !!made?.made3d} onClick={() => setMode('3d')}
               title={frames ? tr('For nodes and scenes: a component on its own is one layer') : tr('The frame\'s layers as cards pulled apart in depth, to orbit: what is over what, not a 3D model (the drawings are flat)')}>{tr('3D layers')}</button>
           </div>
-          {mode === '2d'
+          {made?.made3d
+            ? <span className="mg-time">{tr('3D camera')} · {Math.round(orb.yaw * 180 / Math.PI)}° · {Math.round(orb.zoom * 100)}%</span>
+            : mode === '2d'
             ? <span className="mg-time">{Math.round(cam.zoom * 100)}% · {Math.round(cam.rot * 180 / Math.PI)}°</span>
             : <label className="mg-check">{tr('apart')} <input type="range" min={0} max={240} step={5} value={orbit.spread} onChange={e => setOrbit(o => ({ ...o, spread: Number(e.target.value) }))} aria-label={tr('How far apart the layers are')} /></label>}
-          <button type="button" className="btn ghost" onClick={resetView} disabled={mode === '2d' && isRest(cam)}>{tr('Reset view')}</button>
-          <span className="hint">{mode === '3d' ? tr('drag orbits · Shift-drag moves · wheel zooms') : tr('drag pans · Shift-drag turns · wheel zooms')}</span>
+          <button type="button" className="btn ghost" onClick={resetView} disabled={mode === '2d' && isRest(cam) && orb === ORBIT_REST}>{tr('Reset view')}</button>
+          <span className="hint">{made?.made3d ? tr('a 3D world: drag orbits the camera · Shift-drag moves it · wheel goes closer') : mode === '3d' ? tr('drag orbits · Shift-drag moves · wheel zooms') : tr('drag pans · Shift-drag turns · wheel zooms')}</span>
         </div>
         <div className="mg-transport">
           <span className="mg-time">{t.toFixed(2)} / {length.toFixed(2)} s{live?.label ? ` · ${live.label}` : ''}</span>

@@ -6,10 +6,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ChatMessage } from '../../src/agents/ollama.ts';
-import { codeProblems, componentPrompt, type ComponentUse } from '../../src/mg/component-prompt.ts';
+import { code3dProblems, codeProblems, component3dPrompt, componentPrompt, type ComponentUse } from '../../src/mg/component-prompt.ts';
 import { componentsSource } from '../../src/mg/flat.ts';
 import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
 import type { SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
+import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
+import { is3d, readLook3d } from './looks3d.ts';
 import type { ComponentDef, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
 import { channelOf, resolveDefs, sequenceDefs, type Problem } from '../../src/mg/validate.ts';
 import { addSpend, type Spend } from '../../src/agents/spend.ts';
@@ -80,8 +82,8 @@ async function setup(r: ComponentRequest) {
   const all = seq ? resolveDefs(sequenceDefs(defs, seq)) : resolveDefs(defs), def = all[r.type];
   if (def.parts) throw new Error(`"${r.type}" is made of parts: its parts draw it.`);
   const uses = usesOf(motion, defs, r.type, r.key);
-  const lookCode = await lookCodeOf(doc, motion);
-  const look = typeof motion.look === 'string'
+  const lookCode = await lookCodeOf(doc, motion), look3d = is3d(motion) ? await readLook3d((motion.look as { library: string }).library) : null;
+  const look = look3d ? { name: look3d.name, notes: look3d.notes, style: look3d.style } : typeof motion.look === 'string'
     ? { name: doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look, notes: doc.looks2d?.find(l => l.id === motion.look)?.notes, style: lookCode.style }
     : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, style: lookCode.style }; })();
   // a variant draws its base: the base's code, as the sequence would draw it
@@ -90,6 +92,13 @@ async function setup(r: ComponentRequest) {
   if (def.extends && !base) throw new Error(`"${r.type}" extends "${def.extends}", which has no code yet: write that one first.`);
 
   const draw = async (code: string): Promise<SpecimenResult> => {
+    // a 3D world's component: built by Three.js in the 3D look, seen from three-quarters at rest and through its channels
+    if (look3d) {
+      const input3d: Specimen3DInput = { style: look3d.style, codes: [{ type: r.type, code }], type: r.type, def, samples: uses.slice(0, 4).map(u => ({ label: u.id, params: u.params })) };
+      const page = await readyMgPage();
+      try { return await page.evaluate(i => window.__mg3d!.specimens(JSON.parse(i) as Specimen3DInput), JSON.stringify(input3d)); }
+      catch (e) { if (!await mgPageAlive(page)) throw new Error(`The render page stopped while building ${r.type}'s specimens: ${(e as Error).message.split('\n')[0]}`); return { sheet: '', errors: [(e as Error).message.split('\n')[0]], impure: [], readsTime: [] }; }
+    }
     const input: SpecimenInput = {
       components: componentsSource(lookCode.style, [...KIT_CODE, ...(base ? [base] : []), { type: r.type, base: def.extends, code }], lookCode.shared, 'cut'),
       type: r.type, def, samples: uses.slice(0, 4).map(u => ({ label: u.id, params: u.params, box: u.box })), assets: readyAssets(doc),
@@ -106,11 +115,11 @@ async function setup(r: ComponentRequest) {
       }
     }
   };
-  return { doc, motion, def, uses, look, base, draw };
+  return { doc, motion, def, uses, look, base, draw, look3d };
 }
 
-const problemsOf = (code: string, s: SpecimenResult | null): Problem[] => [
-  ...codeProblems(code).map(m => ({ level: 'error' as const, where: 'code', message: m })),
+const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
+  ...(dim3 ? code3dProblems(code) : codeProblems(code)).map(m => ({ level: 'error' as const, where: 'code', message: m })),
   ...(s?.errors ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: m })),
   ...(s?.impure ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: `${m} draws differently twice with the same params and channels.` })),
   ...(s?.readsTime ?? []).map(m => ({ level: 'warning' as const, where: 'specimen', message: `${m} changes with the ambient clock alone (fine only for its own idle motion).` })),
@@ -125,28 +134,29 @@ async function saveSheet(r: ComponentRequest, sheet: SpecimenResult | null) {
 export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' | 'key'>) {
   const { motion, draw } = await setup(r), file = (r.key ? motion.sequences[r.key].components![r.type] : motion.components[r.type])?.code?.file;
   if (!file) throw new Error(`"${r.type}" has no code yet.`);
-  const code = await readFile(codePath(r.board, file), 'utf8'), sheet = codeProblems(code).length ? null : await draw(code), problems = problemsOf(code, sheet);
+  const { look3d } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const code = await readFile(codePath(r.board, file), 'utf8'), sheet = check(code).length ? null : await draw(code), problems = problemsOf(code, sheet, !!look3d);
   if (!problems.some(p => p.level === 'error')) await saveSheet(r, sheet);
   return { file, problems, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null };
 }
 
 async function write(r: ComponentRequest, log: (line: string) => void) {
   const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
-  const { motion, def, uses, look, base, draw } = await setup(r);
+  const { motion, def, uses, look, base, draw, look3d } = await setup(r), check = look3d ? code3dProblems : codeProblems;
   const chat = engineClient(engine, { effort: r.effort, json: false });
   let cost = 0, spend: Spend | undefined;
   const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
   const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
 
-  const messages: ChatMessage[] = [{ role: 'user', content: componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code } }) }];
+  const messages: ChatMessage[] = [{ role: 'user', content: look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: look3d.examples }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code } }) }];
   let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
   for (let round = 0; round <= REPAIRS; round++) {
     log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${r.type}…`);
     const reply = await ask(messages);
     messages.push({ role: 'assistant', content: reply });
     code = extractCode(reply);
-    sheet = codeProblems(code).length ? null : await draw(code);
-    problems = problemsOf(code, sheet);
+    sheet = check(code).length ? null : await draw(code);
+    problems = problemsOf(code, sheet, !!look3d);
     const errors = problems.filter(p => p.level === 'error');
     log(`${code.split('\n').length} lines; ${errors.length} errors, ${problems.length - errors.length} warnings.`);
     if (!errors.length) break;
@@ -158,7 +168,7 @@ async function write(r: ComponentRequest, log: (line: string) => void) {
     messages.push({ role: 'user', content: 'Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box). Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box), reply with the corrected whole code in one ```js block. If it is right, reply with the single word OK.', images: [sheet.sheet.replace(/^data:image\/\w+;base64,/, '')] });
     const reply = await ask(messages);
     if (!/^\s*OK\.?\s*$/i.test(reply) && /```/.test(reply)) {
-      const fixed = extractCode(reply), s2 = codeProblems(fixed).length ? null : await draw(fixed), p2 = problemsOf(fixed, s2);
+      const fixed = extractCode(reply), s2 = check(fixed).length ? null : await draw(fixed), p2 = problemsOf(fixed, s2, !!look3d);
       if (!p2.some(p => p.level === 'error')) { code = fixed; sheet = s2; problems = p2; log('It fixed what it saw.'); }
       else log('Its fix did not pass the checks: the code before it is kept.');
     } else log('It found the sheet right.');

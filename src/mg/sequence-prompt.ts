@@ -13,7 +13,7 @@ export interface SequencePromptInput {
   doc: Pick<StoryboardDoc, 'title' | 'legend' | 'scenes'>;
   scene: StoryScene;
   parts: PromptPart[];
-  look: { name: string; notes?: string; spec?: unknown; style: string };
+  look: { name: string; notes?: string; spec?: unknown; style: string; dim?: '3d' };
   /** The board's component types it may reuse; a fresh take sees none. */
   components: Record<string, ComponentDef>;
   /** How the scene before ends in its graph, when it has one: the camera's view and each node still on screen, in a line. */
@@ -34,6 +34,32 @@ export function lookVocabulary(style: string): { recipe: string; helpers: string
   });
   return { recipe, helpers };
 }
+
+/** The graph's form on a 1600 × 900 frame. */
+const GRAPH_2D = `# The graph
+The frame is 1600 × 900 px; (0, 0) is its top left. Everything is a node:
+- id: short, unique in the scene ("cpu", "memory", "sum").
+- type: a component type (below).
+- about: what this node is and exactly how it looks here, in the look's language: shape, parts, colours by role, the text it shows, its states. Two or three full sentences. This is all the programmer drawing it will see of it.
+- means: what it stands for in the explanation (optional).
+- at: { "x", "y" }: its origin on the frame when the scene starts, the centre of its box. Optional "sc" (scale), "rot" (radians) and "a" (opacity).
+- box: [x, y, w, h], its own px from its origin, whenever it does not draw centred in its type's size. A thing drawn between points it is given (a link, an arrow, a path) is placed at its first point, its points given from there, and its box covers them: never at (0, 0) with a tiny size.
+- params: its values for its type's params ({ "text": "12" }).
+- parent: the id of a "group" node it sits inside, to move or fade several things as one (optional).
+- space: "screen" for something fixed to the frame whatever the camera does (rare); "world" by default.
+The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view": [x, y, zoom] } }, view being the frame's centre on the stage and the zoom when the scene starts ([800, 450, 1] shows the frame as laid out).`;
+/** The graph's form in a 3D world (MG-19). */
+const GRAPH_3D = `# The graph: a 3D world
+The scene is a world in 3D, in world units of about a metre: x runs across, y is up, z towards the camera's side; the ground is y = 0, and the scene spreads on x and z round the origin. Everything is a node:
+- id: short, unique in the scene ("farm", "field3", "lane").
+- type: a component type (below).
+- about: what this node is and exactly how it looks here, in the look's language: its shape and parts, its materials by palette role, its size in units, its states. Two or three full sentences. This is all the programmer building it will see of it.
+- means: what it stands for in the explanation (optional).
+- at: { "x", "y", "z" }: where it stands when the scene starts (y 0: on the ground). Optional "rot" (radians, turned about the vertical), "rx" and "rz" (tipped), "sc" (scale) and "a" (opacity).
+- params: its values for its type's params; a thing laid along a path takes its points as a param ([[x, z], …] in world units, from its own origin).
+- parent: the id of a "group" node it stands in, to move, turn or fade several things as one (optional).
+The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view3d": [eye x, eye y, eye z, target x, target y, target z, lens] } }: where the eye is, what it looks at, and its vertical field of view in degrees, when the scene starts. It moves only with keys on "view3d" ([[0, [7 numbers]], [1, [7 numbers], "eio"]]), as the look's recipe allows. Frame the scene so what matters fills the picture: keep the eye well back and above for an aerial look.
+Keys move nodes too: "at.x", "at.y", "at.z", "at.rot", "at.sc", "at.a".`;
 
 const defLine = (type: string, d: Omit<ComponentDef, 'type'>) =>
   `- ${type}: ${d.about} Size ${d.size.join(' × ')}. Params: ${Object.entries(d.params ?? {}).map(([k, p]) => `${k} (${p.kind}${p.default !== undefined ? `, default ${JSON.stringify(p.default)}` : ''})`).join(', ') || 'none'}. Channels: ${Object.entries(d.channels).map(([k, c]) => `${k} (${c.kind}, rests at ${c.default}: ${c.about})`).join('; ') || 'none'}.`;
@@ -80,22 +106,10 @@ ${doc.legend?.length ? `The video's colour language:\n${doc.legend.map(l => `- $
 ${look.notes ? `${look.notes}\n` : ''}${recipe ? `Its recipe:\n${recipe}\n` : ''}What its code can already draw (describe your nodes in these terms where they fit):
 ${helpers.map(h => `- ${h}`).join('\n')}
 
-# The graph
-The frame is 1600 × 900 px; (0, 0) is its top left. Everything is a node:
-- id: short, unique in the scene ("cpu", "memory", "sum").
-- type: a component type (below).
-- about: what this node is and exactly how it looks here, in the look's language: shape, parts, colours by role, the text it shows, its states. Two or three full sentences. This is all the programmer drawing it will see of it.
-- means: what it stands for in the explanation (optional).
-- at: { "x", "y" }: its origin on the frame when the scene starts, the centre of its box. Optional "sc" (scale), "rot" (radians) and "a" (opacity).
-- box: [x, y, w, h], its own px from its origin, whenever it does not draw centred in its type's size. A thing drawn between points it is given (a link, an arrow, a path) is placed at its first point, its points given from there, and its box covers them: never at (0, 0) with a tiny size.
-- params: its values for its type's params ({ "text": "12" }).
-- parent: the id of a "group" node it sits inside, to move or fade several things as one (optional).
-- space: "screen" for something fixed to the frame whatever the camera does (rare); "world" by default.
-The camera is a node too: { "id": "camera", "type": "camera", "about": "...", "at": { "x": 0, "y": 0 }, "params": { "view": [x, y, zoom] } }, view being the frame's centre on the stage and the zoom when the scene starts ([800, 450, 1] shows the frame as laid out).
-
-Component types say what a kind of thing is in any scene, its params and its channels. Kit types, always there, drawn in the look by the engine (no code to write): place them like any type.
+${look.dim === '3d' ? GRAPH_3D : GRAPH_2D}
+Component types say what a kind of thing is in any scene, its params and its channels. ${look.dim === '3d' ? 'In a 3D world the kit has only "group" (a plain container whose children move, turn, scale and fade as one) and the camera: every other thing is a type of your own, its "size" its footprint [w, d] in world units.' : `Kit types, always there, drawn in the look by the engine (no code to write): place them like any type.
 ${Object.values(KIT_DEFS).filter(k => k.type !== 'camera').map(k => defLine(k.type, k)).join('\n')}
-tag, flow and focus point at other nodes by id ("to": "chart", or "chart.top" for a point of its box: ${ANCHORS.join(', ')}), and follow them as they move.
+tag, flow and focus point at other nodes by id ("to": "chart", or "chart.top" for a point of its box: ${ANCHORS.join(', ')}), and follow them as they move.`}
 ${own.length ? `Types the video already has (reuse them, with these exact params and channels, wherever they fit):\n${own.map(([t, k]) => defLine(t, k)).join('\n')}\n` : ''}Define every other type you need under "components": { "<type>": { "about", "size": [w, h], "params": { "<name>": { "kind": "text" | "number" | "choice" | "asset" | "list", "default"?, "about"? } }, "channels": { "<name>": { "kind": "progress" | "number", "default", "about" } } } }.
 - One type per kind of thing, reused by every node of that kind: four numbers moving about are four nodes of one "token" type, not four types.
 - A channel is every motion a word could land on: "in" (its entrance, 0 = not drawn, 1 = whole), and its own ("open", "lit", "drop", "writes"). 0 and 1 are rest states: at 0 it is before, at 1 after. A number channel can count steps (writes: 0, 1, 2 = values written so far).

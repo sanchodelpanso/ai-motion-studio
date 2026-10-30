@@ -147,3 +147,60 @@ export function hitAt(hits: Hit[], x: number, y: number): string | null {
   }
   return null;
 }
+
+/**
+ * A 3D world's frame from above (MG-19): every node's footprint on the ground (x across, z down the picture), turned as
+ * it stands, its path when it is laid along one, faded as it is there; and the camera, where its eye stands and what it
+ * looks at. Fitted to the world and the camera together. Returns what each node covers, to pick by.
+ */
+export function paintWorld3d(c: CanvasRenderingContext2D, frame: FrameState, o: { selected?: string | null; only?: Set<string> | null } = {}): Hit[] {
+  type Foot = { l: LayerState; pts: [number, number][]; path?: [number, number][]; presence: number };
+  const feet: Foot[] = [];
+  const walk = (l: LayerState, px: number, pz: number, prot: number, psc: number, pa: number) => {
+    const cs = Math.cos(prot), sn = Math.sin(prot);
+    const x = px + (l.at.x * cs + l.at.z * sn) * psc, z = pz + (-l.at.x * sn + l.at.z * cs) * psc, rot = prot + l.at.rot, sc = psc * l.at.sc;
+    const presence = pa * l.at.a * Math.max(.15, Math.min(1, l.ch.in ?? 1));
+    const place = ([u, v]: [number, number]): [number, number] => [x + (u * Math.cos(rot) + v * Math.sin(rot)) * sc, z + (-u * Math.sin(rot) + v * Math.cos(rot)) * sc];
+    const [, , w, d] = l.box, path = Array.isArray(l.params.points) ? (l.params.points as [number, number][]).filter(p => Array.isArray(p) && p.length >= 2).map(place) : undefined;
+    if (l.type !== 'group' && (w > 0 || path)) feet.push({ l, presence, path, pts: ([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as [number, number][]).map(place) });
+    for (const k of l.children) walk(k, x, z, rot, sc, pa * l.at.a);
+  };
+  for (const l of frame.layers) if (!o.only || o.only.has(l.id)) walk(l, 0, 0, 0, 1, 1);
+  const v = frame.view3d ?? [0, 60, 80, 0, 0, 0, 35];
+  const all = [...feet.flatMap(f => [...f.pts, ...(f.path ?? [])]), [v[0], v[2]] as [number, number], [v[3], v[5]] as [number, number]];
+  const xs = all.map(p => p[0]), zs = all.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  const k = Math.min((W - 120) / Math.max(1, x1 - x0), (H - 120) / Math.max(1, z1 - z0)), ox = W / 2 - (x0 + x1) / 2 * k, oz = H / 2 - (z0 + z1) / 2 * k;
+  const S = ([x, z]: [number, number]): [number, number] => [ox + x * k, oz + z * k];
+  c.save();
+  c.fillStyle = BG; c.fillRect(0, 0, W, H);
+  // the ground's grid, every 20 units
+  c.strokeStyle = GRID; c.lineWidth = 1;
+  for (let gx = Math.floor(x0 / 20) * 20; gx <= x1; gx += 20) { const [a] = S([gx, 0]); c.beginPath(); c.moveTo(a, 0); c.lineTo(a, H); c.stroke(); }
+  for (let gz = Math.floor(z0 / 20) * 20; gz <= z1; gz += 20) { const [, b] = S([0, gz]); c.beginPath(); c.moveTo(0, b); c.lineTo(W, b); c.stroke(); }
+  const hits: Hit[] = [];
+  for (const f of feet) {
+    const on = o.selected === f.l.id, col = on ? SELECT : typeColour(f.l.type);
+    c.globalAlpha = .25 + .75 * f.presence; c.strokeStyle = col; c.lineWidth = on ? 3 : 1.5;
+    if (f.path && f.path.length > 1) {
+      c.beginPath(); f.path.map(S).forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.stroke();
+      const xs2 = f.path.map(p => S(p)[0]), ys2 = f.path.map(p => S(p)[1]);
+      hits.push({ id: f.l.id, pts: [[Math.min(...xs2) - 6, Math.min(...ys2) - 6], [Math.max(...xs2) + 6, Math.min(...ys2) - 6], [Math.max(...xs2) + 6, Math.max(...ys2) + 6], [Math.min(...xs2) - 6, Math.max(...ys2) + 6]] });
+    } else {
+      const p = f.pts.map(S);
+      c.beginPath(); p.forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.closePath();
+      c.fillStyle = col; c.globalAlpha *= .12; c.fill(); c.globalAlpha = .25 + .75 * f.presence; c.stroke();
+      hits.push({ id: f.l.id, pts: p });
+    }
+    const [lx, ly] = S(f.path?.[0] ?? f.pts[0]);
+    c.fillStyle = on ? SELECT : TEXT; c.font = '500 14px "DM Mono", monospace'; c.textBaseline = 'bottom'; c.fillText(f.l.id, lx + 4, ly - 3);
+  }
+  // the camera: its eye, and the line to what it looks at
+  c.globalAlpha = 1; c.strokeStyle = CAMERA; c.fillStyle = CAMERA; c.lineWidth = 2;
+  const [ex, ey] = S([v[0], v[2]]), [tx, ty] = S([v[3], v[5]]);
+  c.setLineDash([8, 6]); c.beginPath(); c.moveTo(ex, ey); c.lineTo(tx, ty); c.stroke(); c.setLineDash([]);
+  c.beginPath(); c.arc(ex, ey, 8, 0, Math.PI * 2); c.fill();
+  c.font = '500 14px "DM Mono", monospace'; c.textBaseline = 'top'; c.fillText(`camera · ${Math.round(v[1])} up · ${Math.round(v[6])}°`, ex + 12, ey + 6);
+  c.fillStyle = MUTED; c.textBaseline = 'bottom'; c.fillText('seen from above · x across, z down', 16, H - 14);
+  c.restore();
+  return hits;
+}

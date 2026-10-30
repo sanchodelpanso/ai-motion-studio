@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr } from '../i18n/index.ts';
 import { cameraOf, evaluate } from '../mg/evaluate.ts';
 import { paintFlat, type CompiledComponents } from '../mg/flat.ts';
+import { Renderer3D, type Compiled3D } from '../mg/render3d.ts';
 import type { FrameState, LayerState, MotionView } from '../mg/types.ts';
 import { resolveDefs, sequenceDefs } from '../mg/validate.ts';
 import { hitAt, paintWireframe, typeColour, type Hit } from '../mg/wireframe.ts';
@@ -36,12 +37,14 @@ export function MotionNodes({ doc, data, index, onPick, compiledFor, onOpen, onC
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [alone, setAlone] = useState(false);
-  const [made, setMade] = useState<{ key: string; made: CompiledComponents } | null>(null);
+  const [made, setMade] = useState<{ key: string; made: CompiledComponents; made3d?: Compiled3D } | null>(null);
+  const r3 = useRef<{ c: Compiled3D; r: Renderer3D } | null>(null);
+  useEffect(() => () => { r3.current?.r.dispose(); r3.current = null; }, []);
   useEffect(() => { setT(0); setPlaying(false); setSelected(null); }, [sv?.key]);
   useEffect(() => {
     if (!sv || made?.key === sv.key) return;
     let gone = false;
-    compiledFor(sv.key).then(m => { if (!gone) setMade({ key: sv.key, made: m.made }); }, () => {});
+    compiledFor(sv.key).then(m => { if (!gone) setMade({ key: sv.key, made: m.made, made3d: m.made3d }); }, () => {});
     return () => { gone = true; };
   }, [sv, made?.key, compiledFor]);
   useScenePlay(doc.id, sv, playing, t, setT, setPlaying);
@@ -69,6 +72,14 @@ export function MotionNodes({ doc, data, index, onPick, compiledFor, onOpen, onC
     if (!c) return;
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
     if (!frame || !sv || made?.key !== sv.key) return;
+    if (made.made3d) {
+      // a 3D world: its renderer draws on a canvas of its own, laid into the player (nodes are picked on the timeline)
+      if (r3.current?.c !== made.made3d) { r3.current?.r.dispose(); const g = document.createElement('canvas'); g.width = W; g.height = H; r3.current = { c: made.made3d, r: new Renderer3D(g, made.made3d) }; }
+      r3.current.r.frame(alone && selected ? { ...frame, layers: frame.layers.filter(l => l.id === selected) } : frame);
+      c.drawImage(r3.current.r.canvas, 0, 0, W, H);
+      hits.current = [];
+      return;
+    }
     const m = made.made, only = alone && selected ? new Set([selected]) : undefined;
     m.frame(c, t, sv.duration, k => paintFlat(k, frame, m, {
       only, missing: (k, l) => { const [x, y, w, h] = l.box; k.save(); k.setLineDash([8, 6]); k.strokeStyle = typeColour(l.type); k.lineWidth = 2; k.strokeRect(x, y, w, h); k.restore(); },

@@ -5,6 +5,7 @@ import { tr } from '../i18n/index.ts';
 import { placeBox } from '../mg/bench.ts';
 import type { Value } from '../mg/types.ts';
 import type { CompiledFor, Entry, Use } from './MotionBench.tsx';
+import { fitView, layerOf, stillRenderer } from './mg3d-view.ts';
 
 const PW = 480, PH = 270;
 const stills = new Map<string, Promise<string | null>>();
@@ -14,7 +15,14 @@ function still(compiledFor: CompiledFor, e: Entry, u: Use): Promise<string | nul
   const key = `${u.key}|${e.type}|${e.def.made?.at ?? ''}|${JSON.stringify(u.params)}|${u.box.join(',')}`;
   let p = stills.get(key);
   if (!p) {
-    p = compiledFor(u.key).then(({ made }) => {
+    p = compiledFor(u.key).then(({ made, made3d }) => {
+      // a 3D world's component: built and seen from three-quarters at rest
+      if (made3d) {
+        if (!made3d.components[e.type] || !e.coded) return null;
+        const r = stillRenderer(made3d), rest = Object.fromEntries(Object.entries(e.def.channels).map(([k, c]) => [k, c.kind === 'number' ? Math.max(1, c.default) : 1]));
+        r.frame({ t: 0, view: [800, 450, 1], view3d: fitView(r, e.type, u.params, e.def), layers: [layerOf(e.type, u.params, rest)] });
+        return r.canvas.toDataURL('image/jpeg', .85);
+      }
       const draw = made.components[e.type];
       if (!draw || !e.coded) return null;
       const rest: Record<string, number> = Object.fromEntries(Object.entries(e.def.channels).map(([k, s]) => [k, k === 'in' ? 1 : s.default]));
