@@ -197,3 +197,4 @@ window.__mg = {
     });
   },
 };
+import './render3d-page.ts';

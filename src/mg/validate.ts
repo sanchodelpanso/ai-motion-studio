@@ -89,7 +89,7 @@ export function validate(seq: Sequence, board: Record<string, ComponentDef>): Pr
   for (const clip of seq.clips) {
     const where = `clip ${clip.id}`;
     if (clip.target === camera) {
-      if (clip.verb !== 'keys' || clip.channel !== 'view') err(where, 'the camera takes only keys on "view".');
+      if (clip.verb !== 'keys' || (clip.channel !== 'view' && clip.channel !== 'view3d')) err(where, 'the camera takes only keys on "view" ("view3d" in a 3D sequence).');
       if (!clip.keys?.length) err(where, 'has no keys.');
       continue;
     }

@@ -179,7 +179,7 @@ export class Compositor {
         const c = s.canvas.getContext('2d')!;
         c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cw, chh);
         c.setTransform(k, 0, 0, k, -(bx - mx) * k, -(by - my) * k);
-        paintFlat(c, { t: frame.t, view: [800, 450, 1], layers: [{ ...l, at: { x: 0, y: 0, sc: 1, rot: 0, a: 1 } }] }, made, { start, missing, placed: true });
+        paintFlat(c, { t: frame.t, view: [800, 450, 1], layers: [{ ...l, at: { x: 0, y: 0, z: 0, sc: 1, rot: 0, rx: 0, rz: 0, a: 1 } }] }, made, { start, missing, placed: true });
         stats.redrawMs += performance.now() - a;
         a = performance.now(); this.upload(s); stats.uploadMs += performance.now() - a;
         s.key = key; stats.redrawn++;

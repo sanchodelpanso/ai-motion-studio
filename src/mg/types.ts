@@ -20,6 +20,8 @@ export interface Sequence {
   clips: Clip[];
   /** Component types this sequence defines for itself (the local tier), on top of the board's; one may shadow a board type. */
   components?: Record<string, Omit<ComponentDef, 'type'> & { code?: { file: string; uses?: string[] }; made?: Made }>;
+  /** A world in 3D (MG-19): its nodes placed in world units and drawn by 3D components in a 3D look, its camera a 3D view. */
+  dim?: '3d';
   /** How it opens from the scene before (MG-11): a transition and its length; left out, the storyboard's camera note's. */
   transition?: { kind: Transition; length: number };
   /** Who wrote it, when, and what it cost, for a take an agent wrote. */
@@ -50,8 +52,11 @@ export interface Instance {
   box?: [number, number, number, number];
 }
 
-/** Frame px at the reference camera. */
-export interface Transform { x: number; y: number; sc?: number; rot?: number; a?: number }
+/**
+ * Frame px at the reference camera. In a 3D sequence, world units: x across, y up, z towards the camera's side; rot
+ * turns it about its vertical (y), rx and rz tip it, sc scales it.
+ */
+export interface Transform { x: number; y: number; z?: number; sc?: number; rot?: number; rx?: number; rz?: number; a?: number }
 
 export type Verb =
   | 'enter'   // drives `in` from 0 to 1
@@ -170,8 +175,12 @@ export type View = [number, number, number];
 export interface FrameState {
   t: number;
   view: View;
+  /** A 3D sequence's camera: [eye x, y, z, target x, y, z, lens (vertical field of view, degrees)]. */
+  view3d?: View3D;
   layers: LayerState[];
 }
+/** A 3D camera: where the eye is, what it looks at, and its vertical field of view in degrees. */
+export type View3D = [number, number, number, number, number, number, number];
 export interface LayerState {
   /** The node's id; a part of a higher-level component is "<node>/<part>". */
   id: string;

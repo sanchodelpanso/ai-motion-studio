@@ -12,7 +12,7 @@ export const KIT_DEFS: Record<string, ComponentDef> = {
   group: { type: 'group', about: 'A plain container with a transform: its children move, scale and fade as one.', size: [0, 0], channels: {} },
   camera: {
     type: 'camera', about: 'The scene\'s camera: the point at the centre of the frame and the zoom, keyed on "view".', size: [1600, 900],
-    params: { view: { kind: 'list', default: [800, 450, 1], about: '[x, y, zoom] when the scene starts' } }, channels: {},
+    params: { view: { kind: 'list', default: [800, 450, 1], about: '[x, y, zoom] when the scene starts' }, view3d: { kind: 'list', about: 'in a 3D sequence: [eye x, y, z, target x, y, z, lens°] when the scene starts' } }, channels: {},
   },
   text: {
     type: 'text', about: 'Words on screen in the look\'s type: a title rising in, a label on a pill, or a line typed on.', size: [640, 90],

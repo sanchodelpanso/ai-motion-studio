@@ -2,7 +2,7 @@
 // nothing: every channel's value, every transform and the camera, which the flat path (flat.ts) hands to the
 // components' code. Seeking is playing: nothing is kept between calls.
 import type { Timing, Window } from './time.ts';
-import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, Sequence, Transform, Value, View } from './types.ts';
+import type { Clip, ComponentDef, Ease, FrameState, Instance, LayerState, Sequence, Transform, Value, View, View3D } from './types.ts';
 import { POINTING } from './kit.ts';
 import { channelOf, resolveDefs, sequenceDefs, validate } from './validate.ts';
 
@@ -21,6 +21,8 @@ const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
 /** The reference camera: the frame's centre at zoom 1. */
 export const REFERENCE_VIEW: View = [800, 450, 1];
+/** A 3D sequence's camera when it gives none: above and in front of the origin, looking down at it. */
+export const REFERENCE_VIEW3D: View3D = [0, 60, 80, 0, 0, 0, 35];
 
 /**
  * How far into its window a clip is at t, 0..1. A clip the solve moved plays its layout window in its solved one, by
@@ -95,7 +97,7 @@ export function evaluate(seq: Sequence, t: number, env: Env): FrameState {
     const clips = on.get(`${target}|${channel}`);
     return clips ? driven(clips, rest, t, env) : rest;
   };
-  const transform = (at: Transform): Required<Transform> => ({ sc: 1, rot: 0, a: 1, ...at });
+  const transform = (at: Transform): Required<Transform> => ({ z: 0, sc: 1, rot: 0, rx: 0, rz: 0, a: 1, ...at });
 
   // A higher-level component's parts: nodes inside it, their channels wired to its own, its params passed down.
   const partsOf = (id: string, d: ComponentDef, params: Record<string, Value>, ch: Record<string, number>): LayerState[] => {
@@ -125,7 +127,8 @@ export function evaluate(seq: Sequence, t: number, env: Env): FrameState {
   };
   const layers = seq.instances.filter(i => !i.parent && i.type !== 'camera').map(layer);
   resolvePointing(layers);
-  return { t, view: value(camId, 'view', (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW) as View, layers };
+  const view3d = seq.dim === '3d' ? value(camId, 'view3d', (camera?.params?.view3d as View3D | undefined) ?? REFERENCE_VIEW3D) as View3D : undefined;
+  return { t, view: value(camId, 'view', (camera?.params?.view as View | undefined) ?? REFERENCE_VIEW) as View, ...(view3d && { view3d }), layers };
 }
 
 /** A 2D affine transform, [a, b, c, d, e, f] as a canvas has it. */
