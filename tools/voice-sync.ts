@@ -76,6 +76,55 @@ export function solveSynced(doc: StoryboardDoc, store: SyncStore, id: string): {
   };
 }
 
+/** An anchor as it is sent: the moment, and the word of a part it lands on. */
+export interface AnchorIn { moment: string; part: string; word: number; edge?: 'start' | 'end'; lead?: number }
+
+/**
+ * One scene synced from anchors set by hand (VS-11 step 8): its events found in the drawing as it is now, the anchors
+ * put on their words, the moments moved onto them. `drawn` is how long the drawing runs in its own seconds (else its
+ * clock's, else the store's, else the scene's). With `dry`, only what it would do. Otherwise the baked code is saved
+ * as a drawing version (it can be put back), the clock the layout gave the scene dropped, and the sync kept in the
+ * store. Runs in the board's queue with resyncBoard, so the store and the board are written one change at a time.
+ */
+export function syncScene(board: string, id: string, anchorsIn: AnchorIn[], { drawn: drawnIn, dry = false }: { drawn?: number; dry?: boolean } = {}) {
+  const run = (running.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
+    let doc = await readStoryboard(board);
+    const store: SyncStore = await readSyncStore(board) ?? { look: doc.look2d ?? '', scenes: {} };
+    const scene = doc.scenes.find(s => s.id === id);
+    if (!scene) throw Object.assign(new Error(`No scene "${id}".`), { status: 404 });
+    const look = lookOf(doc, store), code = look?.scenes[id]?.code;
+    if (!look || !code) throw Object.assign(new Error(`"${id}" is not drawn in canvas code.`), { status: 400 });
+    if (!store.look) store.look = look.id;
+    const says = new Map(scene.narration.flatMap(n => isPause(n) ? [] : [[n.id, n.say] as [string, string]]));
+    const anchors: SceneSync['anchors'] = anchorsIn.map(a => {
+      const words = (says.get(a.part) ?? '').split(/\s+/).filter(Boolean);
+      if (!words.length) throw Object.assign(new Error(`${id}: no sentence "${a.part}".`), { status: 400 });
+      if (!Number.isInteger(a.word) || a.word < 0 || a.word >= words.length) throw Object.assign(new Error(`${id}: "${a.part}" has no word ${a.word} (it has ${words.length}).`), { status: 400 });
+      return { moment: a.moment, part: a.part, word: a.word, said: words[a.word], by: 'hand' as const, ...(a.edge === 'end' && { edge: 'end' as const }), ...(typeof a.lead === 'number' && { lead: a.lead }) };
+    });
+    const bare = stripSync(code), was = store.scenes[id];
+    const drawn = drawnIn ?? scene.visualClocks?.find(c => c.code === codeKey(code))?.duration ?? was?.drawn ?? durationOf(scene);
+    await alignClips(board, { only: [...says.keys()].map(p => narrationClipId(id, p)) });
+    doc = await readStoryboard(board);
+    const { events, moments, errors } = findEvents(look.style, bare, drawn);
+    if (errors.length) throw Object.assign(new Error(`${id}: the drawing failed while its events were found: ${errors[0]}`), { status: 422 });
+    const trial: SyncStore = { ...store, scenes: { ...store.scenes, [id]: { code: codeKey(bare), drawn, events, moments, anchors } } };
+    const r = solveSynced(doc, trial, id);
+    const report = { scene: id, drawn, duration: durationOf(scene), events: events.length, moments: r.sync.moments.length, moved: r.sync.solved!.moved, dropped: r.sync.solved!.dropped, lost: r.sync.anchors.filter(a => a.lost).map(a => a.said), frozen: r.frozen };
+    if (dry) return { ...report, saved: false };
+    const index = doc.scenes.findIndex(s => s.id === id);
+    const { editLook2DSceneCode } = await import('./look2d/looks.ts');
+    const saved = await editLook2DSceneCode(board, look.id, id, undefined, r.code, { cut: !!look.scenes[id].connected && index > 0, change: `voice sync: each animation moved onto its word (${anchors.length} anchors, ${r.sync.solved!.moved.length} moments)` });
+    const key = codeKey(saved.doc.looks2d!.find(l => l.id === look.id)!.scenes[id].code);
+    await updateStoryboard(board, d => ({ ...d!, scenes: d!.scenes.map(s => s.id === id ? { ...s, visualClocks: (s.visualClocks ?? []).filter(c => c.code !== key) } : s) }));
+    const now = await readSyncStore(board) ?? store;
+    await writeSyncStore(board, { ...now, look: now.look || look.id, scenes: { ...now.scenes, [id]: r.sync } });
+    return { ...report, saved: true, warnings: saved.warnings };
+  });
+  running.set(board, run);
+  return run;
+}
+
 const running = new Map<string, Promise<unknown>>();
 /**
  * Every synced scene of the board that needs it (staleness) solved again and saved, in one write that sets each one's

@@ -10,6 +10,7 @@ import { sgActivity, sgEnded } from '../vite-sg.ts';
 import { decideNote, discardSpecialistProposal, keepSpecialistProposal, proposalAsVersion, recordMisconceptions, specialistStatus, startSpecialists } from '../specialist-review.ts';
 import { shortenSentences } from '../shorten.ts';
 import { removeSentences } from '../remove-sentences.ts';
+import { resyncBoard, syncScene, type AnchorIn } from '../voice-sync.ts';
 import { MAX_EXTRA_CHARS, discardRegeneration, keepRegeneration, regenerationStatus, reviseByHand, startRegeneration, type HandRevision } from '../plan-regenerate.ts';
 import { sceneForPrompt } from '../../src/storyboard/generate.ts';
 import { dropVersionOn, keepVersionOn, playVersionOn, removeVersionsOn, renameVersionOn, startVersions, versionsStatus } from '../scene-versions.ts';
@@ -27,6 +28,9 @@ import { ENGINES } from './common.ts';
  *   POST  /api/storyboards/<name>/findings   {add? | resolve? | reopen? | remove?}: the review's findings
  *   POST  /api/storyboards/<name>/shorten    {engine?, model?, effort?} the sentences dragged shorter or commented on in the
  *                                            Editor rewritten and spoken again, on the engine chosen in the top bar
+ *   POST  /api/storyboards/<name>/sync     {scene, anchors: [{moment, part, word, edge?, lead?}], drawn?, dry?}: the scene's
+ *                                            animations moved onto those words and saved (tools/voice-sync.ts syncScene);
+ *                                            {resync: true}: every synced scene that changed since, solved again
  *   POST  /api/storyboards/<name>/remove-sentences  {clips} the sentences of voice-over clips deleted in the Editor taken out
  *                                            of the plan (one revision), the voice laid out again (tools/remove-sentences.ts)
  *   GET   /api/storyboards/<name>/prepare    the preparation proposed and not kept yet ({proposal: … | null})
@@ -71,7 +75,7 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
     const doc = await readStoryboard(decodeURIComponent(form[1])), s = doc.scenes.find(x => x.id === decodeURIComponent(form[2]));
     return s ? reply(res, 200, sceneForPrompt(s)) : reply(res, 404, { error: `No scene "${form[2]}".` });
   }
-  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|remove-sentences|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
+  const sub = /^\/api\/storyboards\/([^/]+)\/(visual-review|visual-review\/cancel|edit|revise|rewrite|revisions|activity|findings|shorten|sync|remove-sentences|accept|prepare|prepare\/accept|prepare\/discard|specialists|specialists\/run|specialists\/keep|specialists\/discard|specialists\/version|specialists\/note|specialists\/misconceptions|regenerate|regenerate\/keep|regenerate\/discard|versions|versions\/write|versions\/play|versions\/keep|versions\/drop|versions\/rename|versions\/remove|sketch|sketch\/status|sketch\/cancel|sketch\/plan)$/.exec(url);
   if (sub) {
     const name = decodeURIComponent(sub[1]), what = sub[2];
     if (what === 'visual-review' && req.method === 'GET') return reply(res, 200, await visualReviewStatus(name));
@@ -126,6 +130,16 @@ export const reviewRoutes: Routes = async (req, res, url, query) => {
     if (what === 'shorten') {
       if (body.engine !== undefined && (!ENGINES.includes(body.engine as ShotEngine) || typeof body.model !== 'string' || !body.model)) return reply(res, 400, { error: 'Choose an engine (ollama, claude, codex or gemini) and a model.' });
       return reply(res, 200, await shortenSentences(name, body.engine === undefined ? undefined : { engine: body.engine as ShotEngine, model: body.model as string, ...(typeof body.effort === 'string' && body.effort && { effort: body.effort }) }));
+    }
+    if (what === 'sync') {
+      const { scene, anchors, drawn, dry } = body as { scene?: unknown; anchors?: unknown; drawn?: unknown; dry?: unknown };
+      // Every synced scene whose voice, drawing or clock changed since it was solved, solved again (after a shared edit).
+      if (body.resync === true) return reply(res, 200, await resyncBoard(name));
+      const ok = (a: Record<string, unknown>) => a && typeof a.moment === 'string' && /^m\d+$/.test(a.moment) && typeof a.part === 'string' && Number.isInteger(a.word)
+        && (a.edge === undefined || a.edge === 'start' || a.edge === 'end') && (a.lead === undefined || (typeof a.lead === 'number' && a.lead >= 0 && a.lead <= 1));
+      if (typeof scene !== 'string' || !Array.isArray(anchors) || anchors.length > 200 || !anchors.every(ok)) return reply(res, 400, { error: 'A sync is {scene, anchors: [{moment: "m<ms>", part, word, edge?, lead?}], drawn?, dry?}.' });
+      if (drawn !== undefined && !(typeof drawn === 'number' && drawn > 0 && drawn < 600)) return reply(res, 400, { error: 'drawn is the drawing\'s length in seconds.' });
+      return reply(res, 200, await syncScene(name, scene, anchors as AnchorIn[], { ...(typeof drawn === 'number' && { drawn }), dry: dry === true }));
     }
     if (what === 'remove-sentences') {
       if (!Array.isArray(body.clips) || !body.clips.length || body.clips.length > 200 || !body.clips.every(c => typeof c === 'string')) return reply(res, 400, { error: 'Say which sentences: {clips: ["<scene>__<part>", …]}.' });

@@ -305,3 +305,13 @@ Steps 1–4 of VS-11 are built. Where the build differs from the design above:
   4. Each comment is resolved with what it became and how long it runs.
   5. Synced scenes are re-solved on the new words.
 - **Checked end to end** on a test board, which was put back afterwards. A 7.0 s sentence asked to run 5 s was rewritten and spoken in 19 s, and runs 4.3 s.
+
+---
+
+**VS-15 · The whole of V2 synced by hand anchors (30 October 2026)**
+
+Step 8 of VS-11 is done on the narration of revision 321, without model anchoring (step 5): agents wrote the anchors, scene by scene, as the trial did.
+- **The route:** `POST /api/storyboards/<board>/sync {scene, anchors: [{moment, part, word, edge?, lead?}], drawn?, dry?}` (tools/voice-sync.ts `syncScene`). It finds the drawing's events, puts the anchors on their words, solves, and saves the baked code as a drawing version, drops the scene's clock and keeps the sync in the store. It runs in the same per-board queue as `resyncBoard`, so several agents can sync at once without overwriting the store or the board. `drawn` overrides the drawing's length where its clock no longer says it (a drawing re-timed by hand). `{resync: true}` solves again every synced scene whose voice, drawing or clock changed (after a shared module edit).
+- **Before syncing, raw time went through the kit.** `cityCam` and `cam10` ease each leg on its own `seg` window and add the legs up, so legs the solver moves into each other blend instead of jumping. Gates, typing and step counters in about thirty shared modules and many scenes now use `seg`/`since`; each rewrite was checked frame-identical without a sync. Ambient clocks that a next scene opens on run on `s × target ÷ d`, so they end on that phase whatever the scene's length.
+- **Result:** 64 of 64 scenes synced, 696 anchors, none dropped or lost; every cut 0.97% or less (SC49→50 was 11.34%); no clocks left on current drawings. Stills of about 1 s remain in SC55, SC57 (two) and SC59.
+- **Gaps found:** `findEvents` can't see drawing on an offscreen canvas; a zero-length `since(s, T) > 0` gate is invisible to it (use `>= 0` or a short `seg`); `seg()` fed a progress instead of a time makes junk events; the solver leaves stills of exactly 1.0 s, which the frame check flags.
