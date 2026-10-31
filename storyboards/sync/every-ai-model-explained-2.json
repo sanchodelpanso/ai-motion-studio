@@ -1,602 +1,6 @@
 {
  "look": "mvd2mganuhel",
  "scenes": {
-  "nvidia-drop": {
-   "code": "1x964w3",
-   "drawn": 27,
-   "events": [
-    {
-     "key": "500,900",
-     "from": 0.5,
-     "to": 0.9,
-     "name": "marketValueChart.pick",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 470,
-     "moment": "m500"
-    },
-    {
-     "key": "1300,1800",
-     "from": 1.3,
-     "to": 1.8,
-     "name": "marketValueChart.cal",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 469,
-     "moment": "m1300"
-    },
-    {
-     "key": "1300,2100",
-     "from": 1.3,
-     "to": 2.1,
-     "name": "marketValueChart.dateK",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 471,
-     "moment": "m1300"
-    },
-    {
-     "key": "1900,3100",
-     "from": 1.9,
-     "to": 3.1,
-     "name": "marketValueChart.line",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 472,
-     "moment": "m1300"
-    },
-    {
-     "key": "3600,4300",
-     "from": 3.6,
-     "to": 4.3,
-     "name": "marketValueChart.drop",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 473,
-     "moment": "m3600"
-    },
-    {
-     "key": "4300,4800",
-     "from": 4.3,
-     "to": 4.8,
-     "name": "marketValueChart.after",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 474,
-     "moment": "m3600"
-    },
-    {
-     "key": "8900,9400",
-     "from": 8.9,
-     "to": 9.4,
-     "name": "marketValueChart.foot",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 478,
-     "moment": "m8900"
-    },
-    {
-     "key": "8900,9500",
-     "from": 8.9,
-     "to": 9.5,
-     "name": "marketValueChart.gap",
-     "note": "8.9 · the gap labelled beside before and after",
-     "line": 476,
-     "moment": "m8900"
-    },
-    {
-     "key": "9200,9700",
-     "from": 9.2,
-     "to": 9.7,
-     "name": "marketValueChart.pill",
-     "note": "0.0 · Note 4: a calendar picks the date, the date moves to the card's corner, then the chart appears the value stands tall, then drops",
-     "line": 477,
-     "moment": "m8900"
-    },
-    {
-     "key": "11000,12000",
-     "from": 11,
-     "to": 12,
-     "name": "slide",
-     "line": 453,
-     "moment": "m11000"
-    },
-    {
-     "key": "11300,11900",
-     "from": 11.3,
-     "to": 11.9,
-     "name": "marketShareCard.in",
-     "note": "11.0 · the whole-market card joins it",
-     "line": 490,
-     "moment": "m11000"
-    },
-    {
-     "key": "12000,12900",
-     "from": 12,
-     "to": 12.9,
-     "name": "marketShareCard.slice",
-     "note": "11.0 · the whole-market card joins it",
-     "line": 491,
-     "moment": "m11000"
-    },
-    {
-     "key": "12400,12900",
-     "from": 12.4,
-     "to": 12.9,
-     "name": "marketShareCard.loss",
-     "note": "11.0 · the whole-market card joins it",
-     "line": 492,
-     "moment": "m11000"
-    },
-    {
-     "key": "15000,19600",
-     "from": 15,
-     "to": 19.6,
-     "name": "camera",
-     "note": "Note 3: at the light-up the camera eases out to frame the three cards as a triangle",
-     "line": 458,
-     "moment": "m15000"
-    },
-    {
-     "key": "15600,16100",
-     "from": 15.6,
-     "to": 16.1,
-     "name": "territory.in",
-     "line": 500,
-     "moment": "m15000"
-    },
-    {
-     "key": "16100,16900",
-     "from": 16.1,
-     "to": 16.9,
-     "name": "territory.lit",
-     "line": 501,
-     "moment": "m15000"
-    },
-    {
-     "key": "16200,16800",
-     "from": 16.2,
-     "to": 16.8,
-     "name": "chinaMap.in",
-     "line": 503,
-     "moment": "m15000"
-    },
-    {
-     "key": "16600,17800",
-     "from": 16.6,
-     "to": 17.8,
-     "name": "pulseTrace",
-     "line": 511,
-     "moment": "m16600"
-    },
-    {
-     "key": "25100,26000",
-     "from": 25.1,
-     "to": 26,
-     "name": "ext",
-     "line": 413,
-     "moment": "m25100"
-    },
-    {
-     "key": "25100,26900",
-     "from": 25.1,
-     "to": 26.9,
-     "name": "camera",
-     "note": "Note 3: at the light-up the camera eases out to frame the three cards as a triangle",
-     "line": 458,
-     "moment": "m25100"
-    },
-    {
-     "key": "25400,26000",
-     "from": 25.4,
-     "to": 26,
-     "name": "boardA",
-     "line": 415,
-     "moment": "m25100"
-    },
-    {
-     "key": "25400,26600",
-     "from": 25.4,
-     "to": 26.6,
-     "name": "draw",
-     "note": "15.0 · one small territory lights up, unnamed, holding China's flag-filled outline it fades as the camera closes on the chip, so the last frame is the chip alon",
-     "line": 497,
-     "moment": "m25100"
-    },
-    {
-     "key": "25800,26800",
-     "from": 25.8,
-     "to": 26.8,
-     "name": "fan",
-     "line": 415,
-     "moment": "m25100"
-    },
-    {
-     "key": "25950,26250",
-     "from": 25.95,
-     "to": 26.25,
-     "name": "bend",
-     "line": 415,
-     "moment": "m25100"
-    },
-    {
-     "key": "26500,26800",
-     "from": 26.5,
-     "to": 26.8,
-     "name": "viaA",
-     "line": 415,
-     "moment": "m25100"
-    }
-   ],
-   "moments": [
-    {
-     "id": "m500",
-     "from": 0.5,
-     "to": 0.9,
-     "events": [
-      "500,900"
-     ],
-     "name": "marketValueChart.pick"
-    },
-    {
-     "id": "m1300",
-     "from": 1.3,
-     "to": 2.1,
-     "events": [
-      "1300,1800",
-      "1300,2100"
-     ],
-     "name": "marketValueChart.cal, marketValueChart.dateK"
-    },
-    {
-     "id": "m1900",
-     "from": 1.9,
-     "to": 3.1,
-     "events": [
-      "1900,3100"
-     ],
-     "name": "marketValueChart.line"
-    },
-    {
-     "id": "m3600",
-     "from": 3.6,
-     "to": 4.8,
-     "events": [
-      "3600,4300",
-      "4300,4800"
-     ],
-     "name": "marketValueChart.drop, marketValueChart.after"
-    },
-    {
-     "id": "m8900",
-     "from": 8.9,
-     "to": 9.5,
-     "events": [
-      "8900,9400",
-      "8900,9500"
-     ],
-     "name": "marketValueChart.foot, marketValueChart.gap"
-    },
-    {
-     "id": "m9200",
-     "from": 9.2,
-     "to": 9.7,
-     "events": [
-      "9200,9700"
-     ],
-     "name": "marketValueChart.pill"
-    },
-    {
-     "id": "m11000",
-     "from": 11,
-     "to": 12,
-     "events": [
-      "11000,12000",
-      "11300,11900"
-     ],
-     "name": "slide, marketShareCard.in"
-    },
-    {
-     "id": "m12000",
-     "from": 12,
-     "to": 12.9,
-     "events": [
-      "12000,12900",
-      "12400,12900"
-     ],
-     "name": "marketShareCard.slice, marketShareCard.loss"
-    },
-    {
-     "id": "m15000",
-     "from": 15,
-     "to": 19.6,
-     "events": [
-      "15000,19600",
-      "15600,16100"
-     ],
-     "name": "camera, territory.in"
-    },
-    {
-     "id": "m16100",
-     "from": 16.1,
-     "to": 16.9,
-     "events": [
-      "16100,16900"
-     ],
-     "name": "territory.lit"
-    },
-    {
-     "id": "m16200",
-     "from": 16.2,
-     "to": 16.8,
-     "events": [
-      "16200,16800"
-     ],
-     "name": "chinaMap.in"
-    },
-    {
-     "id": "m16600",
-     "from": 16.6,
-     "to": 17.8,
-     "events": [
-      "16600,17800"
-     ],
-     "name": "pulseTrace"
-    },
-    {
-     "id": "m25100",
-     "from": 25.1,
-     "to": 26.9,
-     "events": [
-      "25100,26000",
-      "25100,26900",
-      "25400,26000",
-      "25400,26600",
-      "25800,26800",
-      "25950,26250",
-      "26500,26800"
-     ],
-     "name": "ext, camera, boardA +4"
-    }
-   ],
-   "anchors": [
-    {
-     "moment": "m500",
-     "part": "ppjf0z3",
-     "word": 2,
-     "said": "27th,",
-     "by": "hand",
-     "near": [
-      "january",
-      "2025"
-     ]
-    },
-    {
-     "moment": "m1300",
-     "part": "ppjf0z3",
-     "word": 3,
-     "said": "2025,",
-     "by": "hand",
-     "near": [
-      "27th",
-      "a"
-     ]
-    },
-    {
-     "moment": "m1900",
-     "part": "ppjf0z3",
-     "word": 5,
-     "said": "single",
-     "by": "hand",
-     "near": [
-      "a",
-      "line"
-     ]
-    },
-    {
-     "moment": "m3600",
-     "part": "ppjf0z3",
-     "word": 12,
-     "said": "snapped.",
-     "by": "hand",
-     "near": [
-      "market",
-      ""
-     ]
-    },
-    {
-     "moment": "m8900",
-     "part": "pyv8020",
-     "word": 4,
-     "said": "lost",
-     "by": "hand",
-     "near": [
-      "nvidia",
-      "about"
-     ]
-    },
-    {
-     "moment": "m9200",
-     "part": "pyv8020",
-     "word": 6,
-     "said": "590",
-     "by": "hand",
-     "near": [
-      "about",
-      "billion"
-     ]
-    },
-    {
-     "moment": "m11000",
-     "part": "pyv8020",
-     "word": 9,
-     "said": "largest",
-     "by": "hand",
-     "near": [
-      "dollarsthe",
-      "oneday"
-     ]
-    },
-    {
-     "moment": "m12000",
-     "part": "pyv8020",
-     "word": 15,
-     "said": "nearly",
-     "by": "hand",
-     "near": [
-      "history",
-      "one"
-     ]
-    },
-    {
-     "moment": "m15000",
-     "part": "pyv8020",
-     "word": 20,
-     "said": "whole",
-     "by": "hand",
-     "near": [
-      "the",
-      "us"
-     ]
-    },
-    {
-     "moment": "m16100",
-     "part": "p5z22cr",
-     "word": 0,
-     "said": "Instead,",
-     "by": "hand",
-     "near": [
-      "",
-      "the"
-     ]
-    },
-    {
-     "moment": "m16200",
-     "part": "p5z22cr",
-     "word": 12,
-     "said": "Chinese",
-     "by": "hand",
-     "near": [
-      "a",
-      "lab"
-     ]
-    },
-    {
-     "moment": "m16600",
-     "part": "pzdieim",
-     "word": 0,
-     "said": "Tracing",
-     "by": "hand",
-     "near": [
-      "",
-      "how"
-     ]
-    },
-    {
-     "moment": "m25100",
-     "part": "pgwnqts",
-     "word": 1,
-     "said": "starts",
-     "by": "hand",
-     "near": [
-      "it",
-      "with"
-     ]
-    }
-   ],
-   "solved": {
-    "at": 1793315965943,
-    "voice": "1rmqrqh",
-    "moved": [
-     {
-      "moment": "m500",
-      "from": 0.552,
-      "to": 0.952,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m1300",
-      "from": 1.494,
-      "to": 2.294,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m1900",
-      "from": 3.118,
-      "to": 4.318,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m3600",
-      "from": 4.982,
-      "to": 6.274,
-      "k": 1.077,
-      "anchored": true
-     },
-     {
-      "moment": "m8900",
-      "from": 7.274,
-      "to": 7.874,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m9200",
-      "from": 7.875,
-      "to": 8.675,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m11000",
-      "from": 10.258,
-      "to": 11.741,
-      "k": 1.483,
-      "anchored": true
-     },
-     {
-      "moment": "m12000",
-      "from": 12.741,
-      "to": 13.641,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m15000",
-      "from": 13.962,
-      "to": 18.562,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m16100",
-      "from": 18.914,
-      "to": 20.194,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m16200",
-      "from": 22.661,
-      "to": 23.621,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m16600",
-      "from": 25.606,
-      "to": 27.526,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m25100",
-      "from": 28.616,
-      "to": 30.416,
-      "k": 1,
-      "anchored": true
-     }
-    ],
-    "dropped": [],
-    "still": []
-   }
-  },
   "bard-launch": {
    "code": "1t7yagr",
    "drawn": 28.300000000000068,
@@ -1183,124 +587,129 @@
     }
    ],
    "solved": {
-    "at": 1793315961293,
-    "voice": "7ifl9m",
+    "at": 1793448997044,
+    "voice": "lfsraz",
     "moved": [
      {
       "moment": "m300",
-      "from": 0.591,
-      "to": 2.256,
-      "k": 1.487,
+      "from": 0.652,
+      "to": 2.441,
+      "k": 1.597,
       "anchored": true
      },
      {
       "moment": "m1500",
-      "from": 3.256,
-      "to": 3.756,
+      "from": 3.441,
+      "to": 3.941,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1950",
-      "from": 4.458,
-      "to": 5.582,
-      "k": 1.07,
+      "from": 4.745,
+      "to": 5.911,
+      "k": 1.11,
       "anchored": true
      },
      {
       "moment": "m2200",
-      "from": 6.582,
-      "to": 7.51,
-      "k": 1.031,
+      "from": 6.911,
+      "to": 7.897,
+      "k": 1.096,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 8.51,
-      "to": 10.21,
+      "from": 8.897,
+      "to": 10.597,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4800",
-      "from": 10.478,
-      "to": 11.128,
-      "k": 1.083,
+      "from": 10.944,
+      "to": 11.613,
+      "k": 1.115,
       "anchored": true
      },
      {
       "moment": "m6050",
-      "from": 12.128,
-      "to": 12.828,
+      "from": 12.613,
+      "to": 13.313,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6700",
-      "from": 13.635,
-      "to": 14.235,
+      "from": 14.121,
+      "to": 14.721,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10250",
-      "from": 15.145,
-      "to": 16.23,
-      "k": 0.943,
+      "from": 15.654,
+      "to": 16.741,
+      "k": 0.945,
       "anchored": true
      },
      {
       "moment": "m11750",
-      "from": 16.23,
-      "to": 17.48,
+      "from": 16.741,
+      "to": 17.991,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12650",
-      "from": 17.252,
-      "to": 18.655,
-      "k": 0.825,
+      "from": 17.763,
+      "to": 19.186,
+      "k": 0.837,
       "anchored": true
      },
      {
       "moment": "m14350",
-      "from": 18.655,
-      "to": 19.305,
+      "from": 19.186,
+      "to": 19.836,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15700",
-      "from": 19.496,
-      "to": 20.296,
+      "from": 20.067,
+      "to": 20.867,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16600",
-      "from": 20.899,
-      "to": 21.899,
+      "from": 21.45,
+      "to": 22.45,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m18450",
-      "from": 22.562,
-      "to": 22.962,
+      "from": 23.173,
+      "to": 23.573,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19350",
-      "from": 23.765,
-      "to": 25.265,
+      "from": 24.416,
+      "to": 25.916,
       "k": 1,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      5.9,
+      6.9
+     ]
+    ]
    }
   },
   "perplexity": {
@@ -2236,8 +1645,8 @@
     }
    ],
    "solved": {
-    "at": 1793316658919,
-    "voice": "1nellq2",
+    "at": 1793448998361,
+    "voice": "1a7z4xj",
     "moved": [
      {
       "moment": "m0",
@@ -2248,141 +1657,141 @@
      },
      {
       "moment": "m1700",
-      "from": 2.872,
-      "to": 3.772,
+      "from": 2.98,
+      "to": 3.88,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2600",
-      "from": 4.574,
-      "to": 5.355,
-      "k": 0.976,
+      "from": 4.786,
+      "to": 5.586,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 5.355,
-      "to": 6.135,
-      "k": 0.975,
+      "from": 5.609,
+      "to": 6.391,
+      "k": 0.977,
       "anchored": true
      },
      {
       "moment": "m4200",
-      "from": 6.135,
-      "to": 6.746,
-      "k": 0.763,
+      "from": 6.391,
+      "to": 7.022,
+      "k": 0.789,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 6.746,
-      "to": 7.989,
-      "k": 0.622,
+      "from": 7.022,
+      "to": 8.297,
+      "k": 0.638,
       "anchored": false
      },
      {
       "moment": "m7000",
-      "from": 7.689,
-      "to": 11.722,
-      "k": 0.858,
+      "from": 7.997,
+      "to": 12.058,
+      "k": 0.864,
       "anchored": false
      },
      {
       "moment": "m8500",
-      "from": 8.522,
-      "to": 9.672,
+      "from": 8.858,
+      "to": 10.008,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9450",
-      "from": 9.787,
-      "to": 10.887,
+      "from": 10.181,
+      "to": 11.281,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10500",
-      "from": 10.992,
-      "to": 12.255,
+      "from": 11.444,
+      "to": 12.707,
       "k": 0.902,
       "anchored": true
      },
      {
       "moment": "m11500",
-      "from": 11.855,
-      "to": 12.905,
+      "from": 12.307,
+      "to": 13.357,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12250",
-      "from": 12.698,
-      "to": 13.4,
-      "k": 0.739,
+      "from": 13.169,
+      "to": 13.89,
+      "k": 0.759,
       "anchored": true
      },
      {
       "moment": "m13000",
-      "from": 13.2,
-      "to": 13.55,
+      "from": 13.69,
+      "to": 14.04,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13700",
-      "from": 14.263,
-      "to": 14.613,
+      "from": 14.771,
+      "to": 15.121,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14400",
-      "from": 14.624,
-      "to": 15.184,
+      "from": 15.152,
+      "to": 15.712,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16600",
-      "from": 16.931,
-      "to": 20.382,
-      "k": 0.842,
+      "from": 17.554,
+      "to": 21.098,
+      "k": 0.864,
       "anchored": true
      },
      {
       "moment": "m20700",
-      "from": 20.382,
-      "to": 21.182,
+      "from": 21.098,
+      "to": 21.898,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m22450",
-      "from": 21.284,
-      "to": 22.184,
+      "from": 22.118,
+      "to": 23.018,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m22900",
-      "from": 21.91,
-      "to": 22.63,
+      "from": 22.743,
+      "to": 23.463,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m25450",
-      "from": 24.348,
-      "to": 24.929,
-      "k": 1.291,
+      "from": 25.239,
+      "to": 25.959,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m28500",
-      "from": 25.929,
-      "to": 27.829,
+      "from": 27.051,
+      "to": 28.951,
       "k": 1,
       "anchored": true
      }
@@ -2702,68 +2111,73 @@
     }
    ],
    "solved": {
-    "at": 1793315906917,
-    "voice": "z997o8",
+    "at": 1793448999524,
+    "voice": "1pwtwsd",
     "moved": [
      {
       "moment": "m100",
-      "from": 0.692,
-      "to": 3.481,
-      "k": 1.468,
+      "from": 0.712,
+      "to": 3.64,
+      "k": 1.541,
       "anchored": true
      },
      {
       "moment": "m1850",
-      "from": 4.481,
-      "to": 5.531,
+      "from": 4.64,
+      "to": 5.69,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 6.447,
-      "to": 6.797,
+      "from": 6.643,
+      "to": 6.993,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3450",
-      "from": 7.27,
-      "to": 8.02,
+      "from": 7.485,
+      "to": 8.235,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4200",
-      "from": 8.293,
-      "to": 9.043,
+      "from": 8.527,
+      "to": 9.277,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 8.975,
-      "to": 9.375,
+      "from": 9.228,
+      "to": 9.628,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 9.817,
-      "to": 11.06,
-      "k": 0.888,
+      "from": 10.11,
+      "to": 11.393,
+      "k": 0.916,
       "anchored": true
      },
      {
       "moment": "m7400",
-      "from": 10.56,
-      "to": 15.179,
-      "k": 1.54,
+      "from": 10.893,
+      "to": 15.613,
+      "k": 1.573,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      11.4,
+      12.4
+     ]
+    ]
    }
   },
   "code-red": {
@@ -3242,90 +2656,90 @@
     }
    ],
    "solved": {
-    "at": 1793315917999,
-    "voice": "2hr22y",
+    "at": 1793449002829,
+    "voice": "mw8nbe",
     "moved": [
      {
       "moment": "m250",
       "from": 0,
-      "to": 2.605,
-      "k": 0.883,
+      "to": 2.648,
+      "k": 0.898,
       "anchored": true
      },
      {
       "moment": "m1350",
-      "from": 0.755,
-      "to": 1.955,
+      "from": 0.798,
+      "to": 1.998,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2050",
-      "from": 2.442,
-      "to": 2.842,
+      "from": 2.51,
+      "to": 2.91,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2700",
-      "from": 3.165,
-      "to": 5.865,
+      "from": 3.332,
+      "to": 6.032,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 4.63,
-      "to": 5.08,
+      "from": 4.836,
+      "to": 5.286,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5400",
-      "from": 5.493,
-      "to": 7.293,
+      "from": 5.718,
+      "to": 7.518,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 6.416,
-      "to": 7.316,
+      "from": 6.68,
+      "to": 7.58,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8300",
-      "from": 8.142,
-      "to": 10.258,
-      "k": 1.459,
+      "from": 8.444,
+      "to": 10.589,
+      "k": 1.479,
       "anchored": true
      },
      {
       "moment": "m10780",
-      "from": 11.258,
-      "to": 11.878,
+      "from": 11.589,
+      "to": 12.209,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 12.262,
-      "to": 13.425,
-      "k": 0.727,
+      "from": 12.611,
+      "to": 13.894,
+      "k": 0.802,
       "anchored": true
      },
      {
       "moment": "m13000",
-      "from": 12.825,
-      "to": 14.575,
+      "from": 13.294,
+      "to": 15.044,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14700",
-      "from": 14.526,
-      "to": 14.826,
+      "from": 15.032,
+      "to": 15.332,
       "k": 1,
       "anchored": true
      }
@@ -3857,112 +3271,112 @@
     }
    ],
    "solved": {
-    "at": 1793315918638,
-    "voice": "bkpysy",
+    "at": 1793449003014,
+    "voice": "8azsrb",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 0.591,
-      "k": 0.844,
+      "to": 0.593,
+      "k": 0.847,
       "anchored": false
      },
      {
       "moment": "m500",
-      "from": 0.391,
-      "to": 0.741,
+      "from": 0.393,
+      "to": 0.743,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1400",
-      "from": 1.413,
-      "to": 1.963,
+      "from": 1.458,
+      "to": 2.008,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2200",
-      "from": 2.175,
-      "to": 2.725,
+      "from": 2.282,
+      "to": 2.832,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3150",
-      "from": 2.796,
-      "to": 3.646,
-      "k": 1.545,
+      "from": 2.904,
+      "to": 3.784,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m4200",
-      "from": 4.646,
-      "to": 5.946,
+      "from": 4.787,
+      "to": 6.087,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5900",
-      "from": 6.092,
-      "to": 6.892,
+      "from": 6.27,
+      "to": 7.07,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 7.236,
-      "to": 7.876,
+      "from": 7.458,
+      "to": 8.098,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9130",
-      "from": 9.804,
-      "to": 10.328,
-      "k": 0.873,
+      "from": 10.053,
+      "to": 10.576,
+      "k": 0.872,
       "anchored": true
      },
      {
       "moment": "m9830",
-      "from": 10.328,
-      "to": 10.926,
-      "k": 0.855,
+      "from": 10.576,
+      "to": 11.174,
+      "k": 0.854,
       "anchored": false
      },
      {
       "moment": "m10630",
-      "from": 10.926,
-      "to": 11.708,
-      "k": 0.869,
+      "from": 11.174,
+      "to": 11.975,
+      "k": 0.89,
       "anchored": true
      },
      {
       "moment": "m11730",
-      "from": 11.708,
-      "to": 13.36,
-      "k": 0.972,
+      "from": 11.975,
+      "to": 13.667,
+      "k": 0.995,
       "anchored": true
      },
      {
       "moment": "m13380",
-      "from": 13.31,
-      "to": 13.56,
+      "from": 13.617,
+      "to": 13.867,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14730",
-      "from": 14.412,
-      "to": 16.172,
+      "from": 14.738,
+      "to": 16.498,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16630",
-      "from": 17.309,
-      "to": 17.815,
-      "k": 1.265,
+      "from": 17.687,
+      "to": 18.25,
+      "k": 1.407,
       "anchored": true
      }
     ],
@@ -4575,8 +3989,8 @@
     }
    ],
    "solved": {
-    "at": 1793315890894,
-    "voice": "d8ckiy",
+    "at": 1793449003627,
+    "voice": "dn7feb",
     "moved": [
      {
       "moment": "m0",
@@ -4587,93 +4001,93 @@
      },
      {
       "moment": "m900",
-      "from": 1.242,
-      "to": 1.742,
+      "from": 1.265,
+      "to": 1.765,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1600",
-      "from": 1.763,
-      "to": 2.863,
+      "from": 1.807,
+      "to": 2.907,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2500",
-      "from": 2.765,
-      "to": 3.065,
+      "from": 2.849,
+      "to": 3.149,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 3.126,
-      "to": 3.726,
+      "from": 3.21,
+      "to": 3.81,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3600",
-      "from": 3.888,
-      "to": 5.13,
-      "k": 0.776,
+      "from": 3.992,
+      "to": 5.235,
+      "k": 0.777,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 5.13,
-      "to": 6.33,
+      "from": 5.235,
+      "to": 6.435,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7500",
-      "from": 6.532,
-      "to": 7.354,
-      "k": 1.174,
+      "from": 6.676,
+      "to": 7.376,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m9200",
-      "from": 8.354,
-      "to": 9.954,
+      "from": 8.178,
+      "to": 9.778,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11600",
-      "from": 10.477,
-      "to": 11.977,
+      "from": 10.761,
+      "to": 12.261,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13500",
-      "from": 12.72,
-      "to": 13.301,
-      "k": 0.83,
+      "from": 13.044,
+      "to": 13.645,
+      "k": 0.859,
       "anchored": true
      },
      {
       "moment": "m14000",
-      "from": 13.101,
-      "to": 13.821,
+      "from": 13.445,
+      "to": 14.165,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m19150",
-      "from": 16.592,
-      "to": 17.312,
+      "from": 17.033,
+      "to": 17.753,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m22200",
-      "from": 18.791,
-      "to": 20.472,
-      "k": 0.989,
+      "from": 19.264,
+      "to": 20.964,
+      "k": 1,
       "anchored": false
      }
     ],
@@ -4988,69 +4402,69 @@
     }
    ],
    "solved": {
-    "at": 1793319612384,
-    "voice": "13lould",
+    "at": 1793449006221,
+    "voice": "sjg52s",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.124,
-      "k": 1.118,
+      "to": 2.188,
+      "k": 1.152,
       "anchored": false
      },
      {
       "moment": "m1700",
-      "from": 3.124,
-      "to": 4.835,
-      "k": 1.426,
+      "from": 3.188,
+      "to": 4.995,
+      "k": 1.506,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 5.835,
-      "to": 6.795,
+      "from": 5.995,
+      "to": 6.955,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 10.558,
-      "to": 11.308,
+      "from": 10.453,
+      "to": 11.203,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 11.748,
-      "to": 17.352,
-      "k": 0.894,
+      "from": 11.702,
+      "to": 17.45,
+      "k": 0.917,
       "anchored": true
      },
      {
       "moment": "m12070",
-      "from": 17.352,
-      "to": 18.447,
-      "k": 0.969,
+      "from": 17.45,
+      "to": 18.552,
+      "k": 0.976,
       "anchored": false
      },
      {
       "moment": "m12400",
-      "from": 17.647,
-      "to": 21.897,
+      "from": 17.752,
+      "to": 22.002,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13500",
-      "from": 22.6,
-      "to": 23.1,
+      "from": 22.86,
+      "to": 23.36,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14000",
-      "from": 23.562,
-      "to": 25.562,
+      "from": 23.822,
+      "to": 25.822,
       "k": 1,
       "anchored": true
      }
@@ -5584,8 +4998,8 @@
     }
    ],
    "solved": {
-    "at": 1793316106918,
-    "voice": "1k3pcmv",
+    "at": 1793449007752,
+    "voice": "m6dshc",
     "moved": [
      {
       "moment": "m100",
@@ -5596,107 +5010,107 @@
      },
      {
       "moment": "m200",
-      "from": 2.032,
-      "to": 2.815,
-      "k": 0.783,
+      "from": 2.075,
+      "to": 2.938,
+      "k": 0.863,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 2.815,
-      "to": 3.815,
+      "from": 2.938,
+      "to": 3.938,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2450",
-      "from": 3.839,
-      "to": 4.18,
-      "k": 0.758,
+      "from": 4.002,
+      "to": 4.383,
+      "k": 0.847,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 4.18,
-      "to": 6.709,
-      "k": 0.666,
+      "from": 4.383,
+      "to": 6.973,
+      "k": 0.682,
       "anchored": true
      },
      {
       "moment": "m7000",
-      "from": 6.709,
-      "to": 7.209,
+      "from": 6.973,
+      "to": 7.473,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7700",
-      "from": 8.096,
-      "to": 8.396,
+      "from": 8.4,
+      "to": 8.7,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8000",
-      "from": 9.182,
-      "to": 9.965,
-      "k": 0.602,
+      "from": 9.486,
+      "to": 10.289,
+      "k": 0.618,
       "anchored": true
      },
      {
       "moment": "m9300",
-      "from": 9.965,
-      "to": 10.965,
+      "from": 10.289,
+      "to": 11.289,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10200",
-      "from": 11.689,
-      "to": 12.29,
+      "from": 12.033,
+      "to": 12.634,
       "k": 0.751,
       "anchored": true
      },
      {
       "moment": "m11400",
-      "from": 12.29,
-      "to": 12.831,
-      "k": 0.676,
+      "from": 12.634,
+      "to": 13.196,
+      "k": 0.703,
       "anchored": true
      },
      {
       "moment": "m12600",
-      "from": 12.831,
-      "to": 13.631,
+      "from": 13.196,
+      "to": 13.996,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13800",
-      "from": 13.973,
-      "to": 14.773,
+      "from": 14.358,
+      "to": 15.158,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16200",
-      "from": 14.875,
-      "to": 15.175,
+      "from": 15.301,
+      "to": 15.601,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16500",
-      "from": 15.942,
-      "to": 17.042,
+      "from": 16.407,
+      "to": 17.507,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17400",
-      "from": 17.09,
-      "to": 18.204,
-      "k": 0.831,
+      "from": 17.57,
+      "to": 18.722,
+      "k": 0.86,
       "anchored": true
      }
     ],
@@ -5963,715 +5377,50 @@
     }
    ],
    "solved": {
-    "at": 1793319614752,
-    "voice": "686pu3",
+    "at": 1793449008643,
+    "voice": "1al0114",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.219,
-      "k": 1.305,
+      "to": 2.271,
+      "k": 1.336,
       "anchored": false
      },
      {
       "moment": "m1500",
-      "from": 3.219,
-      "to": 3.619,
+      "from": 3.271,
+      "to": 3.671,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2200",
-      "from": 3.62,
-      "to": 4.92,
+      "from": 3.672,
+      "to": 4.972,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3100",
-      "from": 4.582,
-      "to": 6.382,
+      "from": 4.694,
+      "to": 6.494,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5100",
-      "from": 6.626,
-      "to": 7.81,
-      "k": 0.846,
+      "from": 6.757,
+      "to": 8.028,
+      "k": 0.908,
       "anchored": true
      },
      {
       "moment": "m6700",
-      "from": 7.81,
-      "to": 9.89,
+      "from": 8.028,
+      "to": 10.108,
       "k": 1.6,
       "anchored": true
-     }
-    ],
-    "dropped": [],
-    "still": []
-   }
-  },
-  "the-question": {
-   "code": "i0498l",
-   "drawn": 27.499999999999996,
-   "events": [
-    {
-     "key": "400,3200",
-     "from": 0.4,
-     "to": 3.2,
-     "name": "u",
-     "line": 310,
-     "moment": "m400"
-    },
-    {
-     "key": "500,3400",
-     "from": 0.5,
-     "to": 3.4,
-     "name": "R",
-     "line": 313,
-     "moment": "m400"
-    },
-    {
-     "key": "800,2200",
-     "from": 0.8,
-     "to": 2.2,
-     "name": "redA",
-     "line": 312,
-     "moment": "m400"
-    },
-    {
-     "key": "1100,2700",
-     "from": 1.1,
-     "to": 2.7,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1160,2760",
-     "from": 1.16,
-     "to": 2.76,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1220,2820",
-     "from": 1.22,
-     "to": 2.82,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1280,2880",
-     "from": 1.28,
-     "to": 2.88,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1340,2940",
-     "from": 1.34,
-     "to": 2.94,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1400,3000",
-     "from": 1.4,
-     "to": 3,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1460,3060",
-     "from": 1.46,
-     "to": 3.06,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1520,3120",
-     "from": 1.52,
-     "to": 3.12,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1580,3180",
-     "from": 1.58,
-     "to": 3.18,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1640,3240",
-     "from": 1.64,
-     "to": 3.24,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1700,3300",
-     "from": 1.7,
-     "to": 3.3,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "1760,3360",
-     "from": 1.76,
-     "to": 3.36,
-     "name": "labP",
-     "line": 316,
-     "moment": "m400"
-    },
-    {
-     "key": "2300,2900",
-     "from": 2.3,
-     "to": 2.9,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2360,2960",
-     "from": 2.36,
-     "to": 2.96,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2400,3400",
-     "from": 2.4,
-     "to": 3.4,
-     "name": "decoA",
-     "line": 314,
-     "moment": "m2300"
-    },
-    {
-     "key": "2420,3020",
-     "from": 2.42,
-     "to": 3.02,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2480,3080",
-     "from": 2.48,
-     "to": 3.08,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2540,3140",
-     "from": 2.54,
-     "to": 3.14,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2600,3200",
-     "from": 2.6,
-     "to": 3.2,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2606,3106",
-     "from": 2.606,
-     "to": 3.106,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2660,3260",
-     "from": 2.66,
-     "to": 3.26,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2689,3189",
-     "from": 2.689,
-     "to": 3.189,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2720,3320",
-     "from": 2.72,
-     "to": 3.32,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2780,3380",
-     "from": 2.78,
-     "to": 3.38,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2798,3298",
-     "from": 2.798,
-     "to": 3.298,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2833,3333",
-     "from": 2.833,
-     "to": 3.333,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2840,3440",
-     "from": 2.84,
-     "to": 3.44,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2895,3395",
-     "from": 2.895,
-     "to": 3.395,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2896,3396",
-     "from": 2.896,
-     "to": 3.396,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "2900,3500",
-     "from": 2.9,
-     "to": 3.5,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "2960,3560",
-     "from": 2.96,
-     "to": 3.56,
-     "name": "labK",
-     "line": 317,
-     "moment": "m2300"
-    },
-    {
-     "key": "3029,3529",
-     "from": 3.029,
-     "to": 3.529,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3036,3536",
-     "from": 3.036,
-     "to": 3.536,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3047,3547",
-     "from": 3.047,
-     "to": 3.547,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3103,3603",
-     "from": 3.103,
-     "to": 3.603,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3156,3656",
-     "from": 3.156,
-     "to": 3.656,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3289,3789",
-     "from": 3.289,
-     "to": 3.789,
-     "name": "compK",
-     "line": 318,
-     "moment": "m2300"
-    },
-    {
-     "key": "3400,4900",
-     "from": 3.4,
-     "to": 4.9,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "3490,4990",
-     "from": 3.49,
-     "to": 4.99,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "3580,5080",
-     "from": 3.58,
-     "to": 5.08,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "3670,5170",
-     "from": 3.67,
-     "to": 5.17,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "3760,5260",
-     "from": 3.76,
-     "to": 5.26,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "3850,5350",
-     "from": 3.85,
-     "to": 5.35,
-     "name": "since",
-     "line": 397,
-     "moment": "m2300"
-    },
-    {
-     "key": "4030,5530",
-     "from": 4.03,
-     "to": 5.53,
-     "name": "since",
-     "line": 397,
-     "moment": "m4030"
-    },
-    {
-     "key": "4120,5620",
-     "from": 4.12,
-     "to": 5.62,
-     "name": "since",
-     "line": 397,
-     "moment": "m4030"
-    },
-    {
-     "key": "4210,5710",
-     "from": 4.21,
-     "to": 5.71,
-     "name": "since",
-     "line": 397,
-     "moment": "m4030"
-    },
-    {
-     "key": "4300,5800",
-     "from": 4.3,
-     "to": 5.8,
-     "name": "since",
-     "line": 397,
-     "moment": "m4030"
-    },
-    {
-     "key": "4390,5890",
-     "from": 4.39,
-     "to": 5.89,
-     "name": "since",
-     "line": 397,
-     "moment": "m4030"
-    },
-    {
-     "key": "7200,7600",
-     "from": 7.2,
-     "to": 7.6,
-     "name": "since",
-     "line": 397,
-     "moment": "m7200"
-    },
-    {
-     "key": "7400,8200",
-     "from": 7.4,
-     "to": 8.2,
-     "name": "calm",
-     "line": 315,
-     "moment": "m7200"
-    },
-    {
-     "key": "7400,8500",
-     "from": 7.4,
-     "to": 8.5,
-     "name": "rbody.fn",
-     "line": 286,
-     "moment": "m7200"
-    },
-    {
-     "key": "15200,16300",
-     "from": 15.2,
-     "to": 16.3,
-     "name": "rbody.fn",
-     "line": 286,
-     "moment": "m15200"
-    },
-    {
-     "key": "26750,27100",
-     "from": 26.75,
-     "to": 27.1,
-     "name": "chipIn",
-     "line": 35,
-     "moment": "m26750"
-    },
-    {
-     "key": "26750,27420",
-     "from": 26.75,
-     "to": 27.42,
-     "name": "out",
-     "line": 35,
-     "moment": "m26750"
-    }
-   ],
-   "moments": [
-    {
-     "id": "m400",
-     "from": 0.4,
-     "to": 3.4,
-     "events": [
-      "400,3200",
-      "500,3400",
-      "800,2200",
-      "1100,2700",
-      "1160,2760",
-      "1220,2820",
-      "1280,2880",
-      "1340,2940",
-      "1400,3000",
-      "1460,3060",
-      "1520,3120",
-      "1580,3180",
-      "1640,3240",
-      "1700,3300",
-      "1760,3360"
-     ],
-     "name": "u, R, redA +1"
-    },
-    {
-     "id": "m2300",
-     "from": 2.3,
-     "to": 5.35,
-     "events": [
-      "2300,2900",
-      "2360,2960",
-      "2400,3400",
-      "2420,3020",
-      "2480,3080",
-      "2540,3140",
-      "2600,3200",
-      "2606,3106",
-      "2660,3260",
-      "2689,3189",
-      "2720,3320",
-      "2780,3380",
-      "2798,3298",
-      "2833,3333",
-      "2840,3440",
-      "2895,3395",
-      "2896,3396",
-      "2900,3500",
-      "2960,3560",
-      "3029,3529",
-      "3036,3536",
-      "3047,3547",
-      "3103,3603",
-      "3156,3656",
-      "3289,3789",
-      "3400,4900",
-      "3490,4990",
-      "3580,5080",
-      "3670,5170",
-      "3760,5260",
-      "3850,5350"
-     ],
-     "name": "labK, decoA, compK +1"
-    },
-    {
-     "id": "m4030",
-     "from": 4.03,
-     "to": 5.89,
-     "events": [
-      "4030,5530",
-      "4120,5620",
-      "4210,5710",
-      "4300,5800",
-      "4390,5890"
-     ],
-     "name": "since"
-    },
-    {
-     "id": "m7200",
-     "from": 7.2,
-     "to": 8.5,
-     "events": [
-      "7200,7600",
-      "7400,8200",
-      "7400,8500"
-     ],
-     "name": "since, calm, rbody.fn"
-    },
-    {
-     "id": "m15200",
-     "from": 15.2,
-     "to": 16.3,
-     "events": [
-      "15200,16300"
-     ],
-     "name": "rbody.fn"
-    },
-    {
-     "id": "m26750",
-     "from": 26.75,
-     "to": 27.42,
-     "events": [
-      "26750,27100",
-      "26750,27420"
-     ],
-     "name": "chipIn, out"
-    }
-   ],
-   "anchors": [
-    {
-     "moment": "m400",
-     "part": "pfem02r",
-     "word": 3,
-     "said": "chips",
-     "by": "hand",
-     "near": [
-      "the",
-      "that"
-     ]
-    },
-    {
-     "moment": "m2300",
-     "part": "pfem02r",
-     "word": 7,
-     "said": "every",
-     "by": "hand",
-     "near": [
-      "nearly",
-      "model"
-     ]
-    },
-    {
-     "moment": "m7200",
-     "part": "pipke5u",
-     "word": 0,
-     "said": "So",
-     "by": "hand",
-     "near": [
-      "",
-      "why"
-     ]
-    },
-    {
-     "moment": "m15200",
-     "part": "pntwza0",
-     "word": 11,
-     "said": "red",
-     "by": "hand",
-     "near": [
-      "unnamed",
-      "chip"
-     ]
-    }
-   ],
-   "solved": {
-    "at": 1793316126378,
-    "voice": "ghxa36",
-    "moved": [
-     {
-      "moment": "m400",
-      "from": 0.434,
-      "to": 2.822,
-      "k": 0.796,
-      "anchored": true
-     },
-     {
-      "moment": "m2300",
-      "from": 1.722,
-      "to": 4.772,
-      "k": 1,
-      "anchored": true
-     },
-     {
-      "moment": "m4030",
-      "from": 3.725,
-      "to": 6.394,
-      "k": 1.435,
-      "anchored": false
-     },
-     {
-      "moment": "m7200",
-      "from": 7.394,
-      "to": 9.474,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m15200",
-      "from": 12.065,
-      "to": 13.825,
-      "k": 1.6,
-      "anchored": true
-     },
-     {
-      "moment": "m26750",
-      "from": 18.455,
-      "to": 19.125,
-      "k": 1,
-      "anchored": false
      }
     ],
     "dropped": [],
@@ -7273,118 +6022,118 @@
     }
    ],
    "solved": {
-    "at": 1793316148192,
-    "voice": "c2zlj4",
+    "at": 1793449008736,
+    "voice": "q9or55",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.415,
-      "k": 0.726,
+      "to": 1.473,
+      "k": 0.756,
       "anchored": false
      },
      {
       "moment": "m1700",
-      "from": 1.165,
-      "to": 1.565,
+      "from": 1.223,
+      "to": 1.623,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m2300",
-      "from": 1.576,
-      "to": 2.66,
-      "k": 0.903,
+      "from": 1.655,
+      "to": 2.718,
+      "k": 0.886,
       "anchored": true
      },
      {
       "moment": "m3750",
-      "from": 2.66,
-      "to": 3.11,
+      "from": 2.718,
+      "to": 3.168,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4900",
-      "from": 3.482,
-      "to": 4.382,
+      "from": 3.54,
+      "to": 4.44,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5100",
-      "from": 4.886,
-      "to": 5.636,
+      "from": 5.003,
+      "to": 5.753,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5700",
-      "from": 5.789,
-      "to": 6.389,
+      "from": 5.946,
+      "to": 6.546,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6200",
-      "from": 7.193,
-      "to": 7.734,
-      "k": 0.773,
+      "from": 7.41,
+      "to": 7.952,
+      "k": 0.774,
       "anchored": true
      },
      {
       "moment": "m7800",
-      "from": 7.734,
-      "to": 8.294,
+      "from": 7.952,
+      "to": 8.512,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9450",
-      "from": 10.08,
-      "to": 11.58,
+      "from": 10.338,
+      "to": 11.838,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11050",
-      "from": 12.169,
-      "to": 13.217,
-      "k": 1.103,
+      "from": 12.462,
+      "to": 13.586,
+      "k": 1.183,
       "anchored": true
      },
      {
       "moment": "m12300",
-      "from": 14.217,
-      "to": 14.817,
+      "from": 14.586,
+      "to": 15.186,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13700",
-      "from": 15.502,
-      "to": 17.202,
+      "from": 15.929,
+      "to": 17.629,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15800",
-      "from": 17.229,
-      "to": 18.213,
-      "k": 0.895,
+      "from": 17.696,
+      "to": 18.761,
+      "k": 0.968,
       "anchored": true
      },
      {
       "moment": "m17450",
-      "from": 18.213,
-      "to": 19.498,
-      "k": 0.803,
+      "from": 18.761,
+      "to": 20.086,
+      "k": 0.828,
       "anchored": true
      },
      {
       "moment": "m19050",
-      "from": 19.498,
-      "to": 19.848,
+      "from": 20.086,
+      "to": 20.436,
       "k": 1,
       "anchored": true
      }
@@ -7733,8 +6482,8 @@
     }
    ],
    "solved": {
-    "at": 1793316240331,
-    "voice": "1riiv8d",
+    "at": 1793449014068,
+    "voice": "1ps4fr1",
     "moved": [
      {
       "moment": "m0",
@@ -7745,57 +6494,57 @@
      },
      {
       "moment": "m1600",
-      "from": 2.398,
-      "to": 3.618,
+      "from": 2.433,
+      "to": 3.653,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 3.622,
-      "to": 5.922,
+      "from": 3.694,
+      "to": 5.994,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5100",
-      "from": 5.568,
-      "to": 6.389,
-      "k": 0.632,
+      "from": 5.677,
+      "to": 6.479,
+      "k": 0.617,
       "anchored": true
      },
      {
       "moment": "m6400",
-      "from": 6.389,
-      "to": 8.289,
+      "from": 6.479,
+      "to": 8.379,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6650",
-      "from": 7.692,
-      "to": 9.592,
+      "from": 7.843,
+      "to": 9.743,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 8.394,
-      "to": 10.3,
-      "k": 1.003,
+      "from": 8.565,
+      "to": 10.634,
+      "k": 1.089,
       "anchored": true
      },
      {
       "moment": "m10300",
-      "from": 11.3,
-      "to": 12,
+      "from": 11.634,
+      "to": 12.334,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10700",
-      "from": 12.663,
-      "to": 13.063,
+      "from": 13.058,
+      "to": 13.458,
       "k": 1,
       "anchored": true
      }
@@ -9292,8 +8041,8 @@
     }
    ],
    "solved": {
-    "at": 1793316335702,
-    "voice": "1gc9co6",
+    "at": 1793449014207,
+    "voice": "1jo52wj",
     "moved": [
      {
       "moment": "m150",
@@ -9304,168 +8053,173 @@
      },
      {
       "moment": "m1750",
-      "from": 2.118,
-      "to": 3.262,
-      "k": 0.995,
+      "from": 2.233,
+      "to": 3.383,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m4200",
-      "from": 3.262,
-      "to": 4.112,
+      "from": 3.415,
+      "to": 4.265,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4700",
-      "from": 3.964,
-      "to": 4.964,
+      "from": 4.116,
+      "to": 5.116,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 4.686,
-      "to": 5.318,
-      "k": 0.744,
+      "from": 4.877,
+      "to": 5.508,
+      "k": 0.742,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 5.168,
-      "to": 5.819,
-      "k": 0.766,
+      "from": 5.358,
+      "to": 6.048,
+      "k": 0.812,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 5.469,
-      "to": 6.069,
+      "from": 5.698,
+      "to": 6.298,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7000",
-      "from": 6.171,
-      "to": 7.091,
+      "from": 6.419,
+      "to": 7.339,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7680",
-      "from": 7.237,
-      "to": 8.482,
-      "k": 0.736,
+      "from": 7.481,
+      "to": 8.737,
+      "k": 0.743,
       "anchored": true
      },
      {
       "moment": "m9350",
-      "from": 8.462,
-      "to": 8.865,
-      "k": 0.96,
+      "from": 8.717,
+      "to": 9.124,
+      "k": 0.969,
       "anchored": false
      },
      {
       "moment": "m9900",
-      "from": 8.865,
-      "to": 9.246,
-      "k": 0.692,
+      "from": 9.124,
+      "to": 9.513,
+      "k": 0.708,
       "anchored": true
      },
      {
       "moment": "m11000",
-      "from": 9.246,
-      "to": 9.668,
-      "k": 0.845,
+      "from": 9.513,
+      "to": 9.945,
+      "k": 0.863,
       "anchored": false
      },
      {
       "moment": "m12220",
-      "from": 9.668,
-      "to": 10.588,
+      "from": 9.945,
+      "to": 10.865,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12750",
-      "from": 10.41,
-      "to": 11.23,
+      "from": 10.727,
+      "to": 11.547,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13220",
-      "from": 10.991,
-      "to": 12.318,
-      "k": 1.442,
+      "from": 11.329,
+      "to": 12.737,
+      "k": 1.53,
       "anchored": true
      },
      {
       "moment": "m13800",
-      "from": 11.373,
-      "to": 11.623,
+      "from": 11.73,
+      "to": 11.98,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13900",
-      "from": 13.318,
-      "to": 15.768,
+      "from": 13.737,
+      "to": 16.187,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14550",
-      "from": 14.381,
-      "to": 16.031,
+      "from": 14.8,
+      "to": 16.45,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15650",
-      "from": 16.173,
-      "to": 17.923,
+      "from": 16.639,
+      "to": 18.389,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m16900",
-      "from": 18.21,
-      "to": 20.59,
-      "k": 0.916,
+      "from": 18.729,
+      "to": 21.188,
+      "k": 0.946,
       "anchored": true
      },
      {
       "moment": "m18600",
-      "from": 19.69,
-      "to": 20.474,
-      "k": 0.98,
+      "from": 20.288,
+      "to": 21.088,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m19500",
-      "from": 20.474,
-      "to": 21.174,
+      "from": 21.114,
+      "to": 21.814,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m20700",
-      "from": 21.777,
-      "to": 22.801,
-      "k": 1.463,
+      "from": 22.477,
+      "to": 23.597,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m23000",
-      "from": 23.801,
-      "to": 25.281,
+      "from": 24.621,
+      "to": 26.101,
       "k": 1,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      23.6,
+      24.6
+     ]
+    ]
    }
   },
   "moe": {
@@ -10173,120 +8927,124 @@
     }
    ],
    "solved": {
-    "at": 1793319619668,
-    "voice": "xgyyay",
+    "at": 1793449016092,
+    "voice": "1g5njf3",
     "moved": [
      {
       "moment": "m300",
-      "from": 0.633,
-      "to": 2.033,
+      "from": 0.632,
+      "to": 2.032,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1500",
-      "from": 2.259,
-      "to": 3.009,
+      "from": 2.297,
+      "to": 3.047,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4300",
-      "from": 3.623,
-      "to": 4.223,
+      "from": 3.681,
+      "to": 4.281,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5200",
-      "from": 4.627,
-      "to": 5.99,
-      "k": 0.909,
+      "from": 4.784,
+      "to": 6.208,
+      "k": 0.949,
       "anchored": true
      },
      {
       "moment": "m6800",
-      "from": 5.99,
-      "to": 7.49,
+      "from": 6.208,
+      "to": 7.708,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8400",
-      "from": 7.774,
-      "to": 9.274,
+      "from": 8.055,
+      "to": 9.555,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10000",
-      "from": 9.417,
-      "to": 11.542,
-      "k": 1.118,
+      "from": 9.801,
+      "to": 11.994,
+      "k": 1.154,
       "anchored": true
      },
      {
       "moment": "m11900",
-      "from": 12.542,
-      "to": 12.892,
+      "from": 12.994,
+      "to": 13.344,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12300",
-      "from": 13.524,
-      "to": 13.874,
+      "from": 13.999,
+      "to": 14.349,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 13.985,
-      "to": 14.825,
-      "k": 0.646,
+      "from": 14.481,
+      "to": 15.323,
+      "k": 0.648,
       "anchored": true
      },
      {
       "moment": "m14300",
-      "from": 14.625,
-      "to": 15.775,
+      "from": 15.123,
+      "to": 16.273,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14950",
-      "from": 15.446,
-      "to": 18.372,
-      "k": 1.501,
+      "from": 15.966,
+      "to": 19.086,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16850",
-      "from": 19.372,
-      "to": 22.438,
-      "k": 1.278,
+      "from": 20.141,
+      "to": 23.367,
+      "k": 1.344,
       "anchored": true
      },
      {
       "moment": "m19350",
-      "from": 23.438,
-      "to": 23.938,
+      "from": 24.367,
+      "to": 24.867,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19800",
-      "from": 24.58,
-      "to": 25.241,
-      "k": 1.102,
+      "from": 25.509,
+      "to": 26.21,
+      "k": 1.168,
       "anchored": true
      }
     ],
     "dropped": [],
     "still": [
      [
-      25.2,
-      26.2
+      19.1,
+      20.1
+     ],
+     [
+      26.2,
+      27.2
      ]
     ]
    }
@@ -10781,8 +9539,8 @@
     }
    ],
    "solved": {
-    "at": 1793316416276,
-    "voice": "3rasfp",
+    "at": 1793449019550,
+    "voice": "1q3201q",
     "moved": [
      {
       "moment": "m0",
@@ -10793,71 +9551,71 @@
      },
      {
       "moment": "m1400",
-      "from": 1.812,
-      "to": 3.175,
-      "k": 1.239,
+      "from": 1.913,
+      "to": 3.436,
+      "k": 1.385,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 4.175,
-      "to": 6.425,
+      "from": 4.436,
+      "to": 6.686,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 6.926,
-      "to": 8.026,
+      "from": 7.317,
+      "to": 8.417,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m6400",
-      "from": 8.439,
-      "to": 9.139,
+      "from": 8.901,
+      "to": 9.601,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6950",
-      "from": 9.08,
-      "to": 10.122,
-      "k": 1.097,
+      "from": 9.544,
+      "to": 10.632,
+      "k": 1.145,
       "anchored": true
      },
      {
       "moment": "m7400",
-      "from": 11.122,
-      "to": 12.104,
-      "k": 1.228,
+      "from": 11.632,
+      "to": 12.64,
+      "k": 1.26,
       "anchored": true
      },
      {
       "moment": "m8100",
-      "from": 13.104,
-      "to": 13.566,
-      "k": 1.155,
+      "from": 13.64,
+      "to": 14.105,
+      "k": 1.162,
       "anchored": true
      },
      {
       "moment": "m9000",
-      "from": 14.566,
-      "to": 16.246,
+      "from": 15.105,
+      "to": 16.785,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m13100",
-      "from": 17.757,
-      "to": 18.477,
+      "from": 18.401,
+      "to": 19.121,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16900",
-      "from": 19.867,
-      "to": 20.367,
+      "from": 20.5,
+      "to": 21,
       "k": 1,
       "anchored": true
      }
@@ -11326,94 +10084,107 @@
     }
    ],
    "solved": {
-    "at": 1793316422706,
-    "voice": "ixops4",
+    "at": 1793449019676,
+    "voice": "1a82x0c",
     "moved": [
      {
       "moment": "m100",
       "from": 0,
-      "to": 2.295,
-      "k": 1.583,
+      "to": 2.32,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m1750",
-      "from": 3.295,
-      "to": 3.895,
+      "from": 3.44,
+      "to": 4.04,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 4.316,
-      "to": 6.256,
+      "from": 4.483,
+      "to": 6.423,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4880",
-      "from": 6.363,
-      "to": 6.913,
+      "from": 6.587,
+      "to": 7.137,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m5550",
-      "from": 7.18,
-      "to": 7.901,
-      "k": 0.901,
+      "from": 7.426,
+      "to": 8.167,
+      "k": 0.926,
       "anchored": true
      },
      {
       "moment": "m6450",
-      "from": 7.901,
-      "to": 9.251,
+      "from": 8.167,
+      "to": 9.517,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7700",
-      "from": 9.423,
-      "to": 10.01,
-      "k": 0.978,
+      "from": 9.769,
+      "to": 10.369,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m8200",
-      "from": 9.91,
-      "to": 11.01,
+      "from": 10.274,
+      "to": 11.374,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m9900",
-      "from": 11.565,
-      "to": 11.915,
+      "from": 11.991,
+      "to": 12.341,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11300",
-      "from": 12.346,
-      "to": 13.028,
-      "k": 1.364,
+      "from": 12.772,
+      "to": 13.533,
+      "k": 1.522,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      2.3,
+      3.4
+     ]
+    ]
    }
   },
   "app-not-model": {
-   "code": "1osigj0",
+   "code": "114uf0b",
    "drawn": 20.39999999999999,
    "events": [
+    {
+     "key": "0,500",
+     "from": 0,
+     "to": 0.5,
+     "name": "a",
+     "line": 685,
+     "moment": "m0"
+    },
     {
      "key": "0,600",
      "from": 0,
      "to": 0.6,
-     "name": "iso",
-     "line": 307,
+     "name": "u",
+     "line": 682,
      "moment": "m0"
     },
     {
@@ -11422,7 +10193,7 @@
      "to": 1,
      "name": "workshopGrid.in",
      "note": "the workshop floor, turning isometric with the view",
-     "line": 282,
+     "line": 909,
      "moment": "m0"
     },
     {
@@ -11430,7 +10201,7 @@
      "from": 0.4,
      "to": 0.6,
      "name": "bodyA",
-     "line": 297,
+     "line": 924,
      "moment": "m0"
     },
     {
@@ -11438,8 +10209,8 @@
      "from": 0.45,
      "to": 0.75,
      "name": "chipA",
-     "note": "scene 02's isometric chip, drawn in screen space: it untilts to flat front-on, then fades into the device body",
-     "line": 305,
+     "note": "scene 02's chip, drawn in screen space: it flattens onto (800, 405) with the view, then fades into the device body",
+     "line": 932,
      "moment": "m0"
     },
     {
@@ -11448,7 +10219,7 @@
      "to": 1.2,
      "name": "mk",
      "note": "Nvidia's chip package outline transforms into the handset body",
-     "line": 296,
+     "line": 923,
      "moment": "m0"
     },
     {
@@ -11456,7 +10227,7 @@
      "from": 0.8,
      "to": 1.3,
      "name": "appear",
-     "line": 285,
+     "line": 912,
      "moment": "m0"
     },
     {
@@ -11464,7 +10235,7 @@
      "from": 0.9,
      "to": 1.5,
      "name": "appBase.in",
-     "line": 319,
+     "line": 944,
      "moment": "m0"
     },
     {
@@ -11472,7 +10243,7 @@
      "from": 1.3,
      "to": 1.55,
      "name": "bodyA",
-     "line": 297,
+     "line": 924,
      "moment": "m0"
     },
     {
@@ -11481,7 +10252,7 @@
      "to": 1.9,
      "name": "appear",
      "note": "'the AI?' as a leader label on the handset, until it opens",
-     "line": 350,
+     "line": 975,
      "moment": "m0"
     },
     {
@@ -11489,7 +10260,7 @@
      "from": 1.4,
      "to": 2,
      "name": "tag.p",
-     "line": 351,
+     "line": 976,
      "moment": "m0"
     },
     {
@@ -11498,7 +10269,7 @@
      "to": 6.774,
      "name": "aiA",
      "note": "'the AI?' as a leader label on the handset, until it opens",
-     "line": 350,
+     "line": 975,
      "moment": "m6374"
     },
     {
@@ -11507,7 +10278,7 @@
      "to": 6.974,
      "name": "appear",
      "note": "6.374 caption: ChatGPT (app) → GPT (model), held to the end",
-     "line": 380,
+     "line": 1005,
      "moment": "m6374"
     },
     {
@@ -11515,7 +10286,7 @@
      "from": 6.374,
      "to": 7.474,
      "name": "appWindow.k",
-     "line": 321,
+     "line": 946,
      "moment": "m6374"
     },
     {
@@ -11523,7 +10294,7 @@
      "from": 8,
      "to": 8.35,
      "name": "draw",
-     "line": 328,
+     "line": 953,
      "moment": "m8000"
     },
     {
@@ -11531,7 +10302,7 @@
      "from": 8.8,
      "to": 9.15,
      "name": "k",
-     "line": 339,
+     "line": 964,
      "moment": "m8800"
     },
     {
@@ -11539,7 +10310,7 @@
      "from": 9.6,
      "to": 9.95,
      "name": "k",
-     "line": 339,
+     "line": 964,
      "moment": "m9600"
     },
     {
@@ -11548,7 +10319,7 @@
      "to": 10.7,
      "name": "hk",
      "note": "the shell outlined (its dashes marching round as it is called the shell), then it swells on 'harness'",
-     "line": 331,
+     "line": 956,
      "moment": "m10400"
     },
     {
@@ -11556,7 +10327,7 @@
      "from": 10.4,
      "to": 10.75,
      "name": "k",
-     "line": 339,
+     "line": 964,
      "moment": "m10400"
     },
     {
@@ -11564,7 +10335,7 @@
      "from": 10.4,
      "to": 11.4,
      "name": "draw",
-     "line": 334,
+     "line": 959,
      "moment": "m10400"
     },
     {
@@ -11573,7 +10344,7 @@
      "to": 11.85,
      "name": "sin",
      "note": "the shell outlined (its dashes marching round as it is called the shell), then it swells on 'harness'",
-     "line": 331,
+     "line": 956,
      "moment": "m11500"
     },
     {
@@ -11582,7 +10353,7 @@
      "to": 13.436,
      "name": "panK",
      "note": "the camera: still until Copilot joins, then it moves in to hold both apps and the model large",
-     "line": 274,
+     "line": 901,
      "moment": "m12236"
     },
     {
@@ -11591,7 +10362,7 @@
      "to": 15.788,
      "name": "since",
      "note": "15.188: Copilot joins in the same isometric view as a laptop, its own harness with an empty bay",
-     "line": 354,
+     "line": 979,
      "moment": "m15188"
     },
     {
@@ -11599,7 +10370,7 @@
      "from": 15.188,
      "to": 16.188,
      "name": "shareK",
-     "line": 278,
+     "line": 905,
      "moment": "m15188"
     },
     {
@@ -11608,7 +10379,7 @@
      "to": 16.388,
      "name": "camK",
      "note": "the camera: still until Copilot joins, then it moves in to hold both apps and the model large",
-     "line": 274,
+     "line": 901,
      "moment": "m15188"
     },
     {
@@ -11617,7 +10388,7 @@
      "to": 16.788,
      "name": "feed",
      "note": "the one GPT model wired into both bays",
-     "line": 361,
+     "line": 986,
      "moment": "m15988"
     }
    ],
@@ -11627,6 +10398,7 @@
      "from": 0,
      "to": 1.55,
      "events": [
+      "0,500",
       "0,600",
       "0,1000",
       "400,600",
@@ -11636,7 +10408,7 @@
       "900,1500",
       "1300,1550"
      ],
-     "name": "iso, workshopGrid.in, bodyA +4"
+     "name": "a, u, workshopGrid.in +5"
     },
     {
      "id": "m1400",
@@ -11849,8 +10621,8 @@
     }
    ],
    "solved": {
-    "at": 1793316438406,
-    "voice": "mq3vvi",
+    "at": 1793451609381,
+    "voice": "1koa3mt",
     "moved": [
      {
       "moment": "m0",
@@ -11861,71 +10633,71 @@
      },
      {
       "moment": "m1400",
-      "from": 2.255,
-      "to": 3.018,
-      "k": 1.272,
+      "from": 2.322,
+      "to": 3.129,
+      "k": 1.345,
       "anchored": true
      },
      {
       "moment": "m6374",
-      "from": 4.018,
-      "to": 5.118,
+      "from": 4.129,
+      "to": 5.229,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8000",
-      "from": 5.483,
-      "to": 5.833,
+      "from": 5.654,
+      "to": 6.004,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8800",
-      "from": 6.205,
-      "to": 6.555,
+      "from": 6.416,
+      "to": 6.766,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9600",
-      "from": 7.068,
-      "to": 7.418,
+      "from": 7.279,
+      "to": 7.629,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10400",
-      "from": 7.931,
-      "to": 8.931,
+      "from": 8.182,
+      "to": 9.182,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11500",
-      "from": 9.577,
-      "to": 9.927,
+      "from": 9.908,
+      "to": 10.258,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12236",
-      "from": 10.339,
-      "to": 12.011,
-      "k": 1.393,
+      "from": 10.67,
+      "to": 12.376,
+      "k": 1.422,
       "anchored": true
      },
      {
       "moment": "m15188",
-      "from": 13.011,
-      "to": 14.211,
+      "from": 13.376,
+      "to": 14.576,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15988",
-      "from": 14.337,
-      "to": 15.137,
+      "from": 14.779,
+      "to": 15.579,
       "k": 1,
       "anchored": true
      }
@@ -12099,41 +10871,41 @@
     }
    ],
    "solved": {
-    "at": 1793319625592,
-    "voice": "vbnmk5",
+    "at": 1793449022541,
+    "voice": "mty4cn",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.013,
-      "k": 0.779,
+      "to": 1.034,
+      "k": 0.795,
       "anchored": false
      },
      {
       "moment": "m1200",
-      "from": 0.913,
-      "to": 2.349,
-      "k": 0.845,
+      "from": 0.934,
+      "to": 2.39,
+      "k": 0.857,
       "anchored": false
      },
      {
       "moment": "m2300",
-      "from": 1.749,
-      "to": 2.75,
-      "k": 0.715,
+      "from": 1.79,
+      "to": 2.831,
+      "k": 0.744,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 2.35,
-      "to": 2.71,
+      "from": 2.431,
+      "to": 2.791,
       "k": 0.9,
       "anchored": true
      },
      {
       "moment": "m3500",
-      "from": 2.51,
-      "to": 3.47,
+      "from": 2.591,
+      "to": 3.551,
       "k": 1.6,
       "anchored": true
      }
@@ -12467,8 +11239,8 @@
     }
    ],
    "solved": {
-    "at": 1793316485866,
-    "voice": "16ryguo",
+    "at": 1793449022760,
+    "voice": "qcbypd",
     "moved": [
      {
       "moment": "m0",
@@ -12479,50 +11251,50 @@
      },
      {
       "moment": "m950",
-      "from": 1.197,
-      "to": 2.157,
+      "from": 1.233,
+      "to": 2.193,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m1400",
-      "from": 3.228,
-      "to": 5.663,
-      "k": 1.218,
+      "from": 3.358,
+      "to": 6.052,
+      "k": 1.347,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 6.663,
-      "to": 7.463,
-      "k": 1,
+      "from": 7.052,
+      "to": 7.898,
+      "k": 1.058,
       "anchored": true
      },
      {
       "moment": "m5540",
-      "from": 8.43,
-      "to": 9.13,
+      "from": 8.898,
+      "to": 9.598,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 9.973,
-      "to": 10.923,
+      "from": 10.463,
+      "to": 11.413,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7800",
-      "from": 11.496,
-      "to": 12.046,
+      "from": 11.987,
+      "to": 12.537,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8700",
-      "from": 12.218,
-      "to": 13.018,
+      "from": 12.749,
+      "to": 13.549,
       "k": 1,
       "anchored": true
      }
@@ -13416,8 +12188,8 @@
     }
    ],
    "solved": {
-    "at": 1793316544274,
-    "voice": "sz9kc8",
+    "at": 1793449023494,
+    "voice": "181sfei",
     "moved": [
      {
       "moment": "m150",
@@ -13428,121 +12200,121 @@
      },
      {
       "moment": "m2350",
-      "from": 2.354,
-      "to": 3.404,
+      "from": 2.475,
+      "to": 3.525,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4000",
-      "from": 3.436,
-      "to": 4.858,
+      "from": 3.598,
+      "to": 5.02,
       "k": 0.948,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 4.858,
-      "to": 6.708,
+      "from": 5.02,
+      "to": 6.87,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8750",
-      "from": 6.721,
-      "to": 7.823,
-      "k": 0.816,
+      "from": 6.984,
+      "to": 8.146,
+      "k": 0.861,
       "anchored": true
      },
      {
       "moment": "m10300",
-      "from": 7.823,
-      "to": 9.323,
+      "from": 8.146,
+      "to": 9.646,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11600",
-      "from": 10.006,
-      "to": 10.706,
+      "from": 10.489,
+      "to": 11.189,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13100",
-      "from": 11.268,
-      "to": 12.95,
-      "k": 0.989,
+      "from": 11.771,
+      "to": 13.471,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m14850",
-      "from": 12.95,
-      "to": 13.812,
+      "from": 13.513,
+      "to": 14.375,
       "k": 0.907,
       "anchored": true
      },
      {
       "moment": "m16000",
-      "from": 13.812,
-      "to": 14.212,
+      "from": 14.375,
+      "to": 14.775,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16800",
-      "from": 14.552,
-      "to": 15.596,
-      "k": 0.746,
+      "from": 15.115,
+      "to": 16.179,
+      "k": 0.76,
       "anchored": true
      },
      {
       "moment": "m18550",
-      "from": 15.596,
-      "to": 16.696,
+      "from": 16.179,
+      "to": 17.279,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m20200",
-      "from": 17.081,
-      "to": 18.081,
+      "from": 17.725,
+      "to": 18.725,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m21100",
-      "from": 18.226,
-      "to": 18.826,
+      "from": 18.889,
+      "to": 19.489,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m22550",
-      "from": 18.868,
-      "to": 19.619,
-      "k": 0.884,
+      "from": 19.532,
+      "to": 20.303,
+      "k": 0.907,
       "anchored": true
      },
      {
       "moment": "m23350",
-      "from": 19.569,
-      "to": 21.919,
+      "from": 20.253,
+      "to": 22.603,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m23600",
-      "from": 20.412,
-      "to": 22.052,
-      "k": 0.863,
+      "from": 21.156,
+      "to": 22.816,
+      "k": 0.874,
       "anchored": true
      },
      {
       "moment": "m24350",
-      "from": 20.902,
-      "to": 22.252,
-      "k": 1,
+      "from": 21.666,
+      "to": 23.081,
+      "k": 1.048,
       "anchored": false
      }
     ],
@@ -13935,75 +12707,80 @@
     }
    ],
    "solved": {
-    "at": 1793319563731,
-    "voice": "qcohvx",
+    "at": 1793449023764,
+    "voice": "12f4gmj",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.98,
-      "k": 1.49,
+      "to": 3.114,
+      "k": 1.557,
       "anchored": false
      },
      {
       "moment": "m2100",
-      "from": 3.98,
-      "to": 4.87,
+      "from": 4.114,
+      "to": 5.004,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3100",
-      "from": 5.064,
-      "to": 6.864,
+      "from": 5.196,
+      "to": 6.996,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 7.633,
-      "to": 8.273,
+      "from": 7.921,
+      "to": 8.561,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3760",
-      "from": 8.298,
-      "to": 8.818,
+      "from": 8.642,
+      "to": 9.162,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m3900",
-      "from": 8.556,
-      "to": 9.217,
-      "k": 0.826,
+      "from": 8.922,
+      "to": 9.563,
+      "k": 0.801,
       "anchored": true
      },
      {
       "moment": "m9400",
-      "from": 9.217,
-      "to": 9.817,
+      "from": 9.563,
+      "to": 10.163,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9600",
-      "from": 9.438,
-      "to": 10.038,
+      "from": 9.784,
+      "to": 10.384,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10000",
-      "from": 10.181,
-      "to": 11.621,
+      "from": 10.526,
+      "to": 11.966,
       "k": 1.6,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      3.1,
+      4.1
+     ]
+    ]
    }
   },
   "pope-coat": {
@@ -14597,8 +13374,8 @@
     }
    ],
    "solved": {
-    "at": 1793317842646,
-    "voice": "kv6pee",
+    "at": 1793449026259,
+    "voice": "rfm3yd",
     "moved": [
      {
       "moment": "m0",
@@ -14609,112 +13386,117 @@
      },
      {
       "moment": "m2300",
-      "from": 2.76,
-      "to": 4.945,
-      "k": 0.753,
+      "from": 2.877,
+      "to": 5.101,
+      "k": 0.767,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 4.345,
-      "to": 5.769,
-      "k": 0.89,
+      "from": 4.501,
+      "to": 5.964,
+      "k": 0.914,
       "anchored": true
      },
      {
       "moment": "m6300",
-      "from": 5.769,
-      "to": 7.523,
-      "k": 0.974,
+      "from": 5.964,
+      "to": 7.758,
+      "k": 0.997,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 6.323,
-      "to": 6.723,
+      "from": 6.558,
+      "to": 6.958,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m8100",
-      "from": 7.43,
-      "to": 8.203,
-      "k": 0.966,
+      "from": 7.746,
+      "to": 8.543,
+      "k": 0.996,
       "anchored": false
      },
      {
       "moment": "m8450",
-      "from": 7.753,
-      "to": 10.003,
+      "from": 8.093,
+      "to": 10.343,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9700",
-      "from": 9.043,
-      "to": 9.443,
+      "from": 9.401,
+      "to": 9.801,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m11300",
-      "from": 10.694,
-      "to": 14.935,
-      "k": 0.84,
+      "from": 11.075,
+      "to": 15.338,
+      "k": 0.844,
       "anchored": true
      },
      {
       "moment": "m13750",
-      "from": 12.335,
-      "to": 14.747,
-      "k": 0.928,
+      "from": 12.738,
+      "to": 15.174,
+      "k": 0.937,
       "anchored": true
      },
      {
       "moment": "m14700",
-      "from": 13.097,
-      "to": 14.038,
-      "k": 0.856,
+      "from": 13.524,
+      "to": 14.486,
+      "k": 0.874,
       "anchored": false
      },
      {
       "moment": "m15500",
-      "from": 13.738,
-      "to": 14.438,
+      "from": 14.186,
+      "to": 14.886,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16350",
-      "from": 15.642,
-      "to": 17.292,
-      "k": 1,
+      "from": 16.115,
+      "to": 17.789,
+      "k": 1.015,
       "anchored": true
      },
      {
       "moment": "m18000",
-      "from": 18.267,
-      "to": 19.329,
-      "k": 0.708,
+      "from": 18.789,
+      "to": 19.875,
+      "k": 0.724,
       "anchored": true
      },
      {
       "moment": "m19750",
-      "from": 19.329,
-      "to": 19.829,
+      "from": 19.875,
+      "to": 20.375,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m20850",
-      "from": 20.614,
-      "to": 21.766,
-      "k": 1.44,
+      "from": 21.141,
+      "to": 22.369,
+      "k": 1.535,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      15.1,
+      16.1
+     ]
+    ]
    }
   },
   "eighteen-tiles": {
@@ -15308,125 +14090,125 @@
     }
    ],
    "solved": {
-    "at": 1793319630828,
-    "voice": "1v5ucob",
+    "at": 1793449028173,
+    "voice": "1v5v86m",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.126,
-      "k": 0.938,
+      "to": 1.142,
+      "k": 0.952,
       "anchored": false
      },
      {
       "moment": "m1050",
-      "from": 0.976,
-      "to": 2.826,
+      "from": 0.992,
+      "to": 2.842,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 2.947,
-      "to": 3.494,
-      "k": 1.094,
+      "from": 3.036,
+      "to": 3.62,
+      "k": 1.168,
       "anchored": true
      },
      {
       "moment": "m3700",
-      "from": 4.494,
-      "to": 6.379,
-      "k": 1.178,
+      "from": 4.62,
+      "to": 6.549,
+      "k": 1.206,
       "anchored": true
      },
      {
       "moment": "m6350",
-      "from": 7.379,
-      "to": 8.429,
+      "from": 7.549,
+      "to": 8.599,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6950",
-      "from": 8.709,
-      "to": 9.394,
-      "k": 0.913,
+      "from": 8.942,
+      "to": 9.668,
+      "k": 0.968,
       "anchored": true
      },
      {
       "moment": "m7900",
-      "from": 9.394,
-      "to": 9.694,
+      "from": 9.668,
+      "to": 9.968,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9300",
-      "from": 10.077,
-      "to": 10.577,
+      "from": 10.333,
+      "to": 10.833,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11040",
-      "from": 10.638,
-      "to": 12.798,
+      "from": 10.914,
+      "to": 13.074,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14400",
-      "from": 13.56,
-      "to": 14.2,
+      "from": 14.019,
+      "to": 14.659,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m15450",
-      "from": 15.202,
-      "to": 16.302,
+      "from": 15.722,
+      "to": 16.822,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16220",
-      "from": 16.984,
-      "to": 18.696,
-      "k": 1.223,
+      "from": 17.525,
+      "to": 19.275,
+      "k": 1.25,
       "anchored": true
      },
      {
       "moment": "m16820",
-      "from": 19.696,
-      "to": 20.196,
+      "from": 20.275,
+      "to": 20.775,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19200",
-      "from": 21.159,
-      "to": 24.928,
-      "k": 1.57,
+      "from": 21.736,
+      "to": 25.576,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m21800",
-      "from": 25.928,
-      "to": 27.894,
-      "k": 1.229,
+      "from": 26.62,
+      "to": 28.622,
+      "k": 1.251,
       "anchored": true
      },
      {
       "moment": "m22620",
-      "from": 28.894,
-      "to": 30.435,
-      "k": 0.656,
+      "from": 29.622,
+      "to": 31.189,
+      "k": 0.667,
       "anchored": true
      },
      {
       "moment": "m25420",
-      "from": 30.435,
-      "to": 31.035,
+      "from": 31.189,
+      "to": 31.789,
       "k": 1,
       "anchored": false
      }
@@ -15434,12 +14216,24 @@
     "dropped": [],
     "still": [
      [
-      14.1,
-      15.2
+      3.6,
+      4.6
      ],
      [
-      18.6,
-      19.6
+      14.6,
+      15.7
+     ],
+     [
+      19.2,
+      20.2
+     ],
+     [
+      20.7,
+      21.7
+     ],
+     [
+      25.6,
+      26.6
      ]
     ]
    }
@@ -15903,8 +14697,8 @@
     }
    ],
    "solved": {
-    "at": 1793316865235,
-    "voice": "g7gfa2",
+    "at": 1793449033164,
+    "voice": "1fetg80",
     "moved": [
      {
       "moment": "m200",
@@ -15915,78 +14709,78 @@
      },
      {
       "moment": "m600",
-      "from": 0.834,
-      "to": 2.134,
+      "from": 0.856,
+      "to": 2.156,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 2.641,
-      "to": 3.541,
+      "from": 2.705,
+      "to": 3.605,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1950",
-      "from": 3.443,
-      "to": 4.343,
+      "from": 3.506,
+      "to": 4.406,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 4.365,
-      "to": 5.415,
+      "from": 4.428,
+      "to": 5.478,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4700",
-      "from": 5.688,
-      "to": 7.189,
+      "from": 5.81,
+      "to": 7.311,
       "k": 0.682,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 6.289,
-      "to": 7.131,
-      "k": 0.842,
+      "from": 6.411,
+      "to": 7.332,
+      "k": 0.921,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 7.031,
-      "to": 10.084,
-      "k": 0.911,
+      "from": 7.232,
+      "to": 10.264,
+      "k": 0.905,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 8.434,
-      "to": 9.234,
+      "from": 8.614,
+      "to": 9.414,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10250",
-      "from": 10.257,
-      "to": 11.907,
+      "from": 10.476,
+      "to": 12.126,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11900",
-      "from": 12.419,
-      "to": 17.219,
+      "from": 12.801,
+      "to": 17.601,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14900",
-      "from": 15.863,
-      "to": 16.463,
+      "from": 16.37,
+      "to": 16.97,
       "k": 1,
       "anchored": true
      }
@@ -28751,8 +27545,8 @@
     }
    ],
    "solved": {
-    "at": 1793319674017,
-    "voice": "y3klpj",
+    "at": 1793449035142,
+    "voice": "dn0gh2",
     "moved": [
      {
       "moment": "m0",
@@ -28763,112 +27557,117 @@
      },
      {
       "moment": "m1000",
-      "from": 0.854,
-      "to": 4.44,
-      "k": 0.996,
+      "from": 0.906,
+      "to": 4.506,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m5200",
-      "from": 4.44,
-      "to": 6.898,
-      "k": 1.236,
+      "from": 4.71,
+      "to": 7.288,
+      "k": 1.296,
       "anchored": true
      },
      {
       "moment": "m6825",
-      "from": 7.898,
-      "to": 9.373,
-      "k": 0.758,
+      "from": 8.288,
+      "to": 9.784,
+      "k": 0.769,
       "anchored": true
      },
      {
       "moment": "m8457",
-      "from": 9.06,
-      "to": 9.785,
+      "from": 9.471,
+      "to": 10.196,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11100",
-      "from": 9.862,
-      "to": 11.762,
+      "from": 10.313,
+      "to": 12.213,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12600",
-      "from": 12.308,
-      "to": 13.308,
+      "from": 12.819,
+      "to": 13.819,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12701",
-      "from": 12.861,
-      "to": 13.459,
+      "from": 13.393,
+      "to": 13.991,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m12900",
-      "from": 13.95,
-      "to": 14.95,
+      "from": 14.523,
+      "to": 15.523,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13600",
-      "from": 15.391,
-      "to": 17.391,
+      "from": 15.985,
+      "to": 17.985,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14382",
-      "from": 16.472,
-      "to": 16.924,
+      "from": 17.082,
+      "to": 17.534,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m14600",
-      "from": 16.773,
-      "to": 18.573,
+      "from": 17.388,
+      "to": 19.188,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15200",
-      "from": 17.934,
-      "to": 18.958,
+      "from": 18.631,
+      "to": 19.655,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m15400",
-      "from": 21.438,
-      "to": 22.299,
-      "k": 0.839,
+      "from": 22.298,
+      "to": 23.15,
+      "k": 0.829,
       "anchored": true
      },
      {
       "moment": "m15987",
-      "from": 21.859,
-      "to": 22.374,
-      "k": 0.748,
+      "from": 22.71,
+      "to": 23.215,
+      "k": 0.734,
       "anchored": false
      },
      {
       "moment": "m16600",
-      "from": 22.299,
-      "to": 22.82,
-      "k": 1.302,
+      "from": 23.14,
+      "to": 23.662,
+      "k": 1.305,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      4.1,
+      5.1
+     ]
+    ]
    }
   },
   "next-token": {
@@ -29255,8 +28054,8 @@
     }
    ],
    "solved": {
-    "at": 1793317003987,
-    "voice": "qxtstc",
+    "at": 1793449035215,
+    "voice": "fp5qik",
     "moved": [
      {
       "moment": "m0",
@@ -29267,57 +28066,57 @@
      },
      {
       "moment": "m1300",
-      "from": 3.318,
-      "to": 4.402,
-      "k": 1.408,
+      "from": 3.473,
+      "to": 4.658,
+      "k": 1.539,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 5.402,
-      "to": 6.702,
+      "from": 5.658,
+      "to": 6.958,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 7.186,
-      "to": 8.146,
+      "from": 7.462,
+      "to": 8.422,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m7400",
-      "from": 10.71,
-      "to": 11.61,
+      "from": 11.215,
+      "to": 12.115,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 12.173,
-      "to": 12.677,
-      "k": 1.26,
+      "from": 12.698,
+      "to": 13.301,
+      "k": 1.507,
       "anchored": true
      },
      {
       "moment": "m9000",
-      "from": 13.677,
-      "to": 14.098,
-      "k": 0.702,
-      "anchored": true
-     },
-     {
-      "moment": "m9600",
-      "from": 14.098,
-      "to": 14.98,
+      "from": 14.301,
+      "to": 14.742,
       "k": 0.735,
       "anchored": true
      },
      {
+      "moment": "m9600",
+      "from": 14.742,
+      "to": 15.643,
+      "k": 0.751,
+      "anchored": true
+     },
+     {
       "moment": "m10800",
-      "from": 14.98,
-      "to": 15.78,
+      "from": 15.643,
+      "to": 16.443,
       "k": 1,
       "anchored": true
      }
@@ -29946,8 +28745,8 @@
     }
    ],
    "solved": {
-    "at": 1793319674944,
-    "voice": "1hzwkg",
+    "at": 1793449035533,
+    "voice": "13dczrm",
     "moved": [
      {
       "moment": "m0",
@@ -29958,106 +28757,106 @@
      },
      {
       "moment": "m1600",
-      "from": 2.675,
-      "to": 3.875,
+      "from": 2.758,
+      "to": 3.958,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2700",
-      "from": 4.759,
-      "to": 5.459,
+      "from": 4.865,
+      "to": 5.565,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 5.56,
-      "to": 6.281,
-      "k": 0.901,
+      "from": 5.687,
+      "to": 6.409,
+      "k": 0.902,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 5.981,
-      "to": 6.584,
-      "k": 1.005,
+      "from": 6.109,
+      "to": 6.778,
+      "k": 1.115,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 7.584,
-      "to": 8.784,
+      "from": 7.778,
+      "to": 8.978,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 10.451,
-      "to": 11.378,
-      "k": 1.545,
+      "from": 10.789,
+      "to": 11.749,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9800",
-      "from": 12.378,
-      "to": 12.938,
+      "from": 12.751,
+      "to": 13.311,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m10500",
-      "from": 14.266,
-      "to": 14.826,
+      "from": 14.733,
+      "to": 15.293,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m11600",
-      "from": 16.473,
-      "to": 18.524,
+      "from": 17.037,
+      "to": 19.088,
       "k": 0.855,
       "anchored": true
      },
      {
       "moment": "m13250",
-      "from": 17.774,
-      "to": 19.639,
+      "from": 18.338,
+      "to": 20.203,
       "k": 0.867,
       "anchored": false
      },
      {
       "moment": "m14600",
-      "from": 18.839,
-      "to": 19.989,
+      "from": 19.403,
+      "to": 20.553,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15000",
-      "from": 19.255,
-      "to": 20.355,
+      "from": 19.843,
+      "to": 20.943,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m15950",
-      "from": 20.242,
-      "to": 20.742,
+      "from": 20.887,
+      "to": 21.387,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16600",
-      "from": 21.485,
-      "to": 23.069,
-      "k": 0.99,
+      "from": 22.151,
+      "to": 23.751,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m18100",
-      "from": 22.969,
-      "to": 23.632,
+      "from": 23.655,
+      "to": 24.318,
       "k": 1.326,
       "anchored": true
      }
@@ -31095,167 +29894,167 @@
     }
    ],
    "solved": {
-    "at": 1793317036630,
-    "voice": "128xij1",
+    "at": 1793449036023,
+    "voice": "1bq9s9t",
     "moved": [
      {
       "moment": "m50",
-      "from": 0.152,
-      "to": 0.502,
+      "from": 0.172,
+      "to": 0.522,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m450",
-      "from": 0.798,
-      "to": 1.278,
+      "from": 0.858,
+      "to": 1.338,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m800",
-      "from": 2.973,
-      "to": 3.923,
+      "from": 3.134,
+      "to": 4.084,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 4.68,
-      "to": 5.28,
+      "from": 4.971,
+      "to": 5.571,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2900",
-      "from": 5.502,
-      "to": 6.502,
+      "from": 5.797,
+      "to": 6.797,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4250",
-      "from": 7.167,
-      "to": 8.811,
-      "k": 0.865,
+      "from": 7.461,
+      "to": 9.126,
+      "k": 0.876,
       "anchored": true
      },
      {
       "moment": "m6250",
-      "from": 8.811,
-      "to": 10.011,
+      "from": 9.126,
+      "to": 10.326,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7900",
-      "from": 10.535,
-      "to": 11.287,
-      "k": 0.654,
+      "from": 10.93,
+      "to": 11.722,
+      "k": 0.689,
       "anchored": true
      },
      {
       "moment": "m8800",
-      "from": 11.037,
-      "to": 11.437,
+      "from": 11.472,
+      "to": 11.872,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10100",
-      "from": 12.159,
-      "to": 12.559,
+      "from": 12.634,
+      "to": 13.034,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10600",
-      "from": 13.24,
-      "to": 14.04,
+      "from": 13.755,
+      "to": 14.555,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12200",
-      "from": 14.421,
-      "to": 16.021,
+      "from": 14.977,
+      "to": 16.577,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13800",
-      "from": 16.443,
-      "to": 18.743,
+      "from": 17.119,
+      "to": 19.419,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15900",
-      "from": 18.947,
-      "to": 19.247,
+      "from": 19.604,
+      "to": 19.904,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m16000",
-      "from": 19.066,
-      "to": 19.466,
+      "from": 19.722,
+      "to": 20.122,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16300",
-      "from": 19.767,
-      "to": 21.167,
+      "from": 20.443,
+      "to": 21.843,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17700",
-      "from": 21.44,
-      "to": 21.84,
+      "from": 22.164,
+      "to": 22.564,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m18400",
-      "from": 22.277,
-      "to": 23.219,
-      "k": 0.856,
+      "from": 23.024,
+      "to": 23.987,
+      "k": 0.875,
       "anchored": true
      },
      {
       "moment": "m19900",
-      "from": 23.219,
-      "to": 24.119,
+      "from": 23.987,
+      "to": 24.887,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m21200",
-      "from": 24.241,
-      "to": 24.541,
+      "from": 25.069,
+      "to": 25.37,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m21900",
-      "from": 24.791,
-      "to": 25.091,
+      "from": 25.652,
+      "to": 25.952,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m22500",
-      "from": 25.263,
-      "to": 26.727,
-      "k": 1.331,
+      "from": 26.152,
+      "to": 27.659,
+      "k": 1.37,
       "anchored": true
      },
      {
       "moment": "m23600",
-      "from": 27.727,
-      "to": 28.527,
+      "from": 28.659,
+      "to": 29.459,
       "k": 1,
       "anchored": true
      }
@@ -31753,76 +30552,76 @@
     }
    ],
    "solved": {
-    "at": 1793317081465,
-    "voice": "1m7ssrp",
+    "at": 1793449038232,
+    "voice": "jju5te",
     "moved": [
      {
       "moment": "m100",
       "from": 0,
-      "to": 1.593,
-      "k": 0.861,
+      "to": 1.616,
+      "k": 0.874,
       "anchored": true
      },
      {
       "moment": "m1250",
-      "from": 0.893,
-      "to": 1.793,
+      "from": 0.916,
+      "to": 1.816,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1650",
-      "from": 2.497,
-      "to": 3.397,
+      "from": 2.564,
+      "to": 3.464,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2450",
-      "from": 3.36,
-      "to": 3.76,
+      "from": 3.489,
+      "to": 3.889,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4000",
-      "from": 4.282,
-      "to": 5.41,
-      "k": 1.41,
+      "from": 4.413,
+      "to": 5.621,
+      "k": 1.51,
       "anchored": true
      },
      {
       "moment": "m4300",
-      "from": 6.41,
-      "to": 7.358,
-      "k": 1.394,
+      "from": 6.621,
+      "to": 7.708,
+      "k": 1.599,
       "anchored": true
      },
      {
       "moment": "m4660",
-      "from": 8.358,
-      "to": 8.858,
+      "from": 8.708,
+      "to": 9.208,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4840",
-      "from": 9.362,
-      "to": 9.862,
+      "from": 9.732,
+      "to": 10.232,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7900",
-      "from": 10.084,
-      "to": 12.684,
+      "from": 10.474,
+      "to": 13.074,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17200",
-      "from": 12.839,
-      "to": 14.119,
+      "from": 13.326,
+      "to": 14.606,
       "k": 1.6,
       "anchored": true
      }
@@ -32652,8 +31451,8 @@
     }
    ],
    "solved": {
-    "at": 1793319679009,
-    "voice": "2ptbic",
+    "at": 1793449039497,
+    "voice": "1om3mt2",
     "moved": [
      {
       "moment": "m0",
@@ -32664,101 +31463,101 @@
      },
      {
       "moment": "m1000",
-      "from": 1.718,
-      "to": 2.545,
-      "k": 1.378,
+      "from": 1.752,
+      "to": 2.675,
+      "k": 1.538,
       "anchored": true
      },
      {
       "moment": "m3550",
-      "from": 3.545,
-      "to": 4.232,
-      "k": 1.249,
+      "from": 3.675,
+      "to": 4.477,
+      "k": 1.458,
       "anchored": true
      },
      {
       "moment": "m4200",
-      "from": 5.232,
-      "to": 6.095,
-      "k": 0.664,
+      "from": 5.477,
+      "to": 6.378,
+      "k": 0.693,
       "anchored": true
      },
      {
       "moment": "m6100",
-      "from": 6.095,
-      "to": 7.995,
+      "from": 6.378,
+      "to": 8.278,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7450",
-      "from": 7.458,
-      "to": 7.858,
+      "from": 7.783,
+      "to": 8.183,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 8.6,
-      "to": 9,
+      "from": 8.967,
+      "to": 9.367,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9700",
-      "from": 9.682,
-      "to": 12.39,
-      "k": 1.231,
+      "from": 10.051,
+      "to": 12.864,
+      "k": 1.279,
       "anchored": true
      },
      {
       "moment": "m11300",
-      "from": 11.326,
-      "to": 11.726,
+      "from": 11.797,
+      "to": 12.197,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13400",
-      "from": 13.39,
-      "to": 15.283,
-      "k": 1.114,
+      "from": 13.864,
+      "to": 15.833,
+      "k": 1.158,
       "anchored": true
      },
      {
       "moment": "m16300",
-      "from": 16.283,
-      "to": 17.412,
-      "k": 1.59,
+      "from": 16.833,
+      "to": 17.969,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m18300",
-      "from": 18.412,
-      "to": 19.016,
-      "k": 1.007,
+      "from": 19.04,
+      "to": 19.645,
+      "k": 1.008,
       "anchored": true
      },
      {
       "moment": "m20050",
-      "from": 20.016,
-      "to": 22.747,
-      "k": 1.561,
+      "from": 20.645,
+      "to": 23.445,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m23300",
-      "from": 23.747,
-      "to": 25.221,
-      "k": 0.797,
+      "from": 24.538,
+      "to": 26.032,
+      "k": 0.808,
       "anchored": true
      }
     ],
     "dropped": [],
     "still": [
      [
-      2.5,
-      3.5
+      23.5,
+      24.5
      ]
     ]
    }
@@ -33396,132 +32195,132 @@
     }
    ],
    "solved": {
-    "at": 1793319680580,
-    "voice": "6jb1jq",
+    "at": 1793449040082,
+    "voice": "dy18cj",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.148,
-      "k": 1.276,
+      "to": 1.228,
+      "k": 1.364,
       "anchored": false
      },
      {
       "moment": "m2200",
-      "from": 2.148,
-      "to": 3.57,
-      "k": 1.016,
+      "from": 2.228,
+      "to": 3.751,
+      "k": 1.088,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 4.57,
-      "to": 5.69,
+      "from": 4.751,
+      "to": 5.871,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m7000",
-      "from": 7.026,
-      "to": 7.476,
+      "from": 7.243,
+      "to": 7.693,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m7300",
-      "from": 7.333,
-      "to": 8.053,
+      "from": 7.554,
+      "to": 8.274,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9750",
-      "from": 9.715,
-      "to": 10.115,
+      "from": 10.037,
+      "to": 10.437,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10600",
-      "from": 10.395,
-      "to": 10.795,
+      "from": 10.698,
+      "to": 11.098,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11000",
-      "from": 11.076,
-      "to": 12.558,
-      "k": 1.186,
+      "from": 11.379,
+      "to": 12.902,
+      "k": 1.218,
       "anchored": true
      },
      {
       "moment": "m13300",
-      "from": 13.558,
-      "to": 14.562,
-      "k": 0.766,
+      "from": 13.902,
+      "to": 14.963,
+      "k": 0.81,
       "anchored": true
      },
      {
       "moment": "m14550",
-      "from": 14.502,
-      "to": 15.202,
+      "from": 14.903,
+      "to": 15.603,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15150",
-      "from": 15.104,
-      "to": 15.804,
+      "from": 15.523,
+      "to": 16.223,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m16100",
-      "from": 16.047,
-      "to": 16.747,
+      "from": 16.564,
+      "to": 17.264,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17050",
-      "from": 16.991,
-      "to": 17.691,
+      "from": 17.585,
+      "to": 18.285,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m18600",
-      "from": 18.577,
-      "to": 19.137,
+      "from": 19.227,
+      "to": 19.787,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m21000",
-      "from": 21.084,
-      "to": 21.484,
-      "k": 1,
+      "from": 21.768,
+      "to": 22.17,
+      "k": 1.005,
       "anchored": true
      },
      {
       "moment": "m22400",
-      "from": 22.408,
-      "to": 23.008,
+      "from": 23.17,
+      "to": 23.77,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m23500",
-      "from": 23.632,
-      "to": 24.432,
+      "from": 24.41,
+      "to": 25.21,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m24850",
-      "from": 25.137,
-      "to": 25.987,
+      "from": 25.932,
+      "to": 26.782,
       "k": 1,
       "anchored": true
      }
@@ -33808,69 +32607,69 @@
     }
    ],
    "solved": {
-    "at": 1793317191272,
-    "voice": "15vk9ck",
+    "at": 1793449041905,
+    "voice": "1b5udfg",
     "moved": [
      {
       "moment": "m300",
       "from": 0,
-      "to": 2.351,
-      "k": 0.94,
+      "to": 2.353,
+      "k": 0.941,
       "anchored": true
      },
      {
       "moment": "m1000",
-      "from": 0.551,
-      "to": 1.914,
-      "k": 0.802,
+      "from": 0.553,
+      "to": 1.96,
+      "k": 0.828,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 1.914,
-      "to": 2.314,
+      "from": 1.96,
+      "to": 2.36,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4900",
-      "from": 2.035,
-      "to": 2.735,
+      "from": 2.083,
+      "to": 2.783,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m6200",
-      "from": 2.735,
-      "to": 4.02,
-      "k": 0.714,
+      "from": 2.783,
+      "to": 4.085,
+      "k": 0.723,
       "anchored": true
      },
      {
       "moment": "m8000",
-      "from": 4.02,
-      "to": 4.52,
+      "from": 4.085,
+      "to": 4.585,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8900",
-      "from": 5.125,
-      "to": 6.725,
+      "from": 5.227,
+      "to": 6.827,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m10200",
-      "from": 7.734,
-      "to": 9.334,
+      "from": 7.951,
+      "to": 9.551,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12200",
-      "from": 9.359,
-      "to": 9.999,
+      "from": 9.597,
+      "to": 10.237,
       "k": 1.6,
       "anchored": true
      }
@@ -34453,111 +33252,111 @@
     }
    ],
    "solved": {
-    "at": 1793317234036,
-    "voice": "18afnnf",
+    "at": 1793449042032,
+    "voice": "33qs5o",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.9,
-      "k": 1,
+      "to": 1.948,
+      "k": 1.025,
       "anchored": false
      },
      {
       "moment": "m2000",
-      "from": 2.781,
-      "to": 3.181,
+      "from": 2.948,
+      "to": 3.348,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2600",
-      "from": 3.502,
-      "to": 3.802,
+      "from": 3.671,
+      "to": 3.971,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 4.138,
-      "to": 5.038,
+      "from": 4.314,
+      "to": 5.214,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m4400",
-      "from": 5.411,
-      "to": 6.399,
-      "k": 1.098,
+      "from": 5.601,
+      "to": 6.671,
+      "k": 1.189,
       "anchored": true
      },
      {
       "moment": "m5650",
-      "from": 7.399,
-      "to": 7.949,
+      "from": 7.671,
+      "to": 8.221,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 8.821,
-      "to": 10.621,
+      "from": 9.173,
+      "to": 10.973,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6800",
-      "from": 10.843,
-      "to": 12.043,
+      "from": 11.255,
+      "to": 12.455,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7500",
-      "from": 12.425,
-      "to": 13.925,
+      "from": 12.857,
+      "to": 14.357,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9850",
-      "from": 14.467,
-      "to": 16.467,
+      "from": 14.899,
+      "to": 16.899,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 20.677,
-      "to": 21.637,
+      "from": 21.416,
+      "to": 22.376,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m17100",
-      "from": 24.319,
-      "to": 25.482,
-      "k": 1.454,
+      "from": 25.039,
+      "to": 26.246,
+      "k": 1.509,
       "anchored": true
      },
      {
       "moment": "m18500",
-      "from": 26.482,
-      "to": 26.882,
+      "from": 27.246,
+      "to": 27.646,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19200",
-      "from": 27.283,
-      "to": 27.783,
+      "from": 28.069,
+      "to": 28.569,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m20300",
-      "from": 28.645,
-      "to": 29.145,
+      "from": 29.433,
+      "to": 29.933,
       "k": 1,
       "anchored": true
      }
@@ -35035,110 +33834,115 @@
     }
    ],
    "solved": {
-    "at": 1793319989417,
-    "voice": "mt0jcu",
+    "at": 1793449043662,
+    "voice": "12a6ue5",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.458,
-      "k": 1.458,
+      "to": 1.568,
+      "k": 1.568,
       "anchored": false
      },
      {
       "moment": "m900",
-      "from": 2.458,
-      "to": 3.058,
+      "from": 2.568,
+      "to": 3.168,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2000",
-      "from": 3.723,
-      "to": 4.605,
-      "k": 0.653,
+      "from": 3.852,
+      "to": 4.774,
+      "k": 0.683,
       "anchored": true
      },
      {
       "moment": "m3150",
-      "from": 4.405,
-      "to": 5.755,
+      "from": 4.574,
+      "to": 5.924,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4300",
-      "from": 5.729,
-      "to": 6.612,
-      "k": 0.654,
+      "from": 5.878,
+      "to": 6.84,
+      "k": 0.713,
       "anchored": true
      },
      {
       "moment": "m5450",
-      "from": 6.412,
-      "to": 8.18,
-      "k": 1.31,
+      "from": 6.64,
+      "to": 8.469,
+      "k": 1.355,
       "anchored": true
      },
      {
       "moment": "m6300",
-      "from": 7.295,
-      "to": 7.695,
+      "from": 7.563,
+      "to": 7.963,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9500",
-      "from": 9.18,
-      "to": 9.806,
-      "k": 1.043,
+      "from": 9.469,
+      "to": 10.195,
+      "k": 1.21,
       "anchored": true
      },
      {
       "moment": "m9800",
-      "from": 10.806,
-      "to": 11.406,
+      "from": 11.195,
+      "to": 11.795,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10900",
-      "from": 11.95,
-      "to": 12.75,
+      "from": 12.359,
+      "to": 13.159,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14000",
-      "from": 13.153,
-      "to": 14.776,
-      "k": 0.811,
+      "from": 13.622,
+      "to": 15.304,
+      "k": 0.841,
       "anchored": true
      },
      {
       "moment": "m15000",
-      "from": 13.776,
-      "to": 14.258,
+      "from": 14.304,
+      "to": 14.786,
       "k": 0.803,
       "anchored": true
      },
      {
       "moment": "m16000",
-      "from": 14.258,
-      "to": 17.311,
-      "k": 1.272,
+      "from": 14.786,
+      "to": 17.936,
+      "k": 1.313,
       "anchored": true
      },
      {
       "moment": "m17000",
-      "from": 18.311,
-      "to": 20.871,
+      "from": 18.936,
+      "to": 21.496,
       "k": 1.6,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      10.2,
+      11.2
+     ]
+    ]
    }
   },
   "deepseek-badges": {
@@ -35542,55 +34346,55 @@
     }
    ],
    "solved": {
-    "at": 1793319681273,
-    "voice": "1p6dpwb",
+    "at": 1793449043932,
+    "voice": "oagfvp",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.383,
-      "k": 0.728,
+      "to": 1.441,
+      "k": 0.758,
       "anchored": false
      },
      {
       "moment": "m1800",
-      "from": 1.283,
-      "to": 2.083,
+      "from": 1.341,
+      "to": 2.141,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m2900",
-      "from": 5.926,
-      "to": 6.726,
+      "from": 6.094,
+      "to": 6.894,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m3150",
-      "from": 8.091,
-      "to": 8.491,
+      "from": 8.399,
+      "to": 8.799,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 9.394,
-      "to": 9.794,
+      "from": 9.722,
+      "to": 10.122,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7900",
-      "from": 10.698,
-      "to": 13.089,
-      "k": 1.04,
+      "from": 11.045,
+      "to": 13.533,
+      "k": 1.082,
       "anchored": true
      },
      {
       "moment": "m9800",
-      "from": 14.089,
-      "to": 14.989,
+      "from": 14.533,
+      "to": 15.433,
       "k": 1,
       "anchored": true
      }
@@ -36098,104 +34902,104 @@
     }
    ],
    "solved": {
-    "at": 1793317323390,
-    "voice": "1lgngjk",
+    "at": 1793449045513,
+    "voice": "1vixz7f",
     "moved": [
      {
       "moment": "m200",
       "from": 0,
-      "to": 1.436,
-      "k": 0.718,
+      "to": 1.433,
+      "k": 0.717,
       "anchored": true
      },
      {
       "moment": "m1400",
-      "from": 0.636,
-      "to": 1.664,
-      "k": 0.935,
+      "from": 0.633,
+      "to": 1.717,
+      "k": 0.985,
       "anchored": true
      },
      {
       "moment": "m2800",
-      "from": 1.664,
-      "to": 2.784,
+      "from": 1.717,
+      "to": 2.837,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 4.195,
-      "to": 4.835,
+      "from": 4.283,
+      "to": 4.923,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m5600",
-      "from": 7.104,
-      "to": 8.704,
+      "from": 7.23,
+      "to": 8.83,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m8300",
-      "from": 10.634,
-      "to": 11.034,
+      "from": 10.918,
+      "to": 11.318,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9800",
-      "from": 11.677,
-      "to": 12.317,
+      "from": 11.98,
+      "to": 12.62,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m10400",
-      "from": 13.98,
-      "to": 14.38,
+      "from": 14.383,
+      "to": 14.783,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11600",
-      "from": 14.861,
-      "to": 16.461,
+      "from": 15.344,
+      "to": 16.944,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16600",
-      "from": 18.765,
-      "to": 19.405,
+      "from": 19.249,
+      "to": 19.889,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m18900",
-      "from": 20.672,
-      "to": 21.469,
-      "k": 0.886,
+      "from": 21.171,
+      "to": 21.973,
+      "k": 0.891,
       "anchored": false
      },
      {
       "moment": "m19500",
-      "from": 21.169,
-      "to": 21.889,
+      "from": 21.673,
+      "to": 22.393,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m21500",
-      "from": 23.288,
-      "to": 23.738,
+      "from": 23.927,
+      "to": 24.377,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m22700",
-      "from": 24.454,
-      "to": 25.504,
+      "from": 25.112,
+      "to": 26.162,
       "k": 1,
       "anchored": true
      }
@@ -36753,8 +35557,8 @@
     }
    ],
    "solved": {
-    "at": 1793319702830,
-    "voice": "1h9v73y",
+    "at": 1793449053117,
+    "voice": "1jgimc9",
     "moved": [
      {
       "moment": "m0",
@@ -36765,78 +35569,78 @@
      },
      {
       "moment": "m1300",
-      "from": 1.535,
-      "to": 3.535,
+      "from": 1.599,
+      "to": 3.599,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2600",
-      "from": 3.28,
-      "to": 4.38,
+      "from": 3.389,
+      "to": 4.489,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3100",
-      "from": 4.362,
-      "to": 5.482,
+      "from": 4.513,
+      "to": 5.633,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 7.948,
-      "to": 9.348,
+      "from": 8.244,
+      "to": 9.644,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 10.131,
-      "to": 10.631,
+      "from": 10.49,
+      "to": 10.99,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10400",
-      "from": 11.416,
-      "to": 12.38,
-      "k": 0.689,
+      "from": 11.816,
+      "to": 12.82,
+      "k": 0.717,
       "anchored": true
      },
      {
       "moment": "m14200",
-      "from": 12.38,
-      "to": 14.46,
+      "from": 12.82,
+      "to": 14.9,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m18400",
-      "from": 16.114,
-      "to": 16.914,
+      "from": 16.696,
+      "to": 17.496,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m21000",
-      "from": 17.999,
-      "to": 19.663,
-      "k": 0.693,
+      "from": 18.587,
+      "to": 20.255,
+      "k": 0.695,
       "anchored": true
      },
      {
       "moment": "m24300",
-      "from": 19.663,
-      "to": 21.513,
+      "from": 20.255,
+      "to": 22.105,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m26000",
-      "from": 21.647,
-      "to": 23.327,
+      "from": 22.305,
+      "to": 23.985,
       "k": 1.6,
       "anchored": true
      }
@@ -37340,8 +36144,8 @@
     }
    ],
    "solved": {
-    "at": 1793317405486,
-    "voice": "d93exs",
+    "at": 1793449053224,
+    "voice": "v8vtnx",
     "moved": [
      {
       "moment": "m0",
@@ -37352,99 +36156,99 @@
      },
      {
       "moment": "m1000",
-      "from": 1.798,
-      "to": 2.398,
+      "from": 1.816,
+      "to": 2.416,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2200",
-      "from": 2.942,
-      "to": 4.042,
+      "from": 2.999,
+      "to": 4.099,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 4.125,
-      "to": 4.625,
+      "from": 4.26,
+      "to": 4.76,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3700",
-      "from": 4.967,
-      "to": 6.267,
+      "from": 5.121,
+      "to": 6.421,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 6.591,
-      "to": 7.132,
-      "k": 0.902,
+      "from": 6.783,
+      "to": 7.363,
+      "k": 0.967,
       "anchored": true
      },
      {
       "moment": "m5600",
-      "from": 7.132,
-      "to": 7.573,
+      "from": 7.363,
+      "to": 7.804,
       "k": 0.882,
       "anchored": true
      },
      {
       "moment": "m6700",
-      "from": 7.573,
-      "to": 9.623,
+      "from": 7.804,
+      "to": 9.854,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8450",
-      "from": 9.578,
-      "to": 9.928,
+      "from": 9.886,
+      "to": 10.236,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9500",
-      "from": 10.339,
-      "to": 10.94,
+      "from": 10.646,
+      "to": 11.247,
       "k": 0.751,
       "anchored": true
      },
      {
       "moment": "m10100",
-      "from": 10.74,
-      "to": 11.662,
-      "k": 0.838,
+      "from": 11.047,
+      "to": 11.97,
+      "k": 0.839,
       "anchored": true
      },
      {
       "moment": "m11200",
-      "from": 11.662,
-      "to": 12.263,
-      "k": 0.601,
+      "from": 11.97,
+      "to": 12.633,
+      "k": 0.663,
       "anchored": true
      },
      {
       "moment": "m12500",
-      "from": 12.263,
-      "to": 13.567,
-      "k": 1.185,
+      "from": 12.633,
+      "to": 13.94,
+      "k": 1.188,
       "anchored": true
      },
      {
       "moment": "m14300",
-      "from": 14.567,
-      "to": 16.167,
+      "from": 14.94,
+      "to": 16.54,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m18600",
-      "from": 18.561,
-      "to": 19.361,
+      "from": 18.981,
+      "to": 19.781,
       "k": 1,
       "anchored": false
      }
@@ -37925,90 +36729,90 @@
     }
    ],
    "solved": {
-    "at": 1793317414486,
-    "voice": "si3i9k",
+    "at": 1793449055564,
+    "voice": "1o8ys2y",
     "moved": [
      {
       "moment": "m600",
-      "from": 0.01,
-      "to": 0.97,
+      "from": 0.051,
+      "to": 1.011,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m2700",
-      "from": 3.498,
-      "to": 9.458,
+      "from": 3.6,
+      "to": 9.56,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 6.565,
-      "to": 11.505,
+      "from": 6.772,
+      "to": 11.712,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m5000",
-      "from": 7.647,
-      "to": 8.047,
+      "from": 7.891,
+      "to": 8.291,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 11.401,
-      "to": 11.925,
-      "k": 0.953,
+      "from": 11.927,
+      "to": 12.477,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m9500",
-      "from": 11.723,
-      "to": 12.223,
-      "k": 1,
+      "from": 12.478,
+      "to": 12.79,
+      "k": 0.625,
       "anchored": false
      },
      {
       "moment": "m11600",
-      "from": 12.223,
-      "to": 13.566,
-      "k": 0.959,
+      "from": 12.79,
+      "to": 14.153,
+      "k": 0.974,
       "anchored": true
      },
      {
       "moment": "m12400",
-      "from": 12.966,
-      "to": 13.916,
+      "from": 13.553,
+      "to": 14.503,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 14.031,
-      "to": 14.831,
+      "from": 14.618,
+      "to": 15.418,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13900",
-      "from": 15.196,
-      "to": 16.652,
-      "k": 0.939,
+      "from": 15.823,
+      "to": 17.299,
+      "k": 0.952,
       "anchored": true
      },
      {
       "moment": "m15400",
-      "from": 16.602,
-      "to": 17.024,
+      "from": 17.249,
+      "to": 17.671,
       "k": 0.703,
       "anchored": true
      },
      {
       "moment": "m16000",
-      "from": 17.024,
-      "to": 17.374,
+      "from": 17.671,
+      "to": 18.021,
       "k": 1,
       "anchored": true
      }
@@ -38499,62 +37303,62 @@
     }
    ],
    "solved": {
-    "at": 1793319704631,
-    "voice": "g1v4gg",
+    "at": 1793449056161,
+    "voice": "143v740",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.085,
-      "k": 0.723,
+      "to": 1.146,
+      "k": 0.764,
       "anchored": false
      },
      {
       "moment": "m1150",
-      "from": 0.735,
-      "to": 3.891,
-      "k": 1.59,
+      "from": 0.796,
+      "to": 3.972,
+      "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m3500",
-      "from": 4.891,
-      "to": 6.118,
-      "k": 1.205,
+      "from": 4.998,
+      "to": 6.347,
+      "k": 1.325,
       "anchored": true
      },
      {
       "moment": "m4450",
-      "from": 7.118,
-      "to": 8.763,
+      "from": 7.347,
+      "to": 8.992,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 9.946,
-      "to": 12.039,
+      "from": 10.34,
+      "to": 12.433,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m10800",
-      "from": 14.013,
-      "to": 14.985,
+      "from": 14.617,
+      "to": 15.589,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11900",
-      "from": 15.582,
-      "to": 17.291,
-      "k": 1.152,
+      "from": 16.194,
+      "to": 17.919,
+      "k": 1.162,
       "anchored": false
      },
      {
       "moment": "m13800",
-      "from": 18.291,
-      "to": 20.611,
+      "from": 18.919,
+      "to": 21.239,
       "k": 1.6,
       "anchored": true
      }
@@ -39343,132 +38147,132 @@
     }
    ],
    "solved": {
-    "at": 1793317545677,
-    "voice": "16ssgxz",
+    "at": 1793449064059,
+    "voice": "sx30qx",
     "moved": [
      {
       "moment": "m50",
-      "from": 0.039,
-      "to": 2.114,
-      "k": 0.814,
+      "from": 0.04,
+      "to": 2.152,
+      "k": 0.828,
       "anchored": false
      },
      {
       "moment": "m2200",
-      "from": 1.714,
-      "to": 2.314,
+      "from": 1.752,
+      "to": 2.352,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 2.615,
-      "to": 5.862,
+      "from": 2.734,
+      "to": 5.978,
       "k": 0.854,
       "anchored": true
      },
      {
       "moment": "m7950",
-      "from": 5.862,
-      "to": 6.672,
+      "from": 5.978,
+      "to": 6.788,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9300",
-      "from": 6.944,
-      "to": 11.027,
-      "k": 0.95,
+      "from": 7.099,
+      "to": 11.201,
+      "k": 0.954,
       "anchored": true
      },
      {
       "moment": "m10120",
-      "from": 7.547,
-      "to": 8.147,
+      "from": 7.721,
+      "to": 8.321,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10920",
-      "from": 8.311,
-      "to": 8.911,
+      "from": 8.484,
+      "to": 9.084,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12900",
-      "from": 10.2,
-      "to": 10.6,
+      "from": 10.371,
+      "to": 10.771,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m14600",
-      "from": 11.706,
-      "to": 12.951,
+      "from": 11.935,
+      "to": 13.18,
       "k": 0.889,
       "anchored": true
      },
      {
       "moment": "m16200",
-      "from": 12.951,
-      "to": 13.641,
+      "from": 13.18,
+      "to": 13.87,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17600",
-      "from": 14.416,
-      "to": 15.239,
+      "from": 14.725,
+      "to": 15.548,
       "k": 0.914,
       "anchored": true
      },
      {
       "moment": "m18300",
-      "from": 15.039,
-      "to": 15.871,
-      "k": 0.924,
+      "from": 15.348,
+      "to": 16.2,
+      "k": 0.947,
       "anchored": true
      },
      {
       "moment": "m18950",
-      "from": 15.621,
-      "to": 16.464,
-      "k": 0.936,
+      "from": 15.95,
+      "to": 16.807,
+      "k": 0.952,
       "anchored": true
      },
      {
       "moment": "m19300",
-      "from": 15.914,
-      "to": 16.628,
-      "k": 1.02,
+      "from": 16.257,
+      "to": 17.056,
+      "k": 1.141,
       "anchored": false
      },
      {
       "moment": "m21350",
-      "from": 17.628,
-      "to": 18.978,
+      "from": 18.056,
+      "to": 19.406,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m23650",
-      "from": 19.596,
-      "to": 20.306,
+      "from": 20.142,
+      "to": 20.852,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m25400",
-      "from": 20.72,
-      "to": 21.12,
+      "from": 21.305,
+      "to": 21.705,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m26400",
-      "from": 21.303,
-      "to": 22.153,
+      "from": 21.906,
+      "to": 22.756,
       "k": 1,
       "anchored": true
      }
@@ -40023,90 +38827,90 @@
     }
    ],
    "solved": {
-    "at": 1793317554695,
-    "voice": "1usvw1e",
+    "at": 1793449064106,
+    "voice": "1h4hp7i",
     "moved": [
      {
       "moment": "m500",
-      "from": 0.091,
-      "to": 2.391,
+      "from": 0.131,
+      "to": 2.431,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2200",
-      "from": 2.882,
-      "to": 3.69,
-      "k": 1.347,
+      "from": 3.084,
+      "to": 3.932,
+      "k": 1.413,
       "anchored": true
      },
      {
       "moment": "m2800",
-      "from": 4.69,
-      "to": 5.29,
+      "from": 4.932,
+      "to": 5.532,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3700",
-      "from": 6.075,
-      "to": 7.925,
+      "from": 6.317,
+      "to": 8.167,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5500",
-      "from": 8.325,
-      "to": 9.375,
+      "from": 8.625,
+      "to": 9.675,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7000",
-      "from": 9.892,
-      "to": 10.292,
+      "from": 10.27,
+      "to": 10.67,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7200",
-      "from": 10.917,
-      "to": 11.317,
+      "from": 11.334,
+      "to": 11.734,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 12.054,
-      "to": 12.454,
+      "from": 12.489,
+      "to": 12.889,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9600",
-      "from": 13.267,
-      "to": 14.967,
+      "from": 13.722,
+      "to": 15.422,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11300",
-      "from": 15.453,
-      "to": 16.653,
+      "from": 15.949,
+      "to": 17.149,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12200",
-      "from": 16.696,
-      "to": 17.157,
-      "k": 0.659,
+      "from": 17.234,
+      "to": 17.675,
+      "k": 0.63,
       "anchored": true
      },
      {
       "moment": "m13000",
-      "from": 17.157,
-      "to": 18.857,
+      "from": 17.675,
+      "to": 19.375,
       "k": 1,
       "anchored": true
      }
@@ -41055,132 +39859,132 @@
     }
    ],
    "solved": {
-    "at": 1793317605328,
-    "voice": "bdpjck",
+    "at": 1793449074143,
+    "voice": "1oz8koc",
     "moved": [
      {
       "moment": "m300",
       "from": 0,
-      "to": 0.993,
-      "k": 0.903,
+      "to": 0.992,
+      "k": 0.902,
       "anchored": true
      },
      {
       "moment": "m1000",
-      "from": 0.593,
-      "to": 1.643,
+      "from": 0.592,
+      "to": 1.642,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 1.395,
-      "to": 1.91,
+      "from": 1.414,
+      "to": 1.929,
       "k": 0.858,
       "anchored": true
      },
      {
       "moment": "m1950",
-      "from": 1.56,
-      "to": 2.207,
-      "k": 0.809,
+      "from": 1.579,
+      "to": 2.225,
+      "k": 0.808,
       "anchored": false
      },
      {
       "moment": "m2400",
-      "from": 1.857,
-      "to": 2.809,
-      "k": 0.907,
+      "from": 1.875,
+      "to": 2.826,
+      "k": 0.906,
       "anchored": true
      },
      {
       "moment": "m3100",
-      "from": 2.459,
-      "to": 3.747,
-      "k": 1.227,
+      "from": 2.476,
+      "to": 3.842,
+      "k": 1.301,
       "anchored": true
      },
      {
       "moment": "m3800",
-      "from": 4.747,
-      "to": 6.507,
+      "from": 4.842,
+      "to": 6.602,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m5100",
-      "from": 8.041,
-      "to": 9.472,
-      "k": 1.193,
+      "from": 8.293,
+      "to": 9.743,
+      "k": 1.208,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 10.472,
-      "to": 11.838,
-      "k": 1.093,
+      "from": 10.743,
+      "to": 12.267,
+      "k": 1.219,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 12.838,
-      "to": 14.138,
+      "from": 13.267,
+      "to": 14.567,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7400",
-      "from": 14.217,
-      "to": 21.917,
+      "from": 14.684,
+      "to": 22.384,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m9800",
-      "from": 18.352,
-      "to": 20.352,
+      "from": 18.934,
+      "to": 20.934,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10600",
-      "from": 19.374,
-      "to": 20.886,
-      "k": 0.756,
+      "from": 19.955,
+      "to": 21.527,
+      "k": 0.786,
       "anchored": true
      },
      {
       "moment": "m12450",
-      "from": 20.736,
-      "to": 22.519,
-      "k": 0.759,
+      "from": 21.377,
+      "to": 23.173,
+      "k": 0.764,
       "anchored": true
      },
      {
       "moment": "m14050",
-      "from": 21.769,
-      "to": 22.818,
-      "k": 0.777,
+      "from": 22.423,
+      "to": 23.478,
+      "k": 0.782,
       "anchored": false
      },
      {
       "moment": "m14900",
-      "from": 22.318,
-      "to": 23.256,
-      "k": 0.809,
+      "from": 22.978,
+      "to": 23.931,
+      "k": 0.821,
       "anchored": true
      },
      {
       "moment": "m15680",
-      "from": 22.876,
-      "to": 23.609,
-      "k": 1.409,
+      "from": 23.551,
+      "to": 24.328,
+      "k": 1.495,
       "anchored": false
      },
      {
       "moment": "m18100",
-      "from": 24.609,
-      "to": 25.609,
+      "from": 25.328,
+      "to": 26.328,
       "k": 1,
       "anchored": true
      }
@@ -41490,42 +40294,42 @@
     }
    ],
    "solved": {
-    "at": 1793317651082,
-    "voice": "1xqd29l",
+    "at": 1793449085130,
+    "voice": "1dfxwjp",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.872,
-      "k": 1.498,
+      "to": 1.976,
+      "k": 1.581,
       "anchored": false
      },
      {
       "moment": "m1000",
-      "from": 2.872,
-      "to": 10.672,
+      "from": 2.976,
+      "to": 10.776,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8500",
-      "from": 11.246,
-      "to": 11.707,
-      "k": 0.922,
+      "from": 11.762,
+      "to": 12.237,
+      "k": 0.949,
       "anchored": true
      },
      {
       "moment": "m9150",
-      "from": 11.707,
-      "to": 13.232,
-      "k": 0.824,
+      "from": 12.237,
+      "to": 13.807,
+      "k": 0.849,
       "anchored": false
      },
      {
       "moment": "m11300",
-      "from": 13.232,
-      "to": 15.079,
-      "k": 1.119,
+      "from": 13.807,
+      "to": 15.693,
+      "k": 1.143,
       "anchored": true
      }
     ],
@@ -41934,84 +40738,84 @@
     }
    ],
    "solved": {
-    "at": 1793317694759,
-    "voice": "1nvqcnm",
+    "at": 1793449085173,
+    "voice": "10e1nk7",
     "moved": [
      {
       "moment": "m500",
       "from": 0.131,
-      "to": 1.081,
-      "k": 1.187,
+      "to": 1.196,
+      "k": 1.331,
       "anchored": true
      },
      {
       "moment": "m1200",
-      "from": 2.081,
-      "to": 3.327,
-      "k": 0.692,
+      "from": 2.196,
+      "to": 3.439,
+      "k": 0.691,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 3.327,
-      "to": 3.727,
+      "from": 3.439,
+      "to": 3.839,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 4.512,
-      "to": 5.212,
+      "from": 4.661,
+      "to": 5.361,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5300",
-      "from": 5.214,
-      "to": 5.914,
+      "from": 5.362,
+      "to": 6.062,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 6.499,
-      "to": 7.299,
+      "from": 6.663,
+      "to": 7.463,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 7.161,
-      "to": 7.727,
-      "k": 1.132,
+      "from": 7.364,
+      "to": 7.925,
+      "k": 1.122,
       "anchored": true
      },
      {
       "moment": "m7000",
-      "from": 8.727,
-      "to": 9.327,
+      "from": 8.925,
+      "to": 9.525,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7800",
-      "from": 10.092,
-      "to": 10.492,
+      "from": 10.326,
+      "to": 10.726,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9400",
-      "from": 10.934,
-      "to": 11.734,
+      "from": 11.187,
+      "to": 11.987,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10600",
-      "from": 12.411,
-      "to": 14.048,
-      "k": 1.364,
+      "from": 12.686,
+      "to": 14.385,
+      "k": 1.416,
       "anchored": true
      }
     ],
@@ -42914,174 +41718,174 @@
     }
    ],
    "solved": {
-    "at": 1793319709912,
-    "voice": "13twy0",
+    "at": 1793449085752,
+    "voice": "10tpw5k",
     "moved": [
      {
       "moment": "m300",
-      "from": 0.147,
-      "to": 1.63,
-      "k": 0.645,
+      "from": 0.154,
+      "to": 1.674,
+      "k": 0.661,
       "anchored": false
      },
      {
       "moment": "m1900",
-      "from": 0.93,
-      "to": 1.763,
-      "k": 0.925,
+      "from": 0.974,
+      "to": 1.846,
+      "k": 0.969,
       "anchored": false
      },
      {
       "moment": "m3600",
-      "from": 1.763,
-      "to": 2.908,
-      "k": 1.272,
+      "from": 1.846,
+      "to": 3.008,
+      "k": 1.291,
       "anchored": true
      },
      {
       "moment": "m4700",
-      "from": 3.908,
-      "to": 4.733,
-      "k": 1.031,
+      "from": 4.008,
+      "to": 4.91,
+      "k": 1.128,
       "anchored": true
      },
      {
       "moment": "m5700",
-      "from": 5.733,
-      "to": 6.533,
+      "from": 5.91,
+      "to": 6.71,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7500",
-      "from": 7.296,
-      "to": 10.496,
+      "from": 7.511,
+      "to": 10.711,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 11.18,
-      "to": 12.14,
+      "from": 11.598,
+      "to": 12.558,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 13.577,
-      "to": 13.977,
+      "from": 14.036,
+      "to": 14.436,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13500",
-      "from": 14.486,
-      "to": 14.946,
-      "k": 0.767,
+      "from": 14.985,
+      "to": 15.446,
+      "k": 0.768,
       "anchored": true
      },
      {
       "moment": "m14400",
-      "from": 14.946,
-      "to": 15.489,
-      "k": 1.086,
+      "from": 15.446,
+      "to": 16.088,
+      "k": 1.284,
       "anchored": true
      },
      {
       "moment": "m15300",
-      "from": 16.489,
-      "to": 18.135,
-      "k": 1.372,
+      "from": 17.088,
+      "to": 18.812,
+      "k": 1.437,
       "anchored": true
      },
      {
       "moment": "m16600",
-      "from": 19.135,
-      "to": 20.035,
+      "from": 19.812,
+      "to": 20.712,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m17600",
-      "from": 20.778,
-      "to": 22.504,
-      "k": 1.438,
+      "from": 21.495,
+      "to": 23.28,
+      "k": 1.488,
       "anchored": true
      },
      {
       "moment": "m19600",
-      "from": 23.504,
-      "to": 25.104,
+      "from": 24.28,
+      "to": 25.88,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m21600",
-      "from": 26.675,
-      "to": 28.275,
+      "from": 27.596,
+      "to": 29.196,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m23500",
-      "from": 29.941,
-      "to": 31.061,
+      "from": 30.929,
+      "to": 32.049,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m27000",
-      "from": 35.305,
-      "to": 36.605,
+      "from": 36.513,
+      "to": 37.813,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m29000",
-      "from": 37.527,
-      "to": 39.249,
+      "from": 38.774,
+      "to": 40.496,
       "k": 1.001,
       "anchored": true
      },
      {
       "moment": "m30650",
-      "from": 40.249,
-      "to": 40.979,
+      "from": 41.496,
+      "to": 42.226,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m32600",
-      "from": 41.25,
-      "to": 42.15,
+      "from": 42.517,
+      "to": 43.417,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m34000",
-      "from": 42.693,
-      "to": 43.813,
+      "from": 44,
+      "to": 45.12,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m36000",
-      "from": 44.996,
-      "to": 46.326,
-      "k": 1.023,
+      "from": 46.323,
+      "to": 47.731,
+      "k": 1.083,
       "anchored": true
      },
      {
       "moment": "m36200",
-      "from": 47.326,
-      "to": 48.656,
+      "from": 48.731,
+      "to": 50.061,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m38600",
-      "from": 48.993,
-      "to": 49.793,
+      "from": 50.438,
+      "to": 51.238,
       "k": 1.6,
       "anchored": true
      }
@@ -43592,90 +42396,90 @@
     }
    ],
    "solved": {
-    "at": 1793317776177,
-    "voice": "1wq9jnw",
+    "at": 1793449085812,
+    "voice": "1epof3t",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.772,
-      "k": 0.99,
+      "to": 2.8,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m1900",
-      "from": 1.872,
-      "to": 2.472,
+      "from": 1.982,
+      "to": 2.582,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3500",
-      "from": 3.354,
-      "to": 4.454,
+      "from": 3.51,
+      "to": 4.61,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4500",
-      "from": 4.375,
-      "to": 4.875,
+      "from": 4.535,
+      "to": 5.035,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 5.121,
-      "to": 5.716,
-      "k": 0.991,
+      "from": 5.322,
+      "to": 5.922,
+      "k": 1,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 5.716,
-      "to": 6.31,
-      "k": 0.991,
+      "from": 5.947,
+      "to": 6.547,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m8000",
-      "from": 6.31,
-      "to": 6.91,
+      "from": 6.572,
+      "to": 7.172,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9000",
-      "from": 7.689,
-      "to": 8.841,
+      "from": 7.971,
+      "to": 9.123,
       "k": 0.96,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 8.541,
-      "to": 9.141,
+      "from": 8.823,
+      "to": 9.423,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13700",
-      "from": 9.323,
-      "to": 11.492,
-      "k": 1.356,
+      "from": 9.585,
+      "to": 11.814,
+      "k": 1.393,
       "anchored": true
      },
      {
       "moment": "m16800",
-      "from": 12.492,
-      "to": 14.292,
+      "from": 12.814,
+      "to": 14.614,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19400",
-      "from": 14.691,
-      "to": 17.191,
+      "from": 15.037,
+      "to": 17.537,
       "k": 1,
       "anchored": true
      }
@@ -44324,140 +43128,140 @@
     }
    ],
    "solved": {
-    "at": 1793317886920,
-    "voice": "1bxnlay",
+    "at": 1793449094580,
+    "voice": "10fbv9s",
     "moved": [
      {
       "moment": "m300",
-      "from": 0.338,
-      "to": 2.638,
+      "from": 0.342,
+      "to": 2.642,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m1900",
-      "from": 2.138,
-      "to": 2.938,
+      "from": 2.165,
+      "to": 2.965,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3000",
-      "from": 3.261,
-      "to": 3.661,
-      "k": 1,
+      "from": 3.311,
+      "to": 3.715,
+      "k": 1.01,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 4.624,
-      "to": 5.224,
+      "from": 4.715,
+      "to": 5.315,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4100",
-      "from": 5.646,
-      "to": 8.206,
+      "from": 5.778,
+      "to": 8.338,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5800",
-      "from": 7.831,
-      "to": 8.631,
+      "from": 8.064,
+      "to": 8.864,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6300",
-      "from": 9.053,
-      "to": 10.837,
-      "k": 0.939,
+      "from": 9.307,
+      "to": 11.172,
+      "k": 0.982,
       "anchored": true
      },
      {
       "moment": "m8800",
-      "from": 10.837,
-      "to": 11.475,
-      "k": 0.709,
+      "from": 11.172,
+      "to": 11.811,
+      "k": 0.71,
       "anchored": true
      },
      {
       "moment": "m9500",
-      "from": 11.275,
-      "to": 11.675,
+      "from": 11.611,
+      "to": 12.011,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m11200",
-      "from": 12.34,
-      "to": 13.341,
+      "from": 12.676,
+      "to": 13.677,
       "k": 0.667,
       "anchored": true
      },
      {
       "moment": "m11800",
-      "from": 12.441,
-      "to": 13.641,
+      "from": 12.777,
+      "to": 13.977,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 13.893,
-      "to": 14.493,
+      "from": 14.253,
+      "to": 14.853,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13600",
-      "from": 15.057,
-      "to": 15.777,
+      "from": 15.438,
+      "to": 16.158,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m14600",
-      "from": 18.062,
-      "to": 18.562,
-      "k": 1,
+      "from": 18.485,
+      "to": 18.988,
+      "k": 1.006,
       "anchored": true
      },
      {
       "moment": "m17700",
-      "from": 19.524,
-      "to": 20.107,
-      "k": 1.166,
+      "from": 19.988,
+      "to": 20.611,
+      "k": 1.246,
       "anchored": true
      },
      {
       "moment": "m21600",
-      "from": 21.107,
-      "to": 21.957,
+      "from": 21.611,
+      "to": 22.461,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m23900",
-      "from": 22.911,
-      "to": 23.811,
+      "from": 23.456,
+      "to": 24.356,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m26300",
-      "from": 24.357,
-      "to": 24.707,
+      "from": 24.96,
+      "to": 25.31,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m27400",
-      "from": 25.133,
-      "to": 26.353,
-      "k": 0.718,
+      "from": 25.758,
+      "to": 27.014,
+      "k": 0.739,
       "anchored": false
      }
     ],
@@ -44965,98 +43769,98 @@
     }
    ],
    "solved": {
-    "at": 1793317892462,
-    "voice": "1gvwe25",
+    "at": 1793449094634,
+    "voice": "2xazg",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.074,
-      "k": 0.976,
+      "to": 1.1,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m1600",
-      "from": 1.074,
-      "to": 1.674,
+      "from": 1.135,
+      "to": 1.735,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3400",
-      "from": 2.359,
-      "to": 2.959,
+      "from": 2.44,
+      "to": 3.04,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4400",
-      "from": 3.643,
-      "to": 4.145,
-      "k": 0.837,
+      "from": 3.765,
+      "to": 4.328,
+      "k": 0.938,
       "anchored": true
      },
      {
       "moment": "m5600",
-      "from": 4.145,
-      "to": 4.645,
+      "from": 4.328,
+      "to": 4.828,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7300",
-      "from": 5.128,
-      "to": 6.328,
+      "from": 5.311,
+      "to": 6.511,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8300",
-      "from": 6.753,
-      "to": 7.653,
+      "from": 6.938,
+      "to": 7.838,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9200",
-      "from": 7.735,
-      "to": 8.235,
+      "from": 7.932,
+      "to": 8.432,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m9900",
-      "from": 8.499,
-      "to": 9.321,
-      "k": 0.822,
+      "from": 8.706,
+      "to": 9.549,
+      "k": 0.843,
       "anchored": true
      },
      {
       "moment": "m11300",
-      "from": 9.321,
-      "to": 11.167,
-      "k": 1.42,
+      "from": 9.549,
+      "to": 11.497,
+      "k": 1.498,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 12.167,
-      "to": 13.267,
+      "from": 12.497,
+      "to": 13.597,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13600",
-      "from": 13.59,
-      "to": 15.51,
+      "from": 13.92,
+      "to": 15.84,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m16150",
-      "from": 16.657,
-      "to": 17.78,
-      "k": 1.07,
+      "from": 17.068,
+      "to": 18.233,
+      "k": 1.11,
       "anchored": true
      }
     ],
@@ -45799,90 +44603,90 @@
     }
    ],
    "solved": {
-    "at": 1793317918490,
-    "voice": "nh6fx3",
+    "at": 1793449100394,
+    "voice": "y3zgj0",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 1.966,
-      "k": 1.229,
+      "to": 2.122,
+      "k": 1.326,
       "anchored": false
      },
      {
       "moment": "m1700",
-      "from": 2.966,
-      "to": 3.952,
-      "k": 1.233,
+      "from": 3.122,
+      "to": 4.165,
+      "k": 1.304,
       "anchored": true
      },
      {
       "moment": "m2400",
-      "from": 4.952,
-      "to": 6.124,
+      "from": 5.165,
+      "to": 6.336,
       "k": 0.781,
       "anchored": true
      },
      {
       "moment": "m3450",
-      "from": 5.674,
-      "to": 7.174,
+      "from": 5.886,
+      "to": 7.386,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4500",
-      "from": 6.938,
-      "to": 8.4,
-      "k": 0.975,
+      "from": 7.167,
+      "to": 8.658,
+      "k": 0.994,
       "anchored": true
      },
      {
       "moment": "m5100",
-      "from": 7.5,
-      "to": 7.7,
+      "from": 7.758,
+      "to": 7.958,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m5750",
-      "from": 8.108,
-      "to": 8.308,
+      "from": 8.399,
+      "to": 8.599,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m6900",
-      "from": 9.185,
-      "to": 10.729,
-      "k": 0.908,
+      "from": 9.532,
+      "to": 11.113,
+      "k": 0.93,
       "anchored": true
      },
      {
       "moment": "m8800",
-      "from": 10.729,
-      "to": 13.155,
-      "k": 0.866,
+      "from": 11.113,
+      "to": 13.578,
+      "k": 0.88,
       "anchored": false
      },
      {
       "moment": "m10800",
-      "from": 12.355,
-      "to": 14.179,
-      "k": 0.877,
+      "from": 12.778,
+      "to": 14.666,
+      "k": 0.908,
       "anchored": true
      },
      {
       "moment": "m12440",
-      "from": 13.739,
-      "to": 15.442,
-      "k": 0.869,
+      "from": 14.226,
+      "to": 15.994,
+      "k": 0.902,
       "anchored": false
      },
      {
       "moment": "m14080",
-      "from": 15.122,
-      "to": 15.802,
+      "from": 15.674,
+      "to": 16.354,
       "k": 1,
       "anchored": false
      }
@@ -46432,83 +45236,83 @@
     }
    ],
    "solved": {
-    "at": 1793318978208,
-    "voice": "srwypw",
+    "at": 1793449100567,
+    "voice": "1toll1x",
     "moved": [
      {
       "moment": "m50",
-      "from": 0.107,
-      "to": 1.307,
+      "from": 0.111,
+      "to": 1.311,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m800",
-      "from": 1.718,
-      "to": 2.418,
+      "from": 1.772,
+      "to": 2.472,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1700",
-      "from": 3.023,
-      "to": 3.523,
+      "from": 3.093,
+      "to": 3.593,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2600",
-      "from": 3.586,
-      "to": 4.086,
+      "from": 3.674,
+      "to": 4.174,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4300",
-      "from": 4.69,
-      "to": 6.69,
+      "from": 4.835,
+      "to": 6.835,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 7.059,
-      "to": 11.759,
+      "from": 7.282,
+      "to": 11.982,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8400",
-      "from": 9.571,
-      "to": 11.834,
-      "k": 0.905,
+      "from": 9.934,
+      "to": 12.218,
+      "k": 0.914,
       "anchored": true
      },
      {
       "moment": "m9400",
-      "from": 10.334,
-      "to": 10.79,
-      "k": 0.651,
+      "from": 10.718,
+      "to": 11.154,
+      "k": 0.623,
       "anchored": true
      },
      {
       "moment": "m11300",
-      "from": 10.79,
-      "to": 12.693,
-      "k": 1.002,
+      "from": 11.154,
+      "to": 13.161,
+      "k": 1.056,
       "anchored": true
      },
      {
       "moment": "m13300",
-      "from": 13.693,
-      "to": 15.393,
+      "from": 14.161,
+      "to": 15.861,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15000",
-      "from": 15.916,
-      "to": 16.816,
+      "from": 16.447,
+      "to": 17.347,
       "k": 1,
       "anchored": true
      }
@@ -46844,48 +45648,48 @@
     }
    ],
    "solved": {
-    "at": 1793318978822,
-    "voice": "6p8k",
+    "at": 1793449100742,
+    "voice": "zt80f3",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 3.761,
-      "k": 1.512,
+      "to": 3.926,
+      "k": 1.579,
       "anchored": false
      },
      {
       "moment": "m2900",
-      "from": 4.761,
-      "to": 5.461,
+      "from": 4.926,
+      "to": 5.626,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3800",
-      "from": 6.202,
-      "to": 7.202,
+      "from": 6.368,
+      "to": 7.368,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 7.772,
-      "to": 9.052,
+      "from": 8,
+      "to": 9.28,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m6200",
-      "from": 12.705,
-      "to": 13.665,
+      "from": 13.136,
+      "to": 14.096,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m12200",
-      "from": 16.124,
-      "to": 17.404,
+      "from": 16.619,
+      "to": 17.899,
       "k": 1.6,
       "anchored": true
      }
@@ -47545,8 +46349,8 @@
     }
    ],
    "solved": {
-    "at": 1793318053699,
-    "voice": "1u31102",
+    "at": 1793449108545,
+    "voice": "1hjs1w",
     "moved": [
      {
       "moment": "m-470",
@@ -47557,64 +46361,64 @@
      },
      {
       "moment": "m1600",
-      "from": 2.348,
-      "to": 2.648,
+      "from": 2.401,
+      "to": 2.701,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m2740",
-      "from": 3.069,
-      "to": 4.069,
+      "from": 3.122,
+      "to": 4.122,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3300",
-      "from": 4.831,
-      "to": 6.301,
-      "k": 0.817,
+      "from": 5.005,
+      "to": 6.533,
+      "k": 0.849,
       "anchored": true
      },
      {
       "moment": "m4350",
-      "from": 5.551,
-      "to": 7.093,
-      "k": 0.752,
+      "from": 5.783,
+      "to": 7.449,
+      "k": 0.813,
       "anchored": false
      },
      {
       "moment": "m6600",
-      "from": 7.093,
-      "to": 8.053,
+      "from": 7.449,
+      "to": 8.409,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9400",
-      "from": 10.877,
-      "to": 12.677,
+      "from": 11.334,
+      "to": 13.134,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9800",
-      "from": 12.961,
-      "to": 14.661,
+      "from": 13.481,
+      "to": 15.181,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11050",
-      "from": 14.343,
-      "to": 14.943,
+      "from": 14.905,
+      "to": 15.505,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 15.505,
-      "to": 15.905,
+      "from": 16.129,
+      "to": 16.529,
       "k": 1,
       "anchored": true
      }
@@ -48003,83 +46807,83 @@
     }
    ],
    "solved": {
-    "at": 1793318094304,
-    "voice": "11tv88e",
+    "at": 1793449108604,
+    "voice": "180gw3v",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 0.895,
-      "k": 0.994,
+      "to": 0.9,
+      "k": 1,
       "anchored": false
      },
      {
       "moment": "m1000",
-      "from": 0.895,
-      "to": 1.383,
-      "k": 1.22,
+      "from": 0.914,
+      "to": 1.481,
+      "k": 1.417,
       "anchored": true
      },
      {
       "moment": "m2000",
-      "from": 2.383,
-      "to": 3.023,
+      "from": 2.481,
+      "to": 3.121,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m6600",
-      "from": 4.894,
-      "to": 5.244,
+      "from": 5.091,
+      "to": 5.441,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m7800",
-      "from": 6.06,
-      "to": 6.66,
+      "from": 6.357,
+      "to": 6.957,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m8600",
-      "from": 7.447,
-      "to": 8.447,
+      "from": 7.784,
+      "to": 8.784,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9600",
-      "from": 9.213,
-      "to": 11.453,
+      "from": 9.61,
+      "to": 11.85,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m10400",
-      "from": 15.61,
-      "to": 16.89,
+      "from": 16.268,
+      "to": 17.548,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m11200",
-      "from": 18.556,
-      "to": 19.356,
+      "from": 19.315,
+      "to": 20.115,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 19.798,
-      "to": 20.359,
-      "k": 0.935,
+      "from": 20.557,
+      "to": 21.138,
+      "k": 0.968,
       "anchored": true
      },
      {
       "moment": "m12500",
-      "from": 20.259,
-      "to": 20.609,
+      "from": 21.038,
+      "to": 21.388,
       "k": 1,
       "anchored": true
      }
@@ -48817,76 +47621,76 @@
     }
    ],
    "solved": {
-    "at": 1793318979617,
-    "voice": "1c48yhm",
+    "at": 1793449108815,
+    "voice": "1mdok79",
     "moved": [
      {
       "moment": "m400",
-      "from": 1.135,
-      "to": 2.681,
-      "k": 0.966,
+      "from": 1.184,
+      "to": 2.733,
+      "k": 0.968,
       "anchored": true
      },
      {
       "moment": "m1100",
-      "from": 1.781,
-      "to": 2.92,
-      "k": 0.949,
+      "from": 1.833,
+      "to": 2.974,
+      "k": 0.951,
       "anchored": false
      },
      {
       "moment": "m1900",
-      "from": 2.52,
-      "to": 5.22,
+      "from": 2.574,
+      "to": 5.274,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3600",
-      "from": 4.249,
-      "to": 4.599,
+      "from": 4.353,
+      "to": 4.703,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m4700",
-      "from": 5.368,
-      "to": 6.988,
+      "from": 5.504,
+      "to": 7.124,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6500",
-      "from": 7.193,
-      "to": 9.805,
-      "k": 1.306,
+      "from": 7.33,
+      "to": 10.003,
+      "k": 1.337,
       "anchored": true
      },
      {
       "moment": "m8200",
-      "from": 10.805,
-      "to": 12.505,
+      "from": 11.003,
+      "to": 12.703,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 12.711,
-      "to": 14.411,
+      "from": 12.969,
+      "to": 14.669,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12600",
-      "from": 14.555,
-      "to": 17.583,
-      "k": 1.514,
+      "from": 14.834,
+      "to": 18.025,
+      "k": 1.595,
       "anchored": true
      },
      {
       "moment": "m14700",
-      "from": 18.583,
-      "to": 19.483,
+      "from": 19.025,
+      "to": 19.925,
       "k": 1,
       "anchored": true
      }
@@ -49426,125 +48230,125 @@
     }
    ],
    "solved": {
-    "at": 1793318369633,
-    "voice": "hwtvtm",
+    "at": 1793449108861,
+    "voice": "1a6cdv3",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 0.851,
-      "k": 0.946,
+      "to": 0.892,
+      "k": 0.991,
       "anchored": false
      },
      {
       "moment": "m1200",
-      "from": 0.851,
-      "to": 1.491,
+      "from": 0.892,
+      "to": 1.532,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m2800",
-      "from": 2.893,
-      "to": 3.593,
+      "from": 2.977,
+      "to": 3.677,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m3600",
-      "from": 3.934,
-      "to": 4.735,
-      "k": 1.335,
+      "from": 4.06,
+      "to": 4.964,
+      "k": 1.507,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 5.735,
-      "to": 6.235,
+      "from": 5.964,
+      "to": 6.464,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 6.917,
-      "to": 7.578,
-      "k": 1.102,
+      "from": 7.168,
+      "to": 7.851,
+      "k": 1.138,
       "anchored": true
      },
      {
       "moment": "m9000",
-      "from": 8.578,
-      "to": 9.538,
+      "from": 8.851,
+      "to": 9.811,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 10.561,
-      "to": 11.011,
+      "from": 10.876,
+      "to": 11.326,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10350",
-      "from": 11.162,
-      "to": 11.612,
+      "from": 11.478,
+      "to": 11.928,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m10800",
-      "from": 11.703,
-      "to": 12.153,
+      "from": 12.02,
+      "to": 12.47,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11800",
-      "from": 12.723,
-      "to": 13.173,
+      "from": 13.081,
+      "to": 13.531,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12500",
-      "from": 14.147,
-      "to": 14.651,
-      "k": 1.12,
+      "from": 14.504,
+      "to": 15.028,
+      "k": 1.164,
       "anchored": true
      },
      {
       "moment": "m13200",
-      "from": 15.651,
-      "to": 16.101,
+      "from": 16.028,
+      "to": 16.478,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m13450",
-      "from": 16.173,
-      "to": 17.133,
+      "from": 16.549,
+      "to": 17.509,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m13700",
-      "from": 18.558,
-      "to": 19.158,
-      "k": 1,
+      "from": 19.013,
+      "to": 19.66,
+      "k": 1.078,
       "anchored": true
      },
      {
       "moment": "m16700",
-      "from": 20.123,
-      "to": 22.372,
-      "k": 1.249,
+      "from": 20.66,
+      "to": 23.035,
+      "k": 1.319,
       "anchored": true
      },
      {
       "moment": "m19800",
-      "from": 23.372,
-      "to": 23.872,
+      "from": 24.035,
+      "to": 24.535,
       "k": 1,
       "anchored": true
      }
@@ -50137,83 +48941,83 @@
     }
    ],
    "solved": {
-    "at": 1793318434671,
-    "voice": "1n04wsl",
+    "at": 1793449109006,
+    "voice": "11mnkad",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.233,
-      "k": 0.93,
+      "to": 2.314,
+      "k": 0.964,
       "anchored": false
      },
      {
       "moment": "m1900",
-      "from": 1.733,
-      "to": 3.781,
+      "from": 1.814,
+      "to": 3.862,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m4600",
-      "from": 5.518,
-      "to": 6.399,
-      "k": 0.927,
+      "from": 5.701,
+      "to": 6.622,
+      "k": 0.969,
       "anchored": true
      },
      {
       "moment": "m5600",
-      "from": 6.399,
-      "to": 6.849,
+      "from": 6.622,
+      "to": 7.072,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6300",
-      "from": 7.201,
-      "to": 8.348,
+      "from": 7.444,
+      "to": 8.591,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m7900",
-      "from": 11.527,
-      "to": 12.327,
+      "from": 11.892,
+      "to": 12.692,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m8500",
-      "from": 13.71,
-      "to": 14.571,
-      "k": 0.861,
+      "from": 14.177,
+      "to": 15.059,
+      "k": 0.882,
       "anchored": true
      },
      {
       "moment": "m10100",
-      "from": 14.571,
-      "to": 14.993,
-      "k": 1.012,
+      "from": 15.059,
+      "to": 15.582,
+      "k": 1.254,
       "anchored": true
      },
      {
       "moment": "m10900",
-      "from": 15.993,
-      "to": 16.313,
+      "from": 16.582,
+      "to": 16.902,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 18.625,
-      "to": 19.048,
+      "from": 19.277,
+      "to": 19.7,
       "k": 0.846,
       "anchored": true
      },
      {
       "moment": "m12500",
-      "from": 19.048,
-      "to": 19.648,
+      "from": 19.7,
+      "to": 20.3,
       "k": 1,
       "anchored": true
      }
@@ -50435,8 +49239,8 @@
     }
    ],
    "solved": {
-    "at": 1793318593340,
-    "voice": "b8hboq",
+    "at": 1793449109040,
+    "voice": "1j6uqwe",
     "moved": [
      {
       "moment": "m50",
@@ -50448,29 +49252,29 @@
      {
       "moment": "m1300",
       "from": 1.051,
-      "to": 4.555,
-      "k": 1.151,
+      "to": 4.716,
+      "k": 1.204,
       "anchored": true
      },
      {
       "moment": "m2955",
-      "from": 3.31,
-      "to": 3.56,
+      "from": 3.391,
+      "to": 3.641,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m4600",
-      "from": 5.555,
-      "to": 6.305,
+      "from": 5.716,
+      "to": 6.466,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 6.676,
-      "to": 18.321,
-      "k": 1.512,
+      "from": 6.857,
+      "to": 18.804,
+      "k": 1.552,
       "anchored": true
      }
     ],
@@ -50940,76 +49744,76 @@
     }
    ],
    "solved": {
-    "at": 1793318597544,
-    "voice": "1n2a8ga",
+    "at": 1793449109123,
+    "voice": "xi58xk",
     "moved": [
      {
       "moment": "m0",
       "from": 0,
-      "to": 2.848,
-      "k": 1.238,
+      "to": 2.997,
+      "k": 1.303,
       "anchored": false
      },
      {
       "moment": "m3100",
-      "from": 3.848,
-      "to": 12.748,
+      "from": 3.997,
+      "to": 12.897,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m4350",
-      "from": 5.209,
-      "to": 5.709,
+      "from": 5.429,
+      "to": 5.929,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m5200",
-      "from": 6.134,
-      "to": 6.634,
+      "from": 6.402,
+      "to": 6.902,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m5900",
-      "from": 6.896,
-      "to": 11.897,
+      "from": 7.204,
+      "to": 12.205,
       "k": 0.893,
       "anchored": true
      },
      {
       "moment": "m6900",
-      "from": 7.297,
-      "to": 7.637,
+      "from": 7.605,
+      "to": 7.945,
       "k": 0.681,
       "anchored": false
      },
      {
       "moment": "m7750",
-      "from": 7.637,
-      "to": 7.978,
+      "from": 7.945,
+      "to": 8.286,
       "k": 0.681,
       "anchored": false
      },
      {
       "moment": "m8600",
-      "from": 7.978,
-      "to": 10.087,
-      "k": 0.753,
+      "from": 8.286,
+      "to": 10.416,
+      "k": 0.761,
       "anchored": true
      },
      {
       "moment": "m10300",
-      "from": 8.987,
-      "to": 9.487,
+      "from": 9.316,
+      "to": 9.816,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m11150",
-      "from": 9.491,
-      "to": 9.991,
+      "from": 9.831,
+      "to": 10.331,
       "k": 1,
       "anchored": false
      }
@@ -51616,56 +50420,56 @@
     }
    ],
    "solved": {
-    "at": 1793318677805,
-    "voice": "17p954i",
+    "at": 1793449109156,
+    "voice": "zvw1we",
     "moved": [
      {
       "moment": "m100",
-      "from": 0.092,
-      "to": 0.931,
-      "k": 0.932,
+      "from": 0.097,
+      "to": 0.972,
+      "k": 0.972,
       "anchored": false
      },
      {
       "moment": "m900",
-      "from": 0.831,
-      "to": 2.973,
-      "k": 0.612,
+      "from": 0.872,
+      "to": 3.035,
+      "k": 0.618,
       "anchored": true
      },
      {
       "moment": "m4300",
-      "from": 2.873,
-      "to": 3.573,
+      "from": 2.935,
+      "to": 3.635,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5000",
-      "from": 3.634,
-      "to": 4.084,
-      "k": 1,
+      "from": 3.716,
+      "to": 4.169,
+      "k": 1.007,
       "anchored": true
      },
      {
       "moment": "m5600",
-      "from": 5.066,
-      "to": 6.066,
+      "from": 5.169,
+      "to": 6.169,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m6000",
-      "from": 6.419,
-      "to": 7.997,
-      "k": 0.813,
+      "from": 6.581,
+      "to": 8.218,
+      "k": 0.844,
       "anchored": true
      },
      {
       "moment": "m7685",
-      "from": 7.742,
-      "to": 9.488,
-      "k": 1.279,
+      "from": 7.963,
+      "to": 9.726,
+      "k": 1.292,
       "anchored": true
      }
     ],
@@ -53015,187 +51819,192 @@
     }
    ],
    "solved": {
-    "at": 1793318879495,
-    "voice": "k21jdz",
+    "at": 1793449110047,
+    "voice": "k1e9cm",
     "moved": [
      {
       "moment": "m100",
-      "from": 0.142,
-      "to": 1.142,
+      "from": 0.148,
+      "to": 1.148,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m1250",
-      "from": 1.774,
-      "to": 3.678,
-      "k": 0.81,
+      "from": 1.853,
+      "to": 3.796,
+      "k": 0.827,
       "anchored": true
      },
      {
       "moment": "m3200",
-      "from": 3.278,
-      "to": 4.831,
-      "k": 0.839,
+      "from": 3.396,
+      "to": 5.008,
+      "k": 0.871,
       "anchored": true
      },
      {
       "moment": "m5000",
-      "from": 4.781,
-      "to": 8.891,
-      "k": 0.894,
+      "from": 4.958,
+      "to": 9.115,
+      "k": 0.904,
       "anchored": true
      },
      {
       "moment": "m6700",
-      "from": 5.991,
-      "to": 7.431,
-      "k": 0.757,
+      "from": 6.215,
+      "to": 7.699,
+      "k": 0.781,
       "anchored": false
      },
      {
       "moment": "m8300",
-      "from": 7.131,
-      "to": 8.512,
-      "k": 0.727,
+      "from": 7.399,
+      "to": 8.83,
+      "k": 0.753,
       "anchored": false
      },
      {
       "moment": "m10100",
-      "from": 8.412,
-      "to": 9.409,
-      "k": 0.906,
+      "from": 8.73,
+      "to": 9.766,
+      "k": 0.941,
       "anchored": false
      },
      {
       "moment": "m11500",
-      "from": 9.409,
-      "to": 10.609,
+      "from": 9.766,
+      "to": 10.966,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m12200",
-      "from": 10.26,
-      "to": 10.86,
+      "from": 10.647,
+      "to": 11.248,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m12900",
-      "from": 11.111,
-      "to": 12.152,
-      "k": 1.301,
+      "from": 11.529,
+      "to": 12.673,
+      "k": 1.43,
       "anchored": true
      },
      {
       "moment": "m13900",
-      "from": 13.152,
-      "to": 13.752,
+      "from": 13.673,
+      "to": 14.273,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15000",
-      "from": 14.017,
-      "to": 16.062,
-      "k": 0.852,
+      "from": 14.551,
+      "to": 16.628,
+      "k": 0.865,
       "anchored": false
      },
      {
       "moment": "m17600",
-      "from": 16.062,
-      "to": 17.084,
-      "k": 0.929,
+      "from": 16.628,
+      "to": 17.666,
+      "k": 0.944,
       "anchored": false
      },
      {
       "moment": "m18900",
-      "from": 17.084,
-      "to": 21.202,
-      "k": 0.807,
+      "from": 17.666,
+      "to": 21.839,
+      "k": 0.818,
       "anchored": false
      },
      {
       "moment": "m23500",
-      "from": 20.702,
-      "to": 22.702,
+      "from": 21.339,
+      "to": 23.339,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m25600",
-      "from": 23.516,
-      "to": 24.047,
-      "k": 1.062,
+      "from": 24.331,
+      "to": 24.902,
+      "k": 1.142,
       "anchored": true
      },
      {
       "moment": "m29500",
-      "from": 25.047,
-      "to": 26.616,
-      "k": 0.713,
+      "from": 25.902,
+      "to": 27.517,
+      "k": 0.734,
       "anchored": true
      },
      {
       "moment": "m31300",
-      "from": 26.216,
-      "to": 26.771,
-      "k": 0.693,
+      "from": 27.117,
+      "to": 27.69,
+      "k": 0.716,
       "anchored": false
      },
      {
       "moment": "m32000",
-      "from": 26.671,
-      "to": 27.771,
+      "from": 27.59,
+      "to": 28.69,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m33000",
-      "from": 28.135,
-      "to": 28.935,
+      "from": 29.097,
+      "to": 29.897,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m33500",
-      "from": 29.88,
-      "to": 30.38,
+      "from": 30.884,
+      "to": 31.384,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m33850",
-      "from": 31.207,
-      "to": 32.556,
-      "k": 1.42,
+      "from": 32.231,
+      "to": 33.679,
+      "k": 1.524,
       "anchored": true
      },
      {
       "moment": "m34700",
-      "from": 33.556,
-      "to": 33.956,
+      "from": 34.679,
+      "to": 35.079,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m34750",
-      "from": 34.118,
-      "to": 34.468,
+      "from": 35.282,
+      "to": 35.632,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m35600",
-      "from": 34.96,
-      "to": 39.806,
-      "k": 1.514,
+      "from": 36.144,
+      "to": 41.118,
+      "k": 1.554,
       "anchored": true
      }
     ],
     "dropped": [],
-    "still": []
+    "still": [
+     [
+      24.9,
+      25.9
+     ]
+    ]
    }
   },
   "everyday-friend": {
@@ -53414,8 +52223,8 @@
     }
    ],
    "solved": {
-    "at": 1793319191375,
-    "voice": "1vnzp0g",
+    "at": 1793449110089,
+    "voice": "pulqq7",
     "moved": [
      {
       "moment": "m0",
@@ -53427,36 +52236,36 @@
      {
       "moment": "m2000",
       "from": 2.174,
-      "to": 2.858,
-      "k": 1.14,
+      "to": 2.938,
+      "k": 1.273,
       "anchored": true
      },
      {
       "moment": "m2700",
-      "from": 3.858,
-      "to": 6.655,
-      "k": 1.271,
+      "from": 3.938,
+      "to": 6.815,
+      "k": 1.308,
       "anchored": true
      },
      {
       "moment": "m10300",
-      "from": 7.655,
-      "to": 8.448,
-      "k": 1.322,
+      "from": 7.815,
+      "to": 8.649,
+      "k": 1.39,
       "anchored": true
      },
      {
       "moment": "m11400",
-      "from": 9.448,
-      "to": 10.048,
+      "from": 9.649,
+      "to": 10.249,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m11900",
-      "from": 10.61,
-      "to": 14.739,
-      "k": 1.332,
+      "from": 10.852,
+      "to": 15.065,
+      "k": 1.359,
       "anchored": true
      }
     ],
@@ -54198,8 +53007,8 @@
     }
    ],
    "solved": {
-    "at": 1793319538652,
-    "voice": "1mbxe8c",
+    "at": 1793449110179,
+    "voice": "1lesshz",
     "moved": [
      {
       "moment": "m0",
@@ -54210,99 +53019,738 @@
      },
      {
       "moment": "m700",
-      "from": 2,
-      "to": 2.6,
+      "from": 2.025,
+      "to": 2.625,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m1100",
-      "from": 3.55,
-      "to": 4.48,
-      "k": 1.163,
+      "from": 3.589,
+      "to": 4.632,
+      "k": 1.304,
       "anchored": true
      },
      {
       "moment": "m4800",
-      "from": 5.48,
-      "to": 5.98,
+      "from": 5.632,
+      "to": 6.132,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m5350",
-      "from": 6.422,
-      "to": 7.222,
+      "from": 6.593,
+      "to": 7.393,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m8200",
-      "from": 14.095,
-      "to": 17.295,
+      "from": 14.42,
+      "to": 17.62,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m9900",
-      "from": 16.042,
-      "to": 17.441,
+      "from": 16.498,
+      "to": 17.898,
       "k": 1,
       "anchored": false
      },
      {
       "moment": "m11000",
-      "from": 17.301,
-      "to": 20.203,
-      "k": 0.866,
+      "from": 17.842,
+      "to": 20.763,
+      "k": 0.872,
       "anchored": true
      },
      {
       "moment": "m12000",
-      "from": 17.351,
-      "to": 18.984,
-      "k": 0.859,
+      "from": 18.413,
+      "to": 19.583,
+      "k": 0.616,
       "anchored": false
      },
      {
       "moment": "m14050",
-      "from": 18.984,
-      "to": 19.184,
+      "from": 19.583,
+      "to": 19.783,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m15000",
-      "from": 19.916,
-      "to": 21.417,
-      "k": 1.472,
+      "from": 20.574,
+      "to": 22.129,
+      "k": 1.525,
       "anchored": true
      },
      {
       "moment": "m15600",
-      "from": 22.417,
-      "to": 22.817,
+      "from": 23.129,
+      "to": 23.529,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m19600",
-      "from": 23.712,
-      "to": 24.592,
+      "from": 24.441,
+      "to": 25.321,
       "k": 1.6,
       "anchored": true
      },
      {
       "moment": "m24900",
-      "from": 26.476,
-      "to": 26.926,
+      "from": 27.236,
+      "to": 27.686,
       "k": 1,
       "anchored": true
      },
      {
       "moment": "m25100",
-      "from": 27.261,
-      "to": 28.461,
+      "from": 28.098,
+      "to": 29.298,
+      "k": 1,
+      "anchored": true
+     }
+    ],
+    "dropped": [],
+    "still": []
+   }
+  },
+  "the-question": {
+   "code": "74kwew",
+   "drawn": 12.378,
+   "events": [
+    {
+     "key": "350,2700",
+     "from": 0.35,
+     "to": 2.7,
+     "name": "elev",
+     "line": 588,
+     "moment": "m350"
+    },
+    {
+     "key": "350,3000",
+     "from": 0.35,
+     "to": 3,
+     "name": "zoom",
+     "line": 589,
+     "moment": "m350"
+    },
+    {
+     "key": "700,2100",
+     "from": 0.7,
+     "to": 2.1,
+     "name": "bdDropDraw",
+     "note": "the red drop as scene 1 left it, fading as the companies light up",
+     "line": 620,
+     "moment": "m350"
+    },
+    {
+     "key": "1000,1600",
+     "from": 1,
+     "to": 1.6,
+     "name": "ring",
+     "note": "the Nvidia chip ringed on its name",
+     "line": 622,
+     "moment": "m350"
+    },
+    {
+     "key": "1500,2050",
+     "from": 1.5,
+     "to": 2.05,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m350"
+    },
+    {
+     "key": "1640,2190",
+     "from": 1.64,
+     "to": 2.19,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m350"
+    },
+    {
+     "key": "1780,2330",
+     "from": 1.78,
+     "to": 2.33,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m350"
+    },
+    {
+     "key": "1850,2950",
+     "from": 1.85,
+     "to": 2.95,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m350"
+    },
+    {
+     "key": "1920,2470",
+     "from": 1.92,
+     "to": 2.47,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m350"
+    },
+    {
+     "key": "1970,3070",
+     "from": 1.97,
+     "to": 3.07,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2060,2610",
+     "from": 2.06,
+     "to": 2.61,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2090,3190",
+     "from": 2.09,
+     "to": 3.19,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2200,2750",
+     "from": 2.2,
+     "to": 2.75,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2210,3310",
+     "from": 2.21,
+     "to": 3.31,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2330,3430",
+     "from": 2.33,
+     "to": 3.43,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2340,2890",
+     "from": 2.34,
+     "to": 2.89,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2450,3550",
+     "from": 2.45,
+     "to": 3.55,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2480,3030",
+     "from": 2.48,
+     "to": 3.03,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2570,3670",
+     "from": 2.57,
+     "to": 3.67,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2620,3170",
+     "from": 2.62,
+     "to": 3.17,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2690,3790",
+     "from": 2.69,
+     "to": 3.79,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2760,3310",
+     "from": 2.76,
+     "to": 3.31,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2810,3910",
+     "from": 2.81,
+     "to": 3.91,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "2900,3450",
+     "from": 2.9,
+     "to": 3.45,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "2930,4030",
+     "from": 2.93,
+     "to": 4.03,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "3040,3590",
+     "from": 3.04,
+     "to": 3.59,
+     "name": "bqLabK",
+     "note": "bodies, the companies' chips sorted in with the rest",
+     "line": 639,
+     "moment": "m1970"
+    },
+    {
+     "key": "3050,4150",
+     "from": 3.05,
+     "to": 4.15,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "3170,4270",
+     "from": 3.17,
+     "to": 4.27,
+     "name": "bqRouteP",
+     "line": 614,
+     "moment": "m1970"
+    },
+    {
+     "key": "4200,4800",
+     "from": 4.2,
+     "to": 4.8,
+     "name": "ring",
+     "note": "the Nvidia chip ringed on its name",
+     "line": 622,
+     "moment": "m4200"
+    },
+    {
+     "key": "5500,5800",
+     "from": 5.5,
+     "to": 5.8,
+     "name": "sa",
+     "note": "streams: chips flowing in from every lab on \"more demand\", faster on \"burning more chips\", frozen on \"So why\"",
+     "line": 627,
+     "moment": "m5500"
+    },
+    {
+     "key": "6400,7300",
+     "from": 6.4,
+     "to": 7.3,
+     "name": "t",
+     "note": "the chip takes them in: hairline rings on \"burning more chips\"",
+     "line": 631,
+     "moment": "m6400"
+    },
+    {
+     "key": "6700,7600",
+     "from": 6.7,
+     "to": 7.6,
+     "name": "t",
+     "note": "the chip takes them in: hairline rings on \"burning more chips\"",
+     "line": 631,
+     "moment": "m6400"
+    },
+    {
+     "key": "7000,7900",
+     "from": 7,
+     "to": 7.9,
+     "name": "t",
+     "note": "the chip takes them in: hairline rings on \"burning more chips\"",
+     "line": 631,
+     "moment": "m6400"
+    },
+    {
+     "key": "7300,8200",
+     "from": 7.3,
+     "to": 8.2,
+     "name": "t",
+     "note": "the chip takes them in: hairline rings on \"burning more chips\"",
+     "line": 631,
+     "moment": "m6400"
+    },
+    {
+     "key": "7660,8100",
+     "from": 7.66,
+     "to": 8.1,
+     "name": "grey",
+     "note": "routes: green to the companies, ink to the red lab; grey once the streams freeze",
+     "line": 624,
+     "moment": "m6400"
+    },
+    {
+     "key": "8050,8500",
+     "from": 8.05,
+     "to": 8.5,
+     "name": "sa",
+     "note": "streams: chips flowing in from every lab on \"more demand\", faster on \"burning more chips\", frozen on \"So why\"",
+     "line": 627,
+     "moment": "m8050"
+    },
+    {
+     "key": "8100,8300",
+     "from": 8.1,
+     "to": 8.3,
+     "name": "gl",
+     "line": 596,
+     "moment": "m8050"
+    },
+    {
+     "key": "9100,9400",
+     "from": 9.1,
+     "to": 9.4,
+     "name": "gl",
+     "line": 596,
+     "moment": "m9100"
+    },
+    {
+     "key": "9500,10300",
+     "from": 9.5,
+     "to": 10.3,
+     "name": "fp",
+     "note": "\"Follow the red chip\": a red pulse runs out along its route, then its ring rings out",
+     "line": 634,
+     "moment": "m9100"
+    },
+    {
+     "key": "10300,11200",
+     "from": 10.3,
+     "to": 11.2,
+     "name": "t",
+     "note": "its ring rings out",
+     "line": 643,
+     "moment": "m9100"
+    },
+    {
+     "key": "10750,11650",
+     "from": 10.75,
+     "to": 11.65,
+     "name": "t",
+     "note": "its ring rings out",
+     "line": 643,
+     "moment": "m10750"
+    },
+    {
+     "key": "11150,12378",
+     "from": 11.15,
+     "to": 12.378,
+     "name": "zoom",
+     "line": 589,
+     "moment": "m10750"
+    },
+    {
+     "key": "11400,12200",
+     "from": 11.4,
+     "to": 12.2,
+     "name": "boardQ.boardQ",
+     "line": 636,
+     "moment": "m10750"
+    }
+   ],
+   "moments": [
+    {
+     "id": "m350",
+     "from": 0.35,
+     "to": 3,
+     "events": [
+      "350,2700",
+      "350,3000",
+      "700,2100",
+      "1000,1600",
+      "1500,2050",
+      "1640,2190",
+      "1780,2330",
+      "1850,2950",
+      "1920,2470"
+     ],
+     "name": "elev, zoom, bdDropDraw +3"
+    },
+    {
+     "id": "m1970",
+     "from": 1.97,
+     "to": 4.27,
+     "events": [
+      "1970,3070",
+      "2060,2610",
+      "2090,3190",
+      "2200,2750",
+      "2210,3310",
+      "2330,3430",
+      "2340,2890",
+      "2450,3550",
+      "2480,3030",
+      "2570,3670",
+      "2620,3170",
+      "2690,3790",
+      "2760,3310",
+      "2810,3910",
+      "2900,3450",
+      "2930,4030",
+      "3040,3590",
+      "3050,4150",
+      "3170,4270"
+     ],
+     "name": "bqRouteP, bqLabK"
+    },
+    {
+     "id": "m4200",
+     "from": 4.2,
+     "to": 4.8,
+     "events": [
+      "4200,4800"
+     ],
+     "name": "ring"
+    },
+    {
+     "id": "m5500",
+     "from": 5.5,
+     "to": 5.8,
+     "events": [
+      "5500,5800"
+     ],
+     "name": "sa"
+    },
+    {
+     "id": "m6400",
+     "from": 6.4,
+     "to": 8.2,
+     "events": [
+      "6400,7300",
+      "6700,7600",
+      "7000,7900",
+      "7300,8200",
+      "7660,8100"
+     ],
+     "name": "t, grey"
+    },
+    {
+     "id": "m8050",
+     "from": 8.05,
+     "to": 8.5,
+     "events": [
+      "8050,8500",
+      "8100,8300"
+     ],
+     "name": "sa, gl"
+    },
+    {
+     "id": "m9100",
+     "from": 9.1,
+     "to": 11.2,
+     "events": [
+      "9100,9400",
+      "9500,10300",
+      "10300,11200"
+     ],
+     "name": "gl, fp, t"
+    },
+    {
+     "id": "m10750",
+     "from": 10.75,
+     "to": 12.378,
+     "events": [
+      "10750,11650",
+      "11150,12378",
+      "11400,12200"
+     ],
+     "name": "t, zoom, boardQ.boardQ"
+    }
+   ],
+   "anchors": [
+    {
+     "moment": "m350",
+     "part": "pfem02r",
+     "word": 2,
+     "said": "here:",
+     "by": "hand",
+     "near": [
+      "starts",
+      "nvidia"
+     ]
+    },
+    {
+     "moment": "m1970",
+     "part": "pfem02r",
+     "word": 6,
+     "said": "chips",
+     "by": "hand",
+     "near": [
+      "the",
+      "powering"
+     ]
+    },
+    {
+     "moment": "m4200",
+     "part": "p3z1cou",
+     "word": 0,
+     "said": "Free",
+     "by": "hand",
+     "near": [
+      "",
+      "software"
+     ]
+    },
+    {
+     "moment": "m5500",
+     "part": "p3z1cou",
+     "word": 4,
+     "said": "more",
+     "by": "hand",
+     "near": [
+      "mean",
+      "demand"
+     ]
+    },
+    {
+     "moment": "m6400",
+     "part": "p3z1cou",
+     "word": 6,
+     "said": "burning",
+     "by": "hand",
+     "near": [
+      "demand",
+      "more"
+     ]
+    },
+    {
+     "moment": "m8050",
+     "part": "pipke5u",
+     "word": 3,
+     "said": "investors",
+     "by": "hand",
+     "near": [
+      "did",
+      "panic"
+     ]
+    },
+    {
+     "moment": "m9100",
+     "part": "pntwza0",
+     "word": 0,
+     "said": "Follow",
+     "by": "hand",
+     "lead": 0.4,
+     "near": [
+      "",
+      "the"
+     ]
+    },
+    {
+     "moment": "m10750",
+     "part": "pntwza0",
+     "word": 4,
+     "said": "and",
+     "by": "hand",
+     "near": [
+      "chip",
+      "let's"
+     ]
+    }
+   ],
+   "solved": {
+    "at": 1793451603766,
+    "voice": "1efsb6w",
+    "moved": [
+     {
+      "moment": "m350",
+      "from": 0.313,
+      "to": 2.811,
+      "k": 0.943,
+      "anchored": true
+     },
+     {
+      "moment": "m1970",
+      "from": 1.781,
+      "to": 4.081,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m4200",
+      "from": 4.414,
+      "to": 5.014,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m5500",
+      "from": 5.459,
+      "to": 5.759,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m6400",
+      "from": 6.302,
+      "to": 8.102,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m8050",
+      "from": 8.093,
+      "to": 8.543,
+      "k": 1,
+      "anchored": true
+     },
+     {
+      "moment": "m9100",
+      "from": 9.115,
+      "to": 11.122,
+      "k": 0.956,
+      "anchored": true
+     },
+     {
+      "moment": "m10750",
+      "from": 10.672,
+      "to": 12.3,
       "k": 1,
       "anchored": true
      }

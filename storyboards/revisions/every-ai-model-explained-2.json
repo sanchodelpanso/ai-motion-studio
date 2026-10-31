@@ -147012,6 +147012,2103 @@
           ]
         }
       ]
+    },
+    {
+      "n": 362,
+      "parent": 361,
+      "at": 1793381528998,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, a single line on the US stock market snapped."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Normally, a crash that size takes a scandal or a collapsed quarter."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Tracing how it hit Nvidia explains each AI name."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "It starts with what Nvidia sells."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "If you look at the US stock market on January 27th, 2025, there’s a moment that looks almost like a data error."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Normally, a crash that size takes a scandal or a collapsed quarter."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Tracing how it hit Nvidia explains each AI name."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "It starts with what Nvidia sells."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 363,
+      "parent": 362,
+      "at": 1793381834281,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "If you look at the US stock market on January 27th, 2025, there’s a moment that looks almost like a data error."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In one day, Nvidia lost about 590 billion dollars—the largest one-day drop in US history, nearly one percent of the whole US market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Normally, a crash that size takes a scandal or a collapsed quarter."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, the trigger was a free AI model, quietly released by a Chinese lab most of the world had never heard of."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Tracing how it hit Nvidia explains each AI name."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "It starts with what Nvidia sells."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "If you look at the US stock market on January 27th, 2025, there’s a moment that looks almost like a data error."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single trading day, Nvidia lost around 590 billion dollars in value—the largest one-day drop in US history, wiping out nearly one percent of the entire market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Ussually, a drop like that means a massive scandal, or a disastrous earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, trigger was just a piece of free software—an AI model quietly released by a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Figuring out why that hit Nvidia so hard, doesn't just explain the crash—it sorts out every AI name you keep hearing, and which ones matter."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "And that story starts with the physical chip at the center of it all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 364,
+      "parent": 363,
+      "at": 1793396604106,
+      "author": "creator",
+      "note": "Edited narration in Voice-over.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pfem02r",
+              "say": "It builds the chips that train nearly every model on the planet."
+            },
+            {
+              "id": "p3z1cou",
+              "say": "A powerful free model should mean more AI, burning even more of those chips."
+            },
+            {
+              "id": "pipke5u",
+              "say": "So why did the market panic?"
+            },
+            {
+              "id": "pntwza0",
+              "say": "To see what investors saw, keep an eye on that unnamed red chip, and first zoom past the circuit board, into the app on your screen, to see what an AI model actually is."
+            }
+          ],
+          "after": [
+            {
+              "id": "pfem02r",
+              "say": "Nvidia builds the chips that train nearly every model on the planet."
+            },
+            {
+              "id": "p3z1cou",
+              "say": "A powerful free model should mean more AI, burning even more of those chips."
+            },
+            {
+              "id": "pipke5u",
+              "say": "So why did the market panic?"
+            },
+            {
+              "id": "pntwza0",
+              "say": "To see what investors saw, keep an eye on that unnamed red chip, and first zoom past the circuit board, into the app on your screen, to see what an AI model actually is."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 365,
+      "parent": 364,
+      "at": 1793402188723,
+      "author": "creator",
+      "note": "From the chat: Creator's new hook script and sequence: cold open on the plunge (no calendar), struck-out 'what didn't happen' cards, a FREE code tag in China whose shockwave shatters the chart, no static stretches.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "If you look at the US stock market on January 27th, 2025, there’s a moment that looks almost like a data error."
+            },
+            {
+              "id": "pu7vstf",
+              "pause": "the dropped value held beside its level before, with the date and amount",
+              "reason": "observe",
+              "seconds": 1.5
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single trading day, Nvidia lost around 590 billion dollars in value—the largest one-day drop in US history, wiping out nearly one percent of the entire market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "Ussually, a drop like that means a massive scandal, or a disastrous earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "Instead, trigger was just a piece of free software—an AI model quietly released by a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Figuring out why that hit Nvidia so hard, doesn't just explain the crash—it sorts out every AI name you keep hearing, and which ones matter."
+            },
+            {
+              "id": "pgwnqts",
+              "say": "And that story starts with the physical chip at the center of it all."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, the US stock market recorded a ghost in the machine."
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single day, Nvidia lost 590 billion dollars—the largest one-day drop in US history, erasing nearly one percent of the entire stock market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "No scandal. No bad earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "The trigger? A piece of free software from a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Why did a free app strike terror into the heart of a 3.5-trillion-dollar giant? Understanding this crash reveals which AI stocks will survive—and which are hype."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+            "3.9s The line snaps and plunges vertically in red to $2.9T",
+            "7.8s The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+            "9.3s As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+            "20.6s As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+            "25.3s A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+            "40.0s Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+          ],
+          "after": [
+            "0.0s Cold open, no fade and no calendar: close on the Nvidia market-value card, the black line already at $3.5T; on frame 1 the line slams down in red to $2.9T with a frame shake and a few frames of shifted glitch bands",
+            "1.2s The '27 Jan 2025' date stamp snaps onto the card's top-right corner with a small bounce; on 'ghost in the machine' the glitch bands flicker once more",
+            "4.8s On '590 billion dollars' the gap is bracketed in red, the −$590B pill lands, and a big red −$590,000,000,000 counts up above the card while the low point keeps pinging",
+            "9.5s On 'one percent of the entire stock market' the chart slides left and the 'vs the whole market' card joins it; its red 1% slice cuts out and pops free of the pie",
+            "13.5s On 'No scandal' a newspaper front page ('SCANDAL') drops in under the cards and gets a red strike-through; on 'No bad earnings report' an earnings sheet with a falling line drops in beside it and is struck through too",
+            "16.0s On 'The trigger?' both drop away; the third slot of the triangle pops in: China's flag-filled outline in the red-ringed box; on 'free software' a tiny code window with a 'FREE' tag pulses inside China",
+            "18.5s A red shockwave shoots from the code window up the dotted line to the $3.5T break point and shatters the Nvidia chart: cracks run across the card and a few shards jolt out",
+            "20.5s On 'Why did a free app…' the camera pushes in slowly toward the China box; the FREE tag keeps pulsing and sends a shockwave up the line every couple of seconds, the cracked card trembling at each",
+            "31.5s Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "motion",
+          "before": [],
+          "after": [
+            "Cold open already moving; something lands on every line: the slam, the date stamp, the count-up, the pie slice, the two strike-throughs, the China pop, the shockwave and shatter",
+            "From 20 s a slow push-in and a repeating shockwave: the frame never holds still"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "NVIDIA market value · 27 Jan 2025",
+            "$3.5T before",
+            "$2.9T after",
+            "−$590B · Source: market close data · in one day",
+            "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+          ],
+          "after": [
+            "NVIDIA market value · $3.5T before · $2.9T after",
+            "27 Jan 2025",
+            "−$590B · −$590,000,000,000 · in one day",
+            "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%",
+            "SCANDAL (struck) · earnings report (struck)",
+            "FREE"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "establishes",
+          "before": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars of market value in one day, a US record",
+            "the trigger was a free model from a little-known Chinese lab",
+            "working out why will sort out the AI names the viewer hears and which one to use"
+          ],
+          "after": [
+            "on 27 January 2025 Nvidia lost about 590 billion dollars of market value in one day, a US record",
+            "there was no scandal and no earnings miss",
+            "the trigger was free software from a small Chinese lab",
+            "understanding why sorts out which AI names will last"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "link",
+          "before": "The red crash line runs down out of the chart and plugs into the top pins of the Nvidia chip, so scene 2 opens on that chip over the world map and asks why a free model would hurt it.",
+          "after": "The red crash line runs down out of the shattered chart and plugs into the top pins of the Nvidia chip, so scene 2 opens on that chip and starts with 'It starts here'."
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The red mystery box stays completely unlabelled (China's outline only, no text)",
+            "No record stamp and no model-name pills: the drawing stays as approved",
+            "The red crash line physically leads into the Nvidia chip"
+          ],
+          "after": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The China box carries no lab name and no logo: China's outline, the code window and a 'FREE' tag only",
+            "No calendar and no record stamp",
+            "Nothing sits still: from 20 s the push-in and the repeating shockwave keep the frame moving",
+            "The red crash line physically leads into the Nvidia chip"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "As drawn: a calendar picks 27 Jan 2025, the date moves to the card's corner, and the black Nvidia market-value line draws on and climbs to $3.5T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              3.904,
+              "The line snaps and plunges vertically in red to $2.9T",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              7.807,
+              "The gap is bracketed in red with the −$590B pill; source and 'in one day' footer",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              9.307,
+              "As drawn: the chart slides left and the 'vs the whole market' card joins it: US flag, pie of all US stocks ≈ $60T with Nvidia's ≈1% red slice",
+              {
+                "part": "pyv8020"
+              }
+            ],
+            [
+              20.561,
+              "As drawn: the camera eases out and the small unnamed box below right lights with its red ring, China's flag-filled outline inside, no text",
+              {
+                "part": "p4xp73j"
+              }
+            ],
+            [
+              25.293,
+              "A faint dashed red pulse trace runs from the box back to the $3.5T break point",
+              {
+                "part": "p5z22cr"
+              }
+            ],
+            [
+              39.987,
+              "Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below",
+              {
+                "part": "pgwnqts"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Cold open, no fade and no calendar: close on the Nvidia market-value card, the black line already at $3.5T; on frame 1 the line slams down in red to $2.9T with a frame shake and a few frames of shifted glitch bands"
+            ],
+            [
+              1.2,
+              "The '27 Jan 2025' date stamp snaps onto the card's top-right corner with a small bounce; on 'ghost in the machine' the glitch bands flicker once more"
+            ],
+            [
+              4.8,
+              "On '590 billion dollars' the gap is bracketed in red, the −$590B pill lands, and a big red −$590,000,000,000 counts up above the card while the low point keeps pinging"
+            ],
+            [
+              9.5,
+              "On 'one percent of the entire stock market' the chart slides left and the 'vs the whole market' card joins it; its red 1% slice cuts out and pops free of the pie"
+            ],
+            [
+              13.5,
+              "On 'No scandal' a newspaper front page ('SCANDAL') drops in under the cards and gets a red strike-through; on 'No bad earnings report' an earnings sheet with a falling line drops in beside it and is struck through too"
+            ],
+            [
+              16,
+              "On 'The trigger?' both drop away; the third slot of the triangle pops in: China's flag-filled outline in the red-ringed box; on 'free software' a tiny code window with a 'FREE' tag pulses inside China"
+            ],
+            [
+              18.5,
+              "A red shockwave shoots from the code window up the dotted line to the $3.5T break point and shatters the Nvidia chart: cracks run across the card and a few shards jolt out"
+            ],
+            [
+              20.5,
+              "On 'Why did a free app…' the camera pushes in slowly toward the China box; the FREE tag keeps pulsing and sends a shockwave up the line every couple of seconds, the cracked card trembling at each"
+            ],
+            [
+              31.5,
+              "Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "NVIDIA market value · 27 Jan 2025",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              2.602,
+              "$3.5T before",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              5.205,
+              "$2.9T after",
+              {
+                "part": "ppjf0z3"
+              }
+            ],
+            [
+              7.807,
+              "−$590B · Source: market close data · in one day",
+              {
+                "part": "pu7vstf"
+              }
+            ],
+            [
+              9.307,
+              "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%",
+              {
+                "part": "pyv8020"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "NVIDIA market value · $3.5T before · $2.9T after"
+            ],
+            [
+              1.2,
+              "27 Jan 2025"
+            ],
+            [
+              4.8,
+              "−$590B · −$590,000,000,000 · in one day"
+            ],
+            [
+              9.5,
+              "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+            ],
+            [
+              13.5,
+              "SCANDAL (struck) · earnings report (struck)"
+            ],
+            [
+              16,
+              "FREE"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 366,
+      "parent": 365,
+      "at": 1793402194840,
+      "author": "creator",
+      "note": "From the chat: Creator's new script for the transition, and livelier board: faster camera move, labs streaming green data into Nvidia, the red chip glitching violently.",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "narration",
+          "before": [
+            {
+              "id": "pfem02r",
+              "say": "Nvidia builds the chips that train nearly every model on the planet."
+            },
+            {
+              "id": "p3z1cou",
+              "say": "A powerful free model should mean more AI, burning even more of those chips."
+            },
+            {
+              "id": "pipke5u",
+              "say": "So why did the market panic?"
+            },
+            {
+              "id": "pntwza0",
+              "say": "To see what investors saw, keep an eye on that unnamed red chip, and first zoom past the circuit board, into the app on your screen, to see what an AI model actually is."
+            }
+          ],
+          "after": [
+            {
+              "id": "pfem02r",
+              "say": "It starts here: Nvidia builds the chips powering almost every model on Earth."
+            },
+            {
+              "id": "p3z1cou",
+              "say": "Free software should mean more demand, burning more chips."
+            },
+            {
+              "id": "pipke5u",
+              "say": "So why did investors panic?"
+            },
+            {
+              "id": "pntwza0",
+              "say": "Follow the red chip... and let's look under the hood."
+            }
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs",
+            "0.8s The camera tilts into the isometric view (30°) by 3.2 s while the world dot map prints onto the board outward from the chip; the red trace fades. The paper itself is the circuit board",
+            "1.6s Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route. Small parts appear between the routes",
+            "2.4s Green pulses run out along every route to every company",
+            "3.4s On the question, the green routes calm; a red pulse runs along the ink route to the red chip and its ring pulses",
+            "9.4s On 'Keep an eye on that lab', the red ring pulses once more; hold on the board to the end"
+          ],
+          "after": [
+            "0.0s Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs",
+            "0.5s A quicker camera move: the board tilts into the isometric view (30°) by 2 s while the world dot map prints outward from the chip; the red trace fades",
+            "1.2s Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route",
+            "2.2s The camera keeps orbiting slowly around the board through the whole scene",
+            "4.5s On 'more demand, burning more chips' green data streams from OpenAI, Meta, Anthropic and every other lab along their routes into the Nvidia chip, which glows brighter as it takes them in",
+            "7.5s On 'So why did investors panic?' every green stream freezes and the routes go grey; the red chip glitches violently: shifted bands, jitter and a red flicker against the still board",
+            "9.5s On 'Follow the red chip' a red pulse runs along the ink route to it and its ring rings out while the camera leans toward it; on 'under the hood' the camera eases back and settles with the Nvidia chip centred"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "motion",
+          "before": [],
+          "after": [
+            "Faster tilt, then a slow continuous orbit",
+            "Green streams flow inward to Nvidia until they freeze",
+            "The red chip's glitch is the one violent thing on a calm board"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The Chinese lab stays a blank pale red chip with a red ring: no logo, no name until deepseek-named",
+            "Every company is wired to the Nvidia chip by a muted green route; logos lie flat, printed on the chip tops",
+            "No prompt bar: the question is carried by the red pulse to the red chip",
+            "It ends held in the isometric view with the Nvidia chip centred"
+          ],
+          "after": [
+            "The Chinese lab stays a blank pale red chip with a red ring: no logo, no name until deepseek-named",
+            "Every company is wired to the Nvidia chip by a muted green route; logos lie flat, printed on the chip tops",
+            "No prompt bar: the question is carried by the red chip's glitch and the red pulse",
+            "It ends held in the isometric view with the Nvidia chip centred"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs",
+              {
+                "part": "pfem02r"
+              }
+            ],
+            [
+              0.801,
+              "The camera tilts into the isometric view (30°) by 3.2 s while the world dot map prints onto the board outward from the chip; the red trace fades. The paper itself is the circuit board",
+              {
+                "part": "pfem02r"
+              }
+            ],
+            [
+              1.602,
+              "Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route. Small parts appear between the routes",
+              {
+                "part": "pfem02r"
+              }
+            ],
+            [
+              2.403,
+              "Green pulses run out along every route to every company",
+              {
+                "part": "pfem02r"
+              }
+            ],
+            [
+              3.384,
+              "On the question, the green routes calm; a red pulse runs along the ink route to the red chip and its ring pulses",
+              {
+                "part": "p3z1cou"
+              }
+            ],
+            [
+              9.383,
+              "On 'Keep an eye on that lab', the red ring pulses once more; hold on the board to the end",
+              {
+                "part": "pntwza0"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs"
+            ],
+            [
+              0.5,
+              "A quicker camera move: the board tilts into the isometric view (30°) by 2 s while the world dot map prints outward from the chip; the red trace fades"
+            ],
+            [
+              1.2,
+              "Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route"
+            ],
+            [
+              2.2,
+              "The camera keeps orbiting slowly around the board through the whole scene"
+            ],
+            [
+              4.5,
+              "On 'more demand, burning more chips' green data streams from OpenAI, Meta, Anthropic and every other lab along their routes into the Nvidia chip, which glows brighter as it takes them in"
+            ],
+            [
+              7.5,
+              "On 'So why did investors panic?' every green stream freezes and the routes go grey; the red chip glitches violently: shifted bands, jitter and a red flicker against the still board"
+            ],
+            [
+              9.5,
+              "On 'Follow the red chip' a red pulse runs along the ink route to it and its ring rings out while the camera leans toward it; on 'under the hood' the camera eases back and settles with the Nvidia chip centred"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 367,
+      "parent": 366,
+      "at": 1793406673251,
+      "author": "creator",
+      "note": "From the chat: Bring scene 1's plan in line with its new drawing: the New York sky-to-street opening, then the feed, papers, China, circuit and chip, timed to the voice.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Cold open, no fade and no calendar: close on the Nvidia market-value card, the black line already at $3.5T; on frame 1 the line slams down in red to $2.9T with a frame shake and a few frames of shifted glitch bands",
+            "1.0s The '27 Jan 2025' date stamp snaps onto the card's top-right corner with a small bounce; on 'ghost in the machine' the glitch bands flicker once more",
+            "3.9s On '590 billion dollars' the gap is bracketed in red, the −$590B pill lands, and a big red −$590,000,000,000 counts up above the card while the low point keeps pinging",
+            "6.5s On 'one percent of the entire stock market' the chart slides left and the 'vs the whole market' card joins it; its red 1% slice cuts out and pops free of the pie",
+            "10.1s On 'No scandal' a newspaper front page ('SCANDAL') drops in under the cards and gets a red strike-through; on 'No bad earnings report' an earnings sheet with a falling line drops in beside it and is struck through too",
+            "12.3s On 'The trigger?' both drop away; the third slot of the triangle pops in: China's flag-filled outline in the red-ringed box; on 'free software' a tiny code window with a 'FREE' tag pulses inside China",
+            "14.6s A red shockwave shoots from the code window up the dotted line to the $3.5T break point and shatters the Nvidia chart: cracks run across the card and a few shards jolt out",
+            "16.4s On 'Why did a free app…' the camera pushes in slowly toward the China box; the FREE tag keeps pulsing and sends a shockwave up the line every couple of seconds, the cracked card trembling at each",
+            "22.2s Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+          ],
+          "after": [
+            "0.0s Cold open from the sky: about 80° straight down over Lower Manhattan (both rivers, three bridges, piers, boats, thousands of buildings in paper whites and soft greys with soft shadows); a pin card 'New York · MON · 27 JAN 2025' points down at the market tower",
+            "1.5s In one move the camera dives and tilts toward the market tower at the head of a plaza: a screen drum wrapped by a red ticker band, glass towers either side; by 'stock market' it is down among the towers, every screen red",
+            "4.4s Near eye level the camera levels out over the plaza and on 'In a single day' pushes straight into the big screen until it fills the frame and becomes the flat exchange feed: ticker tape, six red index tiles, Nvidia's chart in the middle",
+            "8.0s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.5s On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "14.0s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.5s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.9s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "21.0s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "26.0s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "27.3s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "motion",
+          "before": [
+            "Cold open already moving; something lands on every line: the slam, the date stamp, the count-up, the pie slice, the two strike-throughs, the China pop, the shockwave and shatter",
+            "From 20 s a slow push-in and a repeating shockwave: the frame never holds still"
+          ],
+          "after": [
+            "Never still: the sky-to-street dive runs from frame 1 and the ticker scrolls",
+            "Then the slam, the count-up, the strike-throughs, the China pop, pulses along the bus while the board draws in, and the camera follows the red line down to the chip"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "NVIDIA market value · $3.5T before · $2.9T after",
+            "27 Jan 2025",
+            "−$590B · −$590,000,000,000 · in one day",
+            "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%",
+            "SCANDAL (struck) · earnings report (struck)",
+            "FREE"
+          ],
+          "after": [
+            "New York · MON · 27 JAN 2025",
+            "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%",
+            "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025",
+            "−$590B · −$590,000,000,000 · the largest one-day drop in US history",
+            "≈ 1% of the whole US stock market",
+            "SCANDAL! (struck) · Quarterly Earnings Report (struck)",
+            "FREE"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "composition",
+          "before": "",
+          "after": "0–7.4 s a perspective camera over New York dives from about 80° down to eye level at the market tower, its big screen filling the frame exactly; from there flat and front-on: the feed, the papers, the world map, the circuit board and the chip"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "link",
+          "before": "The red crash line runs down out of the shattered chart and plugs into the top pins of the Nvidia chip, so scene 2 opens on that chip and starts with 'It starts here'.",
+          "after": "The red line runs from the chart's low point down into the Nvidia chip on the motherboard, so scene 2 opens on that chip and starts with 'It starts here'."
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "The China box carries no lab name and no logo: China's outline, the code window and a 'FREE' tag only",
+            "No calendar and no record stamp",
+            "Nothing sits still: from 20 s the push-in and the repeating shockwave keep the frame moving",
+            "The red crash line physically leads into the Nvidia chip"
+          ],
+          "after": [
+            "The opening is New York from the sky: rivers, bridges, piers and many detailed buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level at the tower's screen",
+            "The tower's big screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Cold open, no fade and no calendar: close on the Nvidia market-value card, the black line already at $3.5T; on frame 1 the line slams down in red to $2.9T with a frame shake and a few frames of shifted glitch bands"
+            ],
+            [
+              0.971,
+              "The '27 Jan 2025' date stamp snaps onto the card's top-right corner with a small bounce; on 'ghost in the machine' the glitch bands flicker once more"
+            ],
+            [
+              3.884,
+              "On '590 billion dollars' the gap is bracketed in red, the −$590B pill lands, and a big red −$590,000,000,000 counts up above the card while the low point keeps pinging"
+            ],
+            [
+              6.491,
+              "On 'one percent of the entire stock market' the chart slides left and the 'vs the whole market' card joins it; its red 1% slice cuts out and pops free of the pie"
+            ],
+            [
+              10.092,
+              "On 'No scandal' a newspaper front page ('SCANDAL') drops in under the cards and gets a red strike-through; on 'No bad earnings report' an earnings sheet with a falling line drops in beside it and is struck through too"
+            ],
+            [
+              12.343,
+              "On 'The trigger?' both drop away; the third slot of the triangle pops in: China's flag-filled outline in the red-ringed box; on 'free software' a tiny code window with a 'FREE' tag pulses inside China"
+            ],
+            [
+              14.594,
+              "A red shockwave shoots from the code window up the dotted line to the $3.5T break point and shatters the Nvidia chart: cracks run across the card and a few shards jolt out"
+            ],
+            [
+              16.395,
+              "On 'Why did a free app…' the camera pushes in slowly toward the China box; the FREE tag keeps pulsing and sends a shockwave up the line every couple of seconds, the cracked card trembling at each"
+            ],
+            [
+              22.217,
+              "Instead of fading out, the red crash line extends down out of the chart; the camera follows it down as it plugs into the top pins of the square Nvidia chip rising below"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Cold open from the sky: about 80° straight down over Lower Manhattan (both rivers, three bridges, piers, boats, thousands of buildings in paper whites and soft greys with soft shadows); a pin card 'New York · MON · 27 JAN 2025' points down at the market tower"
+            ],
+            [
+              1.5,
+              "In one move the camera dives and tilts toward the market tower at the head of a plaza: a screen drum wrapped by a red ticker band, glass towers either side; by 'stock market' it is down among the towers, every screen red"
+            ],
+            [
+              4.4,
+              "Near eye level the camera levels out over the plaza and on 'In a single day' pushes straight into the big screen until it fills the frame and becomes the flat exchange feed: ticker tape, six red index tiles, Nvidia's chart in the middle"
+            ],
+            [
+              8,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.5,
+              "On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              14,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.5,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.9,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              21,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              26,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              27.3,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "NVIDIA market value · $3.5T before · $2.9T after"
+            ],
+            [
+              0.971,
+              "27 Jan 2025"
+            ],
+            [
+              3.884,
+              "−$590B · −$590,000,000,000 · in one day"
+            ],
+            [
+              6.491,
+              "vs the whole market · all US stocks ≈ $60T · Nvidia's 1-day loss ≈ 1%"
+            ],
+            [
+              10.092,
+              "SCANDAL (struck) · earnings report (struck)"
+            ],
+            [
+              12.343,
+              "FREE"
+            ]
+          ],
+          "after": [
+            [
+              0.2,
+              "New York · MON · 27 JAN 2025"
+            ],
+            [
+              3,
+              "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%"
+            ],
+            [
+              8,
+              "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025"
+            ],
+            [
+              8.5,
+              "−$590B · −$590,000,000,000 · the largest one-day drop in US history"
+            ],
+            [
+              14,
+              "≈ 1% of the whole US stock market"
+            ],
+            [
+              16.5,
+              "SCANDAL! (struck) · Quarterly Earnings Report (struck)"
+            ],
+            [
+              20,
+              "FREE"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 368,
+      "parent": 367,
+      "at": 1793445779822,
+      "author": "creator",
+      "note": "From the chat: The opening now starts higher over all of Manhattan and flies south to Wall Street and the NYSE instead of diving into Times Square.",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Cold open from the sky: about 80° straight down over Lower Manhattan (both rivers, three bridges, piers, boats, thousands of buildings in paper whites and soft greys with soft shadows); a pin card 'New York · MON · 27 JAN 2025' points down at the market tower",
+            "1.5s In one move the camera dives and tilts toward the market tower at the head of a plaza: a screen drum wrapped by a red ticker band, glass towers either side; by 'stock market' it is down among the towers, every screen red",
+            "4.4s Near eye level the camera levels out over the plaza and on 'In a single day' pushes straight into the big screen until it fills the frame and becomes the flat exchange feed: ticker tape, six red index tiles, Nvidia's chart in the middle",
+            "8.0s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.5s On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "14.0s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.5s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.9s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "21.0s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "26.0s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "27.3s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ],
+          "after": [
+            "0.0s Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE",
+            "1.5s In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up",
+            "4.4s The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed",
+            "8.0s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.5s On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "14.0s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.5s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.9s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "21.0s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "26.0s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "27.3s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "composition",
+          "before": "0–7.4 s a perspective camera over New York dives from about 80° down to eye level at the market tower, its big screen filling the frame exactly; from there flat and front-on: the feed, the papers, the world map, the circuit board and the chip",
+          "after": "0–7.4 s a perspective camera starts high over all of Manhattan (about 80° down) and flies south to Wall Street, coming down over Broad Street and tilting to eye level at the NYSE; the screen on its columns fills the frame exactly; then flat and front-on: feed, papers, world map, circuit board, chip"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "The opening is New York from the sky: rivers, bridges, piers and many detailed buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level at the tower's screen",
+            "The tower's big screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ],
+          "after": [
+            "The opening is New York from high above, all of Manhattan, then the camera moves south to Wall Street: rivers, bridges and many detailed real buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level in front of the NYSE's screen",
+            "The NYSE's screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Cold open from the sky: about 80° straight down over Lower Manhattan (both rivers, three bridges, piers, boats, thousands of buildings in paper whites and soft greys with soft shadows); a pin card 'New York · MON · 27 JAN 2025' points down at the market tower"
+            ],
+            [
+              1.5,
+              "In one move the camera dives and tilts toward the market tower at the head of a plaza: a screen drum wrapped by a red ticker band, glass towers either side; by 'stock market' it is down among the towers, every screen red"
+            ],
+            [
+              4.4,
+              "Near eye level the camera levels out over the plaza and on 'In a single day' pushes straight into the big screen until it fills the frame and becomes the flat exchange feed: ticker tape, six red index tiles, Nvidia's chart in the middle"
+            ],
+            [
+              8,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.5,
+              "On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              14,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.5,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.9,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              21,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              26,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              27.3,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE"
+            ],
+            [
+              1.5,
+              "In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up"
+            ],
+            [
+              4.4,
+              "The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed"
+            ],
+            [
+              8,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.5,
+              "On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              14,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.5,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.9,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              21,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              26,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              27.3,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 369,
+      "parent": 368,
+      "at": 1793448903511,
+      "author": "creator",
+      "note": "Comment 435: say and show 600 billion dollars instead of 590 (shorter to say, easier to read).",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "title",
+          "before": "The day Nvidia lost 590 billion dollars",
+          "after": "The day Nvidia lost 600 billion dollars"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "narration",
+          "before": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, the US stock market recorded a ghost in the machine."
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single day, Nvidia lost 590 billion dollars—the largest one-day drop in US history, erasing nearly one percent of the entire stock market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "No scandal. No bad earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "The trigger? A piece of free software from a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Why did a free app strike terror into the heart of a 3.5-trillion-dollar giant? Understanding this crash reveals which AI stocks will survive—and which are hype."
+            }
+          ],
+          "after": [
+            {
+              "id": "ppjf0z3",
+              "say": "On January 27th, 2025, the US stock market recorded a ghost in the machine."
+            },
+            {
+              "id": "pyv8020",
+              "say": "In a single day, Nvidia lost 600 billion dollars—the largest one-day drop in US history, erasing nearly one percent of the entire stock market."
+            },
+            {
+              "id": "p4xp73j",
+              "say": "No scandal. No bad earnings report."
+            },
+            {
+              "id": "p5z22cr",
+              "say": "The trigger? A piece of free software from a small lab in China."
+            },
+            {
+              "id": "pzdieim",
+              "say": "Why did a free app strike terror into the heart of a 3.5-trillion-dollar giant? Understanding this crash reveals which AI stocks will survive—and which are hype."
+            }
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE",
+            "1.5s In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up",
+            "4.4s The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed",
+            "8.0s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.5s On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "14.0s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.5s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.9s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "21.0s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "26.0s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "27.3s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ],
+          "after": [
+            "0.0s Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE",
+            "1.5s In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up",
+            "4.4s The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed",
+            "8.0s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.5s On '600 billion dollars' the −$600B pill lands and a big red −$600,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "14.0s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.5s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.9s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "21.0s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "26.0s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "27.3s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "New York · MON · 27 JAN 2025",
+            "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%",
+            "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025",
+            "−$590B · −$590,000,000,000 · the largest one-day drop in US history",
+            "≈ 1% of the whole US stock market",
+            "SCANDAL! (struck) · Quarterly Earnings Report (struck)",
+            "FREE"
+          ],
+          "after": [
+            "New York · MON · 27 JAN 2025",
+            "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%",
+            "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025",
+            "−$600B · −$600,000,000,000 · the largest one-day drop in US history",
+            "≈ 1% of the whole US stock market",
+            "SCANDAL! (struck) · Quarterly Earnings Report (struck)",
+            "FREE"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "The opening is New York from high above, all of Manhattan, then the camera moves south to Wall Street: rivers, bridges and many detailed real buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level in front of the NYSE's screen",
+            "The NYSE's screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$590B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ],
+          "after": [
+            "The opening is New York from high above, all of Manhattan, then the camera moves south to Wall Street: rivers, bridges and many detailed real buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level in front of the NYSE's screen",
+            "The NYSE's screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$600B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE"
+            ],
+            [
+              1.5,
+              "In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up"
+            ],
+            [
+              4.4,
+              "The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed"
+            ],
+            [
+              8,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.5,
+              "On '590 billion dollars' the −$590B pill lands and a big red −$590,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              14,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.5,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.9,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              21,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              26,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              27.3,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE"
+            ],
+            [
+              1.5,
+              "In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up"
+            ],
+            [
+              4.4,
+              "The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed"
+            ],
+            [
+              8,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.5,
+              "On '600 billion dollars' the −$600B pill lands and a big red −$600,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              14,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.5,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.9,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              21,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              26,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              27.3,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0.2,
+              "New York · MON · 27 JAN 2025"
+            ],
+            [
+              3,
+              "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%"
+            ],
+            [
+              8,
+              "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025"
+            ],
+            [
+              8.5,
+              "−$590B · −$590,000,000,000 · the largest one-day drop in US history"
+            ],
+            [
+              14,
+              "≈ 1% of the whole US stock market"
+            ],
+            [
+              16.5,
+              "SCANDAL! (struck) · Quarterly Earnings Report (struck)"
+            ],
+            [
+              20,
+              "FREE"
+            ]
+          ],
+          "after": [
+            [
+              0.2,
+              "New York · MON · 27 JAN 2025"
+            ],
+            [
+              3,
+              "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%"
+            ],
+            [
+              8,
+              "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025"
+            ],
+            [
+              8.5,
+              "−$600B · −$600,000,000,000 · the largest one-day drop in US history"
+            ],
+            [
+              14,
+              "≈ 1% of the whole US stock market"
+            ],
+            [
+              16.5,
+              "SCANDAL! (struck) · Quarterly Earnings Report (struck)"
+            ],
+            [
+              20,
+              "FREE"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 370,
+      "parent": 369,
+      "at": 1793448905113,
+      "author": "creator",
+      "note": "Comment 435: say and show 600 billion dollars instead of 590 (shorter to say, easier to read).",
+      "scenes": [
+        "thinking"
+      ],
+      "changes": [
+        {
+          "scene": "thinking",
+          "field": "narration",
+          "before": [
+            {
+              "id": "phq6t47",
+              "say": "Time to cross the river, to the red lot from the first minute."
+            },
+            {
+              "id": "psosnrm",
+              "say": "Now we can answer the opening question: how did one free model erase 590 billion dollars from Nvidia?"
+            },
+            {
+              "id": "pyp0rds",
+              "say": "That lab combined two breakthroughs."
+            },
+            {
+              "id": "py3f7ij",
+              "say": "The first you met in ChatGPT: thinking models that write working steps before answering."
+            },
+            {
+              "id": "pmafx2m",
+              "say": "OpenAI's o-series, from o1, proved thinking unlocks frontier math and code, but on that one puzzle it burned fourteen times the chip time."
+            }
+          ],
+          "after": [
+            {
+              "id": "phq6t47",
+              "say": "Time to cross the river, to the red lot from the first minute."
+            },
+            {
+              "id": "psosnrm",
+              "say": "Now we can answer the opening question: how did one free model erase 600 billion dollars from Nvidia?"
+            },
+            {
+              "id": "pyp0rds",
+              "say": "That lab combined two breakthroughs."
+            },
+            {
+              "id": "py3f7ij",
+              "say": "The first you met in ChatGPT: thinking models that write working steps before answering."
+            },
+            {
+              "id": "pmafx2m",
+              "say": "OpenAI's o-series, from o1, proved thinking unlocks frontier math and code, but on that one puzzle it burned fourteen times the chip time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 371,
+      "parent": 370,
+      "at": 1793449679128,
+      "author": "creator",
+      "note": "Comment 435: −$600B in place of −$590B.",
+      "scenes": [
+        "bard-launch"
+      ],
+      "changes": [
+        {
+          "scene": "bard-launch",
+          "field": "visuals",
+          "before": [
+            "0.0s Flat: the Bard ad card ('Bard ad · 6 Feb 2023') fills the frame; the question 'What new discoveries from the James Webb Space Telescope can I tell my 9-year-old about?' types in, and Bard's answer types out, the first-picture claim in it",
+            "12.6s A red ink line strikes the claim through; a '2004' photo card of the real first exoplanet picture slides in beside it with 'That's wrong: the first exoplanet image was 2004'",
+            "16.9s The Bard card shrinks left and the strike line runs on into Google's market-value card, whose line drops −$100B on 8 Feb 2023; a bar card below then sets Google's −$100B beside Nvidia's far taller −$590B",
+            "21.6s Small internal-post cards pile up beside the chart: 'rushed', 'botched'"
+          ],
+          "after": [
+            "0.0s Flat: the Bard ad card ('Bard ad · 6 Feb 2023') fills the frame; the question 'What new discoveries from the James Webb Space Telescope can I tell my 9-year-old about?' types in, and Bard's answer types out, the first-picture claim in it",
+            "12.6s A red ink line strikes the claim through; a '2004' photo card of the real first exoplanet picture slides in beside it with 'That's wrong: the first exoplanet image was 2004'",
+            "16.9s The Bard card shrinks left and the strike line runs on into Google's market-value card, whose line drops −$100B on 8 Feb 2023; a bar card below then sets Google's −$100B beside Nvidia's far taller −$600B",
+            "21.6s Small internal-post cards pile up beside the chart: 'rushed', 'botched'"
+          ]
+        },
+        {
+          "scene": "bard-launch",
+          "field": "keep",
+          "before": [
+            "The wrong claim is readable beside its correction",
+            "If both drops are in view together, they share one scale: −$100B is smaller than −$590B",
+            "No vault or lock anywhere, and no amber 2017 line"
+          ],
+          "after": [
+            "The wrong claim is readable beside its correction",
+            "If both drops are in view together, they share one scale: −$100B is smaller than −$600B",
+            "No vault or lock anywhere, and no amber 2017 line"
+          ]
+        },
+        {
+          "scene": "bard-launch",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Flat: the Bard ad card ('Bard ad · 6 Feb 2023') fills the frame; the question 'What new discoveries from the James Webb Space Telescope can I tell my 9-year-old about?' types in, and Bard's answer types out, the first-picture claim in it",
+              {
+                "part": "p6sqf5b",
+                "attend": "app"
+              }
+            ],
+            [
+              12.558,
+              "A red ink line strikes the claim through; a '2004' photo card of the real first exoplanet picture slides in beside it with 'That's wrong: the first exoplanet image was 2004'",
+              {
+                "part": "pbly9wk",
+                "attend": "app"
+              }
+            ],
+            [
+              16.851,
+              "The Bard card shrinks left and the strike line runs on into Google's market-value card, whose line drops −$100B on 8 Feb 2023; a bar card below then sets Google's −$100B beside Nvidia's far taller −$590B",
+              {
+                "part": "plm6f46",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              21.57,
+              "Small internal-post cards pile up beside the chart: 'rushed', 'botched'",
+              {
+                "part": "plm6f46",
+                "attend": "territory"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Flat: the Bard ad card ('Bard ad · 6 Feb 2023') fills the frame; the question 'What new discoveries from the James Webb Space Telescope can I tell my 9-year-old about?' types in, and Bard's answer types out, the first-picture claim in it",
+              {
+                "part": "p6sqf5b",
+                "attend": "app"
+              }
+            ],
+            [
+              12.6,
+              "A red ink line strikes the claim through; a '2004' photo card of the real first exoplanet picture slides in beside it with 'That's wrong: the first exoplanet image was 2004'",
+              {
+                "part": "pbly9wk",
+                "attend": "app"
+              }
+            ],
+            [
+              16.9,
+              "The Bard card shrinks left and the strike line runs on into Google's market-value card, whose line drops −$100B on 8 Feb 2023; a bar card below then sets Google's −$100B beside Nvidia's far taller −$600B",
+              {
+                "part": "plm6f46",
+                "attend": "nvidia-value"
+              }
+            ],
+            [
+              21.6,
+              "Small internal-post cards pile up beside the chart: 'rushed', 'botched'",
+              {
+                "part": "plm6f46",
+                "attend": "territory"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 372,
+      "parent": 371,
+      "at": 1793449680708,
+      "author": "creator",
+      "note": "Comment 435: −$600B in place of −$590B.",
+      "scenes": [
+        "why-nvidia"
+      ],
+      "changes": [
+        {
+          "scene": "why-nvidia",
+          "field": "onScreen",
+          "before": [
+            "V3 · $5.6M · Source: DeepSeek-V3 technical report",
+            "GPT-4 · > $100M · Source: Sam Altman, 2023",
+            "27 Jan 2025 · Nvidia −$590B"
+          ],
+          "after": [
+            "V3 · $5.6M · Source: DeepSeek-V3 technical report",
+            "GPT-4 · > $100M · Source: Sam Altman, 2023",
+            "27 Jan 2025 · Nvidia −$600B"
+          ]
+        },
+        {
+          "scene": "why-nvidia",
+          "field": "type",
+          "before": [
+            [
+              0,
+              "V3 · $5.6M · Source: DeepSeek-V3 technical report",
+              {
+                "part": "pt3qh7q"
+              }
+            ],
+            [
+              6.448,
+              "GPT-4 · > $100M · Source: Sam Altman, 2023",
+              {
+                "part": "ppznkue"
+              }
+            ],
+            [
+              18.989,
+              "27 Jan 2025 · Nvidia −$590B",
+              {
+                "part": "pa1rswk"
+              }
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "V3 · $5.6M · Source: DeepSeek-V3 technical report",
+              {
+                "part": "pt3qh7q"
+              }
+            ],
+            [
+              6.4,
+              "GPT-4 · > $100M · Source: Sam Altman, 2023",
+              {
+                "part": "ppznkue"
+              }
+            ],
+            [
+              19,
+              "27 Jan 2025 · Nvidia −$600B",
+              {
+                "part": "pa1rswk"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 373,
+      "parent": 372,
+      "at": 1793454693970,
+      "author": "creator",
+      "note": "Plan text matched to the drawing after comments 433–444 (fixed by hand).",
+      "scenes": [
+        "nvidia-drop"
+      ],
+      "changes": [
+        {
+          "scene": "nvidia-drop",
+          "field": "visuals",
+          "before": [
+            "0.0s Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE",
+            "1.5s In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up",
+            "4.4s The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed",
+            "7.9s On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card",
+            "8.4s On '600 billion dollars' the −$600B pill lands and a big red −$600,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so",
+            "13.6s On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'",
+            "16.0s The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through",
+            "18.4s On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it",
+            "20.5s The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade",
+            "25.5s On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks",
+            "26.8s On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+          ],
+          "after": [
+            "0.0s Cold open from the south, high over the Upper Bay: Liberty lower left, Governors Island in front, Lower Manhattan with One WTC, Midtown and the Empire State behind, the bridges, Jersey City and Brooklyn; every real building drawn; pin card \"New York · WALL ST · MON · 27 JAN 2025\"",
+            "2.3s One continuous move in over the Financial District's rooftops (window grids, water tanks), round by the East River side, never steeper than about 53° down",
+            "4.2s The NYSE in 3D is the subject: fluted columns, pediment figures, glass behind the colonnade, a framed LED wall on the columns showing the terminal; the camera comes down Broad St, turns square onto it and pushes in until the screen fills the frame at 7.4 s",
+            "7.9s Flat on the terminal: Nvidia's candlestick chart (price axis, volume, MA 20, prev close 142.62) between the 'AI & CHIPS' and 'US MARKETS' quote boards under a LIVE tape; on 'lost' the price slams to 118.42 with a shake, rows flash red down the boards and a red '27 JAN 2025' stamp slams on",
+            "8.2s On '600' the −$600B pill pops and a big red −$600,000,000,000 counts up above the card",
+            "10.1s A BREAKING lower third: 'NVIDIA ▼ 17%', then 'LARGEST ONE-DAY DROP IN US HISTORY' word by word",
+            "12.8s On 'erasing' the boards slide out and the camera pulls back: the whole US stock market pie (≈ $60T, Nvidia ~6%) and a wall of real 27–28 Jan 2025 headlines and push alerts land round the chart",
+            "13.8s On 'one percent' Nvidia's last 1% turns red, pulls out of the pie and drops into a '−$600B ≈ 1%' chip; 'of the entire US stock market, in one day' types on",
+            "16.1s The panic flies off; on 'No scandal' a broadsheet (SCANDAL!) drops in and is struck through; on 'No bad earnings report' the Transformer-paper-style earnings report drops in and is struck through",
+            "18.4s On 'The trigger?' the camera flies right over the dot world map; China pops red with the flag's stars and rings",
+            "19.6s On 'free software' an App Store 'Top Free Apps · iPhone · US · 27 Jan 2025' card: an unnamed red 'AI Assistant' climbs past ChatGPT to #1; on 'lab' a pin drops on Hangzhou",
+            "22.3s Pull back over the whole world map, the chart card on North America with a New York pin; a red PCB bus (45° bends, serpentines, vias) runs from the lab to New York while a real motherboard draws itself in from China",
+            "25.8s On 'giant?' the bus climbs into the chart's peak and breaks there",
+            "27.6s On 'crash' the red trace drops from the chart's low with 45° jogs and a serpentine into the Nvidia chip's top leg; the map fades and the camera follows it down",
+            "29.3s Traces grow from all 64 legs to memory, VRM chokes under a finned heatsink, caps, a crystal and empty company footprints; the camera keeps a slow push-in on the chip and signals run into it (scene 2's first frame)"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "onScreen",
+          "before": [
+            "New York · MON · 27 JAN 2025",
+            "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%",
+            "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025",
+            "−$600B · −$600,000,000,000 · the largest one-day drop in US history",
+            "≈ 1% of the whole US stock market",
+            "SCANDAL! (struck) · Quarterly Earnings Report (struck)",
+            "FREE"
+          ],
+          "after": [
+            "New York · WALL ST · MON · 27 JAN 2025",
+            "NEW YORK STOCK EXCHANGE",
+            "NVDA 118.42 ▼ 24.20 (−16.97%) · 27 JAN 2025",
+            "−$600B · −$600,000,000,000",
+            "BREAKING · NVIDIA ▼ 17% · LARGEST ONE-DAY DROP IN US HISTORY",
+            "The whole US stock market ≈ $60T · −$600B ≈ 1%",
+            "SCANDAL! (struck) · Quarterly Earnings Report (struck)",
+            "Top Free Apps · iPhone · US · 27 Jan 2025",
+            "New York"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "composition",
+          "before": "0–7.4 s a perspective camera starts high over all of Manhattan (about 80° down) and flies south to Wall Street, coming down over Broad Street and tilting to eye level at the NYSE; the screen on its columns fills the frame exactly; then flat and front-on: feed, papers, world map, circuit board, chip",
+          "after": "0–7.4 s a perspective camera over real New York from the south, down to the NYSE's 3D facade and into its LED wall, which fills the frame at 7.4 s; then flat: the market terminal (shared open-feed), the world map, the motherboard and the Nvidia chip (shared open-board), which scene 2 opens on"
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "link",
+          "before": "The red line runs from the chart's low point down into the Nvidia chip on the motherboard, so scene 2 opens on that chip and starts with 'It starts here'.",
+          "after": "Scene 1 ends pushing in slowly on the Nvidia chip on the full motherboard; scene 2 opens on that exact frame and tilts up from it."
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "keep",
+          "before": [
+            "The opening is New York from high above, all of Manhattan, then the camera moves south to Wall Street: rivers, bridges and many detailed real buildings in paper whites and soft greys, never a primitive block city; no people anywhere",
+            "The camera zooms and tilts in one move: about 80° down at the start, eye level in front of the NYSE's screen",
+            "The NYSE's screen fills the frame exactly and becomes the flat feed, with no cut",
+            "Nvidia's value before stays visible beside the value after",
+            "The date and −$600B are readable",
+            "China carries no lab name and no logo: the red outline with stars, the code window and a 'FREE' tag only",
+            "No calendar",
+            "The red line physically leads into the Nvidia chip"
+          ],
+          "after": [
+            "The opening is New York seen from the south, high over the harbor: every real building drawn at every distance in paper whites, stones and soft greys, never a primitive block city; no people anywhere",
+            "The camera stays oblique on the way down and the NYSE is the subject from about 4 s; its facade is real 3D (columns, pediment), not a flat picture",
+            "The NYSE's LED wall fills the frame exactly at 7.4 s and becomes the flat terminal, with no cut",
+            "The chart reads like a TV-news market chart (candles, axis, volume) with quote tables round it; the date and −$600B are readable",
+            "On 'one percent' the whole-US-market pie with Nvidia's 1% dropping out; real headlines from 27–28 Jan 2025 for the panic, none naming the lab",
+            "China carries no lab name and no logo: the red app in the App Store chart is unnamed",
+            "The whole world map shows behind the bus, the chart card sitting over North America",
+            "The red line physically leads into the Nvidia chip, and traces leave every one of its legs; no calendar"
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Cold open high over New York, about 80° down: all of Manhattan across the frame, both rivers, Queensboro and Brooklyn bridges, real OpenStreetMap towers in paper whites and greys; a pin card 'New York · Wall St · MON · 27 JAN 2025' points at the NYSE"
+            ],
+            [
+              1.5,
+              "In one move the camera flies south and drops onto Wall Street, turning as it falls; by 'stock market' it is among the Financial District's towers over Broad Street and starts tilting up"
+            ],
+            [
+              4.401,
+              "The NYSE facade (six columns, pediment, name on the frieze) with a red market screen hung on its columns; on 'In a single day' the camera levels out and pushes in until the screen fills the frame and becomes the flat feed"
+            ],
+            [
+              7.924,
+              "On 'Nvidia lost' the line slams down in red with a frame shake and the '27 Jan 2025' stamp snaps onto the card"
+            ],
+            [
+              8.4,
+              "On '600 billion dollars' the −$600B pill lands and a big red −$600,000,000,000 counts up above the card; on 'the largest one-day drop in US history' a grey line beneath says so"
+            ],
+            [
+              13.643,
+              "On 'one percent' the 'NVIDIA vs ALL US ≈ 1%' tile rings red and the line beneath becomes '≈ 1% of the whole US stock market'"
+            ],
+            [
+              16.029,
+              "The camera dips; on 'No scandal' a broadsheet front page (SCANDAL!) drops in and is struck through; on 'No bad earnings report' Nvidia's earnings paper (the Transformer paper's layout) drops in and is struck through"
+            ],
+            [
+              18.429,
+              "On 'The trigger?' the camera flies right to the dot world map; China pops in red with the flag's gold stars and red rings; on 'free software' a code window with a FREE tag pulses inside it"
+            ],
+            [
+              20.529,
+              "The camera pulls back: a red circuit bus runs from China toward the chart's peak with pulses running along it, while grey board traces and parts draw in behind and the map dots fade"
+            ],
+            [
+              25.529,
+              "On 'giant' the bus reaches the chart and breaks at the peak in flickering gaps with small sparks"
+            ],
+            [
+              26.829,
+              "On 'Understanding this crash' the red line drops from the chart's low point into the top pin of the Nvidia chip on the motherboard; the camera follows it down and settles on the chip (scene 2's first frame)"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Cold open from the south, high over the Upper Bay: Liberty lower left, Governors Island in front, Lower Manhattan with One WTC, Midtown and the Empire State behind, the bridges, Jersey City and Brooklyn; every real building drawn; pin card \"New York · WALL ST · MON · 27 JAN 2025\""
+            ],
+            [
+              2.3,
+              "One continuous move in over the Financial District's rooftops (window grids, water tanks), round by the East River side, never steeper than about 53° down"
+            ],
+            [
+              4.2,
+              "The NYSE in 3D is the subject: fluted columns, pediment figures, glass behind the colonnade, a framed LED wall on the columns showing the terminal; the camera comes down Broad St, turns square onto it and pushes in until the screen fills the frame at 7.4 s"
+            ],
+            [
+              7.9,
+              "Flat on the terminal: Nvidia's candlestick chart (price axis, volume, MA 20, prev close 142.62) between the 'AI & CHIPS' and 'US MARKETS' quote boards under a LIVE tape; on 'lost' the price slams to 118.42 with a shake, rows flash red down the boards and a red '27 JAN 2025' stamp slams on"
+            ],
+            [
+              8.2,
+              "On '600' the −$600B pill pops and a big red −$600,000,000,000 counts up above the card"
+            ],
+            [
+              10.1,
+              "A BREAKING lower third: 'NVIDIA ▼ 17%', then 'LARGEST ONE-DAY DROP IN US HISTORY' word by word"
+            ],
+            [
+              12.8,
+              "On 'erasing' the boards slide out and the camera pulls back: the whole US stock market pie (≈ $60T, Nvidia ~6%) and a wall of real 27–28 Jan 2025 headlines and push alerts land round the chart"
+            ],
+            [
+              13.8,
+              "On 'one percent' Nvidia's last 1% turns red, pulls out of the pie and drops into a '−$600B ≈ 1%' chip; 'of the entire US stock market, in one day' types on"
+            ],
+            [
+              16.1,
+              "The panic flies off; on 'No scandal' a broadsheet (SCANDAL!) drops in and is struck through; on 'No bad earnings report' the Transformer-paper-style earnings report drops in and is struck through"
+            ],
+            [
+              18.4,
+              "On 'The trigger?' the camera flies right over the dot world map; China pops red with the flag's stars and rings"
+            ],
+            [
+              19.6,
+              "On 'free software' an App Store 'Top Free Apps · iPhone · US · 27 Jan 2025' card: an unnamed red 'AI Assistant' climbs past ChatGPT to #1; on 'lab' a pin drops on Hangzhou"
+            ],
+            [
+              22.3,
+              "Pull back over the whole world map, the chart card on North America with a New York pin; a red PCB bus (45° bends, serpentines, vias) runs from the lab to New York while a real motherboard draws itself in from China"
+            ],
+            [
+              25.8,
+              "On 'giant?' the bus climbs into the chart's peak and breaks there"
+            ],
+            [
+              27.6,
+              "On 'crash' the red trace drops from the chart's low with 45° jogs and a serpentine into the Nvidia chip's top leg; the map fades and the camera follows it down"
+            ],
+            [
+              29.3,
+              "Traces grow from all 64 legs to memory, VRM chokes under a finned heatsink, caps, a crystal and empty company footprints; the camera keeps a slow push-in on the chip and signals run into it (scene 2's first frame)"
+            ]
+          ]
+        },
+        {
+          "scene": "nvidia-drop",
+          "field": "type",
+          "before": [
+            [
+              0.2,
+              "New York · MON · 27 JAN 2025"
+            ],
+            [
+              3.001,
+              "MARKETS · NVDA ▼ 17.0% · NASDAQ ▼ 3.1% · S&P 500 ▼ 1.5%"
+            ],
+            [
+              7.924,
+              "NVIDIA market value · $3.5T before · $2.9T after · 27 Jan 2025"
+            ],
+            [
+              8.4,
+              "−$600B · −$600,000,000,000 · the largest one-day drop in US history"
+            ],
+            [
+              13.643,
+              "≈ 1% of the whole US stock market"
+            ],
+            [
+              16.029,
+              "SCANDAL! (struck) · Quarterly Earnings Report (struck)"
+            ],
+            [
+              19.529,
+              "FREE"
+            ]
+          ],
+          "after": [
+            [
+              0.2,
+              "New York · WALL ST · MON · 27 JAN 2025"
+            ],
+            [
+              4.2,
+              "NEW YORK STOCK EXCHANGE"
+            ],
+            [
+              7.9,
+              "NVDA 118.42 ▼ 24.20 (−16.97%) · 27 JAN 2025"
+            ],
+            [
+              8.2,
+              "−$600B · −$600,000,000,000"
+            ],
+            [
+              10.1,
+              "BREAKING · NVIDIA ▼ 17% · LARGEST ONE-DAY DROP IN US HISTORY"
+            ],
+            [
+              13,
+              "The whole US stock market ≈ $60T · −$600B ≈ 1%"
+            ],
+            [
+              16.1,
+              "SCANDAL! (struck) · Quarterly Earnings Report (struck)"
+            ],
+            [
+              19.6,
+              "Top Free Apps · iPhone · US · 27 Jan 2025"
+            ],
+            [
+              24.6,
+              "New York"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 374,
+      "parent": 373,
+      "at": 1793454696847,
+      "author": "creator",
+      "note": "Plan text matched to the drawing after comments 433–444 (fixed by hand).",
+      "scenes": [
+        "the-question"
+      ],
+      "changes": [
+        {
+          "scene": "the-question",
+          "field": "visuals",
+          "before": [
+            "0.0s Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs",
+            "0.7s A quicker camera move: the board tilts into the isometric view (30°) by 2 s while the world dot map prints outward from the chip; the red trace fades",
+            "1.6s Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route",
+            "2.9s The camera keeps orbiting slowly around the board through the whole scene",
+            "5.3s On 'more demand, burning more chips' green data streams from OpenAI, Meta, Anthropic and every other lab along their routes into the Nvidia chip, which glows brighter as it takes them in",
+            "7.5s On 'So why did investors panic?' every green stream freezes and the routes go grey; the red chip glitches violently: shifted bands, jitter and a red flicker against the still board",
+            "9.4s On 'Follow the red chip' a red pulse runs along the ink route to it and its ring rings out while the camera leans toward it; on 'under the hood' the camera eases back and settles with the Nvidia chip centred"
+          ],
+          "after": [
+            "0.0s Exactly scene 1's last frame: the Nvidia chip on the motherboard, the slow push-in and the signals into its legs carrying on",
+            "0.4s The board tilts to about 75° (near top-down) by 2.7 s and the camera starts a slow orbit round the centred chip, kept to the end; on 'Nvidia' an ink ring marks the chip",
+            "1.9s On 'chips … every model' the companies' white chips with real logos (OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, xAI, Mistral, Perplexity, Alibaba, Kimi, Zhipu) drop onto their footprints and muted green routes light to the Nvidia chip; the unnamed lab is a pale red chip on an ink route",
+            "5.6s On 'more demand' green streams flow along the routes into Nvidia, faster on 'burning', rings coming off the chip",
+            "7.7s On 'So why' the streams freeze and the routes go grey; on 'investors panic' the red chip glitches",
+            "9.5s On 'Follow the red chip' a red pulse runs to it and its ring rings out; on 'under the hood' the camera pushes in a little, still orbiting"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "composition",
+          "before": "",
+          "after": "The same motherboard as scene 1 (shared open-board), at about 75° elevation, slowly orbiting the Nvidia chip in the centre; no world map"
+        },
+        {
+          "scene": "the-question",
+          "field": "link",
+          "before": "Scene 3 opens on this last frame: the Nvidia chip in the middle of the isometric board turns into the ChatGPT phone as the board fades and the paper turns to grid.",
+          "after": "Scene 3 opens on this last frame: the board fades to paper as the view flattens onto the Nvidia chip, which turns into the ChatGPT phone."
+        },
+        {
+          "scene": "the-question",
+          "field": "keep",
+          "before": [
+            "The Chinese lab stays a blank pale red chip with a red ring: no logo, no name until deepseek-named",
+            "Every company is wired to the Nvidia chip by a muted green route; logos lie flat, printed on the chip tops",
+            "No prompt bar: the question is carried by the red chip's glitch and the red pulse",
+            "It ends held in the isometric view with the Nvidia chip centred"
+          ],
+          "after": [
+            "The Chinese lab stays a blank pale red chip: no logo, no name until deepseek-named",
+            "Every company is wired to the Nvidia chip by a muted green route; logos lie flat, printed on the chip tops",
+            "No prompt bar: the question is carried by the red chip's glitch and the red pulse",
+            "No world map; the camera orbits slowly round the centred Nvidia chip at about 75° to the end"
+          ]
+        },
+        {
+          "scene": "the-question",
+          "field": "beats",
+          "before": [
+            [
+              0,
+              "Flat on the Nvidia chip exactly as scene 1 leaves it: the red crash trace plugged into a top leg, a trace already drawn from every one of its 64 legs"
+            ],
+            [
+              0.663,
+              "A quicker camera move: the board tilts into the isometric view (30°) by 2 s while the world dot map prints outward from the chip; the red trace fades"
+            ],
+            [
+              1.59,
+              "Muted Nvidia-green routes grow from the chip's legs to every company; each rises as a white rounded chip with its logo printed flat on its top. The unnamed Chinese lab is a pale red chip with no logo, wired by an ink route"
+            ],
+            [
+              2.916,
+              "The camera keeps orbiting slowly around the board through the whole scene"
+            ],
+            [
+              5.289,
+              "On 'more demand, burning more chips' green data streams from OpenAI, Meta, Anthropic and every other lab along their routes into the Nvidia chip, which glows brighter as it takes them in"
+            ],
+            [
+              7.451,
+              "On 'So why did investors panic?' every green stream freezes and the routes go grey; the red chip glitches violently: shifted bands, jitter and a red flicker against the still board"
+            ],
+            [
+              9.45,
+              "On 'Follow the red chip' a red pulse runs along the ink route to it and its ring rings out while the camera leans toward it; on 'under the hood' the camera eases back and settles with the Nvidia chip centred"
+            ]
+          ],
+          "after": [
+            [
+              0,
+              "Exactly scene 1's last frame: the Nvidia chip on the motherboard, the slow push-in and the signals into its legs carrying on"
+            ],
+            [
+              0.4,
+              "The board tilts to about 75° (near top-down) by 2.7 s and the camera starts a slow orbit round the centred chip, kept to the end; on 'Nvidia' an ink ring marks the chip"
+            ],
+            [
+              1.9,
+              "On 'chips … every model' the companies' white chips with real logos (OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, xAI, Mistral, Perplexity, Alibaba, Kimi, Zhipu) drop onto their footprints and muted green routes light to the Nvidia chip; the unnamed lab is a pale red chip on an ink route"
+            ],
+            [
+              5.6,
+              "On 'more demand' green streams flow along the routes into Nvidia, faster on 'burning', rings coming off the chip"
+            ],
+            [
+              7.7,
+              "On 'So why' the streams freeze and the routes go grey; on 'investors panic' the red chip glitches"
+            ],
+            [
+              9.5,
+              "On 'Follow the red chip' a red pulse runs to it and its ring rings out; on 'under the hood' the camera pushes in a little, still orbiting"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
