@@ -59,8 +59,9 @@ function tunnel() {
     let log = '', found = false;
     const read = chunk => {
       log = (log + chunk).slice(-8000);
+      // Ready once it has its address and a connection to Cloudflare's edge.
       const url = /https:\/\/[a-z0-9-]+\.trycloudflare\.com/.exec(log)?.[0];
-      if (url && !found) { found = true; resolve(url); }
+      if (url && /Registered tunnel connection/.test(log) && !found) { found = true; resolve(url); }
     };
     cf.stdout.on('data', read);
     cf.stderr.on('data', read);
@@ -79,14 +80,13 @@ const base = await tunnel().catch(error => { console.error(error.message); stop(
 const saved = await fetch(`${LOCAL}/api/share/base`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base }) });
 if (!saved.ok) { console.error(`Could not save the address as the Share base: ${saved.status} ${await saved.text()}`); stop(1); }
 
-// A new quick tunnel's name takes a few seconds to resolve: wait until it reaches the studio.
-for (let i = 0; i < 60; i++) {
-  try { const res = await fetch(`${base}/favicon.svg`, { redirect: 'manual' }); if (res.status < 500) break; } catch { /* not yet */ }
-  await sleep(1000);
-}
+// Never look the new address up from here: asked before Cloudflare's DNS has the name, the router caches "no such
+// site" and this computer cannot open the links for minutes. A few seconds after the edge connection it resolves.
+await sleep(5000);
 
 const s = shares();
 say(`Tunnel up and saved as the Share base: ${base}`);
 if (s?.ownerKey) say(`You (whole studio):  ${base}/owner/${s.ownerKey}`);
 for (const i of (s?.invites ?? []).filter(i => !i.revoked)) say(`Invite ${i.label ? `for ${i.label} ` : ''}(${i.board}):  ${base}/invite/${i.token}`);
+say('If this computer says the site cannot be reached, its DNS cached the name too early: wait a minute, or flush it with sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder');
 say('Ctrl+C closes the tunnel.');
