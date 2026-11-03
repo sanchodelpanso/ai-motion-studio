@@ -1,0 +1,3681 @@
+{
+ "seq": {
+  "scene": "circuit-fields",
+  "length": 10,
+  "dim": "3d",
+  "instances": [
+   {
+    "id": "camera",
+    "type": "camera",
+    "about": "An aerial camera looking down on the farm from the south-west, easing in.",
+    "at": {
+     "x": 0,
+     "y": 0
+    },
+    "params": {
+     "view3d": [
+      -170,
+      230,
+      300,
+      10,
+      0,
+      -20,
+      30
+     ]
+    }
+   },
+   {
+    "id": "farm",
+    "type": "farmstead",
+    "about": "The farmstead as the board's processor: a dark chip with pins on a pale yard, ten pale silos round it.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "size": 34,
+     "silos": 10
+    }
+   },
+   {
+    "id": "plot1",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -314,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot2",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -296,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 45,
+     "light": true
+    }
+   },
+   {
+    "id": "plot3",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -314,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 120,
+     "light": false
+    }
+   },
+   {
+    "id": "plot4",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -296,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot5",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -278,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 90,
+     "light": true
+    }
+   },
+   {
+    "id": "plot6",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -296,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 30,
+     "light": false
+    }
+   },
+   {
+    "id": "plot7",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -278,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "plot8",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -240,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 0,
+     "light": true
+    }
+   },
+   {
+    "id": "plot9",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -222,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot10",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -240,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 45,
+     "light": false
+    }
+   },
+   {
+    "id": "plot11",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -222,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 120,
+     "light": true
+    }
+   },
+   {
+    "id": "plot12",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -204,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot13",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -222,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot14",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -204,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 30,
+     "light": true
+    }
+   },
+   {
+    "id": "plot15",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -166,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "plot16",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -148,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot17",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -166,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": true
+    }
+   },
+   {
+    "id": "plot18",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -148,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 45,
+     "light": false
+    }
+   },
+   {
+    "id": "plot19",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -130,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 120,
+     "light": false
+    }
+   },
+   {
+    "id": "plot20",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -148,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 0,
+     "light": true
+    }
+   },
+   {
+    "id": "plot21",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -130,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot22",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -92,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 30,
+     "light": false
+    }
+   },
+   {
+    "id": "plot23",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -74,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 135,
+     "light": true
+    }
+   },
+   {
+    "id": "plot24",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -92,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot25",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -74,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot26",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -56,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 45,
+     "light": true
+    }
+   },
+   {
+    "id": "plot27",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -74,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 120,
+     "light": false
+    }
+   },
+   {
+    "id": "plot28",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -56,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot29",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -18,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 90,
+     "light": true
+    }
+   },
+   {
+    "id": "plot30",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 30,
+     "light": false
+    }
+   },
+   {
+    "id": "plot31",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": -18,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "plot32",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 18,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot33",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 45,
+     "light": false
+    }
+   },
+   {
+    "id": "plot34",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 18,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 120,
+     "light": true
+    }
+   },
+   {
+    "id": "plot35",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 56,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot36",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 74,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot37",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 56,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 30,
+     "light": true
+    }
+   },
+   {
+    "id": "plot38",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 74,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "plot39",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 92,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot40",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 74,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": true
+    }
+   },
+   {
+    "id": "plot41",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 92,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 45,
+     "light": false
+    }
+   },
+   {
+    "id": "plot42",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 130,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 120,
+     "light": false
+    }
+   },
+   {
+    "id": "plot43",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 148,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 0,
+     "light": true
+    }
+   },
+   {
+    "id": "plot44",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 130,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot45",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 148,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 30,
+     "light": false
+    }
+   },
+   {
+    "id": "plot46",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 166,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 135,
+     "light": true
+    }
+   },
+   {
+    "id": "plot47",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 148,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot48",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 166,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 54,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot49",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 204,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 45,
+     "light": true
+    }
+   },
+   {
+    "id": "plot50",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 222,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 120,
+     "light": false
+    }
+   },
+   {
+    "id": "plot51",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 204,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot52",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 222,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 90,
+     "light": true
+    }
+   },
+   {
+    "id": "plot53",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 240,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 30,
+     "light": false
+    }
+   },
+   {
+    "id": "plot54",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 222,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "plot55",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 240,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 66,
+     "d": 50,
+     "turn": 0,
+     "light": true
+    }
+   },
+   {
+    "id": "plot56",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 278,
+     "y": 0,
+     "z": -174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot57",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 296,
+     "y": 0,
+     "z": -116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 45,
+     "light": false
+    }
+   },
+   {
+    "id": "plot58",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 278,
+     "y": 0,
+     "z": -58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 120,
+     "light": true
+    }
+   },
+   {
+    "id": "plot59",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 296,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 0,
+     "light": false
+    }
+   },
+   {
+    "id": "plot60",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 314,
+     "y": 0,
+     "z": 58,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 90,
+     "light": false
+    }
+   },
+   {
+    "id": "plot61",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 296,
+     "y": 0,
+     "z": 116,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 50,
+     "turn": 30,
+     "light": true
+    }
+   },
+   {
+    "id": "plot62",
+    "type": "plot",
+    "about": "A ploughed field, its furrows in fine parallel rows like the copper of a board.",
+    "at": {
+     "x": 314,
+     "y": 0,
+     "z": 174,
+     "rot": 0
+    },
+    "params": {
+     "w": 60,
+     "d": 44,
+     "turn": 135,
+     "light": false
+    }
+   },
+   {
+    "id": "trace1",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       40,
+       30
+      ],
+      [
+       70,
+       30
+      ],
+      [
+       70,
+       87
+      ],
+      [
+       120,
+       87
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace2",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       40,
+       -20
+      ],
+      [
+       110,
+       -20
+      ],
+      [
+       146,
+       -56
+      ],
+      [
+       210,
+       -56
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace3",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -40,
+       25
+      ],
+      [
+       -70,
+       25
+      ],
+      [
+       -70,
+       87
+      ],
+      [
+       -160,
+       87
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace4",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -40,
+       -25
+      ],
+      [
+       -110,
+       -25
+      ],
+      [
+       -146,
+       -60
+      ],
+      [
+       -230,
+       -60
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace5",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       10,
+       40
+      ],
+      [
+       10,
+       116
+      ],
+      [
+       -30,
+       156
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace6",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -10,
+       -40
+      ],
+      [
+       -10,
+       -116
+      ],
+      [
+       40,
+       -160
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace7",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       150,
+       29
+      ],
+      [
+       260,
+       29
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace8",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -180,
+       -29
+      ],
+      [
+       -290,
+       -29
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace9",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       220,
+       120
+      ],
+      [
+       260,
+       160
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trace10",
+    "type": "trace",
+    "about": "A trace: a dark green lane from the farm out between the fields, a pad at each end.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -250,
+       140
+      ],
+      [
+       -200,
+       175
+      ]
+     ]
+    }
+   },
+   {
+    "id": "trees1",
+    "type": "corridor",
+    "about": "A lane lined with blocks of dark trees, like a row of resistors.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       52,
+       -8
+      ],
+      [
+       160,
+       -8
+      ],
+      [
+       230,
+       -78
+      ],
+      [
+       330,
+       -78
+      ]
+     ],
+     "seed": 11
+    }
+   },
+   {
+    "id": "trees2",
+    "type": "corridor",
+    "about": "A lane lined with blocks of dark trees, like a row of resistors.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -37,
+       0
+      ],
+      [
+       -37,
+       140
+      ],
+      [
+       -110,
+       200
+      ]
+     ],
+     "seed": 12
+    }
+   },
+   {
+    "id": "trees3",
+    "type": "corridor",
+    "about": "A lane lined with blocks of dark trees, like a row of resistors.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       -300,
+       116
+      ],
+      [
+       -40,
+       116
+      ]
+     ],
+     "seed": 13
+    }
+   },
+   {
+    "id": "trees4",
+    "type": "corridor",
+    "about": "A lane lined with blocks of dark trees, like a row of resistors.",
+    "at": {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "rot": 0
+    },
+    "params": {
+     "points": [
+      [
+       110,
+       145
+      ],
+      [
+       110,
+       260
+      ]
+     ],
+     "seed": 14
+    }
+   },
+   {
+    "id": "tower1",
+    "type": "watertower",
+    "about": "A lavender water tower on four thin legs.",
+    "at": {
+     "x": -60,
+     "y": 0,
+     "z": 60,
+     "rot": 0
+    },
+    "params": {
+     "h": 9
+    }
+   },
+   {
+    "id": "tower2",
+    "type": "watertower",
+    "about": "A lavender water tower on four thin legs.",
+    "at": {
+     "x": 150,
+     "y": 0,
+     "z": -130,
+     "rot": 0
+    },
+    "params": {
+     "h": 10
+    }
+   },
+   {
+    "id": "tower3",
+    "type": "watertower",
+    "about": "A lavender water tower on four thin legs.",
+    "at": {
+     "x": 260,
+     "y": 0,
+     "z": 70,
+     "rot": 0
+    },
+    "params": {
+     "h": 11
+    }
+   },
+   {
+    "id": "barns1",
+    "type": "barns",
+    "about": "Long barns with slate roofs, a farm's outbuildings.",
+    "at": {
+     "x": -250,
+     "y": 0,
+     "z": 50,
+     "rot": 0
+    },
+    "params": {
+     "count": 2,
+     "seed": 3
+    }
+   },
+   {
+    "id": "barns2",
+    "type": "barns",
+    "about": "Long barns with slate roofs, a farm's outbuildings.",
+    "at": {
+     "x": -120,
+     "y": 0,
+     "z": 175,
+     "rot": 0.4
+    },
+    "params": {
+     "count": 3,
+     "seed": 4
+    }
+   },
+   {
+    "id": "barns3",
+    "type": "barns",
+    "about": "Long barns with slate roofs, a farm's outbuildings.",
+    "at": {
+     "x": 200,
+     "y": 0,
+     "z": -170,
+     "rot": 0
+    },
+    "params": {
+     "count": 2,
+     "seed": 5
+    }
+   },
+   {
+    "id": "hay1",
+    "type": "hay",
+    "about": "Round orange hay bales left on a field.",
+    "at": {
+     "x": 100,
+     "y": 0,
+     "z": 60,
+     "rot": 0
+    },
+    "params": {
+     "count": 5,
+     "seed": 5
+    }
+   },
+   {
+    "id": "hay2",
+    "type": "hay",
+    "about": "Round orange hay bales left on a field.",
+    "at": {
+     "x": -180,
+     "y": 0,
+     "z": -120,
+     "rot": 0
+    },
+    "params": {
+     "count": 6,
+     "seed": 6
+    }
+   },
+   {
+    "id": "hay3",
+    "type": "hay",
+    "about": "Round orange hay bales left on a field.",
+    "at": {
+     "x": 180,
+     "y": 0,
+     "z": 120,
+     "rot": 0
+    },
+    "params": {
+     "count": 7,
+     "seed": 7
+    }
+   },
+   {
+    "id": "hay4",
+    "type": "hay",
+    "about": "Round orange hay bales left on a field.",
+    "at": {
+     "x": -90,
+     "y": 0,
+     "z": -160,
+     "rot": 0
+    },
+    "params": {
+     "count": 8,
+     "seed": 8
+    }
+   }
+  ],
+  "clips": [
+   {
+    "id": "farm-in",
+    "target": "farm",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 4.6
+    },
+    "length": 0.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "farm-silos",
+    "target": "farm",
+    "verb": "drive",
+    "channel": "silos",
+    "start": {
+     "at": 5.2
+    },
+    "length": 2,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot1-in",
+    "target": "plot1",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.6359498598488735
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot1-plow",
+    "target": "plot1",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 3.1539247897733103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot2-in",
+    "target": "plot2",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4716729139208715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot2-plow",
+    "target": "plot2",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.907509370881307
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot3-in",
+    "target": "plot3",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4772470395346393
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot3-plow",
+    "target": "plot3",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.9158705593019585
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot4-in",
+    "target": "plot4",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.384
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot4-plow",
+    "target": "plot4",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.776
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot5-in",
+    "target": "plot5",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.3359436605747663
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot5-plow",
+    "target": "plot5",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.7039154908621494
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot6-in",
+    "target": "plot6",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4716729139208715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot6-plow",
+    "target": "plot6",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.907509370881307
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot7-in",
+    "target": "plot7",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.5118536503741566
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot7-plow",
+    "target": "plot7",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.967780475561235
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot8-in",
+    "target": "plot8",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.38575545539542
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot8-plow",
+    "target": "plot8",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.77863318309313
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot9-in",
+    "target": "plot9",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2019181603304734
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot9-plow",
+    "target": "plot9",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.5028772404957103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot10-in",
+    "target": "plot10",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.187635560315646
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot10-plow",
+    "target": "plot10",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.481453340473469
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot11-in",
+    "target": "plot11",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.088
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot11-plow",
+    "target": "plot11",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.332
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot12-in",
+    "target": "plot12",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.0483395546595715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot12-plow",
+    "target": "plot12",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.2725093319893572
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot13-in",
+    "target": "plot13",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2019181603304734
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot13-plow",
+    "target": "plot13",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.5028772404957103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot14-in",
+    "target": "plot14",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2725073426322078
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot14-plow",
+    "target": "plot14",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.6087610139483117
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot15-in",
+    "target": "plot15",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.1619313904847892
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot15-plow",
+    "target": "plot15",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.442897085727184
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot16-in",
+    "target": "plot16",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9521701935067621
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot16-plow",
+    "target": "plot16",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.1282552902601433
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot17-in",
+    "target": "plot17",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9033633484906647
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot17-plow",
+    "target": "plot17",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.055045022735997
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot18-in",
+    "target": "plot18",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.792
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot18-plow",
+    "target": "plot18",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.888
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot19-in",
+    "target": "plot19",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.769406708776776
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot19-plow",
+    "target": "plot19",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8541100631651637
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot20-in",
+    "target": "plot20",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9521701935067621
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot20-plow",
+    "target": "plot20",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.1282552902601433
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot21-in",
+    "target": "plot21",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.0688014732952518
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot21-plow",
+    "target": "plot21",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.3032022099428775
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot22-in",
+    "target": "plot22",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9872991807438898
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot22-plow",
+    "target": "plot22",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.180948771115834
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot23-in",
+    "target": "plot23",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.7503744180101397
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot23-plow",
+    "target": "plot23",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8255616270152095
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot24-in",
+    "target": "plot24",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.6350264359783209
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot24-plow",
+    "target": "plot24",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.652539653967481
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot25-in",
+    "target": "plot25",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.496
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot25-plow",
+    "target": "plot25",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.444
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot26-in",
+    "target": "plot26",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.522490309931942
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot26-plow",
+    "target": "plot26",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.4837354648979129
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot27-in",
+    "target": "plot27",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.7503744180101397
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot27-plow",
+    "target": "plot27",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8255616270152095
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot28-in",
+    "target": "plot28",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9311579856638372
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot28-plow",
+    "target": "plot28",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.0967369784957555
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot29-in",
+    "target": "plot29",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.899714227381436
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot29-plow",
+    "target": "plot29",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.049571341072154
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot30-in",
+    "target": "plot30",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.6639999999999999
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot30-plow",
+    "target": "plot30",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.696
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot31-in",
+    "target": "plot31",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.4429156232110236
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot31-plow",
+    "target": "plot31",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.3643734348165355
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot32-in",
+    "target": "plot32",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.4429156232110236
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot32-plow",
+    "target": "plot32",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.3643734348165355
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot33-in",
+    "target": "plot33",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.6639999999999999
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot33-plow",
+    "target": "plot33",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.696
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot34-in",
+    "target": "plot34",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.899714227381436
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot34-plow",
+    "target": "plot34",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.049571341072154
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot35-in",
+    "target": "plot35",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9311579856638372
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot35-plow",
+    "target": "plot35",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.0967369784957555
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot36-in",
+    "target": "plot36",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.7503744180101397
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot36-plow",
+    "target": "plot36",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8255616270152095
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot37-in",
+    "target": "plot37",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.522490309931942
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot37-plow",
+    "target": "plot37",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.4837354648979129
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot38-in",
+    "target": "plot38",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.496
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot38-plow",
+    "target": "plot38",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.444
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot39-in",
+    "target": "plot39",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.6350264359783209
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot39-plow",
+    "target": "plot39",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.652539653967481
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot40-in",
+    "target": "plot40",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.7503744180101397
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot40-plow",
+    "target": "plot40",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8255616270152095
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot41-in",
+    "target": "plot41",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9872991807438898
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot41-plow",
+    "target": "plot41",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.180948771115834
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot42-in",
+    "target": "plot42",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.0688014732952518
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot42-plow",
+    "target": "plot42",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.3032022099428775
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot43-in",
+    "target": "plot43",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9521701935067621
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot43-plow",
+    "target": "plot43",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.1282552902601433
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot44-in",
+    "target": "plot44",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.769406708776776
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot44-plow",
+    "target": "plot44",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.8541100631651637
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot45-in",
+    "target": "plot45",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.792
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot45-plow",
+    "target": "plot45",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 1.888
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot46-in",
+    "target": "plot46",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9033633484906647
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot46-plow",
+    "target": "plot46",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.055045022735997
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot47-in",
+    "target": "plot47",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 0.9521701935067621
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot47-plow",
+    "target": "plot47",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.1282552902601433
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot48-in",
+    "target": "plot48",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.1619313904847892
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot48-plow",
+    "target": "plot48",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.442897085727184
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot49-in",
+    "target": "plot49",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2725073426322078
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot49-plow",
+    "target": "plot49",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.6087610139483117
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot50-in",
+    "target": "plot50",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2019181603304734
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot50-plow",
+    "target": "plot50",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.5028772404957103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot51-in",
+    "target": "plot51",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.0483395546595715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot51-plow",
+    "target": "plot51",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.2725093319893572
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot52-in",
+    "target": "plot52",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.088
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot52-plow",
+    "target": "plot52",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.332
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot53-in",
+    "target": "plot53",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.187635560315646
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot53-plow",
+    "target": "plot53",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.481453340473469
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot54-in",
+    "target": "plot54",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.2019181603304734
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot54-plow",
+    "target": "plot54",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.5028772404957103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot55-in",
+    "target": "plot55",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.38575545539542
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot55-plow",
+    "target": "plot55",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.77863318309313
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot56-in",
+    "target": "plot56",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.5118536503741566
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot56-plow",
+    "target": "plot56",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.967780475561235
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot57-in",
+    "target": "plot57",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4716729139208715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot57-plow",
+    "target": "plot57",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.907509370881307
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot58-in",
+    "target": "plot58",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.3359436605747663
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot58-plow",
+    "target": "plot58",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.7039154908621494
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot59-in",
+    "target": "plot59",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.384
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot59-plow",
+    "target": "plot59",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.776
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot60-in",
+    "target": "plot60",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4772470395346393
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot60-plow",
+    "target": "plot60",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.9158705593019585
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot61-in",
+    "target": "plot61",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.4716729139208715
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot61-plow",
+    "target": "plot61",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 2.907509370881307
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot62-in",
+    "target": "plot62",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 1.6359498598488735
+    },
+    "length": 0.6,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "plot62-plow",
+    "target": "plot62",
+    "verb": "drive",
+    "channel": "plow",
+    "start": {
+     "at": 3.1539247897733103
+    },
+    "length": 1.8,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace1-in",
+    "target": "trace1",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace2-in",
+    "target": "trace2",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3.18
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace3-in",
+    "target": "trace3",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3.36
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace4-in",
+    "target": "trace4",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3.54
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace5-in",
+    "target": "trace5",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3.7199999999999998
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace6-in",
+    "target": "trace6",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 3.9
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace7-in",
+    "target": "trace7",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 4.08
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace8-in",
+    "target": "trace8",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 4.26
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace9-in",
+    "target": "trace9",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 4.4399999999999995
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trace10-in",
+    "target": "trace10",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 4.62
+    },
+    "length": 1.4,
+    "ease": "eio",
+    "by": "model"
+   },
+   {
+    "id": "trees1-grow",
+    "target": "trees1",
+    "verb": "drive",
+    "channel": "grow",
+    "start": {
+     "at": 6
+    },
+    "length": 2.4,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "trees2-grow",
+    "target": "trees2",
+    "verb": "drive",
+    "channel": "grow",
+    "start": {
+     "at": 6.4
+    },
+    "length": 2.4,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "trees3-grow",
+    "target": "trees3",
+    "verb": "drive",
+    "channel": "grow",
+    "start": {
+     "at": 6.8
+    },
+    "length": 2.4,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "trees4-grow",
+    "target": "trees4",
+    "verb": "drive",
+    "channel": "grow",
+    "start": {
+     "at": 7.2
+    },
+    "length": 2.4,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "tower1-in",
+    "target": "tower1",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 7.2
+    },
+    "length": 0.7,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "tower2-in",
+    "target": "tower2",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 7.45
+    },
+    "length": 0.7,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "tower3-in",
+    "target": "tower3",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 7.7
+    },
+    "length": 0.7,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "barns1-in",
+    "target": "barns1",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 7.6
+    },
+    "length": 0.8,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "barns2-in",
+    "target": "barns2",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 7.8
+    },
+    "length": 0.8,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "barns3-in",
+    "target": "barns3",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 8
+    },
+    "length": 0.8,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "hay1-in",
+    "target": "hay1",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 8.2
+    },
+    "length": 0.6,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "hay2-in",
+    "target": "hay2",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 8.35
+    },
+    "length": 0.6,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "hay3-in",
+    "target": "hay3",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 8.5
+    },
+    "length": 0.6,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "hay4-in",
+    "target": "hay4",
+    "verb": "drive",
+    "channel": "in",
+    "start": {
+     "at": 8.649999999999999
+    },
+    "length": 0.6,
+    "ease": "eout",
+    "by": "model"
+   },
+   {
+    "id": "cam-in",
+    "target": "camera",
+    "verb": "keys",
+    "channel": "view3d",
+    "start": {
+     "at": 0
+    },
+    "length": 10,
+    "by": "model",
+    "keys": [
+     [
+      0,
+      [
+       -260,
+       330,
+       420,
+       0,
+       0,
+       -10,
+       30
+      ]
+     ],
+     [
+      1,
+      [
+       -170,
+       230,
+       300,
+       10,
+       0,
+       -20,
+       30
+      ],
+      "eio"
+     ]
+    ]
+   }
+  ]
+ },
+ "defs": {
+  "plot": {
+   "type": "plot",
+   "about": "A ploughed field: soil with furrows in parallel rows, running one way",
+   "size": [
+    60,
+    40
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 60
+    },
+    "d": {
+     "kind": "number",
+     "default": 40
+    },
+    "turn": {
+     "kind": "number",
+     "default": 0,
+     "about": "the rows' direction, degrees"
+    },
+    "pitch": {
+     "kind": "number",
+     "default": 2.4
+    },
+    "light": {
+     "kind": "choice",
+     "default": false
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen"
+    },
+    "plow": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare; 1: every row ploughed"
+    }
+   }
+  },
+  "trace": {
+   "type": "trace",
+   "about": "A trace: a dark green lane between pads",
+   "size": [
+    40,
+    3
+   ],
+   "params": {
+    "points": {
+     "kind": "list"
+    },
+    "width": {
+     "kind": "number",
+     "default": 2.6
+    },
+    "pads": {
+     "kind": "choice",
+     "default": true
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not drawn; 1: drawn from its first pad to its last"
+    }
+   }
+  },
+  "corridor": {
+   "type": "corridor",
+   "about": "A lane lined both sides with blocks of trees",
+   "size": [
+    80,
+    12
+   ],
+   "params": {
+    "points": {
+     "kind": "list"
+    },
+    "width": {
+     "kind": "number",
+     "default": 7
+    },
+    "seed": {
+     "kind": "number",
+     "default": 1
+    },
+    "gaps": {
+     "kind": "number",
+     "default": 0.15
+    }
+   },
+   "channels": {
+    "grow": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare lane; 1: every tree grown, along it"
+    }
+   }
+  },
+  "farmstead": {
+   "type": "farmstead",
+   "about": "The chip on its yard, ringed by silos",
+   "size": [
+    80,
+    70
+   ],
+   "params": {
+    "size": {
+     "kind": "number",
+     "default": 34
+    },
+    "silos": {
+     "kind": "number",
+     "default": 10
+    },
+    "seed": {
+     "kind": "number",
+     "default": 7
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: bare yard; 1: the chip risen"
+    },
+    "silos": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: none; 1: every silo risen, one by one"
+    }
+   }
+  },
+  "watertower": {
+   "type": "watertower",
+   "about": "A water tower on four legs",
+   "size": [
+    8,
+    8
+   ],
+   "params": {
+    "h": {
+     "kind": "number",
+     "default": 9
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen"
+    }
+   }
+  },
+  "barns": {
+   "type": "barns",
+   "about": "A cluster of long barns",
+   "size": [
+    30,
+    30
+   ],
+   "params": {
+    "count": {
+     "kind": "number",
+     "default": 3
+    },
+    "seed": {
+     "kind": "number",
+     "default": 3
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen"
+    }
+   }
+  },
+  "hay": {
+   "type": "hay",
+   "about": "Round hay bales scattered on a plot",
+   "size": [
+    50,
+    30
+   ],
+   "params": {
+    "count": {
+     "kind": "number",
+     "default": 6
+    },
+    "w": {
+     "kind": "number",
+     "default": 50
+    },
+    "d": {
+     "kind": "number",
+     "default": 30
+    },
+    "seed": {
+     "kind": "number",
+     "default": 5
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 0,
+     "about": "0: not there; 1: risen"
+    }
+   }
+  }
+ }
+}

@@ -180,7 +180,7 @@ function serial<T>(key: string, f: () => Promise<T>): Promise<T> {
  * A 2D run an approved request started, or a revision of the plan it asked the planner for (kind "plan"), followed
  * to its end: kept in the chat's runs.json, so a restarted API follows it on.
  */
-interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number; kind?: 'plan' }
+interface Followed { approval: string; title: string; board: string; job: string; notes: string[]; started: number; kind?: 'plan' | 'motion' }
 
 const changeRuns = (scope: string, chat: string, change: (runs: Followed[]) => Followed[]) => serial(`runs ${scope}/${chat}`, async () => {
   const file = runsFile(scope, chat), next = change(JSON.parse(await readFile(file, 'utf8').catch(() => '[]')) as Followed[]);
@@ -200,6 +200,14 @@ async function followRun(scope: string, chat: string, a: ChatApproval, answered:
   const plan = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/regenerate$/.exec(a.path.split('?')[0]);
   if (plan) {
     const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(plan[1]), job: `plan-${a.id}`, notes: [], started: Date.now(), kind: 'plan' };
+    await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== f.job), f]);
+    return watch(scope, chat, f);
+  }
+  // The code of a motion graph's types, written in the background (POST …/motion/components): followed to its end too.
+  const mc = a.method === 'POST' && /^\/api\/storyboards\/([^/?]+)\/motion\/components$/.exec(a.path.split('?')[0]);
+  if (mc) {
+    if (!answered.includes('"started":true')) return;
+    const f: Followed = { approval: a.id, title: a.title, board: decodeURIComponent(mc[1]), job: `motion-${a.id}`, notes: [], started: Date.now(), kind: 'motion' };
     await changeRuns(scope, chat, runs => [...runs.filter(r => r.job !== f.job), f]);
     return watch(scope, chat, f);
   }
@@ -227,6 +235,22 @@ function watch(scope: string, chat: string, f: Followed) {
     await forget();
     if (c?.auto) await wake(scope, chat).catch(e => updateChat(scope, chat, x => ({ ...x, messages: [...x.messages, note(`Could not carry on by itself: ${(e as Error).message}`)] })).catch(() => undefined));
   };
+  if (f.kind === 'motion') {
+    const motionTick = async (): Promise<void> => {
+      if (Date.now() - f.started > 3 * 3600_000) return void await forget();
+      const s = await fetch(`http://127.0.0.1:${API_PORT}/api/storyboards/${board}/motion/components`).then(r => r.json() as Promise<{ running: unknown; last: { key: string; started: number; types: { type: string }[]; written: string[]; failed: { type: string; error: string }[]; spend?: { tokens: number; output: number; calls: number }; cost: number } | null }>).catch(() => null);
+      if (!s || s.running) { setTimeout(() => void motionTick(), 10_000).unref(); return; }
+      if (turnRunning(await liveTurn(scope, chat).catch(() => null))) { setTimeout(() => void motionTick(), 5000).unref(); return; }
+      const l = s.last && s.last.started >= f.started - 60_000 ? s.last : null;
+      await tell(!l ? `"${f.title}" ended without a record (it may have been stopped by a restart): read GET /api/storyboards/${board}/motion/components, and ask to write the rest again.`
+        : [`"${f.title}" ended: code written for ${l.written.length} of ${l.types.length} types of ${l.key}${l.written.length ? ` (${l.written.join(', ')})` : ''}.`,
+          l.failed.length ? `Not written: ${l.failed.map(x => `${x.type} (${clip(x.error, 160)})`).join('; ')}.` : '',
+          l.spend ? `It used ${l.spend.calls} calls, ${l.spend.tokens.toLocaleString('en')} tokens (${l.spend.output.toLocaleString('en')} written)${l.cost ? `, ≈ $${l.cost.toFixed(2)} at API prices` : ''}.` : '',
+          `The scene can be seen drawn in the Motion graph workspace (Render) or in Objects; to play it in the video: POST /api/storyboards/${board}/motion/play {"scene", "key": "${l.key}"}.`].filter(Boolean).join(' '));
+    };
+    setTimeout(() => void motionTick(), 10_000).unref();
+    return;
+  }
   if (f.kind === 'plan') {
     const planTick = async (): Promise<void> => {
       if (Date.now() - f.started > 2 * 3600_000) return void await forget();

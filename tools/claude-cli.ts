@@ -221,7 +221,7 @@ export class NodeClaudeClient implements ChatClient {
   private async chatUnobserved(req: ChatRequest): Promise<ChatResult> {
     let text = '', thinking = '';
     const done = await runClaude(toClaudeTurn(req.messages, this.json), {
-      model: req.model, effort: this.effort, signal: req.signal, research: req.research,
+      model: req.model, effort: this.effort, signal: req.signal, research: req.research, job: req.job,
       onThinking: delta => { thinking += delta; req.onThinking?.(delta, thinking); },
       onEvent: e => {
         if (e.type === 'thinking') req.onStatus?.('thinking');

@@ -8,6 +8,7 @@
 // edit made meanwhile), the other version's take their place, and the board is laid end to end again. Keeping one
 // drops the rest.
 import { boardPrompt, normalizeStretch, sceneForPrompt, type BoardRequest } from './generate.ts';
+import { graphBoardPrompt, graphSceneForPrompt, normalizeGraphStretch, type GraphBoardRequest } from './graph-plan.ts';
 import { MAX_NOTE_CHARS, durationOf, isPause, narrationLine, pad2, spokenWords, type SceneVersion, type SpokenPart, type StoryboardDoc, type StoryScene, type VersionAuthor, type VersionSet } from './types.ts';
 
 /** What to write: the stretch by its first and last scene, one direction for each version, and the engine. */
@@ -203,19 +204,19 @@ export function versionPrompt(request: BoardRequest, doc: StoryboardDoc, from: n
   const stretch = doc.scenes.slice(from, to + 1), before = doc.scenes[from - 1], after = doc.scenes[to + 1];
   const seconds = stretch.reduce((t, s) => t + durationOf(s), 0), words = stretch.reduce((n, s) => n + spokenWords(s.narration), 0);
   const outline = doc.scenes.map((x, i) => `${i >= from && i <= to ? '→' : ' '} ${pad2(i + 1)} "${x.id}" ${x.title}${x.purpose ? ` (purpose: ${x.purpose})` : ''}: ${narrationLine(x.narration)}`).join('\n');
-  const keeps = [...new Set(stretch.flatMap(s => s.establishes ?? []))];
+  const keeps = [...new Set(stretch.flatMap(s => s.establishes ?? []))], graph = doc.plan === 'graph';
   return [
-    boardPrompt(request, 'revise'),
+    graph ? graphBoardPrompt(request as GraphBoardRequest, 'revise') : boardPrompt(request, 'revise'),
     doc.entities?.length ? `THE ENTITIES\n${doc.entities.map(e => `- "${e.id}" ${e.name}: ${e.means}${e.states?.length ? ` (states: ${e.states.join(', ')})` : ''}`).join('\n')}` : '',
     `THE PLAN (the stretch to tell another way is marked →)\n${outline}`,
-    `THE STRETCH AS IT IS: ${from === to ? `scene ${from + 1}` : `scenes ${from + 1}–${to + 1}`}, about ${Math.round(seconds)} s and ${words} words of narration\n${JSON.stringify(stretch.map(sceneForPrompt), null, 1)}`,
+    `THE STRETCH AS IT IS: ${from === to ? `scene ${from + 1}` : `scenes ${from + 1}–${to + 1}`}, about ${Math.round(seconds)} s and ${words} words of narration\n${JSON.stringify(graph ? stretch.map(graphSceneForPrompt) : stretch.map(sceneForPrompt), null, 1)}`,
     o.others.length ? `ITS OTHER VERSIONS SO FAR (yours takes a different way from each)\n${o.others.map(v => `- ${v.label}${v.note ? `: ${v.note}` : ''}`).join('\n')}` : '',
     `WHAT THIS VERSION TRIES\n${o.direction.trim()}`,
     `Write one version of this stretch from that direction. It replaces the whole stretch and plays in its place in the video:
 - It starts from what comes before it: ${before ? `the scene before ends "${lastSaid(before)}"` : 'nothing, since it opens the video'}. It hands over to what comes after it, as that is now: ${after ? `the scene after starts "${firstSaid(after)}"` : 'nothing, since it closes the video'}.
 - It keeps what the rest of the plan relies on from this stretch, unless the direction changes it: ${keeps.length ? keeps.map(e => `"${e}"`).join('; ') : 'what its scenes establish'}.
 - It takes its own approach, not the stretch's in other words. It runs about as long as the stretch, within a fifth, unless the direction asks otherwise; it may use more scenes or fewer.
-- Every rule of the plan holds: scene ids of its own (lowercase-with-dashes) that no scene of the plan uses, narration as new sentences, beats that land with them, entities from THE ENTITIES, "keep" lines, and only facts that are true.
+- Every rule of the plan holds: scene ids of its own (lowercase-with-dashes) that no scene of the plan uses, ${graph ? 'narration as one text with its tags, nodes of the types in THE ENTITIES' : 'narration as new sentences, beats that land with them, entities from THE ENTITIES, "keep" lines'}, and only facts that are true.
 Reply with one JSON object, nothing else:
 {"label": "two to four words that name its approach", "approach": "one sentence: what it tries, and why it may work better", "scenes": [ its scenes, in the form the plan is written in ]}`,
   ].filter(Boolean).join('\n\n');
@@ -225,7 +226,9 @@ Reply with one JSON object, nothing else:
 export function readVersion(raw: unknown, doc: StoryboardDoc, from: number, taken: Set<string>): { version?: { label: string; note?: string; scenes: StoryScene[] }; errors: string[] } {
   const r = (raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}) as Record<string, unknown>;
   const label = typeof r.label === 'string' ? r.label.trim().slice(0, MAX_VERSION_LABEL) : '', first = doc.scenes[from];
-  const { scenes, errors } = normalizeStretch(r.scenes, doc, { start: first.start, chapter: first.chapter, category: first.category, taken });
+  const { scenes, errors } = doc.plan === 'graph'
+    ? normalizeGraphStretch(r.scenes, doc, { start: first.start, chapter: first.chapter, taken })
+    : normalizeStretch(r.scenes, doc, { start: first.start, chapter: first.chapter, category: first.category, taken });
   if (!label) errors.unshift('"label" names the version in two to four words.');
   if (errors.length) return { errors };
   return { version: { label, ...(typeof r.approach === 'string' && r.approach.trim() && { note: r.approach.trim().slice(0, MAX_NOTE_CHARS) }), scenes }, errors };

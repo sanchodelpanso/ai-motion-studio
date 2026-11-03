@@ -4,6 +4,7 @@ import { codeKey, sceneRetime, visualTime } from '../voice-timing.ts';
 // hand-made one it names in `sketch`, else as text cards.
 import { graphScene, isGraphCode } from '../../sg/look.ts';
 import { assetGeneration } from '../asset-images.ts';
+import { motionGeneration, playedMotionScene, type MotionScene } from '../../mg/playback.ts';
 import { animaticSource, transitionOf, type AnimaticScene } from '../animatic.ts';
 import { beatAt, beatsOf, durationOf, sceneLookOf, type Look2D, type StoryboardDoc, type StoryScene } from '../types.ts';
 import * as arrays from './arrays.ts';
@@ -89,6 +90,11 @@ const warnOnce = (what: string, e: unknown) => {
 /** The animatic's scene `index`, compiled, or null when it has none or it does not compile. */
 function animaticScene(doc: StoryboardDoc, index: number): AnimaticScene | null {
   const s = doc.scenes[index], code = doc.animatic?.scenes[s.id], graph = doc.animatic?.graph;
+  // As the video plays (or on a board with no look of its own), a scene whose motion graph take is chosen is its graph.
+  if (doc.animatic?.video || !doc.look2d) {
+    const played = playedMotionScene(doc.id, s.id);
+    if (played) return played;
+  }
   // A scene drawn in a scene graph look is its graph; the rest of the look's scenes are the mock's canvas code.
   if (code && graph && isGraphCode(code)) {
     const key = `graph:${graph.from}:${graph.at}:${Object.keys(graph.objects).length}:${code}`;
@@ -135,8 +141,9 @@ export function drawnInLook(doc: StoryboardDoc, look: Look2D, o: { video?: boole
   const directed = doc.scenes.some(s => shotOf(s.id)?.transition) ? { scenes: doc.scenes.map(s => shotOf(s.id)?.transition ? { ...s, camera: { ...s.camera, transition: shotOf(s.id)!.transition! } } : s) } : {};
   const own = Object.keys(styles).length ? { styles } : {};
   // A scene graph look has no style: the scenes it has not drawn yet run on the mock's own.
-  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph, ...own } };
-  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, ...own } };
+  const video = o.video ? { video: true } : {};
+  if (look.graph) return { ...doc, ...directed, animatic: { style: mock?.style ?? '', scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, graph: look.graph, ...own, ...video } };
+  return { ...doc, ...directed, animatic: { style: look.style, scenes, kind: 'look', at: look.at, engine: look.engine, model: look.model, ...own, ...video } };
 }
 
 /** The video as it plays in 2D: in the look it is produced in, each scene with a look of its own in that look. */
@@ -157,7 +164,7 @@ const lastFrames = new Map<string, HTMLCanvasElement | OffscreenCanvas>();
  */
 function lastFrame(doc: StoryboardDoc, index: number, width: number): HTMLCanvasElement | OffscreenCanvas | null {
   const s = doc.scenes[index], code = doc.animatic?.scenes[s.id] ?? '';
-  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration()].join('|');
+  const key = [width, index, s.id, durationOf(s), doc.sketch ?? '', codeKey(doc.animatic?.styles?.[s.id]?.style ?? doc.animatic?.style ?? ''), codeKey(code), doc.animatic?.graph?.at ?? '', s.title, assetGeneration(), motionGeneration()].join('|');
   const hit = lastFrames.get(key);
   if (hit) return hit;
   const height = Math.round(width * FRAME_H / FRAME_W);
@@ -192,10 +199,11 @@ export function drawSketch(c: Ctx, doc: StoryboardDoc, index: number, t: number,
   let drawn = false;
   if (generated) {
     try {
-      const code = doc.animatic!.scenes[s.id], clock = visualTime(s, code, t * d, sceneRetime(doc, s, code));
+      // a graph is solved on the voice: it plays on the scene's own seconds, with none of a drawing's clocks
+      const code = doc.animatic?.scenes[s.id] ?? '', clock = (generated as MotionScene).motion ? { seconds: t * d, duration: d } : visualTime(s, code, t * d, sceneRetime(doc, s, code));
       // Only the opening needs the scene before (every transition in is over within its first 0.6 s). It is drawn
       // before Inspect starts listing, so none of its parts are listed as this scene's.
-      const prev = joined && index > 0 && clock.seconds < 0.6 ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;
+      const prev = joined && index > 0 && clock.seconds < ((generated as MotionScene).motion ? Math.max(.6, (generated as MotionScene).inFor) : 0.6) ? joined === true ? lastFrame(doc, index - 1, c.canvas.width) : joined : null;
       if (outTree) (globalThis as any).__TREE = outTree;
       generated.frame(c, clock.seconds, clock.duration, prev);
       drawn = true;

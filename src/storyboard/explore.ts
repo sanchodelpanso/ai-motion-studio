@@ -73,7 +73,7 @@ function lookSection(look: Look2D): string {
 
 function videoSection(doc: StoryboardDoc): string {
   const b = doc.brief;
-  return [`## The video: ${doc.title}`, b ? `It explains: ${clip(b.topic, 400)}\nFor: ${b.audience.name}${b.audience.notes ? ` (${clip(b.audience.notes, 200)})` : ''}${b.objective ? `\nAfterwards the viewer can: ${clip(b.objective, 300)}` : ''}` : doc.lede ? clip(doc.lede, 400) : ''].filter(Boolean).join('\n');
+  return [`## The video: ${doc.title}`, b ? `It explains: ${clip(b.topic, 400)}\nFor: ${(b.audience?.name ?? 'anyone')}${b.audience?.notes ? ` (${clip(b.audience?.notes, 200)})` : ''}${b.objective ? `\nAfterwards the viewer can: ${clip(b.objective, 300)}` : ''}` : doc.lede ? clip(doc.lede, 400) : ''].filter(Boolean).join('\n');
 }
 
 const sceneLine = (doc: StoryboardDoc, id: string) => {

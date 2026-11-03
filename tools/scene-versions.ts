@@ -14,7 +14,8 @@ import { MAX_NOTE_CHARS, durationOf, type GuidanceStamp, type StoryboardDoc } fr
 import { MAX_WRITTEN, addVersions, dropVersion, keepVersion, playVersion, readVersion, removeSet, renameVersion, sceneIds, spanOf, stretchTitle, versionPrompt, type NewVersion, type VersionsRun, type VersionsStatus } from '../src/storyboard/versions.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
-import { earlierVideos, loadGuidance } from './learning.ts';
+import { earlierVideos, guidanceFor } from './learning.ts';
+import { fullSource } from './board-sources.ts';
 import { explainFailure } from './limits.ts';
 import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
@@ -53,12 +54,14 @@ export function writeVersions(board: string, run: VersionsRun): Promise<Storyboa
   const n = run.directions.length;
   return during(board, `Writing ${n} version${n === 1 ? '' : 's'} of a stretch of the video`, async () => {
     const doc = await readStoryboard(board), { from, to } = stretchOf(doc, run), ids = doc.scenes.slice(from, to + 1).map(s => s.id);
-    const { system, hash, cards, prompt } = await loadGuidance();
+    const loaded = await guidanceFor(doc), { system, hash, cards, prompt } = loaded;
     const { engine, model, effort } = engineFor(doc, run);
     const client = clientFor(engine, effort);
-    const request = doc.brief
-      ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
-      : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
+    const brief = doc.brief && { ...doc.brief, presentation: await fullSource(doc.brief.presentation) };
+    const approach = loaded.approach && { name: loaded.approach.name, medium: loaded.approach.medium };
+    const request = brief
+      ? { prompt: brief.topic, minutes: brief.minutes, brief, earlier: await earlierVideos(brief.buildsOn), ...(approach && { approach }) }
+      : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)), ...(approach && { approach }) };
     // The versions the stretch has already, so each new one takes another way.
     const set = (doc.versions ?? []).find(s => { const span = spanOf(doc, s); return span?.from === from && span.to === to; });
     const others = set?.versions.map(v => ({ label: v.label, ...(v.note && { note: v.note }) })) ?? [];

@@ -1,9 +1,8 @@
-// The plan regenerated from the review notes the creator accepted (src/storyboard/regenerate.ts; the educator's,
-// the narration specialist's and the visuals specialist's, the newest review of each with any): run when the
-// creator asks, by the engine that planned the board (or the one picked), with the planner's own instructions and
+// The plan regenerated from the creator's instructions (src/storyboard/regenerate.ts): run when the creator asks,
+// by the engine that planned the board (or the one picked), with the planner's own instructions and
 // today's guidance. The regenerated plan waits as a proposal beside the earlier ones in
 // renders/review/<board>/regenerations.json (newest first; discarded ones stay); keeping it makes it one revision
-// of the plan (author "review"), marks its notes applied and resolves the factual findings they opened.
+// of the plan (author "review").
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -13,15 +12,15 @@ import type { ChatMessage } from '../src/agents/ollama.ts';
 import type { ShotEngine } from '../src/storyboard/api.ts';
 import { extractJson, planTokens, sceneForPrompt } from '../src/storyboard/generate.ts';
 import { MAX_EXTRA_CHARS, readRegeneration, regeneratePrompt, type Regeneration, type RegenerationStatus, type SentNote } from '../src/storyboard/regenerate.ts';
-import { readyNotes as readyNotesOf } from '../src/storyboard/specialists.ts';
 import { BOARD_NAME, MAX_NOTE_CHARS, type GuidanceStamp, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { during } from './activity.ts';
 import { hold } from './busy.ts';
-import { earlierVideos, loadGuidance } from './learning.ts';
+import { earlierVideos, guidanceFor } from './learning.ts';
+import { graphSceneForPrompt } from '../src/storyboard/graph-plan.ts';
+import { fullSource } from './board-sources.ts';
 import { explainFailure } from './limits.ts';
 import { append, clientFor, readRevisions, serially, startRevisions } from './plan-review.ts';
 import { RENDERS_DIR } from './paths.ts';
-import { changeReviews, readSpecialistReviews } from './specialist-review.ts';
 import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { fail } from './http.ts';
 
@@ -59,15 +58,9 @@ export async function regenerationStatus(board: string): Promise<RegenerationSta
   return { regenerations: await readRegenerations(board), regenerating: running.has(board), ...(f && { regenerateFailed: f }) };
 }
 
-/** The accepted notes not applied yet, from the newest review of each note writer that has any, as they are sent. */
-async function readyNotes(board: string): Promise<SentNote[]> {
-  return readyNotesOf(await readSpecialistReviews(board)).flatMap(({ review, notes }) =>
-    notes.map(n => ({ review: review.id, note: n.id, kind: n.kind, severity: n.severity, scenes: n.scenes, problem: n.problem, fix: n.fix })));
-}
-
 /**
- * notes: false sends the creator's instructions alone, the accepted review notes left for a later regeneration: a
- * change of the plan's shape asked for in the chat (scenes or chapters split, merged, added, dropped or moved).
+ * The creator's instructions: a change across the plan, or of its shape asked for in the chat (scenes or chapters
+ * split, merged, added, dropped or moved). notes is kept for old callers; there are no review notes any more.
  * chapters holds it to those chapters: they are sent in full and the rest of the plan in outline, kept as it is.
  */
 export interface RegenerateRun { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string; notes?: boolean; chapters?: string[] }
@@ -84,34 +77,33 @@ function engineFor(doc: StoryboardDoc, run: RegenerateRun): { engine: ShotEngine
 }
 
 /**
- * Regenerate the plan from the accepted notes, without waiting for it: the result is saved as a proposal the page
+ * Regenerate the plan from the creator's instructions, without waiting for it: the result is saved as a proposal the page
  * shows once it is ready. A reply that cannot be used is sent back once.
  */
 export async function startRegeneration(board: string, run: RegenerateRun = {}): Promise<void> {
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
-  const notes = run.notes === false ? [] : await readyNotes(board);
-  if (!notes.length && !run.extra?.trim()) throw fail(400, run.notes === false ? 'Describe the change.' : 'Describe a change or accept at least one review note first.');
+  const notes: SentNote[] = [];
+  if (!run.extra?.trim()) throw fail(400, 'Describe the change.');
   if (run.chapters?.length) {
     // Held to chapters, the rest of the plan is only outlined, so nothing it asks for may reach past them.
     const doc = await readStoryboard(board), ids = new Set(doc.chapters.map(c => c.id));
     const unknown = run.chapters.filter(c => !ids.has(c));
     if (unknown.length) throw fail(400, `No chapter ${unknown.map(c => `"${c}"`).join(', ')} in "${board}". Its chapters: ${[...ids].join(', ')}.`);
-    const inside = new Set(doc.scenes.filter(s => run.chapters!.includes(s.chapter)).map(s => s.id));
-    const reaching = notes.filter(n => n.scenes.some(s => !inside.has(s)) || !n.scenes.length);
-    if (reaching.length) throw fail(400, `${reaching.length} accepted review note${reaching.length === 1 ? ' reaches' : 's reach'} past these chapters: send "notes": false, or leave "chapters" out to revise the whole plan.`);
   }
   if (running.has(board)) throw fail(409, 'The plan is already being regenerated. Wait for it.');
   running.add(board);
   failed.delete(board);
-  hold(during(board, notes.length ? 'Regenerating the plan from review notes' : 'Revising the plan from the creator\'s instructions', async () => {
+  hold(during(board, 'Revising the plan from the creator\'s instructions', async () => {
     const doc = await readStoryboard(board);
-    const { system, hash, cards, prompt } = await loadGuidance();
+    const loaded = await guidanceFor(doc), { system, hash, cards, prompt } = loaded;
     const { engine, model, effort } = engineFor(doc, run);
     const chapters = run.chapters?.length ? run.chapters : undefined;
     const client = clientFor(engine, effort);
-    const request = doc.brief
-      ? { prompt: doc.brief.topic, minutes: doc.brief.minutes, brief: doc.brief, earlier: await earlierVideos(doc.brief.buildsOn) }
-      : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)) };
+    const brief = doc.brief && { ...doc.brief, presentation: await fullSource(doc.brief.presentation) };
+    const approach = loaded.approach && { name: loaded.approach.name, medium: loaded.approach.medium };
+    const request = brief
+      ? { prompt: brief.topic, minutes: brief.minutes, brief, earlier: await earlierVideos(brief.buildsOn), ...(approach && { approach }) }
+      : { prompt: doc.title, minutes: Math.max(1, Math.round(doc.duration / 60)), ...(approach && { approach }) };
     const extra = run.extra?.trim().slice(0, MAX_EXTRA_CHARS);
     const messages: ChatMessage[] = [{ role: 'system', content: system }, { role: 'user', content: regeneratePrompt(request, doc, notes, extra, chapters) }];
     let cost = 0;
@@ -121,7 +113,7 @@ export async function startRegeneration(board: string, run: RegenerateRun = {}):
         cost += reply.cost ?? 0;
         let errors: string[];
         try {
-          const read = readRegeneration(extractJson(reply.content), doc, notes.length, chapters);
+          const read = readRegeneration(extractJson(reply.content), doc, notes.length, chapters, approach?.medium);
           // "applied" not said for every note is not worth losing the plan over on the second try.
           errors = read.plan && attempt >= 1 ? [] : read.errors;
           if (read.plan && !errors.length) {
@@ -154,15 +146,12 @@ async function waiting(board: string, id: string) {
 /**
  * Keep a regenerated plan as one revision, if the plan is still at the revision it was made from (and the one the
  * page showed): its plan replaces the plan, production stays (shots by scene id; drawings and sketches that no
- * longer match their scene are drawn again), its applied notes are marked and the findings they opened resolved.
+ * longer match their scene are drawn again).
  */
 export function keepRegeneration(board: string, id: string, revision: number) {
   return serially(board, async () => {
     const r = await waiting(board, id);
     let before: StoryboardDoc | null = null;
-    const applied = new Set(r.notes.flatMap((n, k) => r.applied[k]?.done ? [`${n.review}/${n.note}`] : []));
-    const reviews = await readSpecialistReviews(board);
-    const findings = new Set(reviews.flatMap(v => (v.notes ?? []).flatMap(n => applied.has(`${v.id}/${n.id}`) && n.accepted?.finding ? [n.accepted.finding] : [])));
     const saved = await updateStoryboard(board, doc => {
       if (!doc) throw fail(404, `No storyboard "${board}".`);
       const now = doc.review?.revision ?? 0;
@@ -173,33 +162,28 @@ export function keepRegeneration(board: string, id: string, revision: number) {
       // the ones playing and settles their sets.
       const { versions: _settled, ...settled } = doc;
       const shots = new Map(doc.scenes.map(s => [s.id, s.shot]));
-      const at = Date.now(), n = now + 1;
+      const n = now + 1;
       return {
         ...settled, ...r.plan,
         scenes: r.plan.scenes.map(s => shots.get(s.id) ? { ...s, shot: shots.get(s.id) } : s),
 
-        review: {
-          findings: [], ...doc.review, revision: n,
-          ...(doc.review && { findings: doc.review.findings.map(f => findings.has(f.id) && !f.resolved ? { ...f, resolved: { at, revision: n } } : f) }),
-        },
+        review: { findings: [], ...doc.review, revision: n },
       };
     });
     const was = before as unknown as StoryboardDoc, n = saved.doc.review!.revision;
     if (!(await readRevisions(board)).revisions.length) await startRevisions(board, was.scenes, 'import', was.guidance);
-    const done = r.applied.filter(a => a.done).length;
     await append(board, {
       n, parent: n - 1, at: Date.now(), author: 'review',
-      note: `Regenerated from ${done} of ${r.notes.length} review note${r.notes.length === 1 ? '' : 's'}${r.extra ? `; also: ${r.extra}` : ''}`.slice(0, MAX_NOTE_CHARS),
+      note: `Regenerated: ${r.extra ?? 'the creator\'s instructions'}`.slice(0, MAX_NOTE_CHARS),
       scenes: [...new Set(r.changes.map(c => c.scene).filter(s => s !== '$board'))], changes: r.changes, guidance: r.guidance,
     });
     const at = Date.now();
     await changeRegenerations(board, all => all.map(x => x.id === id ? { ...x, kept: { at, revision: n } } : x));
-    await changeReviews(board, all => all.map(v => !v.notes ? v : { ...v, notes: v.notes.map(note => applied.has(`${v.id}/${note.id}`) ? { ...note, applied: { at, revision: n } } : note) }));
     return saved.doc;
   });
 }
 
-/** Put a regenerated plan aside; it stays in the list, marked discarded, and its notes stay accepted. */
+/** Put a regenerated plan aside; it stays in the list, marked discarded. */
 export function discardRegeneration(board: string, id: string) {
   return serially(board, async () => {
     await waiting(board, id);
@@ -237,7 +221,7 @@ export async function reviseByHand(board: string, r: HandRevision): Promise<{ do
   if (unknown.length) throw fail(400, `No scene ${[...new Set(unknown)].map(id => `"${id}"`).join(', ')} in "${board}".`);
   const dropped = new Set(r.drop ?? []);
   let items: Record<string, unknown>[] = doc.scenes.filter(s => !dropped.has(s.id))
-    .map(s => r.change?.[s.id] ? { ...sceneForPrompt(s), ...r.change[s.id], id: s.id } : { id: s.id });
+    .map(s => r.change?.[s.id] ? { ...(doc.plan === 'graph' ? graphSceneForPrompt(s) : sceneForPrompt(s)), ...r.change[s.id], id: s.id } : { id: s.id });
   const place = (item: Record<string, unknown>, after: string | null) => {
     const at = after === null ? 0 : items.findIndex(x => x.id === after) + 1;
     if (after !== null && at === 0) throw fail(400, `"${after}" is not in the plan by then: nothing can go after it.`);

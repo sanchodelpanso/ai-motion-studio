@@ -1,6 +1,7 @@
 import type { BoardPreview } from './board-preview.ts';
+import type { Op } from '../mg/ops.ts';
+import type { MotionDoc, MotionSceneView, MotionView } from '../mg/types.ts';
 import type { CandidatePatch, ExtractRequest, HelpersRequest, ObjectLibrary, ObjectProposal, ObjectReview, ObjectsJob, ObjectsRequest, ObjectsStatus, ReviseRequest } from './canvas-objects.ts';
-import type { ObjectMarks, ObjectScan, SceneTrace, SuggestRequest, TraceCode } from './object-scan.ts';
 import type { ThumbnailJob, ThumbnailRequest, ThumbnailStatus } from './thumbnail.ts';
 import type { AssetChange, AssetFindRequest, AssetJob, AssetProposeRequest, AssetStatus, AssetVectorRequest } from './assets.ts';
 import type { Spend } from '../agents/spend.ts';
@@ -13,12 +14,9 @@ import type { SceneEdit } from './edit.ts';
 import type { RewriteOrigin } from './types.ts';
 import type { Preparation } from './prepare.ts';
 import type { RegenerationStatus } from './regenerate.ts';
-import type { SpecialistKind, SpecialistRun, SpecialistStatus } from './specialists.ts';
 import type { VersionsRun, VersionsStatus } from './versions.ts';
 import type { Look2DClaim } from './look-claims.ts';
 
-/** The Plan tab's review state: the specialists' reviews and the plans regenerated from accepted notes. */
-export type ReviewStatus = SpecialistStatus & RegenerationStatus;
 export interface RegenerateRequest { engine?: Exclude<ShotEngine, 'ollama'>; model?: string; effort?: string; extra?: string }
 import type { AudienceProfile, BlenderTake, ExplanationBrief, LookMoment, LookRender, PresentationAttachment, PresentationSlide, ProductionTarget, RestyleLayer, RevisionLog, StoryboardDoc, StoryboardPatch, TakeQuality } from './types.ts';
 export type { PresentationAttachment, PresentationSlide };
@@ -168,20 +166,48 @@ export const boardApi = {
   stop: (a: Activity) => a.stop ? apiFetch(a.stop.path, send('POST', a.stop.body ?? {})).then(r => json<{ ok?: boolean }>(r)) : Promise.reject(new Error('This work cannot be stopped from here.')),
 };
 
+/** The board's motion graph (docs/motion-graph-plan.md): its scenes as nodes and clips, and its components compiled to draw one. */
+export const motionApi = {
+  view: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion`).then(r => json<MotionView>(r)),
+  source: (board: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/${encodeURIComponent(scene)}/source`).then(r => json<{ source: string; missing: string[] }>(r)),
+  /** The sequence agent writes a scene as a new take; answers once it is saved (a minute or two). */
+  write: (board: string, scene: string, fresh: boolean) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/write`, send('POST', { scene, fresh }))
+    .then(r => json<{ key: string; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
+  /** The component job writes a type's code in the look (key: the take whose own type it is); answers once it is saved. */
+  component: (board: string, type: string, key?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/component`, send('POST', { type, key }))
+    .then(r => json<{ file: string; sheet: string | null; problems: { level: string; where: string; message: string }[]; cost: number; spend?: Spend }>(r)),
+  /** Ops on a scene's graph, kept by hand (MG-12): the scene comes back solved, with the ops that undo them. */
+  ops: (board: string, key: string, ops: Op[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/ops`, send('POST', { key, ops }))
+    .then(r => json<{ view: MotionSceneView; inverse: Op[] }>(r)),
+  /** The take a scene plays in the video (null: its drawing again). */
+  play: (board: string, scene: string, key: string | null) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/play`, send('POST', { scene, key }))
+    .then(r => json<{ play: Record<string, string> }>(r)),
+  /** A take's own types (all of them, or those named) made the board's, for every scene to place. */
+  share: (board: string, key: string, types?: string[]) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/share`, send('POST', { key, types }))
+    .then(r => json<{ shared: string[]; kept: { type: string; why: string }[] }>(r)),
+  /** The look the board's graphs are made in, whether it can still change, and the looks it can be made in. */
+  looks: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look`).then(r => json<MotionLooks>(r)),
+  /** The board made a motion graph in a look (or its look changed, while it has no take). */
+  setLook: (board: string, look: MotionDoc['look']) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look`, send('POST', { look }))
+    .then(r => json<{ look: MotionDoc['look'] }>(r)),
+  /** The 3D world a board that mixes 2D and 3D makes its 3D scenes in (null: none), until one is written. */
+  setWorld: (board: string, look3d: { library: string } | null) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/motion/look`, send('POST', { look3d }))
+    .then(r => json<{ look: MotionDoc['look']; look3d: MotionDoc['look3d'] | null }>(r)),
+  /** How the board is shown (an approach of the library), until its first take is written. */
+  setApproach: (board: string, approach: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/approach`, send('POST', { approach }))
+    .then(r => json<{ approach: string; doc: StoryboardDoc }>(r)),
+};
+export interface MotionLooks {
+  look: MotionDoc['look'] | null; look3d?: MotionDoc['look3d'] | null; open: boolean;
+  board: { look: string; name: string }[];
+  library: { look: { library: string; version: string }; name: string }[];
+  worlds: { look: { library: string; version: string; dim: '3d' }; name: string; notes: string }[];
+}
+
 /** AI tag ideas and TubeBuddy scores. Neither results nor credentials are written to the storyboard. */
 /** Objects lifted out of a canvas look's scenes into the look library, and copied into a board look. */
 export const objectsApi = {
   status: (board: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/status`).then(r => json<ObjectsStatus>(r)),
-  /** The look's code parsed for the things it draws (src/storyboard/object-scan.ts): the last scan, or a new one. */
-  scan: (board: string, look: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan?look=${encodeURIComponent(look)}`).then(r => json<{ scan: ObjectScan | null }>(r)).then(r => r.scan),
-  /** A scene's code and style with every function marked, to trace; and its trace kept. */
-  traceCode: (board: string, look: string, scene: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan-code?look=${encodeURIComponent(look)}&scene=${encodeURIComponent(scene)}`).then(r => json<TraceCode>(r)),
-  saveTrace: (board: string, look: string, scene: string, trace: SceneTrace) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan-trace`, send('POST', { look, scene, ...trace })).then(r => json<{ ok: boolean }>(r)),
-  /** The creator's marks on the look's objects, and keeping them; a model's suggestions for what is left. */
-  marks: (board: string, look: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/marks?look=${encodeURIComponent(look)}`).then(r => json<ObjectMarks>(r)),
-  saveMarks: (board: string, look: string, marks: ObjectMarks) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/marks`, send('POST', { look, marks })).then(r => json<ObjectMarks>(r)),
-  suggest: (board: string, request: SuggestRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/suggest`, send('POST', request)).then(r => json<ObjectsJob>(r)),
-  rescan: (board: string, look?: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/scan`, send('POST', { look })).then(r => json<{ scan: ObjectScan }>(r)).then(r => r.scan),
   library: (board: string, libraryLook: string) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/library?look=${encodeURIComponent(libraryLook)}`).then(r => json<ObjectLibrary>(r)),
   /** Step one: a model names the objects the scenes draw and the code that draws each. */
   analyze: (board: string, request: ObjectsRequest) => apiFetch(`/api/storyboards/${encodeURIComponent(board)}/objects/analyze`, send('POST', request)).then(r => json<ObjectsJob>(r)),
@@ -447,6 +473,11 @@ export const sequenceApi = {
 };
 
 /** Planning a new storyboard from a brief, in the API process. */
+/** How a video is shown (library/approaches, MG-20): its medium, all 2D, 2D with 3D worlds, or all 3D. */
+export type ApproachMedium = '2d' | 'mixed' | '3d';
+export interface ApproachSummary { id: string; name: string; description: string; medium: ApproachMedium; own?: boolean }
+export interface ApproachText extends ApproachSummary { body: string }
+
 export interface BoardJobRequest {
   /** What the video is about: the brief's topic. */
   prompt: string;
@@ -459,66 +490,17 @@ export interface BoardJobRequest {
   brief?: ExplanationBrief;
   /** PowerPoint presentation outline attached to guide the video plan. */
   presentation?: PresentationAttachment;
-  /** Library looks to try it in first (at most MAX_LOOK_PICKS), each at the version shown when picked. */
+  /** Library looks to try it in first (at most MAX_LOOK_PICKS), each at the version shown when picked: its 2D look. */
   looks?: { look: string; version: string }[];
+  /** How it is shown: an approach of library/approaches (MG-20); paper-2d when left out. */
+  approach?: string;
+  /** Its 3D world look (library/looks3d), for an approach that is mixed or all 3D. */
+  world?: string;
   engine: ShotEngine;
   model: string;
   effort?: string;
 }
 
-/** The brief's points as the form has them, to fill in around: what the creator already wrote stays theirs. */
-export interface BriefPoints {
-  knows: string[];
-  newTo: string[];
-  about: string[];
-  objective: string[];
-  facts: { statement: string; source?: string }[];
-}
-
-/** Filling in a brief from what the video explains: the points the creator has, and the video around them. */
-export interface BriefSuggestRequest {
-  topic: string;
-  audience?: string;
-  minutes: number;
-  language?: string;
-  /** PowerPoint presentation outline attached to guide suggestions. */
-  presentation?: PresentationAttachment;
-  /** Earlier storyboards it builds on: what they explained counts as known. */
-  buildsOn?: string[];
-  current: BriefPoints;
-  engine: ShotEngine;
-  model: string;
-  effort?: string;
-}
-
-/**
- * New points only, none of the creator's own again; facts are taken as supplied until the creator checks them. With
- * no description and a presentation attached, `topic` is what the video explains, read from the deck.
- */
-export interface BriefSuggestion extends BriefPoints { topic?: string; engine: string; model: string; seconds: number; cost?: number }
-
-/** Ways to open the video, suggested from the brief as it stands: the creator picks one, and may try others as versions. */
-export interface HookSuggestRequest {
-  topic: string;
-  audience?: string;
-  about?: string[];
-  objective?: string[];
-  facts?: { statement: string; source?: string }[];
-  misconceptions?: string[];
-  minutes: number;
-  language?: string;
-  presentation?: PresentationAttachment;
-  engine: ShotEngine;
-  model: string;
-  effort?: string;
-}
-
-/** The kinds of opening a suggestion can be, each a different way to give the viewer a reason to stay. */
-export const HOOK_KINDS = ['mystery', 'event', 'puzzle', 'demonstration', 'stakes', 'contrast'] as const;
-export type HookKind = typeof HOOK_KINDS[number];
-/** One opening: what kind it is, its name, the words it opens with, and where the video pays it off. */
-export interface SuggestedHook { kind: HookKind; label: string; lines: string; payoff: string }
-export interface HookSuggestion { hooks: SuggestedHook[]; engine: string; model: string; seconds: number; cost?: number }
 
 export interface BoardJob {
   id: string;
@@ -533,6 +515,8 @@ export interface BoardJob {
   attempt: number;
   chars: number;
   scenes: number;
+  /** Why each reply before this one was sent back, in order: what was wrong, or how far off the length it ran. */
+  sentBack?: string[][];
 }
 
 export interface BoardDone {
@@ -547,6 +531,8 @@ export interface BoardDone {
   duration?: number;
   cost?: number;
   error?: string;
+  /** Why replies were sent back before the one saved, in order. */
+  sentBack?: string[][];
 }
 
 export interface BoardStatus { job: BoardJob | null; last: BoardDone | null }
@@ -555,16 +541,15 @@ export const newBoardApi = {
   start: (request: BoardJobRequest) => apiFetch('/api/storyboards-new/start', send('POST', request)).then(r => json<BoardJob>(r)),
   status: () => apiFetch('/api/storyboards-new/status').then(r => json<BoardStatus>(r)),
   cancel: () => apiFetch('/api/storyboards-new/cancel', { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  /** The audience profiles (library/learning/audiences), the default first. */
-  profiles: () => apiFetch('/api/storyboards-new/profiles').then(r => json<AudienceProfile[]>(r)),
-  /** Save an audience as a profile by its name; the same name again updates it. */
-  saveProfile: (profile: Omit<AudienceProfile, 'id'>) => apiFetch('/api/storyboards-new/profiles', send('POST', profile)).then(r => json<AudienceProfile>(r)),
   /** The example briefs the form can start from (library/learning/briefs). */
   briefs: () => apiFetch('/api/storyboards-new/briefs').then(r => json<{ id: string; brief: ExplanationBrief }[]>(r)),
-  /** Points for the brief from what the video explains, written by a fast model; nothing is saved. */
-  suggest: (request: BriefSuggestRequest) => apiFetch('/api/storyboards-new/suggest', send('POST', request)).then(r => json<BriefSuggestion>(r)),
-  /** Three or four ways to open the video, each a different kind, from the brief as it stands. */
-  hooks: (request: HookSuggestRequest) => apiFetch('/api/storyboards-new/hooks', send('POST', request)).then(r => json<HookSuggestion>(r)),
+  /** The approaches a video can be shown in, and the 3D world looks (library/looks3d) its 3D scenes can be made in. */
+  approaches: () => apiFetch('/api/storyboards-new/approaches').then(r => json<{ approaches: ApproachSummary[]; worlds: { id: string; name: string; notes: string }[] }>(r)),
+  approach: (id: string) => apiFetch(`/api/storyboards-new/approaches/${encodeURIComponent(id)}`).then(r => json<ApproachText>(r)),
+  saveApproach: (a: Omit<ApproachText, 'own'>) => apiFetch(`/api/storyboards-new/approaches/${encodeURIComponent(a.id)}`, send('PUT', a)).then(r => json<ApproachText>(r)),
+  /** A model's draft of an approach from a description and reference videos, to edit before it is saved. */
+  draftApproach: (request: { name: string; description: string; references?: string; medium?: ApproachMedium; engine?: string; model?: string; effort?: string }) =>
+    apiFetch('/api/storyboards-new/approaches/draft', send('POST', request)).then(r => json<{ body: string; medium: ApproachMedium; cost?: number }>(r)),
   /** Parse a PowerPoint (.pptx) file sent either as raw binary file stream or base64 into a structured presentation attachment. */
   parsePresentation: (payload: { filename: string; file?: File | Blob; data?: string }) => {
     if (payload.file) {
@@ -625,17 +610,8 @@ export const planApi = {
   prepare: (name: string) => apiFetch(board(name, 'prepare'), send('POST', {})).then(r => json<Preparation>(r)),
   keepPreparation: (name: string, revision: number, proposal: string) => apiFetch(board(name, 'prepare/accept'), send('POST', { revision, proposal })).then(r => json<StoryboardDoc>(r)),
   discardPreparation: (name: string, proposal: string) => apiFetch(board(name, 'prepare/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
-  /** The specialists' reviews, newest first, which are running, and the plans regenerated from review notes. */
-  specialists: (name: string) => apiFetch(board(name, 'specialists')).then(r => json<ReviewStatus>(r)),
-  runSpecialists: (name: string, run: SpecialistRun) => apiFetch(board(name, 'specialists/run'), send('POST', run)).then(r => json<{ started: SpecialistKind[] }>(r)),
-  keepSpecialist: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/keep'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
-  discardSpecialist: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/discard'), send('POST', { review, proposal })).then(r => json<{ ok: boolean }>(r)),
-  /** Try an opening or closing rewrite as a version of its scene, to play in the whole video before keeping one. */
-  proposalAsVersion: (name: string, review: string, proposal: string) => apiFetch(board(name, 'specialists/version'), send('POST', { review, proposal })).then(r => json<StoryboardDoc>(r)),
-  /** Accept an educator note to be applied when the plan is regenerated, reject it, or take either back. */
-  decideNote: (name: string, review: string, note: string, decision: 'accept' | 'reject' | 'reopen') => apiFetch(board(name, 'specialists/note'), send('POST', { review, note, decision })).then(r => json<{ ok: boolean }>(r)),
-  /** The educator's word on each misconception of the brief, recorded as review findings. */
-  recordMisconceptions: (name: string, review: string) => apiFetch(board(name, 'specialists/misconceptions'), send('POST', { review })).then(r => json<StoryboardDoc>(r)),
+  /** The plans regenerated from the creator's instructions, newest first, and whether one is being written. */
+  regenerations: (name: string) => apiFetch(board(name, 'regenerate')).then(r => json<RegenerationStatus>(r)),
   regenerate: (name: string, request: RegenerateRequest) => apiFetch(board(name, 'regenerate'), send('POST', request)).then(r => json<{ started: boolean }>(r)),
   keepRegeneration: (name: string, proposal: string, revision: number) => apiFetch(board(name, 'regenerate/keep'), send('POST', { proposal, revision })).then(r => json<StoryboardDoc>(r)),
   discardRegeneration: (name: string, proposal: string) => apiFetch(board(name, 'regenerate/discard'), send('POST', { proposal })).then(r => json<{ ok: boolean }>(r)),
@@ -708,15 +684,6 @@ export const thumbnailApi = {
   status: (name: string) => apiFetch(board(name, 'thumbnails/status')).then(r => json<ThumbnailStatus>(r)),
   cancel: (name: string) => apiFetch(board(name, 'thumbnails/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
   remove: (name: string, id: string) => apiFetch(board(name, 'thumbnails/delete'), send('POST', { id })).then(r => json<StoryboardDoc>(r)),
-};
-
-/** The sketch mock: planned by a cheap model and compiled (src/storyboard/mock-plan.ts). */
-export const mockApi = {
-  start: (name: string, request: MockRequest = {}) => apiFetch(board(name, 'sketch'), send('POST', request)).then(r => json<MockJob>(r)),
-  status: (name: string) => apiFetch(board(name, 'sketch/status')).then(r => json<MockStatus>(r)),
-  cancel: (name: string) => apiFetch(board(name, 'sketch/cancel'), { method: 'POST' }).then(r => json<{ ok: boolean }>(r)),
-  /** Save a scene's mock plan fixed by hand: checked and compiled, or refused with what is wrong. */
-  savePlan: (name: string, scene: string, plan: unknown, expected: { revision: number; at: number; hash: string }) => apiFetch(board(name, 'sketch/plan'), send('POST', { scene, plan, ...expected })).then(r => json<StoryboardDoc>(r)),
 };
 
 /** The sketch as stills, placed by the chat: a beat's variation picked, and the versions kept to go back to. */
@@ -995,48 +962,6 @@ export interface Look2DStatus { job: Look2DJob | null; jobs?: Look2DJob[]; last:
 /** At most this many mock frames a scene is drawn from. */
 export const MAX_LOOK2D_FRAMES = 3;
 
-/** Sketching a storyboard's mock: a model plans the scenes (a few to a call), and each is compiled as it lands. */
-export interface MockRequest {
-  /** Only these scenes (ids); left out, every scene. */
-  scenes?: string[];
-  /** Only the scenes whose sketch is missing or out of date. */
-  stale?: boolean;
-  /** What to change, in the creator's words. */
-  direction?: string;
-  /** The engine chosen in the top bar; left out, a cheap default (MOCK_ENGINE). */
-  engine?: ShotEngine;
-  model?: string;
-  effort?: string;
-}
-
-export interface MockJob {
-  id: string;
-  board: string;
-  engine: ShotEngine;
-  model: string;
-  started: number;
-  /** The scenes it sketches (ids), in order: being planned now, saved, and given up on. */
-  scenes: string[];
-  drawing: string[];
-  done: string[];
-  failed: AnimaticFailure[];
-  /** Replies sent back with what was wrong. */
-  repairs: number;
-}
-
-export interface MockDone {
-  id: string;
-  board: string;
-  finished: number;
-  seconds: number;
-  ok: boolean;
-  drawn: number;
-  failed: AnimaticFailure[];
-  cost?: number;
-  error?: string;
-}
-
-export interface MockStatus { job: MockJob | null; last: MockDone | null }
 
 export const animaticApi = {
   start: (request: AnimaticRequest) => apiFetch('/api/animatics/start', send('POST', request)).then(r => json<AnimaticJob>(r)),

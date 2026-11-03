@@ -1,24 +1,24 @@
 // Planning a new storyboard from a brief, one at a time, in the API process so it survives the page closing. The
-// chosen engine writes it as one JSON object from the planning instructions and the guidance in library/learning
-// (read fresh, and stamped on the board with a hash); it is normalized (src/storyboard/generate.ts), sent back once
-// or twice with what was wrong if it cannot be used, runs past the length asked for or falls well short of it (the
-// plan written closest to the length is the one kept), and saved as storyboards/<id>.json under a name of its own,
-// with the brief, an empty review and the first entry of its revision log. Its mock is sketched (mock-job.ts) only
-// when the creator asks, in the Sketch tab. The specialists (specialist-review.ts) review it only when the
-// creator asks, in the Plan tab.
+// chosen engine writes it as the draft of a motion graph (MG-20: src/storyboard/graph-plan.ts) from the planner's
+// form, the guidance in library/learning and the approach (read fresh, and stamped on the board with a hash); it is
+// normalized, sent back once or twice with what was wrong if it cannot be used, runs past the length asked for or
+// falls well short of it (the plan written closest to the length is the one kept), and saved as storyboards/<id>.json
+// under a name of its own, with the brief (its source kept whole beside it), the first entry of its revision log, and
+// its motion graph in the look and world picked, so its scenes play at once as placeholders.
 import type { BoardDone, BoardJob, BoardJobRequest, BoardStatus } from '../src/storyboard/api.ts';
-import { PLANNING_VERSION, boardPrompt, extractJson, freeBoardId, lengthRepair, normalizeBoard, planTokens, repairPrompt } from '../src/storyboard/generate.ts';
+import { extractJson, freeBoardId, lengthRepair, planTokens, repairPrompt } from '../src/storyboard/generate.ts';
+import { GRAPH_PLANNING_VERSION, graphBoardPrompt, normalizeGraphBoard } from '../src/storyboard/graph-plan.ts';
+import type { MotionDoc } from '../src/mg/types.ts';
+import { readMotion, writeMotion } from './motion/store.ts';
 import type { LookPick, StoryboardDoc } from '../src/storyboard/types.ts';
 import type { ChatClient, ChatMessage } from '../src/agents/ollama.ts';
-import { earlierVideos, loadGuidance } from './learning.ts';
+import { earlierVideos, loadGraphGuidance } from './learning.ts';
 import { explainFailure } from './limits.ts';
 import { startRevisions } from './plan-review.ts';
 import { listStoryboards, updateStoryboard } from './storyboard-store.ts';
 import { hold } from './busy.ts';
 import { slidePictureKey, slidePictures } from './slide-pictures.ts';
-import { adoptSources } from './board-sources.ts';
-import { startVersions } from './scene-versions.ts';
-import { openingStretch } from '../src/storyboard/versions.ts';
+import { adoptSources, keepSource } from './board-sources.ts';
 import { engineClient } from './engine-client.ts';
 
 /** Replies sent back with what was wrong before the run gives up. */
@@ -62,12 +62,12 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
 
   hold((async () => {
     // The guidance as it is now: an edit to a card or the skill reaches the next plan, never this one.
-    const { system, hash, cards } = await loadGuidance(input.planningSkill);
+    const { system, hash, cards, approach } = await loadGraphGuidance(input.approach, input.planningSkill);
     const earlier = await earlierVideos(input.brief?.buildsOn);
     // The deck's pictures go with the request: on many decks they are the content. A local model may not read pictures.
     const pictures = input.engine === 'ollama' ? { images: [], slides: [] } : await slidePictures(input.presentation ?? input.brief?.presentation);
     const messages: ChatMessage[] = [{ role: 'system', content: system }, {
-      role: 'user', content: boardPrompt({ ...input, earlier, ...(pictures.images.length && { slidePictures: { count: pictures.images.length, key: slidePictureKey(pictures.slides) } }) }),
+      role: 'user', content: graphBoardPrompt({ ...input, earlier, approach: { name: approach.name, medium: approach.medium }, ...(pictures.images.length && { slidePictures: { count: pictures.images.length, key: slidePictureKey(pictures.slides) } }) }),
       ...(pictures.images.length && { images: pictures.images }),
     }];
     let cost = 0;
@@ -76,29 +76,26 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
     const offBy = (d: StoryboardDoc) => Math.abs(d.duration - input.minutes * 60);
     const save = async (planned: StoryboardDoc) => {
       const id = planned.id;
-      // The deck's pictures become the board's own: copied from where they waited into its sources folder.
+      // The deck's pictures become the board's own, and its text is kept whole beside the board, not in it.
       const deck = input.brief?.presentation ?? input.presentation;
-      const brief = input.brief && deck ? { ...input.brief, presentation: await adoptSources(deck, id) } : input.brief;
+      const brief = input.brief && (deck ? { ...input.brief, presentation: await keepSource(await adoptSources(deck, id), id) } : input.brief);
       const doc: StoryboardDoc = {
         ...planned,
-        ...(brief && { source: 'Planned from a brief on the storyboard page', brief, review: { revision: 0, findings: [] } }),
+        approach: approach.id,
+        ...(brief && { source: 'Planned from a brief on the storyboard page', brief }),
+        review: { revision: 0, findings: [] },
         ...(input.lookPicks?.length && { lookPicks: input.lookPicks }),
-        guidance: { prompt: PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
+        guidance: { prompt: GRAPH_PLANNING_VERSION, hash, cards, engine: input.engine, model: input.model, ...(input.effort && { effort: input.effort }), at: Date.now(), ...(cost && { cost }) },
       };
       await updateStoryboard(id, () => doc);
       await startRevisions(id, doc.scenes, 'plan', doc.guidance);
+      // Its motion graph in the look and world picked: the scenes play at once, as their drafts' placeholders.
+      const pick = input.lookPicks?.[0], look2d = pick && { library: pick.look, version: pick.version };
+      const world = input.world ? { library: input.world, version: 'v1', dim: '3d' as const } : undefined;
+      const look: MotionDoc['look'] | undefined = approach.medium === '3d' ? world ?? look2d : look2d ?? world;
+      if (look && !await readMotion(id)) await writeMotion(id, { version: 1, look, ...(approach.medium === 'mixed' && world && look !== world && { look3d: world }), components: {}, sequences: {} });
       input.onSaved?.(id);
-      finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }) });
-      // The other openings the creator picked are written as versions of the plan's opening while the page opens it
-      // (by the engine that planned it: never behind a scripted client, which only answers the plan).
-      const others = brief?.hook?.alternatives ?? [];
-      if (others.length && !input.client) {
-        const open = openingStretch(doc);
-        startVersions(id, {
-          from: doc.scenes[open.from].id, to: doc.scenes[open.to].id, title: 'Opening',
-          directions: others.map(h => `Open with this instead, keeping close to its words, then hand over to the rest of the video as the opening does now: ${h}`),
-        }).catch(() => undefined);
-      }
+      finish({ ok: true, name: id, title: doc.title, scenes: doc.scenes.length, duration: doc.duration, ...(cost && { cost }), ...(current.sentBack?.length && { sentBack: current.sentBack }) });
     };
     for (let attempt = 1; attempt <= REPAIRS + 1; attempt++) {
       Object.assign(current, { attempt, phase: 'thinking', chars: 0, scenes: 0 });
@@ -120,12 +117,13 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         const raw = extractJson(reply.content);
         const taken = new Set((await listStoryboards()).map(b => b.name));
         const id = freeBoardId(String((raw as { title?: unknown }).title ?? input.prompt), taken);
-        const result = normalizeBoard(raw, id, input.look, input.target);
+        const script = input.brief?.script?.trim();
+        const result = normalizeGraphBoard(raw, id, { medium: approach.medium, look: input.look, target: input.target, ...(script && { script }) });
         if (result.doc) {
           if (!closest || offBy(result.doc) < offBy(closest)) closest = result.doc;
           // A plan that runs past the length asked for is sent back to be cut, and one well short of it to be
-          // filled, like one that cannot be used.
-          const off = lengthRepair(result.doc, input.minutes);
+          // filled, like one that cannot be used. A plan from the creator's script is as long as the script.
+          const off = script ? null : lengthRepair(result.doc, input.minutes);
           if (!off) return await save(result.doc);
           repair = off;
         } else {
@@ -141,6 +139,8 @@ export function startBoardJob(input: BoardJobInput): BoardJob {
         if (closest) return await save(closest);
         throw new Error(`The storyboard could not be used: ${errors.slice(0, 3).join(' ')}`);
       }
+      // what was wrong, kept on the job so the page (and a log) can say why it is trying again
+      current.sentBack = [...current.sentBack ?? [], errors.length ? errors.slice(0, 12) : [repair.split('\n')[0]]];
       messages.push({ role: 'assistant', content: reply.content }, { role: 'user', content: repair });
     }
   })().catch(e => finish({ ok: false, error: current.controller.signal.aborted ? 'Stopped.' : explainFailure((e as Error).message) })));

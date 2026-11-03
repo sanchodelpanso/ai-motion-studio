@@ -17,7 +17,7 @@ import { look2dApi, MAX_LOOK2D_FRAMES, type Look2DRequest, type Look2DStatus } f
 import { EngineNote, store, useEngine } from './engine.tsx';
 import { LookRunPanel } from './LookRun.tsx';
 import { ComposeLooks } from './ComposeLooks.tsx';
-import { contentHash } from './mock-plan.ts';
+import { contentHash } from './content-hash.ts';
 import { changedSinceDrawn } from './staleness.ts';
 import { took, usd } from './run-state.tsx';
 import { FRAME_H, FRAME_W, SKETCH_FONTS, blockingFrames, drawSketch, drawnInLook, videoInLook } from './sketches/index.ts';

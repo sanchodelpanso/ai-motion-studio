@@ -1,0 +1,210 @@
+// The component job (docs/motion-graph-plan.md, MG-07 and MG-13): one component type's drawing code written in the
+// look from its description and the nodes that place it (src/mg/component-prompt.ts). The code is checked as it comes
+// back, then drawn as a specimen sheet in headless Chrome (every node at rest, every channel at 0, ½ and 1) and sent
+// back with what failed, at most REPAIRS times; the model then looks at its sheet once and fixes what does not match.
+// A board type's code is kept beside the board's motion graph; a sequence's own type's in that sequence's folder.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import type { ChatMessage } from '../../src/agents/ollama.ts';
+import { code3dProblems, codeProblems, component3dPrompt, componentPrompt, type ComponentUse } from '../../src/mg/component-prompt.ts';
+import { componentsSource } from '../../src/mg/flat.ts';
+import { KIT_CODE, KIT_DEFS } from '../../src/mg/kit.ts';
+import type { SpecimenInput, SpecimenResult } from '../../src/mg/render-page.ts';
+import type { Specimen3DInput } from '../../src/mg/render3d-page.ts';
+import { is3d, readLook3d } from './looks3d.ts';
+import type { ComponentDef, MotionDoc, Sequence, Value } from '../../src/mg/types.ts';
+import { channelOf, resolveDefs, sequenceDefs, type Problem } from '../../src/mg/validate.ts';
+import { addSpend, type Spend } from '../../src/agents/spend.ts';
+import { extractCode } from '../../src/storyboard/animatic.ts';
+import { readyAssets } from '../../src/storyboard/assets.ts';
+import { engineClient } from '../engine-client.ts';
+import { readLibraryLook, versionOf } from '../look-library-store.ts';
+import { readStoryboard } from '../storyboard-store.ts';
+import { mgPageAlive, readyMgPage } from './page.ts';
+import { codeFile, codePath, codesFor, componentsOf, lookCodeOf, readMotion, sheetFile, sheetUrl, writeMotion } from './store.ts';
+import { readApproach } from '../approaches.ts';
+import { DATA_ROOT } from '../paths.ts';
+
+/** Sends back code that fails its checks, at most this many times. */
+const REPAIRS = 2;
+
+export interface ComponentRequest {
+  board: string; type: string;
+  /** The sequence the type belongs to, for a sequence's own type; left out, the board's type. */
+  key?: string;
+  engine?: string; model?: string; effort?: string;
+  /** Leave out the look at its own sheet. */
+  noReview?: boolean;
+}
+
+const fmt = (v: unknown) => typeof v === 'number' ? String(Math.round(v * 1000) / 1000) : JSON.stringify(v);
+/** What a node's clips do to its channels, in words. */
+function drivenOf(seq: Sequence, id: string): string[] {
+  return seq.clips.filter(c => c.target === id && c.verb !== 'keys').map(c => {
+    const ch = channelOf(c);
+    return c.verb === 'enter' ? `${ch} 0 → 1 (enters)` : c.verb === 'exit' ? `${ch} → 0 (leaves)` : `${ch} ${c.from !== undefined ? fmt(c.from) : 'from where it is'} → ${fmt(c.to ?? 1)}`;
+  });
+}
+
+/** Every node that places a type: in its own sequence for a sequence's type, else in every sequence that does not define its own. */
+export function usesOf(motion: MotionDoc, defs: Record<string, ComponentDef>, type: string, key?: string): ComponentUse[] {
+  const seqs = key ? [[key, motion.sequences[key]] as const] : Object.entries(motion.sequences).filter(([, s]) => !(type in (s.components ?? {})));
+  return seqs.flatMap(([k, seq]) => {
+    const d = resolveDefs(sequenceDefs(defs, seq))[type];
+    if (!d) return [];
+    return seq.instances.filter(n => n.type === type).map(n => ({
+      id: n.id, scene: k, about: n.about,
+      params: { ...Object.fromEntries(Object.entries(d.params ?? {}).flatMap(([p, s]) => s.default === undefined ? [] : [[p, s.default as Value]])), ...n.params },
+      box: n.box ?? [-d.size[0] / 2, -d.size[1] / 2, d.size[0], d.size[1]],
+      driven: drivenOf(seq, n.id),
+    }));
+  });
+}
+
+const running = new Map<string, string>();
+/** The type the component job is writing for a board, if it is writing one. */
+export const componentRunning = (board: string) => running.get(board) ?? null;
+
+export async function writeComponent(r: ComponentRequest, log: (line: string) => void = () => {}) {
+  if (running.has(r.board)) throw Object.assign(new Error(`The component job is already writing ${running.get(r.board)} for this storyboard.`), { status: 409 });
+  running.set(r.board, r.type);
+  try { return await write(r, log); } finally { running.delete(r.board); }
+}
+
+/** Everything a type's code is written and drawn from: its definition, the nodes that place it, the look, its base. */
+async function setup(r: ComponentRequest) {
+  const doc = await readStoryboard(r.board), motion = await readMotion(r.board);
+  if (!motion) throw new Error('This storyboard has no motion graph.');
+  const seq = r.key ? motion.sequences[r.key] : undefined;
+  if (r.key && !seq) throw new Error(`No motion graph "${r.key}".`);
+  if (r.key && !(r.type in (seq!.components ?? {}))) throw new Error(`"${r.type}" is not a type of ${r.key} itself: write it as the board's.`);
+  if (!r.key && !(r.type in motion.components)) throw new Error(`The board has no component type "${r.type}".`);
+  if (r.type in KIT_DEFS) throw new Error(`"${r.type}" is a kit component: the engine draws it.`);
+  const { defs } = await componentsOf(r.board, motion);
+  const all = seq ? resolveDefs(sequenceDefs(defs, seq)) : resolveDefs(defs), def = all[r.type];
+  if (def.parts) throw new Error(`"${r.type}" is made of parts: its parts draw it.`);
+  const uses = usesOf(motion, defs, r.type, r.key);
+  // a type placed in 3D worlds of a board that mixes 2D and 3D is built in the board's 3D look
+  const in3d = r.key ? seq!.dim === '3d' : uses.length > 0 && uses.every(u => motion.sequences[u.scene]?.dim === '3d');
+  const world = is3d(motion) ? (motion.look as { library: string }).library : in3d ? motion.look3d?.library : undefined;
+  const lookCode = await lookCodeOf(doc, motion, in3d ? '3d' : undefined), look3d = world ? await readLook3d(world) : null;
+  const look = look3d ? { name: look3d.name, notes: look3d.notes, style: look3d.style } : typeof motion.look === 'string'
+    ? { name: doc.looks2d?.find(l => l.id === motion.look)?.name ?? motion.look, notes: doc.looks2d?.find(l => l.id === motion.look)?.notes, style: lookCode.style }
+    : await (async () => { const lib = await readLibraryLook((motion.look as { library: string }).library), v = versionOf(lib, (motion.look as { version: string }).version); return { name: lib.name, notes: v.notes, style: lookCode.style }; })();
+  // a variant draws its base: the base's code, as the sequence would draw it
+  const codes = r.key ? await codesFor(r.board, motion, r.key) : (await componentsOf(r.board, motion)).codes;
+  const base = def.extends ? codes.find(k => k.type === def.extends) : undefined;
+  if (def.extends && !base) throw new Error(`"${r.type}" extends "${def.extends}", which has no code yet: write that one first.`);
+
+  const draw = async (code: string): Promise<SpecimenResult> => {
+    // a 3D world's component: built by Three.js in the 3D look, seen from three-quarters at rest and through its channels
+    if (look3d) {
+      const input3d: Specimen3DInput = { style: look3d.style, codes: [{ type: r.type, code }], type: r.type, def, samples: uses.slice(0, 4).map(u => ({ label: u.id, params: u.params })) };
+      const page = await readyMgPage();
+      try { return await page.evaluate(i => window.__mg3d!.specimens(JSON.parse(i) as Specimen3DInput), JSON.stringify(input3d)); }
+      catch (e) { if (!await mgPageAlive(page)) throw new Error(`The render page stopped while building ${r.type}'s specimens: ${(e as Error).message.split('\n')[0]}`); return { sheet: '', errors: [(e as Error).message.split('\n')[0]], impure: [], readsTime: [] }; }
+    }
+    const input: SpecimenInput = {
+      components: componentsSource(lookCode.style, [...KIT_CODE, ...(base ? [base] : []), { type: r.type, base: def.extends, code }], lookCode.shared, 'cut'),
+      type: r.type, def, samples: uses.slice(0, 4).map(u => ({ label: u.id, params: u.params, box: u.box })), assets: readyAssets(doc),
+    };
+    // the page gone (reloaded, crashed) is not the code's fault: it is drawn again once the page is back, and the job
+    // stops rather than send the code back if it does not come back
+    for (let tries = 0; ; tries++) {
+      const page = await readyMgPage();
+      try { return await page.evaluate(i => window.__mg!.specimens(JSON.parse(i) as SpecimenInput), JSON.stringify(input)); }
+      catch (e) {
+        const why = (e as Error).message.split('\n')[0];
+        if (await mgPageAlive(page)) return { sheet: '', errors: [why], impure: [], readsTime: [] };
+        if (tries) throw new Error(`The render page stopped while drawing ${r.type}'s specimens: ${why}`);
+      }
+    }
+  };
+  // the video's other kinds of thing, and the code of the two nearest to this one, so the family is drawn in one hand
+  const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) ?? []), mine = words(`${r.type} ${def.about}`);
+  const near = (t: string, about: string) => [...words(`${t} ${about}`)].filter(w => mine.has(w)).length;
+  const others = Object.entries(all).filter(([t, d]) => t !== r.type && !(t in KIT_DEFS) && !d.parts).map(([t, d]) => ({ type: t, about: d.about, near: near(t, d.about) }));
+  const coded = new Map(codes.map(k => [k.type, k.code]));
+  const nearest = new Set(others.filter(o => coded.has(o.type) && o.near > 0).sort((a, b) => b.near - a.near).slice(0, 2).map(o => o.type));
+  const siblings = look3d ? [] : others.slice(0, 30).map(o => ({ type: o.type, about: o.about, ...(nearest.has(o.type) && { code: coded.get(o.type)!.slice(0, 6000) }) }));
+  // the pictures of the real thing, from the video's assets the type names
+  const refAssets = (def.refs ?? []).flatMap(id => { const a = doc.assets?.find(x => x.id === id && x.file); return a ? [a] : []; }).slice(0, 4);
+  const refs = (await Promise.all(refAssets.map(a => readFile(path.join(DATA_ROOT, a.file!.src)).then(b => ({ name: a.name, b64: b.toString('base64') }), () => null)))).filter((x): x is { name: string; b64: string } => !!x);
+  const approach = doc.approach || doc.plan === 'graph' ? await readApproach(doc.approach).catch(() => undefined) : undefined;
+  return { doc, motion, def, uses, look, base, draw, look3d, siblings, refs, approach };
+}
+
+const problemsOf = (code: string, s: SpecimenResult | null, dim3 = false): Problem[] => [
+  ...(dim3 ? code3dProblems(code) : codeProblems(code)).map(m => ({ level: 'error' as const, where: 'code', message: m })),
+  ...(s?.errors ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: m })),
+  ...(s?.impure ?? []).map(m => ({ level: 'error' as const, where: 'specimen', message: `${m} draws differently twice with the same params and channels.` })),
+  ...(s?.readsTime ?? []).map(m => ({ level: 'warning' as const, where: 'specimen', message: `${m} changes with the ambient clock alone (fine only for its own idle motion).` })),
+];
+async function saveSheet(r: ComponentRequest, sheet: SpecimenResult | null) {
+  if (!sheet?.sheet) return;
+  await mkdir(path.dirname(sheetFile(r.board, r.type, r.key)), { recursive: true });
+  await writeFile(sheetFile(r.board, r.type, r.key), Buffer.from(sheet.sheet.replace(/^data:image\/\w+;base64,/, ''), 'base64'));
+}
+
+/** A type's code as it is kept, drawn again on its specimen sheet, with no model: the sheet is saved when it passes. */
+export async function checkComponent(r: Pick<ComponentRequest, 'board' | 'type' | 'key'>) {
+  const { motion, draw } = await setup(r), file = (r.key ? motion.sequences[r.key].components![r.type] : motion.components[r.type])?.code?.file;
+  if (!file) throw new Error(`"${r.type}" has no code yet.`);
+  const { look3d } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const code = await readFile(codePath(r.board, file), 'utf8'), sheet = check(code).length ? null : await draw(code), problems = problemsOf(code, sheet, !!look3d);
+  if (!problems.some(p => p.level === 'error')) await saveSheet(r, sheet);
+  return { file, problems, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null };
+}
+
+async function write(r: ComponentRequest, log: (line: string) => void) {
+  const engine = r.engine ?? 'claude', model = r.model ?? 'claude-opus-5-5';
+  const { motion, def, uses, look, base, draw, look3d, siblings, refs, approach } = await setup(r), check = look3d ? code3dProblems : codeProblems;
+  const chat = engineClient(engine, { effort: r.effort, json: false });
+  let cost = 0, spend: Spend | undefined;
+  const job = `motion:component ${r.type}${r.key ? ` (${r.key})` : ''}`;
+  const ask = async (messages: ChatMessage[]) => { const reply = await chat.chat({ model, messages, job }); cost += reply.cost ?? 0; spend = addSpend(spend, reply); return reply.content; };
+
+  const extra = { refs: refs.map(x => x.name), ...(approach && { approach: { name: approach.name, body: approach.body } }) };
+  const messages: ChatMessage[] = [{
+    role: 'user', content: look3d ? component3dPrompt({ type: r.type, def, uses, look, examples: look3d.examples, ...extra }) : componentPrompt({ type: r.type, def, uses, look, base: base && { type: base.type, code: base.code }, siblings, ...extra }),
+    ...(refs.length && { images: refs.map(x => x.b64) }),
+  }];
+  let code = '', sheet: SpecimenResult | null = null, problems: Problem[] = [];
+  for (let round = 0; round <= REPAIRS; round++) {
+    log(round ? `Sending it back (${problems.filter(p => p.level === 'error').length} errors)…` : `Asking ${model} for ${r.type}…`);
+    const reply = await ask(messages);
+    messages.push({ role: 'assistant', content: reply });
+    code = extractCode(reply);
+    sheet = check(code).length ? null : await draw(code);
+    problems = problemsOf(code, sheet, !!look3d);
+    const errors = problems.filter(p => p.level === 'error');
+    log(`${code.split('\n').length} lines; ${errors.length} errors, ${problems.length - errors.length} warnings.`);
+    if (!errors.length) break;
+    messages.push({ role: 'user', content: `The code does not pass its checks. Fix it and reply with the whole code again, in one \`\`\`js block:\n${errors.map(p => `- ${p.where}: ${p.message}`).join('\n')}` });
+  }
+  // It looks at its sheet once: what does not match the descriptions or the look, it fixes.
+  if (!r.noReview && sheet?.sheet && !problems.some(p => p.level === 'error')) {
+    log('Looking at its specimen sheet…');
+    messages.push({ role: 'user', content: 'Here is your component drawn: its specimen sheet, each node at rest, then every channel at 0, ½ and 1 (the dashed rectangle is its box). Compare it with the descriptions and the look. If anything is wrong (a part missing, a wrong colour, nothing at 1, a channel that changes nothing, drawing outside its box), reply with the corrected whole code in one ```js block. If it is right, reply with the single word OK.', images: [sheet.sheet.replace(/^data:image\/\w+;base64,/, '')] });
+    const reply = await ask(messages);
+    if (!/^\s*OK\.?\s*$/i.test(reply) && /```/.test(reply)) {
+      const fixed = extractCode(reply), s2 = check(fixed).length ? null : await draw(fixed), p2 = problemsOf(fixed, s2, !!look3d);
+      if (!p2.some(p => p.level === 'error')) { code = fixed; sheet = s2; problems = p2; log('It fixed what it saw.'); }
+      else log('Its fix did not pass the checks: the code before it is kept.');
+    } else log('It found the sheet right.');
+  }
+
+  const file = codeFile(r.type, r.key);
+  await mkdir(path.dirname(codePath(r.board, file)), { recursive: true });
+  await writeFile(codePath(r.board, file), `${code.trim()}\n`);
+  await saveSheet(r, sheet);
+  const latest = await readMotion(r.board) ?? motion;
+  const made = { by: engine, model, at: Date.now(), cost: Math.round(cost * 10000) / 10000, ...(spend && { spend }) };
+  if (r.key) latest.sequences[r.key].components![r.type] = { ...latest.sequences[r.key].components![r.type], code: { file }, made };
+  else latest.components[r.type] = { ...latest.components[r.type], code: { ...latest.components[r.type].code, file }, made };
+  await writeMotion(r.board, latest);
+  return { file, sheet: sheet?.sheet ? sheetUrl(r.board, r.type, r.key) : null, problems, cost: Math.round(cost * 10000) / 10000, spend };
+}
+
+/** A type's code as it is kept, for the workspace. */
+export async function readComponentCode(board: string, file: string) { return readFile(codePath(board, file), 'utf8'); }

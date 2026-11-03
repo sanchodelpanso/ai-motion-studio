@@ -4,7 +4,9 @@
 // whole video are worked out from them here, never edited on their own. A cue anchored to a narration part lands
 // with it: when the narration or the length changes, it moves with its part, and the part it lands with cannot be
 // deleted from under it.
-import { PART_ID, PAUSE_REASONS, anchoredTimes, beatsOf, durationOf, isPause, partText, partSeconds, type Cue, type CueAnchor, type NarrationItem, type SceneChange, type StoryboardDoc, type StoryScene } from './types.ts';
+import { PART_ID, PAUSE_REASONS, anchoredTimes, beatsOf, durationOf, isPause, partText, partSeconds, type Cue, type CueAnchor, type DraftNode, type NarrationItem, type SceneChange, type SceneDraft, type StoryboardDoc, type StoryScene } from './types.ts';
+import { estimateSeconds } from './generate.ts';
+import { nodesFrom, parseScript, scriptOf } from './graph-plan.ts';
 
 /** What an edit may change in a scene. Left out, a field stays as it is. */
 export interface SceneEdit {
@@ -24,9 +26,17 @@ export interface SceneEdit {
   link?: string;
   /** The scene's length in seconds; the scenes after it move with it. */
   duration?: number;
+  /**
+   * On a scene planned as a graph (MG-20): its narration with its tags, as one text ([pause 2], [in a b], [a.open]),
+   * and the things on screen. Either one alone is read against the other as the scene has it.
+   */
+  script?: string;
+  nodes?: DraftNode[];
+  /** "3d": the scene is a 3D world; "2d": flat. */
+  dim?: '3d' | '2d';
 }
 
-export const EDIT_FIELDS = ['title', 'narration', 'beats', 'type', 'sfx', 'motion', 'composition', 'keep', 'purpose', 'assumes', 'establishes', 'link', 'duration'] as const;
+export const EDIT_FIELDS = ['title', 'narration', 'beats', 'type', 'sfx', 'motion', 'composition', 'keep', 'purpose', 'assumes', 'establishes', 'link', 'duration', 'script', 'nodes', 'dim'] as const;
 
 const MIN_SECONDS = 2, MAX_SECONDS = 120, MAX_CUES = 40, MAX_CUE_CHARS = 300;
 const round = (n: number) => Math.round(n * 10) / 10;
@@ -145,13 +155,25 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
   const was = doc.scenes[index];
   const title = edit.title === undefined ? was.title : edit.title.trim();
   if (!title || title.length > 200) errors.push('A scene needs a title of at most 200 characters.');
-  const narration = edit.narration ? cleanNarration(edit.narration, errors) : was.narration;
+  let narration = edit.narration ? cleanNarration(edit.narration, errors) : was.narration;
+  // A scene planned as a graph: its words, tags and nodes read together, the parts keeping their ids where they can.
+  let draft: SceneDraft | undefined = was.draft, scriptSfx: Cue[] | undefined;
+  if (edit.script !== undefined || edit.nodes !== undefined || edit.dim !== undefined) {
+    if (!was.draft && doc.plan !== 'graph') errors.push('This scene is not planned as a graph: edit its narration and beats.');
+    const nodes = edit.nodes ? nodesFrom(edit.nodes, new Set((doc.entities ?? []).map(e => e.id)), `Scene "${id}"`, errors) : was.draft?.nodes ?? [];
+    const parsed = parseScript(edit.script ?? scriptOf(was), nodes, was.narration);
+    errors.push(...parsed.errors);
+    const dim = edit.dim === undefined ? was.draft?.dim : edit.dim === '3d' ? '3d' as const : undefined;
+    narration = parsed.narration;
+    draft = { nodes, clips: parsed.clips, ...(dim && { dim }) };
+    scriptSfx = parsed.sfx.map((x): Cue => [0, x.text, { part: x.part, ...(x.end && { at: 'end' as const }) }]);
+  }
   if (!errors.length && !narration.some(n => !isPause(n))) errors.push('A scene needs at least one spoken sentence: put a hold inside a narrated scene.');
   const duration = edit.duration === undefined ? durationOf(was) : edit.duration;
   if (typeof duration !== 'number' || !Number.isFinite(duration) || duration < MIN_SECONDS || duration > MAX_SECONDS) errors.push(`A scene runs ${MIN_SECONDS} to ${MAX_SECONDS} seconds.`);
   let beats = edit.beats ? cleanCues(edit.beats, 'Beats', errors) : was.beats ?? [];
   let type = edit.type ? cleanCues(edit.type, 'Type cues', errors) : was.type ?? [];
-  let sfx = edit.sfx ? cleanCues(edit.sfx, 'Sound cues', errors) : was.sfx ?? [];
+  let sfx = scriptSfx ?? (edit.sfx ? cleanCues(edit.sfx, 'Sound cues', errors) : was.sfx ?? []);
   const motion = edit.motion ? edit.motion.map(m => m.trim()).filter(Boolean) : was.motion;
   const composition = edit.composition === undefined ? was.composition : edit.composition.trim();
   const keep = edit.keep ? edit.keep.map(k => k.trim()).filter(Boolean) : was.keep ?? [];
@@ -168,13 +190,15 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
   const lost = [...beats.map(c => ['Beat', c] as const), ...type.map(c => ['Type cue', c] as const), ...sfx.map(c => ['Sound cue', c] as const)].filter(([, c]) => c[2] && !c[2].inferred && !parts.has(c[2].part));
   if (lost.length) return { errors: [`These land with a narration part you removed: ${lost.map(([what, c]) => `${what.toLowerCase()} "${c[1]}"`).join('; ')}. Anchor each to another part, or remove it, first.`], warnings };
 
-  const d = edit.duration === undefined ? durationOf(was) : round(duration);
-  const draft: StoryScene = { ...was, narration, end: was.start + d };
+  // A graph scene's words changed before its voice is measured: it runs as long as they take, as it was planned.
+  const byWords = edit.script !== undefined && !was.voiceTiming && edit.duration === undefined;
+  const d = edit.duration !== undefined ? round(duration) : byWords ? round(Math.min(MAX_SECONDS, Math.max(4, estimateSeconds(narration)))) : durationOf(was);
+  const timed: StoryScene = { ...was, narration, end: was.start + d };
   // When the words or the length change, an anchored cue moves with its part: the same estimate the plan was timed by.
-  const retimed = (!was.voiceTiming && !!edit.narration) || Math.abs(d - durationOf(was)) > 0.001;
+  const retimed = (!was.voiceTiming && (!!edit.narration || edit.script !== undefined)) || Math.abs(d - durationOf(was)) > 0.001;
   const follow = (cues: Cue[]) => {
     const kept = cues.map((c): Cue => c[2] && !parts.has(c[2].part) ? [c[0], c[1]] : c);
-    return (retimed ? anchoredTimes(draft, kept) : kept).sort((a, b) => a[0] - b[0]);
+    return (retimed ? anchoredTimes(timed, kept) : kept).sort((a, b) => a[0] - b[0]);
   };
   [beats, type, sfx] = [follow(beats), follow(type), follow(sfx)];
   const stranded = [...beats.map(c => ['beat', c] as const), ...type.map(c => ['type cue', c] as const), ...sfx.map(c => ['sound cue', c] as const)].filter(([, c]) => c[0] >= d);
@@ -190,7 +214,8 @@ export function applySceneEdit(doc: StoryboardDoc, id: string, edit: SceneEdit):
     ...(establishes.length ? { establishes } : { establishes: undefined }),
     // Visuals repeat the beats; a scene planned with visuals only keeps them until it has beats.
     visuals: beats.length ? visualsOf(beats) : edit.beats ? [] : was.visuals,
-    onScreen: type.map(([, what]) => what),
+    onScreen: draft ? draft.nodes.filter(n => n.type === 'text').map(n => String(n.params?.text ?? '')).filter(Boolean) : type.map(([, what]) => what),
+    ...(draft && { draft }),
     ...(beats.length ? { beats } : { beats: undefined }),
     ...(type.length ? { type } : { type: undefined }),
     ...(sfx.length ? { sfx } : { sfx: undefined }),
@@ -217,6 +242,9 @@ export function readSceneEdit(raw: unknown): SceneEdit | null {
   if (r.motion !== undefined) { if (!Array.isArray(r.motion) || !r.motion.every(m => typeof m === 'string')) return null; edit.motion = r.motion as string[]; }
   if (r.keep !== undefined) { if (!Array.isArray(r.keep) || !r.keep.every(m => typeof m === 'string')) return null; edit.keep = r.keep as string[]; }
   for (const k of ['beats', 'type', 'sfx'] as const) if (r[k] !== undefined) { if (!Array.isArray(r[k])) return null; edit[k] = r[k] as Cue[]; }
+  if (r.script !== undefined) { if (typeof r.script !== 'string' || r.script.length > 20_000) return null; edit.script = r.script; }
+  if (r.nodes !== undefined) { if (!Array.isArray(r.nodes) || r.nodes.length > 80) return null; edit.nodes = r.nodes as DraftNode[]; }
+  if (r.dim !== undefined) { if (r.dim !== '3d' && r.dim !== '2d') return null; edit.dim = r.dim; }
   return edit;
 }
 
@@ -226,7 +254,7 @@ export function sceneEditProblem(raw: unknown): string {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return `${known}: send them as an object.`;
   const unknown = Object.keys(raw).filter(k => !(EDIT_FIELDS as readonly string[]).includes(k));
   if (unknown.length) return `${known}; not ${unknown.join(', ')}${unknown.some(k => ['camera', 'visuals', 'onScreen'].includes(k)) ? ' (a camera move goes in beats or motion; visuals and onScreen are worked out from beats and type)' : ''}. Nothing was changed: send it again without ${unknown.length === 1 ? 'it' : 'them'}.`;
-  return `${known}: title, composition, purpose and link are text; duration a number; motion, keep, assumes and establishes lists of text; narration a list of parts; beats, type and sfx lists of [seconds, text]. Nothing was changed.`;
+  return `${known}: title, composition, purpose and link are text; duration a number; motion, keep, assumes and establishes lists of text; narration a list of parts; beats, type and sfx lists of [seconds, text]; on a scene planned as a graph, script its narration with tags as one text, nodes a list of {id, type, about, params?} and dim "3d" or "2d". Nothing was changed.`;
 }
 
 /** A scene's fields as an edit compares them: what the creator changes, not what is worked out from it. */
@@ -276,9 +304,6 @@ export function planProblems(doc: StoryboardDoc): string[] {
   const findings = doc.review?.findings ?? [], blockers: string[] = [];
   const open = findings.filter(f => f.kind === 'factual' && !f.resolved);
   if (open.length) blockers.push(`${open.length} factual problem${open.length === 1 ? ' is' : 's are'} still open: regenerate the plan to fix ${open.length === 1 ? 'it' : 'them'}, or settle ${open.length === 1 ? 'it' : 'them'} in the Plan tab.`);
-  (doc.brief?.misconceptions ?? []).forEach((m, i) => {
-    if (!findings.some(f => f.kind === 'misconception' && f.misconception === i)) blockers.push(`No educator verdict yet on the misconception "${m}": run the educator review and record its misconceptions.`);
-  });
   // The brief's length was the first plan's target: how long the video runs since is the creator's call, never a blocker.
   return blockers;
 }

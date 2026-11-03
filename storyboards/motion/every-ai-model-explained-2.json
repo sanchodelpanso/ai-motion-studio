@@ -1,0 +1,863 @@
+{
+ "version": 1,
+ "look": "mvd2mganuhel",
+ "components": {
+  "value-chart": {
+   "about": "A company's market value falling in a day: a line chart card that falls off a cliff, the gap bracketed",
+   "size": [
+    960,
+    540
+   ],
+   "params": {
+    "amount": {
+     "kind": "text",
+     "default": "−$590B"
+    },
+    "date": {
+     "kind": "text",
+     "default": "27 Jan 2025"
+    },
+    "logo": {
+     "kind": "asset",
+     "default": "nvidia-logo"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the card coming in"
+    },
+    "cal": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the month calendar the date is picked from, shown"
+    },
+    "pick": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the day picked on the calendar"
+    },
+    "dateK": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the picked date travelling to the card's corner"
+    },
+    "line": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the line before the day drawing on, then the value before"
+    },
+    "drop": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the line snapping down in red"
+    },
+    "after": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the value after, marked"
+    },
+    "gap": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the gap bracketed"
+    },
+    "pill": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the amount pill"
+    },
+    "foot": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the footer"
+    }
+   },
+   "code": {
+    "file": "value-chart.js",
+    "uses": [
+     "value-chart"
+    ]
+   }
+  },
+  "market-share-card": {
+   "about": "The side card comparing a loss with the whole US market: a pie of all US stocks with one thin red slice",
+   "size": [
+    400,
+    540
+   ],
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the card coming in"
+    },
+    "slice": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the red slice drawing on, then its ≈1% label"
+    },
+    "loss": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the loss's line under the pie"
+    }
+   },
+   "code": {
+    "file": "market-share-card.js"
+   }
+  },
+  "territory": {
+   "about": "A plot of the map: rented, owned or blank, lighting up when it matters",
+   "size": [
+    360,
+    220
+   ],
+   "params": {
+    "w": {
+     "kind": "number",
+     "default": 360
+    },
+    "h": {
+     "kind": "number",
+     "default": 220
+    },
+    "kind": {
+     "kind": "choice",
+     "default": "rented"
+    }
+   },
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the plot coming in"
+    },
+    "lit": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the plot lighting up"
+    },
+    "a": {
+     "kind": "progress",
+     "default": 1,
+     "about": "its opacity, multiplied into each thing it draws"
+    }
+   },
+   "code": {
+    "file": "territory.js"
+   }
+  },
+  "china-map": {
+   "about": "China's outline filled with its flag, in a hairline ink outline",
+   "size": [
+    280,
+    200
+   ],
+   "channels": {
+    "in": {
+     "kind": "progress",
+     "default": 1,
+     "about": "the outline coming in"
+    },
+    "a": {
+     "kind": "progress",
+     "default": 1,
+     "about": "its opacity, multiplied into each thing it draws"
+    }
+   },
+   "code": {
+    "file": "china-map.js",
+    "uses": [
+     "china-map"
+    ]
+   }
+  },
+  "chrome": {
+   "about": "The scene's frame chrome: nothing in Prompt Paper",
+   "size": [
+    1600,
+    900
+   ],
+   "params": {
+    "chapter": {
+     "kind": "text"
+    }
+   },
+   "channels": {},
+   "code": {
+    "file": "chrome.js"
+   }
+  },
+  "local:paper-patch": {
+   "about": "A rectangle of the frame cleared to flat paper",
+   "size": [
+    0,
+    0
+   ],
+   "params": {
+    "x": {
+     "kind": "number"
+    },
+    "y": {
+     "kind": "number"
+    },
+    "w": {
+     "kind": "number"
+    },
+    "h": {
+     "kind": "number"
+    }
+   },
+   "channels": {},
+   "code": {
+    "file": "local-paper-patch.js"
+   }
+  },
+  "local:pulse-trace": {
+   "about": "A faint red pulse trace from the unnamed site back to the $3.5T break",
+   "size": [
+    1600,
+    900
+   ],
+   "channels": {
+    "p": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the trace drawing on; once whole, a pulse runs along it on the ambient clock"
+    }
+   },
+   "code": {
+    "file": "local-pulse-trace.js"
+   }
+  },
+  "local:crash-to-chip": {
+   "about": "The crash line running down into the Nvidia chip on its board, the frame scene 2 opens on",
+   "size": [
+    1600,
+    900
+   ],
+   "channels": {
+    "ext": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the red line running down"
+    },
+    "board": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the board and the chip appearing"
+    },
+    "fan": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the traces fanning out from the chip"
+    },
+    "bend": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the red line bending into its pin"
+    },
+    "via": {
+     "kind": "progress",
+     "default": 0,
+     "about": "the vias at the traces' ends"
+    }
+   },
+   "code": {
+    "file": "local-crash-to-chip.js"
+   }
+  }
+ },
+ "sequences": {
+  "nvidia-drop": {
+   "scene": "nvidia-drop",
+   "length": 44,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "The camera: on the chart, then easing out to frame the three cards as a triangle, then closing in on the chip.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view": [
+       800,
+       450,
+       1
+      ]
+     }
+    },
+    {
+     "id": "bar-clear",
+     "type": "local:paper-patch",
+     "about": "A patch of flat paper over where the prompt bar would sit, so this scene shows none.",
+     "means": "the prompt bar is removed from this scene (Note 1)",
+     "space": "screen",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      330,
+      700,
+      940,
+      200
+     ],
+     "params": {
+      "x": 330,
+      "y": 700,
+      "w": 940,
+      "h": 200
+     }
+    },
+    {
+     "id": "chart",
+     "type": "value-chart",
+     "about": "Nvidia's market-value card: a white card with the Nvidia logo and '27 Jan 2025'. A calendar picks the date, which flies to the corner; a black line climbs to $3.5T, snaps down in red to $2.9T, and the gap is bracketed with a red −$590B pill and 'in one day'.",
+     "means": "Nvidia's market value",
+     "at": {
+      "x": 800,
+      "y": 400
+     },
+     "params": {
+      "amount": "−$590B",
+      "date": "27 Jan 2025",
+      "logo": "nvidia-logo"
+     }
+    },
+    {
+     "id": "share",
+     "type": "market-share-card",
+     "about": "A narrower white card beside it, 'vs the whole market': a US flag and a pie of all US stocks (≈ $60T) with one thin red slice, ≈1%, for Nvidia's one-day loss.",
+     "means": "the loss beside the whole US market",
+     "at": {
+      "x": 1300,
+      "y": 400
+     }
+    },
+    {
+     "id": "site",
+     "type": "group",
+     "about": "A group holding the unnamed site, so it fades as one while the camera closes on the chip.",
+     "means": "the unnamed site, which fades as the camera closes on the chip (each of its two things fades itself, as the drawing faded them)",
+     "at": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    {
+     "id": "plot",
+     "type": "territory",
+     "about": "A small blank territory card on the map, unnamed, that lights up red-tinted.",
+     "means": "a small territory, unnamed",
+     "parent": "site",
+     "at": {
+      "x": 1460,
+      "y": 860
+     },
+     "box": [
+      -130,
+      -95,
+      260,
+      190
+     ],
+     "params": {
+      "w": 260,
+      "h": 190,
+      "kind": "blank"
+     }
+    },
+    {
+     "id": "china",
+     "type": "china-map",
+     "about": "China's outline filled with its flag (red field, five stars) inside the territory, in a hairline ink outline.",
+     "means": "where the trigger came from",
+     "parent": "site",
+     "at": {
+      "x": 1460,
+      "y": 864
+     }
+    },
+    {
+     "id": "trace",
+     "type": "local:pulse-trace",
+     "about": "A faint dashed red pulse line from the site back up to the $3.5T break on the chart, with a pulse dot running along it once drawn.",
+     "means": "the drop traced back to the site",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      782,
+      249,
+      561,
+      624
+     ]
+    },
+    {
+     "id": "chip",
+     "type": "local:crash-to-chip",
+     "about": "The red crash line runs down off the chart into a circuit board, where an isometric Nvidia chip sits with its traces fanning out and vias at their ends: the frame scene 2 opens on.",
+     "means": "the crash leading into Nvidia's chip",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      620,
+      499,
+      465,
+      990
+     ]
+    },
+    {
+     "id": "chrome",
+     "type": "chrome",
+     "about": "The scene's frame chrome: nothing in Prompt Paper.",
+     "space": "screen",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "box": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "params": {
+      "chapter": "01 · THE 590 BILLION DOLLAR DAY"
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "pick",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "pick",
+     "ease": "eout",
+     "length": 0.4,
+     "moment": "date-pick",
+     "by": "model",
+     "start": {
+      "part": "ppjf0z3",
+      "word": 2,
+      "said": "27th,",
+      "by": "hand",
+      "at": 0.5
+     }
+    },
+    {
+     "id": "cal",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "cal",
+     "from": 1,
+     "to": 0,
+     "ease": "eio",
+     "length": 0.5,
+     "moment": "the-date",
+     "by": "model",
+     "start": {
+      "part": "ppjf0z3",
+      "word": 3,
+      "said": "2025,",
+      "by": "hand",
+      "at": 1.3
+     }
+    },
+    {
+     "id": "date-move",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "dateK",
+     "length": 0.8,
+     "moment": "the-date",
+     "by": "model",
+     "start": {
+      "with": "cal"
+     }
+    },
+    {
+     "id": "line",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "line",
+     "ease": "eio",
+     "length": 1.2,
+     "moment": "the-date",
+     "by": "model",
+     "start": {
+      "with": "cal",
+      "offset": 0.6
+     }
+    },
+    {
+     "id": "drop",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "drop",
+     "length": 0.7,
+     "moment": "the-drop",
+     "by": "model",
+     "start": {
+      "part": "ppjf0z3",
+      "word": 12,
+      "said": "snapped.",
+      "by": "hand",
+      "at": 3.6
+     }
+    },
+    {
+     "id": "after",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "after",
+     "length": 0.5,
+     "moment": "the-drop",
+     "by": "model",
+     "start": {
+      "after": "drop"
+     }
+    },
+    {
+     "id": "gap",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "gap",
+     "length": 0.6,
+     "moment": "the-gap",
+     "by": "model",
+     "start": {
+      "part": "pyv8020",
+      "word": 6,
+      "said": "590",
+      "by": "hand",
+      "at": 8.9
+     }
+    },
+    {
+     "id": "foot",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "foot",
+     "length": 0.5,
+     "moment": "the-gap",
+     "by": "model",
+     "start": {
+      "with": "gap"
+     }
+    },
+    {
+     "id": "pill",
+     "target": "chart",
+     "verb": "drive",
+     "channel": "pill",
+     "length": 0.5,
+     "moment": "the-gap",
+     "by": "model",
+     "start": {
+      "with": "gap",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "slide",
+     "target": "chart",
+     "verb": "keys",
+     "channel": "at.x",
+     "keys": [
+      [
+       0,
+       800
+      ],
+      [
+       1,
+       580,
+       "eio"
+      ]
+     ],
+     "length": 1,
+     "moment": "the-market",
+     "by": "model",
+     "start": {
+      "part": "pyv8020",
+      "word": 9,
+      "said": "largest",
+      "by": "hand",
+      "at": 11
+     }
+    },
+    {
+     "id": "share-in",
+     "target": "share",
+     "verb": "enter",
+     "length": 0.6,
+     "moment": "the-market",
+     "by": "model",
+     "start": {
+      "with": "slide",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "slice",
+     "target": "share",
+     "verb": "drive",
+     "channel": "slice",
+     "length": 0.9,
+     "moment": "the-slice",
+     "by": "model",
+     "start": {
+      "part": "pyv8020",
+      "word": 16,
+      "said": "one",
+      "by": "hand",
+      "at": 12
+     }
+    },
+    {
+     "id": "loss",
+     "target": "share",
+     "verb": "drive",
+     "channel": "loss",
+     "length": 0.5,
+     "moment": "the-slice",
+     "by": "model",
+     "start": {
+      "with": "slice",
+      "offset": 0.4
+     }
+    },
+    {
+     "id": "pull-back",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        800,
+        450,
+        1
+       ]
+      ],
+      [
+       1,
+       [
+        840,
+        542,
+        0.8
+       ],
+       "eio"
+      ]
+     ],
+     "length": 1.1,
+     "moment": "the-site",
+     "by": "model",
+     "start": {
+      "part": "p4xp73j",
+      "word": 0,
+      "said": "Normally,",
+      "by": "hand",
+      "at": 15
+     }
+    },
+    {
+     "id": "plot-in",
+     "target": "plot",
+     "verb": "enter",
+     "length": 0.5,
+     "moment": "the-site",
+     "by": "model",
+     "start": {
+      "with": "pull-back",
+      "offset": 0.6
+     }
+    },
+    {
+     "id": "lit",
+     "target": "plot",
+     "verb": "drive",
+     "channel": "lit",
+     "length": 0.8,
+     "moment": "the-lab",
+     "by": "model",
+     "start": {
+      "part": "p5z22cr",
+      "word": 12,
+      "said": "Chinese",
+      "by": "hand",
+      "at": 16.1
+     }
+    },
+    {
+     "id": "china-in",
+     "target": "china",
+     "verb": "enter",
+     "length": 0.6,
+     "moment": "the-lab",
+     "by": "model",
+     "start": {
+      "with": "lit",
+      "offset": 0.1
+     }
+    },
+    {
+     "id": "trace-on",
+     "target": "trace",
+     "verb": "drive",
+     "channel": "p",
+     "ease": "eio",
+     "length": 1.2,
+     "moment": "the-trace",
+     "by": "model",
+     "start": {
+      "part": "pzdieim",
+      "word": 0,
+      "said": "Tracing",
+      "by": "hand",
+      "at": 16.6
+     }
+    },
+    {
+     "id": "ext",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "ext",
+     "ease": "eio",
+     "length": 0.9,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "part": "pgwnqts",
+      "word": 1,
+      "said": "starts",
+      "by": "hand",
+      "at": 25.1
+     }
+    },
+    {
+     "id": "close-in",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        840,
+        542,
+        0.8
+       ]
+      ],
+      [
+       1,
+       [
+        852.8,
+        1250,
+        1.2
+       ],
+       "eio"
+      ]
+     ],
+     "length": 1.8,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext"
+     }
+    },
+    {
+     "id": "board",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "board",
+     "length": 0.6,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "plot-out",
+     "target": "plot",
+     "verb": "drive",
+     "channel": "a",
+     "from": 1,
+     "to": 0,
+     "length": 1.2,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "china-out",
+     "target": "china",
+     "verb": "drive",
+     "channel": "a",
+     "from": 1,
+     "to": 0,
+     "length": 1.2,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 0.3
+     }
+    },
+    {
+     "id": "fan",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "fan",
+     "ease": "eio",
+     "length": 1,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 0.7
+     }
+    },
+    {
+     "id": "bend",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "bend",
+     "length": 0.3,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 0.85
+     }
+    },
+    {
+     "id": "via",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "via",
+     "length": 0.3,
+     "moment": "to-the-chip",
+     "by": "model",
+     "start": {
+      "with": "ext",
+      "offset": 1.4
+     }
+    }
+   ]
+  }
+ }
+}

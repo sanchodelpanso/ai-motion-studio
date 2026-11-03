@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { contentHash, contentParts } from '../../src/storyboard/mock-plan.ts';
+import { contentHash, contentParts } from '../../src/storyboard/content-hash.ts';
 import { compileMachine } from '../../src/machine/compile.ts';
 import { currentMachine } from '../../src/machine/types.ts';
 

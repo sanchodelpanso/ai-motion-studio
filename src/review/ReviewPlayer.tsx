@@ -7,6 +7,7 @@ import { Captions, Crosshair, Maximize, MessageSquarePlus, Pause, Play, SkipBack
 import { ProgramPlayer } from '../editor/ProgramPlayer.ts';
 import { resolveProgram } from '../editor/program.ts';
 import { tr } from '../i18n/index.ts';
+import { useMotionPlayback } from '../mg/playback.ts';
 import { useAssetImages } from '../storyboard/asset-images.ts';
 import type { ShareView } from '../storyboard/share.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from '../storyboard/sketches/index.ts';
@@ -55,6 +56,8 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
   const { doc } = view;
   const produced = doc.looks2d?.find(l => l.id === doc.look2d);
   const lookDoc = useMemo(() => produced ? drawnInLook(doc, produced, { video: true }) : null, [doc, produced]);
+  // scenes drawn from their motion graphs play from them here too
+  useMotionPlayback(doc.id);
   const shown = lookDoc ?? doc;
   const program = useMemo(() => resolveProgram(doc, { voice: view.voice, sound: view.sound }), [doc, view.voice, view.sound]);
   const audio = useRef<ProgramPlayer | null>(null);

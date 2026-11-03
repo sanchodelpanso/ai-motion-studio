@@ -11,7 +11,8 @@ import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 import { ANIMATIC_SYSTEM, DRIVE_HELPERS, animaticSource, promptStyle, sceneBrief, scenePrompt, styleCard, styleHead } from '../src/storyboard/animatic.ts';
 import { readyAssets } from '../src/storyboard/assets.ts';
-import { contentHash } from '../src/storyboard/mock-plan.ts';
+import { contentHash } from '../src/storyboard/content-hash.ts';
+import { scriptOf } from '../src/storyboard/graph-plan.ts';
 import { ownCode, scenesOn, sharedLine } from '../src/storyboard/shared-code.ts';
 import { stillMoments } from '../src/storyboard/still-moments.ts';
 import { ENGINE_IDS } from '../src/agents/engines.ts';
@@ -601,7 +602,7 @@ function createServer() {
 
   server.registerTool('edit_scene', {
     title: 'Change a scene\'s plan',
-    description: `Change one scene of a storyboard's plan, saved at once as a revision of the plan (the creator can take it back). edit holds only the fields to change, each whole: title, narration, beats, type, sfx, motion, composition, keep, purpose, assumes, establishes, link, duration (seconds). narration is the whole list of parts in order, each {"id","say"} or a pause {"id","pause","seconds"?,"reason"?}: keep the id of every part you keep or reword, leave id out of a new one. beats, type and sfx are [seconds into the scene, text] lists. Read the scene first.`,
+    description: `Change one scene of a storyboard's plan, saved at once as a revision of the plan (the creator can take it back). On a storyboard planned as a graph (its scenes have a draft), edit holds title, script (the whole narration with its tags, as one text: [pause 2], [in a b], [out a], [a.channel], [a.channel=2], [sfx …]), nodes (the whole list of the things on screen, each {id, type, about, params?}), dim ("3d" or "2d") and duration; nothing else. Otherwise edit holds only the fields to change, each whole: title, narration, beats, type, sfx, motion, composition, keep, purpose, assumes, establishes, link, duration (seconds). narration is the whole list of parts in order, each {"id","say"} or a pause {"id","pause","seconds"?,"reason"?}: keep the id of every part you keep or reword, leave id out of a new one. beats, type and sfx are [seconds into the scene, text] lists. Read the scene first.`,
     inputSchema: z.object({ board: boardArg, scene: sceneArg, edit: z.record(z.string(), z.unknown()), why: z.string().min(1).max(400) }),
   }, async ({ board: b, scene, edit, why }) => {
     try {
@@ -839,6 +840,9 @@ function createServer() {
 /** A scene's value of an edit field, as an edit would set it back. */
 function fieldOf(s: StoryScene, k: string): unknown {
   if (k === 'duration') return Math.round(durationOf(s) * 10) / 10;
+  if (k === 'script') return scriptOf(s);
+  if (k === 'nodes') return s.draft?.nodes ?? [];
+  if (k === 'dim') return s.draft?.dim ?? '2d';
   if (['beats', 'type', 'sfx', 'motion', 'keep', 'assumes', 'establishes'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? [];
   if (['purpose', 'link', 'composition'].includes(k)) return (s as unknown as Record<string, unknown>)[k] ?? '';
   return (s as unknown as Record<string, unknown>)[k];

@@ -3,7 +3,7 @@ import { lang, tr } from '../i18n/index.ts';
 // the video before anything is animated, with the versions of them kept. The other way to sketch is the animated mock.
 import { useState } from 'react';
 import { stillsApi } from './api.ts';
-import { contentHash } from './mock-plan.ts';
+import { contentHash } from './content-hash.ts';
 import { pad2, type StillFrame, type StillsVersion, type StoryboardDoc, type StoryScene } from './types.ts';
 import { shownVersion, stillsCount } from './stills-versions.ts';
 

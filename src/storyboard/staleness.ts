@@ -2,7 +2,7 @@
 // and the Editor retime a scene after its pictures are made, and each picture's clock (visualClocks) follows the new
 // timing; undoing the clock tells re-timing, which the picture already plays through, from an edit it would have to be
 // made again for (docs/editor-implementation-plan.md, ED-06).
-import { contentHash, contentParts } from './mock-plan.ts';
+import { contentHash, contentParts } from './content-hash.ts';
 import { codeKey, mapTime } from './voice-timing.ts';
 import type { Cue, StoryboardDoc, StoryScene } from './types.ts';
 

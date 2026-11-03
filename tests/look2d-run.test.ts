@@ -583,7 +583,7 @@ test('a comment asking a thing to look otherwise adds a state to its helper, whi
 });
 
 test('a comment that makes a beat untrue rewrites it in the plan, so a run drawing the scene from it keeps the change', async () => {
-  const { contentHash } = await import('../src/storyboard/mock-plan.ts');
+  const { contentHash } = await import('../src/storyboard/content-hash.ts');
   const { beatsOf } = await import('../src/storyboard/types.ts');
   const { readRevisions } = await import('../tools/plan-review.ts');
   const scene = 'two-lookups';

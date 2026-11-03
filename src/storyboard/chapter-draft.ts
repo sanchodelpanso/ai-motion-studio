@@ -72,7 +72,7 @@ function videoSection(doc: StoryboardDoc, chapter: string): string {
   const b = doc.brief, i = doc.chapters.findIndex(c => c.id === chapter), prev = doc.chapters[i - 1], next = doc.chapters[i + 1];
   return [
     `## The video: ${doc.title}`,
-    b ? `It explains: ${clip(b.topic, 400)}\nFor: ${b.audience.name}${b.audience.notes ? ` (${clip(b.audience.notes, 200)})` : ''}` : doc.lede ? clip(doc.lede, 400) : '',
+    b ? `It explains: ${clip(b.topic, 400)}\nFor: ${(b.audience?.name ?? 'anyone')}${b.audience?.notes ? ` (${clip(b.audience?.notes, 200)})` : ''}` : doc.lede ? clip(doc.lede, 400) : '',
     `This is chapter ${i + 1} of ${doc.chapters.length}.${prev ? ` The chapter before: "${prev.title}".` : ' It opens the video.'}${next ? ` The chapter after: "${next.title}".` : ' It ends the video.'}`,
   ].filter(Boolean).join('\n');
 }

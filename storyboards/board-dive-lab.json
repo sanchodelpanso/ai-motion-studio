@@ -1,0 +1,205 @@
+{
+ "version": 1,
+ "id": "board-dive-lab",
+ "title": "3D Lab: Board Dive",
+ "kicker": "A 3D motion graph test",
+ "lede": "From a motherboard down to one transistor, in the Exploded Board look.",
+ "source": "A lab storyboard for the motion graph's 3D pipeline (MG-19).",
+ "duration": 38,
+ "legend": [
+  {
+   "color": "#f0963a",
+   "label": "Orange: the board's one accent"
+  }
+ ],
+ "categories": {
+  "lab": {
+   "label": "Lab",
+   "color": "#f0963a"
+  }
+ },
+ "chapters": [
+  {
+   "id": "lab",
+   "name": "Lab",
+   "title": "Board dive"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "board",
+   "title": "The motherboard",
+   "short": "The motherboard",
+   "start": 0,
+   "end": 11,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric, tilting to overhead",
+    "move": "Turns, tilts and dives in",
+    "transition": "Cut"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The board assembles; the camera turns round it, tilts overhead and closes on the CPU"
+   ],
+   "beats": [
+    [
+     0,
+     "The board assembles; the camera turns round it, tilts overhead and closes on the CPU"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The board assembles; the camera turns round it, tilts overhead and closes on the CPU",
+   "purpose": "A lab of the Exploded Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.8
+  },
+  {
+   "id": "die",
+   "title": "Inside the CPU: the die",
+   "short": "Inside the CPU: the die",
+   "start": 11,
+   "end": 20,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric, tilting to overhead",
+    "move": "Turns, tilts and dives in",
+    "transition": "Zoom into the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s The dive lands on the die; its blocks rise; the camera tilts back and closes on a core"
+   ],
+   "beats": [
+    [
+     0,
+     "The dive lands on the die; its blocks rise; the camera tilts back and closes on a core"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "The dive lands on the die; its blocks rise; the camera tilts back and closes on a core",
+   "purpose": "A lab of the Exploded Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.8
+  },
+  {
+   "id": "cells",
+   "title": "Cells, wired in metal",
+   "short": "Cells, wired in metal",
+   "start": 20,
+   "end": 28,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric, tilting to overhead",
+    "move": "Turns, tilts and dives in",
+    "transition": "Zoom into the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s A block of cells rises; its metal lifts apart above it and settles back"
+   ],
+   "beats": [
+    [
+     0,
+     "A block of cells rises; its metal lifts apart above it and settles back"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "A block of cells rises; its metal lifts apart above it and settles back",
+   "purpose": "A lab of the Exploded Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.8
+  },
+  {
+   "id": "transistor",
+   "title": "One transistor",
+   "short": "One transistor",
+   "start": 28,
+   "end": 38,
+   "category": "lab",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Isometric",
+    "angle": "Isometric, tilting to overhead",
+    "move": "Turns, tilts and dives in",
+    "transition": "Zoom into the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "Silence: the lab has no voice."
+    }
+   ],
+   "visuals": [
+    "0.0s A FinFET is built, pulled apart, put back and switched on"
+   ],
+   "beats": [
+    [
+     0,
+     "A FinFET is built, pulled apart, put back and switched on"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "A FinFET is built, pulled apart, put back and switched on",
+   "purpose": "A lab of the Exploded Board look",
+   "assumes": [],
+   "establishes": [],
+   "keep": [],
+   "motion": [],
+   "link": "",
+   "thumb": 0.8
+  }
+ ],
+ "brief": {
+  "topic": "What is inside a computer, down to one transistor",
+  "audience": {
+   "name": "Curious viewers",
+   "knows": [
+    "That computers have chips"
+   ],
+   "newTo": [
+    "What is inside them"
+   ]
+  },
+  "minutes": 0.6333333333333333,
+  "language": "English",
+  "objective": "Dive from the board to a transistor",
+  "facts": [],
+  "hook": {
+   "mode": "none"
+  }
+ }
+}

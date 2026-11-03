@@ -1,0 +1,109 @@
+{
+  "topic": "How China’s AI stock bubble burst in four months: the STAR 50 crash of 2026, the three flaws behind it (software margins, hardware yields, the export choke), the foreign exit, and why it is a warning for Wall Street.",
+  "minutes": 8,
+  "language": "English",
+  "script": "For the last two years, Wall Street has been asking the same nervous question. Are we in an AI bubble? [pause 1] If you only look at Silicon Valley, it is hard to tell. The Nasdaq 100 sits about nine percent below the record it set in early October. Trillions of dollars are still pouring into data centers. [pause 1.5] But seven thousand miles away, in Shanghai, the AI bubble did not just leak. It detonated. [pause 1.5]\nAt the closing bell on Friday, October thirtieth, that reckoning hit a new low: China's flagship tech index, the STAR 50, fell another five and a half percent, to its lowest close in more than a year. In a single week, it lost nearly fourteen percent. And since its peak at the end of June, it has plunged forty-seven percent. By Reuters' count, four hundred and eighty billion dollars of market value had already been wiped out before that Friday sell-off even began. [pause 1.5] Across the board, the darlings of the boom were crushed. China's biggest listed AI model companies have lost more than eighty percent of their value. Its homegrown GPU makers have halved. And foreign investors are heading for the exits. Here is how China's AI fever turned into a half-trillion-dollar wipeout in four months—and why it may be a preview for Wall Street. [pause 2]\nTo understand why the crash was so violent, you have to look at how the bubble was blown. When Washington tightened chip export controls, Beijing went all in on tech self-reliance. The plan was a slow, state-guided bull market that would channel patient capital into domestic chipmakers, robotics and foundation models. [pause 1] Instead of patient capital, Beijing got a speculative stampede. With China's property sector frozen, millions of retail traders and momentum funds piled into the only growth story left in town. By midsummer, AI stocks made up forty-two percent of China's entire equity market, and fifty-seven percent of every trade on the exchanges. [pause 1.5] Nothing captured that frenzy better than the robot maker Unitree. When it went public in August, retail investors oversubscribed the offering roughly eight thousand times over. The stock jumped nearly five hundred percent on day one—only to lose half of that within weeks. [pause 1.5] At the top of that mania, the STAR 50 traded at two hundred and fifty times earnings. The Nasdaq 100, the index everyone calls expensive, trades at about thirty. China's AI market was priced for perfection. [pause 1] And then three structural flaws cracked it at once. [pause 1.5]\nThe first crack was software margins. In the West, OpenAI and Anthropic lock their best models behind paid APIs and enterprise subscriptions. In China, tech giants and well-funded labs ignited an open-source price war instead. DeepSeek and Alibaba's Qwen pushed the price of a token toward zero. That was a gift for developers. For standalone software margins, it was a suicide pact. [pause 1.5] Pure-play model startups took the hit first. Look at the two flagships listed in Hong Kong, MiniMax and Z dot A I. MiniMax peaked at one thousand three hundred and thirty Hong Kong dollars a share in March. By late October it was back below its listing price, down about eighty-eight percent. [pause 1] Z dot A I exposed the brutal math behind that drop. Its first-half revenue grew about fivefold in a year, yet still came in thirty percent below what analysts expected. Worse was the cost to get it: the company spent three hundred and seventeen million dollars on research and development in six months—more than two point two times everything it brought in. [pause 1] Investors finally did the arithmetic. Giving away intelligence for pennies while burning hundreds of millions on compute is not yet a business. Z dot A I's stock fell more than eighty percent from its high. [pause 2]\nBulls argued that even if software gave away the margin, hardware would capture it. China's own Nvidia killers would collect the toll instead. That bet ran straight into the second flaw. [pause 1] When domestic GPU designers Moore Threads and MetaX listed, retail euphoria sent them up four hundred and seven hundred percent on day one. Since July, both have lost half their value. [pause 1] Why? Because designing a chip on paper is the easy part. Mass-producing it without Western lithography and high-bandwidth memory is a physical wall. [pause 1.5] Take China's memory champion, CXMT. Its HBM3E chips—the stacked memory every modern AI accelerator needs—are reportedly coming off the line with yields of just twenty to thirty percent. The global leader runs near seventy. In plain terms, as many as four out of every five stacks fail. [pause 1] CXMT is forcing those chips into production anyway, and the cost is crushing margins: its shares fell by about a quarter in October alone. [pause 1.5]\nEven the Chinese hardware makers that could manufacture at world scale hit the third flaw: the export choke. For years, optical transceiver giants Zhongji Innolight and Eoptolink made a fortune selling the fiber components that wire American data centers together. Innolight alone ships about a quarter of the world's supply. [pause 1] Then their biggest customer became their biggest risk. In August, Reuters reported that Washington was drafting a ban on new Chinese transceivers. Even after the final rule in September spared them, a Senate bill to bar them from federal systems followed within weeks, leaving a geopolitical guillotine hanging over every quarter. [pause 1] So even though their revenues and profits are still growing, investors priced in the sanction risk: both stocks have plunged more than fifty-six percent from their summer highs. On Friday alone, they fell another eight and eleven percent. [pause 2]\nAdd those three flaws together, and global money started running early. Across the third quarter, foreign investors pulled an estimated ninety billion yuan— nearly thirteen billion dollars—out of mainland stocks through the Hong Kong trading link, the largest outflow in a year. Because AI had swollen to forty-two percent of the market, that exit dragged China's broader equity index down with it, erasing more than twenty percent from its June high. [pause 1] By late October, state-backed funds stepped in to stop the bleeding, pouring nineteen billion dollars into index funds in a single week. Even that couldn't halt the slide. [pause 1.5]\nYet here is the paradox at the heart of the wreckage. Just as the dot-com crash left behind the fiber that built the modern internet, China's stock crash is not killing the underlying technology. Look at actual usage: Z dot A I's revenue still grew fivefold in a year. Innolight and Eoptolink are still posting record sales. And fast, cheap open models are everywhere. [pause 1] In other words, adoption is booming. It is the profit math and the share prices that collapsed. [pause 1.5]\nAnd that disconnect between booming adoption and elusive profits is why Shanghai is a warning shot for the West. In October, the International Monetary Fund's stability report flagged the risk of a global correction in AI stocks if earnings fall short of the hype. The stakes are global: European Central Bank economists estimate euro-area households now hold four hundred and forty billion euros in American tech stocks, much of it tucked inside funds they barely know they own. [pause 1] All of that capital is riding on Wall Street's multi-hundred-billion-dollar bet on the same core promise Shanghai bought six months ago: that massive upfront AI infrastructure spend will inevitably turn into massive software profits. [pause 1.5] China just showed how fast gravity returns when investors stop buying the build-out story, and start demanding the margins. [pause 2]",
+  "notes": [
+    "The script is the creator’s narration, word for word: keep every sentence; add only the scenes, the kinds of thing, the nodes and the tags.",
+    "Every number is as of the close of Friday 30 October 2026; nothing is updated or recomputed.",
+    "No photographs of named people. Officials, traders and executives are flat charcoal silhouettes, or are not shown.",
+    "One alert colour (crimson) for what falls, fails or is dangerous; one steel blue for the steady US comparison (the Nasdaq 100). Nothing else is coloured by meaning.",
+    "The STAR 50 chart and the Nasdaq 100 chart are the same kind of thing (one index chart type), first seen in the opening and seen again at the close.",
+    "Real companies appear by their mark on a paper tag: STAR 50, Nasdaq 100, MiniMax, Z.ai, Moore Threads, MetaX, CXMT, Zhongji Innolight, Eoptolink, Unitree, DeepSeek, Qwen, OpenAI, Anthropic.",
+    "Hardware is one exploded cut-cardboard model, opened part by part as the words go inside: the server rack, then its GPU board, then the HBM memory stack and its wafer of dies, then the optical transceivers at the back.",
+    "The map at the close is a paper cutout: Shanghai and Hong Kong, the outflow to the world, Europe’s exposure, then Silicon Valley.",
+    "Headline scraps on screen are two to six words and never a sentence the voice says."
+  ],
+  "facts": [
+    {
+      "statement": "STAR 50 closed 5.48% lower at 1,160.84 on Friday 30 October 2026, its lowest close since August 2025; it fell 13.7% that week.",
+      "source": "Xinhua, 30 Oct 2026; MarketScreener",
+      "status": "checked"
+    },
+    {
+      "statement": "STAR 50 peaked at 2,207.86 (close) on 30 June 2026; 1,160.84 is 47.4% below that.",
+      "source": "CEIC; Investing.com historical data",
+      "status": "checked"
+    },
+    {
+      "statement": "Reuters counted about $480 billion of market value lost on the STAR 50 through 26 October 2026 (a 40% fall in under four months).",
+      "source": "Reuters via Digitimes, Technology.org, CNBC 29 Oct 2026",
+      "status": "checked"
+    },
+    {
+      "statement": "AI stocks made up 42% of China’s equity market value and 57% of turnover at the summer peak.",
+      "source": "Reuters via AIWeekly / Digitimes",
+      "status": "checked"
+    },
+    {
+      "statement": "STAR 50 traded near 250x trailing earnings at its peak (about 100x after the fall); the Nasdaq 100 trades near 30x.",
+      "source": "Reuters via Digit.in, Technology.org",
+      "status": "checked"
+    },
+    {
+      "statement": "Unitree’s STAR Market IPO (listed 19 Aug 2026, priced at 150.80 yuan) was oversubscribed by retail investors more than 5,000 times, about 8,000 by some counts; shares rose about 487% to 600% on day one and later lost half their value.",
+      "source": "Quartz; Robotics & Automation News; Reuters",
+      "status": "checked"
+    },
+    {
+      "statement": "MiniMax peaked at HK$1,330 on 18 March 2026 and fell about 88%, below its IPO price, by 23 October 2026.",
+      "source": "Caixin Global, 23 Oct 2026",
+      "status": "checked"
+    },
+    {
+      "statement": "Z.ai (Zhipu) H1 2026 revenue was RMB 953.9 million (about $142 million), up about 400% year on year and about 30% below analyst estimates; R&D was RMB 2.131 billion (about $317 million), 2.2x revenue; net loss RMB 2.07 billion. Its shares fell more than 80% from their high.",
+      "source": "Venture Atlas; Bamboo Works; 36Kr; Benzinga",
+      "status": "checked"
+    },
+    {
+      "statement": "Moore Threads rose about 400% and MetaX about 700% on their debuts; both have lost about half their value since July 2026.",
+      "source": "Reuters via AIWeekly, Coinpedia",
+      "status": "checked"
+    },
+    {
+      "statement": "CXMT’s HBM3E yields are reportedly 20 to 30%, against about 70% at SK hynix; it plans limited production within about two months; CXMT listed on the STAR Market on 27 July 2026 and its shares fell about a quarter in October.",
+      "source": "Reuters via Seoul Economic Daily, TrendForce, 28 Oct 2026; BigGo",
+      "status": "checked"
+    },
+    {
+      "statement": "Zhongji Innolight, Eoptolink and TFC were more than 56% below their summer highs by 30 October 2026 despite strong revenue and profit growth; that day they fell 8.5%, 11.1% and 19.8%. Innolight holds about 27% of the global data-centre transceiver market.",
+      "source": "Caixin Global, 30 Oct 2026; ChinaTalk",
+      "status": "checked"
+    },
+    {
+      "statement": "The FCC’s final rule (Federal Register, 11 Sep 2026) left the major Chinese optical module makers off the Covered List; Reuters reported a draft broader ban on 4 Aug 2026; a bipartisan Senate bill of 25 Sep 2026 would bar Chinese transceivers from federal systems handling sensitive information. No ban on their sales to US data centres is in force.",
+      "source": "RocTelecom; BigGo Finance; ChinaTalk",
+      "status": "checked"
+    },
+    {
+      "statement": "Foreign investors pulled an estimated 90 billion yuan (about $12.7 billion) out of Chinese stocks through the Hong Kong trading link in Q3 2026, the largest outflow in a year.",
+      "source": "Bloomberg Intelligence via The Edge Malaysia",
+      "status": "checked"
+    },
+    {
+      "statement": "State-backed funds (the national team) put 128.7 billion yuan (about $19 billion) into nine ETFs in the last full week of October 2026.",
+      "source": "Bloomberg via Digitimes",
+      "status": "checked"
+    },
+    {
+      "statement": "Key Chinese indexes were more than 20% below their June 2026 peaks by 30 October 2026.",
+      "source": "CNN, 30 Oct 2026",
+      "status": "checked"
+    },
+    {
+      "statement": "The Nasdaq 100 closed at 28,384.85 on 30 October 2026, about 9% below its record close of 31,224.69 on 6 October 2026.",
+      "source": "Yahoo Finance; Wikipedia",
+      "status": "checked"
+    },
+    {
+      "statement": "The IMF’s October 2026 Global Financial Stability Report flags the risk of a correction in AI-related securities if growth and profitability fall short of expectations.",
+      "source": "IMF GFSR Oct 2026 via Digit.in",
+      "status": "checked"
+    },
+    {
+      "statement": "ECB economists (blog, August 2026) estimate euro-area households’ exposure to US tech equities at about €440 billion, mostly through funds.",
+      "source": "ECB blog via EU Today, International Finance",
+      "status": "checked"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "id": "circuit-fields-lab",
+ "title": "3D Lab: Circuit Fields",
+ "kicker": "A 3D motion graph test",
+ "lede": "One scene in a 3D look: farmland seen from the air turns out to be a circuit board.",
+ "source": "A lab storyboard for the motion graph's 3D pipeline (MG-19).",
+ "duration": 12,
+ "legend": [
+  {
+   "color": "#5f7d52",
+   "label": "Green: the board's traces, as lanes and hedges"
+  }
+ ],
+ "categories": {
+  "hook": {
+   "label": "Hook",
+   "color": "#d8894a"
+  }
+ },
+ "chapters": [
+  {
+   "id": "lab",
+   "name": "Lab",
+   "title": "Circuit fields"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "circuit-fields",
+   "title": "The farm is a circuit board",
+   "short": "Circuit fields",
+   "start": 0,
+   "end": 12,
+   "category": "hook",
+   "chapter": "lab",
+   "camera": {
+    "shot": "Wide aerial",
+    "angle": "High, from one side, looking down at about 40\u00b0",
+    "move": "A slow ease in over the whole scene, never turning",
+    "transition": "Fade up from black"
+   },
+   "narration": [
+    {
+     "id": "p1",
+     "pause": "The farm is seen in silence first."
+    }
+   ],
+   "visuals": [
+    "0.0s Bare khaki land seen from high above; plots of field rise out of it, filling the ground edge to edge",
+    "1.5s Furrows plough on across each plot, in fine parallel rows, plot by plot in different directions, like a board's copper",
+    "3.5s Dark green lanes draw on between the plots, each from a round cream pad to another: the board's traces, many of them converging on the middle",
+    "5.0s In the middle a dark square farmstead rises with pins along its edges, a chip on a pale yard; pale silos rise round it one by one like capacitors",
+    "7.0s Corridors of dark green tree blocks grow along some lanes, like rows of resistors",
+    "8.5s Lavender water towers, long barns with slate roofs and orange hay bales appear on the fields: the board's small parts",
+    "10.0s The whole farm-board holds in a warm haze, the camera still easing in"
+   ],
+   "beats": [
+    [
+     0,
+     "Plots rise out of bare land"
+    ],
+    [
+     1.5,
+     "Furrows plough on, plot by plot"
+    ],
+    [
+     3.5,
+     "Trace lanes draw on from pad to pad, converging on the middle"
+    ],
+    [
+     5,
+     "The chip farmstead rises; silos rise round it one by one"
+    ],
+    [
+     7,
+     "Tree corridors grow along lanes"
+    ],
+    [
+     8.5,
+     "Water towers, barns and hay bales appear"
+    ],
+    [
+     10,
+     "Hold on the whole farm-board"
+    ]
+   ],
+   "onScreen": [],
+   "composition": "One farm fills the frame from edge to edge, seen from high on one side; the chip farmstead a little off the centre; plots on a grid of blocks with thin lanes between, more fields running off into the haze.",
+   "purpose": "Show, before any word, that the land looks exactly like a circuit board: the viewer recognises the chip, the traces, the capacitors and the resistors in a farm.",
+   "assumes": [],
+   "establishes": [
+    "Farmland seen from above can look exactly like a circuit board"
+   ],
+   "keep": [
+    "Plots fill the ground edge to edge, furrows in blocks of different directions",
+    "Traces end on round cream pads",
+    "Ten pale silos round the chip",
+    "Nothing on screen but the farm: no text"
+   ],
+   "motion": [],
+   "link": "",
+   "thumb": 0.85
+  }
+ ],
+ "brief": {
+  "topic": "Farmland seen from the air looks exactly like a circuit board",
+  "audience": {
+   "name": "Curious viewers",
+   "knows": [
+    "What a farm and its fields look like",
+    "Roughly what a circuit board looks like"
+   ],
+   "newTo": [
+    "That the two look alike from above"
+   ]
+  },
+  "minutes": 0.2,
+  "language": "English",
+  "objective": "See farmland as a circuit board",
+  "facts": [],
+  "hook": {
+   "mode": "none"
+  }
+ }
+}

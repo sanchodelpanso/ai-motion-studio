@@ -1,11 +1,12 @@
-// Planning a new storyboard: the run that writes it from a brief, the audience profiles and example briefs, points and
-// hooks suggested for the brief, and a presentation attached to plan from.
-import type { BoardJobRequest, BriefSuggestRequest, HookSuggestRequest, ShotEngine } from '../../src/storyboard/api.ts';
+// Planning a new storyboard: the run that writes it from a brief, the approaches it can be shown in, the example
+// briefs, and a presentation attached to plan from.
+import type { BoardJobRequest, ShotEngine } from '../../src/storyboard/api.ts';
 import { BOARD_MINUTES } from '../../src/storyboard/generate.ts';
 import { boardJobStatus, cancelBoardJob, startBoardJob } from '../storyboard-job.ts';
 import { MAX_LOOK_PICKS, briefErrors, type LookPick } from '../../src/storyboard/types.ts';
-import { listBriefs, listProfiles, saveProfile } from '../learning.ts';
-import { hookErrors, suggestBrief, suggestErrors, suggestHooks } from '../brief-suggest.ts';
+import { listBriefs } from '../learning.ts';
+import { listApproaches, readApproach, saveApproach, writeApproachDraft, type Approach, type ApproachDraftRequest } from '../approaches.ts';
+import { listLooks3d } from '../motion/looks3d.ts';
 import { listLibraryLooks } from '../look-library-store.ts';
 import { listStoryboards } from '../storyboard-store.ts';
 import { parsePptx } from '../pptx.ts';
@@ -17,10 +18,12 @@ import { ENGINES } from './common.ts';
  *   POST  /api/storyboards-new/start     BoardJobRequest: plan a new storyboard from a brief
  *   GET   /api/storyboards-new/status    the storyboard being written, and the last result
  *   POST  /api/storyboards-new/cancel
- *   GET   /api/storyboards-new/profiles  the audience profiles; POST {name, knows, newTo, notes?} saves one
  *   GET   /api/storyboards-new/briefs    the example briefs the form can start from
- *   POST  /api/storyboards-new/suggest   BriefSuggestRequest: new points for the brief from what the video explains
- *   POST  /api/storyboards-new/hooks     HookSuggestRequest: three or four ways to open the video, each a different kind
+ *   GET   /api/storyboards-new/approaches       the approaches a video can be shown in (library/approaches), and the
+ *                                               3D world looks it can be made in
+ *   GET   /api/storyboards-new/approaches/<id>  one approach whole · PUT {name, description, medium, body}: saved
+ *   POST  /api/storyboards-new/approaches/draft ApproachDraftRequest {name, description, references?, medium?,
+ *                                               engine?, model?, effort?}: a model's draft to edit, not saved
  */
 export const newBoardRoutes: Routes = async (req, res, url, query) => {
   if (url === '/api/storyboards-new/status' && req.method === 'GET') return reply(res, 200, boardJobStatus());
@@ -36,6 +39,12 @@ export const newBoardRoutes: Routes = async (req, res, url, query) => {
     if (typeof body.model !== 'string' || !body.model) return reply(res, 400, { error: 'Choose a model.' });
     const minutes = Number(brief?.minutes ?? body.minutes);
     if (!(BOARD_MINUTES as readonly number[]).includes(minutes)) return reply(res, 400, { error: `Length must be one of ${BOARD_MINUTES.join(', ')} minutes.` });
+    // How it is shown: an approach of the library, and the 3D world its 3D scenes are made in.
+    const approach = await readApproach(typeof body.approach === 'string' && body.approach ? body.approach : undefined).catch(() => null);
+    if (!approach) return reply(res, 400, { error: 'The approach picked is no longer in the library. Pick it again.' });
+    const worlds = await listLooks3d(), world = typeof body.world === 'string' && body.world ? body.world : undefined;
+    if (world && !worlds.some(w => w.id === world)) return reply(res, 400, { error: 'The 3D world picked is no longer in the library. Pick it again.' });
+    if (approach.medium !== '2d' && !world) return reply(res, 400, { error: `"${approach.name}" makes 3D worlds: pick the 3D look they are made in.` });
     if (brief?.buildsOn?.length) {
       const boards = new Set((await listStoryboards()).map(b => b.name));
       if (!brief.buildsOn.every(id => boards.has(id))) return reply(res, 400, { error: 'Some of the earlier videos it builds on are gone. Pick them again.' });
@@ -52,24 +61,18 @@ export const newBoardRoutes: Routes = async (req, res, url, query) => {
       ...(brief && { brief: { ...brief, minutes } }),
       ...(body.presentation && { presentation: body.presentation }),
       ...(lookPicks.length && { lookPicks }),
+      approach: approach.id, ...(world && approach.medium !== '2d' && { world }),
       ...(typeof body.look === 'string' && body.look.trim() && { look: body.look.slice(0, 4000) }),
       ...((body.target === 'canvas' || body.target === 'blender') && { target: body.target }),
       ...(typeof body.effort === 'string' && { effort: body.effort }),
     }));
   }
-  if (url === '/api/storyboards-new/profiles' && req.method === 'GET') return reply(res, 200, await listProfiles());
-  if (url === '/api/storyboards-new/profiles' && req.method === 'POST') return reply(res, 200, await saveProfile(JSON.parse(await readBody(req))));
   if (url === '/api/storyboards-new/briefs' && req.method === 'GET') return reply(res, 200, await listBriefs());
-  if (url === '/api/storyboards-new/suggest' && req.method === 'POST') {
-    const body = JSON.parse(await readBody(req)) as BriefSuggestRequest, wrong = suggestErrors(body);
-    if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
-    return reply(res, 200, await suggestBrief(body));
-  }
-  if (url === '/api/storyboards-new/hooks' && req.method === 'POST') {
-    const body = JSON.parse(await readBody(req)) as HookSuggestRequest, wrong = hookErrors(body);
-    if (wrong.length) return reply(res, 400, { error: wrong.join(' ') });
-    return reply(res, 200, await suggestHooks(body));
-  }
+  if (url === '/api/storyboards-new/approaches' && req.method === 'GET') return reply(res, 200, { approaches: await listApproaches(), worlds: await listLooks3d() });
+  if (url === '/api/storyboards-new/approaches/draft' && req.method === 'POST') return reply(res, 200, await writeApproachDraft(JSON.parse(await readBody(req)) as ApproachDraftRequest));
+  const ap = /^\/api\/storyboards-new\/approaches\/([a-z0-9-]+)$/.exec(url);
+  if (ap && req.method === 'GET') return reply(res, 200, await readApproach(ap[1]));
+  if (ap && req.method === 'PUT') return reply(res, 200, await saveApproach({ ...(JSON.parse(await readBody(req)) as Partial<Approach>), id: ap[1] }));
   if (url.startsWith('/api/storyboards-new/presentation/picture') && req.method === 'POST') {
     // The page's scaled copy of a picture of the deck just attached, in place of the original.
     const src = new URL(req.url ?? '', 'http://127.0.0.1').searchParams.get('src') ?? '';

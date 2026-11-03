@@ -122,7 +122,7 @@ export function readVisualReview(raw: unknown, duration: number): Pick<VisualRev
 function audienceOf(doc: StoryboardDoc): string {
   const b = doc.brief;
   if (!b) return `The video: ${doc.title}${doc.lede ? `. ${doc.lede}` : ''}`;
-  return [`The video: ${doc.title}. It explains: ${b.topic}`, `For: ${b.audience.name}${b.audience.notes ? ` (${b.audience.notes})` : ''}`,
+  return [`The video: ${doc.title}. It explains: ${b.topic}`, `For: ${(b.audience?.name ?? 'anyone')}${b.audience?.notes ? ` (${b.audience?.notes})` : ''}`,
     b.objective ? `Afterwards the viewer can: ${b.objective}` : ''].filter(Boolean).join('\n');
 }
 

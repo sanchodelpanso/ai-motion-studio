@@ -1,0 +1,1257 @@
+{
+ "version": 1,
+ "look": {
+  "library": "circuit-fields",
+  "version": "v1",
+  "dim": "3d"
+ },
+ "components": {},
+ "sequences": {
+  "circuit-fields@v1": {
+   "scene": "circuit-fields",
+   "length": 12,
+   "instances": [
+    {
+     "id": "camera",
+     "type": "camera",
+     "about": "A wide aerial view from high on the near side, looking down at about 38° toward a point just beyond the chip. The farm fills the frame edge to edge and the far fields run into haze. Over the whole scene it eases slowly straight in along its line of sight, never turning.",
+     "at": {
+      "x": 0,
+      "y": 0
+     },
+     "params": {
+      "view3d": [
+       0,
+       150,
+       180,
+       0,
+       0,
+       -10,
+       40
+      ]
+     }
+    },
+    {
+     "id": "setting",
+     "type": "farm-setting",
+     "about": "Sky, warm low sun from the far left with long soft shadows, and bare khaki land stretching past the frame into a warm haze. It starts black and fades up to full light.",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "groundColour": "khaki",
+      "hazeStart": 140
+     }
+    },
+    {
+     "id": "fields",
+     "type": "field-grid",
+     "about": "Fourteen by fourteen khaki plots, 18 m square, with 2 m bare lanes between them. Lanes lie at x and z = 10 + 20k, and plot centres sit at multiples of 20 m. The grid covers the ground edge to edge and runs on into the haze. Furrows run in blocks of different directions like a board's copper, and the four cells under the farmstead yard are left bare.",
+     "means": "the board's copper",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "cols": 14,
+      "rows": 14,
+      "pitch": 20,
+      "lane": 2,
+      "furrowSpacing": 0.8,
+      "skip": [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        0,
+        -20
+       ],
+       [
+        20,
+        -20
+       ]
+      ],
+      "seed": 7
+     }
+    },
+    {
+     "id": "traces",
+     "type": "trace-net",
+     "about": "Nine dark green trace lanes laid in the bare lanes between plots. Each runs from a cream pad near the board's edge, with 45° bends, to a cream pad at the farmstead yard's edge. Eight of them converge on the chip; one short branch runs off on the left.",
+     "means": "the board's traces and vias",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "width": 2.4,
+      "padRadius": 2.2,
+      "lanes": [
+       [
+        [
+         -110,
+         -90
+        ],
+        [
+         -50,
+         -90
+        ],
+        [
+         -30,
+         -70
+        ],
+        [
+         -30,
+         -14
+        ],
+        [
+         -8,
+         -14
+        ]
+       ],
+       [
+        [
+         -110,
+         50
+        ],
+        [
+         -50,
+         50
+        ],
+        [
+         -30,
+         30
+        ],
+        [
+         -30,
+         -4
+        ],
+        [
+         -8,
+         -4
+        ]
+       ],
+       [
+        [
+         -70,
+         110
+        ],
+        [
+         -70,
+         70
+        ],
+        [
+         -10,
+         70
+        ],
+        [
+         4,
+         56
+        ],
+        [
+         4,
+         8
+        ]
+       ],
+       [
+        [
+         90,
+         110
+        ],
+        [
+         90,
+         70
+        ],
+        [
+         30,
+         70
+        ],
+        [
+         16,
+         56
+        ],
+        [
+         16,
+         8
+        ]
+       ],
+       [
+        [
+         130,
+         30
+        ],
+        [
+         70,
+         30
+        ],
+        [
+         50,
+         10
+        ],
+        [
+         50,
+         -6
+        ],
+        [
+         28,
+         -6
+        ]
+       ],
+       [
+        [
+         130,
+         -70
+        ],
+        [
+         70,
+         -70
+        ],
+        [
+         50,
+         -50
+        ],
+        [
+         50,
+         -16
+        ],
+        [
+         28,
+         -16
+        ]
+       ],
+       [
+        [
+         50,
+         -130
+        ],
+        [
+         50,
+         -90
+        ],
+        [
+         16,
+         -56
+        ],
+        [
+         16,
+         -28
+        ]
+       ],
+       [
+        [
+         -50,
+         -130
+        ],
+        [
+         -50,
+         -110
+        ],
+        [
+         4,
+         -56
+        ],
+        [
+         4,
+         -28
+        ]
+       ],
+       [
+        [
+         -110,
+         -30
+        ],
+        [
+         -70,
+         -30
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "chip",
+     "type": "chip-farmstead",
+     "about": "The dark chip farmstead on its pale 36 m yard, centred a little off the middle at a lane crossing. Twelve pale pins sit along each edge, facing the inner trace pads.",
+     "means": "the board's processor",
+     "at": {
+      "x": 10,
+      "y": 0,
+      "z": -10
+     },
+     "params": {
+      "yard": 36,
+      "chipW": 24,
+      "chipH": 4,
+      "pins": 12
+     }
+    },
+    {
+     "id": "silos",
+     "type": "silo-ring",
+     "about": "Ten pale silos on a 16 m ring round the chip, inside the yard. They rise one by one.",
+     "means": "the board's capacitors",
+     "at": {
+      "x": 10,
+      "y": 0,
+      "z": -10
+     },
+     "params": {
+      "count": 10,
+      "radius": 16,
+      "siloR": 2.2,
+      "siloH": 9
+     }
+    },
+    {
+     "id": "trees-west",
+     "type": "tree-corridor",
+     "about": "A corridor of dark green tree blocks along the far-left trace lane, 4 m to the near side of it.",
+     "means": "a resistor",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "points": [
+       [
+        -106,
+        -86
+       ],
+       [
+        -54,
+        -86
+       ]
+      ],
+      "spacing": 3.2,
+      "treeH": 4
+     }
+    },
+    {
+     "id": "trees-east",
+     "type": "tree-corridor",
+     "about": "A corridor of dark green tree blocks along the right-hand trace lane, just beside it.",
+     "means": "a resistor",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "points": [
+       [
+        126,
+        34
+       ],
+       [
+        74,
+        34
+       ]
+      ],
+      "spacing": 3.2,
+      "treeH": 4
+     }
+    },
+    {
+     "id": "trees-near",
+     "type": "tree-corridor",
+     "about": "A corridor of dark green tree blocks along the near-left trace lane, running toward the camera.",
+     "means": "a resistor",
+     "at": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "params": {
+      "points": [
+       [
+        -74,
+        106
+       ],
+       [
+        -74,
+        74
+       ]
+      ],
+      "spacing": 3.2,
+      "treeH": 4
+     }
+    },
+    {
+     "id": "tower-a",
+     "type": "water-tower",
+     "about": "A lavender water tower, 12 m tall, in the middle of a plot left of the chip.",
+     "means": "a small part",
+     "at": {
+      "x": -60,
+      "y": 0,
+      "z": 40
+     },
+     "params": {
+      "h": 12
+     }
+    },
+    {
+     "id": "tower-b",
+     "type": "water-tower",
+     "about": "A lavender water tower, 11 m tall, on a plot to the right of and beyond the chip.",
+     "means": "a small part",
+     "at": {
+      "x": 80,
+      "y": 0,
+      "z": -40
+     },
+     "params": {
+      "h": 11
+     }
+    },
+    {
+     "id": "barn-a",
+     "type": "barn",
+     "about": "A long slate-roofed barn lying along x on a plot in front of and right of the chip.",
+     "means": "a small part",
+     "at": {
+      "x": 40,
+      "y": 0,
+      "z": 40
+     },
+     "params": {
+      "w": 14,
+      "d": 6,
+      "h": 5
+     }
+    },
+    {
+     "id": "barn-b",
+     "type": "barn",
+     "about": "A long slate-roofed barn, turned along z, on a plot beyond and left of the chip.",
+     "means": "a small part",
+     "at": {
+      "x": -40,
+      "y": 0,
+      "z": -50,
+      "rot": 1.5708
+     },
+     "params": {
+      "w": 14,
+      "d": 6,
+      "h": 5
+     }
+    },
+    {
+     "id": "hay-a",
+     "type": "hay-cluster",
+     "about": "Eight orange round bales on a near plot to the right.",
+     "means": "small parts",
+     "at": {
+      "x": 60,
+      "y": 0,
+      "z": 60
+     },
+     "params": {
+      "count": 8,
+      "seed": 3
+     }
+    },
+    {
+     "id": "hay-b",
+     "type": "hay-cluster",
+     "about": "Eight orange round bales on a plot beyond and left of the chip.",
+     "means": "small parts",
+     "at": {
+      "x": -80,
+      "y": 0,
+      "z": -50
+     },
+     "params": {
+      "count": 8,
+      "seed": 5
+     }
+    }
+   ],
+   "clips": [
+    {
+     "id": "fade-up",
+     "target": "setting",
+     "verb": "drive",
+     "channel": "light",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 0
+     },
+     "length": 1.2,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "cam-ease",
+     "target": "camera",
+     "verb": "keys",
+     "channel": "view",
+     "keys": [
+      [
+       0,
+       [
+        0,
+        150,
+        180,
+        0,
+        0,
+        -10,
+        40
+       ]
+      ],
+      [
+       1,
+       [
+        0,
+        120,
+        142,
+        0,
+        0,
+        -10,
+        40
+       ],
+       "eio"
+      ]
+     ],
+     "start": {
+      "with": "fade-up"
+     },
+     "length": 12,
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "plots-rise",
+     "target": "fields",
+     "verb": "enter",
+     "start": {
+      "with": "fade-up",
+      "offset": 0.2
+     },
+     "length": 1.2,
+     "ease": "eout",
+     "moment": "open",
+     "by": "model"
+    },
+    {
+     "id": "plough-on",
+     "target": "fields",
+     "verb": "drive",
+     "channel": "plough",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 1.5
+     },
+     "length": 1.8,
+     "ease": "linear",
+     "moment": "plough",
+     "by": "model"
+    },
+    {
+     "id": "pads-on",
+     "target": "traces",
+     "verb": "drive",
+     "channel": "pads",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 3.5
+     },
+     "length": 0.4,
+     "ease": "eout",
+     "moment": "traces",
+     "by": "model"
+    },
+    {
+     "id": "lanes-draw",
+     "target": "traces",
+     "verb": "enter",
+     "start": {
+      "with": "pads-on",
+      "offset": 0.2
+     },
+     "length": 1.2,
+     "ease": "eio",
+     "moment": "traces",
+     "by": "model"
+    },
+    {
+     "id": "yard-rise",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "yard",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 5
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "farmstead",
+     "by": "model"
+    },
+    {
+     "id": "chip-rise",
+     "target": "chip",
+     "verb": "enter",
+     "start": {
+      "after": "yard-rise"
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "farmstead",
+     "by": "model"
+    },
+    {
+     "id": "chip-pins",
+     "target": "chip",
+     "verb": "drive",
+     "channel": "pins",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "after": "chip-rise"
+     },
+     "length": 0.3,
+     "ease": "eout",
+     "moment": "farmstead",
+     "by": "model"
+    },
+    {
+     "id": "silos-rise",
+     "target": "silos",
+     "verb": "drive",
+     "channel": "count",
+     "from": 0,
+     "to": 10,
+     "start": {
+      "after": "chip-pins"
+     },
+     "length": 1.1,
+     "ease": "linear",
+     "moment": "farmstead",
+     "by": "model"
+    },
+    {
+     "id": "trees-w-grow",
+     "target": "trees-west",
+     "verb": "enter",
+     "start": {
+      "at": 7
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "moment": "trees",
+     "by": "model"
+    },
+    {
+     "id": "trees-e-grow",
+     "target": "trees-east",
+     "verb": "enter",
+     "start": {
+      "with": "trees-w-grow",
+      "offset": 0.25
+     },
+     "length": 0.7,
+     "ease": "eout",
+     "moment": "trees",
+     "by": "model"
+    },
+    {
+     "id": "trees-n-grow",
+     "target": "trees-near",
+     "verb": "enter",
+     "start": {
+      "with": "trees-w-grow",
+      "offset": 0.5
+     },
+     "length": 0.6,
+     "ease": "eout",
+     "moment": "trees",
+     "by": "model"
+    },
+    {
+     "id": "tower-a-rise",
+     "target": "tower-a",
+     "verb": "enter",
+     "start": {
+      "at": 8.5
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "tower-b-rise",
+     "target": "tower-b",
+     "verb": "enter",
+     "start": {
+      "with": "tower-a-rise",
+      "offset": 0.15
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "barn-a-rise",
+     "target": "barn-a",
+     "verb": "enter",
+     "start": {
+      "with": "tower-a-rise",
+      "offset": 0.3
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "barn-b-rise",
+     "target": "barn-b",
+     "verb": "enter",
+     "start": {
+      "with": "tower-a-rise",
+      "offset": 0.45
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "hay-a-rise",
+     "target": "hay-a",
+     "verb": "enter",
+     "start": {
+      "with": "tower-a-rise",
+      "offset": 0.6
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "hay-b-rise",
+     "target": "hay-b",
+     "verb": "enter",
+     "start": {
+      "with": "tower-a-rise",
+      "offset": 0.75
+     },
+     "length": 0.5,
+     "ease": "eout",
+     "moment": "parts",
+     "by": "model"
+    },
+    {
+     "id": "haze-hold",
+     "target": "setting",
+     "verb": "drive",
+     "channel": "haze",
+     "from": 0,
+     "to": 1,
+     "start": {
+      "at": 10
+     },
+     "length": 2,
+     "ease": "eio",
+     "moment": "hold",
+     "by": "model"
+    }
+   ],
+   "components": {
+    "farm-setting": {
+     "about": "The look's setup: a pale warm sky, a soft low sun from the far left casting long soft shadows, light from the sky, and an endless bare khaki ground at y = 0. Distant fields fade into a warm cream-khaki haze. At light 0 the frame is black; at light 1 it is fully lit. A haze channel thickens the distance haze a little at the end.",
+     "size": [
+      600,
+      600
+     ],
+     "params": {
+      "groundColour": {
+       "kind": "text",
+       "default": "khaki",
+       "about": "bare land colour, a muted dry khaki"
+      },
+      "hazeStart": {
+       "kind": "number",
+       "default": 140,
+       "about": "distance in metres where the haze begins"
+      }
+     },
+     "channels": {
+      "light": {
+       "kind": "progress",
+       "default": 0,
+       "about": "0 black frame, 1 fully lit sunny scene (fade up from black)"
+      },
+      "haze": {
+       "kind": "progress",
+       "default": 0,
+       "about": "0 normal haze, 1 haze a little warmer and nearer, softening the far fields"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/farm-setting.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323702354,
+      "cost": 0.2899,
+      "spend": {
+       "tokens": 24842,
+       "cached": 0,
+       "output": 7598,
+       "calls": 2,
+       "session": 0.5,
+       "week": 0.39,
+       "sessionAtStart": 0.49
+      }
+     }
+    },
+    "field-grid": {
+     "about": "A grid of square khaki plots laid in blocks, with thin bare lanes of ground between them. Each plot is a low slab, about 0.3 m high, with a slightly different khaki tone. Plots are ploughed in fine parallel furrows built with furrows(), every plot cut to its own edges, and the furrow direction changes block by block (0°, 90°, 45°, -45°) so the plots read like copper fill on a board. Plots rise out of the ground in a wave outward from the chip; then furrows plough on along their rows plot by plot. Grid cells listed in skip are left bare for the farmstead yard.",
+     "size": [
+      280,
+      280
+     ],
+     "params": {
+      "cols": {
+       "kind": "number",
+       "default": 14
+      },
+      "rows": {
+       "kind": "number",
+       "default": 14
+      },
+      "pitch": {
+       "kind": "number",
+       "default": 20,
+       "about": "metres from plot centre to plot centre"
+      },
+      "lane": {
+       "kind": "number",
+       "default": 2,
+       "about": "width in metres of the bare gap between plots"
+      },
+      "furrowSpacing": {
+       "kind": "number",
+       "default": 0.8,
+       "about": "metres between furrow ridges"
+      },
+      "skip": {
+       "kind": "list",
+       "default": [],
+       "about": "[x, z] centres of cells left empty"
+      },
+      "seed": {
+       "kind": "number",
+       "default": 7,
+       "about": "rng seed for the furrow directions and tones"
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "plots rise out of the ground in a wave from the centre to the edges; 1 all plots flat and whole, no furrows yet"
+      },
+      "plough": {
+       "kind": "progress",
+       "default": 0,
+       "about": "furrows plough on plot by plot, outward from the centre; within each plot the ridges grow along their rows; 1 every plot fully furrowed"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/field-grid.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323757107,
+      "cost": 0.232,
+      "spend": {
+       "tokens": 22092,
+       "cached": 0,
+       "output": 4608,
+       "calls": 2,
+       "session": 0.51,
+       "week": 0.39,
+       "sessionAtStart": 0.5
+      }
+     }
+    },
+    "trace-net": {
+     "about": "The board's traces: dark green (#5f7d52) lanes about 2.4 m wide and 0.4 m high, built with strip() along each path, rounded at the joints and bending only at 45°. Each lane runs from a round cream pad (pad(r 2.2), with a dark hole) at its outer end to a second pad at the farmstead yard's edge, so many lanes converge on the middle. Pads come first and lie flat on the ground; then each lane draws on along its length from its outer pad, one after another.",
+     "size": [
+      260,
+      260
+     ],
+     "params": {
+      "lanes": {
+       "kind": "list",
+       "about": "one list of [x, z] points per lane, from its outer pad to its inner pad"
+      },
+      "width": {
+       "kind": "number",
+       "default": 2.4
+      },
+      "padRadius": {
+       "kind": "number",
+       "default": 2.2
+      }
+     },
+     "channels": {
+      "pads": {
+       "kind": "progress",
+       "default": 0,
+       "about": "all pads at both ends rise flat out of the ground, staggered slightly; 1 all pads shown"
+      },
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "lanes draw on from outer pad to inner pad, staggered one after another; 1 every lane complete"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/trace-net.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323790763,
+      "cost": 0.1992,
+      "spend": {
+       "tokens": 20560,
+       "cached": 0,
+       "output": 2894,
+       "calls": 2,
+       "session": 0.51,
+       "week": 0.39,
+       "sessionAtStart": 0.51
+      }
+     }
+    },
+    "chip-farmstead": {
+     "about": "The farmstead as the board's processor. A pale cream-khaki yard slab, 36 m square and 0.3 m high, holds a dark charcoal chip(24, 4, 12): a dark package with a slightly lighter top face and twelve short pale-grey pins on each edge, which read as low sheds. The yard comes first, the chip rises out of it, and the pins slide out from its edges.",
+     "size": [
+      36,
+      36
+     ],
+     "params": {
+      "yard": {
+       "kind": "number",
+       "default": 36
+      },
+      "chipW": {
+       "kind": "number",
+       "default": 24
+      },
+      "chipH": {
+       "kind": "number",
+       "default": 4
+      },
+      "pins": {
+       "kind": "number",
+       "default": 12,
+       "about": "pins on each edge"
+      }
+     },
+     "channels": {
+      "yard": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the yard slab rises; 1 whole"
+      },
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "the chip package rises out of the yard with rise(); 1 standing"
+      },
+      "pins": {
+       "kind": "progress",
+       "default": 0,
+       "about": "pins grow outward from the package edges; 1 full length"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/chip-farmstead.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323817583,
+      "cost": 0.1699,
+      "spend": {
+       "tokens": 18655,
+       "cached": 0,
+       "output": 1727,
+       "calls": 2,
+       "session": 0.51,
+       "week": 0.39,
+       "sessionAtStart": 0.51
+      }
+     }
+    },
+    "silo-ring": {
+     "about": "Ten pale cream silos with domed caps, built with silo(2.2, 9), stand evenly spaced on a ring around the chip, just inside the yard's corners and edges. They are the board's capacitors. They rise out of the ground one at a time, clockwise from the far-left one.",
+     "size": [
+      44,
+      44
+     ],
+     "params": {
+      "count": {
+       "kind": "number",
+       "default": 10
+      },
+      "radius": {
+       "kind": "number",
+       "default": 16,
+       "about": "ring radius in metres"
+      },
+      "siloR": {
+       "kind": "number",
+       "default": 2.2
+      },
+      "siloH": {
+       "kind": "number",
+       "default": 9
+      }
+     },
+     "channels": {
+      "count": {
+       "kind": "number",
+       "default": 0,
+       "about": "silos risen so far, 0 to 10; a fractional value means the next silo is partway up"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/silo-ring.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323845217,
+      "cost": 0.1565,
+      "spend": {
+       "tokens": 17193,
+       "cached": 0,
+       "output": 1583,
+       "calls": 2,
+       "session": 0.52,
+       "week": 0.39,
+       "sessionAtStart": 0.51
+      }
+     }
+    },
+    "tree-corridor": {
+     "about": "A straight row of dark green tree blocks, built with treeBlock(2.6, 4, 2.6, dark green): blocks rounded off at the top, spaced 3.2 m apart along a path beside a trace lane. A corridor reads as a row of resistors. Trees rise out of the ground one after another from the path's first point to its last.",
+     "size": [
+      60,
+      4
+     ],
+     "params": {
+      "points": {
+       "kind": "list",
+       "about": "[x, z] path the trees stand along"
+      },
+      "spacing": {
+       "kind": "number",
+       "default": 3.2
+      },
+      "treeH": {
+       "kind": "number",
+       "default": 4
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "trees rise in order along the path; 1 all standing"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/tree-corridor.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323870298,
+      "cost": 0.167,
+      "spend": {
+       "tokens": 18146,
+       "cached": 0,
+       "output": 1818,
+       "calls": 2,
+       "session": 0.52,
+       "week": 0.39,
+       "sessionAtStart": 0.52
+      }
+     }
+    },
+    "water-tower": {
+     "about": "A lavender water tower, built with waterTower(h): a round lavender tank on four thin pale legs, standing on a field. It rises out of the ground with rise().",
+     "size": [
+      5,
+      5
+     ],
+     "params": {
+      "h": {
+       "kind": "number",
+       "default": 12
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "0 hidden, 1 standing"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/water-tower.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323889207,
+      "cost": 0.1338,
+      "spend": {
+       "tokens": 15687,
+       "cached": 0,
+       "output": 691,
+       "calls": 2,
+       "session": 0.52,
+       "week": 0.39,
+       "sessionAtStart": 0.52
+      }
+     }
+    },
+    "barn": {
+     "about": "A long barn, built with barn(w, d, h): warm pale-ochre walls and a slate-grey gable roof running along its length. It rises out of the ground with rise().",
+     "size": [
+      14,
+      6
+     ],
+     "params": {
+      "w": {
+       "kind": "number",
+       "default": 14
+      },
+      "d": {
+       "kind": "number",
+       "default": 6
+      },
+      "h": {
+       "kind": "number",
+       "default": 5
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "0 hidden, 1 standing"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/barn.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323903454,
+      "cost": 0.1323,
+      "spend": {
+       "tokens": 15660,
+       "cached": 0,
+       "output": 585,
+       "calls": 2,
+       "session": 0.52,
+       "week": 0.39,
+       "sessionAtStart": 0.52
+      }
+     }
+    },
+    "hay-cluster": {
+     "about": "A loose rank of orange round hay bales, built with hay(), lying on their sides in two short rows on a ploughed plot, about 1.6 m across each. Like small surface parts, they rise out of the ground one by one.",
+     "size": [
+      10,
+      6
+     ],
+     "params": {
+      "count": {
+       "kind": "number",
+       "default": 8
+      },
+      "seed": {
+       "kind": "number",
+       "default": 3
+      }
+     },
+     "channels": {
+      "in": {
+       "kind": "progress",
+       "default": 0,
+       "about": "bales rise one after another; 1 all shown"
+      }
+     },
+     "code": {
+      "file": "circuit-fields@v1/hay-cluster.js"
+     },
+     "made": {
+      "by": "claude",
+      "model": "claude-opus-5-5",
+      "at": 1793323932888,
+      "cost": 0.1711,
+      "spend": {
+       "tokens": 17933,
+       "cached": 0,
+       "output": 2306,
+       "calls": 2,
+       "session": 0.52,
+       "week": 0.39,
+       "sessionAtStart": 0.52
+      }
+     }
+    }
+   },
+   "dim": "3d",
+   "made": {
+    "by": "claude",
+    "model": "claude-opus-5-5",
+    "at": 1793323578164,
+    "cost": 0.2435,
+    "spend": {
+     "tokens": 14819,
+     "cached": 0,
+     "output": 10411,
+     "calls": 1,
+     "session": 0.48,
+     "week": 0.39,
+     "sessionAtStart": 0.48
+    },
+    "notes": "The camera looks down at about 38° from high on the near (+z) side over a 280 m farm-board, faded up from black, and eases straight in along its line of sight for the whole scene without turning. The board builds one layer at a time, as a board is made: bare khaki land, then plots rising, furrows ploughing plot by plot, green trace lanes drawing on from pad to pad toward the off-centre chip farmstead, the chip and its ten silos, then the tree corridors, and last the small parts. The scene has no narration words, so every clip is laid on the storyboard's seconds. It ends on a held, deepening warm haze."
+   }
+  }
+ }
+}

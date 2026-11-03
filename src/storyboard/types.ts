@@ -5,7 +5,6 @@ import { MAX_DELIVERY_CHARS, VOICE_ENGINES, validVoice, type ElevenSettings, typ
 import type { MeasuredTiming, VisualClock } from './voice-timing.ts';
 import type { ConvertTo } from '../voice/recording.ts';
 import type { Direction, SceneDirection } from './direction.ts';
-import type { MockScene } from './mock-plan.ts';
 
 /** Why the narration holds: the viewer reads, predicts, compares, watches a change, or moves to a new idea. */
 export type PauseReason = 'read' | 'predict' | 'compare' | 'observe' | 'transition';
@@ -153,6 +152,42 @@ export interface StoryScene {
   sfx?: Cue[];
   type?: Cue[];
   shot?: Shot;
+  /**
+   * The draft of the scene's motion graph (MG-20), on a board planned as one (doc.plan "graph"): the things on screen
+   * and when each changes, landing on the narration's words. The planner writes it; the sequence agent completes it
+   * into a take (positions, camera, lengths, the component contracts). Until a take plays, the scene plays its draft as
+   * placeholders (src/mg/draft.ts).
+   */
+  draft?: SceneDraft;
+}
+
+/** A thing on screen in a scene's draft: a node of a type the video names once (its entities), or of the kit. */
+export interface DraftNode {
+  id: string;
+  /** An entity id of the board (a kind of thing the video shows), or a kit type: text, media, tag, flow, focus, group. */
+  type: string;
+  /** What this one is here, in a sentence: its state, the words it shows. Never where it sits or how it is drawn. */
+  about: string;
+  params?: Record<string, string | number | boolean>;
+}
+/** What happens to a node, and the word it lands on: the scene's narration with its tags (src/storyboard/graph-plan.ts). */
+export interface DraftClip {
+  target: string;
+  verb: 'enter' | 'exit' | 'drive';
+  /** For drive: the channel ("open", "lit"), and the value it goes to (1 when left out). */
+  channel?: string;
+  to?: number;
+  /** The narration part it lands in (a sentence or a pause), and the word it lands on there, counted on spaces from 0. */
+  part: string;
+  word: number;
+  /** As the word ends: a tag after a sentence's last word. */
+  end?: true;
+}
+export interface SceneDraft {
+  nodes: DraftNode[];
+  clips: DraftClip[];
+  /** A world in 3D (MG-19), on a board whose approach mixes 2D and 3D, or is all 3D. */
+  dim?: '3d';
 }
 
 /** [seconds into the scene, what happens then, and the narration part it lands with]. */
@@ -240,8 +275,15 @@ export interface StoryboardDoc {
   lookTests?: LookTest[];
   /** Art directions a model wrote for this video, to test and apply, newest first. */
   lookVariants?: LookVariant[];
-  /** What it was planned from on New storyboard: the topic, the audience, the objective. */
+  /** What it was planned from on New storyboard: the topic, the sources, the length and the notes to the planner. */
   brief?: ExplanationBrief;
+  /**
+   * Planned as a motion graph (MG-20): each scene's narration with tags and the draft of its graph, no prose about the
+   * picture. Boards from before have no such mark and keep their fields as they are.
+   */
+  plan?: 'graph';
+  /** How the video is shown: an approach of the library (library/approaches/<id>), read by the planner and both agents. */
+  approach?: string;
   /** The planning prompt and the guidance the plan was written with. */
   guidance?: GuidanceStamp;
   /** The plan's review: findings, the newest revision of the plan, and whether it is accepted. */
@@ -609,12 +651,20 @@ export interface PresentationAttachment {
   slideCount: number;
   slides: PresentationSlide[];
   summaryText: string;
+  /**
+   * Kept whole beside the board (storyboards/sources/<board>/source.json, MG-20): this copy keeps each slide's title and
+   * pictures, and the jobs that read the text load it from there (tools/board-sources.ts fullSource).
+   */
+  stored?: string;
 }
 
 /** What a video is to explain and to whom: the New storyboard form, kept on the board planned from it. */
 export interface ExplanationBrief {
   topic: string;
-  audience: Audience;
+  /** Who it is for, on briefs from before MG-20; a brief since says so in a note, when it matters. */
+  audience?: Audience;
+  /** What the planner must say, must not say or must correct, one point to a line (MG-20: the brief's one list). */
+  notes?: string[];
   /** Earlier storyboards (ids) whose objectives this video can take as known. */
   buildsOn?: string[];
   /** What the viewer can explain afterwards, one point to a line. Left out, the plan chooses one and says so. */
@@ -640,6 +690,12 @@ export interface ExplanationBrief {
   presentation?: PresentationAttachment;
   /** A question the viewer should be able to answer afterwards. Never sent to the planner; shown at review. */
   check?: { question: string; reasoning?: string };
+  /**
+   * The narration, word for word, when the creator has written it (at most MAX_SCRIPT_CHARS, as a voice script is). The planner keeps every
+   * sentence as written and adds what is its: the scenes, the kinds of thing, the nodes and the tags on the words.
+   * [pause n] tags in it are kept. The video is then as long as the script, and the length asked for is not a limit.
+   */
+  script?: string;
 }
 
 /** What a plan was written with, to tell plans made with different guidance apart. */
@@ -768,6 +824,8 @@ export interface SceneChange { scene: string; field: string; before: unknown; af
 export interface RevisionLog { board: string; revisions: Revision[] }
 
 /** A scene's sketch: the plan it was compiled from, and the scene content it was drawn for (contentHash). */
+/** A legacy sketch mock's plan (the Sketch tab's, removed in MG-20): kept as it was saved, never written again. */
+export interface MockScene { objects: unknown[]; steps: unknown[] }
 export interface MockPlanEntry {
   plan: MockScene;
   hash: string;
@@ -821,6 +879,8 @@ export interface Animatic {
   compiled?: boolean;
   /** Drawn in a scene graph look: its scenes that are graphs (JSON) draw with this; the rest run on `style`. */
   graph?: GraphLook;
+  /** Drawn as the video plays it (drawnInLook with video): only there does a scene whose motion graph take is chosen play from its graph. */
+  video?: boolean;
   /** Scenes drawn in a look of their own (sceneLooks), by scene id: their code is in `scenes`, and runs on this style. */
   styles?: Record<string, { look: string; style: string }>;
   /** The art direction it was drawn in (lookStamp), to tell when that has changed since; empty for the mock. */
@@ -1673,7 +1733,8 @@ export function briefErrors(raw: unknown): string[] {
   if (!b || typeof b !== 'object' || Array.isArray(b)) return ['A brief is an object.'];
   const errors: string[] = [];
   if (!text(b.topic) || b.topic!.length > MAX_TOPIC_CHARS) errors.push('Say what the video explains.');
-  if (!a || !text(a.name) || !items(a.knows) || !items(a.newTo) || !short(a.notes) || !short(a.profile)) errors.push('Say who the video is for: a name, what they know and what is new to them.');
+  if (a !== undefined && (!a || !text(a.name) || !items(a.knows) || !items(a.newTo) || !short(a.notes) || !short(a.profile))) errors.push('Say who the video is for: a name, what they know and what is new to them.');
+  if (b.notes !== undefined && !(items(b.notes) && b.notes!.every(n => typeof n === 'string' && short(n)))) errors.push(`The notes to the planner are a list of at most ${MAX_BRIEF_ITEMS} short lines.`);
   if (!(typeof b.minutes === 'number' && b.minutes > 0 && b.minutes <= MAX_BOARD_MINUTES)) errors.push('The length is a number of minutes.');
   if (!short(b.objective) || !short(b.language)) errors.push('The objective and the language are short text.');
   if (!items(b.misconceptions) || !items(b.leaveOut) || !items(b.buildsOn)) errors.push(`Misconceptions, what to leave out and earlier videos are lists of at most ${MAX_BRIEF_ITEMS}.`);
@@ -1684,6 +1745,7 @@ export function briefErrors(raw: unknown): string[] {
   if (b.hook?.alternatives !== undefined && !(Array.isArray(b.hook.alternatives) && b.hook.alternatives.length <= MAX_HOOK_ALTERNATIVES && b.hook.alternatives.every(h => text(h) && short(h)))) errors.push(`The hook's alternatives are at most ${MAX_HOOK_ALTERNATIVES} other openings, each in words.`);
   if (b.check !== undefined && !(b.check && text(b.check.question) && short(b.check.question) && short(b.check.reasoning))) errors.push('The check question needs its question.');
   if (b.research !== undefined && typeof b.research !== 'boolean') errors.push('research is true or false.');
+  if (b.script !== undefined && !(typeof b.script === 'string' && b.script.length <= MAX_SCRIPT_CHARS)) errors.push(`The script is the narration as text, at most ${MAX_SCRIPT_CHARS} characters.`);
   return errors;
 }
 

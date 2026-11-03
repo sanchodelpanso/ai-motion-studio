@@ -7,7 +7,6 @@ import { assetJobStatus } from './asset-job.ts';
 import { takeRenderStatus } from './blender-shot-render.ts';
 import { variantsJobStatus } from './look-variants-job.ts';
 import { look2DJobStatus } from './look2d-job.ts';
-import { mockJobStatus } from './mock-job.ts';
 import { shotJobStatus } from './shot-job.ts';
 import { boardJobStatus } from './storyboard-job.ts';
 import { voiceJobStatus } from './voice.ts';
@@ -66,7 +65,7 @@ export function activityOf(board: string): ActivityStatus {
   if (v.last) add({ id: v.last.id, kind: 'variants', board: v.last.board, title: 'Writing art directions', finished: v.last.finished, ok: v.last.ok, seconds: v.last.seconds,
     ...(v.last.cost && { cost: v.last.cost }), ...(v.last.error && { error: v.last.error }), ...(v.last.variants && { summary: `${v.last.variants.length} written.` }) });
 
-  // Per-board drawing jobs: the animatic, the sketch mock, and the video in a 2D look.
+  // Per-board drawing jobs: the animatic and the video in a 2D look.
   const an = animaticJobStatus(board);
   const anTitle = (relook?: unknown) => relook ? 'Redoing the animatic’s look' : 'Drawing the 2D animatic';
   if (an.job) add({ id: an.job.id, kind: 'animatic', board, title: anTitle(an.job.relook), started: an.job.started,
@@ -74,13 +73,6 @@ export function activityOf(board: string): ActivityStatus {
     stop: { path: '/api/animatics/cancel', body: { board } } });
   if (an.last) add({ id: an.last.id, kind: 'animatic', board, title: anTitle(an.last.relook), finished: an.last.finished, ok: an.last.ok, seconds: an.last.seconds,
     failed: an.last.failed, ...(an.last.cost && { cost: an.last.cost }), ...(an.last.error && { error: an.last.error }), summary: `${an.last.drawn} scene${an.last.drawn === 1 ? '' : 's'} drawn.` });
-
-  const mk = mockJobStatus(board);
-  if (mk.job) add({ id: mk.job.id, kind: 'sketch', board, title: 'Sketching the mock', started: mk.job.started,
-    phase: `planning${mk.job.repairs ? ` · ${mk.job.repairs} sent back to fix` : ''}`, scenes: mk.job.scenes, done: mk.job.done, drawing: mk.job.drawing, failed: mk.job.failed,
-    stop: { path: `${here}/sketch/cancel` } });
-  if (mk.last) add({ id: mk.last.id, kind: 'sketch', board, title: 'Sketching the mock', finished: mk.last.finished, ok: mk.last.ok, seconds: mk.last.seconds,
-    failed: mk.last.failed, ...(mk.last.cost && { cost: mk.last.cost }), ...(mk.last.error && { error: mk.last.error }), summary: `${mk.last.drawn} scene${mk.last.drawn === 1 ? '' : 's'} sketched.` });
 
   const l2 = look2DJobStatus(board);
   const l2Title = (kind: string, name?: string) => `${kind === 'try' ? 'Trying' : kind === 'produce' ? 'Producing the video in' : kind === 'fix' ? 'Fixing timeline notes in' : kind === 'connect' ? 'Connecting scenes in' : 'Drawing scenes in'} ${name ? `“${name}”` : 'a look'}${kind === 'try' || kind === 'produce' ? ' in 2D' : ''}`;

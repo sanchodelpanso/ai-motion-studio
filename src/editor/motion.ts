@@ -27,6 +27,20 @@ export const LONG_STILL = 3;
 
 const kindOf = (v: number): MotionKind => v < STILL ? 'still' : v >= BUSY ? 'busy' : 'moving';
 
+/**
+ * A scene drawn from its motion graph (docs/motion-graph-plan.md, MG-12): what moves is known from its clips, not
+ * measured. Each sample interval is moving while a clip runs in it and busy while three or more do, so its still
+ * stretches are exact. (Its components' own idle motion, on the ambient clock, is not counted.)
+ */
+export function clipMotion(scene: string, start: number, end: number, windows: Iterable<[number, number]>): SceneMotion {
+  const n = Math.max(1, Math.round((end - start) * MOTION_RATE)), levels = new Uint8Array(n), ws = [...windows].filter(([a, b]) => b > a);
+  for (let k = 0; k < n; k++) {
+    const a = k / MOTION_RATE, b = (k + 1) / MOTION_RATE, running = ws.filter(([x, y]) => x < b && y > a).length;
+    levels[k] = running === 0 ? 0 : running >= 3 ? BUSY + 20 : 40;
+  }
+  return { scene, start, end, levels };
+}
+
 /** The stretches of each scene, in order: still, moving or busy, short ones folded into what is around them. */
 export function motionSpans(scenes: SceneMotion[]): MotionSpan[] {
   const out: MotionSpan[] = [];

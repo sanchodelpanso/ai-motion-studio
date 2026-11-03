@@ -2,7 +2,7 @@
 // role, a look deleted, and earlier styles, drawings, cleared scenes and the chat's sketches put in place.
 import { transitionOf } from '../../src/storyboard/animatic.ts';
 import { keepObjects } from '../../src/storyboard/canvas-objects.ts';
-import { contentHash, contentParts } from '../../src/storyboard/mock-plan.ts';
+import { contentHash, contentParts } from '../../src/storyboard/content-hash.ts';
 import { compositionErrors, composeLook, type Composition } from '../../src/storyboard/look-compose.ts';
 import { beatsOf, durationOf, earlierDrawings, sceneLookOf, type Look2D, type Look2DScene, type Look2DShared, type StoryboardDoc } from '../../src/storyboard/types.ts';
 import { copiedCode, ownCode, scenesOn, SHARE_AT, SHARED_ID, sharedAt, sharedCopies, sharedIn, sharedLine, syncShared } from '../../src/storyboard/shared-code.ts';

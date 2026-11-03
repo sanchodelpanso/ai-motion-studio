@@ -1,6 +1,7 @@
 // A scene's plan, a chapter's, and the whole plan's, as plain Markdown text to copy: what the Plan tab's selected scene shows, in the
 // order it shows it (role, narration, what viewers see, on-screen text, must preserve), with the scene's open comments.
 import { COMMENT_SECTION_LABELS, durationOf, isPause, pad2, timecode, visualLine, type StoryboardDoc } from './types.ts';
+import { draftLines, scriptOf } from './graph-plan.ts';
 
 const list = (items: string[]) => items.map(x => `- ${x}`).join('\n');
 
@@ -45,10 +46,11 @@ export function chapterText(doc: StoryboardDoc, chapterId: string): string {
 
 /** The whole plan as Markdown: the brief it was planned from, then every chapter's scenes in order. */
 export function planText(doc: StoryboardDoc): string {
+  if (doc.plan === 'graph') return graphPlanText(doc);
   const b = doc.brief, end = doc.scenes.at(-1)?.end ?? 0;
   const out = [`# ${doc.title}`, `${doc.scenes.length} scene${doc.scenes.length === 1 ? '' : 's'} · ${timecode(0)}–${timecode(end)} · ${end.toFixed(1)} s`];
   if (doc.lede) out.push(doc.lede);
-  if (b) out.push(['## Brief', `**Topic:** ${b.topic}`, `**Audience:** ${b.audience.name}${b.audience.notes ? ` (${b.audience.notes})` : ''}`,
+  if (b) out.push(['## Brief', `**Topic:** ${b.topic}`, `**Audience:** ${(b.audience?.name ?? 'anyone')}${b.audience?.notes ? ` (${b.audience?.notes})` : ''}`,
     b.objective && `**Afterwards the viewer can:** ${b.objective}`,
     b.buildsOn?.length && `**Builds on:**\n${list(b.buildsOn)}`,
     b.misconceptions?.length && `**Misconceptions:**\n${list(b.misconceptions)}`,
@@ -60,5 +62,20 @@ export function planText(doc: StoryboardDoc): string {
     if (doc.chapters.some(c => c.id === s.chapter)) { if (!done.has(s.chapter)) { done.add(s.chapter); out.push(chapterText(doc, s.chapter).replace(/^(#+) /gm, '#$1 ')); } }
     else out.push(sceneText(doc, i, 2));
   });
+  return out.join('\n\n');
+}
+
+/** A plan written as a graph (MG-20), as text: each scene's narration with its tags, and the things on screen. */
+function graphPlanText(doc: StoryboardDoc): string {
+  const out = [`# ${doc.title}`, `${doc.scenes.length} scenes · ${timecode(doc.duration)}${doc.approach ? ` · ${doc.approach}` : ''}`];
+  if (doc.brief) out.push([`**Explains:** ${doc.brief.topic}`, ...(doc.brief.notes ?? []).map(n => `- ${n}`)].join('\n'));
+  if (doc.entities?.length) out.push(`## Kinds of thing\n${doc.entities.map(e => `- ${e.id}: ${e.means}`).join('\n')}`);
+  for (const c of doc.chapters) {
+    out.push(`## ${c.title}`);
+    doc.scenes.forEach((s, i) => {
+      if (s.chapter !== c.id) return;
+      out.push(`### SC ${pad2(i + 1)} · ${s.title} (${Math.round(durationOf(s) * 10) / 10} s${s.draft?.dim === '3d' ? ', 3D' : ''})\n${scriptOf(s)}\n\n${draftLines(s).map(l => `- ${l}`).join('\n')}`);
+    });
+  }
   return out.join('\n\n');
 }

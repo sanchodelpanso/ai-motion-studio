@@ -38,10 +38,10 @@ export default function PlanBrief({ brief: b, lede, explanation }: { brief: Expl
 
     <Section n={2} title="Who it is for" tip="One audience per video: what they know, what is new to them and why they watch">
       <div className="points-grid four">
-        <Points label="Audience" hint="Who watches" items={[b.audience.name]} />
-        <Points label="They know" hint="Taken as known" items={b.audience.knows} />
-        <Points label="New to them" hint="Introduced before it is relied on" items={b.audience.newTo} />
-        <Points label="About them" hint="Who they are, why they watch" items={pointsOf(b.audience.notes)} />
+        <Points label="Audience" hint="Who watches" items={[(b.audience?.name ?? 'anyone')]} />
+        <Points label="They know" hint="Taken as known" items={(b.audience?.knows ?? [])} />
+        <Points label="New to them" hint="Introduced before it is relied on" items={(b.audience?.newTo ?? [])} />
+        <Points label="About them" hint="Who they are, why they watch" items={pointsOf(b.audience?.notes)} />
       </div>
     </Section>
 

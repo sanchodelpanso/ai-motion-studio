@@ -5,7 +5,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { PLANNING_VERSION, planningSystem, slug, type PlanningGuidance } from '../src/storyboard/generate.ts';
-import { SPECIALIST_SKILL, SPECIALIST_VERSION, specialistSystem, type SpecialistKind } from '../src/storyboard/specialists.ts';
+import { GRAPH_PLANNING_VERSION, graphPlanningSystem } from '../src/storyboard/graph-plan.ts';
+import { readApproach } from './approaches.ts';
 import { MAX_BRIEF_CHARS, briefErrors, type AudienceProfile, type ExplanationBrief } from '../src/storyboard/types.ts';
 import { DATA_ROOT } from './paths.ts';
 import { readStoryboard } from './storyboard-store.ts';
@@ -13,8 +14,10 @@ import { fail } from './http.ts';
 
 export const LEARNING_DIR = path.join(DATA_ROOT, 'library', 'learning');
 const PRINCIPLES_DIR = path.join(LEARNING_DIR, 'principles');
-/** The planning procedure the planner reads unless another is asked for (a folder of library/learning/skills). */
+/** The planning procedure a plan written as a graph reads unless another is asked for (a folder of library/learning/skills). */
 export const PLANNING_SKILL = 'explanation-planning-book';
+/** The procedure plans in prose were written with (planning v7, before MG-20): what revising one of them reads. */
+export const LEGACY_PLANNING_SKILL = 'explanation-planning-v7';
 const AUDIENCES_DIR = path.join(LEARNING_DIR, 'audiences');
 const BRIEFS_DIR = path.join(LEARNING_DIR, 'briefs');
 export const PROFILE_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
@@ -66,22 +69,30 @@ async function snapshot(prompt: number, guidance: PlanningGuidance, system: stri
 
 const cardRules = (cards: Card[]) => cards.map(({ id, version, title, rule, boundary }) => ({ id, version, title, rule, boundary }));
 
-export async function loadGuidance(planningSkill = PLANNING_SKILL): Promise<LoadedGuidance> {
+async function guidanceOf(planningSkill: string): Promise<PlanningGuidance> {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(planningSkill)) throw new Error(`Invalid planning skill "${planningSkill}".`);
   const cards = await activeCards(), skill = await readSkill(path.join(LEARNING_DIR, 'skills', planningSkill, 'SKILL.md'));
   if (!cards.length || !skill.trim()) throw new Error('Planning needs active evidence cards and a non-empty planning skill.');
-  const guidance: PlanningGuidance = { cards: cardRules(cards), skill };
+  return { cards: cardRules(cards), skill };
+}
+
+/** The guidance of a plan in prose (planning v7): what a board planned before MG-20 is revised with. */
+export async function loadGuidance(planningSkill = LEGACY_PLANNING_SKILL): Promise<LoadedGuidance> {
+  const guidance = await guidanceOf(planningSkill);
   return snapshot(PLANNING_VERSION, guidance, planningSystem(guidance));
 }
 
-/** What a specialist reviews a plan with: the same evidence cards, and its own craft (library/learning/skills/<skill>). */
-export async function loadSpecialistGuidance(kind: SpecialistKind): Promise<LoadedGuidance> {
-  const file = path.join(LEARNING_DIR, 'skills', SPECIALIST_SKILL[kind], 'SKILL.md');
-  const skill = await readSkill(file).catch(() => '');
-  if (!skill.trim()) throw new Error(`The ${kind} specialist needs its craft in library/learning/skills/${SPECIALIST_SKILL[kind]}/SKILL.md.`);
-  const guidance: PlanningGuidance = { cards: cardRules(await activeCards()), skill };
-  return snapshot(SPECIALIST_VERSION, guidance, specialistSystem(kind, guidance));
+/**
+ * The guidance of a plan written as a graph (MG-20): the graph planner's form, the cards, the planning skill and the
+ * approach the video is shown in, all in the hash.
+ */
+export async function loadGraphGuidance(approach?: string, planningSkill = PLANNING_SKILL): Promise<LoadedGuidance & { approach: Awaited<ReturnType<typeof readApproach>> }> {
+  const guidance = await guidanceOf(planningSkill), a = await readApproach(approach);
+  return { ...await snapshot(GRAPH_PLANNING_VERSION, guidance, graphPlanningSystem(guidance, a)), approach: a };
 }
+
+/** The guidance a board is revised with: a graph plan's (its approach), else the prose plan's. */
+export const guidanceFor = (doc: { plan?: 'graph'; approach?: string }): Promise<LoadedGuidance & { approach?: Awaited<ReturnType<typeof readApproach>> }> => doc.plan === 'graph' ? loadGraphGuidance(doc.approach) : loadGuidance();
 
 const guidanceHash = (prompt: number, system: string) => createHash('sha256').update(`${prompt}\n${system}`).digest('hex').slice(0, 12);
 

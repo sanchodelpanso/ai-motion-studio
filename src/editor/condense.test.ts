@@ -7,7 +7,7 @@ import { layoutSilences } from './cut.ts';
 import { resolveProgram } from './program.ts';
 import { applyMeasuredVoice, takeClock, visualTime, voiceTrackMatches } from '../storyboard/voice-timing.ts';
 import { changedSinceDrawn } from '../storyboard/staleness.ts';
-import { contentHash } from '../storyboard/mock-plan.ts';
+import { contentHash } from '../storyboard/content-hash.ts';
 import { narrationScript } from '../storyboard/narration.ts';
 import type { SceneEdit, StoryboardDoc } from '../storyboard/types.ts';
 import { speakable } from '../voice/script.ts';

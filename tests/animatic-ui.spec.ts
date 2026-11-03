@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Locator } from '@playwright/test';
-import { contentHash } from '../src/storyboard/mock-plan.ts';
+import { contentHash } from '../src/storyboard/content-hash.ts';
 import type { StoryboardDoc } from '../src/storyboard/types.ts';
 
 const section = (root: Locator, title: string) => root.locator('details').filter({ has: root.page().locator(':scope > summary', { hasText: new RegExp(`^${title}`) }) });

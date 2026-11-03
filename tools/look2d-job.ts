@@ -18,7 +18,7 @@ import { DIRECTOR_SYSTEM, directionRepairPrompt, directorPrompt, readDirection, 
 import { addSpend, mergeSpend } from '../src/agents/spend.ts';
 import { extractJson } from '../src/storyboard/generate.ts';
 import { keepObjects } from '../src/storyboard/canvas-objects.ts';
-import { contentHash, contentParts } from '../src/storyboard/mock-plan.ts';
+import { contentHash, contentParts } from '../src/storyboard/content-hash.ts';
 import { changedSinceDrawn } from '../src/storyboard/staleness.ts';
 import { beatsOf, durationOf, earlierDrawings, pad2, sceneLookOf, type Cue, type Look2D, type Look2DScene, type StoryboardDoc } from '../src/storyboard/types.ts';
 import { clashText, clashingRun } from '../src/storyboard/look-claims.ts';

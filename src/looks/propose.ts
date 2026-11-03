@@ -305,7 +305,7 @@ export function boardPlan(doc: StoryboardDoc): string {
     doc.lede ? clip(doc.lede, 600) : '',
     b ? [
       `It explains: ${clip(b.topic, 400)}`,
-      `For: ${clip(b.audience.name, 120)}${b.audience.notes ? ` (${clip(b.audience.notes, 300)})` : ''}`,
+      `For: ${clip((b.audience?.name ?? 'anyone'), 120)}${b.audience?.notes ? ` (${clip(b.audience?.notes, 300)})` : ''}`,
       b.objective ? `Afterwards the viewer can: ${clip(b.objective, 300)}` : '',
       b.language ? `Its language: ${b.language}` : '',
     ].filter(Boolean).join('\n') : '',

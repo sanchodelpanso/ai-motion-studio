@@ -10,8 +10,20 @@ import { topFunctions } from './look-helpers.ts';
 import { beatsOf, durationOf, narrationLine, pad2, themeOf, timecode, type Cue, type LookFamily, type LookSpec, type Staging, type StoryboardDoc, type StoryScene } from './types.ts';
 
 /** The transitions a scene can open on, as the kit draws them (__frame). */
-export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch'] as const;
+export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'slide', 'whip', 'wipe', 'clock', 'iris', 'punch', 'zoom'] as const;
 export type Transition = typeof TRANSITIONS[number];
+/**
+ * A scene's transition in: its kind at the kit's length for it, or with a length of its own (a motion graph's, MG-11).
+ * A zoom dives into the scene before: that scene's last frame grows about `at` (frame px; its centre when not given)
+ * by `scale` (6 when not given) while this scene grows out of that point to fill the frame, so the cut reads as going
+ * inside the thing there.
+ */
+export type SceneTransition = Transition | { kind: Transition; length: number; at?: [number, number]; scale?: number };
+/** How long a transition in runs, in seconds, as the kit's __frame plays it. */
+export function transitionLength(t: SceneTransition): number {
+  if (typeof t === 'object') return t.kind === 'cut' ? 0 : t.length;
+  return t === 'cut' ? 0 : t === 'fade' ? .6 : t === 'zoom' ? .9 : t === 'dissolve' || t === 'slide' || t === 'clock' ? .5 : .32;
+}
 
 /** The colours every style's palette has, which the kit draws with. */
 export const PALETTE_KEYS = ['bg', 'bg2', 'ink', 'ind', 'muted', 'dim', 'shadow', 'deep', 'accent', 'warn'] as const;
@@ -363,9 +375,14 @@ function grain(c, s, o = {}) {
 // A scene opens on its transition. Given the previous scene's last frame (prev, an image of the whole frame), a
 // wipe, iris, clock, whip, slide or dissolve shows it where this scene has not arrived yet; without it, the deep
 // colour is under the scene.
-function __frame(c, s, d, tr, draw, prev) {
-  const p = seg(s, 0, tr === 'fade' ? .6 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? .5 : .32), on = p < 1;
-  const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve');
+function __frame(c, s, d, given, draw, prev) {
+  // a transition is its kind, at the kit's length for it, or {kind, length} at a length of its own
+  const tr = given && typeof given === 'object' ? given.kind : given;
+  const p = seg(s, 0, given && typeof given === 'object' && given.length > 0 ? given.length : tr === 'fade' ? .6 : tr === 'zoom' ? .9 : tr === 'dissolve' || tr === 'slide' || tr === 'clock' ? .5 : .32), on = p < 1;
+  const join = on && !!prev && (tr === 'iris' || tr === 'wipe' || tr === 'clock' || tr === 'whip' || tr === 'slide' || tr === 'dissolve' || tr === 'zoom');
+  // a zoom: where it dives (the scene before's frame px), how far, and the point that point travels to (the centre)
+  const zat = (given && typeof given === 'object' && given.at) || [W / 2, H / 2], zs = (given && typeof given === 'object' && given.scale) || 6, ze = eio(p);
+  const zx = lerp(zat[0], W / 2, ze), zy = lerp(zat[1], H / 2, ze);
   const ri = lerp(0, 960, eout(p)), xw = W * eout(p), sweep = eio(p) * Math.PI * 2;
   const ox = !on ? 0 : tr === 'whip' ? (1 - expo(p)) * (join ? W : 760) : tr === 'slide' ? (1 - eio(p)) * W : 0;
   c.fillStyle = P.deep; c.fillRect(0, 0, W, H);
@@ -375,6 +392,7 @@ function __frame(c, s, d, tr, draw, prev) {
   if (on && !join && tr === 'clock') { c.beginPath(); c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2, -Math.PI / 2 + sweep); c.closePath(); c.clip(); }
   if (ox) c.translate(ox, 0);
   if (on && tr === 'punch') { const z = lerp(1.25, 1, eout(p)); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); }
+  if (on && tr === 'zoom') { const z = Math.pow(zs, ze - 1); c.translate(zx, zy); c.scale(z, z); c.translate(-W / 2, -H / 2); }
   c.save(); background(c, s); c.restore();
   c.save(); draw(c, s, d); c.restore();
   c.restore();
@@ -388,6 +406,7 @@ function __frame(c, s, d, tr, draw, prev) {
     if (tr === 'clock') { c.moveTo(W / 2, H / 2); c.arc(W / 2, H / 2, 1000, -Math.PI / 2 + sweep, Math.PI * 1.5); c.closePath(); c.clip(); }
     if (tr === 'whip' || tr === 'slide') c.translate(ox - W, 0);
     if (tr === 'dissolve') c.globalAlpha = 1 - eio(p);
+    if (tr === 'zoom') { const z = Math.pow(zs, ze); c.globalAlpha = 1 - clamp((ze - .3) / .55); c.translate(zx, zy); c.scale(z, z); c.translate(-zat[0], -zat[1]); }
     c.drawImage(prev, 0, 0, W, H);
     c.restore();
   }
